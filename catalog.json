@@ -12809,6 +12809,41 @@
     "line": 105
   },
   {
+    "name": "FitClusterRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"center\",\n  gap: \"xs\",\n  style: { \"max-width\": \"100%\", \"min-width\": \"0\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "FitClusterRow — a `TightClusterRow` that is never wider than its parent (`max-width:100%; min-width:0`, align:center, gap:xs).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "FitClusterRow — a `TightClusterRow` that is never wider than its parent (`max-width:100%; min-width:0`, align:center, gap:xs). For a name beside a control in a column of stated width (a dial's header: the name and a chevron or a badge): the row stays inside the column and an ellipsis label in it shrinks, where a `TightClusterRow` grows past the column and runs into the next one. Not `GrowClusterRow`, which also grows (`flex:1`): in a column that has height to spare, that stretches the header downward.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Layout/variants.ts",
+    "line": 1034
+  },
+  {
     "name": "FitPlaceholder",
     "depth": null,
     "kind": "variant",
@@ -12903,6 +12938,41 @@
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
     "line": 641
+  },
+  {
+    "name": "FlagLineRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"center\",\n  justify: \"center\",\n  style: { height: \"20px\", \"max-width\": \"100%\", \"min-width\": \"0\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "FlagLineRow — ONE line of a stated 20px height, centred, never wider than its parent: the slot for a small status badge (Off range) that comes and goes with the data.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "FlagLineRow — ONE line of a stated 20px height, centred, never wider than its parent: the slot for a small status badge (Off range) that comes and goes with the data. Empty, it still holds its line, so a column of dials keeps one height whatever the badge does (MutationDial `flag`).",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Layout/variants.ts",
+    "line": 1044
   },
   {
     "name": "FlatThreadGroup",
@@ -18056,7 +18126,7 @@
     "showcase": "#/mutation-sliders",
     "since": "0.171.0",
     "file": "src/components/MutationSliders/dial.tsx",
-    "line": 210
+    "line": 216
   },
   {
     "name": "MutationSliders",

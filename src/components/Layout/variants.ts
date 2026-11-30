@@ -1023,3 +1023,26 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
   align: "center",
   gap: "xs",
 });
+
+/** FitClusterRow — a `TightClusterRow` that is never wider than its parent
+ *  (`max-width:100%; min-width:0`, align:center, gap:xs). For a name beside a
+ *  control in a column of stated width (a dial's header: the name and a
+ *  chevron or a badge): the row stays inside the column and an ellipsis label
+ *  in it shrinks, where a `TightClusterRow` grows past the column and runs
+ *  into the next one. Not `GrowClusterRow`, which also grows (`flex:1`): in a
+ *  column that has height to spare, that stretches the header downward. */
+export const FitClusterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  gap: "xs",
+  style: { "max-width": "100%", "min-width": "0" },
+});
+
+/** FlagLineRow — ONE line of a stated 20px height, centred, never wider than
+ *  its parent: the slot for a small status badge (Off range) that comes and
+ *  goes with the data. Empty, it still holds its line, so a column of dials
+ *  keeps one height whatever the badge does (MutationDial `flag`). */
+export const FlagLineRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { height: "20px", "max-width": "100%", "min-width": "0" },
+});

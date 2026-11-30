@@ -56,7 +56,7 @@ import {
   ReservedGlyphSlotButton,
 } from "../Button";
 import { Icon } from "../Icon";
-import { DialStack, TightClusterRow } from "../Layout";
+import { DialStack, FitClusterRow, FlagLineRow, TightClusterRow } from "../Layout";
 import { MarkedSlider } from "../MarkedSlider";
 import { SliderField } from "../Slider";
 import {
@@ -201,6 +201,12 @@ export interface MutationDialProps {
    * Joined after anything the readout already says there ("New · ×1 = $60K").
    */
   footnote?: string;
+  /**
+   * A small status mark on a line of its own under the amount: an "Off range"
+   * badge. `null` holds the line empty, so every dial in a card is the same
+   * height whether or not its badge shows; omitted, there is no line at all.
+   */
+  flag?: JSX.Element | null;
 }
 
 /**
@@ -422,12 +428,15 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           says "Adlai, pressed" instead of leaving the state to the colour.
           `data-struck` is the removal, which the strike says a second time for
           anyone who cannot see the colour. */}
+      {/* The header never grows past the column: the name shrinks (and is cut
+          short with "…") so a chevron or badge beside it stays in this column
+          instead of running into the next one. */}
       <Show when={props.headerAction} fallback={name()}>
         {(action) => (
-          <TightClusterRow>
+          <FitClusterRow>
             {name()}
             {action()}
-          </TightClusterRow>
+          </FitClusterRow>
         )}
       </Show>
       <Show when={props.note !== undefined}>
@@ -536,6 +545,10 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       >
         {priorReadout() || NBSP}
       </Dynamic>
+      {/* The flag line: held whether or not it has a badge to show. */}
+      <Show when={props.flag !== undefined}>
+        <FlagLineRow>{props.flag}</FlagLineRow>
+      </Show>
       {/* ONE slot, three states. A present entity offers ⊗ Remove; a removed
           one offers ↺ Restore in the same place; and where the consumer
           supplies neither callback the button still holds its space, hidden. A
