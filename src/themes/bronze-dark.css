@@ -138,6 +138,14 @@ body {
      walnut reads as quietly-warm chrome. */
   --sui-chart-tick-color: #947e66;
 
+  /* ---- Motion ----
+     The one reveal duration and easing every SUI open/close shares
+     (HeightReveal, Collapsible). Under prefers-reduced-motion the duration
+     drops to 0ms in the block at the end of this file, so no component needs
+     its own reduced-motion rule. */
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
+
   /* ---- Chart semantics (violation / threshold / transition windows) ----
      See default.css. Warm-mapped to the bronze-dark palette. */
   --chart-violation-band: rgba(200, 90, 80, 0.16);
@@ -184,4 +192,13 @@ body {
   --sui-client-6: #63c322;
   --sui-client-7: #e67080;
   --sui-client-8: #c3b822;
+}
+
+/* Reduced motion: every token-driven reveal is instant. This lives in the
+   theme, not _baseline.css, because the theme cascades after the baseline and
+   would otherwise re-declare the 180ms over a baseline override. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
 }

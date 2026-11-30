@@ -78,7 +78,7 @@ import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { IconOnlyButton } from "../Button";
 import { ButtonGroup } from "../ButtonGroup";
 import { FillFullscreenBox, FullscreenBox } from "../FullscreenBox";
-import { HEIGHT_REVEAL_MS, HeightReveal } from "../HeightReveal";
+import { HeightReveal, revealDurationMs } from "../HeightReveal";
 import { createIcon } from "../Icon";
 import {
   ClusterRow,
@@ -223,11 +223,12 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
     on(
       collapsed,
       (shut) => {
-        if (shut || props.height !== "fill" || reducedMotion()) {
+        const duration = reducedMotion() ? 0 : revealDurationMs();
+        if (shut || props.height !== "fill" || duration === 0) {
           setContentSized(shut);
           return;
         }
-        const timer = setTimeout(() => setContentSized(false), HEIGHT_REVEAL_MS);
+        const timer = setTimeout(() => setContentSized(false), duration);
         onCleanup(() => clearTimeout(timer));
       },
       { defer: true },

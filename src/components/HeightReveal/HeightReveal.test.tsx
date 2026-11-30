@@ -4,7 +4,7 @@ import { createSignal } from "solid-js";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { HEIGHT_REVEAL_MS, HeightReveal } from "./HeightReveal";
+import { HEIGHT_REVEAL_MS, HeightReveal, revealDurationMs } from "./HeightReveal";
 
 afterEach(() => {
   cleanup();
@@ -89,11 +89,62 @@ describe("HeightReveal", () => {
     }
   });
 
-  it("animates its row 0fr ↔ 1fr in the same time as the unmount, and not at all under reduced motion", () => {
-    expect(css).toMatch(new RegExp(`grid-template-rows ${HEIGHT_REVEAL_MS}ms`));
+  it("animates its row 0fr ↔ 1fr from the motion tokens, with no time of its own", () => {
     expect(css).toMatch(
-      /prefers-reduced-motion: reduce\)\s*\{\s*\.sui-height-reveal\s*\{\s*transition: none/,
+      /grid-template-rows var\(--sui-duration-reveal\) var\(--sui-ease\)/,
     );
+    expect(css).toMatch(/opacity var\(--sui-duration-reveal\) var\(--sui-ease\)/);
+    // No hardcoded time, and no reduced-motion rule: the theme zeroes the token.
+    const rules = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(rules).not.toMatch(/\d+m?s\b/);
+    expect(rules).not.toMatch(/prefers-reduced-motion/);
+  });
+
+  it("reads the unmount delay from --sui-duration-reveal, and falls back without a theme", () => {
+    // jsdom computes no custom properties: the fallback is in force.
+    expect(revealDurationMs()).toBe(HEIGHT_REVEAL_MS);
+    document.documentElement.style.setProperty("--sui-duration-reveal", "260ms");
+    try {
+      expect(revealDurationMs(document.documentElement)).toBe(260);
+    } finally {
+      document.documentElement.style.removeProperty("--sui-duration-reveal");
+    }
+  });
+
+  it("unmounts at the token's time, not at a built-in one", () => {
+    vi.useFakeTimers();
+    document.documentElement.style.setProperty("--sui-duration-reveal", "400ms");
+    try {
+      const [open, setOpen] = createSignal(true);
+      const { queryByText } = render(() => (
+        <HeightReveal when={open()}>
+          <span>body</span>
+        </HeightReveal>
+      ));
+      setOpen(false);
+      vi.advanceTimersByTime(HEIGHT_REVEAL_MS);
+      expect(queryByText("body")).toBeTruthy();
+      vi.advanceTimersByTime(400 - HEIGHT_REVEAL_MS);
+      expect(queryByText("body")).toBeNull();
+    } finally {
+      document.documentElement.style.removeProperty("--sui-duration-reveal");
+    }
+  });
+
+  it("unmounts at once when the token is 0ms (what the themes set under reduced motion)", () => {
+    document.documentElement.style.setProperty("--sui-duration-reveal", "0ms");
+    try {
+      const [open, setOpen] = createSignal(true);
+      const { queryByText } = render(() => (
+        <HeightReveal when={open()}>
+          <span>body</span>
+        </HeightReveal>
+      ));
+      setOpen(false);
+      expect(queryByText("body")).toBeNull();
+    } finally {
+      document.documentElement.style.removeProperty("--sui-duration-reveal");
+    }
   });
 
   it("holds its children at the open height while it moves, so a chart clips instead of squashing", () => {

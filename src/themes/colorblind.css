@@ -159,6 +159,14 @@ body {
   /* ---- Chart chrome ---- */
   --sui-chart-tick-color: #748798;
 
+  /* ---- Motion ----
+     The one reveal duration and easing every SUI open/close shares
+     (HeightReveal, Collapsible). Under prefers-reduced-motion the duration
+     drops to 0ms in the block at the end of this file, so no component needs
+     its own reduced-motion rule. */
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
+
   /* ---- Chart semantics — CB-safe ----
      Violation/threshold move to vermilion (matches --sui-danger). Transition
      windows stay neutral grey. Series rotation uses an Okabe-Ito-derived set
@@ -284,4 +292,13 @@ html[data-colorblind="true"] {
   --sui-client-6: #63c322;
   --sui-client-7: #e67080;
   --sui-client-8: #c3b822;
+}
+
+/* Reduced motion: every token-driven reveal is instant. This lives in the
+   theme, not _baseline.css, because the theme cascades after the baseline and
+   would otherwise re-declare the 180ms over a baseline override. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
 }

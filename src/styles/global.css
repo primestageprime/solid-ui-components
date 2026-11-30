@@ -112,6 +112,14 @@
     system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --sui-font-mono:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ---- Motion ----
+     The one reveal duration and easing every SUI open/close shares
+     (HeightReveal, Collapsible). Under prefers-reduced-motion the duration
+     drops to 0ms in the block at the end of this file, so no component needs
+     its own reduced-motion rule. */
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
 }
 
 *,
@@ -140,4 +148,13 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Reduced motion: every token-driven reveal is instant. This lives in the
+   theme, not _baseline.css, because the theme cascades after the baseline and
+   would otherwise re-declare the 180ms over a baseline override. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
 }

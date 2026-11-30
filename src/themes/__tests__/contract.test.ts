@@ -65,6 +65,9 @@ const REQUIRED_TOKENS: readonly string[] = [
   "--status-missing",
   // Chart chrome (in-plot axis/tick/label colour, distinct from --sui-text-muted)
   "--sui-chart-tick-color",
+  // Motion (HeightReveal / Collapsible read these; no component hardcodes a time)
+  "--sui-duration-reveal",
+  "--sui-ease",
 ];
 
 // Themes to validate — derived from the manifest so a newly registered theme
@@ -90,5 +93,13 @@ for (const file of THEME_FILES) {
         expect(re.test(css)).toBe(true);
       });
     }
+
+    it("drops --sui-duration-reveal to 0ms under prefers-reduced-motion", () => {
+      // The override must sit in the theme (it cascades after _baseline.css),
+      // and it must be the token, not a per-component `transition: none`.
+      expect(css).toMatch(
+        /@media \(prefers-reduced-motion: reduce\)\s*\{\s*:root\s*\{\s*--sui-duration-reveal:\s*0m?s;/,
+      );
+    });
   });
 }

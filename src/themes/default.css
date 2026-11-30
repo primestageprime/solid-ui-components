@@ -131,6 +131,14 @@
      can be tinted independently from broader app muted text. */
   --sui-chart-tick-color: #7b8aa0;
 
+  /* ---- Motion ----
+     The one reveal duration and easing every SUI open/close shares
+     (HeightReveal, Collapsible). Under prefers-reduced-motion the duration
+     drops to 0ms in the block at the end of this file, so no component needs
+     its own reduced-motion rule. */
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
+
   /* ---- Chart semantics (violation / threshold / transition windows) ----
      Consumed by violation charts (jtf-ui ViolationChart). Held as tokens so a
      colorblind theme can swap the red/green-laden defaults for a CB-safe set
@@ -189,4 +197,13 @@
   --sui-client-6: #63c322;
   --sui-client-7: #e87d8b;
   --sui-client-8: #c3b822;
+}
+
+/* Reduced motion: every token-driven reveal is instant. This lives in the
+   theme, not _baseline.css, because the theme cascades after the baseline and
+   would otherwise re-declare the 180ms over a baseline override. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
 }

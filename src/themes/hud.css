@@ -174,6 +174,14 @@ body {
      deep-navy backgrounds. */
   --sui-chart-tick-color: #5d86a2;
 
+  /* ---- Motion ----
+     The one reveal duration and easing every SUI open/close shares
+     (HeightReveal, Collapsible). Under prefers-reduced-motion the duration
+     drops to 0ms in the block at the end of this file, so no component needs
+     its own reduced-motion rule. */
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
+
   /* ---- Chart semantics (violation / threshold / transition windows) ----
      See default.css for the rationale. HUD's brighter red (#ff0040) matches
      the existing ViolationChart hardcodes and the --status-missing hue. */
@@ -1213,4 +1221,13 @@ body {
 .sui-dag__node-border--pending {
   fill: var(--sui-accent);
   filter: drop-shadow(0 0 4px rgba(var(--sui-accent-rgb), 0.4));
+}
+
+/* Reduced motion: every token-driven reveal is instant. This lives in the
+   theme, not _baseline.css, because the theme cascades after the baseline and
+   would otherwise re-declare the 180ms over a baseline override. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
 }
