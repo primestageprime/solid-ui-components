@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added
+
+- **`MutationDial` `flag`** — a small status mark (an "Off range" badge) on a line of its own under the amount. `null` holds the line empty, so every dial in a card keeps one height whether or not its badge shows.
+- **`FitClusterRow`** — new curried `Row` variant: a tight cluster that is never wider than its parent, so an ellipsis label in it shrinks.
+- **`FlagLineRow`** — new curried `Row` variant: one centred 20px line for a status badge that comes and goes, held when empty.
+
+### Fixed
+
+- **`MutationDial`** — the header (the name and a chevron or badge beside it) stays inside the dial's column: the name is cut short with "…" instead of running into the next column. `PressableLabelButton` may now shrink below its text (`min-width: 0; max-width: 100%`).
+
 ## 0.263.0 — 2026-11-30
 
 ### Added
