@@ -75,6 +75,9 @@ const _rootFunctions = [
   // ClientTag and its pure companion (diddit HUD task 4, #4628)
   sui.ClientTag,
   sui.clientSlot,
+  // CalendarDayGrid and its pure companion (diddit HUD task 8, #4634)
+  sui.CalendarDayGrid,
+  sui.cellState,
   sui.normalizeClientSlug,
   // The hotkey registry (#53325) — Part 2 (thorcasting-ui Import) imports these
   sui.useHotkey,

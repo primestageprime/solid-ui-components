@@ -1,0 +1,133 @@
+// Calendar Day Grid — one day of the diddit HUD's week calendar (task 8,
+// #4634), on a bench: lanes per person, two blocks, cell state from a pinned
+// clock. Stub data only, domain-neutral clients (acme, globex, apollo,
+// borealis, cirrus). The HUD wraps one of these per day in its day accordion;
+// here three days sit in a column so past, current and N/A all show at once.
+// Switch themes (top right) to check both light and dark.
+import { type Component, For, createSignal } from "solid-js";
+import {
+  type CalendarBlock,
+  CalendarDayGrid,
+  type CalendarLane,
+  type ClientSlot,
+  ContentStack,
+  MutedBody,
+  type ScheduleCell,
+  SectionTitle,
+  TextSublabel,
+  TightStack,
+  ViewportColumn,
+} from "../../../src";
+
+export const meta = { label: "Calendar Day Grid" };
+
+const BLOCKS: readonly CalendarBlock[] = [
+  { key: "am", name: "Morning", hours: "9–12", start: 9 * 60, end: 12 * 60 },
+  { key: "pm", name: "Afternoon", hours: "1–4", start: 13 * 60, end: 16 * 60 },
+];
+const LANES: readonly CalendarLane[] = [
+  { key: "peter", name: "Peter" },
+  { key: "adlai", name: "Adlai" },
+  { key: "sara", name: "Sara" },
+];
+const SLOTS: Record<string, ClientSlot> = { acme: 1, globex: 2, apollo: 3, borealis: 4, cirrus: 5 };
+
+const work = (client: string, what: string): ScheduleCell => ({ client, what });
+const off = (reason: string): ScheduleCell => ({ reason });
+
+type DayCells = Record<string, Record<string, ScheduleCell>>;
+interface Day {
+  name: string;
+  date: string;
+  index: number;
+  cells: DayCells;
+}
+
+// Mon..Fri of the mockup week; the clock is pinned to Wednesday 11:05.
+const WEEK: readonly Day[] = [
+  {
+    name: "Tue",
+    date: "Nov 24",
+    index: 1,
+    cells: {
+      peter: { am: work("globex", "estimate templates"), pm: work("cirrus", "repo setup") },
+      adlai: { am: work("acme", "tenant move"), pm: work("globex", "client check-in") },
+      sara: { am: work("globex", "PDF export"), pm: work("apollo", "forecast review") },
+    },
+  },
+  {
+    name: "Wed",
+    date: "Nov 25",
+    index: 2,
+    cells: {
+      peter: { am: work("acme", "implement pipeline import"), pm: work("cirrus", "HUD mockup review") },
+      adlai: { am: work("acme", "Fabric permissions"), pm: work("apollo", "forecast QA") },
+      sara: { am: work("globex", "estimate PDF polish"), pm: work("apollo", "CDC sync tests") },
+    },
+  },
+  {
+    name: "Thu",
+    date: "Nov 26",
+    index: 3,
+    cells: {
+      peter: { am: off("Thanksgiving"), pm: off("Thanksgiving") },
+      adlai: { am: off("Thanksgiving"), pm: off("Thanksgiving") },
+      sara: { am: off("Thanksgiving"), pm: off("Thanksgiving") },
+    },
+  },
+  {
+    name: "Fri",
+    date: "Nov 27",
+    index: 4,
+    cells: {
+      peter: { am: off("Out"), pm: off("Out") },
+      adlai: { am: work("acme", "cutover dry run"), pm: off("Out") },
+      sara: { am: work("globex", "invoice templates"), pm: off("Out") },
+    },
+  },
+];
+const NOW = { day: 2, minute: 11 * 60 + 5 };
+
+const CalendarDayGridBench: Component = () => {
+  const [lane, setLane] = createSignal("peter");
+  return (
+    <div class="component-section component-section--full">
+      <ViewportColumn>
+        <ContentStack>
+          <SectionTitle>Calendar Day Grid</SectionTitle>
+          <MutedBody>
+            One day as lanes by blocks, read against a clock pinned to Wednesday 11:05. Past cells are
+            shaded, the current block is bright with a fill down to now and a now line, N/A cells carry
+            their reason. Press a current cell to select that lane: it is a real button, so Tab, Enter
+            and Space work. Hover any cell for the full text.
+          </MutedBody>
+          <For each={WEEK}>
+            {(day) => (
+              <TightStack>
+                <TextSublabel>
+                  {day.name} {day.date}
+                  {day.index === NOW.day ? " · today, selected lane: " : ""}
+                  {day.index === NOW.day ? lane() : ""}
+                </TextSublabel>
+                <CalendarDayGrid
+                  day={day.name}
+                  dayIndex={day.index}
+                  blocks={BLOCKS}
+                  lanes={LANES}
+                  cells={day.cells}
+                  now={NOW}
+                  slots={SLOTS}
+                  laneHeads={day.index === 1}
+                  selectedLane={lane()}
+                  onSelectLane={setLane}
+                />
+              </TightStack>
+            )}
+          </For>
+        </ContentStack>
+      </ViewportColumn>
+    </div>
+  );
+};
+
+export default CalendarDayGridBench;

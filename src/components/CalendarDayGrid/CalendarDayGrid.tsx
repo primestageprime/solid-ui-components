@@ -1,0 +1,181 @@
+// ============================================
+// CalendarDayGrid — Composed (Depth 2)
+// Tags: shows:calendar, shows:grid, shows:progress, does:select, does:hover, data:schedule, role:panel
+// ONE DAY of a week calendar as lanes (people) by blocks (Morning, Afternoon):
+// a block-label column on the left with a tree line, then one cell per person
+// per block saying what they do (a ClientTag plus a few words) or why they do
+// not (an N/A reason). Composes ClientTag; owns CalendarDayGrid.css as the same
+// deliberate Depth-2 exception ClientTag took: the cell chrome (shading, the
+// now line, the progress fill, the N/A hatch) is intrinsic and no Primitive
+// draws it.
+//
+// Not WeekCalendar: that is an hourly time grid with absolute-positioned slots
+// and no notion of past/current/future. Not MonthDayGrid: a multi-select over
+// dates. This is a fixed two-row block grid whose cells carry STATE against a
+// clock (diddit HUD task 8, #4634; gap pass #7663 found no usable neighbour).
+//
+// State is a pure function of (day, block, now): see cellState.ts. Past cells
+// are shaded, current cells bright and bold with a progress fill up to now and
+// a now line, future cells plain, N/A cells hatched with the reason as text.
+// Every state is also carried by `data-state` and by the hover title
+// "{person}, {day} {block}: {client}, {what}", never by colour alone.
+//
+// Current cells are the only interactive ones: real <button aria-pressed>
+// elements, so Tab, Enter and Space work with nothing wired; pressing one
+// calls onSelectLane(laneKey). The fill is painted from `data-progress`
+// (0..20, see progressStep), so the component sets no inline style.
+//
+// NO curried variant — every prop is data (the same data-only exemption as
+// ClientTag and TagPill). The day accordion around it is the HUD's job.
+// ============================================
+import { type Component, For, Show } from "solid-js";
+import { ClientTag } from "../Badge/ClientTag";
+import type { ClientSlot } from "../Badge/clientSlot";
+import "./CalendarDayGrid.css";
+import {
+  type BlockRange,
+  type Clock,
+  type ScheduleCell,
+  cellKind,
+  cellState,
+  progressStep,
+} from "./cellState";
+
+/** How many steps the progress fill is quantised to (5% each). */
+export const PROGRESS_STEPS = 20;
+
+export interface CalendarBlock extends BlockRange {
+  /** Stable key, also the key into `cells[lane]`. */
+  readonly key: string;
+  /** "Morning" */
+  readonly name: string;
+  /** The hours as the label shows them: "9–12". */
+  readonly hours: string;
+}
+
+export interface CalendarLane {
+  /** Stable key, also the key into `cells`. */
+  readonly key: string;
+  /** "Peter" */
+  readonly name: string;
+}
+
+export interface CalendarDayGridProps {
+  /** The day's short name, used in titles: "Wed". */
+  readonly day: string;
+  /** The day's index in the caller's week, compared with `now.day`. */
+  readonly dayIndex: number;
+  readonly blocks: readonly CalendarBlock[];
+  readonly lanes: readonly CalendarLane[];
+  /** `cells[lane.key][block.key]`; a missing entry renders an empty cell. */
+  readonly cells: Readonly<Record<string, Readonly<Record<string, ScheduleCell>>>>;
+  /** The clock the day is read against. */
+  readonly now: Clock;
+  /** The lane whose current cell is pressed. */
+  readonly selectedLane?: string;
+  readonly onSelectLane?: (laneKey: string) => void;
+  /** The consumer's client slug -> colour slot map, handed to every ClientTag. */
+  readonly slots?: Readonly<Record<string, ClientSlot>>;
+  /** Also draw a header row of lane names above the blocks (default false). */
+  readonly laneHeads?: boolean;
+  /** Accessible name; defaults to "{day} schedule". */
+  readonly label?: string;
+}
+
+/** The hover title: "{person}, {day} {block}: {client}, {what}" or the N/A reason. */
+export function cellTitle(
+  person: string,
+  day: string,
+  block: string,
+  cell: ScheduleCell | undefined,
+): string {
+  const head = `${person}, ${day} ${block}`;
+  if (cell === undefined) return head;
+  if (cell.reason !== undefined) return `${head}: ${cell.reason}`;
+  return `${head}: ${cell.client}, ${cell.what}`;
+}
+
+export const CalendarDayGrid: Component<CalendarDayGridProps> = (props) => {
+  const cellOf = (lane: CalendarLane, block: CalendarBlock): ScheduleCell | undefined =>
+    props.cells[lane.key]?.[block.key];
+
+  return (
+    <section class="sui-cal-day-grid" aria-label={props.label ?? `${props.day} schedule`}>
+      <Show when={props.laneHeads}>
+        <div class="sui-cal-day-grid__row sui-cal-day-grid__heads">
+          <span class="sui-cal-day-grid__label" />
+          <For each={props.lanes}>
+            {(lane) => <span class="sui-cal-day-grid__head">{lane.name}</span>}
+          </For>
+        </div>
+      </Show>
+      <div class="sui-cal-day-grid__body">
+        <For each={props.blocks}>
+          {(block) => {
+            const state = () => cellState(props.dayIndex, block, props.now);
+            const current = () => state().state === "current";
+            return (
+              <div class="sui-cal-day-grid__row" data-state={state().state}>
+                <div class="sui-cal-day-grid__label sui-cal-day-grid__block" data-state={state().state}>
+                  <b>{block.name}</b>
+                  <span>{block.hours}</span>
+                  <Show when={current()}>
+                    <i class="sui-cal-day-grid__now" aria-hidden="true" />
+                  </Show>
+                </div>
+                <For each={props.lanes}>
+                  {(lane) => {
+                    const cell = () => cellOf(lane, block);
+                    const kind = () => {
+                      const c = cell();
+                      return c === undefined ? state().state : cellKind(c, state());
+                    };
+                    const title = () => cellTitle(lane.name, props.day, block.name, cell());
+                    const body = () => {
+                      const c = cell();
+                      if (c === undefined) return null;
+                      if (c.reason !== undefined) return <span class="sui-cal-day-grid__reason">{c.reason}</span>;
+                      return (
+                        <>
+                          <ClientTag tag={{ client: c.client }} slots={props.slots} />
+                          <span class="sui-cal-day-grid__what">{c.what}</span>
+                        </>
+                      );
+                    };
+                    return (
+                      <Show
+                        when={kind() === "current"}
+                        fallback={
+                          <div class="sui-cal-day-grid__cell" data-state={kind()} title={title()}>
+                            {body()}
+                          </div>
+                        }
+                      >
+                        <button
+                          type="button"
+                          class="sui-cal-day-grid__cell"
+                          data-state="current"
+                          data-progress={progressStep(progressOf(state()), PROGRESS_STEPS)}
+                          data-lane={lane.key}
+                          aria-pressed={props.selectedLane === lane.key}
+                          title={`${title()}. Show its tasks.`}
+                          onClick={() => props.onSelectLane?.(lane.key)}
+                        >
+                          {body()}
+                          <i class="sui-cal-day-grid__now" aria-hidden="true" />
+                        </button>
+                      </Show>
+                    );
+                  }}
+                </For>
+              </div>
+            );
+          }}
+        </For>
+      </div>
+    </section>
+  );
+};
+
+const progressOf = (s: ReturnType<typeof cellState>): number =>
+  s.state === "current" ? s.progress : 0;

@@ -2973,3 +2973,11 @@ The renderers family is a set of small, composable components for displaying fie
       )}</For>
     </WrapRow>
     ```
+
+## CalendarDayGrid
+- **CalendarDayGrid** — Composed (Depth 2, owns `CalendarDayGrid.css`, composes `ClientTag`). One day of a week calendar as lanes (people) by blocks (Morning 9–12, Afternoon 1–4): a block-label column hanging off a tree line, then one cell per person per block. A cell is `{ client, what }` (a `ClientTag` plus a few words) or `{ reason }` (N/A, hatched, the reason as text). State comes from the pure `cellState(dayIndex, block, now)`: past cells shaded, the current block bright and bold with a progress fill down to now and a now line on its label and cells, future cells plain. Current cells are real `<button aria-pressed>` elements; pressing one calls `onSelectLane(laneKey)`. Every state is also `data-state` and in the hover title `{person}, {day} {block}: {client}, {what}`. Data-only (no curried variant). Use for: a day's schedule per person read against a clock; the HUD stacks one per day inside its day accordion.
+  ```tsx
+  <CalendarDayGrid day="Wed" dayIndex={2} blocks={BLOCKS} lanes={LANES} cells={cells}
+    now={{ day: 2, minute: 665 }} selectedLane={lane()} onSelectLane={setLane} slots={SLOTS} />
+  ```
+- **cellState / cellKind / progressStep** — the pure companions: `cellState(day, { start, end }, { day, minute })` → `{ state: "past" } | { state: "current", progress } | { state: "future" }` (start inclusive, end exclusive, monotone under an advancing clock); `cellKind(cell, state)` → `"n/a"` when the cell has a reason; `progressStep(fraction, steps)` quantises the fill, rounding down.
