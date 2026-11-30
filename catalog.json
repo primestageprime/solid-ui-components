@@ -15514,7 +15514,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 323
+    "line": 324
   },
   {
     "name": "HUDTabs",
@@ -25571,6 +25571,35 @@
     "since": "0.213.0",
     "file": "src/components/TargetBarChart/TargetBarChart.tsx",
     "line": 169
+  },
+  {
+    "name": "TaskStatusRow",
+    "depth": 3,
+    "kind": "composite",
+    "family": "TaskStatusRow",
+    "tags": [
+      "shows:status",
+      "shows:progress",
+      "shows:duration",
+      "shows:text",
+      "does:hover",
+      "data:scalar",
+      "role:row"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composed (Depth 3, `src/components/TaskStatusRow/TaskStatusRow.tsx`; owns `TaskStatusRow.css` as the same deliberate exception as `ClientTag`: the left bar and the per-kind tinting are intrinsic).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the rows of a current-block task list, or any dense task line that must be readable without colour. Bench: Workshop > Task Status Row.",
+    "notes": "One current-block task: 2px left status bar, kind icon plus word, client tag and title, who, progress bar with percent, and a duration line whose tooltip gives the exact times. Muted for done, bright for doing.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/TaskStatusRow/TaskStatusRow.tsx",
+    "line": 69
   },
   {
     "name": "TextBody",
