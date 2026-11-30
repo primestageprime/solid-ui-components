@@ -193,6 +193,22 @@ body {
   --sui-series-6: #0d9b2c;
   --sui-series-7: #cd4290;
   --sui-series-8: #8c8309;
+
+  /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
+     --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
+     series palette these are TEXT-SAFE: each clears 4.5:1 (AA) on bg-primary,
+     on bg-secondary and on its own 15% wash, so the tag's label may be set in
+     the slot colour. Slots are domain-neutral: the consumer maps its client
+     slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
+     Contract: src/themes/__tests__/contrast.test.ts. */
+  --sui-client-1: #5f9ce3;
+  --sui-client-2: #d48325;
+  --sui-client-3: #22c3ae;
+  --sui-client-4: #e56cc1;
+  --sui-client-5: #aa86ea;
+  --sui-client-6: #63c322;
+  --sui-client-7: #e67080;
+  --sui-client-8: #c3b822;
 }
 
 /* ============================================
@@ -252,4 +268,20 @@ html[data-colorblind="true"] {
   --sui-series-6: #0d9b2c;
   --sui-series-7: #cd4290;
   --sui-series-8: #8c8309;
+
+  /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
+     --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
+     series palette these are TEXT-SAFE: each clears 4.5:1 (AA) on bg-primary,
+     on bg-secondary and on its own 15% wash, so the tag's label may be set in
+     the slot colour. Slots are domain-neutral: the consumer maps its client
+     slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
+     Contract: src/themes/__tests__/contrast.test.ts. */
+  --sui-client-1: #5f9ce3;
+  --sui-client-2: #d48325;
+  --sui-client-3: #22c3ae;
+  --sui-client-4: #e56cc1;
+  --sui-client-5: #aa86ea;
+  --sui-client-6: #63c322;
+  --sui-client-7: #e67080;
+  --sui-client-8: #c3b822;
 }

@@ -72,6 +72,10 @@ type Root = typeof sui;
 // ── components and factories that must resolve from the root ────────────
 // Each entry fails to compile if the name is missing or is not callable.
 const _rootFunctions = [
+  // ClientTag and its pure companion (diddit HUD task 4, #4628)
+  sui.ClientTag,
+  sui.clientSlot,
+  sui.normalizeClientSlug,
   // The hotkey registry (#53325) — Part 2 (thorcasting-ui Import) imports these
   sui.useHotkey,
   sui.useHotkeyLayer,

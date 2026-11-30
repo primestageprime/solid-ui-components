@@ -29,6 +29,12 @@ export type {
   TagPillLabel,
   TagPillKeyValue,
 } from "./TagPill";
+// ClientTag — TagPill in a client colour slot (--sui-client-1..8) with a dot;
+// clientSlot is its pure companion (slug -> slot). Data-only, re-exported as-is.
+export { ClientTag } from "./ClientTag";
+export type { ClientTagProps, ClientTagData } from "./ClientTag";
+export { clientSlot, normalizeClientSlug, CLIENT_SLOTS, CLIENT_SLOT_COUNT } from "./clientSlot";
+export type { ClientSlot } from "./clientSlot";
 // StatusChip — the EDITABLE sibling of StatusBadge (inline text edit + select).
 // A separate Badge-family primitive, not a StatusBadge variant. Data-only.
 export { StatusChip, statusChipWidthCh } from "./StatusChip";

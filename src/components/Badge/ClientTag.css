@@ -1,0 +1,36 @@
+/* ============================================
+   ClientTag — Composed (Depth 2). A TagPill in a client's colour slot with a
+   colour dot before it. All colour comes from --sui-client-N (theme tokens,
+   text-safe by contract); the slot is chosen by the data-slot attribute so no
+   inline style is needed. The wash behind the label is the slot colour at 15%,
+   the alpha the contrast contract checks (CLIENT_WASH_ALPHA).
+   ============================================ */
+
+.sui-client-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sui-space-1-5);
+  /* Fallback for a slot the theme does not declare: the ordinary label tone. */
+  color: var(--sui-client-tag-color, var(--sui-text-secondary));
+  /* TagPill reads this hook for its background (see TagPill.css). */
+  --sui-tag-pill-bg: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.sui-client-tag[data-slot="1"] { --sui-client-tag-color: var(--sui-client-1); }
+.sui-client-tag[data-slot="2"] { --sui-client-tag-color: var(--sui-client-2); }
+.sui-client-tag[data-slot="3"] { --sui-client-tag-color: var(--sui-client-3); }
+.sui-client-tag[data-slot="4"] { --sui-client-tag-color: var(--sui-client-4); }
+.sui-client-tag[data-slot="5"] { --sui-client-tag-color: var(--sui-client-5); }
+.sui-client-tag[data-slot="6"] { --sui-client-tag-color: var(--sui-client-6); }
+.sui-client-tag[data-slot="7"] { --sui-client-tag-color: var(--sui-client-7); }
+.sui-client-tag[data-slot="8"] { --sui-client-tag-color: var(--sui-client-8); }
+
+/* The dot: decorative (aria-hidden); the label always names the client, so
+   the colour is never the only signal. */
+.sui-client-tag__dot {
+  flex: none;
+  width: var(--sui-space-1-5);
+  height: var(--sui-space-1-5);
+  border-radius: 50%;
+  background: currentColor;
+}

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- **Client colour slot tokens `--sui-client-1..8`** in every theme (default, hud, bronze, bronze-dark, colorblind and the colorblind modifier). Unlike `--sui-series-*` these are text-safe: the contrast contract test requires 4.5:1 on `bg-primary`, `bg-secondary` and on the slot's own 15% wash. Domain-neutral slots; the consumer maps its client slugs. (diddit HUD task 4, #4628.) Additive.
+- **`ClientTag`** — a `TagPill` in a client colour slot: dot before the pill, 15% wash behind the label, slot via `data-slot`. Pure **`clientSlot(slug, map?)`** (with `normalizeClientSlug`, `CLIENT_SLOTS`, `CLIENT_SLOT_COUNT`) picks a stable slot from the slug unless the consumer pins one. Bench: Workshop > Client Tag. Additive.
+- **`TagPill` reads `--sui-tag-pill-bg`** for its background (transparent when unset) so a composing parent can hand down a wash. No change to any existing pill. Additive.
+
 ## 0.262.0 — 2026-11-26
 
 ### Added

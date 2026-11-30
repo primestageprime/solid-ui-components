@@ -13,6 +13,8 @@
   font-size: 0.75rem;
   line-height: 1.5;
   white-space: nowrap;
+  /* A composing parent (ClientTag) may hand down a wash; alone, transparent. */
+  background: var(--sui-tag-pill-bg, transparent);
 }
 .sui-tag-pill--active {
   background: rgba(var(--sui-accent-rgb), 0.12);

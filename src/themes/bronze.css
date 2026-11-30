@@ -169,6 +169,22 @@ body {
   --sui-series-6: #9658c6;
   --sui-series-7: #7f8006;
   --sui-series-8: #c04688;
+
+  /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
+     --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
+     series palette these are TEXT-SAFE: each clears 4.5:1 (AA) on bg-primary,
+     on bg-secondary and on its own 15% wash, so the tag's label may be set in
+     the slot colour. Slots are domain-neutral: the consumer maps its client
+     slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
+     Contract: src/themes/__tests__/contrast.test.ts. */
+  --sui-client-1: #265fa1;
+  --sui-client-2: #84551f;
+  --sui-client-3: #196b60;
+  --sui-client-4: #a5277f;
+  --sui-client-5: #6a30cf;
+  --sui-client-6: #3a6b19;
+  --sui-client-7: #ae293a;
+  --sui-client-8: #635e17;
 }
 
 /* ============================================
