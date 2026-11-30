@@ -82,6 +82,7 @@ import { PayrollStripsShowcase } from "./showcases/payroll-strips";
 import { IntervalInputShowcase } from "./showcases/interval-input";
 import { DirtyComboBoxShowcase } from "./showcases/dirty-combo-box";
 import { SlideRevealShowcase } from "./showcases/slide-reveal";
+import { CollapsibleShowcase } from "./showcases/collapsible";
 import { ReservedWidthShowcase } from "./showcases/reserved-width";
 import { TruthIndicatorShowcase } from "./showcases/truth-indicator";
 import { QuickFilterAtomShowcase } from "./showcases/quickfilter-atom";
@@ -659,6 +660,12 @@ const items: Item[] = [
     id: "slide-reveal",
     label: "SlideReveal",
     component: SlideRevealShowcase,
+    tags: ["depth:1", "layout"],
+  },
+  {
+    id: "collapsible",
+    label: "Collapsible",
+    component: CollapsibleShowcase,
     tags: ["depth:1", "layout"],
   },
   {
