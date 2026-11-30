@@ -15575,7 +15575,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 324
+    "line": 325
   },
   {
     "name": "HUDTabs",
