@@ -1,0 +1,205 @@
+// lastReviewedAt: 2026-11-30
+// lastReviewedBy: veronica
+// ============================================
+// Accordion — Composed (Depth 2)
+// Tags: shows:panel, does:collapse, does:select, data:list, role:container
+// Composes Collapsible (HeightReveal kept mounted) for every section body and
+// the pure moveTabIndex for Up/Down/Home/End between headers. Owns
+// Accordion.css as a deliberate Depth-2 exception: the header chrome (the
+// muted icon tile, the count pill, the inset bar) is intrinsic styling no
+// atomic variant expresses.
+//
+// One section open at a time (the pure `openSection` in ./singleOpen.ts,
+// tested first). Each header is a <button aria-expanded aria-controls> with
+// slots for an icon, the name, a middle summary, a right-hand aside and a
+// count. An empty section (count 0) stays as a collapsed header that cannot
+// open: `aria-disabled`, still focusable so assistive tech can read it, and
+// its clicks are ignored. Controlled: the caller owns `open` and gets
+// `onOpen(next)` only when the reducer changes it (the HUD's pickNext opens
+// the next item; the header never closes). With `pinBelow` the open section
+// takes the free height of a definite-height host, so the headers below it
+// sit at the bottom and the body scrolls inside.
+//
+// State is never colour alone: open reads as aria-expanded, the heavier
+// name, the inset bar on the left and the filled icon tile; empty reads as
+// aria-disabled and the count 0. The section tone is a theme token picked by
+// `tone` (accent, success, warning, danger, client-1..8); the closed icon is
+// about 12% of it over --sui-text-muted on --sui-bg-secondary, the open one
+// the full tone, as the HUD mockup specifies. Motion runs on
+// --sui-duration-reveal / --sui-ease, which the themes zero under
+// prefers-reduced-motion.
+// ============================================
+import {
+  type Component,
+  For,
+  type JSX,
+  Show,
+  createUniqueId,
+  mergeProps,
+} from "solid-js";
+import { Collapsible } from "../HeightReveal";
+import { moveTabIndex } from "../SegmentedTabs/move";
+import {
+  type OpenId,
+  type SingleOpenSection,
+  isOpenable,
+  normalizeOpen,
+  openSection,
+} from "./singleOpen";
+import "./Accordion.css";
+
+/** A theme colour the section is tinted with. Each is a token, never a literal. */
+export type AccordionTone =
+  | "accent"
+  | "success"
+  | "warning"
+  | "danger"
+  | "client-1"
+  | "client-2"
+  | "client-3"
+  | "client-4"
+  | "client-5"
+  | "client-6"
+  | "client-7"
+  | "client-8";
+
+export interface AccordionSection extends SingleOpenSection {
+  /** The header's name. Always shown, so colour is never the only signal. */
+  name: string;
+  /** Leading glyph in the tinted tile (an Icon, an emoji, any element). */
+  icon?: JSX.Element;
+  /** Middle slot after the name (a calendar day's "3 done" and its Now pill). */
+  summary?: JSX.Element;
+  /** Right-hand slot before the count (a calendar day's date). */
+  aside?: JSX.Element;
+  /** Section tint. Default `accent`. */
+  tone?: AccordionTone;
+}
+
+export interface AccordionProps {
+  sections: AccordionSection[];
+  /** The open section's id, or null. Controlled: the caller owns it. */
+  open: OpenId;
+  /** Called with the next open id when a header click changes it. */
+  onOpen: (id: OpenId) => void;
+  /** Names the group for assistive tech (`aria-label`), e.g. "Queue". */
+  label: string;
+  /** The body of each section. Stays mounted while shut (Collapsible). */
+  children: (section: AccordionSection) => JSX.Element;
+  /**
+   * `true`: the open section takes the free height of a definite-height host,
+   * so the headers below it pin to the bottom and the body scrolls. `false`
+   * (default): the open section is content-sized and the headers follow it.
+   */
+  pinBelow?: boolean;
+  class?: string;
+}
+
+const BASE = "sui-accordion";
+const MOVE_KEYS = ["ArrowUp", "ArrowDown", "Home", "End"];
+
+export const Accordion: Component<AccordionProps> = (props) => {
+  const uid = createUniqueId();
+  const headerId = (id: string) => `${BASE}-${uid}-${id}-header`;
+  const bodyId = (id: string) => `${BASE}-${uid}-${id}-body`;
+  const current = () => normalizeOpen(props.sections, props.open);
+  const isOpen = (section: AccordionSection) => current() === section.id;
+
+  const classes = () => {
+    const list = [BASE];
+    if (props.pinBelow) list.push(`${BASE}--pinned`);
+    if (props.class) list.push(props.class);
+    return list.join(" ");
+  };
+
+  const sectionClasses = (section: AccordionSection) => {
+    const list = [
+      `${BASE}__section`,
+      `${BASE}__section--${section.tone ?? "accent"}`,
+    ];
+    if (isOpen(section)) list.push(`${BASE}__section--open`);
+    if (!isOpenable(section)) list.push(`${BASE}__section--empty`);
+    return list.join(" ");
+  };
+
+  const activate = (section: AccordionSection) => {
+    const next = openSection(props.sections, props.open, section.id);
+    if (next !== props.open) props.onOpen(next);
+  };
+
+  let root: HTMLElement | undefined;
+  const onKeyDown: JSX.EventHandler<HTMLElement, KeyboardEvent> = (e) => {
+    if (!MOVE_KEYS.includes(e.key)) return;
+    const headers = root
+      ? Array.from(root.querySelectorAll<HTMLButtonElement>(`.${BASE}__header`))
+      : [];
+    const from = headers.indexOf(document.activeElement as HTMLButtonElement);
+    if (from < 0 || headers.length === 0) return;
+    e.preventDefault();
+    headers[
+      moveTabIndex(headers.length, from, e.key, { wrap: false })
+    ]?.focus();
+  };
+
+  return (
+    <section
+      ref={root}
+      class={classes()}
+      aria-label={props.label}
+      onKeyDown={onKeyDown}
+    >
+      <For each={props.sections}>
+        {(section) => (
+          <div class={sectionClasses(section)} data-section-id={section.id}>
+            <button
+              type="button"
+              id={headerId(section.id)}
+              class={`${BASE}__header`}
+              aria-expanded={isOpen(section)}
+              aria-controls={bodyId(section.id)}
+              aria-disabled={isOpenable(section) ? undefined : "true"}
+              onClick={() => activate(section)}
+            >
+              <Show when={section.icon}>
+                <span class={`${BASE}__icon`} aria-hidden="true">
+                  {section.icon}
+                </span>
+              </Show>
+              <span class={`${BASE}__name`}>{section.name}</span>
+              <Show when={section.summary}>
+                <span class={`${BASE}__summary`}>{section.summary}</span>
+              </Show>
+              <Show when={section.aside}>
+                <span class={`${BASE}__aside`}>{section.aside}</span>
+              </Show>
+              <Show when={section.count !== undefined}>
+                <span class={`${BASE}__count`}>{section.count}</span>
+              </Show>
+            </button>
+            <section
+              id={bodyId(section.id)}
+              class={`${BASE}__body`}
+              aria-labelledby={headerId(section.id)}
+            >
+              <Collapsible when={isOpen(section)}>
+                <div class={`${BASE}__content`}>{props.children(section)}</div>
+              </Collapsible>
+            </section>
+          </div>
+        )}
+      </For>
+    </section>
+  );
+};
+
+/** Visual overrides — locked at variant-definition time. */
+export type AccordionOverrides = Pick<AccordionProps, "pinBelow">;
+
+/** Props left to consumers of a curried variant (sections/open/onOpen/label/children are runtime). */
+export type AccordionDataProps = Omit<AccordionProps, keyof AccordionOverrides>;
+
+export function createAccordion(
+  defaults: Partial<AccordionProps>,
+): Component<AccordionDataProps> {
+  return (props) => <Accordion {...mergeProps(defaults, props)} />;
+}

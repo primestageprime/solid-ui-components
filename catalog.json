@@ -226,6 +226,38 @@
     "line": 14
   },
   {
+    "name": "Accordion",
+    "depth": 2,
+    "kind": "variant",
+    "family": "Accordion",
+    "tags": [
+      "shows:panel",
+      "does:collapse",
+      "does:select",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createAccordion",
+      "overrides": "{}"
+    },
+    "overrides": [
+      "pinBelow"
+    ],
+    "dataProps": "AccordionDataProps",
+    "summary": "Composed (Depth 2).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the diddit HUD queue column and week calendar, and any single-open section list.",
+    "notes": "Content-sized: the open section grows to its body and the headers below follow it. The HUD's week calendar.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Accordion/variants.ts",
+    "line": 11
+  },
+  {
     "name": "ActionList",
     "depth": 3,
     "kind": "variant",
@@ -4832,6 +4864,35 @@
     "since": null,
     "file": "src/components/Text/variants.ts",
     "line": 144
+  },
+  {
+    "name": "createAccordion",
+    "depth": 2,
+    "kind": "factory",
+    "family": "Accordion",
+    "tags": [
+      "shows:panel",
+      "does:collapse",
+      "does:select",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "pinBelow"
+    ],
+    "dataProps": "AccordionDataProps",
+    "summary": "factory baking `pinBelow`; `sections`/`open`/`onOpen`/`label`/`children` stay runtime.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Accordion/Accordion.tsx",
+    "line": 201
   },
   {
     "name": "createActionList",
@@ -19914,6 +19975,38 @@
     "since": "0.102.0",
     "file": "src/components/Chart/PinMarkers.tsx",
     "line": 94
+  },
+  {
+    "name": "PinnedAccordion",
+    "depth": 2,
+    "kind": "variant",
+    "family": "Accordion",
+    "tags": [
+      "shows:panel",
+      "does:collapse",
+      "does:select",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createAccordion",
+      "overrides": "{\n  pinBelow: true,\n}"
+    },
+    "overrides": [
+      "pinBelow"
+    ],
+    "dataProps": "AccordionDataProps",
+    "summary": "`pinBelow`: in a definite-height host the open section takes the free height, the headers below it sit at the bottom and the body scrolls.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the HUD queue column.",
+    "notes": "Pinned: in a definite-height host the open section takes the free height, the headers below it sit at the bottom and the body scrolls. The HUD's queue column.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Accordion/variants.ts",
+    "line": 18
   },
   {
     "name": "PinnedFillColumn",

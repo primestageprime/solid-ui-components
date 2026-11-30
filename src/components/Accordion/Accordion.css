@@ -1,0 +1,231 @@
+/* Accordion — Composed (Depth 2). Owns this file; composes Collapsible.
+   Every value is a token. Motion runs on --sui-duration-reveal / --sui-ease;
+   under prefers-reduced-motion the theme sets the duration to 0ms, so there
+   is no reduced-motion rule here. */
+
+.sui-accordion {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--sui-bg-primary);
+  border: var(--sui-space-px) solid var(--sui-border);
+  border-radius: var(--sui-radius-lg);
+  overflow: hidden;
+}
+
+.sui-accordion__section {
+  --sui-accordion-tone: var(--sui-accent);
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-height: 0;
+  border-top: var(--sui-space-px) solid var(--sui-border);
+}
+
+.sui-accordion__section:first-child {
+  border-top: 0;
+}
+
+/* The tone is a theme token chosen by class; no inline colour. */
+.sui-accordion__section--success {
+  --sui-accordion-tone: var(--sui-success);
+}
+.sui-accordion__section--warning {
+  --sui-accordion-tone: var(--sui-warning);
+}
+.sui-accordion__section--danger {
+  --sui-accordion-tone: var(--sui-danger);
+}
+.sui-accordion__section--client-1 {
+  --sui-accordion-tone: var(--sui-client-1);
+}
+.sui-accordion__section--client-2 {
+  --sui-accordion-tone: var(--sui-client-2);
+}
+.sui-accordion__section--client-3 {
+  --sui-accordion-tone: var(--sui-client-3);
+}
+.sui-accordion__section--client-4 {
+  --sui-accordion-tone: var(--sui-client-4);
+}
+.sui-accordion__section--client-5 {
+  --sui-accordion-tone: var(--sui-client-5);
+}
+.sui-accordion__section--client-6 {
+  --sui-accordion-tone: var(--sui-client-6);
+}
+.sui-accordion__section--client-7 {
+  --sui-accordion-tone: var(--sui-client-7);
+}
+.sui-accordion__section--client-8 {
+  --sui-accordion-tone: var(--sui-client-8);
+}
+
+/* Open: the inset bar on the left is a shape cue beside aria-expanded, the
+   heavier name and the filled icon tile. Never colour alone. */
+.sui-accordion__section--open {
+  box-shadow: inset calc(var(--sui-space-1-5) / 2) 0 0 var(--sui-accordion-tone);
+}
+
+/* Pinned: the accordion fills its definite-height host (a flex column such
+   as FillColumn, or a block with a set height) and the open section takes
+   the free height, so the headers below it sit at the bottom. flex-grow
+   animates, so the headers slide rather than jump. In a content-sized host
+   this is the same as the default layout. */
+.sui-accordion--pinned {
+  flex: 1 1 auto;
+  height: 100%;
+}
+
+.sui-accordion--pinned .sui-accordion__section {
+  transition: flex-grow var(--sui-duration-reveal) var(--sui-ease);
+}
+
+.sui-accordion--pinned .sui-accordion__section--open {
+  flex: 1 1 auto;
+}
+
+.sui-accordion__header {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--sui-space-1-5) var(--sui-space-2-5);
+  border: 0;
+  background: none;
+  color: var(--sui-text-secondary);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--sui-font-utility, var(--sui-font-family));
+  font-size: var(--sui-control-font-size);
+  font-weight: 500;
+  line-height: 1;
+  flex: none;
+}
+
+.sui-accordion__header:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: calc(-1 * var(--sui-space-0-5));
+}
+
+.sui-accordion__section--open .sui-accordion__header {
+  color: var(--sui-text-primary);
+}
+
+.sui-accordion__name {
+  flex: none;
+  white-space: nowrap;
+}
+
+.sui-accordion__section--open .sui-accordion__name {
+  font-weight: 600;
+}
+
+/* The icon tile: muted when closed (about 12% of the tone over the muted ink
+   on the secondary surface), the full tone on its own wash when open. */
+.sui-accordion__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--sui-space-4) + var(--sui-space-1));
+  height: calc(var(--sui-space-4) + var(--sui-space-1));
+  border-radius: var(--sui-radius-sm);
+  color: color-mix(
+    in srgb,
+    var(--sui-accordion-tone) 12%,
+    var(--sui-text-muted)
+  );
+  background: var(--sui-bg-secondary);
+  transition:
+    color var(--sui-duration-reveal) var(--sui-ease),
+    background var(--sui-duration-reveal) var(--sui-ease);
+}
+
+.sui-accordion__section--open .sui-accordion__icon {
+  color: var(--sui-accordion-tone);
+  background: color-mix(in srgb, var(--sui-accordion-tone) 16%, transparent);
+}
+
+.sui-accordion__summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sui-text-muted);
+  font-weight: 500;
+}
+
+.sui-accordion__aside {
+  flex: none;
+  margin-left: auto;
+  color: var(--sui-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sui-accordion__summary + .sui-accordion__aside {
+  margin-left: 0;
+}
+
+/* The count pill: tabular mono digits, the secondary surface when closed, the
+   tone's wash when open. */
+.sui-accordion__count {
+  flex: none;
+  margin-left: auto;
+  min-width: calc(var(--sui-space-6) + var(--sui-space-0-5));
+  padding: calc(var(--sui-space-1-5) / 2) var(--sui-space-1-5);
+  border-radius: var(--sui-space-6);
+  background: var(--sui-bg-secondary);
+  color: var(--sui-text-secondary);
+  font-family: var(--sui-font-mono);
+  font-size: var(--sui-control-font-size);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color var(--sui-duration-reveal) var(--sui-ease),
+    background var(--sui-duration-reveal) var(--sui-ease);
+}
+
+.sui-accordion__summary + .sui-accordion__count,
+.sui-accordion__aside + .sui-accordion__count {
+  margin-left: 0;
+}
+
+.sui-accordion__section--open .sui-accordion__count {
+  background: color-mix(in srgb, var(--sui-accordion-tone) 16%, transparent);
+  color: var(--sui-text-primary);
+}
+
+/* Empty (count 0): a collapsed header that cannot open. aria-disabled and
+   the 0 carry the state; the muted ink restates it. */
+.sui-accordion__section--empty .sui-accordion__header {
+  cursor: default;
+  color: var(--sui-text-muted);
+}
+
+.sui-accordion__section--empty .sui-accordion__icon,
+.sui-accordion__section--empty .sui-accordion__count {
+  color: var(--sui-text-muted);
+  background: var(--sui-bg-secondary);
+}
+
+/* The body is the flex chain Collapsible needs to fill a pinned section. */
+.sui-accordion__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* The content scrolls inside a pinned section; in a content-sized one it has
+   nothing to scroll and the rule is inert. Inset to the header's text. */
+.sui-accordion__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 var(--sui-space-2-5) var(--sui-space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
