@@ -4709,6 +4709,40 @@
     "line": 36
   },
   {
+    "name": "CountGroup",
+    "depth": 2,
+    "kind": "variant",
+    "family": "CountGroup",
+    "tags": [
+      "shows:panel",
+      "shows:count",
+      "does:collapse",
+      "does:toggle",
+      "data:boolean",
+      "role:row"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createCountGroup",
+      "overrides": "{}"
+    },
+    "overrides": [
+      "icon",
+      "hideWhenEmpty"
+    ],
+    "dataProps": "CountGroupDataProps",
+    "summary": "Composite (Depth 2).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a folded group of finished, waiting or hidden rows at the top or bottom of a list.",
+    "notes": "The HUD's \"Done (N)\": a check glyph, gone at zero.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/CountGroup/variants.ts",
+    "line": 12
+  },
+  {
     "name": "CountInput100",
     "depth": null,
     "kind": "primitive",
@@ -5853,6 +5887,37 @@
     "since": null,
     "file": "src/components/Modal/ConfirmationModal.tsx",
     "line": 131
+  },
+  {
+    "name": "createCountGroup",
+    "depth": 2,
+    "kind": "factory",
+    "family": "CountGroup",
+    "tags": [
+      "shows:panel",
+      "shows:count",
+      "does:collapse",
+      "does:toggle",
+      "data:boolean",
+      "role:row"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "icon",
+      "hideWhenEmpty"
+    ],
+    "dataProps": "CountGroupDataProps",
+    "summary": "factory baking `icon` / `hideWhenEmpty`; `label`/`count`/`open`/`onToggle`/`children` stay runtime.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Factory: a CountGroup with its icon and empty-state rule baked in.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/CountGroup/CountGroup.tsx",
+    "line": 99
   },
   {
     "name": "createCurrentValueIndicator",
@@ -19683,6 +19748,74 @@
     "since": "0.204.0",
     "file": "src/components/Badge/variants.ts",
     "line": 31
+  },
+  {
+    "name": "PendingCountGroup",
+    "depth": 2,
+    "kind": "variant",
+    "family": "CountGroup",
+    "tags": [
+      "shows:panel",
+      "shows:count",
+      "does:collapse",
+      "does:toggle",
+      "data:boolean",
+      "role:row"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createCountGroup",
+      "overrides": "{\n  icon: \"clock\",\n}"
+    },
+    "overrides": [
+      "icon",
+      "hideWhenEmpty"
+    ],
+    "dataProps": "CountGroupDataProps",
+    "summary": "`icon=\"clock\"`, hidden at zero.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "things waiting on a person.",
+    "notes": "A folded group of things waiting on someone: a clock glyph, gone at zero.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/CountGroup/variants.ts",
+    "line": 20
+  },
+  {
+    "name": "PersistentCountGroup",
+    "depth": 2,
+    "kind": "variant",
+    "family": "CountGroup",
+    "tags": [
+      "shows:panel",
+      "shows:count",
+      "does:collapse",
+      "does:toggle",
+      "data:boolean",
+      "role:row"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createCountGroup",
+      "overrides": "{\n  hideWhenEmpty: false,\n}"
+    },
+    "overrides": [
+      "icon",
+      "hideWhenEmpty"
+    ],
+    "dataProps": "CountGroupDataProps",
+    "summary": "`hideWhenEmpty={false}`: stays on the page as \"Label (0)\".",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a group whose absence would read as an error (Blocked).",
+    "notes": "Stays on the page at zero as \"Label (0)\", for a group whose absence would surprise.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/CountGroup/variants.ts",
+    "line": 15
   },
   {
     "name": "PickCard",

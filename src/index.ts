@@ -369,6 +369,7 @@ export * from "./components/SlotStackChart";
 export * from "./components/WeightedGroupCard";
 export * from "./components/FixedCard";
 export * from "./components/CalendarDayGrid";
+export * from "./components/CountGroup";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
