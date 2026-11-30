@@ -238,6 +238,7 @@ import { BalanceReviewChartShowcase } from "./showcases/balance-review-chart";
 import { ChannelChartShowcase } from "./showcases/channel-chart";
 import { BandedSeriesChartShowcase } from "./showcases/banded-series-chart";
 import { SeriesTileShowcase } from "./showcases/series-tile";
+import { GroupedChipPickerShowcase } from "./showcases/grouped-chip-picker";
 import {
   ImportAutoStepShowcase,
   ImportStepShellShowcase,
@@ -1593,6 +1594,12 @@ const items: Item[] = [
     label: "SeriesTile",
     component: SeriesTileShowcase,
     tags: ["depth:2", "card", "chart"],
+  },
+  {
+    id: "grouped-chip-picker",
+    label: "GroupedChipPicker",
+    component: GroupedChipPickerShowcase,
+    tags: ["depth:2", "chip", "form"],
   },
   {
     id: "fullscreen-box",
