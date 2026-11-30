@@ -6,7 +6,7 @@ import {
   type TaskStatusRowTask,
   durationLine,
   formatTaskDuration,
-  kindLabel,
+  taskKindLabel,
   taskKind,
   timesTooltip,
 } from "./taskRowModel";
@@ -76,10 +76,10 @@ describe("taskKind laws", () => {
     expect(taskKind(base({ percent: Number.NaN }))).toBe("todo");
   });
 
-  it("kindLabel is a word for every kind, never empty", () => {
+  it("taskKindLabel is a word for every kind, never empty", () => {
     const seen = new Set<string>();
     for (const k of TASK_KINDS) {
-      const label = kindLabel(k as TaskKind);
+      const label = taskKindLabel(k as TaskKind);
       expect(label.length).toBeGreaterThan(0);
       seen.add(label);
     }

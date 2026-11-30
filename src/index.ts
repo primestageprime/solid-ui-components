@@ -291,6 +291,7 @@ export * from "./components/CashflowScrubChart";
 export * from "./components/ActualForecastChart";
 export * from "./components/GhostLineChart";
 export * from "./components/WorkProgressCard";
+export * from "./components/TaskStatusRow";
 export * from "./components/SplitQueueList";
 export * from "./components/BucketQueue";
 export * from "./components/GroupedBucketQueue";

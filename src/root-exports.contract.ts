@@ -72,6 +72,12 @@ type Root = typeof sui;
 // ── components and factories that must resolve from the root ────────────
 // Each entry fails to compile if the name is missing or is not callable.
 const _rootFunctions = [
+  // TaskStatusRow and its pure row model (diddit HUD task 5, #4633)
+  sui.TaskStatusRow,
+  sui.taskKind,
+  sui.durationLine,
+  sui.formatTaskDuration,
+  sui.timesTooltip,
   // ClientTag and its pure companion (diddit HUD task 4, #4628)
   sui.ClientTag,
   sui.clientSlot,

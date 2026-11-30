@@ -45,7 +45,7 @@ const KIND_LABEL: Record<TaskKind, string> = {
 };
 
 /** The word beside the kind icon. Never empty, distinct per kind. */
-export const kindLabel = (kind: TaskKind): string => KIND_LABEL[kind];
+export const taskKindLabel = (kind: TaskKind): string => KIND_LABEL[kind];
 
 /** `"<1m"`, `"27m"`, `"1h"`, `"1h 12m"`. Negative and NaN clamp to `"<1m"`. */
 export const formatTaskDuration = (ms: number): string => {
@@ -68,12 +68,12 @@ export const clampPercent = (p: number): number =>
 export const durationLine = (task: TaskStatusRowTask, now: Date): string => {
   const kind = taskKind(task);
   if (kind === "blocked" && task.flag?.kind === "blocked") {
-    return task.flag.reason.trim().length > 0 ? task.flag.reason : kindLabel("blocked");
+    return task.flag.reason.trim().length > 0 ? task.flag.reason : taskKindLabel("blocked");
   }
   if (kind === "overdue" && task.flag?.kind === "overdue") {
     return `${formatTaskDuration(now.getTime() - task.flag.due.getTime())} overdue`;
   }
-  if (!task.started || kind === "todo") return kindLabel("todo");
+  if (!task.started || kind === "todo") return taskKindLabel("todo");
   if (kind === "done") {
     const end = task.updated ?? now;
     return `took ${formatTaskDuration(end.getTime() - task.started.getTime())}`;
@@ -83,7 +83,7 @@ export const durationLine = (task: TaskStatusRowTask, now: Date): string => {
 
 /** Exact times for the hover: `Started 9:30 AM · updated 10:01 AM · due 10:21 AM`. */
 export const timesTooltip = (task: TaskStatusRowTask, formatTime: (d: Date) => string): string => {
-  if (!task.started) return kindLabel("todo");
+  if (!task.started) return taskKindLabel("todo");
   const kind = taskKind(task);
   const parts = [`Started ${formatTime(task.started)}`];
   if (task.updated) parts.push(`${kind === "done" ? "finished" : "updated"} ${formatTime(task.updated)}`);

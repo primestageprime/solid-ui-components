@@ -1,0 +1,107 @@
+/* ============================================
+   TaskStatusRow — Composite (Depth 3). The vertical stack and the two rows
+   are Layout variants; this file owns only what is intrinsic to the row: the
+   2px left status bar, the per-kind tinting (data-kind, never inline), the
+   title / meta typography and the thin bar height. Every value is a token.
+   ============================================ */
+
+.sui-task-row {
+  /* Per-kind hooks; the todo values are the resting defaults. */
+  --sui-task-row-bar: var(--sui-border);
+  --sui-task-row-fg: var(--sui-text-secondary);
+  --sui-task-row-meta: var(--sui-text-muted);
+  --sui-task-row-weight: normal;
+  position: relative;
+  padding: var(--sui-space-1) var(--sui-space-2);
+  /* The 2px left status bar, drawn inside the box so rows stack flush. */
+  box-shadow: inset var(--sui-space-0-5) 0 0 var(--sui-task-row-bar);
+  color: var(--sui-task-row-fg);
+}
+
+/* Bright: doing, overdue, blocked. */
+.sui-task-row[data-kind="doing"] {
+  --sui-task-row-bar: var(--sui-accent);
+  --sui-task-row-fg: var(--sui-text-primary);
+  --sui-task-row-meta: var(--sui-text-secondary);
+  --sui-task-row-weight: 600;
+}
+.sui-task-row[data-kind="overdue"] {
+  --sui-task-row-bar: var(--sui-warning);
+  --sui-task-row-fg: var(--sui-text-primary);
+  --sui-task-row-meta: var(--sui-text-secondary);
+  --sui-task-row-weight: 600;
+}
+.sui-task-row[data-kind="blocked"] {
+  --sui-task-row-bar: var(--sui-danger);
+  --sui-task-row-fg: var(--sui-text-primary);
+  --sui-task-row-meta: var(--sui-text-secondary);
+  --sui-task-row-weight: 600;
+}
+/* Muted: done. */
+.sui-task-row[data-kind="done"] {
+  --sui-task-row-bar: var(--sui-border-bright);
+  --sui-task-row-fg: var(--sui-text-muted);
+  --sui-task-row-meta: var(--sui-text-muted);
+  --sui-task-row-weight: normal;
+}
+
+.sui-task-row__title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: var(--sui-task-row-weight);
+  color: var(--sui-task-row-fg);
+}
+
+/* Kind icon plus word, pinned to the right of the top row. The word is the
+   signal; the icon and the bar colour only repeat it. */
+.sui-task-row__kind {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sui-space-1);
+  font-family: var(--sui-font-mono);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  color: var(--sui-task-row-meta);
+}
+.sui-task-row[data-kind="doing"] .sui-task-row__kind {
+  color: var(--sui-accent);
+}
+.sui-task-row[data-kind="overdue"] .sui-task-row__kind {
+  color: var(--sui-warning);
+}
+.sui-task-row[data-kind="blocked"] .sui-task-row__kind {
+  color: var(--sui-danger);
+}
+
+/* The progress bar takes the row's kind colour through the accent token it
+   already reads; done rows get the muted bar. */
+.sui-task-row .sui-task-row__bar {
+  --sui-hatched-bar-h: var(--sui-space-1);
+  --sui-accent: var(--sui-task-row-bar);
+}
+
+.sui-task-row__meta {
+  font-family: var(--sui-font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sui-task-row-meta);
+}
+.sui-task-row__who {
+  color: var(--sui-task-row-fg);
+}
+/* The duration line is the hover target: a dotted underline says so. */
+.sui-task-row .sui-task-row__since {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: var(--sui-space-0-5);
+}
+.sui-task-row__pct {
+  flex: none;
+  color: var(--sui-task-row-fg);
+  font-weight: var(--sui-task-row-weight);
+}
