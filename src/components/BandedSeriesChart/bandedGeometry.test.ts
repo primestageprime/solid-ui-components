@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bandEdgesInside, fitYDomain } from "./bandedGeometry";
+import { bandEdgesInside, fitYDomain, pointsWithin } from "./bandedGeometry";
 
 describe("fitYDomain", () => {
 	it("fits only the finite points inside the x window, padded by 8% of the spread", () => {
@@ -36,5 +36,37 @@ describe("bandEdgesInside", () => {
 		expect(bandEdgesInside({ min: 2, max: 8 }, [0, 10])).toEqual([2, 8]);
 		expect(bandEdgesInside({ min: 2, max: 12 }, [0, 10])).toEqual([2]);
 		expect(bandEdgesInside({ min: 0, max: 10 }, [0, 10])).toEqual([]);
+	});
+});
+
+describe("pointsWithin", () => {
+	const line = [
+		{ x: -10, y: 0 },
+		{ x: 0, y: 10 },
+		{ x: 10, y: 20 },
+		{ x: 20, y: 30 },
+	];
+	it("cuts the line exactly at both edges", () => {
+		expect(pointsWithin(line, 5, 15)).toEqual([
+			{ x: 5, y: 15 },
+			{ x: 10, y: 20 },
+			{ x: 15, y: 25 },
+		]);
+	});
+	it("keeps a point that sits on an edge once, with no interpolated twin", () => {
+		expect(pointsWithin(line, 0, 10)).toEqual([
+			{ x: 0, y: 10 },
+			{ x: 10, y: 20 },
+		]);
+	});
+	it("leaves an edge uncut where the line is broken", () => {
+		const gappy = [
+			{ x: 0, y: Number.NaN },
+			{ x: 10, y: 20 },
+		];
+		expect(pointsWithin(gappy, 5, 10)).toEqual([{ x: 10, y: 20 }]);
+	});
+	it("gives nothing for a range the series never reaches", () => {
+		expect(pointsWithin(line, 100, 200)).toEqual([]);
 	});
 });

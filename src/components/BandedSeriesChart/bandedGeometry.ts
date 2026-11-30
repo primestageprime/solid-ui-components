@@ -1,6 +1,7 @@
 // ============================================
 // bandedGeometry — the pure part of BandedSeriesChart: which y domain fits
-// the series inside the x window, and which band edges fall inside it.
+// the series inside the x window, which band edges fall inside it, and the
+// stretch of a series drawn in colour (`pointsWithin`).
 // No Solid, no DOM; the tests print these.
 // ============================================
 import { filter } from "../../fn";
@@ -60,4 +61,36 @@ export function bandEdgesInside(
 ): number[] {
 	const [lo, hi] = yDomain;
 	return filter((v) => v > lo && v < hi, [band.min, band.max]);
+}
+
+/**
+ * The stretch of a series inside [from, to], cut exactly at the edges: where
+ * a segment crosses an edge, a point is interpolated on it, so the cut line
+ * meets its muted remainder without a gap or an overhang. A NaN on either
+ * side of an edge leaves that edge uncut (the line is broken there anyway).
+ * Points are taken in x order, as drawn.
+ */
+export function pointsWithin(
+	points: readonly BandedPoint[],
+	from: number,
+	to: number,
+): BandedPoint[] {
+	const [lo, hi] = from <= to ? [from, to] : [to, from];
+	const out: BandedPoint[] = [];
+	const cut = (a: BandedPoint, b: BandedPoint, x: number) => {
+		if (!Number.isFinite(a.y) || !Number.isFinite(b.y) || a.x === b.x) return;
+		out.push({ x, y: a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x) });
+	};
+	for (let i = 0; i < points.length; i++) {
+		const p = points[i];
+		const prev = points[i - 1];
+		if (prev) {
+			for (const edge of prev.x <= p.x ? [lo, hi] : [hi, lo]) {
+				const crosses = (prev.x < edge && p.x > edge) || (prev.x > edge && p.x < edge);
+				if (crosses) cut(prev, p, edge);
+			}
+		}
+		if (p.x >= lo && p.x <= hi) out.push(p);
+	}
+	return out;
 }

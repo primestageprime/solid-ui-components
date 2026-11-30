@@ -7,23 +7,44 @@ const pts = (ys: number[]) => ys.map((y, i) => ({ x: i * 5, y }));
 const SERIES = [{ id: "a", points: pts([3, 4, 9, Number.NaN, 5, 6]) }];
 
 describe("BandedSparkline", () => {
-	it("draws the band, its edges, the spans, a filled line and no axes", () => {
+	it("draws the band as two dashed edges with no wash, the markers, one line and no axes", () => {
 		const { container } = render(() => (
 			<BandedSparkline
 				series={SERIES}
 				xDomain={[-10, 35]}
 				band={{ min: 4, max: 8 }}
-				spans={[{ from: -10, to: 0, tone: "muted" }]}
 				markers={[{ x: 0 }, { x: 25 }]}
 			/>
 		));
-		// Band + under-fill are two areas; one line.
-		expect(container.querySelectorAll(".sui-chart__area").length).toBe(2);
+		// No band wash and no fill under the line: nothing on the plot is shaded.
+		expect(container.querySelectorAll(".sui-chart__area").length).toBe(0);
+		expect(container.querySelectorAll(".sui-chart__x-span").length).toBe(0);
 		expect(container.querySelectorAll(".sui-chart__line").length).toBe(1);
 		// Two band edges + two vertical markers.
 		expect(container.querySelectorAll(".sui-chart__ref").length).toBe(4);
 		expect(container.querySelector(".sui-chart__axis")).toBeNull();
 		expect(container.innerHTML).not.toContain("NaN");
+	});
+
+	it("draws the line muted outside the focus and in colour inside it", () => {
+		const { container } = render(() => (
+			<BandedSparkline series={SERIES} xDomain={[-10, 35]} focus={[0, 20]} />
+		));
+		const lines = container.querySelectorAll(".sui-chart__line");
+		expect(lines.length).toBe(2);
+		expect(lines[0].getAttribute("stroke")).toBe("var(--sui-text-muted)");
+		expect(lines[0].classList.contains("sui-chart__line--unfocused")).toBe(true);
+		expect(lines[1].getAttribute("stroke")).toBe("var(--sui-accent)");
+	});
+
+	it("washes a held selection in the accent, the only shade on the plot", () => {
+		const { container } = render(() => (
+			<BandedSparkline series={SERIES} xDomain={[0, 25]} band={{ min: 4, max: 8 }} selection={{ from: 5, to: 10 }} />
+		));
+		const spans = container.querySelectorAll(".sui-chart__x-span");
+		expect(spans.length).toBe(1);
+		expect(spans[0].getAttribute("data-tone")).toBe("accent");
+		expect(container.querySelectorAll(".sui-chart__area").length).toBe(0);
 	});
 
 	it("keeps a fixed height at any width instead of scaling with its row", () => {
@@ -36,7 +57,7 @@ describe("BandedSparkline", () => {
 });
 
 describe("BandedMultipleChart", () => {
-	it("overlays several series in the palette with no under-fill, and shows a title", () => {
+	it("overlays several series in the palette, and shows a title", () => {
 		const { container, getAllByText } = render(() => (
 			<BandedMultipleChart
 				title="SCR.JM_NOXo"

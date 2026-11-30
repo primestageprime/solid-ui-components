@@ -1,11 +1,12 @@
 // BandedSeriesChart — one series (or several) read against a band of normal
-// values, with shaded spans (time outside a session, a picked window) and
-// vertical markers (start, end). Three sizes: a sparkline for a tile, a
-// detail chart with axes and a drag selection, and small multiples that
-// overlay several series.
+// values (two dashed lines), vertical markers (start, end) and a focus: the
+// line is in colour inside the session and muted grey outside it. The only
+// shade is a selection. Three sizes: a sparkline for a tile, a detail chart
+// with axes and a drag selection, and small multiples that overlay several
+// series.
 //
 // The showcase plays the CONSUMER: x is minutes from a session's start, the
-// session runs 0..300, and 4h of padding either side is shaded.
+// session runs 0..300, and 4h either side is drawn muted.
 import { type Component, createSignal } from "solid-js";
 import {
 	BandedDetailChart,
@@ -23,10 +24,7 @@ const wave = (phase: number, amp: number): BandedPoint[] =>
 		return { x, y: gap ? Number.NaN : 6 + amp * Math.sin((x + phase) / 40) + (x > 200 ? 3 : 0) };
 	});
 
-const SPANS = [
-	{ from: -240, to: 0, tone: "muted" as const },
-	{ from: 300, to: 300, tone: "muted" as const },
-];
+const FOCUS = [0, 300] as const;
 const MARKERS = [
 	{ x: 0, label: "connect" },
 	{ x: 300, label: "disconnect" },
@@ -36,16 +34,16 @@ const rel = (m: number) => `${m < 0 ? "−" : "+"}${Math.abs(Math.round(m / 60))
 
 export const BandedSeriesChartShowcase: Component = () => {
 	const [range, setRange] = createSignal<[number, number] | undefined>();
-	const spans = () => {
+	const selection = () => {
 		const r = range();
-		return r ? [...SPANS, { from: r[0], to: r[1], tone: "warning" as const }] : SPANS;
+		return r ? { from: r[0], to: r[1] } : undefined;
 	};
 	return (
 		<div class="component-section component-section--full">
 			<div class="example-group">
 				<SectionTitle>BandedSparkline — in a tile</SectionTitle>
-				<MutedBody>The band is the expected range; the grey span is time before the session; a NaN breaks the line.</MutedBody>
-				<BandedSparkline series={[{ id: "a", points: wave(0, 4) }]} xDomain={[-240, 540]} band={BAND} spans={spans()} markers={MARKERS} />
+				<MutedBody>The dashed green lines are the expected range; the grey line is time before and after the session; a NaN breaks the line.</MutedBody>
+				<BandedSparkline series={[{ id: "a", points: wave(0, 4) }]} xDomain={[-240, 540]} band={BAND} focus={FOCUS} markers={MARKERS} />
 			</div>
 			<div class="example-group">
 				<SectionTitle>BandedDetailChart — drag to pick a window</SectionTitle>
@@ -55,7 +53,8 @@ export const BandedSeriesChartShowcase: Component = () => {
 						series={[{ id: "a", points: wave(0, 4) }]}
 						xDomain={[-240, 540]}
 						band={BAND}
-						spans={spans()}
+						focus={FOCUS}
+						selection={selection()}
 						markers={MARKERS}
 						xTickFormat={rel}
 						onSelectRange={(a, b) => setRange([a, b])}

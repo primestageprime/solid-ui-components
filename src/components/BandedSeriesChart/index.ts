@@ -13,5 +13,5 @@ export type {
 	BandedSeriesChartProps,
 	BandedSpan,
 } from "./BandedSeriesChart";
-export { bandEdgesInside, fitYDomain } from "./bandedGeometry";
+export { bandEdgesInside, fitYDomain, pointsWithin } from "./bandedGeometry";
 export * from "./variants";

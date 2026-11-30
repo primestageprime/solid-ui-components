@@ -4,16 +4,22 @@
 // Composes Chart, Grid, XAxis, YAxis, XSpan, AreaSeries, LineSeries,
 // ReferenceLine, Crosshair, DragRangeSelect and ChartTooltip. Owns no CSS.
 //
-// One or more series over a numeric x axis, read against a horizontal band of
-// normal values (an "expected" range) and any number of shaded x spans (time
-// outside a session, a selected window) and vertical markers (start, end).
-// The same picture at three sizes: a sparkline in a tile, a full chart with
-// axes, a brushable readout in a dialog; and with several series it overlays
-// them for comparison.
+// One or more series over a numeric x axis, read against a band of normal
+// values (an "expected" range, drawn as two dashed lines), vertical markers
+// (start, end) and a stretch in focus: the lines are in colour inside it and
+// muted grey outside (time before and after a session). The same picture at
+// three sizes: a sparkline in a tile, a full chart with axes, a brushable
+// readout in a dialog; and with several series it overlays them.
 //
-// Every slot is an existing Chart slot; this composite only decides their
-// order (spans under the band under the series) and fits the y domain to the
-// series inside the x window (`fitYDomain`). A NaN y breaks a line.
+// One meaning per mark, so a reader never has to ask what a shade is for: the
+// only wash on the plot is the selection, in the accent as every SUI chart
+// selects (DragRangeSelect's default), whether a drag in progress or a
+// `selection` the caller holds. The band follows Sparkline's goal rule and
+// DistributionSparkline's dashed band rules; the muted line, the muted
+// forecast in BalanceReviewChart. Every slot is an
+// existing Chart slot; this composite decides their order and colours and
+// fits the y domain to the series inside the x window (`fitYDomain`). A NaN y
+// breaks a line.
 // ============================================
 import { For, type JSX, Show, createMemo, mergeProps, splitProps } from "solid-js";
 import type { Component } from "solid-js";
@@ -34,6 +40,7 @@ import {
 	type BandedRange,
 	bandEdgesInside,
 	fitYDomain,
+	pointsWithin,
 } from "./bandedGeometry";
 
 export type { BandedEnvelopePoint, BandedPoint, BandedRange } from "./bandedGeometry";
@@ -65,10 +72,15 @@ export interface BandedSeriesChartProps {
 	xDomain: [number, number];
 	/** Held y domain. Omitted, it fits the series inside `xDomain`. */
 	yDomain?: [number, number];
-	/** The band of normal values, drawn as a green wash with dashed edges. */
+	/** The band of normal values, drawn as dashed green lines at whichever edges fall inside the y domain. */
 	band?: BandedRange;
+	/** Shaded stretches of x, under everything else. Kept for callers that need one; a chart reads clearest with none. */
 	spans?: readonly BandedSpan[];
 	markers?: readonly BandedMarker[];
+	/** The stretch of x drawn in colour. Outside it each line is muted grey (time before and after a session). Omitted, every line is in colour throughout. */
+	focus?: readonly [number, number];
+	/** A selected stretch of x, washed in the accent like a drag in progress (DragRangeSelect's default): the only wash on the plot. */
+	selection?: { from: number; to: number };
 	/** A spread drawn as a grey wash between `lo` and `hi` under the lines: the min–max across several series, or each bucket's own min–max. A NaN breaks it. It does not widen the fitted y domain. */
 	envelope?: readonly BandedEnvelopePoint[];
 	xTickFormat?: (x: number) => string;
@@ -89,8 +101,6 @@ export interface BandedSeriesChartProps {
 	height?: number;
 	/** Draw the axes and grid. Default false (a sparkline). */
 	axes?: boolean;
-	/** Fill under a lone series. Default true. */
-	fillUnder?: boolean;
 	strokeWidth?: number;
 	margin?: Partial<Margin>;
 	/** Draw at the measured size of a parent with a definite height, instead of scaling a viewBox. */
@@ -103,7 +113,6 @@ export interface BandedSeriesChartOverrides {
 	width?: number;
 	height?: number;
 	axes?: boolean;
-	fillUnder?: boolean;
 	strokeWidth?: number;
 	margin?: Partial<Margin>;
 	fill?: boolean;
@@ -120,6 +129,7 @@ const AXES_MARGIN: Margin = { top: 14, right: 16, bottom: 26, left: 58 };
 const BAND_FILL = "var(--sui-success)";
 const SERIES_FALLBACK = "var(--sui-accent)";
 const MARKER_STROKE = "var(--sui-text-muted)";
+const UNFOCUSED_STROKE = "var(--sui-text-muted)";
 
 const ENVELOPE_FILL = "var(--sui-text-muted)";
 
@@ -128,25 +138,16 @@ const yOf = (p: BandedPoint) => p.y;
 
 export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 	const props = mergeProps(
-		{ width: 320, height: 64, axes: false, fillUnder: true, strokeWidth: 1.25 },
+		{ width: 320, height: 64, axes: false, strokeWidth: 1.25 },
 		raw,
 	);
 	const [local] = splitProps(props, ["series", "xDomain", "yDomain", "band"]);
 	const yDomain = createMemo<[number, number]>(
 		() => local.yDomain ?? fitYDomain(map((s) => s.points, local.series), local.xDomain),
 	);
-	const bandSpan = createMemo(() =>
-		local.band
-			? [
-					{ x: local.xDomain[0], y: local.band.max },
-					{ x: local.xDomain[1], y: local.band.max },
-				]
-			: [],
-	);
 	const margin = () => ({ ...(props.axes ? AXES_MARGIN : SPARK_MARGIN), ...props.margin });
 	const colorOf = (s: BandedSeries, i: number) =>
 		s.color ?? (i === 0 ? SERIES_FALLBACK : `var(--sui-series-${(i % 8) + 1})`);
-	const lone = () => local.series.length === 1 && props.fillUnder;
 	const first = () => local.series[0];
 
 	return (
@@ -167,29 +168,22 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 			<For each={props.spans ?? []}>
 				{(s) => <XSpan from={s.from} to={s.to} tone={s.tone} label={s.label} />}
 			</For>
+			<Show when={props.selection}>
+				{(sel) => <XSpan from={sel().from} to={sel().to} tone="accent" />}
+			</Show>
 			<Show when={local.band}>
 				{(band) => (
-					<>
-						<AreaSeries
-							data={bandSpan()}
-							x={xOf}
-							y={yOf}
-							lower={() => band().min}
-							fill={BAND_FILL}
-							fillOpacity={0.08}
-						/>
-						<For each={bandEdgesInside(band(), yDomain())}>
-							{(v) => (
-								<ReferenceLine
-									orientation="horizontal"
-									value={v}
-									color={BAND_FILL}
-									strokeDasharray="4 3"
-									opacity={0.5}
-								/>
-							)}
-						</For>
-					</>
+					<For each={bandEdgesInside(band(), yDomain())}>
+						{(v) => (
+							<ReferenceLine
+								orientation="horizontal"
+								value={v}
+								color={BAND_FILL}
+								strokeDasharray="4 3"
+								opacity={0.75}
+							/>
+						)}
+					</For>
 				)}
 			</Show>
 			<Show when={props.envelope}>
@@ -220,26 +214,40 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 					/>
 				)}
 			</For>
-			<Show when={lone() && first()}>
-				{(s) => (
-					<AreaSeries
-						data={s().points}
-						x={xOf}
-						y={yOf}
-						fill={colorOf(s(), 0)}
-						fillOpacity={0.1}
-					/>
-				)}
-			</Show>
 			<For each={local.series}>
 				{(s, i) => (
-					<LineSeries
-						data={s.points}
-						x={xOf}
-						y={yOf}
-						stroke={colorOf(s, i())}
-						strokeWidth={props.strokeWidth}
-					/>
+					<Show
+						when={props.focus}
+						fallback={
+							<LineSeries
+								data={s.points}
+								x={xOf}
+								y={yOf}
+								stroke={colorOf(s, i())}
+								strokeWidth={props.strokeWidth}
+							/>
+						}
+					>
+						{(f) => (
+							<>
+								<LineSeries
+									data={s.points}
+									x={xOf}
+									y={yOf}
+									stroke={UNFOCUSED_STROKE}
+									strokeWidth={props.strokeWidth}
+									class="sui-chart__line--unfocused"
+								/>
+								<LineSeries
+									data={pointsWithin(s.points, f()[0], f()[1])}
+									x={xOf}
+									y={yOf}
+									stroke={colorOf(s, i())}
+									strokeWidth={props.strokeWidth}
+								/>
+							</>
+						)}
+					</Show>
 				)}
 			</For>
 			<Show when={props.onSelectRange || props.onSelectRangePreview}>

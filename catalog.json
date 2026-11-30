@@ -1118,7 +1118,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createBandedSeriesChart",
-      "overrides": "{\n\twidth: 720,\n\theight: 300,\n\taxes: true,\n\tfillUnder: true,\n\tstrokeWidth: 1.5,\n\tfill: true,\n}"
+      "overrides": "{\n\twidth: 720,\n\theight: 300,\n\taxes: true,\n\tstrokeWidth: 1.5,\n\tfill: true,\n}"
     },
     "overrides": null,
     "dataProps": "BandedSeriesChartDataProps",
@@ -1131,7 +1131,7 @@
     "showcase": "#/banded-series-chart",
     "since": null,
     "file": "src/components/BandedSeriesChart/variants.ts",
-    "line": 18
+    "line": 17
   },
   {
     "name": "BandedMultipleChart",
@@ -1149,20 +1149,20 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createBandedSeriesChart",
-      "overrides": "{\n\twidth: 480,\n\theight: 180,\n\taxes: true,\n\tfillUnder: false,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
+      "overrides": "{\n\twidth: 480,\n\theight: 180,\n\taxes: true,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
     },
     "overrides": null,
     "dataProps": "BandedSeriesChartDataProps",
-    "summary": "One of a set of small multiples: axes, no fill, so overlaid series stay legible; 180px tall, filling its cell, with the detail chart's text size.",
+    "summary": "One of a set of small multiples: axes, 180px tall, filling its cell, with the detail chart's text size.",
     "summarySource": "jsdoc",
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "One of a set of small multiples: axes, no fill, so overlaid series stay legible; 180px tall, filling its cell, with the detail chart's text size.",
+    "notes": "One of a set of small multiples: axes, 180px tall, filling its cell, with the detail chart's text size.",
     "showcase": "#/banded-series-chart",
     "since": null,
     "file": "src/components/BandedSeriesChart/variants.ts",
-    "line": 28
+    "line": 26
   },
   {
     "name": "BandedSparkline",
@@ -1180,16 +1180,16 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createBandedSeriesChart",
-      "overrides": "{\n\twidth: 320,\n\theight: 64,\n\taxes: false,\n\tfillUnder: true,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
+      "overrides": "{\n\twidth: 320,\n\theight: 64,\n\taxes: false,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
     },
     "overrides": null,
     "dataProps": "BandedSeriesChartDataProps",
-    "summary": "A sparkline in a tile: no axes, a fill under a lone series, 64px tall, filling its row.",
+    "summary": "A sparkline in a tile: no axes, 64px tall, filling its row.",
     "summarySource": "jsdoc",
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "A sparkline in a tile: no axes, a fill under a lone series, 64px tall, filling its row.",
+    "notes": "A sparkline in a tile: no axes, 64px tall, filling its row.",
     "showcase": "#/banded-series-chart",
     "since": null,
     "file": "src/components/BandedSeriesChart/variants.ts",
@@ -5108,7 +5108,7 @@
     "showcase": "#/banded-series-chart",
     "since": null,
     "file": "src/components/BandedSeriesChart/BandedSeriesChart.tsx",
-    "line": 277
+    "line": 285
   },
   {
     "name": "createBandRail",
