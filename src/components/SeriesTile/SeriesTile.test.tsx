@@ -21,20 +21,16 @@ describe("SeriesTile", () => {
 		expect(getByText("9.8")).toBeTruthy();
 	});
 
-	it("opens on click and Enter, but a click on the keep box only keeps", () => {
+	it("opens on click, Enter and Space", () => {
 		const onOpen = vi.fn();
-		const onKept = vi.fn();
-		const { getByRole } = render(() => (
-			<SeriesTile title="FTIR.O_NH3" kept={false} onKeptChange={onKept} onOpen={onOpen} />
-		));
+		const { getByRole } = render(() => <SeriesTile title="FTIR.O_NH3" onOpen={onOpen} />);
 		const tile = getByRole("button", { name: "Open FTIR.O_NH3" });
 		fireEvent.click(tile);
 		expect(onOpen).toHaveBeenCalledTimes(1);
 		fireEvent.keyDown(tile, { key: "Enter" });
 		expect(onOpen).toHaveBeenCalledTimes(2);
-		fireEvent.click(getByRole("checkbox", { name: "Keep FTIR.O_NH3" }));
-		expect(onKept).toHaveBeenCalledWith(true);
-		expect(onOpen).toHaveBeenCalledTimes(2);
+		fireEvent.keyDown(tile, { key: " " });
+		expect(onOpen).toHaveBeenCalledTimes(3);
 	});
 
 	it("is not a button without onOpen", () => {

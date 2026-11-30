@@ -8741,7 +8741,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.104.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 155
+    "line": 168
   },
   {
     "name": "createThreeSlotRow",
@@ -13226,7 +13226,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.228.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 82
+    "line": 79
   },
   {
     "name": "FocusLabelBand",
@@ -16089,7 +16089,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.223.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 62
+    "line": 59
   },
   {
     "name": "IntCell",
@@ -17007,7 +17007,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.230.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 95
+    "line": 92
   },
   {
     "name": "ListDetailThreePanel",
@@ -17036,7 +17036,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.223.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 43
+    "line": 41
   },
   {
     "name": "ListItem",
@@ -22369,7 +22369,6 @@
       "shows:card",
       "shows:sparkline",
       "data:time-series",
-      "does:select",
       "does:click"
     ],
     "tagsSource": "own",
@@ -22380,14 +22379,14 @@
     "summarySource": "components-md",
     "preferFirst": null,
     "notToBeConfusedWith": [
-      "Not `StatTile` (one number, no chart) or `MetricCard` (a labelled value)."
+      "Not `StatTile` (one number, no chart) or `MetricCard` (a labelled value);"
     ],
-    "useFor": "a grid of metrics, each a sparkline with a pick-and-open affordance.",
+    "useFor": "a grid of metrics, each a sparkline that opens a closer look.",
     "notes": null,
     "showcase": "#/series-tile",
     "since": null,
     "file": "src/components/SeriesTile/SeriesTile.tsx",
-    "line": 57
+    "line": 46
   },
   {
     "name": "ServiceHealthDot",
@@ -23873,7 +23872,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.223.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 71
+    "line": 68
   },
   {
     "name": "SpreadRow",
@@ -25794,7 +25793,7 @@
     "showcase": "#/three-panel-layout",
     "since": "v0.11.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 100
+    "line": 111
   },
   {
     "name": "ThreeSlotRow",

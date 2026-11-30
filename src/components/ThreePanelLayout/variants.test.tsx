@@ -76,12 +76,18 @@ describe("ThreePanelLayout curried variants", () => {
     expect(wide.container.querySelector(".sui-three-panel__right--flush")).not.toBeNull();
   });
 
-  it("ListDetailThreePanel rightWidth=\"strip\" is the 24px flush strip of a shut CollapsiblePanel", () => {
-    const strip = render(() => (
-      <ListDetailThreePanel rightWidth="strip" leftPanel={<div>l</div>} centerPanel={<div>c</div>} rightPanel={<div>r</div>} />
+  it.each(cases)("%s: a collapsed side shrinks its column to the CollapsiblePanel strip and goes flush", (_name, V, left, right) => {
+    const strip = "var(--sui-collapsed-strip, 24px)";
+    const style = (el: unknown) => (el as HTMLElement).getAttribute("style") ?? "";
+    const r = render(() => (
+      <V rightCollapsed leftPanel={<div>l</div>} centerPanel={<div>c</div>} rightPanel={<div>r</div>} />
     ));
-    const style = strip.container.firstElementChild!.getAttribute("style") ?? "";
-    expect(style).toContain(`${W.wideList} 1fr ${W.strip}`);
-    expect(strip.container.querySelector(".sui-three-panel__right--flush")).not.toBeNull();
+    expect(style(r.container.firstElementChild)).toContain(`${left} 1fr ${strip}`);
+    expect(r.container.querySelector(".sui-three-panel__right--flush")).not.toBeNull();
+    const l = render(() => (
+      <V leftCollapsed leftPanel={<div>l</div>} centerPanel={<div>c</div>} rightPanel={<div>r</div>} />
+    ));
+    expect(style(l.container.firstElementChild)).toContain(`${strip} 1fr ${right}`);
+    expect(l.container.querySelector(".sui-three-panel__left--flush")).not.toBeNull();
   });
 });

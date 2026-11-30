@@ -1,21 +1,19 @@
 // ============================================
 // SeriesTile — Composite (Depth 2), zero CSS.
-// Tags: shows:card, shows:sparkline, data:time-series, does:select, does:click
-// Composes CardSurface's shape (Surface, `active` while kept) + NarrowStack +
-// SpreadRow + ClusterRow + SmallCheckbox + TextLabel + TextSublabel +
-// WarningBadge / ViolationBadge / InfoBadge + MonoValue.
+// Tags: shows:card, shows:sparkline, data:time-series, does:click
+// Composes CardSurface's shape (Surface) + NarrowStack + SpreadRow +
+// ClusterRow + TextLabel + TextSublabel + WarningBadge / ViolationBadge /
+// InfoBadge + MonoValue.
 //
 // One series in a grid of them: a heading (name, then a sublabel such as
 // label · unit), an optional flag at the top right, the chart the caller
 // passes as `children` (a `BandedSparkline`, usually), and a foot of short
-// stats. A keep checkbox picks the tile into a set; `onOpen` makes the whole
-// tile open a closer look (click, or Enter / Space with focus on it), except a
-// click on the checkbox, which only keeps.
+// stats. `onOpen` makes the whole tile open a closer look (click, or Enter /
+// Space with focus on it).
 // ============================================
 import { For, type JSX, Match, Show, Switch } from "solid-js";
 import type { Component } from "solid-js";
 import { InfoBadge, ViolationBadge, WarningBadge } from "../Badge/variants";
-import { SmallCheckbox } from "../Checkbox/variants";
 import { ClusterRow, NarrowStack, SpreadRow } from "../Layout/variants";
 import { Surface } from "../Surface/Surface";
 import { MonoValue, TextLabel, TextSublabel } from "../Text/variants";
@@ -38,11 +36,6 @@ export interface SeriesTileProps {
 	/** A second line under the heading (label · unit). */
 	subtitle?: string;
 	flag?: SeriesTileFlag;
-	/** Provided, a keep checkbox sits before the heading and the tile reads as active while kept. */
-	kept?: boolean;
-	onKeptChange?: (kept: boolean) => void;
-	/** The checkbox's accessible name. Default `Keep <title>`. */
-	keepLabel?: string;
 	/** Provided, the tile is a button that opens a closer look. */
 	onOpen?: () => void;
 	stats?: readonly SeriesTileStat[];
@@ -50,17 +43,13 @@ export interface SeriesTileProps {
 	children?: JSX.Element;
 }
 
-/** True when a click landed on the keep control, which keeps and does not open. */
-const onControl = (target: EventTarget | null): boolean =>
-	target instanceof Element && target.closest("label, input") !== null;
-
 export const SeriesTile: Component<SeriesTileProps> = (props) => {
-	const open = (e: MouseEvent) => {
-		if (!props.onOpen || onControl(e.target)) return;
+	const open = () => {
+		if (!props.onOpen) return;
 		props.onOpen();
 	};
 	const key = (e: KeyboardEvent) => {
-		if (!props.onOpen || onControl(e.target)) return;
+		if (!props.onOpen) return;
 		if (e.key === "Enter" || e.key === " ") {
 			e.preventDefault();
 			props.onOpen();
@@ -73,7 +62,6 @@ export const SeriesTile: Component<SeriesTileProps> = (props) => {
 			direction="column"
 			gap="sm"
 			interactive={props.onOpen !== undefined}
-			active={props.kept === true}
 			role={props.onOpen ? "button" : undefined}
 			tabIndex={props.onOpen ? 0 : undefined}
 			aria-label={props.onOpen ? `Open ${props.title}` : undefined}
@@ -82,13 +70,6 @@ export const SeriesTile: Component<SeriesTileProps> = (props) => {
 		>
 			<SpreadRow>
 				<ClusterRow>
-					<Show when={props.onKeptChange}>
-						<SmallCheckbox
-							checked={props.kept === true}
-							aria-label={props.keepLabel ?? `Keep ${props.title}`}
-							onCheckedChange={(v) => props.onKeptChange?.(v)}
-						/>
-					</Show>
 					<NarrowStack>
 						<TextLabel>{props.title}</TextLabel>
 						<Show when={props.subtitle}>

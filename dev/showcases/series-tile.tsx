@@ -1,6 +1,6 @@
 // SeriesTile — one series in a grid of them: a heading, a flag, the chart the
-// caller passes in (a BandedSparkline here), a foot of stats, an optional keep
-// checkbox, and an optional open action on the whole tile.
+// caller passes in (a BandedSparkline here), a foot of stats, and an optional
+// open action on the whole tile.
 import { type Component, For, createSignal } from "solid-js";
 import { BandedSparkline, type BandedPoint } from "../../src/components/BandedSeriesChart";
 import { LooseFillCardGrid } from "../../src/components/Layout/variants";
@@ -18,17 +18,13 @@ const TILES: { id: string; label: string; k: number; flag?: SeriesTileFlag }[] =
 ];
 
 export const SeriesTileShowcase: Component = () => {
-	const [kept, setKept] = createSignal<string[]>(["FTIR.O_NH3"]);
 	const [opened, setOpened] = createSignal<string>();
-	const toggle = (id: string, on: boolean) =>
-		setKept((ks) => (on ? [...ks, id] : ks.filter((k) => k !== id)));
 	return (
 		<div class="component-section component-section--full">
 			<div class="example-group">
 				<SectionTitle>SeriesTile — a grid of CEMS metrics</SectionTitle>
 				<MutedBody>
-					Kept: {kept().join(", ") || "none"}. Opened: {opened() ?? "none"}. Click a tile to open
-					it; the checkbox only keeps.
+					Opened: {opened() ?? "none"}. Click a tile, or focus it and press Enter, to open it.
 				</MutedBody>
 				<LooseFillCardGrid>
 					<For each={TILES}>
@@ -37,8 +33,6 @@ export const SeriesTileShowcase: Component = () => {
 								title={t.id}
 								subtitle={t.label}
 								flag={t.flag}
-								kept={kept().includes(t.id)}
-								onKeptChange={(on) => toggle(t.id, on)}
 								onOpen={() => setOpened(t.id)}
 								stats={[
 									{ label: "min", value: (5 - t.k).toFixed(1) },

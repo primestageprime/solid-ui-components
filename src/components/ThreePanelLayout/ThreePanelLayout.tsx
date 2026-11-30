@@ -60,6 +60,15 @@ export interface ThreePanelLayoutProps {
    * content then sets its own inset. Defaults to `false`.
    */
   rightPanelFlush?: boolean;
+  /**
+   * The left panel is a shut `CollapsiblePanel`: its column shrinks to the
+   * panel's strip (`--sui-collapsed-strip`) and drops its padding, so the
+   * centre takes the width back. Open/shut is state, not geometry, so this is
+   * a data prop on every variant. Defaults to `false`.
+   */
+  leftCollapsed?: boolean;
+  /** As `leftCollapsed`, for the right panel. */
+  rightCollapsed?: boolean;
   /** Optional class appended to the root `.sui-three-panel` element. */
   class?: string;
 }
@@ -67,6 +76,8 @@ export interface ThreePanelLayoutProps {
 const DEFAULT_LEFT_WIDTH = "220px";
 const DEFAULT_RIGHT_WIDTH = "240px";
 const DEFAULT_ASIDE_MAX_HEIGHT = "200px";
+/** A shut `CollapsiblePanel`'s strip. The one width lives in global.css. */
+const COLLAPSED_WIDTH = "var(--sui-collapsed-strip, 24px)";
 
 const resolveHeight = (
   height: string | undefined,
@@ -103,8 +114,8 @@ export const ThreePanelLayout: Component<ThreePanelLayoutProps> = (props) => {
     "--sui-three-panel-grid-columns": resolveGridColumns(
       props.leftPanel,
       props.rightPanel,
-      props.leftPanelWidth ?? DEFAULT_LEFT_WIDTH,
-      props.rightPanelWidth ?? DEFAULT_RIGHT_WIDTH,
+      props.leftCollapsed ? COLLAPSED_WIDTH : (props.leftPanelWidth ?? DEFAULT_LEFT_WIDTH),
+      props.rightCollapsed ? COLLAPSED_WIDTH : (props.rightPanelWidth ?? DEFAULT_RIGHT_WIDTH),
     ),
     "--sui-three-panel-aside-max":
       props.asideMaxHeight ?? DEFAULT_ASIDE_MAX_HEIGHT,
@@ -123,11 +134,13 @@ export const ThreePanelLayout: Component<ThreePanelLayoutProps> = (props) => {
       </Show>
       <div class="sui-three-panel__content">
         <Show when={props.leftPanel}>
-          <div class="sui-three-panel__left">{props.leftPanel}</div>
+          <div class={props.leftCollapsed ? "sui-three-panel__left sui-three-panel__left--flush" : "sui-three-panel__left"}>
+            {props.leftPanel}
+          </div>
         </Show>
         <div class="sui-three-panel__center">{props.centerPanel}</div>
         <Show when={props.rightPanel}>
-          <div class={props.rightPanelFlush ? "sui-three-panel__right sui-three-panel__right--flush" : "sui-three-panel__right"}>
+          <div class={props.rightPanelFlush || props.rightCollapsed ? "sui-three-panel__right sui-three-panel__right--flush" : "sui-three-panel__right"}>
             {props.rightPanel}
           </div>
         </Show>
