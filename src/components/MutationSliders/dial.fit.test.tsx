@@ -59,7 +59,7 @@ describe("MutationDial — header", () => {
     ));
     const row = getByTestId("chevron").parentElement as HTMLElement;
     expect(row.style.maxWidth).toBe("100%");
-    expect(row.style.minWidth).toBe("0");
+    expect(row.style.minWidth).toMatch(/^0(px)?$/);
   });
 });
 

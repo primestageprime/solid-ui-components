@@ -1025,12 +1025,12 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
 });
 
 /** FitClusterRow — a `TightClusterRow` that is never wider than its parent
- *  (`max-width:100%; min-width:0`, align:center, gap:xs). For a name beside a
- *  control in a column of stated width (a dial's header: the name and a
- *  chevron or a badge): the row stays inside the column and an ellipsis label
- *  in it shrinks, where a `TightClusterRow` grows past the column and runs
- *  into the next one. Not `GrowClusterRow`, which also grows (`flex:1`): in a
- *  column that has height to spare, that stretches the header downward. */
+ *  (`max-width:100%; min-width:0`, align:center, gap:xs). For a name with a
+ *  control next to it in a narrow slot (a dial's header: the name and a
+ *  chevron or a badge): the row stays inside its slot and an ellipsis label in
+ *  it shrinks, where a `TightClusterRow` overflows into its neighbour. Not
+ *  `GrowClusterRow`, which also grows (`flex:1`) and so stretches a header
+ *  downward when its parent has height to spare. */
 export const FitClusterRow: Component<RowDataProps> = createRow({
   align: "center",
   gap: "xs",
