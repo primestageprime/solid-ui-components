@@ -153,6 +153,16 @@
 .box--no-shrink {
   flex-shrink: 0;
 }
+/* Pinned to the bottom of the nearest scroll container (the HUD reply
+   composer under a scrolling item body). Opaque so the body slides under it;
+   the top padding is the gap the sticky edge keeps from the content above. */
+.box--pin-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--sui-bg-secondary);
+  padding-top: var(--sui-space-2);
+}
 
 /* ProportionalStack — children share the container by weight when over-budget,
    shrink-wrap when under-budget. Always fills its parent on both axes. */

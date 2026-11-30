@@ -338,7 +338,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "Box variants — named by flex-child behavior",
@@ -640,7 +641,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "Curried `Box`: the CONTAINING BLOCK for an absolutely-positioned affordance (`position: relative`), no size and no flex of its own.",
@@ -652,7 +654,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 476
+    "line": 485
   },
   {
     "name": "AnchorFillBox",
@@ -672,7 +674,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "AnchorFillBox — `AnchorBox` that FILLS a parent of definite height (`position: relative; height: 100%; min-height: 0`).",
@@ -684,7 +687,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 492
+    "line": 501
   },
   {
     "name": "AnimatedSwimlaneChart",
@@ -781,7 +784,7 @@
     "showcase": null,
     "since": "v0.18.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 952
+    "line": 961
   },
   {
     "name": "AppMain",
@@ -2146,7 +2149,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 968
+    "line": 977
   },
   {
     "name": "CardSurface",
@@ -3059,7 +3062,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1011
+    "line": 1020
   },
   {
     "name": "ChipLabel",
@@ -3237,7 +3240,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "ClipBox — a Box that clips overflowing content (`overflow: hidden`).",
@@ -3249,7 +3253,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 403
+    "line": 412
   },
   {
     "name": "ClipColumn",
@@ -3284,7 +3288,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 945
+    "line": 954
   },
   {
     "name": "ClipFillBox",
@@ -3304,7 +3308,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "ClipFillBox — a (non-flex) block that grows to fill its flex parent's leftover column height and clips its overflow: `flex:1 1 auto (grow); min-height:0; overflow:hidden`.",
@@ -3316,7 +3321,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 837
+    "line": 846
   },
   {
     "name": "ClipFillColumn",
@@ -3351,7 +3356,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 811
+    "line": 820
   },
   {
     "name": "ClipFillColumnFlush",
@@ -3386,7 +3391,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 822
+    "line": 831
   },
   {
     "name": "ClusterRow",
@@ -3673,7 +3678,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 955
+    "line": 964
   },
   {
     "name": "CompactBucketQueue",
@@ -4085,6 +4090,41 @@
     "line": 10
   },
   {
+    "name": "CompactReplyComposer",
+    "depth": null,
+    "kind": "variant",
+    "family": "ReplyComposer",
+    "tags": [
+      "shows:field",
+      "shows:button",
+      "shows:dialog",
+      "does:type",
+      "does:submit",
+      "does:dismiss",
+      "data:text",
+      "role:control"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createReplyComposer",
+      "overrides": "{\n  rows: 2,\n}"
+    },
+    "overrides": [
+      "rows"
+    ],
+    "dataProps": "ReplyComposerDataProps",
+    "summary": "`rows: 2`.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a short optional note (Acceptance, Consent).",
+    "notes": "CompactReplyComposer — two rows at rest, for a short optional note (Acceptance: \"Note for the agent (optional)…\").",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/ReplyComposer/variants.ts",
+    "line": 15
+  },
+  {
     "name": "CompactSegmentedTabs",
     "depth": 1,
     "kind": "variant",
@@ -4421,7 +4461,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "Flex child with grow/shrink control. A `Box` variant with `style: { \"max-width\": \"400px\" }`.",
@@ -4433,7 +4474,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 506
+    "line": 515
   },
   {
     "name": "ContentAutoGrowChartFrame",
@@ -5366,10 +5407,11 @@
     "variantOf": null,
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
-    "summary": "Flex child with grow/shrink control. Factory behind `Box`'s curried variants; bakes `grow`, `shrink`.",
+    "summary": "Flex child with grow/shrink control. Factory behind `Box`'s curried variants; bakes `grow`, `shrink`, `pin`.",
     "summarySource": "synthesized",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -5378,7 +5420,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/Box.tsx",
-    "line": 47
+    "line": 56
   },
   {
     "name": "createBoxRing",
@@ -8038,6 +8080,38 @@
     "since": null,
     "file": "src/components/RedactedRow/RedactedRow.tsx",
     "line": 41
+  },
+  {
+    "name": "createReplyComposer",
+    "depth": null,
+    "kind": "factory",
+    "family": "ReplyComposer",
+    "tags": [
+      "shows:field",
+      "shows:button",
+      "shows:dialog",
+      "does:type",
+      "does:submit",
+      "does:dismiss",
+      "data:text",
+      "role:control"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "rows"
+    ],
+    "dataProps": "ReplyComposerDataProps",
+    "summary": "factory baking `rows`; everything else stays runtime.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Factory: a composer with its rows baked.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/ReplyComposer/ReplyComposer.tsx",
+    "line": 219
   },
   {
     "name": "createRow",
@@ -10938,7 +11012,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 541
+    "line": 550
   },
   {
     "name": "DenseStatusNote",
@@ -12161,7 +12235,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1021
+    "line": 1030
   },
   {
     "name": "EndLabels",
@@ -12493,7 +12567,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "Flex child with grow/shrink control. A `Box` variant with `style: { opacity: \"0.5\" }`.",
@@ -12505,7 +12580,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 357
+    "line": 366
   },
   {
     "name": "FadedNowrapSublabel",
@@ -12846,7 +12921,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 570
+    "line": 579
   },
   {
     "name": "FillColumnFlush",
@@ -12881,7 +12956,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 580
+    "line": 589
   },
   {
     "name": "FillFullscreenBox",
@@ -12952,7 +13027,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 458
+    "line": 467
   },
   {
     "name": "FillPlaceholder",
@@ -13016,7 +13091,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 887
+    "line": 896
   },
   {
     "name": "FillTextArea",
@@ -13082,7 +13157,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 865
+    "line": 874
   },
   {
     "name": "FilterableTable",
@@ -13223,7 +13298,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "Curried `Box` whose height is STATED rather than left to a parent fill/flex context (`height:200px; min-height:0; overflow:hidden`), where 200px is `ScrubChart`'s own `DEFAULT_CHART_HEIGHT` — reused as a data import so a card can match a sibling chart's height without a caller writing `height` inline.",
@@ -13237,7 +13313,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 641
+    "line": 650
   },
   {
     "name": "FlatThreadGroup",
@@ -14234,7 +14310,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "GrowBox — the \"growing column\": fills remaining space (flex-grow:1, basis 0) AND may shrink past its content (min-width:0).",
@@ -14246,7 +14323,7 @@
     "showcase": null,
     "since": "0.61.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 353
+    "line": 362
   },
   {
     "name": "GrowCenterColumn",
@@ -14281,7 +14358,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 914
+    "line": 923
   },
   {
     "name": "GrowCenterRow",
@@ -14316,7 +14393,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 922
+    "line": 931
   },
   {
     "name": "GrowClusterRow",
@@ -14386,7 +14463,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 724
+    "line": 733
   },
   {
     "name": "GrowFillBox",
@@ -14406,7 +14483,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "Curried `Box`, the COLUMN-context sibling of `GrowBox`: fills the space its parent column has left and may shrink past its content (`flex-grow:1; flex-basis:0%; min-height:0; min-width:0`).",
@@ -14418,7 +14496,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 614
+    "line": 623
   },
   {
     "name": "GrowStack",
@@ -14453,7 +14531,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 748
+    "line": 757
   },
   {
     "name": "GrowthStrip",
@@ -14523,7 +14601,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 760
+    "line": 769
   },
   {
     "name": "GrowWrapRow",
@@ -14558,7 +14636,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 845
+    "line": 854
   },
   {
     "name": "GutteredFillStretchRow",
@@ -14593,7 +14671,7 @@
     "showcase": null,
     "since": "0.185.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 901
+    "line": 910
   },
   {
     "name": "HalfFillColumn",
@@ -14630,7 +14708,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 658
+    "line": 667
   },
   {
     "name": "HatchedProgressBar",
@@ -15575,7 +15653,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 325
+    "line": 326
   },
   {
     "name": "HUDTabs",
@@ -16111,7 +16189,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 960
+    "line": 969
   },
   {
     "name": "InlineChartErrorOverlay",
@@ -16596,7 +16674,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 411
+    "line": 420
   },
   {
     "name": "LargeAmountStrip",
@@ -17457,7 +17535,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 976
+    "line": 985
   },
   {
     "name": "LooseClusterRow",
@@ -17525,7 +17603,7 @@
     "showcase": null,
     "since": "0.238.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 986
+    "line": 995
   },
   {
     "name": "LooseWrapRow",
@@ -17580,7 +17658,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "Curried `Box` pinned to 60% of its row (`width:60%; flex-shrink:0; min-width:0`), beside a companion that fills the remaining 40%.",
@@ -17592,7 +17671,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 677
+    "line": 686
   },
   {
     "name": "ManagedListSection",
@@ -18796,7 +18875,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 733
+    "line": 742
   },
   {
     "name": "NoShrinkScrollBox",
@@ -18816,7 +18895,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "NoShrinkScrollBox — a fixed-size box that refuses to shrink in a flex parent and scrolls its own vertical overflow (`flex-shrink:0; overflow-y:auto; min-height:0`).",
@@ -18828,7 +18908,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 686
+    "line": 695
   },
   {
     "name": "NoteCard",
@@ -19400,7 +19480,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 558
+    "line": 567
   },
   {
     "name": "Page",
@@ -19447,7 +19527,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "PageCanvas — curried Box that fills its parent and paints the mocked-app thematic background.",
@@ -19459,7 +19540,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 526
+    "line": 535
   },
   {
     "name": "PageStack",
@@ -19627,7 +19708,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 711
+    "line": 720
   },
   {
     "name": "ParticipantNameLabel",
@@ -20055,7 +20136,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "PinnedFooterBox — the bottom sibling of `PinnedHeaderBox`: keeps its height and sits under the 1px theme divider (`border-top`).",
@@ -20067,7 +20149,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 704
+    "line": 713
   },
   {
     "name": "PinnedHeaderBox",
@@ -20087,7 +20169,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "PinnedHeaderBox — a bar that keeps its height in a flex COLUMN (`flex-shrink:0`) and rests on the 1px theme divider (`border-bottom: 1px solid var(--sui-border)`).",
@@ -20099,7 +20182,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 696
+    "line": 705
   },
   {
     "name": "PinnedStampedRow",
@@ -21128,6 +21211,41 @@
     "line": 24
   },
   {
+    "name": "ReplyComposer",
+    "depth": null,
+    "kind": "variant",
+    "family": "ReplyComposer",
+    "tags": [
+      "shows:field",
+      "shows:button",
+      "shows:dialog",
+      "does:type",
+      "does:submit",
+      "does:dismiss",
+      "data:text",
+      "role:control"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createReplyComposer",
+      "overrides": "{\n  rows: 3,\n}"
+    },
+    "overrides": [
+      "rows"
+    ],
+    "dataProps": "ReplyComposerDataProps",
+    "summary": "Composite (Depth 2), zero CSS.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the HUD queue item's reply box and any inline answer with a destructive cancel.",
+    "notes": "ReplyComposer — three rows at rest. The HUD queue item's reply box.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/ReplyComposer/variants.ts",
+    "line": 9
+  },
+  {
     "name": "ReservedDisclosureButton",
     "depth": 1,
     "kind": "variant",
@@ -21693,7 +21811,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "ScrollBox — a Box that scrolls its own overflow on BOTH axes (`overflow: auto`), with no baked flex.",
@@ -21705,7 +21824,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 383
+    "line": 392
   },
   {
     "name": "ScrollColumn",
@@ -21740,7 +21859,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 786
+    "line": 795
   },
   {
     "name": "ScrollFillBox",
@@ -21760,7 +21879,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "ScrollFillBox — a (non-flex) block that grows to fill its flex parent's leftover space AND scrolls its own overflow on both axes: `flex-grow:1; min-height:0; overflow:auto`.",
@@ -21772,7 +21892,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 393
+    "line": 402
   },
   {
     "name": "ScrollFillColumn",
@@ -21807,7 +21927,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 801
+    "line": 810
   },
   {
     "name": "ScrollList",
@@ -21863,7 +21983,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "ScrollPanel — curried Box for a height-bounded, bordered, scrolling region.",
@@ -21875,7 +21996,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 513
+    "line": 522
   },
   {
     "name": "ScrollRegion",
@@ -21994,7 +22115,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "ScrollXBox — a Box that scrolls its own horizontal overflow (`overflow-x: auto`).",
@@ -22006,7 +22128,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 365
+    "line": 374
   },
   {
     "name": "ScrollYBox",
@@ -22026,7 +22148,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "ScrollYBox — a Box that scrolls its own VERTICAL overflow (`overflow-y: auto`), with no baked flex.",
@@ -22038,7 +22161,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 375
+    "line": 384
   },
   {
     "name": "ScrubChart",
@@ -24863,6 +24986,39 @@
     "line": 11
   },
   {
+    "name": "StickyFooterBox",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{\n  pin: \"bottom\",\n}"
+    },
+    "overrides": [
+      "grow",
+      "shrink",
+      "pin"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "StickyFooterBox — sticks to the bottom of its SCROLL container (`position: sticky; bottom: 0`): the HUD reply composer under a scrolling item body (diddit #4632).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "StickyFooterBox — sticks to the bottom of its SCROLL container (`position: sticky; bottom: 0`): the HUD reply composer under a scrolling item body (diddit #4632). Opaque on the secondary background so the body slides under it. Distinct from `PinnedFooterBox`, which is the fixed foot of a flex column and does not scroll with anything.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 353
+  },
+  {
     "name": "StickyGroupHeader",
     "depth": 1,
     "kind": "primitive",
@@ -26441,7 +26597,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 932
+    "line": 941
   },
   {
     "name": "TightSpreadRow",
@@ -27110,7 +27266,8 @@
     },
     "overrides": [
       "grow",
-      "shrink"
+      "shrink",
+      "pin"
     ],
     "dataProps": "BoxDataProps",
     "summary": "TopRightOverlayBox — an affordance pinned to the top-right corner of its `AnchorBox` (`position: absolute; top: 4px; right: 4px; z-index: 2`).",
@@ -27122,7 +27279,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 502
+    "line": 511
   },
   {
     "name": "TopSpreadRow",
@@ -27375,7 +27532,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1003
+    "line": 1012
   },
   {
     "name": "UnderlineTabs",
@@ -27844,7 +28001,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 597
+    "line": 606
   },
   {
     "name": "ViolationBadge",
@@ -28372,7 +28529,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 994
+    "line": 1003
   },
   {
     "name": "WindowStrip",
@@ -28551,7 +28708,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 779
+    "line": 788
   },
   {
     "name": "WrappedClusterRow",
