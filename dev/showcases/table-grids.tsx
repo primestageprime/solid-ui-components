@@ -7,7 +7,10 @@
 import { type Component, createSignal, For } from "solid-js";
 import { BaseTable } from "../../src/components/Table/BaseTable";
 import { TableQuickFilter } from "../../src/components/Table/TableQuickFilter";
-import { PivotGrid } from "../../src/components/PivotGrid/PivotGrid";
+import {
+  PivotGrid,
+  type PivotGridCellTone,
+} from "../../src/components/PivotGrid/PivotGrid";
 import { HeatPivotGrid } from "../../src/components/PivotGrid/HeatPivotGrid";
 import { LinkPivotGrid } from "../../src/components/PivotGrid/LinkPivotGrid";
 import { ScrollList } from "../../src/components/List";
@@ -154,6 +157,17 @@ const cellOf = (row: Terminal, col: Category): PivotCell | null =>
   PIVOT.get(`${row}|${col}`) ?? null;
 const MAX_TEU = Math.max(...[...PIVOT.values()].map((c) => c.teu));
 
+// Cell tones: a story told over the same pivot. Long Beach's season is over
+// (muted), Oakland is working container calls right now (current), and
+// Tacoma has no berth that takes tankers or RoRo (unavailable).
+const NO_BERTH: ReadonlySet<string> = new Set(["Tacoma|Tanker", "Tacoma|RoRo"]);
+const toneOf = (row: Terminal, col: Category): PivotGridCellTone | undefined => {
+  if (NO_BERTH.has(`${row}|${col}`)) return "unavailable";
+  if (row === "Long Beach") return "muted";
+  if (row === "Oakland" && col === "Container") return "current";
+  return undefined;
+};
+
 // Treemap: a column per terminal, weighted by its TEU, holding one inner cell
 // per category — the nested shape the component exists for.
 const teuOf = (t: Terminal, c?: Category): number =>
@@ -184,6 +198,7 @@ const TREEMAP: Array<{
 
 export const TableGridsShowcase: Component = () => {
   const [selected, setSelected] = createSignal<string | null>(null);
+  const [tonedPick, setTonedPick] = createSignal<string | null>(null);
 
   return (
     <div class="component-section component-section--full">
@@ -235,6 +250,34 @@ export const TableGridsShowcase: Component = () => {
             colLabel={(c) => c}
             cell={cellOf}
             renderCell={(c) => <>{c.calls}</>}
+          />
+        </div>
+      </ContentStack>
+
+      <ContentStack>
+        <SubsectionTitle>PivotGrid — cell tones</SubsectionTitle>
+        <TextSublabel>
+          cellTone gives any cell a state: muted (Long Beach, season over),
+          current (Oakland containers, working now) or unavailable (Tacoma has
+          no tanker or RoRo berth). Compact, with selection on top: click a
+          cell. The state is also said in the cell text, for screen readers.
+        </TextSublabel>
+        <div class="table-grid-frame">
+          <PivotGrid
+            compact
+            rows={TERMINALS}
+            columns={CATEGORIES}
+            rowLabel={(r) => r}
+            colLabel={(c) => c}
+            cell={cellOf}
+            renderCell={(c, r, col) => {
+              const tone = toneOf(r, col);
+              if (tone === "unavailable") return <>No berth</>;
+              return <>{tone === "current" ? `${c.calls} · now` : c.calls}</>;
+            }}
+            cellTone={(r, c) => toneOf(r, c)}
+            onCellClick={(r, c) => setTonedPick(`${r}|${c}`)}
+            isCellSelected={(r, c) => tonedPick() === `${r}|${c}`}
           />
         </div>
       </ContentStack>

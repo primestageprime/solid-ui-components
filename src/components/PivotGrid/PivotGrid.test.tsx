@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join as joinPath } from "node:path";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { PivotGrid } from "./PivotGrid";
@@ -255,6 +257,142 @@ describe("PivotGrid heat coloring", () => {
     const td = container.querySelector("tbody td");
     const inline = td?.getAttribute("style") ?? "";
     expect(inline).toContain("rgba(0, 128, 255");
+  });
+});
+
+describe("PivotGrid cell tones", () => {
+  const TONE_CLASSES = [
+    "sui-pivot-grid__cell--muted",
+    "sui-pivot-grid__cell--current",
+    "sui-pivot-grid__cell--unavailable",
+  ];
+  const toneClassesOf = (el: Element | null | undefined): string[] =>
+    TONE_CLASSES.filter((c) => el?.classList.contains(c));
+
+  it("adds the matching modifier class to each toned cell's <td> and none to the rest", () => {
+    const { container } = render(() => (
+      <PivotGrid
+        {...baseProps}
+        cellTone={(r, c) => {
+          if (r === "rA" && c === "cA") return "muted";
+          if (r === "rA" && c === "cB") return "current";
+          if (r === "rB" && c === "cA") return "unavailable";
+          return undefined;
+        }}
+      />
+    ));
+    const tds = container.querySelectorAll("tbody td");
+    expect(toneClassesOf(tds[0])).toEqual(["sui-pivot-grid__cell--muted"]);
+    expect(toneClassesOf(tds[1])).toEqual(["sui-pivot-grid__cell--current"]);
+    expect(toneClassesOf(tds[2])).toEqual([
+      "sui-pivot-grid__cell--unavailable",
+    ]);
+    expect(toneClassesOf(tds[3])).toEqual([]);
+    // Every body cell keeps the base class whatever its tone.
+    for (const td of tds) {
+      expect(td.classList.contains("sui-pivot-grid__cell")).toBe(true);
+    }
+  });
+
+  it("adds no tone class anywhere when cellTone is not passed", () => {
+    const { container } = render(() => <PivotGrid {...baseProps} />);
+    for (const td of container.querySelectorAll("tbody td")) {
+      expect(toneClassesOf(td)).toEqual([]);
+    }
+  });
+
+  it("calls cellTone with (row, col, cell), passing null for empty cells, so an empty cell can be toned", () => {
+    const cellTone = vi.fn((_r: RowId, _c: ColId, cell: Cell | null) =>
+      cell === null ? ("unavailable" as const) : undefined,
+    );
+    const { container } = render(() => (
+      <PivotGrid
+        {...baseProps}
+        cell={(r, c) => (r === "rB" && c === "cB" ? null : { value: 1 })}
+        cellTone={cellTone}
+      />
+    ));
+    expect(cellTone).toHaveBeenCalledWith("rA", "cA", { value: 1 });
+    expect(cellTone).toHaveBeenCalledWith("rB", "cB", null);
+    const tds = container.querySelectorAll("tbody td");
+    expect(toneClassesOf(tds[3])).toEqual([
+      "sui-pivot-grid__cell--unavailable",
+    ]);
+    // The empty cell still renders its placeholder under the tone.
+    expect(tds[3]?.textContent).toBe("—");
+  });
+
+  it("composes with isCellSelected: a toned, selected cell carries both classes and aria-current", () => {
+    const { container } = render(() => (
+      <PivotGrid
+        {...baseProps}
+        onCellClick={() => {}}
+        cellTone={() => "current"}
+        isCellSelected={(r, c) => r === "rA" && c === "cA"}
+      />
+    ));
+    const td = container.querySelector("tbody td");
+    expect(td?.classList.contains("sui-pivot-grid__cell--current")).toBe(true);
+    expect(td?.classList.contains("sui-pivot-grid__cell--selected")).toBe(true);
+    expect(td?.querySelector("button")?.getAttribute("aria-current")).toBe(
+      "true",
+    );
+  });
+
+  it("composes with getCellHeat: the heat background stays inline beside the tone class", () => {
+    const { container } = render(() => (
+      <PivotGrid
+        {...baseProps}
+        getCellHeat={() => 1.0}
+        cellTone={() => "muted"}
+      />
+    ));
+    const td = container.querySelector("tbody td");
+    expect(td?.classList.contains("sui-pivot-grid__cell--muted")).toBe(true);
+    expect(td?.getAttribute("style") ?? "").toMatch(/background-color/);
+  });
+
+  it("keeps the tone on the <td> whichever wrapper the cell renders (link, button or plain)", () => {
+    const { container } = render(() => (
+      <PivotGrid
+        {...baseProps}
+        cellHref={(r) => (r === "rA" ? "/x" : undefined)}
+        onCellClick={() => {}}
+        cellTone={() => "unavailable"}
+      />
+    ));
+    const tds = container.querySelectorAll("tbody td");
+    expect(tds[0]?.querySelector("a")).toBeTruthy();
+    expect(tds[2]?.querySelector("button")).toBeTruthy();
+    for (const td of tds) {
+      expect(toneClassesOf(td)).toEqual(["sui-pivot-grid__cell--unavailable"]);
+    }
+  });
+});
+
+describe("PivotGrid.css cell tones", () => {
+  const css = readFileSync(joinPath(__dirname, "PivotGrid.css"), "utf8");
+  const ruleBody = (selector: string): string => {
+    const at = css.indexOf(`${selector} {`);
+    if (at === -1) throw new Error(`no "${selector} {" rule in PivotGrid.css`);
+    return css.slice(at, css.indexOf("}", at));
+  };
+
+  it.each([
+    "muted",
+    "current",
+    "unavailable",
+  ])("the %s tone paints with theme tokens only (no literal colours)", (tone) => {
+    const body = ruleBody(`.sui-pivot-grid__cell--${tone}`);
+    expect(body).toMatch(/var\(--sui-/);
+    expect(body).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(\s*\d/i);
+  });
+
+  it("does not lean on colour alone for unavailable: a hatch, a dashed edge and uppercase text", () => {
+    const body = ruleBody(".sui-pivot-grid__cell--unavailable");
+    expect(body).toMatch(/repeating-linear-gradient/);
+    expect(body).toMatch(/dashed/);
+    expect(body).toMatch(/text-transform:\s*uppercase/);
   });
 });
 

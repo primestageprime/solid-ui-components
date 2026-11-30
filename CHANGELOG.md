@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **`PivotGrid` `cellTone`** (`PivotGridCellTone`) — a per-cell treatment, `(row, col, cell) => "muted" | "current" | "unavailable" | undefined`, applied to the cell's `<td>` as `sui-pivot-grid__cell--<tone>` so it fills the whole cell in compact mode too, whichever wrapper (link, button, plain) is inside. `muted`: a half-strength `--sui-bg-tertiary` wash and muted text. `current`: a 1px accent ring (thinner than the 2px selection ring, which wins when a cell is both). `unavailable`: a HatchPattern-style diagonal hatch, a dashed inset edge and small uppercase muted text. Called for empty cells too; paints a background image, so it composes over `getCellHeat`'s inline heat; theme tokens only. The grid synthesizes no text for a tone, as with `renderCell`: say the state in the cell when a screen reader needs it. For diddit's This week panel (past blocks, the block that is now, people who are out), which could not get these looks without app CSS on SUI's class names.
+
 ## 0.263.0 — 2026-11-30
 
 ### Added

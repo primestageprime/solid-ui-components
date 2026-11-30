@@ -5,6 +5,20 @@
 import { createMemo, For, type JSX, Show } from "solid-js";
 import "./PivotGrid.css";
 
+/**
+ * Per-cell treatment for {@link PivotGridProps.cellTone}. Generic states, not
+ * calendar ones — the caller decides what each means in its domain:
+ *
+ * - `"muted"` — de-emphasised (a dimmed wash and muted text), e.g. a cell in
+ *   the past, a closed period, a row that no longer counts.
+ * - `"current"` — a cell that is "now" or "here" (one or several, e.g. a
+ *   whole row): a thin accent ring. Not a selection; `isCellSelected` stays
+ *   the selection marker (a thicker ring that wins when both apply).
+ * - `"unavailable"` — not available for its row × column: a diagonal hatch,
+ *   a dashed inset edge and small uppercase muted text.
+ */
+export type PivotGridCellTone = "muted" | "current" | "unavailable";
+
 export interface PivotGridProps<
   RowKey extends string,
   ColKey extends string,
@@ -53,6 +67,25 @@ export interface PivotGridProps<
    * link), so the marker survives whichever `renderCell` output is inside.
    */
   isCellSelected?: (row: RowKey, col: ColKey) => boolean;
+  /**
+   * Optional: a per-cell treatment (see {@link PivotGridCellTone}). Return
+   * `undefined` for a plain cell. Called for empty (`null`) cells too, so an
+   * empty cell can be muted or marked unavailable. Adds
+   * `sui-pivot-grid__cell--<tone>` to the `<td>`, so the treatment fills the
+   * whole cell (compact included) whichever wrapper — link, button or plain —
+   * is inside. Composes with `getCellHeat` (the heat stays the background;
+   * `muted` lays a translucent wash over it) and with `isCellSelected`.
+   *
+   * Accessibility: every tone has a non-colour cue (dimming, a ring, a
+   * hatch + dashed edge + uppercase), but as with `renderCell` the grid
+   * synthesizes no text — when the state matters to a screen-reader user,
+   * say it in the rendered cell (e.g. `"Review · now"`, `"Out"`).
+   */
+  cellTone?: (
+    row: RowKey,
+    col: ColKey,
+    cell: Cell | null,
+  ) => PivotGridCellTone | undefined;
   /** Optional: shape the 0..1 heat value before alpha mapping. Default `Math.sqrt`. */
   heatRamp?: (v: number) => number;
   /** Optional: hue for heat ramp. Default `var(--sui-pivot-heat-rgb, 248, 113, 113)`. */
@@ -155,13 +188,21 @@ export function PivotGrid<RowKey extends string, ColKey extends string, Cell>(
                     const selected = (): boolean =>
                       props.isCellSelected?.(row, col) ?? false;
 
-                    const tdClass = (): string =>
-                      selected()
-                        ? "sui-pivot-grid__cell sui-pivot-grid__cell--selected"
-                        : "sui-pivot-grid__cell";
+                    const tone = (): PivotGridCellTone | undefined =>
+                      props.cellTone?.(row, col, cellValue());
 
                     return (
-                      <td class={tdClass()} style={cellStyle()}>
+                      <td
+                        class="sui-pivot-grid__cell"
+                        classList={{
+                          "sui-pivot-grid__cell--selected": selected(),
+                          "sui-pivot-grid__cell--muted": tone() === "muted",
+                          "sui-pivot-grid__cell--current": tone() === "current",
+                          "sui-pivot-grid__cell--unavailable":
+                            tone() === "unavailable",
+                        }}
+                        style={cellStyle()}
+                      >
                         <Show
                           when={href() !== undefined}
                           fallback={
