@@ -3036,3 +3036,26 @@ th:has(.tf-th-center) .hud-table__header-content {
 .fixed-card-demo {
   padding: 16px;
 }
+
+/* Ghost Line Chart bench: a sized box so `fill` has a height to take. */
+.ghost-line-chart-bench__box {
+  height: 120px;
+  max-width: 720px;
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md);
+  padding: var(--sui-space-1);
+}
+.ghost-line-chart-bench__box--short {
+  height: 40px; /* below the chart's minimum: the chart holds ~70px and overflows the box */
+}
+.ghost-line-chart-bench__legend {
+  font-size: var(--sui-control-font-size);
+  color: var(--sui-text-secondary);
+}
+.ghost-line-chart-bench__band-key {
+  display: inline-block;
+  width: var(--sui-space-3);
+  height: var(--sui-space-2);
+  background: var(--sui-text-secondary);
+  opacity: 0.25;
+}

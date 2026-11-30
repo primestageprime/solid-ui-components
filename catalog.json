@@ -13760,6 +13760,35 @@
     "line": 42
   },
   {
+    "name": "GhostLineChart",
+    "depth": 2,
+    "kind": "composite",
+    "family": "GhostLineChart",
+    "tags": [
+      "shows:chart",
+      "does:hover",
+      "does:hotkey",
+      "does:view",
+      "data:time-series",
+      "data:multi-series",
+      "role:panel"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 2).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "credits or any budget left against its usual run, two windows of one measure that should scrub together.",
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/GhostLineChart/GhostLineChart.tsx",
+    "line": 185
+  },
+  {
     "name": "GhostPin",
     "depth": 1,
     "kind": "primitive",

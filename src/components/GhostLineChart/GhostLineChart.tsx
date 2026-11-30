@@ -43,6 +43,7 @@ import {
   YAxis,
   useChart,
 } from "../Chart";
+import { filter } from "../../fn";
 import {
   type SharedCrosshair,
   createSharedCrosshair,
@@ -209,7 +210,7 @@ export const GhostLineChart: Component<GhostLineChartProps> = (props) => {
       : formatClock(t);
 
   const actualShown = createMemo(() =>
-    props.actual.filter((p) => p.time <= props.now),
+    filter((p: GhostPoint) => p.time <= props.now, props.actual),
   );
   const nowShown = () => inDomain(props.now, props.domain);
   const nowPoint = createMemo(() => nearestPoint(actualShown(), props.now));
