@@ -19661,7 +19661,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 475
+    "line": 478
   },
   {
     "name": "PillTabs",
@@ -24359,7 +24359,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 477
+    "line": 480
   },
   {
     "name": "StatusCard",
@@ -26313,7 +26313,7 @@
     "tagsSource": "own",
     "variantOf": {
       "factory": "createSlotCard",
-      "overrides": "{\n  rows: [\n    [[\"name\"], [\"string\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n      ],\n      [\"marks\"],\n    ],\n  ],\n  dotSeparated: true,\n}"
+      "overrides": "{\n  rows: [\n    [[\"name\"], [\"string\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n      ],\n      [\"marks\"],\n    ],\n    [[{ slot: \"label\", prio: 2 }]],\n  ],\n  dotSeparated: true,\n}"
     },
     "overrides": null,
     "dataProps": null,
@@ -26322,11 +26322,11 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset right-aligned. Row 2: date · duration, with labeled pass/fail marks on the right. The asset is the first to shed; row 2 holds (prio 2) in a narrow rail.",
+    "notes": "TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset right-aligned. Row 2: date · duration, with labeled pass/fail marks on the right. An optional row 3 is a caption `label` (e.g. where the call berthed); absent, the card is the 2-row sketch. The asset is the first to shed; rows 2 and 3 hold (prio 2) in a narrow rail.",
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 432
+    "line": 434
   },
   {
     "name": "TitleAssetProgress",
@@ -26525,7 +26525,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 448
+    "line": 451
   },
   {
     "name": "TitleNoteMetaRemovable",
@@ -26559,7 +26559,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 456
+    "line": 459
   },
   {
     "name": "TitleProgress",

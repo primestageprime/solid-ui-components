@@ -428,7 +428,9 @@ export const TitleDotsMeta = createSlotCard({
 // TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a
 // 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset
 // right-aligned. Row 2: date · duration, with labeled pass/fail marks on the
-// right. The asset is the first to shed; row 2 holds (prio 2) in a narrow rail.
+// right. An optional row 3 is a caption `label` (e.g. where the call berthed);
+// absent, the card is the 2-row sketch. The asset is the first to shed; rows 2
+// and 3 hold (prio 2) in a narrow rail.
 export const TitleAssetMarks = createSlotCard({
   rows: [
     [["name"], ["string"]],
@@ -439,6 +441,7 @@ export const TitleAssetMarks = createSlotCard({
       ],
       ["marks"],
     ],
+    [[{ slot: "label", prio: 2 }]],
   ],
   dotSeparated: true,
 });

@@ -213,6 +213,16 @@ describe("SlotCard", () => {
       expect(leads[1].textContent).toBe("17.0h");
     });
 
+    it("adds a caption third line only when a label is passed", () => {
+      const two = render(() => <TitleAssetMarks values={values} />);
+      expect(two.container.querySelectorAll(".sui-slot-card__lead").length).toBe(2);
+      const three = render(() => <TitleAssetMarks values={{ ...values, label: "Pier T / T136" }} />);
+      const leads = three.container.querySelectorAll(".sui-slot-card__lead");
+      expect(leads.length).toBe(3);
+      expect(leads[2].textContent).toBe("Pier T / T136");
+      expect(leads[2].querySelector("[data-prio]")?.getAttribute("data-prio")).toBe("2");
+    });
+
     it("sheds the asset before row 2 in a narrow rail", () => {
       const { container } = render(() => <TitleAssetMarks values={values} />);
       const asset = container.querySelectorAll(".sui-slot-card__trail [data-prio]")[0];
