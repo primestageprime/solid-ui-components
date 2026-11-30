@@ -29,13 +29,14 @@ import { ChartTooltip } from "../Chart/Tooltip";
 import type { Margin } from "../Chart/context";
 import { filter, map } from "../../fn";
 import {
+	type BandedEnvelopePoint,
 	type BandedPoint,
 	type BandedRange,
 	bandEdgesInside,
 	fitYDomain,
 } from "./bandedGeometry";
 
-export type { BandedPoint, BandedRange } from "./bandedGeometry";
+export type { BandedEnvelopePoint, BandedPoint, BandedRange } from "./bandedGeometry";
 
 /** One line. `color` is any SVG paint; the first series defaults to the accent. */
 export interface BandedSeries {
@@ -68,6 +69,8 @@ export interface BandedSeriesChartProps {
 	band?: BandedRange;
 	spans?: readonly BandedSpan[];
 	markers?: readonly BandedMarker[];
+	/** A spread drawn as a grey wash between `lo` and `hi` under the lines: the min–max across several series, or each bucket's own min–max. A NaN breaks it. It does not widen the fitted y domain. */
+	envelope?: readonly BandedEnvelopePoint[];
 	xTickFormat?: (x: number) => string;
 	yTickFormat?: (y: number) => string;
 	/** Provided, the reader can drag across the plot; fires once on release with the x range. */
@@ -115,7 +118,9 @@ const BAND_FILL = "var(--sui-success)";
 const SERIES_FALLBACK = "var(--sui-accent)";
 const MARKER_STROKE = "var(--sui-text-muted)";
 
-const xOf = (p: BandedPoint) => p.x;
+const ENVELOPE_FILL = "var(--sui-text-muted)";
+
+const xOf = (p: { x: number }) => p.x;
 const yOf = (p: BandedPoint) => p.y;
 
 export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
@@ -181,6 +186,18 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 							)}
 						</For>
 					</>
+				)}
+			</Show>
+			<Show when={props.envelope}>
+				{(env) => (
+					<AreaSeries
+						data={env()}
+						x={xOf}
+						y={(p) => p.hi}
+						lower={(p) => p.lo}
+						fill={ENVELOPE_FILL}
+						fillOpacity={0.18}
+					/>
 				)}
 			</Show>
 			<Show when={props.axes}>

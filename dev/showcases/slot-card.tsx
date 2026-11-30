@@ -29,11 +29,13 @@ import {
   TitleDotsMeta,
   TitleAssetMarks,
   TitleMetaCount,
+  TitleNoteMetaRemovable,
   PickCard,
   StatTile,
   type SlotCardProps,
   type SlotValues,
 } from "../../src/components/SlotCard";
+import { Dot } from "../../src/components/Dot/Dot";
 import "./slot-card.css";
 
 interface TemplateSpec {
@@ -81,6 +83,8 @@ const TEMPLATES: TemplateSpec[] = [
     values: { name: { text: "Eukor Morning Christina", icon: "⛴" }, string: "3-1", date: "2026-10-01", duration: "17.0h", marks: [{ label: "NOx", ok: true }, { label: "ROG", ok: false }] } },
   { name: "TitleMetaCount", Card: TitleMetaCount, signature: "[name·1] / [string·3][count·2]", props: {},
     values: { name: { text: "Themis Leader", icon: "⛴" }, string: "2025-12-01 · 24.0h", count: { n: 7, glyph: "⚠" } } },
+  { name: "TitleNoteMetaRemovable", Card: TitleNoteMetaRemovable, signature: "[name·1] / [text·1] / [date·2 · duration·2 · string·3] + action + remove", props: { onSelect: noop, onRemove: noop, action: { label: "Open", onClick: noop } },
+    values: { name: { text: "Eukor Morning Christina", icon: <Dot color="var(--sui-series-2)" size={10} /> }, text: "First 4h · 3 metrics", date: "2026-10-01 08:14", duration: "17.0h", string: "3-1" } },
   { name: "PickCard", Card: PickCard, signature: "[cornerBadge] [text·1] [remove]", props: { corner: "1", onRemove: noop, onSelect: noop },
     values: { text: "Instrument fault during control period — data excluded per SOP-14." } },
   { name: "StatTile", Card: StatTile, signature: "[label·1] / [value·1] (tile)", props: {},

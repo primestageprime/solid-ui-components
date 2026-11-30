@@ -17,6 +17,13 @@ export interface BandedRange {
 	max: number;
 }
 
+/** One x of an envelope: the lowest and highest value there (across several series, or within one bucket). */
+export interface BandedEnvelopePoint {
+	x: number;
+	lo: number;
+	hi: number;
+}
+
 /** The fraction of the data's spread added above and below it. */
 const Y_PAD = 0.08;
 

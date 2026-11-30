@@ -44,6 +44,14 @@ describe("BandedMultipleChart", () => {
 		expect(lines[0].getAttribute("stroke")).toBe("var(--sui-accent)");
 		expect(lines[1].getAttribute("stroke")).toBe("var(--sui-series-2)");
 		expect(container.querySelectorAll(".sui-chart__area").length).toBe(0);
+		const enveloped = render(() => (
+			<BandedMultipleChart
+				series={[{ id: "a", points: pts([1, 2, 3]) }]}
+				envelope={[{ x: 0, lo: 1, hi: 2 }, { x: 5, lo: 2, hi: 3 }]}
+				xDomain={[0, 10]}
+			/>
+		));
+		expect(enveloped.container.querySelectorAll(".sui-chart__area").length).toBe(1);
 		expect(getAllByText("SCR.JM_NOXo").length).toBeGreaterThan(0);
 	});
 });

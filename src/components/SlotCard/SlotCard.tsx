@@ -446,6 +446,27 @@ export const TitleMetaCount = createSlotCard({
   rows: [[["name"]], [["string"], ["count"]]],
 });
 
+// TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a
+// colour Dot keying it to a chart series), a note line saying what was kept,
+// a `date · duration · string` meta line, a trailing action (e.g. Open) and a
+// remove ✕. The meta line is prio 2 and its string sheds first (prio 3).
+export const TitleNoteMetaRemovable = createSlotCard({
+  rows: [
+    [["name"]],
+    [["text"]],
+    [
+      [
+        { slot: "date", prio: 2 },
+        { slot: "duration", prio: 2 },
+        { slot: "string", prio: 3 },
+      ],
+    ],
+  ],
+  dotSeparated: true,
+  removable: true,
+  action: true,
+});
+
 // Overlay + tile
 export const PickCard = createSlotCard({ rows: [[["text"]]], corner: true, removable: true });
 // StatTile — value stays (prio 1) so a tile never collapses to just its label.

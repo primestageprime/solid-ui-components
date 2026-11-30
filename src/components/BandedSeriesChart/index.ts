@@ -3,6 +3,7 @@
 // `createBandedSeriesChart` for a size of their own.
 export { createBandedSeriesChart } from "./BandedSeriesChart";
 export type {
+	BandedEnvelopePoint,
 	BandedMarker,
 	BandedPoint,
 	BandedRange,

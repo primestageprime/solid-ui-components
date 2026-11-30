@@ -8,6 +8,7 @@ import {
   DenseStatusNote,
   TitleAssetProgress,
   PickCard,
+  TitleNoteMetaRemovable,
   type SlotValues,
 } from "./index";
 
@@ -89,6 +90,22 @@ describe("SlotCard", () => {
     expect(remove).toBeTruthy();
     remove.click();
     expect(removed).toBe(true);
+  });
+
+  it("TitleNoteMetaRemovable wires its action and remove apart from onSelect", () => {
+    const hits: string[] = [];
+    const { getByText, container } = render(() => (
+      <TitleNoteMetaRemovable
+        values={{ name: { text: "Themis Leader" }, text: "First 4h · all metrics", date: "2026-10-01", duration: "17.0h" }}
+        onSelect={() => hits.push("select")}
+        onRemove={() => hits.push("remove")}
+        action={{ label: "Open", onClick: () => hits.push("open") }}
+      />
+    ));
+    expect(getByText("First 4h · all metrics")).toBeTruthy();
+    getByText("Open").click();
+    (container.querySelector(".sui-slot-card__remove") as HTMLElement).click();
+    expect(hits).toEqual(["open", "remove"]);
   });
 
   it("renders the error slot as a danger line only when a failure is present", () => {
