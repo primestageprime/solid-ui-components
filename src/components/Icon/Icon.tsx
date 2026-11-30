@@ -45,6 +45,7 @@ export const ICON_GROUPS = {
     "refresh",
     "undo",
     "download",
+    "split",
     "pause",
     "edit",
     "trash",
@@ -111,6 +112,7 @@ export type IconName =
   | "refresh"
   | "undo"
   | "download"
+  | "split"
   | "pause"
   | "edit"
   | "trash"
@@ -369,6 +371,12 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
               <path d="M5.5 4L3.5 6L5.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M3.5 6H9.5A3 3 0 0 1 9.5 12H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <path d="M5.5 4L3.5 6L5.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    // One stem forking into two legs: take part of a group off into a group of
+    // its own. Not `dependency` (a root box over two child boxes, a relation).
+    split: {
+      outline: `<path d="M8 2V6.5M8 6.5L4 10.5V14M8 6.5L12 10.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M8 2V6.5M8 6.5L4 10.5V14M8 6.5L12 10.5V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     },
     // Downward arrow into a tray (outline style: shaft + arrowhead + open U-tray).
     download: {

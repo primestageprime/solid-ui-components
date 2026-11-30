@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **`Icon`** — added a `split` glyph (actions group): one stem forking into two legs, for taking part of a group off into a group of its own (Thorcasting payroll role cards).
+
 ## 0.262.0 — 2026-11-26
 
 ### Added
