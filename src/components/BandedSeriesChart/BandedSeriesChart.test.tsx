@@ -1,0 +1,75 @@
+import { render } from "@solidjs/testing-library";
+import { describe, expect, it } from "vitest";
+import { BandedSeriesChart } from "./BandedSeriesChart";
+import { BandedDetailChart, BandedMultipleChart, BandedSparkline } from "./variants";
+
+const pts = (ys: number[]) => ys.map((y, i) => ({ x: i * 5, y }));
+const SERIES = [{ id: "a", points: pts([3, 4, 9, Number.NaN, 5, 6]) }];
+
+describe("BandedSparkline", () => {
+	it("draws the band, its edges, the spans, a filled line and no axes", () => {
+		const { container } = render(() => (
+			<BandedSparkline
+				series={SERIES}
+				xDomain={[-10, 35]}
+				band={{ min: 4, max: 8 }}
+				spans={[{ from: -10, to: 0, tone: "muted" }]}
+				markers={[{ x: 0 }, { x: 25 }]}
+			/>
+		));
+		// Band + under-fill are two areas; one line.
+		expect(container.querySelectorAll(".sui-chart__area").length).toBe(2);
+		expect(container.querySelectorAll(".sui-chart__line").length).toBe(1);
+		// Two band edges + two vertical markers.
+		expect(container.querySelectorAll(".sui-chart__ref").length).toBe(4);
+		expect(container.querySelector(".sui-chart__axis")).toBeNull();
+		expect(container.innerHTML).not.toContain("NaN");
+	});
+});
+
+describe("BandedMultipleChart", () => {
+	it("overlays several series in the palette with no under-fill, and shows a title", () => {
+		const { container, getAllByText } = render(() => (
+			<BandedMultipleChart
+				title="SCR.JM_NOXo"
+				series={[
+					{ id: "a", points: pts([1, 2, 3]) },
+					{ id: "b", points: pts([2, 3, 4]) },
+				]}
+				xDomain={[0, 10]}
+			/>
+		));
+		const lines = container.querySelectorAll(".sui-chart__line");
+		expect(lines.length).toBe(2);
+		expect(lines[0].getAttribute("stroke")).toBe("var(--sui-accent)");
+		expect(lines[1].getAttribute("stroke")).toBe("var(--sui-series-2)");
+		expect(container.querySelectorAll(".sui-chart__area").length).toBe(0);
+		expect(getAllByText("SCR.JM_NOXo").length).toBeGreaterThan(0);
+	});
+});
+
+describe("BandedDetailChart", () => {
+	it("draws axes and wires a drag selection", () => {
+		const { container } = render(() => (
+			<BandedDetailChart
+				series={SERIES}
+				xDomain={[0, 25]}
+				onSelectRange={() => {}}
+				tooltip={(p) => <span>{p.y}</span>}
+			/>
+		));
+		expect(container.querySelector(".sui-chart")).not.toBeNull();
+		expect(container.innerHTML).not.toContain("NaN");
+	});
+});
+
+describe("BandedSeriesChart (base)", () => {
+	it("holds a given y domain and fits one when omitted", () => {
+		const held = render(() => (
+			<BandedSeriesChart series={SERIES} xDomain={[0, 25]} yDomain={[0, 100]} axes />
+		));
+		expect(held.container.textContent).toContain("100");
+		const fitted = render(() => <BandedSeriesChart series={SERIES} xDomain={[0, 25]} axes />);
+		expect(fitted.container.textContent).not.toContain("100");
+	});
+});

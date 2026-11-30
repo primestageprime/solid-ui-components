@@ -75,4 +75,13 @@ describe("ThreePanelLayout curried variants", () => {
     expect(style(wide.container.firstElementChild)).toContain("--sui-three-panel-aside-max: none");
     expect(wide.container.querySelector(".sui-three-panel__right--flush")).not.toBeNull();
   });
+
+  it("ListDetailThreePanel rightWidth=\"strip\" is the 24px flush strip of a shut CollapsiblePanel", () => {
+    const strip = render(() => (
+      <ListDetailThreePanel rightWidth="strip" leftPanel={<div>l</div>} centerPanel={<div>c</div>} rightPanel={<div>r</div>} />
+    ));
+    const style = strip.container.firstElementChild!.getAttribute("style") ?? "";
+    expect(style).toContain(`${W.wideList} 1fr ${W.strip}`);
+    expect(strip.container.querySelector(".sui-three-panel__right--flush")).not.toBeNull();
+  });
 });

@@ -27,11 +27,13 @@ export const StandardThreePanel: Component<ThreePanelLayoutDataProps> =
   });
 
 /** How wide the right panel of `ListDetailThreePanel` is: `narrow` is the 240 context pane, `wide` a
- *  time + text log column (`clamp(320px, 28vw, 440px)`, panel padding dropped, stacked asides uncapped). */
-export type ListDetailRightWidth = "narrow" | "wide";
+ *  time + text log column (`clamp(320px, 28vw, 440px)`, panel padding dropped, stacked asides uncapped),
+ *  `strip` the 24px a shut `CollapsiblePanel` draws (flush), so a page can collapse its right panel by
+ *  switching `wide` ↔ `strip` as the panel opens and shuts. */
+export type ListDetailRightWidth = "narrow" | "wide" | "strip";
 
 export interface ListDetailThreePanelProps extends ThreePanelLayoutDataProps {
-  /** Right panel width as configuration, not a new variant: `narrow` (default, 240) or `wide` (a log column). */
+  /** Right panel width as configuration, not a new variant: `narrow` (default, 240), `wide` (a log column) or `strip` (a shut CollapsiblePanel). */
   rightWidth?: ListDetailRightWidth;
 }
 
@@ -41,14 +43,15 @@ export interface ListDetailThreePanelProps extends ThreePanelLayoutDataProps {
 export const ListDetailThreePanel: Component<ListDetailThreePanelProps> = (props) => {
   const [own, rest] = splitProps(props, ["rightWidth"]);
   const wide = () => own.rightWidth === "wide";
+  const strip = () => own.rightWidth === "strip";
   return (
     <ThreePanelLayout
       {...mergeProps(rest, {
         height: "100%",
         leftPanelWidth: W.wideList,
-        get rightPanelWidth() { return wide() ? W.logContext : W.context; },
-        get rightPanelFlush() { return wide(); },
-        get asideMaxHeight() { return wide() ? "none" : undefined; },
+        get rightPanelWidth() { return wide() ? W.logContext : strip() ? W.strip : W.context; },
+        get rightPanelFlush() { return wide() || strip(); },
+        get asideMaxHeight() { return wide() || strip() ? "none" : undefined; },
       })}
     />
   );
