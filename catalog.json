@@ -6754,7 +6754,7 @@
     "showcase": "#/icon",
     "since": "0.104.0",
     "file": "src/components/Icon/Icon.tsx",
-    "line": 600
+    "line": 608
   },
   {
     "name": "createKbd",
@@ -15264,7 +15264,7 @@
     "showcase": "#/icon",
     "since": "v0.6.0",
     "file": "src/components/Icon/Icon.tsx",
-    "line": 559
+    "line": 567
   },
   {
     "name": "IconClusterRow",
@@ -15803,7 +15803,7 @@
     "showcase": "#/icon",
     "since": "0.104.0",
     "file": "src/components/Icon/Icon.tsx",
-    "line": 608
+    "line": 616
   },
   {
     "name": "InlineSubtleDropdown",
