@@ -47,3 +47,97 @@ moves to `docs/adr/` first.
 - `AGENT_GUIDE.md` § *Unstable exports* / `COMPONENTS.md` § *Unstable exports*
   — before adding to or promoting from `/unstable`, or exporting something
   from the root that belongs there instead.
+
+## Conventions — how SUI does common controls
+
+Every PrimeStage SolidJS app (thorcasting-ui, jtf-ui and the rest) builds
+its UI from SUI, and each app's CLAUDE.md points here. The aim is that the
+same kind of control always looks and behaves the same, in every app, without
+anyone spelling it out in a brief. When you need a control, do it the way SUI
+already does it. Don't invent a new pattern.
+
+### Finding the component
+
+1. `npm run find -- "<what it does>"` (search by what it does, not by the name
+   you imagined; needs `npm install`). Or read `catalog-index.md`: one line
+   per component, `variants:` lists its curried names.
+2. Take the **largest** component that covers the need: a strip before its
+   fields, a table before table parts, `FilterableTable` before `BaseTable`.
+3. Copy an existing usage. The showcase (`dev/showcases/`, `npm run dev`) and
+   the apps' call sites show how a component is meant to be wired.
+4. Apps use **curried variants only**: never a `create*` factory, a `style`
+   prop, raw HTML or a CSS file. A variant that's missing is added here.
+
+### Which component for which input
+
+| Need | Use |
+|---|---|
+| How much: one amount, a min/typical/max range, or units x price | `AmountStrip` and its variants (`HoursAmountStrip`, `SeatsAmountStrip`, …) |
+| Hourly pay (rate, hours a week, derived annual) | `HourlyWageAmountStrip` |
+| When it pays (annual … once, with its anchor day) | `CadenceStrip` |
+| A start/end window, either side open | `WindowStrip` (`StartWindowStrip`, `EndWindowStrip`) |
+| How a count grows each period | `GrowthStrip` |
+| A name or label | `LabelStrip`, or `NameInput` alone |
+| A money field on its own | A sized `CurrencyInput10K` / `1M` / `100M` / `1B`, named by the ceiling |
+| Money whose arrows step by a set amount | `CurrencyInputByOnes` / `ByTens` / `ByHundreds` / `ByThousands` / `ByScale` |
+| A count on its own | `CountInput100` / `CountInput10K` |
+| Any other bounded number | `ThemedNumberInput` with `maxValue` |
+| A headline figure edited in place | `BigNumberInput` |
+| min/typical/max money outside a strip | `RangeAmountGroup` |
+| "Every N days/weeks/months" | `IntervalInput` |
+| A bounded value where the position matters | `Slider` (prints its own value; `editable` to type it) |
+| Typed readouts in a slider's `valueLabel` | `SliderField` (with `prefix` / `suffix` for the unit) |
+| A vertical value with an allowed range and a prior mark | `MarkedSlider` / `ContinuousMarkedSlider` |
+| On/off | `Toggle` / `TruthToggle`; `Checkbox` or `CheckboxField` for checklists |
+| One of a small fixed set | `SegmentedInput` / `SegmentedControl` |
+| One or many from a list | `Select`; `Combobox` to search or create; `Dropdown` for an editable name that also picks |
+| A filter by category | `MultiSelectFilter`; text search is `QuickFilter` |
+| A date, or a date range | `DatePicker`, `DateRangePicker` |
+| Days of the week or month, months of the year | `DayOfWeekPicker`, `DayOfMonthPicker`, `MonthOfYearPicker` |
+
+Rules these share:
+
+- **A number field never stretches to fill its column.** It is sized to the
+  widest value it can hold (`internal/fieldWidth`), so it states its ceiling:
+  a sized variant, or `maxValue`. Its digits are tabular.
+- **Arrows move one step; Shift and PageUp/PageDown move 10×.** A money field
+  people step with the arrows uses a stepped variant (`CurrencyInputBy*`), so
+  an arrow never makes a stray one-cent edit.
+- **Check a field's unit before wiring it.** The strips edit integer cents
+  (`AmountValue`, `HourlyWageValue`); a `Slider` keeps the caller's own units
+  and formats nothing itself, so the caller passes `format`.
+- **A range is `start` / `end`** in props, and start never passes end.
+
+### Chips, disclosure and removal
+
+- A free-text or `key:value` tag, removable: `TagPill`. A status enum:
+  `StatusChip` (editable) or `StatusChipDisplay`. A count with a label:
+  `CountChip`. A row of many chips or compact controls sits in `ChipGrid`.
+- Collapse: `CollapsibleSection` for a section, `CollapsiblePanel` for a
+  side rail, `HeightReveal` for an animated body. The chevron is a
+  `DisclosureButton` with a `chevron-*` `Icon`, `aria-expanded` and an
+  "Expand X" / "Collapse X" label; a row with nothing to disclose keeps the
+  slot with `ReservedDisclosureButton` so labels line up.
+- A glyph-only action in a row (remove ✕ is `Icon name="close"`):
+  `GlyphSlotGhostButton`, or `ReservedGlyphSlotButton` to hold the space when
+  there is no action. `IconOnlyButton` for a standalone icon action.
+
+### Layout
+
+- `Stack` / `Row` and their curried variants (`SpreadRow`, `WrapRow`,
+  `ActionWrapRow`, `FillColumn`, `ViewportColumn`, …). Never a `style` gap.
+- Blocks that sit side by side and stack when narrow: `AutoStackRow`, or
+  `FormComposite` for a form built that way. A strip lays out horizontally
+  and wraps when the row is full.
+
+### Adding a missing piece
+
+Missing pieces are added **here**, never built in the app:
+
+1. Check for overlap first: `npm run find`, plus the composed components the
+   app already has. Prefer a variant of an existing component to a new one.
+2. Scaffold with `npm run new:variant` / `new:component` / `new:bench`, export
+   from `src/index.ts` (or `/unstable`), and name it by shape, not domain.
+3. A new component or variant waits for Peter's confirmation (AGENT_GUIDE
+   § *The #2 Rule*). A variant of an existing factory for a real app screen
+   is the normal path; a new Primitive needs the 3-line justification.
