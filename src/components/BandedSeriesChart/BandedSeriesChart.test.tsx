@@ -25,6 +25,14 @@ describe("BandedSparkline", () => {
 		expect(container.querySelector(".sui-chart__axis")).toBeNull();
 		expect(container.innerHTML).not.toContain("NaN");
 	});
+
+	it("keeps a fixed height at any width instead of scaling with its row", () => {
+		const { container } = render(() => <BandedSparkline series={SERIES} xDomain={[0, 25]} />);
+		const root = container.querySelector(".sui-chart") as HTMLElement;
+		expect(root.classList.contains("sui-chart--fill")).toBe(true);
+		expect(root.classList.contains("sui-chart--responsive")).toBe(false);
+		expect(root.style.height).toBe("64px");
+	});
 });
 
 describe("BandedMultipleChart", () => {
@@ -79,5 +87,14 @@ describe("BandedSeriesChart (base)", () => {
 		expect(held.container.textContent).toContain("100");
 		const fitted = render(() => <BandedSeriesChart series={SERIES} xDomain={[0, 25]} axes />);
 		expect(fitted.container.textContent).not.toContain("100");
+	});
+});
+
+describe("BandedMultipleChart sizing", () => {
+	it("is 180px tall at the width of its cell, one unit per px like the detail chart", () => {
+		const { container } = render(() => <BandedMultipleChart series={SERIES} xDomain={[0, 25]} />);
+		const root = container.querySelector(".sui-chart") as HTMLElement;
+		expect(root.classList.contains("sui-chart--fill")).toBe(true);
+		expect(root.style.height).toBe("180px");
 	});
 });

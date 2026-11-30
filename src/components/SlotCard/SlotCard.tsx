@@ -204,6 +204,9 @@ interface SlotCardConfig {
   accent?: boolean;
   corner?: boolean;
   removable?: boolean;
+  /** Show the remove ✕ at rest instead of only on hover or focus: for a short
+   *  list of kept items where removing is a main act, not a stray one. */
+  removeShown?: boolean;
   /** Join the present slots of a multi-slot group with a muted `·` (e.g.
    *  "2026-10-01 · 17.0h"), so the client passes each value separately rather
    *  than pre-joining a string. The separator sheds with the slot after it. */
@@ -330,7 +333,7 @@ function createSlotCard(config: SlotCardConfig) {
           <Show when={config.removable && props.onRemove}>
             <button
               type="button"
-              class="sui-slot-card__remove"
+              class={`sui-slot-card__remove${config.removeShown ? " sui-slot-card__remove--shown" : ""}`}
               title="Remove"
               aria-label="Remove"
               onClick={(e) => { e.stopPropagation(); props.onRemove?.(); }}
@@ -449,7 +452,7 @@ export const TitleMetaCount = createSlotCard({
 // TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a
 // colour Dot keying it to a chart series), a note line saying what was kept,
 // a `date · duration · string` meta line, a trailing action (e.g. Open) and a
-// remove ✕. The meta line is prio 2 and its string sheds first (prio 3).
+// remove ✕, shown at rest because removing a kept item is a main act. The meta line is prio 2 and its string sheds first (prio 3).
 export const TitleNoteMetaRemovable = createSlotCard({
   rows: [
     [["name"]],
@@ -464,6 +467,7 @@ export const TitleNoteMetaRemovable = createSlotCard({
   ],
   dotSeparated: true,
   removable: true,
+  removeShown: true,
   action: true,
 });
 

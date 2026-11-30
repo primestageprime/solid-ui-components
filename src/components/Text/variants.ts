@@ -153,6 +153,20 @@ export const MonoValue = createText({
   style: { "font-family": '"JetBrains Mono", "Fira Code", monospace' },
 });
 
+/** `MonoValue` sized down to sit beside a muted label in a dense row: a
+ *  tile's foot of stats, a facts grid. The primary colour at 0.85rem, weight
+ *  500, tabular figures, one line. `MonoValue` is a 1.5rem readout. */
+export const CompactMonoValue = createText({
+  variant: "value",
+  style: {
+    "font-family": '"JetBrains Mono", "Fira Code", monospace',
+    "font-size": "0.85rem",
+    "font-weight": "500",
+    "font-variant-numeric": "tabular-nums",
+    "white-space": "nowrap",
+  },
+});
+
 // Preformatted mono dump — for JSON/debug output beneath cards
 export const MonoDump = createText({
   variant: "value",
@@ -377,6 +391,14 @@ export const InlineUnits = createText({
 // Semantic headings — h1/h2/h3, all use the `title` variant for typography
 // and let the consumer pick the right semantic level for their document tree.
 export const PageTitle = createText({ variant: "title", as: "h1" });
+/** The name of the one record a detail view is about (a vessel call, a run):
+ *  `variant="title"` as an `<h2>` at 1.25rem on a 1.2 line. The title
+ *  variant is 0.875rem, a section heading's size, too small to lead a view. */
+export const RecordTitle = createText({
+  variant: "title",
+  as: "h2",
+  style: { "font-size": "1.25rem", "line-height": "1.2" },
+});
 export const SectionTitle = createText({ variant: "title", as: "h2" });
 export const SubsectionTitle = createText({ variant: "title", as: "h3" });
 export const TopicTitle = createText({ variant: "title", as: "h4" });

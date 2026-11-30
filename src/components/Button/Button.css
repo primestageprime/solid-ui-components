@@ -41,11 +41,22 @@
 
 /* Tone matrix — orthogonal to variant. Mirrors the accent/outline/muted
    trio used by the inline button factories in dside-ui. */
-.sui-btn--tone-accent {
+/* The filled tone is lifted to (0,2,0), as `--pill` is: the theme's own
+   `.sui-btn` rule sits at (0,1,0) and is injected after this file, so at
+   (0,1,0) the fill lost to the theme's elevated background and the tone read
+   as a plain button. Hover stays filled (a shade darker, as `--primary`
+   does), because a picked chip that turns into a tint under the pointer reads
+   as unpicked; (0,4,0) beats the theme's `.sui-btn:hover:not(:disabled)`. */
+.sui-btn.sui-btn--tone-accent {
   border: 1px solid var(--sui-accent);
   background: var(--sui-accent);
   color: var(--sui-bg-deep, #001018);
   font-weight: 500;
+}
+.sui-btn.sui-btn--tone-accent:hover:not(:disabled) {
+  border-color: var(--sui-accent-dim);
+  background: var(--sui-accent-dim);
+  color: var(--sui-on-accent, #ffffff);
 }
 .sui-btn--tone-outline {
   border: 1px solid var(--sui-accent);

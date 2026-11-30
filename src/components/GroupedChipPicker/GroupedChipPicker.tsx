@@ -1,22 +1,26 @@
 // ============================================
 // GroupedChipPicker — Composite (Depth 2), zero CSS.
 // Tags: shows:chip, shows:count, does:multi-select, does:toggle, data:grouped, role:control
-// Composes NarrowStack + WrapRow + ClusterRow + SmallGhostButton (`active`,
+// Composes NarrowStack + WrapRow + SmallButton (`tone="accent"` while picked,
 // `aria-pressed`) + TextSublabel.
 //
-// A two-tier quick-select over grouped items: a row of GROUP chips, then one
-// labelled row of MEMBER chips for each selected group, in group order. The
-// groups only FILTER which member chips show; the picked members are their own
-// state, so dropping a group hides its chips but keeps its picks. A group chip
-// shows how many of its members are picked (`label (n/total)`) while it is
-// selected or has any picked. Fully controlled: the caller owns both lists.
+// A two-tier quick-select over grouped items: a row of GROUP chips, then ONE
+// wrapping row of the MEMBER chips of every selected group, in group order.
+// The groups only FILTER which member chips show; the picked members are
+// their own state, so dropping a group hides its chips but keeps its picks. A
+// group chip shows how many of its members are picked (`label (n/total)`)
+// while it is selected or has any picked. A member whose label also names a
+// member of another group carries its group's label (`THC · FID`), so the one
+// row never shows two chips that read the same. A picked chip is filled with
+// the accent; an unpicked one is a bordered chip. Fully controlled: the
+// caller owns both lists.
 // ============================================
 import { For, Show, createMemo } from "solid-js";
 import type { Component } from "solid-js";
-import { SmallGhostButton } from "../Button/variants";
-import { ClusterRow, NarrowStack, WrapRow } from "../Layout/variants";
+import { SmallButton } from "../Button/variants";
+import { NarrowStack, WrapRow } from "../Layout/variants";
 import { TextSublabel } from "../Text/variants";
-import { filter, length, some } from "../../fn";
+import { filter, flatMap, groupBy, length, map, some } from "../../fn";
 
 /** One pickable member of a group. `label` falls back to `value`. */
 export interface GroupedChipMember {
@@ -33,7 +37,7 @@ export interface GroupedChipGroup {
 
 export interface GroupedChipPickerProps {
 	groups: readonly GroupedChipGroup[];
-	/** Keys of the selected groups; each gets a row of its members. */
+	/** Keys of the selected groups; their members share one row. */
 	selectedGroups: readonly string[];
 	/** Values of the picked members, across every group. */
 	selectedMembers: readonly string[];
@@ -43,57 +47,76 @@ export interface GroupedChipPickerProps {
 	onMemberToggle: (value: string) => void;
 	/** Accessible name of the group row. Default "Groups". */
 	groupsLabel?: string;
-	/** Shown in place of the member rows while no group is selected. */
+	/** Accessible name of the member row. Default "Members". */
+	membersLabel?: string;
+	/** Shown in place of the member row while no group is selected. */
 	emptyHint?: string;
 }
 
 const has = (xs: readonly string[], x: string): boolean => some((y: string) => y === x, xs);
 const memberLabel = (m: GroupedChipMember): string => m.label ?? m.value;
 
+/** A member chip as drawn: its value, and its label with the group named when the label repeats across groups. */
+interface MemberChip {
+	value: string;
+	text: string;
+}
+
+/** The member chips of the selected groups, in group order. A label shared with a member of ANY other group names its group, so a chip reads the same whichever groups are shown. */
+const memberChips = (
+	groups: readonly GroupedChipGroup[],
+	selected: readonly string[],
+): MemberChip[] => {
+	const all = flatMap((g: GroupedChipGroup) => map((m: GroupedChipMember) => ({ g, m }), g.members), groups);
+	const groupsOf = groupBy(({ m }: { m: GroupedChipMember }) => memberLabel(m), all);
+	const repeats = (label: string): boolean =>
+		new Set(map(({ g }: { g: GroupedChipGroup }) => g.key, groupsOf.get(label) ?? [])).size > 1;
+	return map(
+		({ g, m }: { g: GroupedChipGroup; m: GroupedChipMember }) => ({
+			value: m.value,
+			text: repeats(memberLabel(m)) ? `${memberLabel(m)} · ${g.label}` : memberLabel(m),
+		}),
+		filter(({ g }: { g: GroupedChipGroup }) => has(selected, g.key), all),
+	);
+};
+
 export const GroupedChipPicker: Component<GroupedChipPickerProps> = (props) => {
 	const picked = (g: GroupedChipGroup): number =>
 		length(filter((m: GroupedChipMember) => has(props.selectedMembers, m.value), g.members));
 	const isSelected = (key: string): boolean => has(props.selectedGroups, key);
-	const rows = createMemo(() => filter((g: GroupedChipGroup) => isSelected(g.key), props.groups));
+	const chips = createMemo(() => memberChips(props.groups, props.selectedGroups));
 	return (
 		<NarrowStack>
 			<WrapRow role="group" aria-label={props.groupsLabel ?? "Groups"}>
 				<For each={props.groups}>
 					{(g) => (
-						<SmallGhostButton
-							active={isSelected(g.key)}
+						<SmallButton
+							tone={isSelected(g.key) ? "accent" : undefined}
 							aria-pressed={isSelected(g.key)}
 							onClick={() => props.onGroupToggle(g.key)}
 						>
 							{isSelected(g.key) || picked(g) > 0 ? `${g.label} (${picked(g)}/${g.members.length})` : g.label}
-						</SmallGhostButton>
+						</SmallButton>
 					)}
 				</For>
 			</WrapRow>
 			<Show
-				when={rows().length > 0}
+				when={chips().length > 0}
 				fallback={<Show when={props.emptyHint}>{(h) => <TextSublabel>{h()}</TextSublabel>}</Show>}
 			>
-				<For each={rows()}>
-					{(g) => (
-						<ClusterRow>
-							<TextSublabel>{g.label}</TextSublabel>
-							<WrapRow role="group" aria-label={`${g.label} members`}>
-								<For each={g.members}>
-									{(m) => (
-										<SmallGhostButton
-											active={has(props.selectedMembers, m.value)}
-											aria-pressed={has(props.selectedMembers, m.value)}
-											onClick={() => props.onMemberToggle(m.value)}
-										>
-											{memberLabel(m)}
-										</SmallGhostButton>
-									)}
-								</For>
-							</WrapRow>
-						</ClusterRow>
-					)}
-				</For>
+				<WrapRow role="group" aria-label={props.membersLabel ?? "Members"}>
+					<For each={chips()}>
+						{(c) => (
+							<SmallButton
+								tone={has(props.selectedMembers, c.value) ? "accent" : undefined}
+								aria-pressed={has(props.selectedMembers, c.value)}
+								onClick={() => props.onMemberToggle(c.value)}
+							>
+								{c.text}
+							</SmallButton>
+						)}
+					</For>
+				</WrapRow>
 			</Show>
 		</NarrowStack>
 	);

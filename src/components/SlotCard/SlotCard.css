@@ -69,6 +69,11 @@
   opacity: 1;
 }
 
+/* removeShown: the ✕ is there at rest, at the hover strength. */
+.sui-slot-card__remove--shown {
+  opacity: 0.6;
+}
+
 /* Accent rail — a tone-colored left border. Base reserves the space so the
    card doesn't shift when a tone is applied. */
 .sui-slot-card__accent {

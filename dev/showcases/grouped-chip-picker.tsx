@@ -1,11 +1,13 @@
-// GroupedChipPicker — groups filter which member chips show; the picked
-// members are their own state (drop FID and FID_THC stays picked).
+// GroupedChipPicker — groups filter which member chips show, all in one row;
+// the picked members are their own state (drop FID and FID_THC stays picked).
+// THC and NO repeat across instruments, so those chips name theirs.
 import { type Component, createSignal } from "solid-js";
 import { GroupedChipPicker, type GroupedChipGroup } from "../../src/components/GroupedChipPicker";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 
 const GROUPS: GroupedChipGroup[] = [
-	{ key: "FTIR.O", label: "FTIR.O", members: ["NO", "NO2", "N2O", "NH3"].map((m) => ({ value: `FTIR.O_${m}`, label: m })) },
+	{ key: "FTIR.I", label: "FTIR.I", members: ["NO", "THC", "H2O"].map((m) => ({ value: `FTIR.I_${m}`, label: m })) },
+	{ key: "FTIR.O", label: "FTIR.O", members: ["NO", "NO2", "N2O", "NH3", "THC"].map((m) => ({ value: `FTIR.O_${m}`, label: m })) },
 	{ key: "SCR", label: "SCR", members: ["NOXo", "O2o", "Ti"].map((m) => ({ value: `SCR.JM_${m}`, label: m })) },
 	{ key: "FID", label: "FID", members: [{ value: "FID_THC", label: "THC" }] },
 	{ key: "DPF", label: "DPF", members: ["Pi", "Po", "dP"].map((m) => ({ value: `DPF_${m}`, label: m })) },
@@ -28,6 +30,7 @@ export const GroupedChipPickerShowcase: Component = () => {
 					onGroupToggle={(k) => setGroups(toggle(groups(), k))}
 					onMemberToggle={(v) => setMembers(toggle(members(), v))}
 					groupsLabel="Instruments"
+					membersLabel="Metrics"
 					emptyHint="Pick an instrument to choose its metrics."
 				/>
 			</div>

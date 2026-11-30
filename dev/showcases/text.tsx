@@ -32,6 +32,8 @@ import {
   SuccessBody,
   TextValueHighlightSm,
   TopicTitle,
+  RecordTitle,
+  CompactMonoValue,
   VerticalAxisTitle,
   WarningBody,
 } from "../../src/components/Text";
@@ -40,6 +42,8 @@ import { Stack } from "../../src/components/Layout/Stack";
 // Every remaining curried variant, rendered as its own name.
 const REMAINING: Array<[string, Component<{ children: JSX.Element }>]> = [
   ["TopicTitle", TopicTitle],
+  ["RecordTitle", RecordTitle],
+  ["CompactMonoValue", CompactMonoValue],
   ["EmphasisBody", EmphasisBody],
   ["AccentEmphasisBody", AccentEmphasisBody],
   ["SuccessBody", SuccessBody],

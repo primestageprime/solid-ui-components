@@ -104,7 +104,9 @@ describe("SlotCard", () => {
     ));
     expect(getByText("First 4h · all metrics")).toBeTruthy();
     getByText("Open").click();
-    (container.querySelector(".sui-slot-card__remove") as HTMLElement).click();
+    const remove = container.querySelector(".sui-slot-card__remove") as HTMLElement;
+    expect(remove.classList.contains("sui-slot-card__remove--shown")).toBe(true);
+    remove.click();
     expect(hits).toEqual(["open", "remove"]);
   });
 

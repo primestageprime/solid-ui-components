@@ -4,13 +4,14 @@
 import type { Component } from "solid-js";
 import { type BandedSeriesChartDataProps, createBandedSeriesChart } from "./BandedSeriesChart";
 
-/** A sparkline in a tile: no axes, a fill under a lone series, 320×64 viewBox. */
+/** A sparkline in a tile: no axes, a fill under a lone series, 64px tall, filling its row. */
 export const BandedSparkline: Component<BandedSeriesChartDataProps> = createBandedSeriesChart({
 	width: 320,
 	height: 64,
 	axes: false,
 	fillUnder: true,
 	strokeWidth: 1.25,
+	fixedHeight: true,
 });
 
 /** A readout with axes and grid, drawn at the measured size of its parent (give the parent a height). */
@@ -23,11 +24,12 @@ export const BandedDetailChart: Component<BandedSeriesChartDataProps> = createBa
 	fill: true,
 });
 
-/** One of a set of small multiples: axes, no fill, so overlaid series stay legible. */
+/** One of a set of small multiples: axes, no fill, so overlaid series stay legible; 180px tall, filling its cell, with the detail chart's text size. */
 export const BandedMultipleChart: Component<BandedSeriesChartDataProps> = createBandedSeriesChart({
 	width: 480,
 	height: 180,
 	axes: true,
 	fillUnder: false,
 	strokeWidth: 1.25,
+	fixedHeight: true,
 });

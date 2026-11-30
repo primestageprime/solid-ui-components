@@ -95,6 +95,8 @@ export interface BandedSeriesChartProps {
 	margin?: Partial<Margin>;
 	/** Draw at the measured size of a parent with a definite height, instead of scaling a viewBox. */
 	fill?: boolean;
+	/** Draw at the measured width of the parent and exactly `height` px tall, one unit per px, so a strip keeps its height in any row and its text and strokes their natural size. */
+	fixedHeight?: boolean;
 }
 
 export interface BandedSeriesChartOverrides {
@@ -105,6 +107,7 @@ export interface BandedSeriesChartOverrides {
 	strokeWidth?: number;
 	margin?: Partial<Margin>;
 	fill?: boolean;
+	fixedHeight?: boolean;
 }
 
 export type BandedSeriesChartDataProps = Omit<
@@ -148,8 +151,9 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 
 	return (
 		<Chart
-			responsive={!props.fill}
-			fill={props.fill}
+			responsive={!props.fill && !props.fixedHeight}
+			fill={props.fill || props.fixedHeight}
+			style={props.fixedHeight ? { height: `${props.height}px` } : undefined}
 			width={props.width}
 			height={props.height}
 			xDomain={local.xDomain}

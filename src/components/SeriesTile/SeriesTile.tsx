@@ -3,7 +3,7 @@
 // Tags: shows:card, shows:sparkline, data:time-series, does:click
 // Composes CardSurface's shape (Surface) + NarrowStack + SpreadRow +
 // ClusterRow + TextLabel + TextSublabel + WarningBadge / ViolationBadge /
-// InfoBadge + MonoValue.
+// InfoBadge + CompactMonoValue.
 //
 // One series in a grid of them: a heading (name, then a sublabel such as
 // label · unit), an optional flag at the top right, the chart the caller
@@ -16,7 +16,7 @@ import type { Component } from "solid-js";
 import { InfoBadge, ViolationBadge, WarningBadge } from "../Badge/variants";
 import { ClusterRow, NarrowStack, SpreadRow } from "../Layout/variants";
 import { Surface } from "../Surface/Surface";
-import { MonoValue, TextLabel, TextSublabel } from "../Text/variants";
+import { CompactMonoValue, TextLabel, TextSublabel } from "../Text/variants";
 
 /** A flag at the tile's top right. `violation` for a hard limit crossed, `warning` for a soft one, `info` for a note (no data). */
 export interface SeriesTileFlag {
@@ -100,7 +100,7 @@ export const SeriesTile: Component<SeriesTileProps> = (props) => {
 						{(s) => (
 							<ClusterRow>
 								<TextSublabel>{s.label}</TextSublabel>
-								<MonoValue>{s.value}</MonoValue>
+								<CompactMonoValue>{s.value}</CompactMonoValue>
 							</ClusterRow>
 						)}
 					</For>
