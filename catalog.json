@@ -1995,6 +1995,35 @@
     "line": 27
   },
   {
+    "name": "CalendarDayGrid",
+    "depth": 2,
+    "kind": "composite",
+    "family": "CalendarDayGrid",
+    "tags": [
+      "shows:calendar",
+      "shows:grid",
+      "shows:progress",
+      "does:select",
+      "does:hover",
+      "data:schedule",
+      "role:panel"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composed (Depth 2, owns `CalendarDayGrid.css`, composes `ClientTag`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a day's schedule per person read against a clock; the HUD stacks one per day inside its day accordion.",
+    "notes": null,
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/CalendarDayGrid/CalendarDayGrid.tsx",
+    "line": 98
+  },
+  {
     "name": "CandlestickRenderer",
     "depth": 1,
     "kind": "primitive",
