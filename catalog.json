@@ -3068,6 +3068,39 @@
     "line": 389
   },
   {
+    "name": "ClampedSegmentedTabs",
+    "depth": 1,
+    "kind": "variant",
+    "family": "SegmentedTabs",
+    "tags": [
+      "shows:tabs",
+      "does:select",
+      "does:toggle",
+      "data:enum",
+      "role:header"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createSegmentedTabs",
+      "overrides": "{ wrap: false }"
+    },
+    "overrides": [
+      "size",
+      "wrap"
+    ],
+    "dataProps": "SegmentedTabsDataProps",
+    "summary": "`wrap={false}`.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "ranges where running off the end should stop, not loop.",
+    "notes": "Clamping arrow keys: Left at the first tab and Right at the last do nothing.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/SegmentedTabs/variants.ts",
+    "line": 19
+  },
+  {
     "name": "ClampedText",
     "depth": 1,
     "kind": "variant",
@@ -3097,6 +3130,33 @@
     "since": "0.225.0",
     "file": "src/components/ClampedText/variants.ts",
     "line": 10
+  },
+  {
+    "name": "ClientTag",
+    "depth": 2,
+    "kind": "composite",
+    "family": "Badge",
+    "tags": [
+      "shows:chip",
+      "shows:badge",
+      "does:view",
+      "data:scalar",
+      "role:inline"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composed (Depth 2, `src/components/Badge/ClientTag.tsx`; owns `ClientTag.css` as the same deliberate exception as `TagPill`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the client or project tag on a task row, a queue line or a calendar cell (diddit HUD).",
+    "notes": null,
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Badge/ClientTag.tsx",
+    "line": 40
   },
   {
     "name": "ClipBox",
@@ -3327,6 +3387,36 @@
     "since": null,
     "file": "src/components/CodeBlock/CodeBlock.tsx",
     "line": 18
+  },
+  {
+    "name": "Collapsible",
+    "depth": 1,
+    "kind": "variant",
+    "family": "HeightReveal",
+    "tags": [
+      "shows:panel",
+      "does:collapse",
+      "does:animate",
+      "data:boolean",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createHeightReveal",
+      "overrides": "{\n  keepMounted: true,\n}"
+    },
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Curried Variant of HeightReveal (`createHeightReveal({ keepMounted: true })`), zero CSS of its own.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the HUD queue item, an accordion section, a count group: anything collapsible whose content holds state.",
+    "notes": "Collapsible — a HeightReveal whose children STAY MOUNTED while shut. The base of the HUD's queue items, accordion sections and count groups: a reply draft typed into a closed item is still there when it opens again. Shut, the children are `inert`, `aria-hidden` and `visibility: hidden` (flipped when the close ends and when the open starts, by the same token), so keyboard focus cannot enter them. Props: `when`, `children`.",
+    "showcase": "#/collapsible",
+    "since": "Unreleased",
+    "file": "src/components/HeightReveal/variants.ts",
+    "line": 16
   },
   {
     "name": "CollapsiblePanel",
@@ -3932,6 +4022,39 @@
     "since": null,
     "file": "src/components/Chart/PinMarkers.variants.ts",
     "line": 10
+  },
+  {
+    "name": "CompactSegmentedTabs",
+    "depth": 1,
+    "kind": "variant",
+    "family": "SegmentedTabs",
+    "tags": [
+      "shows:tabs",
+      "does:select",
+      "does:toggle",
+      "data:enum",
+      "role:header"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createSegmentedTabs",
+      "overrides": "{ size: \"compact\" }"
+    },
+    "overrides": [
+      "size",
+      "wrap"
+    ],
+    "dataProps": "SegmentedTabsDataProps",
+    "summary": "`size=\"compact\"`.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a panel head beside its title.",
+    "notes": "Compact density for a panel head beside its title.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/SegmentedTabs/variants.ts",
+    "line": 15
   },
   {
     "name": "CompactSurface",
@@ -5556,7 +5679,7 @@
     "showcase": "#/chart-frame",
     "since": "0.185.0",
     "file": "src/components/ChartFrame/ChartFrame.tsx",
-    "line": 342
+    "line": 343
   },
   {
     "name": "createCheckbox",
@@ -6612,6 +6735,33 @@
     "since": null,
     "file": "src/components/SvgMarks/HatchPattern.tsx",
     "line": 74
+  },
+  {
+    "name": "createHeightReveal",
+    "depth": 1,
+    "kind": "factory",
+    "family": "HeightReveal",
+    "tags": [
+      "shows:panel",
+      "does:collapse",
+      "does:animate",
+      "data:boolean",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Factory: a reveal pre-configured with its Overrides.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Factory: a reveal pre-configured with its Overrides.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/HeightReveal/HeightReveal.tsx",
+    "line": 87
   },
   {
     "name": "createHighlightSegments",
@@ -7954,6 +8104,36 @@
     "since": null,
     "file": "src/components/SegmentedInput/SegmentedInput.tsx",
     "line": 207
+  },
+  {
+    "name": "createSegmentedTabs",
+    "depth": 1,
+    "kind": "factory",
+    "family": "SegmentedTabs",
+    "tags": [
+      "shows:tabs",
+      "does:select",
+      "does:toggle",
+      "data:enum",
+      "role:header"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "size",
+      "wrap"
+    ],
+    "dataProps": "SegmentedTabsDataProps",
+    "summary": "factory baking `size` / `wrap`; `tabs`/`value`/`onChange`/`label` stay runtime.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/SegmentedTabs/SegmentedTabs.tsx",
+    "line": 129
   },
   {
     "name": "createSlider",
@@ -14526,7 +14706,7 @@
   {
     "name": "HeightReveal",
     "depth": 1,
-    "kind": "primitive",
+    "kind": "variant",
     "family": "HeightReveal",
     "tags": [
       "shows:panel",
@@ -14536,7 +14716,10 @@
       "role:container"
     ],
     "tagsSource": "own",
-    "variantOf": null,
+    "variantOf": {
+      "factory": "createHeightReveal",
+      "overrides": ""
+    },
     "overrides": null,
     "dataProps": null,
     "summary": "Atomic (Depth 1).",
@@ -14544,11 +14727,11 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": "a collapsible body that should slide shut, such as ChartFrame's chart.",
-    "notes": null,
+    "notes": "The base: children unmount when the close ends.",
     "showcase": null,
     "since": "0.220.0",
     "file": "src/components/HeightReveal/HeightReveal.tsx",
-    "line": 48
+    "line": 167
   },
   {
     "name": "HighlightBody",
@@ -15208,7 +15391,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 321
+    "line": 322
   },
   {
     "name": "HUDTabs",
@@ -22082,6 +22265,39 @@
     "since": "0.213.0",
     "file": "src/components/SegmentedInput/SegmentedInput.tsx",
     "line": 62
+  },
+  {
+    "name": "SegmentedTabs",
+    "depth": 1,
+    "kind": "variant",
+    "family": "SegmentedTabs",
+    "tags": [
+      "shows:tabs",
+      "does:select",
+      "does:toggle",
+      "data:enum",
+      "role:header"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createSegmentedTabs",
+      "overrides": "{}"
+    },
+    "overrides": [
+      "size",
+      "wrap"
+    ],
+    "dataProps": "SegmentedTabsDataProps",
+    "summary": "Atomic (Depth 1).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the diddit HUD panel-head switches (chart range, whose block) and any small range/lane/filter toggle.",
+    "notes": "Underline segmented group, wrapping arrow keys. The HUD panel-head switch.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/SegmentedTabs/variants.ts",
+    "line": 11
   },
   {
     "name": "Select",

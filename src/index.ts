@@ -122,6 +122,7 @@ export * from "./components/Page";
 export * from "./components/Modal";
 export * from "./components/BottomSheet";
 export * from "./components/Tabs";
+export * from "./components/SegmentedTabs";
 export * from "./components/TabbedSidePanel";
 export * from "./components/ButtonGroup";
 export * from "./components/List";

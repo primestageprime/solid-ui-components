@@ -2428,6 +2428,13 @@ Where the constituents live (design decision — prefer siblings of existing fam
   - **RightDetailTabbedPanel** — `side="right"`, `tabsVariant="default"`. Use for: amygdala-ui's `/assets/:id/:edgeType` detail panel and similar right-anchored inspector panes.
   - **LeftNavTabbedPanel** — `side="left"`, `tabsVariant="default"`. Use for: symmetric left-anchored secondary navigation rails.
 
+## SegmentedTabs
+- **SegmentedTabs** — Atomic (Depth 1). A segmented group of `<button aria-pressed>` with an inset accent underline on the selected one (`inset 0 -2px 0 accent`, never a pill); the host is a `<fieldset>` named by a visually hidden `<legend>` (`label`), so it is NOT a `tablist` (use `Tabs` for panels). Arrow keys (Left/Right, Up/Down) move the selection and focus with a roving `tabindex`; Home/End jump; disabled tabs are skipped. The move is the pure `moveTabIndex(count, index, key, {wrap})` (laws: wrap makes Left/Right inverses everywhere; clamp makes them inverses away from the bounds and idempotent at them). Key props: `tabs` (array of `SegmentedTab`: `id`, `label`, `hint?`, `disabled?`), `value`, `onChange`, `label`. Tokens only; motion on `--sui-duration-reveal` / `--sui-ease`, which the themes zero under `prefers-reduced-motion`. Use for: the diddit HUD panel-head switches (chart range, whose block) and any small range/lane/filter toggle.
+  - **SegmentedTabs** — the default: wrapping arrow keys, default density.
+  - **CompactSegmentedTabs** — `size="compact"`. Use for: a panel head beside its title.
+  - **ClampedSegmentedTabs** — `wrap={false}`. Use for: ranges where running off the end should stop, not loop.
+  - **createSegmentedTabs** — factory baking `size` / `wrap`; `tabs`/`value`/`onChange`/`label` stay runtime.
+
 ## Tabs
 - **Tabs** — Tab bar with multiple style variants. Key props: `tabs` (array of `Tab`), `activeTab`, `onTabChange`, `variant` (`default`|`underline`|`boxed`|`pill`), `color` (`ColorVariant`), `orientation` (`"horizontal"`|`"vertical"`, default `"horizontal"` — vertical stacks tabs in a column, used by `TabbedSidePanel`). `Tab` interface supports optional `hint` (muted text after label, e.g., keyboard shortcut hints). Exports `TabStatus` type (`"warning" | "error"`). Use for: switching between views/panels.
 
