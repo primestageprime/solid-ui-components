@@ -49,6 +49,14 @@ describe("TaskStatusRow", () => {
     expect(since(container)).toBe("Not started");
   });
 
+  it("a stated kind is the one source of truth: 90% with a start time but kind todo renders Not started, no running text", () => {
+    const { container } = mount(task({ percent: 90, kind: "todo" }));
+    expect(container.querySelector(".sui-task-row")?.getAttribute("data-kind")).toBe("todo");
+    expect(kindWord(container)).toBe("Not started");
+    expect(since(container)).toBe("Not started");
+    expect(container.textContent).toContain("90%");
+  });
+
   it("overdue: the word and the overdue amount, without relying on colour", () => {
     const { container } = mount(task({ flag: { kind: "overdue", due: T(10, 20) } }));
     expect(container.querySelector(".sui-task-row")?.getAttribute("data-kind")).toBe("overdue");

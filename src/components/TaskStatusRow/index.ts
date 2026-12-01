@@ -5,6 +5,7 @@ export type { TaskStatusRowProps } from "./TaskStatusRow";
 export {
   TASK_KINDS,
   clampPercent,
+  derivedTaskKind,
   durationLine,
   formatTaskDuration,
   taskKindLabel,

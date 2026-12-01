@@ -4,6 +4,7 @@ import {
   TASK_KINDS,
   type TaskKind,
   type TaskStatusRowTask,
+  derivedTaskKind,
   durationLine,
   formatTaskDuration,
   taskKindLabel,
@@ -16,6 +17,7 @@ import {
 // taskKind : (task) -> TaskKind
 //   totality    every task lands in TASK_KINDS
 //   precedence  blocked flag > overdue flag > percent >= 100 (done) > percent > 0 (doing) > todo
+//   stated      an explicit task.kind wins over all of the above; absent, taskKind === derivedTaskKind
 //   determinism taskKind(t) === taskKind(t)
 // formatTaskDuration : ms -> string
 //   totality    any number (negative, NaN, huge) gives a string
@@ -84,6 +86,46 @@ describe("taskKind laws", () => {
       seen.add(label);
     }
     expect(seen.size).toBe(TASK_KINDS.length);
+  });
+});
+
+describe("explicit kind (the consumer's state word is the one source of truth)", () => {
+  it("wins over percent and flag for every kind", () => {
+    for (const k of TASK_KINDS) {
+      expect(taskKind(base({ percent: 90, kind: k }))).toBe(k);
+      expect(taskKind(base({ percent: 100, kind: k }))).toBe(k);
+      expect(taskKind(base({ percent: 0, started: null, kind: k }))).toBe(k);
+      expect(taskKind(base({ percent: 100, flag: { kind: "blocked", reason: "x" }, kind: k }))).toBe(k);
+      expect(taskKind(base({ flag: { kind: "overdue", due: T(10, 0) }, kind: k }))).toBe(k);
+    }
+  });
+
+  it("absent kind is exactly the derivation", () => {
+    for (const t of [base(), base({ percent: 0 }), base({ percent: 100 }), base({ flag: { kind: "blocked", reason: "x" } })]) {
+      expect(taskKind(t)).toBe(derivedTaskKind(t));
+      expect(taskKind({ ...t, kind: undefined })).toBe(derivedTaskKind(t));
+    }
+  });
+
+  it("topic 4491's shape: 90% with nothing in flight, stated todo, reads Not started with no running text", () => {
+    const t = base({ percent: 90, started: T(9, 30), updated: T(10, 1), kind: "todo" });
+    expect(taskKind(t)).toBe("todo");
+    expect(taskKindLabel(taskKind(t))).toBe("Not started");
+    expect(durationLine(t, NOW)).toBe("Not started");
+    expect(durationLine(t, NOW)).not.toMatch(/running/);
+    // Without the stated kind the same data read as doing.
+    expect(derivedTaskKind(t)).toBe("doing");
+  });
+
+  it("stated done takes 'took', stated doing takes 'running', whatever the percent", () => {
+    expect(durationLine(base({ percent: 40, kind: "done", started: T(9, 30), updated: T(9, 57) }), NOW)).toBe("took 27m");
+    expect(durationLine(base({ percent: 100, kind: "doing", started: T(9, 53) }), NOW)).toBe("running 1h 12m");
+    expect(timesTooltip(base({ percent: 40, kind: "done" }), hhmm)).toBe("Started 9:30 · finished 10:01");
+  });
+
+  it("a stated blocked or overdue kind without the matching flag falls back to the word, never a time", () => {
+    expect(durationLine(base({ kind: "blocked" }), NOW)).toBe("Blocked");
+    expect(durationLine(base({ kind: "overdue" }), NOW)).toBe("Overdue");
   });
 });
 

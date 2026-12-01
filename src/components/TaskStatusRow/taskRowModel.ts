@@ -22,12 +22,17 @@ export interface TaskStatusRowTask {
   started?: Date | null;
   updated?: Date | null;
   flag?: TaskFlag;
+  /**
+   * The state word, stated by the consumer. When given it is the one source of truth: it wins over the flag and the
+   * percent, so a task at 90% with nothing in flight can read "Not started". Absent, the kind is derived (flag, then percent).
+   */
+  kind?: TaskKind;
 }
 
 const MINUTE_MS = 60_000;
 
-/** flag wins; then percent >= 100 done, > 0 doing, else todo. Total. */
-export const taskKind = (task: TaskStatusRowTask): TaskKind => {
+/** The derivation when no kind is stated: flag wins; then percent >= 100 done, > 0 doing, else todo. Total. */
+export const derivedTaskKind = (task: TaskStatusRowTask): TaskKind => {
   if (task.flag?.kind === "blocked") return "blocked";
   if (task.flag?.kind === "overdue") return "overdue";
   const p = task.percent;
@@ -35,6 +40,9 @@ export const taskKind = (task: TaskStatusRowTask): TaskKind => {
   if (Number.isFinite(p) && p > 0) return "doing";
   return "todo";
 };
+
+/** An explicit `task.kind` wins; otherwise `derivedTaskKind`. Total. */
+export const taskKind = (task: TaskStatusRowTask): TaskKind => task.kind ?? derivedTaskKind(task);
 
 const KIND_LABEL: Record<TaskKind, string> = {
   done: "Done",
@@ -63,7 +71,8 @@ export const clampPercent = (p: number): number =>
 
 /**
  * The duration line: `running 1h 12m` (doing), `took 27m` (done), `45m overdue`
- * (overdue), the reason (blocked), or `Not started`.
+ * (overdue), the reason (blocked), or `Not started`. Follows `taskKind`, so a
+ * stated kind drives it: an explicit `todo` reads `Not started` even with a start time.
  */
 export const durationLine = (task: TaskStatusRowTask, now: Date): string => {
   const kind = taskKind(task);
@@ -73,6 +82,8 @@ export const durationLine = (task: TaskStatusRowTask, now: Date): string => {
   if (kind === "overdue" && task.flag?.kind === "overdue") {
     return `${formatTaskDuration(now.getTime() - task.flag.due.getTime())} overdue`;
   }
+  // A stated blocked or overdue kind without its flag: the word, never a time.
+  if (kind === "blocked" || kind === "overdue") return taskKindLabel(kind);
   if (!task.started || kind === "todo") return taskKindLabel("todo");
   if (kind === "done") {
     const end = task.updated ?? now;
