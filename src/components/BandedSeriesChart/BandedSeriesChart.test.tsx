@@ -26,6 +26,16 @@ describe("BandedSparkline", () => {
 		expect(container.innerHTML).not.toContain("NaN");
 	});
 
+	it("always draws both band lines, even when the readings sit far inside the band", () => {
+		const { container } = render(() => (
+			<BandedSparkline series={[{ id: "a", points: pts([2, 3, 4]) }]} xDomain={[0, 10]} band={{ min: 0, max: 800 }} />
+		));
+		const rules = [...container.querySelectorAll(".sui-chart__ref")];
+		expect(rules.length).toBe(2);
+		const ys = rules.map((r) => r.querySelector("line")?.getAttribute("y1"));
+		expect(new Set(ys).size).toBe(2);
+	});
+
 	it("draws the line muted outside the focus and in colour inside it", () => {
 		const { container } = render(() => (
 			<BandedSparkline series={SERIES} xDomain={[-10, 35]} focus={[0, 20]} />

@@ -5108,7 +5108,7 @@
     "showcase": "#/banded-series-chart",
     "since": null,
     "file": "src/components/BandedSeriesChart/BandedSeriesChart.tsx",
-    "line": 285
+    "line": 291
   },
   {
     "name": "createBandRail",

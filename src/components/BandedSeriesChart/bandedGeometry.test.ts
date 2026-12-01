@@ -70,3 +70,22 @@ describe("pointsWithin", () => {
 		expect(pointsWithin(line, 100, 200)).toEqual([]);
 	});
 });
+
+describe("fitYDomain with levels", () => {
+	it("takes in a band's edges, so both lie strictly inside and draw", () => {
+		const pts = [
+			{ x: 0, y: 2 },
+			{ x: 10, y: 4 },
+		];
+		// Readings 2..4 against a 0..20 band: without the levels the top edge
+		// would sit off the plot and the bottom one just under the lowest reading.
+		const dom = fitYDomain([pts], [0, 10], [0, 20]);
+		expect(dom).toEqual([-1.6, 21.6]);
+		expect(bandEdgesInside({ min: 0, max: 20 }, dom)).toEqual([0, 20]);
+	});
+	it("ignores a non-finite level", () => {
+		expect(fitYDomain([[{ x: 0, y: 5 }, { x: 1, y: 6 }]], [0, 1], [Number.NaN])).toEqual(
+			fitYDomain([[{ x: 0, y: 5 }, { x: 1, y: 6 }]], [0, 1]),
+		);
+	});
+});

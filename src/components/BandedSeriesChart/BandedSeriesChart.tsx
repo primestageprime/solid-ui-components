@@ -70,9 +70,9 @@ export interface BandedSeriesChartProps {
 	series: readonly BandedSeries[];
 	/** The x window drawn. Points outside it are clipped. */
 	xDomain: [number, number];
-	/** Held y domain. Omitted, it fits the series inside `xDomain`. */
+	/** Held y domain. Omitted, it fits the series inside `xDomain` and both edges of `band`, so the band's two lines are always on the plot. */
 	yDomain?: [number, number];
-	/** The band of normal values, drawn as dashed green lines at whichever edges fall inside the y domain. */
+	/** The band of normal values, drawn as two dashed green lines. A fitted y domain always takes in both edges; a held one draws whichever fall inside it. */
 	band?: BandedRange;
 	/** Shaded stretches of x, under everything else. Kept for callers that need one; a chart reads clearest with none. */
 	spans?: readonly BandedSpan[];
@@ -143,7 +143,13 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 	);
 	const [local] = splitProps(props, ["series", "xDomain", "yDomain", "band"]);
 	const yDomain = createMemo<[number, number]>(
-		() => local.yDomain ?? fitYDomain(map((s) => s.points, local.series), local.xDomain),
+		() =>
+			local.yDomain ??
+			fitYDomain(
+				map((s) => s.points, local.series),
+				local.xDomain,
+				local.band ? [local.band.min, local.band.max] : [],
+			),
 	);
 	const margin = () => ({ ...(props.axes ? AXES_MARGIN : SPARK_MARGIN), ...props.margin });
 	const colorOf = (s: BandedSeries, i: number) =>

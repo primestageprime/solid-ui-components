@@ -29,18 +29,26 @@ export interface BandedEnvelopePoint {
 const Y_PAD = 0.08;
 
 /**
- * The y domain that fits every finite point whose x lies in `xDomain`,
- * padded by 8% of the spread. A flat series gets ±10% of its value (or ±1
- * at zero) so it draws as a line through the middle, not along an edge.
- * No finite point in the window gives [0, 1].
+ * The y domain that fits every finite point whose x lies in `xDomain` and
+ * every finite level in `levels` (a band's edges: folded into the scale so
+ * their rules always sit on the plot, as Sparkline folds its goal and
+ * floor), padded by 8% of the spread. A flat series gets ±10% of its value
+ * (or ±1 at zero) so it draws as a line through the middle, not along an
+ * edge. Nothing finite to fit gives [0, 1].
  */
 export function fitYDomain(
 	series: readonly (readonly BandedPoint[])[],
 	xDomain: readonly [number, number],
+	levels: readonly number[] = [],
 ): [number, number] {
 	const [x0, x1] = xDomain[0] <= xDomain[1] ? xDomain : [xDomain[1], xDomain[0]];
 	let lo = Number.POSITIVE_INFINITY;
 	let hi = Number.NEGATIVE_INFINITY;
+	for (const v of levels) {
+		if (!Number.isFinite(v)) continue;
+		if (v < lo) lo = v;
+		if (v > hi) hi = v;
+	}
 	for (const points of series) {
 		for (const p of points) {
 			if (!Number.isFinite(p.y) || p.x < x0 || p.x > x1) continue;
