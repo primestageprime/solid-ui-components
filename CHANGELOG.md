@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### Added
+
+- **`MutationSliders` `onType`** — `(id, text) => void`: the consumer gets the figure the user typed in a dial's amount, unclamped, so a value outside the dial's range can be set (Thorcasting payroll role cards, #318).
+- **`BandedSeriesChart`** — new composite (Depth 2): a series against an expected band, with variants `BandedSparkline`, `BandedDetailChart` and `BandedMultipleChart` (#313).
+- **`SeriesTile`** and **`GroupedChipPicker`** — new composites (Depth 2) (#313).
+- **`SlotCard` `TitleNoteMetaRemovable`** — a three-line template with remove and action slots; **`TitleAssetMarks`** takes an optional caption `label` as a third line (#313).
+- **`leftCollapsed` / `rightCollapsed`** on every three-panel variant, and the token `--sui-collapsed-strip` (24px, shared with `CollapsiblePanel`) (#313).
+- **Text variants** `CompactMonoValue` and `RecordTitle` (#313).
+
+### Changed
+
+- **Dial card parts** — `DialFooterRow` is removed: a dial's Reset and Remove sit in an `IconClusterRow`. `ReservedDialMathText` now has tabular figures, as `DialMathText` does. The dial card gaps use the spacing scale (`DialCardRow` lg, `AddDialStack` sm, `DialFigureStack` xs). `PickCountPopover` lays out its rows with `IconClusterRow` and `EndClusterRow` (#318).
+
+### Fixed
+
+- **`Button`** — the filled accent tone is no longer painted over by the theme's `.sui-btn` rule, and it stays filled on hover (#313).
+
 ## 0.264.0 — 2026-12-01
 
 ### Added

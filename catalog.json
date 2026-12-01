@@ -1228,7 +1228,7 @@
     "useFor": null,
     "notes": "A readout with axes and grid, drawn at the measured size of its parent (give the parent a height).",
     "showcase": "#/banded-series-chart",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/BandedSeriesChart/variants.ts",
     "line": 17
   },
@@ -1259,7 +1259,7 @@
     "useFor": null,
     "notes": "One of a set of small multiples: axes, 180px tall, filling its cell, with the detail chart's text size.",
     "showcase": "#/banded-series-chart",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/BandedSeriesChart/variants.ts",
     "line": 26
   },
@@ -1290,7 +1290,7 @@
     "useFor": null,
     "notes": "A sparkline in a tile: no axes, 64px tall, filling its row.",
     "showcase": "#/banded-series-chart",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/BandedSeriesChart/variants.ts",
     "line": 8
   },
@@ -4087,7 +4087,7 @@
     "useFor": "a value beside a muted label in a dense row, such as a tile's stats or a facts grid. `MonoValue` is a 1.5rem readout; `MonoMeta` is muted.",
     "notes": "`MonoValue` sized down to sit beside a muted label in a dense row: a tile's foot of stats, a facts grid. The primary colour at 0.85rem, weight 500, tabular figures, one line. `MonoValue` is a 1.5rem readout.",
     "showcase": "#/text",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/Text/variants.ts",
     "line": 159
   },
@@ -14648,7 +14648,7 @@
     "useFor": "picking instruments and then their channels, categories and then items, where the second choice is scoped by the first, in one compact row of chips.",
     "notes": null,
     "showcase": "#/grouped-chip-picker",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/GroupedChipPicker/GroupedChipPicker.tsx",
     "line": 90
   },
@@ -16161,7 +16161,7 @@
     "useFor": null,
     "notes": "IconClusterRow — a row of icon-only action buttons spaced so adjacent GLYPHS sit ~one icon-width apart (ruled 2026-07-17): the sm gap plus each IconOnlyButton's internal padding sums to ≈1em of visual separation.",
     "showcase": null,
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 297
   },
@@ -21551,7 +21551,7 @@
     "useFor": "the name of the one record a detail view is about (a vessel call, a run), above its facts. The other titles are 0.875rem, a section heading's size.",
     "notes": "The name of the one record a detail view is about (a vessel call, a run): `variant=\"title\"` as an `<h2>` at 1.25rem on a 1.2 line. The title variant is 0.875rem, a section heading's size, too small to lead a view.",
     "showcase": "#/text",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/Text/variants.ts",
     "line": 397
   },
@@ -23361,7 +23361,7 @@
     "useFor": "a grid of metrics, each a sparkline that opens a closer look.",
     "notes": null,
     "showcase": "#/series-tile",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/SeriesTile/SeriesTile.tsx",
     "line": 46
   },
@@ -27234,7 +27234,7 @@
     "useFor": null,
     "notes": "TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset right-aligned. Row 2: date · duration, with labeled pass/fail marks on the right. An optional row 3 is a caption `label` (e.g. where the call berthed); absent, the card is the 2-row sketch. An optional `star` puts a StarToggle after the asset on row 1 (e.g. pin the call). The asset is the first to shed; rows 2 and 3 hold (prio 2) in a narrow rail.",
     "showcase": "#/slot-card",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/SlotCard/SlotCard.tsx",
     "line": 445
   },
@@ -27467,7 +27467,7 @@
     "useFor": null,
     "notes": "TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a colour Dot keying it to a chart series), a note line saying what was kept, a `date · duration · string` meta line, a trailing action (e.g. Open) and a remove ✕, shown at rest because removing a kept item is a main act. The meta line is prio 2 and its string sheds first (prio 3).",
     "showcase": "#/slot-card",
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/SlotCard/SlotCard.tsx",
     "line": 471
   },
