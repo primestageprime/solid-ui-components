@@ -123,6 +123,10 @@ const DIAL_STACK_STYLE = {
   flex: "none",
 } as const;
 
+// A top-level object spread is a side effect to a bundler, so it keeps the
+// variant in every bundle. A PURE call to this helper lets it drop the variant.
+const withStyle = <A extends object, B extends object>(base: A, extra: B): A & B => ({ ...base, ...extra });
+
 export const DialStack: Component<StackDataProps> = createStack({
   align: "center",
   gap: "sm",
@@ -135,7 +139,7 @@ export const DialStack: Component<StackDataProps> = createStack({
 export const RuledDialStack: Component<StackDataProps> = createStack({
   align: "center",
   gap: "sm",
-  style: { ...DIAL_STACK_STYLE, "border-right": "1px dashed var(--sui-border)" },
+  style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, { "border-right": "1px dashed var(--sui-border)" }),
 });
 
 // AddDialStack — the narrow column at the end of a card of dials that adds

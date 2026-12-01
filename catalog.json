@@ -318,7 +318,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 464
+    "line": 468
   },
   {
     "name": "ActionWrapRow",
@@ -353,7 +353,7 @@
     "showcase": null,
     "since": "0.118.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 408
+    "line": 412
   },
   {
     "name": "ActualForecastChart",
@@ -419,7 +419,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 144
+    "line": 148
   },
   {
     "name": "AddFab",
@@ -655,7 +655,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 594
+    "line": 598
   },
   {
     "name": "AnchorFillBox",
@@ -687,7 +687,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 610
+    "line": 614
   },
   {
     "name": "AnimatedSwimlaneChart",
@@ -817,7 +817,7 @@
     "showcase": null,
     "since": "v0.18.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1070
+    "line": 1074
   },
   {
     "name": "AppMain",
@@ -1356,7 +1356,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 378
+    "line": 382
   },
   {
     "name": "BarSeries",
@@ -1427,7 +1427,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 355
+    "line": 359
   },
   {
     "name": "BaselineDot",
@@ -1489,7 +1489,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 328
+    "line": 332
   },
   {
     "name": "BaselineWrapRow",
@@ -1524,7 +1524,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 434
+    "line": 438
   },
   {
     "name": "BaseTable",
@@ -2277,7 +2277,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1086
+    "line": 1090
   },
   {
     "name": "CardSurface",
@@ -2651,7 +2651,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 318
+    "line": 322
   },
   {
     "name": "ChangeRenderer",
@@ -3157,7 +3157,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 447
+    "line": 451
   },
   {
     "name": "ChipGrid",
@@ -3190,7 +3190,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1129
+    "line": 1133
   },
   {
     "name": "ChipLabel",
@@ -3320,7 +3320,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 521
+    "line": 525
   },
   {
     "name": "ClipColumn",
@@ -3355,7 +3355,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1063
+    "line": 1067
   },
   {
     "name": "ClipFillBox",
@@ -3387,7 +3387,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 955
+    "line": 959
   },
   {
     "name": "ClipFillColumn",
@@ -3422,7 +3422,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 929
+    "line": 933
   },
   {
     "name": "ClipFillColumnFlush",
@@ -3457,7 +3457,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 940
+    "line": 944
   },
   {
     "name": "ClusterRow",
@@ -3492,7 +3492,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 279
+    "line": 283
   },
   {
     "name": "CodeBlock",
@@ -3714,7 +3714,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1073
+    "line": 1077
   },
   {
     "name": "CompactBucketQueue",
@@ -4056,7 +4056,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 370
+    "line": 374
   },
   {
     "name": "CompactMonoValue",
@@ -4474,7 +4474,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 624
+    "line": 628
   },
   {
     "name": "ContentAutoGrowChartFrame",
@@ -4872,7 +4872,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 232
+    "line": 236
   },
   {
     "name": "CountText",
@@ -10924,7 +10924,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 659
+    "line": 663
   },
   {
     "name": "DenseStatusNote",
@@ -11176,7 +11176,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 211
+    "line": 215
   },
   {
     "name": "DialCardSurface",
@@ -11250,7 +11250,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 176
+    "line": 180
   },
   {
     "name": "DialEmptyText",
@@ -11283,7 +11283,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 612
+    "line": 616
   },
   {
     "name": "DialFigureStack",
@@ -11318,7 +11318,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 167
+    "line": 171
   },
   {
     "name": "DialMathStack",
@@ -11353,7 +11353,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 160
+    "line": 164
   },
   {
     "name": "DialMathText",
@@ -11386,7 +11386,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 599
+    "line": 603
   },
   {
     "name": "DialNameLabel",
@@ -11480,7 +11480,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 188
+    "line": 192
   },
   {
     "name": "DialScaleText",
@@ -11513,7 +11513,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 618
+    "line": 622
   },
   {
     "name": "DialScaleTrackStack",
@@ -11548,7 +11548,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 201
+    "line": 205
   },
   {
     "name": "DialStack",
@@ -11583,7 +11583,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 126
+    "line": 130
   },
   {
     "name": "DiffPair",
@@ -12622,7 +12622,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1139
+    "line": 1143
   },
   {
     "name": "EndLabels",
@@ -12752,7 +12752,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 385
+    "line": 389
   },
   {
     "name": "EntityCard",
@@ -12874,7 +12874,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 305
+    "line": 309
   },
   {
     "name": "ExtractionBoard",
@@ -12966,7 +12966,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 475
+    "line": 479
   },
   {
     "name": "FadedNowrapSublabel",
@@ -13307,7 +13307,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 688
+    "line": 692
   },
   {
     "name": "FillColumnFlush",
@@ -13342,7 +13342,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 698
+    "line": 702
   },
   {
     "name": "FillFullscreenBox",
@@ -13413,7 +13413,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 576
+    "line": 580
   },
   {
     "name": "FillPlaceholder",
@@ -13477,7 +13477,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1005
+    "line": 1009
   },
   {
     "name": "FillTextArea",
@@ -13543,7 +13543,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 983
+    "line": 987
   },
   {
     "name": "FilterableTable",
@@ -13698,7 +13698,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 759
+    "line": 763
   },
   {
     "name": "FlagLineRow",
@@ -13733,7 +13733,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1149
+    "line": 1153
   },
   {
     "name": "FlatThreadGroup",
@@ -13836,7 +13836,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 429
+    "line": 433
   },
   {
     "name": "FloatCell",
@@ -14746,7 +14746,7 @@
     "showcase": null,
     "since": "0.61.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 471
+    "line": 475
   },
   {
     "name": "GrowCenterColumn",
@@ -14781,7 +14781,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1032
+    "line": 1036
   },
   {
     "name": "GrowCenterRow",
@@ -14816,7 +14816,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1040
+    "line": 1044
   },
   {
     "name": "GrowClusterRow",
@@ -14851,7 +14851,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 342
+    "line": 346
   },
   {
     "name": "GrowColumn",
@@ -14886,7 +14886,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 842
+    "line": 846
   },
   {
     "name": "GrowFillBox",
@@ -14918,7 +14918,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 732
+    "line": 736
   },
   {
     "name": "GrowStack",
@@ -14953,7 +14953,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 866
+    "line": 870
   },
   {
     "name": "GrowthStrip",
@@ -15023,7 +15023,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 878
+    "line": 882
   },
   {
     "name": "GrowWrapRow",
@@ -15058,7 +15058,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 963
+    "line": 967
   },
   {
     "name": "GutteredFillStretchRow",
@@ -15093,7 +15093,7 @@
     "showcase": null,
     "since": "0.185.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1019
+    "line": 1023
   },
   {
     "name": "HalfFillColumn",
@@ -15130,7 +15130,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 776
+    "line": 780
   },
   {
     "name": "HatchedProgressBar",
@@ -16163,7 +16163,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 293
+    "line": 297
   },
   {
     "name": "IconOnlyButton",
@@ -16608,7 +16608,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1078
+    "line": 1082
   },
   {
     "name": "InlineChartErrorOverlay",
@@ -17093,7 +17093,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 529
+    "line": 533
   },
   {
     "name": "LargeAmountStrip",
@@ -17564,7 +17564,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 255
+    "line": 259
   },
   {
     "name": "LinearFlowSwimlaneChart",
@@ -17988,7 +17988,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1094
+    "line": 1098
   },
   {
     "name": "LooseClusterRow",
@@ -18023,7 +18023,7 @@
     "showcase": null,
     "since": "0.185.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 286
+    "line": 290
   },
   {
     "name": "LooseFillCardGrid",
@@ -18056,7 +18056,7 @@
     "showcase": null,
     "since": "0.238.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1104
+    "line": 1108
   },
   {
     "name": "LooseWrapRow",
@@ -18091,7 +18091,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 425
+    "line": 429
   },
   {
     "name": "MajorPaneBox",
@@ -18123,7 +18123,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 795
+    "line": 799
   },
   {
     "name": "ManagedListSection",
@@ -18367,7 +18367,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 245
+    "line": 249
   },
   {
     "name": "MdStatusLight",
@@ -19147,7 +19147,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 221
+    "line": 225
   },
   {
     "name": "NarrowStack",
@@ -19327,7 +19327,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 362
+    "line": 366
   },
   {
     "name": "NoShrinkColumn",
@@ -19362,7 +19362,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 851
+    "line": 855
   },
   {
     "name": "NoShrinkScrollBox",
@@ -19394,7 +19394,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 804
+    "line": 808
   },
   {
     "name": "NoteCard",
@@ -19966,7 +19966,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 676
+    "line": 680
   },
   {
     "name": "Page",
@@ -20025,7 +20025,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 644
+    "line": 648
   },
   {
     "name": "PageStack",
@@ -20193,7 +20193,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 829
+    "line": 833
   },
   {
     "name": "ParticipantNameLabel",
@@ -20560,7 +20560,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 822
+    "line": 826
   },
   {
     "name": "PinnedHeaderBox",
@@ -20592,7 +20592,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 814
+    "line": 818
   },
   {
     "name": "PinnedStampedRow",
@@ -21667,7 +21667,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createText",
-      "overrides": "{\n  variant: \"sublabel\",\n  style: { ...DIAL_MATH_STYLE, visibility: \"hidden\" },\n}"
+      "overrides": "{\n  variant: \"sublabel\",\n  style: /* @__PURE__ */ withStyle(DIAL_MATH_STYLE, { visibility: \"hidden\" } as const),\n}"
     },
     "overrides": [
       "variant",
@@ -21684,7 +21684,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 602
+    "line": 606
   },
   {
     "name": "ReservedDisclosureButton",
@@ -22160,7 +22160,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createStack",
-      "overrides": "{\n  align: \"center\",\n  gap: \"sm\",\n  style: { ...DIAL_STACK_STYLE, \"border-right\": \"1px dashed var(--sui-border)\" },\n}"
+      "overrides": "{\n  align: \"center\",\n  gap: \"sm\",\n  style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, { \"border-right\": \"1px dashed var(--sui-border)\" }),\n}"
     },
     "overrides": [
       "gap",
@@ -22179,7 +22179,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 135
+    "line": 139
   },
   {
     "name": "ScenarioComboBox",
@@ -22367,7 +22367,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 501
+    "line": 505
   },
   {
     "name": "ScrollColumn",
@@ -22402,7 +22402,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 904
+    "line": 908
   },
   {
     "name": "ScrollFillBox",
@@ -22434,7 +22434,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 511
+    "line": 515
   },
   {
     "name": "ScrollFillColumn",
@@ -22469,7 +22469,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 919
+    "line": 923
   },
   {
     "name": "ScrollList",
@@ -22537,7 +22537,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 631
+    "line": 635
   },
   {
     "name": "ScrollRegion",
@@ -22668,7 +22668,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 483
+    "line": 487
   },
   {
     "name": "ScrollYBox",
@@ -22700,7 +22700,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 493
+    "line": 497
   },
   {
     "name": "ScrubChart",
@@ -24491,7 +24491,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 239
+    "line": 243
   },
   {
     "name": "SmStatusBadge",
@@ -24884,7 +24884,7 @@
     "showcase": null,
     "since": "0.127.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 267
+    "line": 271
   },
   {
     "name": "SprintSelector",
@@ -25651,7 +25651,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 301
+    "line": 305
   },
   {
     "name": "StringCell",
@@ -26290,7 +26290,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 390
+    "line": 394
   },
   {
     "name": "TargetBarChart",
@@ -27034,7 +27034,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 333
+    "line": 337
   },
   {
     "name": "TightNoShrinkClusterRow",
@@ -27069,7 +27069,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1050
+    "line": 1054
   },
   {
     "name": "TightSpreadRow",
@@ -27104,7 +27104,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 274
+    "line": 278
   },
   {
     "name": "TightStack",
@@ -27719,7 +27719,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 347
+    "line": 351
   },
   {
     "name": "TopicTitle",
@@ -27784,7 +27784,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 620
+    "line": 624
   },
   {
     "name": "TopSpreadRow",
@@ -27819,7 +27819,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 310
+    "line": 314
   },
   {
     "name": "TreeDiffChart",
@@ -28037,7 +28037,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1121
+    "line": 1125
   },
   {
     "name": "UnderlineTabs",
@@ -28506,7 +28506,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 715
+    "line": 719
   },
   {
     "name": "ViolationBadge",
@@ -29034,7 +29034,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1112
+    "line": 1116
   },
   {
     "name": "WindowStrip",
@@ -29213,7 +29213,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 897
+    "line": 901
   },
   {
     "name": "WrappedClusterRow",
@@ -29248,7 +29248,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 457
+    "line": 461
   },
   {
     "name": "WrapRow",
@@ -29283,7 +29283,7 @@
     "showcase": null,
     "since": "0.118.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 395
+    "line": 399
   },
   {
     "name": "XAxis",
