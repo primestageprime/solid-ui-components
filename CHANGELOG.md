@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.264.0 — 2026-12-01
+
 ### Added
 
 - **`MutationDial` `flag`** — a small status mark (an "Off range" badge) on a line of its own under the amount. `null` holds the line empty, so every dial in a card keeps one height whether or not its badge shows.

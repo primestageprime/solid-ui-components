@@ -417,7 +417,7 @@
     "useFor": null,
     "notes": "AddDialStack — the narrow column at the end of a card of dials that adds one more: 56px, centred, a dashed rule on its left, its buttons stacked 6px apart (the payroll role-card mockup's add panel, 2026-11-30).",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 151
   },
@@ -753,7 +753,7 @@
     "useFor": null,
     "notes": "A muted dial name: an unnamed group's \"unnamed\", in italic and the secondary colour so it reads as a placeholder, not a name (the payroll role-card mockup, 2026-11-30). Same 88px ellipsis as `DialNameLabel`.",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
     "line": 551
   },
@@ -4713,7 +4713,7 @@
     "useFor": null,
     "notes": "CountSlotBox — the 28px line under a dial's name that holds its count (a `CountInput100`'s − N + stepper, or a `DashedCountText`). Stated height, so every column in a card starts its dial on one line whether or not its slot is filled, and a `DialScale` can reserve the same line.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 245
   },
@@ -9890,7 +9890,7 @@
     "useFor": null,
     "notes": "A read-only count in a dashed 28px box: the figure a reader cannot type because it is the sum of others (a role's head count, the sum of its groups). Muted mono, the same box as the count field's − N + so the two line up, with the dashed border saying \"not editable\" (the payroll role-card mockup, 2026-11-30).",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
     "line": 513
   },
@@ -10954,7 +10954,7 @@
     "useFor": null,
     "notes": "A full-width small outlined button in a narrow column: an add panel's \"Person\", \"Group\", \"Unnamed\" (the payroll role-card mockup, 2026-11-30). 11px, so a word fits a 40px column.",
     "showcase": "#/button",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
     "line": 272
   },
@@ -10989,7 +10989,7 @@
     "useFor": null,
     "notes": "DialCardRow — a row of dial cards (and the `DialScale` before them): 16px apart, tops aligned, wrapping when the row runs out of room (the payroll role-card mockup's row, 2026-11-30, side by side and wrapping per Adlai, 2026-11-30).",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 224
   },
@@ -11031,7 +11031,7 @@
     "useFor": null,
     "notes": "DialCardSurface — a card of dial columns side by side (`DialStack`s), with no padding of its own: each column pads itself, and a column's dashed rule (`RuledDialStack`, `AddDialStack`) runs the card's full height. Positioned and `flex: none`, so an `EdgeRoundButton` can sit on its right edge and a row of cards never squeezes one (the payroll role-card mockup, 2026-11-30).",
     "showcase": "#/surface",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Surface/variants.ts",
     "line": 219
   },
@@ -11063,7 +11063,7 @@
     "useFor": null,
     "notes": "DialEmptyBox — the dial's place when it has nothing to draw: as wide as the drawing, its words a third of the way down. The caller states the height (the dial's own), so the column keeps its height.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 189
   },
@@ -11096,7 +11096,7 @@
     "useFor": null,
     "notes": "The words a dial shows in place of its track when it has nothing to draw (\"No one yet\"): 13px, muted, centred (the payroll role-card mockup's empty role, 2026-11-30).",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
     "line": 598
   },
@@ -11131,7 +11131,7 @@
     "useFor": null,
     "notes": "DialFigureStack — a dial's amount over its flag line, 2px apart (the mockup's figure block).",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 174
   },
@@ -11166,7 +11166,7 @@
     "useFor": null,
     "notes": "DialFooterRow — a dial's round Reset and Remove buttons, 10px apart.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 180
   },
@@ -11201,7 +11201,7 @@
     "useFor": null,
     "notes": "DialMathStack — a dial's muted lines of figures, stacked with no gap between them (\"3 × $72k\" over \"$216k\"), never wider than the column.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 167
   },
@@ -11234,7 +11234,7 @@
     "useFor": null,
     "notes": "A dial's muted line of figures over its amount (\"3 × $72k\" over \"$216k\"): 13px mono, tabular, cut with \"…\" in its column (the payroll role-card mockup, 2026-11-30).",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
     "line": 568
   },
@@ -11267,7 +11267,7 @@
     "useFor": null,
     "notes": "A dial's name: `EllipsisLabel` held to 88px, so a long name ends in \"…\" and leaves room in its 128px column for an icon after it (the payroll role-card mockup, 2026-11-30).",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
     "line": 535
   },
@@ -11293,7 +11293,7 @@
     "useFor": "the scale at the left of a row of dial cards (Thorcasting's payroll roles).",
     "notes": null,
     "showcase": "#/mutation-sliders",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/MutationSliders/DialScale.tsx",
     "line": 29
   },
@@ -11328,7 +11328,7 @@
     "useFor": null,
     "notes": "DialScaleStack — the column a `DialScale` stands in: padded and spaced like a `DialStack` (and 1px lower, for the card border), so its figures sit level with the dials of the cards beside it. As wide as its figures.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 201
   },
@@ -11361,7 +11361,7 @@
     "useFor": null,
     "notes": "A pay scale's figure (\"$160k\") beside a row of dials: 12px muted mono.",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
     "line": 604
   },
@@ -11396,7 +11396,7 @@
     "useFor": null,
     "notes": "DialScaleTrackStack — the stretch of a `DialScale` beside the dials: its two figures at its ends, each centred on the end of a track (`TRACK_TOP` in, less half a 16px line). The caller states the height.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 214
   },
@@ -12082,7 +12082,7 @@
     "useFor": null,
     "notes": "Edge round button — a 26px round button that sits ON the right edge of the positioned box it is in, half outside it (`right: -14px`, `top: 10px`), with a solid surface so the edge line it crosses stops at its rim. The role card's roll-out chevron (the payroll role-card mockup, 2026-11-30). The box must be positioned (`DialStack` is). Pass `aria-expanded` and an \"Roll out X\" / \"Roll up X\" `aria-label`, and the chevron Icon as the child.",
     "showcase": "#/button",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
     "line": 249
   },
@@ -13581,7 +13581,7 @@
     "useFor": "the Off range line under a dial's amount (`MutationDial` `flag`).",
     "notes": "FlagLineRow — ONE line of a stated 20px height, centred, never wider than its parent: the slot for a small status badge (Off range) that comes and goes with the data. Empty, it still holds its line, so a column of dials keeps one height whatever the badge does (MutationDial `flag`).",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 1162
   },
@@ -17510,7 +17510,7 @@
     "useFor": null,
     "notes": "A bare 22px icon in the accent colour, no border: a link that sits after a name (\"open Adlai's page\", the payroll role-card mockup, 2026-11-30).",
     "showcase": "#/button",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
     "line": 289
   },
@@ -18962,7 +18962,7 @@
     "useFor": null,
     "notes": "NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and never wider than its column, so a name with an icon after it (split, link) shrinks with an ellipsis instead of running into the next column. Its height is stated so a `DialScale` beside the row can reserve the same line.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 234
   },
@@ -20250,7 +20250,7 @@
     "useFor": "splitting part of a group off into a group of its own (a payroll role's split icon).",
     "notes": null,
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/PickCountPopover/PickCountPopover.tsx",
     "line": 56
   },
@@ -21466,7 +21466,7 @@
     "useFor": null,
     "notes": "`DialMathText` that holds its line and says nothing.",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
     "line": 581
   },
@@ -21634,7 +21634,7 @@
     "useFor": null,
     "notes": "Reserved round icon slot — a `RoundIconButton` that HOLDS ITS SPACE AND DOES NOTHING (`visibility: hidden`), for a dial whose consumer supplied no action, so every footer in a card is the same height.",
     "showcase": "#/button",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
     "line": 228
   },
@@ -21898,7 +21898,7 @@
     "useFor": null,
     "notes": "Round icon button — a 30px circle with a thin outline holding one Icon: the Reset and Remove pair under a dial (the payroll role-card mockup, 2026-11-30). Pinned box, so the glyph it holds cannot change its size. Pass an `aria-label` and a `title`; it has no text of its own.",
     "showcase": "#/button",
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
     "line": 212
   },
@@ -21961,7 +21961,7 @@
     "useFor": null,
     "notes": "RuledDialStack — a `DialStack` with a dashed rule on its right: the summary column of a card whose own columns follow it (a role rolled out, the payroll role-card mockup, 2026-11-30).",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
     "line": 133
   },
