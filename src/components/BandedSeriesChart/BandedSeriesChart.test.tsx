@@ -42,7 +42,7 @@ describe("BandedSparkline", () => {
 		));
 		const lines = container.querySelectorAll(".sui-chart__line");
 		expect(lines.length).toBe(2);
-		expect(lines[0].getAttribute("stroke")).toBe("var(--sui-text-muted)");
+		expect(lines[0].getAttribute("stroke")).toBe("var(--sui-text-secondary)");
 		expect(lines[0].classList.contains("sui-chart__line--unfocused")).toBe(true);
 		expect(lines[1].getAttribute("stroke")).toBe("var(--sui-accent)");
 	});

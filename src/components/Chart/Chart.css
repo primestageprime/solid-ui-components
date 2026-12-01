@@ -167,10 +167,10 @@
    states fire without interruption when the cursor crosses the guide or
    the per-series dot. */
 .sui-chart__crosshair-guide {
-  stroke: var(--sui-text-muted);
+  stroke: var(--sui-text-secondary);
   stroke-width: 1;
-  stroke-dasharray: 2 3;
-  opacity: 0.5;
+  stroke-dasharray: 3 2;
+  opacity: 0.85;
   pointer-events: none;
 }
 .sui-chart__crosshair-dot {

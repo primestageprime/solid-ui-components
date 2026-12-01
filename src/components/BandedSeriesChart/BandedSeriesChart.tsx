@@ -129,7 +129,8 @@ const AXES_MARGIN: Margin = { top: 14, right: 16, bottom: 26, left: 58 };
 const BAND_FILL = "var(--sui-success)";
 const SERIES_FALLBACK = "var(--sui-accent)";
 const MARKER_STROKE = "var(--sui-text-muted)";
-const UNFOCUSED_STROKE = "var(--sui-text-muted)";
+/** Secondary, not muted: the line outside the focus is still data, and must read on a dark theme. */
+const UNFOCUSED_STROKE = "var(--sui-text-secondary)";
 
 const ENVELOPE_FILL = "var(--sui-text-muted)";
 
