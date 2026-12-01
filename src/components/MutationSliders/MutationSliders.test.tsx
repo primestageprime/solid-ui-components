@@ -2064,6 +2064,29 @@ describe("MutationSliders — precision: the amount edits in place", () => {
     return { ...view, field, typeInto, dialValue, onChangeEnd };
   };
 
+  it("hands a typed figure to onType as raw text, unclamped, and moves no dial", () => {
+    const onType = vi.fn();
+    const onChangeEnd = vi.fn();
+    const view = render(() => (
+      <MutationSliders
+        entities={FIXTURE}
+        domain={DOMAIN}
+        onChange={() => {}}
+        onChangeEnd={onChangeEnd}
+        onType={onType}
+      />
+    ));
+    const input = view.getByLabelText("Peter amount") as HTMLInputElement;
+    fireEvent.focus(input);
+    fireEvent.input(input, { target: { value: "250k" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    fireEvent.blur(input);
+    // Peter's range tops out at 110k: the row does not clamp, the consumer decides.
+    expect(onType).toHaveBeenLastCalledWith("peter", "250k");
+    expect(onChangeEnd).not.toHaveBeenCalled();
+    expect(Number(view.getByLabelText("Peter").getAttribute("aria-valuenow"))).toBe(104_000);
+  });
+
   it("keeps the amount static without a precision", () => {
     const { queryByLabelText } = render(() => (
       <MutationSliders entities={FIXTURE} domain={DOMAIN} onChange={() => {}} />
