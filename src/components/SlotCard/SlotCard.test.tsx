@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
+import { createRecentStarredStore } from "../RecentStarred";
 import {
   TitleStatus,
   TitleDotsMeta,
@@ -8,6 +9,7 @@ import {
   DenseStatusNote,
   TitleAssetProgress,
   PickCard,
+  TitleNoteMetaRemovable,
   type SlotValues,
 } from "./index";
 
@@ -89,6 +91,24 @@ describe("SlotCard", () => {
     expect(remove).toBeTruthy();
     remove.click();
     expect(removed).toBe(true);
+  });
+
+  it("TitleNoteMetaRemovable wires its action and remove apart from onSelect", () => {
+    const hits: string[] = [];
+    const { getByText, container } = render(() => (
+      <TitleNoteMetaRemovable
+        values={{ name: { text: "Themis Leader" }, text: "First 4h · all metrics", date: "2026-10-01", duration: "17.0h" }}
+        onSelect={() => hits.push("select")}
+        onRemove={() => hits.push("remove")}
+        action={{ label: "Open", onClick: () => hits.push("open") }}
+      />
+    ));
+    expect(getByText("First 4h · all metrics")).toBeTruthy();
+    getByText("Open").click();
+    const remove = container.querySelector(".sui-slot-card__remove") as HTMLElement;
+    expect(remove.classList.contains("sui-slot-card__remove--shown")).toBe(true);
+    remove.click();
+    expect(hits).toEqual(["open", "remove"]);
   });
 
   it("renders the error slot as a danger line only when a failure is present", () => {
@@ -192,6 +212,42 @@ describe("SlotCard", () => {
       ));
       const leads = container.querySelectorAll(".sui-slot-card__lead");
       expect(leads[1].textContent).toBe("17.0h");
+    });
+
+    it("draws a star toggle at the end of row 1 when given one, and a press stars without selecting", () => {
+      const store = createRecentStarredStore({ storageKey: "slotcard.test.star" });
+      store.clearAll();
+      let selected = 0;
+      const { container, getByLabelText } = render(() => (
+        <TitleAssetMarks
+          values={values}
+          onSelect={() => selected++}
+          star={{ store, item: { id: "vc-1", label: "Eukor Morning Christina" }, ariaLabel: (on) => (on ? "Unpin" : "Pin") }}
+        />
+      ));
+      const trail = container.querySelectorAll(".sui-slot-card__trail")[0];
+      expect(trail.textContent).toBe("3-1");
+      expect(trail.querySelector(".sui-star-toggle")).toBeTruthy();
+      (getByLabelText("Pin") as HTMLElement).click();
+      expect(store.isStarred("vc-1")).toBe(true);
+      expect(getByLabelText("Unpin").getAttribute("aria-pressed")).toBe("true");
+      expect(selected).toBe(0);
+      store.clearAll();
+    });
+
+    it("draws no star without one", () => {
+      const { container } = render(() => <TitleAssetMarks values={values} />);
+      expect(container.querySelector(".sui-star-toggle")).toBeNull();
+    });
+
+    it("adds a caption third line only when a label is passed", () => {
+      const two = render(() => <TitleAssetMarks values={values} />);
+      expect(two.container.querySelectorAll(".sui-slot-card__lead").length).toBe(2);
+      const three = render(() => <TitleAssetMarks values={{ ...values, label: "Pier T / T136" }} />);
+      const leads = three.container.querySelectorAll(".sui-slot-card__lead");
+      expect(leads.length).toBe(3);
+      expect(leads[2].textContent).toBe("Pier T / T136");
+      expect(leads[2].querySelector("[data-prio]")?.getAttribute("data-prio")).toBe("2");
     });
 
     it("sheds the asset before row 2 in a narrow rail", () => {

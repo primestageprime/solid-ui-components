@@ -338,6 +338,9 @@ export * from "./hooks";
 // GhostRow — de-emphasized clickable rows (rail children, link rows)
 export * from "./components/GhostRow";
 export * from "./components/ChannelChart";
+export * from "./components/BandedSeriesChart";
+export * from "./components/SeriesTile";
+export * from "./components/GroupedChipPicker";
 export * from "./components/FullscreenBox";
 export * from "./components/BalanceReviewChart";
 export * from "./components/VarianceStrip";

@@ -96,7 +96,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 345
+    "line": 359
   },
   {
     "name": "AccentCurrentValueIndicator",
@@ -158,7 +158,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 260
+    "line": 274
   },
   {
     "name": "AccentHighlightSegments",
@@ -755,7 +755,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 551
+    "line": 573
   },
   {
     "name": "AppBar",
@@ -1169,6 +1169,130 @@
     "since": "0.216.0",
     "file": "src/components/BalanceReviewChart/BalanceReviewChart.tsx",
     "line": 146
+  },
+  {
+    "name": "BandedCompactChart",
+    "depth": 2,
+    "kind": "variant",
+    "family": "BandedSeriesChart",
+    "tags": [
+      "shows:chart",
+      "shows:sparkline",
+      "data:time-series",
+      "data:range",
+      "does:view",
+      "does:select"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBandedSeriesChart",
+      "overrides": "{\n\twidth: 480,\n\theight: 140,\n\taxes: true,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n\ttitleSize: \"sm\",\n}"
+    },
+    "overrides": null,
+    "dataProps": "BandedSeriesChartDataProps",
+    "summary": "A short chart with axes for a tile that holds more than one (e.g.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A short chart with axes for a tile that holds more than one (e.g. a call's connect and disconnect ±4h): 140px tall with its title, filling its cell; the title is a small muted caption under the tile heading.",
+    "showcase": "#/banded-series-chart",
+    "since": null,
+    "file": "src/components/BandedSeriesChart/variants.ts",
+    "line": 35
+  },
+  {
+    "name": "BandedDetailChart",
+    "depth": 2,
+    "kind": "variant",
+    "family": "BandedSeriesChart",
+    "tags": [
+      "shows:chart",
+      "shows:sparkline",
+      "data:time-series",
+      "data:range",
+      "does:view",
+      "does:select"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBandedSeriesChart",
+      "overrides": "{\n\twidth: 720,\n\theight: 300,\n\taxes: true,\n\tstrokeWidth: 1.5,\n\tfill: true,\n}"
+    },
+    "overrides": null,
+    "dataProps": "BandedSeriesChartDataProps",
+    "summary": "A readout with axes and grid, drawn at the measured size of its parent (give the parent a height).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A readout with axes and grid, drawn at the measured size of its parent (give the parent a height).",
+    "showcase": "#/banded-series-chart",
+    "since": null,
+    "file": "src/components/BandedSeriesChart/variants.ts",
+    "line": 17
+  },
+  {
+    "name": "BandedMultipleChart",
+    "depth": 2,
+    "kind": "variant",
+    "family": "BandedSeriesChart",
+    "tags": [
+      "shows:chart",
+      "shows:sparkline",
+      "data:time-series",
+      "data:range",
+      "does:view",
+      "does:select"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBandedSeriesChart",
+      "overrides": "{\n\twidth: 480,\n\theight: 180,\n\taxes: true,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
+    },
+    "overrides": null,
+    "dataProps": "BandedSeriesChartDataProps",
+    "summary": "One of a set of small multiples: axes, 180px tall, filling its cell, with the detail chart's text size.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "One of a set of small multiples: axes, 180px tall, filling its cell, with the detail chart's text size.",
+    "showcase": "#/banded-series-chart",
+    "since": null,
+    "file": "src/components/BandedSeriesChart/variants.ts",
+    "line": 26
+  },
+  {
+    "name": "BandedSparkline",
+    "depth": 2,
+    "kind": "variant",
+    "family": "BandedSeriesChart",
+    "tags": [
+      "shows:chart",
+      "shows:sparkline",
+      "data:time-series",
+      "data:range",
+      "does:view",
+      "does:select"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBandedSeriesChart",
+      "overrides": "{\n\twidth: 320,\n\theight: 64,\n\taxes: false,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
+    },
+    "overrides": null,
+    "dataProps": "BandedSeriesChartDataProps",
+    "summary": "A sparkline in a tile: no axes, 64px tall, filling its row.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A sparkline in a tile: no axes, 64px tall, filling its row.",
+    "showcase": "#/banded-series-chart",
+    "since": null,
+    "file": "src/components/BandedSeriesChart/variants.ts",
+    "line": 8
   },
   {
     "name": "BandRail",
@@ -2120,7 +2244,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 298
+    "line": 312
   },
   {
     "name": "CardGrid",
@@ -2665,7 +2789,7 @@
     "showcase": "#/chart",
     "since": "v0.16.0",
     "file": "src/components/Chart/Chart.tsx",
-    "line": 125
+    "line": 127
   },
   {
     "name": "ChartCanvasLg",
@@ -3133,7 +3257,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 389
+    "line": 402
   },
   {
     "name": "ClampedText",
@@ -3933,6 +4057,39 @@
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
     "line": 383
+  },
+  {
+    "name": "CompactMonoValue",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"value\",\n  style: {\n    \"font-family\": '\"JetBrains Mono\", \"Fira Code\", monospace',\n    \"font-size\": \"0.85rem\",\n    \"font-weight\": \"500\",\n    \"font-variant-numeric\": \"tabular-nums\",\n    \"white-space\": \"nowrap\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "`MonoValue` at 0.85rem, weight 500, tabular figures, one line, in the primary colour.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a value beside a muted label in a dense row, such as a tile's stats or a facts grid. `MonoValue` is a 1.5rem readout; `MonoMeta` is muted.",
+    "notes": "`MonoValue` sized down to sit beside a muted label in a dense row: a tile's foot of stats, a facts grid. The primary colour at 0.85rem, weight 500, tabular figures, one line. `MonoValue` is a 1.5rem readout.",
+    "showcase": "#/text",
+    "since": null,
+    "file": "src/components/Text/variants.ts",
+    "line": 159
   },
   {
     "name": "CompactPanel",
@@ -5058,6 +5215,34 @@
     "since": "0.99.0",
     "file": "src/components/ParticipantAvatar/AssigneeIcon.tsx",
     "line": 118
+  },
+  {
+    "name": "createBandedSeriesChart",
+    "depth": 2,
+    "kind": "factory",
+    "family": "BandedSeriesChart",
+    "tags": [
+      "shows:chart",
+      "shows:sparkline",
+      "data:time-series",
+      "data:range",
+      "does:view",
+      "does:select"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": "BandedSeriesChartDataProps",
+    "summary": "Factory: bake the overrides, keep the data runtime.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Factory: bake the overrides, keep the data runtime.",
+    "showcase": "#/banded-series-chart",
+    "since": null,
+    "file": "src/components/BandedSeriesChart/BandedSeriesChart.tsx",
+    "line": 298
   },
   {
     "name": "createBandRail",
@@ -8723,7 +8908,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.104.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 155
+    "line": 168
   },
   {
     "name": "createThreeSlotRow",
@@ -9645,7 +9830,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 226
+    "line": 240
   },
   {
     "name": "DangerButton",
@@ -9784,7 +9969,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 291
+    "line": 305
   },
   {
     "name": "DangerSurface",
@@ -9859,7 +10044,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 397
+    "line": 419
   },
   {
     "name": "DashedCountText",
@@ -9892,7 +10077,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 513
+    "line": 535
   },
   {
     "name": "DashedDivider",
@@ -10773,7 +10958,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 385
+    "line": 398
   },
   {
     "name": "DenseStatusRow",
@@ -10807,7 +10992,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 377
+    "line": 390
   },
   {
     "name": "DenseTimelineBar",
@@ -11098,7 +11283,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 598
+    "line": 620
   },
   {
     "name": "DialFigureStack",
@@ -11236,7 +11421,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 568
+    "line": 590
   },
   {
     "name": "DialNameLabel",
@@ -11269,7 +11454,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 535
+    "line": 557
   },
   {
     "name": "DialScale",
@@ -11363,7 +11548,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 604
+    "line": 626
   },
   {
     "name": "DialScaleTrackStack",
@@ -12145,7 +12330,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 469
+    "line": 491
   },
   {
     "name": "EllipsisMonoMeta",
@@ -12178,7 +12363,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 484
+    "line": 506
   },
   {
     "name": "EllipsisMonoValue",
@@ -12211,7 +12396,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 475
+    "line": 497
   },
   {
     "name": "EllipsisText",
@@ -12304,7 +12489,7 @@
     "showcase": "#/text",
     "since": "0.171.0",
     "file": "src/components/Text/variants.ts",
-    "line": 323
+    "line": 337
   },
   {
     "name": "EllipsizedNodeLabel",
@@ -12403,7 +12588,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 253
+    "line": 267
   },
   {
     "name": "EmptyState",
@@ -13979,7 +14164,7 @@
     "showcase": "#/text",
     "since": "v0.16.0",
     "file": "src/components/Text/variants.ts",
-    "line": 445
+    "line": 467
   },
   {
     "name": "FormulaVarRow",
@@ -14468,6 +14653,39 @@
     "since": "0.201.0",
     "file": "src/components/GroupedBucketQueue/GroupedBucketQueue.tsx",
     "line": 62
+  },
+  {
+    "name": "GroupedChipPicker",
+    "depth": 2,
+    "kind": "composite",
+    "family": "GroupedChipPicker",
+    "tags": [
+      "shows:chip",
+      "shows:count",
+      "shows:tabs",
+      "does:multi-select",
+      "does:toggle",
+      "data:grouped",
+      "role:control"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 2), zero CSS.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": [
+      "Not `MultiSelectFilter` (one flat dimension, empty means all);",
+      "not `FilterBar` (filters over many dimensions);",
+      "not `GroupedSelector` (a collapsible rail of rows, not chips)."
+    ],
+    "useFor": "picking instruments and then their channels, categories and then items, where the second choice is scoped by the first, in one compact row of chips.",
+    "notes": null,
+    "showcase": "#/grouped-chip-picker",
+    "since": null,
+    "file": "src/components/GroupedChipPicker/GroupedChipPicker.tsx",
+    "line": 90
   },
   {
     "name": "GroupedMutationSliders",
@@ -15262,7 +15480,7 @@
     "showcase": "#/text",
     "since": "0.152.0",
     "file": "src/components/Text/variants.ts",
-    "line": 246
+    "line": 260
   },
   {
     "name": "HighlightSegments",
@@ -15323,7 +15541,7 @@
     "showcase": "#/text",
     "since": "v0.16.0",
     "file": "src/components/Text/variants.ts",
-    "line": 451
+    "line": 473
   },
   {
     "name": "HotkeyButton",
@@ -16075,7 +16293,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 390
+    "line": 403
   },
   {
     "name": "InboxPopoverSurface",
@@ -16392,7 +16610,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 385
+    "line": 407
   },
   {
     "name": "InlineAppHeader",
@@ -16579,7 +16797,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 372
+    "line": 386
   },
   {
     "name": "InspectorThreePanel",
@@ -18489,7 +18707,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 157
+    "line": 171
   },
   {
     "name": "MonoMeta",
@@ -18522,7 +18740,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 172
+    "line": 186
   },
   {
     "name": "MonoValue",
@@ -18685,7 +18903,7 @@
     "showcase": "#/text",
     "since": "v0.16.0",
     "file": "src/components/Text/variants.ts",
-    "line": 438
+    "line": 460
   },
   {
     "name": "MultiSelectFilter",
@@ -19286,7 +19504,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 268
+    "line": 282
   },
   {
     "name": "NoticeBar",
@@ -19910,7 +20128,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 379
+    "line": 393
   },
   {
     "name": "PairedMutationSliders",
@@ -20225,7 +20443,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 450
+    "line": 490
   },
   {
     "name": "PickCountPopover",
@@ -21236,7 +21454,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 376
+    "line": 389
   },
   {
     "name": "RateDial",
@@ -21338,6 +21556,39 @@
     "since": null,
     "file": "src/components/RecentStarred/RecentStarredSidebar.tsx",
     "line": 46
+  },
+  {
+    "name": "RecordTitle",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"title\",\n  as: \"h2\",\n  style: { \"font-size\": \"1.25rem\", \"line-height\": \"1.2\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "`variant=\"title\"` as an `<h2>` at 1.25rem.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the name of the one record a detail view is about (a vessel call, a run), above its facts. The other titles are 0.875rem, a section heading's size.",
+    "notes": "The name of the one record a detail view is about (a vessel call, a run): `variant=\"title\"` as an `<h2>` at 1.25rem on a 1.2 line. The title variant is 0.875rem, a section heading's size, too small to lead a view.",
+    "showcase": "#/text",
+    "since": null,
+    "file": "src/components/Text/variants.ts",
+    "line": 397
   },
   {
     "name": "RecurringCadenceStrip",
@@ -21468,7 +21719,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 581
+    "line": 603
   },
   {
     "name": "ReservedDisclosureButton",
@@ -21535,7 +21786,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 495
+    "line": 517
   },
   {
     "name": "ReservedGlyphSlotButton",
@@ -21602,7 +21853,7 @@
     "showcase": "#/text",
     "since": "0.172.0",
     "file": "src/components/Text/variants.ts",
-    "line": 215
+    "line": 229
   },
   {
     "name": "ReservedRoundIconButton",
@@ -22119,7 +22370,7 @@
     "showcase": "#/text",
     "since": "v0.16.0",
     "file": "src/components/Text/variants.ts",
-    "line": 431
+    "line": 453
   },
   {
     "name": "ScrollBox",
@@ -22904,7 +23155,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 380
+    "line": 402
   },
   {
     "name": "SegmentBar",
@@ -23120,6 +23371,34 @@
     "since": null,
     "file": "src/components/MessageBubble/variants.ts",
     "line": 10
+  },
+  {
+    "name": "SeriesTile",
+    "depth": 2,
+    "kind": "composite",
+    "family": "SeriesTile",
+    "tags": [
+      "shows:card",
+      "shows:sparkline",
+      "data:time-series",
+      "does:click"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 2), zero CSS.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": [
+      "Not `StatTile` (one number, no chart) or `MetricCard` (a labelled value);"
+    ],
+    "useFor": "a grid of metrics, each a sparkline that opens a closer look.",
+    "notes": null,
+    "showcase": "#/series-tile",
+    "since": null,
+    "file": "src/components/SeriesTile/SeriesTile.tsx",
+    "line": 46
   },
   {
     "name": "ServiceHealthDot",
@@ -23475,7 +23754,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 392
+    "line": 405
   },
   {
     "name": "Slider",
@@ -25025,7 +25304,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 452
+    "line": 492
   },
   {
     "name": "StatusCard",
@@ -25177,7 +25456,7 @@
     "showcase": "#/text",
     "since": "0.172.0",
     "file": "src/components/Text/variants.ts",
-    "line": 199
+    "line": 213
   },
   {
     "name": "SteadyMonoValue",
@@ -25210,7 +25489,7 @@
     "showcase": "#/text",
     "since": "0.172.0",
     "file": "src/components/Text/variants.ts",
-    "line": 189
+    "line": 203
   },
   {
     "name": "StepChain",
@@ -25497,7 +25776,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 381
+    "line": 403
   },
   {
     "name": "SubtleGhostArc",
@@ -25622,7 +25901,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 238
+    "line": 252
   },
   {
     "name": "SuccessPanel",
@@ -25733,7 +26012,7 @@
     "showcase": "#/text",
     "since": "0.224.0",
     "file": "src/components/Text/variants.ts",
-    "line": 358
+    "line": 372
   },
   {
     "name": "SuccessTitle",
@@ -25766,7 +26045,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 393
+    "line": 415
   },
   {
     "name": "SwimlaneChart",
@@ -26341,7 +26620,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 410
+    "line": 432
   },
   {
     "name": "TextValueHighlightSm",
@@ -26374,7 +26653,7 @@
     "showcase": "#/text",
     "since": "0.152.0",
     "file": "src/components/Text/variants.ts",
-    "line": 422
+    "line": 444
   },
   {
     "name": "TextValueSuccessSm",
@@ -26407,7 +26686,7 @@
     "showcase": "#/text",
     "since": null,
     "file": "src/components/Text/variants.ts",
-    "line": 405
+    "line": 427
   },
   {
     "name": "ThemedInput",
@@ -26526,7 +26805,7 @@
     "showcase": "#/three-panel-layout",
     "since": "v0.11.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 100
+    "line": 111
   },
   {
     "name": "ThreeSlotRow",
@@ -26958,7 +27237,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 398
+    "line": 411
   },
   {
     "name": "TitleAssetMarks",
@@ -26979,7 +27258,7 @@
     "tagsSource": "own",
     "variantOf": {
       "factory": "createSlotCard",
-      "overrides": "{\n  rows: [\n    [[\"name\"], [\"string\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n      ],\n      [\"marks\"],\n    ],\n  ],\n  dotSeparated: true,\n}"
+      "overrides": "{\n  rows: [\n    [[\"name\"], [\"string\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n      ],\n      [\"marks\"],\n    ],\n    [[{ slot: \"label\", prio: 2 }]],\n  ],\n  dotSeparated: true,\n  star: true,\n}"
     },
     "overrides": null,
     "dataProps": null,
@@ -26988,11 +27267,11 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset right-aligned. Row 2: date · duration, with labeled pass/fail marks on the right. The asset is the first to shed; row 2 holds (prio 2) in a narrow rail.",
+    "notes": "TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset right-aligned. Row 2: date · duration, with labeled pass/fail marks on the right. An optional row 3 is a caption `label` (e.g. where the call berthed); absent, the card is the 2-row sketch. An optional `star` puts a StarToggle after the asset on row 1 (e.g. pin the call). The asset is the first to shed; rows 2 and 3 hold (prio 2) in a narrow rail.",
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 429
+    "line": 445
   },
   {
     "name": "TitleAssetProgress",
@@ -27026,7 +27305,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 406
+    "line": 419
   },
   {
     "name": "TitleCount",
@@ -27060,7 +27339,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 375
+    "line": 388
   },
   {
     "name": "TitleDotsMeta",
@@ -27094,7 +27373,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 415
+    "line": 428
   },
   {
     "name": "TitledTimeRangeHeader",
@@ -27157,7 +27436,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 395
+    "line": 408
   },
   {
     "name": "TitleMetaCount",
@@ -27191,7 +27470,41 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 445
+    "line": 463
+  },
+  {
+    "name": "TitleNoteMetaRemovable",
+    "depth": null,
+    "kind": "variant",
+    "family": "SlotCard",
+    "tags": [
+      "shows:card",
+      "shows:status",
+      "shows:text",
+      "shows:date",
+      "does:select",
+      "does:click",
+      "does:truncate",
+      "data:scalar",
+      "role:row"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createSlotCard",
+      "overrides": "{\n  rows: [\n    [[\"name\"]],\n    [[\"text\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n        { slot: \"string\", prio: 3 },\n      ],\n    ],\n  ],\n  dotSeparated: true,\n  removable: true,\n  removeShown: true,\n  action: true,\n}"
+    },
+    "overrides": null,
+    "dataProps": null,
+    "summary": "TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a colour Dot keying it to a chart series), a note line saying what was kept, a `date · duration · string` meta line, a trailing action (e.g.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a colour Dot keying it to a chart series), a note line saying what was kept, a `date · duration · string` meta line, a trailing action (e.g. Open) and a remove ✕, shown at rest because removing a kept item is a main act. The meta line is prio 2 and its string sheds first (prio 3).",
+    "showcase": "#/slot-card",
+    "since": null,
+    "file": "src/components/SlotCard/SlotCard.tsx",
+    "line": 471
   },
   {
     "name": "TitleProgress",
@@ -27225,7 +27538,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 399
+    "line": 412
   },
   {
     "name": "TitleStatus",
@@ -27259,7 +27572,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 374
+    "line": 387
   },
   {
     "name": "ToastList",
@@ -27474,7 +27787,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 382
+    "line": 404
   },
   {
     "name": "TopRightOverlayBox",
@@ -28126,7 +28439,7 @@
     "showcase": "#/text",
     "since": "0.185.0",
     "file": "src/components/Text/variants.ts",
-    "line": 280
+    "line": 294
   },
   {
     "name": "VerticalButtonGroup",
@@ -28359,7 +28672,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 232
+    "line": 246
   },
   {
     "name": "WarningButton",
@@ -28622,7 +28935,7 @@
     "showcase": "#/text",
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
-    "line": 389
+    "line": 411
   },
   {
     "name": "WeekCalendar",

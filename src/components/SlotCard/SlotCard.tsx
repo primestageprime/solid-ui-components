@@ -22,6 +22,7 @@
 // hatch for minting unlisted layouts.
 import { type JSX, For, Show } from "solid-js";
 import { InteractiveCard, CompactSurface } from "../Surface/variants";
+import { StarToggle, type StarToggleProps } from "../RecentStarred";
 import {
   SpreadRow,
   FlexRow,
@@ -204,6 +205,9 @@ interface SlotCardConfig {
   accent?: boolean;
   corner?: boolean;
   removable?: boolean;
+  /** Show the remove ✕ at rest instead of only on hover or focus: for a short
+   *  list of kept items where removing is a main act, not a stray one. */
+  removeShown?: boolean;
   /** Join the present slots of a multi-slot group with a muted `·` (e.g.
    *  "2026-10-01 · 17.0h"), so the client passes each value separately rather
    *  than pre-joining a string. The separator sheds with the slot after it. */
@@ -211,6 +215,9 @@ interface SlotCardConfig {
   /** Template offers a trailing action button (SUI picks the button; the
    *  client supplies label + handler). */
   action?: boolean;
+  /** Template offers a StarToggle at the end of row 1 (e.g. pin a vessel
+   *  call); the client supplies the store and item. */
+  star?: boolean;
   /** Upper bound on card width — the primary slot caps here and ellipsises.
    *  Default 40ch (~40 characters). A list card should never stretch to fill a
    *  wide pane. */
@@ -228,6 +235,9 @@ export interface SlotCardProps {
    *  queued job. Typed rather than a JSX slot so SUI keeps owning the button
    *  variant; the click is isolated from the whole-card onSelect. */
   action?: { label: string; onClick: () => void };
+  /** A StarToggle at the end of row 1, on templates configured with `star`.
+   *  Its press never reaches the card's onSelect. */
+  star?: StarToggleProps;
   /** Override the card's baked max-width (in px) for a specific host (e.g. a
    *  wider or narrower rail). A layout dimension, not a visual variant. */
   maxWidth?: number;
@@ -246,7 +256,7 @@ function createSlotCard(config: SlotCardConfig) {
     const rows = (
       <TightStack>
         <For each={config.rows}>
-          {(row) => {
+          {(row, ri) => {
             const multi = row.length > 1;
             // A row whose every slot is absent renders nothing at all — an
             // empty row would still take the stack's gap. This is what lets a
@@ -285,6 +295,9 @@ function createSlotCard(config: SlotCardConfig) {
                           );
                         }}
                       </For>
+                      <Show when={config.star && ri() === 0 && gi() === row.length - 1 ? props.star : undefined}>
+                        {(star) => <StarToggle {...star()} />}
+                      </Show>
                     </TightClusterRow>
                   </div>
                 )}
@@ -330,7 +343,7 @@ function createSlotCard(config: SlotCardConfig) {
           <Show when={config.removable && props.onRemove}>
             <button
               type="button"
-              class="sui-slot-card__remove"
+              class={`sui-slot-card__remove${config.removeShown ? " sui-slot-card__remove--shown" : ""}`}
               title="Remove"
               aria-label="Remove"
               onClick={(e) => { e.stopPropagation(); props.onRemove?.(); }}
@@ -425,7 +438,10 @@ export const TitleDotsMeta = createSlotCard({
 // TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a
 // 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset
 // right-aligned. Row 2: date · duration, with labeled pass/fail marks on the
-// right. The asset is the first to shed; row 2 holds (prio 2) in a narrow rail.
+// right. An optional row 3 is a caption `label` (e.g. where the call berthed);
+// absent, the card is the 2-row sketch. An optional `star` puts a StarToggle
+// after the asset on row 1 (e.g. pin the call). The asset is the first to shed; rows 2
+// and 3 hold (prio 2) in a narrow rail.
 export const TitleAssetMarks = createSlotCard({
   rows: [
     [["name"], ["string"]],
@@ -436,14 +452,38 @@ export const TitleAssetMarks = createSlotCard({
       ],
       ["marks"],
     ],
+    [[{ slot: "label", prio: 2 }]],
   ],
   dotSeparated: true,
+  star: true,
 });
 // TitleMetaCount — name, then a meta line with a leading string (e.g. date ·
 // duration) and a trailing count (e.g. a violation tally). The count drops
 // first as the card narrows.
 export const TitleMetaCount = createSlotCard({
   rows: [[["name"]], [["string"], ["count"]]],
+});
+
+// TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a
+// colour Dot keying it to a chart series), a note line saying what was kept,
+// a `date · duration · string` meta line, a trailing action (e.g. Open) and a
+// remove ✕, shown at rest because removing a kept item is a main act. The meta line is prio 2 and its string sheds first (prio 3).
+export const TitleNoteMetaRemovable = createSlotCard({
+  rows: [
+    [["name"]],
+    [["text"]],
+    [
+      [
+        { slot: "date", prio: 2 },
+        { slot: "duration", prio: 2 },
+        { slot: "string", prio: 3 },
+      ],
+    ],
+  ],
+  dotSeparated: true,
+  removable: true,
+  removeShown: true,
+  action: true,
 });
 
 // Overlay + tile

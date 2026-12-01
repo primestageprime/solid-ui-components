@@ -44,7 +44,7 @@
 }
 
 .sui-collapsible-panel__strip {
-  width: 24px;
+  width: var(--sui-collapsed-strip, 24px);
   flex-shrink: 0;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
   color: var(--sui-text-muted);
