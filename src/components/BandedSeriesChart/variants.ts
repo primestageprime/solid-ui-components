@@ -1,5 +1,5 @@
 // ============================================
-// BandedSeriesChart Curried Variants — Depth 2. The three sizes a consumer imports.
+// BandedSeriesChart Curried Variants — Depth 2. The four sizes a consumer imports.
 // ============================================
 import type { Component } from "solid-js";
 import { type BandedSeriesChartDataProps, createBandedSeriesChart } from "./BandedSeriesChart";
@@ -26,6 +26,15 @@ export const BandedDetailChart: Component<BandedSeriesChartDataProps> = createBa
 export const BandedMultipleChart: Component<BandedSeriesChartDataProps> = createBandedSeriesChart({
 	width: 480,
 	height: 180,
+	axes: true,
+	strokeWidth: 1.25,
+	fixedHeight: true,
+});
+
+/** A short chart with axes for a tile that holds more than one (e.g. a call's connect and disconnect ±4h): 120px tall, filling its cell. */
+export const BandedCompactChart: Component<BandedSeriesChartDataProps> = createBandedSeriesChart({
+	width: 480,
+	height: 120,
 	axes: true,
 	strokeWidth: 1.25,
 	fixedHeight: true,

@@ -10,11 +10,13 @@
 import { type Component, createSignal } from "solid-js";
 import {
 	BandedDetailChart,
+	BandedCompactChart,
 	BandedMultipleChart,
 	BandedSparkline,
 	type BandedPoint,
 } from "../../src/components/BandedSeriesChart";
 import { ChartFrame } from "../../src/components/ChartFrame";
+import { CardGrid } from "../../src/components/Layout";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 
 const wave = (phase: number, amp: number): BandedPoint[] =>
@@ -76,6 +78,31 @@ export const BandedSeriesChartShowcase: Component = () => {
 					markers={[{ x: 0, label: "start" }]}
 					xTickFormat={rel}
 				/>
+			</div>
+			<div class="example-group">
+				<SectionTitle>BandedCompactChart — connect ±4h and disconnect ±4h, one y scale</SectionTitle>
+				<CardGrid>
+					<BandedCompactChart
+						title="Connect ±4h"
+						series={[{ id: "a", points: wave(0, 4) }]}
+						xDomain={[-240, 240]}
+						yDomain={[0, 16]}
+						band={BAND}
+						focus={[0, 240]}
+						markers={[{ x: 0 }]}
+						xTickFormat={rel}
+					/>
+					<BandedCompactChart
+						title="Disconnect ±4h"
+						series={[{ id: "a", points: wave(0, 4).map((p) => ({ ...p, x: p.x + 60 })) }]}
+						xDomain={[60, 540]}
+						yDomain={[0, 16]}
+						band={BAND}
+						focus={[60, 300]}
+						markers={[{ x: 300 }]}
+						xTickFormat={rel}
+					/>
+				</CardGrid>
 			</div>
 		</div>
 	);

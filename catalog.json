@@ -1103,6 +1103,37 @@
     "line": 146
   },
   {
+    "name": "BandedCompactChart",
+    "depth": 2,
+    "kind": "variant",
+    "family": "BandedSeriesChart",
+    "tags": [
+      "shows:chart",
+      "shows:sparkline",
+      "data:time-series",
+      "data:range",
+      "does:view",
+      "does:select"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBandedSeriesChart",
+      "overrides": "{\n\twidth: 480,\n\theight: 120,\n\taxes: true,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
+    },
+    "overrides": null,
+    "dataProps": "BandedSeriesChartDataProps",
+    "summary": "A short chart with axes for a tile that holds more than one (e.g.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A short chart with axes for a tile that holds more than one (e.g. a call's connect and disconnect ±4h): 120px tall, filling its cell.",
+    "showcase": "#/banded-series-chart",
+    "since": null,
+    "file": "src/components/BandedSeriesChart/variants.ts",
+    "line": 35
+  },
+  {
     "name": "BandedDetailChart",
     "depth": 2,
     "kind": "variant",
@@ -3158,7 +3189,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 392
+    "line": 402
   },
   {
     "name": "ClampedText",
@@ -10791,7 +10822,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 388
+    "line": 398
   },
   {
     "name": "DenseStatusRow",
@@ -10825,7 +10856,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 380
+    "line": 390
   },
   {
     "name": "DenseTimelineBar",
@@ -13950,6 +13981,7 @@
     "tags": [
       "shows:chip",
       "shows:count",
+      "shows:tabs",
       "does:multi-select",
       "does:toggle",
       "data:grouped",
@@ -13972,7 +14004,7 @@
     "showcase": "#/grouped-chip-picker",
     "since": null,
     "file": "src/components/GroupedChipPicker/GroupedChipPicker.tsx",
-    "line": 83
+    "line": 90
   },
   {
     "name": "GroupedMutationSliders",
@@ -15580,7 +15612,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 393
+    "line": 403
   },
   {
     "name": "InboxPopoverSurface",
@@ -19661,7 +19693,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 478
+    "line": 490
   },
   {
     "name": "PillTabs",
@@ -20645,7 +20677,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 379
+    "line": 389
   },
   {
     "name": "RateDial",
@@ -22809,7 +22841,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 395
+    "line": 405
   },
   {
     "name": "Slider",
@@ -24359,7 +24391,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 480
+    "line": 492
   },
   {
     "name": "StatusCard",
@@ -26292,7 +26324,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 401
+    "line": 411
   },
   {
     "name": "TitleAssetMarks",
@@ -26313,7 +26345,7 @@
     "tagsSource": "own",
     "variantOf": {
       "factory": "createSlotCard",
-      "overrides": "{\n  rows: [\n    [[\"name\"], [\"string\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n      ],\n      [\"marks\"],\n    ],\n    [[{ slot: \"label\", prio: 2 }]],\n  ],\n  dotSeparated: true,\n}"
+      "overrides": "{\n  rows: [\n    [[\"name\"], [\"string\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n      ],\n      [\"marks\"],\n    ],\n    [[{ slot: \"label\", prio: 2 }]],\n  ],\n  dotSeparated: true,\n  star: true,\n}"
     },
     "overrides": null,
     "dataProps": null,
@@ -26322,11 +26354,11 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset right-aligned. Row 2: date · duration, with labeled pass/fail marks on the right. An optional row 3 is a caption `label` (e.g. where the call berthed); absent, the card is the 2-row sketch. The asset is the first to shed; rows 2 and 3 hold (prio 2) in a narrow rail.",
+    "notes": "TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset right-aligned. Row 2: date · duration, with labeled pass/fail marks on the right. An optional row 3 is a caption `label` (e.g. where the call berthed); absent, the card is the 2-row sketch. An optional `star` puts a StarToggle after the asset on row 1 (e.g. pin the call). The asset is the first to shed; rows 2 and 3 hold (prio 2) in a narrow rail.",
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 434
+    "line": 445
   },
   {
     "name": "TitleAssetProgress",
@@ -26360,7 +26392,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 409
+    "line": 419
   },
   {
     "name": "TitleCount",
@@ -26394,7 +26426,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 378
+    "line": 388
   },
   {
     "name": "TitleDotsMeta",
@@ -26428,7 +26460,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 418
+    "line": 428
   },
   {
     "name": "TitledTimeRangeHeader",
@@ -26491,7 +26523,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 398
+    "line": 408
   },
   {
     "name": "TitleMetaCount",
@@ -26525,7 +26557,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 451
+    "line": 463
   },
   {
     "name": "TitleNoteMetaRemovable",
@@ -26559,7 +26591,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 459
+    "line": 471
   },
   {
     "name": "TitleProgress",
@@ -26593,7 +26625,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 402
+    "line": 412
   },
   {
     "name": "TitleStatus",
@@ -26627,7 +26659,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 377
+    "line": 387
   },
   {
     "name": "ToastList",

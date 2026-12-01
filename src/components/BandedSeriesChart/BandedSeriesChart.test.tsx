@@ -1,7 +1,7 @@
 import { render } from "@solidjs/testing-library";
 import { describe, expect, it } from "vitest";
 import { BandedSeriesChart } from "./BandedSeriesChart";
-import { BandedDetailChart, BandedMultipleChart, BandedSparkline } from "./variants";
+import { BandedCompactChart, BandedDetailChart, BandedMultipleChart, BandedSparkline } from "./variants";
 
 const pts = (ys: number[]) => ys.map((y, i) => ({ x: i * 5, y }));
 const SERIES = [{ id: "a", points: pts([3, 4, 9, Number.NaN, 5, 6]) }];
@@ -127,5 +127,15 @@ describe("BandedMultipleChart sizing", () => {
 		const root = container.querySelector(".sui-chart") as HTMLElement;
 		expect(root.classList.contains("sui-chart--fill")).toBe(true);
 		expect(root.style.height).toBe("180px");
+	});
+});
+
+describe("BandedCompactChart sizing", () => {
+	it("is 120px tall at the width of its cell, with axes", () => {
+		const { container } = render(() => <BandedCompactChart series={SERIES} xDomain={[0, 25]} />);
+		const root = container.querySelector(".sui-chart") as HTMLElement;
+		expect(root.classList.contains("sui-chart--fill")).toBe(true);
+		expect(root.style.height).toBe("120px");
+		expect(container.querySelector(".sui-axis, [class*=axis]")).toBeTruthy();
 	});
 });
