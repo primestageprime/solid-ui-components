@@ -113,18 +113,20 @@ export const TightCenteredColumn: Component<StackDataProps> = createStack({
 // It is POSITIONED (an `EdgeRoundButton` in it sits on its right edge) and
 // padded top and bottom, with an sm gap between its parts (the payroll
 // role-card mockup, 2026-11-30).
+const DIAL_STACK_STYLE = {
+  position: "relative",
+  width: `${DIAL_VIEW_WIDTH}px`,
+  "min-width": `${DIAL_VIEW_WIDTH}px`,
+  "max-width": `${DIAL_VIEW_WIDTH}px`,
+  padding: "14px 0 12px",
+  "box-sizing": "border-box",
+  flex: "none",
+} as const;
+
 export const DialStack: Component<StackDataProps> = createStack({
   align: "center",
   gap: "sm",
-  style: {
-    position: "relative",
-    width: `${DIAL_VIEW_WIDTH}px`,
-    "min-width": `${DIAL_VIEW_WIDTH}px`,
-    "max-width": `${DIAL_VIEW_WIDTH}px`,
-    padding: "14px 0 12px",
-    "box-sizing": "border-box",
-    flex: "none",
-  },
+  style: DIAL_STACK_STYLE,
 });
 
 // RuledDialStack — a `DialStack` with a dashed rule on its right: the summary
@@ -133,28 +135,19 @@ export const DialStack: Component<StackDataProps> = createStack({
 export const RuledDialStack: Component<StackDataProps> = createStack({
   align: "center",
   gap: "sm",
-  style: {
-    position: "relative",
-    width: `${DIAL_VIEW_WIDTH}px`,
-    "min-width": `${DIAL_VIEW_WIDTH}px`,
-    "max-width": `${DIAL_VIEW_WIDTH}px`,
-    padding: "14px 0 12px",
-    "box-sizing": "border-box",
-    flex: "none",
-    "border-right": "1px dashed var(--sui-border)",
-  },
+  style: { ...DIAL_STACK_STYLE, "border-right": "1px dashed var(--sui-border)" },
 });
 
 // AddDialStack — the narrow column at the end of a card of dials that adds
-// one more: 56px, centred, a dashed rule on its left, its buttons stacked 6px
-// apart (the payroll role-card mockup's add panel, 2026-11-30).
+// one more: 56px, centred, a dashed rule on its left, its buttons stacked at
+// the sm gap (the payroll role-card mockup's add panel, 2026-11-30).
 export const AddDialStack: Component<StackDataProps> = createStack({
   align: "center",
   justify: "center",
+  gap: "sm",
   style: {
     width: "56px",
     "min-width": "56px",
-    gap: "6px",
     padding: "14px 8px",
     "box-sizing": "border-box",
     flex: "none",
@@ -169,18 +162,12 @@ export const DialMathStack: Component<StackDataProps> = createStack({
   style: { gap: "0", "max-width": "100%", "min-width": "0" },
 });
 
-// DialFigureStack — a dial's amount over its flag line, 2px apart (the
+// DialFigureStack — a dial's amount over its flag line, at the xs gap (the
 // mockup's figure block).
 export const DialFigureStack: Component<StackDataProps> = createStack({
   align: "center",
-  style: { gap: "2px", "max-width": "100%", "min-width": "0" },
-});
-
-// DialFooterRow — a dial's round Reset and Remove buttons, 10px apart.
-export const DialFooterRow: Component<RowDataProps> = createRow({
-  align: "center",
-  justify: "center",
-  style: { gap: "10px", "margin-top": "2px" },
+  gap: "xs",
+  style: { "max-width": "100%", "min-width": "0" },
 });
 
 // DialEmptyBox — the dial's place when it has nothing to draw: as wide as
@@ -224,7 +211,7 @@ export const DialScaleTrackStack: Component<StackDataProps> = createStack({
 export const DialCardRow: Component<RowDataProps> = createRow({
   align: "start",
   wrap: true,
-  style: { gap: "16px" },
+  gap: "lg",
 });
 
 // NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and

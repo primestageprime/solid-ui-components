@@ -587,29 +587,21 @@ export const AnonymousDialNameLabel = createText({
  * 13px mono, tabular, cut with "…" in its column (the payroll role-card
  * mockup, 2026-11-30).
  */
-export const DialMathText = createText({
-  variant: "sublabel",
-  style: {
-    ...ELLIPSIS,
-    "max-width": "100%",
-    "font-size": "13px",
-    "font-family": "var(--sui-font-mono)",
-    "font-variant-numeric": "tabular-nums",
-    "line-height": "1.35",
-  },
-});
+const DIAL_MATH_STYLE = {
+  ...ELLIPSIS,
+  "max-width": "100%",
+  "font-size": "13px",
+  "font-family": "var(--sui-font-mono)",
+  "font-variant-numeric": "tabular-nums",
+  "line-height": "1.35",
+} as const;
+
+export const DialMathText = createText({ variant: "sublabel", style: DIAL_MATH_STYLE });
 
 /** `DialMathText` that holds its line and says nothing. */
 export const ReservedDialMathText = createText({
   variant: "sublabel",
-  style: {
-    ...ELLIPSIS,
-    "max-width": "100%",
-    "font-size": "13px",
-    "font-family": "var(--sui-font-mono)",
-    "line-height": "1.35",
-    visibility: "hidden",
-  },
+  style: { ...DIAL_MATH_STYLE, visibility: "hidden" },
 });
 
 /**

@@ -21,6 +21,7 @@ import { type Component, createSignal } from "solid-js";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { CountInput100 } from "../CurrencyInput";
 import { Icon, type IconName } from "../Icon";
+import { EndClusterRow, IconClusterRow } from "../Layout";
 import "./PickCountPopover.css";
 
 /** The words around the count. */
@@ -72,7 +73,7 @@ export const PickCountPopover: Component<PickCountPopoverProps> = (props) => {
       </KobaltePopover.Trigger>
       <KobaltePopover.Portal>
         <KobaltePopover.Content class="sui-pick-count__content" aria-label={props.label}>
-          <div class="sui-pick-count__row">
+          <IconClusterRow>
             <span>{props.words.lead}</span>
             <CountInput100
               name="pick-count"
@@ -88,11 +89,11 @@ export const PickCountPopover: Component<PickCountPopoverProps> = (props) => {
             <span>
               {props.words.of} {props.total}
             </span>
-          </div>
-          <div class="sui-pick-count__actions">
+          </IconClusterRow>
+          <EndClusterRow>
             <SmallGhostButton onClick={() => setOpen(false)}>{props.words.cancel ?? "Cancel"}</SmallGhostButton>
             <SmallPrimaryButton onClick={confirm}>{props.words.confirm}</SmallPrimaryButton>
-          </div>
+          </EndClusterRow>
         </KobaltePopover.Content>
       </KobaltePopover.Portal>
     </KobaltePopover>

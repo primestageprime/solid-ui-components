@@ -73,10 +73,10 @@ import {
   CountSlotBox,
   DialEmptyBox,
   DialFigureStack,
-  DialFooterRow,
   DialMathStack,
   DialStack,
   FlagLineRow,
+  IconClusterRow,
   NameSlotRow,
   RuledDialStack,
 } from "../Layout";
@@ -655,7 +655,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         }
       >
         {(pair) => (
-          <DialFooterRow>
+          <IconClusterRow>
             <RoundIconButton
               aria-label={`Reset ${props.entity.label}`}
               title="Reset"
@@ -671,7 +671,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
             >
               {removeMark()}
             </RoundIconButton>
-          </DialFooterRow>
+          </IconClusterRow>
         )}
       </Show>
     </Dynamic>
