@@ -1,0 +1,116 @@
+# Solid UI Components — Bronze (dark)
+
+Solid UI Components (SUI) is PrimeStage's SolidJS component library and the design system for its apps. This folder describes SUI in its **Bronze (dark)** theme: the tokens, the visual rules and the components. A person or an agent reads it before they design or build a screen.
+
+> **This folder is generated.** `npm run design-system` writes it from the source. Do not edit a file here. Change the source, then run the command again. `docs/design-system.md` tells you how.
+
+Every SUI theme has its own folder like this one, with the same components and the same rules. Apps let the user switch theme, so a screen must work in every theme. Design in one theme, then check it in the others. `../README.md` lists the themes.
+
+## What is in this folder
+
+| File | What it holds |
+| --- | --- |
+| `README.md` | This brand book. Read it first. |
+| `tokens.json` | Every colour, text style, spacing step, radius, clip size and density value of this theme, each with a usage note. |
+| `design-language.md` | The phrase vocabulary for screen mockups ("delineated sidebar", "detail area", "proportional stack"). |
+| `components/<Family>/README.md` | The public exports of one component family, with their summaries and an import line. |
+| `components/<Family>/preview.html` | A static rendition of that family in this theme. |
+| `components/bundle.css` | All SUI CSS for this theme in one file: the baseline, the component styles, and the theme with its overrides. |
+| `gallery.html` | All previews on one page. Open it in a browser. |
+| `design-system.json` | The index for the Claude "Design System" artifact format. Tools use it; people do not need it. |
+
+## Token roles
+
+These roles hold in every theme. Use the token, never its value: the value changes when the user switches theme.
+
+**Surfaces.** Five background steps, from outside to inside: `sui-bg-deep` (the outermost frame), `sui-bg-primary` (the page), `sui-bg-secondary` (a panel), `sui-bg-tertiary` (a warmer accent surface) and `sui-bg-elevated` (the highest lift: header strips, modals, chart surfaces).
+
+**Text.** Three inks. `sui-text-primary` is for body text and values. `sui-text-secondary` is for subdued labels. `sui-text-muted` is for captions and hints.
+
+**Accent.** `sui-accent` is a FILL colour, not a text colour. For accent text, use `sui-accent-dim`. For a label on an accent fill, use `sui-on-accent`.
+
+**Meaning.** `sui-success`, `sui-warning` and `sui-danger` are a severity ramp. Use them only for state, never for decoration or for a chart series. `sui-highlight` flags a value as notable; it is not part of the severity ramp and it is not the accent.
+
+**Charts.** Colour a series by its index with `sui-series-1` to `sui-series-8`. Eight is the limit: a ninth category needs a different chart, not a ninth colour. The `chart-*` tokens colour violation bands, thresholds and warm-up or shutdown windows.
+
+**Edges.** Regions separate with hairlines (`sui-border`, `sui-border-bright`). `sui-border-focus` is the focus ring. Corners come from `sui-radius-sm`, `sui-radius-md` and `sui-radius-lg`; a theme with square corners sets them to 0 and may cut corners with the `sui-clip-*` sizes.
+
+**Density.** A theme that declares the `sui-dense-*` group uses the compact layout: flush buckets with one shared 1px divider, no gaps between list rows, and a bar on the selected item. A theme without the group keeps the legacy spacing.
+
+**Space.** A 4px base scale from `sui-space-0` to `sui-space-6`. Half steps (`sui-space-0-5`, `sui-space-1-5`, `sui-space-2-5`) exist for tight controls.
+
+**Type.** `sui-font-family` is the body stack and `sui-font-mono` the stack for numbers that must align. The `Text*` components set size and weight; the theme sets the face.
+
+## Rules for building with SUI
+
+1. **Reuse before you build.** Search for an existing component first: `npm run find -- "<need>"`, or `catalog-index.md`. Prefer a prop or a new curried variant on an existing component over a page-local copy.
+2. **Curried variants only.** Import named variants (`PrimaryButton`, `InfoAlert`, `TightStack`) from the package root. Do not import a base component or call a `create*` factory at a call site.
+3. **Tokens, not values.** Write `var(--sui-accent)`, never a colour literal. A theme switch must reach every pixel.
+4. **One theme file at a time.** An app loads one theme stylesheet, for example `@primestageprime/solid-ui-components/themes/bronze-dark.css`, and swaps it when the user switches theme. That file pulls in the baseline.
+5. **Mockups use the design language.** Compose a mockup from the phrases in `design-language.md` and from curried layout components only.
+
+## Using this design system from another tool
+
+- **Claude Code, in this repo or a consumer repo:** read this README and `tokens.json`. Use `components/*/README.md` to find export names. Write code against the package, not against `bundle.css`.
+- **A static mockup (HTML):** link `components/bundle.css` and set `data-theme="bronze-dark"` on `<html>`. Copy markup from a `preview.html`; the class names are the real SUI classes.
+- **Claude's design tools (Design, Slides):** this folder follows the "Design System" artifact layout, so a person can publish it to their own Claude account. That copy is disposable; the repo stays the source. See `docs/design-system.md`.
+
+## This theme: Bronze (dark)
+
+Bronze Dark Theme — Dark, Serif, Friendly. The night-mode twin of Bronze. Same warm/serif/ friendly identity: Lora for prose, Inter for utility text. Surfaces inverted to warm walnut, text lifted to warm bone, rust accent lifted to read well on dark.
+
+- **Mode:** dark. **Theme file:** `src/themes/bronze-dark.css`. **`data-theme`:** `bronze-dark`.
+- **Fonts:** body: "Lora", Georgia, "Times New Roman", serif; utility: "Inter", system-ui, -apple-system, sans-serif; mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace.
+- **Radii:** `sui-radius-sm` 4px, `sui-radius-md` 6px, `sui-radius-lg` 10px.
+- **Clip sizes:** `sui-clip-sm` 8px, `sui-clip-md` 12px, `sui-clip-lg` 16px, `sui-clip-xl` 24px.
+- **Density group:** not declared (the legacy spacing applies).
+
+| Token | Role | Value |
+| --- | --- | --- |
+| `sui-bg-deep` | outermost frame | `#0f0a06` |
+| `sui-bg-primary` | page | `#1a120a` |
+| `sui-bg-secondary` | panel | `#221710` |
+| `sui-bg-elevated` | highest lift | `#382617` |
+| `sui-text-primary` | body text | `#f4ecd8` |
+| `sui-text-secondary` | subdued labels | `#c8b89a` |
+| `sui-text-muted` | captions, hints | `#947e66` |
+| `sui-border` | hairline | `#4a3625` |
+| `sui-accent` | accent fill | `#e07a4f` |
+| `sui-accent-dim` | accent text | `#ca754f` |
+| `sui-success` | state: success | `#7ba67b` |
+| `sui-warning` | state: warning | `#e0a040` |
+| `sui-danger` | state: danger | `#dd7b72` |
+| `sui-highlight` | notable value | `#4dc4b8` |
+
+### Type scale
+
+| Style | Size | Weight | Component |
+| --- | --- | --- | --- |
+| value | 1.5rem | 600 | `TextValue` |
+| label | 1rem | 600 | `TextLabel` |
+| title | 0.875rem | 600 | `TextTitle` |
+| body | 0.875rem | 400 | `TextBody` |
+| units | 0.9rem | 400 | `TextUnits` |
+| sublabel | 0.75rem | 400 | `TextSublabel` |
+
+### Rules this theme overrides
+
+No component rules. The components take this theme from its tokens alone.
+Page-level rules: `*` (7), `body` (1).
+
+Other themes: [Default](../default/README.md), [HUD](../hud/README.md), [Bronze](../bronze/README.md), [Colorblind-safe](../colorblind/README.md).
+
+## Not synced
+
+The generator leaves these out. It never invents a value.
+
+- **Theme variables the token format cannot hold.** `components/bundle.css` still declares each one:
+  - `--sui-accent-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
+  - `--sui-danger-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
+  - `--sui-warning-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
+  - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
+  - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
+- **Component families.** 7 of 211 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
+- **Live previews.** The previews are static server-rendered markup. No bundle.js runs, so they show appearance, not behaviour.
+- **Rule overrides.** `tokens.json` holds tokens only. The Bronze (dark) rule overrides live in `components/bundle.css` and show in the previews.
+- **Font files.** A theme that uses a hosted font loads it from Google Fonts by URL. No font files are copied.
