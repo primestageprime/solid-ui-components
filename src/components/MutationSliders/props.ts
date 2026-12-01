@@ -172,6 +172,18 @@ export interface MutationSlidersProps {
    */
   precision?: number;
   /**
+   * A figure TYPED into a dial's amount, as the raw text, for the consumer to
+   * settle. Supplied, every entity's amount is editable in place whether or
+   * not a `precision` is given, and the row does no parsing, rounding or
+   * clamping and moves no dial: the consumer decides what the text means and
+   * feeds the result back through `entities`. This is how a typed figure goes
+   * OUTSIDE the range a drag obeys (payroll, Adlai 2026-11-25: "an exact
+   * figure outside the band"). `MutationDial`'s own `onType` is the same
+   * contract for one dial. A collapsed role group's dial still settles through
+   * `precision`. Omitted, `precision` alone decides.
+   */
+  onType?: (id: string, text: string) => void;
+  /**
    * What an ITEM of several dials is drawn inside — a subtle background
    * behind one person's two positions (Peter, 2026-09-24). Only runs of two
    * or more dials sharing an `item` are framed; the frame's children are the
