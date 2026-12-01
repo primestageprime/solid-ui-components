@@ -20,6 +20,14 @@ a workshop bench, one region at a time, stopping for Peter's reaction after
 each. Never for promoting a settled bench (`/sui-build`, `/promote`) or for
 consumer-repo work.
 
+### Design system
+
+`design-system/` holds one generated design system per theme, built from
+the source by `npm run design-system`; the repo is its only source. Read
+`docs/design-system.md` before you: design or mock a screen; change a theme,
+`Text.css` or `DESIGN_LANGUAGE.md` (regenerate in the same commit); add a
+theme or a component preview; or publish a copy to a Claude account.
+
 ### Issue tracker
 
 Tasks are tracked ad hoc in-session for now — there is no external tracker
