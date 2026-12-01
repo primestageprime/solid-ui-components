@@ -21,11 +21,17 @@ html[data-colorblind="true"] {
   /* Semantic pair: red→vermilion, green→blue, amber kept.
      danger matches colorblind.css — lifted from #e66100 so it stays readable
      as text on its own 15% wash (the danger button's hover). Tuned against the
-     dark base themes this modifier is meant to layer onto. */
-  --sui-danger: #ea7723;
-  --sui-danger-rgb: 234, 119, 35;
-  --sui-success: #3b82f6;
-  --sui-success-rgb: 59, 130, 246;
+     dark base themes this modifier is meant to layer onto.
+
+     A base theme whose accent sits near one of these hues declares its own
+     --sui-cb-success / --sui-cb-danger (and their -rgb twins) at :root; the
+     modifier uses them and falls back to the values below. The modifier
+     cannot see the base accent, so the base theme makes the choice. See
+     README.md, "Colorblind modifier hooks". */
+  --sui-danger: var(--sui-cb-danger, #ea7723);
+  --sui-danger-rgb: var(--sui-cb-danger-rgb, 234, 119, 35);
+  --sui-success: var(--sui-cb-success, #3b82f6);
+  --sui-success-rgb: var(--sui-cb-success-rgb, 59, 130, 246);
   --sui-warning: #e6a700;
   --sui-warning-rgb: 230, 167, 0;
 

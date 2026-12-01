@@ -45,6 +45,16 @@
   --sui-highlight: #2dd4bf;
   --sui-highlight-rgb: 45, 212, 191;
 
+  /* ---- Colorblind modifier hooks (optional, see README.md) ----
+     The success colour colorblind-modifier.css uses on this theme. Its
+     fallback, #3b82f6, IS this theme's accent, so without this hook a success
+     state matched info, selection and primary buttons (OKLab dE 0). This sky
+     blue sits dE 15.9 from the accent, 11.3 from --sui-highlight and >= 25
+     from the modifier's danger and warning (protan/deutan), and keeps
+     >= 5.5:1 on bg-primary, bg-secondary, bg-elevated and their 5-10% washes. */
+  --sui-cb-success: #38bdf8;
+  --sui-cb-success-rgb: 56, 189, 248;
+
   /* ---- Backgrounds ---- */
   --sui-bg-deep: #0d0d1a;
   --sui-bg-primary: #1a1a2e;

@@ -126,6 +126,25 @@ NOT declare `--sui-font-utility`, baseline rules fall back to
 `--sui-font-family` via CSS var fallback — so dark themes that don't
 distinguish prose vs utility fonts can simply omit it.
 
+### Optional: colorblind modifier hooks
+`colorblind-modifier.css` (and the modifier block in `colorblind.css`)
+replaces success and danger with a blue/vermilion pair when
+`data-colorblind="true"` is set. The modifier cannot see the base theme's
+accent, so a base theme whose accent sits near one of those hues declares
+its own replacement at `:root`. The modifier uses it and falls back to its
+own value when the theme declares nothing.
+
+| Token | Modifier fallback | Declare it when |
+|---|---|---|
+| `--sui-cb-success`, `--sui-cb-success-rgb` | `#3b82f6` / `59, 130, 246` | the theme's accent is blue (default declares `#38bdf8`) |
+| `--sui-cb-danger`, `--sui-cb-danger-rgb` | `#ea7723` / `234, 119, 35` | the theme's accent is orange or vermilion |
+
+Pick a value at least OKLab ΔE 15 from the theme's `--sui-accent` and
+`--sui-highlight`, and at least ΔE 25 from the other modifier hues, for
+normal, protan and deutan vision. It must keep 4.6:1 as text on
+`bg-primary`, `bg-secondary`, `bg-elevated` and their 5–10% washes. Always
+declare the `-rgb` twin with the same colour.
+
 ### Chart status colors
 | Token | Purpose |
 |---|---|
