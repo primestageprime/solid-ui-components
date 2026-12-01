@@ -362,6 +362,7 @@ export * from "./components/StepChain";
 export * from "./components/PayChain";
 export * from "./components/Glyphs";
 export * from "./components/PopoverField";
+export * from "./components/PickCountPopover";
 export * from "./components/ShortcutHelp";
 export * from "./components/SlotStackChart";
 export * from "./components/WeightedGroupCard";

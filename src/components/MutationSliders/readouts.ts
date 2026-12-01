@@ -23,7 +23,7 @@ import {
 import type { ResolvedLabels } from "./labels";
 
 /** Where a dial prints its figures. See the file header. */
-export type ReadoutMode = "stacked" | "beside";
+export type ReadoutMode = "stacked" | "beside" | "hover";
 
 /** The removed entity's readout: there is no future amount to print. */
 export const NO_VALUE = "—";
@@ -113,6 +113,23 @@ const beside = (
   };
 };
 
+/**
+ * `"hover"`: no figure on the drawing at all. The value and, once moved, the
+ * prior show on HOVER over their arrows (the payroll role-card mockup,
+ * 2026-11-30), so the column carries only the amount and the consumer's own
+ * lines. Nothing says "New" either: a new entity is the one with no start
+ * marker.
+ */
+const hover = (
+  dial: DialGeometry,
+  format: (value: number) => string,
+): DialReadouts => ({
+  value: dial.clampedValue === null ? NO_VALUE : format(dial.clampedValue),
+  meta: "",
+  priorLabel: null,
+  deltaLabel: null,
+});
+
 /** Every figure one dial prints, in the given mode. */
 export const readoutsOf = (
   mode: ReadoutMode,
@@ -122,4 +139,6 @@ export const readoutsOf = (
 ): DialReadouts =>
   mode === "beside"
     ? beside(dial, format, labels)
-    : stacked(dial, format, labels);
+    : mode === "hover"
+      ? hover(dial, format)
+      : stacked(dial, format, labels);

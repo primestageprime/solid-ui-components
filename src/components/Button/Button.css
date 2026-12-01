@@ -109,6 +109,10 @@
    chosen. */
 .sui-btn.sui-btn--plain-label {
   display: block;
+  /* A name in a column as wide as its dial (MutationDial) must shrink and let
+     its EllipsisLabel cut it short, not push the column wider. */
+  min-width: 0;
+  max-width: 100%;
   padding: 0;
   border: none;
   background: none;

@@ -10,12 +10,22 @@
 //
 //   • the dial itself      → `MarkedSlider` (Depth 1, owns MarkedSlider.css,
 //                            owns the Kobalte root and the SVG overlay)
-//   • the name toggle      → `PressableLabelButton` + `EllipsisLabel`
-//   • the two readouts     → `EllipsisMonoValue`, `EllipsisMonoMeta` /
-//                            `ReservedEllipsisMonoMeta`
-//   • the footer slot      → `GlyphSlotGhostButton` / `ReservedGlyphSlotButton`
+//   • the name toggle      → `PressableLabelButton` + `DialNameLabel`, on a
+//                            `NameSlotRow` with any `headerAction` after it
+//   • the count slot       → `CountSlotBox` around the consumer's `subheader`
+//   • the readouts         → the muted lines (`EllipsisMonoMeta` /
+//                            `ReservedEllipsisMonoMeta`) ABOVE the amount
+//                            (`EllipsisMonoValue`, or `SliderField` to type)
+//   • the footer           → `RoundIconButton` / `ReservedRoundIconButton`
 //                            + `Icon`
-//   • the column           → `DialStack` (stated width: no text widens it)
+//   • the edge chevron     → the consumer's `edgeAction` (`EdgeRoundButton`)
+//   • the column           → `DialStack` (128px, stated: no text widens it)
+//
+// THE COLUMN, TOP TO BOTTOM (the payroll role-card mockup approved
+// 2026-11-30, applied in place 2026-12-01): the name with an icon after it,
+// the 28px count slot, the dial, the muted lines ("3 × $72K" over "$216K"),
+// the amount you press to type (warning colour when off range), the flag
+// line, then round Reset and Remove buttons.
 //
 // Lowercase filename ON PURPOSE, the same disposition as geometry.ts and
 // BandRail/bands.tsx: `isEntryPath` in scripts/render-coverage.mjs matches any
@@ -45,6 +55,7 @@
 import {
   type Component,
   type JSX,
+  Index,
   Show,
   createSignal,
   onMount,
@@ -54,9 +65,21 @@ import {
   GlyphSlotGhostButton,
   PressableLabelButton,
   ReservedGlyphSlotButton,
+  ReservedRoundIconButton,
+  RoundIconButton,
 } from "../Button";
 import { Icon } from "../Icon";
-import { DialStack, TightClusterRow } from "../Layout";
+import {
+  CountSlotBox,
+  DialEmptyBox,
+  DialFigureStack,
+  DialFooterRow,
+  DialMathStack,
+  DialStack,
+  FlagLineRow,
+  NameSlotRow,
+  RuledDialStack,
+} from "../Layout";
 import { MarkedSlider } from "../MarkedSlider";
 import { SliderField } from "../Slider";
 import {
@@ -66,9 +89,13 @@ import {
   dialGeometry,
 } from "../MarkedSlider/geometry";
 import {
-  EllipsisLabel,
+  AnonymousDialNameLabel,
+  DialEmptyText,
+  DialMathText,
+  DialNameLabel,
   EllipsisMonoMeta,
   EllipsisMonoValue,
+  ReservedDialMathText,
   ReservedEllipsisMonoMeta,
 } from "../Text";
 import { fitName, measurerFor } from "./fitName";
@@ -85,12 +112,11 @@ import { type DialReadouts, type ReadoutMode, readoutsOf } from "./readouts";
 const NBSP = " ";
 
 /**
- * The remove affordance. Peter's sketch draws a circled cross, and this is
- * that character rather than an `Icon`: the closest glyph in the set is
- * `error`, whose NAME would misdescribe the action everywhere it was read.
- * Restore beside it IS an Icon (`undo`), because one exists that means it.
+ * The remove affordance: the Icon set's `close` (×) in a round button, as the
+ * payroll role-card mockup draws it (2026-11-30). A function, so each button
+ * gets its own node.
  */
-const REMOVE_MARK = "⊗";
+const removeMark = (): JSX.Element => <Icon name="close" size="sm" />;
 
 /**
  * The link affordance — the Icon set's `link` (Peter approved it 2026-09-24,
@@ -126,10 +152,31 @@ export interface MutationDialProps {
    */
   onSelect?: () => void;
   /**
-   * A control beside the name — a role group's disclosure chevron. Omitted,
-   * the name stands alone, as it always did.
+   * A control right after the name, on the name's line: a group's split
+   * icon, a person's link to their page. The name shrinks with "…" to leave
+   * it room. Omitted, the name stands alone.
    */
   headerAction?: JSX.Element;
+  /**
+   * A control on the column's right EDGE, near its top: a role's roll-out
+   * chevron (`EdgeRoundButton`, which places itself there). Omitted, nothing.
+   */
+  edgeAction?: JSX.Element;
+  /**
+   * `"anonymous"`: the name is a placeholder ("unnamed"), drawn in muted
+   * italic so it does not read as a name. Omitted, a plain name.
+   */
+  nameTone?: "anonymous";
+  /**
+   * True: a dashed rule on the column's right, for the summary column of a
+   * card whose own columns follow it (a role rolled out).
+   */
+  ruled?: boolean;
+  /**
+   * Words in place of the dial when there is nothing to draw ("No one yet",
+   * a role with no members). The column keeps its height.
+   */
+  empty?: string;
   /**
    * A muted line UNDER the name: a group's spread ("avg · $40K–$60K") or a
    * group-of-one's person. `""` holds the line empty, so every dial in a
@@ -191,16 +238,25 @@ export interface MutationDialProps {
    */
   nameAction?: { readonly label: string; readonly act: () => void };
   /**
-   * A control on its own line under the name (and under `note`): a group's
-   * count button, or a member's count field. Every column in a card passes one
-   * of the same height, so the dials below them start on one line.
+   * The count on its own 28px line under the name (and under `note`): a
+   * group's `CountInput100` (− N +), or a role's `DashedCountText`. Pass
+   * `null` to hold the line empty, so a column with no count starts its dial
+   * on the same line as its neighbours; omitted, there is no line.
    */
-  subheader?: JSX.Element;
+  subheader?: JSX.Element | null;
   /**
-   * A line of its own words in the muted line under the amount: "×3 = $186K".
-   * Joined after anything the readout already says there ("New · ×1 = $60K").
+   * The consumer's own muted lines ABOVE the amount, one per `\n`: "3 ×
+   * $72K\n$216K". The first is joined after anything the readout already
+   * says there ("New · 1 × $60K"). Pass the same number of lines on every
+   * column of a card (a blank line holds its space) so the amounts line up.
    */
   footnote?: string;
+  /**
+   * A small status mark on a line of its own under the amount: an "Off range"
+   * badge. `null` holds the line empty, so every dial in a card is the same
+   * height whether or not its badge shows; omitted, there is no line at all.
+   */
+  flag?: JSX.Element | null;
 }
 
 /**
@@ -227,6 +283,8 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
     if (footnote === undefined) return meta;
     return meta === "" ? footnote : `${meta} · ${footnote}`;
   };
+  /** The muted lines above the amount: at least one, so the line holds. */
+  const mutedLines = (): readonly string[] => priorReadout().split("\n");
 
   /**
    * What the one footer slot does right now, or `null` when the consumer has
@@ -255,7 +313,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
     return onRemove
       ? {
           label: `${props.labels.remove} ${props.entity.label}`,
-          glyph: REMOVE_MARK,
+          glyph: removeMark(),
           act: onRemove,
         }
       : null;
@@ -314,27 +372,34 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       }
     });
   });
-  /** The name shortened to fit the 88px column (fitName.ts). */
+  /**
+   * The name shortened to fit its 88px (fitName.ts): a person's name drops to
+   * initials before it is cut. A role label is not a person's name, so it is
+   * never initialled ("r. × 3", owner): it is left whole and `DialNameLabel`
+   * cuts it with "…".
+   */
   const shown = (): string => {
     const f = font();
     const measure = f === null ? null : measurerFor(f);
-    // Room: the column, less the chevron beside a group name and the button's padding.
     const pressable = props.onSelect !== undefined || props.nameAction !== undefined;
-    const room = 88 - 6 - (props.headerAction ? 28 : 0) - (pressable ? 12 : 0);
+    const room = 88 - (pressable ? 8 : 0);
     if (measure === null) return props.entity.label;
-    // A role label (a group's header, or a group-of-one whose note names the
-    // person) is not a person's name: it shows whole, never "r. × 3" (owner).
     const isRole =
       props.headerAction !== undefined ||
+      props.edgeAction !== undefined ||
       props.nameAction !== undefined ||
       (props.note !== undefined && props.note !== "");
     return isRole ? props.entity.label : fitName(props.entity.label, room, measure);
   };
 
   const plainName = (): JSX.Element => (
-    <EllipsisLabel data-dial-name="" title={props.entity.label}>
+    <Dynamic
+            component={props.nameTone === "anonymous" ? AnonymousDialNameLabel : DialNameLabel}
+            data-dial-name=""
+            title={props.entity.label}
+          >
       {shown()}
-    </EllipsisLabel>
+    </Dynamic>
   );
   /** The name as a command: the same button, without the toggle's state. */
   const commandName = (): JSX.Element => (
@@ -361,9 +426,13 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           data-struck={dial().removed ? "" : undefined}
           onClick={() => onSelect()()}
         >
-          <EllipsisLabel data-dial-name="" title={props.entity.label}>
+          <Dynamic
+            component={props.nameTone === "anonymous" ? AnonymousDialNameLabel : DialNameLabel}
+            data-dial-name=""
+            title={props.entity.label}
+          >
             {shown()}
-          </EllipsisLabel>
+          </Dynamic>
         </PressableLabelButton>
       )}
     </Show>
@@ -371,14 +440,14 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
 
   /** A collapsed group's footer: Reset alone, disabled with nothing to undo. */
   const lone = (reset: () => void): JSX.Element => (
-    <GlyphSlotGhostButton
+    <RoundIconButton
       aria-label={`Reset ${props.entity.label}`}
       title="Reset"
       disabled={!changed()}
       onClick={() => reset()}
     >
       <Icon name="refresh" size="sm" />
-    </GlyphSlotGhostButton>
+    </RoundIconButton>
   );
 
   /** ONE slot, three states — the footer every row had before the split. */
@@ -386,24 +455,26 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
     <Show
       when={footer()}
       fallback={
-        <ReservedGlyphSlotButton disabled aria-hidden="true">
-          {REMOVE_MARK}
-        </ReservedGlyphSlotButton>
+        <ReservedRoundIconButton disabled aria-hidden="true">
+          {removeMark()}
+        </ReservedRoundIconButton>
       }
     >
       {(slot) => (
-        <GlyphSlotGhostButton
+        <RoundIconButton
           aria-label={slot().label}
+          title={slot().label}
           onClick={() => slot().act()}
         >
           {slot().glyph}
-        </GlyphSlotGhostButton>
+        </RoundIconButton>
       )}
     </Show>
   );
 
   return (
-    <DialStack
+    <Dynamic
+      component={props.ruled === true ? RuledDialStack : DialStack}
       ref={(el: HTMLElement) => (column = el)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -422,14 +493,14 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           says "Adlai, pressed" instead of leaving the state to the colour.
           `data-struck` is the removal, which the strike says a second time for
           anyone who cannot see the colour. */}
-      <Show when={props.headerAction} fallback={name()}>
-        {(action) => (
-          <TightClusterRow>
-            {name()}
-            {action()}
-          </TightClusterRow>
-        )}
-      </Show>
+      {/* The header never grows past the column: the name shrinks (and is cut
+          short with "…") so a chevron or badge beside it stays in this column
+          instead of running into the next one. */}
+      {props.edgeAction}
+      <NameSlotRow>
+        {name()}
+        {props.headerAction}
+      </NameSlotRow>
       <Show when={props.note !== undefined}>
         <Dynamic
           component={
@@ -440,7 +511,9 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           {props.note || NBSP}
         </Dynamic>
       </Show>
-      {props.subheader}
+      <Show when={props.subheader !== undefined}>
+        <CountSlotBox>{props.subheader}</CountSlotBox>
+      </Show>
       {/* The LINK slot, directly UNDER the name, and only for a row that
           links. Under rather than above so the tab order is name → link →
           thumb: focusing the name reveals the link and the next Tab lands on
@@ -482,6 +555,14 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           grid, which is data here rather than a decision this file gets to
           make. That is the same case the barrel already documents for
           `MutationSliders` itself. */}
+      <Show
+        when={props.empty === undefined}
+        fallback={
+          <DialEmptyBox style={{ height: `${props.height}px` }}>
+            <DialEmptyText>{props.empty}</DialEmptyText>
+          </DialEmptyBox>
+        }
+      >
       <MarkedSlider
         domain={props.domain}
         range={dial().range}
@@ -493,6 +574,11 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         keyStep={props.keyStep}
         label={props.entity.label}
         valueText={futureReadout()}
+        priorText={
+          props.entity.old === null
+            ? undefined
+            : `${props.labels.started} ${props.format(dial().clampedOld ?? props.entity.old)}`
+        }
         deltaLabel={readouts().deltaLabel}
         priorLabel={readouts().priorLabel}
         active={props.selected}
@@ -502,17 +588,29 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         onChange={(value) => props.onMove(value)}
         onChangeEnd={(value) => props.onCommit(value)}
       />
-      {/* The required line, then where it came from — if anywhere. The second
-          line is ALWAYS RENDERED and merely hidden when it has nothing to say
-          (Peter, 2026-09-16: "elements that become invisible but don't hold
-          their space ... the control moves around when you change it").
-          Dragging a value onto its prior amount used to delete this row, which
-          jumped the big figure and the button up under the pointer
-          mid-gesture. */}
+      </Show>
       {/* The amount. With a `precision` the row made it EDITABLE (Peter,
           2026-09-24): `SliderField` owns the typing — Enter and blur commit,
           Escape reverts — and hands the text to the row, which parses, rounds
           and clamps it (typed.ts). A removed entity has no amount to edit. */}
+      {/* The muted lines, ABOVE the amount (the mockup): "3 × $72K" over
+          "$216K". Each line is ALWAYS RENDERED and merely hidden when it has
+          nothing to say (Peter, 2026-09-16: "elements that become invisible
+          but don't hold their space ... the control moves around"). */}
+      <DialMathStack>
+        <Index each={mutedLines()}>
+          {(line) => (
+            <Dynamic
+              component={line() === "" ? ReservedDialMathText : DialMathText}
+              title={line() || undefined}
+            >
+              {line() || NBSP}
+            </Dynamic>
+          )}
+        </Index>
+      </DialMathStack>
+      {/* The amount and its flag line, 2px apart (the mockup's figure). */}
+      <DialFigureStack>
       <Show
         when={props.onType !== undefined && !dial().removed}
         fallback={
@@ -525,17 +623,16 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           label={`${props.entity.label} amount`}
           value={futureReadout()}
           editValue={String(dial().clampedValue ?? "")}
+          size="lg"
+          tone={dial().offRange ? "warning" : undefined}
           onCommit={(text) => props.onType?.(text)}
         />
       </Show>
-      <Dynamic
-        component={
-          priorReadout() === "" ? ReservedEllipsisMonoMeta : EllipsisMonoMeta
-        }
-        title={priorReadout() || undefined}
-      >
-        {priorReadout() || NBSP}
-      </Dynamic>
+      {/* The flag line: held whether or not it has a badge to show. */}
+      <Show when={props.flag !== undefined}>
+        <FlagLineRow>{props.flag}</FlagLineRow>
+      </Show>
+      </DialFigureStack>
       {/* ONE slot, three states. A present entity offers ⊗ Remove; a removed
           one offers ↺ Restore in the same place; and where the consumer
           supplies neither callback the button still holds its space, hidden. A
@@ -558,25 +655,25 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         }
       >
         {(pair) => (
-          <TightClusterRow>
-            <GlyphSlotGhostButton
+          <DialFooterRow>
+            <RoundIconButton
               aria-label={`Reset ${props.entity.label}`}
               title="Reset"
               disabled={!changed()}
               onClick={() => pair().reset()}
             >
               <Icon name="refresh" size="sm" />
-            </GlyphSlotGhostButton>
-            <GlyphSlotGhostButton
+            </RoundIconButton>
+            <RoundIconButton
               aria-label={`${props.labels.remove} ${props.entity.label}`}
               title={props.labels.remove}
               onClick={() => pair().remove()}
             >
-              {REMOVE_MARK}
-            </GlyphSlotGhostButton>
-          </TightClusterRow>
+              {removeMark()}
+            </RoundIconButton>
+          </DialFooterRow>
         )}
       </Show>
-    </DialStack>
+    </Dynamic>
   );
 };

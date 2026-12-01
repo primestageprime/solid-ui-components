@@ -61,3 +61,7 @@ export type {
   Entity as MutationEntity,
   Domain as MutationSlidersDomain,
 } from "../MarkedSlider/geometry";
+
+// `DialScale`: the shared pay scale's figures beside a row of dial cards.
+export { DialScale } from "./DialScale";
+export type { DialScaleProps } from "./DialScale";

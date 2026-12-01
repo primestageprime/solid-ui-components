@@ -25,7 +25,10 @@ import { DEFAULT_CHART_HEIGHT } from "../ScrubChart/helpers";
 // Same disposition, other axis — see FillPaneRailGrid.
 import { NATURAL_GAUGE_WIDTH } from "../RateGauge/geometry";
 // Same disposition — see FixedDialColumn.
-import { VIEW_WIDTH as DIAL_VIEW_WIDTH } from "../MarkedSlider/geometry";
+import {
+  DIAL_COLUMN_WIDTH as DIAL_VIEW_WIDTH,
+  VIEW_WIDTH as VIEW_WIDTH_FOR_EMPTY,
+} from "../MarkedSlider/geometry";
 
 // Plain flex column, no baked gap — a bare vertical stack whose children space
 // themselves (own margins) or sit flush. For a wrapper that just needs a flex
@@ -100,21 +103,149 @@ export const TightCenteredColumn: Component<StackDataProps> = createStack({
   gap: "xs",
 });
 
-// DialStack — a centered xs-gap stack as wide as the dial's canvas
-// (`DIAL_VIEW_WIDTH`), never sized by its text: a name, readout or note that
+// DialStack — a centered xs-gap stack as wide as the dial's column
+// (`DIAL_COLUMN_WIDTH`, 128px: the canvas plus a margin either side), never
+// sized by its text: a name, readout or note that
 // changes with the data ("roofer x 4", "$119.6K") must not thicken it. Text
 // inside should ellipsize (Text `Ellipsis*` variants). `flex: none` keeps a flex
 // parent from squeezing it. `DIAL_VIEW_WIDTH` is a data import, not a component
 // import — see `FixedHeightBox`.
+// It is POSITIONED (an `EdgeRoundButton` in it sits on its right edge) and
+// padded top and bottom, with an sm gap between its parts (the payroll
+// role-card mockup, 2026-11-30).
 export const DialStack: Component<StackDataProps> = createStack({
   align: "center",
-  gap: "xs",
+  gap: "sm",
   style: {
+    position: "relative",
     width: `${DIAL_VIEW_WIDTH}px`,
     "min-width": `${DIAL_VIEW_WIDTH}px`,
     "max-width": `${DIAL_VIEW_WIDTH}px`,
+    padding: "14px 0 12px",
+    "box-sizing": "border-box",
     flex: "none",
   },
+});
+
+// RuledDialStack — a `DialStack` with a dashed rule on its right: the summary
+// column of a card whose own columns follow it (a role rolled out, the payroll
+// role-card mockup, 2026-11-30).
+export const RuledDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "sm",
+  style: {
+    position: "relative",
+    width: `${DIAL_VIEW_WIDTH}px`,
+    "min-width": `${DIAL_VIEW_WIDTH}px`,
+    "max-width": `${DIAL_VIEW_WIDTH}px`,
+    padding: "14px 0 12px",
+    "box-sizing": "border-box",
+    flex: "none",
+    "border-right": "1px dashed var(--sui-border)",
+  },
+});
+
+// AddDialStack — the narrow column at the end of a card of dials that adds
+// one more: 56px, centred, a dashed rule on its left, its buttons stacked 6px
+// apart (the payroll role-card mockup's add panel, 2026-11-30).
+export const AddDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  justify: "center",
+  style: {
+    width: "56px",
+    "min-width": "56px",
+    gap: "6px",
+    padding: "14px 8px",
+    "box-sizing": "border-box",
+    flex: "none",
+    "border-left": "1px dashed var(--sui-border)",
+  },
+});
+
+// DialMathStack — a dial's muted lines of figures, stacked with no gap
+// between them ("3 × $72k" over "$216k"), never wider than the column.
+export const DialMathStack: Component<StackDataProps> = createStack({
+  align: "center",
+  style: { gap: "0", "max-width": "100%", "min-width": "0" },
+});
+
+// DialFigureStack — a dial's amount over its flag line, 2px apart (the
+// mockup's figure block).
+export const DialFigureStack: Component<StackDataProps> = createStack({
+  align: "center",
+  style: { gap: "2px", "max-width": "100%", "min-width": "0" },
+});
+
+// DialFooterRow — a dial's round Reset and Remove buttons, 10px apart.
+export const DialFooterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { gap: "10px", "margin-top": "2px" },
+});
+
+// DialEmptyBox — the dial's place when it has nothing to draw: as wide as
+// the drawing, its words a third of the way down. The caller states the
+// height (the dial's own), so the column keeps its height.
+export const DialEmptyBox: Component<BoxDataProps> = createBox({
+  style: {
+    width: `${VIEW_WIDTH_FOR_EMPTY}px`,
+    "padding-top": "100px",
+    "box-sizing": "border-box",
+    flex: "none",
+  },
+});
+
+// DialScaleStack — the column a `DialScale` stands in: padded and spaced like
+// a `DialStack` (and 1px lower, for the card border), so its figures sit
+// level with the dials of the cards beside it. As wide as its figures.
+export const DialScaleStack: Component<StackDataProps> = createStack({
+  align: "end",
+  gap: "sm",
+  style: {
+    padding: "15px 0 12px",
+    "box-sizing": "border-box",
+    flex: "none",
+  },
+});
+
+// DialScaleTrackStack — the stretch of a `DialScale` beside the dials: its
+// two figures at its ends, each centred on the end of a track
+// (`TRACK_TOP` in, less half a 16px line). The caller states the height.
+export const DialScaleTrackStack: Component<StackDataProps> = createStack({
+  align: "end",
+  justify: "between",
+  style: { padding: "4px 0", "box-sizing": "border-box" },
+});
+
+// DialCardRow — a row of dial cards (and the `DialScale` before them): 16px
+// apart, tops aligned, wrapping when the row runs out of room (the payroll
+// role-card mockup's row, 2026-11-30, side by side and wrapping per Adlai,
+// 2026-11-30).
+export const DialCardRow: Component<RowDataProps> = createRow({
+  align: "start",
+  wrap: true,
+  style: { gap: "16px" },
+});
+
+// NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and
+// never wider than its column, so a name with an icon after it (split, link)
+// shrinks with an ellipsis instead of running into the next column. Its height
+// is stated so a `DialScale` beside the row can reserve the same line.
+export const NameSlotRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "xs",
+  style: { height: "24px", "max-width": "100%", "min-width": "0" },
+});
+
+// CountSlotBox — the 28px line under a dial's name that holds its count (a
+// `CountInput100`'s − N + stepper, or a `DashedCountText`). Stated height, so
+// every column in a card starts its dial on one line whether or not its slot
+// is filled, and a `DialScale` can reserve the same line.
+export const CountSlotBox: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { height: "28px", "min-height": "28px" },
 });
 
 // Empty regions — centered stacks with size-specific padding and min-height
@@ -1022,4 +1153,14 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
   justify: "end",
   align: "center",
   gap: "xs",
+});
+
+/** FlagLineRow — ONE line of a stated 20px height, centred, never wider than
+ *  its parent: the slot for a small status badge (Off range) that comes and
+ *  goes with the data. Empty, it still holds its line, so a column of dials
+ *  keeps one height whatever the badge does (MutationDial `flag`). */
+export const FlagLineRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { height: "20px", "max-width": "100%", "min-width": "0" },
 });

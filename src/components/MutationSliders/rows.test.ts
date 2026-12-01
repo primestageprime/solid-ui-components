@@ -14,6 +14,7 @@ import {
   DELTA_X,
   type Entity,
   PRIOR_LABEL_X,
+  DIAL_COLUMN_WIDTH,
   VIEW_WIDTH,
 } from "../MarkedSlider/geometry";
 import {
@@ -327,10 +328,10 @@ describe("the guttered row — the beside readout's 24px gap", () => {
     expect(map((r) => [r.end - r.start, r.paging], rows)).toEqual([
       [4, false],
       [4, false],
-      // 448 − 2×(32+16) = 352 → 3 slots of 112.
+      // 608 − 2×(32+16) = 512 → 3 slots of 152.
       [3, true],
-      // 448 − (32+16) = 400 → 3 whole slots, so it pages: 400 − 96 → 2.
-      [2, true],
+      // 608 − (32+16) = 560 → 3 whole slots, so it pages: 560 − 64 → 3.
+      [3, true],
     ]);
   });
 
@@ -340,14 +341,18 @@ describe("the guttered row — the beside readout's 24px gap", () => {
     const GLYPH = 6.6;
     const figure = Math.max("−$100K".length, "(100%)".length) * GLYPH;
     const prior = "$110K".length * GLYPH;
-    const intoGapRight = DELTA_X + figure - VIEW_WIDTH;
-    const intoGapLeft = prior - PRIOR_LABEL_X;
+    // The canvas centres in its column, so each side has a margin first.
+    const margin = (DIAL_COLUMN_WIDTH - VIEW_WIDTH) / 2;
+    const intoGapRight = DELTA_X + figure - VIEW_WIDTH - margin;
+    const intoGapLeft = prior - PRIOR_LABEL_X - margin;
     const clear = GUTTER_GAP - intoGapRight - intoGapLeft;
     console.table([
       { figure, prior, intoGapRight, intoGapLeft, gap: GUTTER_GAP, clear },
       { figure, prior, intoGapRight, intoGapLeft, gap: ROW_GAP, clear: ROW_GAP - intoGapRight - intoGapLeft },
     ]);
     expect(clear).toBeGreaterThan(0);
-    expect(ROW_GAP - intoGapRight - intoGapLeft).toBeLessThan(0);
+    // The 128px column's margins (DIAL_COLUMN_WIDTH) clear it in the plain
+    // row's gap too.
+    expect(ROW_GAP - intoGapRight - intoGapLeft).toBeGreaterThan(0);
   });
 });

@@ -72,8 +72,8 @@ describe("MarkedSlider", () => {
     ).toBeTruthy();
   });
 
-  it("tones the change line by direction", () => {
-    const rise = render(() => (
+  it("draws no change line: the two arrows say the move", () => {
+    const { container } = render(() => (
       <MarkedSlider
         domain={DOMAIN}
         range={RANGE}
@@ -82,21 +82,78 @@ describe("MarkedSlider", () => {
         label="Up"
       />
     ));
+    expect(container.querySelector(".sui-marked-slider__change")).toBeNull();
     expect(
-      rise.container.querySelector(".sui-marked-slider__change--raise"),
+      container.querySelector(".sui-marked-slider__arrow--prior"),
     ).toBeTruthy();
-    const fall = render(() => (
+    expect(
+      container.querySelector(".sui-marked-slider__arrow--future"),
+    ).toBeTruthy();
+  });
+
+  it("draws the prior arrow only once the value has moved off it", () => {
+    const { container } = render(() => (
       <MarkedSlider
         domain={DOMAIN}
         range={RANGE}
-        prior={52}
-        value={44}
-        label="Down"
+        prior={48}
+        value={48}
+        label="Still"
+      />
+    ));
+    expect(container.querySelector(".sui-marked-slider__arrow--prior")).toBeNull();
+  });
+
+  it("shows each figure on hover: the value on the thumb, the prior on its arrow", () => {
+    const { container } = render(() => (
+      <MarkedSlider
+        domain={DOMAIN}
+        range={RANGE}
+        prior={44}
+        value={52}
+        label="Ana"
+        valueText="$52K"
+        priorText="Started at $44K"
       />
     ));
     expect(
-      fall.container.querySelector(".sui-marked-slider__change--cut"),
+      container.querySelector("[role=slider]")?.getAttribute("title"),
+    ).toBe("$52K");
+    expect(
+      container.querySelector(".sui-marked-slider__arrow--prior title")
+        ?.textContent,
+    ).toBe("Started at $44K");
+  });
+
+  it("draws a value outside its range outside the box, in the warning tone", () => {
+    const { container } = render(() => (
+      <MarkedSlider
+        domain={DOMAIN}
+        range={RANGE}
+        prior={44}
+        value={90}
+        label="Typed"
+      />
+    ));
+    expect(
+      container.querySelector(".sui-marked-slider__arrow--off"),
     ).toBeTruthy();
+    expect(container.querySelector("[data-off-range]")).toBeTruthy();
+  });
+
+  it("lets a value outside its range reach the whole domain, and holds one inside to the range", () => {
+    const inside = render(() => (
+      <MarkedSlider domain={DOMAIN} range={RANGE} prior={44} value={50} label="In" />
+    ));
+    const outside = render(() => (
+      <MarkedSlider domain={DOMAIN} range={RANGE} prior={44} value={90} label="Out" />
+    ));
+    const bounds = (r: typeof inside) => {
+      const thumb = r.container.querySelector("[role=slider]") as HTMLElement;
+      return [thumb.getAttribute("aria-valuemin"), thumb.getAttribute("aria-valuemax")];
+    };
+    expect(bounds(inside)).toEqual([String(RANGE[0]), String(RANGE[1])]);
+    expect(bounds(outside)).toEqual([String(DOMAIN[0]), String(DOMAIN[1])]);
   });
 
   it("prints the caller's delta label, and holds its space without one", () => {

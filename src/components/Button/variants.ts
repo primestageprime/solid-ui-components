@@ -204,3 +204,97 @@ export const FieldHeightGhostButton: Component<ButtonDataProps> = createButton({
   size: "sm",
   style: { height: "29px", "line-height": "1" },
 });
+
+// Round icon button — a 30px circle with a thin outline holding one Icon: the
+// Reset and Remove pair under a dial (the payroll role-card mockup,
+// 2026-11-30). Pinned box, so the glyph it holds cannot change its size.
+// Pass an `aria-label` and a `title`; it has no text of its own.
+export const RoundIconButton: Component<ButtonDataProps> = createButton({
+  variant: "outlined",
+  size: "sm",
+  style: {
+    width: "30px",
+    height: "30px",
+    "min-width": "30px",
+    padding: "0",
+    "border-radius": "50%",
+    "line-height": "1",
+  },
+});
+
+// Reserved round icon slot — a `RoundIconButton` that HOLDS ITS SPACE AND DOES
+// NOTHING (`visibility: hidden`), for a dial whose consumer supplied no
+// action, so every footer in a card is the same height.
+export const ReservedRoundIconButton: Component<ButtonDataProps> =
+  createButton({
+    variant: "outlined",
+    size: "sm",
+    style: {
+      width: "30px",
+      height: "30px",
+      "min-width": "30px",
+      padding: "0",
+      "border-radius": "50%",
+      "line-height": "1",
+      visibility: "hidden",
+    },
+  });
+
+// Edge round button — a 26px round button that sits ON the right edge of the
+// positioned box it is in, half outside it (`right: -14px`, `top: 10px`), with
+// a solid surface so the edge line it crosses stops at its rim. The role
+// card's roll-out chevron (the payroll role-card mockup, 2026-11-30). The box
+// must be positioned (`DialStack` is). Pass `aria-expanded` and an
+// "Roll out X" / "Roll up X" `aria-label`, and the chevron Icon as the child.
+export const EdgeRoundButton: Component<ButtonDataProps> = createButton({
+  variant: "outlined",
+  size: "sm",
+  style: {
+    position: "absolute",
+    top: "10px",
+    right: "-14px",
+    "z-index": "1",
+    width: "26px",
+    height: "26px",
+    "min-width": "26px",
+    padding: "0",
+    "border-radius": "50%",
+    "line-height": "1",
+    background: "var(--sui-bg-primary)",
+  },
+});
+
+/**
+ * A full-width small outlined button in a narrow column: an add panel's
+ * "Person", "Group", "Unnamed" (the payroll role-card mockup, 2026-11-30).
+ * 11px, so a word fits a 40px column.
+ */
+export const DialAddButton: Component<ButtonDataProps> = createButton({
+  variant: "outlined",
+  size: "sm",
+  style: {
+    width: "100%",
+    "font-size": "11px",
+    "line-height": "1.2",
+    padding: "4px 2px",
+    "border-radius": "6px",
+    "min-width": "0",
+  },
+});
+
+/**
+ * A bare 22px icon in the accent colour, no border: a link that sits after a
+ * name ("open Adlai's page", the payroll role-card mockup, 2026-11-30).
+ */
+export const LinkIconButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  style: {
+    width: "22px",
+    height: "22px",
+    padding: "0",
+    "min-width": "0",
+    color: "var(--sui-accent)",
+    flex: "none",
+  },
+});
