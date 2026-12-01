@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
+import { createRecentStarredStore } from "../RecentStarred";
 import {
   TitleStatus,
   TitleDotsMeta,
@@ -211,6 +212,32 @@ describe("SlotCard", () => {
       ));
       const leads = container.querySelectorAll(".sui-slot-card__lead");
       expect(leads[1].textContent).toBe("17.0h");
+    });
+
+    it("draws a star toggle at the end of row 1 when given one, and a press stars without selecting", () => {
+      const store = createRecentStarredStore({ storageKey: "slotcard.test.star" });
+      store.clearAll();
+      let selected = 0;
+      const { container, getByLabelText } = render(() => (
+        <TitleAssetMarks
+          values={values}
+          onSelect={() => selected++}
+          star={{ store, item: { id: "vc-1", label: "Eukor Morning Christina" }, ariaLabel: (on) => (on ? "Unpin" : "Pin") }}
+        />
+      ));
+      const trail = container.querySelectorAll(".sui-slot-card__trail")[0];
+      expect(trail.textContent).toBe("3-1");
+      expect(trail.querySelector(".sui-star-toggle")).toBeTruthy();
+      (getByLabelText("Pin") as HTMLElement).click();
+      expect(store.isStarred("vc-1")).toBe(true);
+      expect(getByLabelText("Unpin").getAttribute("aria-pressed")).toBe("true");
+      expect(selected).toBe(0);
+      store.clearAll();
+    });
+
+    it("draws no star without one", () => {
+      const { container } = render(() => <TitleAssetMarks values={values} />);
+      expect(container.querySelector(".sui-star-toggle")).toBeNull();
     });
 
     it("adds a caption third line only when a label is passed", () => {

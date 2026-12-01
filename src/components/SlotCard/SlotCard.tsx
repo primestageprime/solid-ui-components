@@ -22,6 +22,7 @@
 // hatch for minting unlisted layouts.
 import { type JSX, For, Show } from "solid-js";
 import { InteractiveCard, CompactSurface } from "../Surface/variants";
+import { StarToggle, type StarToggleProps } from "../RecentStarred";
 import {
   SpreadRow,
   FlexRow,
@@ -214,6 +215,9 @@ interface SlotCardConfig {
   /** Template offers a trailing action button (SUI picks the button; the
    *  client supplies label + handler). */
   action?: boolean;
+  /** Template offers a StarToggle at the end of row 1 (e.g. pin a vessel
+   *  call); the client supplies the store and item. */
+  star?: boolean;
   /** Upper bound on card width — the primary slot caps here and ellipsises.
    *  Default 40ch (~40 characters). A list card should never stretch to fill a
    *  wide pane. */
@@ -231,6 +235,9 @@ export interface SlotCardProps {
    *  queued job. Typed rather than a JSX slot so SUI keeps owning the button
    *  variant; the click is isolated from the whole-card onSelect. */
   action?: { label: string; onClick: () => void };
+  /** A StarToggle at the end of row 1, on templates configured with `star`.
+   *  Its press never reaches the card's onSelect. */
+  star?: StarToggleProps;
   /** Override the card's baked max-width (in px) for a specific host (e.g. a
    *  wider or narrower rail). A layout dimension, not a visual variant. */
   maxWidth?: number;
@@ -249,7 +256,7 @@ function createSlotCard(config: SlotCardConfig) {
     const rows = (
       <TightStack>
         <For each={config.rows}>
-          {(row) => {
+          {(row, ri) => {
             const multi = row.length > 1;
             // A row whose every slot is absent renders nothing at all — an
             // empty row would still take the stack's gap. This is what lets a
@@ -288,6 +295,9 @@ function createSlotCard(config: SlotCardConfig) {
                           );
                         }}
                       </For>
+                      <Show when={config.star && ri() === 0 && gi() === row.length - 1 ? props.star : undefined}>
+                        {(star) => <StarToggle {...star()} />}
+                      </Show>
                     </TightClusterRow>
                   </div>
                 )}
@@ -429,7 +439,8 @@ export const TitleDotsMeta = createSlotCard({
 // 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset
 // right-aligned. Row 2: date · duration, with labeled pass/fail marks on the
 // right. An optional row 3 is a caption `label` (e.g. where the call berthed);
-// absent, the card is the 2-row sketch. The asset is the first to shed; rows 2
+// absent, the card is the 2-row sketch. An optional `star` puts a StarToggle
+// after the asset on row 1 (e.g. pin the call). The asset is the first to shed; rows 2
 // and 3 hold (prio 2) in a narrow rail.
 export const TitleAssetMarks = createSlotCard({
   rows: [
@@ -444,6 +455,7 @@ export const TitleAssetMarks = createSlotCard({
     [[{ slot: "label", prio: 2 }]],
   ],
   dotSeparated: true,
+  star: true,
 });
 // TitleMetaCount — name, then a meta line with a leading string (e.g. date ·
 // duration) and a trailing count (e.g. a violation tally). The count drops

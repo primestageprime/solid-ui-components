@@ -36,6 +36,10 @@ import {
   type SlotValues,
 } from "../../src/components/SlotCard";
 import { Dot } from "../../src/components/Dot/Dot";
+import { createRecentStarredStore } from "../../src/components/RecentStarred";
+
+/** The star on the TitleAssetMarks example: pins a call, as the CEMS Explorer does. */
+const PINS = createRecentStarredStore({ storageKey: "sui.showcase.slot-card.pins" });
 import "./slot-card.css";
 
 interface TemplateSpec {
@@ -79,7 +83,7 @@ const TEMPLATES: TemplateSpec[] = [
     values: { name: { text: "Aframax Horizon", icon: "⛴" }, string: "xbox1-1", status: { tone: "warning", label: "queued" }, text: "Waiting for a worker", relTime: "Requested 5m ago" } },
   { name: "TitleDotsMeta", Card: TitleDotsMeta, signature: "[name·1][dots·2] / [string·2][date·2][duration·2]", props: {},
     values: { name: { text: "Pacific Trader", icon: "⛴" }, dots: [{ label: "NOx", tone: "danger" }, { label: "ROG", tone: "success" }], string: "xbox5-1", date: "2025-12-01", duration: "24.0h" } },
-  { name: "TitleAssetMarks", Card: TitleAssetMarks, signature: "[name·1][string·3] / [date·2 · duration·2][marks·2] / [label·2]?", props: { active: true, onSelect: noop },
+  { name: "TitleAssetMarks", Card: TitleAssetMarks, signature: "[name·1][string·3][star]? / [date·2 · duration·2][marks·2] / [label·2]?", props: { active: true, onSelect: noop, star: { store: PINS, item: { id: "eukor", label: "Eukor Morning Christina" }, ariaLabel: (on: boolean) => (on ? "Unpin call" : "Pin call") } },
     values: { name: { text: "Eukor Morning Christina", icon: "⛴" }, string: "3-1", date: "2026-10-01", duration: "17.0h", marks: [{ label: "NOx", ok: true }, { label: "ROG", ok: false }], label: "Pier T / T136" } },
   { name: "TitleMetaCount", Card: TitleMetaCount, signature: "[name·1] / [string·3][count·2]", props: {},
     values: { name: { text: "Themis Leader", icon: "⛴" }, string: "2025-12-01 · 24.0h", count: { n: 7, glyph: "⚠" } } },
