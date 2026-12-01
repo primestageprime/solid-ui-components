@@ -75,8 +75,8 @@ Colorblind-Safe Theme — red/green deuteranopia & protanopia friendly
 | `sui-text-secondary` | subdued labels | `#9fb2c4` |
 | `sui-text-muted` | captions, hints | `#748798` |
 | `sui-border` | hairline | `#2c3a4a` |
-| `sui-accent` | accent fill | `#3aa0ff` |
-| `sui-accent-dim` | accent text | `#4a93d7` |
+| `sui-accent` | accent fill | `#00d4ff` |
+| `sui-accent-dim` | accent text | `#2ec4e0` |
 | `sui-success` | state: success | `#3b82f6` |
 | `sui-warning` | state: warning | `#e6a700` |
 | `sui-danger` | state: danger | `#ea7723` |
