@@ -173,14 +173,18 @@
      ΔE ≥ 8), a chroma floor, and ≥3:1 contrast on this theme's chart surface
      (--sui-bg-elevated). The status tokens (--sui-success / --sui-warning /
      --sui-danger) are reserved for meaning and never appear as a series slot. */
-  --sui-series-1: #217bf4;
-  --sui-series-2: #b76b07;
-  --sui-series-3: #108faa;
-  --sui-series-4: #de3d30;
-  --sui-series-5: #955be3;
-  --sui-series-6: #0d9b2c;
-  --sui-series-7: #d13d91;
-  --sui-series-8: #8c8309;
+  /* Monochrome by default (diddit 4675): the slots below are a lightness ramp
+     in this theme's grey, 1 brightest. The hues live in the
+     `[data-sui-color="on"]` block after this one and apply only where that
+     attribute is set (html, an ancestor, or a component's `colored` prop). */
+  --sui-series-1: #f8fafc;
+  --sui-series-2: #e5e7ea;
+  --sui-series-3: #d1d3d8;
+  --sui-series-4: #bec0c7;
+  --sui-series-5: #aaacb5;
+  --sui-series-6: #9799a3;
+  --sui-series-7: #838591;
+  --sui-series-8: #70727f;
 
   /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
      --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
@@ -189,6 +193,27 @@
      the slot colour. Slots are domain-neutral: the consumer maps its client
      slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
      Contract: src/themes/__tests__/contrast.test.ts. */
+  --sui-client-1: #f8fafc;
+  --sui-client-2: #eaecf0;
+  --sui-client-3: #dddfe3;
+  --sui-client-4: #cfd1d7;
+  --sui-client-5: #c2c4cb;
+  --sui-client-6: #b4b6be;
+  --sui-client-7: #a6a9b2;
+  --sui-client-8: #999ba6;
+}
+
+/* Colour opt-in (diddit 4675): the categorical hues, applied only under
+   `data-sui-color="on"`. Same contrast contract as the ramp above. */
+[data-sui-color="on"] {
+  --sui-series-1: #217bf4;
+  --sui-series-2: #b76b07;
+  --sui-series-3: #108faa;
+  --sui-series-4: #de3d30;
+  --sui-series-5: #955be3;
+  --sui-series-6: #0d9b2c;
+  --sui-series-7: #d13d91;
+  --sui-series-8: #8c8309;
   --sui-client-1: #67a2e4;
   --sui-client-2: #da882b;
   --sui-client-3: #22c3ae;

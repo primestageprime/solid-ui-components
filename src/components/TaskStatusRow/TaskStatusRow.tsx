@@ -17,6 +17,9 @@
 // Not started, Overdue, Blocked) and icon beside the title, and the duration
 // line repeats it in words (took / running / overdue / the blocked reason).
 // Done rows are muted, doing / overdue / blocked rows are bright.
+// Monochrome by default (diddit #4675): the bright kinds share one neutral
+// bar; `colored` (or an ancestor's data-sui-color="on") brings back accent /
+// warning / danger per kind.
 //
 // Nothing here animates (the panel owns the bar's fill animation), so there
 // is nothing for prefers-reduced-motion to switch off.
@@ -31,6 +34,7 @@ import { Icon, type IconName } from "../Icon/Icon";
 import { ClusterRow, GrowBox, TightStack } from "../Layout/variants";
 import { HatchedProgressBar } from "../Progress/HatchedProgressBar";
 import { Text } from "../Text/Text";
+import { colorOptIn } from "../../themes/colorOptIn";
 import { Tooltip } from "../Tooltip/Tooltip";
 import {
   type TaskKind,
@@ -52,6 +56,8 @@ export interface TaskStatusRowProps {
   now?: Date;
   /** Formats the exact times in the hover. Default: locale `h:mm AM`. */
   formatTime?: (d: Date) => string;
+  /** Colour the kinds (accent doing, warning overdue, danger blocked) and the client tag. Default: monochrome. */
+  colored?: boolean;
 }
 
 const KIND_ICON: Record<TaskKind, IconName> = {
@@ -74,7 +80,7 @@ export const TaskStatusRow: Component<TaskStatusRowProps> = (props) => {
   const times = () => timesTooltip(props.task, props.formatTime ?? defaultFormatTime);
 
   return (
-    <TightStack class="sui-task-row" data-kind={kind()}>
+    <TightStack class="sui-task-row" data-kind={kind()} {...colorOptIn(props.colored)}>
       <ClusterRow class="sui-task-row__top">
         <ClientTag tag={{ client: props.task.client }} slots={props.slots} />
         <GrowBox>

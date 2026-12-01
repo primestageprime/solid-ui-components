@@ -2,14 +2,17 @@
 // HatchedProgressBar — Atomic (Depth 1)
 // Tags: shows:progress, shows:bar, does:view, data:scalar, role:inline
 // Owns CSS (HatchedProgressBar.css), no component imports.
-// A thin two-tone progress bar: the DONE share is solid accent, the ACTIVE
-// (in-progress) share after it is hatched, the rest is the track. Reads as a
+// A thin two-tone progress bar: the DONE share is solid, the ACTIVE
+// (in-progress) share after it is hatched, the rest is the track. Monochrome
+// by default (diddit #4675): the fill is the text grey; `colored` (or an
+// ancestor's data-sui-color="on") makes it the accent. Reads as a
 // pencil sketch's "solid = done, hatched = in progress" bar. Counts are
 // whatever the caller measures (steps, minutes, bytes); the bar draws the
 // fractions `done / total` and `active / total`.
 //   <HatchedProgressBar done={2} active={1} total={4} />
 // ============================================
 import { type Component, type JSX, splitProps } from "solid-js";
+import { colorOptIn } from "../../themes/colorOptIn";
 import "./HatchedProgressBar.css";
 
 export interface HatchedProgressBarProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -21,6 +24,8 @@ export interface HatchedProgressBarProps extends JSX.HTMLAttributes<HTMLDivEleme
   total: number;
   /** Accessible name of the bar (it is a progressbar). */
   label?: string;
+  /** Fill in the accent colour instead of the neutral tone. Default: monochrome. */
+  colored?: boolean;
 }
 
 /** `part / total` as a percentage clamped to 0..100; 0 when total is 0. */
@@ -28,7 +33,7 @@ export const share = (part: number, total: number): number =>
   total > 0 ? Math.min(100, Math.max(0, (part / total) * 100)) : 0;
 
 export const HatchedProgressBar: Component<HatchedProgressBarProps> = (props) => {
-  const [local, others] = splitProps(props, ["done", "active", "total", "label", "class"]);
+  const [local, others] = splitProps(props, ["done", "active", "total", "label", "class", "colored"]);
   const donePct = () => share(local.done, local.total);
   const activePct = () => Math.min(100 - donePct(), share(local.active ?? 0, local.total));
   return (
@@ -39,6 +44,7 @@ export const HatchedProgressBar: Component<HatchedProgressBarProps> = (props) =>
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(donePct())}
+      {...colorOptIn(local.colored)}
       {...others}
     >
       <div class="sui-hatched-bar__done" style={{ width: `${donePct()}%` }} />

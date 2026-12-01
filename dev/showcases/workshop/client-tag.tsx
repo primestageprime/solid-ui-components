@@ -45,9 +45,18 @@ const ClientTagBench: Component = () => (
       <ContentStack>
         <SectionTitle>Client Tag</SectionTitle>
         <MutedBody>
-          A TagPill in a client colour slot. Switch themes to check both light and dark; the label is
-          always the client name, so the colour is never the only signal.
+          A TagPill in a client slot. Monochrome by default (diddit #4675): the eight slots are a grey
+          ramp, and `colored` (or the Colour checkbox top right) brings back the hues. Switch themes to
+          check both light and dark; the label is always the client name, so the colour is never the
+          only signal.
         </MutedBody>
+
+        <TightStack>
+          <TextSublabel>Colour opt-in: every slot with `colored`</TextSublabel>
+          <TagRow>
+            <For each={CLIENT_SLOTS}>{(s) => <ClientTag tag={{ client: `slot ${s}`, slot: s }} colored />}</For>
+          </TagRow>
+        </TightStack>
 
         <TightStack>
           <TextSublabel>Hashed slots on the page surface (bg-primary)</TextSublabel>

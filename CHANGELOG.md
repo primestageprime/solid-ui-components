@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- **Monochrome by default** (diddit #4675; Peter: "by default, displays are monochromatic; he'll call out when something needs a different color"). Every theme now rests `--sui-series-1..8` and `--sui-client-1..8` as a lightness ramp in its own grey (contrast contract unchanged and still enforced), and new baseline tone tokens `--sui-tone-accent` / `--sui-tone-accent-dim` / `--sui-tone-accent-wash` / `--sui-tone-warning` / `--sui-tone-danger` / `--sui-tone-success` rest on the text greys. `TaskStatusRow` (kind bar and word), `CalendarDayGrid` (current block), `HatchedProgressBar` and `AsyncProgress` (fill, track, overrun) read the tone tokens, so they render neutral until asked. Colour is one attribute, `data-sui-color="on"`, on `<html>`, any ancestor, or a component root through the new **`colored?: boolean`** prop on `ClientTag`, `TaskStatusRow`, `CalendarDayGrid`, `HatchedProgressBar` and `AsyncProgress`. New exports `colorOptIn`, `setDocumentColor`, `documentColor`, `SUI_COLOR_ATTR`. The brand tokens, buttons, focus rings and explicit status variants are untouched; no prop removed. The dev gallery has a Colour checkbox beside the theme switcher. ADR 0013.
+
 ### Added
 
 - **`TaskStatusRowTask.kind?`** — the consumer may state the row's `TaskKind`; when given it wins over the flag and the percent (`taskKind = task.kind ?? derivedTaskKind(task)`, `derivedTaskKind` newly exported), so the word, icon and duration line follow the consumer's own state: a task at 90% with nothing in flight and `kind: "todo"` reads `Not started` with no `running` text. Absent, every existing law holds. (diddit #4665, the #4663 finding.) Additive.

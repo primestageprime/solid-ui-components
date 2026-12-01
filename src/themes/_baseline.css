@@ -14,6 +14,36 @@
   box-sizing: border-box;
 }
 
+/* ============================================
+   Colour opt-in: monochrome by default (diddit 4675)
+   ============================================
+   Peter's rule: displays are monochromatic unless he calls out a colour. The
+   brand tokens (--sui-accent, --sui-warning, --sui-danger, --sui-success) stay
+   as they are for buttons, focus rings and explicit status variants. Status
+   and progress paint that used to borrow them now reads these TONE tokens,
+   which rest on the theme's text greys and become the real hue only under a
+   `data-sui-color="on"` attribute, on <html>, on any ancestor, or on the
+   component's own root (the `colored` prop). Custom properties inherit, so
+   the attribute colours exactly the subtree it sits on. The theme files do
+   the same for --sui-series-1..8 and --sui-client-1..8.
+   ============================================ */
+:root {
+  --sui-tone-accent: var(--sui-text-primary);
+  --sui-tone-accent-dim: var(--sui-text-secondary);
+  --sui-tone-accent-wash: color-mix(in srgb, var(--sui-text-primary) 12%, transparent);
+  --sui-tone-warning: var(--sui-text-primary);
+  --sui-tone-danger: var(--sui-text-primary);
+  --sui-tone-success: var(--sui-text-secondary);
+}
+[data-sui-color="on"] {
+  --sui-tone-accent: var(--sui-accent);
+  --sui-tone-accent-dim: var(--sui-accent-dim);
+  --sui-tone-accent-wash: rgba(var(--sui-accent-rgb), 0.14);
+  --sui-tone-warning: var(--sui-warning);
+  --sui-tone-danger: var(--sui-danger);
+  --sui-tone-success: var(--sui-success);
+}
+
 /* Body defaults */
 body {
   font-family: var(--sui-font-family);

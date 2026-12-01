@@ -102,3 +102,15 @@ describe("TaskStatusRow", () => {
     expect(container.querySelector(".sui-client-tag")?.getAttribute("data-slot")).toBe("7");
   });
 });
+
+describe("TaskStatusRow colour opt-in (diddit #4675)", () => {
+  const task = { client: "acme", title: "t", who: "Peter", percent: 40, started: new Date(0) };
+  it("is monochrome by default: no data-sui-color on the row", () => {
+    const { container } = render(() => <TaskStatusRow task={task} />);
+    expect(container.querySelector(".sui-task-row")?.hasAttribute("data-sui-color")).toBe(false);
+  });
+  it("colored sets data-sui-color=on on the row root", () => {
+    const { container } = render(() => <TaskStatusRow task={task} colored />);
+    expect(container.querySelector(".sui-task-row")?.getAttribute("data-sui-color")).toBe("on");
+  });
+});

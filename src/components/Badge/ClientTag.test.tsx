@@ -35,3 +35,12 @@ describe("ClientTag", () => {
     expect(container.querySelector(".sui-tag-pill")?.className).toMatch(/--active/);
   });
 });
+
+describe("ClientTag colour opt-in (diddit #4675)", () => {
+  it("is monochrome by default and colored sets data-sui-color=on", () => {
+    const plain = render(() => <ClientTag tag={{ client: "acme" }} />);
+    expect(plain.container.querySelector(".sui-client-tag")?.hasAttribute("data-sui-color")).toBe(false);
+    const hued = render(() => <ClientTag tag={{ client: "acme" }} colored />);
+    expect(hued.container.querySelector(".sui-client-tag")?.getAttribute("data-sui-color")).toBe("on");
+  });
+});

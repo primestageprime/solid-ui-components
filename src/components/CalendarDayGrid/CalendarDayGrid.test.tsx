@@ -124,3 +124,12 @@ describe("CalendarDayGrid", () => {
     expect(heads).toEqual(["Peter", "Adlai", "Sara"]);
   });
 });
+
+describe("CalendarDayGrid colour opt-in (diddit #4675)", () => {
+  it("is monochrome by default and colored sets data-sui-color=on on the section", () => {
+    expect(mount().container.querySelector(".sui-cal-day-grid")?.hasAttribute("data-sui-color")).toBe(false);
+    expect(mount({ colored: true }).container.querySelector(".sui-cal-day-grid")?.getAttribute("data-sui-color")).toBe(
+      "on",
+    );
+  });
+});

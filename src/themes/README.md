@@ -73,6 +73,17 @@ Each color comes paired with an `-rgb` triplet for `rgba()` use.
 | `--sui-success`, `--sui-success-rgb` | Confirmations |
 | `--sui-highlight`, `--sui-highlight-rgb` | Flag a value as notable (Tone `"highlight"`) — distinct from accent (brand/interactive), not part of the danger/warning/success severity ramp. Not part of the required contract test yet (added 2026-08-26); every shipped theme declares it. |
 
+### Categorical palettes and the colour opt-in (diddit #4675)
+Monochrome is the default. At `:root` a theme declares `--sui-series-1..8` (chart marks, 3:1 on `bg-elevated`) and `--sui-client-1..8` (`ClientTag` text, 4.5:1 on both surfaces and on its own 15% wash) as a **lightness ramp in the theme's grey**, slot 1 brightest. The hues go in a second block:
+
+```css
+[data-sui-color="on"] {
+  --sui-series-1: #217bf4;  /* ... through -8, and --sui-client-1..8 */
+}
+```
+
+The attribute is honoured on `<html>`, any ancestor, or a component root (the `colored` prop). A theme with an `html[data-colorblind="true"]` block repeats the pattern under `html[data-colorblind="true"][data-sui-color="on"], html[data-colorblind="true"] [data-sui-color="on"]`, because that block's specificity would otherwise outrank the attribute. `_baseline.css` owns the `--sui-tone-*` indirection for the status tones, so a theme declares nothing for them. `contrast.test.ts` checks both the resting ramp and the overlaid hues.
+
 ### Radii, clip sizes, spacing
 | Token | Notes |
 |---|---|

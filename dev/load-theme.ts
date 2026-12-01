@@ -8,3 +8,4 @@ export {
   THEMES,
 } from "../src/themes/loader";
 export type { ThemeId } from "../src/themes/loader";
+export { documentColor, setDocumentColor } from "../src/themes/colorOptIn";

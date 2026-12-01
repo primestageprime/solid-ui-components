@@ -1023,7 +1023,7 @@
     "showcase": "#/async-progress",
     "since": "0.203.0",
     "file": "src/components/Progress/AsyncProgress.tsx",
-    "line": 56
+    "line": 59
   },
   {
     "name": "AutoStackItem",
@@ -2056,7 +2056,7 @@
     "showcase": null,
     "since": "Unreleased",
     "file": "src/components/CalendarDayGrid/CalendarDayGrid.tsx",
-    "line": 98
+    "line": 104
   },
   {
     "name": "CandlestickRenderer",
@@ -3220,7 +3220,7 @@
     "showcase": null,
     "since": "Unreleased",
     "file": "src/components/Badge/ClientTag.tsx",
-    "line": 40
+    "line": 47
   },
   {
     "name": "ClipBox",
@@ -14735,7 +14735,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Progress/HatchedProgressBar.tsx",
-    "line": 30
+    "line": 35
   },
   {
     "name": "HatchPattern",
@@ -25878,7 +25878,7 @@
     "showcase": null,
     "since": "Unreleased",
     "file": "src/components/TaskStatusRow/TaskStatusRow.tsx",
-    "line": 69
+    "line": 75
   },
   {
     "name": "TextBody",

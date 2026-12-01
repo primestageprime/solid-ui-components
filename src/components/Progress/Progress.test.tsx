@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render } from "@solidjs/testing-library";
 import { StackedProgressBar } from "./StackedProgressBar";
 import { AsyncProgress } from "./AsyncProgress";
+import { HatchedProgressBar } from "./HatchedProgressBar";
 
 describe("StackedProgressBar", () => {
   it("renders one segment per non-zero percentage", () => {
@@ -106,5 +107,20 @@ describe("AsyncProgress", () => {
     vi.advanceTimersByTime(2000);
     const timing = container.querySelector(".async-progress__timing")!;
     expect(timing.textContent).toContain("2s");
+  });
+});
+
+describe("progress bars colour opt-in (diddit #4675)", () => {
+  it("HatchedProgressBar is monochrome by default; colored sets data-sui-color=on", () => {
+    const plain = render(() => <HatchedProgressBar done={1} total={4} />);
+    expect(plain.container.querySelector(".sui-hatched-bar")?.hasAttribute("data-sui-color")).toBe(false);
+    const hued = render(() => <HatchedProgressBar done={1} total={4} colored />);
+    expect(hued.container.querySelector(".sui-hatched-bar")?.getAttribute("data-sui-color")).toBe("on");
+  });
+  it("AsyncProgress colored sets data-sui-color=on on its root", () => {
+    const plain = render(() => <AsyncProgress processId="t" label="x" active={false} />);
+    expect(plain.container.querySelector(".async-progress")?.hasAttribute("data-sui-color")).toBe(false);
+    const hued = render(() => <AsyncProgress processId="t" label="x" active={false} colored />);
+    expect(hued.container.querySelector(".async-progress")?.getAttribute("data-sui-color")).toBe("on");
   });
 });

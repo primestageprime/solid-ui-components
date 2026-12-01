@@ -3,6 +3,9 @@
    are Layout variants; this file owns only what is intrinsic to the row: the
    2px left status bar, the per-kind tinting (data-kind, never inline), the
    title / meta typography and the thin bar height. Every value is a token.
+   Monochrome by default (diddit 4675): the bright kinds read the --sui-tone-*
+   tokens, which rest on the text greys and become accent / warning / danger
+   only under data-sui-color="on" (an ancestor, or the `colored` prop).
    ============================================ */
 
 .sui-task-row {
@@ -20,19 +23,19 @@
 
 /* Bright: doing, overdue, blocked. */
 .sui-task-row[data-kind="doing"] {
-  --sui-task-row-bar: var(--sui-accent);
+  --sui-task-row-bar: var(--sui-tone-accent);
   --sui-task-row-fg: var(--sui-text-primary);
   --sui-task-row-meta: var(--sui-text-secondary);
   --sui-task-row-weight: 600;
 }
 .sui-task-row[data-kind="overdue"] {
-  --sui-task-row-bar: var(--sui-warning);
+  --sui-task-row-bar: var(--sui-tone-warning);
   --sui-task-row-fg: var(--sui-text-primary);
   --sui-task-row-meta: var(--sui-text-secondary);
   --sui-task-row-weight: 600;
 }
 .sui-task-row[data-kind="blocked"] {
-  --sui-task-row-bar: var(--sui-danger);
+  --sui-task-row-bar: var(--sui-tone-danger);
   --sui-task-row-fg: var(--sui-text-primary);
   --sui-task-row-meta: var(--sui-text-secondary);
   --sui-task-row-weight: 600;
@@ -69,20 +72,20 @@
   color: var(--sui-task-row-meta);
 }
 .sui-task-row[data-kind="doing"] .sui-task-row__kind {
-  color: var(--sui-accent);
+  color: var(--sui-tone-accent);
 }
 .sui-task-row[data-kind="overdue"] .sui-task-row__kind {
-  color: var(--sui-warning);
+  color: var(--sui-tone-warning);
 }
 .sui-task-row[data-kind="blocked"] .sui-task-row__kind {
-  color: var(--sui-danger);
+  color: var(--sui-tone-danger);
 }
 
-/* The progress bar takes the row's kind colour through the accent token it
+/* The progress bar takes the row's kind colour through the tone token it
    already reads; done rows get the muted bar. */
 .sui-task-row .sui-task-row__bar {
   --sui-hatched-bar-h: var(--sui-space-1);
-  --sui-accent: var(--sui-task-row-bar);
+  --sui-tone-accent: var(--sui-task-row-bar);
 }
 
 .sui-task-row__meta {

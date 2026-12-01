@@ -99,7 +99,8 @@ const CalendarDayGridBench: Component = () => {
             One day as lanes by blocks, read against a clock pinned to Wednesday 11:05. Past cells are
             shaded, the current block is bright with a fill down to now and a now line, N/A cells carry
             their reason. Press a current cell to select that lane: it is a real button, so Tab, Enter
-            and Space work. Hover any cell for the full text.
+            and Space work. Hover any cell for the full text. Monochrome by default (diddit #4675):
+            the last grid repeats today with `colored`, or flip the Colour checkbox top right.
           </MutedBody>
           <For each={WEEK}>
             {(day) => (
@@ -124,6 +125,21 @@ const CalendarDayGridBench: Component = () => {
               </TightStack>
             )}
           </For>
+          <TightStack>
+            <TextSublabel>Colour opt-in: today again with `colored`</TextSublabel>
+            <CalendarDayGrid
+              day="Wed"
+              dayIndex={NOW.day}
+              blocks={BLOCKS}
+              lanes={LANES}
+              cells={WEEK.find((d) => d.index === NOW.day)?.cells ?? {}}
+              now={NOW}
+              slots={SLOTS}
+              selectedLane={lane()}
+              onSelectLane={setLane}
+              colored
+            />
+          </TightStack>
         </ContentStack>
       </ViewportColumn>
     </div>

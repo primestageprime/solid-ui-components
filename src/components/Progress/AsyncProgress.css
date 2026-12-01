@@ -7,8 +7,11 @@
   font-size: 0.85rem;
 }
 
+/* Monochrome by default (diddit 4675): label, track and fill read the tone
+   tokens; `colored` (or an ancestor's data-sui-color="on") makes them accent
+   and the overrun warning. */
 .async-progress__label {
-  color: var(--sui-accent);
+  color: var(--sui-tone-accent);
 }
 
 .async-progress__timing {
@@ -20,19 +23,19 @@
 .async-progress__bar-track {
   height: 6px;
   border-radius: 3px;
-  background: rgba(var(--sui-accent-rgb), 0.15);
+  background: var(--sui-tone-accent-wash);
   overflow: hidden;
 }
 
 .async-progress__bar-fill {
   height: 100%;
   border-radius: 3px;
-  background: var(--sui-accent);
+  background: var(--sui-tone-accent);
   transition: width 0.3s ease;
 }
 
 .async-progress__bar-fill--overrun {
-  background: var(--sui-warning);
+  background: var(--sui-tone-warning);
 }
 
 @keyframes async-progress-indeterminate {

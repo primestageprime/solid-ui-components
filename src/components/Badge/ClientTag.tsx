@@ -14,10 +14,15 @@
 // State never by colour alone: the label IS the client name; the dot is
 // aria-hidden. Nothing here is interactive and nothing moves.
 //
+// Monochrome by default (diddit #4675): the theme's --sui-client-1..8 rest as
+// a grey ramp, so the slot still tells clients apart by lightness; `colored`
+// (or an ancestor's data-sui-color="on") brings back the hues.
+//
 // NO curried variant — every prop is data (`client` / `slot` / `active`),
 // the same data-only exemption as TagPill.
 // ============================================
 import type { Component } from "solid-js";
+import { colorOptIn } from "../../themes/colorOptIn";
 import { type ClientSlot, clientSlot } from "./clientSlot";
 import { TagPill } from "./TagPill";
 import "./ClientTag.css";
@@ -35,6 +40,8 @@ export interface ClientTagProps {
   tag: ClientTagData;
   /** The consumer's slug -> slot map, consulted when `tag.slot` is absent. */
   slots?: Readonly<Record<string, ClientSlot>>;
+  /** Draw the slot in its hue instead of the grey ramp. Default: monochrome. */
+  colored?: boolean;
 }
 
 export const ClientTag: Component<ClientTagProps> = (props) => {
@@ -44,6 +51,7 @@ export const ClientTag: Component<ClientTagProps> = (props) => {
       class="sui-client-tag"
       data-slot={slot()}
       classList={{ "sui-client-tag--active": props.tag.active }}
+      {...colorOptIn(props.colored)}
     >
       <span class="sui-client-tag__dot" aria-hidden="true" />
       <TagPill tag={{ label: props.tag.client, active: props.tag.active }} />

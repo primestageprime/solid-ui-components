@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
 import { THEMES } from "../manifest";
-import { contrastRatio, over, parseColor, parseTokens } from "./_contrastMath";
+import { type RGBA, contrastRatio, over, parseColor, parseTokens } from "./_contrastMath";
+import { parseRules } from "./_cssRules";
 
 // ============================================================================
 // WCAG contrast contract test
@@ -149,5 +150,79 @@ describe.each(Object.values(THEMES))("ClientTag wash contrast: $id", (theme) => 
       ratio,
       `${theme.id}: --sui-client-${i} on its wash over ${bg} = ${ratio.toFixed(2)}:1`,
     ).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+// ============================================================================
+// Colour opt-in overlay (diddit #4675). Monochrome is the default: the :root
+// values of --sui-series-1..8 and --sui-client-1..8 are grey ramps, and the
+// two describes above check them (parseTokens keeps the first declaration).
+// The hues live in a `[data-sui-color="on"]` block and must keep clearing the
+// same thresholds, so overlay that block on the root tokens and check again.
+// ============================================================================
+const COLOR_SELECTOR = '[data-sui-color="on"]';
+
+function colorOverlay(css: string): Record<string, string> {
+  const base = parseTokens(css);
+  const overlay: Record<string, string> = { ...base };
+  for (const rule of parseRules(css)) {
+    if (rule.selector === COLOR_SELECTOR || rule.selector.endsWith(` ${COLOR_SELECTOR}`)) {
+      Object.assign(overlay, rule.decls);
+    }
+  }
+  return overlay;
+}
+
+const CATEGORICAL_PAIRS = PAIRS.filter((p) => /--sui-(series|client)-/.test(p.fg));
+
+describe.each(Object.values(THEMES))("colour opt-in hues: $id", (theme) => {
+  const rest = parseTokens(theme.css);
+  const tokens = colorOverlay(theme.css);
+  const pageBg = parseColor(tokens["--sui-bg-primary"], tokens)?.slice(0, 3) as
+    | [number, number, number]
+    | undefined;
+
+  it("declares every categorical slot under the colour attribute", () => {
+    const rules = parseRules(theme.css).filter((r) => r.selector === COLOR_SELECTOR);
+    expect(rules.length).toBeGreaterThan(0);
+    const decls = Object.assign({}, ...rules.map((r) => r.decls));
+    for (const i of CLIENT_SLOTS) {
+      expect(decls[`--sui-series-${i}`], `--sui-series-${i}`).toBeDefined();
+      expect(decls[`--sui-client-${i}`], `--sui-client-${i}`).toBeDefined();
+    }
+  });
+
+  it("rests grey: every slot is a low-chroma grey at :root (tinted in the theme key is fine)", () => {
+    for (const i of CLIENT_SLOTS) {
+      for (const kind of ["series", "client"]) {
+        const c = parseColor(rest[`--sui-${kind}-${i}`], rest);
+        expect(c, `--sui-${kind}-${i}`).not.toBeNull();
+        const [r, g, b] = c as number[];
+        expect(Math.max(r, g, b) - Math.min(r, g, b), `--sui-${kind}-${i} chroma`).toBeLessThanOrEqual(40);
+      }
+    }
+  });
+
+  it.each(CATEGORICAL_PAIRS)("coloured $role: $fg on $bg >= $min:1", ({ fg, bg, min, role }) => {
+    if (!pageBg) throw new Error(`${theme.id}: --sui-bg-primary did not resolve`);
+    const fgRaw = parseColor(tokens[fg], tokens);
+    const bgRaw = parseColor(tokens[bg], tokens);
+    if (!fgRaw || !bgRaw) return;
+    const bgRgb = over(bgRaw, pageBg);
+    const fgRgb = over(fgRaw, bgRgb);
+    const ratio = contrastRatio(fgRgb, bgRgb);
+    expect(ratio, `${theme.id} coloured: ${fg} on ${bg} (${role}) = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(min);
+  });
+
+  it.each(CLIENT_SLOTS)("coloured --sui-client-%i clears 4.5:1 on its own wash", (i) => {
+    if (!pageBg) throw new Error(`${theme.id}: --sui-bg-primary did not resolve`);
+    const fgRaw = parseColor(tokens[`--sui-client-${i}`], tokens);
+    expect(fgRaw).not.toBeNull();
+    for (const bg of ["--sui-bg-primary", "--sui-bg-secondary"]) {
+      const surface = over(parseColor(tokens[bg], tokens) as RGBA, pageBg);
+      const fgRgb = over(fgRaw as RGBA, surface);
+      const wash = over([fgRgb[0], fgRgb[1], fgRgb[2], CLIENT_WASH_ALPHA], surface);
+      expect(contrastRatio(fgRgb, wash), `${theme.id} coloured --sui-client-${i} on wash over ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

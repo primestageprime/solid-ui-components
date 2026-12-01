@@ -27,10 +27,14 @@
 //
 // NO curried variant — every prop is data (the same data-only exemption as
 // ClientTag and TagPill). The day accordion around it is the HUD's job.
+// Monochrome by default (diddit #4675): `colored` (or an ancestor's
+// data-sui-color="on") brings back the accent on the current block and the
+// client slot hues on the tags.
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import { ClientTag } from "../Badge/ClientTag";
 import type { ClientSlot } from "../Badge/clientSlot";
+import { colorOptIn } from "../../themes/colorOptIn";
 import "./CalendarDayGrid.css";
 import {
   type BlockRange,
@@ -80,6 +84,8 @@ export interface CalendarDayGridProps {
   readonly laneHeads?: boolean;
   /** Accessible name; defaults to "{day} schedule". */
   readonly label?: string;
+  /** Colour the current block (accent) and the client tags (slot hues). Default: monochrome. */
+  readonly colored?: boolean;
 }
 
 /** The hover title: "{person}, {day} {block}: {client}, {what}" or the N/A reason. */
@@ -100,7 +106,11 @@ export const CalendarDayGrid: Component<CalendarDayGridProps> = (props) => {
     props.cells[lane.key]?.[block.key];
 
   return (
-    <section class="sui-cal-day-grid" aria-label={props.label ?? `${props.day} schedule`}>
+    <section
+      class="sui-cal-day-grid"
+      aria-label={props.label ?? `${props.day} schedule`}
+      {...colorOptIn(props.colored)}
+    >
       <Show when={props.laneHeads}>
         <div class="sui-cal-day-grid__row sui-cal-day-grid__heads">
           <span class="sui-cal-day-grid__label" />

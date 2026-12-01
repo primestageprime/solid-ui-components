@@ -165,6 +165,8 @@ const TaskStatusRowBench: Component = () => {
             tag and title, who, progress bar with percent, and a duration line.
             Hover or Tab to the duration line for the exact start, updated and
             due times. Done is muted; doing, overdue and blocked are bright.
+            Monochrome by default (diddit #4675): the last section passes
+            `colored`, or flip the Colour checkbox top right for the whole page.
           </MutedBody>
 
           <TightStack>
@@ -204,6 +206,19 @@ const TaskStatusRowBench: Component = () => {
                 <For each={EDGES}>
                   {(t) => (
                     <TaskStatusRow task={t} slots={SLOTS} now={BENCH_NOW} />
+                  )}
+                </For>
+              </TightStack>
+            </SimplePanel>
+          </TightStack>
+
+          <TightStack>
+            <TextSublabel>Colour opt-in: the same rows with `colored`</TextSublabel>
+            <SimplePanel>
+              <TightStack>
+                <For each={ONE_OF_EACH}>
+                  {(t) => (
+                    <TaskStatusRow task={t} slots={SLOTS} now={BENCH_NOW} colored />
                   )}
                 </For>
               </TightStack>

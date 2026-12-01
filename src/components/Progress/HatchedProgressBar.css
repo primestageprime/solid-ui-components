@@ -1,4 +1,6 @@
-/* HatchedProgressBar — a thin track, a solid done share and a hatched active share. */
+/* HatchedProgressBar — a thin track, a solid done share and a hatched active share.
+   Monochrome by default (diddit 4675): the fill reads --sui-tone-accent, the
+   text grey at rest and the accent under data-sui-color="on" (`colored`). */
 .sui-hatched-bar {
   position: relative;
   height: var(--sui-hatched-bar-h, 8px);
@@ -17,14 +19,14 @@
 
 .sui-hatched-bar__done {
   left: 0;
-  background: var(--sui-accent);
+  background: var(--sui-tone-accent);
 }
 
-/* Diagonal hatching in the accent colour, so "in progress" reads at a glance beside the solid done share. */
+/* Diagonal hatching in the fill tone, so "in progress" reads at a glance beside the solid done share. */
 .sui-hatched-bar__active {
   background: repeating-linear-gradient(
     -45deg,
-    var(--sui-accent) 0 2px,
+    var(--sui-tone-accent) 0 2px,
     transparent 2px 5px
   );
   opacity: 0.85;

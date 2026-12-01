@@ -3,7 +3,9 @@
    colour dot before it. All colour comes from --sui-client-N (theme tokens,
    text-safe by contract); the slot is chosen by the data-slot attribute so no
    inline style is needed. The wash behind the label is the slot colour at 15%,
-   the alpha the contrast contract checks (CLIENT_WASH_ALPHA).
+   the alpha the contrast contract checks (CLIENT_WASH_ALPHA). Monochrome by
+   default (diddit 4675): the theme rests the slots as a grey ramp and sets
+   the hues only under data-sui-color="on", so this file needs no second set.
    ============================================ */
 
 .sui-client-tag {

@@ -205,14 +205,18 @@ body {
      chroma floor, and ≥3:1 on the HUD chart surface (--sui-bg-elevated
      #142535). Colour series by index (var(--sui-series-N)); status tokens
      stay reserved and are never a series slot. See default.css for the full note. */
-  --sui-series-1: #0d9298;
-  --sui-series-2: #bb6802;
-  --sui-series-3: #0b8bc0;
-  --sui-series-4: #e62b34;
-  --sui-series-5: #516efe;
-  --sui-series-6: #019a46;
-  --sui-series-7: #b744cf;
-  --sui-series-8: #918112;
+  /* Monochrome by default (diddit 4675): the slots below are a lightness ramp
+     in this theme's grey, 1 brightest. The hues live in the
+     `[data-sui-color="on"]` block after this one and apply only where that
+     attribute is set (html, an ancestor, or a component's `colored` prop). */
+  --sui-series-1: #f0faff;
+  --sui-series-2: #dbe6ec;
+  --sui-series-3: #c7d2d9;
+  --sui-series-4: #b3bfc7;
+  --sui-series-5: #9eabb4;
+  --sui-series-6: #8a97a1;
+  --sui-series-7: #76848e;
+  --sui-series-8: #62707b;
 
   /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
      --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
@@ -221,6 +225,27 @@ body {
      the slot colour. Slots are domain-neutral: the consumer maps its client
      slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
      Contract: src/themes/__tests__/contrast.test.ts. */
+  --sui-client-1: #f0faff;
+  --sui-client-2: #e0ebf1;
+  --sui-client-3: #d1dce4;
+  --sui-client-4: #c1ced6;
+  --sui-client-5: #b2bfc8;
+  --sui-client-6: #a3b1bb;
+  --sui-client-7: #93a2ad;
+  --sui-client-8: #84949f;
+}
+
+/* Colour opt-in (diddit 4675): the categorical hues, applied only under
+   `data-sui-color="on"`. Same contrast contract as the ramp above. */
+[data-sui-color="on"] {
+  --sui-series-1: #0d9298;
+  --sui-series-2: #bb6802;
+  --sui-series-3: #0b8bc0;
+  --sui-series-4: #e62b34;
+  --sui-series-5: #516efe;
+  --sui-series-6: #019a46;
+  --sui-series-7: #b744cf;
+  --sui-series-8: #918112;
   --sui-client-1: #5697e1;
   --sui-client-2: #d08025;
   --sui-client-3: #22c3ae;
