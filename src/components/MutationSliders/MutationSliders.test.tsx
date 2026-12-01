@@ -136,8 +136,8 @@ describe("MutationSliders", () => {
     ).toHaveLength(5);
   });
 
-  describe("the change line", () => {
-    it("is green for a raise and red for a cut", () => {
+  describe("the move", () => {
+    it("draws no change line: the two arrows say it", () => {
       const { container } = render(() => (
         <MutationSliders
           entities={FIXTURE}
@@ -146,14 +146,11 @@ describe("MutationSliders", () => {
         />
       ));
       expect(
-        container.querySelectorAll(".sui-marked-slider__change--raise"),
-      ).toHaveLength(3);
-      expect(
-        container.querySelectorAll(".sui-marked-slider__change--cut"),
-      ).toHaveLength(2);
+        container.querySelectorAll(".sui-marked-slider__change"),
+      ).toHaveLength(0);
     });
 
-    it("is absent when the amount did not move", () => {
+    it("draws no prior arrow when the amount did not move", () => {
       const { container } = render(() => (
         <MutationSliders
           entities={[
@@ -170,14 +167,15 @@ describe("MutationSliders", () => {
         />
       ));
       expect(
-        container.querySelectorAll(".sui-marked-slider__change"),
+        container.querySelectorAll(".sui-marked-slider__arrow--prior"),
       ).toHaveLength(0);
     });
   });
 
-  describe("the role band is the clamp", () => {
-    // The spec's own case: a fixture value above its band must DRAW at the
-    // ceiling and ANNOUNCE the clamped figure, not the raw one.
+  describe("the role band bounds a drag", () => {
+    // A value above its band (typed there) is DRAWN and ANNOUNCED where it is,
+    // and a drag from there runs the whole domain until it is back inside
+    // (owner, 2026-12-01).
     const OVER: Entity = {
       id: "over",
       label: "Over",
@@ -186,7 +184,7 @@ describe("MutationSliders", () => {
       range: [55_000, 80_000],
     };
 
-    it("announces the clamped amount, not the raw one", () => {
+    it("announces the amount where it is, past the band", () => {
       const { getByLabelText } = render(() => (
         <MutationSliders
           entities={[OVER]}
@@ -196,11 +194,11 @@ describe("MutationSliders", () => {
         />
       ));
       const thumb = getByLabelText("Over");
-      expect(thumb.getAttribute("aria-valuenow")).toBe("80000");
-      expect(thumb.getAttribute("aria-valuetext")).toBe("$80k");
+      expect(thumb.getAttribute("aria-valuenow")).toBe("150000");
+      expect(thumb.getAttribute("aria-valuetext")).toBe("$150k");
     });
 
-    it("reads out the clamped amount, not the raw one", () => {
+    it("reads out the amount where it is, past the band", () => {
       const { getByText } = render(() => (
         <MutationSliders
           entities={[OVER]}
@@ -209,13 +207,26 @@ describe("MutationSliders", () => {
           format={asK}
         />
       ));
-      expect(getByText("$80k")).toBeTruthy();
+      expect(getByText("$150k")).toBeTruthy();
     });
 
-    it("announces the BAND's edges, not the shared domain's", () => {
+    it("announces the DOMAIN's edges while the amount is past the band", () => {
       const { getByLabelText } = render(() => (
         <MutationSliders
           entities={[OVER]}
+          domain={DOMAIN}
+          onChange={() => {}}
+        />
+      ));
+      const thumb = getByLabelText("Over");
+      expect(thumb.getAttribute("aria-valuemin")).toBe(String(DOMAIN[0]));
+      expect(thumb.getAttribute("aria-valuemax")).toBe(String(DOMAIN[1]));
+    });
+
+    it("announces the BAND's edges once the amount is inside it", () => {
+      const { getByLabelText } = render(() => (
+        <MutationSliders
+          entities={[{ ...OVER, value: 70_000 }]}
           domain={DOMAIN}
           onChange={() => {}}
         />
@@ -1240,14 +1251,14 @@ describe("MutationSliders", () => {
     // Named by the VARIANT that renders each slot, since the column owns no
     // classes of its own any more: the name is a `PressableLabelButton`, the
     // dial is the `MarkedSlider` Primitive, the two readouts are the `value`
-    // and `sublabel` Text variants, and the footer is the one ghost button in
-    // a single-entity row.
+    // and `sublabel` Text variants, and the footer is the one round outlined
+    // button in a single-entity row (`RoundIconButton`, the mockup's footer).
     const SLOTS = [
       ".sui-btn--plain-label",
       ".sui-marked-slider",
       ".text--value",
       ".text--sublabel",
-      ".sui-btn--ghost",
+      ".sui-btn--outlined",
     ] as const;
     const shapeOf = (container: HTMLElement): string[] =>
       map(
@@ -1317,7 +1328,7 @@ describe("MutationSliders", () => {
         />
       ));
       const button = container.querySelector(
-        ".sui-btn--ghost",
+        ".sui-btn--outlined",
       ) as HTMLButtonElement;
       expect(button).toBeTruthy();
       expect(button.disabled).toBe(true);
@@ -1345,7 +1356,7 @@ describe("MutationSliders", () => {
           onRestore={() => {}}
         />
       ));
-      const footers = () => container.querySelectorAll(".sui-btn--ghost");
+      const footers = () => container.querySelectorAll(".sui-btn--outlined");
       expect(footers()).toHaveLength(1);
       setValue(null);
       expect(footers()).toHaveLength(1);
@@ -1416,16 +1427,6 @@ describe("MutationSliders", () => {
       // The band IS the whole domain here, so it must run the whole track.
       expect(Number(band.getAttribute("y"))).toBe(TRACK_TOP);
       expect(Number(band.getAttribute("height"))).toBe(
-        trackBottomOf(TALL) - TRACK_TOP,
-      );
-    });
-
-    it("runs the CHANGE LINE the whole track too, not a third of it", async () => {
-      const { container } = await tall();
-      const line = container.querySelector(
-        ".sui-marked-slider__change",
-      ) as SVGRectElement;
-      expect(Number(line.getAttribute("height"))).toBe(
         trackBottomOf(TALL) - TRACK_TOP,
       );
     });
@@ -1546,9 +1547,6 @@ describe("MutationSliders", () => {
       range: [40_000, 60_000] as const,
     }));
 
-    /** A width that fits exactly `n` dials once the arrows and + are paid for. */
-    const widthFor = (n: number) => DIAL_SLOT * n + ADD_SLOT + 2 * ARROW_SLOT;
-
     const row = (container: HTMLElement) =>
       container.querySelector('[role="group"]') as HTMLElement;
 
@@ -1585,10 +1583,13 @@ describe("MutationSliders", () => {
       const next = () =>
         queryButton(container, "Next dial") as HTMLButtonElement | null;
 
-      // Measured for three (with a third of a dial to spare, so that four of
-      // four fit once the chevrons' room comes back): three whole dials,
-      // chevrons, the first window.
-      await sizer.resizeAll({ width: widthFor(3) + ARROW_SLOT, height: 300 });
+      // Room for four dials without chevrons but only three with them, so
+      // four of four fit once the chevrons' room comes back: three whole
+      // dials, chevrons, the first window.
+      await sizer.resizeAll({
+        width: DIAL_SLOT * 4 + ADD_SLOT + ARROW_SLOT,
+        height: 300,
+      });
       expect(dials()).toBe(3);
       expect(label()).toBe("dials 1–3 of 9");
       expect(prev()?.disabled).toBe(true);

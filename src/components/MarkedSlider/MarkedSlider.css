@@ -1,10 +1,11 @@
 /* ============================================
    MarkedSlider — Atomic Primitive (Depth 1), structural
 
-   ONE vertical slider, marked: a thin line running the whole shared `domain`,
-   a shaded ALLOWED RANGE box on it, a muted PRIOR arrowhead and an accent
-   VALUE arrowhead pointing at the track from opposite sides, a wider coloured
-   line between them, and a small figure beside that line.
+   ONE vertical slider, marked (the payroll role-card mockup, 2026-11-30): a
+   line running the whole shared `domain` with a tick across each end, a
+   shaded, bordered ALLOWED RANGE box on it, an accent VALUE arrow (solid ◁)
+   on the right of the track and, once the value has moved, an outline PRIOR
+   arrow (▷) on the left. No change line: the two arrows say the move.
 
    Everything positional in the SVG overlay is decided in geometry.ts. The only
    numbers repeated HERE are the ones the Kobalte track must agree with — the
@@ -13,11 +14,9 @@
    `geometry.ts` maps the domain onto. `geometry.test.ts` pins the two files
    together, so a change to one fails until the other follows.
 
-   COLOUR. The change line is green for a rise and red for a fall (Peter,
-   2026-09-16, superseding the earlier accent-only ruling). Hue is never the
-   ONLY cue: the two arrowheads carry the same reading by POSITION — the value
-   above the prior is a rise, below it is a fall — so the colourblind theme
-   loses nothing but the reinforcement.
+   COLOUR. The value arrow is the accent; outside its range (typed there) it
+   takes the warning colour; read-only it is muted. The consumer says the
+   same in words (an "Off range" badge), so hue is never the only cue.
 
    LAYOUT PURITY — AUDITED INTRINSIC. Every part styled here is this
    Primitive's OWN mark, not a caller's child, and each one places itself
@@ -59,8 +58,8 @@
   /* The grab handle over the value arrowhead. It draws nothing: the SVG
      already drew the arrow, so both arrowheads come from one geometry
      function and cannot drift apart in shape. */
-  --sui-marked-slider-thumb-width: 12px;
-  --sui-marked-slider-thumb-height: 12px;
+  --sui-marked-slider-thumb-width: 22px;
+  --sui-marked-slider-thumb-height: 18px;
   position: relative;
   width: var(--sui-marked-slider-width);
   flex: 1 1 var(--sui-marked-slider-height);
@@ -101,36 +100,24 @@
 
 .sui-marked-slider__track-line {
   stroke: var(--sui-border);
-  stroke-width: 1.5;
-  stroke-linecap: round;
+  stroke-width: 2;
   fill: none;
 }
 
-/* The ALLOWED RANGE. Translucent so the track line reads THROUGH it — the box
-   is the span the value is permitted, not a mark that hides the scale it sits
-   on. */
+/* The two end ticks: a shade darker than the track, because they mark where
+   the scale stops. */
+.sui-marked-slider__ticks {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 2;
+  fill: none;
+}
+
+/* The ALLOWED RANGE: a faintly tinted box with a border, which the track line
+   runs through. */
 .sui-marked-slider__band {
-  fill: var(--sui-text-secondary);
-  /* Measured in the browser, not guessed: at 0.14 the band was invisible on a
-     dark surface and the slider read as marks floating on a bare line. */
-  fill-opacity: 0.28;
-  stroke: none;
-}
-
-/* ── The change, in colour ───────────────────────────────────────────────
-   Green up, red down, nothing when the value did not move. The tone is
-   written as a modifier rather than an inline fill, so the theme owns the two
-   hues and a new theme can change them without touching this component. */
-.sui-marked-slider__change {
-  stroke: none;
-}
-
-.sui-marked-slider__change--raise {
-  fill: var(--sui-success);
-}
-
-.sui-marked-slider__change--cut {
-  fill: var(--sui-danger);
+  fill: rgba(var(--sui-accent-rgb), 0.1);
+  stroke: var(--sui-border);
+  stroke-width: 1;
 }
 
 /* ── The signed delta label ──────────────────────────────────────────────
@@ -170,17 +157,31 @@
   fill: var(--sui-text-secondary);
 }
 
-/* ── The two arrowheads ──────────────────────────────────────────────────
-   Same shape, mirrored, pointing at the track from opposite sides. The PRIOR
-   one is read-only and recedes; the VALUE one is the thing being dragged and
-   carries the accent. */
+/* ── The two arrows ──────────────────────────────────────────────────────
+   Mirrored, pointing at the track from opposite sides. The PRIOR one is an
+   outline that recedes, and takes the pointer so a hover shows its figure
+   (its <title>); the VALUE one is solid and carries the accent. */
 .sui-marked-slider__arrow--prior {
-  fill: var(--sui-text-secondary);
-  fill-opacity: 0.7;
+  fill: none;
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  pointer-events: visiblePainted;
 }
 
 .sui-marked-slider__arrow--future {
   fill: var(--sui-accent);
+}
+
+/* Outside its range: the warning colour, which the consumer's badge restates
+   in words. */
+.sui-marked-slider__arrow--future.sui-marked-slider__arrow--off {
+  fill: var(--sui-warning);
+}
+
+/* A derived value: muted, nothing to grab. */
+.sui-marked-slider[data-readonly] .sui-marked-slider__arrow--future {
+  fill: var(--sui-text-secondary);
 }
 
 /* ── The drag surface ────────────────────────────────────────────────────
@@ -210,9 +211,8 @@
    horizontal placement is a `left`/`width` pair rather than the other half of
    a two-axis transform, which would be silently dropped. */
 .sui-marked-slider__thumb {
-  left: calc(
-    var(--sui-marked-slider-grip-width) - var(--sui-marked-slider-thumb-width)
-  );
+  /* Over the value arrow: from the track's centre line rightward. */
+  left: calc(var(--sui-marked-slider-grip-width) / 2 + 1px);
   width: var(--sui-marked-slider-thumb-width);
   height: var(--sui-marked-slider-thumb-height);
   background: transparent;

@@ -524,3 +524,113 @@ export const ReservedEllipsisMonoMeta = createText({
     visibility: "hidden",
   },
 });
+
+/**
+ * A read-only count in a dashed 28px box: the figure a reader cannot type
+ * because it is the sum of others (a role's head count, the sum of its
+ * groups). Muted mono, the same box as the count field's − N + so the two
+ * line up, with the dashed border saying "not editable" (the payroll
+ * role-card mockup, 2026-11-30).
+ */
+export const DashedCountText = createText({
+  variant: "sublabel",
+  as: "span",
+  style: {
+    display: "inline-flex",
+    "align-items": "center",
+    height: "28px",
+    padding: "0 10px",
+    border: "1px dashed var(--sui-border)",
+    "border-radius": "6px",
+    "box-sizing": "border-box",
+    "font-family": "var(--sui-font-mono)",
+    "font-size": "14px",
+    "font-variant-numeric": "tabular-nums",
+  },
+});
+
+/**
+ * A dial's name: `EllipsisLabel` held to 88px, so a long name ends in "…"
+ * and leaves room in its 128px column for an icon after it (the payroll
+ * role-card mockup, 2026-11-30).
+ */
+export const DialNameLabel = createText({
+  variant: "label",
+  as: "span",
+  style: {
+    ...ELLIPSIS,
+    display: "inline-block",
+    "vertical-align": "bottom",
+    "max-width": "88px",
+  },
+});
+
+/**
+ * A muted dial name: an unnamed group's "unnamed", in italic and the
+ * secondary colour so it reads as a placeholder, not a name (the payroll
+ * role-card mockup, 2026-11-30). Same 88px ellipsis as `DialNameLabel`.
+ */
+export const AnonymousDialNameLabel = createText({
+  variant: "sublabel",
+  as: "span",
+  style: {
+    ...ELLIPSIS,
+    display: "inline-block",
+    "vertical-align": "bottom",
+    "max-width": "88px",
+    "font-style": "italic",
+  },
+});
+
+/**
+ * A dial's muted line of figures over its amount ("3 × $72k" over "$216k"):
+ * 13px mono, tabular, cut with "…" in its column (the payroll role-card
+ * mockup, 2026-11-30).
+ */
+export const DialMathText = createText({
+  variant: "sublabel",
+  style: {
+    ...ELLIPSIS,
+    "max-width": "100%",
+    "font-size": "13px",
+    "font-family": "var(--sui-font-mono)",
+    "font-variant-numeric": "tabular-nums",
+    "line-height": "1.35",
+  },
+});
+
+/** `DialMathText` that holds its line and says nothing. */
+export const ReservedDialMathText = createText({
+  variant: "sublabel",
+  style: {
+    ...ELLIPSIS,
+    "max-width": "100%",
+    "font-size": "13px",
+    "font-family": "var(--sui-font-mono)",
+    "line-height": "1.35",
+    visibility: "hidden",
+  },
+});
+
+/**
+ * The words a dial shows in place of its track when it has nothing to draw
+ * ("No one yet"): 13px, muted, centred (the payroll role-card mockup's empty
+ * role, 2026-11-30).
+ */
+export const DialEmptyText = createText({
+  variant: "sublabel",
+  style: { "font-size": "13px", "text-align": "center" },
+});
+
+/** A pay scale's figure ("$160k") beside a row of dials: 12px muted mono. */
+export const DialScaleText = createText({
+  variant: "sublabel",
+  as: "span",
+  style: {
+    "font-size": "12px",
+    "font-family": "var(--sui-font-mono)",
+    "font-variant-numeric": "tabular-nums",
+    "line-height": "16px",
+    "white-space": "nowrap",
+  },
+});

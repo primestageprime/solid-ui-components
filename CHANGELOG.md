@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+## 0.264.0 — 2026-12-01
+
+### Added
+
+- **`MutationDial` `flag`** — a small status mark (an "Off range" badge) on a line of its own under the amount. `null` holds the line empty, so every dial in a card keeps one height whether or not its badge shows.
+- **`FlagLineRow`** — new curried `Row` variant: one centred 20px line for a status badge that comes and goes, held when empty.
+- **`DialScale`** — new composite: a shared scale's high and low figures level with the tracks of a row of `MutationDial`s.
+- **`PickCountPopover`** (`clampPick`) — new primitive: an icon button whose popover asks how many of a whole to take ("Split out [− n +] of N").
+- **Dial card parts** — new curried variants for composing a dial card: `DialCardRow`, `DialCardSurface`, `RuledDialStack`, `AddDialStack`, `NameSlotRow`, `CountSlotBox`, `DialMathStack`, `DialFigureStack`, `DialFooterRow`, `DialEmptyBox`, `DialScaleStack`, `DialScaleTrackStack`, `DialNameLabel`, `AnonymousDialNameLabel`, `DashedCountText`, `DialMathText`, `ReservedDialMathText`, `DialEmptyText`, `DialScaleText`, `RoundIconButton`, `ReservedRoundIconButton`, `EdgeRoundButton`, `DialAddButton`, `LinkIconButton`. `dev/showcases/dial-cards.tsx` shows them as the payroll role-card mockup (2026-11-30).
+- **`MutationDial`** — `headerAction`, `edgeAction`, `nameTone`, `empty` and `ruled` props; `labels.started` names the start marker's figure on hover.
+- **`ThemedNumberInput` `stepper: "sides"`** — − before the number and + after it in a 28px box. **`SliderField`** takes `tone` and `size`.
+
+### Changed
+
+- **`MutationDial`** (and so `MutationSliders` and its grouped, paired and weighted users) is laid out as the payroll role-card mockup: a 128px column; the muted figures (`footnote`, one line per `\n`) sit ABOVE the amount; Reset and Remove are round outlined icon buttons, Reset greyed until changed. In `readout="hover"` nothing says "New": a new entity just has no start marker.
+- **`CountInput100` / `CountInput10K`** use the sides stepper (− n +).
+- **`MarkedSlider`** — the start and now markers, the allowed band and a value off its range drawn as the mockup's dial; a drag stays inside the range, typing goes outside it.
+
+### Fixed
+
+- **`MutationDial`** — the header (the name and a chevron or badge beside it) stays inside the dial's column: the name is cut short with "…" instead of running into the next column. `PressableLabelButton` may now shrink below its text (`min-width: 0; max-width: 100%`).
+
+## 0.263.0 — 2026-11-30
+
+### Added
+
+- **`Icon`** — added a `split` glyph (actions group): one stem forking into two legs, for taking part of a group off into a group of its own (Thorcasting payroll role cards).
+
 ## 0.262.0 — 2026-11-26
 
 ### Added

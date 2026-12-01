@@ -12,6 +12,31 @@ describe("Icon download glyph", () => {
   });
 });
 
+// Payroll role cards (Thorcasting, 2026-11-30): split some heads off a group.
+// A stem that forks into two open legs, drawn apart from `dependency`'s boxes.
+describe("Icon split glyph", () => {
+  it("renders in both variants, and is reachable from the gallery's actions group", () => {
+    expect(ICON_GROUPS.actions).toContain("split");
+    for (const variant of ["outline", "solid"] as const) {
+      const { container } = render(() => (
+        <Icon name="split" variant={variant} />
+      ));
+      const el = container.querySelector('[role="img"]');
+      expect(el?.getAttribute("aria-label")).toBe("split");
+      expect(el?.querySelector("svg path")?.getAttribute("d")).toBeTruthy();
+    }
+  });
+
+  it("draws a fork with no boxes, apart from dependency", () => {
+    for (const variant of ["outline", "solid"] as const) {
+      expect(ICON_PATHS.split[variant]).toContain(
+        "M8 2V6.5M8 6.5L4 10.5V14M8 6.5L12 10.5V14",
+      );
+      expect(ICON_PATHS.split[variant]).not.toContain("<rect");
+    }
+  });
+});
+
 describe("Icon bell glyph", () => {
   it("is registered in ICON_PATHS with outline + solid", () => {
     expect(ICON_PATHS.bell).toBeDefined();

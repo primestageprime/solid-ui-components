@@ -79,6 +79,25 @@
 
 .sui-slider__field:hover:not([data-disabled]) {
   border-color: var(--sui-border);
+  /* Press to type: the tint says the figure is a control (the payroll
+     role-card mockup, 2026-11-30). */
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+/* A value outside its slider's range, typed there. */
+.sui-slider__field[data-tone="warning"] {
+  color: var(--sui-warning);
+}
+
+/* The big amount under a dial. */
+.sui-slider__field[data-size="lg"],
+.sui-slider__field[data-size="lg"] .sui-slider__value {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.sui-slider__field[data-size="lg"] {
+  padding: 2px 4px;
 }
 
 .sui-slider__field:focus-within {

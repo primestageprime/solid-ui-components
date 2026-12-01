@@ -156,3 +156,45 @@
 .sui-number-input--fit .sui-number-input__input {
   font-variant-numeric: tabular-nums;
 }
+
+/* ── The sides stepper (`stepper="sides"`) ───────────────────────────────
+   − number + in one 28px box, the number centred in mono, the two signs as
+   borderless buttons at either end (the payroll role-card mockup,
+   2026-11-30). The count variants lock it. */
+.sui-number-input--sides .sui-number-input__group {
+  align-items: center;
+  height: 28px;
+  background: transparent;
+}
+
+.sui-number-input--sides .sui-number-input__input {
+  padding: 0 2px;
+  line-height: 26px;
+  text-align: center;
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.sui-number-input__side {
+  flex: none;
+  width: 24px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--sui-text-secondary);
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.sui-number-input__side:hover:not(:disabled) {
+  color: var(--sui-accent);
+}
+
+.sui-number-input__side:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

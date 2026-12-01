@@ -131,6 +131,7 @@ import { BandRailShowcase } from "./showcases/band-rail";
 import { MarkedSliderShowcase } from "./showcases/marked-slider";
 import { MutationSlidersShowcase } from "./showcases/mutation-sliders";
 import { GroupedMutationSlidersShowcase } from "./showcases/grouped-mutation-sliders";
+import { DialCardsShowcase } from "./showcases/dial-cards";
 import { PairedMutationSlidersShowcase } from "./showcases/paired-mutation-sliders";
 import { SliderShowcase } from "./showcases/slider";
 import { ExtractionBoardShowcase } from "./showcases/extraction-board";
@@ -884,6 +885,12 @@ const items: Item[] = [
     id: "grouped-mutation-sliders",
     label: "GroupedMutationSliders",
     component: GroupedMutationSlidersShowcase,
+    tags: ["depth:3", "form", "data"],
+  },
+  {
+    id: "dial-cards",
+    label: "Dial cards (payroll role mockup)",
+    component: DialCardsShowcase,
     tags: ["depth:3", "form", "data"],
   },
   {
