@@ -1609,6 +1609,10 @@
 .range-amount-group-demo__narrow {
   width: 260px;
 }
+.range-amount-group-demo__mid {
+  width: 360px;
+  margin-bottom: var(--sui-space-3, 12px);
+}
 .cell-renderers-demo__cell {
   max-width: 320px;
 }
