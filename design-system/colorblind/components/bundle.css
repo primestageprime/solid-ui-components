@@ -20998,7 +20998,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
      - danger  → vermilion/orange  #E66100  (was red)
      - success → blue              #3B82F6  (was green)
      - warning → amber/yellow      #E6A700  (kept; yellow is safe vs both)
-   The accent stays cyan. Chart violation bands/threshold move off pure red
+   The accent stays cyan (#00D4FF), so it is never mistaken for the blue of
+   success: info alerts, info status lights, primary buttons and selection
+   all use the accent. Chart violation bands/threshold move off pure red
    onto the same vermilion so "bad" reads consistently with the danger token.
    ============================================ */
 
@@ -21043,11 +21045,16 @@ body {
 
 :root {
   /* ---- Accent / Primary (cyan — safe across CVD types) ---- */
-  --sui-accent: #3aa0ff;
-  --sui-accent-rgb: 58, 160, 255;
-  /* Text-safe accent — see default.css. Lifted from #3888d3 to clear 4.6:1 as
-     a button hover label on the 8-12% accent washes. */
-  --sui-accent-dim: #4a93d7;
+  /* Cyan, not blue: until 2026-12-01 this was #3aa0ff, which sat OKLab dE 8
+     from --sui-success (#3b82f6) for every viewer, so a success state read as
+     info, as selection and as a primary button. #00d4ff sits dE 19-23 from
+     success under normal vision, protanopia, deuteranopia and tritanopia. */
+  --sui-accent: #00d4ff;
+  --sui-accent-rgb: 0, 212, 255;
+  /* Text-safe accent — see default.css. >= 6.3:1 on bg-primary, bg-secondary
+     and their 8-12% accent washes, and dE 19 from --sui-success. (HUD's
+     #0a9dbe reaches only 4.16:1 on these surfaces.) */
+  --sui-accent-dim: #2ec4e0;
 
   /* Label colour for accent/warning fills — see default.css. */
   --sui-on-accent: var(--sui-bg-deep);
@@ -21086,7 +21093,7 @@ body {
   /* ---- Borders ---- */
   --sui-border: #2c3a4a;
   --sui-border-bright: #3e5163;
-  --sui-border-focus: #3aa0ff;
+  --sui-border-focus: #00d4ff;
 
   /* ---- Radii ---- */
   --sui-radius-sm: 4px;
