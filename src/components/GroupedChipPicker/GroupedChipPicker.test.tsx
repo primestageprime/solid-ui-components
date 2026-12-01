@@ -49,6 +49,35 @@ describe("GroupedChipPicker", () => {
 		expect(hits).toEqual(["g:C"]);
 	});
 
+	it("single: the groups are tabs with counts, one group's members show, unsuffixed", () => {
+		const hits: string[] = [];
+		const { getByText, getByRole, queryByText } = render(() => (
+			<GroupedChipPicker
+				single
+				groups={GROUPS}
+				selectedGroups={["A"]}
+				selectedMembers={["a1", "d-one", "d2"]}
+				onGroupToggle={(k) => hits.push(`g:${k}`)}
+				onMemberToggle={() => {}}
+			/>
+		));
+		const tabs = getByRole("tablist", { name: "Groups" });
+		expect(Array.from(tabs.querySelectorAll("[role=tab]"), (b) => b.textContent)).toEqual([
+			"Alpha (1/2)",
+			"Beta (0/1)",
+			"Gamma (0/1)",
+			"Delta (2/2)",
+		]);
+		expect(getByText("Alpha (1/2)").closest("button")?.getAttribute("aria-selected")).toBe("true");
+		expect(getByText("Delta (2/2)").closest("button")?.getAttribute("aria-selected")).toBe("false");
+		// Only one group shows, so a label Delta shares is not suffixed.
+		const row = getByRole("group", { name: "Members" });
+		expect(Array.from(row.querySelectorAll("button"), (b) => b.textContent)).toEqual(["one", "a2"]);
+		expect(queryByText("one · Alpha")).toBeNull();
+		getByText("Delta (2/2)").click();
+		expect(hits).toEqual(["g:D"]);
+	});
+
 	it("names the group on a label two groups share, and fills a picked chip", () => {
 		const { getByText } = render(() => (
 			<GroupedChipPicker

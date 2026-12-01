@@ -18,6 +18,8 @@ const toggle = (xs: string[], x: string): string[] => (xs.includes(x) ? xs.filte
 export const GroupedChipPickerShowcase: Component = () => {
 	const [groups, setGroups] = createSignal<string[]>(["FTIR.O", "SCR", "FID"]);
 	const [members, setMembers] = createSignal<string[]>(["FTIR.O_NO", "FTIR.O_N2O", "FTIR.O_NH3", "SCR.JM_NOXo", "SCR.JM_O2o", "FID_THC"]);
+	const [tab, setTab] = createSignal("FTIR.I");
+	const [all, setAll] = createSignal<string[]>(GROUPS.flatMap((g) => g.members.map((m) => m.value)));
 	return (
 		<div class="component-section component-section--full">
 			<div class="example-group">
@@ -32,6 +34,20 @@ export const GroupedChipPickerShowcase: Component = () => {
 					groupsLabel="Instruments"
 					membersLabel="Metrics"
 					emptyHint="Pick an instrument to choose its metrics."
+				/>
+			</div>
+			<div class="example-group">
+				<SectionTitle>single — instrument tabs, every metric picked to start</SectionTitle>
+				<MutedBody>Open one tab at a time and drop metrics; each tab keeps its count.</MutedBody>
+				<GroupedChipPicker
+					single
+					groups={GROUPS}
+					selectedGroups={[tab()]}
+					selectedMembers={all()}
+					onGroupToggle={setTab}
+					onMemberToggle={(v) => setAll(toggle(all(), v))}
+					groupsLabel="Instruments"
+					membersLabel="Metrics"
 				/>
 			</div>
 		</div>
