@@ -21192,11 +21192,14 @@ body {
 html[data-colorblind="true"] {
   /* Semantic pair: red→vermilion, green→blue, amber kept.
      danger matches the :root block above — lifted from #e66100 so it stays
-     readable as text on its own 15% wash (the danger button's hover). */
-  --sui-danger: #ea7723;
-  --sui-danger-rgb: 234, 119, 35;
-  --sui-success: #3b82f6;
-  --sui-success-rgb: 59, 130, 246;
+     readable as text on its own 15% wash (the danger button's hover).
+     A base theme may set --sui-cb-success / --sui-cb-danger (and -rgb) to
+     replace these where they collide with its accent; see
+     colorblind-modifier.css and README.md, "Colorblind modifier hooks". */
+  --sui-danger: var(--sui-cb-danger, #ea7723);
+  --sui-danger-rgb: var(--sui-cb-danger-rgb, 234, 119, 35);
+  --sui-success: var(--sui-cb-success, #3b82f6);
+  --sui-success-rgb: var(--sui-cb-success-rgb, 59, 130, 246);
   --sui-warning: #e6a700;
   --sui-warning-rgb: 230, 167, 0;
 
