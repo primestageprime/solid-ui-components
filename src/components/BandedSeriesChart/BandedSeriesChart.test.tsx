@@ -138,4 +138,11 @@ describe("BandedCompactChart sizing", () => {
 		expect(root.style.height).toBe("140px");
 		expect(container.querySelector(".sui-axis, [class*=axis]")).toBeTruthy();
 	});
+
+	it("titles itself with a small caption", () => {
+		const { container } = render(() => (
+			<BandedCompactChart title="Connect" series={[{ id: "a", points: [{ x: 0, y: 1 }] }]} xDomain={[0, 1]} />
+		));
+		expect(container.querySelector(".sui-chart__title--sm")?.textContent).toBe("Connect");
+	});
 });

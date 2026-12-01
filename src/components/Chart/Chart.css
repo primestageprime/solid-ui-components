@@ -505,3 +505,10 @@
   font-weight: 600;
   padding: 0 0 4px;
 }
+/* A caption under a tile's own heading: smaller, lighter and muted, so the
+   tile heading stays the strongest text in the tile. */
+.sui-chart__title--sm {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--sui-text-secondary);
+}

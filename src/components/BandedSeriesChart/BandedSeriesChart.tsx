@@ -109,6 +109,8 @@ export interface BandedSeriesChartProps {
 	fill?: boolean;
 	/** Draw at the measured width of the parent and exactly `height` px tall, one unit per px, so a strip keeps its height in any row and its text and strokes their natural size. */
 	fixedHeight?: boolean;
+	/** The title's size, as `Chart`'s `titleSize`. */
+	titleSize?: "md" | "sm";
 }
 
 export interface BandedSeriesChartOverrides {
@@ -119,6 +121,7 @@ export interface BandedSeriesChartOverrides {
 	margin?: Partial<Margin>;
 	fill?: boolean;
 	fixedHeight?: boolean;
+	titleSize?: "md" | "sm";
 }
 
 export type BandedSeriesChartDataProps = Omit<
@@ -171,6 +174,7 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 			margin={margin()}
 			title={props.title}
 			titleAlign="start"
+			titleSize={props.titleSize}
 			class={props.class}
 			onPick={props.onPick ? (x) => props.onPick?.(Number(x)) : undefined}
 		>

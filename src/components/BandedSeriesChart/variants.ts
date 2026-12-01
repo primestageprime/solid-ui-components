@@ -31,11 +31,12 @@ export const BandedMultipleChart: Component<BandedSeriesChartDataProps> = create
 	fixedHeight: true,
 });
 
-/** A short chart with axes for a tile that holds more than one (e.g. a call's connect and disconnect ±4h): 140px tall with its title, filling its cell. */
+/** A short chart with axes for a tile that holds more than one (e.g. a call's connect and disconnect ±4h): 140px tall with its title, filling its cell; the title is a small muted caption under the tile heading. */
 export const BandedCompactChart: Component<BandedSeriesChartDataProps> = createBandedSeriesChart({
 	width: 480,
 	height: 140,
 	axes: true,
 	strokeWidth: 1.25,
 	fixedHeight: true,
+	titleSize: "sm",
 });

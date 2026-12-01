@@ -82,6 +82,8 @@ export interface ChartProps {
   fill?: boolean;
   /** Where the title sits: `center` (default) or `start`, flush left over the plot like a tile heading. Additive. */
   titleAlign?: "center" | "start";
+  /** The title's size: `md` (default) heads a chart; `sm` is a muted caption for a chart inside a tile that has its own heading. Additive. */
+  titleSize?: "md" | "sm";
   class?: string;
   style?: JSX.CSSProperties | string;
   children?: JSX.Element;
@@ -148,6 +150,7 @@ export const Chart: Component<ChartProps> = (props) => {
     "annotationLaneHeight",
     "title",
     "titleAlign",
+    "titleSize",
     "responsive",
     "fill",
     "class",
@@ -408,7 +411,7 @@ export const Chart: Component<ChartProps> = (props) => {
         <Show when={local.title}>
           <div
             ref={titleEl}
-            class={`sui-chart__title${local.titleAlign === "start" ? " sui-chart__title--start" : ""}`}
+            class={`sui-chart__title${local.titleAlign === "start" ? " sui-chart__title--start" : ""}${local.titleSize === "sm" ? " sui-chart__title--sm" : ""}`}
           >
             {local.title}
           </div>
