@@ -47,6 +47,8 @@ import {
   ClipBox,
   ClipFillBox,
   FixedHeightBox,
+  StatedHeightBox,
+  ViewportHeightBox,
   ScrollBox,
   ScrollXBox,
   ScrollYBox,
@@ -304,6 +306,18 @@ const BOXES: VariantSpec[] = [
     Variant: FixedHeightBox,
     kind: "tall",
     bounded: true,
+  },
+  {
+    name: "StatedHeightBox",
+    note: "height STATED by the caller as a prop (here 100px) â a scroll region whose height is a page-level number FixedHeightBox cannot know; content scrolls inside",
+    Variant: (p) => <StatedHeightBox height={100} {...p} />,
+    kind: "tall",
+  },
+  {
+    name: "ViewportHeightBox",
+    note: "a SHARE of the viewport (here 20%, vh with a dvh override so a phone's collapsing chrome leaves no gap); content scrolls inside",
+    Variant: (p) => <ViewportHeightBox fraction={0.2} {...p} />,
+    kind: "tall",
   },
   {
     name: "ScrollBox",

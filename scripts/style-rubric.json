@@ -119,6 +119,12 @@
     "src/components/Layout/Sidebar.tsx": [
       "measured"
     ],
+    "src/components/Layout/StatedHeightBox.tsx": [
+      "measured"
+    ],
+    "src/components/Layout/ViewportHeightBox.tsx": [
+      "cssvar"
+    ],
     "src/components/Legend/Legend.tsx": [
       "paint"
     ],

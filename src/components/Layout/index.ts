@@ -25,6 +25,12 @@ export type { NestedListProps, NestedListItemProps } from "./NestedList";
 // The same indent and guide rail without list semantics (e.g. a table cell).
 export { IndentRail } from "./IndentRail";
 export type { IndentRailProps } from "./IndentRail";
+// Stated-size boxes: the height is per-instance data, so these are prop-bearing
+// shells, not curried variants (FixedHeightBox bakes one height and takes none).
+export { StatedHeightBox, statedHeight } from "./StatedHeightBox";
+export type { StatedHeightBoxProps, StatedHeightUnit } from "./StatedHeightBox";
+export { ViewportHeightBox, viewportUnits } from "./ViewportHeightBox";
+export type { ViewportHeightBoxProps } from "./ViewportHeightBox";
 // Responsive side-by-side -> stacked row (the "holy albatross"). No-config shell.
 export { AutoStackRow, AutoStackItem } from "./AutoStack";
 export type { AutoStackRowProps, AutoStackItemProps } from "./AutoStack";

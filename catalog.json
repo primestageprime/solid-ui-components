@@ -24650,6 +24650,36 @@
     "line": 40
   },
   {
+    "name": "StatedHeightBox",
+    "depth": 1,
+    "kind": "primitive",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "does:scroll",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "A `Box` whose height the CALLER states, as a prop: `height` (a number) read in `unit` (`px` default, `rem` or `%`), with `min-height:0; overflow:auto` so content taller than the box scrolls inside it instead of pushing the page.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": [
+      "Not `GrowFillBox`, which takes whatever its parent has left;",
+      "not `ViewportHeightBox`, which states a share of the viewport."
+    ],
+    "useFor": "a scroll region whose height is a page-level number.",
+    "notes": "A Box of a stated height whose content clips and scrolls inside.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Layout/StatedHeightBox.tsx",
+    "line": 50
+  },
+  {
     "name": "StaticSplitLayout",
     "depth": 1,
     "kind": "primitive",
@@ -28002,6 +28032,36 @@
     "since": null,
     "file": "src/components/Layout/variants.ts",
     "line": 606
+  },
+  {
+    "name": "ViewportHeightBox",
+    "depth": 1,
+    "kind": "primitive",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "does:scroll",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "A `Box` as tall as a SHARE of the viewport: `fraction` (0-1) or `vh` (0-100, wins over `fraction`; neither = 100), with `min-height:0; overflow:auto` so content scrolls inside it.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": [
+      "Not `ViewportColumn`, which fills a parent of definite height as a flex column;",
+      "not `StatedHeightBox`, which takes a number in px, rem or %."
+    ],
+    "useFor": "a panel that must take 60% of the screen on every device (the diddit HUD's `.hud-vh60`).",
+    "notes": "A Box as tall as a share of the viewport (vh with a dvh override) whose content scrolls inside.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Layout/ViewportHeightBox.tsx",
+    "line": 52
   },
   {
     "name": "ViolationBadge",

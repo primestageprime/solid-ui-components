@@ -357,3 +357,25 @@
 .app-sidebar--right {
   border-left: 1px solid var(--sui-border);
 }
+
+/* StatedHeightBox — the caller states the height inline; the clip and scroll
+   live here. min-height:0 lets a tall child shrink into the stated box (a flex
+   item's automatic minimum is its content); overflow:auto scrolls the rest. */
+.box--stated-height {
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ViewportHeightBox — a share of the viewport, stated once as --sui-vh (a
+   number, 0-100). Where the browser knows dvh the @supports block wins and the
+   height tracks a phone's collapsing browser chrome; elsewhere the vh stands. */
+.box--viewport-height {
+  min-height: 0;
+  overflow: auto;
+  height: calc(var(--sui-vh, 100) * 1vh);
+}
+@supports (height: 1dvh) {
+  .box--viewport-height {
+    height: calc(var(--sui-vh, 100) * 1dvh);
+  }
+}
