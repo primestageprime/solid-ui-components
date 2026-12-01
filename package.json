@@ -99,6 +99,7 @@
     "execution-coverage": "node scripts/execution-coverage.mjs",
     "kpi": "node scripts/kpi-table.mjs",
     "catalog": "node scripts/catalog.mjs",
+    "design-system": "npm run build:client && node scripts/design-system/build.mjs",
     "find": "node scripts/find.mjs",
     "find:legacy": "node scripts/catalog.mjs --find",
     "find:bench": "node scripts/find-bench.mjs",
