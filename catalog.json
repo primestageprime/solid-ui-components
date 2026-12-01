@@ -7930,7 +7930,7 @@
     "showcase": "#/range-amount-group",
     "since": null,
     "file": "src/components/RangeAmountGroup/RangeAmountGroup.tsx",
-    "line": 98
+    "line": 122
   },
   {
     "name": "createRangeDialog",
@@ -21380,12 +21380,12 @@
     "summarySource": "components-md",
     "preferFirst": null,
     "notToBeConfusedWith": null,
-    "useFor": "min/typical/max amount ranges (budget bands, price tiers, estimate spreads).",
+    "useFor": "min/max or min/typical/max amount ranges (a role's pay range, budget bands, price tiers, estimate spreads).",
     "notes": null,
     "showcase": "#/range-amount-group",
     "since": "0.69.0",
     "file": "src/components/RangeAmountGroup/RangeAmountGroup.tsx",
-    "line": 54
+    "line": 71
   },
   {
     "name": "RangeCountStatus",
