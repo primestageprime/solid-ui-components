@@ -12,6 +12,7 @@
 // wider than its magnitude needs. Named by the ceiling:
 //
 //   CountInput100      counts up to 99        (seats added a period)
+//                      (both counts step from the sides: − 3 +)
 //   CountInput10K      counts up to 9,999     (seats, units)
 //   CurrencyInput10K   money up to $9,999
 //   CurrencyInput1M    money up to $999,999
@@ -38,11 +39,13 @@ const curry = <P extends object>(
 /** Counts up to 99. */
 export const CountInput100 = curry<ThemedNumberInputProps>(ThemedNumberInput, {
   maxValue: 99,
+  stepper: "sides",
 });
 
 /** Counts up to 9,999. */
 export const CountInput10K = curry<ThemedNumberInputProps>(ThemedNumberInput, {
   maxValue: 9_999,
+  stepper: "sides",
 });
 
 /** Money up to $9,999. */

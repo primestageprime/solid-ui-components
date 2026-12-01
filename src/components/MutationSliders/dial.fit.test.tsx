@@ -1,7 +1,7 @@
 // ============================================
 // MutationDial — the header fits its column, and the flag line holds its place.
 //
-// A dial's column is as wide as its dial (DialStack, 88px). Its header (the
+// A dial's column is 128px (DialStack, DIAL_COLUMN_WIDTH). Its header (the
 // name and a chevron or badge beside it) must stay inside that width, so the
 // name shrinks rather than running into the next column. And a status badge
 // (Off range) sits on a line of its own under the amount, which is kept

@@ -122,6 +122,12 @@
     "src/components/Legend/Legend.tsx": [
       "paint"
     ],
+    "src/components/MutationSliders/DialScale.tsx": [
+      "measured"
+    ],
+    "src/components/MutationSliders/dial.tsx": [
+      "measured"
+    ],
     "src/components/Progress/AsyncProgress.tsx": [
       "proportion"
     ],

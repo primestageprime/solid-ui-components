@@ -94,6 +94,15 @@ interface ThemedNumberInputOwnProps {
    * (dside `sui`#12583).
    */
   size?: "sm" | "md";
+  /**
+   * Where the stepper goes. `"column"` (the default): ▲ over ▼ at the
+   * trailing edge, the form field's stepper. `"sides"`: − before the number
+   * and + after it, in a 28px box with the number centred (the payroll
+   * role-card mockup, 2026-11-30). The count variants (`CountInput100`,
+   * `CountInput10K`) lock `"sides"`: a count is stepped one at a time far more
+   * often than it is typed.
+   */
+  stepper?: "column" | "sides";
 }
 
 /** `ThemedNumberInput` combines the owned props with kobalte's forwarded root props. */
@@ -111,6 +120,8 @@ export type ThemedNumberInputProps = ThemedNumberInputOwnProps &
   >;
 
 const DEFAULT_STEP = 1;
+/** A real minus sign (U+2212) for the sides stepper, not a hyphen. */
+const MINUS = "\u2212";
 /** Shift+↑/↓ and shift-click ▲▼ move this many steps (PageUp/PageDown too). */
 const SHIFT_MULTIPLIER = 10;
 
@@ -165,6 +176,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     "maxValue",
     "step",
     "stepFor",
+    "stepper",
     "size",
   ]);
 
@@ -398,8 +410,9 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
 
   // `maxValue` sizes in ch, so the root carries the input's font size.
   const fitted = () => local.maxValue !== undefined;
+  const sides = () => local.stepper === "sides";
   const rootClass = () =>
-    `sui-number-input sui-number-input--${local.size ?? DEFAULT_SIZE}${fitted() ? " sui-number-input--fit" : ""}`;
+    `sui-number-input sui-number-input--${local.size ?? DEFAULT_SIZE}${fitted() ? " sui-number-input--fit" : ""}${sides() ? " sui-number-input--sides" : ""}`;
   const maxWidth = (): string =>
     fitted()
       ? tightNumberWidth({
@@ -436,41 +449,70 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
         }}
       />
       <KobalteNumberField.HiddenInput />
-      <div class="sui-number-input__group">
-        <KobalteNumberField.Input
-          {...noAutofillAttrs()}
-          class="sui-number-input__input"
-          ref={wireInput}
-        />
-        <div class="sui-number-input__triggers">
-          <KobalteNumberField.IncrementTrigger
-            aria-label="Increment"
-            onClick={triggerClick(1)}
-            class="sui-number-input__trigger sui-number-input__trigger--increment"
-          >
-            <svg
-              width={12}
-              height={12}
-              viewBox="0 0 16 16"
-              fill="none"
-              innerHTML={ICON_PATHS["chevron-up"].outline}
+      {/* Two layouts over the same three Kobalte parts: the stacked column
+          (▲ over ▼ after the number) or the sides (− number +). */}
+      <Show
+        when={sides()}
+        fallback={
+          <div class="sui-number-input__group">
+            <KobalteNumberField.Input
+              {...noAutofillAttrs()}
+              class="sui-number-input__input"
+              ref={wireInput}
             />
-          </KobalteNumberField.IncrementTrigger>
+            <div class="sui-number-input__triggers">
+              <KobalteNumberField.IncrementTrigger
+                aria-label="Increment"
+                onClick={triggerClick(1)}
+                class="sui-number-input__trigger sui-number-input__trigger--increment"
+              >
+                <svg
+                  width={12}
+                  height={12}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  innerHTML={ICON_PATHS["chevron-up"].outline}
+                />
+              </KobalteNumberField.IncrementTrigger>
+              <KobalteNumberField.DecrementTrigger
+                aria-label="Decrement"
+                onClick={triggerClick(-1)}
+                class="sui-number-input__trigger sui-number-input__trigger--decrement"
+              >
+                <svg
+                  width={12}
+                  height={12}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  innerHTML={ICON_PATHS["chevron-down"].outline}
+                />
+              </KobalteNumberField.DecrementTrigger>
+            </div>
+          </div>
+        }
+      >
+        <div class="sui-number-input__group">
           <KobalteNumberField.DecrementTrigger
-            aria-label="Decrement"
+            aria-label="One fewer"
             onClick={triggerClick(-1)}
-            class="sui-number-input__trigger sui-number-input__trigger--decrement"
+            class="sui-number-input__side sui-number-input__side--decrement"
           >
-            <svg
-              width={12}
-              height={12}
-              viewBox="0 0 16 16"
-              fill="none"
-              innerHTML={ICON_PATHS["chevron-down"].outline}
-            />
+            {MINUS}
           </KobalteNumberField.DecrementTrigger>
+          <KobalteNumberField.Input
+            {...noAutofillAttrs()}
+            class="sui-number-input__input"
+            ref={wireInput}
+          />
+          <KobalteNumberField.IncrementTrigger
+            aria-label="One more"
+            onClick={triggerClick(1)}
+            class="sui-number-input__side sui-number-input__side--increment"
+          >
+            +
+          </KobalteNumberField.IncrementTrigger>
         </div>
-      </div>
+      </Show>
       <Show when={local.errorMessage}>
         <KobalteNumberField.ErrorMessage class="sui-number-input__error">
           {local.errorMessage}

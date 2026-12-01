@@ -36,11 +36,20 @@
 // -sized step made the thumb jump between rungs under the pointer (Peter,
 // 2026-09-16: "they appear to snap to things").
 //
-// THE RANGE IS THE CLAMP. Both values are pulled onto the allowed range before
-// they are drawn, the thumb announces the CLAMPED figure, and `onChange` never
-// emits outside it — so the thumb stops dead at an edge. Kobalte's own
-// min/max are the DOMAIN, which is what keeps the track's inset fixed and this
-// component free of per-instance inline styles.
+// THE RANGE BOUNDS A DRAG (owner, 2026-12-01). Both values are drawn where
+// they are on the domain, so a figure typed outside the range shows outside
+// the shaded box, and the value arrow turns the warning colour. A drag or an
+// arrow key is held to `reachOf`: the range while the value is inside it, the
+// whole domain while it is outside, so the thumb stops dead at a range edge
+// it starts inside of. Kobalte's own min/max are the DOMAIN, which is what
+// keeps the track's inset fixed and this component free of per-instance
+// inline styles.
+//
+// THE MARKS (the payroll role-card mockup, 2026-11-30): a solid ◁ on the
+// right of the track is the value; an outline ▷ on the left is the prior,
+// drawn only once the value has moved off it; ticks close the domain at both
+// ends; the range is a shaded, bordered box. Hovering either arrow shows its
+// figure. There is no change line: the two arrows say the move.
 //
 // Everything positional lives in geometry.ts, which is pure and prints as a
 // table (geometry.test.ts).
@@ -59,7 +68,7 @@ import {
 import { observeSize } from "../../internal/dom/observeSize";
 import {
   BAND_HALF,
-  CHANGE_HALF,
+  BAND_RADIUS,
   DELTA_X,
   PRIOR_LABEL_X,
   type DialGeometry,
@@ -70,7 +79,9 @@ import {
   dialGeometry,
   dragStep,
   niceStep,
+  reachOf,
   settle,
+  ticksPath,
   trackPath,
 } from "./geometry";
 import "./MarkedSlider.css";
@@ -121,6 +132,8 @@ const Marks: Component<{
   deltaLabel: string | null;
   /** The prior value, already formatted, beside its arrow — or `null`. */
   priorLabel: string | null;
+  /** The prior figure a hover on its arrow shows, or `null`. */
+  priorText: string | null;
   /** The drawn height in px — the viewBox is 1:1 with it. */
   height: number;
 }> = (props) => (
@@ -135,37 +148,36 @@ const Marks: Component<{
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <path class="sui-marked-slider__track-line" d={trackPath(props.height)} />
-    {/* The allowed range, under everything: it is the span the value is
-        permitted, not a mark that hides the scale it sits on. */}
+    {/* The allowed range, under the track: it is the span a drag is held to,
+        a box the track line runs through. */}
     <rect
       class="sui-marked-slider__band"
       x={TRACK_X - BAND_HALF}
       y={props.dial.band.y}
       width={BAND_HALF * 2}
       height={props.dial.band.height}
+      rx={BAND_RADIUS}
     />
-    <Show when={props.dial.changeLine}>
-      {(line) => (
-        <rect
-          class="sui-marked-slider__change"
-          classList={{
-            [`sui-marked-slider__change--${props.dial.changeTone}`]: true,
-          }}
-          x={TRACK_X - CHANGE_HALF}
-          y={line().y}
-          width={CHANGE_HALF * 2}
-          height={line().height}
-        />
+    <path class="sui-marked-slider__track-line" d={trackPath(props.height)} />
+    <path class="sui-marked-slider__ticks" d={ticksPath(props.height)} />
+    {/* The prior arrow, only once the value moved off it (geometry.ts). It
+        takes the pointer so a hover shows its figure; where it overlaps the
+        drag surface, the drag surface sits above it and wins. */}
+    <Show when={props.dial.priorArrow}>
+      {(arrow) => (
+        <path class="sui-marked-slider__arrow--prior" d={arrow()}>
+          <Show when={props.priorText}>{(text) => <title>{text()}</title>}</Show>
+        </path>
       )}
     </Show>
-    {/* No PRIOR value means no prior arrow to draw — not one parked at the
-        range floor, which would point at a figure that was never true. */}
-    <Show when={props.dial.priorArrow}>
-      {(arrow) => <path class="sui-marked-slider__arrow--prior" d={arrow()} />}
-    </Show>
     <Show when={props.dial.futureArrow}>
-      {(arrow) => <path class="sui-marked-slider__arrow--future" d={arrow()} />}
+      {(arrow) => (
+        <path
+          class="sui-marked-slider__arrow--future"
+          classList={{ "sui-marked-slider__arrow--off": props.dial.offRange }}
+          d={arrow()}
+        />
+      )}
     </Show>
     {/* The figure, level with the middle of the line it names. It is SVG text
         rather than a DOM node because its y is decided by the data, and a DOM
@@ -231,12 +243,20 @@ const Marks: Component<{
 export interface MarkedSliderProps {
   /** The `[min, max]` the TRACK runs — the whole scale, in caller units. */
   domain: Domain;
-  /** The `[min, max]` the VALUE is allowed: the shaded box, and the clamp. */
+  /**
+   * The `[min, max]` the VALUE is allowed: the shaded box, and what a drag is
+   * held to while the value is inside it.
+   */
   range: Domain;
   /** The draggable value, or `null` for a slider with none — no thumb. */
   value: number | null;
   /** The value to compare against, drawn as a muted mark, or `null`. */
   prior: number | null;
+  /**
+   * The prior figure, ALREADY FORMATTED, that a hover on the prior arrow
+   * shows ("Started at $72K"). Omitted, the arrow has no hover text.
+   */
+  priorText?: string;
   /** The height to draw at, in px. Defaults to the canvas's own 260. */
   height?: number;
   /** Round every emitted value onto a grid of this size. */
@@ -352,6 +372,10 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
    */
   const removed = createMemo(() => props.value === null);
 
+  /** How far a drag or a key may take the value from where it stands. */
+  const reach = () =>
+    reachOf(props.domain, dial().range, dial().clampedValue);
+
   const drag = (): number => props.dragStep ?? dragStep(props.domain);
   const key = (): number => props.keyStep ?? niceStep(props.domain);
 
@@ -410,7 +434,7 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
         paging !== 0 || event.shiftKey ? key() * PAGE_MULTIPLE : key();
       const sign = paging !== 0 ? paging : direction;
       const from = current.clampedValue ?? current.range[0];
-      const next = settle(current.range, from + sign * magnitude, props.snap);
+      const next = settle(reach(), from + sign * magnitude, props.snap);
       // Each step IS a completed gesture for the keyboard, so it commits
       // immediately rather than on keyup: a held arrow key repeats keydown
       // without an intervening keyup, so waiting for one would commit once at
@@ -440,7 +464,7 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
    * the same grid when a range floor is not a multiple of `snap`.
    */
   const emit = (values: number[], commit: boolean): void => {
-    const next = settle(dial().range, values[0], props.snap);
+    const next = settle(reach(), values[0], props.snap);
     // A COMMIT emits only `onChangeEnd`: Kobalte has already sent the same
     // value through its `onChange`, and emitting it twice would make every
     // released drag look like one extra move.
@@ -464,12 +488,14 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
       readOnly={props.readOnly}
       data-removed={removed() ? "" : undefined}
       data-readonly={props.readOnly ? "" : undefined}
+      data-off-range={dial().offRange ? "" : undefined}
       getValueLabel={() => props.valueText ?? String(dial().clampedValue ?? "")}
     >
       <Marks
         dial={dial()}
         deltaLabel={props.deltaLabel ?? null}
         priorLabel={props.priorLabel ?? null}
+        priorText={props.priorText ?? null}
         height={height()}
       />
       <KobalteSlider.Track class="sui-marked-slider__track">
@@ -478,12 +504,13 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
             class="sui-marked-slider__thumb"
             aria-label={props.label}
             aria-readonly={props.readOnly ? "true" : undefined}
-            // The allowed RANGE is what a reader can reach, so the range is
-            // what the thumb announces — Kobalte would otherwise read out the
-            // whole domain, which is the track's extent rather than this
-            // slider's.
-            aria-valuemin={dial().range[0]}
-            aria-valuemax={dial().range[1]}
+            // What a reader can REACH from here is what the thumb announces:
+            // the range while inside it, the domain while outside (reachOf).
+            // Kobalte would otherwise read out the whole domain every time.
+            aria-valuemin={reach()[0]}
+            aria-valuemax={reach()[1]}
+            // The figure, on hover (the mockup's tooltip on the value arrow).
+            title={props.valueText}
             // Kobalte's own `aria-valuetext` comes from its internal number
             // formatter, NOT from `getValueLabel` — that only feeds its
             // ValueLabel, which this slider does not draw.

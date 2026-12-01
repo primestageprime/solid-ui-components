@@ -209,3 +209,17 @@ export const SplitCard: Component<SurfaceDataProps> = createSurface({
   padding: "md",
   radius: "md",
 });
+
+/** DialCardSurface — a card of dial columns side by side (`DialStack`s), with
+ *  no padding of its own: each column pads itself, and a column's dashed rule
+ *  (`RuledDialStack`, `AddDialStack`) runs the card's full height. Positioned
+ *  and `flex: none`, so an `EdgeRoundButton` can sit on its right edge and a
+ *  row of cards never squeezes one (the payroll role-card mockup,
+ *  2026-11-30). */
+export const DialCardSurface = createSurface({
+  padding: "none",
+  radius: "md",
+  direction: "row",
+  align: "stretch",
+  style: { position: "relative", flex: "none" },
+});

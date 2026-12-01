@@ -1,7 +1,7 @@
 {
   "bareHexCss": 0,
   "bareHexTsx": 0,
-  "inlineStyleSrc": 70,
+  "inlineStyleSrc": 72,
   "inlineStyleShowcases": 16,
   "dotChains": 7,
   "collectionMethodCalls": 31,
@@ -19,9 +19,9 @@
   "unknownTags": 0,
   "_raises": {
     "inlineStyleSrc": {
-      "from": 69,
-      "to": 70,
-      "reason": "ConfiguredViews sizes the flow chart container from its node count (measured height), manifested as measured"
+      "from": 70,
+      "to": 72,
+      "reason": "A dial's height is a runtime value the row measures: DialScale's track and MutationDial's empty box (No one yet) must equal it, so each takes it as an inline height (style-rubric 'measured')."
     },
     "collectionMethodCalls": {
       "from": 30,

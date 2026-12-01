@@ -110,6 +110,16 @@ export interface SliderFieldProps {
   onCommit: (text: string) => void;
   /** Whether the field is disabled. */
   disabled?: boolean;
+  /**
+   * `"warning"` draws the figure in the warning colour: a value outside the
+   * range its slider allows (typed there). Say it in words beside it too.
+   */
+  tone?: "warning";
+  /**
+   * `"lg"`: the figure at 16px, weight 500 — the big amount under a dial (the
+   * payroll role-card mockup, 2026-11-30). Default: the 14px readout.
+   */
+  size?: "lg";
 }
 
 /**
@@ -174,6 +184,8 @@ export const SliderField: Component<SliderFieldProps> = (props) => {
     <label
       class="sui-slider__field"
       data-disabled={props.disabled === true ? "" : undefined}
+      data-tone={props.tone}
+      data-size={props.size}
     >
       <Show when={props.prefix}>
         <span class="sui-slider__field-affix" aria-hidden="true">
