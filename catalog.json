@@ -1118,7 +1118,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createBandedSeriesChart",
-      "overrides": "{\n\twidth: 480,\n\theight: 120,\n\taxes: true,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
+      "overrides": "{\n\twidth: 480,\n\theight: 140,\n\taxes: true,\n\tstrokeWidth: 1.25,\n\tfixedHeight: true,\n}"
     },
     "overrides": null,
     "dataProps": "BandedSeriesChartDataProps",
@@ -1127,7 +1127,7 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "A short chart with axes for a tile that holds more than one (e.g. a call's connect and disconnect ±4h): 120px tall, filling its cell.",
+    "notes": "A short chart with axes for a tile that holds more than one (e.g. a call's connect and disconnect ±4h): 140px tall with its title, filling its cell.",
     "showcase": "#/banded-series-chart",
     "since": null,
     "file": "src/components/BandedSeriesChart/variants.ts",
@@ -5139,7 +5139,7 @@
     "showcase": "#/banded-series-chart",
     "since": null,
     "file": "src/components/BandedSeriesChart/BandedSeriesChart.tsx",
-    "line": 291
+    "line": 294
   },
   {
     "name": "createBandRail",
