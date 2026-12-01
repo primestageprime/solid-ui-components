@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.265.0 — 2026-12-01
+
 ### Added
 
 - **`MutationSliders` `onType`** — `(id, text) => void`: the consumer gets the figure the user typed in a dial's amount, unclamped, so a value outside the dial's range can be set (Thorcasting payroll role cards, #318).
