@@ -172,13 +172,18 @@ export const Chart: Component<ChartProps> = (props) => {
   // measurement (display: none, first frame) keeps the stated size, so the
   // scales never divide by nothing.
   let rootEl: HTMLDivElement | undefined;
+  // The title is an HTML <div> above the SVG, inside the measured box, so the
+  // SVG gets the box's height less the title's: else it overflows the box.
+  let titleEl: HTMLDivElement | undefined;
   const [box, setBox] = createSignal<{ width: number; height: number } | null>(
     null,
   );
   onMount(() => {
     if (!local.fill || !rootEl) return;
     onCleanup(
-      observeSize(rootEl, (s) => setBox({ width: s.width, height: s.height })),
+      observeSize(rootEl, (s) =>
+        setBox({ width: s.width, height: s.height - (titleEl?.offsetHeight ?? 0) }),
+      ),
     );
   });
   const fillBox = () => (local.fill ? box() : null);
@@ -402,6 +407,7 @@ export const Chart: Component<ChartProps> = (props) => {
       >
         <Show when={local.title}>
           <div
+            ref={titleEl}
             class={`sui-chart__title${local.titleAlign === "start" ? " sui-chart__title--start" : ""}`}
           >
             {local.title}

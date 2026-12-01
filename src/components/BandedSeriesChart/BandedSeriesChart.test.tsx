@@ -131,11 +131,11 @@ describe("BandedMultipleChart sizing", () => {
 });
 
 describe("BandedCompactChart sizing", () => {
-	it("is 120px tall at the width of its cell, with axes", () => {
+	it("is 140px tall at the width of its cell, with axes", () => {
 		const { container } = render(() => <BandedCompactChart series={SERIES} xDomain={[0, 25]} />);
 		const root = container.querySelector(".sui-chart") as HTMLElement;
 		expect(root.classList.contains("sui-chart--fill")).toBe(true);
-		expect(root.style.height).toBe("120px");
+		expect(root.style.height).toBe("140px");
 		expect(container.querySelector(".sui-axis, [class*=axis]")).toBeTruthy();
 	});
 });

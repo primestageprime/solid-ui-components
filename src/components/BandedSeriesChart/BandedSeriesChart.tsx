@@ -84,6 +84,8 @@ export interface BandedSeriesChartProps {
 	/** A spread drawn as a grey wash between `lo` and `hi` under the lines: the min–max across several series, or each bucket's own min–max. A NaN breaks it. It does not widen the fitted y domain. */
 	envelope?: readonly BandedEnvelopePoint[];
 	xTickFormat?: (x: number) => string;
+	/** Where the x ticks go. Omitted, the scale picks round values of x. Give them when x is labelled relative to an anchor (`xTickFormat`), so the ticks are round from that anchor. */
+	xTickValues?: readonly number[];
 	yTickFormat?: (y: number) => string;
 	/** Provided, the reader can drag across the plot; fires once on release with the x range. */
 	onSelectRange?: (from: number, to: number) => void;
@@ -207,7 +209,7 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 			</Show>
 			<Show when={props.axes}>
 				<Grid />
-				<XAxis tickFormat={props.xTickFormat} />
+				<XAxis tickFormat={props.xTickFormat} tickValues={props.xTickValues as number[] | undefined} />
 				<YAxis tickFormat={props.yTickFormat} />
 			</Show>
 			<For each={props.markers ?? []}>
