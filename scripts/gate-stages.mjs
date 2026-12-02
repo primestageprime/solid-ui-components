@@ -38,12 +38,27 @@ export const STAGES = [
   {
     name: "test",
     ciJob: "test",
+    commands: [["npm", "test"]],
+    fast: true,
+    prePush: "affected",
+  },
+  {
+    // Split out of `test` on 2026-12-02. Coverage is the only thing that can
+    // measure `componentsNeverExecuted`, and it is also the whole reason the
+    // `test` job was the slowest in the file — 84-102s plain against 151s with
+    // it. So it runs on `main`, not on the path a pull request waits on.
+    // ci.yml guards both commands with `github.ref == 'refs/heads/main'`.
+    //
+    // Same ciJob as `test`: it is the same job, later steps.
+    name: "coverage",
+    ciJob: "test",
     commands: [
       ["npm", "run", "test:coverage"],
       ["npm", "run", "execution-coverage"],
     ],
-    fast: true,
-    prePush: "affected",
+    fast: false,
+    prePush: false,
+    skipWhy: "runs on `main`; the pull-request gate runs the plain suite",
   },
   {
     name: "lint",

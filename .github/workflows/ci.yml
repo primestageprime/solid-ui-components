@@ -83,6 +83,18 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # A merge queue fires `merge_group`, not `pull_request`. Without this
+  # trigger the queue has NO checks to run and nothing it takes ever merges.
+  # It is inert until the queue is enabled in branch protection, so landing
+  # it first is safe and makes enabling the queue a settings-only change.
+  #
+  # The queue exists to end the treadmill: branch protection's strict checks
+  # require a branch to be level with `main`, and `main` moved ten times
+  # between 18:24 and 21:12 on 2026-12-02 against a 5-to-7-minute CI run.
+  # A queue merges `main` on and tests the real landing order once, which is
+  # also MORE correct than today — two PRs that each pass alone can still
+  # break together, and only the queue tests them in sequence.
+  merge_group:
 
 jobs:
   test:
@@ -95,12 +107,34 @@ jobs:
           node-version: "22"
           cache: "npm"
       - run: npm ci --ignore-scripts
-      # Coverage rides along with the suite it already runs (~+20s on a 2-core
-      # runner) so `componentsNeverExecuted` can be MEASURED. It cannot live in
-      # the `health` job: that one is a fast static pass and must not spawn the
-      # suite. See scripts/execution-coverage.mjs.
-      - run: npm run test:coverage
-      - run: npm run execution-coverage
+      # THE PLAIN SUITE RUNS EVERYWHERE; COVERAGE RUNS ON `main` ONLY.
+      #
+      # Jobs here run in parallel, so a pull request waits for the SLOWEST one,
+      # and that is this job. Coverage is what makes it slow: measured 2026-12-02,
+      # the plain suite is 84 to 102s and coverage takes it to 151s. Everything
+      # else in this file is seconds to a minute. So coverage was the whole
+      # pull-request latency.
+      #
+      # A faster vitest pool was tried and REJECTED on measurement, 2026-12-02.
+      # `vmForks` builds jsdom once per worker instead of once per file and cut
+      # the environment bucket from 422s to 30s — but import went 159s to 468s
+      # and transform 34s to 120s, because vm contexts do not share the module
+      # registry. Wall time was 139s against 121s for the default `forks`, and
+      # `forks` won while running under HIGHER load. Do not re-propose it from
+      # the environment figure alone.
+      - run: npm test
+      # Coverage is the only thing that can MEASURE `componentsNeverExecuted`,
+      # so it still has to run — just not on the path a human waits on. It
+      # cannot live in the `health` job either: that one is a fast static pass
+      # and must not spawn the suite. See scripts/execution-coverage.mjs.
+      #
+      # THE TRADE: an execution-coverage regression now fails on `main` instead
+      # of on the pull request. It still fails loudly, and nothing publishes
+      # from a red `main`.
+      - if: github.ref == 'refs/heads/main'
+        run: npm run test:coverage
+      - if: github.ref == 'refs/heads/main'
+        run: npm run execution-coverage
 
   lint:
     runs-on: ubuntu-latest
