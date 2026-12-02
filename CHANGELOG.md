@@ -6,6 +6,12 @@
 
 - A `Refresh the catalog` workflow (`.github/workflows/catalog-refresh.yml`) regenerates `catalog.json` and `catalog-index.md` on a pull request branch and pushes them. A stale catalog was the largest cause of CI failures (22 of 43 runs since 2026-09-30), and the pre-push hook that already refuses it cannot help a checkout that never ran `npm install`: `package.json`'s `prepare` is the only thing that sets `core.hooksPath`, so a fresh clone has no hook. It commits only when the two files really differ, skips its own commits by subject, skips fork pull requests, and never runs `git add -A`.
 
+## 0.279.0 — 2026-12-02
+
+### Added
+
+- `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
+
 ## 0.278.0 — 2026-12-02
 
 ### Changed
