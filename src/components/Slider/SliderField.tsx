@@ -117,9 +117,11 @@ export interface SliderFieldProps {
   tone?: "warning";
   /**
    * `"lg"`: the figure at 16px, weight 500 — the big amount under a dial (the
-   * payroll role-card mockup, 2026-11-30). Default: the 14px readout.
+   * payroll role-card mockup, 2026-11-30). `"total"`: a dial card's total,
+   * 14px bold on an 18px box — `DialTotalText`'s twin (the approved payroll
+   * prototype, version 82). Default: the 14px readout.
    */
-  size?: "lg";
+  size?: "lg" | "total";
 }
 
 /**

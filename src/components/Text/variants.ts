@@ -568,7 +568,7 @@ export const DialNameLabel = createText({
 /**
  * A DERIVED head count, read-only: a group's sum of its roles' heads (the
  * approved payroll prototype, owner 2026-12-02). Plain text in the box and
- * the typography of `HeadCountInput`'s figure (79×29, mono 12px, its last
+ * the typography of `HeadCountInput`'s figure (79×18, mono 12px, its last
  * digit where the field's last digit sits), with no frame, no arrows and no
  * tab stop. Pass `data-lone` while the count is 1: the figure then hides
  * until its `data-reveal-host` ancestor (the dial column) is hovered or
@@ -581,13 +581,13 @@ export const HeadCountText = createText({
   style: {
     display: "inline-block",
     width: "79px",
-    height: "29px",
-    padding: "6px 31px 6px 0",
+    height: "18px",
+    padding: "1px 31px 1px 0",
     "box-sizing": "border-box",
     "text-align": "right",
     "font-family": "var(--sui-font-mono)",
     "font-size": "12px",
-    "line-height": "17px",
+    "line-height": "16px",
     color: "var(--sui-text-secondary)",
   },
 });
@@ -672,6 +672,40 @@ export const ReservedDialMathText = createText({
 export const DialEmptyText = createText({
   variant: "sublabel",
   style: { "font-size": "13px", "text-align": "center" },
+});
+
+/**
+ * The ONE muted line under a filling dial ("2 × $71k"): 11px mono on a 15px
+ * line, cut with "…" in its column (the approved payroll prototype, version
+ * 82, owner 2026-12-02). Sits in a `StripReadoutRow`.
+ */
+export const StripReadoutText = createText({
+  variant: "sublabel",
+  style: {
+    ...ELLIPSIS,
+    "font-size": "11px",
+    "font-family": "var(--sui-font-mono)",
+    "line-height": "15px",
+  },
+});
+
+/**
+ * A dial card's total ("$142k"): 14px bold mono on an 18px line, 6px in from
+ * each side, in the primary colour (the approved payroll prototype, version
+ * 82, owner 2026-12-02). The SAME figure on a role card and a group card;
+ * pass `tone="warning"` when the role is off range. `SliderField
+ * size="total"` is its typed twin.
+ */
+export const DialTotalText = createText({
+  variant: "value",
+  style: {
+    ...ELLIPSIS,
+    "font-size": "14px",
+    "font-weight": "700",
+    "font-family": "var(--sui-font-mono)",
+    "line-height": "18px",
+    padding: "0 6px",
+  },
 });
 
 /** A pay scale's figure ("$160k") beside a row of dials: 12px muted mono. */

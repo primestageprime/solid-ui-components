@@ -100,6 +100,23 @@
   padding: 2px 4px;
 }
 
+/* A dial card's total (`size="total"`): the same figure as `DialTotalText`
+   — 14px bold, 6px in from each side — in an 18px box, its 1px border
+   inside the box. */
+.sui-slider__field[data-size="total"],
+.sui-slider__field[data-size="total"] .sui-slider__value {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.sui-slider__field[data-size="total"] {
+  box-sizing: border-box;
+  height: 18px;
+  padding: 0 5px;
+  align-items: center;
+}
+
 .sui-slider__field:focus-within {
   background: var(--sui-bg-secondary);
   border-color: var(--sui-border-focus);
