@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.276.0 — 2026-12-02
+
 ### Fixed
 
 - `Button` `fill`: the content's child now grows to the button's width (`flex: 1 1 auto; min-width: 0`). In 0.275.0 the child stayed a shrinking flex item, so the `BreakdownRow` parts bar still had 0px width.
