@@ -35,14 +35,20 @@ export const IconLabel = (props: IconLabelProps): JSX.Element => {
 	const rootClass = () => `sui-icon-label${props.class ? ` ${props.class}` : ""}`;
 	const inner = () => (
 		<>
-			<span
-				class="sui-icon-label__icon"
-				role={props.iconLabel ? "img" : undefined}
-				aria-label={props.iconLabel}
-				aria-hidden={props.iconLabel ? undefined : "true"}
+			<Show
+				when={props.iconLabel}
+				fallback={
+					<span class="sui-icon-label__icon" aria-hidden="true">
+						{props.icon}
+					</span>
+				}
 			>
-				{props.icon}
-			</span>
+				{(name) => (
+					<span class="sui-icon-label__icon" role="img" aria-label={name()}>
+						{props.icon}
+					</span>
+				)}
+			</Show>
 			<span class="sui-icon-label__text">{props.children}</span>
 		</>
 	);
