@@ -11,6 +11,12 @@
 - `StackedProgressBar` factory `createStackedProgressBar` and curried variants `ProportionStrip` (16px) and `ThinProportionStrip` (10px).
 - Text variants `HeadlineFigure`, `BalanceFigure`, `ChangeLine`, `TabularBody`; Layout variants `BreakdownRowGrid`, `BreakdownLinesStack`; Surface variant `FlushCardSurface`; Button variant `RowToggleButton`.
 
+## 0.273.0 — 2026-12-02
+
+### Added
+
+- `BottomSheet` `fill`: the sheet opens to its full height and its body does not scroll, so one child fills it and scrolls its own parts (two lists side by side).
+
 ## 0.272.0 — 2026-12-02
 
 ### Added

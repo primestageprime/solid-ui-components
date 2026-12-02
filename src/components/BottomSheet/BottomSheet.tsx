@@ -12,6 +12,10 @@
 // that container and can never cover a sibling region above it.
 //
 // Controlled: open state is managed externally via `open` + `onClose`.
+//
+// `fill`: the sheet opens to its full height (60% of the container) and the
+// body is a flex column that does not scroll, so one child fills it and
+// owns its scroll: two lists side by side, each scrolling on its own.
 // ============================================
 import { type Component, type JSX, Show } from "solid-js";
 import { type InitialFocus, focusOnOpen } from "../../hooks/initialFocus";
@@ -32,6 +36,12 @@ export interface BottomSheetProps {
    * on a phone, where a focused field opens the keyboard over the list.
    */
   initialFocus?: InitialFocus;
+  /**
+   * The sheet opens to its full height and the body does not scroll: its one
+   * child fills it (a `FillColumn` or `PaneRow`) and scrolls its own parts.
+   * Default false: the sheet fits its content and the body scrolls.
+   */
+  fill?: boolean;
 }
 
 /** True when the click landed directly on the scrim (not a child). */
@@ -40,7 +50,7 @@ const isDirectScrimClick = (e: MouseEvent): boolean =>
 
 export const BottomSheet: Component<BottomSheetProps> = (props) => {
   const sheetClass = () =>
-    props.open ? "sui-bottom-sheet sui-bottom-sheet--open" : "sui-bottom-sheet";
+    `sui-bottom-sheet${props.open ? " sui-bottom-sheet--open" : ""}${props.fill ? " sui-bottom-sheet--fill" : ""}`;
 
   const handleScrimClick = (e: MouseEvent) => {
     if (isDirectScrimClick(e)) {
