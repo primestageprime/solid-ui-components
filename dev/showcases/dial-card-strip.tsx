@@ -53,7 +53,7 @@ import {
 	SelectableDialCardSurface,
 	StripDialCardSurface,
 } from "../../src/components/Surface";
-import { TextSublabel } from "../../src/components/Text";
+import { HeadCountText, TextSublabel } from "../../src/components/Text";
 
 // ── The data ─────────────────────────────────────────────────────────────
 
@@ -307,12 +307,12 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				amount={heads() === 0 ? "—" : k(totalOf(rs()))}
 				footnote={heads() === 0 ? "" : `${heads()} × ${k(avg())} avg`}
 				subheader={
-					<HeadCountInput
-						name={`heads-${c().id}`}
+					<HeadCountText
 						aria-label={`Heads in ${c().name}`}
-						value={heads}
-						disabled
-					/>
+						data-lone={heads() === 1 ? "" : undefined}
+					>
+						{heads()}
+					</HeadCountText>
 				}
 				flag={null}
 				changed={

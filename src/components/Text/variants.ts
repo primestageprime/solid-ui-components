@@ -566,6 +566,33 @@ export const DialNameLabel = createText({
 });
 
 /**
+ * A DERIVED head count, read-only: a group's sum of its roles' heads (the
+ * approved payroll prototype, owner 2026-12-02). Plain text in the box and
+ * the typography of `HeadCountInput`'s figure (79×29, mono 12px, its last
+ * digit where the field's last digit sits), with no frame, no arrows and no
+ * tab stop. Pass `data-lone` while the count is 1: the figure then hides
+ * until its `data-reveal-host` ancestor (the dial column) is hovered or
+ * holds focus, as `HeadCountInput`'s does (Text.css).
+ */
+export const HeadCountText = createText({
+  variant: "sublabel",
+  as: "span",
+  class: "sui-headcount-text",
+  style: {
+    display: "inline-block",
+    width: "79px",
+    height: "29px",
+    padding: "6px 31px 6px 0",
+    "box-sizing": "border-box",
+    "text-align": "right",
+    "font-family": "var(--sui-font-mono)",
+    "font-size": "12px",
+    "line-height": "17px",
+    color: "var(--sui-text-secondary)",
+  },
+});
+
+/**
  * A dial's name on TWO lines: centred, broken anywhere, cut with "…" after
  * the second line (the approved payroll prototype, owner 2026-12-02). Pair it
  * with a `Tooltip` holding the whole name, and a `TallNameSlotRow`.

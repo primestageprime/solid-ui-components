@@ -83,4 +83,13 @@ describe("PayrollStripScreen", () => {
 		);
 		expect(screen.getByRole("button", { name: "Remove role" })).toBeTruthy();
 	});
+	it("shows a group's head count as plain read-only text", () => {
+		const { container } = render(() => <PayrollStripScreen start={start(3)} />);
+		const count = screen.getByLabelText("Heads in Field Technicians");
+		expect(count.tagName).toBe("SPAN");
+		expect(count.textContent).toBe("3");
+		expect(
+			container.querySelector('input[aria-label="Heads in Field Technicians"]'),
+		).toBeNull();
+	});
 });
