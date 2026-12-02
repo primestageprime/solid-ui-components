@@ -110,6 +110,9 @@ The generator leaves these out. It never invents a value.
   - `--sui-warning-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
+  - `--sui-cb-danger-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
+  - `--sui-cb-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
+  - `--sui-cb-warning-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
 - **Component families.** 7 of 211 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
 - **Live previews.** The previews are static server-rendered markup. No bundle.js runs, so they show appearance, not behaviour.
 - **Rule overrides.** `tokens.json` holds tokens only. The Bronze rule overrides live in `components/bundle.css` and show in the previews.

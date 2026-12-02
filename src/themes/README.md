@@ -128,22 +128,37 @@ distinguish prose vs utility fonts can simply omit it.
 
 ### Optional: colorblind modifier hooks
 `colorblind-modifier.css` (and the modifier block in `colorblind.css`)
-replaces success and danger with a blue/vermilion pair when
-`data-colorblind="true"` is set. The modifier cannot see the base theme's
-accent, so a base theme whose accent sits near one of those hues declares
-its own replacement at `:root`. The modifier uses it and falls back to its
-own value when the theme declares nothing.
+replaces success, danger and warning with a blue/vermilion/amber set when
+`data-colorblind="true"` is set. The modifier cannot see the base theme, so
+a base theme whose accent sits near one of those hues, or whose surfaces
+give them too little contrast, declares its own replacement at `:root`. The
+modifier uses it and falls back to its own value when the theme declares
+nothing.
 
 | Token | Modifier fallback | Declare it when |
 |---|---|---|
-| `--sui-cb-success`, `--sui-cb-success-rgb` | `#3b82f6` / `59, 130, 246` | the theme's accent is blue (default declares `#38bdf8`) |
-| `--sui-cb-danger`, `--sui-cb-danger-rgb` | `#ea7723` / `234, 119, 35` | the theme's accent is orange or vermilion |
+| `--sui-cb-success`, `--sui-cb-success-rgb` | `#3b82f6` / `59, 130, 246` | the theme's accent is blue, or the fallback lacks contrast |
+| `--sui-cb-danger`, `--sui-cb-danger-rgb` | `#ea7723` / `234, 119, 35` | the theme's accent is orange or vermilion, or the fallback lacks contrast |
+| `--sui-cb-warning`, `--sui-cb-warning-rgb` | `#e6a700` / `230, 167, 0` | the fallback lacks contrast (any light theme) |
 
-Pick a value at least OKLab ΔE 15 from the theme's `--sui-accent` and
-`--sui-highlight`, and at least ΔE 25 from the other modifier hues, for
-normal, protan and deutan vision. It must keep 4.6:1 as text on
-`bg-primary`, `bg-secondary`, `bg-elevated` and their 5–10% washes. Always
-declare the `-rgb` twin with the same colour.
+The fallbacks are tuned for dark surfaces. A light theme needs all three.
+
+**The hard rule:** each value keeps 4.6:1 as text on `bg-primary`,
+`bg-secondary`, `bg-elevated`, `bg-tertiary` and their 5–10% washes.
+
+**The target:** each value sits at least OKLab ΔE 15 from the theme's
+`--sui-accent`, `--sui-accent-dim`, `--sui-highlight`, `--sui-text-primary`
+and the other two colours, measured as the minimum over normal, protan and
+deutan vision. A warm theme cannot always reach it; then maximise the
+weakest pair and record it in the theme's comment. Always declare the
+`-rgb` twin with the same colour.
+
+| Theme | Declares | Weakest pair |
+|---|---|---|
+| default | success `#38bdf8` | ΔE 11.3 (success vs highlight) |
+| bronze | danger `#640061`, success `#2945e5`, warning `#5b3602` | ΔE 12.0 (warning vs accent-dim, text ink) |
+| bronze-dark | danger `#fea2f5`, success `#9095fd` | ΔE 8.9 (danger vs success); a joint search found no better set |
+| hud, colorblind | nothing | — |
 
 ### Chart status colors
 | Token | Purpose |
