@@ -61,6 +61,7 @@ import {
 } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
+  ColumnToggleButton,
   GlyphSlotGhostButton,
   PressableLabelButton,
   ReservedGlyphSlotButton,
@@ -281,6 +282,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
             : DialStack
       }
       ref={(el: HTMLElement) => (column = el)}
+      data-pass-through={props.onToggle ? "" : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusIn={() => setFocused(true)}
@@ -302,6 +304,26 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           short with "…") so a chevron or badge beside it stays in this column
           instead of running into the next one. */}
       {props.edgeAction}
+      {/* THE WHOLE COLUMN IS THE TOGGLE (a group column, the approved payroll
+          prototype): a cover button behind the content, its chevron centred
+          at the right edge. `data-pass-through` on the column lets a press on
+          the text reach it while the column's own buttons keep theirs. */}
+      <Show when={props.onToggle}>
+        {(toggle) => (
+          <ColumnToggleButton
+            aria-expanded={props.expanded === true}
+            aria-label={`${props.expanded ? "Roll up" : "Roll out"} ${props.entity.label}`}
+            title={props.expanded ? "Roll up" : "Roll out"}
+            onClick={() => toggle()()}
+          >
+            <Icon
+              name="chevron-right"
+              size="sm"
+              flipped={props.expanded === true}
+            />
+          </ColumnToggleButton>
+        )}
+      </Show>
       <NameSlotRow>
         {name()}
         {props.headerAction}

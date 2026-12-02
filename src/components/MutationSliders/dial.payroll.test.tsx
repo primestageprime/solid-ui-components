@@ -143,3 +143,32 @@ describe("MutationDial fill", () => {
     expect(column?.style.height).toBe("");
   });
 });
+
+describe("MutationDial onToggle", () => {
+  it("makes the whole column a roll-out button that passes presses through", () => {
+    const onToggle = vi.fn();
+    const { container } = render(() => (
+      <MutationDial {...base} readOnly onToggle={onToggle} expanded={false} />
+    ));
+    const column = container.firstElementChild as HTMLElement | null;
+    expect(column?.hasAttribute("data-pass-through")).toBe(true);
+    const toggle = screen.getByRole("button", { name: "Roll out Field tech" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(toggle);
+    expect(onToggle).toHaveBeenCalledOnce();
+  });
+
+  it("says Roll up and turns the chevron when expanded", () => {
+    render(() => (
+      <MutationDial {...base} readOnly onToggle={() => {}} expanded />
+    ));
+    const toggle = screen.getByRole("button", { name: "Roll up Field tech" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("is a plain column without it", () => {
+    const { container } = render(() => <MutationDial {...base} />);
+    const column = container.firstElementChild as HTMLElement | null;
+    expect(column?.hasAttribute("data-pass-through")).toBe(false);
+  });
+});

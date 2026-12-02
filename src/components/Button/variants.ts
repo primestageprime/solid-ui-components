@@ -264,6 +264,30 @@ export const EdgeRoundButton: Component<ButtonDataProps> = createButton({
   },
 });
 
+// Column toggle button — a ghost button that COVERS the positioned column it
+// is in (`inset: 0`), behind the column's own content, with its glyph (a
+// chevron) centred vertically at its right edge: a group column that rolls
+// its roles out (the approved payroll prototype, owner 2026-12-02). The
+// column must carry `data-pass-through` (Button.css): then a press on the
+// column's text reaches this button while its own controls keep theirs.
+// Pass `aria-expanded`, a "Roll out X" / "Roll up X" `aria-label`, and the
+// chevron Icon as the child.
+export const ColumnToggleButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  class: "sui-btn--cover",
+  style: {
+    position: "absolute",
+    inset: "0",
+    "z-index": "-1",
+    padding: "0 5px 0 0",
+    "border-width": "0",
+    "border-radius": "6px",
+    "justify-content": "flex-end",
+    "min-width": "0",
+  },
+});
+
 /**
  * A full-width small outlined button in a narrow column: an add panel's
  * "Person", "Group", "Unnamed" (the payroll role-card mockup, 2026-11-30).

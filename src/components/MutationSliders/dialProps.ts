@@ -107,6 +107,15 @@ export interface MutationDialProps {
    */
   onReset?: () => void;
   /**
+   * The WHOLE COLUMN is a roll-out toggle (a group column, the approved
+   * payroll prototype, owner 2026-12-02): a press anywhere on it that is not
+   * one of its own controls calls this; hover lights the column, and a small
+   * chevron sits centred at its right edge. Omitted, no toggle.
+   */
+  onToggle?: () => void;
+  /** Whether the toggle is open: the chevron turns and `aria-expanded`. */
+  expanded?: boolean;
+  /**
    * The column FILLS its card's height (the approved payroll prototype,
    * owner 2026-12-02): the dial takes the height the column leaves and is
    * drawn at its own measured height, so the rows from the readout down sit
