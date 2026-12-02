@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.271.0 — 2026-12-02
+
 ### Added
 
 - `CellGrid` (small equal cells, three across on a phone, dense flow) and `FullRowCell` (a grid child that spans every column).

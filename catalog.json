@@ -2486,7 +2486,7 @@
     "useFor": "a grid of compact readouts, e.g. a call's metrics on a phone.",
     "notes": "CellGrid — small equal cells (≥100px), packed: three across on a 390px phone, more as the width grows. auto-FILL, so a short last row keeps the cell width. For a grid of compact readouts (a call's metrics on a phone). Dense flow: a `FullRowCell` placed after a cell opens a row under that cell's row, and the cells after it fill the row above first.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.271.0",
     "file": "src/components/Layout/variants.ts",
     "line": 1268
   },
@@ -14667,7 +14667,7 @@
     "useFor": "the detail a tapped `CellGrid` cell opens, under that cell's row.",
     "notes": "FullRowCell — a grid child that spans every column (`grid-column: 1 / -1`). In a `CellGrid`, the detail a tapped cell opens, under the cell's row.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.271.0",
     "file": "src/components/Layout/variants.ts",
     "line": 1276
   },
