@@ -69,19 +69,20 @@ export const RAIL_WIDTH_PX: Readonly<Record<RailWidth, number>> = {
 export const LOWER_HALF_SHARE = 0.46;
 
 /** A dial card's stated rows with a two-line name (MutationSliders/
- *  stripRows.ts): 55px above the dial and 75px under it. */
+ *  stripRows.ts): 57px above the dial and 75px under it. */
 export const DIAL_CARD_ROWS = stripDialTop(2) + STRIP_DIAL_BOTTOM;
 
 /** The changes panel's own chrome around the dial strip: its header row,
  *  gaps, padding and borders, and the C card's. */
 export const CHANGES_PANEL_CHROME = 96;
 
-/** The dial a card keeps at the floor. */
-export const FLOOR_DIAL_HEIGHT = 158;
+/** The dial a card keeps at the floor: 156px, so the floor stays 384px
+ *  when the head-count row grew to 20px (2026-12-02). */
+export const FLOOR_DIAL_HEIGHT = 156;
 
 /**
- * The bottom half's floor, in px: 384 — a dial card's rows (130) plus the
- * dial it keeps (158) plus the panel's chrome (96). Below it, the payroll
+ * The bottom half's floor, in px: 384 — a dial card's rows (132) plus the
+ * dial it keeps (156) plus the panel's chrome (96). Below it, the payroll
  * dials are too short to drag.
  */
 export const LOWER_HALF_FLOOR =
