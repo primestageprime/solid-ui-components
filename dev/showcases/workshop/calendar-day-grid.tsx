@@ -8,6 +8,7 @@ import { type Component, For, createSignal } from "solid-js";
 import {
   type CalendarBlock,
   CalendarDayGrid,
+  CalendarDayStack,
   type CalendarLane,
   CalendarLaneHeads,
   CalendarLegend,
@@ -90,6 +91,18 @@ const WEEK: readonly Day[] = [
 ];
 const NOW = { day: 2, minute: 11 * 60 + 5 };
 
+/** Two items, one item and none in a block, for the phone form. */
+const STACKED: Readonly<Record<string, Readonly<Record<string, readonly ScheduleCell[]>>>> = {
+  [LANES[0].key]: {
+    am: [
+      { client: "acme", what: "pipeline import" },
+      { client: "globex", what: "PDF polish" },
+    ],
+    pm: [{ client: "apollo", what: "design review" }],
+  },
+  [LANES[1].key]: { am: [{ client: "borealis", what: "permissions" }], pm: [{ reason: "Out" }] },
+};
+
 const CalendarDayGridBench: Component = () => {
   const [lane, setLane] = createSignal("peter");
   return (
@@ -143,6 +156,20 @@ const CalendarDayGridBench: Component = () => {
               tone="now"
             />
             <CalendarLegend tone="now" />
+          </TightStack>
+          <TightStack>
+            <TextSublabel>The phone form (diddit 4713): CalendarDayStack; the first lane has two items this morning, the last none</TextSublabel>
+            <CalendarDayStack
+              day="Wed"
+              dayIndex={NOW.day}
+              blocks={BLOCKS}
+              lanes={LANES}
+              items={STACKED}
+              now={NOW}
+              selectedLane={lane()}
+              onSelectLane={setLane}
+            />
+            <CalendarLegend compact />
           </TightStack>
           <TightStack>
             <TextSublabel>Colour opt-in: today again with `colored`</TextSublabel>

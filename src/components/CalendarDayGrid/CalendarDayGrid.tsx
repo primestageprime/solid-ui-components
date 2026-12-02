@@ -118,10 +118,14 @@ export const CalendarLaneHeads: Component<{ readonly lanes: readonly CalendarLan
 
 /** The cell states as a Legend: Past (shaded), Now (the tone's outline), Not available (hatched). Swatches are painted
  *  by the grid's own cell rules, so the legend cannot drift from the cells. */
-export const CalendarLegend: Component<{ readonly tone?: "now"; readonly labels?: { past?: string; now?: string; na?: string } }> = (props) => {
+export const CalendarLegend: Component<{ readonly tone?: "now"; /** The phone's form: flat rectangles, the accent for Now (beside CalendarDayStack). */ readonly compact?: boolean; readonly labels?: { past?: string; now?: string; na?: string } }> = (props) => {
   const swatch = (state: string) => <i class="sui-cal-day-grid__swatch" data-state={state} aria-hidden="true" />;
   return (
-    <div class="sui-cal-day-grid__legend" data-tone={props.tone}>
+    <div
+      class="sui-cal-day-grid__legend"
+      classList={{ "sui-cal-day-grid__legend--compact": props.compact }}
+      data-tone={props.tone}
+    >
       <Legend
         items={[
           { label: props.labels?.past ?? "Past", swatch: swatch("past") },

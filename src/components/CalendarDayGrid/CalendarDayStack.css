@@ -1,0 +1,153 @@
+/* ============================================
+   CalendarDayStack — Composed (Depth 2). A day as centred block headings over
+   one row per person. Theme tokens only; the fill's share of a current card
+   is `--sui-cal-now`, set from data-progress by CalendarDayGrid.css.
+   The one accent is the theme's own (--sui-accent), in the mobile mock the
+   same cyan as the headings (diddit 4713); the grid's teal --sui-now is not
+   used here.
+   ============================================ */
+.sui-cal-day-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sui-space-2);
+  margin-left: var(--sui-space-1-5);
+  padding-left: var(--sui-space-3);
+  border-left: var(--sui-space-px) solid var(--sui-border-bright);
+  font-family: var(--sui-font-family);
+  font-size: var(--sui-control-font-size, 0.875rem);
+  color: var(--sui-text-primary);
+}
+
+.sui-cal-day-stack__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sui-space-1);
+}
+
+/* "Morning 9–12", centred, with a tick to the trunk. */
+.sui-cal-day-stack__title {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--sui-space-1-5);
+  padding: var(--sui-space-1) 0;
+  color: var(--sui-text-muted);
+}
+.sui-cal-day-stack__title::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--sui-space-3));
+  top: 50%;
+  width: var(--sui-space-2);
+  border-top: var(--sui-space-px) solid var(--sui-border-bright);
+}
+.sui-cal-day-stack__title b {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--sui-text-secondary);
+}
+.sui-cal-day-stack__title span {
+  font-family: var(--sui-font-mono);
+  font-size: 0.75em;
+}
+.sui-cal-day-stack__block[data-state="current"] .sui-cal-day-stack__title b {
+  color: var(--sui-accent);
+}
+
+/* A person's row: the name keeps its column, the items stack beside it. */
+.sui-cal-day-stack__lane {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sui-space-2);
+}
+.sui-cal-day-stack__name {
+  flex: none;
+  width: 6ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* On the first card's text line, however many cards follow. */
+  line-height: calc(var(--sui-space-6) + var(--sui-space-2));
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--sui-text-secondary);
+}
+.sui-cal-day-stack__items {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sui-space-1);
+}
+.sui-cal-day-stack__empty {
+  line-height: calc(var(--sui-space-6) + var(--sui-space-2));
+  padding: 0 var(--sui-space-2);
+  font-size: 0.85em;
+  color: var(--sui-text-muted);
+}
+
+.sui-cal-day-stack__card {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--sui-space-6) + var(--sui-space-2));
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-2);
+  padding: var(--sui-space-1) var(--sui-space-2);
+  border: var(--sui-space-px) solid transparent;
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-elevated);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.sui-cal-day-stack__tag {
+  flex: none;
+  font-family: var(--sui-font-mono);
+  font-size: 0.7em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sui-text-muted);
+}
+.sui-cal-day-stack__what {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.9em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.sui-cal-day-stack__card[data-state="past"] {
+  opacity: 0.7;
+}
+
+/* Current: outlined, bold, filled left to right up to now. */
+.sui-cal-day-stack__card[data-state="current"] {
+  border-color: var(--sui-accent);
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--sui-accent) 18%, transparent) var(--sui-cal-now, 0%),
+    transparent var(--sui-cal-now, 0%)
+  );
+  cursor: pointer;
+}
+.sui-cal-day-stack__card[data-state="current"] .sui-cal-day-stack__what {
+  font-weight: 650;
+}
+.sui-cal-day-stack__card[data-state="current"]:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: var(--sui-space-0-5);
+}
+.sui-cal-day-stack__card[data-state="current"][aria-pressed="true"] {
+  box-shadow: 0 0 0 var(--sui-space-0-5) color-mix(in srgb, var(--sui-accent) 40%, transparent);
+}
+
+.sui-cal-day-stack__card[data-state="n/a"] {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-1-5),
+    var(--sui-bg-elevated) var(--sui-space-1-5) var(--sui-space-2)
+  );
+  color: var(--sui-text-muted);
+}

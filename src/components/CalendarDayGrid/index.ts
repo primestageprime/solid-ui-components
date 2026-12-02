@@ -9,3 +9,5 @@ export type {
 } from "./CalendarDayGrid";
 export { cellState, cellKind, progressStep } from "./cellState";
 export type { BlockRange, Clock, BlockState, CellState, CellKind, ScheduleCell } from "./cellState";
+export { CalendarDayStack } from "./CalendarDayStack";
+export type { CalendarDayStackProps } from "./CalendarDayStack";

@@ -28,3 +28,11 @@ export const CalendarAccordion: Component<AccordionDataProps> = createAccordion(
   pinBelow: true,
   bigNames: true,
 });
+
+/**
+ * The week calendar on a phone (diddit #4713, Peter's mobile mock): the open
+ * day is as tall as its content and the days below follow it. Holds
+ * CalendarDayStack; the page around it scrolls.
+ */
+export const CompactCalendarAccordion: Component<AccordionDataProps> =
+  createAccordion({ compactCalendar: true });

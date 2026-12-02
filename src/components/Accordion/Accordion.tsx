@@ -107,6 +107,8 @@ export interface AccordionProps {
   pinBelow?: boolean;
   /** Large section names: one-letter days (M T W T F) at the theme's large size, bold. */
   bigNames?: boolean;
+  /** The phone's week calendar: one-letter names in a fixed column, a solid pill in the accent, days off as small muted text. */
+  compactCalendar?: boolean;
   /** Rendered once above the sections, inset like the content (a lane header row the sections share). */
   lead?: JSX.Element;
   class?: string;
@@ -126,6 +128,7 @@ export const Accordion: Component<AccordionProps> = (props) => {
     const list = [BASE];
     if (props.pinBelow) list.push(`${BASE}--pinned`);
     if (props.bigNames) list.push(`${BASE}--big-names`);
+    if (props.compactCalendar) list.push(`${BASE}--compact-calendar`);
     if (props.class) list.push(props.class);
     return list.join(" ");
   };
@@ -227,7 +230,10 @@ export const Accordion: Component<AccordionProps> = (props) => {
 };
 
 /** Visual overrides — locked at variant-definition time. */
-export type AccordionOverrides = Pick<AccordionProps, "pinBelow" | "bigNames">;
+export type AccordionOverrides = Pick<
+  AccordionProps,
+  "pinBelow" | "bigNames" | "compactCalendar"
+>;
 
 /** Props left to consumers of a curried variant (sections/open/onOpen/label/children are runtime). */
 export type AccordionDataProps = Omit<AccordionProps, keyof AccordionOverrides>;

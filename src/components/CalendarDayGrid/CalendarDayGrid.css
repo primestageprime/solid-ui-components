@@ -191,27 +191,27 @@
   box-shadow: 0 0 0 var(--sui-space-0-5) var(--sui-tone-accent-dim);
 }
 
-.sui-cal-day-grid__cell[data-progress="0"] { --sui-cal-now: 0%; }
-.sui-cal-day-grid__cell[data-progress="1"] { --sui-cal-now: 5%; }
-.sui-cal-day-grid__cell[data-progress="2"] { --sui-cal-now: 10%; }
-.sui-cal-day-grid__cell[data-progress="3"] { --sui-cal-now: 15%; }
-.sui-cal-day-grid__cell[data-progress="4"] { --sui-cal-now: 20%; }
-.sui-cal-day-grid__cell[data-progress="5"] { --sui-cal-now: 25%; }
-.sui-cal-day-grid__cell[data-progress="6"] { --sui-cal-now: 30%; }
-.sui-cal-day-grid__cell[data-progress="7"] { --sui-cal-now: 35%; }
-.sui-cal-day-grid__cell[data-progress="8"] { --sui-cal-now: 40%; }
-.sui-cal-day-grid__cell[data-progress="9"] { --sui-cal-now: 45%; }
-.sui-cal-day-grid__cell[data-progress="10"] { --sui-cal-now: 50%; }
-.sui-cal-day-grid__cell[data-progress="11"] { --sui-cal-now: 55%; }
-.sui-cal-day-grid__cell[data-progress="12"] { --sui-cal-now: 60%; }
-.sui-cal-day-grid__cell[data-progress="13"] { --sui-cal-now: 65%; }
-.sui-cal-day-grid__cell[data-progress="14"] { --sui-cal-now: 70%; }
-.sui-cal-day-grid__cell[data-progress="15"] { --sui-cal-now: 75%; }
-.sui-cal-day-grid__cell[data-progress="16"] { --sui-cal-now: 80%; }
-.sui-cal-day-grid__cell[data-progress="17"] { --sui-cal-now: 85%; }
-.sui-cal-day-grid__cell[data-progress="18"] { --sui-cal-now: 90%; }
-.sui-cal-day-grid__cell[data-progress="19"] { --sui-cal-now: 95%; }
-.sui-cal-day-grid__cell[data-progress="20"] { --sui-cal-now: 100%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="0"] { --sui-cal-now: 0%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="1"] { --sui-cal-now: 5%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="2"] { --sui-cal-now: 10%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="3"] { --sui-cal-now: 15%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="4"] { --sui-cal-now: 20%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="5"] { --sui-cal-now: 25%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="6"] { --sui-cal-now: 30%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="7"] { --sui-cal-now: 35%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="8"] { --sui-cal-now: 40%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="9"] { --sui-cal-now: 45%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="10"] { --sui-cal-now: 50%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="11"] { --sui-cal-now: 55%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="12"] { --sui-cal-now: 60%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="13"] { --sui-cal-now: 65%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="14"] { --sui-cal-now: 70%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="15"] { --sui-cal-now: 75%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="16"] { --sui-cal-now: 80%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="17"] { --sui-cal-now: 85%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="18"] { --sui-cal-now: 90%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="19"] { --sui-cal-now: 95%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="20"] { --sui-cal-now: 100%; }
 
 /* N/A: hatched, dashed, the reason as small caps text in the middle. */
 .sui-cal-day-grid__cell[data-state="n/a"] {
@@ -278,6 +278,32 @@
     135deg,
     transparent 0 var(--sui-space-0-5),
     var(--sui-bg-secondary) var(--sui-space-0-5) var(--sui-space-1)
+  );
+}
+
+/* The legend on a phone (diddit 4713): flat rectangles, hatching and no
+   outline for Not available, the accent for Now. */
+.sui-cal-day-grid__legend--compact {
+  --sui-tone-accent: var(--sui-accent);
+}
+.sui-cal-day-grid__legend--compact .sui-cal-day-grid__swatch {
+  width: var(--sui-space-3);
+  height: var(--sui-space-2);
+  border-radius: var(--sui-space-0-5);
+  border-color: transparent;
+  background: var(--sui-bg-elevated);
+  opacity: 1;
+}
+.sui-cal-day-grid__legend--compact .sui-cal-day-grid__swatch[data-state="current"] {
+  border-color: var(--sui-tone-accent);
+  background: none;
+}
+.sui-cal-day-grid__legend--compact .sui-cal-day-grid__swatch[data-state="n/a"] {
+  border-color: var(--sui-border);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-0-5),
+    var(--sui-text-muted) var(--sui-space-0-5) calc(var(--sui-space-0-5) + var(--sui-space-px))
   );
 }
 

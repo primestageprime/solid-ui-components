@@ -285,6 +285,35 @@
   color: var(--sui-text-primary);
 }
 
+/* The phone's week calendar (diddit 4713). Its "now" is the theme's accent,
+   in the mobile mock the same cyan as the headings, and the pill is solid. */
+.sui-accordion--compact-calendar .sui-accordion__section--now {
+  --sui-accordion-tone: var(--sui-accent);
+}
+.sui-accordion--compact-calendar .sui-accordion__header {
+  min-height: calc(var(--sui-space-6) + var(--sui-space-2));
+}
+.sui-accordion--compact-calendar .sui-accordion__name {
+  min-width: 1.5ch;
+  font-weight: 600;
+  color: inherit;
+}
+.sui-accordion--compact-calendar .sui-accordion__section--now .sui-accordion__name {
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-accordion--compact-calendar .sui-accordion__pill {
+  border-radius: var(--sui-radius-sm);
+  color: var(--sui-on-accent, var(--sui-bg-primary));
+  background: var(--sui-accordion-tone);
+}
+.sui-accordion--compact-calendar .sui-accordion__summary--note {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: calc(var(--sui-control-font-size) * 0.85);
+  font-weight: 400;
+}
+
 /* Empty (count 0): a collapsed header that cannot open. aria-disabled and
    the 0 carry the state; the muted ink restates it. */
 .sui-accordion__section--empty .sui-accordion__header {
@@ -329,4 +358,8 @@
 }
 .sui-accordion__section--muted .sui-accordion__content {
   opacity: 0.7;
+}
+/* Past cards dim themselves (CalendarDayStack); the body must not dim them again. */
+.sui-accordion--compact-calendar .sui-accordion__section--muted .sui-accordion__content {
+  opacity: 1;
 }

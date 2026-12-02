@@ -2441,7 +2441,8 @@ Where the constituents live (design decision — prefer siblings of existing fam
   - **Accordion** — content-sized: the open section grows to its body and the headers below follow it. Use for: the HUD week calendar.
   - **PinnedAccordion** — `pinBelow`: in a definite-height host the open section takes the free height, the headers below it sit at the bottom and the body scrolls. Use for: the HUD queue column.
   - **CalendarAccordion** — `pinBelow` + `bigNames`: one-letter section names (M T W T F) at the large size, bold, the open one in the tone. Use for: the HUD week calendar in the form of Peter's mock (diddit 4678).
-  - **createAccordion** — factory baking `pinBelow` / `bigNames`; `sections`/`open`/`onOpen`/`label`/`children`/`lead` stay runtime.
+  - **CompactCalendarAccordion** — `compactCalendar`: content-sized, the days below follow the open one; a solid accent Now pill, days off as small muted text. Use for: the HUD week calendar on a phone, holding `CalendarDayStack` (diddit 4713).
+  - **createAccordion** — factory baking `pinBelow` / `bigNames` / `compactCalendar`; `sections`/`open`/`onOpen`/`label`/`children`/`lead` stay runtime.
 - Calendar form (diddit 4678), all additive: `lead` (JSX rendered once above the sections, inset like the content: a `CalendarLaneHeads` row); per section `title` (the header's hover title, "Monday" behind "M"), `pill` (a short pill after the summary in the section's tone, sized to the header line: "Now 11:04 AM"), `summaryKind` (`count`: centered small mono, a day's "23 done"; `note`: centered on the hatched ground the calendar's N/A cells use, a day off), `muted` (a past day: muted header ink, body at 0.7), and the `now` tone (`--sui-now`, the hud theme's one "now" colour). The aside is mono tabular.
 
 ## SegmentedTabs
@@ -3004,7 +3005,12 @@ The renderers family is a set of small, composable components for displaying fie
 - **cellState / cellKind / progressStep** — the pure companions: `cellState(day, { start, end }, { day, minute })` → `{ state: "past" } | { state: "current", progress } | { state: "future" }` (start inclusive, end exclusive, monotone under an advancing clock); `cellKind(cell, state)` → `"n/a"` when the cell has a reason; `progressStep(fraction, steps)` quantises the fill, rounding down.
 - `tone?: "now"` (diddit 4678): the current block's accent is the theme's one "now" colour (`--sui-now`) whatever the colour opt-in says; the tags keep their grey ramp. Inside a cell the `ClientTag` reads as a small uppercase mono "• STAX" over the words, no pill chrome. Under 420px of grid width (its own inline-size container) the heads row hides, each block label is a line of its own and the lanes stack as full-width rows led by the lane name (every cell carries `data-lane`).
 - **CalendarLaneHeads** — the lane names as a row of their own, sharing the grid's label column and inset so it lines up above several grids. Use for: an accordion's `lead` above the HUD's days, so the names show once and always. `<CalendarLaneHeads lanes={LANES} />`
-- **CalendarLegend** — the three cell states as a `Legend`: Past (shaded), Now (the tone's outline and wash), Not available (hatched), swatches painted by the grid's own cell rules so the legend cannot drift from the cells; `tone?: "now"`, `labels?` to rename. Use for: the foot of the HUD week calendar. `<CalendarLegend tone="now" />`
+- **CalendarLegend** — the three cell states as a `Legend`: Past (shaded), Now (the tone's outline and wash), Not available (hatched), swatches painted by the grid's own cell rules so the legend cannot drift from the cells; `tone?: "now"`, `labels?` to rename. Use for: the foot of the HUD week calendar. `<CalendarLegend tone="now" />` `compact` is the phone's form: flat rectangles, hatching for Not available, the accent for Now.
+- **CalendarDayStack** — Composed (Depth 2, owns `CalendarDayStack.css`). The same day for a phone (diddit 4713): a centred block heading, then one row per lane with the name on the left and that lane's items as full-width one-line cards. `items[lane][block]` is a LIST, so a block holds none (`emptyLabel`, default "Nothing scheduled"), one or several. Same `cellState` rules; current cards are buttons filled left to right. Use for: the body of a `CompactCalendarAccordion`. Not for: a desktop column (`CalendarDayGrid`).
+  ```tsx
+  <CalendarDayStack day="Wed" dayIndex={2} blocks={BLOCKS} lanes={LANES} items={items}
+    now={{ day: 2, minute: 665 }} selectedLane={lane()} onSelectLane={setLane} />
+  ```
 
 
 ## CountGroup

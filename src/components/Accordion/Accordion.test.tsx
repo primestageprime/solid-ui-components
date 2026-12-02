@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { AccordionSection, OpenId } from ".";
-import { Accordion, CalendarAccordion, PinnedAccordion } from "./variants";
+import { Accordion, CalendarAccordion, CompactCalendarAccordion, PinnedAccordion } from "./variants";
 
 const QUEUE: AccordionSection[] = [
   { id: "questions", name: "Questions", count: 3, tone: "client-1", icon: "?" },
@@ -272,5 +272,19 @@ describe("Accordion — variants and CSS contract", () => {
     expect(css).toMatch(
       /--open \.sui-accordion__icon \{[^}]*color: var\(--sui-accordion-tone\)/,
     );
+  });
+});
+
+describe("CompactCalendarAccordion (diddit #4713)", () => {
+  it("is content-sized with its own class; the pinned CalendarAccordion does not carry it", () => {
+    const days = [{ id: "w", name: "W", pill: "Now 11:05 AM", tone: "now" as const }];
+    const classOf = (C: typeof CalendarAccordion) =>
+      render(() => (
+        <C sections={days} open="w" onOpen={() => {}} label="Week">
+          {() => <p>body</p>}
+        </C>
+      )).container.querySelector(".sui-accordion")?.className;
+    expect(classOf(CompactCalendarAccordion)).toBe("sui-accordion sui-accordion--compact-calendar");
+    expect(classOf(CalendarAccordion)).toBe("sui-accordion sui-accordion--pinned sui-accordion--big-names");
   });
 });

@@ -244,7 +244,8 @@
     },
     "overrides": [
       "pinBelow",
-      "bigNames"
+      "bigNames",
+      "compactCalendar"
     ],
     "dataProps": "AccordionDataProps",
     "summary": "Composed (Depth 2).",
@@ -2049,7 +2050,8 @@
     },
     "overrides": [
       "pinBelow",
-      "bigNames"
+      "bigNames",
+      "compactCalendar"
     ],
     "dataProps": "AccordionDataProps",
     "summary": "`pinBelow` + `bigNames`: one-letter section names (M T W T F) at the large size, bold, the open one in the tone.",
@@ -2059,7 +2061,7 @@
     "useFor": "the HUD week calendar in the form of Peter's mock (diddit 4678).",
     "notes": "The week calendar (diddit #4678, Peter's mock): pinned, with one-letter day names at the large size. Lead row, pills, summary kinds and the `now` tone are per-call data.",
     "showcase": null,
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/Accordion/variants.ts",
     "line": 27
   },
@@ -2090,7 +2092,35 @@
     "showcase": null,
     "since": "Unreleased",
     "file": "src/components/CalendarDayGrid/CalendarDayGrid.tsx",
-    "line": 149
+    "line": 153
+  },
+  {
+    "name": "CalendarDayStack",
+    "depth": 2,
+    "kind": "composite",
+    "family": "CalendarDayGrid",
+    "tags": [
+      "shows:calendar",
+      "shows:list",
+      "shows:progress",
+      "does:select",
+      "data:schedule",
+      "role:panel"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composed (Depth 2, owns `CalendarDayStack.css`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the body of a `CompactCalendarAccordion`. Not for: a desktop column (`CalendarDayGrid`).",
+    "notes": null,
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/CalendarDayGrid/CalendarDayStack.tsx",
+    "line": 58
   },
   {
     "name": "CalendarLaneHeads",
@@ -2143,10 +2173,10 @@
     "summarySource": "components-md",
     "preferFirst": null,
     "notToBeConfusedWith": null,
-    "useFor": "the foot of the HUD week calendar. `<CalendarLegend tone=\"now\" />`",
+    "useFor": "the foot of the HUD week calendar. `<CalendarLegend tone=\"now\" />` `compact` is the phone's form: flat rectangles, hatching for Not available, the accent for Now.",
     "notes": "The cell states as a Legend: Past (shaded), Now (the tone's outline), Not available (hatched). Swatches are painted by the grid's own cell rules, so the legend cannot drift from the cells.",
     "showcase": null,
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/CalendarDayGrid/CalendarDayGrid.tsx",
     "line": 121
   },
@@ -3803,6 +3833,40 @@
     "line": 11
   },
   {
+    "name": "CompactCalendarAccordion",
+    "depth": 2,
+    "kind": "variant",
+    "family": "Accordion",
+    "tags": [
+      "shows:panel",
+      "does:collapse",
+      "does:select",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createAccordion",
+      "overrides": "{ compactCalendar: true }"
+    },
+    "overrides": [
+      "pinBelow",
+      "bigNames",
+      "compactCalendar"
+    ],
+    "dataProps": "AccordionDataProps",
+    "summary": "`compactCalendar`: content-sized, the days below follow the open one; a solid accent Now pill, days off as small muted text.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the HUD week calendar on a phone, holding `CalendarDayStack` (diddit 4713).",
+    "notes": "The week calendar on a phone (diddit #4713, Peter's mobile mock): the open day is as tall as its content and the days below follow it. Holds CalendarDayStack; the page around it scrolls.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Accordion/variants.ts",
+    "line": 37
+  },
+  {
     "name": "CompactCard",
     "depth": 0,
     "kind": "variant",
@@ -5014,10 +5078,11 @@
     "variantOf": null,
     "overrides": [
       "pinBelow",
-      "bigNames"
+      "bigNames",
+      "compactCalendar"
     ],
     "dataProps": "AccordionDataProps",
-    "summary": "factory baking `pinBelow` / `bigNames`; `sections`/`open`/`onOpen`/`label`/`children`/`lead` stay runtime.",
+    "summary": "factory baking `pinBelow` / `bigNames` / `compactCalendar`; `sections`/`open`/`onOpen`/`label`/`children`/`lead` stay runtime.",
     "summarySource": "components-md",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -5026,7 +5091,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Accordion/Accordion.tsx",
-    "line": 235
+    "line": 241
   },
   {
     "name": "createActionList",
@@ -20169,7 +20234,8 @@
     },
     "overrides": [
       "pinBelow",
-      "bigNames"
+      "bigNames",
+      "compactCalendar"
     ],
     "dataProps": "AccordionDataProps",
     "summary": "`pinBelow`: in a definite-height host the open section takes the free height, the headers below it sit at the bottom and the body scrolls.",
