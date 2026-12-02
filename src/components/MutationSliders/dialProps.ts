@@ -176,6 +176,14 @@ export interface MutationDialProps {
    */
   nameAction?: { readonly label: string; readonly act: () => void };
   /**
+   * An editor IN PLACE OF the name text, in the name row (Peter, 2026-12-02):
+   * a rename, as a `DialNameInput` (a role) or `StrongDialNameInput` (a
+   * group). It takes the name's spot and size, so the count under it never
+   * moves or hides. What Enter, Escape and blur do is the consumer's. Omitted
+   * or `null`, the name.
+   */
+  nameEditor?: JSX.Element | null;
+  /**
    * The count on its own 28px line under the name (and under `note`): a
    * group's `CountInput100` (− N +), or a role's `DashedCountText`. Pass
    * `null` to hold the line empty, so a column with no count starts its dial
