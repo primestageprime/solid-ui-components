@@ -8,6 +8,17 @@
 - `GroupedChipPicker` `sections` (and `allLabel`): every group as its own headed section with its box and count, no group row. For a picker in a bottom sheet.
 - `Panel` `frame={false}`: no border, background, padding or corner decoration. The content runs to the panel's edges.
 - `Sparkline` `width="fill"`: the strip is as wide as its container, with non-scaling strokes.
+- `DialCardStrip` fills the height its parent gives it (the approved payroll prototype, version 82). No card has a fixed height, the dials take the spare height, and the strip scrolls sideways only. New optional `namesOf(card)`: every card gets one name-row height, two lines when any name is longer than 14 characters, as `view.nameLines`. The shared axis starts and ends where the dials do. `height` is now optional and not read.
+- `MutationDial` `fill` lays out the card in stated rows (`MutationSliders/stripRows.ts`): the name row (`nameLines`, new, 1 or 2 lines of 16px), an 18px head-count row with the ones digit on the dial's line, the dial (at least 96px), ONE 16px readout line, an 18px total and a 36px button row. A `flag` (OFF RANGE) replaces the readout line, so there is no separate flag row.
+- `DialTotalText`: the 14px bold total of a dial card, the same on a role card and a group card. `SliderField` `size="total"` is its typed twin, 18px tall.
+- `StripReadoutText`, `CountSlotGhostButton` (18×18, for a split button), `FillDialStripFrame`, `DialScale` `fill` and `nameLines`, `MarkedSlider` `fill` (no basis, a 96px floor), and the strip row Layout variants (`StripNameRow`, `TallStripNameRow`, `StripCountRow`, `StripCountFieldBox`, `StripCountActionBox`, `StripReadoutRow`, `StripTotalRow`, `StripFooterRow`, `StripScaleBox`, `StripScaleTrackStack`).
+
+### Changed
+
+- `BuilderBoard`: the bottom half (C changes + D rail) is now max(384px, 46% of the board less the gutter); the top half takes the rest. Before, the halves were equal. This changes every builder tab.
+- `MarkedSlider`: the track inset at each end is 9px, not 12px.
+- The strip card surfaces (`StripDialCardSurface`, `SelectableDialCardSurface`) have 4px padding.
+- `HeadCountInput` and `HeadCountText` are 18px tall.
 
 ## 0.271.0 — 2026-12-02
 
