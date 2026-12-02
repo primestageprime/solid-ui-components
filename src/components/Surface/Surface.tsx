@@ -16,6 +16,12 @@ export interface SurfaceProps extends JSX.HTMLAttributes<HTMLDivElement> {
   radius?: "none" | "sm" | "md";
   bg?: string;
   borderColor?: string;
+  /**
+   * A 4px edge down the left side in this colour: it marks which kind a card
+   * belongs to (an account's class, a series). DATA, not presentation — the
+   * colour comes from the row — so it stays live on every curried variant.
+   */
+  edgeColor?: string;
   interactive?: boolean;
   active?: boolean;
   shadow?: boolean;
@@ -39,6 +45,7 @@ export const Surface: Component<SurfaceProps> = (rawProps) => {
     "radius",
     "bg",
     "borderColor",
+    "edgeColor",
     "interactive",
     "active",
     "shadow",
@@ -73,6 +80,8 @@ export const Surface: Component<SurfaceProps> = (rawProps) => {
     if (local.bg && !local.active) custom.background = local.bg;
     if (local.borderColor && !local.active)
       custom["border-color"] = local.borderColor;
+    if (local.edgeColor)
+      custom["border-left"] = `4px solid ${local.edgeColor}`;
     if (local.minWidth) custom["min-width"] = local.minWidth;
     if (local.maxWidth) custom["max-width"] = local.maxWidth;
     if (Object.keys(custom).length === 0)

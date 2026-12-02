@@ -213,6 +213,12 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { BreakdownRowShowcase } from "./showcases/breakdown-row";
+import { RangedSparklineShowcase } from "./showcases/ranged-sparkline";
+import { BalanceTileShowcase } from "./showcases/balance-tile";
+import { StatHeadlineShowcase } from "./showcases/stat-headline";
+import { ProportionBarShowcase } from "./showcases/proportion-bar";
+import { SignedTextShowcase } from "./showcases/signed-text";
 import { WeightedGroupCardShowcase } from "./showcases/weighted-group-card";
 import { FixedCardShowcase } from "./showcases/fixed-card";
 import { SlotStackChartShowcase } from "./showcases/slot-stack-chart";
@@ -1603,6 +1609,42 @@ const items: Item[] = [
     label: "FixedCard",
     component: FixedCardShowcase,
     tags: ["depth:2", "card", "modal"],
+  },
+  {
+    id: "signed-text",
+    label: "SignedText",
+    component: SignedTextShowcase,
+    tags: ["depth:2", "data"],
+  },
+  {
+    id: "proportion-bar",
+    label: "ProportionBar",
+    component: ProportionBarShowcase,
+    tags: ["depth:2", "chart"],
+  },
+  {
+    id: "stat-headline",
+    label: "StatHeadline",
+    component: StatHeadlineShowcase,
+    tags: ["depth:3", "data"],
+  },
+  {
+    id: "balance-tile",
+    label: "BalanceTile",
+    component: BalanceTileShowcase,
+    tags: ["depth:3", "card"],
+  },
+  {
+    id: "ranged-sparkline",
+    label: "RangedSparkline",
+    component: RangedSparklineShowcase,
+    tags: ["depth:2", "chart"],
+  },
+  {
+    id: "breakdown-row",
+    label: "BreakdownRow",
+    component: BreakdownRowShowcase,
+    tags: ["depth:3", "data"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

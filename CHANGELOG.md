@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- Six composites for a page of balances, all data + handlers only: `SignedText` (`SignedChangeLine`, `SignedShare`, `toneOfSign`), `ProportionBar` (`HeadlineProportionBar`, `CompactProportionBar`), `StatHeadline`, `BalanceTile`, `RangedSparkline`, and `BreakdownRow`.
+- `Sparkline` `area`: a light wash of the line's colour under the line. New factory `createSparkline` and curried variant `AreaSparkline` (fill width, 80px, area).
+- `Surface` `edgeColor` (data): a 4px left edge in that colour.
+- `Legend` item `tone: "danger"`: an owed item, drawn as danger text with no swatch.
+- `StackedProgressBar` factory `createStackedProgressBar` and curried variants `ProportionStrip` (16px) and `ThinProportionStrip` (10px).
+- Text variants `HeadlineFigure`, `BalanceFigure`, `ChangeLine`, `TabularBody`; Layout variants `BreakdownRowGrid`, `BreakdownLinesStack`; Surface variant `FlushCardSurface`; Button variant `RowToggleButton`.
+
 ## 0.273.0 — 2026-12-02
 
 ### Added
