@@ -117,3 +117,19 @@ describe("AppBar", () => {
     }
   });
 });
+
+describe("AppBar nav groups", () => {
+  it("passes a group's children through, active from activeId, choosing by the child's id", () => {
+    const onSelect = vi.fn();
+    const items = appBarNavItems({
+      items: [{ id: "reports", label: "Reports", children: [{ id: "/reports/nox", label: "NOx Report" }] }],
+      activeId: "/reports/nox",
+      onSelect,
+    });
+    const child = items[0].children?.[0];
+    expect(child?.active).toBe(true);
+    child?.onClick?.();
+    expect(onSelect).toHaveBeenCalledWith("/reports/nox");
+  });
+});
+

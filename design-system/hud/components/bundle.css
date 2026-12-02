@@ -3523,6 +3523,23 @@ a.status-badge--link:hover {
   opacity: 0.5;
 }
 
+/* triggerStyle="nav": drawn as a NavLink (NavLink.css), so a drop-down
+   sits in a nav bar beside plain links. */
+.sui-popover-menu__trigger--nav {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--sui-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active {
+  color: var(--sui-accent);
+  font-weight: 600;
+  border-bottom-color: var(--sui-accent);
+}
+
 .sui-popover-menu__trigger-content {
   display: inline-flex;
   align-items: center;
@@ -3612,6 +3629,17 @@ a.status-badge--link:hover {
 .sui-popover-menu__item-label {
   flex: 1;
   min-width: 0;
+}
+
+/* A group heading over a run of items (`PopoverMenuItem.group`). */
+.sui-popover-menu__group {
+  padding: 8px 12px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sui-text-muted);
+  list-style: none;
 }
 /* ============================================
  * ParticipantAvatar — circular avatar with

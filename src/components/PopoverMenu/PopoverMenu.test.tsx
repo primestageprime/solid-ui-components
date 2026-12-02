@@ -258,3 +258,29 @@ describe("PopoverMenu keyboard and screen-reader access", () => {
     expect(document.activeElement).toBe(trigger(container));
   });
 });
+
+describe("PopoverMenu groups and the nav trigger", () => {
+  const GROUPED = [
+    { id: "fortnight", label: "Fortnight", group: "Reports" },
+    { id: "nox", label: "NOx Report", group: "Reports" },
+    { id: "triage", label: "Triage by Asset", group: "Tools" },
+  ] as const;
+
+  it("puts one heading above each run of a group, and the headings are not menu items", () => {
+    const { getByRole } = render(() => (
+      <PopoverMenu trigger="More" items={[...GROUPED] as [(typeof GROUPED)[number], ...(typeof GROUPED)[number][]]} onSelect={() => {}} />
+    ));
+    fireEvent.click(getByRole("button"));
+    const headings = Array.from(document.body.querySelectorAll(".sui-popover-menu__group"), (h) => h.textContent);
+    expect(headings).toEqual(["Reports", "Tools"]);
+    expect(document.body.querySelectorAll('[role="menuitem"]')).toHaveLength(3);
+  });
+
+  it('triggerStyle="nav" draws the trigger as a nav link, and triggerActive as the active one', () => {
+    const { getByRole } = render(() => (
+      <PopoverMenu trigger="Reports" items={[{ id: "a", label: "A" }]} onSelect={() => {}} triggerStyle="nav" triggerActive />
+    ));
+    expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--nav/);
+    expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--active/);
+  });
+});
