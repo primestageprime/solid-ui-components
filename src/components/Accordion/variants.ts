@@ -18,3 +18,13 @@ export const Accordion: Component<AccordionDataProps> = createAccordion({});
 export const PinnedAccordion: Component<AccordionDataProps> = createAccordion({
   pinBelow: true,
 });
+
+/**
+ * The week calendar (diddit #4678, Peter's mock): pinned, with one-letter day
+ * names at the large size. Lead row, pills, summary kinds and the `now` tone
+ * are per-call data.
+ */
+export const CalendarAccordion: Component<AccordionDataProps> = createAccordion({
+  pinBelow: true,
+  bigNames: true,
+});

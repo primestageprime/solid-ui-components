@@ -31,6 +31,11 @@
 // data-sui-color="on") brings back the accent on the current block and the
 // client slot hues on the tags.
 //
+// Mock form (diddit #4678, Peter): `tone="now"` is the one colour; the tag in
+// a cell reads as a small uppercase mono "• STAX" over the words, no pill;
+// CalendarLaneHeads is the lane row an accordion shows once above its days;
+// CalendarLegend names the three cell states with the cells' own paints.
+//
 // Narrow form (diddit #4678): the grid is its own inline-size container; under
 // 420px (a phone column: three lanes would get about 70px each and fold words
 // mid-letter) the heads row hides and each block becomes its label line
@@ -39,6 +44,7 @@
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import { ClientTag } from "../Badge/ClientTag";
+import { Legend } from "../Legend/Legend";
 import type { ClientSlot } from "../Badge/clientSlot";
 import { colorOptIn } from "../../themes/colorOptIn";
 import "./CalendarDayGrid.css";
@@ -92,7 +98,40 @@ export interface CalendarDayGridProps {
   readonly label?: string;
   /** Colour the current block (accent) and the client tags (slot hues). Default: monochrome. */
   readonly colored?: boolean;
+  /**
+   * `now`: the current block paints in the theme's one "now" colour (--sui-now) while everything else stays grey;
+   * the tags keep their grey ramp. The HUD week calendar's single accent (diddit #4678, Peter's mock).
+   */
+  readonly tone?: "now";
 }
+
+/** The lane names as a row of their own, sharing the grid's label column and inset so it lines up above several grids
+ *  (an accordion's lead). Decorative repeat of what each grid's cells say in their titles. */
+export const CalendarLaneHeads: Component<{ readonly lanes: readonly CalendarLane[] }> = (props) => (
+  <div class="sui-cal-day-grid sui-cal-day-grid--heads" role="presentation">
+    <div class="sui-cal-day-grid__row sui-cal-day-grid__heads">
+      <span class="sui-cal-day-grid__label" />
+      <For each={props.lanes}>{(lane) => <span class="sui-cal-day-grid__head">{lane.name}</span>}</For>
+    </div>
+  </div>
+);
+
+/** The cell states as a Legend: Past (shaded), Now (the tone's outline), Not available (hatched). Swatches are painted
+ *  by the grid's own cell rules, so the legend cannot drift from the cells. */
+export const CalendarLegend: Component<{ readonly tone?: "now"; readonly labels?: { past?: string; now?: string; na?: string } }> = (props) => {
+  const swatch = (state: string) => <i class="sui-cal-day-grid__swatch" data-state={state} aria-hidden="true" />;
+  return (
+    <div class="sui-cal-day-grid__legend" data-tone={props.tone}>
+      <Legend
+        items={[
+          { label: props.labels?.past ?? "Past", swatch: swatch("past") },
+          { label: props.labels?.now ?? "Now", swatch: swatch("current") },
+          { label: props.labels?.na ?? "Not available", swatch: swatch("n/a") },
+        ]}
+      />
+    </div>
+  );
+};
 
 /** The hover title: "{person}, {day} {block}: {client}, {what}" or the N/A reason. */
 export function cellTitle(
@@ -115,6 +154,7 @@ export const CalendarDayGrid: Component<CalendarDayGridProps> = (props) => {
     <section
       class="sui-cal-day-grid"
       aria-label={props.label ?? `${props.day} schedule`}
+      data-tone={props.tone}
       {...colorOptIn(props.colored)}
     >
       <Show when={props.laneHeads}>

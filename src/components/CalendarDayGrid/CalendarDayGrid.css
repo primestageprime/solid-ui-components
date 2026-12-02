@@ -24,6 +24,23 @@
   container-type: inline-size;
 }
 
+/* tone="now": the current block's accent is the theme's single "now" colour
+   (--sui-now, hud.css; Peter's mock, diddit #4678) whatever the colour
+   opt-in says; everything else stays grey. */
+.sui-cal-day-grid[data-tone="now"],
+.sui-cal-day-grid__legend[data-tone="now"] {
+  --sui-tone-accent: var(--sui-now, var(--sui-accent));
+  --sui-tone-accent-dim: var(--sui-now-dim, var(--sui-accent-dim));
+  --sui-tone-accent-wash: rgba(var(--sui-now-rgb, var(--sui-accent-rgb)), 0.14);
+}
+
+/* The lane row on its own (an accordion's lead): the same label column and
+   inset as a grid, no trunk, no gap below. */
+.sui-cal-day-grid--heads {
+  border-left-color: transparent;
+  gap: 0;
+}
+
 .sui-cal-day-grid__body {
   display: flex;
   flex-direction: column;
@@ -123,9 +140,21 @@
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-/* The tag is a label, not a headline: shrink it to the cell's scale. */
+/* The tag is a label, not a headline: a small uppercase mono "• STAX" over
+   the words, the dot kept, the pill chrome dropped (the mock, diddit #4678). */
 .sui-cal-day-grid__cell .sui-client-tag {
-  font-size: 0.75em;
+  font-size: 0.7em;
+  gap: var(--sui-space-1);
+}
+.sui-cal-day-grid__cell .sui-client-tag .sui-tag-pill {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--sui-font-mono);
+  font-size: inherit;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* Past: shaded. */
@@ -218,6 +247,38 @@
 .sui-cal-day-grid__block .sui-cal-day-grid__now {
   left: 0;
   right: var(--sui-space-1);
+}
+
+/* The legend's swatches: the cell paints at swatch size, so Past, Now and
+   Not available read exactly as the cells do. */
+.sui-cal-day-grid__legend {
+  font-size: var(--sui-control-font-size, 0.875rem);
+}
+.sui-cal-day-grid__swatch {
+  display: inline-block;
+  flex: none;
+  width: var(--sui-legend-swatch-size, var(--sui-space-3));
+  height: var(--sui-legend-swatch-size, var(--sui-space-3));
+  border: var(--sui-space-px) solid var(--sui-border);
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-secondary);
+}
+.sui-cal-day-grid__swatch[data-state="past"] {
+  background: var(--sui-bg-primary);
+  opacity: 0.55;
+}
+.sui-cal-day-grid__swatch[data-state="current"] {
+  border-color: var(--sui-tone-accent);
+  background: var(--sui-tone-accent-wash);
+}
+.sui-cal-day-grid__swatch[data-state="n/a"] {
+  border-style: dashed;
+  border-color: var(--sui-border-bright);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-0-5),
+    var(--sui-bg-secondary) var(--sui-space-0-5) var(--sui-space-1)
+  );
 }
 
 /* Narrow form (diddit #4678). Under 420px of grid width three lanes beside a

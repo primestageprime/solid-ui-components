@@ -1,7 +1,7 @@
 // CalendarDayGrid is data-only (no curried variant, the ClientTag exemption),
 // so the component itself is exported; cellState and friends are its pure
 // companions, the way clientSlot is ClientTag's.
-export { CalendarDayGrid, cellTitle, PROGRESS_STEPS } from "./CalendarDayGrid";
+export { CalendarDayGrid, CalendarLaneHeads, CalendarLegend, cellTitle, PROGRESS_STEPS } from "./CalendarDayGrid";
 export type {
   CalendarDayGridProps,
   CalendarBlock,

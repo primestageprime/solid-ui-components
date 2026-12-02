@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
-import { CalendarDayGrid, cellTitle } from "./CalendarDayGrid";
+import { CalendarDayGrid, CalendarLaneHeads, CalendarLegend, cellTitle } from "./CalendarDayGrid";
 import type { CalendarBlock, CalendarLane } from "./CalendarDayGrid";
 import type { ScheduleCell } from "./cellState";
 
@@ -43,6 +43,18 @@ describe("CalendarDayGrid", () => {
     const lanes = cells(container).map((c) => c.getAttribute("data-lane"));
     expect(lanes.length).toBeGreaterThan(0);
     expect(lanes.every((l) => l !== null && l !== "")).toBe(true);
+  });
+
+  it("tone=now lands on the section as data-tone; CalendarLaneHeads is one heads row sharing the label column; CalendarLegend names the three states with the cell paints (#4678)", () => {
+    const { container } = mount({ tone: "now" });
+    expect(container.querySelector(".sui-cal-day-grid")?.getAttribute("data-tone")).toBe("now");
+    const heads = render(() => <CalendarLaneHeads lanes={LANES} />).container;
+    expect(heads.querySelector(".sui-cal-day-grid--heads .sui-cal-day-grid__label")).not.toBeNull();
+    expect([...heads.querySelectorAll(".sui-cal-day-grid__head")].map((h) => h.textContent)).toEqual(LANES.map((l) => l.name));
+    const legend = render(() => <CalendarLegend tone="now" />).container;
+    expect([...legend.querySelectorAll(".sui-legend__item")].map((i) => i.textContent)).toEqual(["Past", "Now", "Not available"]);
+    expect([...legend.querySelectorAll(".sui-cal-day-grid__swatch")].map((i) => i.getAttribute("data-state"))).toEqual(["past", "current", "n/a"]);
+    expect(legend.querySelector(".sui-cal-day-grid__legend")?.getAttribute("data-tone")).toBe("now");
   });
 
   it("renders one label per block and one cell per lane per block", () => {

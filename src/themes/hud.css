@@ -64,6 +64,14 @@ body {
      bare bg-primary. */
   --sui-accent-dim: #0a9dbe;
 
+  /* The one "now" colour (diddit #4678, Peter's mock: "everything gray
+     except one teal accent for Now"). Read by Accordion's `now` tone and
+     CalendarDayGrid's tone="now"; nothing else should reach for it. Teal,
+     distinct from the cyan accent so a now mark never reads as a control. */
+  --sui-now: #2dd4bf;
+  --sui-now-rgb: 45, 212, 191;
+  --sui-now-dim: #14b8a6;
+
   /* Label colour for accent/warning fills — see default.css. */
   --sui-on-accent: var(--sui-bg-deep);
   --sui-on-warning: var(--sui-bg-deep);

@@ -13,7 +13,10 @@
 // tested first). Each header is a <button aria-expanded aria-controls> with
 // slots for an icon, the name, a middle summary, a right-hand aside and a
 // count, and an optional hover `title` when the name is an abbreviation (the
-// week calendar's M T W T F, diddit #4678). An empty section (count 0) stays as a collapsed header that cannot
+// week calendar's M T W T F, diddit #4678). The calendar form (diddit #4678,
+// Peter's mock): `lead` above the sections, `bigNames`, a per-section `pill`
+// in the tone, `summaryKind` count (centered mono) or note (hatched), `muted`
+// for a past day, and the `now` tone (the theme's one accent for "now"). An empty section (count 0) stays as a collapsed header that cannot
 // open: `aria-disabled`, still focusable so assistive tech can read it, and
 // its clicks are ignored. Controlled: the caller owns `open` and gets
 // `onOpen(next)` only when the reducer changes it (the HUD's pickNext opens
@@ -52,6 +55,7 @@ import "./Accordion.css";
 /** A theme colour the section is tinted with. Each is a token, never a literal. */
 export type AccordionTone =
   | "accent"
+  | "now"
   | "success"
   | "warning"
   | "danger"
@@ -75,8 +79,14 @@ export interface AccordionSection extends SingleOpenSection {
   summary?: JSX.Element;
   /** Right-hand slot before the count (a calendar day's date). */
   aside?: JSX.Element;
-  /** Section tint. Default `accent`. */
+  /** Section tint. Default `accent`. `now` is the theme's one "now" colour (--sui-now). */
   tone?: AccordionTone;
+  /** A short pill after the summary in the section's tone ("Now 11:04 AM"), sized to the header line. */
+  pill?: string;
+  /** How the summary is set: `count` centered small mono (a day's "23 done"); `note` centered on a hatched ground (a day off). */
+  summaryKind?: "count" | "note";
+  /** Greyed header (a past day). Still openable; the ink says it, never colour alone. */
+  muted?: boolean;
 }
 
 export interface AccordionProps {
@@ -95,6 +105,10 @@ export interface AccordionProps {
    * (default): the open section is content-sized and the headers follow it.
    */
   pinBelow?: boolean;
+  /** Large section names: one-letter days (M T W T F) at the theme's large size, bold. */
+  bigNames?: boolean;
+  /** Rendered once above the sections, inset like the content (a lane header row the sections share). */
+  lead?: JSX.Element;
   class?: string;
 }
 
@@ -111,6 +125,7 @@ export const Accordion: Component<AccordionProps> = (props) => {
   const classes = () => {
     const list = [BASE];
     if (props.pinBelow) list.push(`${BASE}--pinned`);
+    if (props.bigNames) list.push(`${BASE}--big-names`);
     if (props.class) list.push(props.class);
     return list.join(" ");
   };
@@ -122,6 +137,7 @@ export const Accordion: Component<AccordionProps> = (props) => {
     ];
     if (isOpen(section)) list.push(`${BASE}__section--open`);
     if (!isOpenable(section)) list.push(`${BASE}__section--empty`);
+    if (section.muted) list.push(`${BASE}__section--muted`);
     return list.join(" ");
   };
 
@@ -151,6 +167,9 @@ export const Accordion: Component<AccordionProps> = (props) => {
       aria-label={props.label}
       onKeyDown={onKeyDown}
     >
+      <Show when={props.lead}>
+        <div class={`${BASE}__lead`}>{props.lead}</div>
+      </Show>
       <For each={props.sections}>
         {(section) => (
           <div class={sectionClasses(section)} data-section-id={section.id}>
@@ -171,7 +190,18 @@ export const Accordion: Component<AccordionProps> = (props) => {
               </Show>
               <span class={`${BASE}__name`}>{section.name}</span>
               <Show when={section.summary}>
-                <span class={`${BASE}__summary`}>{section.summary}</span>
+                <span
+                  class={`${BASE}__summary`}
+                  classList={{
+                    [`${BASE}__summary--count`]: section.summaryKind === "count",
+                    [`${BASE}__summary--note`]: section.summaryKind === "note",
+                  }}
+                >
+                  {section.summary}
+                </span>
+              </Show>
+              <Show when={section.pill}>
+                <span class={`${BASE}__pill`}>{section.pill}</span>
               </Show>
               <Show when={section.aside}>
                 <span class={`${BASE}__aside`}>{section.aside}</span>
@@ -197,7 +227,7 @@ export const Accordion: Component<AccordionProps> = (props) => {
 };
 
 /** Visual overrides — locked at variant-definition time. */
-export type AccordionOverrides = Pick<AccordionProps, "pinBelow">;
+export type AccordionOverrides = Pick<AccordionProps, "pinBelow" | "bigNames">;
 
 /** Props left to consumers of a curried variant (sections/open/onOpen/label/children are runtime). */
 export type AccordionDataProps = Omit<AccordionProps, keyof AccordionOverrides>;

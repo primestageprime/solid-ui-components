@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { AccordionSection, OpenId } from ".";
-import { Accordion, PinnedAccordion } from "./variants";
+import { Accordion, CalendarAccordion, PinnedAccordion } from "./variants";
 
 const QUEUE: AccordionSection[] = [
   { id: "questions", name: "Questions", count: 3, tone: "client-1", icon: "?" },
@@ -117,6 +117,42 @@ describe("Accordion — semantics", () => {
   });
 });
 
+describe("Accordion — calendar form (diddit #4678)", () => {
+  const days: AccordionSection[] = [
+    { id: "mon", name: "M", title: "Monday", summary: "4 done", summaryKind: "count", aside: "Nov 30", muted: true },
+    { id: "tue", name: "T", summary: "2 done", summaryKind: "count", pill: "Now 11:04 AM", aside: "Dec 1", tone: "now" },
+    { id: "thu", name: "T", summary: "Everyone off for Thanksgiving", summaryKind: "note", aside: "Dec 3" },
+  ];
+  const mountCal = () => {
+    const [open, setOpen] = createSignal<OpenId>("tue");
+    const r = render(() => (
+      <CalendarAccordion sections={days} open={open()} onOpen={setOpen} label="Week" lead={<p data-testid="lead">Peter Adlai Sara</p>}>
+        {(s) => <p>{s.name} body</p>}
+      </CalendarAccordion>
+    ));
+    return r.container;
+  };
+
+  it("renders the lead once above the sections, inset like the content", () => {
+    const c = mountCal();
+    const lead = c.querySelector(".sui-accordion__lead");
+    expect(lead?.querySelector("[data-testid='lead']")?.textContent).toBe("Peter Adlai Sara");
+    expect(lead?.nextElementSibling?.classList.contains("sui-accordion__section")).toBe(true);
+  });
+
+  it("big names, pill in the tone, summary kinds and muted are classes and text, never colour alone", () => {
+    const c = mountCal();
+    expect(c.querySelector(".sui-accordion")?.classList.contains("sui-accordion--big-names")).toBe(true);
+    const [mon, tue, thu] = [...c.querySelectorAll(".sui-accordion__section")];
+    expect(mon.classList.contains("sui-accordion__section--muted")).toBe(true);
+    expect(mon.querySelector(".sui-accordion__summary--count")?.textContent).toBe("4 done");
+    expect(tue.classList.contains("sui-accordion__section--now")).toBe(true);
+    expect(tue.querySelector(".sui-accordion__pill")?.textContent).toBe("Now 11:04 AM");
+    expect(mon.querySelector(".sui-accordion__pill")).toBeNull();
+    expect(thu.querySelector(".sui-accordion__summary--note")?.textContent).toBe("Everyone off for Thanksgiving");
+  });
+});
+
 describe("Accordion — single open", () => {
   it("clicking a closed openable header opens it and closes the other", () => {
     const { headers, expanded, open } = mount();
@@ -222,6 +258,11 @@ describe("Accordion — variants and CSS contract", () => {
       /transition:[\s\S]*var\(--sui-duration-reveal\) var\(--sui-ease\)/,
     );
     expect(css).not.toMatch(/prefers-reduced-motion/);
+  });
+
+  it("the now tone and the pill read theme tokens only (diddit #4678)", () => {
+    expect(css).toMatch(/--now \{ --sui-accordion-tone: var\(--sui-now/);
+    expect(css).toMatch(/__pill \{[^}]*color: var\(--sui-accordion-tone\)/);
   });
 
   it("the closed icon is about 12% of the tone over the muted ink; the open one is the full tone", () => {

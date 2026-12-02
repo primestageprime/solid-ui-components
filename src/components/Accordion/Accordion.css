@@ -26,7 +26,12 @@
   border-top: 0;
 }
 
-/* The tone is a theme token chosen by class; no inline colour. */
+/* The tone is a theme token chosen by class; no inline colour. `now` is the
+   theme's single "now" colour (--sui-now, hud.css), the one accent the HUD
+   week calendar keeps when everything else is grey (diddit #4678). */
+.sui-accordion__section--now {
+  --sui-accordion-tone: var(--sui-now, var(--sui-accent));
+}
 .sui-accordion__section--success {
   --sui-accordion-tone: var(--sui-success);
 }
@@ -119,6 +124,31 @@
   white-space: nowrap;
 }
 
+/* Big names: one-letter days at the large size, a fixed column so the
+   summaries line up whatever the letter. The open one takes the tone. */
+.sui-accordion--big-names .sui-accordion__name {
+  font-size: calc(var(--sui-control-font-size) * 1.3);
+  font-weight: 700;
+  min-width: 1.5ch;
+  text-align: center;
+}
+.sui-accordion--big-names .sui-accordion__section--open .sui-accordion__name {
+  color: var(--sui-accordion-tone);
+}
+
+/* The lead: one row above the sections, inset to the content so a lane
+   header lines up with the bodies below. */
+.sui-accordion__lead {
+  flex: none;
+  padding: var(--sui-space-1-5) var(--sui-space-2-5) 0;
+  color: var(--sui-text-secondary);
+}
+
+/* Muted: a past day. Openable, just greyed. */
+.sui-accordion__section--muted .sui-accordion__header {
+  color: var(--sui-text-muted);
+}
+
 .sui-accordion__section--open .sui-accordion__name {
   font-weight: 600;
 }
@@ -162,7 +192,47 @@
   flex: none;
   margin-left: auto;
   color: var(--sui-text-muted);
+  font-family: var(--sui-font-mono);
+  font-size: calc(var(--sui-control-font-size) * 0.85);
   font-variant-numeric: tabular-nums;
+}
+
+/* Summary kinds. count: a small muted mono figure centered in the row.
+   note: a centered sentence on the hatched ground the calendar's N/A cells
+   use (a day off), the hatch a shape cue beside the words. */
+.sui-accordion__summary--count {
+  text-align: center;
+  font-family: var(--sui-font-mono);
+  font-size: calc(var(--sui-control-font-size) * 0.8);
+}
+.sui-accordion__summary--note {
+  text-align: center;
+  padding: var(--sui-space-0-5) var(--sui-space-1-5);
+  border-radius: var(--sui-radius-sm);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-1-5),
+    var(--sui-bg-secondary) var(--sui-space-1-5) var(--sui-space-2)
+  );
+  border: var(--sui-space-px) dashed var(--sui-border-bright);
+  white-space: normal;
+}
+
+/* The pill: the tone's ink on its wash, no taller than the header line. */
+.sui-accordion__pill {
+  flex: none;
+  padding: 0 var(--sui-space-1-5);
+  border-radius: var(--sui-space-6);
+  line-height: 1.5;
+  font-family: var(--sui-font-mono);
+  font-size: calc(var(--sui-control-font-size) * 0.8);
+  font-weight: 600;
+  color: var(--sui-accordion-tone);
+  background: color-mix(in srgb, var(--sui-accordion-tone) 16%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.sui-accordion__pill + .sui-accordion__aside {
+  margin-left: 0;
 }
 
 .sui-accordion__summary + .sui-accordion__aside {
@@ -228,4 +298,7 @@
   padding: 0 var(--sui-space-2-5) var(--sui-space-2);
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.sui-accordion__section--muted .sui-accordion__content {
+  opacity: 0.7;
 }
