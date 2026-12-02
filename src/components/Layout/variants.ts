@@ -133,6 +133,37 @@ export const DialStack: Component<StackDataProps> = createStack({
   style: DIAL_STACK_STYLE,
 });
 
+// FillDialStack — a `DialStack` that FILLS its card's height (MutationDial
+// `fill`, the approved payroll prototype, owner 2026-12-02): the dial takes
+// what the column leaves, so the rows from the readout down sit at the
+// bottom. `min-height: 0` lets a short card shrink it to the dial's floor.
+const FILL_STYLE = { height: "100%", "min-height": "0", "align-self": "stretch" } as const;
+
+export const FillDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "sm",
+  style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),
+});
+
+// FillRuledDialStack — a `RuledDialStack` that fills its card's height.
+export const FillRuledDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "sm",
+  style: /* @__PURE__ */ withStyle(
+    /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),
+    { "border-right": "1px dashed var(--sui-border)" },
+  ),
+});
+
+// ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover
+// reveals (MutationDial `countAction`): the same box, visible or
+// `visibility: hidden`, so revealing it moves nothing, and a hidden one is
+// out of the tab order and the accessibility tree.
+export const ShownSlotBox: Component<BoxDataProps> = createBox({});
+export const HiddenSlotBox: Component<BoxDataProps> = createBox({
+  style: { visibility: "hidden" },
+});
+
 // RuledDialStack — a `DialStack` with a dashed rule on its right: the summary
 // column of a card whose own columns follow it (a role rolled out, the payroll
 // role-card mockup, 2026-11-30).

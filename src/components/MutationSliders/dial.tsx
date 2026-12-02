@@ -73,6 +73,8 @@ import {
   DialMathStack,
   DialStack,
   FlagLineRow,
+  HiddenSlotBox,
+  ShownSlotBox,
   NameSlotRow,
   RuledDialStack,
 } from "../Layout";
@@ -295,8 +297,27 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           {props.note || NBSP}
         </Dynamic>
       </Show>
-      <Show when={props.subheader !== undefined}>
-        <CountSlotBox>{props.subheader}</CountSlotBox>
+      {/* The count, and beside it the slot a hover or focus reveals (a split
+          button). The slot holds its space while hidden, so revealing it
+          moves nothing; hidden, it is out of the tab order, so focusing the
+          count reveals it and the next Tab lands on it. */}
+      <Show
+        when={props.subheader !== undefined || props.countAction !== undefined}
+      >
+        <CountSlotBox>
+          {props.subheader}
+          <Show when={props.countAction}>
+            {(action) => (
+              <Dynamic
+                component={
+                  hovered() || focused() ? ShownSlotBox : HiddenSlotBox
+                }
+              >
+                {action()}
+              </Dynamic>
+            )}
+          </Show>
+        </CountSlotBox>
       </Show>
       {/* The LINK slot, directly UNDER the name, and only for a row that
           links. Under rather than above so the tab order is name → link →

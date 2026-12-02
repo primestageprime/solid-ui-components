@@ -115,6 +115,13 @@ export interface MutationDialProps {
    */
   amount?: string;
   /**
+   * A control beside the count (`subheader`), shown only while the pointer is
+   * over the column or focus is inside it: a role's split button (the
+   * approved payroll prototype, owner 2026-12-02). It holds its space while
+   * hidden. Omitted, the count line is what it always was.
+   */
+  countAction?: JSX.Element;
+  /**
    * The ✎ details action (owner, 2026-12-02): supplied, the footer is
    * ⟳ Reset | ✎ Details instead of Reset | Remove — a role whose remove lives
    * in its details dialog. Omitted, the footer is what it always was.

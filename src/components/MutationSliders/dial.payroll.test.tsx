@@ -101,3 +101,21 @@ describe("MutationDial amount", () => {
     expect(onType).toHaveBeenCalledWith("160000");
   });
 });
+
+describe("MutationDial countAction", () => {
+  it("hides the slot beside the count until the column is hovered", () => {
+    const { container } = render(() => (
+      <MutationDial
+        {...base}
+        subheader={null}
+        countAction={<button type="button">Split</button>}
+      />
+    ));
+    const slot = screen.getByText("Split").parentElement;
+    expect(slot?.style.visibility).toBe("hidden");
+    const column = container.firstElementChild;
+    if (column === null) throw new Error("no column");
+    fireEvent.mouseEnter(column);
+    expect(screen.getByText("Split").parentElement?.style.visibility).toBe("");
+  });
+});
