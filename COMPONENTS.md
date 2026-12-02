@@ -3032,7 +3032,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
     ```tsx
     <LooseFillCardGrid><For each={views()}>{(a) => <BalanceTile institution={a.institution} kind={a.classLabel} name={a.name} balance={money(a)} negative={a.balanceCents < 0} note={note(a)} edgeColor={COLOR[a.classLabel]} holdings={holdings(a)} />}</For></LooseFillCardGrid>
     ```
-- **RangedSparkline** — Composite (Depth 2). One series as an 80px area strip (`AreaSparkline`, the new `Sparkline` `area` mode and `createSparkline`), a `SegmentedControl` of `ranges` beside it, and a muted `caption` under it. Fewer than two `values` shows `fallback` instead. The caller owns `range` (`onRangeChange`), slices the series and formats the caption. Exported as is. Use for: a headline trend with a range switch. Not for: a chart with axes (use `BandedDetailChart`).
+- **RangedSparkline** — Composite (Depth 2). One series as an 80px area strip (`AreaSparkline`, the new `Sparkline` `area` mode and `createSparkline`), a `SegmentedControl` of `ranges` beside it, and a muted `caption` under it. Fewer than two `values` shows `fallback` instead. `derivedCount` (default 0) marks the LEADING values as derived: they draw dashed and muted, the rest solid, joined with no gap (`Sparkline` takes the same prop, line mode). The caller owns `range` (`onRangeChange`), slices the series and formats the caption. Exported as is. Use for: a headline trend with a range switch. Not for: a chart with axes (use `BandedDetailChart`).
     ```tsx
     <RangedSparkline values={pts().map((p) => p.cents)} label={aria()} ranges={RANGES} range={span()} onRangeChange={setSpan} caption={caption()} fallback="The chart starts once two pull days have stored a balance." />
     ```

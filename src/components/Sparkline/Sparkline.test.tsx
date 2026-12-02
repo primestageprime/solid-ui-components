@@ -125,4 +125,51 @@ describe("Sparkline", () => {
     expect(container.querySelector(".sui-sparkline--fill")).not.toBeNull();
     expect(container.querySelector("polygon.sui-sparkline__area")).not.toBeNull();
   });
+
+  describe("derivedCount", () => {
+    const lines = (c: HTMLElement) => ({
+      derived: c.querySelector(".sui-sparkline__line--derived"),
+      solid: c.querySelector(".sui-sparkline__line:not(.sui-sparkline__line--derived)"),
+    });
+    const pts = (e: Element | null) => e!.getAttribute("points")!.split(" ");
+
+    it("splits into a dashed lead and a solid rest that share a joint point", () => {
+      const { container } = render(() => (
+        <Sparkline values={[1, 2, 3, 4, 5]} width={100} height={20} derivedCount={2} />
+      ));
+      const { derived, solid } = lines(container);
+      expect(pts(derived)).toHaveLength(2);
+      expect(pts(solid)).toHaveLength(4);
+      expect(pts(derived)[1]).toBe(pts(solid)[0]);
+    });
+
+    it("draws all solid at 0 and when unset", () => {
+      const { container } = render(() => (
+        <>
+          <Sparkline values={[1, 2, 3]} derivedCount={0} />
+          <Sparkline values={[1, 2, 3]} />
+        </>
+      ));
+      expect(container.querySelectorAll(".sui-sparkline__line--derived").length).toBe(0);
+      expect(container.querySelectorAll(".sui-sparkline__line").length).toBe(2);
+    });
+
+    it("draws all dashed at or above values.length", () => {
+      const { container } = render(() => (
+        <>
+          <Sparkline values={[1, 2, 3]} derivedCount={3} />
+          <Sparkline values={[1, 2, 3]} derivedCount={9} />
+        </>
+      ));
+      expect(container.querySelectorAll(".sui-sparkline__line--derived").length).toBe(2);
+      expect(container.querySelectorAll(".sui-sparkline__line:not(.sui-sparkline__line--derived)").length).toBe(0);
+    });
+
+    it("one derived value leaves a solid line with no dashed part", () => {
+      const { container } = render(() => <Sparkline values={[1, 2, 3]} derivedCount={1} />);
+      const { derived, solid } = lines(container);
+      expect(derived).toBeNull();
+      expect(pts(solid)).toHaveLength(3);
+    });
+  });
 });
