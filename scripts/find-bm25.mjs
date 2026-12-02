@@ -14,6 +14,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripPreferClauses } from "./catalog.mjs";
+import { ensureCatalog } from "./catalog-ensure.mjs";
 import { tokenize, stem, readNeed, splitCamel } from "./find.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -76,6 +77,7 @@ if (isMain) {
   const query = argv
     .filter((a, i) => !a.startsWith("--") && i !== topIdx + 1)
     .join(" ");
+  ensureCatalog(root);
   const records = JSON.parse(readFileSync(join(root, "catalog.json"), "utf8"));
   const ranked = buildBm25(records).rank(query, top);
   if (argv.includes("--json"))

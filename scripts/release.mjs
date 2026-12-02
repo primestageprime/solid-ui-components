@@ -251,21 +251,12 @@ const changelogPreview = (body, version, date) => {
   return `+ ## ${version} — ${date}\n+\n${shown.map((l) => `+ ${l}`).join("\n")}${tail}`;
 };
 
-/**
- * Run `node scripts/catalog.mjs` (the `npm run catalog` command). It needs the
- * repo's devDependencies (typescript), so the release workflow runs `npm ci`
- * first when a release is owed.
- */
-const regenerateCatalog = () => {
-  const script = resolve(repoRoot, "scripts", "catalog.mjs");
-  if (!existsSync(script)) return { ok: false, why: `${script} is missing` };
-  try {
-    execFileSync(process.execPath, [script], { cwd: repoRoot, stdio: "inherit" });
-    return { ok: true };
-  } catch (error) {
-    return { ok: false, why: String(error?.message ?? error).split("\n")[0] };
-  }
-};
+// The release commit used to carry a regenerated catalog.json, because the
+// file was committed and CI's `catalog -- --check` compared against it. It is
+// generated and git-ignored as of 2026-12-02 (scripts/catalog-ensure.mjs), so
+// there is nothing for a release to regenerate or carry. catalog-index.md,
+// which DOES ship in the npm package, comes from `npm run build` — publish.yml
+// builds before it publishes.
 
 const main = (argv) => {
   const args = parseArgs(argv);
@@ -335,21 +326,7 @@ const main = (argv) => {
   if (lock.packages?.[""]) lock.packages[""].version = nextVersion;
   writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`);
 
-  // catalog.json embeds the version and each new entry's `since` (Unreleased
-  // becomes X.Y.0 at the roll), and CI's `catalog --check` compares against it,
-  // so the release commit must carry a regenerated one or its own CI fails
-  // health and publish is skipped. Regenerate AFTER the roll. On any failure put
-  // the three files back and exit non-zero: never leave a half-release.
-  const regen = regenerateCatalog();
-  if (!regen.ok) {
-    writeFileSync(args.changelogPath, originals.changelog);
-    writeFileSync(pkgPath, originals.pkg);
-    writeFileSync(lockPath, originals.lock);
-    console.error(`::error::catalog regeneration failed (${regen.why}); restored package.json, package-lock.json and CHANGELOG.md. Nothing released.`);
-    return 1;
-  }
-
-  console.log(`\nWrote package.json, package-lock.json, CHANGELOG.md and catalog.json at ${nextVersion}.`);
+  console.log(`\nWrote package.json, package-lock.json and CHANGELOG.md at ${nextVersion}.`);
   return 0;
 };
 

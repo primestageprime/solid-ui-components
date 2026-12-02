@@ -74,22 +74,6 @@ export const STAGES = [
     skipWhy: "needs a full coverage run; runs at the PR gate",
   },
   {
-    name: "catalog",
-    // Second command of ci.yml's `health` job. Cheap (no build, no tests), so
-    // it runs in EVERY tier.
-    ciJob: "health",
-    commands: [["npm", "run", "catalog", "--", "--check"]],
-    fast: true,
-    prePush: true,
-    remedy: [
-      "catalog.json is stale — COMPONENTS.md, CHANGELOG.md, dev/main.tsx or src/",
-      "changed without regenerating it. CI's health job and the pre-push hook",
-      "both refuse this.",
-      "",
-      "  npm run catalog     # regenerate, then commit catalog.json",
-    ],
-  },
-  {
     name: "build",
     ciJob: "build",
     commands: [["npm", "run", "build"]],

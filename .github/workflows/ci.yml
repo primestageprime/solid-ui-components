@@ -164,17 +164,13 @@ jobs:
       # imports the typescript compiler API.
       - run: npm ci --ignore-scripts
       - run: npm run health
-      # Component catalog (scripts/catalog.mjs) — a generated, COMMITTED
-      # index over every exported component/factory (depth, family,
-      # variantOf, COMPONENTS.md summary/useFor/notToBeConfusedWith), the
-      # discovery surface for `npm run find`. Unlike
-      # docs/usage-manifest.json (which compares against consumer repos
-      # this runner cannot see, hence pre-push WARN-only, see
-      # githooks/pre-push), catalog.json is built purely from THIS repo's
-      # own source — COMPONENTS.md, CHANGELOG.md, dev/main.tsx, src/ — so a
-      # stale copy is fully detectable in CI and gated here rather than
-      # left to a hook someone bypasses.
-      - run: npm run catalog -- --check
+      # The catalog freshness check USED TO BE HERE, and was the single
+      # largest cause of CI failures: 22 of the 43 failed runs between
+      # 2026-09-30 and 2026-12-02, nine of them on `main` itself. catalog.json
+      # is generated and git-ignored as of 2026-12-02, so there is no
+      # committed copy to be stale and nothing to check. Every reader builds
+      # it when it is missing or older than its inputs — see
+      # scripts/catalog-ensure.mjs.
 
   build:
     runs-on: ubuntu-latest

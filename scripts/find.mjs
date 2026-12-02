@@ -47,6 +47,7 @@
 //   node scripts/find.mjs "<need>" --no-lexicon # vocabulary words only (the pre-tuning ranker)
 // ============================================
 import { readFileSync, existsSync } from "node:fs";
+import { ensureCatalog } from "./catalog-ensure.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { length } from "./fn.mjs";
@@ -551,10 +552,11 @@ if (isMain) {
     );
     process.exit(2);
   }
-  if (!existsSync(CATALOG_PATH)) {
-    console.error("catalog.json does not exist — run `npm run catalog` first.");
-    process.exit(1);
-  }
+  // catalog.json is generated, not committed. Build it here rather than
+  // telling the caller to: a stale catalog ranked silently is worse than a
+  // missing one, because the agent then does not find a component that
+  // exists and builds it again (AGENT_GUIDE.md § The #1 Rule).
+  ensureCatalog(root);
   const out = find(query, {
     records: loadRecords(),
     vocab: loadTagVocabulary(root),
