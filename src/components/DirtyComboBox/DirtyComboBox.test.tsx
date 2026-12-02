@@ -290,7 +290,13 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     await tick();
     const row = live().querySelectorAll<HTMLElement>('[role="option"]')[2]!;
     expect(row.getAttribute("aria-disabled")).toBe("true");
-    expect(row.getAttribute("title")).toBe("Other baseline");
+    // Dropdown states the reason in a Tooltip and to a screen reader, never
+    // as a native `title`.
+    expect(row.hasAttribute("title")).toBe(false);
+    const describedBy = row.getAttribute("aria-describedby")!;
+    expect(document.getElementById(describedBy)?.textContent).toBe(
+      "Other baseline",
+    );
     row.click();
     expect(store().selectedId).toBe(PAYROLL_STORE.selectedId);
   });

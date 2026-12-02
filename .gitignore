@@ -24,3 +24,8 @@ coverage/
 # docs/adherence/README.md § "Why these two files are not committed".
 docs/adherence/OPEN_ITEMS.md
 docs/adherence/report.json
+
+# The design systems' live bundle: 1.7 MB, the same in every theme, and
+# rebuilt by `npm run design-system` (the publish steps run it first).
+# Committing it would grow git history with every component change.
+design-system/*/components/bundle.js
