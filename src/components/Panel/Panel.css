@@ -29,6 +29,24 @@
   padding: 24px;
 }
 
+/* frame={false}: no border, background, padding or corner decoration. The
+   doubled class outranks a theme's `.sui-panel` frame rule whatever the
+   stylesheet order. */
+.sui-panel.sui-panel--frameless {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+.sui-panel.sui-panel--frameless::before,
+.sui-panel.sui-panel--frameless::after,
+.sui-panel--frameless .sui-panel__corner-bl,
+.sui-panel--frameless .sui-panel__corner-br {
+  display: none;
+}
+
 /* Fill — the panel grows to its flex parent's height so the ScrollFillColumn
    content region takes the space left after the (optional) title, letting a
    flexible child (e.g. a container-sized chart) fill the panel vertically. The

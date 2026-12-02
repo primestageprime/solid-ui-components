@@ -34,3 +34,13 @@
 .sui-sparkline__end {
   r: 3;
 }
+
+/* width="fill": the strip is a block as wide as its container, and the line
+   keeps its stroke width while the svg stretches its viewBox. */
+.sui-sparkline--fill {
+  width: 100%;
+}
+.sui-sparkline--fill .sui-sparkline__line,
+.sui-sparkline--fill .sui-sparkline__rule {
+  vector-effect: non-scaling-stroke;
+}

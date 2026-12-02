@@ -234,4 +234,33 @@ describe("GroupedChipPicker", () => {
 		expect(after.indeterminate).toBe(false);
 		expect(after.checked).toBe(true);
 	});
+
+	it("sections: every group is a headed section with its count and chips; the boxes pick a group or all", () => {
+		const [picked, setPicked] = createSignal<readonly string[]>(["a1"]);
+		const { getByText, getByRole, queryByRole, getByLabelText } = render(() => (
+			<GroupedChipPicker
+				sections
+				allLabel="All metrics"
+				groups={GROUPS}
+				selectedGroups={[]}
+				selectedMembers={picked()}
+				onGroupToggle={() => {}}
+				onMemberToggle={(v) => setPicked((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]))}
+				onMembersSet={(values, on) =>
+					setPicked((cur) => (on ? [...new Set([...cur, ...values])] : cur.filter((x) => !values.includes(x))))
+				}
+			/>
+		));
+		expect(queryByRole("tablist")).toBeNull();
+		expect(getByText("All metrics (1/6)")).toBeTruthy();
+		expect(getByText("Alpha (1/2)")).toBeTruthy();
+		expect(getByText("Delta (0/2)")).toBeTruthy();
+		// Labels stay unsuffixed: each section names its own group.
+		expect(getByRole("group", { name: "Delta Members" }).textContent).toContain("one");
+		getByLabelText("Select every Delta member").click();
+		expect(getByText("Delta (2/2)")).toBeTruthy();
+		expect(getByText("All metrics (3/6)")).toBeTruthy();
+		getByText("b1").click();
+		expect(getByText("Beta (1/1)")).toBeTruthy();
+	});
 });
