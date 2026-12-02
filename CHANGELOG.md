@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.269.0 — 2026-12-02
+
 ### Added
 
 - **`DialCardStrip`** — new composite (Depth 3): a no-wrap strip of dial cards with one card open at a time. Opening a card slides the others out, rolls its columns out and zooms the shared axis (#329).

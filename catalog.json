@@ -619,7 +619,7 @@
     "useFor": null,
     "notes": "AmountSlotRow — a dial's amount line: 30px tall whatever it holds (the read-only figure or the field you type it in), centred, never wider than its column. Stated height, so a group column and a role column line up row by row (owner, 2026-12-02).",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.269.0",
     "file": "src/components/Layout/variants.ts",
     "line": 314
   },
@@ -11339,7 +11339,7 @@
     "useFor": null,
     "notes": "A no-wrap strip of dial cards, one open at a time. @example <DialCardStrip cards={cards()} scale={{ high: \"$80k\", mid: \"$60k\", low: \"$40k\" }} height={264} onZoom={setZoomed} card={(card, view) => <RoleCard card={card()} view={view} />} />",
     "showcase": "#/dial-card-strip",
-    "since": "Unreleased",
+    "since": "0.269.0",
     "file": "src/components/DialCardStrip/DialCardStrip.tsx",
     "line": 79
   },
@@ -11374,7 +11374,7 @@
     "useFor": null,
     "notes": "DialCardStripRow — a row of dial cards that NEVER WRAPS: one strip, set in a `ScrollXBox` so it scrolls sideways when it runs out of room (the approved payroll prototype, owner 2026-12-02). Cards stretch to the row's full height, 12px apart (the prototype's 10px, snapped to `md`).",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.269.0",
     "file": "src/components/Layout/variants.ts",
     "line": 256
   },
@@ -15623,7 +15623,7 @@
     "useFor": null,
     "notes": "A dial column's head count (the approved payroll prototype, owner 2026-12-02): up to 99, at least 1, frameless until hovered, a lone 1 hidden until its dial column is hovered or holds focus.",
     "showcase": "#/currency-input",
-    "since": "Unreleased",
+    "since": "0.269.0",
     "file": "src/components/CurrencyInput/sized.tsx",
     "line": 50
   },
@@ -15656,7 +15656,7 @@
     "useFor": null,
     "notes": "A DERIVED head count, read-only: a group's sum of its roles' heads (the approved payroll prototype, owner 2026-12-02). Plain text in the box and the typography of `HeadCountInput`'s figure (79×29, mono 12px, its last digit where the field's last digit sits), with no frame, no arrows and no tab stop. Pass `data-lone` while the count is 1: the figure then hides until its `data-reveal-host` ancestor (the dial column) is hovered or holds focus, as `HeadCountInput`'s does (Text.css).",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.269.0",
     "file": "src/components/Text/variants.ts",
     "line": 577
   },
@@ -22642,7 +22642,7 @@
     "useFor": null,
     "notes": "RoleDetailsDialog — the drop-in, with the prototype's words. @example <RoleDetailsDialog open={open()} role={{ name: \"Field tech\", min: 60_000, max: 75_000, group: \"\" }} groups={[{ id: \"ft\", name: \"Field Technicians\" }]} removed={false} focus=\"max\" onSave={save} onToggleRemoved={toggle} onClose={close} />",
     "showcase": "#/role-details-dialog",
-    "since": "Unreleased",
+    "since": "0.269.0",
     "file": "src/components/RoleDetailsDialog/RoleDetailsDialog.tsx",
     "line": 283
   },
@@ -23841,7 +23841,7 @@
     "useFor": null,
     "notes": "SelectableDialCardSurface — a `StripDialCardSurface` the reader selects with a press anywhere on it that is not one of its own controls (the approved payroll prototype's role card, owner 2026-12-02). Pass `active` while it is selected (the accent border and tint), `data-pass-through`, and put a `CardSelectButton` first inside it: the button covers the card behind the columns, so Tab reaches it and Enter or Space toggles it.",
     "showcase": "#/surface",
-    "since": "Unreleased",
+    "since": "0.269.0",
     "file": "src/components/Surface/variants.ts",
     "line": 245
   },
@@ -30001,7 +30001,7 @@
     "useFor": null,
     "notes": "A dial's name on TWO lines: centred, as typed, broken at spaces, cut with \"…\" after the second line (the approved payroll prototype, owner 2026-12-02). Pair it with a `Tooltip` holding the whole name, and a `TallNameSlotRow`.",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.269.0",
     "file": "src/components/Text/variants.ts",
     "line": 600
   },
