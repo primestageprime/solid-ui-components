@@ -288,6 +288,26 @@ export const ColumnToggleButton: Component<ButtonDataProps> = createButton({
   },
 });
 
+// Card select button — a ghost button that COVERS the card it is in, behind
+// the card's columns: the select toggle of a `SelectableDialCardSurface` (the
+// approved payroll prototype, owner 2026-12-02). The card must carry
+// `data-pass-through` (Button.css). Pass `aria-pressed` and a "Select X" /
+// "Deselect X" `aria-label`; it has no content of its own.
+export const CardSelectButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  class: "sui-btn--cover",
+  style: {
+    position: "absolute",
+    inset: "0",
+    "z-index": "-1",
+    padding: "0",
+    "border-width": "0",
+    "border-radius": "inherit",
+    "min-width": "0",
+  },
+});
+
 /**
  * A full-width small outlined button in a narrow column: an add panel's
  * "Person", "Group", "Unnamed" (the payroll role-card mockup, 2026-11-30).
