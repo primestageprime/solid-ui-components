@@ -38,6 +38,13 @@ const mount = (over: Partial<Parameters<typeof CalendarDayGrid>[0]> = {}) =>
 const cells = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>(".sui-cal-day-grid__cell")];
 
 describe("CalendarDayGrid", () => {
+  it("every cell carries its lane key in data-lane (the narrow form prints it before the tag, #4678)", () => {
+    const { container } = mount();
+    const lanes = cells(container).map((c) => c.getAttribute("data-lane"));
+    expect(lanes.length).toBeGreaterThan(0);
+    expect(lanes.every((l) => l !== null && l !== "")).toBe(true);
+  });
+
   it("renders one label per block and one cell per lane per block", () => {
     const { container } = mount();
     expect(container.querySelectorAll(".sui-cal-day-grid__block").length).toBe(2);

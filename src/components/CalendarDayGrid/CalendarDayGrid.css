@@ -20,6 +20,8 @@
   margin-left: var(--sui-space-2);
   padding-left: var(--sui-space-2);
   border-left: var(--sui-space-px) solid var(--sui-border-bright);
+  /* Its own inline-size container for the narrow form below. */
+  container-type: inline-size;
 }
 
 .sui-cal-day-grid__body {
@@ -216,4 +218,49 @@
 .sui-cal-day-grid__block .sui-cal-day-grid__now {
   left: 0;
   right: var(--sui-space-1);
+}
+
+/* Narrow form (diddit #4678). Under 420px of grid width three lanes beside a
+   12ch label leave about 70px per cell, which folds words mid-letter and clips
+   the tag. So: the heads row goes, each block's label becomes a line of its
+   own ("Morning 9–12"), and the lanes stack as full-width rows, each led by
+   the lane's name (from data-lane) so the cell still says whose it is. The
+   same 420px floor as a phone column's width; the desktop column never hits it. */
+@container (max-width: 420px) {
+  .sui-cal-day-grid__heads {
+    display: none;
+  }
+  .sui-cal-day-grid__row {
+    flex-wrap: wrap;
+  }
+  .sui-cal-day-grid__label {
+    flex: 1 1 100%;
+    width: auto;
+  }
+  .sui-cal-day-grid__block {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--sui-space-1-5);
+    justify-content: flex-start;
+  }
+  .sui-cal-day-grid__cell {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-1) var(--sui-space-1-5);
+    min-height: var(--sui-dense-row-min-h);
+    margin-left: var(--sui-space-1-5);
+  }
+  .sui-cal-day-grid__cell::before {
+    content: attr(data-lane);
+    flex: none;
+    min-width: 5ch;
+    font-weight: 600;
+    font-size: 0.85em;
+    color: var(--sui-text-secondary);
+  }
+  .sui-cal-day-grid__cell[data-state="n/a"] {
+    justify-content: flex-start;
+  }
 }

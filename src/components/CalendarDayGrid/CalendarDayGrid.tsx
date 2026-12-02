@@ -30,6 +30,12 @@
 // Monochrome by default (diddit #4675): `colored` (or an ancestor's
 // data-sui-color="on") brings back the accent on the current block and the
 // client slot hues on the tags.
+//
+// Narrow form (diddit #4678): the grid is its own inline-size container; under
+// 420px (a phone column: three lanes would get about 70px each and fold words
+// mid-letter) the heads row hides and each block becomes its label line
+// followed by one full-width row per lane, the lane's name drawn from
+// `data-lane` in front of the tag, so every cell carries its lane in text.
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import { ClientTag } from "../Badge/ClientTag";
@@ -156,7 +162,7 @@ export const CalendarDayGrid: Component<CalendarDayGridProps> = (props) => {
                       <Show
                         when={kind() === "current"}
                         fallback={
-                          <div class="sui-cal-day-grid__cell" data-state={kind()} title={title()}>
+                          <div class="sui-cal-day-grid__cell" data-state={kind()} data-lane={lane.key} title={title()}>
                             {body()}
                           </div>
                         }
