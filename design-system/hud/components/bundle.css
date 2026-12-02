@@ -7364,6 +7364,13 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke-dasharray: 2 3;
 }
 
+/* derivedCount: the leading derived values draw dashed in the muted text
+   colour; this rule wins over the stroke attribute the prop sets. */
+.sui-sparkline__line--derived {
+  stroke: var(--sui-text-muted);
+  stroke-dasharray: 3 3;
+}
+
 /* The end dot: the last value, in the line's colour. It overhangs the rect's
    right edge by its radius, so the svg must not clip. */
 .sui-sparkline svg {
