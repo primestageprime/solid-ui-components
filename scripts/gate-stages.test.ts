@@ -122,10 +122,17 @@ describe("planStages tiers", () => {
     }
   });
 
-  it("--pre-push: lint, typecheck, affected tests, catalog, usage-manifest", () => {
+  it("--pre-push: lint, typecheck, affected tests, health, catalog, usage-manifest", () => {
     const plan = planStages({ prePush: true });
-    expect(names(plan, "run")).toEqual(["test", "lint", "typecheck", "catalog", "usage-manifest"]);
-    expect(names(plan, "skip")).toEqual(["health", "build", "bundle-budget"]);
+    expect(names(plan, "run")).toEqual([
+      "test",
+      "lint",
+      "typecheck",
+      "health",
+      "catalog",
+      "usage-manifest",
+    ]);
+    expect(names(plan, "skip")).toEqual(["build", "bundle-budget"]);
     expect(plan.find((p) => p.stage.name === "test")?.mode).toBe("affected");
     for (const p of plan.filter((x) => x.action === "skip")) expect(p.why).toMatch(/^--pre-push: /);
   });
@@ -165,7 +172,7 @@ describe("profiles are compositions of stages", () => {
     const push = planStages({ prePush: true });
     expect(names(speed, (p) => p.action === "run")).toEqual(names(push, (p) => p.action === "run"));
     expect(speed.map((p) => p.mode)).toEqual(push.map((p) => p.mode));
-    expect(names(speed, (p) => p.deferred === true)).toEqual(["health", "build", "bundle-budget"]);
+    expect(names(speed, (p) => p.deferred === true)).toEqual(["build", "bundle-budget"]);
   });
 
   it("a named stage runs alone and in full, whatever the profile", () => {
@@ -225,8 +232,8 @@ describe("ledgerCalls", () => {
 
   it("a passing speed run defers the full test suite and every stage it left out", () => {
     const calls = ledgerCalls(rows(planStages({ profile: "speed" })), { profile: "speed", passed: true });
-    expect(calls.defer).toEqual(["test", "health", "build", "bundle-budget"]);
-    expect(calls.settle).toEqual(["lint", "typecheck", "catalog", "usage-manifest"]);
+    expect(calls.defer).toEqual(["test", "build", "bundle-budget"]);
+    expect(calls.settle).toEqual(["lint", "typecheck", "health", "catalog", "usage-manifest"]);
   });
 
   it("a failing speed run defers nothing", () => {
@@ -243,7 +250,7 @@ describe("ledgerCalls", () => {
 
   it("the push tier never settles its affected-only test run", () => {
     const calls = ledgerCalls(rows(planStages({ prePush: true })), { profile: null, passed: true });
-    expect(calls.settle).toEqual(["lint", "typecheck", "catalog", "usage-manifest"]);
+    expect(calls.settle).toEqual(["lint", "typecheck", "health", "catalog", "usage-manifest"]);
     expect(calls.defer).toEqual([]);
   });
 
