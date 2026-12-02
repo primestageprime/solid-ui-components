@@ -357,3 +357,22 @@ export const LinkIconButton: Component<ButtonDataProps> = createButton({
     flex: "none",
   },
 });
+
+// Row toggle — a whole row that opens and closes the detail under it (an
+// expandable breakdown row). Full width, left-aligned, no box, the row's own
+// text colour, 44px touch height. Pass `aria-expanded` and the row's content
+// as children. See BreakdownRow.
+export const RowToggleButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  casing: "normal",
+  style: {
+    width: "100%",
+    display: "block",
+    "text-align": "left",
+    padding: "12px 14px",
+    "min-height": "44px",
+    "white-space": "normal",
+    border: "none",
+    color: "inherit",
+  },
+});

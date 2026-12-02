@@ -1003,6 +1003,44 @@
     "line": 147
   },
   {
+    "name": "AreaSparkline",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Sparkline",
+    "tags": [
+      "shows:sparkline",
+      "does:view",
+      "data:series",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSparkline",
+      "overrides": "{\n  width: \"fill\",\n  height: 80,\n  area: true,\n}"
+    },
+    "overrides": [
+      "mode",
+      "color",
+      "width",
+      "height",
+      "area",
+      "endDot",
+      "floorColor",
+      "goalColor"
+    ],
+    "dataProps": "SparklineDataProps",
+    "summary": "An AREA strip as wide as its container and 80px tall: one series over time with a light wash under the line, no axes.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "An AREA strip as wide as its container and 80px tall: one series over time with a light wash under the line, no axes. The headline trend of a balance page (net worth over the pull days).",
+    "showcase": "#/sparkline",
+    "since": "0.274.0",
+    "file": "src/components/Sparkline/variants.ts",
+    "line": 10
+  },
+  {
     "name": "AssigneeIcon",
     "depth": 1,
     "kind": "primitive",
@@ -1175,6 +1213,39 @@
     "line": 170
   },
   {
+    "name": "BalanceFigure",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"value\",\n  as: \"div\",\n  style: { ...TABULAR, \"font-size\": \"1.5rem\", \"font-weight\": \"700\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A card's figure: 24px bold tabular (an account balance).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A card's figure: 24px bold tabular (an account balance). Pass `tone=\"danger\"` when the balance is below zero.",
+    "showcase": "#/text",
+    "since": "0.274.0",
+    "file": "src/components/Text/figureVariants.ts",
+    "line": 19
+  },
+  {
     "name": "BalanceReviewChart",
     "depth": 2,
     "kind": "composite",
@@ -1204,6 +1275,35 @@
     "since": "0.216.0",
     "file": "src/components/BalanceReviewChart/BalanceReviewChart.tsx",
     "line": 146
+  },
+  {
+    "name": "BalanceTile",
+    "depth": 3,
+    "kind": "composite",
+    "family": "BalanceTile",
+    "tags": [
+      "shows:card",
+      "shows:money",
+      "shows:bar",
+      "shows:legend",
+      "does:view",
+      "data:scalar",
+      "role:cell"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 3).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "account tiles.",
+    "notes": null,
+    "showcase": "#/balance-tile",
+    "since": "0.274.0",
+    "file": "src/components/BalanceTile/BalanceTile.tsx",
+    "line": 40
   },
   {
     "name": "BandedCompactChart",
@@ -1840,7 +1940,7 @@
     "showcase": "#/bottom-sheet",
     "since": "0.41.0",
     "file": "src/components/BottomSheet/BottomSheet.tsx",
-    "line": 41
+    "line": 51
   },
   {
     "name": "BottomTabBar",
@@ -1940,6 +2040,103 @@
     "since": "0.204.0",
     "file": "src/components/SvgMarks/BoxRing.tsx",
     "line": 27
+  },
+  {
+    "name": "BreakdownLinesStack",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  gap: \"sm\",\n  style: { padding: \"0 14px 12px\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "BreakdownLinesStack — the opened detail under a `BreakdownRow` header: an `sm` column inset to line up with the header's 14px side padding, with 12px under the last line.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "BreakdownLinesStack — the opened detail under a `BreakdownRow` header: an `sm` column inset to line up with the header's 14px side padding, with 12px under the last line. `BreakdownRow` draws it.",
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 1472
+  },
+  {
+    "name": "BreakdownRow",
+    "depth": 3,
+    "kind": "composite",
+    "family": "BreakdownRow",
+    "tags": [
+      "shows:list",
+      "shows:bar",
+      "shows:money",
+      "does:expand",
+      "does:collapse",
+      "data:grouped",
+      "role:row"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 3).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a fund summed across accounts. Not for: a hierarchy deeper than one level (use `TreeTable`).",
+    "notes": null,
+    "showcase": "#/breakdown-row",
+    "since": "0.274.0",
+    "file": "src/components/BreakdownRow/BreakdownRow.tsx",
+    "line": 58
+  },
+  {
+    "name": "BreakdownRowGrid",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:grid",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createGrid",
+      "overrides": "{\n  columns: \"180px minmax(0, 1fr) 120px 56px\",\n  gap: \"md\",\n  align: \"center\",\n}"
+    },
+    "overrides": [
+      "columns",
+      "gap",
+      "align"
+    ],
+    "dataProps": "GridDataProps",
+    "summary": "BreakdownRowGrid — the header line of an expandable breakdown row: a 180px name column, a growing bar column, a 120px value column and a 56px share column, centred on one line at the `md` (12px) step.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "BreakdownRowGrid — the header line of an expandable breakdown row: a 180px name column, a growing bar column, a 120px value column and a 56px share column, centred on one line at the `md` (12px) step. `BreakdownRow` draws it.",
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 1463
   },
   {
     "name": "BucketQueue",
@@ -2719,7 +2916,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 163
+    "line": 168
   },
   {
     "name": "CenteredWrapRow",
@@ -2755,6 +2952,39 @@
     "since": null,
     "file": "src/components/Layout/variants.ts",
     "line": 569
+  },
+  {
+    "name": "ChangeLine",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"label\",\n  as: \"div\",\n  style: { \"font-size\": \"0.875rem\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A change line under a figure: 14px semibold, coloured by `tone` (\"▲ $1,234.00 (+2.1%) in the last 90 days\").",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A change line under a figure: 14px semibold, coloured by `tone` (\"▲ $1,234.00 (+2.1%) in the last 90 days\").",
+    "showcase": "#/text",
+    "since": "0.274.0",
+    "file": "src/components/Text/figureVariants.ts",
+    "line": 27
   },
   {
     "name": "ChangeRenderer",
@@ -3923,7 +4153,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 101
+    "line": 106
   },
   {
     "name": "CompactCurrencyMutationSliders",
@@ -4294,6 +4524,39 @@
     "since": null,
     "file": "src/components/Chart/PinMarkers.variants.ts",
     "line": 10
+  },
+  {
+    "name": "CompactProportionBar",
+    "depth": 2,
+    "kind": "variant",
+    "family": "ProportionBar",
+    "tags": [
+      "shows:bar",
+      "shows:legend",
+      "does:view",
+      "data:list",
+      "role:section"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createProportionBar",
+      "overrides": "{\n  thickness: \"sm\",\n  named: 4,\n}"
+    },
+    "overrides": [
+      "thickness",
+      "named"
+    ],
+    "dataProps": "ProportionBarDataProps",
+    "summary": "The split inside a card: a 10px bar and a legend naming the largest four parts, then \"+N more\" (holdings in an account).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The split inside a card: a 10px bar and a legend naming the largest four parts, then \"+N more\" (holdings in an account).",
+    "showcase": "#/proportion-bar",
+    "since": "0.274.0",
+    "file": "src/components/ProportionBar/variants.ts",
+    "line": 15
   },
   {
     "name": "CompactSurface",
@@ -4760,7 +5023,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 154
+    "line": 159
   },
   {
     "name": "ContinuousMarkedSlider",
@@ -5042,7 +5305,7 @@
     "useFor": null,
     "notes": "Count-slot ghost button — the 18×18 glyph button beside a dial card's head count (a role's split button, the approved payroll prototype, version 82, owner 2026-12-02): as tall as the count row, so it never moves the row.",
     "showcase": "#/button",
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Button/variants.ts",
     "line": 147
   },
@@ -8077,6 +8340,36 @@
     "line": 69
   },
   {
+    "name": "createProportionBar",
+    "depth": 2,
+    "kind": "factory",
+    "family": "ProportionBar",
+    "tags": [
+      "shows:bar",
+      "shows:legend",
+      "does:view",
+      "data:list",
+      "role:section"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "thickness",
+      "named"
+    ],
+    "dataProps": "ProportionBarDataProps",
+    "summary": "Composite (Depth 2). Factory behind `ProportionBar`'s curried variants; bakes `thickness`, `named`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": "#/proportion-bar",
+    "since": null,
+    "file": "src/components/ProportionBar/ProportionBar.tsx",
+    "line": 80
+  },
+  {
     "name": "createRangeAmountGroup",
     "depth": 2,
     "kind": "factory",
@@ -8447,6 +8740,35 @@
     "line": 207
   },
   {
+    "name": "createSignedText",
+    "depth": 2,
+    "kind": "factory",
+    "family": "SignedText",
+    "tags": [
+      "shows:text",
+      "shows:number",
+      "does:view",
+      "data:scalar",
+      "role:inline"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "size"
+    ],
+    "dataProps": "SignedTextDataProps",
+    "summary": "Composite (Depth 2). Factory behind `SignedText`'s curried variants; bakes `size`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": "#/signed-text",
+    "since": null,
+    "file": "src/components/SignedText/SignedText.tsx",
+    "line": 45
+  },
+  {
     "name": "createSlider",
     "depth": 1,
     "kind": "factory",
@@ -8629,6 +8951,41 @@
     "line": 81
   },
   {
+    "name": "createSparkline",
+    "depth": 0,
+    "kind": "factory",
+    "family": "Sparkline",
+    "tags": [
+      "shows:sparkline",
+      "does:view",
+      "data:series",
+      "role:inline"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "mode",
+      "color",
+      "width",
+      "height",
+      "area",
+      "endDot",
+      "floorColor",
+      "goalColor"
+    ],
+    "dataProps": "SparklineDataProps",
+    "summary": "Atomic (Depth 1). Factory behind `Sparkline`'s curried variants; bakes `mode`, `color`, `width`, `height`, `area`, `endDot`, `floorColor`, `goalColor`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": "#/sparkline",
+    "since": "0.274.0",
+    "file": "src/components/Sparkline/Sparkline.tsx",
+    "line": 258
+  },
+  {
     "name": "createStack",
     "depth": 0,
     "kind": "factory",
@@ -8659,6 +9016,38 @@
     "since": "0.46.0",
     "file": "src/components/Layout/Stack.tsx",
     "line": 78
+  },
+  {
+    "name": "createStackedProgressBar",
+    "depth": 1,
+    "kind": "factory",
+    "family": "Progress",
+    "tags": [
+      "shows:progress",
+      "shows:bar",
+      "does:view",
+      "data:grouped",
+      "data:list",
+      "role:inline"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "direction",
+      "background",
+      "style"
+    ],
+    "dataProps": "StackedProgressBarDataProps",
+    "summary": "Multi-segment progress bar. Factory behind `StackedProgressBar`'s curried variants; bakes `direction`, `background`, `style`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Progress/StackedProgressBar.tsx",
+    "line": 113
   },
   {
     "name": "createStackedTimelineChart",
@@ -8916,7 +9305,7 @@
     "showcase": "#/surface",
     "since": "0.78.1",
     "file": "src/components/Surface/Surface.tsx",
-    "line": 139
+    "line": 148
   },
   {
     "name": "createSwimlaneChart",
@@ -10215,7 +10604,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 81
+    "line": 86
   },
   {
     "name": "DangerTitle",
@@ -11485,7 +11874,7 @@
     "showcase": "#/surface",
     "since": "0.264.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 233
+    "line": 238
   },
   {
     "name": "DialEmptyBox",
@@ -11916,7 +12305,7 @@
     "useFor": null,
     "notes": "A dial card's total (\"$142k\"): 14px bold mono on an 18px line, 6px in from each side, in the primary colour (the approved payroll prototype, version 82, owner 2026-12-02). The SAME figure on a role card and a group card; pass `tone=\"warning\"` when the role is off range. `SliderField size=\"total\"` is its typed twin.",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Text/variants.ts",
     "line": 699
   },
@@ -13780,7 +14169,7 @@
     "useFor": null,
     "notes": "FillDialStripFrame — a `DialStripFrame` that FILLS a parent of definite height instead of standing 600px tall (the approved payroll prototype, version 82): its parts 6px apart (`--sui-space-1-5`), the strip taking the height left. Put it in the changes panel; the dials take the spare height.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 421
   },
@@ -14446,6 +14835,48 @@
     "line": 83
   },
   {
+    "name": "FlushCardSurface",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Surface",
+    "tags": [
+      "shows:panel",
+      "does:view",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSurface",
+      "overrides": "{ padding: \"none\", radius: \"md\" }"
+    },
+    "overrides": [
+      "padding",
+      "radius",
+      "bg",
+      "borderColor",
+      "interactive",
+      "shadow",
+      "direction",
+      "align",
+      "gap",
+      "minWidth",
+      "maxWidth"
+    ],
+    "dataProps": "SurfaceDataProps",
+    "summary": "FlushCardSurface — a rounded card with no padding: its first child is a full-bleed control (a `RowToggleButton`) that owns its own inset.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "FlushCardSurface — a rounded card with no padding: its first child is a full-bleed control (a `RowToggleButton`) that owns its own inset. `BreakdownRow`.",
+    "showcase": "#/surface",
+    "since": "0.274.0",
+    "file": "src/components/Surface/variants.ts",
+    "line": 35
+  },
+  {
     "name": "FocusLabelBand",
     "depth": 1,
     "kind": "primitive",
@@ -14543,7 +14974,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 142
+    "line": 147
   },
   {
     "name": "FormulaCaption",
@@ -15828,6 +16259,72 @@
     "line": 577
   },
   {
+    "name": "HeadlineFigure",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"value\",\n  as: \"div\",\n  style: { ...TABULAR, \"font-size\": \"2.5rem\", \"font-weight\": \"700\", \"line-height\": \"1.1\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "The page's headline figure: 40px bold tabular (net worth).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The page's headline figure: 40px bold tabular (net worth).",
+    "showcase": "#/text",
+    "since": "0.274.0",
+    "file": "src/components/Text/figureVariants.ts",
+    "line": 11
+  },
+  {
+    "name": "HeadlineProportionBar",
+    "depth": 2,
+    "kind": "variant",
+    "family": "ProportionBar",
+    "tags": [
+      "shows:bar",
+      "shows:legend",
+      "does:view",
+      "data:list",
+      "role:section"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createProportionBar",
+      "overrides": "{\n  thickness: \"md\",\n}"
+    },
+    "overrides": [
+      "thickness",
+      "named"
+    ],
+    "dataProps": "ProportionBarDataProps",
+    "summary": "The headline split of a total: a 16px bar and a legend naming every part (net worth by class, an owed class as danger text).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The headline split of a total: a 16px bar and a legend naming every part (net worth by class, an owed class as danger text).",
+    "showcase": "#/proportion-bar",
+    "since": "0.274.0",
+    "file": "src/components/ProportionBar/variants.ts",
+    "line": 9
+  },
+  {
     "name": "HeartbeatSparkline",
     "depth": 1,
     "kind": "primitive",
@@ -16994,7 +17491,7 @@
     "showcase": "#/surface",
     "since": "0.118.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 194
+    "line": 199
   },
   {
     "name": "IndentedGhostRow",
@@ -17236,7 +17733,7 @@
     "showcase": "#/surface",
     "since": "0.225.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 54
+    "line": 59
   },
   {
     "name": "InfoTitle",
@@ -17567,7 +18064,7 @@
     "showcase": "#/surface",
     "since": "0.103.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 45
+    "line": 50
   },
   {
     "name": "IntervalInput",
@@ -17638,7 +18135,7 @@
     "showcase": "#/surface",
     "since": "0.185.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 93
+    "line": 98
   },
   {
     "name": "Kbd",
@@ -18123,7 +18620,7 @@
     "showcase": "#/legend",
     "since": "0.66.0",
     "file": "src/components/Legend/Legend.tsx",
-    "line": 85
+    "line": 92
   },
   {
     "name": "LevelsRailChart",
@@ -20131,7 +20628,7 @@
     "showcase": "#/surface",
     "since": "0.129.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 111
+    "line": 116
   },
   {
     "name": "NoteText",
@@ -20206,7 +20703,7 @@
     "showcase": "#/surface",
     "since": "0.112.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 208
+    "line": 213
   },
   {
     "name": "NotificationCenter",
@@ -21624,7 +22121,7 @@
     "showcase": "#/surface",
     "since": "0.113.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 173
+    "line": 178
   },
   {
     "name": "PopoverTooltip",
@@ -21965,6 +22462,41 @@
     "line": 30
   },
   {
+    "name": "ProportionStrip",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Progress",
+    "tags": [
+      "shows:progress",
+      "shows:bar",
+      "does:view",
+      "data:grouped",
+      "data:list",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStackedProgressBar",
+      "overrides": "{\n    background: \"transparent\",\n    style: { height: \"16px\", \"border-radius\": \"8px\" },\n  }"
+    },
+    "overrides": [
+      "direction",
+      "background",
+      "style"
+    ],
+    "dataProps": "StackedProgressBarDataProps",
+    "summary": "A whole cut into its parts: a 16px fully-rounded bar on no track, one segment per part, width = the part's share.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A whole cut into its parts: a 16px fully-rounded bar on no track, one segment per part, width = the part's share. The headline split of a total (net worth by class). Pair it with a `Legend` — `ProportionBar` does.",
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Progress/variants.ts",
+    "line": 13
+  },
+  {
     "name": "QuadrantGrid",
     "depth": 2,
     "kind": "composite",
@@ -22116,6 +22648,34 @@
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
     "line": 438
+  },
+  {
+    "name": "RangedSparkline",
+    "depth": 2,
+    "kind": "composite",
+    "family": "RangedSparkline",
+    "tags": [
+      "shows:sparkline",
+      "shows:text",
+      "does:view",
+      "does:select",
+      "data:time-series",
+      "role:section"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 2).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a headline trend with a range switch. Not for: a chart with axes (use `BandedDetailChart`).",
+    "notes": null,
+    "showcase": "#/ranged-sparkline",
+    "since": "0.274.0",
+    "file": "src/components/RangedSparkline/RangedSparkline.tsx",
+    "line": 36
   },
   {
     "name": "RateDial",
@@ -22874,6 +23434,40 @@
     "since": "0.231.0",
     "file": "src/components/Card/RowCard.tsx",
     "line": 26
+  },
+  {
+    "name": "RowToggleButton",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Button",
+    "tags": [
+      "shows:button",
+      "shows:icon",
+      "does:click",
+      "does:submit",
+      "data:scalar",
+      "role:control"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createButton",
+      "overrides": "{\n  variant: \"ghost\",\n  casing: \"normal\",\n  style: {\n    width: \"100%\",\n    display: \"block\",\n    \"text-align\": \"left\",\n    padding: \"12px 14px\",\n    \"min-height\": \"44px\",\n    \"white-space\": \"normal\",\n    border: \"none\",\n    color: \"inherit\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "size"
+    ],
+    "dataProps": "ButtonDataProps",
+    "summary": "Row toggle — a whole row that opens and closes the detail under it (an expandable breakdown row).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Row toggle — a whole row that opens and closes the detail under it (an expandable breakdown row). Full width, left-aligned, no box, the row's own text colour, 44px touch height. Pass `aria-expanded` and the row's content as children. See BreakdownRow.",
+    "showcase": "#/button",
+    "since": "0.274.0",
+    "file": "src/components/Button/variants.ts",
+    "line": 365
   },
   {
     "name": "RuledDialStack",
@@ -24010,7 +24604,7 @@
     "showcase": "#/surface",
     "since": "0.269.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 247
+    "line": 252
   },
   {
     "name": "SelectableTable",
@@ -24418,6 +25012,70 @@
     "since": "0.212.0",
     "file": "src/components/SignedAreaChart/SignedAreaChart.tsx",
     "line": 59
+  },
+  {
+    "name": "SignedChangeLine",
+    "depth": 2,
+    "kind": "variant",
+    "family": "SignedText",
+    "tags": [
+      "shows:text",
+      "shows:number",
+      "does:view",
+      "data:scalar",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSignedText",
+      "overrides": "{ size: \"change\" }"
+    },
+    "overrides": [
+      "size"
+    ],
+    "dataProps": "SignedTextDataProps",
+    "summary": "The change line under a headline figure, coloured by the change's sign: `<SignedChangeLine value={delta}>▲ $1,234.00 (+2.1%) in the last 90 days</SignedChangeLine>`",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The change line under a headline figure, coloured by the change's sign: `<SignedChangeLine value={delta}>▲ $1,234.00 (+2.1%) in the last 90 days</SignedChangeLine>`",
+    "showcase": "#/signed-text",
+    "since": "0.274.0",
+    "file": "src/components/SignedText/variants.ts",
+    "line": 9
+  },
+  {
+    "name": "SignedShare",
+    "depth": 2,
+    "kind": "variant",
+    "family": "SignedText",
+    "tags": [
+      "shows:text",
+      "shows:number",
+      "does:view",
+      "data:scalar",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSignedText",
+      "overrides": "{ size: \"share\" }"
+    },
+    "overrides": [
+      "size"
+    ],
+    "dataProps": "SignedTextDataProps",
+    "summary": "A small signed figure beside a value (a gain percent), muted when the number is unknown: `<SignedShare value={gain}>{gainText}</SignedShare>`",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A small signed figure beside a value (a gain percent), muted when the number is unknown: `<SignedShare value={gain}>{gainText}</SignedShare>`",
+    "showcase": "#/signed-text",
+    "since": "0.274.0",
+    "file": "src/components/SignedText/variants.ts",
+    "line": 13
   },
   {
     "name": "SimpleGrowthStrip",
@@ -25503,8 +26161,17 @@
     ],
     "tagsSource": "own",
     "variantOf": null,
-    "overrides": null,
-    "dataProps": null,
+    "overrides": [
+      "mode",
+      "color",
+      "width",
+      "height",
+      "area",
+      "endDot",
+      "floorColor",
+      "goalColor"
+    ],
+    "dataProps": "SparklineDataProps",
     "summary": "Atomic (Depth 1).",
     "summarySource": "components-md",
     "preferFirst": null,
@@ -25514,7 +26181,7 @@
     "showcase": "#/sparkline",
     "since": "0.105.0",
     "file": "src/components/Sparkline/Sparkline.tsx",
-    "line": 120
+    "line": 126
   },
   {
     "name": "SparseTimelineBar",
@@ -25586,7 +26253,7 @@
     "showcase": "#/surface",
     "since": "0.216.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 219
+    "line": 224
   },
   {
     "name": "SplitQueueList",
@@ -25759,7 +26426,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 131
+    "line": 136
   },
   {
     "name": "StackedAreaSeries",
@@ -25803,8 +26470,12 @@
     ],
     "tagsSource": "own",
     "variantOf": null,
-    "overrides": null,
-    "dataProps": null,
+    "overrides": [
+      "direction",
+      "background",
+      "style"
+    ],
+    "dataProps": "StackedProgressBarDataProps",
     "summary": "Multi-segment progress bar.",
     "summarySource": "components-md",
     "preferFirst": null,
@@ -25985,6 +26656,34 @@
     "since": "0.207.0",
     "file": "src/components/Strips/variants.ts",
     "line": 40
+  },
+  {
+    "name": "StatHeadline",
+    "depth": 3,
+    "kind": "composite",
+    "family": "StatHeadline",
+    "tags": [
+      "shows:number",
+      "shows:money",
+      "shows:text",
+      "does:view",
+      "data:scalar",
+      "role:header"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 3).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the one figure a page leads with. Not for: a row of KPI cards (use `MetricCard`).",
+    "notes": null,
+    "showcase": "#/stat-headline",
+    "since": "0.274.0",
+    "file": "src/components/StatHeadline/StatHeadline.tsx",
+    "line": 28
   },
   {
     "name": "StaticSplitLayout",
@@ -26546,7 +27245,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 236
   },
@@ -26578,7 +27277,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 227
   },
@@ -26610,7 +27309,7 @@
     "useFor": null,
     "notes": "StripCountRow — the head-count row: 18px, 2px below the name and pulled 5px into the dial's top inset. Its two slots are placed against the dial's line, the column's centre: the count field ENDS `HEAD_ONES_CENTER` right of it, so its ones digit sits on the line, and the action slot (the split button) starts `HEAD_ACTION_GAP` after the field.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 217
   },
@@ -26652,9 +27351,9 @@
     "useFor": null,
     "notes": "StripDialCardSurface — a `DialCardSurface` as tall as the strip it stands in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`). 4px padding inside its 1px border (`STRIP_CARD_PADDING`, the approved payroll prototype, version 82).",
     "showcase": "#/surface",
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 265
+    "line": 270
   },
   {
     "name": "StripedTable",
@@ -26717,7 +27416,7 @@
     "useFor": null,
     "notes": "StripFooterRow — the round buttons at the bottom of a 36px row: a 6px gap above the 30px buttons.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 273
   },
@@ -26752,7 +27451,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 194
   },
@@ -26787,7 +27486,7 @@
     "useFor": null,
     "notes": "StripReadoutRow — ONE muted line under the dial, at the row's bottom. The off-range tag takes the line's place when the role is off range.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 247
   },
@@ -26820,7 +27519,7 @@
     "useFor": null,
     "notes": "The ONE muted line under a filling dial (\"2 × $71k\"): 11px mono on a 15px line, cut with \"…\" in its column (the approved payroll prototype, version 82, owner 2026-12-02). Sits in a `StripReadoutRow`.",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Text/variants.ts",
     "line": 682
   },
@@ -26852,7 +27551,7 @@
     "useFor": null,
     "notes": "StripScaleBox / StripScaleTrackStack — the shared axis of a strip: a 40px column as tall as the cards, its figures in a stretch that starts and ends where the dials do (`DialScale` states the two offsets from stripRows.ts). The figures sit 2px in from the stretch's ends, so a 14px line is centred on the track's 9px inset.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 284
   },
@@ -26887,7 +27586,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 293
   },
@@ -26922,7 +27621,7 @@
     "useFor": null,
     "notes": "StripTotalRow — the total, or the field it is typed in, on one 18px row.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 260
   },
@@ -27160,7 +27859,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 75
+    "line": 80
   },
   {
     "name": "SuccessTag",
@@ -27420,7 +28119,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 36
+    "line": 41
   },
   {
     "name": "Tabs",
@@ -27456,6 +28155,39 @@
     "since": "0.52.0",
     "file": "src/components/Tabs/variants.ts",
     "line": 12
+  },
+  {
+    "name": "TabularBody",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"body\",\n  style: { ...TABULAR, color: \"var(--sui-text-primary)\", \"white-space\": \"nowrap\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A money value in a row: body size, primary colour, tabular, one line.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A money value in a row: body size, primary colour, tabular, one line.",
+    "showcase": "#/text",
+    "since": "0.274.0",
+    "file": "src/components/Text/figureVariants.ts",
+    "line": 34
   },
   {
     "name": "TagCell",
@@ -27617,7 +28349,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.272.0",
     "file": "src/components/Layout/variants.ts",
     "line": 203
   },
@@ -28067,6 +28799,41 @@
     "line": 20
   },
   {
+    "name": "ThinProportionStrip",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Progress",
+    "tags": [
+      "shows:progress",
+      "shows:bar",
+      "does:view",
+      "data:grouped",
+      "data:list",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStackedProgressBar",
+      "overrides": "{\n    background: \"transparent\",\n    style: { height: \"10px\", \"border-radius\": \"5px\" },\n  }"
+    },
+    "overrides": [
+      "direction",
+      "background",
+      "style"
+    ],
+    "dataProps": "StackedProgressBarDataProps",
+    "summary": "`ProportionStrip` at 10px: the split inside a card (holdings in an account, the accounts that hold one fund).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "`ProportionStrip` at 10px: the split inside a card (holdings in an account, the accounts that hold one fund).",
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Progress/variants.ts",
+    "line": 21
+  },
+  {
     "name": "ThreePanelLayout",
     "depth": 1,
     "kind": "primitive",
@@ -28293,7 +29060,7 @@
     "showcase": "#/surface",
     "since": "0.243.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 63
+    "line": 68
   },
   {
     "name": "TightCenteredColumn",
@@ -30197,7 +30964,7 @@
     "showcase": "#/surface",
     "since": "0.127.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 69
+    "line": 74
   },
   {
     "name": "WarningTitle",
@@ -30331,7 +31098,7 @@
     "showcase": "#/surface",
     "since": "0.129.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 121
+    "line": 126
   },
   {
     "name": "WideCardGrid",

@@ -108,6 +108,17 @@
   min-height: 0;
 }
 
+/* fill: the sheet takes its full height and the body hands it to one child,
+   which owns its scroll (two lists side by side, each scrolling). */
+.sui-bottom-sheet--fill {
+  height: 60%;
+}
+.sui-bottom-sheet--fill .sui-bottom-sheet__body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 /* The body takes focus only when it holds nothing focusable
    (hooks/initialFocus); it draws no ring for that. */
 .sui-bottom-sheet__body:focus {
