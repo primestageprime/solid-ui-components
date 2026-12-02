@@ -84,15 +84,12 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	/** The card whose own columns are rolled out, or `null`. */
 	const [rolled, setRolled] = createSignal<string | null>(null);
 	let busy = false;
-	const timers = new Set<ReturnType<typeof setTimeout>>();
+	/** The one pending step: a sequence runs one step at a time. */
+	let timer: ReturnType<typeof setTimeout> | undefined;
 	const after = (fn: () => void): void => {
-		const timer = setTimeout(() => {
-			timers.delete(timer);
-			fn();
-		}, STRIP_STEP_MS);
-		timers.add(timer);
+		timer = setTimeout(fn, STRIP_STEP_MS);
 	};
-	onCleanup(() => timers.forEach(clearTimeout));
+	onCleanup(() => clearTimeout(timer));
 
 	const toggle = (id: string): void => {
 		if (busy) return;

@@ -285,45 +285,47 @@
 }
 
 /* ── The range caps (`onRangeEdge`, owner 2026-12-02) ────────────────────
-   A 30×12 press target centred on the track at each end of the range box,
-   above the drag surface so a press lands on the cap. It draws a short bar
-   that widens and takes the accent on hover and focus. Its y is the one
-   custom property the component sets per cap. */
-.sui-marked-slider__cap {
+   An SVG overlay of two caps (caps.tsx), above the drag surface. The overlay
+   takes no pointer; each cap does, through its 30×12 hit box. A cap draws a
+   short bar that widens and takes the accent on hover and focus. */
+.sui-marked-slider__caps {
   position: absolute;
   z-index: 1;
-  top: calc(var(--sui-marked-slider-cap-y, 0px) - 6px);
-  left: calc(var(--sui-marked-slider-track-x) - 15px);
-  width: 30px;
-  height: 12px;
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sui-marked-slider__cap {
+  pointer-events: all;
   cursor: pointer;
+  outline: none;
 }
 
-.sui-marked-slider__cap::before {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  width: 20px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--sui-text-secondary);
+.sui-marked-slider__cap-hit {
+  fill: transparent;
 }
 
-.sui-marked-slider__cap:hover::before,
-.sui-marked-slider__cap:focus-visible::before {
-  top: 4px;
-  left: 1px;
-  width: 28px;
-  height: 3px;
-  background: var(--sui-accent);
+.sui-marked-slider__cap-bar {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease;
 }
 
-.sui-marked-slider__cap:focus-visible {
-  outline: 2px solid var(--sui-accent);
-  outline-offset: 1px;
+.sui-marked-slider__cap:hover .sui-marked-slider__cap-bar,
+.sui-marked-slider__cap:focus-visible .sui-marked-slider__cap-bar {
+  stroke: var(--sui-accent);
+  stroke-width: 3;
+  transform: scaleX(1.4);
+}
+
+.sui-marked-slider__cap:focus-visible .sui-marked-slider__cap-hit {
+  stroke: var(--sui-accent);
+  stroke-width: 1.5;
 }

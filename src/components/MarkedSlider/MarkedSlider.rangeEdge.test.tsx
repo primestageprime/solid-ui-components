@@ -30,13 +30,13 @@ describe("MarkedSlider onRangeEdge", () => {
       />
     ));
     const caps = [
-      ...container.querySelectorAll<HTMLElement>(".sui-marked-slider__cap"),
+      ...container.querySelectorAll<SVGGElement>(".sui-marked-slider__cap"),
     ];
     const band = bandFor(DOMAIN, RANGE, 260);
-    expect(caps.map((c) => c.dataset.edge)).toEqual(["max", "min"]);
+    expect(caps.map((c) => c.getAttribute("data-edge"))).toEqual(["max", "min"]);
     expect(
-      caps.map((c) => c.style.getPropertyValue("--sui-marked-slider-cap-y")),
-    ).toEqual([`${band.y}px`, `${band.y + band.height}px`]);
+      caps.map((c) => c.querySelector("rect")?.getAttribute("y")),
+    ).toEqual([String(band.y - 6), String(band.y + band.height - 6)]);
   });
 
   it("reports the edge on a press, and a press starts no drag", () => {
@@ -94,5 +94,14 @@ describe("MarkedSlider onRangeEdge", () => {
       />
     ));
     expect(container.querySelector(".sui-marked-slider__cap")).toBeNull();
+  });
+
+  it("presses a cap with Enter, as a button", () => {
+    const onRangeEdge = vi.fn();
+    render(() => (
+      <MarkedSlider domain={DOMAIN} range={RANGE} prior={50} value={50} label="Ana" onRangeEdge={onRangeEdge} />
+    ));
+    fireEvent.keyDown(screen.getByRole("button", { name: "Edit the min of Ana" }), { key: "Enter" });
+    expect(onRangeEdge).toHaveBeenCalledWith("min");
   });
 });

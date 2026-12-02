@@ -41,7 +41,7 @@ import {
 	AddDialStack,
 	ClusterRow,
 	Column,
-	NarrowStack,
+	DialStripFrame,
 } from "../../src/components/Layout";
 import {
 	MUTATION_SLIDER_DEFAULT_LABELS as LABELS,
@@ -419,7 +419,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 	};
 
 	return (
-		<NarrowStack style={{ height: "600px" }}>
+		<DialStripFrame>
 			<ClusterRow>
 				<TextSublabel>
 					{k(totalOf(cards().flatMap(live)))} a year ·{" "}
@@ -475,7 +475,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 					/>
 				)}
 			</Show>
-		</NarrowStack>
+		</DialStripFrame>
 	);
 };
 

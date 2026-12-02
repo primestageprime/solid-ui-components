@@ -27,6 +27,7 @@ import {
 	on,
 	Show,
 } from "solid-js";
+import { find, map } from "../../fn";
 import { checkLock } from "../../hooks/createYAxisStrategy";
 import { SmallButton, SmallDangerButton, SmallPrimaryButton } from "../Button";
 import { CurrencyInput } from "../CurrencyInput";
@@ -111,10 +112,10 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 
 	const options = (): SelectOption[] => [
 		{ value: "", label: props.labels.ungrouped },
-		...props.groups.map((g) => ({ value: g.id, label: g.name })),
+		...map((g) => ({ value: g.id, label: g.name }), props.groups),
 	];
 	const chosen = (): SelectOption | null =>
-		options().find((o) => o.value === group()) ?? null;
+		find((o: SelectOption) => o.value === group(), options()) ?? null;
 
 	/** The one error, or `null`: the name first, then the range. */
 	const error = (): string | null => {

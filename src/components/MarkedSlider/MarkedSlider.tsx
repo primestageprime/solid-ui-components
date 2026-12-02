@@ -61,9 +61,8 @@
 // THE RANGE CAPS (owner, 2026-12-02): with `onRangeEdge`, the top and bottom
 // of the range box are pressable caps — real buttons, so Tab reaches them.
 // A press on a cap reports the edge and never starts a drag: the capture
-// listeners below skip any event that starts on a cap. Each cap stands at its
-// edge through one custom property, the same data-driven placement Kobalte
-// gives the thumb.
+// listeners below skip any event that starts on a cap. The caps are SVG
+// (caps.tsx), so their data-driven y needs no inline style.
 //
 // THE DOMAIN GLIDES (owner, 2026-12-02): when `domain` changes, the DRAWING
 // eases to it over ~260ms (glide.ts); Kobalte and every emitted value use the
@@ -76,7 +75,6 @@ import { Slider as KobalteSlider } from "@kobalte/core/slider";
 import {
   type Component,
   type JSX,
-  Index,
   Show,
   createMemo,
   createSignal,
@@ -95,6 +93,7 @@ import {
   reachOf,
   settle,
 } from "./geometry";
+import { type RangeEdge, RangeCaps, onCap } from "./caps";
 import { createGlide } from "./glide";
 import { Marks } from "./marks";
 import "./MarkedSlider.css";
@@ -112,15 +111,6 @@ const PAGE_DIRECTION: Record<string, number> = {
   PageUp: 1,
   PageDown: -1,
 };
-
-/** The range's two edges, top first, so Tab meets them in reading order. */
-const EDGES = ["max", "min"] as const;
-export type RangeEdge = (typeof EDGES)[number];
-
-/** Whether an event started on a range cap — a press, not a drag. */
-const onCap = (event: Event): boolean =>
-  event.target instanceof Element &&
-  event.target.closest(".sui-marked-slider__cap") !== null;
 
 /** A page key, and Shift+arrow, move ten arrow steps. */
 const PAGE_MULTIPLE = 10;
@@ -450,29 +440,12 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
       </KobalteSlider.Track>
       <Show when={props.onRangeEdge}>
         {(press) => (
-          <Index each={EDGES}>
-            {(edge) => (
-              <button
-                type="button"
-                class="sui-marked-slider__cap"
-                data-edge={edge()}
-                aria-label={`Edit the ${edge()} of ${props.label}`}
-                title={`Edit the ${edge()}`}
-                style={{
-                  "--sui-marked-slider-cap-y": `${
-                    edge() === "max"
-                      ? drawn().band.y
-                      : drawn().band.y + drawn().band.height
-                  }px`,
-                }}
-                // Kobalte listens on the TRACK, which is a sibling, but a
-                // parent that takes the pointer (a card that selects) must
-                // not see a cap's press either.
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={() => press()(edge())}
-              />
-            )}
-          </Index>
+          <RangeCaps
+            band={drawn().band}
+            label={props.label}
+            height={height()}
+            onPress={press()}
+          />
         )}
       </Show>
     </KobalteSlider>
