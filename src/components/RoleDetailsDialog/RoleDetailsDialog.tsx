@@ -22,6 +22,7 @@
 import {
 	type Component,
 	createEffect,
+	createMemo,
 	createSignal,
 	mergeProps,
 	on,
@@ -89,6 +90,9 @@ export interface RoleDetailsDialogProps {
 	labels: RoleDetailsDialogLabels;
 }
 
+/** The Ungrouped option's value inside the select; `""` outside it. */
+const UNGROUPED = "\u0000ungrouped";
+
 /** One field's draft: `null` = untouched (read the role), else the edit. */
 type Edit<T> = { readonly value: T } | null;
 
@@ -110,12 +114,20 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 		return edit === null ? props.role.max : edit.value;
 	};
 
-	const options = (): SelectOption[] => [
-		{ value: "", label: props.labels.ungrouped },
+	/**
+	 * ONE list of option objects (a memo): the select matches its value by
+	 * identity, so a fresh list per read showed the placeholder after a pick.
+	 * Ungrouped carries a non-empty value of its own for the same reason.
+	 */
+	const options = createMemo((): SelectOption[] => [
+		{ value: UNGROUPED, label: props.labels.ungrouped },
 		...map((g) => ({ value: g.id, label: g.name }), props.groups),
-	];
+	]);
 	const chosen = (): SelectOption | null =>
-		find((o: SelectOption) => o.value === group(), options()) ?? null;
+		find(
+			(o: SelectOption) => o.value === (group() === "" ? UNGROUPED : group()),
+			options(),
+		) ?? null;
 
 	/** The one error, or `null`: the name first, then the range. */
 	const error = (): string | null => {
@@ -185,7 +197,12 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 					options={options}
 					value={chosen}
 					onChange={(option) =>
-						setGroupEdit({ value: String(option?.value ?? "") })
+						setGroupEdit({
+							value:
+								option === null || option.value === UNGROUPED
+									? ""
+									: String(option.value),
+						})
 					}
 				/>
 				<RangeAmountGroup>
