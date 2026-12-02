@@ -30,10 +30,12 @@ consumer-repo work.
 ### Design system
 
 `design-system/` holds one generated design system per theme, built from
-the source by `npm run design-system`; the repo is its only source. Read
-`docs/design-system.md` before you: design or mock a screen; change a theme,
-`Text.css` or `DESIGN_LANGUAGE.md` (regenerate in the same commit); add a
-theme or a component preview; or publish a copy to a Claude account.
+the source by `npm run design-system`; the repo is its only source. The
+`design-system` skill (`.claude/skills/design-system/SKILL.md`) runs each
+task: design or mock a screen; change a theme, `Text.css` or
+`DESIGN_LANGUAGE.md` (regenerate in the same commit); add a theme or a
+component preview; or publish a copy to a Claude account. The full guide is
+`docs/design-system.md`.
 
 ### Issue tracker
 
