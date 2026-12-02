@@ -3033,3 +3033,11 @@ The renderers family is a set of small, composable components for displaying fie
 
 ## AssigneeToggle
 - **AssigneeToggle** — Atomic (Depth 1, owns `AssigneeToggle.css`). One person on one piece of work as a round button with three states: `off` (outlined), `asked` (dashed, "Adlai?"), `accepted` (filled). Key props: `name`, `state`, `onChange(next)`, `disabled`. The accessible name says the state. `nextAssigneeState(state)` is the cycle. Use for: asking and accepting people in a row of a ranked table or a details form. Not for: a two-state switch (`Toggle`), or showing people without a press (`Assignees`).
+
+## WeekBoard
+- **WeekBoard** — Composed (Depth 2, owns `WeekBoard.css`, composes `Icon`). One week: days across, blocks (Morning, Afternoon) as bands, a row per lane (person) in each, one card or nothing per cell, and the current block as one frame across all lanes of that day. Key props: `days`, `blocks`, `lanes`, `now` (`{ day, block }` or null), `card(cell)` (`{ id, tag, title, state: "planned" | "met" | "slipped", icon?, dimmed? }`), `onMet`, `onUnmet`, `onRemove`, `onOpen` (a button shows only when its callback is given), `details(cell)` (on hover, keyboard focus or a tap), `day` / `onDayChange` (the narrow form's day). Met is struck through; a slip is dashed, italic and says Slipped. The × shows on hover, focus or a tap and keeps its space. At 600px of its own width and below, a strip of day buttons picks the one day shown. Use for: who does what in which block of one week. Not for: one day read against a clock (`CalendarDayGrid`, `CalendarDayStack`), or events of any length (`WeekCalendar`).
+  ```tsx
+  <WeekBoard label="This week" days={DAYS} blocks={BLOCKS} lanes={LANES} now={{ day: "wed", block: "am" }}
+    card={(cell) => plan.at(cell)} onMet={meet} onUnmet={undo} onRemove={takeOff} onOpen={open} details={(cell) => <Facts of={cell} />} />
+  ```
+- **boardTime / boardTick / boardCellKey** — the pure companions: where a cell sits against now, what its tick does, and a cell as a map key.

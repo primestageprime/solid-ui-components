@@ -1,0 +1,412 @@
+/* ============================================
+   WeekBoard — Composed (Depth 2). A table drawn as one grid per row: a 72px
+   name column and equal days of at least 124px, scrolling sideways inside its
+   own frame. Its own inline-size container: at 600px and below the day strip
+   shows and only the picked day's column stays. Theme tokens only.
+   ============================================ */
+.sui-week-board {
+  container: sui-week-board / inline-size;
+  min-width: 0;
+  font-family: var(--sui-font-family);
+  font-size: 0.75rem;
+  color: var(--sui-text-primary);
+}
+.sui-week-board :is(table, thead, tbody),
+.sui-week-board__band,
+.sui-week-board__band th {
+  display: block;
+}
+.sui-week-board :is(th, td) {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font-weight: inherit;
+}
+.sui-week-board__scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: var(--sui-space-px) solid var(--sui-border);
+  border-radius: var(--sui-radius-md);
+}
+.sui-week-board table {
+  min-width: 692px;
+}
+.sui-week-board__row {
+  display: grid;
+  grid-template-columns: 72px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(124px, 1fr);
+}
+
+/* The day heads. */
+.sui-week-board thead {
+  background: var(--sui-bg-elevated);
+}
+.sui-week-board .sui-week-board__day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sui-space-1-5);
+  padding: var(--sui-space-1-5) var(--sui-space-2);
+  border-left: var(--sui-space-px) solid var(--sui-border);
+  color: var(--sui-text-muted);
+}
+.sui-week-board__day abbr {
+  font-size: 1.15em;
+  font-weight: 650;
+  text-decoration: none;
+}
+.sui-week-board__date {
+  font-family: var(--sui-font-mono);
+  font-size: 0.95em;
+}
+.sui-week-board__day[aria-current] {
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-week-board__now {
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: var(--sui-accent);
+  color: var(--sui-on-accent);
+  font-family: var(--sui-font-mono);
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Morning 9–12: a plain label across the week, never lit. */
+.sui-week-board__band {
+  border-top: var(--sui-space-px) solid var(--sui-border);
+}
+.sui-week-board .sui-week-board__band th {
+  padding: var(--sui-space-1-5) var(--sui-space-2) var(--sui-space-1);
+  font-family: var(--sui-font-mono);
+  font-size: 0.9em;
+  line-height: 1;
+  color: var(--sui-text-muted);
+}
+.sui-week-board__band b {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+
+.sui-week-board :is(.sui-week-board__lane, .sui-week-board__corner) {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--sui-bg-primary);
+}
+.sui-week-board .sui-week-board__corner {
+  background: var(--sui-bg-elevated);
+}
+.sui-week-board .sui-week-board__lane {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 var(--sui-space-2);
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--sui-text-secondary);
+}
+.sui-week-board .sui-week-board__cell {
+  position: relative;
+  min-width: 0;
+  min-height: 36px;
+  padding: 3px;
+  border-left: var(--sui-space-px) solid var(--sui-border);
+}
+
+/* Now: one frame across the lanes, made from that day's own cells. */
+.sui-week-board__cell[data-time="now"] {
+  background: color-mix(in srgb, var(--sui-accent) 14%, transparent);
+}
+.sui-week-board__cell[data-time="now"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0 solid var(--sui-accent);
+  border-inline-width: 1.5px;
+  pointer-events: none;
+}
+.sui-week-board__band + .sui-week-board__row .sui-week-board__cell[data-time="now"]::after {
+  border-top-width: 1.5px;
+}
+.sui-week-board__row:last-child .sui-week-board__cell[data-time="now"]::after {
+  border-bottom-width: 1.5px;
+}
+
+/* The card. */
+.sui-week-board__card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-1);
+  height: 26px;
+  min-width: 0;
+  padding: 0 3px 0 5px;
+  border: var(--sui-space-px) solid var(--sui-border-bright);
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-elevated);
+}
+.sui-week-board__card[data-selected] {
+  border-color: var(--sui-accent);
+}
+.sui-week-board__card[data-dimmed] {
+  opacity: 0.28;
+}
+.sui-week-board__card[data-state="met"] {
+  border-color: var(--sui-border);
+  background: none;
+}
+.sui-week-board__card[data-state="slipped"] {
+  border-style: dashed;
+  border-color: var(--sui-border);
+  background: none;
+}
+.sui-week-board__main {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.sui-week-board__main {
+  cursor: pointer;
+}
+.sui-week-board__words {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+}
+.sui-week-board__tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px var(--sui-space-1);
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-primary);
+  font-family: var(--sui-font-mono);
+  font-size: 0.8em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sui-text-secondary);
+}
+.sui-week-board__title {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 550;
+}
+/* Struck through always means met; a slip is italic. */
+.sui-week-board__card[data-state="met"] .sui-week-board__title {
+  color: var(--sui-text-muted);
+  text-decoration: line-through;
+}
+.sui-week-board__card[data-state="slipped"] {
+  color: var(--sui-text-muted);
+}
+.sui-week-board__card[data-state="slipped"] .sui-week-board__title {
+  font-style: italic;
+  font-weight: inherit;
+}
+.sui-week-board__slip {
+  flex: none;
+  font-family: var(--sui-font-mono);
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sui-week-board :is(.sui-week-board__tick, .sui-week-board__remove) {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: var(--sui-space-px) solid transparent;
+  background: none;
+  color: var(--sui-text-muted);
+  cursor: pointer;
+}
+.sui-week-board :is(.sui-week-board__tick, .sui-week-board__remove) svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sui-week-board :is(.sui-week-board__tick, .sui-week-board__remove):hover {
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-week-board .sui-week-board__tick {
+  border-color: var(--sui-border-bright);
+  border-radius: 999px;
+}
+.sui-week-board__card[data-state="met"] .sui-week-board__tick {
+  border-color: transparent;
+  color: var(--sui-accent);
+}
+/* A slipped card's tick sits on the right, as in the mock. */
+.sui-week-board__card[data-state="slipped"] .sui-week-board__tick {
+  order: 1;
+}
+.sui-week-board__remove {
+  opacity: 0;
+}
+.sui-week-board__card:is(:hover, :focus-within, [data-selected]) .sui-week-board__remove {
+  opacity: 1;
+}
+@media (hover: none) {
+  .sui-week-board__card:not([data-selected], :focus-within) .sui-week-board__remove {
+    visibility: hidden;
+  }
+}
+.sui-week-board button:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: 1px;
+}
+
+.sui-week-board__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The details of one card, beside it, over everything. Never takes a press. */
+.sui-week-board__details {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: var(--sui-space-2-5) var(--sui-space-3);
+  border: var(--sui-space-px) solid var(--sui-border-bright);
+  border-radius: var(--sui-radius-md);
+  background: var(--sui-bg-primary);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-family);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+/* The day strip: the narrow form only. */
+.sui-week-board__strip {
+  display: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--sui-space-1);
+  margin-bottom: var(--sui-space-3);
+}
+.sui-week-board__strip button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: var(--sui-space-1-5) 0;
+  border: var(--sui-space-px) solid var(--sui-border);
+  border-radius: var(--sui-radius-md);
+  background: none;
+  color: var(--sui-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.sui-week-board__strip span {
+  font-family: var(--sui-font-mono);
+  font-size: 0.9em;
+  color: var(--sui-text-muted);
+}
+.sui-week-board__strip [aria-current] {
+  border-color: var(--sui-accent);
+}
+.sui-week-board__strip [aria-pressed="true"] {
+  border-color: var(--sui-accent);
+  background: color-mix(in srgb, var(--sui-accent) 18%, transparent);
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+
+@container sui-week-board (max-width: 600px) {
+  .sui-week-board__strip {
+    display: grid;
+  }
+  .sui-week-board .sui-week-board__scroll {
+    overflow: visible;
+    border: 0;
+  }
+  .sui-week-board table {
+    min-width: 0;
+  }
+  .sui-week-board thead,
+  .sui-week-board .sui-week-board__cell[data-off-day] {
+    display: none;
+  }
+  .sui-week-board tbody {
+    padding: var(--sui-space-1-5) var(--sui-space-2);
+    border: var(--sui-space-px) solid var(--sui-border);
+    border-radius: var(--sui-radius-md);
+  }
+  .sui-week-board tbody + tbody {
+    margin-top: var(--sui-space-2-5);
+  }
+  .sui-week-board tbody[data-now] {
+    border-color: var(--sui-accent);
+    background: color-mix(in srgb, var(--sui-accent) 14%, transparent);
+  }
+  .sui-week-board__band {
+    border: 0;
+  }
+  .sui-week-board .sui-week-board__band th {
+    padding-inline: 0;
+  }
+  .sui-week-board__row {
+    grid-template-columns: 52px;
+    gap: var(--sui-space-1-5);
+    padding: var(--sui-space-0-5) 0;
+  }
+  .sui-week-board .sui-week-board__lane {
+    position: static;
+    padding: 0;
+    background: none;
+  }
+  .sui-week-board .sui-week-board__cell {
+    border: var(--sui-space-px) dashed var(--sui-border);
+    border-radius: var(--sui-radius-sm);
+    background: var(--sui-bg-primary);
+  }
+  .sui-week-board .sui-week-board__cell::after {
+    display: none;
+  }
+  .sui-week-board__cell[data-time="past"] {
+    opacity: 0.75;
+  }
+  /* With an icon, the short form: the name stays for hover and speech. */
+  .sui-week-board__tag--icon .sui-week-board__tag-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

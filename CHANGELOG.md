@@ -13,6 +13,7 @@
 
 ### Added
 
+- **`WeekBoard`**: one week as days by blocks by people, with met, slipped and current cards, and a one-day form on a phone (diddit #4725).
 - **`RankedTable`** and **`createDragScope`**: a ranked list with aligned columns, reordered by dragging the handle (touch included) or with Up and Down on it, and the shared pointer drag behind it (diddit #4725).
 - **`AssigneeToggle`**: one person on one piece of work, off, asked or accepted (diddit #4725).
 - **`CalendarDayStack`**, **`CompactCalendarAccordion`** and **`CalendarLegend compact`**: the week calendar's phone form (diddit #4713). Centred block headings, one row per person with the name on the left and a list of one-line cards (none, one or several per block), the current ones filled left to right; a content-sized accordion with a solid accent Now pill; a legend of flat rectangles. `CalendarDayGrid`, `CalendarAccordion` and the plain legend are unchanged. Additive.

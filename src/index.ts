@@ -299,6 +299,7 @@ export * from "./components/BucketQueue";
 export * from "./components/GroupedBucketQueue";
 export * from "./components/SortableList";
 export * from "./components/RankedTable";
+export * from "./components/WeekBoard";
 export * from "./components/AssigneeToggle";
 export * from "./components/ServiceHealthDot";
 export * from "./components/MutableList";

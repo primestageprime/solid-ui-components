@@ -15838,7 +15838,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 328
+    "line": 329
   },
   {
     "name": "HUDTabs",
@@ -28672,6 +28672,36 @@
     "since": "0.105.0",
     "file": "src/components/Text/variants.ts",
     "line": 389
+  },
+  {
+    "name": "WeekBoard",
+    "depth": 2,
+    "kind": "composite",
+    "family": "WeekBoard",
+    "tags": [
+      "shows:calendar",
+      "shows:card",
+      "does:view",
+      "does:select",
+      "does:toggle",
+      "does:hover",
+      "data:schedule",
+      "role:panel"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composed (Depth 2, owns `WeekBoard.css`, composes `Icon`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "who does what in which block of one week. Not for: one day read against a clock (`CalendarDayGrid`, `CalendarDayStack`), or events of any length (`WeekCalendar`).",
+    "notes": null,
+    "showcase": "#/week-board",
+    "since": "Unreleased",
+    "file": "src/components/WeekBoard/WeekBoard.tsx",
+    "line": 98
   },
   {
     "name": "WeekCalendar",

@@ -1,0 +1,49 @@
+// Pure companions of WeekBoard: where a cell sits against now, what buttons a
+// card there carries, and how the cell and card are said. No DOM and no dates:
+// days and blocks are keys in the caller's order.
+import { findIndex } from "../../fn";
+
+/** One cell of the board, by the keys of its day, block and lane. */
+export interface BoardCell {
+  readonly day: string;
+  readonly block: string;
+  readonly lane: string;
+}
+
+export interface BoardMoment {
+  readonly day: string;
+  readonly block: string;
+}
+
+export type BoardTime = "past" | "now" | "future";
+export type BoardCardState = "planned" | "met" | "slipped";
+export type BoardTick = "meet" | "unmeet" | undefined;
+
+interface Keyed {
+  readonly key: string;
+}
+const place = (list: readonly Keyed[], key: string): number =>
+  findIndex((x: Keyed) => x.key === key, list);
+
+/** Where a day's block sits against `now`. Without a now, all of it is ahead. */
+export function boardTime(
+  days: readonly Keyed[],
+  blocks: readonly Keyed[],
+  now: BoardMoment | null,
+  at: BoardMoment,
+): BoardTime {
+  if (!now) return "future";
+  const order = (m: BoardMoment) =>
+    place(days, m.day) * blocks.length + place(blocks, m.block);
+  const gap = order(at) - order(now);
+  return gap < 0 ? "past" : gap === 0 ? "now" : "future";
+}
+
+/** What the card's round button does: only now or a slip can be met. */
+export function boardTick(state: BoardCardState, time: BoardTime): BoardTick {
+  if (state === "met") return "unmeet";
+  return state === "slipped" || time === "now" ? "meet" : undefined;
+}
+
+export const boardCellKey = (cell: BoardCell): string =>
+  JSON.stringify([cell.day, cell.block, cell.lane]);
