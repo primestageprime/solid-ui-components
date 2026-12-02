@@ -2360,6 +2360,34 @@ a.status-badge--link:hover {
 .sui-btn[data-hotkey-flash] {
   filter: brightness(0.85);
 }
+
+/* ── A column that passes the pointer to its cover button ─────────────────
+   `ColumnToggleButton` (the approved payroll prototype, owner 2026-12-02)
+   covers its column BEHIND the content (`z-index: -1` in the column's own
+   stacking context). The column takes no pointer itself, so a press on its
+   text falls through to the cover; its own controls take the pointer back,
+   and so does any element marked `data-takes-pointer` (a slider's drag
+   surface). A READ-ONLY slider has no drag to protect, so its thumb and its
+   track pass a press through to the cover too. `CardSelectButton` does the same for a whole card.
+   Hover on the cover lights the whole column. */
+[data-pass-through] {
+  pointer-events: none;
+  isolation: isolate;
+}
+
+[data-pass-through]
+  :is(button, input, select, textarea, a, [role="slider"]:not([aria-readonly="true"]), [data-takes-pointer]) {
+  pointer-events: auto;
+}
+
+.sui-btn--cover:hover:not(:disabled) {
+  background: rgba(var(--sui-accent-rgb), 0.07);
+}
+
+.sui-btn--cover:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}
 .jtf-icon {
   display: inline-flex;
   align-items: center;
@@ -3125,6 +3153,18 @@ a.status-badge--link:hover {
 }
 .sui-text-tone--highlight {
   color: var(--sui-highlight);
+}
+
+/* `HeadCountText` (owner, 2026-12-02): a lone 1 hides until its dial column
+   (`data-reveal-host`) is hovered or holds focus — the same rule as
+   `HeadCountInput`'s figure. */
+.sui-headcount-text[data-lone] {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+[data-reveal-host]:is(:hover, :focus-within) .sui-headcount-text[data-lone] {
+  opacity: 1;
 }
 .sui-swimlane {
   display: block;
@@ -3895,6 +3935,15 @@ a.status-badge--link:hover {
    Decoration only — box-shadow, never geometry (layout-purity). */
 .surface--shadow {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* A row surface with a stated height (`StripDialCardSurface`) hands that
+   height to its inner Row, so columns that fill (MutationDial `fill`) reach
+   the card's bottom edge. With no stated height, 100% of auto is auto: an
+   idle row card is unchanged. Height only; the arrangement stays the Row's. */
+.surface--dir-row > .row {
+  height: 100%;
+  min-height: 0;
 }
 /* ============================================
    SortableList — Composite (Depth 2). Vertical drag-to-reorder list of
@@ -5594,6 +5643,62 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-number-input__side:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* ── The head-count look (`look="headcount"`, owner 2026-12-02) ──────────
+   A count that sits quietly in a dial column: no frame and no ▲▼ until the
+   field is hovered or focused, the figure right-aligned and muted. A lone 1
+   is hidden until then too, or until its `data-reveal-host` ancestor (the
+   dial column) is hovered or holds focus. */
+.sui-number-input--headcount .sui-number-input__group {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sui-number-input--headcount .sui-number-input__input {
+  color: var(--sui-text-secondary);
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  transition: opacity 120ms ease;
+}
+
+.sui-number-input--headcount .sui-number-input__triggers {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.sui-number-input--headcount:hover .sui-number-input__group,
+.sui-number-input--headcount:focus-within .sui-number-input__group,
+[data-reveal-host]:hover .sui-number-input--headcount .sui-number-input__group {
+  border-color: var(--sui-border);
+}
+
+.sui-number-input--headcount:focus-within .sui-number-input__group {
+  border-color: var(--sui-accent);
+}
+
+.sui-number-input--headcount:hover .sui-number-input__input,
+.sui-number-input--headcount:focus-within .sui-number-input__input,
+[data-reveal-host]:hover .sui-number-input--headcount .sui-number-input__input {
+  color: var(--sui-text-primary);
+}
+
+.sui-number-input--headcount:hover .sui-number-input__triggers,
+.sui-number-input--headcount:focus-within .sui-number-input__triggers,
+[data-reveal-host]:hover .sui-number-input--headcount .sui-number-input__triggers {
+  opacity: 1;
+}
+
+.sui-number-input--headcount[data-lone] .sui-number-input__input {
+  opacity: 0;
+}
+
+.sui-number-input--headcount[data-lone]:hover .sui-number-input__input,
+.sui-number-input--headcount[data-lone]:focus-within .sui-number-input__input,
+[data-reveal-host]:is(:hover, :focus-within)
+  .sui-number-input--headcount[data-lone]
+  .sui-number-input__input {
+  opacity: 1;
 }
 /* ============================================
    CurrencyInput — Structural
@@ -8410,13 +8515,22 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   border-top: 1px solid var(--sui-border, rgba(0, 168, 204, 0.2));
   border-radius: var(--sui-radius-md, 8px) var(--sui-radius-md, 8px) 0 0;
 
-  /* Slide transition: closed = fully below the container's bottom edge */
+  /* Slide transition: closed = fully below the container's bottom edge.
+     Closed is also `visibility: hidden`: a container that does not clip
+     (overflow: visible, or a scrolled ancestor) otherwise shows the closed
+     sheet's grabber under its bottom edge, and the grabber button stays in
+     the tab order. The visibility change waits for the slide to finish. */
   transform: translateY(100%);
-  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  visibility: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s linear 0.3s;
 }
 
 .sui-bottom-sheet--open {
   transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* ── Grabber ────────────────────────────────────────────────────────── */
@@ -11259,6 +11373,78 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    conditional node somewhere it DOES matter. */
 .sui-marked-slider__reserved {
   visibility: hidden;
+}
+
+/* ── The prior line (`priorLine`, owner 2026-12-02) ─────────────────────
+   A dashed dash across the track at the prior value: where the value
+   started. Muted like the prior arrow it replaces. */
+.sui-marked-slider__prior-line {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+  fill: none;
+}
+
+/* The delta LEFT of the track, level with the value: right-anchored so it
+   grows away from the track; smaller, and toned like the prototype — accent
+   up, warning down. The sign character says the same without hue. */
+.sui-marked-slider__delta--left {
+  font-size: 10px;
+  text-anchor: end;
+}
+
+.sui-marked-slider__delta--left.sui-marked-slider__delta--raise {
+  fill: var(--sui-accent);
+}
+
+.sui-marked-slider__delta--left.sui-marked-slider__delta--cut {
+  fill: var(--sui-warning);
+}
+
+/* ── The range caps (`onRangeEdge`, owner 2026-12-02) ────────────────────
+   An SVG overlay of two caps (caps.tsx), above the drag surface. The overlay
+   takes no pointer; each cap does, through its 30×12 hit box. A cap draws a
+   short bar that widens and takes the accent on hover and focus. */
+.sui-marked-slider__caps {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sui-marked-slider__cap {
+  pointer-events: all;
+  cursor: pointer;
+  outline: none;
+}
+
+.sui-marked-slider__cap-hit {
+  fill: transparent;
+}
+
+.sui-marked-slider__cap-bar {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease;
+}
+
+.sui-marked-slider__cap:hover .sui-marked-slider__cap-bar,
+.sui-marked-slider__cap:focus-visible .sui-marked-slider__cap-bar {
+  stroke: var(--sui-accent);
+  stroke-width: 3;
+  transform: scaleX(1.4);
+}
+
+.sui-marked-slider__cap:focus-visible .sui-marked-slider__cap-hit {
+  stroke: var(--sui-accent);
+  stroke-width: 1.5;
 }
 /* ============================================
    Slider — Structural
@@ -14180,25 +14366,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-three-panel__left--flush {
   padding: 0;
 }
-/* rightOverlay, open: the column keeps the strip's width, and the panel
-   floats over the centre pane as a drawer at the right panel's width. */
-.sui-three-panel__right--overlay {
-  position: relative;
-  overflow: visible;
-  padding: 0;
-  border-left: 0;
-  z-index: 20;
-}
-.sui-three-panel__right--overlay > * {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: var(--sui-three-panel-overlay-width, 240px);
-  background: var(--sui-bg-elevated, var(--sui-bg-primary));
-  border-left: 1px solid var(--sui-border);
-  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.45);
-}
+
 
 /* Mobile collapse — single column, side panels capped and borderless.
    The 900px breakpoint matches the downstream $mobile-width. No

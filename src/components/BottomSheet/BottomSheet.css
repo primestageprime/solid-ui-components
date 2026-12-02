@@ -47,13 +47,22 @@
   border-top: 1px solid var(--sui-border, rgba(0, 168, 204, 0.2));
   border-radius: var(--sui-radius-md, 8px) var(--sui-radius-md, 8px) 0 0;
 
-  /* Slide transition: closed = fully below the container's bottom edge */
+  /* Slide transition: closed = fully below the container's bottom edge.
+     Closed is also `visibility: hidden`: a container that does not clip
+     (overflow: visible, or a scrolled ancestor) otherwise shows the closed
+     sheet's grabber under its bottom edge, and the grabber button stays in
+     the tab order. The visibility change waits for the slide to finish. */
   transform: translateY(100%);
-  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  visibility: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s linear 0.3s;
 }
 
 .sui-bottom-sheet--open {
   transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* ── Grabber ────────────────────────────────────────────────────────── */

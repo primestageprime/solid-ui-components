@@ -145,19 +145,6 @@ export const ThreePanelLayoutShowcase: Component = () => {
       </div>
 
       <div class="example-group">
-        <h3>rightOverlay — the right panel as a drawer</h3>
-        <Frame label="ListDetailThreePanel rightWidth=list rightOverlay: the pins float over the centre, which keeps its width">
-          <ListDetailThreePanel
-            rightWidth="list"
-            rightOverlay
-            leftPanel={<DemoList title="Vessel calls" items={["Liberty King", "Orion Highway"]} />}
-            centerPanel={<DemoCenter />}
-            rightPanel={<DemoList title="Pinned" items={["Morning Margareta", "APL Gwangyang"]} />}
-          />
-        </Frame>
-      </div>
-
-      <div class="example-group">
         <h3>Without rightPanel</h3>
         <Frame label="topBar + leftPanel + centerPanel">
           <ThreePanelLayout

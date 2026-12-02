@@ -96,25 +96,7 @@
 .sui-three-panel__left--flush {
   padding: 0;
 }
-/* rightOverlay, open: the column keeps the strip's width, and the panel
-   floats over the centre pane as a drawer at the right panel's width. */
-.sui-three-panel__right--overlay {
-  position: relative;
-  overflow: visible;
-  padding: 0;
-  border-left: 0;
-  z-index: 20;
-}
-.sui-three-panel__right--overlay > * {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: var(--sui-three-panel-overlay-width, 240px);
-  background: var(--sui-bg-elevated, var(--sui-bg-primary));
-  border-left: 1px solid var(--sui-border);
-  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.45);
-}
+
 
 /* Mobile collapse — single column, side panels capped and borderless.
    The 900px breakpoint matches the downstream $mobile-width. No

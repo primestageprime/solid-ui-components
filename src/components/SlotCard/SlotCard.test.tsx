@@ -308,3 +308,14 @@ describe("SlotCard onIntent", () => {
     expect(onIntent).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("SlotCard maxWidth", () => {
+  const values: SlotValues = { name: { text: "Liberty King" }, string: "4-2" };
+  const shell = (c: HTMLElement) => c.querySelector(".sui-slot-card__shell") as HTMLElement;
+
+  it("caps the card at 40ch by default, at a px number, and not at all with none", () => {
+    expect(shell(render(() => <TitleAssetMarks values={values} />).container).style.maxWidth).toBe("40ch");
+    expect(shell(render(() => <TitleAssetMarks values={values} maxWidth={300} />).container).style.maxWidth).toBe("300px");
+    expect(shell(render(() => <TitleAssetMarks values={values} maxWidth="none" />).container).style.maxWidth).toBe("none");
+  });
+});
