@@ -5677,7 +5677,7 @@
     "showcase": "#/banded-series-chart",
     "since": null,
     "file": "src/components/BandedSeriesChart/BandedSeriesChart.tsx",
-    "line": 298
+    "line": 353
   },
   {
     "name": "createBandRail",
@@ -13662,6 +13662,57 @@
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
     "line": 581
+  },
+  {
+    "name": "ExactPlotClip",
+    "depth": 1,
+    "kind": "primitive",
+    "family": "Chart",
+    "tags": [
+      "shows:mark",
+      "does:view",
+      "role:slot"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Structural Primitive (Depth 1) slot wrapper inside `Chart`: clips its children to the plot exactly.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a series that must not draw into the band past the plot edge.",
+    "notes": null,
+    "showcase": "#/chart",
+    "since": "0.279.0",
+    "file": "src/components/Chart/ExactPlotClip.tsx",
+    "line": 15
+  },
+  {
+    "name": "ExcursionMarks",
+    "depth": 1,
+    "kind": "primitive",
+    "family": "Chart",
+    "tags": [
+      "shows:mark",
+      "does:view",
+      "data:series",
+      "role:slot"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Structural Primitive (Depth 1) slot child of `Chart`: where a line leaves a held y domain and where it comes back, a small triangle just OUTSIDE the plot (above the top line pointing up, below the bottom line pointing down), its base on the plot edge.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a robust y-fit that leaves spikes off the plot.",
+    "notes": null,
+    "showcase": "#/chart",
+    "since": "0.279.0",
+    "file": "src/components/Chart/ExcursionMarks.tsx",
+    "line": 41
   },
   {
     "name": "ExtractionBoard",
@@ -22891,7 +22942,7 @@
     "variantOf": null,
     "overrides": null,
     "dataProps": null,
-    "summary": "One fixed-value rule, drawn as a Structural Primitive (Depth 1) slot child of `Chart`: `orientation=\"horizontal\"` (at a y value) or `\"vertical\"` (at an x value, `number | Date`), with an optional `label` caption: a horizontal caption sits at the right plot edge above the rule; a vertical one centers at the plot top, clamped `CAPTION_EDGE_INSET`px off each edge, with the rule dropping `CAPTION_RULE_CLEARANCE`px to clear it.",
+    "summary": "One fixed-value rule, drawn as a Structural Primitive (Depth 1) slot child of `Chart`: `orientation=\"horizontal\"` (at a y value) or `\"vertical\"` (at an x value, `number | Date`), with an optional `label` caption: a horizontal caption sits at the right plot edge above the rule; a vertical one centers at the plot top, clamped `CAPTION_EDGE_INSET`px off each edge (or, with `labelSeat: \"above\"`, in the margin above the plot, clear of the data, held inside the plot's width by its estimated half-width; give the Chart a top margin of 24px or more), with the rule dropping `CAPTION_RULE_CLEARANCE`px to clear it.",
     "summarySource": "components-md",
     "preferFirst": [
       "BurndownChart",
@@ -22907,7 +22958,7 @@
     "showcase": "#/chart",
     "since": "v0.16.0",
     "file": "src/components/Chart/Series.tsx",
-    "line": 579
+    "line": 606
   },
   {
     "name": "RemovableItemCard",
