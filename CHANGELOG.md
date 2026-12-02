@@ -9,6 +9,12 @@
 - `/sui-build` Step 4 opens with `npm run new:component` and states that the ten items below are what the generator cannot decide. It described hand-building the folder, the barrel, the test, the showcase, the catalog entry, the manifest and the changelog — all of which the generator writes.
 - `CLAUDE.md` opens with a router: one skill per request, plus the four rules a table cannot hold (`/promote` needs an existing folder, never hand-build a component, never bump or tag, splice `sui-agent-brief` into any UI subagent).
 
+## 0.281.0 — 2026-12-02
+
+### Changed
+
+- `Dropdown`: a row's `reason` shows in a SUI `Tooltip` that opens at once on hover and on keyboard focus, on a disabled row too. The row no longer carries the reason as a native `title`, because the browser's title delay is too slow. The `aria-describedby` screen-reader text stays. `Dropdown` now composes `Tooltip`, so it is Composite (Depth 2). `DirtyComboBox` rows get the same tooltip.
+
 ## 0.280.0 — 2026-12-02
 
 ### Fixed
@@ -32,6 +38,10 @@
 - `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
 
 ## 0.278.0 — 2026-12-02
+
+### Added
+
+- `Sparkline` and `RangedSparkline`: `derivedCount?: number` (default 0). The first `derivedCount` values are derived, not measured, and draw as a dashed muted line that joins the solid line with no gap. Line mode only. The area wash still follows the full line.
 
 ### Changed
 

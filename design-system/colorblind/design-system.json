@@ -7,7 +7,16 @@
   },
   "title": "Solid UI Components — Colorblind-safe",
   "namespace": "SUI",
-  "libraries": [],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
   "sections": {},
   "groups": [],
   "assetGroups": {},

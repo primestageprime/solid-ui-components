@@ -467,11 +467,54 @@ describe("Dropdown — a reason on a row", () => {
     return { container, trigger, options };
   };
 
-  it("renders the reason as the row's native title", async () => {
+  // The owner's rule (2026-12-02): hover text is always a SUI Tooltip, never a
+  // native `title` — the browser's title delay is too slow.
+  const tooltipText = () =>
+    [...document.querySelectorAll(".sui-tooltip__content")].map(
+      (el) => el.textContent,
+    );
+
+  it("carries no native title on any row", async () => {
     const { options } = await mountExplained();
-    expect(options[2].getAttribute("title")).toBe("Sold out");
+    for (const option of options)
+      expect(option.hasAttribute("title")).toBe(false);
+  });
+
+  it("shows the reason in a Tooltip at once on hover, disabled row included", async () => {
+    const { options } = await mountExplained();
+    expect(tooltipText()).toEqual([]);
+    // No timer advances: the tooltip opens in the same task as the hover.
+    options[2].dispatchEvent(new MouseEvent("pointerenter"));
+    expect(tooltipText()).toEqual(["Sold out"]);
+    options[2].dispatchEvent(new MouseEvent("pointerleave"));
+    await new Promise((r) => setTimeout(r, 150));
     // An available row carries its reason the same way.
-    expect(options[1].getAttribute("title")).toBe("Billed per seat");
+    options[1].dispatchEvent(new MouseEvent("pointerenter"));
+    expect(tooltipText()).toEqual(["Billed per seat"]);
+  });
+
+  it("shows the reason in a Tooltip when the keyboard focuses the row", async () => {
+    const { options } = await mountExplained();
+    key(options[0], "ArrowDown");
+    expect(document.activeElement).toBe(options[1]);
+    expect(tooltipText()).toEqual(["Billed per seat"]);
+  });
+
+  it("opens no Tooltip for a row without a reason", async () => {
+    const { options } = await mountExplained();
+    options[0].dispatchEvent(new MouseEvent("pointerenter"));
+    options[0].focus();
+    expect(tooltipText()).toEqual([]);
+  });
+
+  it("closes the menu on Escape while a row's Tooltip is open", async () => {
+    const { container, trigger, options } = await mountExplained();
+    key(options[0], "ArrowDown");
+    expect(tooltipText()).toEqual(["Billed per seat"]);
+    key(document.activeElement!, "Escape");
+    await tick();
+    expect(container.querySelector('[role="listbox"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
   });
 
   it("describes the row with an element that holds the reason", async () => {

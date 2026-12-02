@@ -1,12 +1,12 @@
 // lastReviewedAt: 2026-05-28
 // lastReviewedBy: adlai.arnold
 // ============================================
-// Dropdown — Atomic (Depth 1)
+// Dropdown — Composite (Depth 2). Composes Tooltip (Depth 1) for a row's
+// `reason`.
 // Tags: shows:field, shows:menu, does:select, does:edit, data:enum, data:list, role:control
-// Owns CSS (Dropdown.css). Composes no other Primitive; `ShapeGlyph` is a
-// descriptor→SVG render helper (no state, no CSS of its own), which
-// CONTEXT.md's Primitive rule exempts — the rule is about composition, not
-// module boundaries.
+// Owns CSS (Dropdown.css). `ShapeGlyph` is a descriptor→SVG render helper (no
+// state, no CSS of its own), which CONTEXT.md's Primitive rule exempts — the
+// rule is about composition, not module boundaries.
 // Trigger button with popover listbox for single selection.
 // ============================================
 import {
@@ -18,11 +18,13 @@ import {
   createUniqueId,
   onCleanup,
   mergeProps,
+  splitProps,
   untrack,
 } from "solid-js";
 import { clamp } from "../../internal/math/clamp";
 import { find, findIndex } from "../../fn";
 import { ShapeGlyph, type Shape } from "../Chart/shapes";
+import { Tooltip } from "../Tooltip";
 import "./Dropdown.css";
 
 export interface DropdownItem {
@@ -41,10 +43,12 @@ export interface DropdownItem {
    *  keyboard navigation steps over it. */
   disabled?: boolean;
   /** Why the row reads as it does — most often why `disabled` refuses it. The
-   *  row carries it as the native `title`, so a mouse user reads it on hover,
-   *  and as `aria-describedby` pointing at a screen-reader-only element, so a
-   *  keyboard or touch user hears it. It is independent of `disabled`: an
-   *  available row may carry a reason too. */
+   *  row shows it in a SUI `Tooltip` at once on hover and on keyboard focus,
+   *  never as a native `title` (the browser's title delay is too slow). The
+   *  row also carries it as `aria-describedby` pointing at a screen-reader-only
+   *  element, so a screen-reader user hears it. It is independent of
+   *  `disabled`: an available row may carry a reason too, and a disabled row
+   *  still shows its tooltip. */
   reason?: string;
 }
 
@@ -79,6 +83,22 @@ const reasonElementId = (prefix: string, itemId: string): string =>
  *  do — a diamond reads a little lighter than a disc at equal width, and
  *  compensating for that is what breaks circle/dot parity. */
 const INDICATOR_GLYPH_SIZE = 8;
+
+/** A row's reason opens with no delay. The owner's rule (2026-12-02): hover
+ *  text is always a SUI Tooltip, and it must not wait like a native `title`. */
+const REASON_OPEN_DELAY = 0;
+
+/** The props Kobalte's tooltip trigger hands the element it renders as. */
+type TriggerProps = JSX.ButtonHTMLAttributes<HTMLButtonElement>;
+
+/** Call a Solid event handler that may be a function or a bound tuple. */
+const callHandler = <E extends Event>(
+  handler: JSX.EventHandlerUnion<HTMLButtonElement, E> | undefined,
+  e: E & { currentTarget: HTMLButtonElement; target: Element },
+): void => {
+  if (typeof handler === "function") handler(e);
+  else if (Array.isArray(handler)) handler[0](handler[1], e);
+};
 
 /** The per-item identity mark: a shape glyph when `shape` is set, else the
  *  plain colour dot. Renders nothing without a `color`. */
@@ -498,28 +518,66 @@ export const Dropdown: Component<DropdownProps> = (props) => {
         >
           <For each={merged.items}>
             {(item, index) => {
-              const option = () => (
-                <button
-                  class={itemClass(item)}
-                  type="button"
-                  role="option"
-                  aria-selected={item.id === merged.value}
-                  aria-disabled={isSelectable(item) ? undefined : true}
-                  title={item.reason}
-                  aria-describedby={
-                    item.reason === undefined
-                      ? undefined
-                      : reasonElementId(menuId, item.id)
-                  }
-                  tabindex={index() === activeIndex() ? 0 : -1}
-                  onClick={() => select(item)}
-                  onKeyDown={(e) => onOptionKeyDown(e, index())}
-                >
+              // The option button. With a `reason`, the row's Tooltip renders
+              // its trigger AS this button (`triggerAs`), so the option itself
+              // is the hover and focus target: no wrapper joins the listbox,
+              // and the row stays one tab stop. `trigger` holds what Kobalte
+              // hands its trigger — refs, pointer and focus handlers, and the
+              // open/closed data attributes. The row keeps its own class and
+              // its own stable `aria-describedby`; Kobalte's `onClick` (which
+              // hides the tooltip) runs before the pick.
+              const button = (trigger: TriggerProps = {}) => {
+                const [own, kobalte] = splitProps(trigger, [
+                  "onClick",
+                  "class",
+                  "aria-describedby",
+                  "children",
+                ]);
+                return (
+                  <button
+                    {...kobalte}
+                    class={itemClass(item)}
+                    type="button"
+                    role="option"
+                    aria-selected={item.id === merged.value}
+                    aria-disabled={isSelectable(item) ? undefined : true}
+                    aria-describedby={
+                      item.reason === undefined
+                        ? undefined
+                        : reasonElementId(menuId, item.id)
+                    }
+                    tabindex={index() === activeIndex() ? 0 : -1}
+                    onClick={(e) => {
+                      callHandler(own.onClick, e);
+                      select(item);
+                    }}
+                    onKeyDown={(e) => onOptionKeyDown(e, index())}
+                  >
+                    {own.children ?? content()}
+                  </button>
+                );
+              };
+              const content = () => (
+                <>
                   <Indicator color={item.color} shape={item.shape} />
                   <Show when={merged.itemAction} fallback={item.label}>
                     <span class="sui-dropdown__item-label">{item.label}</span>
                   </Show>
-                </button>
+                </>
+              );
+              const option = () => (
+                <Show when={item.reason} fallback={button()}>
+                  {(reason) => (
+                    <Tooltip
+                      content={reason()}
+                      openDelay={REASON_OPEN_DELAY}
+                      placement="right"
+                      triggerAs={button}
+                    >
+                      {content()}
+                    </Tooltip>
+                  )}
+                </Show>
               );
               return (
                 <Show when={merged.itemAction} fallback={option()}>
