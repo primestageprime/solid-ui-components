@@ -566,6 +566,28 @@ export const DialNameLabel = createText({
 });
 
 /**
+ * A dial's name on TWO lines: centred, broken anywhere, cut with "…" after
+ * the second line (the approved payroll prototype, owner 2026-12-02). Pair it
+ * with a `Tooltip` holding the whole name, and a `TallNameSlotRow`.
+ */
+export const WrapDialNameLabel = createText({
+  variant: "label",
+  as: "span",
+  style: {
+    display: "-webkit-box",
+    "-webkit-line-clamp": "2",
+    "-webkit-box-orient": "vertical",
+    overflow: "hidden",
+    "white-space": "normal",
+    "overflow-wrap": "anywhere",
+    "text-align": "center",
+    "line-height": "16px",
+    "max-width": "100%",
+    "min-width": "0",
+  },
+});
+
+/**
  * A muted dial name: an unnamed group's "unnamed", in italic and the
  * secondary colour so it reads as a placeholder, not a name (the payroll
  * role-card mockup, 2026-11-30). Same 88px ellipsis as `DialNameLabel`.

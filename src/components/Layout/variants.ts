@@ -260,6 +260,22 @@ export const NameSlotRow: Component<RowDataProps> = createRow({
   style: { height: "24px", "max-width": "100%", "min-width": "0" },
 });
 
+// TallNameSlotRow — a `NameSlotRow` 36px tall, for a name that wraps to two
+// lines (MutationDial `nameWrap`, the approved payroll prototype, owner
+// 2026-12-02). Stated height, so every column's dial starts on one line.
+export const TallNameSlotRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "xs",
+  style: {
+    height: "36px",
+    "max-width": "100%",
+    "min-width": "0",
+    padding: "0 6px",
+    "box-sizing": "border-box",
+  },
+});
+
 // CountSlotBox — the 28px line under a dial's name that holds its count (a
 // `CountInput100`'s − N + stepper, or a `DashedCountText`). Stated height, so
 // every column in a card starts its dial on one line whether or not its slot

@@ -79,6 +79,7 @@ import {
   HiddenSlotBox,
   ShownSlotBox,
   NameSlotRow,
+  TallNameSlotRow,
   RuledDialStack,
 } from "../Layout";
 import { MarkedSlider } from "../MarkedSlider";
@@ -96,7 +97,9 @@ import {
   EllipsisMonoValue,
   ReservedDialMathText,
   ReservedEllipsisMonoMeta,
+  WrapDialNameLabel,
 } from "../Text";
+import { Tooltip } from "../Tooltip";
 import { DialFooter } from "./dialFooter";
 import { fitName, measurerFor } from "./fitName";
 import type { MutationDialProps } from "./dialProps";
@@ -224,15 +227,36 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
     return isRole ? props.entity.label : fitName(props.entity.label, room, measure);
   };
 
-  const plainName = (): JSX.Element => (
-    <Dynamic
-            component={props.nameTone === "anonymous" ? AnonymousDialNameLabel : DialNameLabel}
-            data-dial-name=""
-            title={props.entity.label}
-          >
-      {shown()}
-    </Dynamic>
+  /**
+   * The name's text. Wrapped (`nameWrap`), it runs to two lines and shows
+   * whole in a Tooltip; otherwise one line, cut with "…", whole in `title`.
+   */
+  const nameLabel = (): JSX.Element => (
+    <Show
+      when={props.nameWrap === true}
+      fallback={
+        <Dynamic
+          component={
+            props.nameTone === "anonymous"
+              ? AnonymousDialNameLabel
+              : DialNameLabel
+          }
+          data-dial-name=""
+          title={props.entity.label}
+        >
+          {shown()}
+        </Dynamic>
+      }
+    >
+      <Tooltip content={props.entity.label} triggerAs="span">
+        <WrapDialNameLabel data-dial-name="">
+          {props.entity.label}
+        </WrapDialNameLabel>
+      </Tooltip>
+    </Show>
   );
+
+  const plainName = (): JSX.Element => nameLabel();
   /** The name as a command: the same button, without the toggle's state. */
   const commandName = (): JSX.Element => (
     <Show when={props.nameAction} fallback={plainName()}>
@@ -258,13 +282,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           data-struck={dial().removed ? "" : undefined}
           onClick={() => onSelect()()}
         >
-          <Dynamic
-            component={props.nameTone === "anonymous" ? AnonymousDialNameLabel : DialNameLabel}
-            data-dial-name=""
-            title={props.entity.label}
-          >
-            {shown()}
-          </Dynamic>
+          {nameLabel()}
         </PressableLabelButton>
       )}
     </Show>
@@ -325,10 +343,12 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           </ColumnToggleButton>
         )}
       </Show>
-      <NameSlotRow>
+      <Dynamic
+        component={props.nameWrap === true ? TallNameSlotRow : NameSlotRow}
+      >
         {name()}
         {props.headerAction}
-      </NameSlotRow>
+      </Dynamic>
       <Show when={props.note !== undefined}>
         <Dynamic
           component={

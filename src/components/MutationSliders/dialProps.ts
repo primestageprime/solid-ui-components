@@ -107,6 +107,12 @@ export interface MutationDialProps {
    */
   onReset?: () => void;
   /**
+   * The name wraps to TWO lines (cut with "…" after the second) on a 36px
+   * name line, and shows whole in a Tooltip (the approved payroll prototype,
+   * owner 2026-12-02). Omitted, one line cut with "…", whole in `title`.
+   */
+  nameWrap?: boolean;
+  /**
    * The WHOLE COLUMN is a roll-out toggle (a group column, the approved
    * payroll prototype, owner 2026-12-02): a press anywhere on it that is not
    * one of its own controls calls this; hover lights the column, and a small

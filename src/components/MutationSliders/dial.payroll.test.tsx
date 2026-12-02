@@ -189,3 +189,19 @@ describe("DialScale mid", () => {
     expect(container.textContent).toBe("$80k$40k");
   });
 });
+
+describe("MutationDial nameWrap", () => {
+  it("puts the whole name in a two-line label with a tooltip trigger", () => {
+    const { container } = render(() => (
+      <MutationDial
+        {...base}
+        entity={{ ...base.entity, label: "Senior field technician, north" }}
+        nameWrap
+      />
+    ));
+    const name = container.querySelector<HTMLElement>("[data-dial-name]");
+    expect(name?.textContent).toBe("Senior field technician, north");
+    expect(name?.style.getPropertyValue("-webkit-line-clamp")).toBe("2");
+    expect(name?.closest(".sui-tooltip__trigger")).toBeTruthy();
+  });
+});
