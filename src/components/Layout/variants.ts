@@ -339,7 +339,12 @@ export const RuledDialStack: Component<StackDataProps> = createStack({
 
 // AddDialStack — the narrow column at the end of a card of dials that adds
 // one more: 56px, centred, a dashed rule on its left, its buttons stacked at
-// the sm gap (the payroll role-card mockup's add panel, 2026-11-30).
+// the sm gap (the payroll role-card mockup's add panel, 2026-11-30). It
+// takes the card's full height (Peter, 2026-12-02): the dashed rule runs from
+// the card's top to the bottom edge of the dials beside it, at any strip
+// height, and the buttons sit at its vertical middle. `height: 100%` holds
+// inside a `SlideReveal` in a `StripDialCardSurface`, the same as
+// `FillDialStack`.
 export const AddDialStack: Component<StackDataProps> = createStack({
   align: "center",
   justify: "center",
@@ -347,9 +352,11 @@ export const AddDialStack: Component<StackDataProps> = createStack({
   style: {
     width: "56px",
     "min-width": "56px",
+    height: "100%",
     padding: "14px 8px",
     "box-sizing": "border-box",
     flex: "none",
+    "align-self": "stretch",
     "border-left": "1px dashed var(--sui-border)",
   },
 });

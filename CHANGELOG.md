@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- `AddDialStack` takes its card's full height (`height: 100%`, `align-self: stretch`). In a rolled-out strip card, the dashed rule now runs from the card's top to the bottom edge of the dials beside it at any strip height, and the plus sits at its vertical middle. Before, the column stopped short of the card's bottom.
+
 ## 0.278.0 — 2026-12-02
 
 ### Changed
