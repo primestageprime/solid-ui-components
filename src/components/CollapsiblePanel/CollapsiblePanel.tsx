@@ -26,6 +26,9 @@ export interface CollapsiblePanelProps {
    *  right after it ("› Pinned (3)"). Without it the tab keeps a row of its
    *  own above the body. */
   heading?: JSX.Element;
+  /** An 8px gutter on the body's inner side (the side next to the centre
+   *  pane), so cards inside stay off the dividing line. */
+  gutter?: boolean;
   label: string;
   /** When set, mirrors the collapsed boolean to window.localStorage. */
   persistKey?: string;
@@ -91,6 +94,7 @@ export const CollapsiblePanel: Component<CollapsiblePanelProps> = (props) => {
       "sui-collapsible-panel",
       `sui-collapsible-panel--${merged.side}`,
     ];
+    if (merged.gutter) c.push("sui-collapsible-panel--gutter");
     if (merged.class) c.push(merged.class);
     return c.join(" ");
   };

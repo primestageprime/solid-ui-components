@@ -13,6 +13,9 @@ import {
   PageCanvas,
   ScrollPanel,
   PaddedStack,
+  DividedHeaderStack,
+  StickyPaneHeader,
+  FrostedStickyPaneHeader,
   WrapItemStack,
   GrowTightStack,
   WrapRow,
@@ -160,6 +163,23 @@ describe("Layout curried variants", () => {
     const style = container.firstElementChild!.getAttribute("style") ?? "";
     expect(style).toMatch(/overflow: ?auto/);
     expect(style).toMatch(/max-height/);
+  });
+
+  it("DividedHeaderStack pads 12px and draws a line under itself", () => {
+    const { container } = render(() => <DividedHeaderStack>x</DividedHeaderStack>);
+    const el = container.firstElementChild as HTMLElement;
+    expect(el.style.padding).toBe("12px");
+    expect(el.style.borderBottom).toContain("1px solid");
+  });
+
+  it("StickyPaneHeader sticks over the pane padding; the frosted one blurs on the frame colour", () => {
+    const solid = render(() => <StickyPaneHeader>x</StickyPaneHeader>).container.firstElementChild as HTMLElement;
+    expect(solid.style.position).toBe("sticky");
+    expect(solid.style.top).toContain("--sui-dense-panel-pad");
+    expect(solid.style.background).toContain("--sui-bg-primary");
+    const frosted = render(() => <FrostedStickyPaneHeader>x</FrostedStickyPaneHeader>).container.firstElementChild as HTMLElement;
+    expect(frosted.style.background).toContain("--sui-bg-secondary");
+    expect(frosted.getAttribute("style")).toContain("blur(8px)");
   });
 
   it("PaddedStack applies gap-sm and inline padding", () => {
