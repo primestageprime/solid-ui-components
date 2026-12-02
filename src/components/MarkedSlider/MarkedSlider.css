@@ -283,3 +283,47 @@
 .sui-marked-slider__delta--left.sui-marked-slider__delta--cut {
   fill: var(--sui-warning);
 }
+
+/* ── The range caps (`onRangeEdge`, owner 2026-12-02) ────────────────────
+   A 30×12 press target centred on the track at each end of the range box,
+   above the drag surface so a press lands on the cap. It draws a short bar
+   that widens and takes the accent on hover and focus. Its y is the one
+   custom property the component sets per cap. */
+.sui-marked-slider__cap {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--sui-marked-slider-cap-y, 0px) - 6px);
+  left: calc(var(--sui-marked-slider-track-x) - 15px);
+  width: 30px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sui-marked-slider__cap::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--sui-text-secondary);
+}
+
+.sui-marked-slider__cap:hover::before,
+.sui-marked-slider__cap:focus-visible::before {
+  top: 4px;
+  left: 1px;
+  width: 28px;
+  height: 3px;
+  background: var(--sui-accent);
+}
+
+.sui-marked-slider__cap:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: 1px;
+}

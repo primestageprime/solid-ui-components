@@ -193,6 +193,11 @@ export interface MutationDialProps {
    * members that moved. Omitted, the dial decides from its own amounts.
    */
   changed?: boolean;
+  /**
+   * A range cap was pressed (MarkedSlider `onRangeEdge`): the top (`"max"`)
+   * or bottom (`"min"`) of the range box, to edit that end. Omitted, no caps.
+   */
+  onRangeEdge?: (edge: "min" | "max") => void;
   /** The dial's box was measured — every dial in a row shares one height. */
   onMeasure: (height: number) => void;
   /** A pointer went down on the dial: a drag starts (MarkedSlider). */
@@ -585,6 +590,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         readOnly={props.readOnly}
         onMeasure={props.onMeasure}
         onDragStart={() => props.onDragStart?.()}
+        onRangeEdge={props.onRangeEdge}
         onChange={(value) => props.onMove(value)}
         onChangeEnd={(value) => props.onCommit(value)}
       />

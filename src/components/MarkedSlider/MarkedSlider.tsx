@@ -58,6 +58,13 @@
 // approved payroll prototype draws it this way. Without `priorLine` the
 // slider is exactly the 2026-11-30 drawing. marks.tsx draws both.
 //
+// THE RANGE CAPS (owner, 2026-12-02): with `onRangeEdge`, the top and bottom
+// of the range box are pressable caps — real buttons, so Tab reaches them.
+// A press on a cap reports the edge and never starts a drag: the capture
+// listeners below skip any event that starts on a cap. Each cap stands at its
+// edge through one custom property, the same data-driven placement Kobalte
+// gives the thumb.
+//
 // Everything positional lives in geometry.ts, which is pure and prints as a
 // table (geometry.test.ts).
 // ============================================
@@ -65,6 +72,7 @@ import { Slider as KobalteSlider } from "@kobalte/core/slider";
 import {
   type Component,
   type JSX,
+  Index,
   Show,
   createMemo,
   mergeProps,
@@ -98,6 +106,15 @@ const PAGE_DIRECTION: Record<string, number> = {
   PageUp: 1,
   PageDown: -1,
 };
+
+/** The range's two edges, top first, so Tab meets them in reading order. */
+const EDGES = ["max", "min"] as const;
+export type RangeEdge = (typeof EDGES)[number];
+
+/** Whether an event started on a range cap — a press, not a drag. */
+const onCap = (event: Event): boolean =>
+  event.target instanceof Element &&
+  event.target.closest(".sui-marked-slider__cap") !== null;
 
 /** A page key, and Shift+arrow, move ten arrow steps. */
 const PAGE_MULTIPLE = 10;
@@ -154,6 +171,12 @@ export interface MarkedSliderProps {
    * 2026-12-02). Omitted, the outline prior arrow with its figure on hover.
    */
   priorLine?: boolean;
+  /**
+   * A range cap was pressed: the top (`"max"`) or bottom (`"min"`) of the
+   * range box. Supplied, both caps are buttons; a press on one never starts a
+   * drag. Omitted, the box has no caps.
+   */
+  onRangeEdge?: (edge: RangeEdge) => void;
   /** Draws the selected ring. The caller decides what selection means. */
   active?: boolean;
   /**
@@ -290,6 +313,7 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
       const direction = ARROW_DIRECTION[event.key] ?? 0;
       const paging = PAGE_DIRECTION[event.key] ?? 0;
       if (direction === 0 && paging === 0) return;
+      if (onCap(event)) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
 
       event.preventDefault();
@@ -317,7 +341,9 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
 
     // CAPTURE, so it fires before Kobalte's own pointerdown sends the first
     // value of the drag.
-    const onPointerDown = (): void => props.onDragStart?.();
+    const onPointerDown = (event: PointerEvent): void => {
+      if (!onCap(event)) props.onDragStart?.();
+    };
     el.addEventListener("pointerdown", onPointerDown, true);
     onCleanup(() => el.removeEventListener("pointerdown", onPointerDown, true));
   };
@@ -389,6 +415,33 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
           </KobalteSlider.Thumb>
         </Show>
       </KobalteSlider.Track>
+      <Show when={props.onRangeEdge}>
+        {(press) => (
+          <Index each={EDGES}>
+            {(edge) => (
+              <button
+                type="button"
+                class="sui-marked-slider__cap"
+                data-edge={edge()}
+                aria-label={`Edit the ${edge()} of ${props.label}`}
+                title={`Edit the ${edge()}`}
+                style={{
+                  "--sui-marked-slider-cap-y": `${
+                    edge() === "max"
+                      ? dial().band.y
+                      : dial().band.y + dial().band.height
+                  }px`,
+                }}
+                // Kobalte listens on the TRACK, which is a sibling, but a
+                // parent that takes the pointer (a card that selects) must
+                // not see a cap's press either.
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={() => press()(edge())}
+              />
+            )}
+          </Index>
+        )}
+      </Show>
     </KobalteSlider>
   );
 };
