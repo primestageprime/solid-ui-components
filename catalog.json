@@ -5305,7 +5305,7 @@
     "useFor": null,
     "notes": "Count-slot ghost button — the 18×18 glyph button beside a dial card's head count (a role's split button, the approved payroll prototype, version 82, owner 2026-12-02): as tall as the count row, so it never moves the row.",
     "showcase": "#/button",
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Button/variants.ts",
     "line": 147
   },
@@ -12305,7 +12305,7 @@
     "useFor": null,
     "notes": "A dial card's total (\"$142k\"): 14px bold mono on an 18px line, 6px in from each side, in the primary colour (the approved payroll prototype, version 82, owner 2026-12-02). The SAME figure on a role card and a group card; pass `tone=\"warning\"` when the role is off range. `SliderField size=\"total\"` is its typed twin.",
     "showcase": "#/text",
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Text/variants.ts",
     "line": 699
   },
@@ -14169,7 +14169,7 @@
     "useFor": null,
     "notes": "FillDialStripFrame — a `DialStripFrame` that FILLS a parent of definite height instead of standing 600px tall (the approved payroll prototype, version 82): its parts 6px apart (`--sui-space-1-5`), the strip taking the height left. Put it in the changes panel; the dials take the spare height.",
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 421
   },
@@ -27245,7 +27245,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 236
   },
@@ -27277,7 +27277,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 227
   },
@@ -27309,7 +27309,7 @@
     "useFor": null,
     "notes": "StripCountRow — the head-count row: 18px, 2px below the name and pulled 5px into the dial's top inset. Its two slots are placed against the dial's line, the column's centre: the count field ENDS `HEAD_ONES_CENTER` right of it, so its ones digit sits on the line, and the action slot (the split button) starts `HEAD_ACTION_GAP` after the field.",
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 217
   },
@@ -27351,7 +27351,7 @@
     "useFor": null,
     "notes": "StripDialCardSurface — a `DialCardSurface` as tall as the strip it stands in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`). 4px padding inside its 1px border (`STRIP_CARD_PADDING`, the approved payroll prototype, version 82).",
     "showcase": "#/surface",
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Surface/variants.ts",
     "line": 270
   },
@@ -27416,7 +27416,7 @@
     "useFor": null,
     "notes": "StripFooterRow — the round buttons at the bottom of a 36px row: a 6px gap above the 30px buttons.",
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 273
   },
@@ -27451,7 +27451,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 194
   },
@@ -27486,7 +27486,7 @@
     "useFor": null,
     "notes": "StripReadoutRow — ONE muted line under the dial, at the row's bottom. The off-range tag takes the line's place when the role is off range.",
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 247
   },
@@ -27519,7 +27519,7 @@
     "useFor": null,
     "notes": "The ONE muted line under a filling dial (\"2 × $71k\"): 11px mono on a 15px line, cut with \"…\" in its column (the approved payroll prototype, version 82, owner 2026-12-02). Sits in a `StripReadoutRow`.",
     "showcase": "#/text",
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Text/variants.ts",
     "line": 682
   },
@@ -27551,7 +27551,7 @@
     "useFor": null,
     "notes": "StripScaleBox / StripScaleTrackStack — the shared axis of a strip: a 40px column as tall as the cards, its figures in a stretch that starts and ends where the dials do (`DialScale` states the two offsets from stripRows.ts). The figures sit 2px in from the stretch's ends, so a 14px line is centred on the track's 9px inset.",
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 284
   },
@@ -27586,7 +27586,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 293
   },
@@ -27621,7 +27621,7 @@
     "useFor": null,
     "notes": "StripTotalRow — the total, or the field it is typed in, on one 18px row.",
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 260
   },
@@ -28349,7 +28349,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "0.272.0",
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 203
   },
