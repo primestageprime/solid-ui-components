@@ -15,8 +15,10 @@
   color: var(--sui-text-primary);
 }
 
+/* Title > label > body: a title heads a pane or section, so it is never
+   smaller than the labels inside it (it was 0.875rem, under label's 1rem). */
 .text--title {
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--sui-text-primary);
 }

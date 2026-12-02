@@ -22,6 +22,10 @@ import "./CollapsiblePanel.css";
 
 export interface CollapsiblePanelProps {
   side: "left" | "right";
+  /** A heading drawn on the collapse tab's row: the tab first, the heading
+   *  right after it ("› Pinned (3)"). Without it the tab keeps a row of its
+   *  own above the body. */
+  heading?: JSX.Element;
   label: string;
   /** When set, mirrors the collapsed boolean to window.localStorage. */
   persistKey?: string;
@@ -97,6 +101,17 @@ export const CollapsiblePanel: Component<CollapsiblePanelProps> = (props) => {
       `sui-collapsible-panel__strip--${merged.side}`,
     ].join(" ");
 
+  const tab = () => (
+    <button
+      type="button"
+      class="sui-collapsible-panel__tab"
+      title="Collapse panel"
+      onClick={() => setCollapsed(true)}
+    >
+      {merged.side === "left" ? "‹" : "›"}
+    </button>
+  );
+
   return (
     <Show
       when={!collapsed()}
@@ -115,14 +130,12 @@ export const CollapsiblePanel: Component<CollapsiblePanelProps> = (props) => {
       }
     >
       <aside class={expandedClass()}>
-        <button
-          type="button"
-          class="sui-collapsible-panel__tab"
-          title="Collapse panel"
-          onClick={() => setCollapsed(true)}
-        >
-          {merged.side === "left" ? "‹" : "›"}
-        </button>
+        <Show when={merged.heading} fallback={tab()}>
+          <div class="sui-collapsible-panel__header">
+            {tab()}
+            <div class="sui-collapsible-panel__heading">{merged.heading}</div>
+          </div>
+        </Show>
         <div class="sui-collapsible-panel__body">{merged.children}</div>
       </aside>
     </Show>

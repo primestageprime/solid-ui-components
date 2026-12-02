@@ -3077,8 +3077,10 @@ a.status-badge--link:hover {
   color: var(--sui-text-primary);
 }
 
+/* Title > label > body: a title heads a pane or section, so it is never
+   smaller than the labels inside it (it was 0.875rem, under label's 1rem). */
 .text--title {
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--sui-text-primary);
 }
@@ -8626,6 +8628,21 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 /* Tab icon */
+/* A muted tab (e.g. a group with nothing chosen) reads dimmer until it is
+   active; the active tab keeps its own colour. */
+.sui-tabs .sui-tab.sui-tab--muted {
+  color: var(--sui-text-muted);
+}
+.sui-tabs .sui-tab.sui-tab--muted:hover {
+  color: var(--sui-text-secondary);
+}
+
+/* An icon after the label sits off it by the same gap as a leading icon. */
+.sui-tab__icon.sui-tab__icon--end {
+  margin-left: 6px;
+  margin-right: 0;
+}
+
 .sui-tab__icon {
   margin-right: 6px;
 }
@@ -10244,6 +10261,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   opacity: 1;
 }
 
+/* removeInline: the ✕ closes the first row, pushed to its end and centred on
+   the name, not floated over the card's corner. */
+.sui-slot-card__remove.sui-slot-card__remove--inline {
+  position: static;
+  margin-left: auto;
+  align-self: center;
+  flex: none;
+  padding-left: 6px;
+}
+
 /* removeShown: the ✕ is there at rest, at the hover strength. */
 .sui-slot-card__remove--shown {
   opacity: 0.6;
@@ -10521,9 +10548,15 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 /* ============================================
    CollapsiblePanel — Structural
    ============================================ */
+/* max-height: no taller than its parent, so in a fixed-height pane (a
+   ThreePanelLayout side) the body gets a bounded height and a ScrollList in
+   it scrolls under the panel's heading, instead of the whole pane scrolling
+   the heading away. */
 .sui-collapsible-panel {
   display: flex;
   flex-direction: column;
+  max-height: 100%;
+  min-height: 0;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
   color: var(--sui-text-primary);
   position: relative;
@@ -10561,6 +10594,24 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-collapsible-panel--right > .sui-collapsible-panel__tab {
   align-self: flex-start;
+}
+
+/* `heading`: the collapse tab and the heading share one row, the tab first
+   and the heading right after it. */
+.sui-collapsible-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 12px 8px 8px;
+}
+.sui-collapsible-panel__heading {
+  min-width: 0;
+}
+.sui-collapsible-panel__header > .sui-collapsible-panel__tab {
+  align-self: center;
+  flex: none;
+  margin: 0;
 }
 
 .sui-collapsible-panel__strip {
@@ -14011,6 +14062,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   color: var(--sui-text-primary);
   overflow: hidden;
   /* `height` is set inline via the `height` / `fullHeight` props. */
+}
+
+/* `transparent`: no background of its own, so a translucent frame and the
+   page texture behind it show through the panes. */
+.sui-three-panel.sui-three-panel--transparent {
+  background: transparent;
 }
 
 .sui-three-panel__top-bar {
@@ -18071,30 +18128,67 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 /* ============================================
    RangeAmountGroup Component — Structural
-   Responsive trio: all three slots on one line,
-   or each on its own line — never 2+1. The
-   "holy albatross": below --rag-break the basis
-   explodes past 100% (forcing one per line);
-   above it the negative basis lets flex-grow
-   split the row three ways.
+   Responsive row of any number of slots: all on
+   one line, or each on its own line — never a
+   partial wrap such as 2+1. The "holy albatross":
+   below the break width the basis explodes past
+   100% (forcing one per line); above it the
+   negative basis lets flex-grow split the row.
    ============================================ */
 /* The holy-albatross responsive container stays INTRINSIC. AutoStackRow /
    AutoStackItem provide the same mechanic, BUT their albatross basis lives only
    on `.auto-stack-item` children, whereas RangeAmountGroup applies it to `> *`
-   so its `children` passthrough API (arbitrary triple content, NOT wrapped in
+   so its `children` passthrough API (arbitrary content, NOT wrapped in
    AutoStackItem) stays responsive. Composing AutoStackRow would force callers to
    wrap each child in AutoStackItem — a breaking change. Candidate to migrate if
    the `children` API is dropped or AutoStackRow gains a raw-child mode.
    The label|input SLOT column composes TightStack instead (see the .tsx). */
+
+/* The break width grows with the slot count: --rag-slot-min per slot, so a
+   pair breaks at 20rem and a trio at 30rem (the old fixed value). The count
+   comes from the component's data-slots attribute. A caller's --rag-break
+   (set through `style`) overrides the computed width. */
 .sui-range-amount-group {
+  --rag-slots: 3;
   display: flex;
   flex-wrap: wrap;
   gap: var(--sui-space-2, 8px);
 }
 
+.sui-range-amount-group[data-slots="1"] {
+  --rag-slots: 1;
+}
+.sui-range-amount-group[data-slots="2"] {
+  --rag-slots: 2;
+}
+.sui-range-amount-group[data-slots="3"] {
+  --rag-slots: 3;
+}
+.sui-range-amount-group[data-slots="4"] {
+  --rag-slots: 4;
+}
+.sui-range-amount-group[data-slots="5"] {
+  --rag-slots: 5;
+}
+.sui-range-amount-group[data-slots="6"] {
+  --rag-slots: 6;
+}
+.sui-range-amount-group[data-slots="7"] {
+  --rag-slots: 7;
+}
+.sui-range-amount-group[data-slots="8"] {
+  --rag-slots: 8;
+}
+
 .sui-range-amount-group > * {
   flex-grow: 1;
-  flex-basis: calc((var(--rag-break, 30rem) - 100%) * 999);
+  flex-basis: calc(
+    (
+      var(--rag-break, calc(var(--rag-slot-min, 10rem) * var(--rag-slots))) -
+      100%
+    ) *
+    999
+  );
   min-width: 0;
 }
 
@@ -19816,9 +19910,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    duration + optional badge), rendered as either a <div> OR a semantic <a>
    link (href). Layout's Row is div-only so it can't express the link case;
    kept as-is (own-content + anchor duality). */
+/* Baseline, not center: the title (1.125rem), the mono range and duration
+   (0.875rem) and the asset chip (0.75rem) differ in size, and centring lines up
+   their middles, so the bottoms of the letters step up and down. */
 .sui-titled-time-range-header__main {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
   min-width: 0;
   flex-wrap: wrap;
@@ -19835,6 +19932,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-titled-time-range-header__badge {
   display: inline-flex;
   align-items: center;
+  align-self: center;
 }
 
 /* Matches the typography the old composed NowrapBody (`.text--body`)
@@ -19851,6 +19949,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-titled-time-range-header__duration {
+  font-family: monospace;
   color: var(--sui-accent);
   font-size: 0.875rem;
   font-weight: 500;
@@ -19864,6 +19963,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   border-radius: 4px;
   font-family: monospace;
   font-size: 0.75rem;
+  line-height: 1;
   color: var(--sui-text-secondary);
   white-space: nowrap;
 }
@@ -19880,6 +19980,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-titled-time-range-header__link:hover .sui-titled-time-range-header__title {
   text-decoration: underline;
+}
+
+/* The action (a pin star, a button) sits in the top-right corner, not centred
+   on a header whose content line has wrapped onto two lines. */
+.sui-titled-time-range-header__action {
+  align-self: flex-start;
 }
 /* ============================================
    Toast — Structural

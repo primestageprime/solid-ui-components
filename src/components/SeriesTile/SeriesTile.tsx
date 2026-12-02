@@ -1,12 +1,12 @@
 // ============================================
 // SeriesTile — Composite (Depth 2), zero CSS.
 // Tags: shows:card, shows:sparkline, data:time-series, does:click
-// Composes CardSurface's shape (Surface) + NarrowStack + SpreadRow +
+// Composes CardSurface's shape (Surface) + BaselineWrapRow + SpreadRow +
 // ClusterRow + TextLabel + TextSublabel + WarningBadge / ViolationBadge /
 // InfoBadge + CompactMonoValue.
 //
-// One series in a grid of them: a heading (name, then a sublabel such as
-// label · unit), an optional flag at the top right, the chart the caller
+// One series in a grid of them: a heading (name, with a sublabel such as
+// label · unit on the same line, wrapping below it only when the tile is narrow), an optional flag at the top right, the chart the caller
 // passes as `children` (a `BandedSparkline`, usually), and a foot of short
 // stats. `onOpen` makes the whole tile open a closer look (click, or Enter /
 // Space with focus on it).
@@ -14,7 +14,7 @@
 import { For, type JSX, Match, Show, Switch } from "solid-js";
 import type { Component } from "solid-js";
 import { InfoBadge, ViolationBadge, WarningBadge } from "../Badge/variants";
-import { ClusterRow, NarrowStack, SpreadRow } from "../Layout/variants";
+import { BaselineWrapRow, ClusterRow, SpreadRow } from "../Layout/variants";
 import { Surface } from "../Surface/Surface";
 import { CompactMonoValue, TextLabel, TextSublabel } from "../Text/variants";
 
@@ -70,12 +70,12 @@ export const SeriesTile: Component<SeriesTileProps> = (props) => {
 		>
 			<SpreadRow>
 				<ClusterRow>
-					<NarrowStack>
+					<BaselineWrapRow>
 						<TextLabel>{props.title}</TextLabel>
 						<Show when={props.subtitle}>
 							<TextSublabel>{props.subtitle}</TextSublabel>
 						</Show>
-					</NarrowStack>
+					</BaselineWrapRow>
 				</ClusterRow>
 				<Show when={props.flag}>
 					{(f) => (

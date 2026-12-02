@@ -2616,7 +2616,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 149
+    "line": 161
   },
   {
     "name": "CenteredWrapRow",
@@ -3257,7 +3257,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 402
+    "line": 426
   },
   {
     "name": "ClampedText",
@@ -3545,7 +3545,7 @@
     "showcase": null,
     "since": "0.26.0",
     "file": "src/components/CollapsiblePanel/CollapsiblePanel.tsx",
-    "line": 62
+    "line": 66
   },
   {
     "name": "CollapsibleSection",
@@ -3786,7 +3786,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 87
+    "line": 99
   },
   {
     "name": "CompactCurrencyMutationSliders",
@@ -4623,7 +4623,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 140
+    "line": 152
   },
   {
     "name": "ContinuousMarkedSlider",
@@ -5955,7 +5955,7 @@
     "showcase": null,
     "since": "0.26.0",
     "file": "src/components/CollapsiblePanel/CollapsiblePanel.tsx",
-    "line": 132
+    "line": 145
   },
   {
     "name": "createConfirmationModal",
@@ -8811,7 +8811,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Tabs/Tabs.tsx",
-    "line": 304
+    "line": 324
   },
   {
     "name": "createText",
@@ -8908,7 +8908,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.104.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 168
+    "line": 177
   },
   {
     "name": "createThreeSlotRow",
@@ -10011,7 +10011,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 67
+    "line": 79
   },
   {
     "name": "DangerTitle",
@@ -10958,7 +10958,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 398
+    "line": 422
   },
   {
     "name": "DenseStatusRow",
@@ -10992,7 +10992,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 390
+    "line": 414
   },
   {
     "name": "DenseTimelineBar",
@@ -11218,7 +11218,7 @@
     "showcase": "#/surface",
     "since": "0.264.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 219
+    "line": 231
   },
   {
     "name": "DialEmptyBox",
@@ -13936,7 +13936,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.228.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 79
+    "line": 83
   },
   {
     "name": "FocusLabelBand",
@@ -14036,7 +14036,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 128
+    "line": 140
   },
   {
     "name": "FormulaCaption",
@@ -14650,7 +14650,7 @@
     "showcase": "#/grouped-chip-picker",
     "since": "0.265.0",
     "file": "src/components/GroupedChipPicker/GroupedChipPicker.tsx",
-    "line": 90
+    "line": 148
   },
   {
     "name": "GroupedMutationSliders",
@@ -16258,7 +16258,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 403
+    "line": 427
   },
   {
     "name": "InboxPopoverSurface",
@@ -16300,7 +16300,7 @@
     "showcase": "#/surface",
     "since": "0.118.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 180
+    "line": 192
   },
   {
     "name": "IndentedGhostRow",
@@ -16542,7 +16542,7 @@
     "showcase": "#/surface",
     "since": "0.225.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 40
+    "line": 52
   },
   {
     "name": "InfoTitle",
@@ -16801,7 +16801,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.223.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 59
+    "line": 63
   },
   {
     "name": "IntCell",
@@ -16873,7 +16873,7 @@
     "showcase": "#/surface",
     "since": "0.103.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 31
+    "line": 43
   },
   {
     "name": "IntervalInput",
@@ -16944,7 +16944,7 @@
     "showcase": "#/surface",
     "since": "0.185.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 79
+    "line": 91
   },
   {
     "name": "Kbd",
@@ -17753,7 +17753,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.230.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 92
+    "line": 96
   },
   {
     "name": "ListDetailThreePanel",
@@ -17773,16 +17773,16 @@
     "variantOf": null,
     "overrides": null,
     "dataProps": null,
-    "summary": "List-and-detail page with a wide left column: 320 left, right 240 (`rightWidth=\"narrow\"`, the default) or a wide log column (`rightWidth=\"wide\"`: `clamp(320px, 28vw, 440px)`, right panel flush, stacked asides uncapped).",
+    "summary": "List-and-detail page with a wide left column: 320 left, right 240 (`rightWidth=\"narrow\"`, the default) or a wide log column (`rightWidth=\"wide\"`: `clamp(320px, 28vw, 440px)`, right panel flush, stacked asides uncapped), or a card rail that squeezes with the window (`rightWidth=\"list\"`: 320 down to 240, padded, stacked asides uncapped).",
     "summarySource": "jsdoc",
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "List-and-detail page with a wide left column: 320 left, right 240 (`rightWidth=\"narrow\"`, the default) or a wide log column (`rightWidth=\"wide\"`: `clamp(320px, 28vw, 440px)`, right panel flush, stacked asides uncapped). Replaces jtf silver-explorer, metric-sleuth; dside TriageView (left only).",
+    "notes": "List-and-detail page with a wide left column: 320 left, right 240 (`rightWidth=\"narrow\"`, the default) or a wide log column (`rightWidth=\"wide\"`: `clamp(320px, 28vw, 440px)`, right panel flush, stacked asides uncapped), or a card rail that squeezes with the window (`rightWidth=\"list\"`: 320 down to 240, padded, stacked asides uncapped). Replaces jtf silver-explorer, metric-sleuth; dside TriageView (left only).",
     "showcase": "#/three-panel-layout",
     "since": "0.223.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 41
+    "line": 44
   },
   {
     "name": "ListItem",
@@ -19436,7 +19436,7 @@
     "showcase": "#/surface",
     "since": "0.129.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 97
+    "line": 109
   },
   {
     "name": "NoteText",
@@ -19511,7 +19511,7 @@
     "showcase": "#/surface",
     "since": "0.112.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 194
+    "line": 206
   },
   {
     "name": "NotificationCenter",
@@ -20408,7 +20408,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 490
+    "line": 515
   },
   {
     "name": "PickCountPopover",
@@ -20928,7 +20928,7 @@
     "showcase": "#/surface",
     "since": "0.113.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 159
+    "line": 171
   },
   {
     "name": "PopoverTooltip",
@@ -21419,7 +21419,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 389
+    "line": 413
   },
   {
     "name": "RateDial",
@@ -21548,7 +21548,7 @@
     "summarySource": "components-md",
     "preferFirst": null,
     "notToBeConfusedWith": null,
-    "useFor": "the name of the one record a detail view is about (a vessel call, a run), above its facts. The other titles are 0.875rem, a section heading's size.",
+    "useFor": "the name of the one record a detail view is about (a vessel call, a run), above its facts. The other titles are 1.125rem, a section heading's size, above a label's 1rem.",
     "notes": "The name of the one record a detail view is about (a vessel call, a run): `variant=\"title\"` as an `<h2>` at 1.25rem on a 1.2 line. The title variant is 0.875rem, a section heading's size, too small to lead a view.",
     "showcase": "#/text",
     "since": "0.265.0",
@@ -23719,7 +23719,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 405
+    "line": 429
   },
   {
     "name": "Slider",
@@ -24783,7 +24783,7 @@
     "showcase": "#/surface",
     "since": "0.216.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 205
+    "line": 217
   },
   {
     "name": "SplitQueueList",
@@ -24849,7 +24849,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.223.0",
     "file": "src/components/ThreePanelLayout/variants.tsx",
-    "line": 68
+    "line": 72
   },
   {
     "name": "SpreadRow",
@@ -24956,7 +24956,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 117
+    "line": 129
   },
   {
     "name": "StackedAreaSeries",
@@ -25148,7 +25148,7 @@
     "showcase": "#/recent-starred",
     "since": "0.96.0",
     "file": "src/components/RecentStarred/StarToggle.tsx",
-    "line": 32
+    "line": 30
   },
   {
     "name": "StartWindowStrip",
@@ -25269,7 +25269,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 492
+    "line": 517
   },
   {
     "name": "StatusCard",
@@ -25944,7 +25944,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 61
+    "line": 73
   },
   {
     "name": "SuccessTag",
@@ -26162,6 +26162,48 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Table/TableSectionHeader.tsx",
+    "line": 34
+  },
+  {
+    "name": "TabPanelSurface",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Surface",
+    "tags": [
+      "shows:panel",
+      "does:view",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSurface",
+      "overrides": "{\n  padding: \"sm\",\n  radius: \"none\",\n  bg: \"rgba(var(--sui-accent-rgb), 0.04)\",\n  borderColor: \"rgba(var(--sui-accent-rgb), 0.25)\",\n  style: { \"border-top\": \"0\" },\n}"
+    },
+    "overrides": [
+      "padding",
+      "radius",
+      "bg",
+      "borderColor",
+      "interactive",
+      "shadow",
+      "direction",
+      "align",
+      "gap",
+      "minWidth",
+      "maxWidth"
+    ],
+    "dataProps": "SurfaceDataProps",
+    "summary": "curried `Surface` variant (`padding: \"sm\"`, `radius: \"none\"`, a faint accent wash and border, and no top border).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "`GroupedChipPicker`'s member row in `single` mode, or any tab strip with its contents right below it.",
+    "notes": "TabPanelSurface — the panel under an `underline` Tabs strip that holds the open tab's contents: a faint wash and border with NO top border, so it joins the strip's baseline and reads as that tab's panel (GroupedChipPicker's member row in `single` mode).",
+    "showcase": "#/surface",
+    "since": null,
+    "file": "src/components/Surface/variants.ts",
     "line": 34
   },
   {
@@ -26770,7 +26812,7 @@
     "showcase": "#/three-panel-layout",
     "since": "v0.11.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 111
+    "line": 119
   },
   {
     "name": "ThreeSlotRow",
@@ -26964,7 +27006,7 @@
     "showcase": "#/surface",
     "since": "0.243.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 49
+    "line": 61
   },
   {
     "name": "TightCenteredColumn",
@@ -27202,7 +27244,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 411
+    "line": 435
   },
   {
     "name": "TitleAssetMarks",
@@ -27236,7 +27278,7 @@
     "showcase": "#/slot-card",
     "since": "0.265.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 445
+    "line": 469
   },
   {
     "name": "TitleAssetProgress",
@@ -27270,7 +27312,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 419
+    "line": 443
   },
   {
     "name": "TitleCount",
@@ -27304,7 +27346,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 388
+    "line": 412
   },
   {
     "name": "TitleDotsMeta",
@@ -27338,7 +27380,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 428
+    "line": 452
   },
   {
     "name": "TitledTimeRangeHeader",
@@ -27367,7 +27409,7 @@
     "showcase": "#/titled-time-range-header",
     "since": "0.35.0",
     "file": "src/components/TitledTimeRangeHeader/TitledTimeRangeHeader.tsx",
-    "line": 55
+    "line": 56
   },
   {
     "name": "TitleMeta3",
@@ -27401,7 +27443,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 408
+    "line": 432
   },
   {
     "name": "TitleMetaCount",
@@ -27435,7 +27477,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 463
+    "line": 487
   },
   {
     "name": "TitleNoteMetaRemovable",
@@ -27456,7 +27498,7 @@
     "tagsSource": "own",
     "variantOf": {
       "factory": "createSlotCard",
-      "overrides": "{\n  rows: [\n    [[\"name\"]],\n    [[\"text\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n        { slot: \"string\", prio: 3 },\n      ],\n    ],\n  ],\n  dotSeparated: true,\n  removable: true,\n  removeShown: true,\n  action: true,\n}"
+      "overrides": "{\n  rows: [\n    [[\"name\"]],\n    [[\"text\"]],\n    [\n      [\n        { slot: \"date\", prio: 2 },\n        { slot: \"duration\", prio: 2 },\n        { slot: \"string\", prio: 3 },\n      ],\n    ],\n  ],\n  dotSeparated: true,\n  removable: true,\n  removeShown: true,\n  removeInline: true,\n  action: true,\n}"
     },
     "overrides": null,
     "dataProps": null,
@@ -27465,11 +27507,11 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a colour Dot keying it to a chart series), a note line saying what was kept, a `date · duration · string` meta line, a trailing action (e.g. Open) and a remove ✕, shown at rest because removing a kept item is a main act. The meta line is prio 2 and its string sheds first (prio 3).",
+    "notes": "TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a colour Dot keying it to a chart series), a note line saying what was kept, a `date · duration · string` meta line, a trailing action (e.g. Open) and a remove ✕ at the end of the name row, shown at rest because removing a kept item is a main act. The meta line is prio 2 and its string sheds first (prio 3).",
     "showcase": "#/slot-card",
     "since": "0.265.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 471
+    "line": 495
   },
   {
     "name": "TitleProgress",
@@ -27503,7 +27545,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 412
+    "line": 436
   },
   {
     "name": "TitleStatus",
@@ -27537,7 +27579,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 387
+    "line": 411
   },
   {
     "name": "ToastList",
@@ -28867,7 +28909,7 @@
     "showcase": "#/surface",
     "since": "0.127.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 55
+    "line": 67
   },
   {
     "name": "WarningTitle",
@@ -29001,7 +29043,7 @@
     "showcase": "#/surface",
     "since": "0.129.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 107
+    "line": 119
   },
   {
     "name": "WideCardGrid",

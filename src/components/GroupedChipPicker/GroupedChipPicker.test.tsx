@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { describe, expect, it } from "vitest";
 import { render } from "@solidjs/testing-library";
 import { GroupedChipPicker, type GroupedChipGroup } from "./GroupedChipPicker";
@@ -93,5 +94,144 @@ describe("GroupedChipPicker", () => {
 		expect(delta.classList.contains("sui-btn--tone-accent")).toBe(true);
 		expect(alpha.classList.contains("sui-btn--tone-accent")).toBe(false);
 		expect(getByText("d2")).toBeTruthy();
+	});
+
+	it("single: a press on the open tab reports its key, so the caller can close it; with none open, no member row", () => {
+		const hits: string[] = [];
+		const { getByText, queryByRole, getByRole } = render(() => (
+			<GroupedChipPicker
+				single
+				groups={GROUPS}
+				selectedGroups={[]}
+				selectedMembers={["a1"]}
+				onGroupToggle={(k) => hits.push(`g:${k}`)}
+				onMemberToggle={() => {}}
+			/>
+		));
+		expect(queryByRole("group", { name: "Members" })).toBeNull();
+		// The chevron is decoration: a tab is named by its label and count alone.
+		expect(getByRole("tab", { name: "Alpha (1/2)" })).toBeTruthy();
+		const tabs = getByRole("tablist", { name: "Groups" });
+		expect(tabs.querySelectorAll("[aria-selected=true]")).toHaveLength(0);
+		getByText("Alpha (1/2)").click();
+		expect(hits).toEqual(["g:A"]);
+	});
+
+	it("with onMembersSet, a tri-state box starts each row: every member, then the shown members", () => {
+		const sets: string[] = [];
+		const { getByRole } = render(() => (
+			<GroupedChipPicker
+				single
+				groups={GROUPS}
+				selectedGroups={["A"]}
+				selectedMembers={["a1", "a2"]}
+				onGroupToggle={() => {}}
+				onMemberToggle={() => {}}
+				onMembersSet={(values, picked) => sets.push(`${picked}:${values.join(",")}`)}
+			/>
+		));
+		const all = getByRole("checkbox", { name: "Select every member" }) as HTMLInputElement;
+		const shown = getByRole("checkbox", { name: "Deselect every Alpha member" }) as HTMLInputElement;
+		// Some of every member are picked: mixed. All of Alpha's are: checked.
+		expect(all.indeterminate).toBe(true);
+		expect(all.checked).toBe(false);
+		expect(shown.checked).toBe(true);
+		expect(shown.indeterminate).toBe(false);
+		all.click();
+		shown.click();
+		expect(sets).toEqual(["true:a1,a2,b1,c1,d-one,d2", "false:a1,a2"]);
+	});
+
+	it("keeps each box on its row's line: the box and its tabs or chips share one row that never wraps", () => {
+		const { getByRole } = render(() => (
+			<GroupedChipPicker
+				single
+				groups={GROUPS}
+				selectedGroups={["A"]}
+				selectedMembers={[]}
+				onGroupToggle={() => {}}
+				onMemberToggle={() => {}}
+				onMembersSet={() => {}}
+			/>
+		));
+		const pairs: [HTMLElement, HTMLElement][] = [
+			[getByRole("checkbox", { name: "Select every member" }), getByRole("tablist", { name: "Groups" })],
+			[getByRole("checkbox", { name: "Select every Alpha member" }), getByRole("group", { name: "Members" })],
+		];
+		for (const [box, items] of pairs) {
+			// The closest element holding both is the row they share.
+			let row = items.parentElement as HTMLElement;
+			while (!row.contains(box)) row = row.parentElement as HTMLElement;
+			expect(row.className).toMatch(/\brow\b/);
+			expect(row.className).not.toMatch(/row--wrap/);
+		}
+	});
+
+	it("draws no tri-state box without onMembersSet", () => {
+		const { queryByRole } = render(() => (
+			<GroupedChipPicker groups={GROUPS} selectedGroups={["A"]} selectedMembers={[]} onGroupToggle={() => {}} onMemberToggle={() => {}} />
+		));
+		expect(queryByRole("checkbox")).toBeNull();
+	});
+
+	it("dims the members in mutedMembers: outlined when picked, muted when not, and says why to a screen reader", () => {
+		const { getByRole } = render(() => (
+			<GroupedChipPicker
+				single
+				groups={GROUPS}
+				selectedGroups={["A"]}
+				selectedMembers={["a1"]}
+				mutedMembers={["a1", "a2"]}
+				mutedLabel="no readings"
+				onGroupToggle={() => {}}
+				onMemberToggle={() => {}}
+			/>
+		));
+		const picked = getByRole("button", { name: "one, no readings" });
+		const unpicked = getByRole("button", { name: "a2, no readings" });
+		expect(picked.classList.contains("sui-btn--tone-outline")).toBe(true);
+		expect(picked.getAttribute("aria-pressed")).toBe("true");
+		expect(unpicked.classList.contains("sui-btn--tone-muted")).toBe(true);
+	});
+
+	it("single: the member row sits in a tab panel, a tab with none picked is muted, and the chevron follows the label", () => {
+		const { getByRole } = render(() => (
+			<GroupedChipPicker
+				single
+				groups={GROUPS}
+				selectedGroups={["A"]}
+				selectedMembers={["a1"]}
+				onGroupToggle={() => {}}
+				onMemberToggle={() => {}}
+			/>
+		));
+		const members = getByRole("group", { name: "Members" });
+		expect(members.closest(".surface")).toBeTruthy();
+		expect(getByRole("tab", { name: "Beta (0/1)" }).className).toMatch(/sui-tab--muted/);
+		expect(getByRole("tab", { name: "Alpha (1/2)" }).className).not.toMatch(/sui-tab--muted/);
+		const alpha = getByRole("tab", { name: "Alpha (1/2)" });
+		expect(alpha.lastElementChild?.querySelector("svg, .sui-icon")).toBeTruthy();
+	});
+
+	it("a press on a mixed box picks every member and the box then shows ticked, not a dash", async () => {
+		const [picked, setPicked] = createSignal<readonly string[]>(["a1"]);
+		const { getByRole } = render(() => (
+			<GroupedChipPicker
+				single
+				groups={GROUPS}
+				selectedGroups={["A"]}
+				selectedMembers={picked()}
+				onGroupToggle={() => {}}
+				onMemberToggle={() => {}}
+				onMembersSet={(values, on) => setPicked(on ? [...new Set([...picked(), ...values])] : picked().filter((v) => !values.includes(v)))}
+			/>
+		));
+		const box = getByRole("checkbox", { name: "Select every member" }) as HTMLInputElement;
+		expect(box.indeterminate).toBe(true);
+		box.click();
+		await Promise.resolve();
+		const after = getByRole("checkbox", { name: "Deselect every member" }) as HTMLInputElement;
+		expect(after.indeterminate).toBe(false);
+		expect(after.checked).toBe(true);
 	});
 });

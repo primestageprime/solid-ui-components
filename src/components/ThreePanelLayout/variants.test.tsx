@@ -76,6 +76,23 @@ describe("ThreePanelLayout curried variants", () => {
     expect(wide.container.querySelector(".sui-three-panel__right--flush")).not.toBeNull();
   });
 
+  it("transparent drops the layout's own background, so what lies behind shows through", () => {
+    const plain = render(() => <ListDetailThreePanel leftPanel={<div>l</div>} centerPanel={<div>c</div>} />);
+    expect((plain.container.firstElementChild as HTMLElement).className).not.toContain("sui-three-panel--transparent");
+    const see = render(() => <ListDetailThreePanel transparent leftPanel={<div>l</div>} centerPanel={<div>c</div>} />);
+    expect((see.container.firstElementChild as HTMLElement).className).toContain("sui-three-panel--transparent");
+  });
+
+  it("ListDetailThreePanel rightWidth='list' is a fluid card rail (320 down to 240), padded, asides uncapped", () => {
+    const style = (el: unknown) => (el as HTMLElement).getAttribute("style") ?? "";
+    const list = render(() => (
+      <ListDetailThreePanel rightWidth="list" leftPanel={<div>l</div>} centerPanel={<div>c</div>} rightPanel={<div>r</div>} />
+    ));
+    expect(style(list.container.firstElementChild)).toContain(`${W.wideList} 1fr ${W.cardRail}`);
+    expect(style(list.container.firstElementChild)).toContain("--sui-three-panel-aside-max: none");
+    expect(list.container.querySelector(".sui-three-panel__right--flush")).toBeNull();
+  });
+
   it.each(cases)("%s: a collapsed side shrinks its column to the CollapsiblePanel strip and goes flush", (_name, V, left, right) => {
     const strip = "var(--sui-collapsed-strip, 24px)";
     const style = (el: unknown) => (el as HTMLElement).getAttribute("style") ?? "";
