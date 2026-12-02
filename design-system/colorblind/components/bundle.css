@@ -2288,6 +2288,28 @@ a.status-badge--link:hover {
   gap: inherit;
 }
 
+/* fill: the content span takes the button's whole width, left-aligned, so a
+   grid or a growing bar inside it gets real width (a `1fr` track in a
+   shrink-wrapped span resolves to 0px). RowToggleButton bakes it. */
+.sui-btn--fill .sui-btn__content {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* fill, one step down: the content span is a flex container, so its child
+   (a grid, a bar) is a flex item that shrinks to its content by default. Let
+   it grow to the span's width, or a `1fr` track inside it still resolves to
+   0px (measured on BreakdownRow: 180px 0px 120px 56px before, 180px 1240px
+   120px 56px after). */
+.sui-btn--fill > .sui-btn__content > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /* Loading state */
 .sui-btn__spinner {
   width: 14px;
@@ -3626,6 +3648,18 @@ a.status-badge--link:hover {
   padding: 6px 16px 8px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--sui-border);
+  color: var(--sui-text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ---- Optional non-interactive footer (e.g. an app's version line) ---- */
+.sui-popover-menu__footer {
+  padding: 8px 16px 6px;
+  margin-top: 4px;
+  border-top: 1px solid var(--sui-border);
   color: var(--sui-text-muted);
   font-size: 12px;
   line-height: 1.3;
@@ -5671,9 +5705,24 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-number-input--headcount .sui-number-input__group {
   background: transparent;
   border-color: transparent;
+  /* 18px tall: the dial card's head-count row (the approved payroll
+     prototype, version 82). The ▲▼ shrink to fit it. */
+  height: 18px;
+}
+
+.sui-number-input--headcount .sui-number-input__trigger {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sui-number-input--headcount .sui-number-input__trigger svg {
+  width: 8px;
+  height: 8px;
 }
 
 .sui-number-input--headcount .sui-number-input__input {
+  padding: 0 8px;
+  line-height: 16px;
   color: var(--sui-text-secondary);
   font-family: var(--sui-font-mono, ui-monospace, monospace);
   font-size: 12px;
@@ -7288,6 +7337,59 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   grid-row: 6;
 }
 /* ============================================
+   Sparkline Component — Structural (Depth 0)
+   Generic inline SVG sparkline. Stroke color is driven by the `color`
+   prop (explicit CSS string on the <polyline> attribute) — no color
+   rules live here. Only structural geometry: display + stroke-width.
+   ============================================ */
+.sui-sparkline {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.sui-sparkline__line {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* Sawtooth variant: slightly thicker stroke to keep the fine teeth visible. */
+.sui-sparkline--sawtooth .sui-sparkline__line {
+  stroke-width: 1.8;
+}
+
+/* Levels the line is read against (floor, goal): a dotted rule across the
+   strip. Stroke colour comes from the prop, as the line's does. */
+.sui-sparkline__rule {
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+/* The end dot: the last value, in the line's colour. It overhangs the rect's
+   right edge by its radius, so the svg must not clip. */
+.sui-sparkline svg {
+  overflow: visible;
+}
+.sui-sparkline__end {
+  r: 3;
+}
+
+/* width="fill": the strip is a block as wide as its container, and the line
+   keeps its stroke width while the svg stretches its viewBox. */
+.sui-sparkline--fill {
+  width: 100%;
+}
+.sui-sparkline--fill .sui-sparkline__line,
+.sui-sparkline--fill .sui-sparkline__rule {
+  vector-effect: non-scaling-stroke;
+}
+
+/* area: a light wash of the line's colour under the line. Fill colour comes
+   from the prop, as the stroke does; only the opacity lives here. */
+.sui-sparkline__area {
+  fill-opacity: 0.14;
+  stroke: none;
+}
+/* ============================================
    AssigneeChips — the wrapping chip row is composed from the ChipCluster Layout
    variant (see Layout/variants.ts); this file owns only the intrinsic chip pill
    styling. The chip's own `inline-flex; align-items: center` centers its single
@@ -7981,6 +8083,103 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-variance-strip__guide {
   stroke: var(--sui-text-secondary);
+}
+.stacked-progress-bar {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--stacked-bar-bg, rgba(var(--sui-accent-rgb), 0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stacked-progress-bar__segment {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  z-index: 0;
+}
+
+.stacked-progress-bar--vertical .stacked-progress-bar__segment {
+  top: auto;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+.stacked-progress-bar__label {
+  position: relative;
+  z-index: 1;
+}
+.sui-legend {
+  --sui-legend-swatch-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--sui-font-family, inherit);
+  font-size: 12px;
+  color: var(--sui-text-secondary, var(--sui-text-primary, inherit));
+}
+
+.sui-legend--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.sui-legend--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sui-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+  border-radius: 3px;
+}
+
+.sui-legend__item--highlighted {
+  outline: 1px solid var(--sui-text-secondary);
+  outline-offset: 2px;
+  filter: brightness(1.2);
+}
+
+.sui-legend__item--danger {
+  color: var(--sui-danger);
+}
+
+.sui-legend__swatch {
+  display: inline-block;
+  width: var(--sui-legend-swatch-size);
+  height: var(--sui-legend-swatch-size);
+  border-radius: 2px;
+  border: 1px solid var(--sui-border);
+  flex-shrink: 0;
+}
+
+/* A line swatch: twice the box's width, the box's height, the series' own
+   stroke and dash. Stroke colour is the item's, set as an attribute. */
+.sui-legend__line {
+  width: calc(var(--sui-legend-swatch-size) * 2);
+  height: var(--sui-legend-swatch-size);
+  flex-shrink: 0;
+  overflow: visible;
+}
+.sui-legend__line line {
+  stroke-width: 2;
+}
+
+.sui-legend__mark {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sui-legend__label {
+  white-space: nowrap;
 }
 /* BandRail — Atomic (Depth 1). Owns this file, imports no component. */
 
@@ -9519,71 +9718,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-value-checkbox input:disabled + .sui-value-checkbox__indicator {
   opacity: 0.5;
   cursor: not-allowed;
-}
-.sui-legend {
-  --sui-legend-swatch-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--sui-font-family, inherit);
-  font-size: 12px;
-  color: var(--sui-text-secondary, var(--sui-text-primary, inherit));
-}
-
-.sui-legend--horizontal {
-  flex-direction: row;
-  flex-wrap: wrap;
-}
-
-.sui-legend--vertical {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.sui-legend__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  line-height: 1;
-  border-radius: 3px;
-}
-
-.sui-legend__item--highlighted {
-  outline: 1px solid var(--sui-text-secondary);
-  outline-offset: 2px;
-  filter: brightness(1.2);
-}
-
-.sui-legend__swatch {
-  display: inline-block;
-  width: var(--sui-legend-swatch-size);
-  height: var(--sui-legend-swatch-size);
-  border-radius: 2px;
-  border: 1px solid var(--sui-border);
-  flex-shrink: 0;
-}
-
-/* A line swatch: twice the box's width, the box's height, the series' own
-   stroke and dash. Stroke colour is the item's, set as an attribute. */
-.sui-legend__line {
-  width: calc(var(--sui-legend-swatch-size) * 2);
-  height: var(--sui-legend-swatch-size);
-  flex-shrink: 0;
-  overflow: visible;
-}
-.sui-legend__line line {
-  stroke-width: 2;
-}
-
-.sui-legend__mark {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.sui-legend__label {
-  white-space: nowrap;
 }
 /* In flow: a plain block that anchors its corner control. */
 .sui-fullscreen-box {
@@ -11145,6 +11279,308 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   }
 }
 /* ============================================
+   Slider — Structural
+   A label line above a full-width track. Sized to read at 290px, the width of
+   the draw dial's input column, so nothing here sets a min-width that would
+   overflow that rail.
+   All visual values come from `--sui-*` tokens.
+   ============================================ */
+.sui-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sui-space-2);
+  width: 100%;
+  min-width: 0;
+  font-family: var(--sui-font-family, system-ui, sans-serif);
+  /* Kobalte reads the thumb size off the root to place the thumb centre. */
+  --sui-slider-thumb-size: 16px;
+  --sui-slider-track-height: 4px;
+  --sui-slider-tick-width: 2px;
+  --sui-slider-tick-height: 12px;
+}
+
+.sui-slider[data-disabled] {
+  opacity: 0.5;
+}
+
+/* ── Label line ──────────────────────────────────────────────────────────
+   Caption left, live value right. The value is the reason the line is a
+   spread rather than a plain label: the reader checks the number without
+   leaving the control. */
+.sui-slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sui-space-2);
+  /* A `valueLabel` node carries the caller's own fields, which can be wider
+     than the column. Without this the line refuses to shrink below their
+     content and pushes past the control. */
+  min-width: 0;
+}
+
+.sui-slider__label {
+  color: var(--sui-text-secondary);
+  font-size: 0.875rem;
+  min-width: 0;
+}
+
+/* Monospace so the value does not reflow the line as digits change under a
+   drag — a proportional font makes the caption twitch on every step. */
+.sui-slider__value {
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── The editable readout (`SliderField`) ────────────────────────────────
+   The GROUP is the field. It draws the border, the padding, the hover and the
+   focus, so a prefix, the number and a suffix read as one string and light as
+   one control. The input inside draws none of them: its own padding would open
+   a hole between the number and its suffix.
+
+   The group is quiet at rest, so the label line still reads as a caption and a
+   value rather than as a form. */
+.sui-slider__field {
+  display: inline-flex;
+  align-items: baseline;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  /* Match `.sui-slider__value`, so the affixes and the width mirror carry the
+     same metrics as the input and the three parts share one baseline. */
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.sui-slider__field:hover:not([data-disabled]) {
+  border-color: var(--sui-border);
+  /* Press to type: the tint says the figure is a control (the payroll
+     role-card mockup, 2026-11-30). */
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+/* A value outside its slider's range, typed there. */
+.sui-slider__field[data-tone="warning"] {
+  color: var(--sui-warning);
+}
+
+/* The big amount under a dial. */
+.sui-slider__field[data-size="lg"],
+.sui-slider__field[data-size="lg"] .sui-slider__value {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.sui-slider__field[data-size="lg"] {
+  padding: 2px 4px;
+}
+
+/* A dial card's total (`size="total"`): the same figure as `DialTotalText`
+   — 14px bold, 6px in from each side — in an 18px box, its 1px border
+   inside the box. */
+.sui-slider__field[data-size="total"],
+.sui-slider__field[data-size="total"] .sui-slider__value {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.sui-slider__field[data-size="total"] {
+  box-sizing: border-box;
+  height: 18px;
+  padding: 0 5px;
+  align-items: center;
+}
+
+.sui-slider__field:focus-within {
+  background: var(--sui-bg-secondary);
+  border-color: var(--sui-border-focus);
+}
+
+.sui-slider__field[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* A prefix or a suffix. Static text, no box of its own: no margin, no padding
+   and no border, so nothing opens a seam beside the number. */
+.sui-slider__field-affix {
+  user-select: none;
+}
+
+/* The width mechanism. The sizer is one grid CELL. The mirror and the input
+   both sit in it, so the cell takes the width of the wider one — and the
+   mirror is the same text in the same font, so that width is the width of the
+   glyphs the input actually draws.
+
+   This replaces the `size` attribute, which sized the content box in
+   characters: the browser multiplied `size` by the AVERAGE character width, so
+   any string with wider-than-average glyphs overflowed and clipped the last
+   one. The mirror measures real text, so it holds in a proportional font as
+   well as a monospace one. */
+.sui-slider__field-sizer {
+  display: inline-grid;
+  /* A floor for an empty field, not a fit. `1ch` in a proportional font is
+     merely a different small width, so nothing here depends on the font. */
+  min-width: 1ch;
+}
+
+.sui-slider__field-mirror {
+  grid-area: 1 / 1;
+  /* Spaces count: "6 months" is one string, not two words to collapse. */
+  white-space: pre;
+  visibility: hidden;
+}
+
+/* The typed number. It lies on the mirror and stretches to the cell the mirror
+   sized, and it carries no border, no padding and no background of its own —
+   the group draws all three.
+
+   It is `type="text"`, so no spinner exists to hide. The appearance rules
+   below are a guard for a UA that draws one anyway. */
+.sui-slider__value--editable {
+  grid-area: 1 / 1;
+  appearance: textfield;
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
+  color: inherit;
+  /* Do not write `font: inherit` here. The shorthand also resets
+     `font-family` and `font-variant-numeric`, and thus throws away the
+     monospace and the tabular figures that `.sui-slider__value` sets above. */
+  font-style: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  min-width: 0;
+  padding: 0;
+  text-align: right;
+  width: auto;
+}
+
+.sui-slider__value--editable:focus {
+  outline: none;
+}
+
+.sui-slider__value--editable:disabled {
+  cursor: not-allowed;
+}
+
+.sui-slider__value--editable::-webkit-inner-spin-button,
+.sui-slider__value--editable::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* ── Track ───────────────────────────────────────────────────────────────
+   Kobalte positions the fill and the thumb against this box, so the track
+   owns `position: relative` and the thumb-height padding that keeps the
+   thumb inside the component's own bounds. */
+.sui-slider__track {
+  position: relative;
+  height: var(--sui-slider-track-height);
+  /* No `width: 100%` — it would win over the horizontal margin below and push
+     the track past the root instead of insetting it. The root is a column, so
+     the track already stretches to the width the margins leave it. */
+  background: var(--sui-border);
+  border-radius: 999px;
+  cursor: pointer;
+  /* The track is inset by half a thumb on each side, the way a native range
+     input insets it. Kobalte places the thumb at `left: calc(pct%)` of the
+     TRACK with `translateX(-50%)`, so without the inset a thumb at min or max
+     hangs half its width outside the component — measured at 8px past the
+     right edge of the draw dial's 290px column, where it would overlap the
+     next control or be clipped by any parent that clips.
+
+     The inset is horizontal only. The label line above stays flush with the
+     column, so a slider still lines up with the number input beside it. */
+  margin: calc(
+      (var(--sui-slider-thumb-size) - var(--sui-slider-track-height)) /
+      2
+    )
+    calc(var(--sui-slider-thumb-size) / 2);
+}
+
+.sui-slider[data-disabled] .sui-slider__track {
+  cursor: not-allowed;
+}
+
+.sui-slider__fill {
+  position: absolute;
+  height: 100%;
+  background: var(--sui-accent);
+  border-radius: 999px;
+}
+
+/* ── Ticks ────────────────────────────────────────────────────
+   A notch is a short vertical line ON the track, taller than the track itself
+   so it reads through the fill. The component writes the `left` inline, since
+   only it knows where a value falls on the domain.
+
+   The notch takes no pointer events: the track under it is the drag surface,
+   and a notch that swallowed the press would make the track dead at exactly
+   the places a reader aims for. */
+.sui-slider__tick {
+  position: absolute;
+  top: 50%;
+  width: var(--sui-slider-tick-width);
+  height: var(--sui-slider-tick-height);
+  transform: translate(-50%, -50%);
+  border-radius: calc(var(--sui-slider-tick-width) / 2);
+  /* An unpassed notch sits on the grey track, so it must be darker than it. */
+  background: var(--sui-text-secondary);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* A passed notch sits on the accent fill. It flips to the page colour, which
+   reads as a cut in the fill rather than a mark beside it. */
+.sui-slider__tick--passed {
+  background: var(--sui-bg-primary);
+  opacity: 0.75;
+}
+
+/* Kobalte writes `position`, the start edge and `transform: translateX(-50%)`
+   as INLINE styles on the thumb, and an inline transform beats this file. So
+   the vertical centring is a `top` offset rather than the `translateY(-50%)`
+   half of a two-axis transform, which would be silently dropped. */
+.sui-slider__thumb {
+  top: calc(50% - var(--sui-slider-thumb-size) / 2);
+  width: var(--sui-slider-thumb-size);
+  height: var(--sui-slider-thumb-size);
+  background: var(--sui-accent);
+  border: 2px solid var(--sui-bg-primary);
+  border-radius: 50%;
+  cursor: grab;
+  outline: none;
+  transition:
+    box-shadow 120ms ease,
+    background 120ms ease;
+}
+
+.sui-slider__thumb:hover:not([data-disabled]) {
+  box-shadow: 0 0 0 4px rgba(var(--sui-accent-rgb), 0.2);
+}
+
+.sui-slider__thumb:active:not([data-disabled]) {
+  cursor: grabbing;
+}
+
+/* The focus ring is required by the task: a keyboard user has to see which
+   thumb the arrow keys move. */
+.sui-slider__thumb:focus-visible {
+  box-shadow: 0 0 0 3px rgba(var(--sui-accent-rgb), 0.5);
+  border-color: var(--sui-border-focus);
+}
+
+.sui-slider[data-disabled] .sui-slider__thumb {
+  cursor: not-allowed;
+}
+/* ============================================
    MarkedSlider — Atomic Primitive (Depth 1), structural
 
    ONE vertical slider, marked (the payroll role-card mockup, 2026-11-30): a
@@ -11194,7 +11630,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-marked-slider-height: 260px;
   --sui-marked-slider-width: 88px;
   --sui-marked-slider-min-height: 180px;
-  --sui-marked-slider-track-inset: 12px;
+  --sui-marked-slider-fill-min-height: 96px;
+  --sui-marked-slider-track-inset: 9px;
   /* The drag surface is wider than any drawn mark, so a press anywhere on the
      slider starts a drag — Kobalte slides from the TRACK, not only from the
      thumb, which is what lets the value arrowhead stay small. */
@@ -11211,6 +11648,14 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   flex: 1 1 var(--sui-marked-slider-height);
   min-height: var(--sui-marked-slider-min-height);
   font-family: var(--sui-font-family, system-ui, sans-serif);
+}
+
+/* A FILLING slider (`fill`, the approved payroll prototype, owner
+   2026-12-02): it takes all the height its column leaves, with no basis of
+   its own, down to a lower floor (`MIN_FILL_DIAL_HEIGHT`). */
+.sui-marked-slider--fill {
+  flex: 1 1 auto;
+  min-height: var(--sui-marked-slider-fill-min-height);
 }
 
 /* A slider with no value keeps its range box and its prior arrow and loses the
@@ -11474,291 +11919,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-marked-slider__cap:focus-visible .sui-marked-slider__cap-hit {
   stroke: var(--sui-accent);
   stroke-width: 1.5;
-}
-/* ============================================
-   Slider — Structural
-   A label line above a full-width track. Sized to read at 290px, the width of
-   the draw dial's input column, so nothing here sets a min-width that would
-   overflow that rail.
-   All visual values come from `--sui-*` tokens.
-   ============================================ */
-.sui-slider {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sui-space-2);
-  width: 100%;
-  min-width: 0;
-  font-family: var(--sui-font-family, system-ui, sans-serif);
-  /* Kobalte reads the thumb size off the root to place the thumb centre. */
-  --sui-slider-thumb-size: 16px;
-  --sui-slider-track-height: 4px;
-  --sui-slider-tick-width: 2px;
-  --sui-slider-tick-height: 12px;
-}
-
-.sui-slider[data-disabled] {
-  opacity: 0.5;
-}
-
-/* ── Label line ──────────────────────────────────────────────────────────
-   Caption left, live value right. The value is the reason the line is a
-   spread rather than a plain label: the reader checks the number without
-   leaving the control. */
-.sui-slider__header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sui-space-2);
-  /* A `valueLabel` node carries the caller's own fields, which can be wider
-     than the column. Without this the line refuses to shrink below their
-     content and pushes past the control. */
-  min-width: 0;
-}
-
-.sui-slider__label {
-  color: var(--sui-text-secondary);
-  font-size: 0.875rem;
-  min-width: 0;
-}
-
-/* Monospace so the value does not reflow the line as digits change under a
-   drag — a proportional font makes the caption twitch on every step. */
-.sui-slider__value {
-  color: var(--sui-text-primary);
-  font-family: var(--sui-font-mono, ui-monospace, monospace);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* ── The editable readout (`SliderField`) ────────────────────────────────
-   The GROUP is the field. It draws the border, the padding, the hover and the
-   focus, so a prefix, the number and a suffix read as one string and light as
-   one control. The input inside draws none of them: its own padding would open
-   a hole between the number and its suffix.
-
-   The group is quiet at rest, so the label line still reads as a caption and a
-   value rather than as a form. */
-.sui-slider__field {
-  display: inline-flex;
-  align-items: baseline;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  /* Match `.sui-slider__value`, so the affixes and the width mirror carry the
-     same metrics as the input and the three parts share one baseline. */
-  font-family: var(--sui-font-mono, ui-monospace, monospace);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  padding: 0 4px;
-  white-space: nowrap;
-}
-
-.sui-slider__field:hover:not([data-disabled]) {
-  border-color: var(--sui-border);
-  /* Press to type: the tint says the figure is a control (the payroll
-     role-card mockup, 2026-11-30). */
-  background: rgba(var(--sui-accent-rgb), 0.12);
-}
-
-/* A value outside its slider's range, typed there. */
-.sui-slider__field[data-tone="warning"] {
-  color: var(--sui-warning);
-}
-
-/* The big amount under a dial. */
-.sui-slider__field[data-size="lg"],
-.sui-slider__field[data-size="lg"] .sui-slider__value {
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.sui-slider__field[data-size="lg"] {
-  padding: 2px 4px;
-}
-
-.sui-slider__field:focus-within {
-  background: var(--sui-bg-secondary);
-  border-color: var(--sui-border-focus);
-}
-
-.sui-slider__field[data-disabled] {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-/* A prefix or a suffix. Static text, no box of its own: no margin, no padding
-   and no border, so nothing opens a seam beside the number. */
-.sui-slider__field-affix {
-  user-select: none;
-}
-
-/* The width mechanism. The sizer is one grid CELL. The mirror and the input
-   both sit in it, so the cell takes the width of the wider one — and the
-   mirror is the same text in the same font, so that width is the width of the
-   glyphs the input actually draws.
-
-   This replaces the `size` attribute, which sized the content box in
-   characters: the browser multiplied `size` by the AVERAGE character width, so
-   any string with wider-than-average glyphs overflowed and clipped the last
-   one. The mirror measures real text, so it holds in a proportional font as
-   well as a monospace one. */
-.sui-slider__field-sizer {
-  display: inline-grid;
-  /* A floor for an empty field, not a fit. `1ch` in a proportional font is
-     merely a different small width, so nothing here depends on the font. */
-  min-width: 1ch;
-}
-
-.sui-slider__field-mirror {
-  grid-area: 1 / 1;
-  /* Spaces count: "6 months" is one string, not two words to collapse. */
-  white-space: pre;
-  visibility: hidden;
-}
-
-/* The typed number. It lies on the mirror and stretches to the cell the mirror
-   sized, and it carries no border, no padding and no background of its own —
-   the group draws all three.
-
-   It is `type="text"`, so no spinner exists to hide. The appearance rules
-   below are a guard for a UA that draws one anyway. */
-.sui-slider__value--editable {
-  grid-area: 1 / 1;
-  appearance: textfield;
-  background: transparent;
-  border: none;
-  box-sizing: border-box;
-  color: inherit;
-  /* Do not write `font: inherit` here. The shorthand also resets
-     `font-family` and `font-variant-numeric`, and thus throws away the
-     monospace and the tabular figures that `.sui-slider__value` sets above. */
-  font-style: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  min-width: 0;
-  padding: 0;
-  text-align: right;
-  width: auto;
-}
-
-.sui-slider__value--editable:focus {
-  outline: none;
-}
-
-.sui-slider__value--editable:disabled {
-  cursor: not-allowed;
-}
-
-.sui-slider__value--editable::-webkit-inner-spin-button,
-.sui-slider__value--editable::-webkit-outer-spin-button {
-  appearance: none;
-  margin: 0;
-}
-
-/* ── Track ───────────────────────────────────────────────────────────────
-   Kobalte positions the fill and the thumb against this box, so the track
-   owns `position: relative` and the thumb-height padding that keeps the
-   thumb inside the component's own bounds. */
-.sui-slider__track {
-  position: relative;
-  height: var(--sui-slider-track-height);
-  /* No `width: 100%` — it would win over the horizontal margin below and push
-     the track past the root instead of insetting it. The root is a column, so
-     the track already stretches to the width the margins leave it. */
-  background: var(--sui-border);
-  border-radius: 999px;
-  cursor: pointer;
-  /* The track is inset by half a thumb on each side, the way a native range
-     input insets it. Kobalte places the thumb at `left: calc(pct%)` of the
-     TRACK with `translateX(-50%)`, so without the inset a thumb at min or max
-     hangs half its width outside the component — measured at 8px past the
-     right edge of the draw dial's 290px column, where it would overlap the
-     next control or be clipped by any parent that clips.
-
-     The inset is horizontal only. The label line above stays flush with the
-     column, so a slider still lines up with the number input beside it. */
-  margin: calc(
-      (var(--sui-slider-thumb-size) - var(--sui-slider-track-height)) /
-      2
-    )
-    calc(var(--sui-slider-thumb-size) / 2);
-}
-
-.sui-slider[data-disabled] .sui-slider__track {
-  cursor: not-allowed;
-}
-
-.sui-slider__fill {
-  position: absolute;
-  height: 100%;
-  background: var(--sui-accent);
-  border-radius: 999px;
-}
-
-/* ── Ticks ────────────────────────────────────────────────────
-   A notch is a short vertical line ON the track, taller than the track itself
-   so it reads through the fill. The component writes the `left` inline, since
-   only it knows where a value falls on the domain.
-
-   The notch takes no pointer events: the track under it is the drag surface,
-   and a notch that swallowed the press would make the track dead at exactly
-   the places a reader aims for. */
-.sui-slider__tick {
-  position: absolute;
-  top: 50%;
-  width: var(--sui-slider-tick-width);
-  height: var(--sui-slider-tick-height);
-  transform: translate(-50%, -50%);
-  border-radius: calc(var(--sui-slider-tick-width) / 2);
-  /* An unpassed notch sits on the grey track, so it must be darker than it. */
-  background: var(--sui-text-secondary);
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-/* A passed notch sits on the accent fill. It flips to the page colour, which
-   reads as a cut in the fill rather than a mark beside it. */
-.sui-slider__tick--passed {
-  background: var(--sui-bg-primary);
-  opacity: 0.75;
-}
-
-/* Kobalte writes `position`, the start edge and `transform: translateX(-50%)`
-   as INLINE styles on the thumb, and an inline transform beats this file. So
-   the vertical centring is a `top` offset rather than the `translateY(-50%)`
-   half of a two-axis transform, which would be silently dropped. */
-.sui-slider__thumb {
-  top: calc(50% - var(--sui-slider-thumb-size) / 2);
-  width: var(--sui-slider-thumb-size);
-  height: var(--sui-slider-thumb-size);
-  background: var(--sui-accent);
-  border: 2px solid var(--sui-bg-primary);
-  border-radius: 50%;
-  cursor: grab;
-  outline: none;
-  transition:
-    box-shadow 120ms ease,
-    background 120ms ease;
-}
-
-.sui-slider__thumb:hover:not([data-disabled]) {
-  box-shadow: 0 0 0 4px rgba(var(--sui-accent-rgb), 0.2);
-}
-
-.sui-slider__thumb:active:not([data-disabled]) {
-  cursor: grabbing;
-}
-
-/* The focus ring is required by the task: a keyboard user has to see which
-   thumb the arrow keys move. */
-.sui-slider__thumb:focus-visible {
-  box-shadow: 0 0 0 3px rgba(var(--sui-accent-rgb), 0.5);
-  border-color: var(--sui-border-focus);
-}
-
-.sui-slider[data-disabled] .sui-slider__thumb {
-  cursor: not-allowed;
 }
 /* ============================================
    Divider Component — Structural
@@ -18312,34 +18472,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   border-color: var(--sui-accent);
   opacity: 1;
 }
-.stacked-progress-bar {
-  position: relative;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--stacked-bar-bg, rgba(var(--sui-accent-rgb), 0.15));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.stacked-progress-bar__segment {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  z-index: 0;
-}
-
-.stacked-progress-bar--vertical .stacked-progress-bar__segment {
-  top: auto;
-  left: 0;
-  width: 100%;
-  height: auto;
-}
-
-.stacked-progress-bar__label {
-  position: relative;
-  z-index: 1;
-}
 /* ============================================
    ProductGridCard — Primitive (Depth 1). Owns its CSS, imports no components.
    A small selectable card with optional `selected` / `met` state and a slot
@@ -19845,52 +19977,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     var(--sui-accent) calc(50% + 1px),
     transparent calc(50% + 1px)
   );
-}
-/* ============================================
-   Sparkline Component — Structural (Depth 0)
-   Generic inline SVG sparkline. Stroke color is driven by the `color`
-   prop (explicit CSS string on the <polyline> attribute) — no color
-   rules live here. Only structural geometry: display + stroke-width.
-   ============================================ */
-.sui-sparkline {
-  display: inline-flex;
-  line-height: 0;
-}
-
-.sui-sparkline__line {
-  fill: none;
-  stroke-width: 1.5;
-}
-
-/* Sawtooth variant: slightly thicker stroke to keep the fine teeth visible. */
-.sui-sparkline--sawtooth .sui-sparkline__line {
-  stroke-width: 1.8;
-}
-
-/* Levels the line is read against (floor, goal): a dotted rule across the
-   strip. Stroke colour comes from the prop, as the line's does. */
-.sui-sparkline__rule {
-  stroke-width: 1;
-  stroke-dasharray: 2 3;
-}
-
-/* The end dot: the last value, in the line's colour. It overhangs the rect's
-   right edge by its radius, so the svg must not clip. */
-.sui-sparkline svg {
-  overflow: visible;
-}
-.sui-sparkline__end {
-  r: 3;
-}
-
-/* width="fill": the strip is a block as wide as its container, and the line
-   keeps its stroke width while the svg stretches its viewBox. */
-.sui-sparkline--fill {
-  width: 100%;
-}
-.sui-sparkline--fill .sui-sparkline__line,
-.sui-sparkline--fill .sui-sparkline__rule {
-  vector-effect: non-scaling-stroke;
 }
 /* SplitQueueList — linked two-list processing queue with a seam repaint.
  * Styles its structure/animation via --sui-* tokens; the container chrome
