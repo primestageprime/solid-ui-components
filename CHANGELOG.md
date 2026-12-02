@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- **`DialCardStrip`** — new composite (Depth 3): a no-wrap strip of dial cards with one card open at a time. Opening a card slides the others out, rolls its columns out and zooms the shared axis (#329).
+- **`RoleDetailsDialog`** — new composite (Depth 3): one role's name, group and min/max range, with Remove and Restore (#329).
+- **`MarkedSlider`** — `priorLine` (opt-in dashed start line with an always-visible delta), `onRangeEdge` (pressable caps on the range box), and a 260ms glide to a new domain (#329).
+- **`MutationDial`** — `fill`, `amount`, `countAction`, `onDetails`, `onToggle` + `expanded` and `nameWrap`; **`DialScale`** — `mid` (#329).
+- **Variants** — `DialCardStripRow`, `SelectableDialCardSurface`, `WrapDialNameLabel`, `HeadCountInput` (`ThemedNumberInput look="headcount"`), `HeadCountText`, `AmountSlotRow` (#329).
+
+### Changed
+
+- **`Surface`** — a row-direction surface now gives its inner row the full height; a surface with no stated height is unchanged (#329).
+
 ## 0.268.0 — 2026-12-02
 
 ### Added
