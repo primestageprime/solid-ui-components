@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.266.0 — 2026-12-02
+
 ### Changed
 
 - **`RangeAmountGroup`** — takes any number of slots, not only a trio: a min / max pair falls back to `Min` / `Max` labels, and four or more slots lay out the same way. The one-line/stacked break width now grows with the slot count (`--rag-slot-min`, default `10rem`, per slot), so a pair breaks at `20rem`; a trio still breaks at `30rem`, and a caller's `--rag-break` still wins.
