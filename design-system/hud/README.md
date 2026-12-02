@@ -88,7 +88,7 @@ HUD Theme — Sci-Fi Interface. The HUD theme uses sharp edges and clip-paths in
 | --- | --- | --- | --- |
 | value | 1.5rem | 600 | `TextValue` |
 | label | 1rem | 600 | `TextLabel` |
-| title | 0.875rem | 600 | `TextTitle` |
+| title | 1.125rem | 600 | `TextTitle` |
 | body | 0.875rem | 400 | `TextBody` |
 | units | 0.9rem | 400 | `TextUnits` |
 | sublabel | 0.75rem | 400 | `TextSublabel` |
