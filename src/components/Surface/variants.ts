@@ -27,6 +27,18 @@ export const FillCardSurface = createSurface({
 
 export const CompactSurface = createSurface({ padding: "sm", radius: "sm" });
 
+/** TabPanelSurface — the panel under an `underline` Tabs strip that holds the
+ *  open tab's contents: a faint wash and border with NO top border, so it joins
+ *  the strip's baseline and reads as that tab's panel (GroupedChipPicker's
+ *  member row in `single` mode). */
+export const TabPanelSurface = createSurface({
+  padding: "sm",
+  radius: "none",
+  bg: "rgba(var(--sui-accent-rgb), 0.04)",
+  borderColor: "rgba(var(--sui-accent-rgb), 0.25)",
+  style: { "border-top": "0" },
+});
+
 // Interactive card surfaces (clickable with hover glow)
 export const InteractiveCard = createSurface({
   padding: "sm",
