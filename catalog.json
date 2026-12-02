@@ -4285,7 +4285,9 @@
     "dataProps": "DropdownDataProps",
     "summary": "Compact framed picker: the small size with the full trigger frame.",
     "summarySource": "jsdoc",
-    "preferFirst": null,
+    "preferFirst": [
+      "Combobox"
+    ],
     "notToBeConfusedWith": null,
     "useFor": null,
     "notes": "Compact framed picker: the small size with the full trigger frame. The form a combo takes inside a dense strip (DirtyComboBox).",
@@ -6732,7 +6734,9 @@
     "dataProps": "DropdownDataProps",
     "summary": "Composite (Depth 2); composes `Tooltip` for a row's `reason`. Factory behind `Dropdown`'s curried variants; bakes `size`, `subtle`.",
     "summarySource": "synthesized",
-    "preferFirst": null,
+    "preferFirst": [
+      "Combobox"
+    ],
     "notToBeConfusedWith": null,
     "useFor": null,
     "notes": null,
@@ -12747,9 +12751,11 @@
     "dataProps": "DropdownDataProps",
     "summary": "Composite (Depth 2); composes `Tooltip` for a row's `reason`.",
     "summarySource": "components-md",
-    "preferFirst": null,
+    "preferFirst": [
+      "Combobox"
+    ],
     "notToBeConfusedWith": null,
-    "useFor": "an editable name that also picks from a list. Exported types: `DropdownItem`, `DropdownProps`, `DropdownTriggerState`, `DropdownOverrides`, `DropdownDataProps`. Factory: `createDropdown({ size, subtle })`; curried variant **`InlineSubtleDropdown`** (`size:\"sm\"`, `subtle:true`) — the compact inline picker that reads as plain text until hovered. Use for: single-value selection with optional color indicators and a menu footer action (status pickers, category selectors). `itemAction` (`Component<DropdownItemActionProps>`, `{ item: DropdownItem; selected: boolean }`) draws a component at the END of every row — a trash button, say — as a SIBLING of the option button inside a `div.sui-dropdown__row` (a button cannot hold a button), so its click neither selects the row nor closes the menu; it decides for itself whether to draw anything (e.g. nothing on the selected row). With it the menu is exactly the dropdown's width and long labels ellipsise; without it every row renders byte-identically to before. The menu scrolls past `max-height: 280px`. `onItemDelete` (`(item: DropdownItem) => void`) is the keyboard path to a row's `itemAction`, which Tab cannot reach because Tab leaves the menu: Delete or Backspace on a focused option calls it (the menu does not filter — the consumer decides whether that row may go) and focus moves to the row that takes its place; without it the keys do nothing. Curried variant **`CompactDropdown`** (`size:\"sm\"`, `subtle:false`) — the small size with the full trigger frame, the form a combo takes inside a dense strip (DirtyComboBox). Theming: `Dropdown.css` owns its colors via `--sui-*` tokens (like Button/NavLink/PopoverMenu), so it adapts to any loaded theme with zero per-theme rules — trigger `color: var(--sui-text-primary)`, opaque menu `background: var(--sui-bg-elevated)` + `border: var(--sui-border-bright)` + plain elevation shadow, `--subtle` transparent-until-hover reading legible text. (The token-driven color layer was added 2026-07-20; before that the component CSS was structural-only, leaving the trigger dark-on-dark and the menu transparent under every theme except `hud`, which ships its own explicit dropdown skin that still wins under hud.)",
+    "useFor": "an editable name that also picks from a list. For a list the user searches as they type, or adds a new item to, reach for `Combobox` instead. Exported types: `DropdownItem`, `DropdownProps`, `DropdownTriggerState`, `DropdownOverrides`, `DropdownDataProps`. Factory: `createDropdown({ size, subtle })`; curried variant **`InlineSubtleDropdown`** (`size:\"sm\"`, `subtle:true`) — the compact inline picker that reads as plain text until hovered. Use for: single-value selection with optional color indicators and a menu footer action (status pickers, category selectors). `itemAction` (`Component<DropdownItemActionProps>`, `{ item: DropdownItem; selected: boolean }`) draws a component at the END of every row — a trash button, say — as a SIBLING of the option button inside a `div.sui-dropdown__row` (a button cannot hold a button), so its click neither selects the row nor closes the menu; it decides for itself whether to draw anything (e.g. nothing on the selected row). With it the menu is exactly the dropdown's width and long labels ellipsise; without it every row renders byte-identically to before. The menu scrolls past `max-height: 280px`. `onItemDelete` (`(item: DropdownItem) => void`) is the keyboard path to a row's `itemAction`, which Tab cannot reach because Tab leaves the menu: Delete or Backspace on a focused option calls it (the menu does not filter — the consumer decides whether that row may go) and focus moves to the row that takes its place; without it the keys do nothing. Curried variant **`CompactDropdown`** (`size:\"sm\"`, `subtle:false`) — the small size with the full trigger frame, the form a combo takes inside a dense strip (DirtyComboBox). Theming: `Dropdown.css` owns its colors via `--sui-*` tokens (like Button/NavLink/PopoverMenu), so it adapts to any loaded theme with zero per-theme rules — trigger `color: var(--sui-text-primary)`, opaque menu `background: var(--sui-bg-elevated)` + `border: var(--sui-border-bright)` + plain elevation shadow, `--subtle` transparent-until-hover reading legible text. (The token-driven color layer was added 2026-07-20; before that the component CSS was structural-only, leaving the trigger dark-on-dark and the menu transparent under every theme except `hud`, which ships its own explicit dropdown skin that still wins under hud.)",
     "notes": null,
     "showcase": "#/dropdown",
     "since": "v0.19.0",
@@ -17965,7 +17971,9 @@
     "dataProps": "DropdownDataProps",
     "summary": "Compact inline picker: small trigger that reads as plain text until hovered.",
     "summarySource": "jsdoc",
-    "preferFirst": null,
+    "preferFirst": [
+      "Combobox"
+    ],
     "notToBeConfusedWith": null,
     "useFor": null,
     "notes": "Compact inline picker: small trigger that reads as plain text until hovered. The form used beside values in dense editors/panes (option editors, explore panes).",
