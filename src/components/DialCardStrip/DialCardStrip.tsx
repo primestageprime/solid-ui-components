@@ -28,6 +28,7 @@
 // ============================================
 import {
 	type Accessor,
+	createMemo,
 	createSignal,
 	Index,
 	type JSX,
@@ -143,11 +144,11 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	};
 
 	/** One name-row height for every card: two lines if any name wraps. */
-	const nameLines = (): NameLines => {
+	const nameLines = createMemo((): NameLines => {
 		const namesOf = props.namesOf;
 		if (namesOf === undefined) return props.nameWrap === true ? 2 : 1;
 		return nameLinesOf(props.cards.flatMap((c) => namesOf(c)));
-	};
+	});
 
 	const viewOf = (id: Accessor<string>): DialStripView => ({
 		get shown() {
