@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- `Dropdown`: a row's `reason` shows in a SUI `Tooltip` that opens at once on hover and on keyboard focus, on a disabled row too. The row no longer carries the reason as a native `title`, because the browser's title delay is too slow. The `aria-describedby` screen-reader text stays. `Dropdown` now composes `Tooltip`, so it is Composite (Depth 2). `DirtyComboBox` rows get the same tooltip.
+
 ## 0.280.0 — 2026-12-02
 
 ### Fixed
