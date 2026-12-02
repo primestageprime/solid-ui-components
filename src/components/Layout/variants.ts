@@ -1297,3 +1297,20 @@ export const FlagLineRow: Component<RowDataProps> = createRow({
   justify: "center",
   style: { height: "20px", "max-width": "100%", "min-width": "0" },
 });
+
+// BreakdownRowGrid — the header line of an expandable breakdown row: a 180px
+// name column, a growing bar column, a 120px value column and a 56px share
+// column, centred on one line at the `md` (12px) step. `BreakdownRow` draws it.
+export const BreakdownRowGrid: Component<GridDataProps> = createGrid({
+  columns: "180px minmax(0, 1fr) 120px 56px",
+  gap: "md",
+  align: "center",
+});
+
+// BreakdownLinesStack — the opened detail under a `BreakdownRow` header: an
+// `sm` column inset to line up with the header's 14px side padding, with
+// 12px under the last line. `BreakdownRow` draws it.
+export const BreakdownLinesStack: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: { padding: "0 14px 12px" },
+});

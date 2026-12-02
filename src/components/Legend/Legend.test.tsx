@@ -124,4 +124,14 @@ describe("Legend", () => {
     expect(rows[1].querySelector(".sui-legend__swatch")).toBeTruthy();
     expect(rows[1].querySelector(".sui-legend__mark")).toBeNull();
   });
+
+  it("a danger item is danger text with no swatch", () => {
+    const { container } = render(() => (
+      <Legend items={[{ label: "Card owed $12.00", color: "red", tone: "danger" }]} />
+    ));
+    const item = container.querySelector(".sui-legend__item")!;
+    expect(item.classList.contains("sui-legend__item--danger")).toBe(true);
+    expect(item.querySelector(".sui-legend__swatch")).toBeNull();
+    expect(item.textContent).toBe("Card owed $12.00");
+  });
 });

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
 import { Sparkline } from "./Sparkline";
+import { AreaSparkline } from "./variants";
 
 describe("Sparkline", () => {
   it("line mode: one point per value, endpoints span the width", () => {
@@ -102,5 +103,26 @@ describe("Sparkline", () => {
     expect(svg.getAttribute("viewBox")).toBe("0 0 100 24");
     const pts = root.querySelector(".sui-sparkline__line")!.getAttribute("points")!.split(" ");
     expect(pts[pts.length - 1].startsWith("100.0,")).toBe(true);
+  });
+
+  it("area fills under the line, closed to the baseline", () => {
+    const { container } = render(() => (
+      <Sparkline values={[1, 3]} width={100} height={20} area />
+    ));
+    const poly = container.querySelector("polygon.sui-sparkline__area");
+    expect(poly?.getAttribute("points")?.startsWith("0,20 ")).toBe(true);
+    expect(poly?.getAttribute("points")?.endsWith(" 100,20")).toBe(true);
+  });
+
+  it("draws no area without the flag", () => {
+    const { container } = render(() => <Sparkline values={[1, 3]} />);
+    expect(container.querySelector("polygon")).toBeNull();
+  });
+
+  it("AreaSparkline is a fill-width 80px area strip", () => {
+    const { container } = render(() => <AreaSparkline values={[1, 3, 2]} />);
+    expect(container.querySelector("svg")?.getAttribute("height")).toBe("80");
+    expect(container.querySelector(".sui-sparkline--fill")).not.toBeNull();
+    expect(container.querySelector("polygon.sui-sparkline__area")).not.toBeNull();
   });
 });

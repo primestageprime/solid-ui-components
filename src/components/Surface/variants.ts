@@ -27,6 +27,11 @@ export const FillCardSurface = createSurface({
 
 export const CompactSurface = createSurface({ padding: "sm", radius: "sm" });
 
+/** FlushCardSurface — a rounded card with no padding: its first child is a
+ *  full-bleed control (a `RowToggleButton`) that owns its own inset.
+ *  `BreakdownRow`. */
+export const FlushCardSurface = createSurface({ padding: "none", radius: "md" });
+
 /** TabPanelSurface — the panel under an `underline` Tabs strip that holds the
  *  open tab's contents: a faint wash and border with NO top border, so it joins
  *  the strip's baseline and reads as that tab's panel (GroupedChipPicker's
