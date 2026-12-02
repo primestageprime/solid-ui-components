@@ -12,6 +12,13 @@ subagent's prompt (SUI or a consumer repo) before the task-specific brief;
 covers the composition axiom, the push-back gate, the build loop, and the
 trap list.
 
+### Consumer apps
+
+`CONSUMER_AGENT_GUIDE.md` is the guide for agents that work in an app that
+uses SUI. It ships in the npm package with `catalog-index.md`, so each app
+reads the copy that matches its installed SUI version. Keep it short and
+keep it in step with § *The #1 Rule* and § *The #2 Rule* in `AGENT_GUIDE.md`.
+
 ### Composing a prototype from a requirement
 
 `.claude/agents/sui-composer.md` — spawn this agent to turn a requirement (a
