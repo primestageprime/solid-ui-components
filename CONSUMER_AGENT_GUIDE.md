@@ -79,10 +79,22 @@ justifies a new SUI variant.
 
 ## 4. The app's styling check
 
-Each app that adopts this guide runs a styling check. The check counts
-inline `style` props, hard-coded colours and CSS files. It compares the
-counts against a baseline file. It fails when a count goes up or when a new
-`.css` file appears.
+SUI ships the check as the `sui-check-styling` command. It counts inline
+`style` props, hard-coded colours and CSS declarations in each file under the
+app's `src/`. It compares the counts against `styling-baseline.json` in the
+app root. It fails when a count goes up or when a new `.css` file appears.
+
+To adopt it in an app (one time):
+
+1. Run `npx sui-check-styling --init` in the app root, and commit
+   `styling-baseline.json`.
+2. Add `"check:styling": "sui-check-styling"` to the app's `package.json`
+   scripts, and run it in CI.
+3. Add a Claude Code `PostToolUse` hook (matcher `Edit|MultiEdit|Write`) to
+   `.claude/settings.json` with this command:
+   `"$CLAUDE_PROJECT_DIR"/node_modules/.bin/sui-check-styling --hook`
+
+Rules for agents:
 
 - If the check fails on your change, remove the styling and use SUI. Do not
   raise the baseline to make the check pass.

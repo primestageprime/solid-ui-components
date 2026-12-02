@@ -72,9 +72,13 @@
     },
     "./index.css": "./dist/index.css"
   },
+  "bin": {
+    "sui-check-styling": "bin/sui-check-styling.mjs"
+  },
   "files": [
     "dist",
     "src",
+    "bin",
     "CONSUMER_AGENT_GUIDE.md",
     "catalog-index.md"
   ],
