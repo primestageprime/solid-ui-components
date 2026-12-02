@@ -1395,7 +1395,7 @@ Depth-1 SVG marks on the **box contract**: each draws inside a `{ x, y, width, h
     ```
 
 ## RangeAmountGroup
-- **RangeAmountGroup** — Atomic (Depth 2). Responsive row of labeled amount inputs, any number of them (a min / max pair, a min / standard / max trio, four or more): all on one line when there's room, otherwise each on its own line — never a partial wrap such as 2+1 (holy-albatross flex basis). Composes `TightStack` (Layout) and `ThemedNumberInput`. Key props: `slots` (`RangeAmountSlot[]`, each `{ label: string; value: number | undefined; onChange: (value: number | undefined) => void }` — an empty label falls back to `Min`/`Max` for a pair and `Min`/`Standard`/`Max` for a trio; other counts have no fallback), `step` (`number`, default `0.01`, forwarded to each input), `name` (`string`, prefixes input names `name-0`, `name-1`, …). Pass `children` (`JSX.Element`) instead of `slots` to reuse the responsive container for arbitrary inputs (e.g. three date pickers); each top-level child is one slot. Extends `JSX.HTMLAttributes<HTMLDivElement>` (minus `children`). Exported types: `RangeAmountGroupProps`, `RangeAmountSlot`. Factory: `createRangeAmountGroup(defaults)` for curried variants. The one-line/stacked break width grows with the slot count: `--rag-slot-min` (default `10rem`) per slot, so a pair breaks at `20rem` and a trio at `30rem`; the count reaches CSS as a `data-slots` attribute (sized up to 8), never an inline style. A caller's `--rag-break` (through `style`) overrides the computed width. CSS tokens: `--rag-break`, `--rag-slot-min`, `--sui-space-2`, `--sui-text-secondary`. Use for: min/max or min/typical/max amount ranges (a role's pay range, budget bands, price tiers, estimate spreads).
+- **RangeAmountGroup** — Composite (Depth 2). Responsive row of labeled amount inputs, any number of them (a min / max pair, a min / standard / max trio, four or more): all on one line when there's room, otherwise each on its own line — never a partial wrap such as 2+1 (holy-albatross flex basis). Composes `TightStack` (Layout) and `ThemedNumberInput`. Key props: `slots` (`RangeAmountSlot[]`, each `{ label: string; value: number | undefined; onChange: (value: number | undefined) => void }` — an empty label falls back to `Min`/`Max` for a pair and `Min`/`Standard`/`Max` for a trio; other counts have no fallback), `step` (`number`, default `0.01`, forwarded to each input), `name` (`string`, prefixes input names `name-0`, `name-1`, …). Pass `children` (`JSX.Element`) instead of `slots` to reuse the responsive container for arbitrary inputs (e.g. three date pickers); each top-level child is one slot. Extends `JSX.HTMLAttributes<HTMLDivElement>` (minus `children`). Exported types: `RangeAmountGroupProps`, `RangeAmountSlot`. Factory: `createRangeAmountGroup(defaults)` for curried variants. The one-line/stacked break width grows with the slot count: `--rag-slot-min` (default `10rem`) per slot, so a pair breaks at `20rem` and a trio at `30rem`; the count reaches CSS as a `data-slots` attribute (sized up to 8), never an inline style. A caller's `--rag-break` (through `style`) overrides the computed width. CSS tokens: `--rag-break`, `--rag-slot-min`, `--sui-space-2`, `--sui-text-secondary`. Use for: min/max or min/typical/max amount ranges (a role's pay range, budget bands, price tiers, estimate spreads).
   - Example:
     ```tsx
     import { RangeAmountGroup } from "solid-ui-components";
@@ -1406,6 +1406,22 @@ Depth-1 SVG marks on the **box contract**: each draws inside a `{ x, y, width, h
         { label: "p95", value: typical(), onChange: setTypical },
         { label: "Max", value: max(), onChange: setMax },
       ]}
+    />
+    ```
+
+## RoleDetailsDialog
+- **RoleDetailsDialog** — Composite (Depth 3), zero CSS. One role's details, as the approved payroll prototype draws them (owner, 2026-12-02): Name (`ThemedInput`), Group (`Select`: Ungrouped plus every group), Min and Max side by side (`RangeAmountGroup` with two `CurrencyInput`s); Remove role / Restore role on the left (`SmallDangerButton`), Cancel and Save on the right, in a `Modal` form (Enter saves). Save checks the name first ("Enter a name"), then the range with `checkLock` ("Enter a number", "Max must be greater than min"); the one error shows under the fields (`DangerSublabel`, `role="alert"`) after a Save only. `focus` (`"name" | "min" | "max"`, default `"name"`) marks that field `data-autofocus`, so the dialog opens with the cursor there: the details button opens on the name, a range cap on its end. The draft is derived (edit, else the role) and dropped on close. Props: `open`, `role` (`RoleDetails`: `{ name, min, max, group }`, `group` `""` for Ungrouped), `groups` (`{ id, name }[]`, without Ungrouped), `removed`, `focus?`, `onSave(role)`, `onToggleRemoved()`, `onClose()`. Factory `createRoleDetailsDialog({ labels })` (`RoleDetailsDialogLabels`); the drop-in `RoleDetailsDialog` carries the prototype's words (`ROLE_DETAILS_LABELS`). Exported types: `RoleDetails`, `RoleDetailsField`, `RoleDetailsDialogProps`, `RoleDetailsDialogOverrides`, `RoleDetailsDialogDataProps`, `RoleDetailsDialogLabels`.
+  - Example:
+    ```tsx
+    <RoleDetailsDialog
+      open={open()}
+      focus="max"
+      role={{ name: "Field tech", min: 60_000, max: 75_000, group: "" }}
+      groups={[{ id: "ft", name: "Field Technicians" }]}
+      removed={false}
+      onSave={save}
+      onToggleRemoved={toggleRemoved}
+      onClose={close}
     />
     ```
 

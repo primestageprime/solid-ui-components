@@ -67,6 +67,7 @@ import { ProgressBarShowcase } from "./showcases/progress-bar";
 import { AsyncProgressShowcase } from "./showcases/async-progress";
 import { MarkdownEditorShowcase } from "./showcases/markdown-editor";
 import { RangeAmountGroupShowcase } from "./showcases/range-amount-group";
+import { RoleDetailsDialogShowcase } from "./showcases/role-details-dialog";
 import { InlineChartErrorOverlayShowcase } from "./showcases/inline-chart-error-overlay";
 import { ScrollRegionShowcase } from "./showcases/scroll-region";
 import { SectionShowcase } from "./showcases/section";
@@ -557,6 +558,12 @@ const items: Item[] = [
     label: "RangeAmountGroup",
     component: RangeAmountGroupShowcase,
     tags: ["depth:2", "input"],
+  },
+  {
+    id: "role-details-dialog",
+    label: "RoleDetailsDialog",
+    component: RoleDetailsDialogShowcase,
+    tags: ["depth:3", "form"],
   },
   {
     id: "inline-chart-error-overlay",
