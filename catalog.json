@@ -1840,7 +1840,7 @@
     "showcase": "#/bottom-sheet",
     "since": "0.41.0",
     "file": "src/components/BottomSheet/BottomSheet.tsx",
-    "line": 41
+    "line": 51
   },
   {
     "name": "BottomTabBar",

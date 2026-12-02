@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `BottomSheet` `fill`: the sheet opens to its full height and its body does not scroll, so one child fills it and scrolls its own parts (two lists side by side).
+
 ## 0.272.0 — 2026-12-02
 
 ### Added

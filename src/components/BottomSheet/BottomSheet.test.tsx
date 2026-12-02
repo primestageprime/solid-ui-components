@@ -23,6 +23,22 @@ describe("BottomSheet", () => {
     expect(queryByText("sheet body content")).toBeTruthy();
   });
 
+  it("fill adds the fill class to the sheet; the default does not", () => {
+    const { container } = render(() => (
+      <>
+        <BottomSheet open onClose={() => {}} fill label="filled">
+          <span>a</span>
+        </BottomSheet>
+        <BottomSheet open onClose={() => {}} label="fitted">
+          <span>b</span>
+        </BottomSheet>
+      </>
+    ));
+    const [filled, fitted] = Array.from(container.querySelectorAll(".sui-bottom-sheet"));
+    expect(filled.classList.contains("sui-bottom-sheet--fill")).toBe(true);
+    expect(fitted.classList.contains("sui-bottom-sheet--fill")).toBe(false);
+  });
+
   it("fires onClose when the grabber is clicked", () => {
     const onClose = vi.fn();
     const { container } = render(() => (
