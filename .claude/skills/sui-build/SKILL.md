@@ -1,6 +1,6 @@
 ---
 name: sui-build
-description: Use when a workshop bench has settled and should be broken down into reusable SUI components — for "/sui-build <bench>", "break the hourly board into components", "decompose this bench", "extract the components from the workshop". Inventories the bench, classifies every bench-local piece (already SUI / extract to SUI / stays in the consumer), gets Peter's confirmation for each new component, then extracts each one with a barrel export, a showcase, a test that mounts it, a depth header and a COMPONENTS.md entry, rewires the bench onto the barrel, and writes a consumer handoff.
+description: Use when a workshop bench has settled and should be broken down into reusable SUI components — for "/sui-build <bench>", "break the hourly board into components", "decompose this bench", "extract the components from the workshop". Inventories the bench, classifies every bench-local piece (already SUI / extract to SUI / stays in the consumer), gets the owner's confirmation for each new component, then extracts each one with a barrel export, a showcase, a test that mounts it, a depth header and a COMPONENTS.md entry, rewires the bench onto the barrel, and writes a consumer handoff.
 ---
 
 # Build a bench into SUI components
@@ -21,8 +21,9 @@ all, extracts them, and leaves the bench as the reference composition.
 ## Read before starting
 
 - `AGENT_GUIDE.md` § *The #2 Rule* and § *The push-back protocol*. Every new
-  component or variant needs a named consumer and Peter's confirmation. **A
-  bench, a showcase or a test is not a consumer.**
+  component or variant needs a named consumer and the owner's confirmation —
+  ANY human owner clears it. **A bench, a showcase or a test is not a
+  consumer.**
 - `AGENT_GUIDE.md` § *The health ratchet will fail you*. A new component
   without a showcase, a depth header, a mounting test or a `COMPONENTS.md`
   mention fails `health`.
@@ -65,21 +66,43 @@ gate as a new component.
 
 ## Step 3 — The push-back gate (hard stop)
 
-Present ONE table to Peter covering every "extract" verdict, then wait:
+Present ONE table to the owner covering every "extract" verdict, then wait:
 
 | Proposed | Depth | Consumer (app + screen) | What no existing component does | Why a variant can't |
 |---|---|---|---|---|
 
 Use `AskUserQuestion` with `multiSelect: true`, one option per proposed
-component, so Peter can approve a subset in one answer. Extract only what he
-approves. Rejected pieces stay on the bench, and the handoff names the SUI
+component, so the owner can approve a subset in one answer. Extract only what
+they approve. Rejected pieces stay on the bench, and the handoff names the SUI
 components the consumer composes instead.
 
 ## Step 4 — Extract each approved component
 
-One component at a time, fully finished before the next:
+One component at a time, fully finished before the next.
 
-1. **Folder.** `src/components/<Name>/` containing `<Name>.tsx`, `index.ts`,
+**Scaffold it, then write the body. Never hand-build the checklist.**
+
+```bash
+npm run new:component -- <Name> --depth <N> --tags <facet:value,…> [--primitive]
+```
+
+That writes the folder, the depth header, the `Tags:` line, the factory and
+the Overrides/DataProps split, both barrel lines, a test that mounts it, a
+showcase stub, the `.<kebab>-demo` class, the `dev/main.tsx` entry, a
+`COMPONENTS.md` stub and a `CHANGELOG.md` line — then regenerates
+`catalog.json` and `catalog-index.md` and prints the health delta. It
+validates the whole write plan first, so it refuses atomically if any target
+already exists, and it is safe to re-run after a refusal.
+
+`AGENT_GUIDE.md` § *Scaffold generators — the checklist below is now a
+command* is the authority. A hand-built folder is how a missing `Tags:` line
+or a stale `catalog.json` reaches CI: those two were 22 of the 43 CI failures
+between 2026-09-30 and 2026-12-02.
+
+The list below is what the generator CANNOT decide. Every item is judgement
+applied to the files it just wrote.
+
+1. **Folder.** The generator writes `<Name>.tsx` and `index.ts`. You add
    `types.ts` if the props are large, and a pure helper module for any logic.
    Pure logic gets its own `.ts` and its own test: no Solid, no DOM.
 2. **Depth header.** The first comment states `<Name> — Composite (Depth N)`
@@ -108,10 +131,12 @@ One component at a time, fully finished before the next:
    demo proves the drop-in. Geometry goes in `dev/main.css` under a
    `.<kebab-name>-demo` class, never an inline `style={{}}`
    (`showcaseStyleRubricViolations` is ratcheted at 0).
-8. **Catalog.** Import the showcase in `dev/main.tsx` and add an `items` entry
-   with `tags: ["depth:N", "<shape>", …]`.
-9. **Manifest.** Add the component to `COMPONENTS.md` under its depth: name,
-   depth, key props, factory and variants, one usage example, and "use for".
+8. **Catalog.** The generator writes the `dev/main.tsx` import and an `items`
+   entry carrying `tags: ["depth:N"]`. Add the shape tags beside it.
+9. **Manifest.** Replace the generated `COMPONENTS.md` stub with the real
+   entry under its depth: name, depth, key props, factory and variants, one
+   usage example, and "use for". `doc-coverage` only needs the name to appear
+   somewhere, so the stub passes the gate and still tells a reader nothing.
 10. **CHANGELOG.** One `### Added` line under `[Unreleased]`.
 
 ## Step 5 — Rewire the bench
@@ -154,7 +179,8 @@ repo build the screen without reading the bench first:
    (its `CLAUDE.md`, `CONTEXT.md`, the nearest existing screen of the same
    kind). Say which of the consumer's records each model concept becomes, and
    copy the consumer's own precedent where one exists.
-5. **Assumptions**, each marked either *ruled by Peter* (with date and quote)
+5. **Assumptions**, each marked either *ruled by an owner* (with the name, the
+   date and the quote)
    or *assumed here*, so the consumer knows which ones to confirm.
 6. **What stays in the consumer**: formatters, curries, stores, adapters.
 7. **Known gaps**: things SUI still lacks, as TODOs the consumer should leave
@@ -165,7 +191,7 @@ repo build the screen without reading the bench first:
 This checkout is shared. Branch before the first commit, stage only the paths
 you touched, never `git add -A`, never `stash`, never `--amend`. Integrate
 through `gh pr create`. Releasing is `/ship`'s job, so do not bump the version
-or tag from here unless Peter asks.
+or tag from here unless the owner asks.
 
 ## Done when
 
@@ -174,6 +200,6 @@ or tag from here unless Peter asks.
   CHANGELOG line.
 - The bench renders the same screen through the barrel.
 - typecheck:dev, test (bar pre-existing failures), health and build all pass.
-- The handoff is written, and the summary to Peter lists what was extracted,
+- The handoff is written, and the summary to the owner lists what was extracted,
   what was rejected or kept local, and the assumptions the consumer must
   confirm.

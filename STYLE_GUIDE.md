@@ -110,7 +110,7 @@ missing variant is the finding, not an excuse for an inline style. Each new
 variant gets a role-named export and a comment on when to use it (see the
 existing `FillColumn` / `ScrollColumn` / `PaneRow` entries for the idiom). Note
 the usual guardrail: expanding the underlying `Stack`/`Row` *scales* (new `gap`
-token, new `align` value) still requires Peter's sign-off per
+token, new `align` value) still requires the owner's sign-off per
 [The #2 Rule](AGENT_GUIDE.md) — a new *composed variant* over the existing scale
 does not.
 
@@ -330,7 +330,7 @@ the states you must preserve).
 
 **Expansion is gated.** This is the same principle as *The #2 Rule* in
 `AGENT_GUIDE.md`: start with one variant and expand only on real demand. Growing
-the set of variants/sizes/tokens/props requires confirming with Peter first
+the set of variants/sizes/tokens/props requires confirming with the owner first
 (why + why important), and **test-only / showcase-only usage does not count as
 demand** — only a shipped consumer does. This is why `Surface`
 `padding`/`radius` are `none`/`sm`/`md`, and why `OverflowNav.gap` stays

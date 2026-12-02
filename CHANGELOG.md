@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed
+
+- The new-prop / new-component gate names **the owner**, not Peter, in 13 files and 46 places. Any human owner clears it, which the repo already ruled: `docs/superpowers/plans/2026-07-24-bucket-queue-merge.md` records "Rule #2 expansion approved by Adlai, 2026-07-24 … Peter's separate blessing was offered and not taken." Naming one person made a dispatched subagent stop at `AskUserQuestion` with no reader. Dated attributions and anecdotes are untouched: they are the provenance of the rules.
+- `/promote` leads with **The normal path — do nothing**: leave an `## Unreleased` entry, merge, stop. The manual bump-and-tag steps move under *Manual fallback — a patch or a major ONLY*, since `scripts/release.mjs` only ever calls `bumpMinor`. Its *Done when* demanded a tag on every promotion, which ordered the one step with no cheap undo on a routine minor.
+- `/sui-build` Step 4 opens with `npm run new:component` and states that the ten items below are what the generator cannot decide. It described hand-building the folder, the barrel, the test, the showcase, the catalog entry, the manifest and the changelog — all of which the generator writes.
+- `CLAUDE.md` opens with a router: one skill per request, plus the four rules a table cannot hold (`/promote` needs an existing folder, never hand-build a component, never bump or tag, splice `sui-agent-brief` into any UI subagent).
+
 ## 0.277.0 — 2026-12-02
 
 ### Added

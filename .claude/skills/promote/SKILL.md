@@ -128,6 +128,23 @@ Create a TodoWrite item per step and complete them in order.
 > disabled or a **patch/major** bump is wanted — auto-release only ever cuts a
 > minor.
 
+### The normal path — do nothing
+
+A promotion is a minor. So the release is three things, none of them a
+release step:
+
+1. Leave a good `## Unreleased` entry in `CHANGELOG.md`.
+2. Get the pull request merged.
+3. Stop.
+
+`release.yml` cuts the version, the heading, the commit and the tag; then
+`publish.yml` publishes. **Do not bump the version, do not write a release
+commit, and above all do not tag.** A pushed tag fires the publish, and a tag
+that collides with an already-published version is the one step in this repo
+with no cheap undo (`AGENT_GUIDE.md` § *`main` is contended*). `main` moves
+under you while you work: on 2026-07-28 a session finished to find
+`origin/main` 39 commits and two releases ahead.
+
 Publishing to GitHub Packages is **CI-gated**: `.github/workflows/publish.yml`
 triggers on `workflow_run` — it waits for the **CI** workflow (`ci.yml`, which
 runs on pushes to `main`) to *complete successfully* on `main`, and never fires
@@ -139,6 +156,11 @@ version in `package.json`. It checks out the sha CI validated, builds, runs
 local npm token needed), and then dispatches a `sui-published` event to
 consumers (amygdala-ui). So the release = a version-bump commit on `main`
 whose CI run goes green.
+
+### Manual fallback — a patch or a major ONLY
+
+Auto-release only ever calls `bumpMinor` (`scripts/release.mjs`), so a patch or
+a major is still hand-cut. Nothing below belongs in an ordinary promotion.
 
 1. **Bump the version** in `package.json` by semver. A new component or curried
    variant is a **minor** bump (e.g. `0.40.0 → 0.41.0`); a bugfix is a patch.
@@ -184,7 +206,12 @@ whose CI run goes green.
 
 ## Done when
 
-- New version is live on GitHub Packages and tagged `vX.Y.Z` on `main`.
+- The pull request is merged and its CI run is green. That is the whole
+  release: `release.yml` cuts and tags it, `publish.yml` publishes it. You
+  bumped nothing and tagged nothing.
+- For a patch or a major only — the cases auto-release never cuts — the
+  version is live on GitHub Packages and tagged `vX.Y.Z` on a sha that `main`
+  really carries.
 - The component has a barrel export, a dedicated showcase, a `COMPONENTS.md`
   entry, and passing tsc/test/build.
 - The source surface is clear: the Bench file is deleted, or the master
