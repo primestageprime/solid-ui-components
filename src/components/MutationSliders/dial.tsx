@@ -300,18 +300,26 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           button). The slot holds its space while hidden, so revealing it
           moves nothing; hidden, it is out of the tab order, so focusing the
           count reveals it and the next Tab lands on it. */}
+      {/* The count row TAKES THE POINTER (`data-takes-pointer`). In a solo
+          card the column sits inside a `data-pass-through` card whose cover
+          button is the column's SIBLING. Without this, the pointer crossing
+          from the field to the hidden action slot lands on that cover, the
+          column fires mouseleave, and the slot hides before a click. Now the
+          gap and the hidden slot belong to the column in every wrapper. Cost:
+          a press on the count row's empty gap no longer reaches a group
+          column's toggle. The area is tiny. */}
       <Show
         when={props.subheader !== undefined || props.countAction !== undefined}
       >
         <Show when={props.fill === true} fallback={
-          <CountSlotBox>
+          <CountSlotBox data-takes-pointer="">
             {props.subheader}
             {countAction()}
           </CountSlotBox>
         }>
           {/* Filling: the count's ones digit on the dial's line, the action
               just after the field (stripRows.ts). */}
-          <StripCountRow>
+          <StripCountRow data-takes-pointer="">
             <StripCountFieldBox>{props.subheader}</StripCountFieldBox>
             <StripCountActionBox>{countAction()}</StripCountActionBox>
           </StripCountRow>

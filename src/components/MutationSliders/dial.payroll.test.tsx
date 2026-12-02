@@ -121,6 +121,22 @@ describe("MutationDial countAction", () => {
   });
 });
 
+describe("MutationDial count row pointer", () => {
+  it.each([false, true])("the count row takes the pointer (fill=%s)", (fill) => {
+    render(() => (
+      <MutationDial
+        {...base}
+        fill={fill}
+        subheader={<span>Count</span>}
+        countAction={<button type="button">Split</button>}
+      />
+    ));
+    const row = screen.getByText("Count").closest("[data-takes-pointer]");
+    expect(row).not.toBeNull();
+    expect(row?.contains(screen.getByText("Split"))).toBe(true);
+  });
+});
+
 describe("MutationDial fill", () => {
   it("stands in a column that fills its card", () => {
     const { container } = render(() => <MutationDial {...base} fill />);

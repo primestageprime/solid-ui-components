@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- `MutationDial`: the count row takes the pointer (`data-takes-pointer`). In a solo card inside a `data-pass-through` card, the pointer no longer leaves the column when it moves from the count field to the `countAction` button. The button stays shown and the user can click it.
+
 ## 0.281.0 — 2026-12-02
 
 ### Changed
