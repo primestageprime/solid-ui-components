@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { render } from "@solidjs/testing-library";
+import { fireEvent, render } from "@solidjs/testing-library";
+import { createEffect, createSignal, Index, untrack } from "solid-js";
 import { RangeAmountGroup, createRangeAmountGroup } from "./RangeAmountGroup";
 
 const slots = (labels: readonly string[]) =>
@@ -96,6 +97,43 @@ describe("RangeAmountGroup", () => {
     ).toBe(4);
     expect(container.querySelectorAll("input").length).toBe(0);
     expect(rootOf(container).dataset.slots).toBe("4");
+  });
+
+  it("children mode mounts each child once, even when a child writes the parent's state on mount", () => {
+    // A form field that reports its value on mount (as Kobalte's
+    // NumberField does), inside an Index whose list reads that state.
+    const [values, setValues] = createSignal<Record<string, string>>({
+      a: "",
+      b: "",
+    });
+    let mounts = 0;
+    const Field = (p: { name: string }) => {
+      mounts += 1;
+      createEffect(() =>
+        setValues({ ...untrack(values), [p.name]: String(mounts) }),
+      );
+      return (
+        <input
+          name={p.name}
+          onInput={(e) =>
+            setValues({ ...untrack(values), [p.name]: e.currentTarget.value })
+          }
+        />
+      );
+    };
+    const keys = () => Object.keys(values());
+    const { container } = render(() => (
+      <RangeAmountGroup>
+        <Index each={keys()}>{(k) => <Field name={k()} />}</Index>
+      </RangeAmountGroup>
+    ));
+    expect(container.querySelectorAll("input").length).toBe(2);
+    expect(rootOf(container).dataset.slots).toBe("2");
+    const first = container.querySelector("input") as HTMLInputElement;
+    first.value = "42";
+    fireEvent.input(first);
+    expect(values().a).toBe("42");
+    expect(mounts).toBe(2);
   });
 
   it("createRangeAmountGroup bakes defaults", () => {

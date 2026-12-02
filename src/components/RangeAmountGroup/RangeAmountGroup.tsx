@@ -76,13 +76,13 @@ export const RangeAmountGroup: Component<RangeAmountGroupProps> = (props) => {
     "children",
     "class",
   ]);
+  // Read `local.children` ONLY here. The prop is a getter that builds the
+  // children on each read, so a second read mounts a hidden second copy.
   const resolved = resolveChildren(() => local.children);
-  const hasChildren = () => local.children !== undefined;
-  const count = (): number => {
-    if (!hasChildren()) return (local.slots ?? []).length;
-    const items = resolved.toArray();
-    return items.length;
-  };
+  const items = () => resolved.toArray();
+  const hasChildren = () => items().length > 0;
+  const count = (): number =>
+    hasChildren() ? items().length : (local.slots ?? []).length;
   const rootClass = () =>
     local.class
       ? `sui-range-amount-group ${local.class}`
