@@ -373,6 +373,12 @@ export * from "./components/ShortcutHelp";
 export * from "./components/SlotStackChart";
 export * from "./components/WeightedGroupCard";
 export * from "./components/FixedCard";
+export * from "./components/SignedText";
+export * from "./components/ProportionBar";
+export * from "./components/StatHeadline";
+export * from "./components/BalanceTile";
+export * from "./components/RangedSparkline";
+export * from "./components/BreakdownRow";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/

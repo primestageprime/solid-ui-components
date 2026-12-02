@@ -3040,3 +3040,33 @@ th:has(.tf-th-center) .hud-table__header-content {
 .fixed-card-demo {
   padding: 16px;
 }
+
+/* SignedText showcase demo frame — scaffolded by npm run new:component. */
+.signed-text-demo {
+  padding: 16px;
+}
+
+/* ProportionBar showcase demo frame — scaffolded by npm run new:component. */
+.proportion-bar-demo {
+  padding: 16px;
+}
+
+/* StatHeadline showcase demo frame — scaffolded by npm run new:component. */
+.stat-headline-demo {
+  padding: 16px;
+}
+
+/* BalanceTile showcase demo frame — scaffolded by npm run new:component. */
+.balance-tile-demo {
+  padding: 16px;
+}
+
+/* RangedSparkline showcase demo frame — scaffolded by npm run new:component. */
+.ranged-sparkline-demo {
+  padding: 16px;
+}
+
+/* BreakdownRow showcase demo frame — scaffolded by npm run new:component. */
+.breakdown-row-demo {
+  padding: 16px;
+}

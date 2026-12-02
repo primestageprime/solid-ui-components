@@ -3010,3 +3010,33 @@ The renderers family is a set of small, composable components for displaying fie
       )}</For>
     </WrapRow>
     ```
+
+## Balance page pieces (SignedText, ProportionBar, StatHeadline, BalanceTile, RangedSparkline, BreakdownRow)
+
+Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 2026-12-02). Every one is data + handlers only; the caller formats every string (money, percent, dates). Gap analysis: `docs/handoffs/2026-12-02-simplefin-accounts-gap-analysis.md`.
+
+- **SignedText** — Composite (Depth 2). Text coloured by the SIGN of `value`: ≥ 0 success, < 0 danger, `null` muted (`toneOfSign`). The caller formats `children`. Factory `createSignedText({ size })`; curried variants `SignedChangeLine` (14px semibold div, the change line under a figure) and `SignedShare` (12px span, a gain percent beside a value). Use for: any signed figure. Not for: a before → after pair (use `ChangeRenderer`).
+    ```tsx
+    <SignedShare value={part.gainShare}>{gainText(part.gainShare)}</SignedShare>
+    ```
+- **ProportionBar** — Composite (Depth 2). A whole cut into its parts: a rounded bar (one segment per part, width = `share`) and a wrapping `Legend` under it. `parts: { label, color, share, tone? }[]` (`ProportionPart`); `tone: "danger"` is an owed part: no segment, danger text in the legend. Factory `createProportionBar({ thickness, named })`; curried variants `HeadlineProportionBar` (16px, every part named) and `CompactProportionBar` (10px, four named, then "+N more"). Built on the new `ProportionStrip` / `ThinProportionStrip` (`StackedProgressBar` variants; `createStackedProgressBar`). Use for: net worth by class, holdings in an account. Not for: progress toward a goal (use `StackedProgressBar`).
+    ```tsx
+    <HeadlineProportionBar parts={classes().map((c) => ({ label: `${c.label} ${short(c.cents)} · ${pct(c.share)}`, color: COLOR[c.label], share: c.share }))} />
+    ```
+- **StatHeadline** — Composite (Depth 3). A page's headline figure: a muted `label`, a 40px bold tabular `value` (`HeadlineFigure`), and an optional `SignedChangeLine` (`changeText`, coloured by `change`). Exported as is: it has no presentational props. Use for: the one figure a page leads with. Not for: a row of KPI cards (use `MetricCard`).
+    ```tsx
+    <StatHeadline label="Net worth" value={formatCents(net)} change={delta} changeText={deltaText} />
+    ```
+- **BalanceTile** — Composite (Depth 3). One balance as a `CardSurface`: `institution` and `kind` on the top line, `name`, `balance` (`BalanceFigure`, danger when `negative`), a muted `note`, a 4px left edge in `edgeColor` (the new `Surface` `edgeColor` data prop), and optional `holdings` (`ProportionPart[]`) drawn as a `CompactProportionBar`. Exported as is. Lay tiles out in `LooseFillCardGrid`. Use for: account tiles.
+    ```tsx
+    <LooseFillCardGrid><For each={views()}>{(a) => <BalanceTile institution={a.institution} kind={a.classLabel} name={a.name} balance={money(a)} negative={a.balanceCents < 0} note={note(a)} edgeColor={COLOR[a.classLabel]} holdings={holdings(a)} />}</For></LooseFillCardGrid>
+    ```
+- **RangedSparkline** — Composite (Depth 2). One series as an 80px area strip (`AreaSparkline`, the new `Sparkline` `area` mode and `createSparkline`), a `SegmentedControl` of `ranges` beside it, and a muted `caption` under it. Fewer than two `values` shows `fallback` instead. The caller owns `range` (`onRangeChange`), slices the series and formats the caption. Exported as is. Use for: a headline trend with a range switch. Not for: a chart with axes (use `BandedDetailChart`).
+    ```tsx
+    <RangedSparkline values={pts().map((p) => p.cents)} label={aria()} ranges={RANGES} range={span()} onRangeChange={setSpan} caption={caption()} fallback="The chart starts once two pull days have stored a balance." />
+    ```
+- **BreakdownRow** — Composite (Depth 3). An expandable card row: `title` over a muted `subtitle`, a 10px bar of `parts` (`share` = a part's width as a fraction of the LARGEST row, so rows compare), `value`, and `share`, laid out by the new `BreakdownRowGrid` inside the new `RowToggleButton` on a `FlushCardSurface`. Open, it lists each part in `BreakdownLinesStack`: a dot and `label`, `value`, and a `SignedShare` of `change` / `changeText`. Controlled: `open` + `onToggle`. Exported as is. Use for: a fund summed across accounts. Not for: a hierarchy deeper than one level (use `TreeTable`).
+    ```tsx
+    <For each={funds()}>{(f) => <BreakdownRow title={f.symbol} subtitle={f.description} value={money(f.cents)} share={pct(f.share)} parts={parts(f)} open={open() === f.symbol} onToggle={() => toggle(f.symbol)} />}</For>
+    ```
+- **Money figure Text variants** (`Text/figureVariants.ts`): `HeadlineFigure` (40px bold tabular div), `BalanceFigure` (24px bold tabular div; pass `tone="danger"`), `ChangeLine` (14px semibold div; `tone` by sign), `TabularBody` (body-size tabular money in a row).
