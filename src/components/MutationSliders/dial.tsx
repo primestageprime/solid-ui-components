@@ -580,6 +580,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         }
         deltaLabel={readouts().deltaLabel}
         priorLabel={readouts().priorLabel}
+        priorLine={props.readout === "line"}
         active={props.selected}
         readOnly={props.readOnly}
         onMeasure={props.onMeasure}

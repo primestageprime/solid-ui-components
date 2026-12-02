@@ -51,6 +51,13 @@
 // ends; the range is a shaded, bordered box. Hovering either arrow shows its
 // figure. There is no change line: the two arrows say the move.
 //
+// THE PRIOR LINE (owner, 2026-12-02 — reverses the 2026-11-30 rule above for
+// a slider that opts in with `priorLine`): the prior is a DASHED line across
+// the track, and the signed delta ("+$4k") is ALWAYS VISIBLE left of the
+// track, level with the value — accent when up, warning when down. The
+// approved payroll prototype draws it this way. Without `priorLine` the
+// slider is exactly the 2026-11-30 drawing. marks.tsx draws both.
+//
 // Everything positional lives in geometry.ts, which is pure and prints as a
 // table (geometry.test.ts).
 // ============================================
@@ -58,7 +65,6 @@ import { Slider as KobalteSlider } from "@kobalte/core/slider";
 import {
   type Component,
   type JSX,
-  Index,
   Show,
   createMemo,
   mergeProps,
@@ -67,23 +73,16 @@ import {
 } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
-  BAND_HALF,
-  BAND_RADIUS,
-  DELTA_X,
-  PRIOR_LABEL_X,
   type DialGeometry,
   type Domain,
-  TRACK_X,
   VIEW_HEIGHT,
-  VIEW_WIDTH,
   dialGeometry,
   dragStep,
   niceStep,
   reachOf,
   settle,
-  ticksPath,
-  trackPath,
 } from "./geometry";
+import { Marks } from "./marks";
 import "./MarkedSlider.css";
 
 /** Which way each arrow key moves the value. */
@@ -102,143 +101,6 @@ const PAGE_DIRECTION: Record<string, number> = {
 
 /** A page key, and Shift+arrow, move ten arrow steps. */
 const PAGE_MULTIPLE = 10;
-
-/**
- * The placeholder the delta slot carries when there is no delta to name.
- *
- * A non-breaking space, not an empty string: the node is always rendered so
- * every slider has the same shape in every state.
- */
-const NBSP = " ";
-
-/** The line pitch of a multi-line delta label, in em. */
-const LINE_EM = 1.2;
-
-/** A delta label's lines — one for every label that has no newline. */
-const deltaLines = (label: string | null): readonly string[] =>
-  label === null ? [] : label.split("\n");
-
-/**
- * One slider's painted marks, drawn back to front: the scale, the allowed
- * range, the coloured change, then the two arrowheads on top of all of it.
- *
- * The overlay is `aria-hidden`: every mark on it restates something the thumb
- * already announces through `aria-valuenow`, so putting the drawing in the
- * accessibility tree would say each value twice.
- */
-const Marks: Component<{
-  dial: DialGeometry;
-  /** The signed delta, already formatted, or `null` when there is none. */
-  deltaLabel: string | null;
-  /** The prior value, already formatted, beside its arrow — or `null`. */
-  priorLabel: string | null;
-  /** The prior figure a hover on its arrow shows, or `null`. */
-  priorText: string | null;
-  /** The drawn height in px — the viewBox is 1:1 with it. */
-  height: number;
-}> = (props) => (
-  <svg
-    class="sui-marked-slider__marks"
-    // The viewBox grows with the BOX rather than the box stretching a fixed
-    // viewBox. `preserveAspectRatio="none"` scales TEXT as well as geometry,
-    // so a stretched viewBox would magnify the 11px delta labels vertically
-    // into something distorted and unreadable. Keeping the two 1:1 means the
-    // track lengthens while every label and arrowhead stays the size it was.
-    viewBox={`0 0 ${VIEW_WIDTH} ${props.height}`}
-    preserveAspectRatio="none"
-    aria-hidden="true"
-  >
-    {/* The allowed range, under the track: it is the span a drag is held to,
-        a box the track line runs through. */}
-    <rect
-      class="sui-marked-slider__band"
-      x={TRACK_X - BAND_HALF}
-      y={props.dial.band.y}
-      width={BAND_HALF * 2}
-      height={props.dial.band.height}
-      rx={BAND_RADIUS}
-    />
-    <path class="sui-marked-slider__track-line" d={trackPath(props.height)} />
-    <path class="sui-marked-slider__ticks" d={ticksPath(props.height)} />
-    {/* The prior arrow, only once the value moved off it (geometry.ts). It
-        takes the pointer so a hover shows its figure; where it overlaps the
-        drag surface, the drag surface sits above it and wins. */}
-    <Show when={props.dial.priorArrow}>
-      {(arrow) => (
-        <path class="sui-marked-slider__arrow--prior" d={arrow()}>
-          <Show when={props.priorText}>{(text) => <title>{text()}</title>}</Show>
-        </path>
-      )}
-    </Show>
-    <Show when={props.dial.futureArrow}>
-      {(arrow) => (
-        <path
-          class="sui-marked-slider__arrow--future"
-          classList={{ "sui-marked-slider__arrow--off": props.dial.offRange }}
-          d={arrow()}
-        />
-      )}
-    </Show>
-    {/* The figure, level with the middle of the line it names. It is SVG text
-        rather than a DOM node because its y is decided by the data, and a DOM
-        node would need an inline style to sit there. */}
-    {/* ALWAYS RENDERED, hidden when there is nothing to name. It carries no
-        `aria-hidden` of its own: the whole overlay above is already
-        `aria-hidden`, so repeating it here said nothing and tripped
-        `noAriaHiddenOnFocusable`, which reads an SVG `<text>` as focusable.
-        An SVG text node cannot shift its siblings, but keeping the node means
-        every slider has the same shape in every state — which is what the
-        no-shift tests assert, and what stops a future edit reintroducing a
-        conditional row somewhere it DOES matter. */}
-    <text
-      class="sui-marked-slider__delta"
-      classList={{
-        [`sui-marked-slider__delta--${props.dial.changeTone}`]: true,
-        "sui-marked-slider__reserved": props.deltaLabel === null,
-      }}
-      x={DELTA_X}
-      y={props.dial.deltaY ?? 0}
-    >
-      {/* A label with a newline is drawn as LINES, centred as a block on the
-          change line's midpoint — "−$100K" over "(100%)" is half the width
-          of the one-line figure, which is what lets it sit right of the bar
-          without reaching the next slider (Peter, 2026-09-24). A one-line
-          label is the plain text node it always was. */}
-      <Show
-        when={deltaLines(props.deltaLabel).length > 1}
-        fallback={props.deltaLabel ?? NBSP}
-      >
-        <Index each={deltaLines(props.deltaLabel)}>
-          {(line, index) => (
-            <tspan
-              x={DELTA_X}
-              dy={
-                index === 0
-                  ? `${(-(deltaLines(props.deltaLabel).length - 1) * LINE_EM) / 2}em`
-                  : `${LINE_EM}em`
-              }
-            >
-              {line()}
-            </tspan>
-          )}
-        </Index>
-      </Show>
-    </text>
-    {/* The prior figure, level with the prior arrowhead and left of it. OPT-IN
-        and therefore conditional, unlike the delta: a slider that never asks
-        for it keeps exactly the nodes it always had, and one that does asks
-        for it on a surface where nothing sits below it to shift. */}
-    <Show when={props.priorLabel !== null && props.dial.oldY !== null}>
-      <text
-        class="sui-marked-slider__prior-label"
-        x={PRIOR_LABEL_X}
-        y={props.dial.oldY ?? 0}
-      >
-        {props.priorLabel}
-      </text>
-    </Show>
-  </svg>
-);
 
 export interface MarkedSliderProps {
   /** The `[min, max]` the TRACK runs — the whole scale, in caller units. */
@@ -286,6 +148,12 @@ export interface MarkedSliderProps {
    * not start at zero.
    */
   valueText?: string;
+  /**
+   * Draw the prior as a DASHED line across the track, and `deltaLabel`
+   * always visible LEFT of the track, level with the value (owner,
+   * 2026-12-02). Omitted, the outline prior arrow with its figure on hover.
+   */
+  priorLine?: boolean;
   /** Draws the selected ring. The caller decides what selection means. */
   active?: boolean;
   /**
@@ -312,10 +180,10 @@ export interface MarkedSliderProps {
 
 /**
  * What a curried variant locks: `snap`, which values the caller's scale admits
- * at all. Everything else is data — the domain, the range, the two values and
+ * at all, and `priorLine`, how the prior is drawn. Everything else is data — the domain, the range, the two values and
  * the callbacks — or a measurement.
  */
-export type MarkedSliderOverrides = Pick<MarkedSliderProps, "snap">;
+export type MarkedSliderOverrides = Pick<MarkedSliderProps, "snap" | "priorLine">;
 
 /** What a curried variant exposes: everything except the curried overrides. */
 export type MarkedSliderDataProps = Omit<
@@ -497,6 +365,7 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
         priorLabel={props.priorLabel ?? null}
         priorText={props.priorText ?? null}
         height={height()}
+        priorLine={props.priorLine === true}
       />
       <KobalteSlider.Track class="sui-marked-slider__track">
         <Show when={!dial().removed}>

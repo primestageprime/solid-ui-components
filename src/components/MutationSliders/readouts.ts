@@ -14,6 +14,10 @@
 //     `(4%)` (option B). Equal arrows print the amount once and nothing else.
 //     Both side labels run past the canvas into the gap between dials, so the
 //     row takes the 24px gutter in this mode (rows.ts, GUTTER_GAP).
+//   • `line`    — the approved payroll prototype (owner, 2026-12-02): the
+//     prior is a DASHED line across the track and the signed delta ("+$4k")
+//     is always visible left of the track, level with the value
+//     (MarkedSlider `priorLine`). Nothing muted beneath the amount.
 // ============================================
 import {
   type DialGeometry,
@@ -23,7 +27,7 @@ import {
 import type { ResolvedLabels } from "./labels";
 
 /** Where a dial prints its figures. See the file header. */
-export type ReadoutMode = "stacked" | "beside" | "hover";
+export type ReadoutMode = "stacked" | "beside" | "hover" | "line";
 
 /** The removed entity's readout: there is no future amount to print. */
 export const NO_VALUE = "—";
@@ -131,6 +135,16 @@ const hover = (
 });
 
 /** Every figure one dial prints, in the given mode. */
+const line = (
+  dial: DialGeometry,
+  format: (value: number) => string,
+): DialReadouts => ({
+  value: dial.clampedValue === null ? NO_VALUE : format(dial.clampedValue),
+  meta: "",
+  priorLabel: null,
+  deltaLabel: deltaLabelOf(format, dial.delta),
+});
+
 export const readoutsOf = (
   mode: ReadoutMode,
   dial: DialGeometry,
@@ -141,4 +155,6 @@ export const readoutsOf = (
     ? beside(dial, format, labels)
     : mode === "hover"
       ? hover(dial, format)
-      : stacked(dial, format, labels);
+      : mode === "line"
+        ? line(dial, format)
+        : stacked(dial, format, labels);
