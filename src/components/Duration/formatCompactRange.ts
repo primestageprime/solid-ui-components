@@ -105,14 +105,17 @@ export const formatCompactDuration = (ms: number): string => {
  * "alarm-period.end" convention used by typical consumers.
  */
 export const formatCompactRange = (start: Date, end: Date | null): string => {
-  const startLabel = formatStartTimestamp(start);
-
-  if (end === null) {
-    const durationMs = Date.now() - start.getTime();
-    return `${startLabel} → ongoing · ${formatCompactDuration(durationMs)}`;
-  }
-
-  const endLabel = formatEndTimestamp(start, end);
-  const durationMs = end.getTime() - start.getTime();
-  return `${startLabel} → ${endLabel} · ${formatCompactDuration(durationMs)}`;
+  const durationMs = (end ?? new Date()).getTime() - start.getTime();
+  return `${formatCompactSpan(start, end)} · ${formatCompactDuration(durationMs)}`;
 };
+
+/**
+ * The range part of `formatCompactRange`, without the duration: for a caller
+ * that shows the duration on its own (`TitledTimeRangeHeader`).
+ *   - Same day:    "May 13 11:35 → 12:05"
+ *   - Same month:  "May 13 11:35 → 14 12:05"
+ *   - Different:   "May 13 11:35 → Jun 02 12:05"
+ *   - Ongoing:     "May 13 11:35 → ongoing"
+ */
+export const formatCompactSpan = (start: Date, end: Date | null): string =>
+  `${formatStartTimestamp(start)} → ${end === null ? "ongoing" : formatEndTimestamp(start, end)}`;
