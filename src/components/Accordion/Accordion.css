@@ -310,7 +310,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-size: calc(var(--sui-control-font-size) * 0.85);
+  font-size: calc(var(--sui-control-font-size) * 0.8);
   font-weight: 400;
 }
 
