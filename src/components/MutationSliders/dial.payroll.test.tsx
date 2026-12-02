@@ -202,6 +202,8 @@ describe("MutationDial nameWrap", () => {
     const name = container.querySelector<HTMLElement>("[data-dial-name]");
     expect(name?.textContent).toBe("Senior field technician, north");
     expect(name?.style.getPropertyValue("-webkit-line-clamp")).toBe("2");
+    expect(name?.style.getPropertyValue("text-transform")).toBe("none");
+    expect(name?.style.getPropertyValue("overflow-wrap")).toBe("break-word");
     expect(name?.closest(".sui-tooltip__trigger")).toBeTruthy();
   });
 });

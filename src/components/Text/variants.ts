@@ -593,8 +593,8 @@ export const HeadCountText = createText({
 });
 
 /**
- * A dial's name on TWO lines: centred, broken anywhere, cut with "…" after
- * the second line (the approved payroll prototype, owner 2026-12-02). Pair it
+ * A dial's name on TWO lines: centred, as typed, broken at spaces, cut with
+ * "…" after the second line (the approved payroll prototype, owner 2026-12-02). Pair it
  * with a `Tooltip` holding the whole name, and a `TallNameSlotRow`.
  */
 export const WrapDialNameLabel = createText({
@@ -606,7 +606,14 @@ export const WrapDialNameLabel = createText({
     "-webkit-box-orient": "vertical",
     overflow: "hidden",
     "white-space": "normal",
-    "overflow-wrap": "anywhere",
+    // Break at spaces; inside a word only when that word alone is wider
+    // than the column (`anywhere` broke "Apprentices" mid-word).
+    "overflow-wrap": "break-word",
+    // As typed: a pressable name sits in a button, whose uppercase,
+    // tracking and size it would otherwise inherit (owner, 2026-12-02).
+    "text-transform": "none",
+    "letter-spacing": "normal",
+    "font-size": "13px",
     "text-align": "center",
     "line-height": "16px",
     "max-width": "100%",
