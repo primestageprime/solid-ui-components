@@ -50,6 +50,13 @@ export interface PopoverMenuProps<Id extends string = string> {
    * to before.
    */
   header?: JSX.Element;
+  /**
+   * Optional non-interactive footer rendered below the items (e.g. an app's
+   * version line in an account menu). Like `header`, it has
+   * `role="presentation"` and takes no focus. A top border separates it from
+   * the items.
+   */
+  footer?: JSX.Element;
   /** Menu items (at least one required) */
   items: [PopoverMenuItem<Id>, ...PopoverMenuItem<Id>[]];
   /** Called when an item is selected */
@@ -354,6 +361,11 @@ export const PopoverMenu = <Id extends string = string>(
                 </>
               )}
             </For>
+            <Show when={merged.footer}>
+              <li class="sui-popover-menu__footer" role="presentation">
+                {merged.footer}
+              </li>
+            </Show>
           </ul>
         </Portal>
       </Show>
