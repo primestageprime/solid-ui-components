@@ -44,4 +44,12 @@ describe("BreakdownRow", () => {
     fireEvent.click(container.querySelector("button")!);
     expect(onToggle).toHaveBeenCalledOnce();
   });
+
+  it("the row button's content fills the button, so the bar's 1fr track gets width", () => {
+    const { container } = row(false);
+    const button = container.querySelector("button")!;
+    expect(button.classList.contains("sui-btn--fill")).toBe(true);
+    const grid = button.querySelector(".sui-btn__content > *") as HTMLElement;
+    expect(grid.style.gridTemplateColumns).toBe("180px minmax(0, 1fr) 120px 56px");
+  });
 });

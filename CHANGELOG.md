@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- `BreakdownRow`: the parts bar had 0px width, and the value and share sat right after the name. `RowToggleButton` now bakes the new `Button` `fill` override: the content span fills the button, left-aligned, so the row's grid gets the whole width.
+
 ## 0.274.0 — 2026-12-02
 
 ### Added

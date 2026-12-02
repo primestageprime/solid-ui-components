@@ -160,4 +160,9 @@ describe("Button onAction", () => {
     fireEvent.click(container.querySelector("button")!);
     expect(clicked).toBe(1);
   });
+
+  it("fill adds the fill modifier so the content spans the button", () => {
+    const { container } = render(() => <Button fill>x</Button>);
+    expect(container.querySelector("button")?.classList.contains("sui-btn--fill")).toBe(true);
+  });
 });
