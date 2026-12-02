@@ -1275,3 +1275,67 @@ body {
     --sui-duration-reveal: 0ms;
   }
 }
+
+/* ============================================
+   The HUD mock's shapes (diddit #4685). Shape, size and placement only: every
+   ink stays the one hue of diddit #4681, so these rules add no colour.
+   ============================================ */
+
+/* ClientTag: one square chip, the dot inside the wash, an uppercase mono
+   label (the mock's .tag), instead of a dot beside a rounded outline pill. */
+.sui-client-tag {
+  gap: var(--sui-space-1);
+  padding: var(--sui-space-1) var(--sui-space-1-5);
+  background: var(--sui-tag-pill-bg);
+  font-family: var(--sui-font-mono);
+}
+.sui-client-tag .sui-tag-pill {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.66rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* In a calendar cell the project is a bare dot and label (the mock's .proj),
+   not a chip: the cell is already the box. */
+.sui-cal-day-grid__cell .sui-client-tag {
+  padding: 0;
+  background: none;
+}
+
+/* Accordion counts: the pill shows on every row, closed too. The secondary
+   surface is near the panel's own ground in this theme, so the closed pill
+   takes a faint wash of the foreground instead. */
+.sui-accordion__count {
+  background: rgba(var(--sui-accent-rgb), 0.1);
+}
+
+/* Calendar day header: the "N done" figure and the Now pill sit together in
+   the middle of the row (the mock's .day-sum), the date alone at the right. */
+.sui-accordion__summary--count {
+  flex: 0 1 auto;
+  margin-inline: auto;
+}
+.sui-accordion__summary--count:has(+ .sui-accordion__pill) {
+  margin-right: var(--sui-space-2);
+}
+.sui-accordion__summary--count + .sui-accordion__pill {
+  margin-right: auto;
+}
+
+/* A day off: a muted centred sentence (the mock's "Peter out"); the hatch
+   and the dashed box stay for a single lane's cell. */
+.sui-accordion__summary--note {
+  background: none;
+  border: 0;
+}
+
+/* Task progress: the bar runs on a filled track (the mock's .bar), not an
+   outline. */
+.sui-task-row .sui-hatched-bar {
+  border: 0;
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
