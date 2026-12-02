@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.273.0 — 2026-12-02
+
+### Added
+
+- `BottomSheet` `fill`: the sheet opens to its full height and its body does not scroll, so one child fills it and scrolls its own parts (two lists side by side).
+
+## 0.272.0 — 2026-12-02
+
 ### Added
 
 - `AppBar` `nav.menuQuery`: while that media query matches, the nav is a hamburger menu at the bar's right end, each group's pages under its heading.
