@@ -249,6 +249,16 @@ export const DialCardRow: Component<RowDataProps> = createRow({
   gap: "lg",
 });
 
+// DialCardStripRow — a row of dial cards that NEVER WRAPS: one strip, set in
+// a `ScrollXBox` so it scrolls sideways when it runs out of room (the
+// approved payroll prototype, owner 2026-12-02). Cards stretch to the row's
+// full height, 12px apart (the prototype's 10px, snapped to `md`).
+export const DialCardStripRow: Component<RowDataProps> = createRow({
+  align: "stretch",
+  gap: "md",
+  style: { height: "100%", "min-height": "0" },
+});
+
 // NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and
 // never wider than its column, so a name with an icon after it (split, link)
 // shrinks with an ellipsis instead of running into the next column. Its height
