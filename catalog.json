@@ -6730,7 +6730,7 @@
       "subtle"
     ],
     "dataProps": "DropdownDataProps",
-    "summary": "Atomic (Depth 1). Factory behind `Dropdown`'s curried variants; bakes `size`, `subtle`.",
+    "summary": "Composite (Depth 2); composes `Tooltip` for a row's `reason`. Factory behind `Dropdown`'s curried variants; bakes `size`, `subtle`.",
     "summarySource": "synthesized",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -12745,7 +12745,7 @@
       "subtle"
     ],
     "dataProps": "DropdownDataProps",
-    "summary": "Atomic (Depth 1).",
+    "summary": "Composite (Depth 2); composes `Tooltip` for a row's `reason`.",
     "summarySource": "components-md",
     "preferFirst": null,
     "notToBeConfusedWith": null,
