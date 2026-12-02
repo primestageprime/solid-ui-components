@@ -19,6 +19,8 @@
 //   <theme>/components/<F>/preview.html, README.md ← previews.tsx + catalog.json
 //   <theme>/gallery.html              ← every preview on one page, for local viewing
 //   <theme>/design-system.json        ← the Design System artifact index
+//   all/                              ← every theme in one system, switched by
+//                                       data-theme on <html> (all-themes.mjs)
 //
 // Each <theme>/ follows the Claude "Design System" artifact type, so a person
 // can publish it to their own Claude account. The repo is the only source; a
@@ -54,6 +56,7 @@ import {
 } from "./themes.mjs";
 import { buildTokens } from "./tokens.mjs";
 import { buildBundle } from "./bundle.mjs";
+import { allThemesFiles } from "./all-themes.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
@@ -165,6 +168,9 @@ const themeFiles = ({ theme, themes, shared }) => {
     [`components/${e.name}/README.md`, componentReadme(e, catalog)],
   ]);
   return {
+    tokens,
+    themeCss,
+    skipped,
     description,
     stats: `${theme.id}: ${tokens.color.tokens.length} colours, ${skipped.length} variables not in tokens.json`,
     files: Object.fromEntries([
@@ -215,19 +221,28 @@ const main = async () => {
     ...themeFiles({ theme, themes, shared }),
   }));
 
+  const all = allThemesFiles({
+    built,
+    themes,
+    shared,
+    readme: (theme) => fillTemplate(shared.template, theme),
+    indexJson: (theme) => indexJson(theme, readPrevious({ id: "all" })),
+  });
+
   rmSync(OUT, { recursive: true, force: true });
   built.forEach(({ theme, files }) => {
     Object.entries(files).forEach(([rel, text]) => {
       write(`${theme.id}/${rel}`, text);
     });
   });
+  Object.entries(all).forEach(([rel, text]) => write(`all/${rel}`, text));
   write(
     "README.md",
     indexReadme(themes, new Map(built.map((b) => [b.theme.id, b.description]))),
   );
 
   console.log(
-    `design-system: ${themes.length} themes, ${entries.length} component previews and ${bundle.names.length} live components each.`,
+    `design-system: ${themes.length} themes plus all/, ${entries.length} component previews and ${bundle.names.length} live components each.`,
   );
   built.forEach((b) => {
     console.log(`  ${b.stats}`);

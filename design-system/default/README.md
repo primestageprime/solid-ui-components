@@ -53,6 +53,16 @@ These roles hold in every theme. Use the token, never its value: the value chang
 4. **One theme file at a time.** An app loads one theme stylesheet, for example `@primestageprime/solid-ui-components/themes/default.css`, and swaps it when the user switches theme. That file pulls in the baseline.
 5. **Mockups use the design language.** Compose a mockup from the phrases in `design-language.md` and from curried layout components only.
 
+## When SUI has no component
+
+A design shows what SUI can build today and names what it cannot. Each gap a design records is build work for SUI.
+
+1. **Look first.** Find the component in `components.md`. Use the real SUI component whenever one fits, even when a prop or variant is not exactly what the screen wants.
+2. **Missing component: `GapBox`.** Where SUI has no component for a part of the screen, put `GapBox` in its place. Give it `title` (the PascalCase name the new component would have), `nearest` (the closest SUI export), `kind` (`"visual"` or `"behaviour"`: what the nearest one lacks) and `props` (the data the new component would take). Size its slot to the space the real part needs.
+3. **Content not designed yet: `Placeholder`.** Where a region exists but its content is still open, use a `Placeholder` variant (`BlockPlaceholder`, `FitPlaceholder`, `SmallPlaceholder` and the others) with a `label` that says what goes there. A `Placeholder` is not a gap.
+4. **Hand-build only when the gap is the point.** When the missing part is central to what the design explores (the interaction under review, or the main view), build it from plain markup and `var(--sui-*)` tokens instead of a `GapBox`, so the design can test it. Put a visible `TextSublabel` reading `Not in SUI: <Name>` directly above it. Use `GapBox` for every other gap.
+5. **Hand over the hit list.** End the handover with every gap: each `GapBox` and each hand-built part, with its name, its nearest SUI export, and one line on what it must do.
+
 ## Using this design system from another tool
 
 - **Claude Code, in this repo or a consumer repo:** read this README and `tokens.json`. Use `components/*/README.md` to find export names. Write code against the package, not against `bundle.css`.

@@ -25,16 +25,21 @@ the branch's completion criterion holds.
 Follow § *Use it to design or build a screen*.
 
 1. Ask which theme the screen targets, if the request does not say. Default to
-   the theme the consuming app ships.
+   the theme the consuming app ships. For a design that must switch theme,
+   use `design-system/all/`.
 2. Read `design-system/<theme>/README.md` and `tokens.json` before you choose a
    colour, a size or a component.
 3. Find components with `npm run find -- "<need>"`. Use curried public
    variants only.
 4. Check the design in every other theme folder. Users switch themes at run
    time.
+5. Where SUI has no component, follow § *When SUI has no component* in the
+   theme `README.md`: `GapBox` for a missing component, `Placeholder` for
+   content not designed yet, and a hit list of every gap at handover.
 
 **Done when:** every colour and size in the screen is a token name, every
-component is a public SUI export, and you named the themes you checked.
+component is a public SUI export or a marked gap, you named the themes you
+checked, and the handover lists every gap.
 
 ## Branch 2: change a source, or add a theme or preview
 
