@@ -207,19 +207,15 @@
 .sui-number-input--headcount .sui-number-input__group {
   background: transparent;
   border-color: transparent;
-  /* 18px tall: the dial card's head-count row (the approved payroll
-     prototype, version 82). The ▲▼ shrink to fit it. */
-  height: 18px;
+  /* 20px tall: the dial card's head-count row (`STRIP_COUNT_ROW`, Peter
+     2026-12-02: at least 1rem, the prototype's 20px). Each of ▲ and ▼ gets
+     9px, and draws its chevron whole at the stepper's own 12px. */
+  height: 20px;
 }
 
 .sui-number-input--headcount .sui-number-input__trigger {
   min-height: 0;
   overflow: hidden;
-}
-
-.sui-number-input--headcount .sui-number-input__trigger svg {
-  width: 8px;
-  height: 8px;
 }
 
 .sui-number-input--headcount .sui-number-input__input {

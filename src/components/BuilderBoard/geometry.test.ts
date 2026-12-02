@@ -54,7 +54,7 @@ describe("builderBoardRects", () => {
   });
 
   it("derives the floor from the dial card's rows, the dial it keeps and the panel chrome", () => {
-    expect(DIAL_CARD_ROWS).toBe(130);
+    expect(DIAL_CARD_ROWS).toBe(132);
     expect(DIAL_CARD_ROWS + FLOOR_DIAL_HEIGHT + CHANGES_PANEL_CHROME).toBe(LOWER_HALF_FLOOR);
     expect(lowerHalfHeight(500)).toBe(LOWER_HALF_FLOOR);
     expect(lowerHalfHeight(2008)).toBe(920);
