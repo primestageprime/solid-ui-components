@@ -14,7 +14,7 @@
 // Controlled: open state is managed externally via `open` + `onClose`.
 // ============================================
 import { type Component, type JSX, Show } from "solid-js";
-import { focusOnOpen } from "../../hooks/initialFocus";
+import { type InitialFocus, focusOnOpen } from "../../hooks/initialFocus";
 import "./BottomSheet.css";
 
 export interface BottomSheetProps {
@@ -26,6 +26,12 @@ export interface BottomSheetProps {
   children?: JSX.Element;
   /** Accessible label for the sheet dialog region. */
   label?: string;
+  /**
+   * What gets focus on open. `"field"` (default): the body's first field,
+   * as in every SUI form. `"container"`: the sheet body itself, for a picker
+   * on a phone, where a focused field opens the keyboard over the list.
+   */
+  initialFocus?: InitialFocus;
 }
 
 /** True when the click landed directly on the scrim (not a child). */
@@ -68,9 +74,10 @@ export const BottomSheet: Component<BottomSheetProps> = (props) => {
 
         {/* Sheet body — scrollable if content overflows */}
         <Show when={props.open}>
-          {/* On open, focus goes to the body's first field, and back to the
-              opener on close (hooks/initialFocus). */}
-          <div class="sui-bottom-sheet__body" ref={focusOnOpen}>
+          {/* On open, focus goes to the body's first field (or the body,
+              with initialFocus="container"), and back to the opener on
+              close (hooks/initialFocus). */}
+          <div class="sui-bottom-sheet__body" ref={(el) => focusOnOpen(el, props.initialFocus)}>
             {props.children}
           </div>
         </Show>

@@ -1260,6 +1260,23 @@ export const ChipGrid: Component<GridDataProps> = createGrid({
   gap: "xs",
 });
 
+/** CellGrid — small equal cells (≥100px), packed: three across on a 390px
+ *  phone, more as the width grows. auto-FILL, so a short last row keeps the
+ *  cell width. For a grid of compact readouts (a call's metrics on a phone).
+ *  Dense flow: a `FullRowCell` placed after a cell opens a row under that
+ *  cell's row, and the cells after it fill the row above first. */
+export const CellGrid: Component<GridDataProps> = createGrid({
+  columns: "repeat(auto-fill, minmax(100px, 1fr))",
+  gap: "xs",
+  style: { "grid-auto-flow": "row dense" },
+});
+
+/** FullRowCell — a grid child that spans every column (`grid-column: 1 / -1`).
+ *  In a `CellGrid`, the detail a tapped cell opens, under the cell's row. */
+export const FullRowCell: Component<BoxDataProps> = createBox({
+  style: { "grid-column": "1 / -1" },
+});
+
 /** EndClusterRow — a trailing cluster packed to the END of its box, centred on
  *  the cross axis, xs gap, and NO wrap. The non-wrapping sibling of
  *  `EndWrapRow`: that one wraps at phone width, which in a fixed-height app

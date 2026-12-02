@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- `CellGrid` (small equal cells, three across on a phone, dense flow) and `FullRowCell` (a grid child that spans every column).
+- `BottomSheet` `initialFocus`: `"container"` focuses the sheet itself, so a picker on a phone does not open the keyboard.
+
+### Fixed
+
+- A closed `BottomSheet` is `visibility: hidden`. In a container that does not clip, its grabber showed under the bottom edge and took keyboard focus.
+
 ## 0.270.0 — 2026-12-02
 
 ### Fixed

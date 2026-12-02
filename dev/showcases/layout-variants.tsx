@@ -63,6 +63,8 @@ import {
   WideCardGrid,
   TwoUpGrid,
   ChipGrid,
+  CellGrid,
+  FullRowCell,
   LabelValueGrid,
   FillPaneRailGrid,
   // app chrome
@@ -95,7 +97,7 @@ interface VariantSpec {
   note: string;
   Variant: Slot;
   /** Children shape. Defaults to three fit-width chips. */
-  kind?: "chips" | "blocks" | "tall" | "wide" | "pairs" | "paneRail" | "anchored";
+  kind?: "chips" | "cells" | "blocks" | "tall" | "wide" | "pairs" | "paneRail" | "anchored";
   /** Demo inside a definite-height frame â only the clip/scroll families need
    *  one, and a plain stack looks broken in it. */
   bounded?: boolean;
@@ -405,6 +407,12 @@ const GRIDS: VariantSpec[] = [
     kind: "chips",
   },
   {
+    name: "CellGrid",
+    note: "small equal cells (100px or wider), three across on a phone; the FullRowCell after cell two opens under its row, and cell three still fills that row",
+    Variant: CellGrid,
+    kind: "cells",
+  },
+  {
     name: "LabelValueGrid",
     note: "a label column sized to its content beside a value column",
     Variant: LabelValueGrid,
@@ -425,6 +433,19 @@ const CHILDREN: Record<NonNullable<VariantSpec["kind"]>, () => JSX.Element> = {
       <FitPlaceholder label="one" />
       <FitPlaceholder label="two" />
       <FitPlaceholder label="three" />
+    </>
+  ),
+  // The FullRowCell is the THIRD child on purpose: dense flow puts cell three
+  // back in the first row, so the opened detail sits under the whole row.
+  cells: () => (
+    <>
+      <FitPlaceholder label="one" />
+      <FitPlaceholder label="two" />
+      <FullRowCell>
+        <FillPlaceholder label="FullRowCell: the detail cell two opens" />
+      </FullRowCell>
+      <FitPlaceholder label="three" />
+      <FitPlaceholder label="four" />
     </>
   ),
   blocks: () => (

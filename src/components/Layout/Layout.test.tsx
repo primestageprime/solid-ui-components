@@ -14,6 +14,8 @@ import {
   ScrollPanel,
   PaddedStack,
   DividedHeaderStack,
+  CellGrid,
+  FullRowCell,
   StickyPaneHeader,
   FrostedStickyPaneHeader,
   WrapItemStack,
@@ -163,6 +165,21 @@ describe("Layout curried variants", () => {
     const style = container.firstElementChild!.getAttribute("style") ?? "";
     expect(style).toMatch(/overflow: ?auto/);
     expect(style).toMatch(/max-height/);
+  });
+
+  it("CellGrid packs 100px-or-wider cells, filling the row", () => {
+    const el = render(() => <CellGrid>x</CellGrid>).container.firstElementChild as HTMLElement;
+    expect(el.getAttribute("style") ?? el.className).toMatch(/minmax\(100px, 1fr\)|auto-fill/);
+  });
+
+  it("CellGrid flows dense, so a full row opens under the row it follows", () => {
+    const el = render(() => <CellGrid>x</CellGrid>).container.firstElementChild as HTMLElement;
+    expect(el.style.gridAutoFlow).toBe("row dense");
+  });
+
+  it("FullRowCell spans every column of its grid", () => {
+    const el = render(() => <FullRowCell>x</FullRowCell>).container.firstElementChild as HTMLElement;
+    expect(el.style.gridColumn).toBe("1 / -1");
   });
 
   it("DividedHeaderStack pads 12px and draws a line under itself", () => {

@@ -108,12 +108,19 @@ export function initialFocusTarget(root: HTMLElement): HTMLElement {
   );
 }
 
+/** What an opened container focuses: its initial target (THE ORDER above), or itself. */
+export type InitialFocus = "field" | "container";
+
 /**
  * Focus `root`'s initial target one frame after it mounts, and give focus
  * back to the opener when the calling owner is disposed (the container
  * closes). Call it from the container's `ref`.
+ *
+ * `initial: "container"` focuses `root` itself, not its first field: for a
+ * picker on a touch screen, where a focused field opens the on-screen
+ * keyboard over the list. The opener still gets focus back on close.
  */
-export function focusOnOpen(root: HTMLElement): void {
+export function focusOnOpen(root: HTMLElement, initial: InitialFocus = "field"): void {
   const opener =
     document.activeElement instanceof HTMLElement
       ? document.activeElement
@@ -122,7 +129,7 @@ export function focusOnOpen(root: HTMLElement): void {
   const frame = requestAnimationFrame(() => {
     if (!root.isConnected) return;
     if (root.contains(document.activeElement)) return;
-    initialFocusTarget(root).focus({ preventScroll: true });
+    (initial === "container" ? root : initialFocusTarget(root)).focus({ preventScroll: true });
   });
   onCleanup(() => {
     cancelAnimationFrame(frame);

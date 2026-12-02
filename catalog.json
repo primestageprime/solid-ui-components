@@ -1840,7 +1840,7 @@
     "showcase": "#/bottom-sheet",
     "since": "0.41.0",
     "file": "src/components/BottomSheet/BottomSheet.tsx",
-    "line": 35
+    "line": 41
   },
   {
     "name": "BottomTabBar",
@@ -2456,6 +2456,39 @@
     "since": "0.44.0",
     "file": "src/components/Cell/Cell.tsx",
     "line": 29
+  },
+  {
+    "name": "CellGrid",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:grid",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createGrid",
+      "overrides": "{\n  columns: \"repeat(auto-fill, minmax(100px, 1fr))\",\n  gap: \"xs\",\n  style: { \"grid-auto-flow\": \"row dense\" },\n}"
+    },
+    "overrides": [
+      "columns",
+      "gap",
+      "align"
+    ],
+    "dataProps": "GridDataProps",
+    "summary": "curried Grid variant (`repeat(auto-fill, minmax(100px, 1fr))`, xs gap, `grid-auto-flow: row dense`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a grid of compact readouts, e.g. a call's metrics on a phone.",
+    "notes": "CellGrid — small equal cells (≥100px), packed: three across on a 390px phone, more as the width grows. auto-FILL, so a short last row keeps the cell width. For a grid of compact readouts (a call's metrics on a phone). Dense flow: a `FullRowCell` placed after a cell opens a row under that cell's row, and the cells after it fill the row above first.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 1268
   },
   {
     "name": "CellRow",
@@ -12892,7 +12925,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1268
+    "line": 1285
   },
   {
     "name": "EndLabels",
@@ -14105,7 +14138,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1278
+    "line": 1295
   },
   {
     "name": "FlatThreadGroup",
@@ -14605,6 +14638,38 @@
     "since": null,
     "file": "src/components/Layout/variants.ts",
     "line": 805
+  },
+  {
+    "name": "FullRowCell",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{\n  style: { \"grid-column\": \"1 / -1\" },\n}"
+    },
+    "overrides": [
+      "grow",
+      "shrink"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "curried Box variant (`grid-column: 1 / -1`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the detail a tapped `CellGrid` cell opens, under that cell's row.",
+    "notes": "FullRowCell — a grid child that spans every column (`grid-column: 1 / -1`). In a `CellGrid`, the detail a tapped cell opens, under the cell's row.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 1276
   },
   {
     "name": "FullscreenBox",
