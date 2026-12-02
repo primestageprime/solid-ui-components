@@ -70,6 +70,45 @@ export const outOfRange = (
   return { top, bottom };
 };
 
+/** A mark in one pixel column at one edge: some value there is past that edge. */
+export interface ColumnMarker {
+  readonly x: number;
+  readonly edge: "top" | "bottom";
+}
+
+/**
+ * EVERY clipped column, not only the extremes: one mark per edge per pixel
+ * column (x rounded), so a burst of off-scale values draws one mark, not a
+ * smear, and each excursion still shows at its own time. Points outside the
+ * plot's x span are ignored. Output is in input order.
+ */
+export const outOfRangeColumns = (
+  points: Iterable<RangePoint>,
+  plotTop: number,
+  plotBottom: number,
+  plotLeft: number,
+  plotRight: number,
+): ColumnMarker[] => {
+  const seen = new Set<string>();
+  const marks: ColumnMarker[] = [];
+  // One pass with a seen-set — a loop, as in `outOfRange`.
+  for (const p of points) {
+    const edge =
+      p.y < plotTop - OUT_OF_RANGE_EPS_PX
+        ? "top"
+        : p.y > plotBottom + OUT_OF_RANGE_EPS_PX
+          ? "bottom"
+          : null;
+    const x = Math.round(p.x);
+    if (edge === null || x < plotLeft || x > plotRight) continue;
+    const key = `${x}:${edge}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    marks.push({ x, edge });
+  }
+  return marks;
+};
+
 /** The label's x: the marker's x held `EDGE_LABEL_INSET` inside the plot. */
 export const edgeLabelX = (
   x: number,

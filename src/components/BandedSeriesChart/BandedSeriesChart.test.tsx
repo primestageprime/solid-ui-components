@@ -146,3 +146,26 @@ describe("BandedCompactChart sizing", () => {
 		expect(container.querySelector(".sui-chart__title--sm")?.textContent).toBe("Connect");
 	});
 });
+
+describe("BandedSeriesChart offScaleMarks", () => {
+	const points = [
+		{ x: 0, y: 1 },
+		{ x: 10, y: 50 },
+		{ x: 20, y: 2 },
+		{ x: 30, y: -40 },
+	];
+	it("marks each value past a held y domain at its edge", () => {
+		const { container } = render(() => (
+			<BandedDetailChart series={[{ id: "a", points }]} xDomain={[0, 30]} yDomain={[0, 5]} offScaleMarks />
+		));
+		const marks = [...container.querySelectorAll<SVGPathElement>(".sui-chart__out-of-range-chevron")];
+		expect(marks.map((m) => m.dataset.edge)).toEqual(["top", "bottom"]);
+		expect(container.querySelector<SVGGElement>(".sui-chart__out-of-range")!.dataset.tone).toBe("accent");
+	});
+	it("draws no marks without the prop", () => {
+		const { container } = render(() => (
+			<BandedDetailChart series={[{ id: "a", points }]} xDomain={[0, 30]} yDomain={[0, 5]} />
+		));
+		expect(container.querySelector(".sui-chart__out-of-range")).toBeNull();
+	});
+});

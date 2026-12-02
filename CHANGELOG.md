@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- `OutOfRangeMarkers` takes `every`: one chevron per clipped pixel column and edge, with no value labels, in place of the two extremes. The pure step is `outOfRangeColumns` (exported with `ColumnMarker`). `format` is now optional, because `every` draws no labels.
+- `BandedSeriesChart` (and its four curried sizes) takes `offScaleMarks`. It marks every column where a series value is past the y domain with a chevron at that edge, in the accent. A held `yDomain` narrower than the data, such as a robust fit, then never hides a reading.
+
 ## 0.277.0 — 2026-12-02
 
 ### Added

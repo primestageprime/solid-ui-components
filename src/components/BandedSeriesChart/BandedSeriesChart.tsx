@@ -19,7 +19,9 @@
 // forecast in BalanceReviewChart. Every slot is an
 // existing Chart slot; this composite decides their order and colours and
 // fits the y domain to the series inside the x window (`fitYDomain`). A NaN y
-// breaks a line.
+// breaks a line. With `offScaleMarks`, a chevron at the top or bottom edge
+// marks every pixel column where a series value is past the y domain
+// (OutOfRangeMarkers `every`): a narrow `yDomain` then never hides data.
 // ============================================
 import { For, type JSX, Show, createMemo, mergeProps, splitProps } from "solid-js";
 import type { Component } from "solid-js";
@@ -32,8 +34,9 @@ import { XSpan } from "../Chart/XSpan";
 import { Crosshair } from "../Chart/Crosshair";
 import { DragRangeSelect } from "../Chart/DragRangeSelect";
 import { ChartTooltip } from "../Chart/Tooltip";
+import { OutOfRangeMarkers } from "../Chart/OutOfRangeMarkers";
 import type { Margin } from "../Chart/context";
-import { filter, map } from "../../fn";
+import { filter, flatMap, map } from "../../fn";
 import {
 	type BandedEnvelopePoint,
 	type BandedPoint,
@@ -72,6 +75,8 @@ export interface BandedSeriesChartProps {
 	xDomain: [number, number];
 	/** Held y domain. Omitted, it fits the series inside `xDomain` and both edges of `band`, so the band's two lines are always on the plot. */
 	yDomain?: [number, number];
+	/** Mark every pixel column where a series value is past `yDomain`: a chevron at that edge, in the accent. For a held `yDomain` narrower than the data (a robust fit). Default false. */
+	offScaleMarks?: boolean;
 	/** The band of normal values, drawn as two dashed green lines. A fitted y domain always takes in both edges; a held one draws whichever fall inside it. */
 	band?: BandedRange;
 	/** Shaded stretches of x, under everything else. Kept for callers that need one; a chart reads clearest with none. */
@@ -263,6 +268,13 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 					</Show>
 				)}
 			</For>
+			<Show when={props.offScaleMarks}>
+				<OutOfRangeMarkers
+					every
+					tone="accent"
+					points={flatMap((s: BandedSeries) => filter((p: BandedPoint) => Number.isFinite(p.y), s.points), local.series)}
+				/>
+			</Show>
 			<Show when={props.onSelectRange || props.onSelectRangePreview}>
 				<DragRangeSelect
 					onRange={(a, b) => props.onSelectRange?.(Math.min(a, b), Math.max(a, b))}

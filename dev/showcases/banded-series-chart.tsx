@@ -65,6 +65,22 @@ export const BandedSeriesChartShowcase: Component = () => {
 				</ChartFrame>
 			</div>
 			<div class="example-group">
+				<SectionTitle>BandedDetailChart — offScaleMarks under a held y domain</SectionTitle>
+				<MutedBody>The y domain is held at 4–9, narrower than the data. A chevron marks each column where the line leaves it.</MutedBody>
+				<ChartFrame title="NOx out (ppm)">
+					<BandedDetailChart
+						series={[{ id: "a", points: wave(0, 4) }]}
+						xDomain={[-240, 540]}
+						yDomain={[4, 9]}
+						band={BAND}
+						focus={FOCUS}
+						markers={MARKERS}
+						xTickFormat={rel}
+						offScaleMarks
+					/>
+				</ChartFrame>
+			</div>
+			<div class="example-group">
 				<SectionTitle>BandedMultipleChart — three sessions overlaid</SectionTitle>
 				<BandedMultipleChart
 					title="SCR.JM_NOXo"
