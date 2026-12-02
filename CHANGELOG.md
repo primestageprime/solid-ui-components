@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Two ratcheted health metrics for the composition axiom: `compositesWithIntrinsicHtml` (44) counts Composites rendering a raw HTML element instead of a Primitive, and `compositesWithOwnCss` (38) counts Composites owning a CSS file. They are the two HIGH rules `scripts/adherence.mjs` has computed since 2026-09-17 while gating nothing, because `githooks/post-commit` discards its exit code. The owner's call, 2026-12-02; `docs/adr/0013-the-high-adherence-rules-are-ratcheted.md` records it, and `docs/adr/0008` already required that a human make it. They may only fall; this is NOT a drive-to-zero.
+
+### Changed
+
+- The SessionStart adherence banner leads with the HIGH count and then disowns the rest: `82 HIGH — ratcheted in health.mjs, may only fall (intrinsic 44, css 38).` The 641 total follows with the note that the medium and info items gate nothing, naming `unused-variants` (256) and `missing-factory` (102) as the owner's call per BEST_PRACTICES §4. Before, the banner opened with the 641 and read like a worklist, 40% of which is one info rule nobody acts on. `report.summary` gains `byRule`.
+
 ### Fixed
 
 - `AddDialStack` takes its card's full height (`height: 100%`, `align-self: stretch`). In a rolled-out strip card, the dashed rule now runs from the card's top to the bottom edge of the dials beside it at any strip height, and the plus sits at its vertical middle. Before, the column stopped short of the card's bottom.

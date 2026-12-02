@@ -17,6 +17,8 @@
   "catalogSummaryGaps": 0,
   "untaggedComponents": 0,
   "unknownTags": 0,
+  "compositesWithIntrinsicHtml": 44,
+  "compositesWithOwnCss": 38,
   "_raises": {
     "inlineStyleSrc": {
       "from": 70,
