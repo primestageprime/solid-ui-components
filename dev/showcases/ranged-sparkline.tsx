@@ -29,6 +29,19 @@ export const RangedSparklineShowcase: Component = () => {
             fallback="The chart starts once two pull days have stored a balance."
           />
         </div>
+        <MutedBody>derivedCount: the first 30 values are derived, so they draw dashed and muted.</MutedBody>
+        <div class="ranged-sparkline-demo">
+          <RangedSparkline
+            values={values()}
+            derivedCount={30}
+            label="Net worth, first 30 days derived"
+            ranges={RANGES}
+            range={range()}
+            onRangeChange={setRange}
+            caption="The dashed part is derived, not measured."
+            fallback="The chart starts once two pull days have stored a balance."
+          />
+        </div>
         <div class="ranged-sparkline-demo">
           <RangedSparkline
             values={[1]}
