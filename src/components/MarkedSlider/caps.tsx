@@ -45,6 +45,7 @@ export const RangeCaps: Component<{
 			viewBox={`0 0 ${VIEW_WIDTH} ${props.height}`}
 			preserveAspectRatio="none"
 		>
+			<title>{`The range of ${props.label}`}</title>
 			<Index each={EDGES}>
 				{(edge) => (
 					// biome-ignore lint/a11y/useSemanticElements: an SVG cap cannot be a <button>; the role and the keys make it one.

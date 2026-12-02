@@ -20,7 +20,9 @@ const stepped = () => {
     clock: { now: () => time, frame: (tick: () => void) => queue.push(tick) },
     advance: (ms: number) => {
       time += ms;
-      queue.splice(0).forEach((tick) => tick());
+      queue.splice(0).forEach((tick) => {
+				tick();
+			});
     },
   };
 };
