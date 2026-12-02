@@ -15,6 +15,8 @@ Every SUI theme has its own folder like this one, with the same components and t
 | `design-language.md` | The phrase vocabulary for screen mockups ("delineated sidebar", "detail area", "proportional stack"). |
 | `components/<Family>/README.md` | The public exports of one component family, with their summaries and an import line. |
 | `components/<Family>/preview.html` | A static rendition of that family in this theme. |
+| `components/bundle.js` | The live components as one script. It sets `window.SUI`: a React component per SUI export, each mounting the real Solid component. |
+| `components/index.d.ts` | The props of each component in `bundle.js`, as `<Name>Props`. |
 | `components/bundle.css` | All SUI CSS for this theme in one file: the baseline, the component styles, and the theme with its overrides. |
 | `gallery.html` | All previews on one page. Open it in a browser. |
 | `design-system.json` | The index for the Claude "Design System" artifact format. Tools use it; people do not need it. |
@@ -53,6 +55,7 @@ These roles hold in every theme. Use the token, never its value: the value chang
 
 - **Claude Code, in this repo or a consumer repo:** read this README and `tokens.json`. Use `components/*/README.md` to find export names. Write code against the package, not against `bundle.css`.
 - **A static mockup (HTML):** link `components/bundle.css` and set `data-theme="colorblind"` on `<html>`. Copy markup from a `preview.html`; the class names are the real SUI classes.
+- **A clickable design in Claude's design tools:** compose the screen in React from `window.SUI` (for example `<SUI.PrimaryButton onClick={save}>Save</SUI.PrimaryButton>`). Each `window.SUI` component is the real SUI component, so its clicks, states and keyboard work. Take props from `components/index.d.ts`. Pass React elements as children or as element props (`action`, `label`); pass `className` and a React `style` object as usual. Use only the names in `index.d.ts`; any other SUI component is not in the bundle yet.
 - **Claude's design tools (Design, Slides):** this folder follows the "Design System" artifact layout, so a person can publish it to their own Claude account. That copy is disposable; the repo stays the source. See `docs/design-system.md`.
 
 ## This theme: Colorblind-safe
@@ -111,6 +114,7 @@ The generator leaves these out. It never invents a value.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
 - **Component families.** 7 of 220 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
-- **Live previews.** The previews are static server-rendered markup. No bundle.js runs, so they show appearance, not behaviour.
+- **Live previews.** The previews are static server-rendered markup. They show appearance, not behaviour. The components in `bundle.js` are live; a design built from them is clickable.
+- **Live components.** `bundle.js` carries the exports of the previewed families only. Add a family to `previews.tsx` and to `bundle-entry.tsx` to add it.
 - **Rule overrides.** `tokens.json` holds tokens only. The Colorblind-safe rule overrides live in `components/bundle.css` and show in the previews.
 - **Font files.** A theme that uses a hosted font loads it from Google Fonts by URL. No font files are copied.
