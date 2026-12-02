@@ -11,7 +11,8 @@
 //   • the dial itself      → `MarkedSlider` (Depth 1, owns MarkedSlider.css,
 //                            owns the Kobalte root and the SVG overlay)
 //   • the name toggle      → `PressableLabelButton` + `DialNameLabel`, on a
-//                            `NameSlotRow` with any `headerAction` after it
+//                            `NameSlotRow` with any `headerAction` after it;
+//                            the consumer's `nameEditor` in its place
 //   • the count slot       → `CountSlotBox` around the consumer's `subheader`
 //   • the readouts         → the muted lines (`EllipsisMonoMeta` /
 //                            `ReservedEllipsisMonoMeta`) ABOVE the amount
@@ -30,7 +31,7 @@
 // FILLING (`fill`, the approved payroll prototype, version 82, owner
 // 2026-12-02): no padding and no gap; every row states its height
 // (stripRows.ts) and the dial takes the rest — the name row (1 or 2 lines,
-// `nameLines`), the 18px count row with the ones digit on the dial's line,
+// `nameLines`), the 20px count row with the ones digit on the dial's line,
 // the dial, ONE muted line (the `flag` replaces it), the 18px total, and the
 // buttons at the bottom of a 36px row. The name lives in dialName.tsx, and
 // everything under the dial in dialFoot.tsx.
@@ -278,7 +279,11 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         component={nameRow()}
         data-strip-name-row={props.fill === true ? "" : undefined}
       >
-        {name()}
+        {/* A rename takes the name's place in the same row (`nameEditor`),
+            so nothing under it moves. */}
+        <Show when={props.nameEditor != null} fallback={name()}>
+          {props.nameEditor}
+        </Show>
         {props.headerAction}
       </Dynamic>
       <Show when={props.note !== undefined}>

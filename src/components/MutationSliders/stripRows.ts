@@ -12,7 +12,7 @@
 //
 //   card border + padding   1 + 4
 //   name row                3 above, 16px per line (1 or 2 lines, shared)
-//   head-count row          2 above, 18 tall, -5 below
+//   head-count row          2 above, 20 tall, -5 below
 //   dial                    the rest, at least 96 (MIN_FILL_DIAL_HEIGHT)
 //   readout row             16
 //   total row               18
@@ -34,8 +34,9 @@ export const STRIP_NAME_LINE = 16;
 
 /** The head-count row: its height and its margins above and below. The
  *  negative margin below makes the gap above and below the digit about 8px,
- *  the same as the gap under the total. */
-export const STRIP_COUNT_ROW = 18;
+ *  the same as the gap under the total. 20px tall (Peter, 2026-12-02: at
+ *  least 1rem, the prototype's 20px), so both ▲▼ show whole. */
+export const STRIP_COUNT_ROW = 20;
 export const STRIP_COUNT_ABOVE = 2;
 export const STRIP_COUNT_BELOW = -5;
 

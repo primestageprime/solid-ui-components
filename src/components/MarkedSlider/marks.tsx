@@ -11,7 +11,9 @@
 //     change line's midpoint;
 //   • `priorLine` (owner, 2026-12-02): a DASHED line across the track at the
 //     prior value, and the signed delta ALWAYS VISIBLE left of the track,
-//     level with the value arrow — accent when up, warning when down.
+//     level with the value arrow — accent when up, warning when down. Under
+//     the dashed line, a band runs from it to the value: green up, red down
+//     (Peter, 2026-12-02; priorBand.ts).
 // ============================================
 import { type Component, Index, Show } from "solid-js";
 import {
@@ -27,6 +29,7 @@ import {
   trackPath,
   VIEW_WIDTH,
 } from "./geometry";
+import { PRIOR_BAND_HALF, PRIOR_BAND_RADIUS, type PriorBand } from "./priorBand";
 
 /**
  * The placeholder the delta slot carries when there is no delta to name.
@@ -55,6 +58,11 @@ export interface MarksProps {
   height: number;
   /** Draw the prior as a dashed line, the delta left of the track. */
   priorLine: boolean;
+  /**
+   * The band from the prior line to the value (priorBand.ts), or `null`.
+   * Drawn only with `priorLine`.
+   */
+  band: PriorBand | null;
 }
 
 /**
@@ -94,6 +102,20 @@ export const Marks: Component<MarksProps> = (props) => {
       />
       <path class="sui-marked-slider__track-line" d={trackPath(props.height)} />
       <path class="sui-marked-slider__ticks" d={ticksPath(props.height)} />
+      {/* The prior band, under the dashed line it starts from: green up,
+          red down. */}
+      <Show when={props.priorLine ? props.band : null}>
+        {(band) => (
+          <rect
+            class={`sui-marked-slider__prior-band sui-marked-slider__prior-band--${band().tone}`}
+            x={TRACK_X - PRIOR_BAND_HALF}
+            y={band().y}
+            width={PRIOR_BAND_HALF * 2}
+            height={band().height}
+            rx={PRIOR_BAND_RADIUS}
+          />
+        )}
+      </Show>
       {/* The prior mark, only once the value moved off it (geometry.ts). The
           arrow takes the pointer so a hover shows its figure; where it
           overlaps the drag surface, the drag surface sits above it and wins.

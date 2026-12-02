@@ -96,3 +96,32 @@ describe("MarkedSlider priorLine", () => {
     ).toBeTruthy();
   });
 });
+
+describe("MarkedSlider priorLine: the prior band (Peter, 2026-12-02)", () => {
+  const bandOf = (prior: number | null, value: number, priorLine = true) =>
+    render(() => (
+      <MarkedSlider
+        domain={DOMAIN}
+        range={RANGE}
+        prior={prior}
+        value={value}
+        label="Ana"
+        priorLine={priorLine}
+      />
+    )).container.querySelector(".sui-marked-slider__prior-band");
+
+  it("draws green up and red down, under the dashed line", () => {
+    expect(bandOf(44, 52)?.classList).toContain(
+      "sui-marked-slider__prior-band--raise",
+    );
+    expect(bandOf(52, 44)?.classList).toContain(
+      "sui-marked-slider__prior-band--cut",
+    );
+  });
+
+  it("draws none when equal, with no prior, or without priorLine", () => {
+    expect(bandOf(50, 50)).toBeNull();
+    expect(bandOf(null, 50)).toBeNull();
+    expect(bandOf(44, 52, false)).toBeNull();
+  });
+});
