@@ -3369,7 +3369,7 @@
     "showcase": null,
     "since": "Unreleased",
     "file": "src/components/Badge/ClientTag.tsx",
-    "line": 48
+    "line": 56
   },
   {
     "name": "ClipBox",
@@ -4963,6 +4963,35 @@
     "since": "v0.18.0",
     "file": "src/components/Badge/CountChip.tsx",
     "line": 36
+  },
+  {
+    "name": "CountFilter",
+    "depth": 2,
+    "kind": "composite",
+    "family": "CountFilter",
+    "tags": [
+      "shows:list",
+      "shows:count",
+      "shows:icon",
+      "does:filter",
+      "does:select",
+      "data:list",
+      "role:rail"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composed (Depth 2, owns `CountFilter.css`, composes `Icon`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "filtering a list or board by project. Not for: showing the grouped rows (`BucketQueue`), or switching views (`SegmentedControl`).",
+    "notes": null,
+    "showcase": "#/count-filter",
+    "since": "Unreleased",
+    "file": "src/components/CountFilter/CountFilter.tsx",
+    "line": 35
   },
   {
     "name": "CountGroup",
@@ -7286,7 +7315,7 @@
     "showcase": "#/icon",
     "since": "0.104.0",
     "file": "src/components/Icon/Icon.tsx",
-    "line": 600
+    "line": 634
   },
   {
     "name": "createKbd",
@@ -15838,7 +15867,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 329
+    "line": 330
   },
   {
     "name": "HUDTabs",
@@ -15894,7 +15923,7 @@
     "showcase": "#/icon",
     "since": "v0.6.0",
     "file": "src/components/Icon/Icon.tsx",
-    "line": 559
+    "line": 593
   },
   {
     "name": "IconClusterRow",
@@ -16433,7 +16462,7 @@
     "showcase": "#/icon",
     "since": "0.104.0",
     "file": "src/components/Icon/Icon.tsx",
-    "line": 608
+    "line": 642
   },
   {
     "name": "InlineSubtleDropdown",

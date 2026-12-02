@@ -107,6 +107,7 @@ import { SplitQueueListShowcase } from "./showcases/split-queue-list";
 import { BucketQueueShowcase } from "./showcases/bucket-queue";
 import { GroupedBucketQueueShowcase } from "./showcases/grouped-bucket-queue";
 import { SortableListShowcase } from "./showcases/sortable-list";
+import { CountFilterShowcase } from "./showcases/count-filter";
 import { WeekBoardShowcase } from "./showcases/week-board";
 import { RankedTableShowcase } from "./showcases/ranked-table";
 import { AssigneeToggleShowcase } from "./showcases/assignee-toggle";
@@ -988,6 +989,12 @@ const items: Item[] = [
     label: "WeekBoard",
     component: WeekBoardShowcase,
     tags: ["depth:2", "time", "data", "container"],
+  },
+  {
+    id: "count-filter",
+    label: "CountFilter",
+    component: CountFilterShowcase,
+    tags: ["depth:2", "list", "navigation", "form"],
   },
   {
     id: "ranked-table",

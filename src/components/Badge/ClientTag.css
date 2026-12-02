@@ -37,3 +37,27 @@
   border-radius: 50%;
   background: currentColor;
 }
+
+/* The short form: the mark alone. The name leaves the eye, not the page. */
+.sui-client-tag--icon-only,
+.sui-client-tag--icon-narrow {
+  position: relative;
+}
+.sui-client-tag--icon-only .sui-tag-pill.sui-tag-pill {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container sui-ranked-table (max-width: 760px) {
+  .sui-client-tag--icon-narrow .sui-tag-pill.sui-tag-pill {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

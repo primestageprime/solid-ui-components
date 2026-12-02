@@ -44,3 +44,26 @@ describe("ClientTag colour opt-in (diddit #4675)", () => {
     expect(hued.container.querySelector(".sui-client-tag")?.getAttribute("data-sui-color")).toBe("on");
   });
 });
+
+describe("ClientTag icon (diddit #4725)", () => {
+  const html = (over: Partial<Parameters<typeof ClientTag>[0]>, icon?: "anchor") =>
+    render(() => <ClientTag tag={{ client: "acme", icon }} {...over} />).container.firstElementChild as HTMLElement;
+
+  it("without an icon the tag is the markup it always was, iconOnly or not", () => {
+    const slot = clientSlot("acme");
+    const before = `<span class="sui-client-tag" data-slot="${slot}"><span class="sui-client-tag__dot" aria-hidden="true"></span><span class="sui-tag-pill">acme</span></span>`;
+    expect(html({}).outerHTML).toBe(before);
+    expect(html({ iconOnly: true }).outerHTML).toBe(before);
+  });
+
+  it("an icon takes the dot's place, and the short form keeps the name as text and title", () => {
+    const tag = html({}, "anchor");
+    expect(tag.querySelector(".sui-client-tag__dot")).toBeNull();
+    expect(tag.querySelector("svg")?.parentElement?.getAttribute("aria-hidden")).toBe("true");
+    expect(tag.hasAttribute("title")).toBe(false);
+    for (const [iconOnly, cls] of [[true, "sui-client-tag--icon-only"], ["narrow", "sui-client-tag--icon-narrow"]] as const) {
+      const short = html({ iconOnly }, "anchor");
+      expect([short.classList.contains(cls), short.textContent, short.title]).toEqual([true, "acme", "acme"]);
+    }
+  });
+});

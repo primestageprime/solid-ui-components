@@ -3065,3 +3065,7 @@ th:has(.tf-th-center) .hud-table__header-content {
 
 /* WeekBoard showcase: a phone's width, where one day shows. */
 .week-board-demo--narrow { width: 360px; max-width: 100%; }
+
+/* CountFilter showcase: the rail it was drawn for, and a phone. */
+.count-filter-demo--rail { width: 190px; }
+.count-filter-demo--phone { width: 360px; max-width: 100%; }

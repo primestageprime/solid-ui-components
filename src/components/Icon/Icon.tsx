@@ -62,6 +62,8 @@ export const ICON_GROUPS = {
     "link",
   ] as const,
   auth: ["log-out", "log-in", "user", "agent"] as const,
+  // One mark per project or client; the app maps its own to these shapes.
+  marks: ["layers", "anchor", "wrench", "chat-check", "bolt", "grid"] as const,
   cache: [
     "cache-minutes",
     "cache-hours",
@@ -130,6 +132,13 @@ export type IconName =
   | "log-in"
   | "user"
   | "agent"
+  // Marks
+  | "layers"
+  | "anchor"
+  | "wrench"
+  | "chat-check"
+  | "bolt"
+  | "grid"
   // Cache
   | "cache-minutes"
   | "cache-hours"
@@ -527,6 +536,31 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
             <circle cx="10" cy="9.5" r="1" fill="var(--sui-bg-primary)"/>`,
     },
 
+    // === MARKS ===
+    layers: {
+      outline: `<path d="M8 2l6 3-6 3-6-3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M8 2l6 3-6 3-6-3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    anchor: {
+      outline: `<circle cx="8" cy="3.2" r="1.4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 4.6V14M5 7h6M3 10.5c.6 2 2.6 3.5 5 3.5s4.4-1.5 5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<circle cx="8" cy="3.2" r="1.4" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><path d="M8 4.6V14M5 7h6M3 10.5c.6 2 2.6 3.5 5 3.5s4.4-1.5 5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    wrench: {
+      outline: `<path d="M10.6 2.4a3 3 0 0 0-3 3.9l-4.8 4.8a1.3 1.3 0 0 0 1.9 1.9l4.8-4.8a3 3 0 0 0 3.9-3l-1.9 1.9-1.6-.3-.3-1.6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M10.6 2.4a3 3 0 0 0-3 3.9l-4.8 4.8a1.3 1.3 0 0 0 1.9 1.9l4.8-4.8a3 3 0 0 0 3.9-3l-1.9 1.9-1.6-.3-.3-1.6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/>`,
+    },
+    "chat-check": {
+      outline: `<path d="M3 3h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7.5L4.5 13.5V11H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.6 7l1.6 1.6 3.2-3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M3 3h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7.5L4.5 13.5V11H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/><path d="M5.6 7l1.6 1.6 3.2-3.2" stroke="var(--sui-bg-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    bolt: {
+      outline: `<path d="M9.2 1.8 3.6 9h4l-1.2 5.2L12.4 7h-4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M9.2 1.8 3.6 9h4l-1.2 5.2L12.4 7h-4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/>`,
+    },
+    grid: {
+      outline: `<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="9" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>`,
+      solid: `<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><rect x="9" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.5" fill="currentColor"/>`,
+    },
     // === CACHE ICONS ===
     "cache-minutes": {
       outline: `<circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>

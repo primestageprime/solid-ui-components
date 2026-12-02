@@ -13,6 +13,7 @@
 
 ### Added
 
+- **`CountFilter`**, six `marks` icons (`layers`, `anchor`, `wrench`, `chat-check`, `bolt`, `grid`) and **`ClientTag`** `icon` / `iconOnly`: a project filter with counts, and a mark per project (diddit #4725). A tag without an icon renders as before.
 - **`WeekBoard`**: one week as days by blocks by people, with met, slipped and current cards, and a one-day form on a phone (diddit #4725).
 - **`RankedTable`** and **`createDragScope`**: a ranked list with aligned columns, reordered by dragging the handle (touch included) or with Up and Down on it, and the shared pointer drag behind it (diddit #4725).
 - **`AssigneeToggle`**: one person on one piece of work, off, asked or accepted (diddit #4725).

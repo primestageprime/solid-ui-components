@@ -6,6 +6,7 @@ import {
   type AssigneeState,
   AssigneeToggle,
   ClientTag,
+  type IconName,
   MutedBody,
   RankedTable,
   type RankMove,
@@ -31,6 +32,7 @@ const ROWS: Obligation[] = [
   { id: "o7", project: "rth", title: "Complete Report", status: "Needs an owner", people: people("off", "off", "off") },
   { id: "o8", project: "diddit", title: "Agentic Permissions", status: "Met", people: people("off", "off", "accepted") },
 ];
+const MARK: Record<string, IconName> = { stax: "anchor", rth: "wrench", diddit: "chat-check", thorcasting: "bolt", sui: "grid" };
 const HEADERS = { rank: "Rank", lead: "Project", title: "Obligation", status: "Status", trailing: "People" };
 
 export const RankedTableShowcase: Component = () => {
@@ -48,7 +50,7 @@ export const RankedTableShowcase: Component = () => {
       rank={(r) => rows().findIndex((x) => x.id === r.id) + 1}
       title={(r) => r.title}
       headers={HEADERS}
-      lead={(r) => <ClientTag tag={{ client: r.project }} />}
+      lead={(r) => <ClientTag tag={{ client: r.project, icon: MARK[r.project] }} iconOnly="narrow" />}
       status={(r) => r.status}
       trailing={(r) => (
         <TightClusterRow>

@@ -4,6 +4,7 @@ import { type Component, createSignal } from "solid-js";
 import {
   type BoardCell,
   boardCellKey,
+  type IconName,
   MutedBody,
   SectionTitle,
   TextTitle,
@@ -47,10 +48,11 @@ const WEEK: Entry[] = [
   ["thu", "pm", "Peter", "stax", CHARTS, "planned"],
   ["thu", "pm", "Adlai", "stax", CHARTS, "planned"],
 ];
+const MARK: Record<string, IconName> = { stax: "anchor", diddit: "chat-check", thorcasting: "bolt", sui: "grid" };
 const START: Record<string, WeekBoardCardData> = Object.fromEntries(
   WEEK.map(([day, block, lane, tag, title, state]) => [
     boardCellKey({ day, block, lane }),
-    { id: title, tag, title, state },
+    { id: title, tag, title, state, icon: MARK[tag] },
   ]),
 );
 

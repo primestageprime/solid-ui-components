@@ -1,0 +1,94 @@
+/* ============================================
+   CountFilter — Composed (Depth 2). A column of rows; over 240px of its own
+   width, pills in one row that scrolls sideways. Theme tokens only.
+   ============================================ */
+.sui-count-filter {
+  container: sui-count-filter / inline-size;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sui-count-filter ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sui-space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sui-count-filter button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-2);
+  width: 100%;
+  min-height: 28px;
+  padding: var(--sui-space-1) var(--sui-space-1-5);
+  border: var(--sui-space-px) solid transparent;
+  border-radius: var(--sui-radius-sm);
+  background: none;
+  color: var(--sui-text-secondary);
+  font-family: var(--sui-font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sui-count-filter button:hover {
+  background: var(--sui-bg-elevated);
+}
+.sui-count-filter button:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: calc(-1 * var(--sui-space-0-5));
+}
+.sui-count-filter__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.6;
+}
+.sui-count-filter__count {
+  flex: none;
+  font-size: 0.9em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--sui-text-muted);
+}
+.sui-count-filter [aria-pressed="true"] {
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-count-filter [aria-pressed="true"] .sui-count-filter__label {
+  text-decoration: underline;
+  text-decoration-color: var(--sui-accent);
+  text-decoration-thickness: var(--sui-space-0-5);
+  text-underline-offset: 4px;
+}
+
+@container sui-count-filter (min-width: 241px) {
+  .sui-count-filter ul {
+    flex-direction: row;
+    gap: var(--sui-space-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sui-count-filter li {
+    flex: none;
+  }
+  .sui-count-filter button {
+    padding-inline: var(--sui-space-2-5);
+    border-color: var(--sui-border);
+    border-radius: 999px;
+  }
+  .sui-count-filter [aria-pressed="true"] {
+    border-color: var(--sui-accent);
+    background: color-mix(in srgb, var(--sui-accent) 18%, transparent);
+  }
+  .sui-count-filter [aria-pressed="true"] .sui-count-filter__label {
+    text-decoration: none;
+  }
+}

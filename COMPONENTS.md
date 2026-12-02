@@ -3041,3 +3041,11 @@ The renderers family is a set of small, composable components for displaying fie
     card={(cell) => plan.at(cell)} onMet={meet} onUnmet={undo} onRemove={takeOff} onOpen={open} details={(cell) => <Facts of={cell} />} />
   ```
 - **boardTime / boardTick / boardCellKey** — the pure companions: where a cell sits against now, what its tick does, and a cell as a map key.
+
+## CountFilter
+- **CountFilter** — Composed (Depth 2, owns `CountFilter.css`, composes `Icon`). Pick one of a few named groups, each with an icon and a count. Key props: `label`, `items` (`{ key, label, count, icon? }[]`, with "All" as an ordinary item), `value`, `onChange(key)`. A column up to 240px of its own width, the selected name underlined; wider than that, pills in a row that scrolls sideways. Use for: filtering a list or board by project. Not for: showing the grouped rows (`BucketQueue`), or switching views (`SegmentedControl`).
+  ```tsx
+  <CountFilter label="Project" items={[{ key: "all", label: "All", count: 8, icon: "layers" }, ...projects()]} value={project()} onChange={setProject} />
+  ```
+- **ClientTag `icon` and `iconOnly`** — `tag.icon` draws a mark in place of the dot. `iconOnly` shows the mark alone and keeps the name for hover and speech; `iconOnly="narrow"` does so only inside a `RankedTable` in its stacked form. Without an icon both change nothing.
+- **Icon `marks`** — `layers`, `anchor`, `wrench`, `chat-check`, `bolt`, `grid`: one mark per project or client, named by shape. The app maps its projects to them.

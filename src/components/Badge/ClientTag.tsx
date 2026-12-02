@@ -22,8 +22,9 @@
 // NO curried variant — every prop is data (`client` / `slot` / `active`),
 // the same data-only exemption as TagPill.
 // ============================================
-import type { Component } from "solid-js";
+import { type Component, Show } from "solid-js";
 import { colorOptIn } from "../../themes/colorOptIn";
+import { Icon, type IconName } from "../Icon";
 import { type ClientSlot, clientSlot } from "./clientSlot";
 import { TagPill } from "./TagPill";
 import "./ClientTag.css";
@@ -33,6 +34,8 @@ export interface ClientTagData {
   client: string;
   /** Pin a colour slot (1..8). Absent: derived from the slug via clientSlot. */
   slot?: ClientSlot;
+  /** A mark in place of the dot. */
+  icon?: IconName;
   /** Highlighted (e.g. matched the active filter). Data, not a style knob. */
   active?: boolean;
 }
@@ -41,20 +44,36 @@ export interface ClientTagProps {
   tag: ClientTagData;
   /** The consumer's slug -> slot map, consulted when `tag.slot` is absent. */
   slots?: Readonly<Record<string, ClientSlot>>;
+  /**
+   * Show the icon alone and keep the name for hover and speech. "narrow" does
+   * so only inside a RankedTable in its stacked form. Needs `tag.icon`.
+   */
+  iconOnly?: boolean | "narrow";
   /** Draw the slot in its hue instead of the resting shade ramp. Default: monochrome. */
   colored?: boolean;
 }
 
 export const ClientTag: Component<ClientTagProps> = (props) => {
   const slot = () => props.tag.slot ?? clientSlot(props.tag.client, props.slots);
+  const short = () => (props.tag.icon ? props.iconOnly : undefined);
   return (
     <span
       class="sui-client-tag"
       data-slot={slot()}
-      classList={{ "sui-client-tag--active": props.tag.active }}
+      classList={{
+        "sui-client-tag--active": props.tag.active,
+        "sui-client-tag--icon-only": short() === true,
+        "sui-client-tag--icon-narrow": short() === "narrow",
+      }}
+      title={short() ? props.tag.client : undefined}
       {...colorOptIn(props.colored)}
     >
-      <span class="sui-client-tag__dot" aria-hidden="true" />
+      <Show
+        when={props.tag.icon}
+        fallback={<span class="sui-client-tag__dot" aria-hidden="true" />}
+      >
+        {(name) => <Icon name={name()} size="xs" aria-hidden="true" />}
+      </Show>
       <TagPill tag={{ label: props.tag.client, active: props.tag.active }} />
     </span>
   );
