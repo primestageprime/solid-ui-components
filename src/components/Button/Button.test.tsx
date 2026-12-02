@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 import { fireEvent, render, waitFor } from "@solidjs/testing-library";
 import { Button, createButton } from "./Button";
@@ -164,5 +166,12 @@ describe("Button onAction", () => {
   it("fill adds the fill modifier so the content spans the button", () => {
     const { container } = render(() => <Button fill>x</Button>);
     expect(container.querySelector("button")?.classList.contains("sui-btn--fill")).toBe(true);
+  });
+
+  it("fill lets the content's child grow to the button's width", () => {
+    // jsdom has no layout: assert the rule itself. Without it a grid inside a
+    // fill button stays a shrinking flex item and its 1fr track is 0px.
+    const css = readFileSync(join(__dirname, "Button.css"), "utf8").replace(/\s+/g, " ");
+    expect(css).toContain(".sui-btn--fill > .sui-btn__content > * { flex: 1 1 auto; min-width: 0; }");
   });
 });
