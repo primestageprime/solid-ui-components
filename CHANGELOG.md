@@ -12,15 +12,15 @@
 
 - A closed `BottomSheet` is `visibility: hidden`. In a container that does not clip, its grabber showed under the bottom edge and took keyboard focus.
 
+### Removed
+
+- `ThreePanelLayout` `rightOverlay` (added in 0.267.0). Its one consumer, CEMS Explorer, now uses a bottom sheet below 1200px.
+
 ## 0.270.0 — 2026-12-02
 
 ### Fixed
 
 - **`RangeAmountGroup`** — children mode reads its children once. It no longer mounts a hidden second copy, so a child that writes its parent's state on mount (a number field, for example) no longer loops without end (regression from 0.266).
-
-### Removed
-
-- `ThreePanelLayout` `rightOverlay` (added in 0.267.0). Its one consumer, CEMS Explorer, now uses a bottom sheet below 1200px.
 
 ## 0.269.0 — 2026-12-02
 
