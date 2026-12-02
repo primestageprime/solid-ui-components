@@ -57,12 +57,16 @@ and the commit holds both the source and the generated files.
 Follow § *Publish a copy to your own Claude account*. The guide gives the
 rule. These are the mechanics:
 
-1. Run `npm run design-system`, so the copy matches the repo.
+1. Run `npm run design-system`, so the copy matches the repo. This step also
+   builds `components/bundle.js`, which git does not track.
 2. Call the Artifact tool's `quickstart` with `intent: "other"`, then list the
    types and find the "Design System" type.
 3. To update an existing copy, read that artifact first, then publish to its
    URL. To make a new copy, create it from the Design System type.
-4. Publish every file under `design-system/<theme>/` at `project/<path>`. For
+4. Publish every file under `design-system/<theme>/` at `project/<path>`,
+   except `gallery.html`. A call takes at most 255 files, so a theme
+   (about 230 files) fits in one call. Send each `.d.ts` file with
+   `contentType: "text/plain"`, because the tool does not serve `.ts`. For
    example, `tokens.json` goes to `project/tokens.json`, and
    `components/Button/preview.html` goes to
    `project/components/Button/preview.html`. The index `design-system.json`

@@ -38,7 +38,7 @@ Run `npm run design-system` after any change to one of its sources:
 | `DESIGN_LANGUAGE.md` | every `design-language.md` |
 | `scripts/design-system/previews.tsx`, `catalog.json` | every `components/<Family>/` |
 
-The command runs `build:client` first, because `bundle.css` includes the built component CSS (`dist/index.css`). Commit the regenerated folder in the same commit as the source change. A diff in `design-system/` that has no source change means someone edited a generated file.
+The command runs `build:client` first, because `bundle.css` includes the built component CSS (`dist/index.css`). Commit the regenerated folder in the same commit as the source change. The one exception is `components/bundle.js`: git ignores it, because it is 1.7 MB in each theme and changes with every component. The command rebuilds it in seconds, and the publish steps run the command first. A diff in `design-system/` that has no source change means someone edited a generated file.
 
 To change the brand-book text, edit `scripts/design-system/README.template.md`. Keep it free of values: it is shared by every theme, so it names token roles only. The generator adds the per-theme values.
 
@@ -65,7 +65,21 @@ Claude's design tools (Design, Slides) use a design system only through a "Desig
 2. Ask Claude Code: "Publish `design-system/<theme>/` as a Design System artifact." It maps each file to `project/<path>` and publishes it with the Artifact tool. It writes nothing into the repo.
 3. Treat that artifact as read-only. To change it, change the repo, regenerate, and publish again to the same artifact.
 
-The copy has no cover (`components/Cover/preview.html`) and no live bundle. Its previews are static.
+The copy has no cover (`components/Cover/preview.html`). Its previews are static, but `components/bundle.js` is live: a design built from `window.SUI` uses the real SUI components and is clickable.
+
+## How the live bundle works
+
+The design agent writes React, and the artifact always loads React 18. `scripts/design-system/bundle-entry.tsx` wraps every public component export (847 at the time of writing) in a small React component that mounts the real Solid component with Solid's `render`. Solid is bundled into `bundle.js`; the product code does not change.
+
+- Props flow through a reactive proxy, so a React re-render updates the Solid component in place.
+- The Solid component mounts with the first props already in place, because some components (Chart) read them while they mount.
+- A React element passed as `children` or as a prop (`action`, `label`), or returned by a render-function prop, renders in a React root inside the Solid tree, so the two nest both ways.
+- A SUI element placed straight inside another SUI element goes to Solid directly, without a React root, so the parent's context reaches it (`Chart` around `LineSeries`).
+- `className` becomes `class`, and a React `style` object becomes Solid's kebab-case form with `px` on bare numbers.
+- `scripts/design-system/props.mjs` finds every public component in the TypeScript source (a PascalCase export that takes one props object and returns a JSX element) and reads its props.
+- The generator writes the props three ways. `components/index.d.ts` holds them all, for tools. `components/<Family>/<Family>.d.ts` holds one family. `components.md` lists each family in one line. An agent reads the list and then only the families it uses; `index.d.ts` read whole costs about 100k tokens.
+
+A new public component joins the bundle on the next `npm run design-system`, with no list to edit.
 
 ## What the folders do not cover yet
 

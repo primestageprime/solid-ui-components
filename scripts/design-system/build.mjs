@@ -12,6 +12,10 @@
 //   <theme>/README.md                 ← README.template.md + "This theme" + "Not synced"
 //   <theme>/design-language.md        ← DESIGN_LANGUAGE.md
 //   <theme>/components/bundle.css     ← _baseline.css + dist/index.css + the theme (themes.mjs)
+//   <theme>/components/bundle.js      ← bundle-entry.tsx: live React wrappers (bundle.mjs)
+//   <theme>/components/index.d.ts     ← the bundle's props, from src types   (props.mjs)
+//   <theme>/components/<F>/<F>.d.ts   ← one family's props, so an agent reads only what it uses
+//   <theme>/components.md             ← one line per family: what it is for, its exports
 //   <theme>/components/<F>/preview.html, README.md ← previews.tsx + catalog.json
 //   <theme>/gallery.html              ← every preview on one page, for local viewing
 //   <theme>/design-system.json        ← the Design System artifact index
@@ -49,6 +53,7 @@ import {
   themeBundleCss,
 } from "./themes.mjs";
 import { buildTokens } from "./tokens.mjs";
+import { buildBundle } from "./bundle.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
@@ -99,7 +104,12 @@ const indexJson = (theme, previous) => ({
   },
   title: `Solid UI Components — ${theme.displayName}`,
   namespace: "SUI",
-  libraries: [],
+  // The previews and the design agent load React 18; bundle.js mounts the
+  // Solid components inside React wrappers and carries Solid itself.
+  libraries: [
+    { name: "react", version: "18" },
+    { name: "react-dom", version: "18" },
+  ],
   sections: {},
   groups: [],
   assetGroups: {},
@@ -162,6 +172,13 @@ const themeFiles = ({ theme, themes, shared }) => {
       ["README.md", readme],
       ["design-language.md", shared.designLanguage],
       ["components/bundle.css", css],
+      ["components/bundle.js", shared.bundle.js],
+      ["components/index.d.ts", shared.bundle.dts],
+      ["components.md", shared.bundle.componentsMd],
+      ...[...shared.bundle.familyDts.entries()].map(([f, text]) => [
+        `components/${f}/${f}.d.ts`,
+        text,
+      ]),
       ["gallery.html", galleryHtml(entries, theme)],
       [
         "design-system.json",
@@ -178,7 +195,9 @@ const main = async () => {
   const themes = readThemes(read("src/themes/manifest.ts"));
   const catalog = JSON.parse(read("catalog.json"));
   const { entries, rendered } = await loadPreviews();
+  const bundle = buildBundle({ root: ROOT, here: HERE, entries, catalog });
   const shared = {
+    bundle,
     entries,
     rendered,
     catalog,
@@ -208,7 +227,7 @@ const main = async () => {
   );
 
   console.log(
-    `design-system: ${themes.length} themes, ${entries.length} component previews each.`,
+    `design-system: ${themes.length} themes, ${entries.length} component previews and ${bundle.names.length} live components each.`,
   );
   built.forEach((b) => {
     console.log(`  ${b.stats}`);
