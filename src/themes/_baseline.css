@@ -30,6 +30,14 @@
    the same for --sui-series-1..8 and --sui-client-1..8.
    ============================================ */
 :root {
+  /* Text tiers (diddit #4687; Peter: "headings in the bright cyan, all other
+     text in the muted cyan"). A heading (a Text title variant or any Text
+     rendered as h1-h6, an Accordion section name, a card name, a chart title,
+     the calendar's today letter) reads --sui-text-heading; everything else
+     reads the body tokens. By default the heading IS the body colour, so a
+     theme that says nothing renders exactly as before; hud sets it apart. */
+  --sui-text-heading: var(--sui-text-primary);
+  --sui-chart-title-color: var(--sui-text-heading);
   --sui-tone-accent: var(--sui-text-primary);
   --sui-tone-accent-dim: var(--sui-text-secondary);
   --sui-tone-accent-wash: color-mix(in srgb, var(--sui-text-primary) 12%, transparent);

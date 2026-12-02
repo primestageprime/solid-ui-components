@@ -52,6 +52,7 @@ test at `__tests__/contract.test.ts` fails if any are missing.
 ### Text
 | Token | Purpose |
 |---|---|
+| `--sui-text-heading` | Headings: Text title variants and any Text rendered as h1-h6, Accordion section names, card names, chart titles (`--sui-chart-title-color` rests on it), the calendar's today letter. Baseline default `var(--sui-text-primary)`, so a theme that says nothing has one tier; hud sets it to the bright accent and rests body text one shade down (diddit #4687) |
 | `--sui-text-primary` | Body text |
 | `--sui-text-secondary` | Subdued labels |
 | `--sui-text-muted` | Captions, hints |

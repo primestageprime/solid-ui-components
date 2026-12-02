@@ -50,6 +50,11 @@ const CLIENT_WASH_ALPHA = 0.15;
 // Token policy: [fg token, bg token, minimum ratio, role]. --sui-accent is
 // deliberately absent — it is a fill color, not required to pass as text.
 const PAIRS: Pair[] = [
+  // The heading tier (diddit #4687). Optional: a theme that omits it renders headings in --sui-text-primary.
+  { fg: "--sui-text-heading", bg: "--sui-bg-primary", min: 4.5, role: "headings" },
+  { fg: "--sui-text-heading", bg: "--sui-bg-secondary", min: 4.5, role: "panel headings" },
+  { fg: "--sui-text-primary", bg: "--sui-bg-primary", min: 4.5, role: "body text" },
+  { fg: "--sui-text-primary", bg: "--sui-bg-secondary", min: 4.5, role: "panel body text" },
   { fg: "--sui-text-secondary", bg: "--sui-bg-primary", min: 4.5, role: "labels" },
   { fg: "--sui-text-secondary", bg: "--sui-bg-secondary", min: 4.5, role: "panel labels" },
   { fg: "--sui-text-secondary", bg: "--sui-bg-elevated", min: 4.5, role: "modal labels" },
@@ -256,6 +261,7 @@ function hueOf([r, g, b]: RGB): number | null {
 }
 
 const ONE_HUE_TOKENS = [
+  "--sui-text-heading",
   "--sui-text-primary",
   "--sui-text-secondary",
   "--sui-text-muted",

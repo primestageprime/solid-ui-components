@@ -89,6 +89,36 @@ The other themes' foregrounds (default `#f1f5f9`, bronze-dark `#f4ecd8`, bronze
 `#2b1d14`, colorblind `#eaf1f8`) are near-neutral, so their #4675 ramps already
 are shades of their own foreground and are untouched.
 
+## Amendment, 2026-12-01 late (diddit #4687): two tiers in the one hue
+
+The owner, on the one-hue HUD:
+
+> headings in the bright cyan, all other text in the muted cyan.
+
+Headings are the brand, panel titles, queue section names, the open item's
+title, the task detail title, chart titles and today's day label; everything
+else (body, meta lines, counts, names, dates, tags, button text, axis labels,
+legends) is the softer shade. Additively:
+
+| Token | Baseline (every theme) | hud |
+|---|---|---|
+| `--sui-text-heading` | `var(--sui-text-primary)` (new: one tier unless the theme says otherwise) | `#00d4ff` L50, 10.5:1 |
+| `--sui-text-primary` | theme's own | `#00b3d6` L42, 7.4:1 (was the accent) |
+| `--sui-text-secondary` | theme's own | `#00a3c3` L38, 6.2:1 |
+| `--sui-text-muted`, `--sui-chart-tick-color` | theme's own | `#0099b8`, unchanged |
+| `--sui-chart-title-color` | `var(--sui-text-heading)` (new default; `Chart.css` fell back to a bare `#dfdfdf`) | bright |
+
+Heading-role components read the heading token: the Text `title` variant and
+any Text rendered as h1-h6 (`:where(h1,...,h6).text`, one class of specificity
+so a tone class still wins), `.sui-accordion__name` open or closed (empty and
+past-day sections stay muted), `.sui-status-card__name`, `.sui-row-card__name`,
+and in a big-names (calendar) Accordion only the `now` section's letter; the
+other day letters inherit body ink, and the open letter no longer takes the
+section tone (the bar, pill and legend still carry the `now` accent).
+`contrast.test.ts` adds the heading and primary pairs at 4.5:1 and the heading
+token to the one-hue contract. The other themes are unchanged: their heading is
+their primary.
+
 ## Consequences
 
 - A consumer that wants the old look adds `data-sui-color="on"` to `<html>`.

@@ -103,9 +103,13 @@ body {
      and the quieter text is the same hue at lower lightness, never white or a
      neutral grey. Literal, not var(--sui-accent): .sui-panel--danger and
      friends re-point --sui-accent inside the panel and body text must not
-     follow. Ratios on bg-primary: 10.5:1, 7.4:1, 5.5:1. */
-  --sui-text-primary: #00d4ff;
-  --sui-text-secondary: #00b3d6;
+     follow. Two tiers (diddit #4687; Peter: "headings in the bright cyan, all
+     other text in the muted cyan"): headings are the accent at L50, body
+     text rests one shade down. Ratios on bg-primary: heading 10.5:1,
+     primary 7.4:1, secondary 6.2:1, muted 5.5:1. */
+  --sui-text-heading: #00d4ff;
+  --sui-text-primary: #00b3d6;
+  --sui-text-secondary: #00a3c3;
   --sui-text-muted: #0099b8;
 
   /* ---- Borders ---- */

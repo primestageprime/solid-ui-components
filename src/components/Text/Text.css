@@ -18,7 +18,14 @@
 .text--title {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--sui-text-primary);
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+
+/* A heading is a heading whatever its size: a Text rendered as h1-h6 (PageTitle,
+   SectionTitle, a label-sized lead title) takes the heading tier (diddit #4687).
+   :where() keeps the specificity at one class, so a tone class below still wins. */
+:where(h1, h2, h3, h4, h5, h6).text {
+  color: var(--sui-text-heading, var(--sui-text-primary));
 }
 
 .text--body {

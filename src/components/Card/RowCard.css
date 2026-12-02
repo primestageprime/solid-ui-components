@@ -4,6 +4,7 @@
 }
 
 .sui-row-card__name {
+  color: var(--sui-text-heading, var(--sui-text-primary)); /* the row's heading (diddit #4687) */
   min-width: 0;
   font-size: 13px;
   font-weight: 500;

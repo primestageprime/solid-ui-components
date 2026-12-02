@@ -122,6 +122,13 @@
 .sui-accordion__name {
   flex: none;
   white-space: nowrap;
+  /* The section name is a heading (diddit #4687: the Queue's Questions,
+     Acceptance, ...), open or closed; the rest of the header stays body ink. */
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-accordion__section--muted .sui-accordion__name,
+.sui-accordion__section--empty .sui-accordion__name {
+  color: inherit;
 }
 
 /* Big names: one-letter days at the large size, a fixed column so the
@@ -132,8 +139,14 @@
   min-width: 1.5ch;
   text-align: center;
 }
-.sui-accordion--big-names .sui-accordion__section--open .sui-accordion__name {
-  color: var(--sui-accordion-tone);
+/* Day letters are body ink; only today's (the `now` tone, diddit #4687: "today's
+   day label" is a heading) is bright, open or not. Before #4687 the open letter
+   took the section tone; the bar, pill and legend still carry it. */
+.sui-accordion--big-names .sui-accordion__name {
+  color: inherit;
+}
+.sui-accordion--big-names .sui-accordion__section--now .sui-accordion__name {
+  color: var(--sui-text-heading, var(--sui-text-primary));
 }
 
 /* The lead: one row above the sections, inset to the content so a lane
