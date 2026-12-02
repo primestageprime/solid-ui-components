@@ -16,6 +16,7 @@ import {
   mergeProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
+import { map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
 import "./PopoverMenu.css";
@@ -30,6 +31,12 @@ export interface PopoverMenuItem<Id extends string = string> {
    * stays `menuitem`, so this is a "you are here" mark, not a checkbox.
    */
   active?: boolean;
+  /**
+   * The item's group. A heading with this text goes above the first item of
+   * each run of items that share a group (e.g. "Reports" over its pages in a
+   * nav's overflow menu). The heading is not a menu item: no focus, no select.
+   */
+  group?: string;
 }
 
 export interface PopoverMenuProps<Id extends string = string> {
@@ -63,7 +70,26 @@ export interface PopoverMenuProps<Id extends string = string> {
    * Omit it and the trigger carries no `aria-label`, exactly as before.
    */
   triggerLabel?: string;
+  /**
+   * How the trigger looks. `"button"` (default): a small ghost button.
+   * `"nav"`: a nav link, as `NavLink` draws it, for a drop-down in a nav bar.
+   */
+  triggerStyle?: "button" | "nav";
+  /** With `triggerStyle="nav"`: draw the trigger as the active link (one of its items is the current page). */
+  triggerActive?: boolean;
 }
+
+/** The items with the group heading each one opens, if any: a heading where the group changes. */
+export const groupHeadings = <Id extends string>(
+  items: readonly PopoverMenuItem<Id>[],
+): { item: PopoverMenuItem<Id>; heading: string | undefined }[] =>
+  map(
+    (item: PopoverMenuItem<Id>, i: number) => ({
+      item,
+      heading: item.group !== undefined && item.group !== items[i - 1]?.group ? item.group : undefined,
+    }),
+    items,
+  );
 
 /** Class list for one menu item — adds the modifier when the item is current. */
 const itemClass = (active: boolean | undefined): string =>
@@ -257,7 +283,9 @@ export const PopoverMenu = <Id extends string = string>(
       : "sui-popover-menu__caret sui-popover-menu__caret--still";
 
   const triggerClass = () =>
-    `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}`;
+    merged.triggerStyle === "nav"
+      ? `sui-popover-menu__trigger sui-popover-menu__trigger--nav${merged.triggerActive ? " sui-popover-menu__trigger--active" : ""}`
+      : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}`;
 
   return (
     <div class={containerClass()} ref={containerRef}>
@@ -294,8 +322,14 @@ export const PopoverMenu = <Id extends string = string>(
                 {merged.header}
               </li>
             </Show>
-            <For each={merged.items}>
-              {(item) => (
+            <For each={groupHeadings(merged.items)}>
+              {({ item, heading }) => (
+                <>
+                <Show when={heading}>
+                  <li class="sui-popover-menu__group" role="presentation">
+                    {heading}
+                  </li>
+                </Show>
                 <li
                   class={itemClass(item.active)}
                   aria-current={item.active === true ? "true" : undefined}
@@ -317,6 +351,7 @@ export const PopoverMenu = <Id extends string = string>(
                   </Show>
                   <span class="sui-popover-menu__item-label">{item.label}</span>
                 </li>
+                </>
               )}
             </For>
           </ul>

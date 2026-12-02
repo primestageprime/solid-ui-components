@@ -40,6 +40,12 @@ export interface AppBarNavItem {
   label: string;
   /** Optional badge beside the label (mirrors NavLink). */
   badge?: string | number;
+  /**
+   * A group: a drop-down of these items instead of a link ("Reports ▾").
+   * `onSelect` gets the chosen child's id; the group is active when a child
+   * is `activeId`. In the folded kebab the children list under the group's label.
+   */
+  children?: readonly AppBarNavItem[];
 }
 
 export interface AppBarNav {
@@ -60,7 +66,7 @@ export interface AppBarProps {
 }
 
 /** The bar's nav items as OverflowNav items: active from `activeId`, click → `onSelect`. */
-export const appBarNavItems = (nav: AppBarNav): OverflowNavItem[] =>
+export const appBarNavItems = (nav: AppBarNav, items: readonly AppBarNavItem[] = nav.items): OverflowNavItem[] =>
   map(
     (item: AppBarNavItem) => ({
       id: item.id,
@@ -68,8 +74,9 @@ export const appBarNavItems = (nav: AppBarNav): OverflowNavItem[] =>
       badge: item.badge,
       active: item.id === nav.activeId,
       onClick: () => nav.onSelect(item.id),
+      children: item.children ? appBarNavItems(nav, item.children) : undefined,
     }),
-    nav.items,
+    items,
   );
 
 const LogoBoxRow = createThreeSlotRow({ startWidth: APP_BAR_LOGO_WIDTH });
