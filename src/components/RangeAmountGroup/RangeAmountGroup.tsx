@@ -1,5 +1,5 @@
 // ============================================
-// RangeAmountGroup — Atomic (Depth 2)
+// RangeAmountGroup — Composite (Depth 2)
 // Tags: shows:field, shows:money, shows:number, does:edit, does:type, data:range, role:section
 // Owns CSS (RangeAmountGroup.css). Composes ThemedNumberInput.
 // A responsive ROW of labeled amount inputs, any number of them — a

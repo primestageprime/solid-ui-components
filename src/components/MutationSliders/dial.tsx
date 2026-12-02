@@ -30,10 +30,9 @@
 // Lowercase filename ON PURPOSE, the same disposition as geometry.ts and
 // BandRail/bands.tsx: `isEntryPath` in scripts/render-coverage.mjs matches any
 // PascalCase `.tsx` under src/components/, so a `MutationDial.tsx` here would
-// register as a published component owing its own showcase, its own catalog
-// entry and its own COMPONENTS.md section. Nobody has asked for a standalone
-// column yet (SUI: start minimal, expand on demand), so the seam is real and
-// the export is not.
+// register as a separate component owing its own showcase and catalog entry.
+// It IS exported (MutationSliders/index.ts, since Adlai 2026-11-26): its
+// showcase and its COMPONENTS.md entry live with MutationSliders'.
 //
 // WHAT THIS OWNS: one entity's column — which words go in the two readouts,
 // which of the two actions the one footer slot is offering, and the fact that
