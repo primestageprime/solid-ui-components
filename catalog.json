@@ -318,7 +318,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 468
+    "line": 556
   },
   {
     "name": "ActionWrapRow",
@@ -353,7 +353,7 @@
     "showcase": null,
     "since": "0.118.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 412
+    "line": 500
   },
   {
     "name": "ActualForecastChart",
@@ -419,7 +419,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 148
+    "line": 179
   },
   {
     "name": "AddFab",
@@ -589,6 +589,41 @@
     "line": 17
   },
   {
+    "name": "AmountSlotRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"center\",\n  justify: \"center\",\n  style: { height: \"30px\", \"min-height\": \"30px\", \"max-width\": \"100%\", \"min-width\": \"0\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "AmountSlotRow — a dial's amount line: 30px tall whatever it holds (the read-only figure or the field you type it in), centred, never wider than its column.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "AmountSlotRow — a dial's amount line: 30px tall whatever it holds (the read-only figure or the field you type it in), centred, never wider than its column. Stated height, so a group column and a role column line up row by row (owner, 2026-12-02).",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 314
+  },
+  {
     "name": "AmountStrip",
     "depth": null,
     "kind": "variant",
@@ -655,7 +690,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 598
+    "line": 686
   },
   {
     "name": "AnchorFillBox",
@@ -687,7 +722,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 614
+    "line": 702
   },
   {
     "name": "AnimatedSwimlaneChart",
@@ -755,7 +790,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 573
+    "line": 629
   },
   {
     "name": "AppBar",
@@ -817,7 +852,7 @@
     "showcase": null,
     "since": "v0.18.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1111
+    "line": 1199
   },
   {
     "name": "AppMain",
@@ -1356,7 +1391,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 382
+    "line": 470
   },
   {
     "name": "BarSeries",
@@ -1427,7 +1462,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 359
+    "line": 447
   },
   {
     "name": "BaselineDot",
@@ -1489,7 +1524,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 332
+    "line": 420
   },
   {
     "name": "BaselineWrapRow",
@@ -1524,7 +1559,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 438
+    "line": 526
   },
   {
     "name": "BaseTable",
@@ -2278,7 +2313,41 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1127
+    "line": 1215
+  },
+  {
+    "name": "CardSelectButton",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Button",
+    "tags": [
+      "shows:button",
+      "shows:icon",
+      "does:click",
+      "does:submit",
+      "data:scalar",
+      "role:control"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createButton",
+      "overrides": "{\n  variant: \"ghost\",\n  size: \"sm\",\n  class: \"sui-btn--cover\",\n  style: {\n    position: \"absolute\",\n    inset: \"0\",\n    \"z-index\": \"-1\",\n    padding: \"0\",\n    \"border-width\": \"0\",\n    \"border-radius\": \"inherit\",\n    \"min-width\": \"0\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "size"
+    ],
+    "dataProps": "ButtonDataProps",
+    "summary": "Card select button — a ghost button that COVERS the card it is in, behind the card's columns: the select toggle of a `SelectableDialCardSurface` (the approved payroll prototype, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Card select button — a ghost button that COVERS the card it is in, behind the card's columns: the select toggle of a `SelectableDialCardSurface` (the approved payroll prototype, owner 2026-12-02). The card must carry `data-pass-through` (Button.css). Pass `aria-pressed` and a \"Select X\" / \"Deselect X\" `aria-label`; it has no content of its own.",
+    "showcase": "#/button",
+    "since": null,
+    "file": "src/components/Button/variants.ts",
+    "line": 296
   },
   {
     "name": "CardSurface",
@@ -2652,7 +2721,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 322
+    "line": 410
   },
   {
     "name": "ChangeRenderer",
@@ -3158,7 +3227,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 451
+    "line": 539
   },
   {
     "name": "ChipGrid",
@@ -3191,7 +3260,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1170
+    "line": 1258
   },
   {
     "name": "ChipLabel",
@@ -3321,7 +3390,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 525
+    "line": 613
   },
   {
     "name": "ClipColumn",
@@ -3356,7 +3425,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1104
+    "line": 1192
   },
   {
     "name": "ClipFillBox",
@@ -3388,7 +3457,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 996
+    "line": 1084
   },
   {
     "name": "ClipFillColumn",
@@ -3423,7 +3492,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 970
+    "line": 1058
   },
   {
     "name": "ClipFillColumnFlush",
@@ -3458,7 +3527,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 981
+    "line": 1069
   },
   {
     "name": "ClusterRow",
@@ -3493,7 +3562,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 283
+    "line": 371
   },
   {
     "name": "CodeBlock",
@@ -3624,6 +3693,40 @@
     "line": 36
   },
   {
+    "name": "ColumnToggleButton",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Button",
+    "tags": [
+      "shows:button",
+      "shows:icon",
+      "does:click",
+      "does:submit",
+      "data:scalar",
+      "role:control"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createButton",
+      "overrides": "{\n  variant: \"ghost\",\n  size: \"sm\",\n  class: \"sui-btn--cover\",\n  style: {\n    position: \"absolute\",\n    inset: \"0\",\n    \"z-index\": \"-1\",\n    padding: \"0 5px 0 0\",\n    \"border-width\": \"0\",\n    \"border-radius\": \"6px\",\n    \"justify-content\": \"flex-end\",\n    \"min-width\": \"0\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "size"
+    ],
+    "dataProps": "ButtonDataProps",
+    "summary": "Column toggle button — a ghost button that COVERS the positioned column it is in (`inset: 0`), behind the column's own content, with its glyph (a chevron) centred vertically at its right edge: a group column that rolls its roles out (the approved payroll prototype, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Column toggle button — a ghost button that COVERS the positioned column it is in (`inset: 0`), behind the column's own content, with its glyph (a chevron) centred vertically at its right edge: a group column that rolls its roles out (the approved payroll prototype, owner 2026-12-02). The column must carry `data-pass-through` (Button.css): then a press on the column's text reaches this button while its own controls keep theirs. Pass `aria-expanded`, a \"Roll out X\" / \"Roll up X\" `aria-label`, and the chevron Icon as the child.",
+    "showcase": "#/button",
+    "since": null,
+    "file": "src/components/Button/variants.ts",
+    "line": 275
+  },
+  {
     "name": "Combobox",
     "depth": 1,
     "kind": "primitive",
@@ -3715,7 +3818,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1114
+    "line": 1202
   },
   {
     "name": "CompactBucketQueue",
@@ -4057,7 +4160,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 374
+    "line": 462
   },
   {
     "name": "CompactMonoValue",
@@ -4475,7 +4578,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 628
+    "line": 716
   },
   {
     "name": "ContentAutoGrowChartFrame",
@@ -4647,7 +4750,8 @@
       "overrides": "{}"
     },
     "overrides": [
-      "snap"
+      "snap",
+      "priorLine"
     ],
     "dataProps": "MarkedSliderDataProps",
     "summary": "ContinuousMarkedSlider — the drop-in marked slider.",
@@ -4838,7 +4942,7 @@
     "showcase": "#/currency-input",
     "since": "0.206.0",
     "file": "src/components/CurrencyInput/sized.tsx",
-    "line": 46
+    "line": 58
   },
   {
     "name": "CountSlotBox",
@@ -4873,7 +4977,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 236
+    "line": 324
   },
   {
     "name": "CountText",
@@ -7267,7 +7371,8 @@
     "tagsSource": "own",
     "variantOf": null,
     "overrides": [
-      "snap"
+      "snap",
+      "priorLine"
     ],
     "dataProps": "MarkedSliderDataProps",
     "summary": "Curry a slider: lock the grid once, and the call site is left with the scale, the values and the callbacks.",
@@ -7279,7 +7384,7 @@
     "showcase": "#/marked-slider",
     "since": "0.172.0",
     "file": "src/components/MarkedSlider/MarkedSlider.tsx",
-    "line": 534
+    "line": 462
   },
   {
     "name": "createMessageBubble",
@@ -7922,7 +8027,7 @@
     "variantOf": null,
     "overrides": null,
     "dataProps": null,
-    "summary": "Atomic (Depth 2). Factory behind `RangeAmountGroup`'s curried variants.",
+    "summary": "Composite (Depth 2). Factory behind `RangeAmountGroup`'s curried variants.",
     "summarySource": "synthesized",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -8022,6 +8127,36 @@
     "since": null,
     "file": "src/components/RedactedRow/RedactedRow.tsx",
     "line": 41
+  },
+  {
+    "name": "createRoleDetailsDialog",
+    "depth": null,
+    "kind": "factory",
+    "family": "RoleDetailsDialog",
+    "tags": [
+      "shows:dialog",
+      "shows:field",
+      "does:edit",
+      "does:submit",
+      "data:range",
+      "role:overlay"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "labels"
+    ],
+    "dataProps": "RoleDetailsDialogDataProps",
+    "summary": "Composite (Depth 3), zero CSS. Factory behind `RoleDetailsDialog`'s curried variants; bakes `labels`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": "#/role-details-dialog",
+    "since": null,
+    "file": "src/components/RoleDetailsDialog/RoleDetailsDialog.tsx",
+    "line": 243
   },
   {
     "name": "createRow",
@@ -9419,7 +9554,7 @@
     "showcase": "#/currency-input",
     "since": "0.206.0",
     "file": "src/components/CurrencyInput/sized.tsx",
-    "line": 62
+    "line": 74
   },
   {
     "name": "CurrencyInput10K",
@@ -9448,7 +9583,7 @@
     "showcase": "#/currency-input",
     "since": "0.206.0",
     "file": "src/components/CurrencyInput/sized.tsx",
-    "line": 52
+    "line": 64
   },
   {
     "name": "CurrencyInput1B",
@@ -9477,7 +9612,7 @@
     "showcase": "#/currency-input",
     "since": "0.206.0",
     "file": "src/components/CurrencyInput/sized.tsx",
-    "line": 67
+    "line": 79
   },
   {
     "name": "CurrencyInput1M",
@@ -9506,7 +9641,7 @@
     "showcase": "#/currency-input",
     "since": "0.206.0",
     "file": "src/components/CurrencyInput/sized.tsx",
-    "line": 57
+    "line": 69
   },
   {
     "name": "CurrencyInputByHundreds",
@@ -10926,7 +11061,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 663
+    "line": 751
   },
   {
     "name": "DenseStatusNote",
@@ -11143,7 +11278,7 @@
     "showcase": "#/button",
     "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
-    "line": 272
+    "line": 316
   },
   {
     "name": "DialCardRow",
@@ -11178,7 +11313,70 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 215
+    "line": 246
+  },
+  {
+    "name": "DialCardStrip",
+    "depth": null,
+    "kind": "primitive",
+    "family": "DialCardStrip",
+    "tags": [
+      "shows:panel",
+      "shows:axis",
+      "does:reveal",
+      "does:animate",
+      "data:list",
+      "role:section"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 3), zero CSS.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A no-wrap strip of dial cards, one open at a time. @example <DialCardStrip cards={cards()} scale={{ high: \"$80k\", mid: \"$60k\", low: \"$40k\" }} height={264} onZoom={setZoomed} card={(card, view) => <RoleCard card={card()} view={view} />} />",
+    "showcase": "#/dial-card-strip",
+    "since": null,
+    "file": "src/components/DialCardStrip/DialCardStrip.tsx",
+    "line": 79
+  },
+  {
+    "name": "DialCardStripRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"stretch\",\n  gap: \"md\",\n  style: { height: \"100%\", \"min-height\": \"0\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "DialCardStripRow — a row of dial cards that NEVER WRAPS: one strip, set in a `ScrollXBox` so it scrolls sideways when it runs out of room (the approved payroll prototype, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "DialCardStripRow — a row of dial cards that NEVER WRAPS: one strip, set in a `ScrollXBox` so it scrolls sideways when it runs out of room (the approved payroll prototype, owner 2026-12-02). Cards stretch to the row's full height, 12px apart (the prototype's 10px, snapped to `md`).",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 256
   },
   {
     "name": "DialCardSurface",
@@ -11252,7 +11450,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 180
+    "line": 211
   },
   {
     "name": "DialEmptyText",
@@ -11285,7 +11483,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 616
+    "line": 672
   },
   {
     "name": "DialFigureStack",
@@ -11320,7 +11518,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 171
+    "line": 202
   },
   {
     "name": "DialMathStack",
@@ -11355,7 +11553,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 164
+    "line": 195
   },
   {
     "name": "DialMathText",
@@ -11388,7 +11586,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 603
+    "line": 659
   },
   {
     "name": "DialNameLabel",
@@ -11447,7 +11645,7 @@
     "showcase": "#/mutation-sliders",
     "since": "0.264.0",
     "file": "src/components/MutationSliders/DialScale.tsx",
-    "line": 29
+    "line": 45
   },
   {
     "name": "DialScaleStack",
@@ -11482,7 +11680,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 192
+    "line": 223
   },
   {
     "name": "DialScaleText",
@@ -11515,7 +11713,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 622
+    "line": 678
   },
   {
     "name": "DialScaleTrackStack",
@@ -11550,7 +11748,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 205
+    "line": 236
   },
   {
     "name": "DialStack",
@@ -11586,6 +11784,41 @@
     "since": null,
     "file": "src/components/Layout/variants.ts",
     "line": 130
+  },
+  {
+    "name": "DialStripFrame",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  gap: \"sm\",\n  style: { height: \"600px\", \"min-height\": \"0\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "DialStripFrame — the payroll changes panel a `DialCardStrip` fills: a column 600px tall (the approved prototype's 640px panel less its padding), its parts at the sm gap, the strip taking the height left.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "DialStripFrame — the payroll changes panel a `DialCardStrip` fills: a column 600px tall (the approved prototype's 640px panel less its padding), its parts at the sm gap, the strip taking the height left.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 265
   },
   {
     "name": "DiffPair",
@@ -11789,7 +12022,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 688
+    "line": 776
   },
   {
     "name": "Divider",
@@ -12659,7 +12892,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1180
+    "line": 1268
   },
   {
     "name": "EndLabels",
@@ -12789,7 +13022,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 389
+    "line": 477
   },
   {
     "name": "EntityCard",
@@ -12911,7 +13144,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 309
+    "line": 397
   },
   {
     "name": "ExtractionBoard",
@@ -13003,7 +13236,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 479
+    "line": 567
   },
   {
     "name": "FadedNowrapSublabel",
@@ -13344,7 +13577,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 729
+    "line": 817
   },
   {
     "name": "FillColumnFlush",
@@ -13379,7 +13612,42 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 739
+    "line": 827
+  },
+  {
+    "name": "FillDialStack",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  align: \"center\",\n  gap: \"sm\",\n  style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "Flex-column container. A `Stack` variant with `align: \"center\"`, `gap: \"sm\"`, `style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE)`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 142
   },
   {
     "name": "FillFullscreenBox",
@@ -13450,7 +13718,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 580
+    "line": 668
   },
   {
     "name": "FillPlaceholder",
@@ -13480,6 +13748,73 @@
     "since": null,
     "file": "src/components/Placeholder/variants.ts",
     "line": 14
+  },
+  {
+    "name": "FillRuledDialStack",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  align: \"center\",\n  gap: \"sm\",\n  style: /* @__PURE__ */ withStyle(\n    /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),\n    { \"border-right\": \"1px dashed var(--sui-border)\" },\n  ),\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "FillRuledDialStack — a `RuledDialStack` that fills its card's height.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "FillRuledDialStack — a `RuledDialStack` that fills its card's height.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 149
+  },
+  {
+    "name": "FillScrollXBox",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{\n  style: {\n    \"overflow-x\": \"auto\",\n    \"overflow-y\": \"hidden\",\n    flex: \"1 1 auto\",\n    \"min-height\": \"0\",\n    height: \"100%\",\n  },\n}"
+    },
+    "overrides": [
+      "grow",
+      "shrink"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height and never scrolls vertically: the box a `DialCardStrip` scrolls sideways in, so the cards in it can fill its height.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height and never scrolls vertically: the box a `DialCardStrip` scrolls sideways in, so the cards in it can fill its height.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 273
   },
   {
     "name": "FillStretchRow",
@@ -13514,7 +13849,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1046
+    "line": 1134
   },
   {
     "name": "FillTextArea",
@@ -13580,7 +13915,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1024
+    "line": 1112
   },
   {
     "name": "FilterableTable",
@@ -13735,7 +14070,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 800
+    "line": 888
   },
   {
     "name": "FlagLineRow",
@@ -13770,7 +14105,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1190
+    "line": 1278
   },
   {
     "name": "FlatThreadGroup",
@@ -13873,7 +14208,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 433
+    "line": 521
   },
   {
     "name": "FloatCell",
@@ -14269,7 +14604,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 717
+    "line": 805
   },
   {
     "name": "FullscreenBox",
@@ -14818,7 +15153,7 @@
     "showcase": null,
     "since": "0.61.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 475
+    "line": 563
   },
   {
     "name": "GrowCenterColumn",
@@ -14853,7 +15188,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1073
+    "line": 1161
   },
   {
     "name": "GrowCenterRow",
@@ -14888,7 +15223,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1081
+    "line": 1169
   },
   {
     "name": "GrowClusterRow",
@@ -14923,7 +15258,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 346
+    "line": 434
   },
   {
     "name": "GrowColumn",
@@ -14958,7 +15293,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 883
+    "line": 971
   },
   {
     "name": "GrowFillBox",
@@ -14990,7 +15325,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 773
+    "line": 861
   },
   {
     "name": "GrowStack",
@@ -15025,7 +15360,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 907
+    "line": 995
   },
   {
     "name": "GrowthStrip",
@@ -15095,7 +15430,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 919
+    "line": 1007
   },
   {
     "name": "GrowWrapRow",
@@ -15130,7 +15465,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1004
+    "line": 1092
   },
   {
     "name": "GutteredFillStretchRow",
@@ -15165,7 +15500,7 @@
     "showcase": null,
     "since": "0.185.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1060
+    "line": 1148
   },
   {
     "name": "HalfFillColumn",
@@ -15202,7 +15537,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 817
+    "line": 905
   },
   {
     "name": "HatchedProgressBar",
@@ -15262,6 +15597,68 @@
     "since": "0.204.0",
     "file": "src/components/SvgMarks/HatchPattern.tsx",
     "line": 43
+  },
+  {
+    "name": "HeadCountInput",
+    "depth": null,
+    "kind": "primitive",
+    "family": "CurrencyInput",
+    "tags": [
+      "shows:field",
+      "shows:money",
+      "shows:number",
+      "does:type",
+      "does:edit",
+      "data:scalar",
+      "role:control"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "A dial column's head count (the approved payroll prototype, owner 2026-12-02): up to 99, at least 1, frameless until hovered, a lone 1 hidden until its dial column is hovered or holds focus.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A dial column's head count (the approved payroll prototype, owner 2026-12-02): up to 99, at least 1, frameless until hovered, a lone 1 hidden until its dial column is hovered or holds focus.",
+    "showcase": "#/currency-input",
+    "since": null,
+    "file": "src/components/CurrencyInput/sized.tsx",
+    "line": 50
+  },
+  {
+    "name": "HeadCountText",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"sublabel\",\n  as: \"span\",\n  class: \"sui-headcount-text\",\n  style: {\n    display: \"inline-block\",\n    width: \"79px\",\n    height: \"29px\",\n    padding: \"6px 31px 6px 0\",\n    \"box-sizing\": \"border-box\",\n    \"text-align\": \"right\",\n    \"font-family\": \"var(--sui-font-mono)\",\n    \"font-size\": \"12px\",\n    \"line-height\": \"17px\",\n    color: \"var(--sui-text-secondary)\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A DERIVED head count, read-only: a group's sum of its roles' heads (the approved payroll prototype, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A DERIVED head count, read-only: a group's sum of its roles' heads (the approved payroll prototype, owner 2026-12-02). Plain text in the box and the typography of `HeadCountInput`'s figure (79×29, mono 12px, its last digit where the field's last digit sits), with no frame, no arrows and no tab stop. Pass `data-lone` while the count is 1: the figure then hides until its `data-reveal-host` ancestor (the dial column) is hovered or holds focus, as `HeadCountInput`'s does (Text.css).",
+    "showcase": "#/text",
+    "since": null,
+    "file": "src/components/Text/variants.ts",
+    "line": 577
   },
   {
     "name": "HeartbeatSparkline",
@@ -15485,6 +15882,38 @@
     "since": "0.220.0",
     "file": "src/components/HeightReveal/HeightReveal.tsx",
     "line": 48
+  },
+  {
+    "name": "HiddenSlotBox",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{\n  style: { visibility: \"hidden\" },\n}"
+    },
+    "overrides": [
+      "grow",
+      "shrink"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "Flex child with grow/shrink control. A `Box` variant with `style: { visibility: \"hidden\" }`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 163
   },
   {
     "name": "HighlightBody",
@@ -16144,7 +16573,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 322
+    "line": 324
   },
   {
     "name": "HUDTabs",
@@ -16235,7 +16664,7 @@
     "showcase": null,
     "since": "0.265.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 297
+    "line": 385
   },
   {
     "name": "IconLabel",
@@ -16706,7 +17135,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1119
+    "line": 1207
   },
   {
     "name": "InlineChartErrorOverlay",
@@ -17191,7 +17620,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 533
+    "line": 621
   },
   {
     "name": "LargeAmountStrip",
@@ -17662,7 +18091,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 259
+    "line": 347
   },
   {
     "name": "LinearFlowSwimlaneChart",
@@ -17793,7 +18222,7 @@
     "showcase": "#/button",
     "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
-    "line": 289
+    "line": 333
   },
   {
     "name": "LinkPivotGrid",
@@ -18086,7 +18515,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1135
+    "line": 1223
   },
   {
     "name": "LooseClusterRow",
@@ -18121,7 +18550,7 @@
     "showcase": null,
     "since": "0.185.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 290
+    "line": 378
   },
   {
     "name": "LooseFillCardGrid",
@@ -18154,7 +18583,7 @@
     "showcase": null,
     "since": "0.238.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1145
+    "line": 1233
   },
   {
     "name": "LooseWrapRow",
@@ -18189,7 +18618,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 429
+    "line": 517
   },
   {
     "name": "MajorPaneBox",
@@ -18221,7 +18650,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 836
+    "line": 924
   },
   {
     "name": "ManagedListSection",
@@ -18325,7 +18754,8 @@
     "tagsSource": "own",
     "variantOf": null,
     "overrides": [
-      "snap"
+      "snap",
+      "priorLine"
     ],
     "dataProps": "MarkedSliderDataProps",
     "summary": "Atomic Primitive (Depth 1).",
@@ -18337,7 +18767,7 @@
     "showcase": "#/marked-slider",
     "since": "0.172.0",
     "file": "src/components/MarkedSlider/MarkedSlider.tsx",
-    "line": 341
+    "line": 228
   },
   {
     "name": "MathFormula",
@@ -18465,7 +18895,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 249
+    "line": 337
   },
   {
     "name": "MdStatusLight",
@@ -19052,7 +19482,7 @@
     "showcase": "#/mutation-sliders",
     "since": "0.171.0",
     "file": "src/components/MutationSliders/dial.tsx",
-    "line": 266
+    "line": 131
   },
   {
     "name": "MutationSliders",
@@ -19245,7 +19675,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 225
+    "line": 287
   },
   {
     "name": "NarrowStack",
@@ -19425,7 +19855,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 366
+    "line": 454
   },
   {
     "name": "NoShrinkColumn",
@@ -19460,7 +19890,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 892
+    "line": 980
   },
   {
     "name": "NoShrinkScrollBox",
@@ -19492,7 +19922,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 845
+    "line": 933
   },
   {
     "name": "NoteCard",
@@ -20064,7 +20494,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 680
+    "line": 768
   },
   {
     "name": "Page",
@@ -20123,7 +20553,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 648
+    "line": 736
   },
   {
     "name": "PageStack",
@@ -20291,7 +20721,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 870
+    "line": 958
   },
   {
     "name": "ParticipantNameLabel",
@@ -20659,7 +21089,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 863
+    "line": 951
   },
   {
     "name": "PinnedHeaderBox",
@@ -20691,7 +21121,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 855
+    "line": 943
   },
   {
     "name": "PinnedStampedRow",
@@ -21475,7 +21905,7 @@
     "variantOf": null,
     "overrides": null,
     "dataProps": null,
-    "summary": "Atomic (Depth 2).",
+    "summary": "Composite (Depth 2).",
     "summarySource": "components-md",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -21783,7 +22213,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 606
+    "line": 662
   },
   {
     "name": "ReservedDisclosureButton",
@@ -22184,6 +22614,39 @@
     "line": 17
   },
   {
+    "name": "RoleDetailsDialog",
+    "depth": null,
+    "kind": "variant",
+    "family": "RoleDetailsDialog",
+    "tags": [
+      "shows:dialog",
+      "shows:field",
+      "does:edit",
+      "does:submit",
+      "data:range",
+      "role:overlay"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createRoleDetailsDialog",
+      "overrides": "{ labels: ROLE_DETAILS_LABELS }"
+    },
+    "overrides": [
+      "labels"
+    ],
+    "dataProps": "RoleDetailsDialogDataProps",
+    "summary": "Composite (Depth 3), zero CSS.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "RoleDetailsDialog — the drop-in, with the prototype's words. @example <RoleDetailsDialog open={open()} role={{ name: \"Field tech\", min: 60_000, max: 75_000, group: \"\" }} groups={[{ id: \"ft\", name: \"Field Technicians\" }]} removed={false} focus=\"max\" onSave={save} onToggleRemoved={toggle} onClose={close} />",
+    "showcase": "#/role-details-dialog",
+    "since": null,
+    "file": "src/components/RoleDetailsDialog/RoleDetailsDialog.tsx",
+    "line": 283
+  },
+  {
     "name": "RoundIconButton",
     "depth": 1,
     "kind": "variant",
@@ -22278,7 +22741,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 139
+    "line": 170
   },
   {
     "name": "ScenarioComboBox",
@@ -22466,7 +22929,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 505
+    "line": 593
   },
   {
     "name": "ScrollColumn",
@@ -22501,7 +22964,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 945
+    "line": 1033
   },
   {
     "name": "ScrollFillBox",
@@ -22533,7 +22996,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 515
+    "line": 603
   },
   {
     "name": "ScrollFillColumn",
@@ -22568,7 +23031,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 960
+    "line": 1048
   },
   {
     "name": "ScrollList",
@@ -22636,7 +23099,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 635
+    "line": 723
   },
   {
     "name": "ScrollRegion",
@@ -22767,7 +23230,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 487
+    "line": 575
   },
   {
     "name": "ScrollYBox",
@@ -22799,7 +23262,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 497
+    "line": 585
   },
   {
     "name": "ScrubChart",
@@ -23341,6 +23804,48 @@
     "line": 88
   },
   {
+    "name": "SelectableDialCardSurface",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Surface",
+    "tags": [
+      "shows:panel",
+      "does:view",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSurface",
+      "overrides": "{\n  padding: \"none\",\n  radius: \"md\",\n  direction: \"row\",\n  align: \"stretch\",\n  interactive: true,\n  style: { position: \"relative\", flex: \"none\", height: \"100%\" },\n}"
+    },
+    "overrides": [
+      "padding",
+      "radius",
+      "bg",
+      "borderColor",
+      "interactive",
+      "shadow",
+      "direction",
+      "align",
+      "gap",
+      "minWidth",
+      "maxWidth"
+    ],
+    "dataProps": "SurfaceDataProps",
+    "summary": "SelectableDialCardSurface — a `StripDialCardSurface` the reader selects with a press anywhere on it that is not one of its own controls (the approved payroll prototype's role card, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "SelectableDialCardSurface — a `StripDialCardSurface` the reader selects with a press anywhere on it that is not one of its own controls (the approved payroll prototype's role card, owner 2026-12-02). Pass `active` while it is selected (the accent border and tint), `data-pass-through`, and put a `CardSelectButton` first inside it: the button covers the card behind the columns, so Tab reaches it and Enter or Space toggles it.",
+    "showcase": "#/surface",
+    "since": null,
+    "file": "src/components/Surface/variants.ts",
+    "line": 245
+  },
+  {
     "name": "SelectableTable",
     "depth": null,
     "kind": "primitive",
@@ -23573,6 +24078,38 @@
     "since": "0.253.0",
     "file": "src/components/ShortcutHelp/ShortcutHelp.tsx",
     "line": 66
+  },
+  {
+    "name": "ShownSlotBox",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{}"
+    },
+    "overrides": [
+      "grow",
+      "shrink"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover reveals (MutationDial `countAction`): the same box, visible or `visibility: hidden`, so revealing it moves nothing, and a hidden one is out of the tab order and the accessibility tree.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover reveals (MutationDial `countAction`): the same box, visible or `visibility: hidden`, so revealing it moves nothing, and a hidden one is out of the tab order and the accessibility tree.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 162
   },
   {
     "name": "Sidebar",
@@ -24590,7 +25127,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 243
+    "line": 331
   },
   {
     "name": "SmStatusBadge",
@@ -24983,7 +25520,7 @@
     "showcase": null,
     "since": "0.127.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 271
+    "line": 359
   },
   {
     "name": "SprintSelector",
@@ -25680,7 +26217,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 708
+    "line": 796
   },
   {
     "name": "StickyTable",
@@ -25785,7 +26322,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 305
+    "line": 393
   },
   {
     "name": "StringCell",
@@ -25813,6 +26350,48 @@
     "since": "0.108.0",
     "file": "src/components/Table/textCells.tsx",
     "line": 33
+  },
+  {
+    "name": "StripDialCardSurface",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Surface",
+    "tags": [
+      "shows:panel",
+      "does:view",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSurface",
+      "overrides": "{\n  padding: \"none\",\n  radius: \"md\",\n  direction: \"row\",\n  align: \"stretch\",\n  style: { position: \"relative\", flex: \"none\", height: \"100%\" },\n}"
+    },
+    "overrides": [
+      "padding",
+      "radius",
+      "bg",
+      "borderColor",
+      "interactive",
+      "shadow",
+      "direction",
+      "align",
+      "gap",
+      "minWidth",
+      "maxWidth"
+    ],
+    "dataProps": "SurfaceDataProps",
+    "summary": "StripDialCardSurface — a `DialCardSurface` as tall as the strip it stands in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "StripDialCardSurface — a `DialCardSurface` as tall as the strip it stands in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`).",
+    "showcase": "#/surface",
+    "since": null,
+    "file": "src/components/Surface/variants.ts",
+    "line": 256
   },
   {
     "name": "StripedTable",
@@ -26467,7 +27046,42 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 394
+    "line": 482
+  },
+  {
+    "name": "TallNameSlotRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"center\",\n  justify: \"center\",\n  gap: \"xs\",\n  style: {\n    height: \"36px\",\n    \"max-width\": \"100%\",\n    \"min-width\": \"0\",\n    padding: \"0 6px\",\n    \"box-sizing\": \"border-box\",\n  },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "TallNameSlotRow — a `NameSlotRow` 36px tall, for a name that wraps to two lines (MutationDial `nameWrap`, the approved payroll prototype, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "TallNameSlotRow — a `NameSlotRow` 36px tall, for a name that wraps to two lines (MutationDial `nameWrap`, the approved payroll prototype, owner 2026-12-02). Stated height, so every column's dial starts on one line.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 297
   },
   {
     "name": "TargetBarChart",
@@ -26884,7 +27498,7 @@
     "showcase": "#/themed-number-input",
     "since": "v0.7.0",
     "file": "src/components/ThemedNumberInput/ThemedNumberInput.tsx",
-    "line": 166
+    "line": 174
   },
   {
     "name": "ThemedTextarea",
@@ -27211,7 +27825,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 337
+    "line": 425
   },
   {
     "name": "TightNoShrinkClusterRow",
@@ -27246,7 +27860,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1091
+    "line": 1179
   },
   {
     "name": "TightSpreadRow",
@@ -27281,7 +27895,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 278
+    "line": 366
   },
   {
     "name": "TightStack",
@@ -27896,7 +28510,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 351
+    "line": 439
   },
   {
     "name": "TopicTitle",
@@ -27961,7 +28575,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 624
+    "line": 712
   },
   {
     "name": "TopSpreadRow",
@@ -27996,7 +28610,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 314
+    "line": 402
   },
   {
     "name": "TreeDiffChart",
@@ -28214,7 +28828,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1162
+    "line": 1250
   },
   {
     "name": "UnderlineTabs",
@@ -28684,7 +29298,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 756
+    "line": 844
   },
   {
     "name": "ViolationBadge",
@@ -29212,7 +29826,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1153
+    "line": 1241
   },
   {
     "name": "WindowStrip",
@@ -29359,6 +29973,39 @@
     "line": 32
   },
   {
+    "name": "WrapDialNameLabel",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"label\",\n  as: \"span\",\n  style: {\n    display: \"-webkit-box\",\n    \"-webkit-line-clamp\": \"2\",\n    \"-webkit-box-orient\": \"vertical\",\n    overflow: \"hidden\",\n    \"white-space\": \"normal\",\n    // Break at spaces; inside a word only when that word alone is wider\n    // than the column (`anywhere` broke \"Apprentices\" mid-word).\n    \"overflow-wrap\": \"break-word\",\n    // As typed: a pressable name sits in a button, whose uppercase,\n    // tracking and size it would otherwise inherit (owner, 2026-12-02).\n    \"text-transform\": \"none\",\n    \"letter-spacing\": \"normal\",\n    \"font-size\": \"13px\",\n    \"text-align\": \"center\",\n    \"line-height\": \"16px\",\n    \"max-width\": \"100%\",\n    \"min-width\": \"0\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A dial's name on TWO lines: centred, as typed, broken at spaces, cut with \"…\" after the second line (the approved payroll prototype, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A dial's name on TWO lines: centred, as typed, broken at spaces, cut with \"…\" after the second line (the approved payroll prototype, owner 2026-12-02). Pair it with a `Tooltip` holding the whole name, and a `TallNameSlotRow`.",
+    "showcase": "#/text",
+    "since": null,
+    "file": "src/components/Text/variants.ts",
+    "line": 600
+  },
+  {
     "name": "WrapItemStack",
     "depth": 0,
     "kind": "variant",
@@ -29391,7 +30038,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 938
+    "line": 1026
   },
   {
     "name": "WrappedClusterRow",
@@ -29426,7 +30073,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 461
+    "line": 549
   },
   {
     "name": "WrapRow",
@@ -29461,7 +30108,7 @@
     "showcase": null,
     "since": "0.118.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 399
+    "line": 487
   },
   {
     "name": "XAxis",

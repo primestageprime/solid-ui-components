@@ -2,6 +2,7 @@ export { CurrencyInput, currencyWidthRem } from "./CurrencyInput";
 export type { CurrencyInputProps } from "./CurrencyInput";
 export {
   CountInput100,
+  HeadCountInput,
   CountInput10K,
   CurrencyInput10K,
   CurrencyInput1M,

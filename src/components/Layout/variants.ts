@@ -133,6 +133,37 @@ export const DialStack: Component<StackDataProps> = createStack({
   style: DIAL_STACK_STYLE,
 });
 
+// FillDialStack — a `DialStack` that FILLS its card's height (MutationDial
+// `fill`, the approved payroll prototype, owner 2026-12-02): the dial takes
+// what the column leaves, so the rows from the readout down sit at the
+// bottom. `min-height: 0` lets a short card shrink it to the dial's floor.
+const FILL_STYLE = { height: "100%", "min-height": "0", "align-self": "stretch" } as const;
+
+export const FillDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "sm",
+  style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),
+});
+
+// FillRuledDialStack — a `RuledDialStack` that fills its card's height.
+export const FillRuledDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "sm",
+  style: /* @__PURE__ */ withStyle(
+    /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),
+    { "border-right": "1px dashed var(--sui-border)" },
+  ),
+});
+
+// ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover
+// reveals (MutationDial `countAction`): the same box, visible or
+// `visibility: hidden`, so revealing it moves nothing, and a hidden one is
+// out of the tab order and the accessibility tree.
+export const ShownSlotBox: Component<BoxDataProps> = createBox({});
+export const HiddenSlotBox: Component<BoxDataProps> = createBox({
+  style: { visibility: "hidden" },
+});
+
 // RuledDialStack — a `DialStack` with a dashed rule on its right: the summary
 // column of a card whose own columns follow it (a role rolled out, the payroll
 // role-card mockup, 2026-11-30).
@@ -218,6 +249,37 @@ export const DialCardRow: Component<RowDataProps> = createRow({
   gap: "lg",
 });
 
+// DialCardStripRow — a row of dial cards that NEVER WRAPS: one strip, set in
+// a `ScrollXBox` so it scrolls sideways when it runs out of room (the
+// approved payroll prototype, owner 2026-12-02). Cards stretch to the row's
+// full height, 12px apart (the prototype's 10px, snapped to `md`).
+export const DialCardStripRow: Component<RowDataProps> = createRow({
+  align: "stretch",
+  gap: "md",
+  style: { height: "100%", "min-height": "0" },
+});
+
+// DialStripFrame — the payroll changes panel a `DialCardStrip` fills: a
+// column 600px tall (the approved prototype's 640px panel less its padding),
+// its parts at the sm gap, the strip taking the height left.
+export const DialStripFrame: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: { height: "600px", "min-height": "0" },
+});
+
+// FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height
+// and never scrolls vertically: the box a `DialCardStrip` scrolls sideways
+// in, so the cards in it can fill its height.
+export const FillScrollXBox: Component<BoxDataProps> = createBox({
+  style: {
+    "overflow-x": "auto",
+    "overflow-y": "hidden",
+    flex: "1 1 auto",
+    "min-height": "0",
+    height: "100%",
+  },
+});
+
 // NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and
 // never wider than its column, so a name with an icon after it (split, link)
 // shrinks with an ellipsis instead of running into the next column. Its height
@@ -227,6 +289,32 @@ export const NameSlotRow: Component<RowDataProps> = createRow({
   justify: "center",
   gap: "xs",
   style: { height: "24px", "max-width": "100%", "min-width": "0" },
+});
+
+// TallNameSlotRow — a `NameSlotRow` 36px tall, for a name that wraps to two
+// lines (MutationDial `nameWrap`, the approved payroll prototype, owner
+// 2026-12-02). Stated height, so every column's dial starts on one line.
+export const TallNameSlotRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "xs",
+  style: {
+    height: "36px",
+    "max-width": "100%",
+    "min-width": "0",
+    padding: "0 6px",
+    "box-sizing": "border-box",
+  },
+});
+
+// AmountSlotRow — a dial's amount line: 30px tall whatever it holds (the
+// read-only figure or the field you type it in), centred, never wider than
+// its column. Stated height, so a group column and a role column line up row
+// by row (owner, 2026-12-02).
+export const AmountSlotRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { height: "30px", "min-height": "30px", "max-width": "100%", "min-width": "0" },
 });
 
 // CountSlotBox — the 28px line under a dial's name that holds its count (a

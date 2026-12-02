@@ -282,6 +282,24 @@ export const DELTA_X = TRACK_X + ARROW_GAP + ARROW_LENGTH + 5;
  */
 export const PRIOR_LABEL_X = TRACK_X - ARROW_GAP - PRIOR_ARROW_LENGTH - 5;
 
+/**
+ * Half the width of the DASHED prior line (`priorLine`, owner 2026-12-02): a
+ * 22px dash across the track at the prior value, wider than the range box so
+ * it reads over it.
+ */
+export const PRIOR_LINE_HALF = 11;
+
+/**
+ * Where the signed delta ENDS when it sits LEFT of the track, level with the
+ * value (`priorLine`): just clear of the range box. Right-anchored, it runs
+ * left past the canvas edge like the prior label.
+ */
+export const DELTA_LEFT_X = TRACK_X - BAND_HALF - 3;
+
+/** `d` for the dashed prior line: one horizontal dash across the track. */
+export const priorLinePath = (y: number): string =>
+  `M ${TRACK_X - PRIOR_LINE_HALF} ${y} L ${TRACK_X + PRIOR_LINE_HALF} ${y}`;
+
 /** A REAL minus sign (U+2212), not a hyphen — this is a number, not a dash. */
 export const MINUS = "\u2212";
 

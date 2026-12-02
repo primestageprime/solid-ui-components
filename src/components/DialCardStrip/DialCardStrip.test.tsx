@@ -1,0 +1,82 @@
+// ============================================
+// DialCardStrip — one card open at a time, in two steps each way (the
+// approved payroll prototype, owner 2026-12-02).
+// ============================================
+import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DialCardStrip, STRIP_STEP_MS } from "./DialCardStrip";
+
+beforeEach(() => {
+	vi.useFakeTimers();
+});
+afterEach(() => {
+	cleanup();
+	vi.useRealTimers();
+});
+
+const CARDS = [
+	{ id: "a", name: "Alpha" },
+	{ id: "b", name: "Beta" },
+];
+
+const mount = () => {
+	const onZoom = vi.fn();
+	const { container } = render(() => (
+		<DialCardStrip
+			cards={CARDS}
+			scale={{ high: "$80k", mid: "$60k", low: "$40k" }}
+			height={264}
+			onZoom={onZoom}
+			card={(card, view) => (
+				<button
+					type="button"
+					data-rolled={view.rolled ? "" : undefined}
+					onClick={view.toggle}
+				>
+					{card().name}
+				</button>
+			)}
+		/>
+	));
+	/** Whether the card's slide is open (SlideReveal's own class). */
+	const shown = (name: string): boolean =>
+		screen
+			.getByText(name)
+			.closest(".sui-slide-reveal")
+			?.classList.contains("sui-slide-reveal--open") ?? false;
+	const rolled = (name: string): boolean =>
+		screen.getByText(name).hasAttribute("data-rolled");
+	return { container, onZoom, shown, rolled };
+};
+
+describe("DialCardStrip", () => {
+	it("draws the scale's three figures and every card", () => {
+		const { container, shown } = mount();
+		expect(container.textContent).toContain("$80k$60k$40k");
+		expect(shown("Alpha") && shown("Beta")).toBe(true);
+	});
+
+	it("opens in two steps: the others slide out, then the card rolls out and zooms", () => {
+		const { onZoom, shown, rolled } = mount();
+		fireEvent.click(screen.getByText("Alpha"));
+		expect(shown("Beta")).toBe(false);
+		expect(rolled("Alpha")).toBe(false);
+		vi.advanceTimersByTime(STRIP_STEP_MS);
+		expect(rolled("Alpha")).toBe(true);
+		expect(onZoom).toHaveBeenLastCalledWith("a");
+	});
+
+	it("closes in the reverse order, and ignores a press mid-step", () => {
+		const { onZoom, shown, rolled } = mount();
+		fireEvent.click(screen.getByText("Alpha"));
+		vi.advanceTimersByTime(STRIP_STEP_MS * 2);
+		fireEvent.click(screen.getByText("Alpha"));
+		expect(rolled("Alpha")).toBe(false);
+		expect(onZoom).toHaveBeenLastCalledWith(null);
+		expect(shown("Beta")).toBe(false);
+		fireEvent.click(screen.getByText("Alpha"));
+		vi.advanceTimersByTime(STRIP_STEP_MS);
+		expect(shown("Beta")).toBe(true);
+		expect(rolled("Alpha")).toBe(false);
+	});
+});

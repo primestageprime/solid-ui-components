@@ -235,3 +235,28 @@ export const DialCardSurface = createSurface({
   align: "stretch",
   style: { position: "relative", flex: "none" },
 });
+
+/** SelectableDialCardSurface — a `StripDialCardSurface` the reader selects with a
+ *  press anywhere on it that is not one of its own controls (the approved
+ *  payroll prototype's role card, owner 2026-12-02). Pass `active` while it
+ *  is selected (the accent border and tint), `data-pass-through`, and put a
+ *  `CardSelectButton` first inside it: the button covers the card behind the
+ *  columns, so Tab reaches it and Enter or Space toggles it. */
+export const SelectableDialCardSurface = createSurface({
+  padding: "none",
+  radius: "md",
+  direction: "row",
+  align: "stretch",
+  interactive: true,
+  style: { position: "relative", flex: "none", height: "100%" },
+});
+
+/** StripDialCardSurface — a `DialCardSurface` as tall as the strip it stands
+ *  in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`). */
+export const StripDialCardSurface = createSurface({
+  padding: "none",
+  radius: "md",
+  direction: "row",
+  align: "stretch",
+  style: { position: "relative", flex: "none", height: "100%" },
+});

@@ -72,3 +72,16 @@ describe("diffLabelOf", () => {
     expect(diffLabelOf(String, 0, 5)).toBe("+5");
   });
 });
+
+describe("readoutsOf — line (the approved payroll prototype, 2026-12-02)", () => {
+  it("names only the signed delta, for the dashed prior line", () => {
+    expect(table("line").map((r) => [r.state, r.value, r.meta, r.priorLabel, r.deltaLabel])).toEqual([
+      ["equal", "$125K", "", null, null],
+      ["raise", "$130K", "", null, "+$5K"],
+      ["cut", "$90K", "", null, "−$10K"],
+      ["tiny", "$125.5K", "", null, "+$500"],
+      ["new", "$80K", "", null, null],
+      ["removed", "—", "", null, null],
+    ]);
+  });
+});

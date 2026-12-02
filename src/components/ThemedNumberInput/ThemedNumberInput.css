@@ -198,3 +198,59 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* ── The head-count look (`look="headcount"`, owner 2026-12-02) ──────────
+   A count that sits quietly in a dial column: no frame and no ▲▼ until the
+   field is hovered or focused, the figure right-aligned and muted. A lone 1
+   is hidden until then too, or until its `data-reveal-host` ancestor (the
+   dial column) is hovered or holds focus. */
+.sui-number-input--headcount .sui-number-input__group {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sui-number-input--headcount .sui-number-input__input {
+  color: var(--sui-text-secondary);
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  transition: opacity 120ms ease;
+}
+
+.sui-number-input--headcount .sui-number-input__triggers {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.sui-number-input--headcount:hover .sui-number-input__group,
+.sui-number-input--headcount:focus-within .sui-number-input__group,
+[data-reveal-host]:hover .sui-number-input--headcount .sui-number-input__group {
+  border-color: var(--sui-border);
+}
+
+.sui-number-input--headcount:focus-within .sui-number-input__group {
+  border-color: var(--sui-accent);
+}
+
+.sui-number-input--headcount:hover .sui-number-input__input,
+.sui-number-input--headcount:focus-within .sui-number-input__input,
+[data-reveal-host]:hover .sui-number-input--headcount .sui-number-input__input {
+  color: var(--sui-text-primary);
+}
+
+.sui-number-input--headcount:hover .sui-number-input__triggers,
+.sui-number-input--headcount:focus-within .sui-number-input__triggers,
+[data-reveal-host]:hover .sui-number-input--headcount .sui-number-input__triggers {
+  opacity: 1;
+}
+
+.sui-number-input--headcount[data-lone] .sui-number-input__input {
+  opacity: 0;
+}
+
+.sui-number-input--headcount[data-lone]:hover .sui-number-input__input,
+.sui-number-input--headcount[data-lone]:focus-within .sui-number-input__input,
+[data-reveal-host]:is(:hover, :focus-within)
+  .sui-number-input--headcount[data-lone]
+  .sui-number-input__input {
+  opacity: 1;
+}

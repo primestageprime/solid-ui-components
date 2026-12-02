@@ -64,3 +64,15 @@
 .sui-text-tone--highlight {
   color: var(--sui-highlight);
 }
+
+/* `HeadCountText` (owner, 2026-12-02): a lone 1 hides until its dial column
+   (`data-reveal-host`) is hovered or holds focus — the same rule as
+   `HeadCountInput`'s figure. */
+.sui-headcount-text[data-lone] {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+[data-reveal-host]:is(:hover, :focus-within) .sui-headcount-text[data-lone] {
+  opacity: 1;
+}

@@ -160,3 +160,31 @@
 .sui-btn[data-hotkey-flash] {
   filter: brightness(0.85);
 }
+
+/* ── A column that passes the pointer to its cover button ─────────────────
+   `ColumnToggleButton` (the approved payroll prototype, owner 2026-12-02)
+   covers its column BEHIND the content (`z-index: -1` in the column's own
+   stacking context). The column takes no pointer itself, so a press on its
+   text falls through to the cover; its own controls take the pointer back,
+   and so does any element marked `data-takes-pointer` (a slider's drag
+   surface). A READ-ONLY slider has no drag to protect, so its thumb and its
+   track pass a press through to the cover too. `CardSelectButton` does the same for a whole card.
+   Hover on the cover lights the whole column. */
+[data-pass-through] {
+  pointer-events: none;
+  isolation: isolate;
+}
+
+[data-pass-through]
+  :is(button, input, select, textarea, a, [role="slider"]:not([aria-readonly="true"]), [data-takes-pointer]) {
+  pointer-events: auto;
+}
+
+.sui-btn--cover:hover:not(:disabled) {
+  background: rgba(var(--sui-accent-rgb), 0.07);
+}
+
+.sui-btn--cover:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}

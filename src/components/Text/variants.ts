@@ -566,6 +566,62 @@ export const DialNameLabel = createText({
 });
 
 /**
+ * A DERIVED head count, read-only: a group's sum of its roles' heads (the
+ * approved payroll prototype, owner 2026-12-02). Plain text in the box and
+ * the typography of `HeadCountInput`'s figure (79×29, mono 12px, its last
+ * digit where the field's last digit sits), with no frame, no arrows and no
+ * tab stop. Pass `data-lone` while the count is 1: the figure then hides
+ * until its `data-reveal-host` ancestor (the dial column) is hovered or
+ * holds focus, as `HeadCountInput`'s does (Text.css).
+ */
+export const HeadCountText = createText({
+  variant: "sublabel",
+  as: "span",
+  class: "sui-headcount-text",
+  style: {
+    display: "inline-block",
+    width: "79px",
+    height: "29px",
+    padding: "6px 31px 6px 0",
+    "box-sizing": "border-box",
+    "text-align": "right",
+    "font-family": "var(--sui-font-mono)",
+    "font-size": "12px",
+    "line-height": "17px",
+    color: "var(--sui-text-secondary)",
+  },
+});
+
+/**
+ * A dial's name on TWO lines: centred, as typed, broken at spaces, cut with
+ * "…" after the second line (the approved payroll prototype, owner 2026-12-02). Pair it
+ * with a `Tooltip` holding the whole name, and a `TallNameSlotRow`.
+ */
+export const WrapDialNameLabel = createText({
+  variant: "label",
+  as: "span",
+  style: {
+    display: "-webkit-box",
+    "-webkit-line-clamp": "2",
+    "-webkit-box-orient": "vertical",
+    overflow: "hidden",
+    "white-space": "normal",
+    // Break at spaces; inside a word only when that word alone is wider
+    // than the column (`anywhere` broke "Apprentices" mid-word).
+    "overflow-wrap": "break-word",
+    // As typed: a pressable name sits in a button, whose uppercase,
+    // tracking and size it would otherwise inherit (owner, 2026-12-02).
+    "text-transform": "none",
+    "letter-spacing": "normal",
+    "font-size": "13px",
+    "text-align": "center",
+    "line-height": "16px",
+    "max-width": "100%",
+    "min-width": "0",
+  },
+});
+
+/**
  * A muted dial name: an unnamed group's "unnamed", in italic and the
  * secondary colour so it reads as a placeholder, not a name (the payroll
  * role-card mockup, 2026-11-30). Same 88px ellipsis as `DialNameLabel`.

@@ -67,6 +67,7 @@ import { ProgressBarShowcase } from "./showcases/progress-bar";
 import { AsyncProgressShowcase } from "./showcases/async-progress";
 import { MarkdownEditorShowcase } from "./showcases/markdown-editor";
 import { RangeAmountGroupShowcase } from "./showcases/range-amount-group";
+import { RoleDetailsDialogShowcase } from "./showcases/role-details-dialog";
 import { InlineChartErrorOverlayShowcase } from "./showcases/inline-chart-error-overlay";
 import { ScrollRegionShowcase } from "./showcases/scroll-region";
 import { SectionShowcase } from "./showcases/section";
@@ -131,6 +132,7 @@ import { ThroughputChartShowcase } from "./showcases/throughput-chart";
 import { BandRailShowcase } from "./showcases/band-rail";
 import { MarkedSliderShowcase } from "./showcases/marked-slider";
 import { MutationSlidersShowcase } from "./showcases/mutation-sliders";
+import { DialCardStripShowcase } from "./showcases/dial-card-strip";
 import { GroupedMutationSlidersShowcase } from "./showcases/grouped-mutation-sliders";
 import { DialCardsShowcase } from "./showcases/dial-cards";
 import { PairedMutationSlidersShowcase } from "./showcases/paired-mutation-sliders";
@@ -559,6 +561,12 @@ const items: Item[] = [
     tags: ["depth:2", "input"],
   },
   {
+    id: "role-details-dialog",
+    label: "RoleDetailsDialog",
+    component: RoleDetailsDialogShowcase,
+    tags: ["depth:3", "form"],
+  },
+  {
     id: "inline-chart-error-overlay",
     label: "InlineChartErrorOverlay",
     component: InlineChartErrorOverlayShowcase,
@@ -875,6 +883,12 @@ const items: Item[] = [
     label: "MutationSliders",
     component: MutationSlidersShowcase,
     tags: ["depth:3", "form", "data"],
+  },
+  {
+    id: "dial-card-strip",
+    label: "DialCardStrip",
+    component: DialCardStripShowcase,
+    tags: ["depth:3", "layout"],
   },
   {
     id: "paired-mutation-sliders",
