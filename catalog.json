@@ -1036,7 +1036,7 @@
     "useFor": null,
     "notes": "An AREA strip as wide as its container and 80px tall: one series over time with a light wash under the line, no axes. The headline trend of a balance page (net worth over the pull days).",
     "showcase": "#/sparkline",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Sparkline/variants.ts",
     "line": 10
   },
@@ -1241,7 +1241,7 @@
     "useFor": null,
     "notes": "A card's figure: 24px bold tabular (an account balance). Pass `tone=\"danger\"` when the balance is below zero.",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Text/figureVariants.ts",
     "line": 19
   },
@@ -1301,7 +1301,7 @@
     "useFor": "account tiles.",
     "notes": null,
     "showcase": "#/balance-tile",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/BalanceTile/BalanceTile.tsx",
     "line": 40
   },
@@ -2072,7 +2072,7 @@
     "useFor": null,
     "notes": "BreakdownLinesStack — the opened detail under a `BreakdownRow` header: an `sm` column inset to line up with the header's 14px side padding, with 12px under the last line. `BreakdownRow` draws it.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Layout/variants.ts",
     "line": 1313
   },
@@ -2101,7 +2101,7 @@
     "useFor": "a fund summed across accounts. Not for: a hierarchy deeper than one level (use `TreeTable`).",
     "notes": null,
     "showcase": "#/breakdown-row",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/BreakdownRow/BreakdownRow.tsx",
     "line": 58
   },
@@ -2134,7 +2134,7 @@
     "useFor": null,
     "notes": "BreakdownRowGrid — the header line of an expandable breakdown row: a 180px name column, a growing bar column, a 120px value column and a 56px share column, centred on one line at the `md` (12px) step. `BreakdownRow` draws it.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Layout/variants.ts",
     "line": 1304
   },
@@ -2982,7 +2982,7 @@
     "useFor": null,
     "notes": "A change line under a figure: 14px semibold, coloured by `tone` (\"▲ $1,234.00 (+2.1%) in the last 90 days\").",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Text/figureVariants.ts",
     "line": 27
   },
@@ -4554,7 +4554,7 @@
     "useFor": null,
     "notes": "The split inside a card: a 10px bar and a legend naming the largest four parts, then \"+N more\" (holdings in an account).",
     "showcase": "#/proportion-bar",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/ProportionBar/variants.ts",
     "line": 15
   },
@@ -8947,7 +8947,7 @@
     "useFor": null,
     "notes": null,
     "showcase": "#/sparkline",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Sparkline/Sparkline.tsx",
     "line": 258
   },
@@ -9011,7 +9011,7 @@
     "useFor": null,
     "notes": null,
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Progress/StackedProgressBar.tsx",
     "line": 113
   },
@@ -14770,7 +14770,7 @@
     "useFor": null,
     "notes": "FlushCardSurface — a rounded card with no padding: its first child is a full-bleed control (a `RowToggleButton`) that owns its own inset. `BreakdownRow`.",
     "showcase": "#/surface",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Surface/variants.ts",
     "line": 33
   },
@@ -16185,7 +16185,7 @@
     "useFor": null,
     "notes": "The page's headline figure: 40px bold tabular (net worth).",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Text/figureVariants.ts",
     "line": 11
   },
@@ -16218,7 +16218,7 @@
     "useFor": null,
     "notes": "The headline split of a total: a 16px bar and a legend naming every part (net worth by class, an owed class as danger text).",
     "showcase": "#/proportion-bar",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/ProportionBar/variants.ts",
     "line": 9
   },
@@ -22390,7 +22390,7 @@
     "useFor": null,
     "notes": "A whole cut into its parts: a 16px fully-rounded bar on no track, one segment per part, width = the part's share. The headline split of a total (net worth by class). Pair it with a `Legend` — `ProportionBar` does.",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Progress/variants.ts",
     "line": 13
   },
@@ -22571,7 +22571,7 @@
     "useFor": "a headline trend with a range switch. Not for: a chart with axes (use `BandedDetailChart`).",
     "notes": null,
     "showcase": "#/ranged-sparkline",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/RangedSparkline/RangedSparkline.tsx",
     "line": 36
   },
@@ -23363,7 +23363,7 @@
     "useFor": null,
     "notes": "Row toggle — a whole row that opens and closes the detail under it (an expandable breakdown row). Full width, left-aligned, no box, the row's own text colour, 44px touch height. Pass `aria-expanded` and the row's content as children. See BreakdownRow.",
     "showcase": "#/button",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Button/variants.ts",
     "line": 350
   },
@@ -24939,7 +24939,7 @@
     "useFor": null,
     "notes": "The change line under a headline figure, coloured by the change's sign: `<SignedChangeLine value={delta}>▲ $1,234.00 (+2.1%) in the last 90 days</SignedChangeLine>`",
     "showcase": "#/signed-text",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/SignedText/variants.ts",
     "line": 9
   },
@@ -24971,7 +24971,7 @@
     "useFor": null,
     "notes": "A small signed figure beside a value (a gain percent), muted when the number is unknown: `<SignedShare value={gain}>{gainText}</SignedShare>`",
     "showcase": "#/signed-text",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/SignedText/variants.ts",
     "line": 13
   },
@@ -26579,7 +26579,7 @@
     "useFor": "the one figure a page leads with. Not for: a row of KPI cards (use `MetricCard`).",
     "notes": null,
     "showcase": "#/stat-headline",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/StatHeadline/StatHeadline.tsx",
     "line": 28
   },
@@ -27747,7 +27747,7 @@
     "useFor": null,
     "notes": "A money value in a row: body size, primary colour, tabular, one line.",
     "showcase": "#/text",
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Text/figureVariants.ts",
     "line": 34
   },
@@ -28356,7 +28356,7 @@
     "useFor": null,
     "notes": "`ProportionStrip` at 10px: the split inside a card (holdings in an account, the accounts that hold one fund).",
     "showcase": null,
-    "since": "Unreleased",
+    "since": "0.274.0",
     "file": "src/components/Progress/variants.ts",
     "line": 21
   },

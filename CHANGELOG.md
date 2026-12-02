@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.274.0 — 2026-12-02
+
 ### Added
 
 - Six composites for a page of balances, all data + handlers only: `SignedText` (`SignedChangeLine`, `SignedShare`, `toneOfSign`), `ProportionBar` (`HeadlineProportionBar`, `CompactProportionBar`), `StatHeadline`, `BalanceTile`, `RangedSparkline`, and `BreakdownRow`.
