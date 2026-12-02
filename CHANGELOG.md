@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.268.0 — 2026-12-02
+
 ### Added
 
 - Nav groups. `AppBar` and `OverflowNav` items take `children`: a drop-down in the bar, and a headed section in the kebab.
