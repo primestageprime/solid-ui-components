@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.277.0 — 2026-12-02
+
 ### Added
 
 - `DialCardStrip` fills the height its parent gives it (the approved payroll prototype, version 82). No card has a fixed height, the dials take the spare height, and the strip scrolls sideways only. New optional `namesOf(card)`: every card gets one name-row height, as `view.nameLines`: two lines when any name is drawn wider than the name row (measured in the page with the name label's font, again when the strip's size changes), else one. Before the strip is laid out, a name longer than 14 characters counts as two lines. The shared axis starts and ends where the dials do. `height` is now optional and not read.
