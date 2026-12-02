@@ -259,6 +259,19 @@ export const DialCardStripRow: Component<RowDataProps> = createRow({
   style: { height: "100%", "min-height": "0" },
 });
 
+// FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height
+// and never scrolls vertically: the box a `DialCardStrip` scrolls sideways
+// in, so the cards in it can fill its height.
+export const FillScrollXBox: Component<BoxDataProps> = createBox({
+  style: {
+    "overflow-x": "auto",
+    "overflow-y": "hidden",
+    flex: "1 1 auto",
+    "min-height": "0",
+    height: "100%",
+  },
+});
+
 // NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and
 // never wider than its column, so a name with an icon after it (split, link)
 // shrinks with an ellipsis instead of running into the next column. Its height

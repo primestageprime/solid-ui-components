@@ -132,6 +132,7 @@ import { ThroughputChartShowcase } from "./showcases/throughput-chart";
 import { BandRailShowcase } from "./showcases/band-rail";
 import { MarkedSliderShowcase } from "./showcases/marked-slider";
 import { MutationSlidersShowcase } from "./showcases/mutation-sliders";
+import { DialCardStripShowcase } from "./showcases/dial-card-strip";
 import { GroupedMutationSlidersShowcase } from "./showcases/grouped-mutation-sliders";
 import { DialCardsShowcase } from "./showcases/dial-cards";
 import { PairedMutationSlidersShowcase } from "./showcases/paired-mutation-sliders";
@@ -882,6 +883,12 @@ const items: Item[] = [
     label: "MutationSliders",
     component: MutationSlidersShowcase,
     tags: ["depth:3", "form", "data"],
+  },
+  {
+    id: "dial-card-strip",
+    label: "DialCardStrip",
+    component: DialCardStripShowcase,
+    tags: ["depth:3", "layout"],
   },
   {
     id: "paired-mutation-sliders",

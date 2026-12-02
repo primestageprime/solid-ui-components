@@ -14,7 +14,14 @@
 // approved payroll prototype, owner 2026-12-02).
 // ============================================
 import { type Component, Show } from "solid-js";
-import { CountSlotBox, DialScaleStack, DialScaleTrackStack, NameSlotRow } from "../Layout";
+import { Dynamic } from "solid-js/web";
+import {
+  CountSlotBox,
+  DialScaleStack,
+  DialScaleTrackStack,
+  NameSlotRow,
+  TallNameSlotRow,
+} from "../Layout";
 import { DialScaleText } from "../Text";
 
 export interface DialScaleProps {
@@ -26,13 +33,20 @@ export interface DialScaleProps {
   low: string;
   /** The dials' height, the same `height` the `MutationDial`s get. */
   height: number;
+  /**
+   * The dials beside it wrap their names to two lines (MutationDial
+   * `nameWrap`): reserve the 36px name line. Default false.
+   */
+  nameWrap?: boolean;
   /** Whether the dials beside it hold a count line. Default true. */
   count?: boolean;
 }
 
 export const DialScale: Component<DialScaleProps> = (props) => (
   <DialScaleStack aria-hidden="true">
-    <NameSlotRow />
+    <Dynamic
+      component={props.nameWrap === true ? TallNameSlotRow : NameSlotRow}
+    />
     <Show when={props.count !== false}>
       <CountSlotBox />
     </Show>

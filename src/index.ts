@@ -278,6 +278,7 @@ export * from "./components/DatePicker";
 export * from "./components/SegmentedInput";
 export * from "./components/RangeAmountGroup";
 export * from "./components/RoleDetailsDialog";
+export * from "./components/DialCardStrip";
 export * from "./components/FormComposite";
 export * from "./components/MonthOfYearPicker";
 export * from "./components/BigNumberInput";
