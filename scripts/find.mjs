@@ -283,6 +283,40 @@ const proseText = (record, field) => {
   ).toLowerCase();
 };
 
+// A record's prose and its stem set do not change between queries, but
+// scoreRecord used to rebuild them for every record on every query: one
+// rank() call re-tokenized and re-stemmed ~930 records, about 140 ms, and the
+// find.test.ts benchmark splits (one rank() per need) ran into vitest's 5 s
+// timeout on a loaded machine. Cached per record object, so a record must not
+// be mutated after it is first scored (catalog records never are).
+const proseCache = new WeakMap();
+const proseOf = (record, field) => {
+  let byField = proseCache.get(record);
+  if (!byField) {
+    byField = new Map();
+    proseCache.set(record, byField);
+  }
+  let entry = byField.get(field);
+  if (!entry) {
+    const hay =
+      field === "name" ? record.name.toLowerCase() : proseText(record, field);
+    entry = { hay, stems: hay ? new Set(tokenize(hay).map(stem)) : null };
+    byField.set(field, entry);
+  }
+  return entry;
+};
+
+// The need's stems, once per need rather than once per record.
+const needStemCache = new WeakMap();
+const needStems = (need) => {
+  let s = needStemCache.get(need);
+  if (!s) {
+    s = new Set(need.tokens.map(stem));
+    needStemCache.set(need, s);
+  }
+  return s;
+};
+
 const isDeprecated = (r) =>
   /deprecated/i.test(`${r.summary ?? ""} ${r.notes ?? ""}`.slice(0, 200));
 
@@ -310,12 +344,10 @@ export function scoreRecord(record, need, W = WEIGHTS) {
   tagScore = tagScore * (0.5 + coverage);
 
   let prose = 0;
-  const stems = new Set(need.tokens.map(stem));
+  const stems = needStems(need);
   for (const [field, w] of Object.entries(W.prose)) {
-    const hay =
-      field === "name" ? record.name.toLowerCase() : proseText(record, field);
+    const { hay, stems: hayStems } = proseOf(record, field);
     if (!hay) continue;
-    const hayStems = new Set(tokenize(hay).map(stem));
     for (const s of stems)
       if (hayStems.has(s) || (field === "name" && hay.includes(s))) {
         prose += w;
