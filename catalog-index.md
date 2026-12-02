@@ -268,6 +268,8 @@ EndLabels (1) text mark ~truncate =pair @slot — a lead label at the box's left
 EntityCard (2) card status text date progress ~select ~click =scalar @row — vessel-call pickers, triage queues, report selectors — any list/sidebar card or 
 EpisodeCard (1) list card ~select ~click =list @rail — a worked example of a renderCard implementation — copy its shape for a real Side
 EpisodeSelection (1) list card ~select ~click =list @rail — a worked example of a renderSelection implementation, alongside EpisodeCard — re
+ExactPlotClip (1) mark ~view @slot — a series that must not draw into the band past the plot edge.
+ExcursionMarks (1) mark ~view =series @slot — a robust y-fit that leaves spikes off the plot.
 ExtractionBoard (4) list progress status card ~view ~animate =grouped =steps @page — a live ETL extraction / ingestion dashboard where a data store advances tables t
 Fab (2) button icon ~click =scalar @overlay — primary floating actions anchored to a container corner.
 FieldTable (2) table status date money number ~sort ~filter ~select ~multi-select =table @panel — every standard data table — this is the largest, most-configured table component
