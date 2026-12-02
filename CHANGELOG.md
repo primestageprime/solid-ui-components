@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
+
 ### Changed
 
 - The health ratchet runs on push. It was the PR gate only, on the stated grounds that it `needs a full coverage run` — it does not: `health.mjs` calls the static analysers and reads no coverage artefact, so a full run is 6.3s. It was the second cause of CI failures (13 of 43 runs since 2026-09-30). `gate.mjs` already routed the push tier to `healthStepPrePush`, which auto-commits a baseline the push only failed to lock in and still blocks a real regression.
