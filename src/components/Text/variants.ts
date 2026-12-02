@@ -568,7 +568,7 @@ export const DialNameLabel = createText({
 /**
  * A DERIVED head count, read-only: a group's sum of its roles' heads (the
  * approved payroll prototype, owner 2026-12-02). Plain text in the box and
- * the typography of `HeadCountInput`'s figure (79×18, mono 12px, its last
+ * the typography of `HeadCountInput`'s figure (79×20, mono 12px, its last
  * digit where the field's last digit sits), with no frame, no arrows and no
  * tab stop. Pass `data-lone` while the count is 1: the figure then hides
  * until its `data-reveal-host` ancestor (the dial column) is hovered or
@@ -581,8 +581,8 @@ export const HeadCountText = createText({
   style: {
     display: "inline-block",
     width: "79px",
-    height: "18px",
-    padding: "1px 31px 1px 0",
+    height: "20px",
+    padding: "2px 31px 2px 0",
     "box-sizing": "border-box",
     "text-align": "right",
     "font-family": "var(--sui-font-mono)",

@@ -7,11 +7,13 @@
  * group card holds two or more roles: no range of its own (its box runs from
  * the lowest min to the highest max), a read-only dial at the average, and the
  * yearly total as its big figure. Group and role columns are the same
- * `MutationDial`; only the listed props differ.
+ * `MutationDial`; only the listed props differ. A moved dial draws a band
+ * from its dashed previous-value line to the value: green up, red down.
  *
  * The parts: `DialCardStrip` (`DialScale`, `SlideReveal`), `MutationDial`
  * (`readout="line"`, `fill`, `nameWrap`, `amount`, `countAction`,
- * `onDetails`, `onToggle`, `onRangeEdge`), `HeadCountInput`,
+ * `onDetails`, `onToggle`, `onRangeEdge`, `nameEditor` with `DialNameInput`
+ * or `StrongDialNameInput`), `HeadCountInput`,
  * `SelectableDialCardSurface` + `CardSelectButton`, `StripDialCardSurface`,
  * `RoleDetailsDialog`, `Badge`. Nothing saves.
  */
@@ -55,7 +57,10 @@ import {
 	SelectableDialCardSurface,
 	StripDialCardSurface,
 } from "../../src/components/Surface";
-import { ThemedInput } from "../../src/components/Inputs";
+import {
+	DialNameInput,
+	StrongDialNameInput,
+} from "../../src/components/Inputs";
 import { HeadCountText, TextSublabel } from "../../src/components/Text";
 
 // ── The data ─────────────────────────────────────────────────────────────
@@ -156,24 +161,21 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 		setEpoch(epoch() + 1);
 	};
 
-	/** The rename field, in the count line: Enter keeps, Escape cancels,
-	 *  leaving keeps; an empty name keeps the old one. */
+	/** The rename field, over the name (`nameEditor`): Enter keeps, Escape
+	 *  cancels, leaving keeps; an empty name keeps the old one. A group's
+	 *  name (`strong`) is the weight-700 field. */
 	const renameField = (
 		label: string,
 		was: string,
 		done: (name: string) => void,
+		strong = false,
 	): JSX.Element => {
 		let cancelled = false;
+		const Field = strong ? StrongDialNameInput : DialNameInput;
 		return (
-			<ThemedInput
+			<Field
 				aria-label={`Rename ${label}`}
 				value={was}
-				ref={(el: HTMLInputElement) =>
-					queueMicrotask(() => {
-						el.focus();
-						el.select();
-					})
-				}
 				onKeyDown={(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => {
 					if (e.key === "Enter") {
 						e.preventDefault();
@@ -339,16 +341,18 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				}}
 				amount={k(r().heads * r().pay)}
 				footnote={r().heads > 1 ? `${r().heads} × ${k(r().pay)}` : ""}
+				nameEditor={
+					renaming() === r().id
+						? renameField(r().name, r().name, (name) =>
+								mapCard(c().id, (card) => ({
+									...card,
+									name: card.solo ? name : card.name,
+									roles: card.roles.map((q) => (q.id === r().id ? { ...q, name } : q)),
+								})),
+							)
+						: null
+				}
 				subheader={
-					renaming() === r().id ? (
-						renameField(r().name, r().name, (name) =>
-							mapCard(c().id, (card) => ({
-								...card,
-								name: card.solo ? name : card.name,
-								roles: card.roles.map((q) => (q.id === r().id ? { ...q, name } : q)),
-							})),
-						)
-					) : (
 					<HeadCountInput
 						name={`heads-${r().id}`}
 						aria-label={`Heads in ${r().name}`}
@@ -359,7 +363,6 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 								mapRole(c().id, r().id, (q) => ({ ...q, heads: n }));
 						}}
 					/>
-					)
 				}
 				countAction={
 					<CountSlotGhostButton
@@ -433,19 +436,23 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				ruled={view.rolled}
 				amount={heads() === 0 ? "—" : k(totalOf(rs()))}
 				footnote={heads() === 0 ? "" : `${heads()} × ${k(avg())} avg`}
+				nameEditor={
+					renaming() === c().id
+						? renameField(
+								c().name,
+								c().name,
+								(name) => mapCard(c().id, (card) => ({ ...card, name })),
+								true,
+							)
+						: null
+				}
 				subheader={
-					renaming() === c().id ? (
-						renameField(c().name, c().name, (name) =>
-							mapCard(c().id, (card) => ({ ...card, name })),
-						)
-					) : (
 					<HeadCountText
 						aria-label={`Heads in ${c().name}`}
 						data-lone={heads() === 1 ? "" : undefined}
 					>
 						{heads()}
 					</HeadCountText>
-					)
 				}
 				flag={null}
 				changed={

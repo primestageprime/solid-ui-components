@@ -18,6 +18,9 @@ export { ThemedInput } from "./ThemedInput";
 export type { ThemedInputProps } from "./ThemedInput";
 export { NameInput } from "./NameInput";
 export type { NameInputProps } from "./NameInput";
+// The in-place rename over a dial's name (MutationDial `nameEditor`).
+export { DialNameInput, StrongDialNameInput } from "./nameInputs";
+export type { DialNameInputProps } from "./nameInputs";
 export { ThemedTextarea } from "./ThemedTextarea";
 export type { ThemedTextareaProps } from "./ThemedTextarea";
 // FillTextArea — the fill-the-parent sibling of ThemedTextarea; data-only, re-exported as-is.

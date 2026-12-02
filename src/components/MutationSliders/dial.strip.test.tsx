@@ -51,9 +51,10 @@ const rowsOf = (root: Element, px: number): HTMLElement[] =>
 	);
 
 describe("the strip's rows (stripRows.ts)", () => {
-	it("puts the dial 55px below a two-line card's top and 75px above its bottom", () => {
-		expect(stripDialTop(1)).toBe(5 + 3 + 16 + 15);
-		expect(stripDialTop(2)).toBe(5 + 3 + 32 + 15);
+	it("puts the dial 57px below a two-line card's top and 75px above its bottom", () => {
+		// The head-count row: 2 above, 20 tall, -5 below.
+		expect(stripDialTop(1)).toBe(5 + 3 + 16 + 17);
+		expect(stripDialTop(2)).toBe(5 + 3 + 32 + 17);
 		expect(STRIP_DIAL_BOTTOM).toBe(75);
 	});
 
