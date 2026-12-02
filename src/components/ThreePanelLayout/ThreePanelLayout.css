@@ -23,6 +23,12 @@
   /* `height` is set inline via the `height` / `fullHeight` props. */
 }
 
+/* `transparent`: no background of its own, so a translucent frame and the
+   page texture behind it show through the panes. */
+.sui-three-panel.sui-three-panel--transparent {
+  background: transparent;
+}
+
 .sui-three-panel__top-bar {
   display: flex;
   align-items: center;

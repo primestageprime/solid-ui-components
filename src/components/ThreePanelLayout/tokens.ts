@@ -24,4 +24,6 @@ export const THREE_PANEL_ASIDE_WIDTH = {
   fluidList: "clamp(240px, 22vw, 360px)",
   /** Fluid right context column: 15vw clamped to 180..260 (Taskmaster touchstone context rail). */
   fluidContext: "clamp(180px, 15vw, 260px)",
+  /** A rail of SlotCard cards that squeezes with the window: 320 at most, 240 at least (the cards shed low-priority slots as it narrows). */
+  cardRail: "clamp(240px, 21vw, 320px)",
 } as const;

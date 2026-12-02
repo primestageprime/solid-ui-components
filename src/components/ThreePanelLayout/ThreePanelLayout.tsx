@@ -69,6 +69,14 @@ export interface ThreePanelLayoutProps {
   leftCollapsed?: boolean;
   /** As `leftCollapsed`, for the right panel. */
   rightCollapsed?: boolean;
+  /**
+   * Drop the layout's own background (`--sui-bg-primary`), so what lies
+   * behind it shows through: a translucent panel and the page texture, with
+   * no solid block inside the frame. A data prop, so a page opts in. Content
+   * that sticks over scrolling content then sets its own background.
+   * Defaults to `false`.
+   */
+  transparent?: boolean;
   /** Optional class appended to the root `.sui-three-panel` element. */
   class?: string;
 }
@@ -123,6 +131,7 @@ export const ThreePanelLayout: Component<ThreePanelLayoutProps> = (props) => {
 
   const rootClass = (): string => {
     const classes = ["sui-three-panel"];
+    if (props.transparent) classes.push("sui-three-panel--transparent");
     if (props.class) classes.push(props.class);
     return classes.join(" ");
   };
