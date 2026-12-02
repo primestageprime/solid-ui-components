@@ -4,14 +4,18 @@
 // The HUD's two accordions, both built from the package barrel with no
 // overrides: the queue column (six sections in priority order, one open, the
 // headers below the open one pinned to the bottom, empty sections stay as
-// headers that cannot open) and the week calendar (Mon to Fri, day name,
-// summary and date in the header slots, no count, content-sized). Stub data
+// headers that cannot open) and the week calendar in the form of the HUD mock
+// (diddit 4678: CalendarAccordion, one-letter days with the full name on
+// hover, the lane names once in the lead, centered mono counts, a Now pill in
+// the now tone, hatched notes for days off, muted past days, a legend). Stub data
 // is domain-neutral: acme/globex as clients, apollo/borealis/cirrus as people.
 // ============================================
 import { type Component, For, createSignal } from "solid-js";
 import {
-  Accordion,
   type AccordionSection,
+  CalendarAccordion,
+  CalendarLaneHeads,
+  CalendarLegend,
   ClientTag,
   ClusterRow,
   FillColumn,
@@ -163,9 +167,12 @@ type Block = {
 const WEEK: (AccordionSection & { blocks: Block[] })[] = [
   {
     id: "mon",
-    name: "Mon",
+    name: "M",
+    title: "Monday",
     summary: "4 done",
-    aside: "24 Nov",
+    summaryKind: "count",
+    muted: true,
+    aside: "Nov 24",
     blocks: [
       {
         label: "Morning 9–12",
@@ -187,9 +194,12 @@ const WEEK: (AccordionSection & { blocks: Block[] })[] = [
   },
   {
     id: "tue",
-    name: "Tue",
+    name: "T",
+    title: "Tuesday",
     summary: "3 done",
-    aside: "25 Nov",
+    summaryKind: "count",
+    muted: true,
+    aside: "Nov 25",
     blocks: [
       {
         label: "Morning 9–12",
@@ -211,9 +221,13 @@ const WEEK: (AccordionSection & { blocks: Block[] })[] = [
   },
   {
     id: "wed",
-    name: "Wed",
-    summary: "2 done · Now 11:04 AM",
-    aside: "26 Nov",
+    name: "W",
+    title: "Wednesday",
+    summary: "2 done",
+    summaryKind: "count",
+    pill: "Now 11:04 AM",
+    tone: "now",
+    aside: "Nov 26",
     blocks: [
       {
         label: "Morning 9–12",
@@ -235,9 +249,11 @@ const WEEK: (AccordionSection & { blocks: Block[] })[] = [
   },
   {
     id: "thu",
-    name: "Thu",
+    name: "T",
+    title: "Thursday",
     summary: "apollo, borealis and cirrus off for Thanksgiving",
-    aside: "27 Nov",
+    summaryKind: "note",
+    aside: "Nov 27",
     blocks: [
       {
         label: "Morning 9–12",
@@ -259,9 +275,11 @@ const WEEK: (AccordionSection & { blocks: Block[] })[] = [
   },
   {
     id: "fri",
-    name: "Fri",
+    name: "F",
+    title: "Friday",
     summary: "apollo out",
-    aside: "28 Nov",
+    summaryKind: "note",
+    aside: "Nov 28",
     blocks: [
       {
         label: "Morning 9–12",
@@ -281,6 +299,12 @@ const WEEK: (AccordionSection & { blocks: Block[] })[] = [
       },
     ],
   },
+];
+
+const LANES = [
+  { key: "apollo", name: "apollo" },
+  { key: "borealis", name: "borealis" },
+  { key: "cirrus", name: "cirrus" },
 ];
 
 const DayBody: Component<{ section: AccordionSection }> = (props) => {
@@ -321,10 +345,12 @@ const AccordionBench: Component = () => {
         pinned. The headers below the open one sit at the bottom and the body
         scrolls. Consent and Late are empty (count 0): collapsed headers that
         cannot open. The open section's icon is the full tone; closed icons are
-        12% of it over the muted ink. Right: the week calendar, Mon to Fri,
-        content-sized, no chevrons: day name, a summary and the date in the
-        header slots and no count, so every day can open. Today (Wed) is open by
-        default. Keys: Tab reaches every header (empty ones read as disabled),
+        12% of it over the muted ink. Right: the week calendar as the HUD mock
+        (diddit 4678): CalendarAccordion, M T W T F with the full name on hover,
+        the lane names once in the lead, a centered mono count, the date in
+        mono, Wednesday in the now tone with its Now pill, Thursday and Friday
+        as hatched notes, Monday and Tuesday muted, a legend at the foot. No
+        count pill, so every day can open. Today (Wed) is open by default. Keys: Tab reaches every header (empty ones read as disabled),
         Up/Down move, Home/End jump, Enter or Space opens. Open reads as
         aria-expanded, the heavier name, the inset bar and the filled icon tile.
       </MutedBody>
@@ -350,14 +376,16 @@ const AccordionBench: Component = () => {
               <TextSublabel>
                 This week · open: {dayOpen() ?? "nothing"}
               </TextSublabel>
-              <Accordion
+              <CalendarAccordion
                 sections={WEEK}
                 open={dayOpen()}
                 onOpen={setDayOpen}
                 label="Week"
+                lead={<CalendarLaneHeads lanes={LANES} />}
               >
                 {(section) => <DayBody section={section} />}
-              </Accordion>
+              </CalendarAccordion>
+              <CalendarLegend tone="now" />
             </TightStack>
           </ScrollYBox>
         </GrowColumn>

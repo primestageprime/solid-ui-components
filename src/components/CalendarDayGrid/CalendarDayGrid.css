@@ -25,7 +25,7 @@
 }
 
 /* tone="now": the current block's accent is the theme's single "now" colour
-   (--sui-now, hud.css; Peter's mock, diddit #4678) whatever the colour
+   (--sui-now, hud.css; Peter's mock, diddit 4678) whatever the colour
    opt-in says; everything else stays grey. */
 .sui-cal-day-grid[data-tone="now"],
 .sui-cal-day-grid__legend[data-tone="now"] {
@@ -56,7 +56,7 @@
 /* The label column: fixed width in ch so every row lines up. The ch is the
    grid's own (control-size, sans) font: the block keeps that size so the
    column (12ch, "Afternoon" bold is about 10.5) fits the name, and only the hours span goes
-   mono and small (diddit #4678: at 9ch of the 0.75em mono the name spilled
+   mono and small (diddit 4678: at 9ch of the 0.75em mono the name spilled
    into the first cell). */
 .sui-cal-day-grid__label {
   flex: none;
@@ -141,7 +141,7 @@
   overflow-wrap: anywhere;
 }
 /* The tag is a label, not a headline: a small uppercase mono "• STAX" over
-   the words, the dot kept, the pill chrome dropped (the mock, diddit #4678). */
+   the words, the dot kept, the pill chrome dropped (the mock, diddit 4678). */
 .sui-cal-day-grid__cell .sui-client-tag {
   font-size: 0.7em;
   gap: var(--sui-space-1);
@@ -281,7 +281,7 @@
   );
 }
 
-/* Narrow form (diddit #4678). Under 420px of grid width three lanes beside a
+/* Narrow form (diddit 4678). Under 420px of grid width three lanes beside a
    12ch label leave about 70px per cell, which folds words mid-letter and clips
    the tag. So: the heads row goes, each block's label becomes a line of its
    own ("Morning 9–12"), and the lanes stack as full-width rows, each led by

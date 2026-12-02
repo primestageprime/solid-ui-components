@@ -9,6 +9,8 @@ import {
   type CalendarBlock,
   CalendarDayGrid,
   type CalendarLane,
+  CalendarLaneHeads,
+  CalendarLegend,
   type ClientSlot,
   ContentStack,
   MutedBody,
@@ -125,6 +127,23 @@ const CalendarDayGridBench: Component = () => {
               </TightStack>
             )}
           </For>
+          <TightStack>
+            <TextSublabel>The mock form (diddit 4678): the lane names once as CalendarLaneHeads, today with tone="now", CalendarLegend under it</TextSublabel>
+            <CalendarLaneHeads lanes={LANES} />
+            <CalendarDayGrid
+              day="Wed"
+              dayIndex={NOW.day}
+              blocks={BLOCKS}
+              lanes={LANES}
+              cells={WEEK.find((d) => d.index === NOW.day)?.cells ?? {}}
+              now={NOW}
+              slots={SLOTS}
+              selectedLane={lane()}
+              onSelectLane={setLane}
+              tone="now"
+            />
+            <CalendarLegend tone="now" />
+          </TightStack>
           <TightStack>
             <TextSublabel>Colour opt-in: today again with `colored`</TextSublabel>
             <CalendarDayGrid

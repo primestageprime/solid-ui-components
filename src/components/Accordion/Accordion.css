@@ -28,7 +28,7 @@
 
 /* The tone is a theme token chosen by class; no inline colour. `now` is the
    theme's single "now" colour (--sui-now, hud.css), the one accent the HUD
-   week calendar keeps when everything else is grey (diddit #4678). */
+   week calendar keeps when everything else is grey (diddit 4678). */
 .sui-accordion__section--now {
   --sui-accordion-tone: var(--sui-now, var(--sui-accent));
 }
