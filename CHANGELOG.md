@@ -7,6 +7,7 @@
 - The health ratchet runs on push. It was the PR gate only, on the stated grounds that it `needs a full coverage run` — it does not: `health.mjs` calls the static analysers and reads no coverage artefact, so a full run is 6.3s. It was the second cause of CI failures (13 of 43 runs since 2026-09-30). `gate.mjs` already routed the push tier to `healthStepPrePush`, which auto-commits a baseline the push only failed to lock in and still blocks a real regression.
 - `npm run new:component` takes a required `--tags <facet:value,…>` and writes the `Tags:` header line, validated against the closed vocabulary in `scripts/tags-vocabulary.json`. Without it the finder cannot return the new component, so the next agent builds it again, and the ratchet counts it (`untaggedComponents`, baselined 0).
 - `npm run new:component` regenerates `catalog.json` and `catalog-index.md`. A stale catalog was the largest cause of CI failures (22 of 43), and nothing held `catalog-index.md` fresh although it ships to consumers in the npm package.
+- The `npm run new:component` Primitive template builds its class list with a conditional template instead of `["sui-x", local.class].filter(Boolean).join(" ")`. The chain raised `collectionMethodCalls` and `dotChains` by one each, so every scaffolded Primitive broke the ratchet at birth. A scaffold now reports `health: no metric moved`.
 
 ## 0.277.0 — 2026-12-02
 

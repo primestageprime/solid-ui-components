@@ -136,6 +136,11 @@ const kind = isPrimitive ? "Atomic" : "Composite";
 
 // ── templates (pure) ────────────────────────────────────────────────────
 
+// The emitted body must be ratchet-clean at birth, which rules out two
+// idioms that read well: a `["sui-x", local.class].filter(Boolean).join(" ")`
+// class join raises `collectionMethodCalls` AND `dotChains` (31 → 32 and
+// 7 → 8, measured 2026-12-02), so the class list is a conditional template
+// instead.
 const componentTsx = () => {
   if (isPrimitive) {
     return `// ============================================
@@ -154,7 +159,7 @@ export interface ${name}Props extends JSX.HTMLAttributes<HTMLDivElement> {
 export const ${name}: Component<${name}Props> = (props) => {
   const [local, others] = splitProps(props, ["children", "class"]);
   const classes = () =>
-    ["sui-${kebab}", local.class].filter(Boolean).join(" ");
+    local.class ? \`sui-${kebab} \${local.class}\` : "sui-${kebab}";
   return (
     <div class={classes()} {...others}>
       {local.children}
