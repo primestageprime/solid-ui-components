@@ -9,6 +9,18 @@ const TABS = [
   { id: "b", label: "Beta" },
 ];
 
+describe("Tabs size", () => {
+  it("is full size by default", () => {
+    const { container } = render(() => <Tabs tabs={TABS} activeTab="a" onTabChange={() => {}} />);
+    expect(container.firstElementChild!.className).not.toMatch(/sui-tabs--compact/);
+  });
+
+  it('size="compact" adds the compact class', () => {
+    const { container } = render(() => <Tabs tabs={TABS} activeTab="a" onTabChange={() => {}} size="compact" />);
+    expect(container.firstElementChild!.className).toMatch(/sui-tabs--compact/);
+  });
+});
+
 describe("Tabs orientation", () => {
   it("defaults to horizontal (no vertical class)", () => {
     const { container } = render(() => (

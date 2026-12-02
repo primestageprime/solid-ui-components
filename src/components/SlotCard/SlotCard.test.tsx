@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
-import { render } from "@solidjs/testing-library";
+import { describe, it, expect, vi } from "vitest";
+import { fireEvent, render } from "@solidjs/testing-library";
+import { INTENT_DWELL_MS } from "./SlotCard";
 import { createRecentStarredStore } from "../RecentStarred";
 import {
   TitleStatus,
@@ -270,5 +271,40 @@ describe("SlotCard", () => {
       const prios = Array.from(row2.querySelectorAll("[data-prio]"), (el) => el.getAttribute("data-prio"));
       expect(new Set(prios)).toEqual(new Set(["2"]));
     });
+  });
+});
+
+describe("SlotCard onIntent", () => {
+  const values: SlotValues = { name: { text: "Liberty King" }, string: "4-2" };
+  const card = (c: HTMLElement) => c.querySelector(".sui-slot-card") as HTMLElement;
+
+  it("fires when the pointer rests on the card", () => {
+    vi.useFakeTimers();
+    const onIntent = vi.fn();
+    const { container } = render(() => <TitleAssetMarks values={values} onIntent={onIntent} />);
+    fireEvent.pointerEnter(card(container));
+    vi.advanceTimersByTime(INTENT_DWELL_MS - 1);
+    expect(onIntent).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(onIntent).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it("does not fire for a pointer that only sweeps across", () => {
+    vi.useFakeTimers();
+    const onIntent = vi.fn();
+    const { container } = render(() => <TitleAssetMarks values={values} onIntent={onIntent} />);
+    fireEvent.pointerEnter(card(container));
+    fireEvent.pointerLeave(card(container));
+    vi.advanceTimersByTime(INTENT_DWELL_MS * 2);
+    expect(onIntent).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it("fires at once when focus enters the card", () => {
+    const onIntent = vi.fn();
+    const { container } = render(() => <TitleAssetMarks values={values} onIntent={onIntent} />);
+    fireEvent.focusIn(card(container));
+    expect(onIntent).toHaveBeenCalledTimes(1);
   });
 });

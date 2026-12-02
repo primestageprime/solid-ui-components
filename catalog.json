@@ -1862,7 +1862,8 @@
     "overrides": [
       "variant",
       "orientation",
-      "color"
+      "color",
+      "size"
     ],
     "dataProps": "TabsDataProps",
     "summary": "Boxed tab bar.",
@@ -3257,7 +3258,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 426
+    "line": 448
   },
   {
     "name": "ClampedText",
@@ -8799,10 +8800,11 @@
     "overrides": [
       "variant",
       "orientation",
-      "color"
+      "color",
+      "size"
     ],
     "dataProps": "TabsDataProps",
-    "summary": "Tab bar with multiple style variants. Factory behind `Tabs`'s curried variants; bakes `variant`, `orientation`, `color`.",
+    "summary": "Tab bar with multiple style variants. Factory behind `Tabs`'s curried variants; bakes `variant`, `orientation`, `color`, `size`.",
     "summarySource": "synthesized",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -8811,7 +8813,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Tabs/Tabs.tsx",
-    "line": 324
+    "line": 330
   },
   {
     "name": "createText",
@@ -8908,7 +8910,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.104.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 177
+    "line": 193
   },
   {
     "name": "createThreeSlotRow",
@@ -10958,7 +10960,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 422
+    "line": 444
   },
   {
     "name": "DenseStatusRow",
@@ -10992,7 +10994,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 414
+    "line": 436
   },
   {
     "name": "DenseTimelineBar",
@@ -16354,7 +16356,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 427
+    "line": 449
   },
   {
     "name": "InboxPopoverSurface",
@@ -20504,7 +20506,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 515
+    "line": 537
   },
   {
     "name": "PickCountPopover",
@@ -20553,7 +20555,8 @@
     "overrides": [
       "variant",
       "orientation",
-      "color"
+      "color",
+      "size"
     ],
     "dataProps": "TabsDataProps",
     "summary": "Pill-style tab bar.",
@@ -21515,7 +21518,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 413
+    "line": 435
   },
   {
     "name": "RateDial",
@@ -23815,7 +23818,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 429
+    "line": 451
   },
   {
     "name": "Slider",
@@ -25365,7 +25368,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 517
+    "line": 539
   },
   {
     "name": "StatusCard",
@@ -26357,7 +26360,8 @@
     "overrides": [
       "variant",
       "orientation",
-      "color"
+      "color",
+      "size"
     ],
     "dataProps": "TabsDataProps",
     "summary": "Tab bar with multiple style variants.",
@@ -26943,7 +26947,7 @@
     "showcase": "#/three-panel-layout",
     "since": "v0.11.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 119
+    "line": 127
   },
   {
     "name": "ThreeSlotRow",
@@ -27375,7 +27379,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 435
+    "line": 457
   },
   {
     "name": "TitleAssetMarks",
@@ -27409,7 +27413,7 @@
     "showcase": "#/slot-card",
     "since": "0.265.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 469
+    "line": 491
   },
   {
     "name": "TitleAssetProgress",
@@ -27443,7 +27447,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 443
+    "line": 465
   },
   {
     "name": "TitleCount",
@@ -27477,7 +27481,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 412
+    "line": 434
   },
   {
     "name": "TitleDotsMeta",
@@ -27511,7 +27515,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 452
+    "line": 474
   },
   {
     "name": "TitledTimeRangeHeader",
@@ -27574,7 +27578,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 432
+    "line": 454
   },
   {
     "name": "TitleMetaCount",
@@ -27608,7 +27612,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 487
+    "line": 509
   },
   {
     "name": "TitleNoteMetaRemovable",
@@ -27642,7 +27646,7 @@
     "showcase": "#/slot-card",
     "since": "0.265.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 495
+    "line": 517
   },
   {
     "name": "TitleProgress",
@@ -27676,7 +27680,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 436
+    "line": 458
   },
   {
     "name": "TitleStatus",
@@ -27710,7 +27714,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 411
+    "line": 433
   },
   {
     "name": "ToastList",
@@ -28232,7 +28236,8 @@
     "overrides": [
       "variant",
       "orientation",
-      "color"
+      "color",
+      "size"
     ],
     "dataProps": "TabsDataProps",
     "summary": "Underline-style tab bar.",
