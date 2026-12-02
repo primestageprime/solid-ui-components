@@ -73,3 +73,31 @@ describe("MutationDial onDetails", () => {
 		).toBeTruthy();
 	});
 });
+
+describe("MutationDial amount", () => {
+  it("shows the amount as the big figure and keeps the hover per unit", () => {
+    const { container } = render(() => (
+      <MutationDial {...base} amount="$148k" />
+    ));
+    expect(container.textContent).toContain("$148k");
+    expect(
+      container.querySelector("[role=slider]")?.getAttribute("aria-valuetext"),
+    ).toBe("$74k");
+  });
+
+  it("edits the amount and hands the typed total up unchanged", () => {
+    const onType = vi.fn();
+    const { container } = render(() => (
+      <MutationDial {...base} amount="$148k" onType={onType} />
+    ));
+    const field = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Field tech amount"]',
+    );
+    if (field === null) throw new Error("no amount field");
+    expect(field.value).toBe("$148k");
+    fireEvent.focus(field);
+    fireEvent.input(field, { target: { value: "160000" } });
+    fireEvent.blur(field);
+    expect(onType).toHaveBeenCalledWith("160000");
+  });
+});

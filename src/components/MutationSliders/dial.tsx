@@ -132,6 +132,12 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
     readoutsOf(props.readout ?? "stacked", dial(), props.format, props.labels);
   /** The required line: what this entity will be. */
   const futureReadout = (): string => readouts().value;
+  /**
+   * The big figure: the consumer's `amount` when it gives one (a role's
+   * total, heads × pay), else the value itself. The thumb's hover text and
+   * the delta stay per unit.
+   */
+  const amount = (): string => props.amount ?? futureReadout();
   /** The muted line beneath it, or `""` when there is nothing to say. */
   const priorReadout = (): string => {
     const meta = readouts().meta;
@@ -394,15 +400,13 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       <Show
         when={props.onType !== undefined && !dial().removed}
         fallback={
-          <EllipsisMonoValue title={futureReadout()}>
-            {futureReadout()}
-          </EllipsisMonoValue>
+          <EllipsisMonoValue title={amount()}>{amount()}</EllipsisMonoValue>
         }
       >
         <SliderField
           label={`${props.entity.label} amount`}
-          value={futureReadout()}
-          editValue={String(dial().clampedValue ?? "")}
+          value={amount()}
+          editValue={props.amount ?? String(dial().clampedValue ?? "")}
           size="lg"
           tone={dial().offRange ? "warning" : undefined}
           onCommit={(text) => props.onType?.(text)}

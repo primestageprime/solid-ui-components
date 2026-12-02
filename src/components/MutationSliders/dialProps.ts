@@ -107,6 +107,14 @@ export interface MutationDialProps {
    */
   onReset?: () => void;
   /**
+   * The big figure, ALREADY FORMATTED, when it is not `format(value)`: a
+   * role's yearly total (heads × pay, the approved payroll prototype, owner
+   * 2026-12-02). It is also what the field shows to edit, and what `onType`
+   * gets back is the typed total — the consumer divides by heads. The thumb's
+   * hover text and the delta stay per unit. Omitted, `format(value)`.
+   */
+  amount?: string;
+  /**
    * The ✎ details action (owner, 2026-12-02): supplied, the footer is
    * ⟳ Reset | ✎ Details instead of Reset | Remove — a role whose remove lives
    * in its details dialog. Omitted, the footer is what it always was.
