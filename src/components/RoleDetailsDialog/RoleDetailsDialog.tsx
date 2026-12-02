@@ -7,6 +7,7 @@
 // One role's details (the approved payroll prototype, owner 2026-12-02):
 // Name, Group (Ungrouped and every group), Min and Max side by side; Remove
 // (or Restore) on the left in the danger colour, Cancel and Save on the right.
+// Without `onToggleRemoved` the dialog has no Remove/Restore: the add mode.
 // Save checks the name ("Enter a name") and then the range with the pure
 // `checkLock` ("Enter a number", "Max must be greater than min"); the one
 // error shows under the fields, after a Save only.
@@ -82,8 +83,12 @@ export interface RoleDetailsDialogProps {
 	focus?: RoleDetailsField;
 	/** A valid Save: the trimmed name, the range and the group. */
 	onSave: (role: RoleDetails) => void;
-	/** Remove, or Restore on a removed role. The dialog does not close itself. */
-	onToggleRemoved: () => void;
+	/**
+	 * Remove, or Restore on a removed role. The dialog does not close itself.
+	 * Absent = no Remove/Restore button: the add mode, where the role exists
+	 * only after Save (labels say "Add a role" and "Add").
+	 */
+	onToggleRemoved?: () => void;
 	/** Cancel, Escape or the overlay. */
 	onClose: () => void;
 	/** The words. */
@@ -172,9 +177,13 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 			onSubmit={save}
 			footer={
 				<>
-					<SmallDangerButton onClick={() => props.onToggleRemoved()}>
-						{props.removed ? props.labels.restore : props.labels.remove}
-					</SmallDangerButton>
+					<Show when={props.onToggleRemoved}>
+						{(toggle) => (
+							<SmallDangerButton onClick={() => toggle()()}>
+								{props.removed ? props.labels.restore : props.labels.remove}
+							</SmallDangerButton>
+						)}
+					</Show>
 					<GrowBox />
 					<SmallButton onClick={() => props.onClose()}>
 						{props.labels.cancel}
