@@ -5,6 +5,7 @@
 ### Fixed
 
 - `AddDialStack` takes its card's full height (`height: 100%`, `align-self: stretch`). In a rolled-out strip card, the dashed rule now runs from the card's top to the bottom edge of the dials beside it at any strip height, and the plus sits at its vertical middle. Before, the column stopped short of the card's bottom.
+- `HeadCountInput` and `HeadCountText` are 20px tall (were 18px), and the ▲▼ draw their chevrons at the stepper's own 12px, so both arrows show whole and take a click. The strip's head-count row (`STRIP_COUNT_ROW`, `StripCountRow`) is 20px, so a dial in a `DialCardStrip` starts 2px lower; `StripCountActionBox` centres an 18px button in the row. `BuilderBoard` keeps its 384px bottom-half floor: the dial it keeps there is 156px (was 158px).
 
 ## 0.278.0 — 2026-12-02
 

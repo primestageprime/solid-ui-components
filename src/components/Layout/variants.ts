@@ -211,11 +211,12 @@ export const TallStripNameRow: Component<RowDataProps> = createRow({
   }),
 });
 
-// StripCountRow — the head-count row: 18px, 2px below the name and pulled 5px
+// StripCountRow — the head-count row: 20px, 2px below the name and pulled 5px
 // into the dial's top inset. Its two slots are placed against the dial's
 // line, the column's centre: the count field ENDS `HEAD_ONES_CENTER` right
 // of it, so its ones digit sits on the line, and the action slot (the split
-// button) starts `HEAD_ACTION_GAP` after the field.
+// button) starts `HEAD_ACTION_GAP` after the field, 1px down, so an 18px
+// button sits at the row's middle.
 export const StripCountRow: Component<BoxDataProps> = createBox({
   style: {
     position: "relative",
@@ -238,9 +239,9 @@ export const StripCountFieldBox: Component<BoxDataProps> = createBox({
 export const StripCountActionBox: Component<BoxDataProps> = createBox({
   style: {
     position: "absolute",
-    top: "0",
+    top: "1px",
     left: `calc(50% + ${HEAD_ONES_CENTER + HEAD_ACTION_GAP}px)`,
-    height: `${STRIP_COUNT_ROW}px`,
+    height: `${STRIP_COUNT_ROW - 2}px`,
   },
 });
 
