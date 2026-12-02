@@ -20,7 +20,7 @@
 // `createSlotCard` is the SUI-internal factory. It is NOT exported — the ONLY
 // public surface is the curried templates at the bottom, so there is no escape
 // hatch for minting unlisted layouts.
-import { type JSX, For, Show } from "solid-js";
+import { type JSX, For, Show, onCleanup } from "solid-js";
 import { InteractiveCard, CompactSurface } from "../Surface/variants";
 import { StarToggle, type StarToggleProps } from "../RecentStarred";
 import {
@@ -245,7 +245,14 @@ export interface SlotCardProps {
   /** Override the card's baked max-width (in px) for a specific host (e.g. a
    *  wider or narrower rail). A layout dimension, not a visual variant. */
   maxWidth?: number;
+  /** A press is likely: the pointer rests on the card for `INTENT_DWELL_MS`,
+   *  or focus enters it. For work to start ahead of the click (a fetch). A
+   *  pointer that only sweeps across the card on its way elsewhere fires nothing. */
+  onIntent?: () => void;
 }
+
+/** How long the pointer rests on a card before `onIntent` fires. */
+export const INTENT_DWELL_MS = 60;
 
 // SUI-INTERNAL. Not exported — only the curried templates below.
 function createSlotCard(config: SlotCardConfig) {
@@ -362,8 +369,23 @@ function createSlotCard(config: SlotCardConfig) {
       </TightStack>
     );
 
+    // onIntent: a dwell timer, cancelled when the pointer leaves first.
+    let dwell: ReturnType<typeof setTimeout> | undefined;
+    const cancelDwell = () => clearTimeout(dwell);
+    onCleanup(cancelDwell);
     const card = (
-      <Surface class="sui-slot-card" active={props.active} onClick={props.onSelect}>
+      <Surface
+        class="sui-slot-card"
+        active={props.active}
+        onClick={props.onSelect}
+        onPointerEnter={() => {
+          if (!props.onIntent) return;
+          cancelDwell();
+          dwell = setTimeout(() => props.onIntent?.(), INTENT_DWELL_MS);
+        }}
+        onPointerLeave={cancelDwell}
+        onFocusIn={() => props.onIntent?.()}
+      >
         <div class={bodyClass}>
           <Show when={config.corner && props.corner !== undefined}>
             <div class="sui-slot-card__corner">{props.corner}</div>

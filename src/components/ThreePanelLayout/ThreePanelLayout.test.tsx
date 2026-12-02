@@ -57,4 +57,26 @@ describe("ThreePanelLayout", () => {
     expect(padded.container.querySelector(".sui-three-panel__right")).not.toBeNull();
     expect(padded.container.querySelector(".sui-three-panel__right--flush")).toBeNull();
   });
+
+  it("rightOverlay: the open right panel floats as a drawer, and its column keeps the strip's width", () => {
+    const { container } = render(() => (
+      <ThreePanelLayout
+        centerPanel={<div>center</div>}
+        rightPanel={<div>pins</div>}
+        rightPanelWidth="300px"
+        rightOverlay
+      />
+    ));
+    const style = container.firstElementChild!.getAttribute("style") ?? "";
+    expect(style).toMatch(/--sui-three-panel-grid-columns: ?0 1fr var\(--sui-collapsed-strip/);
+    expect(style).toMatch(/--sui-three-panel-overlay-width: ?300px/);
+    expect(container.querySelector(".sui-three-panel__right--overlay")).not.toBeNull();
+  });
+
+  it("rightOverlay with the right panel shut: no drawer, only the strip", () => {
+    const { container } = render(() => (
+      <ThreePanelLayout centerPanel={<div>center</div>} rightPanel={<div>pins</div>} rightOverlay rightCollapsed />
+    ));
+    expect(container.querySelector(".sui-three-panel__right--overlay")).toBeNull();
+  });
 });
