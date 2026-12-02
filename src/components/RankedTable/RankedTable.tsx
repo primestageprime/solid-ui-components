@@ -1,0 +1,256 @@
+// ============================================
+// RankedTable — Atomic (Depth 1)
+// Tags: shows:table, shows:list, does:drag, does:reorder, does:click, data:list, role:container
+// A ranked list with a header row and aligned columns: rank, lead, title,
+// status, trailing. Rows move by dragging the handle (mouse, pen or touch) or
+// with Up and Down on it. Owns RankedTable.css: the fixed grid shared by the
+// header and every row, and its stacked narrow form, are the component.
+//
+// Not SortableList: no columns, and it drags with browser events that touch
+// screens do not fire reliably. Not BaseTable: no reordering, no narrow form.
+//
+// Controlled. The caller passes the VISIBLE rows with each row's rank in the
+// whole list, and gets one `RankMove` back, so a filter never renumbers rows
+// or drops the hidden ones (see rankMove.ts).
+//
+// The title is the row's one button and its hit area covers the row, so the
+// row opens from anywhere without nesting the trailing controls inside it.
+//
+// NO curried variant — every prop is data or a callback (the SortableList
+// exemption).
+// ============================================
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  For,
+  type JSX,
+  on,
+  onCleanup,
+  onMount,
+  Show,
+} from "solid-js";
+import { find, map } from "../../fn";
+import { createDragScope, type DragScope } from "../../hooks/createDragScope";
+import {
+  type RankMove,
+  type RowExtent,
+  rankMoveAt,
+  stepRankMove,
+} from "./rankMove";
+import "./RankedTable.css";
+
+/** `DragItem.source` of a row, for a zone that accepts rows from this table. */
+export const RANKED_ROW = "ranked-row";
+
+export interface RankedTableHeaders {
+  readonly rank: string;
+  readonly lead: string;
+  readonly title: string;
+  readonly status: string;
+  readonly trailing: string;
+}
+
+export interface RankedTableProps<T> {
+  /** The visible rows in rank order, already filtered by the caller. */
+  items: readonly T[];
+  getId: (item: T) => string;
+  /** The item's place in the WHOLE list, so a filter never renumbers rows. */
+  rank: (item: T) => number;
+  title: (item: T) => string;
+  headers: RankedTableHeaders;
+  /** The cell before the title, e.g. a tag. */
+  lead: (item: T) => JSX.Element;
+  status: (item: T) => string;
+  /** The last cell, e.g. a row of buttons. Pressing one never opens the row. */
+  trailing: (item: T) => JSX.Element;
+  /** Finished: the title is struck through. */
+  done?: (item: T) => boolean;
+  /** Needs someone to act: the status is bold. */
+  attention?: (item: T) => boolean;
+  onMove: (move: RankMove) => void;
+  /** Open the row's details. Without it the title is plain text. */
+  onOpen?: (id: string) => void;
+  /** Accessible name of the table. */
+  label: string;
+  /** Shown when there are no rows. */
+  emptyLabel?: string;
+  /** Share a drag with other zones, e.g. a board. Default: the table's own. */
+  drag?: DragScope;
+}
+
+const Grip = () => (
+  <svg viewBox="0 0 12 14" aria-hidden="true">
+    <circle cx="4" cy="3" r="1.2" />
+    <circle cx="8" cy="3" r="1.2" />
+    <circle cx="4" cy="7" r="1.2" />
+    <circle cx="8" cy="7" r="1.2" />
+    <circle cx="4" cy="11" r="1.2" />
+    <circle cx="8" cy="11" r="1.2" />
+  </svg>
+);
+
+export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
+  const drag = props.drag ?? createDragScope();
+  const [said, setSaid] = createSignal("");
+  let body!: HTMLTableSectionElement;
+  let moved: string | undefined;
+
+  // Rows are keyed by id, so new item objects for the same id update a row in
+  // place instead of replacing it (and the focus inside it).
+  const ids = createMemo(() => map((i: T) => props.getId(i), props.items));
+  const byId = createMemo(
+    () => new Map(map((i: T) => [props.getId(i), i] as const, props.items)),
+  );
+
+  const rowElements = () => [
+    ...body.querySelectorAll<HTMLElement>("[data-rank-row]"),
+  ];
+  const extents = (): RowExtent[] =>
+    map((el: HTMLElement) => {
+      const { top, bottom } = el.getBoundingClientRect();
+      return { id: el.dataset.rankRow ?? "", top, bottom };
+    }, rowElements());
+
+  onMount(() => {
+    onCleanup(
+      drag.zone<RankMove>(body, {
+        hit: (point, item) =>
+          item.source === RANKED_ROW
+            ? rankMoveAt(extents(), item.id, point.y)
+            : null,
+        drop: (_item, move) => props.onMove(move),
+      }),
+    );
+  });
+
+  const target = () => drag.targetIn(body) as RankMove | null;
+  const dropMark = (id: string) => {
+    const move = target();
+    return move?.targetId === id ? move.place : undefined;
+  };
+
+  const onGripKey = (e: KeyboardEvent, id: string) => {
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    const move = stepRankMove(ids(), id, e.key === "ArrowUp" ? -1 : 1);
+    if (!move) return;
+    moved = id;
+    props.onMove(move);
+  };
+
+  // Moving a row in the DOM drops focus from its handle. Give it back, so the
+  // next arrow press moves the same row, and say the new rank.
+  createEffect(
+    on(
+      ids,
+      () => {
+        const id = moved;
+        const item = id === undefined ? undefined : byId().get(id);
+        moved = undefined;
+        if (id === undefined || item === undefined) return;
+        const row = find(
+          (el: HTMLElement) => el.dataset.rankRow === id,
+          rowElements(),
+        );
+        row?.querySelector<HTMLElement>(".sui-ranked-table__grip")?.focus();
+        setSaid(`${props.title(item)}, rank ${props.rank(item)}`);
+      },
+      { defer: true },
+    ),
+  );
+
+  return (
+    <div class="sui-ranked-table">
+      <table aria-label={props.label}>
+        <thead class="sui-ranked-table__head">
+          <tr class="sui-ranked-table__grid">
+            <th scope="col">{props.headers.rank}</th>
+            <th scope="col">{props.headers.lead}</th>
+            <th scope="col">{props.headers.title}</th>
+            <th scope="col">{props.headers.status}</th>
+            <th scope="col">{props.headers.trailing}</th>
+          </tr>
+        </thead>
+        <tbody ref={body}>
+          <For each={ids()}>
+            {(id) => {
+              // `last` keeps a leaving row readable while Solid disposes it.
+              const item = createMemo<T>(
+                (last) => byId().get(id) ?? last,
+                byId().get(id) as T,
+              );
+              const title = () => props.title(item());
+              return (
+                <tr
+                  class="sui-ranked-table__grid sui-ranked-table__row"
+                  classList={{
+                    "sui-ranked-table__row--done": props.done?.(item()),
+                    "sui-ranked-table__row--open": !!props.onOpen,
+                  }}
+                  data-rank-row={id}
+                  data-dragging={
+                    drag.item()?.source === RANKED_ROW &&
+                    drag.item()?.id === id
+                      ? ""
+                      : undefined
+                  }
+                  data-drop={dropMark(id)}
+                >
+                  <td class="sui-ranked-table__rank">
+                    <button
+                      type="button"
+                      class="sui-ranked-table__grip"
+                      aria-label={`Move ${title()}, rank ${props.rank(item())}`}
+                      aria-keyshortcuts="ArrowUp ArrowDown"
+                      title="Drag, or press Up or Down"
+                      onKeyDown={(e) => onGripKey(e, id)}
+                      onPointerDown={(e) =>
+                        drag.start(e, { source: RANKED_ROW, id, label: title() })
+                      }
+                    >
+                      <Grip />
+                    </button>
+                    <span>{props.rank(item())}</span>
+                  </td>
+                  <td class="sui-ranked-table__lead">
+                    {props.lead(item())}
+                  </td>
+                  <td class="sui-ranked-table__title">
+                    <Show when={props.onOpen} fallback={<span>{title()}</span>}>
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        onClick={() => props.onOpen?.(id)}
+                      >
+                        {title()}
+                      </button>
+                    </Show>
+                    <Show when={props.done?.(item())}>
+                      <span class="sui-ranked-table__sr">, done</span>
+                    </Show>
+                  </td>
+                  <td
+                    class="sui-ranked-table__status"
+                    data-attention={props.attention?.(item()) ? "" : undefined}
+                  >
+                    {props.status(item())}
+                  </td>
+                  <td class="sui-ranked-table__trailing">
+                    {props.trailing(item())}
+                  </td>
+                </tr>
+              );
+            }}
+          </For>
+        </tbody>
+      </table>
+      <Show when={ids().length === 0 && props.emptyLabel}>
+        <p class="sui-ranked-table__empty">{props.emptyLabel}</p>
+      </Show>
+      <span class="sui-ranked-table__sr" role="status">
+        {said()}
+      </span>
+    </div>
+  );
+}

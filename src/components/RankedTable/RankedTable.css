@@ -1,0 +1,206 @@
+/* ============================================
+   RankedTable — Atomic (Depth 1). One grid shared by the header and every
+   row, rows parted by a hairline with no box round them. Its own inline-size
+   container: at 760px and below the header goes and each row stacks as rank,
+   lead and title, then status, then trailing. Theme tokens only.
+   ============================================ */
+.sui-ranked-table {
+  container: sui-ranked-table / inline-size;
+  position: relative;
+  font-family: var(--sui-font-family);
+  font-size: var(--sui-control-font-size, 0.875rem);
+  color: var(--sui-text-primary);
+}
+
+/* Native table elements for the semantics, a grid per row for the layout. */
+.sui-ranked-table :is(table, thead, tbody) {
+  display: block;
+}
+.sui-ranked-table :is(th, td) {
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font-weight: inherit;
+}
+
+.sui-ranked-table__grid {
+  display: grid;
+  grid-template-columns: 44px 120px minmax(0, 1fr) 200px 190px;
+  gap: var(--sui-space-1) var(--sui-space-3);
+  align-items: center;
+  padding: var(--sui-space-2);
+  border-bottom: var(--sui-space-px) solid var(--sui-border);
+}
+.sui-ranked-table__head .sui-ranked-table__grid {
+  padding-top: 0;
+  font-family: var(--sui-font-mono);
+  font-size: 0.75em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sui-text-muted);
+}
+
+.sui-ranked-table__row {
+  position: relative;
+}
+.sui-ranked-table__row--open:hover {
+  background: var(--sui-bg-elevated);
+}
+.sui-ranked-table__row[data-dragging] {
+  opacity: 0.4;
+}
+/* Where the dragged row will land. */
+.sui-ranked-table__row[data-drop]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: var(--sui-space-0-5);
+  background: var(--sui-accent);
+  pointer-events: none;
+}
+.sui-ranked-table__row[data-drop="after"]::before {
+  top: auto;
+  bottom: -1px;
+}
+
+.sui-ranked-table__rank {
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-0-5);
+  font-family: var(--sui-font-mono);
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sui-text-muted);
+}
+.sui-ranked-table__grip {
+  /* Above the title's row-wide hit area. */
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sui-radius-sm);
+  background: none;
+  color: inherit;
+  cursor: grab;
+  /* A touch on the handle drags; everywhere else it scrolls. */
+  touch-action: none;
+}
+.sui-ranked-table__grip svg {
+  width: 12px;
+  height: 14px;
+  fill: currentColor;
+}
+.sui-ranked-table__grip:hover {
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-ranked-table__grip:active {
+  cursor: grabbing;
+}
+
+.sui-ranked-table__lead {
+  min-width: 0;
+}
+.sui-ranked-table td.sui-ranked-table__title {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sui-ranked-table__title button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* The title's hit area is the whole row. */
+.sui-ranked-table__title button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sui-ranked-table__title button:focus-visible {
+  outline: none;
+}
+.sui-ranked-table__title button:focus-visible::after,
+.sui-ranked-table__grip:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: calc(-1 * var(--sui-space-0-5));
+}
+.sui-ranked-table__row--done .sui-ranked-table__title {
+  color: var(--sui-text-muted);
+}
+.sui-ranked-table__row--done .sui-ranked-table__title > :first-child {
+  text-decoration: line-through;
+}
+
+.sui-ranked-table__status {
+  min-width: 0;
+  font-size: 0.9em;
+  color: var(--sui-text-muted);
+}
+.sui-ranked-table td.sui-ranked-table__status[data-attention] {
+  font-weight: 700;
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-ranked-table__trailing {
+  position: relative;
+  z-index: 1;
+  /* Gaps between the controls still open the row. */
+  pointer-events: none;
+}
+.sui-ranked-table__trailing :is(button, a, input, select) {
+  pointer-events: auto;
+}
+
+.sui-ranked-table__empty {
+  margin: 0;
+  padding: var(--sui-space-4) var(--sui-space-2);
+  color: var(--sui-text-muted);
+}
+.sui-ranked-table__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container sui-ranked-table (max-width: 760px) {
+  .sui-ranked-table thead.sui-ranked-table__head {
+    display: none;
+  }
+  .sui-ranked-table__grid {
+    grid-template-columns: 44px auto minmax(0, 1fr);
+    grid-template-areas:
+      "rank lead title"
+      ". status status"
+      ". trailing trailing";
+    gap: var(--sui-space-1-5) var(--sui-space-2);
+    padding-inline: var(--sui-space-1);
+  }
+  .sui-ranked-table__rank {
+    grid-area: rank;
+  }
+  .sui-ranked-table__lead {
+    grid-area: lead;
+  }
+  .sui-ranked-table__title {
+    grid-area: title;
+  }
+  .sui-ranked-table__status {
+    grid-area: status;
+  }
+  .sui-ranked-table__trailing {
+    grid-area: trailing;
+  }
+}

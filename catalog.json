@@ -15838,7 +15838,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 327
+    "line": 328
   },
   {
     "name": "HUDTabs",
@@ -21197,6 +21197,35 @@
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
     "line": 376
+  },
+  {
+    "name": "RankedTable",
+    "depth": 1,
+    "kind": "primitive",
+    "family": "RankedTable",
+    "tags": [
+      "shows:table",
+      "shows:list",
+      "does:drag",
+      "does:reorder",
+      "does:click",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Atomic (Depth 1, owns `RankedTable.css`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "ranked work with a few aligned facts per row. Not for: a list without columns (`SortableList`), or a table nobody reorders (`BaseTable`).",
+    "notes": null,
+    "showcase": "#/ranked-table",
+    "since": "Unreleased",
+    "file": "src/components/RankedTable/RankedTable.tsx",
+    "line": 93
   },
   {
     "name": "RateDial",

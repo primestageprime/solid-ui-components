@@ -3059,3 +3059,6 @@ th:has(.tf-th-center) .hud-table__header-content {
   background: var(--sui-text-secondary);
   opacity: 0.25;
 }
+
+/* RankedTable showcase: a phone's width, where the rows stack. */
+.ranked-table-demo--narrow { width: 360px; max-width: 100%; }

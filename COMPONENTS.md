@@ -3020,5 +3020,16 @@ The renderers family is a set of small, composable components for displaying fie
   - **PendingCountGroup** — `icon="clock"`, hidden at zero. Use for: things waiting on a person.
   - **createCountGroup** — factory baking `icon` / `hideWhenEmpty`; `label`/`count`/`open`/`onToggle`/`children` stay runtime.
 
+## RankedTable
+- **RankedTable** — Atomic (Depth 1, owns `RankedTable.css`). A ranked list with a header row and aligned columns (rank, lead, title, status, trailing); rows move by dragging the handle (mouse, pen, touch) or with Up and Down on it. Key props: `items` (the visible rows), `getId`, `rank` (place in the WHOLE list, so a filter never renumbers), `title`, `headers`, `lead`, `status`, `trailing`, `done` (title struck through), `attention` (status bold), `onMove`, `onOpen` (from anywhere on the row except its own controls), `emptyLabel`, `drag` (share a `createDragScope` with a board). At 760px of its own width and below the header goes and rows stack. Use for: ranked work with a few aligned facts per row. Not for: a list without columns (`SortableList`), or a table nobody reorders (`BaseTable`).
+  ```tsx
+  <RankedTable label="Obligations" items={visible()} getId={(o) => o.id} rank={(o) => o.rank} title={(o) => o.title}
+    headers={{ rank: "Rank", lead: "Project", title: "Obligation", status: "Status", trailing: "People" }}
+    lead={(o) => <ClientTag tag={{ client: o.project }} />} status={(o) => o.status}
+    trailing={(o) => <People of={o} />} onMove={(m) => save(applyRankMove(allIds(), m))} onOpen={open} />
+  ```
+- **applyRankMove / stepRankMove / rankMoveAt** — the pure companions. A `RankMove` is `{ id, targetId, place: "before" | "after" }`, which means the same in the filtered and the whole list; `applyRankMove(ids, move)` gives the new full order.
+- **createDragScope** — the pointer drag behind it (`src/hooks`): `zone(element, { hit, drop })` registers a drop area, `start(event, item)` begins from a handle. Zones that share a scope drop onto each other. Not for: reordering one list with the browser's drag events (`createDnDReorder`).
+
 ## AssigneeToggle
 - **AssigneeToggle** — Atomic (Depth 1, owns `AssigneeToggle.css`). One person on one piece of work as a round button with three states: `off` (outlined), `asked` (dashed, "Adlai?"), `accepted` (filled). Key props: `name`, `state`, `onChange(next)`, `disabled`. The accessible name says the state. `nextAssigneeState(state)` is the cycle. Use for: asking and accepting people in a row of a ranked table or a details form. Not for: a two-state switch (`Toggle`), or showing people without a press (`Assignees`).

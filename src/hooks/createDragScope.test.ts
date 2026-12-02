@@ -1,0 +1,98 @@
+import { createRoot } from "solid-js";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { flush, installRects, pointer, rectOf } from "../test-utils";
+import { createDragScope, type DragItem } from "./createDragScope";
+
+const ITEM: DragItem = { source: "row", id: "a", label: "A" };
+let cleanups: (() => void)[] = [];
+afterEach(async () => {
+  await flush();
+  for (const c of cleanups) c();
+  cleanups = [];
+});
+
+/** A handle and two 100px zones side by side: list at x 0, board at x 100. */
+const setup = () => {
+  const el = () => {
+    const d = document.body.appendChild(document.createElement("div"));
+    cleanups.push(() => d.remove());
+    return d;
+  };
+  const [handle, list, board] = [el(), el(), el()];
+  cleanups.push(
+    installRects((e) =>
+      e === list || e === board
+        ? rectOf({ left: e === list ? 0 : 100, top: 0, width: 99, height: 100 })
+        : null,
+    ),
+  );
+  const scope = createRoot((dispose) => {
+    cleanups.push(dispose);
+    return createDragScope();
+  });
+  const drops = { list: vi.fn(), board: vi.fn() };
+  const offList = scope.zone(list, { hit: () => "end", drop: drops.list });
+  // The board refuses its top half, the way it refuses a past block.
+  scope.zone(board, { hit: (p) => (p.y < 50 ? null : `cell-${p.x}`), drop: drops.board });
+  handle.addEventListener("pointerdown", (e) => scope.start(e as PointerEvent, ITEM));
+  return { scope, handle, list, board, drops, offList, p: pointer(handle) };
+};
+
+describe("createDragScope", () => {
+  it("drops on the zone under the pointer with the target that zone gave", () => {
+    const { scope, list, board, drops, p } = setup();
+    p.down({ clientX: 10, clientY: 10 });
+    p.move({ clientX: 50, clientY: 60 });
+    expect(scope.item()).toEqual(ITEM);
+    expect(scope.targetIn(list)).toBe("end");
+    p.move({ clientX: 150, clientY: 60 });
+    expect([scope.targetIn(list), scope.targetIn(board)]).toEqual([null, "cell-150"]);
+    p.up();
+    expect(drops.board).toHaveBeenCalledWith(ITEM, "cell-150");
+    expect(drops.list).not.toHaveBeenCalled();
+    expect([scope.item(), scope.point(), scope.targetIn(board)]).toEqual([null, null, null]);
+  });
+
+  it("drops nothing where a zone refuses, after a cancel, or in a removed zone", () => {
+    const { drops, p, offList } = setup();
+    p.down({ clientX: 10, clientY: 10 });
+    p.move({ clientX: 150, clientY: 20 });
+    p.up();
+    p.down({ clientX: 10, clientY: 10 });
+    p.move({ clientX: 50, clientY: 60 });
+    p.cancel();
+    p.up();
+    offList();
+    p.down({ clientX: 10, clientY: 10 });
+    p.move({ clientX: 50, clientY: 60 });
+    p.up();
+    expect(drops.list).not.toHaveBeenCalled();
+    expect(drops.board).not.toHaveBeenCalled();
+  });
+
+  it("swallows the click that ends a drag, Escape included, and no other", async () => {
+    const { handle, p } = setup();
+    const clicked = vi.fn();
+    handle.addEventListener("click", clicked);
+    const gesture = (abort: boolean) => {
+      p.down({ clientX: 10, clientY: 10 });
+      p.move({ clientX: 50, clientY: 60 });
+      if (abort) window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    };
+    gesture(false);
+    p.up();
+    handle.click();
+    expect(clicked).not.toHaveBeenCalled();
+    await flush();
+    gesture(true);
+    await flush(); // the button is held for a while after Escape
+    p.up();
+    handle.click();
+    expect(clicked).not.toHaveBeenCalled();
+    await flush();
+    p.down({ clientX: 10, clientY: 10 });
+    p.up();
+    handle.click();
+    expect(clicked).toHaveBeenCalledTimes(1);
+  });
+});

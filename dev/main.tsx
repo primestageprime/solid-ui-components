@@ -107,6 +107,7 @@ import { SplitQueueListShowcase } from "./showcases/split-queue-list";
 import { BucketQueueShowcase } from "./showcases/bucket-queue";
 import { GroupedBucketQueueShowcase } from "./showcases/grouped-bucket-queue";
 import { SortableListShowcase } from "./showcases/sortable-list";
+import { RankedTableShowcase } from "./showcases/ranked-table";
 import { AssigneeToggleShowcase } from "./showcases/assignee-toggle";
 import { ActionListShowcase } from "./showcases/action-list";
 import { MutableListShowcase } from "./showcases/mutable-list";
@@ -980,6 +981,12 @@ const items: Item[] = [
     label: "SortableList",
     component: SortableListShowcase,
     tags: ["depth:1", "list", "form", "container"],
+  },
+  {
+    id: "ranked-table",
+    label: "RankedTable",
+    component: RankedTableShowcase,
+    tags: ["depth:1", "list", "data", "container"],
   },
   {
     id: "assignee-toggle",
