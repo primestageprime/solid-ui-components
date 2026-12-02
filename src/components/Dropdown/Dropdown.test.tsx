@@ -476,7 +476,8 @@ describe("Dropdown — a reason on a row", () => {
 
   it("carries no native title on any row", async () => {
     const { options } = await mountExplained();
-    for (const option of options) expect(option.hasAttribute("title")).toBe(false);
+    for (const option of options)
+      expect(option.hasAttribute("title")).toBe(false);
   });
 
   it("shows the reason in a Tooltip at once on hover, disabled row included", async () => {

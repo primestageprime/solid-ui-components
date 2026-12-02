@@ -4261,7 +4261,7 @@
   },
   {
     "name": "CompactDropdown",
-    "depth": 1,
+    "depth": 2,
     "kind": "variant",
     "family": "Dropdown",
     "tags": [
@@ -4292,7 +4292,7 @@
     "showcase": "#/dropdown",
     "since": "0.185.0",
     "file": "src/components/Dropdown/Dropdown.tsx",
-    "line": 595
+    "line": 653
   },
   {
     "name": "CompactFileDropTarget",
@@ -6711,7 +6711,7 @@
   },
   {
     "name": "createDropdown",
-    "depth": 1,
+    "depth": 2,
     "kind": "factory",
     "family": "Dropdown",
     "tags": [
@@ -6739,7 +6739,7 @@
     "showcase": "#/dropdown",
     "since": "0.105.0",
     "file": "src/components/Dropdown/Dropdown.tsx",
-    "line": 579
+    "line": 637
   },
   {
     "name": "createEmptyState",
@@ -12726,8 +12726,8 @@
   },
   {
     "name": "Dropdown",
-    "depth": 1,
-    "kind": "primitive",
+    "depth": 2,
+    "kind": "composite",
     "family": "Dropdown",
     "tags": [
       "shows:field",
@@ -12754,12 +12754,12 @@
     "showcase": "#/dropdown",
     "since": "v0.19.0",
     "file": "src/components/Dropdown/Dropdown.tsx",
-    "line": 209
+    "line": 229
   },
   {
     "name": "DropdownFitLabel",
-    "depth": 1,
-    "kind": "primitive",
+    "depth": 2,
+    "kind": "composite",
     "family": "Dropdown",
     "tags": [
       "shows:field",
@@ -12783,7 +12783,7 @@
     "showcase": "#/dropdown",
     "since": "0.185.0",
     "file": "src/components/Dropdown/Dropdown.tsx",
-    "line": 189
+    "line": 209
   },
   {
     "name": "DRow",
@@ -17941,7 +17941,7 @@
   },
   {
     "name": "InlineSubtleDropdown",
-    "depth": 1,
+    "depth": 2,
     "kind": "variant",
     "family": "Dropdown",
     "tags": [
@@ -17972,7 +17972,7 @@
     "showcase": "#/dropdown",
     "since": "0.105.0",
     "file": "src/components/Dropdown/Dropdown.tsx",
-    "line": 588
+    "line": 646
   },
   {
     "name": "InlineText",
