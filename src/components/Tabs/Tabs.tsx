@@ -51,6 +51,10 @@ export interface Tab {
   id: string;
   label: string;
   icon?: JSX.Element;
+  /** An icon after the label (and after any hint), e.g. a disclosure chevron. */
+  iconEnd?: JSX.Element;
+  /** Dim the tab's text, e.g. a group with nothing chosen. Never applies to the active tab. */
+  muted?: boolean;
   /** Keyboard shortcut or auxiliary hint text displayed after the label */
   hint?: string;
   /** Status indicator for data issues */
@@ -67,6 +71,8 @@ export interface TabsProps {
   orientation?: "horizontal" | "vertical";
   /** Accent color */
   color?: ColorVariant;
+  /** Accessible name of the tab list, e.g. "Instruments". */
+  label?: string;
 }
 
 /**
@@ -103,6 +109,13 @@ const naturalWidth = (el: HTMLElement | undefined): number => {
   return exact > 0 ? Math.ceil(exact) : el.offsetWidth;
 };
 
+/** The tab with this id, read live, so a button keeps its element while its label changes. */
+const tabById = (tabs: readonly Tab[], id: string): Tab =>
+  tabs[findIndex((t: Tab) => t.id === id, tabs)] ?? { id, label: id };
+
+/** The ids to loop over: a `<For>` keyed by id keeps each button (and its focus) when a tab object is rebuilt with a new label. */
+const idsOf = (tabs: readonly Tab[]): string[] => map((t: Tab) => t.id, tabs);
+
 const TabButton = (props: {
   tab: Tab;
   active: boolean;
@@ -112,7 +125,7 @@ const TabButton = (props: {
   <button
     ref={props.ref}
     type="button"
-    class={`sui-tab ${props.active ? "sui-tab--active" : ""} ${props.tab.status ? `sui-tab--${props.tab.status}` : ""}`}
+    class={`sui-tab ${props.active ? "sui-tab--active" : ""} ${props.tab.muted && !props.active ? "sui-tab--muted" : ""} ${props.tab.status ? `sui-tab--${props.tab.status}` : ""}`}
     role="tab"
     aria-selected={props.active}
     onClick={() => props.onSelect(props.tab.id)}
@@ -123,6 +136,9 @@ const TabButton = (props: {
     {props.tab.label}
     <Show when={props.tab.hint}>
       <span class="sui-tab__hint">{props.tab.hint}</span>
+    </Show>
+    <Show when={props.tab.iconEnd}>
+      <span class="sui-tab__icon sui-tab__icon--end">{props.tab.iconEnd}</span>
     </Show>
     <Show when={props.tab.status}>
       <span
@@ -229,13 +245,13 @@ const FoldingStrip = (props: TabsProps & { class: string }) => {
 
   return (
     <div class={`${props.class} sui-tabs--folding`} ref={strip}>
-      <div class="sui-tabs__list" role="tablist" ref={list}>
-        <For each={shown()}>
-          {(tab) => (
+      <div class="sui-tabs__list" role="tablist" aria-label={props.label} ref={list}>
+        <For each={idsOf(shown())}>
+          {(id) => (
             <TabButton
-              ref={(el) => tabEls.set(tab.id, el)}
-              tab={tab}
-              active={props.activeTab === tab.id}
+              ref={(el) => tabEls.set(id, el)}
+              tab={tabById(props.tabs, id)}
+              active={props.activeTab === id}
               onSelect={props.onTabChange}
             />
           )}
@@ -270,20 +286,24 @@ export const Tabs: Component<TabsProps> = (props) => {
     return classList.join(" ");
   };
 
+  const buttons = () => (
+    <For each={idsOf(props.tabs)}>
+      {(id) => (
+        <TabButton
+          tab={tabById(props.tabs, id)}
+          active={props.activeTab === id}
+          onSelect={props.onTabChange}
+        />
+      )}
+    </For>
+  );
+
   return (
     <Show
       when={!vertical()}
       fallback={
-        <div class={classes()} role="tablist">
-          <For each={props.tabs}>
-            {(tab) => (
-              <TabButton
-                tab={tab}
-                active={props.activeTab === tab.id}
-                onSelect={props.onTabChange}
-              />
-            )}
-          </For>
+        <div class={classes()} role="tablist" aria-label={props.label}>
+          {buttons()}
         </div>
       }
     >

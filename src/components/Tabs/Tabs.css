@@ -75,6 +75,21 @@
 }
 
 /* Tab icon */
+/* A muted tab (e.g. a group with nothing chosen) reads dimmer until it is
+   active; the active tab keeps its own colour. */
+.sui-tabs .sui-tab.sui-tab--muted {
+  color: var(--sui-text-muted);
+}
+.sui-tabs .sui-tab.sui-tab--muted:hover {
+  color: var(--sui-text-secondary);
+}
+
+/* An icon after the label sits off it by the same gap as a leading icon. */
+.sui-tab__icon.sui-tab__icon--end {
+  margin-left: 6px;
+  margin-right: 0;
+}
+
 .sui-tab__icon {
   margin-right: 6px;
 }

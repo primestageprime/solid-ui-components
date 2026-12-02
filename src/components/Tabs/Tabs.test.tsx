@@ -218,3 +218,61 @@ describe("Tabs overflow kebab", () => {
     expect(kebab(container)).toBeNull();
   });
 });
+
+describe("Tabs identity", () => {
+  it("keeps each tab's button when its label changes, so focus stays on it", () => {
+    const [count, setCount] = createSignal(1);
+    const { getByRole } = render(() => (
+      <Tabs
+        tabs={[
+          { id: "a", label: `Alpha (${count()})` },
+          { id: "b", label: "Beta" },
+        ]}
+        activeTab="a"
+        onTabChange={() => {}}
+        orientation="vertical"
+      />
+    ));
+    const before = getByRole("tab", { name: "Alpha (1)" });
+    before.focus();
+    setCount(2);
+    const after = getByRole("tab", { name: "Alpha (2)" });
+    expect(after).toBe(before);
+    expect(document.activeElement).toBe(after);
+  });
+});
+
+describe("Tabs muted and iconEnd", () => {
+  it("dims a muted tab, but never the active one", () => {
+    const { getByRole } = render(() => (
+      <Tabs
+        tabs={[
+          { id: "a", label: "Alpha", muted: true },
+          { id: "b", label: "Beta", muted: true },
+        ]}
+        activeTab="a"
+        onTabChange={() => {}}
+        orientation="vertical"
+      />
+    ));
+    expect(getByRole("tab", { name: "Alpha" }).className).not.toMatch(/sui-tab--muted/);
+    expect(getByRole("tab", { name: "Beta" }).className).toMatch(/sui-tab--muted/);
+  });
+
+  it("draws iconEnd after the label, and icon before it", () => {
+    const { getByRole } = render(() => (
+      <Tabs
+        tabs={[{ id: "a", label: "Alpha", icon: <i data-x="start" />, iconEnd: <i data-x="end" /> }]}
+        activeTab="a"
+        onTabChange={() => {}}
+        orientation="vertical"
+      />
+    ));
+    const tab = getByRole("tab", { name: "Alpha" });
+    const start = tab.querySelector("[data-x=start]")!;
+    const end = tab.querySelector("[data-x=end]")!;
+    const label = Array.from(tab.childNodes).find((n) => n.textContent === "Alpha")!;
+    expect(start.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(label.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
