@@ -25,6 +25,21 @@ import { DEFAULT_CHART_HEIGHT } from "../ScrubChart/helpers";
 // Same disposition, other axis — see FillPaneRailGrid.
 import { NATURAL_GAUGE_WIDTH } from "../RateGauge/geometry";
 // Same disposition — see FixedDialColumn.
+// Same disposition — the dial card's stated rows (the strip variants below).
+import {
+  HEAD_ACTION_GAP,
+  HEAD_ONES_CENTER,
+  STRIP_BUTTON_ROW,
+  STRIP_COUNT_ABOVE,
+  STRIP_COUNT_BELOW,
+  STRIP_COUNT_ROW,
+  STRIP_NAME_TOP,
+  STRIP_READOUT_ROW,
+  STRIP_DIAL_BOTTOM,
+  STRIP_TOTAL_ROW,
+  stripDialTop,
+  stripNameRowHeight,
+} from "../MutationSliders/stripRows";
 import {
   DIAL_COLUMN_WIDTH as DIAL_VIEW_WIDTH,
   VIEW_WIDTH as VIEW_WIDTH_FOR_EMPTY,
@@ -133,26 +148,175 @@ export const DialStack: Component<StackDataProps> = createStack({
   style: DIAL_STACK_STYLE,
 });
 
-// FillDialStack — a `DialStack` that FILLS its card's height (MutationDial
-// `fill`, the approved payroll prototype, owner 2026-12-02): the dial takes
-// what the column leaves, so the rows from the readout down sit at the
-// bottom. `min-height: 0` lets a short card shrink it to the dial's floor.
-const FILL_STYLE = { height: "100%", "min-height": "0", "align-self": "stretch" } as const;
+// FillDialStack — a dial column that FILLS its card's height (MutationDial
+// `fill`, the approved payroll prototype, version 82, owner 2026-12-02): no
+// padding and no gap, because every row under it states its own height and
+// margins (MutationSliders/stripRows.ts), and the dial takes what the rows
+// leave. `min-height: 0` lets a short card shrink it to the dial's floor.
+const FILL_STYLE = {
+  position: "relative",
+  width: `${DIAL_VIEW_WIDTH}px`,
+  "min-width": `${DIAL_VIEW_WIDTH}px`,
+  "max-width": `${DIAL_VIEW_WIDTH}px`,
+  "box-sizing": "border-box",
+  flex: "none",
+  height: "100%",
+  "min-height": "0",
+  "align-self": "stretch",
+} as const;
 
 export const FillDialStack: Component<StackDataProps> = createStack({
   align: "center",
-  gap: "sm",
-  style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),
+  style: FILL_STYLE,
 });
 
-// FillRuledDialStack — a `RuledDialStack` that fills its card's height.
+// FillRuledDialStack — a `FillDialStack` with a dashed rule on its right.
 export const FillRuledDialStack: Component<StackDataProps> = createStack({
   align: "center",
-  gap: "sm",
-  style: /* @__PURE__ */ withStyle(
-    /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),
-    { "border-right": "1px dashed var(--sui-border)" },
-  ),
+  style: /* @__PURE__ */ withStyle(FILL_STYLE, {
+    "border-right": "1px dashed var(--sui-border)",
+  }),
+});
+
+// ── The rows of a filling dial column (MutationSliders/stripRows.ts) ──────
+//
+// StripNameRow / TallStripNameRow — the name row: one or two 16px lines, the
+// name at the TOP of the row and centred. Every card in a strip takes the
+// same one, so the dials share one top.
+const STRIP_NAME_ROW_STYLE = {
+  "margin-top": `${STRIP_NAME_TOP}px`,
+  width: "100%",
+  "max-width": "100%",
+  "min-width": "0",
+  padding: "0 6px",
+  "box-sizing": "border-box",
+  flex: "none",
+} as const;
+
+export const StripNameRow: Component<RowDataProps> = createRow({
+  align: "start",
+  justify: "center",
+  gap: "xs",
+  style: /* @__PURE__ */ withStyle(STRIP_NAME_ROW_STYLE, {
+    height: `${stripNameRowHeight(1)}px`,
+  }),
+});
+
+export const TallStripNameRow: Component<RowDataProps> = createRow({
+  align: "start",
+  justify: "center",
+  gap: "xs",
+  style: /* @__PURE__ */ withStyle(STRIP_NAME_ROW_STYLE, {
+    height: `${stripNameRowHeight(2)}px`,
+  }),
+});
+
+// StripCountRow — the head-count row: 18px, 2px below the name and pulled 5px
+// into the dial's top inset. Its two slots are placed against the dial's
+// line, the column's centre: the count field ENDS `HEAD_ONES_CENTER` right
+// of it, so its ones digit sits on the line, and the action slot (the split
+// button) starts `HEAD_ACTION_GAP` after the field.
+export const StripCountRow: Component<BoxDataProps> = createBox({
+  style: {
+    position: "relative",
+    width: "100%",
+    height: `${STRIP_COUNT_ROW}px`,
+    margin: `${STRIP_COUNT_ABOVE}px 0 ${STRIP_COUNT_BELOW}px`,
+    flex: "none",
+  },
+});
+
+export const StripCountFieldBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "absolute",
+    top: "0",
+    right: `calc(50% - ${HEAD_ONES_CENTER}px)`,
+    height: `${STRIP_COUNT_ROW}px`,
+  },
+});
+
+export const StripCountActionBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "absolute",
+    top: "0",
+    left: `calc(50% + ${HEAD_ONES_CENTER + HEAD_ACTION_GAP}px)`,
+    height: `${STRIP_COUNT_ROW}px`,
+  },
+});
+
+// StripReadoutRow — ONE muted line under the dial, at the row's bottom. The
+// off-range tag takes the line's place when the role is off range.
+export const StripReadoutRow: Component<RowDataProps> = createRow({
+  align: "end",
+  justify: "center",
+  style: {
+    width: "100%",
+    height: `${STRIP_READOUT_ROW}px`,
+    "max-width": "100%",
+    "min-width": "0",
+    flex: "none",
+  },
+});
+
+// StripTotalRow — the total, or the field it is typed in, on one 18px row.
+export const StripTotalRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: {
+    height: `${STRIP_TOTAL_ROW}px`,
+    "max-width": "100%",
+    "min-width": "0",
+    flex: "none",
+  },
+});
+
+// StripFooterRow — the round buttons at the bottom of a 36px row: a 6px gap
+// above the 30px buttons.
+export const StripFooterRow: Component<RowDataProps> = createRow({
+  align: "end",
+  justify: "center",
+  style: { height: `${STRIP_BUTTON_ROW}px`, flex: "none" },
+});
+
+// StripScaleBox / StripScaleTrackStack / TallStripScaleTrackStack — the shared
+// axis of a strip: a 40px column as tall as the cards, its figures in a
+// stretch that starts and ends where the dials do (the two offsets come from
+// stripRows.ts). `TallStripScaleTrackStack` is the stretch beside cards with a
+// two-line name row; `DialScale` picks one from its `nameLines`.
+// The figures sit 2px in from the stretch's ends, so a 14px line is centred
+// on the track's 9px inset.
+export const StripScaleBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "relative",
+    width: "40px",
+    flex: "none",
+    "align-self": "stretch",
+  },
+});
+
+const STRIP_SCALE_TRACK_STYLE = {
+  position: "absolute",
+  left: "0",
+  right: "0",
+  bottom: `${STRIP_DIAL_BOTTOM}px`,
+  padding: "2px 4px 2px 0",
+  "box-sizing": "border-box",
+} as const;
+
+export const StripScaleTrackStack: Component<StackDataProps> = createStack({
+  align: "end",
+  justify: "between",
+  style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, {
+    top: `${stripDialTop(1)}px`,
+  }),
+});
+
+export const TallStripScaleTrackStack: Component<StackDataProps> = createStack({
+  align: "end",
+  justify: "between",
+  style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, {
+    top: `${stripDialTop(2)}px`,
+  }),
 });
 
 // ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover
@@ -265,6 +429,18 @@ export const DialCardStripRow: Component<RowDataProps> = createRow({
 export const DialStripFrame: Component<StackDataProps> = createStack({
   gap: "sm",
   style: { height: "600px", "min-height": "0" },
+});
+
+// FillDialStripFrame — a `DialStripFrame` that FILLS a parent of definite
+// height instead of standing 600px tall (the approved payroll prototype,
+// version 82): its parts 6px apart (`--sui-space-1-5`), the strip taking the
+// height left. Put it in the changes panel; the dials take the spare height.
+export const FillDialStripFrame: Component<StackDataProps> = createStack({
+  style: {
+    height: "100%",
+    "min-height": "0",
+    gap: "var(--sui-space-1-5)",
+  },
 });
 
 // FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height

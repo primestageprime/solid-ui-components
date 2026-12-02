@@ -5,13 +5,13 @@
 // The ONE frame a scenario builder draws its four panels in:
 //
 //   ┌───────────────────────────────────┐  ┐
-//   │ A  the cashflow                   │  │ top half — A over B,
-//   ├───────────────────────────────────┤  │ equal fill cards that
-//   │ B  the series being changed       │  │ hand their charts a height
+//   │ A  the cashflow                   │  │ top half — the rest;
+//   ├───────────────────────────────────┤  │ A over B, equal fill cards
+//   │ B  the series being changed       │  │ that hand their charts a height
 //   ├──────────────────────────┬────────┤  ┘
-//   │ C  the changes           │ D rail │  ┐ bottom half — C takes what
-//   │    (scrolls internally)  │ gauge  │  │ the rail leaves; the rail
-//   └──────────────────────────┴────────┘  ┘ is a stated width
+//   │ C  the changes           │ D rail │  ┐ bottom half — 46%, at least
+//   │    (scrolls internally)  │ gauge  │  │ 384px; C takes what the rail
+//   └──────────────────────────┴────────┘  ┘ leaves; the rail is a stated width
 //
 // It owns NO CSS and renders NO intrinsic element. Every box is a Layout or
 // Surface variant this library already ships — `ViewportColumn`,
@@ -60,8 +60,8 @@
 // see the frame's state, so the page passes the same flag to both. Then A
 // is as tall as its content. Single column: A's slot drops its stated
 // height, and B, C and D move up. Split: A's cell drops `flex: 1 1 0`, and B
-// takes the rest of the top half. The halves stay equal, so C and D do not
-// change. Fullscreen is not affected: the frame's box is `position: fixed`,
+// takes the rest of the top half. The bottom half keeps its height, so C
+// and D do not change. Fullscreen is not affected: the frame's box is `position: fixed`,
 // so the slot's height does not hold it, and entering fullscreen expands
 // the frame (`onCollapsedChange(false)`).
 // A's slot and cell are `sizeMotion` Stacks, so the panels below ease up
@@ -100,6 +100,7 @@ import {
   type RailWidth,
   C_STACKED_HEIGHT,
   D_STACKED_HEIGHT,
+  LOWER_HALF_CSS_HEIGHT,
   STACKED_CHART_HEIGHT,
   builderBoardLayoutFor,
   builderBoardStackedRects,
@@ -178,6 +179,14 @@ const HalfFillCellA = createStack({
   gap: "xs",
   sizeMotion: true,
   style: { flex: "1 1 0", "min-height": "0" },
+});
+
+/** The bottom half (split): 46% of the column less the gutter, at least
+ *  `LOWER_HALF_FLOOR` (geometry.ts, `lowerHalfHeight`). It does not grow or
+ *  shrink, so the top half, `flex: 1 1 0`, takes exactly the rest. */
+const LowerHalfColumn = createStack({
+  gap: "xs",
+  style: { flex: "0 0 auto", "min-height": "0", height: LOWER_HALF_CSS_HEIGHT },
 });
 
 export const BuilderBoard: Component<BuilderBoardProps> = (rawProps) => {
@@ -271,16 +280,17 @@ export const BuilderBoard: Component<BuilderBoardProps> = (rawProps) => {
           </HalfFillColumn>
         </HalfFillColumn>
 
-        {/* THE BOTTOM HALF: the pane takes what the rail leaves. The grid's two
+        {/* THE BOTTOM HALF, 46% of the column (at least 384px; geometry.ts):
+          the pane takes what the rail leaves. The grid's two
           tracks ARE the two cards — a card is a grid item, not a card inside a
           box inside a row — and its `minmax(0, 1fr)` row is what lets the
           cards be shorter than their content. */}
-        <HalfFillColumn data-builder-board-half="bottom">
+        <LowerHalfColumn data-builder-board-half="bottom">
           <Rail>
             {cardC()}
             {cardD()}
           </Rail>
-        </HalfFillColumn>
+        </LowerHalfColumn>
       </Show>
     </ViewportColumn>
   );

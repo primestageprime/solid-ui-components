@@ -32,6 +32,7 @@ import {
   arrowPath,
   bandFor,
   MIN_DIAL_HEIGHT,
+  MIN_FILL_DIAL_HEIGHT,
   deltaLabelOf,
   deltaOf,
   dialHeightFor,
@@ -741,8 +742,8 @@ describe("filling the container's height", () => {
   });
 
   it("lengthens the TRACK with the height", () => {
-    expect(trackBottomOf(260)).toBe(248);
-    expect(trackBottomOf(600)).toBe(588);
+    expect(trackBottomOf(260)).toBe(251);
+    expect(trackBottomOf(600)).toBe(591);
     // The inset at each end is fixed, so the track grows by the whole gain.
     expect(trackBottomOf(600) - trackBottomOf(260)).toBe(340);
   });
@@ -871,6 +872,13 @@ describe("the CSS mirrors the canvas", () => {
     );
     expect(cssFloor).toBe(MIN_DIAL_HEIGHT);
     expect(dialHeightFor(50)).toBe(cssFloor);
+  });
+
+  it("floors a FILLING slider at the same height in the CSS and here", () => {
+    const fillFloor = Number(
+      /--sui-marked-slider-fill-min-height:\s*(\d+)px/.exec(css)?.[1],
+    );
+    expect(fillFloor).toBe(MIN_FILL_DIAL_HEIGHT);
   });
 
   // THE TOP OF THE FILL CHAIN now belongs to a LAYOUT VARIANT, because the row

@@ -26,7 +26,7 @@ import {
 } from "solid-js";
 import {
 	CardSelectButton,
-	GlyphSlotGhostButton,
+	CountSlotGhostButton,
 	RoundIconButton,
 	SmallPrimaryButton,
 } from "../../src/components/Button";
@@ -42,6 +42,8 @@ import {
 	ClusterRow,
 	Column,
 	DialStripFrame,
+	FillDialStripFrame,
+	GrowBox,
 } from "../../src/components/Layout";
 import {
 	MUTATION_SLIDER_DEFAULT_LABELS as LABELS,
@@ -302,7 +304,11 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 		setSelected([]);
 	};
 
-	const roleColumn = (c: Accessor<Card>, r: Accessor<Role>): JSX.Element => {
+	const roleColumn = (
+		c: Accessor<Card>,
+		r: Accessor<Role>,
+		view: DialStripView,
+	): JSX.Element => {
 		const editable = (): boolean => !r().struck && !c().struck;
 		const off = (): boolean => r().pay < r().lo || r().pay > r().hi;
 		return (
@@ -325,6 +331,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				selected={false}
 				fill
 				nameWrap
+				nameLines={view.nameLines}
 				readOnly={!editable()}
 				nameAction={{
 					label: `Rename ${r().name}`,
@@ -355,14 +362,14 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 					)
 				}
 				countAction={
-					<GlyphSlotGhostButton
+					<CountSlotGhostButton
 						aria-label={`Split one person off ${r().name}`}
 						title="Split one person off into a role of their own"
 						disabled={!editable()}
 						onClick={() => split(c(), r())}
 					>
 						<Icon name="split" size="sm" />
-					</GlyphSlotGhostButton>
+					</CountSlotGhostButton>
 				}
 				flag={
 					off() && editable() ? (
@@ -417,6 +424,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				selected={false}
 				fill
 				nameWrap
+				nameLines={view.nameLines}
 				readOnly
 				nameAction={{
 					label: `Rename ${c().name}`,
@@ -485,7 +493,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 							)
 						}
 					/>
-					<Index each={c().roles}>{(r) => roleColumn(c, r)}</Index>
+					<Index each={c().roles}>{(r) => roleColumn(c, r, view)}</Index>
 				</SelectableDialCardSurface>
 			}
 		>
@@ -493,7 +501,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				{groupColumn(c, view)}
 				<Index each={c().roles}>
 					{(r) => (
-						<SlideReveal when={view.rolled}>{roleColumn(c, r)}</SlideReveal>
+						<SlideReveal when={view.rolled}>{roleColumn(c, r, view)}</SlideReveal>
 					)}
 				</Index>
 				<SlideReveal when={view.rolled}>
@@ -544,12 +552,14 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 	};
 
 	return (
-		<DialStripFrame>
+		<FillDialStripFrame>
 			<ClusterRow>
-				<TextSublabel>
-					{k(totalOf(cards().flatMap(live)))} a year ·{" "}
-					{headsOf(cards().flatMap(live))} heads
-				</TextSublabel>
+				<GrowBox>
+					<TextSublabel>
+						{k(totalOf(cards().flatMap(live)))} a year ·{" "}
+						{headsOf(cards().flatMap(live))} heads
+					</TextSublabel>
+				</GrowBox>
 				<Show when={selected().length >= 2}>
 					<SmallPrimaryButton onClick={group}>
 						Group {selected().length} roles
@@ -570,8 +580,8 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 			<DialCardStrip
 				cards={cards()}
 				card={card}
-				height={height()}
 				nameWrap
+				namesOf={(c) => [c.name, ...c.roles.map((r) => r.name)]}
 				onZoom={setZoomed}
 				scale={{
 					high: k(domain()[1]),
@@ -619,7 +629,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 					/>
 				)}
 			</Show>
-		</DialStripFrame>
+		</FillDialStripFrame>
 	);
 };
 
@@ -748,7 +758,9 @@ export const DialCardStripShowcase: Component = () => (
 			states.
 		</p>
 		<Column>
-			<PayrollStripScreen start={START_STATES[3]?.start ?? []} />
+			<DialStripFrame>
+				<PayrollStripScreen start={START_STATES[3]?.start ?? []} />
+			</DialStripFrame>
 		</Column>
 	</div>
 );

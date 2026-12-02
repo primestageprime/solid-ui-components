@@ -141,6 +141,21 @@ export const GlyphSlotGhostButton: Component<ButtonDataProps> = createButton({
   style: { height: "24px", "line-height": "1" },
 });
 
+// Count-slot ghost button — the 18×18 glyph button beside a dial card's head
+// count (a role's split button, the approved payroll prototype, version 82,
+// owner 2026-12-02): as tall as the count row, so it never moves the row.
+export const CountSlotGhostButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  style: {
+    width: "18px",
+    height: "18px",
+    "min-width": "18px",
+    padding: "0",
+    "line-height": "1",
+  },
+});
+
 // Reserved glyph slot — a `GlyphSlotGhostButton` that HOLDS ITS SPACE AND DOES
 // NOTHING (`visibility: hidden`). For the state where the consumer supplied no
 // action: removing the button would shorten the column and move every
