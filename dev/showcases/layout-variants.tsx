@@ -28,6 +28,9 @@ import {
   SpacedStack,
   ConversationStack,
   PaddedStack,
+  DividedHeaderStack,
+  StickyPaneHeader,
+  FrostedStickyPaneHeader,
   GrowColumn,
   GrowStack,
   WrapItemStack,
@@ -193,6 +196,21 @@ const COLUMNS: VariantSpec[] = [
     name: "PaddedStack",
     note: "a stack with its own inset",
     Variant: PaddedStack,
+  },
+  {
+    name: "DividedHeaderStack",
+    note: "a side pane's header: 12px inset and a faint line under it",
+    Variant: DividedHeaderStack,
+  },
+  {
+    name: "StickyPaneHeader",
+    note: "sticks to the top of a centre pane over its padding (solid)",
+    Variant: StickyPaneHeader,
+  },
+  {
+    name: "FrostedStickyPaneHeader",
+    note: "the same in the frame colour with a blur, for a transparent layout",
+    Variant: FrostedStickyPaneHeader,
   },
   {
     name: "GrowColumn",
