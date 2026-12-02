@@ -65,6 +65,10 @@
 // edge through one custom property, the same data-driven placement Kobalte
 // gives the thumb.
 //
+// THE DOMAIN GLIDES (owner, 2026-12-02): when `domain` changes, the DRAWING
+// eases to it over ~260ms (glide.ts); Kobalte and every emitted value use the
+// new domain at once. A drag never glides.
+//
 // Everything positional lives in geometry.ts, which is pure and prints as a
 // table (geometry.test.ts).
 // ============================================
@@ -75,6 +79,7 @@ import {
   Index,
   Show,
   createMemo,
+  createSignal,
   mergeProps,
   onCleanup,
   onMount,
@@ -90,6 +95,7 @@ import {
   reachOf,
   settle,
 } from "./geometry";
+import { createGlide } from "./glide";
 import { Marks } from "./marks";
 import "./MarkedSlider.css";
 
@@ -253,6 +259,24 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
       height(),
     );
 
+  /** Whether a pointer drag is in progress: the drawing must not glide. */
+  const [dragging, setDragging] = createSignal(false);
+  /** The domain the MARKS are drawn on: `domain`, glided (glide.ts). */
+  const drawnDomain = createGlide(() => props.domain, dragging);
+  /** The marks and the caps, on the drawn domain. */
+  const drawn = (): DialGeometry =>
+    dialGeometry(
+      drawnDomain(),
+      {
+        id: "",
+        label: props.label,
+        old: props.prior,
+        value: props.value,
+        range: props.range,
+      },
+      height(),
+    );
+
   /**
    * Whether the entity is removed, as a MEMO that changes only when that
    * answer changes. Kobalte's thumb registers itself in an effect that reads
@@ -342,7 +366,16 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
     // CAPTURE, so it fires before Kobalte's own pointerdown sends the first
     // value of the drag.
     const onPointerDown = (event: PointerEvent): void => {
-      if (!onCap(event)) props.onDragStart?.();
+      if (onCap(event)) return;
+      setDragging(true);
+      const release = (): void => {
+        setDragging(false);
+        document.removeEventListener("pointerup", release, true);
+        document.removeEventListener("pointercancel", release, true);
+      };
+      document.addEventListener("pointerup", release, true);
+      document.addEventListener("pointercancel", release, true);
+      props.onDragStart?.();
     };
     el.addEventListener("pointerdown", onPointerDown, true);
     onCleanup(() => el.removeEventListener("pointerdown", onPointerDown, true));
@@ -386,7 +419,7 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
       getValueLabel={() => props.valueText ?? String(dial().clampedValue ?? "")}
     >
       <Marks
-        dial={dial()}
+        dial={drawn()}
         deltaLabel={props.deltaLabel ?? null}
         priorLabel={props.priorLabel ?? null}
         priorText={props.priorText ?? null}
@@ -428,8 +461,8 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
                 style={{
                   "--sui-marked-slider-cap-y": `${
                     edge() === "max"
-                      ? dial().band.y
-                      : dial().band.y + dial().band.height
+                      ? drawn().band.y
+                      : drawn().band.y + drawn().band.height
                   }px`,
                 }}
                 // Kobalte listens on the TRACK, which is a sibling, but a
