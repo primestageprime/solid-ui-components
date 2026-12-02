@@ -27,9 +27,9 @@ const PLANS: DropdownItem[] = [
   { id: "custom", label: "Custom (contact us)", disabled: true },
 ];
 
-/** The same list, with each refused row saying why. `reason` renders as the
- *  row's `title` for a mouse user and as an `aria-describedby` target for a
- *  screen reader. Team carries one while staying available. */
+/** The same list, with each refused row saying why. `reason` shows in a
+ *  Tooltip at once on hover and on keyboard focus, and as an
+ *  `aria-describedby` target for a screen reader. Team carries one while staying available. */
 const EXPLAINED_PLANS: DropdownItem[] = [
   { id: "starter", label: "Starter", color: "#22d3ee", shape: "circle" },
   {
@@ -148,10 +148,10 @@ export const DropdownShowcase: Component = () => {
       <div class="example-group">
         <h3>reason — say why a row is refused</h3>
         <p class="text-meta">
-          An item with <code>reason</code> carries it as the row's{" "}
-          <code>title</code>, so hovering Scale or Custom reads the refusal, and
-          as an <code>aria-describedby</code> target, so a screen reader
-          announces it as well. Team shows that a reason does not need{" "}
+          An item with <code>reason</code> shows it in a <code>Tooltip</code> at
+          once, so hovering or arrowing to Scale or Custom reads the refusal,
+          and carries it as an <code>aria-describedby</code> target, so a screen
+          reader announces it as well. Team shows that a reason does not need{" "}
           <code>disabled</code>. Click a refused row and{" "}
           <code>onDisabledSelect</code> reports the pick — no{" "}
           <code>onChange</code> fires and the menu stays open, so a consumer can

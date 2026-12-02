@@ -9,6 +9,12 @@
 - `npm run new:component` regenerates `catalog.json` and `catalog-index.md`. A stale catalog was the largest cause of CI failures (22 of 43), and nothing held `catalog-index.md` fresh although it ships to consumers in the npm package.
 - The `npm run new:component` Primitive template builds its class list with a conditional template instead of `["sui-x", local.class].filter(Boolean).join(" ")`. The chain raised `collectionMethodCalls` and `dotChains` by one each, so every scaffolded Primitive broke the ratchet at birth. A scaffold now reports `health: no metric moved`.
 
+## 0.281.0 — 2026-12-02
+
+### Changed
+
+- `Dropdown`: a row's `reason` shows in a SUI `Tooltip` that opens at once on hover and on keyboard focus, on a disabled row too. The row no longer carries the reason as a native `title`, because the browser's title delay is too slow. The `aria-describedby` screen-reader text stays. `Dropdown` now composes `Tooltip`, so it is Composite (Depth 2). `DirtyComboBox` rows get the same tooltip.
+
 ## 0.280.0 — 2026-12-02
 
 ### Fixed
@@ -32,6 +38,10 @@
 - `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
 
 ## 0.278.0 — 2026-12-02
+
+### Added
+
+- `Sparkline` and `RangedSparkline`: `derivedCount?: number` (default 0). The first `derivedCount` values are derived, not measured, and draw as a dashed muted line that joins the solid line with no gap. Line mode only. The area wash still follows the full line.
 
 ### Changed
 
