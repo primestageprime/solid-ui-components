@@ -11,6 +11,7 @@
 }
 
 .sui-bottom-tab-bar__tab {
+  position: relative;
   min-height: 48px;
   display: flex;
   flex-direction: column;
@@ -36,6 +37,36 @@
 
 .sui-bottom-tab-bar__tab[aria-current="page"] {
   color: var(--sui-accent);
+}
+
+/* The current tab's bar lies on the rail's top border, over its 4px padding. */
+.sui-bottom-tab-bar__tab[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 38px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: var(--sui-accent);
+}
+
+/* On the icon's top right corner; the count does not shift the icon or label. */
+.sui-bottom-tab-bar__badge {
+  position: absolute;
+  top: 2px;
+  left: calc(50% + 6px);
+  min-width: 16px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--sui-accent);
+  color: var(--sui-on-accent);
+  font-family: var(--sui-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
 }
 
 .sui-bottom-tab-bar__icon {

@@ -286,6 +286,14 @@
   inset: 0;
   overflow: hidden;
 }
+/* A phone browser's address bar covers the end of a 100vh box, and a pinned
+   shell cannot scroll to it, so a bottom tab bar would be out of reach. dvh
+   follows the visible height; browsers without it keep 100vh. */
+@supports (height: 1dvh) {
+  .app-shell--fixed {
+    height: 100dvh;
+  }
+}
 
 .app-header {
   display: flex;

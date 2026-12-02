@@ -5483,7 +5483,7 @@
     "showcase": "#/bottom-tab-bar",
     "since": null,
     "file": "src/components/BottomTabBar/BottomTabBar.tsx",
-    "line": 73
+    "line": 92
   },
   {
     "name": "createBox",
