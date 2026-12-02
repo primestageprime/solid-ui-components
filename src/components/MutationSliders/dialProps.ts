@@ -107,6 +107,14 @@ export interface MutationDialProps {
    */
   onReset?: () => void;
   /**
+   * The column FILLS its card's height (the approved payroll prototype,
+   * owner 2026-12-02): the dial takes the height the column leaves and is
+   * drawn at its own measured height, so the rows from the readout down sit
+   * at the bottom. `height` is then only the first frame's. Omitted, the
+   * column is as tall as its parts and the dial is drawn at `height`.
+   */
+  fill?: boolean;
+  /**
    * The big figure, ALREADY FORMATTED, when it is not `format(value)`: a
    * role's yearly total (heads × pay, the approved payroll prototype, owner
    * 2026-12-02). It is also what the field shows to edit, and what `onType`

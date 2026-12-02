@@ -72,6 +72,8 @@ import {
   DialFigureStack,
   DialMathStack,
   DialStack,
+  FillDialStack,
+  FillRuledDialStack,
   FlagLineRow,
   HiddenSlotBox,
   ShownSlotBox,
@@ -122,8 +124,17 @@ const linkMark = (): JSX.Element => <Icon name="link" size="sm" />;
  * slot.
  */
 export const MutationDial: Component<MutationDialProps> = (props) => {
+  /**
+   * The slider's own measured height, used in place of `height` when the
+   * column FILLS its card: the dial then takes what the column leaves.
+   */
+  const [measured, setMeasured] = createSignal<number | null>(null);
+  const height = (): number => {
+    const own = measured();
+    return props.fill === true && own !== null ? own : props.height;
+  };
   const dial = (): DialGeometry =>
-    dialGeometry(props.domain, props.entity, props.height);
+    dialGeometry(props.domain, props.entity, height());
 
   /**
    * Every figure this column prints, decided in readouts.ts so each mode
@@ -260,7 +271,15 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
 
   return (
     <Dynamic
-      component={props.ruled === true ? RuledDialStack : DialStack}
+      component={
+        props.fill === true
+          ? props.ruled === true
+            ? FillRuledDialStack
+            : FillDialStack
+          : props.ruled === true
+            ? RuledDialStack
+            : DialStack
+      }
       ref={(el: HTMLElement) => (column = el)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -363,7 +382,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       <Show
         when={props.empty === undefined}
         fallback={
-          <DialEmptyBox style={{ height: `${props.height}px` }}>
+          <DialEmptyBox style={{ height: `${height()}px` }}>
             <DialEmptyText>{props.empty}</DialEmptyText>
           </DialEmptyBox>
         }
@@ -373,7 +392,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         range={dial().range}
         value={props.entity.value}
         prior={props.entity.old}
-        height={props.height}
+        height={height()}
         snap={props.snap}
         dragStep={props.dragStep}
         keyStep={props.keyStep}
@@ -389,7 +408,10 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         priorLine={props.readout === "line"}
         active={props.selected}
         readOnly={props.readOnly}
-        onMeasure={props.onMeasure}
+        onMeasure={(h) => {
+          setMeasured(h);
+          props.onMeasure(h);
+        }}
         onDragStart={() => props.onDragStart?.()}
         onRangeEdge={props.onRangeEdge}
         onChange={(value) => props.onMove(value)}

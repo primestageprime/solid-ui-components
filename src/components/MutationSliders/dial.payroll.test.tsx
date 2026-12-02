@@ -119,3 +119,27 @@ describe("MutationDial countAction", () => {
     expect(screen.getByText("Split").parentElement?.style.visibility).toBe("");
   });
 });
+
+describe("MutationDial fill", () => {
+  it("stands in a column that fills its card", () => {
+    const { container } = render(() => <MutationDial {...base} fill />);
+    const column = container.firstElementChild as HTMLElement | null;
+    expect(column?.style.height).toBe("100%");
+  });
+
+  it("draws the dial at its own measured height once it has one", async () => {
+    const { container } = render(() => <MutationDial {...base} fill />);
+    const svg = () => container.querySelector(".sui-marked-slider__marks");
+    expect(svg()?.getAttribute("viewBox")).toBe("0 0 88 264");
+    const slider = container.querySelector(".sui-marked-slider");
+    if (slider === null) throw new Error("no slider");
+    await sizer.resize(slider, { width: 88, height: 400 });
+    expect(svg()?.getAttribute("viewBox")).toBe("0 0 88 400");
+  });
+
+  it("keeps the content-height column without it", () => {
+    const { container } = render(() => <MutationDial {...base} />);
+    const column = container.firstElementChild as HTMLElement | null;
+    expect(column?.style.height).toBe("");
+  });
+});
