@@ -1,0 +1,105 @@
+# SUI consumer guide for agents
+
+Read this file before you write or change UI code in an app that uses
+solid-ui-components (SUI). It applies to jtf-ui, thorcasting-ui, amygdala-ui,
+dside-ui, diddit-ui and every other app that depends on SUI.
+
+This file ships inside the SUI package. Your copy matches the SUI version
+that the app has installed. Find it at one of these paths:
+
+- `node_modules/solid-ui-components/CONSUMER_AGENT_GUIDE.md` (apps that link
+  SUI as `solid-ui-components`)
+- `node_modules/@primestageprime/solid-ui-components/CONSUMER_AGENT_GUIDE.md`
+  (apps that install it from the registry)
+
+This guide is for work in an app. For work inside the SUI repo, read SUI's
+`CLAUDE.md` and `AGENT_GUIDE.md`.
+
+## 1. The rule
+
+**All visual decisions live in SUI. The app supplies data and callbacks only.**
+
+An app screen composes curried SUI components and passes them data props
+(`children`, `value`, `onClick`, `rows`). An app screen does not decide how
+anything looks.
+
+Do not add any of these in the app:
+
+- A new `.css` file, or new rules in an existing `.css` file.
+- An inline `style={...}` prop.
+- A hard-coded colour (`#1a1a1a`, `rgb(...)`, `hsl(...)`). Colours come from
+  the theme's `--sui-*` variables, and only SUI components read them.
+- A visual or layout prop at render time (`padding`, `gap`, `size`,
+  `variant`, `bg`) on a curried component.
+- Raw HTML or SVG that draws something a SUI component can draw.
+- A third-party UI primitive (a date picker, a chart, a dialog) used
+  directly.
+
+```tsx
+// WRONG: the app decides how the card looks
+<div style={{ display: "flex", gap: "8px", background: "#1a1a1a" }}>
+  <span style={{ "font-weight": "bold" }}>{value}</span>
+</div>
+
+// RIGHT: the app composes SUI and passes data
+<CompactCard>
+  <TextValue>{value}</TextValue>
+</CompactCard>
+```
+
+## 2. Before you write JSX
+
+1. Find the SUI component that does the job. Search
+   `catalog-index.md`, next to this file. It has one line per component, with
+   its depth and tags. Search by what the component shows and does, not by
+   the name you expect.
+2. Use the component with the highest depth that covers the need. Use a
+   table before table parts, and a card before card parts.
+3. Read its props in `dist/index.d.ts` or in the component's own `.d.ts`
+   file under `dist/components/`.
+4. List the components you chose before you write the screen.
+
+## 3. When SUI has no component for the job
+
+Do not build it in the app. Do not copy a SUI component into the app and
+change it.
+
+1. Stop and tell the user what is missing, in three lines: what the screen
+   must show, which SUI component comes nearest, and why that component
+   cannot do it.
+2. Wait for the user's decision. A new SUI component, variant, size or prop
+   needs approval from the SUI owner.
+3. After approval, make the change in the SUI repo, on a branch off
+   `origin/main`. Follow SUI's `CLAUDE.md` there: the `/workshop`,
+   `/sui-build` or `/promote` and `/ship` skills own that work.
+4. Use the new export in the app only after the SUI change merges.
+
+A test, a story or a showcase is not a consumer. Only a shipping app screen
+justifies a new SUI variant.
+
+## 4. The app's styling check
+
+Each app that adopts this guide runs a styling check. The check counts
+inline `style` props, hard-coded colours and CSS files. It compares the
+counts against a baseline file. It fails when a count goes up or when a new
+`.css` file appears.
+
+- If the check fails on your change, remove the styling and use SUI. Do not
+  raise the baseline to make the check pass.
+- If your change removes styling, the check tells you to lower the baseline.
+  Lower it in the same commit.
+- Old styling in the app is debt, not an example. Do not copy it.
+
+## 5. Theming
+
+The app imports one SUI theme CSS file at its root. That import is the only
+SUI CSS the app touches. To change a colour, a font or a spacing value,
+change the theme in SUI.
+
+## 6. Report
+
+When you finish UI work in an app, report:
+
+- The SUI components you used.
+- Each SUI gap you found, and the decision the user made about it.
+- Any styling you left in the app, and why.
