@@ -1,0 +1,73 @@
+---
+name: design-system
+description: Use the SUI design systems in `design-system/` (one per theme). Use when you design or mock a screen with SUI; when you change, add or regenerate a theme, `Text.css`, `DESIGN_LANGUAGE.md` or a component preview; or when someone asks to publish a theme as a Claude "Design System" artifact.
+---
+
+# SUI design systems
+
+`design-system/<theme>/` holds one generated design system per theme in
+`src/themes/manifest.ts`. `npm run design-system` writes every file in it.
+
+**The repo is the only source.** The team uses more than one Claude account,
+and an account cannot see another account's artifacts. So:
+
+- Edit the sources, never a generated file.
+- A copy in a Claude account is a read-only view. Publish it again after each
+  change.
+- Write nothing about the design system into Claude memory or an account.
+
+`docs/design-system.md` is the full guide. Each branch below names the section
+that holds its steps. Pick the branch, follow that section, and stop only when
+the branch's completion criterion holds.
+
+## Branch 1: design or build a screen
+
+Follow § *Use it to design or build a screen*.
+
+1. Ask which theme the screen targets, if the request does not say. Default to
+   the theme the consuming app ships.
+2. Read `design-system/<theme>/README.md` and `tokens.json` before you choose a
+   colour, a size or a component.
+3. Find components with `npm run find -- "<need>"`. Use curried public
+   variants only.
+4. Check the design in every other theme folder. Users switch themes at run
+   time.
+
+**Done when:** every colour and size in the screen is a token name, every
+component is a public SUI export, and you named the themes you checked.
+
+## Branch 2: change a source, or add a theme or preview
+
+Follow § *Regenerate it*, § *Add a theme* or § *Add a component family preview*.
+
+1. Make the source change.
+2. Run `npm run design-system`. It runs `build:client` first, so `bundle.css`
+   gets the current component CSS.
+3. Run `npm run design-system` again. The second run must change nothing.
+4. Open `design-system/<theme>/gallery.html` for each affected theme and check
+   each preview.
+5. Commit the source change and the regenerated `design-system/` in one
+   commit.
+
+**Done when:** the second run leaves `git status design-system/` unchanged,
+and the commit holds both the source and the generated files.
+
+## Branch 3: publish a theme to a Claude account
+
+Follow § *Publish a copy to your own Claude account*. The guide gives the
+rule. These are the mechanics:
+
+1. Run `npm run design-system`, so the copy matches the repo.
+2. Call the Artifact tool's `quickstart` with `intent: "other"`, then list the
+   types and find the "Design System" type.
+3. To update an existing copy, read that artifact first, then publish to its
+   URL. To make a new copy, create it from the Design System type.
+4. Publish every file under `design-system/<theme>/` at `project/<path>`. For
+   example, `tokens.json` goes to `project/tokens.json`, and
+   `components/Button/preview.html` goes to
+   `project/components/Button/preview.html`. The index `design-system.json`
+   already points its readme at `project/README.md`.
+5. Write nothing into the repo.
+
+**Done when:** the artifact lists every file of the theme folder under
+`project/`, and you gave the person its link.

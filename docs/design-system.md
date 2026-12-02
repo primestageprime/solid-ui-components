@@ -2,6 +2,8 @@
 
 `design-system/` describes SUI as a set of design systems, one per theme: tokens, visual rules and component previews. Agents and people read it before they design or build a screen.
 
+In Claude Code, the `design-system` skill (`.claude/skills/design-system/SKILL.md`) runs each task below. Ask for the task; you do not need to remember the steps.
+
 **The invariant: the repo is the only source.** `npm run design-system` generates every file in `design-system/` from the source. Nobody edits a generated file, and nobody keeps a design system in a Claude account as the source. The team uses more than one Claude account, and an account cannot see another account's artifacts. A copy in an account is a disposable view of the repo.
 
 ## How theming works
