@@ -6,6 +6,10 @@
 
 ### Added
 
+- `BottomSheet` `fill`: the sheet opens to its full height and its body does not scroll, so one child fills it and scrolls its own parts (two lists side by side).
+
+### Added
+
 - `AppBar` `nav.menuQuery`: while that media query matches, the nav is a hamburger menu at the bar's right end, each group's pages under its heading.
 - `GroupedChipPicker` `sections` (and `allLabel`): every group as its own headed section with its box and count, no group row. For a picker in a bottom sheet.
 - `Panel` `frame={false}`: no border, background, padding or corner decoration. The content runs to the panel's edges.
