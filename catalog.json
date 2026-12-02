@@ -819,7 +819,7 @@
     "showcase": "#/app-bar",
     "since": "0.225.0",
     "file": "src/components/AppBar/AppBar.tsx",
-    "line": 84
+    "line": 124
   },
   {
     "name": "AppHeader",
@@ -7151,7 +7151,7 @@
     "showcase": null,
     "since": "0.54.0",
     "file": "src/components/Panel/Panel.tsx",
-    "line": 110
+    "line": 120
   },
   {
     "name": "createIcon",
@@ -7784,7 +7784,7 @@
     "showcase": null,
     "since": "0.54.0",
     "file": "src/components/Panel/Panel.tsx",
-    "line": 110
+    "line": 120
   },
   {
     "name": "createParticipantAvatar",
@@ -15122,7 +15122,7 @@
     "showcase": "#/grouped-chip-picker",
     "since": "0.265.0",
     "file": "src/components/GroupedChipPicker/GroupedChipPicker.tsx",
-    "line": 148
+    "line": 300
   },
   {
     "name": "GroupedMutationSliders",
@@ -25412,7 +25412,7 @@
     "showcase": "#/sparkline",
     "since": "0.105.0",
     "file": "src/components/Sparkline/Sparkline.tsx",
-    "line": 112
+    "line": 120
   },
   {
     "name": "SparseTimelineBar",
