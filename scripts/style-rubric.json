@@ -247,6 +247,9 @@
     ],
     "dev/showcases/dag-chart.tsx": [
       "cssvar"
+    ],
+    "dev/showcases/workshop/payroll-dial-strip.tsx": [
+      "measured"
     ]
   }
 }

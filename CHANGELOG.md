@@ -2,6 +2,45 @@
 
 ## Unreleased
 
+## 0.277.0 — 2026-12-02
+
+### Added
+
+- `DialCardStrip` fills the height its parent gives it (the approved payroll prototype, version 82). No card has a fixed height, the dials take the spare height, and the strip scrolls sideways only. New optional `namesOf(card)`: every card gets one name-row height, as `view.nameLines`: two lines when any name is drawn wider than the name row (measured in the page with the name label's font, again when the strip's size changes), else one. Before the strip is laid out, a name longer than 14 characters counts as two lines. The shared axis starts and ends where the dials do. `height` is now optional and not read.
+- `MutationDial` `fill` lays out the card in stated rows (`MutationSliders/stripRows.ts`): the name row (`nameLines`, new, 1 or 2 lines of 16px), an 18px head-count row with the ones digit on the dial's line, the dial (at least 96px), ONE 16px readout line, an 18px total and a 36px button row. A `flag` (OFF RANGE) replaces the readout line, so there is no separate flag row.
+- `DialTotalText`: the 14px bold total of a dial card, the same on a role card and a group card. `SliderField` `size="total"` is its typed twin, 18px tall.
+- `StripReadoutText`, `CountSlotGhostButton` (18×18, for a split button), `FillDialStripFrame`, `DialScale` `fill` and `nameLines`, `MarkedSlider` `fill` (no basis, a 96px floor), and the strip row Layout variants (`StripNameRow`, `TallStripNameRow`, `StripCountRow`, `StripCountFieldBox`, `StripCountActionBox`, `StripReadoutRow`, `StripTotalRow`, `StripFooterRow`, `StripScaleBox`, `StripScaleTrackStack`).
+
+### Changed
+
+- `BuilderBoard`: the bottom half (C changes + D rail) is now max(384px, 46% of the board less the gutter); the top half takes the rest. Before, the halves were equal. This changes every builder tab.
+- `MarkedSlider`: the track inset at each end is 9px, not 12px.
+- The strip card surfaces (`StripDialCardSurface`, `SelectableDialCardSurface`) have 4px padding.
+- `HeadCountInput` and `HeadCountText` are 18px tall.
+
+## 0.276.0 — 2026-12-02
+
+### Fixed
+
+- `Button` `fill`: the content's child now grows to the button's width (`flex: 1 1 auto; min-width: 0`). In 0.275.0 the child stayed a shrinking flex item, so the `BreakdownRow` parts bar still had 0px width.
+
+## 0.275.0 — 2026-12-02
+
+### Fixed
+
+- `BreakdownRow`: the parts bar had 0px width, and the value and share sat right after the name. `RowToggleButton` now bakes the new `Button` `fill` override: the content span fills the button, left-aligned, so the row's grid gets the whole width.
+
+## 0.274.0 — 2026-12-02
+
+### Added
+
+- Six composites for a page of balances, all data + handlers only: `SignedText` (`SignedChangeLine`, `SignedShare`, `toneOfSign`), `ProportionBar` (`HeadlineProportionBar`, `CompactProportionBar`), `StatHeadline`, `BalanceTile`, `RangedSparkline`, and `BreakdownRow`.
+- `Sparkline` `area`: a light wash of the line's colour under the line. New factory `createSparkline` and curried variant `AreaSparkline` (fill width, 80px, area).
+- `Surface` `edgeColor` (data): a 4px left edge in that colour.
+- `Legend` item `tone: "danger"`: an owed item, drawn as danger text with no swatch.
+- `StackedProgressBar` factory `createStackedProgressBar` and curried variants `ProportionStrip` (16px) and `ThinProportionStrip` (10px).
+- Text variants `HeadlineFigure`, `BalanceFigure`, `ChangeLine`, `TabularBody`; Layout variants `BreakdownRowGrid`, `BreakdownLinesStack`; Surface variant `FlushCardSurface`; Button variant `RowToggleButton`.
+
 ## 0.273.0 — 2026-12-02
 
 ### Added

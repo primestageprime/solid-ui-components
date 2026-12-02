@@ -33,6 +33,10 @@
   filter: brightness(1.2);
 }
 
+.sui-legend__item--danger {
+  color: var(--sui-danger);
+}
+
 .sui-legend__swatch {
   display: inline-block;
   width: var(--sui-legend-swatch-size);

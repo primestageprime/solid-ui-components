@@ -27,6 +27,14 @@
 // the amount you press to type (warning colour when off range), the flag
 // line, then round Reset and Remove buttons.
 //
+// FILLING (`fill`, the approved payroll prototype, version 82, owner
+// 2026-12-02): no padding and no gap; every row states its height
+// (stripRows.ts) and the dial takes the rest — the name row (1 or 2 lines,
+// `nameLines`), the 18px count row with the ones digit on the dial's line,
+// the dial, ONE muted line (the `flag` replaces it), the 18px total, and the
+// buttons at the bottom of a 36px row. The name lives in dialName.tsx, and
+// everything under the dial in dialFoot.tsx.
+//
 // Lowercase filename ON PURPOSE, the same disposition as geometry.ts and
 // BandRail/bands.tsx: `isEntryPath` in scripts/render-coverage.mjs matches any
 // PascalCase `.tsx` under src/components/, so a `MutationDial.tsx` here would
@@ -54,55 +62,45 @@
 import {
   type Component,
   type JSX,
-  Index,
   Show,
   createSignal,
-  onMount,
 } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
   ColumnToggleButton,
   GlyphSlotGhostButton,
-  PressableLabelButton,
   ReservedGlyphSlotButton,
 } from "../Button";
 import { Icon } from "../Icon";
 import {
-  AmountSlotRow,
   CountSlotBox,
   DialEmptyBox,
-  DialFigureStack,
-  DialMathStack,
   DialStack,
   FillDialStack,
   FillRuledDialStack,
-  FlagLineRow,
   HiddenSlotBox,
   ShownSlotBox,
   NameSlotRow,
+  StripCountActionBox,
+  StripCountFieldBox,
+  StripCountRow,
+  StripNameRow,
   TallNameSlotRow,
+  TallStripNameRow,
   RuledDialStack,
 } from "../Layout";
 import { MarkedSlider } from "../MarkedSlider";
-import { SliderField } from "../Slider";
 import {
   type DialGeometry,
   dialGeometry,
 } from "../MarkedSlider/geometry";
 import {
-  AnonymousDialNameLabel,
   DialEmptyText,
-  DialMathText,
-  DialNameLabel,
   EllipsisMonoMeta,
-  EllipsisMonoValue,
-  ReservedDialMathText,
   ReservedEllipsisMonoMeta,
-  WrapDialNameLabel,
 } from "../Text";
-import { Tooltip } from "../Tooltip";
-import { DialFooter } from "./dialFooter";
-import { fitName, measurerFor } from "./fitName";
+import { DialFoot } from "./dialFoot";
+import { DialName } from "./dialName";
 import type { MutationDialProps } from "./dialProps";
 import { type DialReadouts, readoutsOf } from "./readouts";
 
@@ -184,107 +182,39 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
     props.changed ??
     (dial().isNew || dial().clampedOld !== dial().clampedValue);
 
-  /**
-   * The name: a toggle when the row lets this dial join the selection, plain
-   * text when it does not (a group's aggregate dial).
-   */
-  /** The header font, read once the column is in the page. */
-  const [font, setFont] = createSignal<string | null>(null);
+  /** The column, for the name to read its font from (dialName.tsx). */
   let column: HTMLElement | undefined;
-  // Read the font from this column's name once it is painted, else from any
-  // dial name (they share one font). Read at mount alone, the name was not
-  // found, the font stayed null and no name was ever shortened.
-  onMount(() => {
-    requestAnimationFrame(() => {
-      const el = column?.querySelector("[data-dial-name]") ?? document.querySelector("[data-dial-name]");
-      // Build the font from its longhands: Chrome answers "" for the `font`
-      // shorthand when a longhand it cannot express is set (tabular figures),
-      // and canvas then measures in its 10px default, so every name "fits".
-      // A column unmounted before its first frame (a card collapsed at once)
-      // has a name that is no longer in the page, and nothing to measure.
-      if (el?.isConnected) {
-        const cs = getComputedStyle(el);
-        setFont(`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`);
-      }
-    });
-  });
+  const name = (): JSX.Element => (
+    <DialName dial={props} removed={dial().removed} column={() => column} />
+  );
+
   /**
-   * The name shortened to fit its 88px (fitName.ts): a person's name drops to
-   * initials before it is cut. A role label is not a person's name, so it is
-   * never initialled ("r. × 3", owner): it is left whole and `DialNameLabel`
-   * cuts it with "…".
+   * The name row. Filling, one or two 16px lines (`nameLines`, shared by every
+   * card in a strip; default two with `nameWrap`, else one); otherwise the
+   * 24px line, or the 36px one with `nameWrap`.
    */
-  const shown = (): string => {
-    const f = font();
-    const measure = f === null ? null : measurerFor(f);
-    const pressable = props.onSelect !== undefined || props.nameAction !== undefined;
-    const room = 88 - (pressable ? 8 : 0);
-    if (measure === null) return props.entity.label;
-    const isRole =
-      props.headerAction !== undefined ||
-      props.edgeAction !== undefined ||
-      props.nameAction !== undefined ||
-      (props.note !== undefined && props.note !== "");
-    return isRole ? props.entity.label : fitName(props.entity.label, room, measure);
+  const nameRow = (): typeof NameSlotRow => {
+    if (props.fill === true) {
+      const lines = props.nameLines ?? (props.nameWrap === true ? 2 : 1);
+      return lines === 2 ? TallStripNameRow : StripNameRow;
+    }
+    return props.nameWrap === true ? TallNameSlotRow : NameSlotRow;
   };
 
   /**
-   * The name's text. Wrapped (`nameWrap`), it runs to two lines and shows
-   * whole in a Tooltip; otherwise one line, cut with "…", whole in `title`.
+   * The slot a hover or focus reveals beside the count (a split button). It
+   * holds its space while hidden, so revealing it moves nothing; hidden, it
+   * is out of the tab order, so focusing the count reveals it and the next
+   * Tab lands on it.
    */
-  const nameLabel = (): JSX.Element => (
-    <Show
-      when={props.nameWrap === true}
-      fallback={
-        <Dynamic
-          component={
-            props.nameTone === "anonymous"
-              ? AnonymousDialNameLabel
-              : DialNameLabel
-          }
-          data-dial-name=""
-          title={props.entity.label}
-        >
-          {shown()}
-        </Dynamic>
-      }
-    >
-      <Tooltip content={props.entity.label} triggerAs="span">
-        <WrapDialNameLabel data-dial-name="">
-          {props.entity.label}
-        </WrapDialNameLabel>
-      </Tooltip>
-    </Show>
-  );
-
-  const plainName = (): JSX.Element => nameLabel();
-  /** The name as a command: the same button, without the toggle's state. */
-  const commandName = (): JSX.Element => (
-    <Show when={props.nameAction} fallback={plainName()}>
+  const countAction = (): JSX.Element => (
+    <Show when={props.countAction}>
       {(action) => (
-        <PressableLabelButton
-          aria-label={action().label}
-          aria-haspopup="dialog"
-          title={action().label}
-          onClick={() => action().act()}
+        <Dynamic
+          component={hovered() || focused() ? ShownSlotBox : HiddenSlotBox}
         >
-          {plainName()}
-        </PressableLabelButton>
-      )}
-    </Show>
-  );
-
-  const name = (): JSX.Element => (
-    <Show when={props.onSelect} fallback={commandName()}>
-      {(onSelect) => (
-        <PressableLabelButton
-          active={props.selected}
-          aria-pressed={props.selected}
-          data-struck={dial().removed ? "" : undefined}
-          onClick={() => onSelect()()}
-        >
-          {nameLabel()}
-        </PressableLabelButton>
+          {action()}
+        </Dynamic>
       )}
     </Show>
   );
@@ -345,7 +275,8 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         )}
       </Show>
       <Dynamic
-        component={props.nameWrap === true ? TallNameSlotRow : NameSlotRow}
+        component={nameRow()}
+        data-strip-name-row={props.fill === true ? "" : undefined}
       >
         {name()}
         {props.headerAction}
@@ -367,20 +298,19 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       <Show
         when={props.subheader !== undefined || props.countAction !== undefined}
       >
-        <CountSlotBox>
-          {props.subheader}
-          <Show when={props.countAction}>
-            {(action) => (
-              <Dynamic
-                component={
-                  hovered() || focused() ? ShownSlotBox : HiddenSlotBox
-                }
-              >
-                {action()}
-              </Dynamic>
-            )}
-          </Show>
-        </CountSlotBox>
+        <Show when={props.fill === true} fallback={
+          <CountSlotBox>
+            {props.subheader}
+            {countAction()}
+          </CountSlotBox>
+        }>
+          {/* Filling: the count's ones digit on the dial's line, the action
+              just after the field (stripRows.ts). */}
+          <StripCountRow>
+            <StripCountFieldBox>{props.subheader}</StripCountFieldBox>
+            <StripCountActionBox>{countAction()}</StripCountActionBox>
+          </StripCountRow>
+        </Show>
       </Show>
       {/* The LINK slot, directly UNDER the name, and only for a row that
           links. Under rather than above so the tab order is name → link →
@@ -452,6 +382,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         priorLine={props.readout === "line"}
         active={props.selected}
         readOnly={props.readOnly}
+        fill={props.fill === true}
         onMeasure={(h) => {
           setMeasured(h);
           props.onMeasure(h);
@@ -462,62 +393,49 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         onChangeEnd={(value) => props.onCommit(value)}
       />
       </Show>
-      {/* The amount. With a `precision` the row made it EDITABLE (Peter,
-          2026-09-24): `SliderField` owns the typing — Enter and blur commit,
-          Escape reverts — and hands the text to the row, which parses, rounds
-          and clamps it (typed.ts). A removed entity has no amount to edit. */}
-      {/* The muted lines, ABOVE the amount (the mockup): "3 × $72K" over
-          "$216K". Each line is ALWAYS RENDERED and merely hidden when it has
-          nothing to say (Peter, 2026-09-16: "elements that become invisible
-          but don't hold their space ... the control moves around"). */}
-      <DialMathStack>
-        <Index each={mutedLines()}>
-          {(line) => (
-            <Dynamic
-              component={line() === "" ? ReservedDialMathText : DialMathText}
-              title={line() || undefined}
-            >
-              {line() || NBSP}
-            </Dynamic>
-          )}
-        </Index>
-      </DialMathStack>
-      {/* The amount and its flag line, 2px apart (the mockup's figure). */}
-      <DialFigureStack>
-      {/* ONE line height for the static figure and the typed field, so a
-          group column and a role column line up row by row. */}
-      <AmountSlotRow>
-      <Show
-        when={props.onType !== undefined && !dial().removed}
-        fallback={
-          <EllipsisMonoValue title={amount()}>{amount()}</EllipsisMonoValue>
-        }
-      >
-        <SliderField
-          label={`${props.entity.label} amount`}
-          value={amount()}
-          editValue={props.amount ?? String(dial().clampedValue ?? "")}
-          size="lg"
-          tone={dial().offRange ? "warning" : undefined}
-          onCommit={(text) => props.onType?.(text)}
-        />
-      </Show>
-      </AmountSlotRow>
-      {/* The flag line: held whether or not it has a badge to show. */}
-      <Show when={props.flag !== undefined}>
-        <FlagLineRow>{props.flag}</FlagLineRow>
-      </Show>
-      </DialFigureStack>
-      <DialFooter
+      {/* The muted line(s), the amount and the buttons (dialFoot.tsx). The
+          amount is EDITABLE with an `onType` (Peter, 2026-09-24):
+          `SliderField` owns the typing and hands the text to the row. A
+          removed entity has no amount to edit. */}
+      <DialFoot
+        fill={props.fill === true}
+        lines={mutedLines()}
+        amount={amount()}
+        editValue={props.amount ?? String(dial().clampedValue ?? "")}
         label={props.entity.label}
-        words={props.labels}
-        removed={dial().removed}
-        changed={changed()}
-        resetOnly={props.resetOnly}
-        onReset={props.onReset}
-        onRemove={props.onRemove}
-        onRestore={props.onRestore}
-        onDetails={props.onDetails}
+        offRange={dial().offRange}
+        typable={props.onType !== undefined && !dial().removed}
+        onType={(text) => props.onType?.(text)}
+        flag={props.flag}
+        footer={{
+          get label() {
+            return props.entity.label;
+          },
+          get words() {
+            return props.labels;
+          },
+          get removed() {
+            return dial().removed;
+          },
+          get changed() {
+            return changed();
+          },
+          get resetOnly() {
+            return props.resetOnly;
+          },
+          get onReset() {
+            return props.onReset;
+          },
+          get onRemove() {
+            return props.onRemove;
+          },
+          get onRestore() {
+            return props.onRestore;
+          },
+          get onDetails() {
+            return props.onDetails;
+          },
+        }}
       />
     </Dynamic>
   );

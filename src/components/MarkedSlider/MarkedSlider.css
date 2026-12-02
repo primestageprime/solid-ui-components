@@ -48,7 +48,8 @@
   --sui-marked-slider-height: 260px;
   --sui-marked-slider-width: 88px;
   --sui-marked-slider-min-height: 180px;
-  --sui-marked-slider-track-inset: 12px;
+  --sui-marked-slider-fill-min-height: 96px;
+  --sui-marked-slider-track-inset: 9px;
   /* The drag surface is wider than any drawn mark, so a press anywhere on the
      slider starts a drag — Kobalte slides from the TRACK, not only from the
      thumb, which is what lets the value arrowhead stay small. */
@@ -65,6 +66,14 @@
   flex: 1 1 var(--sui-marked-slider-height);
   min-height: var(--sui-marked-slider-min-height);
   font-family: var(--sui-font-family, system-ui, sans-serif);
+}
+
+/* A FILLING slider (`fill`, the approved payroll prototype, owner
+   2026-12-02): it takes all the height its column leaves, with no basis of
+   its own, down to a lower floor (`MIN_FILL_DIAL_HEIGHT`). */
+.sui-marked-slider--fill {
+  flex: 1 1 auto;
+  min-height: var(--sui-marked-slider-fill-min-height);
 }
 
 /* A slider with no value keeps its range box and its prior arrow and loses the

@@ -113,6 +113,13 @@ export interface MutationDialProps {
    */
   nameWrap?: boolean;
   /**
+   * How many 16px lines the name row takes in a FILLING column (`fill`):
+   * every card in a `DialCardStrip` takes the same one (`DialStripView`'s
+   * `nameLines`), so the dials share one top. Default 2 with `nameWrap`,
+   * else 1. Ignored without `fill`.
+   */
+  nameLines?: 1 | 2;
+  /**
    * The WHOLE COLUMN is a roll-out toggle (a group column, the approved
    * payroll prototype, owner 2026-12-02): a press anywhere on it that is not
    * one of its own controls calls this; hover lights the column, and a small

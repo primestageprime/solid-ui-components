@@ -5,6 +5,8 @@
 import { createSurface } from "./Surface";
 import type { SurfaceDataProps } from "./Surface";
 import type { Component } from "solid-js";
+// Data import (not a component import): the strip card's stated padding.
+import { STRIP_CARD_PADDING } from "../MutationSliders/stripRows";
 
 // Shape variants
 export const CardSurface = createSurface({ padding: "md", radius: "md" });
@@ -26,6 +28,11 @@ export const FillCardSurface = createSurface({
 });
 
 export const CompactSurface = createSurface({ padding: "sm", radius: "sm" });
+
+/** FlushCardSurface — a rounded card with no padding: its first child is a
+ *  full-bleed control (a `RowToggleButton`) that owns its own inset.
+ *  `BreakdownRow`. */
+export const FlushCardSurface = createSurface({ padding: "none", radius: "md" });
 
 /** TabPanelSurface — the panel under an `underline` Tabs strip that holds the
  *  open tab's contents: a faint wash and border with NO top border, so it joins
@@ -248,15 +255,27 @@ export const SelectableDialCardSurface = createSurface({
   direction: "row",
   align: "stretch",
   interactive: true,
-  style: { position: "relative", flex: "none", height: "100%" },
+  style: {
+    position: "relative",
+    flex: "none",
+    height: "100%",
+    padding: `${STRIP_CARD_PADDING}px`,
+  },
 });
 
 /** StripDialCardSurface — a `DialCardSurface` as tall as the strip it stands
- *  in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`). */
+ *  in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`).
+ *  4px padding inside its 1px border (`STRIP_CARD_PADDING`, the approved
+ *  payroll prototype, version 82). */
 export const StripDialCardSurface = createSurface({
   padding: "none",
   radius: "md",
   direction: "row",
   align: "stretch",
-  style: { position: "relative", flex: "none", height: "100%" },
+  style: {
+    position: "relative",
+    flex: "none",
+    height: "100%",
+    padding: `${STRIP_CARD_PADDING}px`,
+  },
 });

@@ -141,6 +141,21 @@ export const GlyphSlotGhostButton: Component<ButtonDataProps> = createButton({
   style: { height: "24px", "line-height": "1" },
 });
 
+// Count-slot ghost button — the 18×18 glyph button beside a dial card's head
+// count (a role's split button, the approved payroll prototype, version 82,
+// owner 2026-12-02): as tall as the count row, so it never moves the row.
+export const CountSlotGhostButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  style: {
+    width: "18px",
+    height: "18px",
+    "min-width": "18px",
+    padding: "0",
+    "line-height": "1",
+  },
+});
+
 // Reserved glyph slot — a `GlyphSlotGhostButton` that HOLDS ITS SPACE AND DOES
 // NOTHING (`visibility: hidden`). For the state where the consumer supplied no
 // action: removing the button would shorten the column and move every
@@ -340,5 +355,25 @@ export const LinkIconButton: Component<ButtonDataProps> = createButton({
     "min-width": "0",
     color: "var(--sui-accent)",
     flex: "none",
+  },
+});
+
+// Row toggle — a whole row that opens and closes the detail under it (an
+// expandable breakdown row). Full width, left-aligned, no box, the row's own
+// text colour, 44px touch height. Pass `aria-expanded` and the row's content
+// as children. See BreakdownRow.
+export const RowToggleButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  casing: "normal",
+  fill: true,
+  style: {
+    width: "100%",
+    display: "block",
+    "text-align": "left",
+    padding: "12px 14px",
+    "min-height": "44px",
+    "white-space": "normal",
+    border: "none",
+    color: "inherit",
   },
 });

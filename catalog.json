@@ -318,7 +318,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 556
+    "line": 732
   },
   {
     "name": "ActionWrapRow",
@@ -353,7 +353,7 @@
     "showcase": null,
     "since": "0.118.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 500
+    "line": 676
   },
   {
     "name": "ActualForecastChart",
@@ -419,7 +419,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 179
+    "line": 343
   },
   {
     "name": "AddFab",
@@ -621,7 +621,7 @@
     "showcase": null,
     "since": "0.269.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 314
+    "line": 490
   },
   {
     "name": "AmountStrip",
@@ -690,7 +690,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 686
+    "line": 862
   },
   {
     "name": "AnchorFillBox",
@@ -722,7 +722,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 702
+    "line": 878
   },
   {
     "name": "AnimatedSwimlaneChart",
@@ -852,7 +852,7 @@
     "showcase": null,
     "since": "v0.18.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1199
+    "line": 1375
   },
   {
     "name": "AppMain",
@@ -1001,6 +1001,44 @@
     "since": "v0.16.0",
     "file": "src/components/Chart/Series.tsx",
     "line": 147
+  },
+  {
+    "name": "AreaSparkline",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Sparkline",
+    "tags": [
+      "shows:sparkline",
+      "does:view",
+      "data:series",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSparkline",
+      "overrides": "{\n  width: \"fill\",\n  height: 80,\n  area: true,\n}"
+    },
+    "overrides": [
+      "mode",
+      "color",
+      "width",
+      "height",
+      "area",
+      "endDot",
+      "floorColor",
+      "goalColor"
+    ],
+    "dataProps": "SparklineDataProps",
+    "summary": "An AREA strip as wide as its container and 80px tall: one series over time with a light wash under the line, no axes.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "An AREA strip as wide as its container and 80px tall: one series over time with a light wash under the line, no axes. The headline trend of a balance page (net worth over the pull days).",
+    "showcase": "#/sparkline",
+    "since": "0.274.0",
+    "file": "src/components/Sparkline/variants.ts",
+    "line": 10
   },
   {
     "name": "AssigneeIcon",
@@ -1175,6 +1213,39 @@
     "line": 170
   },
   {
+    "name": "BalanceFigure",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"value\",\n  as: \"div\",\n  style: { ...TABULAR, \"font-size\": \"1.5rem\", \"font-weight\": \"700\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A card's figure: 24px bold tabular (an account balance).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A card's figure: 24px bold tabular (an account balance). Pass `tone=\"danger\"` when the balance is below zero.",
+    "showcase": "#/text",
+    "since": "0.274.0",
+    "file": "src/components/Text/figureVariants.ts",
+    "line": 19
+  },
+  {
     "name": "BalanceReviewChart",
     "depth": 2,
     "kind": "composite",
@@ -1204,6 +1275,35 @@
     "since": "0.216.0",
     "file": "src/components/BalanceReviewChart/BalanceReviewChart.tsx",
     "line": 146
+  },
+  {
+    "name": "BalanceTile",
+    "depth": 3,
+    "kind": "composite",
+    "family": "BalanceTile",
+    "tags": [
+      "shows:card",
+      "shows:money",
+      "shows:bar",
+      "shows:legend",
+      "does:view",
+      "data:scalar",
+      "role:cell"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 3).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "account tiles.",
+    "notes": null,
+    "showcase": "#/balance-tile",
+    "since": "0.274.0",
+    "file": "src/components/BalanceTile/BalanceTile.tsx",
+    "line": 40
   },
   {
     "name": "BandedCompactChart",
@@ -1391,7 +1491,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 470
+    "line": 646
   },
   {
     "name": "BarSeries",
@@ -1462,7 +1562,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 447
+    "line": 623
   },
   {
     "name": "BaselineDot",
@@ -1524,7 +1624,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 420
+    "line": 596
   },
   {
     "name": "BaselineWrapRow",
@@ -1559,7 +1659,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 526
+    "line": 702
   },
   {
     "name": "BaseTable",
@@ -1942,6 +2042,103 @@
     "line": 27
   },
   {
+    "name": "BreakdownLinesStack",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  gap: \"sm\",\n  style: { padding: \"0 14px 12px\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "BreakdownLinesStack — the opened detail under a `BreakdownRow` header: an `sm` column inset to line up with the header's 14px side padding, with 12px under the last line.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "BreakdownLinesStack — the opened detail under a `BreakdownRow` header: an `sm` column inset to line up with the header's 14px side padding, with 12px under the last line. `BreakdownRow` draws it.",
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 1489
+  },
+  {
+    "name": "BreakdownRow",
+    "depth": 3,
+    "kind": "composite",
+    "family": "BreakdownRow",
+    "tags": [
+      "shows:list",
+      "shows:bar",
+      "shows:money",
+      "does:expand",
+      "does:collapse",
+      "data:grouped",
+      "role:row"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 3).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a fund summed across accounts. Not for: a hierarchy deeper than one level (use `TreeTable`).",
+    "notes": null,
+    "showcase": "#/breakdown-row",
+    "since": "0.274.0",
+    "file": "src/components/BreakdownRow/BreakdownRow.tsx",
+    "line": 58
+  },
+  {
+    "name": "BreakdownRowGrid",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:grid",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createGrid",
+      "overrides": "{\n  columns: \"180px minmax(0, 1fr) 120px 56px\",\n  gap: \"md\",\n  align: \"center\",\n}"
+    },
+    "overrides": [
+      "columns",
+      "gap",
+      "align"
+    ],
+    "dataProps": "GridDataProps",
+    "summary": "BreakdownRowGrid — the header line of an expandable breakdown row: a 180px name column, a growing bar column, a 120px value column and a 56px share column, centred on one line at the `md` (12px) step.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "BreakdownRowGrid — the header line of an expandable breakdown row: a 180px name column, a growing bar column, a 120px value column and a 56px share column, centred on one line at the `md` (12px) step. `BreakdownRow` draws it.",
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 1480
+  },
+  {
     "name": "BucketQueue",
     "depth": null,
     "kind": "primitive",
@@ -2001,7 +2198,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/BuilderBoard/BuilderBoard.tsx",
-    "line": 183
+    "line": 192
   },
   {
     "name": "BuilderBoardBelowChart",
@@ -2313,7 +2510,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1215
+    "line": 1391
   },
   {
     "name": "CardSelectButton",
@@ -2347,7 +2544,7 @@
     "showcase": "#/button",
     "since": null,
     "file": "src/components/Button/variants.ts",
-    "line": 296
+    "line": 311
   },
   {
     "name": "CardSurface",
@@ -2389,7 +2586,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 10
+    "line": 12
   },
   {
     "name": "CashflowScrubChart",
@@ -2488,7 +2685,7 @@
     "showcase": null,
     "since": "0.271.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1268
+    "line": 1444
   },
   {
     "name": "CellRow",
@@ -2607,7 +2804,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 94
+    "line": 109
   },
   {
     "name": "CenteredOverflowNav",
@@ -2677,7 +2874,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 85
+    "line": 100
   },
   {
     "name": "CenteredSurface",
@@ -2719,7 +2916,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 161
+    "line": 168
   },
   {
     "name": "CenteredWrapRow",
@@ -2754,7 +2951,40 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 410
+    "line": 586
+  },
+  {
+    "name": "ChangeLine",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"label\",\n  as: \"div\",\n  style: { \"font-size\": \"0.875rem\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A change line under a figure: 14px semibold, coloured by `tone` (\"▲ $1,234.00 (+2.1%) in the last 90 days\").",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A change line under a figure: 14px semibold, coloured by `tone` (\"▲ $1,234.00 (+2.1%) in the last 90 days\").",
+    "showcase": "#/text",
+    "since": "0.274.0",
+    "file": "src/components/Text/figureVariants.ts",
+    "line": 27
   },
   {
     "name": "ChangeRenderer",
@@ -3260,7 +3490,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 539
+    "line": 715
   },
   {
     "name": "ChipGrid",
@@ -3293,7 +3523,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1258
+    "line": 1434
   },
   {
     "name": "ChipLabel",
@@ -3423,7 +3653,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 613
+    "line": 789
   },
   {
     "name": "ClipColumn",
@@ -3458,7 +3688,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1192
+    "line": 1368
   },
   {
     "name": "ClipFillBox",
@@ -3490,7 +3720,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1084
+    "line": 1260
   },
   {
     "name": "ClipFillColumn",
@@ -3525,7 +3755,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1058
+    "line": 1234
   },
   {
     "name": "ClipFillColumnFlush",
@@ -3560,7 +3790,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1069
+    "line": 1245
   },
   {
     "name": "ClusterRow",
@@ -3595,7 +3825,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 371
+    "line": 547
   },
   {
     "name": "CodeBlock",
@@ -3723,7 +3953,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 36
+    "line": 51
   },
   {
     "name": "ColumnToggleButton",
@@ -3757,7 +3987,7 @@
     "showcase": "#/button",
     "since": null,
     "file": "src/components/Button/variants.ts",
-    "line": 275
+    "line": 290
   },
   {
     "name": "Combobox",
@@ -3851,7 +4081,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1202
+    "line": 1378
   },
   {
     "name": "CompactBucketQueue",
@@ -3923,7 +4153,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 99
+    "line": 106
   },
   {
     "name": "CompactCurrencyMutationSliders",
@@ -4193,7 +4423,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 462
+    "line": 638
   },
   {
     "name": "CompactMonoValue",
@@ -4296,6 +4526,39 @@
     "line": 10
   },
   {
+    "name": "CompactProportionBar",
+    "depth": 2,
+    "kind": "variant",
+    "family": "ProportionBar",
+    "tags": [
+      "shows:bar",
+      "shows:legend",
+      "does:view",
+      "data:list",
+      "role:section"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createProportionBar",
+      "overrides": "{\n  thickness: \"sm\",\n  named: 4,\n}"
+    },
+    "overrides": [
+      "thickness",
+      "named"
+    ],
+    "dataProps": "ProportionBarDataProps",
+    "summary": "The split inside a card: a 10px bar and a legend naming the largest four parts, then \"+N more\" (holdings in an account).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The split inside a card: a 10px bar and a legend naming the largest four parts, then \"+N more\" (holdings in an account).",
+    "showcase": "#/proportion-bar",
+    "since": "0.274.0",
+    "file": "src/components/ProportionBar/variants.ts",
+    "line": 15
+  },
+  {
     "name": "CompactSurface",
     "depth": 0,
     "kind": "variant",
@@ -4335,7 +4598,7 @@
     "showcase": "#/surface",
     "since": "0.113.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 28
+    "line": 30
   },
   {
     "name": "CompactTable",
@@ -4611,7 +4874,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 716
+    "line": 892
   },
   {
     "name": "ContentAutoGrowChartFrame",
@@ -4718,7 +4981,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 81
+    "line": 96
   },
   {
     "name": "ContentSurface",
@@ -4760,7 +5023,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 152
+    "line": 159
   },
   {
     "name": "ContinuousMarkedSlider",
@@ -4831,7 +5094,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 56
+    "line": 71
   },
   {
     "name": "ConversationTree",
@@ -5010,7 +5273,41 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 324
+    "line": 500
+  },
+  {
+    "name": "CountSlotGhostButton",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Button",
+    "tags": [
+      "shows:button",
+      "shows:icon",
+      "does:click",
+      "does:submit",
+      "data:scalar",
+      "role:control"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createButton",
+      "overrides": "{\n  variant: \"ghost\",\n  size: \"sm\",\n  style: {\n    width: \"18px\",\n    height: \"18px\",\n    \"min-width\": \"18px\",\n    padding: \"0\",\n    \"line-height\": \"1\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "size"
+    ],
+    "dataProps": "ButtonDataProps",
+    "summary": "Count-slot ghost button — the 18×18 glyph button beside a dial card's head count (a role's split button, the approved payroll prototype, version 82, owner 2026-12-02): as tall as the count row, so it never moves the row.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Count-slot ghost button — the 18×18 glyph button beside a dial card's head count (a role's split button, the approved payroll prototype, version 82, owner 2026-12-02): as tall as the count row, so it never moves the row.",
+    "showcase": "#/button",
+    "since": "0.277.0",
+    "file": "src/components/Button/variants.ts",
+    "line": 147
   },
   {
     "name": "CountText",
@@ -5618,7 +5915,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/BuilderBoard/BuilderBoard.tsx",
-    "line": 289
+    "line": 299
   },
   {
     "name": "createBuilderBoardBelowChart",
@@ -5679,7 +5976,7 @@
     "showcase": "#/button",
     "since": "0.142.0",
     "file": "src/components/Button/Button.tsx",
-    "line": 160
+    "line": 169
   },
   {
     "name": "createButtonGroup",
@@ -7417,7 +7714,7 @@
     "showcase": "#/marked-slider",
     "since": "0.172.0",
     "file": "src/components/MarkedSlider/MarkedSlider.tsx",
-    "line": 462
+    "line": 472
   },
   {
     "name": "createMessageBubble",
@@ -8043,6 +8340,36 @@
     "line": 69
   },
   {
+    "name": "createProportionBar",
+    "depth": 2,
+    "kind": "factory",
+    "family": "ProportionBar",
+    "tags": [
+      "shows:bar",
+      "shows:legend",
+      "does:view",
+      "data:list",
+      "role:section"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "thickness",
+      "named"
+    ],
+    "dataProps": "ProportionBarDataProps",
+    "summary": "Composite (Depth 2). Factory behind `ProportionBar`'s curried variants; bakes `thickness`, `named`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": "#/proportion-bar",
+    "since": null,
+    "file": "src/components/ProportionBar/ProportionBar.tsx",
+    "line": 80
+  },
+  {
     "name": "createRangeAmountGroup",
     "depth": 2,
     "kind": "factory",
@@ -8413,6 +8740,35 @@
     "line": 207
   },
   {
+    "name": "createSignedText",
+    "depth": 2,
+    "kind": "factory",
+    "family": "SignedText",
+    "tags": [
+      "shows:text",
+      "shows:number",
+      "does:view",
+      "data:scalar",
+      "role:inline"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "size"
+    ],
+    "dataProps": "SignedTextDataProps",
+    "summary": "Composite (Depth 2). Factory behind `SignedText`'s curried variants; bakes `size`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": "#/signed-text",
+    "since": null,
+    "file": "src/components/SignedText/SignedText.tsx",
+    "line": 45
+  },
+  {
     "name": "createSlider",
     "depth": 1,
     "kind": "factory",
@@ -8595,6 +8951,41 @@
     "line": 81
   },
   {
+    "name": "createSparkline",
+    "depth": 0,
+    "kind": "factory",
+    "family": "Sparkline",
+    "tags": [
+      "shows:sparkline",
+      "does:view",
+      "data:series",
+      "role:inline"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "mode",
+      "color",
+      "width",
+      "height",
+      "area",
+      "endDot",
+      "floorColor",
+      "goalColor"
+    ],
+    "dataProps": "SparklineDataProps",
+    "summary": "Atomic (Depth 1). Factory behind `Sparkline`'s curried variants; bakes `mode`, `color`, `width`, `height`, `area`, `endDot`, `floorColor`, `goalColor`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": "#/sparkline",
+    "since": "0.274.0",
+    "file": "src/components/Sparkline/Sparkline.tsx",
+    "line": 258
+  },
+  {
     "name": "createStack",
     "depth": 0,
     "kind": "factory",
@@ -8625,6 +9016,38 @@
     "since": "0.46.0",
     "file": "src/components/Layout/Stack.tsx",
     "line": 78
+  },
+  {
+    "name": "createStackedProgressBar",
+    "depth": 1,
+    "kind": "factory",
+    "family": "Progress",
+    "tags": [
+      "shows:progress",
+      "shows:bar",
+      "does:view",
+      "data:grouped",
+      "data:list",
+      "role:inline"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": [
+      "direction",
+      "background",
+      "style"
+    ],
+    "dataProps": "StackedProgressBarDataProps",
+    "summary": "Multi-segment progress bar. Factory behind `StackedProgressBar`'s curried variants; bakes `direction`, `background`, `style`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Progress/StackedProgressBar.tsx",
+    "line": 113
   },
   {
     "name": "createStackedTimelineChart",
@@ -8882,7 +9305,7 @@
     "showcase": "#/surface",
     "since": "0.78.1",
     "file": "src/components/Surface/Surface.tsx",
-    "line": 139
+    "line": 148
   },
   {
     "name": "createSwimlaneChart",
@@ -10181,7 +10604,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 79
+    "line": 86
   },
   {
     "name": "DangerTitle",
@@ -11094,7 +11517,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 751
+    "line": 927
   },
   {
     "name": "DenseStatusNote",
@@ -11311,7 +11734,7 @@
     "showcase": "#/button",
     "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
-    "line": 316
+    "line": 331
   },
   {
     "name": "DialCardRow",
@@ -11346,7 +11769,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 246
+    "line": 410
   },
   {
     "name": "DialCardStrip",
@@ -11370,11 +11793,11 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "A no-wrap strip of dial cards, one open at a time. @example <DialCardStrip cards={cards()} scale={{ high: \"$80k\", mid: \"$60k\", low: \"$40k\" }} height={264} onZoom={setZoomed} card={(card, view) => <RoleCard card={card()} view={view} />} />",
+    "notes": "A no-wrap strip of dial cards, one open at a time. @example <DialCardStrip cards={cards()} scale={{ high: \"$80k\", mid: \"$60k\", low: \"$40k\" }} namesOf={(c) => [c.name, ...c.roles.map((r) => r.name)]} onZoom={setZoomed} card={(card, view) => <RoleCard card={card()} view={view} />} />",
     "showcase": "#/dial-card-strip",
     "since": "0.269.0",
     "file": "src/components/DialCardStrip/DialCardStrip.tsx",
-    "line": 79
+    "line": 118
   },
   {
     "name": "DialCardStripRow",
@@ -11409,7 +11832,7 @@
     "showcase": null,
     "since": "0.269.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 256
+    "line": 420
   },
   {
     "name": "DialCardSurface",
@@ -11451,7 +11874,7 @@
     "showcase": "#/surface",
     "since": "0.264.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 231
+    "line": 238
   },
   {
     "name": "DialEmptyBox",
@@ -11483,7 +11906,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 211
+    "line": 375
   },
   {
     "name": "DialEmptyText",
@@ -11551,7 +11974,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 202
+    "line": 366
   },
   {
     "name": "DialMathStack",
@@ -11586,7 +12009,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 195
+    "line": 359
   },
   {
     "name": "DialMathText",
@@ -11678,7 +12101,7 @@
     "showcase": "#/mutation-sliders",
     "since": "0.264.0",
     "file": "src/components/MutationSliders/DialScale.tsx",
-    "line": 45
+    "line": 88
   },
   {
     "name": "DialScaleStack",
@@ -11713,7 +12136,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 223
+    "line": 387
   },
   {
     "name": "DialScaleText",
@@ -11746,7 +12169,7 @@
     "showcase": "#/text",
     "since": "0.264.0",
     "file": "src/components/Text/variants.ts",
-    "line": 678
+    "line": 712
   },
   {
     "name": "DialScaleTrackStack",
@@ -11781,7 +12204,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 236
+    "line": 400
   },
   {
     "name": "DialStack",
@@ -11816,7 +12239,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 130
+    "line": 145
   },
   {
     "name": "DialStripFrame",
@@ -11851,7 +12274,40 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 265
+    "line": 429
+  },
+  {
+    "name": "DialTotalText",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"value\",\n  style: {\n    ...ELLIPSIS,\n    \"font-size\": \"14px\",\n    \"font-weight\": \"700\",\n    \"font-family\": \"var(--sui-font-mono)\",\n    \"line-height\": \"18px\",\n    padding: \"0 6px\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A dial card's total (\"$142k\"): 14px bold mono on an 18px line, 6px in from each side, in the primary colour (the approved payroll prototype, version 82, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A dial card's total (\"$142k\"): 14px bold mono on an 18px line, 6px in from each side, in the primary colour (the approved payroll prototype, version 82, owner 2026-12-02). The SAME figure on a role card and a group card; pass `tone=\"warning\"` when the role is off range. `SliderField size=\"total\"` is its typed twin.",
+    "showcase": "#/text",
+    "since": "0.277.0",
+    "file": "src/components/Text/variants.ts",
+    "line": 699
   },
   {
     "name": "DiffPair",
@@ -11965,7 +12421,7 @@
     "showcase": "#/button",
     "since": "0.219.0",
     "file": "src/components/Button/variants.ts",
-    "line": 163
+    "line": 178
   },
   {
     "name": "DismissibleNoticeBanner",
@@ -12055,7 +12511,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 776
+    "line": 952
   },
   {
     "name": "Divider",
@@ -12537,7 +12993,7 @@
     "showcase": "#/button",
     "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
-    "line": 249
+    "line": 264
   },
   {
     "name": "EditableTitle",
@@ -12925,7 +13381,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1285
+    "line": 1461
   },
   {
     "name": "EndLabels",
@@ -13055,7 +13511,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 477
+    "line": 653
   },
   {
     "name": "EntityCard",
@@ -13177,7 +13633,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 397
+    "line": 573
   },
   {
     "name": "ExtractionBoard",
@@ -13269,7 +13725,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 567
+    "line": 743
   },
   {
     "name": "FadedNowrapSublabel",
@@ -13365,7 +13821,7 @@
     "showcase": "#/button",
     "since": "0.262.0",
     "file": "src/components/Button/variants.ts",
-    "line": 202
+    "line": 217
   },
   {
     "name": "FieldTable",
@@ -13539,7 +13995,7 @@
     "showcase": "#/surface",
     "since": "0.179.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 20
+    "line": 22
   },
   {
     "name": "FillChartFrame",
@@ -13610,7 +14066,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 817
+    "line": 993
   },
   {
     "name": "FillColumnFlush",
@@ -13645,7 +14101,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 827
+    "line": 1003
   },
   {
     "name": "FillDialStack",
@@ -13661,7 +14117,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createStack",
-      "overrides": "{\n  align: \"center\",\n  gap: \"sm\",\n  style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),\n}"
+      "overrides": "{\n  align: \"center\",\n  style: FILL_STYLE,\n}"
     },
     "overrides": [
       "gap",
@@ -13671,7 +14127,7 @@
       "sizeMotion"
     ],
     "dataProps": "StackDataProps",
-    "summary": "Flex-column container. A `Stack` variant with `align: \"center\"`, `gap: \"sm\"`, `style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE)`.",
+    "summary": "Flex-column container. A `Stack` variant with `align: \"center\"`, `style: FILL_STYLE`.",
     "summarySource": "synthesized",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -13680,7 +14136,42 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 142
+    "line": 168
+  },
+  {
+    "name": "FillDialStripFrame",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  style: {\n    height: \"100%\",\n    \"min-height\": \"0\",\n    gap: \"var(--sui-space-1-5)\",\n  },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "FillDialStripFrame — a `DialStripFrame` that FILLS a parent of definite height instead of standing 600px tall (the approved payroll prototype, version 82): its parts 6px apart (`--sui-space-1-5`), the strip taking the height left.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "FillDialStripFrame — a `DialStripFrame` that FILLS a parent of definite height instead of standing 600px tall (the approved payroll prototype, version 82): its parts 6px apart (`--sui-space-1-5`), the strip taking the height left. Put it in the changes panel; the dials take the spare height.",
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 438
   },
   {
     "name": "FillFullscreenBox",
@@ -13751,7 +14242,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 668
+    "line": 844
   },
   {
     "name": "FillPlaceholder",
@@ -13796,7 +14287,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createStack",
-      "overrides": "{\n  align: \"center\",\n  gap: \"sm\",\n  style: /* @__PURE__ */ withStyle(\n    /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, FILL_STYLE),\n    { \"border-right\": \"1px dashed var(--sui-border)\" },\n  ),\n}"
+      "overrides": "{\n  align: \"center\",\n  style: /* @__PURE__ */ withStyle(FILL_STYLE, {\n    \"border-right\": \"1px dashed var(--sui-border)\",\n  }),\n}"
     },
     "overrides": [
       "gap",
@@ -13806,16 +14297,16 @@
       "sizeMotion"
     ],
     "dataProps": "StackDataProps",
-    "summary": "FillRuledDialStack — a `RuledDialStack` that fills its card's height.",
+    "summary": "FillRuledDialStack — a `FillDialStack` with a dashed rule on its right.",
     "summarySource": "jsdoc",
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "FillRuledDialStack — a `RuledDialStack` that fills its card's height.",
+    "notes": "FillRuledDialStack — a `FillDialStack` with a dashed rule on its right.",
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 149
+    "line": 174
   },
   {
     "name": "FillScrollXBox",
@@ -13847,7 +14338,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 273
+    "line": 449
   },
   {
     "name": "FillStretchRow",
@@ -13882,7 +14373,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1134
+    "line": 1310
   },
   {
     "name": "FillTextArea",
@@ -13948,7 +14439,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1112
+    "line": 1288
   },
   {
     "name": "FilterableTable",
@@ -14103,7 +14594,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 888
+    "line": 1064
   },
   {
     "name": "FlagLineRow",
@@ -14138,7 +14629,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1295
+    "line": 1471
   },
   {
     "name": "FlatThreadGroup",
@@ -14241,7 +14732,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 521
+    "line": 697
   },
   {
     "name": "FloatCell",
@@ -14344,6 +14835,48 @@
     "line": 83
   },
   {
+    "name": "FlushCardSurface",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Surface",
+    "tags": [
+      "shows:panel",
+      "does:view",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSurface",
+      "overrides": "{ padding: \"none\", radius: \"md\" }"
+    },
+    "overrides": [
+      "padding",
+      "radius",
+      "bg",
+      "borderColor",
+      "interactive",
+      "shadow",
+      "direction",
+      "align",
+      "gap",
+      "minWidth",
+      "maxWidth"
+    ],
+    "dataProps": "SurfaceDataProps",
+    "summary": "FlushCardSurface — a rounded card with no padding: its first child is a full-bleed control (a `RowToggleButton`) that owns its own inset.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "FlushCardSurface — a rounded card with no padding: its first child is a full-bleed control (a `RowToggleButton`) that owns its own inset. `BreakdownRow`.",
+    "showcase": "#/surface",
+    "since": "0.274.0",
+    "file": "src/components/Surface/variants.ts",
+    "line": 35
+  },
+  {
     "name": "FocusLabelBand",
     "depth": 1,
     "kind": "primitive",
@@ -14441,7 +14974,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 140
+    "line": 147
   },
   {
     "name": "FormulaCaption",
@@ -14637,7 +15170,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 805
+    "line": 981
   },
   {
     "name": "FullRowCell",
@@ -14669,7 +15202,7 @@
     "showcase": null,
     "since": "0.271.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1276
+    "line": 1452
   },
   {
     "name": "FullscreenBox",
@@ -15218,7 +15751,7 @@
     "showcase": null,
     "since": "0.61.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 563
+    "line": 739
   },
   {
     "name": "GrowCenterColumn",
@@ -15253,7 +15786,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1161
+    "line": 1337
   },
   {
     "name": "GrowCenterRow",
@@ -15288,7 +15821,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1169
+    "line": 1345
   },
   {
     "name": "GrowClusterRow",
@@ -15323,7 +15856,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 434
+    "line": 610
   },
   {
     "name": "GrowColumn",
@@ -15358,7 +15891,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 971
+    "line": 1147
   },
   {
     "name": "GrowFillBox",
@@ -15390,7 +15923,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 861
+    "line": 1037
   },
   {
     "name": "GrowStack",
@@ -15425,7 +15958,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 995
+    "line": 1171
   },
   {
     "name": "GrowthStrip",
@@ -15495,7 +16028,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1007
+    "line": 1183
   },
   {
     "name": "GrowWrapRow",
@@ -15530,7 +16063,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1092
+    "line": 1268
   },
   {
     "name": "GutteredFillStretchRow",
@@ -15565,7 +16098,7 @@
     "showcase": null,
     "since": "0.185.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1148
+    "line": 1324
   },
   {
     "name": "HalfFillColumn",
@@ -15602,7 +16135,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 905
+    "line": 1081
   },
   {
     "name": "HatchedProgressBar",
@@ -15706,7 +16239,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createText",
-      "overrides": "{\n  variant: \"sublabel\",\n  as: \"span\",\n  class: \"sui-headcount-text\",\n  style: {\n    display: \"inline-block\",\n    width: \"79px\",\n    height: \"29px\",\n    padding: \"6px 31px 6px 0\",\n    \"box-sizing\": \"border-box\",\n    \"text-align\": \"right\",\n    \"font-family\": \"var(--sui-font-mono)\",\n    \"font-size\": \"12px\",\n    \"line-height\": \"17px\",\n    color: \"var(--sui-text-secondary)\",\n  },\n}"
+      "overrides": "{\n  variant: \"sublabel\",\n  as: \"span\",\n  class: \"sui-headcount-text\",\n  style: {\n    display: \"inline-block\",\n    width: \"79px\",\n    height: \"18px\",\n    padding: \"1px 31px 1px 0\",\n    \"box-sizing\": \"border-box\",\n    \"text-align\": \"right\",\n    \"font-family\": \"var(--sui-font-mono)\",\n    \"font-size\": \"12px\",\n    \"line-height\": \"16px\",\n    color: \"var(--sui-text-secondary)\",\n  },\n}"
     },
     "overrides": [
       "variant",
@@ -15719,11 +16252,77 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "A DERIVED head count, read-only: a group's sum of its roles' heads (the approved payroll prototype, owner 2026-12-02). Plain text in the box and the typography of `HeadCountInput`'s figure (79×29, mono 12px, its last digit where the field's last digit sits), with no frame, no arrows and no tab stop. Pass `data-lone` while the count is 1: the figure then hides until its `data-reveal-host` ancestor (the dial column) is hovered or holds focus, as `HeadCountInput`'s does (Text.css).",
+    "notes": "A DERIVED head count, read-only: a group's sum of its roles' heads (the approved payroll prototype, owner 2026-12-02). Plain text in the box and the typography of `HeadCountInput`'s figure (79×18, mono 12px, its last digit where the field's last digit sits), with no frame, no arrows and no tab stop. Pass `data-lone` while the count is 1: the figure then hides until its `data-reveal-host` ancestor (the dial column) is hovered or holds focus, as `HeadCountInput`'s does (Text.css).",
     "showcase": "#/text",
     "since": "0.269.0",
     "file": "src/components/Text/variants.ts",
     "line": 577
+  },
+  {
+    "name": "HeadlineFigure",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"value\",\n  as: \"div\",\n  style: { ...TABULAR, \"font-size\": \"2.5rem\", \"font-weight\": \"700\", \"line-height\": \"1.1\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "The page's headline figure: 40px bold tabular (net worth).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The page's headline figure: 40px bold tabular (net worth).",
+    "showcase": "#/text",
+    "since": "0.274.0",
+    "file": "src/components/Text/figureVariants.ts",
+    "line": 11
+  },
+  {
+    "name": "HeadlineProportionBar",
+    "depth": 2,
+    "kind": "variant",
+    "family": "ProportionBar",
+    "tags": [
+      "shows:bar",
+      "shows:legend",
+      "does:view",
+      "data:list",
+      "role:section"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createProportionBar",
+      "overrides": "{\n  thickness: \"md\",\n}"
+    },
+    "overrides": [
+      "thickness",
+      "named"
+    ],
+    "dataProps": "ProportionBarDataProps",
+    "summary": "The headline split of a total: a 16px bar and a legend naming every part (net worth by class, an owed class as danger text).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The headline split of a total: a 16px bar and a legend naming every part (net worth by class, an owed class as danger text).",
+    "showcase": "#/proportion-bar",
+    "since": "0.274.0",
+    "file": "src/components/ProportionBar/variants.ts",
+    "line": 9
   },
   {
     "name": "HeartbeatSparkline",
@@ -15978,7 +16577,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 163
+    "line": 327
   },
   {
     "name": "HighlightBody",
@@ -16729,7 +17328,7 @@
     "showcase": null,
     "since": "0.265.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 385
+    "line": 561
   },
   {
     "name": "IconLabel",
@@ -16892,7 +17491,7 @@
     "showcase": "#/surface",
     "since": "0.118.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 192
+    "line": 199
   },
   {
     "name": "IndentedGhostRow",
@@ -17134,7 +17733,7 @@
     "showcase": "#/surface",
     "since": "0.225.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 52
+    "line": 59
   },
   {
     "name": "InfoTitle",
@@ -17200,7 +17799,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1207
+    "line": 1383
   },
   {
     "name": "InlineChartErrorOverlay",
@@ -17465,7 +18064,7 @@
     "showcase": "#/surface",
     "since": "0.103.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 43
+    "line": 50
   },
   {
     "name": "IntervalInput",
@@ -17536,7 +18135,7 @@
     "showcase": "#/surface",
     "since": "0.185.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 91
+    "line": 98
   },
   {
     "name": "Kbd",
@@ -17685,7 +18284,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 621
+    "line": 797
   },
   {
     "name": "LargeAmountStrip",
@@ -18021,7 +18620,7 @@
     "showcase": "#/legend",
     "since": "0.66.0",
     "file": "src/components/Legend/Legend.tsx",
-    "line": 85
+    "line": 92
   },
   {
     "name": "LevelsRailChart",
@@ -18156,7 +18755,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 347
+    "line": 523
   },
   {
     "name": "LinearFlowSwimlaneChart",
@@ -18287,7 +18886,7 @@
     "showcase": "#/button",
     "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
-    "line": 333
+    "line": 348
   },
   {
     "name": "LinkPivotGrid",
@@ -18580,7 +19179,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1223
+    "line": 1399
   },
   {
     "name": "LooseClusterRow",
@@ -18615,7 +19214,7 @@
     "showcase": null,
     "since": "0.185.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 378
+    "line": 554
   },
   {
     "name": "LooseFillCardGrid",
@@ -18648,7 +19247,7 @@
     "showcase": null,
     "since": "0.238.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1233
+    "line": 1409
   },
   {
     "name": "LooseWrapRow",
@@ -18683,7 +19282,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 517
+    "line": 693
   },
   {
     "name": "MajorPaneBox",
@@ -18715,7 +19314,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 924
+    "line": 1100
   },
   {
     "name": "ManagedListSection",
@@ -18832,7 +19431,7 @@
     "showcase": "#/marked-slider",
     "since": "0.172.0",
     "file": "src/components/MarkedSlider/MarkedSlider.tsx",
-    "line": 228
+    "line": 235
   },
   {
     "name": "MathFormula",
@@ -18960,7 +19559,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 337
+    "line": 513
   },
   {
     "name": "MdStatusLight",
@@ -19547,7 +20146,7 @@
     "showcase": "#/mutation-sliders",
     "since": "0.171.0",
     "file": "src/components/MutationSliders/dial.tsx",
-    "line": 131
+    "line": 129
   },
   {
     "name": "MutationSliders",
@@ -19740,7 +20339,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 287
+    "line": 463
   },
   {
     "name": "NarrowStack",
@@ -19775,7 +20374,7 @@
     "showcase": null,
     "since": "0.35.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 40
+    "line": 55
   },
   {
     "name": "NavLink",
@@ -19920,7 +20519,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 454
+    "line": 630
   },
   {
     "name": "NoShrinkColumn",
@@ -19955,7 +20554,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 980
+    "line": 1156
   },
   {
     "name": "NoShrinkScrollBox",
@@ -19987,7 +20586,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 933
+    "line": 1109
   },
   {
     "name": "NoteCard",
@@ -20029,7 +20628,7 @@
     "showcase": "#/surface",
     "since": "0.129.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 109
+    "line": 116
   },
   {
     "name": "NoteText",
@@ -20104,7 +20703,7 @@
     "showcase": "#/surface",
     "since": "0.112.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 206
+    "line": 213
   },
   {
     "name": "NotificationCenter",
@@ -20559,7 +21158,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 768
+    "line": 944
   },
   {
     "name": "Page",
@@ -20618,7 +21217,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 736
+    "line": 912
   },
   {
     "name": "PageStack",
@@ -20653,7 +21252,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 77
+    "line": 92
   },
   {
     "name": "PageTitle",
@@ -20786,7 +21385,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 958
+    "line": 1134
   },
   {
     "name": "ParticipantNameLabel",
@@ -21154,7 +21753,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 951
+    "line": 1127
   },
   {
     "name": "PinnedHeaderBox",
@@ -21186,7 +21785,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 943
+    "line": 1119
   },
   {
     "name": "PinnedStampedRow",
@@ -21522,7 +22121,7 @@
     "showcase": "#/surface",
     "since": "0.113.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 171
+    "line": 178
   },
   {
     "name": "PopoverTooltip",
@@ -21863,6 +22462,41 @@
     "line": 30
   },
   {
+    "name": "ProportionStrip",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Progress",
+    "tags": [
+      "shows:progress",
+      "shows:bar",
+      "does:view",
+      "data:grouped",
+      "data:list",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStackedProgressBar",
+      "overrides": "{\n    background: \"transparent\",\n    style: { height: \"16px\", \"border-radius\": \"8px\" },\n  }"
+    },
+    "overrides": [
+      "direction",
+      "background",
+      "style"
+    ],
+    "dataProps": "StackedProgressBarDataProps",
+    "summary": "A whole cut into its parts: a 16px fully-rounded bar on no track, one segment per part, width = the part's share.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A whole cut into its parts: a 16px fully-rounded bar on no track, one segment per part, width = the part's share. The headline split of a total (net worth by class). Pair it with a `Legend` — `ProportionBar` does.",
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Progress/variants.ts",
+    "line": 13
+  },
+  {
     "name": "QuadrantGrid",
     "depth": 2,
     "kind": "composite",
@@ -22014,6 +22648,34 @@
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
     "line": 438
+  },
+  {
+    "name": "RangedSparkline",
+    "depth": 2,
+    "kind": "composite",
+    "family": "RangedSparkline",
+    "tags": [
+      "shows:sparkline",
+      "shows:text",
+      "does:view",
+      "does:select",
+      "data:time-series",
+      "role:section"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 2).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a headline trend with a range switch. Not for: a chart with axes (use `BandedDetailChart`).",
+    "notes": null,
+    "showcase": "#/ranged-sparkline",
+    "since": "0.274.0",
+    "file": "src/components/RangedSparkline/RangedSparkline.tsx",
+    "line": 36
   },
   {
     "name": "RateDial",
@@ -22312,7 +22974,7 @@
     "showcase": "#/button",
     "since": "0.219.0",
     "file": "src/components/Button/variants.ts",
-    "line": 180
+    "line": 195
   },
   {
     "name": "ReservedEllipsisMonoMeta",
@@ -22379,7 +23041,7 @@
     "showcase": "#/button",
     "since": "0.172.0",
     "file": "src/components/Button/variants.ts",
-    "line": 150
+    "line": 165
   },
   {
     "name": "ReservedMonoMeta",
@@ -22446,7 +23108,7 @@
     "showcase": "#/button",
     "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
-    "line": 228
+    "line": 243
   },
   {
     "name": "ReservedWidth",
@@ -22743,7 +23405,7 @@
     "showcase": "#/button",
     "since": "0.264.0",
     "file": "src/components/Button/variants.ts",
-    "line": 212
+    "line": 227
   },
   {
     "name": "RowCard",
@@ -22772,6 +23434,40 @@
     "since": "0.231.0",
     "file": "src/components/Card/RowCard.tsx",
     "line": 26
+  },
+  {
+    "name": "RowToggleButton",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Button",
+    "tags": [
+      "shows:button",
+      "shows:icon",
+      "does:click",
+      "does:submit",
+      "data:scalar",
+      "role:control"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createButton",
+      "overrides": "{\n  variant: \"ghost\",\n  casing: \"normal\",\n  fill: true,\n  style: {\n    width: \"100%\",\n    display: \"block\",\n    \"text-align\": \"left\",\n    padding: \"12px 14px\",\n    \"min-height\": \"44px\",\n    \"white-space\": \"normal\",\n    border: \"none\",\n    color: \"inherit\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "size"
+    ],
+    "dataProps": "ButtonDataProps",
+    "summary": "Row toggle — a whole row that opens and closes the detail under it (an expandable breakdown row).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "Row toggle — a whole row that opens and closes the detail under it (an expandable breakdown row). Full width, left-aligned, no box, the row's own text colour, 44px touch height. Pass `aria-expanded` and the row's content as children. See BreakdownRow.",
+    "showcase": "#/button",
+    "since": "0.274.0",
+    "file": "src/components/Button/variants.ts",
+    "line": 365
   },
   {
     "name": "RuledDialStack",
@@ -22806,7 +23502,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 170
+    "line": 334
   },
   {
     "name": "ScenarioComboBox",
@@ -22994,7 +23690,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 593
+    "line": 769
   },
   {
     "name": "ScrollColumn",
@@ -23029,7 +23725,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 1033
+    "line": 1209
   },
   {
     "name": "ScrollFillBox",
@@ -23061,7 +23757,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 603
+    "line": 779
   },
   {
     "name": "ScrollFillColumn",
@@ -23096,7 +23792,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1048
+    "line": 1224
   },
   {
     "name": "ScrollList",
@@ -23164,7 +23860,7 @@
     "showcase": null,
     "since": "v0.16.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 723
+    "line": 899
   },
   {
     "name": "ScrollRegion",
@@ -23295,7 +23991,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 575
+    "line": 751
   },
   {
     "name": "ScrollYBox",
@@ -23327,7 +24023,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 585
+    "line": 761
   },
   {
     "name": "ScrubChart",
@@ -23883,7 +24579,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createSurface",
-      "overrides": "{\n  padding: \"none\",\n  radius: \"md\",\n  direction: \"row\",\n  align: \"stretch\",\n  interactive: true,\n  style: { position: \"relative\", flex: \"none\", height: \"100%\" },\n}"
+      "overrides": "{\n  padding: \"none\",\n  radius: \"md\",\n  direction: \"row\",\n  align: \"stretch\",\n  interactive: true,\n  style: {\n    position: \"relative\",\n    flex: \"none\",\n    height: \"100%\",\n    padding: `${STRIP_CARD_PADDING}px`,\n  },\n}"
     },
     "overrides": [
       "padding",
@@ -23908,7 +24604,7 @@
     "showcase": "#/surface",
     "since": "0.269.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 245
+    "line": 252
   },
   {
     "name": "SelectableTable",
@@ -24174,7 +24870,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 162
+    "line": 326
   },
   {
     "name": "Sidebar",
@@ -24316,6 +25012,70 @@
     "since": "0.212.0",
     "file": "src/components/SignedAreaChart/SignedAreaChart.tsx",
     "line": 59
+  },
+  {
+    "name": "SignedChangeLine",
+    "depth": 2,
+    "kind": "variant",
+    "family": "SignedText",
+    "tags": [
+      "shows:text",
+      "shows:number",
+      "does:view",
+      "data:scalar",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSignedText",
+      "overrides": "{ size: \"change\" }"
+    },
+    "overrides": [
+      "size"
+    ],
+    "dataProps": "SignedTextDataProps",
+    "summary": "The change line under a headline figure, coloured by the change's sign: `<SignedChangeLine value={delta}>▲ $1,234.00 (+2.1%) in the last 90 days</SignedChangeLine>`",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The change line under a headline figure, coloured by the change's sign: `<SignedChangeLine value={delta}>▲ $1,234.00 (+2.1%) in the last 90 days</SignedChangeLine>`",
+    "showcase": "#/signed-text",
+    "since": "0.274.0",
+    "file": "src/components/SignedText/variants.ts",
+    "line": 9
+  },
+  {
+    "name": "SignedShare",
+    "depth": 2,
+    "kind": "variant",
+    "family": "SignedText",
+    "tags": [
+      "shows:text",
+      "shows:number",
+      "does:view",
+      "data:scalar",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createSignedText",
+      "overrides": "{ size: \"share\" }"
+    },
+    "overrides": [
+      "size"
+    ],
+    "dataProps": "SignedTextDataProps",
+    "summary": "A small signed figure beside a value (a gain percent), muted when the number is unknown: `<SignedShare value={gain}>{gainText}</SignedShare>`",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A small signed figure beside a value (a gain percent), muted when the number is unknown: `<SignedShare value={gain}>{gainText}</SignedShare>`",
+    "showcase": "#/signed-text",
+    "since": "0.274.0",
+    "file": "src/components/SignedText/variants.ts",
+    "line": 13
   },
   {
     "name": "SimpleGrowthStrip",
@@ -24508,7 +25268,7 @@
     "showcase": "#/slider",
     "since": "0.163.0",
     "file": "src/components/Slider/SliderField.tsx",
-    "line": 156
+    "line": 158
   },
   {
     "name": "SlotFillBar",
@@ -25060,7 +25820,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 70
+    "line": 85
   },
   {
     "name": "SmallTruthIndicator",
@@ -25192,7 +25952,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 331
+    "line": 507
   },
   {
     "name": "SmStatusBadge",
@@ -25319,7 +26079,7 @@
     "showcase": null,
     "since": "0.79.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 47
+    "line": 62
   },
   {
     "name": "SpaciousPanel",
@@ -25401,8 +26161,17 @@
     ],
     "tagsSource": "own",
     "variantOf": null,
-    "overrides": null,
-    "dataProps": null,
+    "overrides": [
+      "mode",
+      "color",
+      "width",
+      "height",
+      "area",
+      "endDot",
+      "floorColor",
+      "goalColor"
+    ],
+    "dataProps": "SparklineDataProps",
     "summary": "Atomic (Depth 1).",
     "summarySource": "components-md",
     "preferFirst": null,
@@ -25412,7 +26181,7 @@
     "showcase": "#/sparkline",
     "since": "0.105.0",
     "file": "src/components/Sparkline/Sparkline.tsx",
-    "line": 120
+    "line": 126
   },
   {
     "name": "SparseTimelineBar",
@@ -25484,7 +26253,7 @@
     "showcase": "#/surface",
     "since": "0.216.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 217
+    "line": 224
   },
   {
     "name": "SplitQueueList",
@@ -25585,7 +26354,7 @@
     "showcase": null,
     "since": "0.127.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 359
+    "line": 535
   },
   {
     "name": "SprintSelector",
@@ -25657,7 +26426,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 129
+    "line": 136
   },
   {
     "name": "StackedAreaSeries",
@@ -25701,8 +26470,12 @@
     ],
     "tagsSource": "own",
     "variantOf": null,
-    "overrides": null,
-    "dataProps": null,
+    "overrides": [
+      "direction",
+      "background",
+      "style"
+    ],
+    "dataProps": "StackedProgressBarDataProps",
     "summary": "Multi-segment progress bar.",
     "summarySource": "components-md",
     "preferFirst": null,
@@ -25883,6 +26656,34 @@
     "since": "0.207.0",
     "file": "src/components/Strips/variants.ts",
     "line": 40
+  },
+  {
+    "name": "StatHeadline",
+    "depth": 3,
+    "kind": "composite",
+    "family": "StatHeadline",
+    "tags": [
+      "shows:number",
+      "shows:money",
+      "shows:text",
+      "does:view",
+      "data:scalar",
+      "role:header"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 3).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the one figure a page leads with. Not for: a row of KPI cards (use `MetricCard`).",
+    "notes": null,
+    "showcase": "#/stat-headline",
+    "since": "0.274.0",
+    "file": "src/components/StatHeadline/StatHeadline.tsx",
+    "line": 28
   },
   {
     "name": "StaticSplitLayout",
@@ -26282,7 +27083,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 796
+    "line": 972
   },
   {
     "name": "StickyTable",
@@ -26387,7 +27188,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 393
+    "line": 569
   },
   {
     "name": "StringCell",
@@ -26417,6 +27218,102 @@
     "line": 33
   },
   {
+    "name": "StripCountActionBox",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{\n  style: {\n    position: \"absolute\",\n    top: \"0\",\n    left: `calc(50% + ${HEAD_ONES_CENTER + HEAD_ACTION_GAP}px)`,\n    height: `${STRIP_COUNT_ROW}px`,\n  },\n}"
+    },
+    "overrides": [
+      "grow",
+      "shrink"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "Flex child with grow/shrink control. A `Box` variant with `style: { position: \"absolute\", top: \"0\", left: `calc(50% + ${HEAD_…`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 238
+  },
+  {
+    "name": "StripCountFieldBox",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{\n  style: {\n    position: \"absolute\",\n    top: \"0\",\n    right: `calc(50% - ${HEAD_ONES_CENTER}px)`,\n    height: `${STRIP_COUNT_ROW}px`,\n  },\n}"
+    },
+    "overrides": [
+      "grow",
+      "shrink"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "Flex child with grow/shrink control. A `Box` variant with `style: { position: \"absolute\", top: \"0\", right: `calc(50% - ${HEAD…`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 229
+  },
+  {
+    "name": "StripCountRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{\n  style: {\n    position: \"relative\",\n    width: \"100%\",\n    height: `${STRIP_COUNT_ROW}px`,\n    margin: `${STRIP_COUNT_ABOVE}px 0 ${STRIP_COUNT_BELOW}px`,\n    flex: \"none\",\n  },\n}"
+    },
+    "overrides": [
+      "grow",
+      "shrink"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "StripCountRow — the head-count row: 18px, 2px below the name and pulled 5px into the dial's top inset.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "StripCountRow — the head-count row: 18px, 2px below the name and pulled 5px into the dial's top inset. Its two slots are placed against the dial's line, the column's centre: the count field ENDS `HEAD_ONES_CENTER` right of it, so its ones digit sits on the line, and the action slot (the split button) starts `HEAD_ACTION_GAP` after the field.",
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 219
+  },
+  {
     "name": "StripDialCardSurface",
     "depth": 0,
     "kind": "variant",
@@ -26431,7 +27328,7 @@
     "tagsSource": "factory",
     "variantOf": {
       "factory": "createSurface",
-      "overrides": "{\n  padding: \"none\",\n  radius: \"md\",\n  direction: \"row\",\n  align: \"stretch\",\n  style: { position: \"relative\", flex: \"none\", height: \"100%\" },\n}"
+      "overrides": "{\n  padding: \"none\",\n  radius: \"md\",\n  direction: \"row\",\n  align: \"stretch\",\n  style: {\n    position: \"relative\",\n    flex: \"none\",\n    height: \"100%\",\n    padding: `${STRIP_CARD_PADDING}px`,\n  },\n}"
     },
     "overrides": [
       "padding",
@@ -26452,11 +27349,11 @@
     "preferFirst": null,
     "notToBeConfusedWith": null,
     "useFor": null,
-    "notes": "StripDialCardSurface — a `DialCardSurface` as tall as the strip it stands in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`).",
+    "notes": "StripDialCardSurface — a `DialCardSurface` as tall as the strip it stands in (`DialCardStrip`), so its columns can fill it (MutationDial `fill`). 4px padding inside its 1px border (`STRIP_CARD_PADDING`, the approved payroll prototype, version 82).",
     "showcase": "#/surface",
-    "since": null,
+    "since": "0.277.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 256
+    "line": 270
   },
   {
     "name": "StripedTable",
@@ -26487,6 +27384,246 @@
     "since": null,
     "file": "src/components/Table/variants.ts",
     "line": 25
+  },
+  {
+    "name": "StripFooterRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"end\",\n  justify: \"center\",\n  style: { height: `${STRIP_BUTTON_ROW}px`, flex: \"none\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "StripFooterRow — the round buttons at the bottom of a 36px row: a 6px gap above the 30px buttons.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "StripFooterRow — the round buttons at the bottom of a 36px row: a 6px gap above the 30px buttons.",
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 275
+  },
+  {
+    "name": "StripNameRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"start\",\n  justify: \"center\",\n  gap: \"xs\",\n  style: /* @__PURE__ */ withStyle(STRIP_NAME_ROW_STYLE, {\n    height: `${stripNameRowHeight(1)}px`,\n  }),\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "Flex-row container. A `Row` variant with `align: \"start\"`, `justify: \"center\"`, `gap: \"xs\"`, `style: /* @__PURE__ */ withStyle(STRIP_NAME_ROW_STYLE, { height: `…`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 196
+  },
+  {
+    "name": "StripReadoutRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"end\",\n  justify: \"center\",\n  style: {\n    width: \"100%\",\n    height: `${STRIP_READOUT_ROW}px`,\n    \"max-width\": \"100%\",\n    \"min-width\": \"0\",\n    flex: \"none\",\n  },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "StripReadoutRow — ONE muted line under the dial, at the row's bottom.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "StripReadoutRow — ONE muted line under the dial, at the row's bottom. The off-range tag takes the line's place when the role is off range.",
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 249
+  },
+  {
+    "name": "StripReadoutText",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"sublabel\",\n  style: {\n    ...ELLIPSIS,\n    \"font-size\": \"11px\",\n    \"font-family\": \"var(--sui-font-mono)\",\n    \"line-height\": \"15px\",\n  },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "The ONE muted line under a filling dial (\"2 × $71k\"): 11px mono on a 15px line, cut with \"…\" in its column (the approved payroll prototype, version 82, owner 2026-12-02).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The ONE muted line under a filling dial (\"2 × $71k\"): 11px mono on a 15px line, cut with \"…\" in its column (the approved payroll prototype, version 82, owner 2026-12-02). Sits in a `StripReadoutRow`.",
+    "showcase": "#/text",
+    "since": "0.277.0",
+    "file": "src/components/Text/variants.ts",
+    "line": 682
+  },
+  {
+    "name": "StripScaleBox",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:scalar",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createBox",
+      "overrides": "{\n  style: {\n    position: \"relative\",\n    width: \"40px\",\n    flex: \"none\",\n    \"align-self\": \"stretch\",\n  },\n}"
+    },
+    "overrides": [
+      "grow",
+      "shrink"
+    ],
+    "dataProps": "BoxDataProps",
+    "summary": "StripScaleBox / StripScaleTrackStack / TallStripScaleTrackStack — the shared axis of a strip: a 40px column as tall as the cards, its figures in a stretch that starts and ends where the dials do (the two offsets come from stripRows.ts).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "StripScaleBox / StripScaleTrackStack / TallStripScaleTrackStack — the shared axis of a strip: a 40px column as tall as the cards, its figures in a stretch that starts and ends where the dials do (the two offsets come from stripRows.ts). `TallStripScaleTrackStack` is the stretch beside cards with a two-line name row; `DialScale` picks one from its `nameLines`. The figures sit 2px in from the stretch's ends, so a 14px line is centred on the track's 9px inset.",
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 288
+  },
+  {
+    "name": "StripScaleTrackStack",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  align: \"end\",\n  justify: \"between\",\n  style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, {\n    top: `${stripDialTop(1)}px`,\n  }),\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "Flex-column container. A `Stack` variant with `align: \"end\"`, `justify: \"between\"`, `style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, { top: `…`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 306
+  },
+  {
+    "name": "StripTotalRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"center\",\n  justify: \"center\",\n  style: {\n    height: `${STRIP_TOTAL_ROW}px`,\n    \"max-width\": \"100%\",\n    \"min-width\": \"0\",\n    flex: \"none\",\n  },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "StripTotalRow — the total, or the field it is typed in, on one 18px row.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "StripTotalRow — the total, or the field it is typed in, on one 18px row.",
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 262
   },
   {
     "name": "SubsectionTitle",
@@ -26722,7 +27859,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 73
+    "line": 80
   },
   {
     "name": "SuccessTag",
@@ -26982,7 +28119,7 @@
     "showcase": "#/surface",
     "since": null,
     "file": "src/components/Surface/variants.ts",
-    "line": 34
+    "line": 41
   },
   {
     "name": "Tabs",
@@ -27018,6 +28155,39 @@
     "since": "0.52.0",
     "file": "src/components/Tabs/variants.ts",
     "line": 12
+  },
+  {
+    "name": "TabularBody",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Text",
+    "tags": [
+      "shows:text",
+      "does:view",
+      "data:text",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createText",
+      "overrides": "{\n  variant: \"body\",\n  style: { ...TABULAR, color: \"var(--sui-text-primary)\", \"white-space\": \"nowrap\" },\n}"
+    },
+    "overrides": [
+      "variant",
+      "color",
+      "as"
+    ],
+    "dataProps": "TextDataProps",
+    "summary": "A money value in a row: body size, primary colour, tabular, one line.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "A money value in a row: body size, primary colour, tabular, one line.",
+    "showcase": "#/text",
+    "since": "0.274.0",
+    "file": "src/components/Text/figureVariants.ts",
+    "line": 34
   },
   {
     "name": "TagCell",
@@ -27111,7 +28281,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 482
+    "line": 658
   },
   {
     "name": "TallNameSlotRow",
@@ -27146,7 +28316,77 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 297
+    "line": 473
+  },
+  {
+    "name": "TallStripNameRow",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createRow",
+      "overrides": "{\n  align: \"start\",\n  justify: \"center\",\n  gap: \"xs\",\n  style: /* @__PURE__ */ withStyle(STRIP_NAME_ROW_STYLE, {\n    height: `${stripNameRowHeight(2)}px`,\n  }),\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "wrap",
+      "fill"
+    ],
+    "dataProps": "RowDataProps",
+    "summary": "Flex-row container. A `Row` variant with `align: \"start\"`, `justify: \"center\"`, `gap: \"xs\"`, `style: /* @__PURE__ */ withStyle(STRIP_NAME_ROW_STYLE, { height: `…`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": "0.277.0",
+    "file": "src/components/Layout/variants.ts",
+    "line": 205
+  },
+  {
+    "name": "TallStripScaleTrackStack",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  align: \"end\",\n  justify: \"between\",\n  style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, {\n    top: `${stripDialTop(2)}px`,\n  }),\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "Flex-column container. A `Stack` variant with `align: \"end\"`, `justify: \"between\"`, `style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, { top: `…`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 314
   },
   {
     "name": "TargetBarChart",
@@ -27594,6 +28834,41 @@
     "line": 20
   },
   {
+    "name": "ThinProportionStrip",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Progress",
+    "tags": [
+      "shows:progress",
+      "shows:bar",
+      "does:view",
+      "data:grouped",
+      "data:list",
+      "role:inline"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStackedProgressBar",
+      "overrides": "{\n    background: \"transparent\",\n    style: { height: \"10px\", \"border-radius\": \"5px\" },\n  }"
+    },
+    "overrides": [
+      "direction",
+      "background",
+      "style"
+    ],
+    "dataProps": "StackedProgressBarDataProps",
+    "summary": "`ProportionStrip` at 10px: the split inside a card (holdings in an account, the accounts that hold one fund).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "`ProportionStrip` at 10px: the split inside a card (holdings in an account, the accounts that hold one fund).",
+    "showcase": null,
+    "since": "0.274.0",
+    "file": "src/components/Progress/variants.ts",
+    "line": 21
+  },
+  {
     "name": "ThreePanelLayout",
     "depth": 1,
     "kind": "primitive",
@@ -27820,7 +29095,7 @@
     "showcase": "#/surface",
     "since": "0.243.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 61
+    "line": 68
   },
   {
     "name": "TightCenteredColumn",
@@ -27855,7 +29130,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 101
+    "line": 116
   },
   {
     "name": "TightClusterRow",
@@ -27890,7 +29165,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 425
+    "line": 601
   },
   {
     "name": "TightNoShrinkClusterRow",
@@ -27925,7 +29200,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1179
+    "line": 1355
   },
   {
     "name": "TightSpreadRow",
@@ -27960,7 +29235,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 366
+    "line": 542
   },
   {
     "name": "TightStack",
@@ -27995,7 +29270,7 @@
     "showcase": null,
     "since": "0.52.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 39
+    "line": 54
   },
   {
     "name": "TimelineBar",
@@ -28575,7 +29850,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 439
+    "line": 615
   },
   {
     "name": "TopicTitle",
@@ -28640,7 +29915,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 712
+    "line": 888
   },
   {
     "name": "TopSpreadRow",
@@ -28675,7 +29950,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 402
+    "line": 578
   },
   {
     "name": "TreeDiffChart",
@@ -28893,7 +30168,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1250
+    "line": 1426
   },
   {
     "name": "UnderlineTabs",
@@ -29363,7 +30638,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 844
+    "line": 1020
   },
   {
     "name": "ViolationBadge",
@@ -29724,7 +30999,7 @@
     "showcase": "#/surface",
     "since": "0.127.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 67
+    "line": 74
   },
   {
     "name": "WarningTitle",
@@ -29858,7 +31133,7 @@
     "showcase": "#/surface",
     "since": "0.129.0",
     "file": "src/components/Surface/variants.ts",
-    "line": 119
+    "line": 126
   },
   {
     "name": "WideCardGrid",
@@ -29891,7 +31166,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1241
+    "line": 1417
   },
   {
     "name": "WindowStrip",
@@ -30103,7 +31378,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1026
+    "line": 1202
   },
   {
     "name": "WrappedClusterRow",
@@ -30138,7 +31413,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 549
+    "line": 725
   },
   {
     "name": "WrapRow",
@@ -30173,7 +31448,7 @@
     "showcase": null,
     "since": "0.118.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 487
+    "line": 663
   },
   {
     "name": "XAxis",

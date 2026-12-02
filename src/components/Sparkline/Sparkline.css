@@ -44,3 +44,10 @@
 .sui-sparkline--fill .sui-sparkline__rule {
   vector-effect: non-scaling-stroke;
 }
+
+/* area: a light wash of the line's colour under the line. Fill colour comes
+   from the prop, as the stroke does; only the opacity lives here. */
+.sui-sparkline__area {
+  fill-opacity: 0.14;
+  stroke: none;
+}

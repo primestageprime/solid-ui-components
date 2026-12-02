@@ -14,7 +14,12 @@ import { HEIGHT_REVEAL_MS } from "../HeightReveal";
 import { type FakeSizer, installFakeSizer } from "../../test-utils/fakeSizer";
 import { NATURAL_GAUGE_WIDTH } from "../RateGauge/geometry";
 import { BuilderBoard, createBuilderBoard } from "./BuilderBoard";
-import { C_STACKED_HEIGHT, D_STACKED_HEIGHT } from "./geometry";
+import {
+  C_STACKED_HEIGHT,
+  D_STACKED_HEIGHT,
+  HALF_GUTTER,
+  LOWER_HALF_FLOOR,
+} from "./geometry";
 
 const board = () =>
   render(() => (
@@ -99,10 +104,17 @@ describe("BuilderBoard", () => {
   it("takes every size from a variant — no consumer pixel reaches the DOM", () => {
     const { container } = board();
     const html = container.innerHTML;
-    // The rail track is the ONLY px literal the frame emits, and it is the
-    // gauge's own number.
+    // The px literals the frame emits are the gauge's own width and the
+    // bottom half's rule (geometry.ts): its floor and the gutter.
     const px = html.match(/\d+px/g) ?? [];
-    expect(new Set(px)).toEqual(new Set([`${NATURAL_GAUGE_WIDTH}px`, "0px"]));
+    expect(new Set(px)).toEqual(
+      new Set([
+        `${NATURAL_GAUGE_WIDTH}px`,
+        "0px",
+        `${LOWER_HALF_FLOOR}px`,
+        `${HALF_GUTTER}px`,
+      ]),
+    );
   });
 
   it("createBuilderBoard locks the rail token", () => {
@@ -228,10 +240,11 @@ describe("BuilderBoard — panelACollapsed", () => {
     expect(a.style.flex).toBe("0 0 auto");
     expect(b.style.minHeight).toBe("0px");
     expect(b.style.flex).toBe("");
-    // The halves are unchanged: C and D keep their half.
-    for (const half of container.querySelectorAll<HTMLElement>("[data-builder-board-half]")) {
-      expect(half.style.flex).toBe("");
-    }
+    // The bottom half is unchanged: C and D keep their stated height.
+    const bottom = container.querySelector<HTMLElement>(
+      '[data-builder-board-half="bottom"]',
+    );
+    expect(bottom?.style.flex).toBe("0 0 auto");
     // On expand, Solid sets the variant's `flex: 1 1 0` back. jsdom rejects
     // the unitless basis and keeps the old value, so a DOM test cannot read
     // the reset; it can read that the chart came back.
