@@ -2486,7 +2486,7 @@
     "useFor": "a grid of compact readouts, e.g. a call's metrics on a phone.",
     "notes": "CellGrid — small equal cells (≥100px), packed: three across on a 390px phone, more as the width grows. auto-FILL, so a short last row keeps the cell width. For a grid of compact readouts (a call's metrics on a phone). Dense flow: a `FullRowCell` placed after a cell opens a row under that cell's row, and the cells after it fill the row above first.",
     "showcase": null,
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 1268
   },
@@ -3360,7 +3360,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 448
+    "line": 451
   },
   {
     "name": "ClampedText",
@@ -9078,7 +9078,7 @@
     "showcase": "#/three-panel-layout",
     "since": "0.104.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 193
+    "line": 183
   },
   {
     "name": "createThreeSlotRow",
@@ -11128,7 +11128,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 444
+    "line": 447
   },
   {
     "name": "DenseStatusRow",
@@ -11162,7 +11162,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 436
+    "line": 439
   },
   {
     "name": "DenseTimelineBar",
@@ -14667,7 +14667,7 @@
     "useFor": "the detail a tapped `CellGrid` cell opens, under that cell's row.",
     "notes": "FullRowCell — a grid child that spans every column (`grid-column: 1 / -1`). In a `CellGrid`, the detail a tapped cell opens, under the cell's row.",
     "showcase": null,
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 1276
   },
@@ -16850,7 +16850,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 449
+    "line": 452
   },
   {
     "name": "InboxPopoverSurface",
@@ -21001,7 +21001,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 537
+    "line": 540
   },
   {
     "name": "PickCountPopover",
@@ -22013,7 +22013,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 435
+    "line": 438
   },
   {
     "name": "RateDial",
@@ -24420,7 +24420,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 451
+    "line": 454
   },
   {
     "name": "Slider",
@@ -25970,7 +25970,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 539
+    "line": 542
   },
   {
     "name": "StatusCard",
@@ -27626,7 +27626,7 @@
     "showcase": "#/three-panel-layout",
     "since": "v0.11.0",
     "file": "src/components/ThreePanelLayout/ThreePanelLayout.tsx",
-    "line": 127
+    "line": 119
   },
   {
     "name": "ThreeSlotRow",
@@ -28058,7 +28058,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 457
+    "line": 460
   },
   {
     "name": "TitleAssetMarks",
@@ -28092,7 +28092,7 @@
     "showcase": "#/slot-card",
     "since": "0.265.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 491
+    "line": 494
   },
   {
     "name": "TitleAssetProgress",
@@ -28126,7 +28126,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 465
+    "line": 468
   },
   {
     "name": "TitleCount",
@@ -28160,7 +28160,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 434
+    "line": 437
   },
   {
     "name": "TitleDotsMeta",
@@ -28194,7 +28194,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 474
+    "line": 477
   },
   {
     "name": "TitledTimeRangeHeader",
@@ -28257,7 +28257,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 454
+    "line": 457
   },
   {
     "name": "TitleMetaCount",
@@ -28291,7 +28291,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 509
+    "line": 512
   },
   {
     "name": "TitleNoteMetaRemovable",
@@ -28325,7 +28325,7 @@
     "showcase": "#/slot-card",
     "since": "0.265.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 517
+    "line": 520
   },
   {
     "name": "TitleProgress",
@@ -28359,7 +28359,7 @@
     "showcase": "#/slot-card",
     "since": "0.116.0",
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 458
+    "line": 461
   },
   {
     "name": "TitleStatus",
@@ -28393,7 +28393,7 @@
     "showcase": "#/slot-card",
     "since": null,
     "file": "src/components/SlotCard/SlotCard.tsx",
-    "line": 433
+    "line": 436
   },
   {
     "name": "ToastList",

@@ -5,6 +5,7 @@
 ### Added
 
 - `CellGrid` (small equal cells, three across on a phone, dense flow) and `FullRowCell` (a grid child that spans every column).
+- SlotCard cards take `maxWidth="none"`: no width cap, so a card fills its container (a bottom sheet).
 - `BottomSheet` `initialFocus`: `"container"` focuses the sheet itself, so a picker on a phone does not open the keyboard.
 
 ### Fixed
@@ -16,6 +17,10 @@
 ### Fixed
 
 - **`RangeAmountGroup`** — children mode reads its children once. It no longer mounts a hidden second copy, so a child that writes its parent's state on mount (a number field, for example) no longer loops without end (regression from 0.266).
+
+### Removed
+
+- `ThreePanelLayout` `rightOverlay` (added in 0.267.0). Its one consumer, CEMS Explorer, now uses a bottom sheet below 1200px.
 
 ## 0.269.0 — 2026-12-02
 

@@ -242,9 +242,10 @@ export interface SlotCardProps {
   /** A StarToggle at the end of row 1, on templates configured with `star`.
    *  Its press never reaches the card's onSelect. */
   star?: StarToggleProps;
-  /** Override the card's baked max-width (in px) for a specific host (e.g. a
-   *  wider or narrower rail). A layout dimension, not a visual variant. */
-  maxWidth?: number;
+  /** Override the card's baked max-width for a specific host: a number of px
+   *  (a wider or narrower rail), or `"none"` for no cap, so the card fills its
+   *  container (a bottom sheet). A layout dimension, not a visual variant. */
+  maxWidth?: number | "none";
   /** A press is likely: the pointer rests on the card for `INTENT_DWELL_MS`,
    *  or focus enters it. For work to start ahead of the click (a fetch). A
    *  pointer that only sweeps across the card on its way elsewhere fires nothing. */
@@ -414,9 +415,11 @@ function createSlotCard(config: SlotCardConfig) {
     // otherwise the template's baked cap (default 40ch) applies. The shell is
     // the container-query context (no padding → true card width).
     const maxWidth = (): string =>
-      props.maxWidth !== undefined
-        ? `${props.maxWidth}px`
-        : (config.maxWidth ?? "40ch");
+      props.maxWidth === "none"
+        ? "none"
+        : props.maxWidth !== undefined
+          ? `${props.maxWidth}px`
+          : (config.maxWidth ?? "40ch");
     return (
       <div class="sui-slot-card__shell" style={{ "max-width": maxWidth() }}>
         {withAccent}

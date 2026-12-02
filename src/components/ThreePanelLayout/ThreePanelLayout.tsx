@@ -70,14 +70,6 @@ export interface ThreePanelLayoutProps {
   /** As `leftCollapsed`, for the right panel. */
   rightCollapsed?: boolean;
   /**
-   * The open right panel is a DRAWER: it floats over the centre pane at its
-   * own width, with a shadow, and the centre keeps its width. Its column stays
-   * at the shut strip's width either way. For a medium window, where a side
-   * pane beside the centre would squeeze it. State of the window, not a
-   * design constant, so a data prop. Defaults to `false`.
-   */
-  rightOverlay?: boolean;
-  /**
    * Drop the layout's own background (`--sui-bg-primary`), so what lies
    * behind it shows through: a translucent panel and the page texture, with
    * no solid block inside the frame. A data prop, so a page opts in. Content
@@ -131,9 +123,8 @@ export const ThreePanelLayout: Component<ThreePanelLayoutProps> = (props) => {
       props.leftPanel,
       props.rightPanel,
       props.leftCollapsed ? COLLAPSED_WIDTH : (props.leftPanelWidth ?? DEFAULT_LEFT_WIDTH),
-      props.rightCollapsed || props.rightOverlay ? COLLAPSED_WIDTH : (props.rightPanelWidth ?? DEFAULT_RIGHT_WIDTH),
+      props.rightCollapsed ? COLLAPSED_WIDTH : (props.rightPanelWidth ?? DEFAULT_RIGHT_WIDTH),
     ),
-    "--sui-three-panel-overlay-width": props.rightPanelWidth ?? DEFAULT_RIGHT_WIDTH,
     "--sui-three-panel-aside-max":
       props.asideMaxHeight ?? DEFAULT_ASIDE_MAX_HEIGHT,
   });
@@ -148,7 +139,6 @@ export const ThreePanelLayout: Component<ThreePanelLayoutProps> = (props) => {
   const rightClass = (): string => {
     const classes = ["sui-three-panel__right"];
     if (props.rightPanelFlush || props.rightCollapsed) classes.push("sui-three-panel__right--flush");
-    if (props.rightOverlay && !props.rightCollapsed) classes.push("sui-three-panel__right--overlay");
     return classes.join(" ");
   };
 
