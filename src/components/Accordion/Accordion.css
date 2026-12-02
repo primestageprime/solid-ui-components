@@ -315,6 +315,18 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* A sticky foot (StickyFooterBox: the ReplyComposer) sticks above the bottom
+   padding, so a strip of the scrolled text showed in that padding under it. The
+   foot's own ground covers the padding; nothing moves. */
+.sui-accordion__content .box--pin-bottom::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--sui-space-2);
+  background: inherit;
+}
 .sui-accordion__section--muted .sui-accordion__content {
   opacity: 0.7;
 }
