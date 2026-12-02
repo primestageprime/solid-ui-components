@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- `ExcursionMarks`, a Chart slot: a small triangle just outside the plot where a line leaves a held y domain and where it comes back. Two triangles that would overlap draw as one in the middle. The pure steps are `excursions` and `mergeOverlapping`.
+- `ExactPlotClip`, a Chart slot wrapper that clips its children to the plot exactly. The Chart's own plot clip is inflated above and below the plot.
+- `ReferenceLine` takes `labelSeat` (`"inside"` default | `"above"`). With `"above"`, a vertical rule's caption sits in the margin above the plot, clear of the data.
+- `BandedSeriesChart` (and its four curried sizes) takes `offScaleMarks` and `markerCaptions`. `offScaleMarks` draws `ExcursionMarks` for the first series and clips the series and envelope exactly to the plot. `markerCaptions: "above"` seats marker labels above the plot.
+
 ## 0.277.0 — 2026-12-02
 
 ### Added
