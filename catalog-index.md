@@ -244,6 +244,7 @@ DeviationBand (1) mark ~view =range =series @slot — Draws a deviation band as 
 DH (1) table text badge ~view =pair =table @container — column headers in DTableWithHeader.
 DHeader (1) table text badge ~view =pair =table @container — wrapping DH cells.
 DialCardStrip (3) panel axis ~reveal ~animate =list @section — Composite (Depth 3), zero CSS.
+DialNameInput (1) field text ~type ~edit =text @control — A role's name, renamed in place: 16px tall, 13px, weight 600.
 DialScale (2) axis number =range @rail — the scale at the left of a row of dial cards (Thorcasting's payroll roles).
 DiffPair (1) diff ~view =pair @row — any labeled before/after pair display where the two sides need a shared layout +
 DigitRoller (1) number ~animate =scalar @inline — any animated numeric display;
@@ -453,6 +454,7 @@ StatusChipDisplay (1) chip status ~view =enum @inline — a card or list row tha
 StepChain (2) text list ~hover ~view ~layout =steps @row — any labelled sequence that must stay on one or two lines in a narrow slot (ramp 
 StickyGroupHeader (1) header text divider ~scroll ~view =scalar @header — Atomic (Depth 1, src/components/Section/StickyGroupHeader.tsx).
 StringCell (1) text ~truncate ~view =text @cell — ============================================ String Renderer ===================
+StrongDialNameInput (1) field text ~type ~edit =text @control — A group's name, renamed in place: the same at weight 700.
 SwimlaneChart (1) flow graph card ~animate ~click ~pan ~zoom =steps =graph @panel — current-step-in-workflow displays, DOING-centered Kanban, dependency chain visua
 SwimlaneChartStatic (1) flow graph card ~click ~pan ~zoom =steps =graph @panel — an internal/external caller that needs the static (non-animated) swimlane layout
 TabbedSidePanel (2) tabs panel ~collapse ~navigate ~toggle =enum @rail — persistent right- or left-side detail panels where the tab strip itself is the o
