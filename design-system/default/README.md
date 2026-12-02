@@ -111,7 +111,7 @@ The generator leaves these out. It never invents a value.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
-- **Component families.** 7 of 214 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
+- **Component families.** 7 of 220 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
 - **Live previews.** The previews are static server-rendered markup. No bundle.js runs, so they show appearance, not behaviour.
 - **Rule overrides.** `tokens.json` holds tokens only. The Default rule overrides live in `components/bundle.css` and show in the previews.
 - **Font files.** A theme that uses a hosted font loads it from Google Fonts by URL. No font files are copied.

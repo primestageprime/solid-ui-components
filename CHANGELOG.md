@@ -12,6 +12,12 @@
 - `MutationDial` `nameEditor`: an editor in place of the name text, in the same name row, so the head count never moves or hides. Pass it while a rename is open, `null` otherwise. New curried `NameInput` variants for it: `DialNameInput` (16px tall, 13px, weight 600, centred, accent border; it takes focus with its text selected) and `StrongDialNameInput` (the same at weight 700, for a group). `NameInput` gains `look` and `autoSelect`, and now passes its field to a `ref`. Enter, Escape, blur and an empty name stay the consumer's logic.
 - `MarkedSlider` `priorLine` (and so `MutationDial` `readout="line"`): a 10px band on the track from the dashed previous-value line to the value. Green (`--sui-success-rgb` at 0.55) when the value is above the previous one, red (`--sui-danger-rgb` at 0.55) when below, none when they are equal or there is no previous value. It shows at either end of the range too. The geometry is the pure `priorBandFor` (`MarkedSlider/priorBand.ts`).
 
+## 0.279.0 — 2026-12-02
+
+### Added
+
+- `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
+
 ## 0.278.0 — 2026-12-02
 
 ### Changed

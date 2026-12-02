@@ -16,6 +16,9 @@
 // crowd the avatar; the slot is here so that fold needs no change to this
 // component's shape.
 //
+// `footer` is an optional line below Sign in / Sign out, for low-priority
+// facts such as the app's version.
+//
 // Initials come from the name's first two words ("Ada Lovelace" → "AL"), or
 // the email's first letter when the name is empty; signed out shows "?".
 // ============================================
@@ -51,6 +54,8 @@ export interface UserMenuProps {
   onSignOut: () => void;
   /** An extra header line under the email (AppBar folds its status here at phone width). */
   status?: JSX.Element;
+  /** A non-interactive line below Sign in / Sign out, e.g. the app's version. */
+  footer?: JSX.Element;
   /** Draw the user's name beside the avatar in the trigger (the sketch's "avatar + Peter"). Default false. */
   showName?: boolean;
 }
@@ -118,6 +123,7 @@ export const UserMenu: Component<UserMenuProps> = (props) => {
           <Show when={props.status}>{props.status}</Show>
         </TightStack>
       }
+      footer={props.footer}
       items={userMenuItems(props.items ?? [], props.user !== undefined)}
       onSelect={select}
     />
