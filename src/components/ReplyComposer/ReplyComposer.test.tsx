@@ -166,3 +166,21 @@ describe("ReplyComposer — inline confirm", () => {
     expect(textarea().value).toBe("keep me");
   });
 });
+
+describe("ReplyComposer — extraAction (diddit #4685)", () => {
+  it("renders between the verb and Skip with its hint, and a press calls onPress", () => {
+    const onPress = vi.fn();
+    const { container, button } = mount({ extraAction: { label: "Accept recommendation", hint: "⇧⌘↵", title: "Answers: Yes", onPress } });
+    const labels = Array.from(container.querySelectorAll(".sui-reply-composer__actions button")).map((b) => b.textContent ?? "");
+    expect(labels[0]).toContain("Send answer");
+    expect(labels[1]).toContain("Accept recommendation");
+    expect(labels[1]).toContain("⇧⌘↵");
+    expect(labels[2]).toContain("Skip");
+    fireEvent.click(button("Accept recommendation"));
+    expect(onPress).toHaveBeenCalledOnce();
+  });
+  it("renders nothing without it", () => {
+    const { button } = mount();
+    expect(button("Accept recommendation")).toBeUndefined();
+  });
+});

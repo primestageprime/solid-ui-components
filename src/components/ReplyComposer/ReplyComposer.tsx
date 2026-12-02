@@ -31,6 +31,7 @@ import {
   createSignal,
   createUniqueId,
   mergeProps,
+  Show,
   splitProps,
 } from "solid-js";
 import { DangerButton, DefaultButton, GhostButton, PrimaryButton } from "../Button";
@@ -68,10 +69,21 @@ export interface ReplyComposerProps
   onSkip?: (text: string) => void;
   /** "Throw away" was confirmed. The caller removes the item and the draft. */
   onDiscard?: () => void;
+  /** A secondary action between the verb and Skip, e.g. the HUD's "Accept recommendation" (diddit #4685). Omit it and
+   *  nothing renders: a caller with nothing to offer leaves it out rather than disabling it. */
+  extraAction?: ReplyComposerAction;
   /** Disables the textarea and every button (e.g. while a send is in flight). */
   disabled?: boolean;
   /** Textarea rows at rest (resizable). Default 3. */
   rows?: number;
+}
+
+/** The optional secondary action: its label, a display-only key hint, a tooltip, and what a press does. */
+export interface ReplyComposerAction {
+  label: string;
+  hint?: string;
+  title?: string;
+  onPress: () => void;
 }
 
 export const ReplyComposer: Component<ReplyComposerProps> = (rawProps) => {
@@ -87,6 +99,7 @@ export const ReplyComposer: Component<ReplyComposerProps> = (rawProps) => {
     "onSend",
     "onSkip",
     "onDiscard",
+    "extraAction",
     "disabled",
     "rows",
     "class",
@@ -160,6 +173,19 @@ export const ReplyComposer: Component<ReplyComposerProps> = (rawProps) => {
                 {local.verb}
                 {local.sendHint && <Kbd>{local.sendHint}</Kbd>}
               </PrimaryButton>
+              <Show when={local.extraAction}>
+                {(action) => (
+                  <DefaultButton
+                    type="button"
+                    title={action().title}
+                    disabled={local.disabled}
+                    onClick={() => action().onPress()}
+                  >
+                    {action().label}
+                    {action().hint && <Kbd>{action().hint}</Kbd>}
+                  </DefaultButton>
+                )}
+              </Show>
               <DefaultButton
                 type="button"
                 disabled={local.disabled}

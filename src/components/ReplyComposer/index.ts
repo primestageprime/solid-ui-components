@@ -9,6 +9,7 @@ export {
   createReplyComposer,
 } from "./ReplyComposer";
 export type {
+  ReplyComposerAction,
   ReplyComposerDataProps,
   ReplyComposerOverrides,
   ReplyComposerProps,
