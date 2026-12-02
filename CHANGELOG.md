@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- `RoleDetailsDialog`: `onToggleRemoved` is optional. Without it the dialog shows no Remove/Restore button, so a caller can use it to add a role (for example with the title "Add a role" and the save word "Add") and make the role only on confirm.
+
 ## 0.277.0 — 2026-12-02
 
 ### Added
