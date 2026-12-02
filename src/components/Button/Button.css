@@ -100,6 +100,16 @@
   text-align: left;
 }
 
+/* fill, one step down: the content span is a flex container, so its child
+   (a grid, a bar) is a flex item that shrinks to its content by default. Let
+   it grow to the span's width, or a `1fr` track inside it still resolves to
+   0px (measured on BreakdownRow: 180px 0px 120px 56px before, 180px 1240px
+   120px 56px after). */
+.sui-btn--fill > .sui-btn__content > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /* Loading state */
 .sui-btn__spinner {
   width: 14px;
