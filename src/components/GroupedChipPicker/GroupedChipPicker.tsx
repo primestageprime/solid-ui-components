@@ -1,8 +1,8 @@
 // ============================================
 // GroupedChipPicker — Composite (Depth 2), zero CSS.
 // Tags: shows:chip, shows:count, shows:tabs, does:multi-select, does:toggle, data:grouped, role:control
-// Composes NarrowStack + WrapRow + SmallButton (`tone="accent"` while picked,
-// `aria-pressed`) + TextSublabel.
+// Composes NarrowStack + ClusterRow + WrapRow + SmallButton (`tone="accent"` while picked,
+// `aria-pressed`) + Tabs + Icon + SmallCheckbox + TextSublabel.
 //
 // A two-tier quick-select over grouped items: a row of GROUP chips, then ONE
 // wrapping row of the MEMBER chips of every selected group, in group order.
@@ -15,16 +15,39 @@
 // the accent; an unpicked one is a bordered chip. Fully controlled: the
 // caller owns both lists.
 //
-// `single`: the group row is a tab list. The caller keeps ONE key in
-// `selectedGroups` and a group press opens that tab. Every tab shows its
-// count, and the member row names no group, since only one group shows.
+// `single`: the group row is SUI's `Tabs` (underline; tabs that don't fit
+// fold into its ⋮ menu, labels and counts included; a tab with nothing
+// picked is muted, and its chevron follows the label). The member row sits in
+// a `TabPanelSurface` joined to the strip. The caller keeps at
+// most ONE key in `selectedGroups`; a press on a tab reports its key, so the
+// caller opens it, or closes it when it is the open one (an empty
+// `selectedGroups` shows no member row). Every tab shows its count and a
+// chevron that turns while it is open, and the member row names no group,
+// since only one group shows.
+//
+// `mutedMembers`: dimmed member chips (e.g. metrics with no data): outlined
+// while picked, muted while not, and named "label, <mutedLabel>".
+//
+// `onMembersSet`: a tri-state `SmallCheckbox` starts each row. The group
+// row's box covers every member; the member row's box covers the members it
+// shows. Ticked = all picked (a press drops them), dash = some, empty = none
+// (a press picks them all). One fixed-size box, so a press never shifts the
+// row.
 // ============================================
-import { For, Show, createMemo } from "solid-js";
+import { For, type JSX, Show, createMemo } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import type { Component } from "solid-js";
 import { SmallButton } from "../Button/variants";
-import { NarrowStack, WrapRow } from "../Layout/variants";
+import { SmallCheckbox } from "../Checkbox/variants";
+import { Icon } from "../Icon/Icon";
+import { ClusterRow, NarrowStack, WrapRow } from "../Layout/variants";
+import { TabPanelSurface } from "../Surface/variants";
+import { Tabs } from "../Tabs/Tabs";
+
+/** No wrapper: the member row as it is, outside `single` mode. */
+const Fragment = (props: { children?: JSX.Element }): JSX.Element => <>{props.children}</>;
 import { TextSublabel } from "../Text/variants";
-import { filter, flatMap, groupBy, length, map, some } from "../../fn";
+import { filter, find, flatMap, groupBy, length, map, some } from "../../fn";
 
 /** One pickable member of a group. `label` falls back to `value`. */
 export interface GroupedChipMember {
@@ -55,8 +78,14 @@ export interface GroupedChipPickerProps {
 	membersLabel?: string;
 	/** Shown in place of the member row while no group is selected. */
 	emptyHint?: string;
-	/** The group row is a tab list: one group open at a time, every tab counted, member labels unsuffixed. */
+	/** The group row is a tab list: at most one group open, every tab counted, member labels unsuffixed. A press on the open tab reports its key, to close it. */
 	single?: boolean;
+	/** Pick (`picked: true`) or drop every member in `values` at once. Given, a tri-state box starts each row. */
+	onMembersSet?: (values: readonly string[], picked: boolean) => void;
+	/** Members to dim, e.g. metrics with no data: outlined while picked, muted while not. */
+	mutedMembers?: readonly string[];
+	/** Why a dimmed member is dim, added to its accessible name. Default "no data". */
+	mutedLabel?: string;
 }
 
 const has = (xs: readonly string[], x: string): boolean => some((y: string) => y === x, xs);
@@ -87,39 +116,116 @@ const memberChips = (
 	);
 };
 
+/** A member chip's tone: filled while picked, outlined while picked but dimmed, muted while dimmed and not picked. */
+const memberTone = (picked: boolean, muted: boolean): "accent" | "outline" | "muted" | undefined =>
+	picked ? (muted ? "outline" : "accent") : muted ? "muted" : undefined;
+
+/** A tri-state box over `values`: ticked when every one is picked, mixed when some are; a press picks all, or drops all when every one is picked. */
+const BulkBox: Component<{
+	values: readonly string[];
+	picked: readonly string[];
+	what: string;
+	onSet: (values: readonly string[], picked: boolean) => void;
+}> = (props) => {
+	const n = (): number => length(filter((v: string) => has(props.picked, v), props.values));
+	const full = (): boolean => props.values.length > 0 && n() === props.values.length;
+	return (
+		<SmallCheckbox
+			checked={full()}
+			indeterminate={n() > 0 && !full()}
+			aria-label={`${full() ? "Deselect" : "Select"} every ${props.what}`}
+			title={`${full() ? "Deselect" : "Select"} every ${props.what}`}
+			// No preventDefault: a cancelled checkbox click makes the browser restore
+			// the pre-click checked and indeterminate after the handlers run, which
+			// left a box that was mixed showing a dash after it went full.
+			// onChange runs after the native toggle; full() is still the state before
+			// the press, and the new state then sets checked and indeterminate.
+			onChange={() => props.onSet(props.values, !full())}
+		/>
+	);
+};
+
 export const GroupedChipPicker: Component<GroupedChipPickerProps> = (props) => {
 	const picked = (g: GroupedChipGroup): number =>
 		length(filter((m: GroupedChipMember) => has(props.selectedMembers, m.value), g.members));
 	const isSelected = (key: string): boolean => has(props.selectedGroups, key);
 	const chips = createMemo(() => memberChips(props.groups, props.selectedGroups, props.single ?? false));
 	const counted = (g: GroupedChipGroup): boolean => props.single || isSelected(g.key) || picked(g) > 0;
+	const allValues = createMemo(() => flatMap((g: GroupedChipGroup) => map((m: GroupedChipMember) => m.value, g.members), props.groups));
+	const openGroup = (): GroupedChipGroup | undefined => find((g: GroupedChipGroup) => isSelected(g.key), props.groups);
 	return (
 		<NarrowStack>
-			<WrapRow role={props.single ? "tablist" : "group"} aria-label={props.groupsLabel ?? "Groups"}>
-				<For each={props.groups}>
-					{(g) => (
-						<SmallButton
-							tone={isSelected(g.key) ? "accent" : undefined}
-							role={props.single ? "tab" : undefined}
-							aria-selected={props.single ? isSelected(g.key) : undefined}
-							aria-pressed={props.single ? undefined : isSelected(g.key)}
-							onClick={() => props.onGroupToggle(g.key)}
-						>
-							{counted(g) ? `${g.label} (${picked(g)}/${g.members.length})` : g.label}
-						</SmallButton>
+			<ClusterRow>
+				<Show when={props.onMembersSet}>
+					{(set) => (
+						<BulkBox
+							values={allValues()}
+							picked={props.selectedMembers}
+							what="member"
+							onSet={set()}
+						/>
 					)}
-				</For>
-			</WrapRow>
+				</Show>
+				<Show
+					when={props.single}
+					fallback={
+						<WrapRow role="group" aria-label={props.groupsLabel ?? "Groups"}>
+							<For each={props.groups}>
+								{(g) => (
+									<SmallButton
+										tone={isSelected(g.key) ? "accent" : undefined}
+										aria-pressed={isSelected(g.key)}
+										onClick={() => props.onGroupToggle(g.key)}
+									>
+										{counted(g) ? `${g.label} (${picked(g)}/${g.members.length})` : g.label}
+									</SmallButton>
+								)}
+							</For>
+						</WrapRow>
+					}
+				>
+					<Tabs
+						variant="underline"
+						label={props.groupsLabel ?? "Groups"}
+						activeTab={props.selectedGroups[0] ?? ""}
+						onTabChange={props.onGroupToggle}
+						tabs={map(
+							(g: GroupedChipGroup) => ({
+								id: g.key,
+								label: `${g.label} (${picked(g)}/${g.members.length})`,
+								muted: picked(g) === 0,
+								iconEnd: <Icon name="chevron-down" size="sm" flipped={isSelected(g.key)} aria-hidden="true" />,
+							}),
+							props.groups,
+						)}
+					/>
+				</Show>
+			</ClusterRow>
 			<Show
 				when={chips().length > 0}
 				fallback={<Show when={props.emptyHint}>{(h) => <TextSublabel>{h()}</TextSublabel>}</Show>}
 			>
+				<Dynamic component={props.single ? TabPanelSurface : Fragment}>
+				<ClusterRow>
+				<Show when={props.onMembersSet}>
+					{(set) => (
+						<BulkBox
+							values={map((c: MemberChip) => c.value, chips())}
+							picked={props.selectedMembers}
+							what={props.single && openGroup() ? `${openGroup()?.label} member` : "shown member"}
+							onSet={set()}
+						/>
+					)}
+				</Show>
 				<WrapRow role="group" aria-label={props.membersLabel ?? "Members"}>
 					<For each={chips()}>
 						{(c) => (
 							<SmallButton
-								tone={has(props.selectedMembers, c.value) ? "accent" : undefined}
+								tone={memberTone(has(props.selectedMembers, c.value), has(props.mutedMembers ?? [], c.value))}
 								aria-pressed={has(props.selectedMembers, c.value)}
+								aria-label={
+									has(props.mutedMembers ?? [], c.value) ? `${c.text}, ${props.mutedLabel ?? "no data"}` : undefined
+								}
 								onClick={() => props.onMemberToggle(c.value)}
 							>
 								{c.text}
@@ -127,6 +233,8 @@ export const GroupedChipPicker: Component<GroupedChipPickerProps> = (props) => {
 						)}
 					</For>
 				</WrapRow>
+				</ClusterRow>
+				</Dynamic>
 			</Show>
 		</NarrowStack>
 	);
