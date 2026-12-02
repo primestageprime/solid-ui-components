@@ -69,6 +69,16 @@
   opacity: 1;
 }
 
+/* removeInline: the ✕ closes the first row, pushed to its end and centred on
+   the name, not floated over the card's corner. */
+.sui-slot-card__remove.sui-slot-card__remove--inline {
+  position: static;
+  margin-left: auto;
+  align-self: center;
+  flex: none;
+  padding-left: 6px;
+}
+
 /* removeShown: the ✕ is there at rest, at the hover strength. */
 .sui-slot-card__remove--shown {
   opacity: 0.6;

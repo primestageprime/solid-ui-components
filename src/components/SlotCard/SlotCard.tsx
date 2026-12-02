@@ -208,6 +208,10 @@ interface SlotCardConfig {
   /** Show the remove ✕ at rest instead of only on hover or focus: for a short
    *  list of kept items where removing is a main act, not a stray one. */
   removeShown?: boolean;
+  /** Put the remove ✕ at the end of the first row, in line with the name,
+   *  instead of over the card's top corner (which reserves a strip above the
+   *  first row). */
+  removeInline?: boolean;
   /** Join the present slots of a multi-slot group with a muted `·` (e.g.
    *  "2026-10-01 · 17.0h"), so the client passes each value separately rather
    *  than pre-joining a string. The separator sheds with the slot after it. */
@@ -250,8 +254,20 @@ function createSlotCard(config: SlotCardConfig) {
 
     // A card with overlays reserves top room for them (see SlotCard.css).
     const bodyClass = `sui-slot-card__body${
-      config.corner || config.removable ? " sui-slot-card__body--overlaid" : ""
+      config.corner || (config.removable && !config.removeInline) ? " sui-slot-card__body--overlaid" : ""
     }`;
+
+    const removeButton = (extra: string) => (
+      <button
+        type="button"
+        class={`sui-slot-card__remove${config.removeShown ? " sui-slot-card__remove--shown" : ""}${extra}`}
+        title="Remove"
+        aria-label="Remove"
+        onClick={(e) => { e.stopPropagation(); props.onRemove?.(); }}
+      >
+        ✕
+      </button>
+    );
 
     const rows = (
       <TightStack>
@@ -303,9 +319,25 @@ function createSlotCard(config: SlotCardConfig) {
                 )}
               </For>
             );
+            // removeInline: the ✕ closes the first row, pushed to its end.
+            const inlineRemove = (
+              <Show when={config.removable && config.removeInline && ri() === 0 && props.onRemove}>
+                {removeButton(" sui-slot-card__remove--inline")}
+              </Show>
+            );
             return (
               <Show when={filled()}>
-                {multi ? <SpreadRow>{groups}</SpreadRow> : <FlexRow>{groups}</FlexRow>}
+                {multi ? (
+                  <SpreadRow>
+                    {groups}
+                    {inlineRemove}
+                  </SpreadRow>
+                ) : (
+                  <FlexRow>
+                    {groups}
+                    {inlineRemove}
+                  </FlexRow>
+                )}
               </Show>
             );
           }}
@@ -340,16 +372,8 @@ function createSlotCard(config: SlotCardConfig) {
               reachable and activatable by keyboard independently of the card's
               own onSelect. SlotCard.css already carries a `:focus-visible`
               rule for it, which a span could never satisfy. */}
-          <Show when={config.removable && props.onRemove}>
-            <button
-              type="button"
-              class={`sui-slot-card__remove${config.removeShown ? " sui-slot-card__remove--shown" : ""}`}
-              title="Remove"
-              aria-label="Remove"
-              onClick={(e) => { e.stopPropagation(); props.onRemove?.(); }}
-            >
-              ✕
-            </button>
+          <Show when={config.removable && !config.removeInline && props.onRemove}>
+            {removeButton("")}
           </Show>
           {rows}
         </div>
@@ -467,7 +491,7 @@ export const TitleMetaCount = createSlotCard({
 // TitleNoteMetaRemovable — a kept item in a rail: name (with an icon such as a
 // colour Dot keying it to a chart series), a note line saying what was kept,
 // a `date · duration · string` meta line, a trailing action (e.g. Open) and a
-// remove ✕, shown at rest because removing a kept item is a main act. The meta line is prio 2 and its string sheds first (prio 3).
+// remove ✕ at the end of the name row, shown at rest because removing a kept item is a main act. The meta line is prio 2 and its string sheds first (prio 3).
 export const TitleNoteMetaRemovable = createSlotCard({
   rows: [
     [["name"]],
@@ -483,6 +507,7 @@ export const TitleNoteMetaRemovable = createSlotCard({
   dotSeparated: true,
   removable: true,
   removeShown: true,
+  removeInline: true,
   action: true,
 });
 

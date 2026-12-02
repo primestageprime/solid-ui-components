@@ -111,6 +111,18 @@ describe("SlotCard", () => {
     expect(hits).toEqual(["open", "remove"]);
   });
 
+  it("TitleNoteMetaRemovable puts its ✕ at the end of the name row, with no strip reserved above it", () => {
+    const { container, getByText } = render(() => (
+      <TitleNoteMetaRemovable values={{ name: { text: "Morning Margareta" }, date: "2026-11-28" }} onRemove={() => {}} />
+    ));
+    const remove = container.querySelector(".sui-slot-card__remove") as HTMLElement;
+    // The card's first row: the parent of the name's lead group.
+    const nameRow = getByText("Morning Margareta").closest(".sui-slot-card__lead")?.parentElement as HTMLElement;
+    expect(nameRow.contains(remove)).toBe(true);
+    expect(remove.classList.contains("sui-slot-card__remove--inline")).toBe(true);
+    expect(container.querySelector(".sui-slot-card__body--overlaid")).toBeNull();
+  });
+
   it("renders the error slot as a danger line only when a failure is present", () => {
     const ok = render(() => (
       <DenseStatusNote
