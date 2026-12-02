@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- `AppBar` `nav.menuQuery`: while that media query matches, the nav is a hamburger menu at the bar's right end, each group's pages under its heading.
+- `GroupedChipPicker` `sections` (and `allLabel`): every group as its own headed section with its box and count, no group row. For a picker in a bottom sheet.
+- `Panel` `frame={false}`: no border, background, padding or corner decoration. The content runs to the panel's edges.
+- `Sparkline` `width="fill"`: the strip is as wide as its container, with non-scaling strokes.
+
 ## 0.271.0 — 2026-12-02
 
 ### Added

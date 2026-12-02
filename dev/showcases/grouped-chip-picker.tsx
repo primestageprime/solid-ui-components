@@ -20,6 +20,7 @@ export const GroupedChipPickerShowcase: Component = () => {
 	const [members, setMembers] = createSignal<string[]>(["FTIR.O_NO", "FTIR.O_N2O", "FTIR.O_NH3", "SCR.JM_NOXo", "SCR.JM_O2o", "FID_THC"]);
 	const [tab, setTab] = createSignal("FTIR.I");
 	const [all, setAll] = createSignal<string[]>(GROUPS.flatMap((g) => g.members.map((m) => m.value)));
+	const [sheet, setSheet] = createSignal<string[]>(GROUPS.flatMap((g) => g.members.map((m) => m.value)));
 	return (
 		<div class="component-section component-section--full">
 			<div class="example-group">
@@ -47,6 +48,23 @@ export const GroupedChipPickerShowcase: Component = () => {
 					onGroupToggle={setTab}
 					onMemberToggle={(v) => setAll(toggle(all(), v))}
 					groupsLabel="Instruments"
+					membersLabel="Metrics"
+				/>
+			</div>
+			<div class="example-group">
+				<SectionTitle>sections — one headed section per instrument, for a sheet</SectionTitle>
+				<MutedBody>No tabs: each instrument has its box, its count and its chips. The first row covers every metric.</MutedBody>
+				<GroupedChipPicker
+					sections
+					allLabel="All metrics"
+					groups={GROUPS}
+					selectedGroups={[]}
+					selectedMembers={sheet()}
+					onGroupToggle={() => {}}
+					onMemberToggle={(v) => setSheet(toggle(sheet(), v))}
+					onMembersSet={(values, on) =>
+						setSheet(on ? [...new Set([...sheet(), ...values])] : sheet().filter((v) => !values.includes(v)))
+					}
 					membersLabel="Metrics"
 				/>
 			</div>

@@ -92,4 +92,15 @@ describe("Sparkline", () => {
     expect(container.querySelectorAll(".sui-sparkline__rule").length).toBe(0);
     expect(container.querySelectorAll(".sui-sparkline__end").length).toBe(0);
   });
+
+  it('width="fill": the svg takes the container width and draws on a 100-unit viewBox', () => {
+    const { container } = render(() => <Sparkline values={[1, 3, 2]} width="fill" height={24} />);
+    const root = container.querySelector(".sui-sparkline")!;
+    expect(root.classList.contains("sui-sparkline--fill")).toBe(true);
+    const svg = root.querySelector("svg")!;
+    expect(svg.getAttribute("width")).toBe("100%");
+    expect(svg.getAttribute("viewBox")).toBe("0 0 100 24");
+    const pts = root.querySelector(".sui-sparkline__line")!.getAttribute("points")!.split(" ");
+    expect(pts[pts.length - 1].startsWith("100.0,")).toBe(true);
+  });
 });

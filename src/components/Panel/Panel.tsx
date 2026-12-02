@@ -37,6 +37,14 @@ export interface PanelProps extends JSX.HTMLAttributes<HTMLDivElement> {
    * remaining height to a flexible child (e.g. a container-sized chart).
    */
   fill?: boolean;
+  /**
+   * Draw the frame: border, background, padding and the corner decoration.
+   * Default true. `false` keeps the panel's scroll region and title but drops
+   * the frame, so the content runs to the panel's edges. For an app shell on
+   * a narrow screen, where a frame costs width and adds a second edge inside
+   * the screen's own.
+   */
+  frame?: boolean;
 }
 
 export const Panel: Component<PanelProps> = (props) => {
@@ -48,6 +56,7 @@ export const Panel: Component<PanelProps> = (props) => {
     "glow",
     "edgeAccents",
     "fill",
+    "frame",
     "class",
     "children",
   ]);
@@ -61,6 +70,7 @@ export const Panel: Component<PanelProps> = (props) => {
       classList.push(`sui-panel--glow-${local.glow}`);
     if (local.edgeAccents) classList.push("sui-panel--edge-accents");
     if (local.fill) classList.push("sui-panel--fill");
+    if (local.frame === false) classList.push("sui-panel--frameless");
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };

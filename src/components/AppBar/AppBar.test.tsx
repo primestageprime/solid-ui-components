@@ -118,6 +118,40 @@ describe("AppBar", () => {
   });
 });
 
+describe("AppBar nav.menuQuery", () => {
+  const MENU = "(max-width: 1199px)";
+  const GROUPED = {
+    items: [{ id: "reports", label: "Reports", children: [{ id: "/reports/nox", label: "NOx Report" }] }],
+    activeId: "/reports/nox",
+  };
+
+  it("while the query matches, the nav is a hamburger menu at the end, groups as headings", () => {
+    const restore = withMatchingQuery(MENU);
+    const onSelect = vi.fn();
+    try {
+      const { container, getByLabelText } = render(() => (
+        <AppBar logo="Logo" nav={{ ...GROUPED, onSelect, menuQuery: MENU }} user={USER} />
+      ));
+      expect([...container.querySelectorAll("a")].some((a) => a.textContent === "Reports")).toBe(false);
+      fireEvent.click(getByLabelText("Menu"));
+      const row = [...document.body.querySelectorAll('[role="menuitem"]')].find((r) => r.textContent?.includes("NOx Report"));
+      expect(document.body.textContent).toContain("Reports");
+      fireEvent.click(row!);
+      expect(onSelect).toHaveBeenCalledWith("/reports/nox");
+    } finally {
+      restore();
+    }
+  });
+
+  it("while the query does not match, the nav stays in the centre and there is no hamburger", () => {
+    const { queryByLabelText, getByText } = render(() => (
+      <AppBar logo="Logo" nav={{ ...NAV, onSelect: () => {}, menuQuery: MENU }} user={USER} />
+    ));
+    expect(queryByLabelText("Menu")).toBeNull();
+    expect(getByText("Retrospective")).toBeTruthy();
+  });
+});
+
 describe("AppBar nav groups", () => {
   it("passes a group's children through, active from activeId, choosing by the child's id", () => {
     const onSelect = vi.fn();

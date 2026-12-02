@@ -85,6 +85,21 @@ export const AppBarShowcase: Component = () => {
       </div>
 
       <div class="example-group">
+        <h3>nav.menuQuery — a hamburger at the right end below 1200px</h3>
+        <p class="text-meta">
+          Narrow the window below 1200px: the links leave the centre and list in
+          the hamburger menu, each group's pages under its heading.
+        </p>
+        <div class="app-bar-demo">
+          <AppBar
+            logo={<PageTitle>JTF</PageTitle>}
+            nav={{ items: GROUPED_NAV, activeId: active(), onSelect: setActive, menuQuery: "(max-width: 1199px)" }}
+            user={user()}
+          />
+        </div>
+      </div>
+
+      <div class="example-group">
         <h3>In a 390px box — the nav folds to a kebab</h3>
         <p class="text-meta">
           The status fold follows the viewport (a media query), so it shows

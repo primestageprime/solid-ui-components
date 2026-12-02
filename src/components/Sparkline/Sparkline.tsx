@@ -27,8 +27,13 @@ export interface SparklineProps
   /** Explicit CSS color string — e.g. "var(--sui-accent)" or "#6fcf97".
    *  Defaults to var(--sui-accent). */
   color?: string;
-  /** Pixel width of the sparkline rect. Default 80. */
-  width?: number;
+  /**
+   * Pixel width of the sparkline rect. Default 80. `"fill"`: the strip takes
+   * its container's width (a block that grows with a card or a grid track).
+   * The line keeps its stroke width while it stretches; an `endDot` stretches
+   * with the strip, so leave it off a `"fill"` strip.
+   */
+  width?: number | "fill";
   /** Pixel height of the sparkline rect. Default 20. */
   height?: number;
   /**
@@ -109,6 +114,9 @@ function sawtoothPoints(v: number[], w: number, h: number): string {
   return pts.join(" ");
 }
 
+/** The viewBox width of a `width="fill"` strip; the svg stretches it to the container. */
+const FILL_VIEW_WIDTH = 100;
+
 export const Sparkline: Component<SparklineProps> = (props) => {
   const [local, others] = splitProps(props, [
     "values",
@@ -124,7 +132,9 @@ export const Sparkline: Component<SparklineProps> = (props) => {
     "goalColor",
   ]);
 
-  const w = () => local.width ?? 80;
+  /** A "fill" strip draws on a 100-unit viewBox that the svg stretches to its box. */
+  const fill = () => local.width === "fill";
+  const w = (): number => (typeof local.width === "number" ? local.width : fill() ? FILL_VIEW_WIDTH : 80);
   const h = () => local.height ?? 20;
   const mode = () => local.mode ?? "line";
 
@@ -159,6 +169,7 @@ export const Sparkline: Component<SparklineProps> = (props) => {
 
   const rootClass = () => {
     const parts = ["sui-sparkline", `sui-sparkline--${mode()}`];
+    if (fill()) parts.push("sui-sparkline--fill");
     if (local.class) parts.push(local.class);
     return parts.join(" ");
   };
@@ -166,7 +177,7 @@ export const Sparkline: Component<SparklineProps> = (props) => {
   return (
     <span class={rootClass()} {...others}>
       <svg
-        width={w()}
+        width={fill() ? "100%" : w()}
         height={h()}
         viewBox={`0 0 ${w()} ${h()}`}
         preserveAspectRatio="none"

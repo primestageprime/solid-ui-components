@@ -3817,6 +3817,24 @@ a.status-badge--link:hover {
   padding: 24px;
 }
 
+/* frame={false}: no border, background, padding or corner decoration. The
+   doubled class outranks a theme's `.sui-panel` frame rule whatever the
+   stylesheet order. */
+.sui-panel.sui-panel--frameless {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+.sui-panel.sui-panel--frameless::before,
+.sui-panel.sui-panel--frameless::after,
+.sui-panel--frameless .sui-panel__corner-bl,
+.sui-panel--frameless .sui-panel__corner-br {
+  display: none;
+}
+
 /* Fill — the panel grows to its flex parent's height so the ScrollFillColumn
    content region takes the space left after the (optional) title, letting a
    flexible child (e.g. a container-sized chart) fill the panel vertically. The
@@ -19852,6 +19870,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-sparkline__end {
   r: 3;
+}
+
+/* width="fill": the strip is a block as wide as its container, and the line
+   keeps its stroke width while the svg stretches its viewBox. */
+.sui-sparkline--fill {
+  width: 100%;
+}
+.sui-sparkline--fill .sui-sparkline__line,
+.sui-sparkline--fill .sui-sparkline__rule {
+  vector-effect: non-scaling-stroke;
 }
 /* SplitQueueList — linked two-list processing queue with a seam repaint.
  * Styles its structure/animation via --sui-* tokens; the container chrome

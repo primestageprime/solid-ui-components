@@ -3,7 +3,8 @@
 // Tags: shows:tabs, shows:menu, shows:avatar, does:navigate, data:enum, role:header, role:shell
 // Owns zero CSS files and zero inline style={}. Composes AppHeader + GrowBox
 // (Layout variants), a ThreeSlotRow curried at a 160px start (Depth 2),
-// CenteredOverflowNav (Depth 2), UserMenu (Depth 2) and EndClusterRow.
+// CenteredOverflowNav (Depth 2), UserMenu (Depth 2), EndClusterRow and
+// PopoverMenu (the hamburger menu under `nav.menuQuery`).
 //
 // The page-top bar in "layout A" (Taskmaster canon, 2026-10-15):
 //
@@ -17,6 +18,11 @@
 // the bar and becomes a line in the user menu's header, so the end slot never
 // crowds the avatar.
 //
+// `nav.menuQuery`: while that media query matches, the nav leaves the centre
+// and lists in a hamburger menu at the bar's right end, after the avatar, with
+// each group's pages under the group's heading. For a tablet or phone width,
+// where a centred kebab is easy to miss and the links would crowd the logo.
+//
 // Navigation is controlled: `nav.activeId` marks the active item and
 // `nav.onSelect(id)` reports a click. The bar never routes.
 // ============================================
@@ -25,10 +31,11 @@ import { Show } from "solid-js";
 import { AppHeader, GrowBox } from "../Layout/variants";
 import { createThreeSlotRow } from "../ThreeSlotRow/ThreeSlotRow";
 import { CenteredOverflowNav } from "../OverflowNav/variants";
-import type { OverflowNavItem } from "../OverflowNav/OverflowNav";
+import { type OverflowNavItem, overflowNavMenuRows } from "../OverflowNav/OverflowNav";
+import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { UserMenu, type UserMenuProps } from "../UserMenu/UserMenu";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { map } from "../../fn";
+import { find, map } from "../../fn";
 
 /** The canon's logo box. */
 export const APP_BAR_LOGO_WIDTH = "160px";
@@ -53,6 +60,11 @@ export interface AppBarNav {
   /** The current view; its item is underlined. */
   activeId?: string;
   onSelect: (id: string) => void;
+  /**
+   * A media query, e.g. `"(max-width: 1199px)"`. While it matches, the nav
+   * is a hamburger menu at the bar's right end instead of links in the centre.
+   */
+  menuQuery?: string;
 }
 
 export interface AppBarProps {
@@ -81,8 +93,37 @@ export const appBarNavItems = (nav: AppBarNav, items: readonly AppBarNavItem[] =
 
 const LogoBoxRow = createThreeSlotRow({ startWidth: APP_BAR_LOGO_WIDTH });
 
+/** A query that never matches: the nav stays in the centre. */
+const NEVER = "not all";
+
+/** The nav as one hamburger menu: links as rows, each group's pages under its heading. */
+const NavMenu: Component<{ nav: AppBarNav }> = (props) => {
+  const rows = () => overflowNavMenuRows(appBarNavItems(props.nav));
+  const items = () =>
+    map(
+      (row: { item: OverflowNavItem; group?: string }) => ({
+        id: row.item.id,
+        label: row.item.label,
+        active: row.item.active,
+        group: row.group,
+      }),
+      rows(),
+    ) as [PopoverMenuItem, ...PopoverMenuItem[]];
+  return (
+    <PopoverMenu
+      trigger={null}
+      caretIcon="menu"
+      triggerLabel="Menu"
+      items={items()}
+      onSelect={(id: string) => find((row: { item: OverflowNavItem }) => row.item.id === id, rows())?.item.onClick?.()}
+      align="right"
+    />
+  );
+};
+
 export const AppBar: Component<AppBarProps> = (props) => {
   const folded = useMediaQuery(APP_BAR_FOLD_QUERY);
+  const menu = useMediaQuery(props.nav.menuQuery ?? NEVER);
   return (
     <AppHeader>
       <GrowBox>
@@ -90,7 +131,9 @@ export const AppBar: Component<AppBarProps> = (props) => {
           start={props.logo}
           center={
             <GrowBox>
-              <CenteredOverflowNav items={appBarNavItems(props.nav)} />
+              <Show when={!menu()}>
+                <CenteredOverflowNav items={appBarNavItems(props.nav)} />
+              </Show>
             </GrowBox>
           }
           end={
@@ -100,6 +143,9 @@ export const AppBar: Component<AppBarProps> = (props) => {
                 {...props.user}
                 status={folded() ? props.status : undefined}
               />
+              <Show when={menu() && props.nav.items.length > 0}>
+                <NavMenu nav={props.nav} />
+              </Show>
             </>
           }
         />

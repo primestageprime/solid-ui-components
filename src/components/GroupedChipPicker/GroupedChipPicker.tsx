@@ -28,6 +28,13 @@
 // `mutedMembers`: dimmed member chips (e.g. metrics with no data): outlined
 // while picked, muted while not, and named "label, <mutedLabel>".
 //
+// `sections`: no group row and no open group. Every group is its own
+// section: a heading with its box (given `onMembersSet`), its label and its
+// count, then its member chips, unsuffixed. A first row holds the box over
+// every member and the total count. For a picker in a sheet or another
+// tall, narrow box, where a vertical list beats a row of tabs. It ignores
+// `selectedGroups`, `onGroupToggle`, `single` and `emptyHint`.
+//
 // `onMembersSet`: a tri-state `SmallCheckbox` starts each row. The group
 // row's box covers every member; the member row's box covers the members it
 // shows. Ticked = all picked (a press drops them), dash = some, empty = none
@@ -86,6 +93,10 @@ export interface GroupedChipPickerProps {
 	mutedMembers?: readonly string[];
 	/** Why a dimmed member is dim, added to its accessible name. Default "no data". */
 	mutedLabel?: string;
+	/** Every group as its own section, heading then chips, with no group row. For a sheet or another tall, narrow box. */
+	sections?: boolean;
+	/** With `sections`: the label of the first row, the one over every member. Default "All". */
+	allLabel?: string;
 }
 
 const has = (xs: readonly string[], x: string): boolean => some((y: string) => y === x, xs);
@@ -145,7 +156,65 @@ const BulkBox: Component<{
 	);
 };
 
-export const GroupedChipPicker: Component<GroupedChipPickerProps> = (props) => {
+/** One member chip: filled while picked, dimmed per `mutedMembers`, its press reported. */
+const MemberButton: Component<{ chip: MemberChip; props: GroupedChipPickerProps }> = (p) => {
+	const picked = (): boolean => has(p.props.selectedMembers, p.chip.value);
+	const muted = (): boolean => has(p.props.mutedMembers ?? [], p.chip.value);
+	return (
+		<SmallButton
+			tone={memberTone(picked(), muted())}
+			aria-pressed={picked()}
+			aria-label={muted() ? `${p.chip.text}, ${p.props.mutedLabel ?? "no data"}` : undefined}
+			onClick={() => p.props.onMemberToggle(p.chip.value)}
+		>
+			{p.chip.text}
+		</SmallButton>
+	);
+};
+
+/** The `sections` layout: a row over every member, then one headed section per group. */
+const SectionsPicker: Component<GroupedChipPickerProps> = (props) => {
+	const picked = (values: readonly string[]): number =>
+		length(filter((v: string) => has(props.selectedMembers, v), values));
+	const valuesOf = (g: GroupedChipGroup): string[] => map((m: GroupedChipMember) => m.value, g.members);
+	const allValues = createMemo(() => flatMap(valuesOf, props.groups));
+	return (
+		<NarrowStack>
+			<ClusterRow>
+				<Show when={props.onMembersSet}>
+					{(set) => <BulkBox values={allValues()} picked={props.selectedMembers} what="member" onSet={set()} />}
+				</Show>
+				<TextSublabel>
+					{props.allLabel ?? "All"} ({picked(allValues())}/{allValues().length})
+				</TextSublabel>
+			</ClusterRow>
+			<For each={props.groups}>
+				{(g) => (
+					<NarrowStack role="group" aria-label={g.label}>
+						<ClusterRow>
+							<Show when={props.onMembersSet}>
+								{(set) => (
+									<BulkBox values={valuesOf(g)} picked={props.selectedMembers} what={`${g.label} member`} onSet={set()} />
+								)}
+							</Show>
+							<TextSublabel>
+								{g.label} ({picked(valuesOf(g))}/{g.members.length})
+							</TextSublabel>
+						</ClusterRow>
+						<WrapRow role="group" aria-label={`${g.label} ${props.membersLabel ?? "Members"}`}>
+							<For each={g.members}>
+								{(m) => <MemberButton chip={{ value: m.value, text: memberLabel(m) }} props={props} />}
+							</For>
+						</WrapRow>
+					</NarrowStack>
+				)}
+			</For>
+		</NarrowStack>
+	);
+};
+
+/** The default and `single` layouts: a group row, then the member row of the selected groups. */
+const RowsPicker: Component<GroupedChipPickerProps> = (props) => {
 	const picked = (g: GroupedChipGroup): number =>
 		length(filter((m: GroupedChipMember) => has(props.selectedMembers, m.value), g.members));
 	const isSelected = (key: string): boolean => has(props.selectedGroups, key);
@@ -219,20 +288,7 @@ export const GroupedChipPicker: Component<GroupedChipPickerProps> = (props) => {
 					)}
 				</Show>
 				<WrapRow role="group" aria-label={props.membersLabel ?? "Members"}>
-					<For each={chips()}>
-						{(c) => (
-							<SmallButton
-								tone={memberTone(has(props.selectedMembers, c.value), has(props.mutedMembers ?? [], c.value))}
-								aria-pressed={has(props.selectedMembers, c.value)}
-								aria-label={
-									has(props.mutedMembers ?? [], c.value) ? `${c.text}, ${props.mutedLabel ?? "no data"}` : undefined
-								}
-								onClick={() => props.onMemberToggle(c.value)}
-							>
-								{c.text}
-							</SmallButton>
-						)}
-					</For>
+					<For each={chips()}>{(c) => <MemberButton chip={c} props={props} />}</For>
 				</WrapRow>
 				</ClusterRow>
 				</Dynamic>
@@ -240,3 +296,9 @@ export const GroupedChipPicker: Component<GroupedChipPickerProps> = (props) => {
 		</NarrowStack>
 	);
 };
+
+export const GroupedChipPicker: Component<GroupedChipPickerProps> = (props) => (
+	<Show when={props.sections} fallback={<RowsPicker {...props} />}>
+		<SectionsPicker {...props} />
+	</Show>
+);

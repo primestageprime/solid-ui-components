@@ -1,6 +1,7 @@
 import type { Component } from "solid-js";
 import { Sparkline } from "../../src/components/Sparkline";
 import { Row } from "../../src/components/Layout/Row";
+import { HalfFillColumn } from "../../src/components/Layout/variants";
 
 const WAVE = [10, 30, 20, 50, 40, 70, 55, 80, 65, 90, 75, 100, 85, 95];
 const BATCH = [0, 400, 600, 800, 700, 900, 1100, 950, 1200, 1050];
@@ -59,6 +60,18 @@ export const SparklineShowcase: Component = () => (
         <Sparkline values={WAVE} floor={0} goal={60} endDot width={160} height={40} />
         <Sparkline values={WAVE} goal={45} endDot width={160} height={40} color="var(--sui-text-primary)" />
         <Sparkline values={WAVE} floor={5} width={160} height={40} />
+      </Row>
+    </div>
+
+    <div class="example-group">
+      <h3>width="fill" — as wide as its box</h3>
+      <Row gap="md">
+        <HalfFillColumn>
+          <Sparkline values={WAVE} width="fill" height={28} />
+        </HalfFillColumn>
+        <HalfFillColumn>
+          <Sparkline values={WAVE} width="fill" height={28} color="var(--sui-warning, #f0ad4e)" />
+        </HalfFillColumn>
       </Row>
     </div>
 
