@@ -81,6 +81,24 @@ describe("RoleDetailsDialog", () => {
 		expect(screen.getByRole("button", { name: "Restore role" })).toBeTruthy();
 	});
 
+	it("draws no Remove button without onToggleRemoved (the add mode)", () => {
+		render(() => (
+			<RoleDetailsDialog
+				open
+				role={ROLE}
+				groups={GROUPS}
+				removed={false}
+				onSave={vi.fn()}
+				onClose={vi.fn()}
+			/>
+		));
+		expect(screen.queryByRole("button", { name: "Remove role" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Restore role" })).toBeNull();
+		cleanup();
+		mount();
+		expect(screen.getByRole("button", { name: "Remove role" })).toBeTruthy();
+	});
+
 	it("marks the field named by focus for the open focus", () => {
 		mount({ focus: "max" });
 		const marked = document.querySelectorAll("[data-autofocus]");
