@@ -4,6 +4,7 @@
 // ============================================
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stripDialTop } from "../MutationSliders/stripRows";
 import { DialCardStrip, STRIP_STEP_MS } from "./DialCardStrip";
 
 beforeEach(() => {
@@ -78,5 +79,40 @@ describe("DialCardStrip", () => {
 		vi.advanceTimersByTime(STRIP_STEP_MS);
 		expect(shown("Beta")).toBe(true);
 		expect(rolled("Alpha")).toBe(false);
+	});
+});
+
+describe("DialCardStrip shared name rows", () => {
+	const lines = (cards: readonly { id: string; name: string }[]) => {
+		const seen: number[] = [];
+		const { container } = render(() => (
+			<DialCardStrip
+				cards={cards}
+				namesOf={(c) => [c.name]}
+				scale={{ high: "$80k", low: "$40k" }}
+				card={(card, view) => {
+					seen.push(view.nameLines);
+					return <span>{card().name}</span>;
+				}}
+			/>
+		));
+		const top = screen.getAllByText("$80k")[0]?.parentElement?.style.top;
+		cleanup();
+		return { seen, top, container };
+	};
+
+	it("gives EVERY card two lines when any name wraps, and moves the axis with them", () => {
+		const { seen, top } = lines([
+			{ id: "a", name: "Alpha" },
+			{ id: "b", name: "Field Technicians" },
+		]);
+		expect(seen).toEqual([2, 2]);
+		expect(top).toBe(`${stripDialTop(2)}px`);
+	});
+
+	it("gives every card one line when no name wraps", () => {
+		const { seen, top } = lines(CARDS);
+		expect(seen).toEqual([1, 1]);
+		expect(top).toBe(`${stripDialTop(1)}px`);
 	});
 });

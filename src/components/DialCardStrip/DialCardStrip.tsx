@@ -12,6 +12,12 @@
 //          cards slide back in.
 // A press during a step is ignored.
 //
+// IT FILLS ITS PARENT'S HEIGHT (the approved payroll prototype, version 82):
+// no card has a fixed height, the dials take the spare height, and the
+// strip scrolls sideways, never down. Every card shares one name-row height
+// (`view.nameLines`, from `namesOf`), and the axis on the left starts and
+// ends where the dials do (stripRows.ts).
+//
 // WHAT IT OWNS: the sequence and the slide. WHAT IT DOES NOT OWN: a card's
 // content. The consumer draws each card (`card`), given whether the card's
 // columns are rolled out and a `toggle` for its roll-out button; it wraps
@@ -30,6 +36,7 @@ import {
 } from "solid-js";
 import { DialCardStripRow, FillScrollXBox } from "../Layout";
 import { DialScale } from "../MutationSliders/DialScale";
+import { type NameLines, nameLinesOf } from "../MutationSliders/stripRows";
 import { SlideReveal } from "../SlideReveal";
 
 /** One step of the open and close sequence, in ms (the prototype's ROLL_MS). */
@@ -43,6 +50,11 @@ export interface DialStripView {
 	readonly rolled: boolean;
 	/** Open this card, or close it when it is the open one. */
 	readonly toggle: () => void;
+	/**
+	 * The name row's lines, the SAME for every card in the strip: pass it to
+	 * each `MutationDial`'s `nameLines`, so every dial starts on one line.
+	 */
+	readonly nameLines: NameLines;
 }
 
 export interface DialCardStripProps<T extends { readonly id: string }> {
@@ -56,10 +68,25 @@ export interface DialCardStripProps<T extends { readonly id: string }> {
 	card: (card: Accessor<T>, view: DialStripView) => JSX.Element;
 	/** The scale's figures beside the strip, for the axis in view. */
 	scale: { readonly high: string; readonly mid?: string; readonly low: string };
-	/** The dials' height — the one the `MutationDial`s draw at. */
-	height: number;
-	/** The dials wrap their names to two lines (MutationDial `nameWrap`). */
+	/**
+	 * The dials' first-frame height. The strip FILLS the height its parent
+	 * gives it: the cards' dials (MutationDial `fill`) take the spare height
+	 * and draw at their own measured height, so this is no longer read.
+	 * @deprecated Kept so existing call sites compile.
+	 */
+	height?: number;
+	/**
+	 * The dials wrap their names to two lines (MutationDial `nameWrap`).
+	 * Without `namesOf`, the name rows then take two lines, else one.
+	 */
 	nameWrap?: boolean;
+	/**
+	 * Every name a card shows (its own and its columns'). The strip gives
+	 * every card two name lines when any name in it is longer than 14
+	 * characters (`nameLinesOf`), else one, and hands that to each card as
+	 * `view.nameLines` and to the shared axis, so they stay aligned.
+	 */
+	namesOf?: (card: T) => readonly string[];
 	/** The card whose columns roll out, or `null` as they roll in. */
 	onZoom?: (id: string | null) => void;
 }
@@ -71,7 +98,7 @@ export interface DialCardStripProps<T extends { readonly id: string }> {
  *   <DialCardStrip
  *     cards={cards()}
  *     scale={{ high: "$80k", mid: "$60k", low: "$40k" }}
- *     height={264}
+ *     namesOf={(c) => [c.name, ...c.roles.map((r) => r.name)]}
  *     onZoom={setZoomed}
  *     card={(card, view) => <RoleCard card={card()} view={view} />}
  *   />
@@ -115,6 +142,13 @@ export function DialCardStrip<T extends { readonly id: string }>(
 		});
 	};
 
+	/** One name-row height for every card: two lines if any name wraps. */
+	const nameLines = (): NameLines => {
+		const namesOf = props.namesOf;
+		if (namesOf === undefined) return props.nameWrap === true ? 2 : 1;
+		return nameLinesOf(props.cards.flatMap((c) => namesOf(c)));
+	};
+
 	const viewOf = (id: Accessor<string>): DialStripView => ({
 		get shown() {
 			const f = focus();
@@ -124,17 +158,21 @@ export function DialCardStrip<T extends { readonly id: string }>(
 			return rolled() === id();
 		},
 		toggle: () => toggle(id()),
+		get nameLines() {
+			return nameLines();
+		},
 	});
 
 	return (
 		<FillScrollXBox>
 			<DialCardStripRow>
 				<DialScale
+					fill
+					nameLines={nameLines()}
 					high={props.scale.high}
 					mid={props.scale.mid}
 					low={props.scale.low}
-					height={props.height}
-					nameWrap={props.nameWrap}
+					height={props.height ?? 0}
 				/>
 				<Index each={props.cards}>
 					{(card) => {

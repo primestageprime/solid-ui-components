@@ -414,6 +414,18 @@ export const DialStripFrame: Component<StackDataProps> = createStack({
   style: { height: "600px", "min-height": "0" },
 });
 
+// FillDialStripFrame — a `DialStripFrame` that FILLS a parent of definite
+// height instead of standing 600px tall (the approved payroll prototype,
+// version 82): its parts 6px apart (`--sui-space-1-5`), the strip taking the
+// height left. Put it in the changes panel; the dials take the spare height.
+export const FillDialStripFrame: Component<StackDataProps> = createStack({
+  style: {
+    height: "100%",
+    "min-height": "0",
+    gap: "var(--sui-space-1-5)",
+  },
+});
+
 // FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height
 // and never scrolls vertically: the box a `DialCardStrip` scrolls sideways
 // in, so the cards in it can fill its height.
