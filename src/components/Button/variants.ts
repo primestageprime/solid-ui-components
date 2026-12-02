@@ -365,6 +365,7 @@ export const LinkIconButton: Component<ButtonDataProps> = createButton({
 export const RowToggleButton: Component<ButtonDataProps> = createButton({
   variant: "ghost",
   casing: "normal",
+  fill: true,
   style: {
     width: "100%",
     display: "block",

@@ -35,6 +35,11 @@ export const BreakdownRowShowcase: Component = () => {
           Controlled: the caller keeps which row is open. Part widths are shares of the LARGEST row, so
           rows compare.
         </MutedBody>
+        <MutedBody>
+          The parts bar must fill the space between the name and the value at any width: the row
+          button (`RowToggleButton`) bakes `fill`, so its content spans the whole row. Without it the
+          bar's `1fr` track collapses to 0px.
+        </MutedBody>
         <div class="breakdown-row-demo">
           <NarrowStack>
             <For each={FUNDS}>

@@ -88,6 +88,18 @@
   gap: inherit;
 }
 
+/* fill: the content span takes the button's whole width, left-aligned, so a
+   grid or a growing bar inside it gets real width (a `1fr` track in a
+   shrink-wrapped span resolves to 0px). RowToggleButton bakes it. */
+.sui-btn--fill .sui-btn__content {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+}
+
 /* Loading state */
 .sui-btn__spinner {
   width: 14px;
