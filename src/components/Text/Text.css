@@ -27,6 +27,11 @@
 :where(h1, h2, h3, h4, h5, h6).text {
   color: var(--sui-text-heading, var(--sui-text-primary));
 }
+/* A plain link inside a heading (the brand as a NavLink in a PageTitle) is the heading, so it
+   takes the heading ink; a link's hover, active and coloured states out-specify this and keep theirs. */
+:where(h1, h2, h3, h4, h5, h6).text > :where(a) {
+  color: inherit;
+}
 
 .text--body {
   font-size: 0.875rem;
