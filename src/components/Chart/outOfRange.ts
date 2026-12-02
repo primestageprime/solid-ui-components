@@ -80,7 +80,8 @@ export interface ColumnMarker {
  * EVERY clipped column, not only the extremes: one mark per edge per pixel
  * column (x rounded), so a burst of off-scale values draws one mark, not a
  * smear, and each excursion still shows at its own time. Points outside the
- * plot's x span are ignored. Output is in input order.
+ * plot's x span (by more than half a pixel) are ignored; a point on an edge
+ * is held on the plot after rounding. Output is in input order.
  */
 export const outOfRangeColumns = (
   points: Iterable<RangePoint>,
@@ -99,8 +100,13 @@ export const outOfRangeColumns = (
         : p.y > plotBottom + OUT_OF_RANGE_EPS_PX
           ? "bottom"
           : null;
-    const x = Math.round(p.x);
-    if (edge === null || x < plotLeft || x > plotRight) continue;
+    if (
+      edge === null ||
+      p.x < plotLeft - OUT_OF_RANGE_EPS_PX ||
+      p.x > plotRight + OUT_OF_RANGE_EPS_PX
+    )
+      continue;
+    const x = Math.min(Math.max(Math.round(p.x), Math.ceil(plotLeft)), Math.floor(plotRight));
     const key = `${x}:${edge}`;
     if (seen.has(key)) continue;
     seen.add(key);

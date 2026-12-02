@@ -65,6 +65,9 @@ describe("outOfRangeColumns", () => {
       { x: 70, edge: "top" },
     ]);
   });
+  it("keeps a point on the right edge of a fractional plot width on the plot", () => {
+    expect(outOfRangeColumns([pt(200.6, -5)], 0, 100, 0, 200.6)).toEqual([{ x: 200, edge: "top" }]);
+  });
   it("ignores values on the plot, within half a pixel of an edge, or outside the x span", () => {
     expect(outOfRangeColumns([pt(5, -0.4), pt(5, 100.4), pt(-3, -20), pt(250, 130)], 0, 100, 0, 200)).toEqual([]);
   });
