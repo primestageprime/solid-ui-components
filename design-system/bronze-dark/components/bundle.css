@@ -21209,6 +21209,20 @@ body {
   --sui-highlight: #4dc4b8;
   --sui-highlight-rgb: 77, 196, 184;
 
+  /* ---- Colorblind modifier hooks (see README.md) ----
+     The modifier's vermilion danger sat OKLab dE 3.5 from the orange accent,
+     and its success was 3.54:1 on these surfaces. Both values below keep
+     >= 4.6:1 on bg-primary, bg-secondary, bg-elevated, bg-tertiary and
+     their 5-10% washes; warning keeps the modifier's amber (5.60:1). Weakest
+     pair, min of normal/protan/deutan: dE 8.9 (danger vs success). A joint
+     search over danger, success and warning found nothing better (dE 8.8):
+     on these surfaces every colour with contrast is light, and light colours
+     crowd together for red-green viewers. */
+  --sui-cb-danger: #fea2f5;
+  --sui-cb-danger-rgb: 254, 162, 245;
+  --sui-cb-success: #9095fd;
+  --sui-cb-success-rgb: 144, 149, 253;
+
   /* ---- Backgrounds — warm walnut family ---- */
   --sui-bg-deep: #0f0a06;
   --sui-bg-primary: #1a120a;
