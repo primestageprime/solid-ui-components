@@ -10,6 +10,8 @@
 // It reserves the name line and the count line a `MutationDial` draws above
 // its track, so pass `count={false}` beside dials with no count line.
 //   <DialScale high="$160k" low="$40k" height={264} />
+// `mid` adds a figure halfway, level with the middle of the tracks (the
+// approved payroll prototype, owner 2026-12-02).
 // ============================================
 import { type Component, Show } from "solid-js";
 import { CountSlotBox, DialScaleStack, DialScaleTrackStack, NameSlotRow } from "../Layout";
@@ -18,6 +20,8 @@ import { DialScaleText } from "../Text";
 export interface DialScaleProps {
   /** The figure at the top of the tracks: the scale's high end. */
   high: string;
+  /** The figure halfway up the tracks. Omitted, none. */
+  mid?: string;
   /** The figure at the bottom: the scale's low end. */
   low: string;
   /** The dials' height, the same `height` the `MutationDial`s get. */
@@ -34,6 +38,9 @@ export const DialScale: Component<DialScaleProps> = (props) => (
     </Show>
     <DialScaleTrackStack style={{ height: `${props.height}px` }}>
       <DialScaleText>{props.high}</DialScaleText>
+      <Show when={props.mid}>
+        {(mid) => <DialScaleText>{mid()}</DialScaleText>}
+      </Show>
       <DialScaleText>{props.low}</DialScaleText>
     </DialScaleTrackStack>
   </DialScaleStack>

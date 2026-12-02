@@ -6,6 +6,7 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";
+import { DialScale } from "./DialScale";
 import { MutationDial, type MutationDialProps } from "./dial";
 import { DEFAULT_LABELS } from "./labels";
 
@@ -170,5 +171,21 @@ describe("MutationDial onToggle", () => {
     const { container } = render(() => <MutationDial {...base} />);
     const column = container.firstElementChild as HTMLElement | null;
     expect(column?.hasAttribute("data-pass-through")).toBe(false);
+  });
+});
+
+describe("DialScale mid", () => {
+  it("prints high, mid and low in that order", () => {
+    const { container } = render(() => (
+      <DialScale high="$80k" mid="$60k" low="$40k" height={264} />
+    ));
+    expect(container.textContent).toBe("$80k$60k$40k");
+  });
+
+  it("prints only the ends without it", () => {
+    const { container } = render(() => (
+      <DialScale high="$80k" low="$40k" height={264} />
+    ));
+    expect(container.textContent).toBe("$80k$40k");
   });
 });
