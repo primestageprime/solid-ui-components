@@ -73,6 +73,11 @@ export interface TabsProps {
   color?: ColorVariant;
   /** Accessible name of the tab list, e.g. "Instruments". */
   label?: string;
+  /**
+   * Tab size. `"compact"`: 8px × 12px padding and 11px text, for a strip
+   * above dense content (GroupedChipPicker's group tabs). Default: the full size.
+   */
+  size?: "default" | "compact";
 }
 
 /**
@@ -283,6 +288,7 @@ export const Tabs: Component<TabsProps> = (props) => {
     classList.push(`sui-tabs--${props.variant || "default"}`);
     if (vertical()) classList.push("sui-tabs--vertical");
     if (props.color) classList.push(`sui-tabs--${props.color}`);
+    if (props.size === "compact") classList.push("sui-tabs--compact");
     return classList.join(" ");
   };
 
@@ -315,7 +321,7 @@ export const Tabs: Component<TabsProps> = (props) => {
 /** Visual overrides — locked at variant-definition time. */
 export type TabsOverrides = Pick<
   TabsProps,
-  "variant" | "orientation" | "color"
+  "variant" | "orientation" | "color" | "size"
 >;
 
 /** Props available to consumers of a curried Tabs variant (tabs/activeTab/onTabChange are runtime). */

@@ -186,6 +186,7 @@ export const GroupedChipPicker: Component<GroupedChipPickerProps> = (props) => {
 				>
 					<Tabs
 						variant="underline"
+						size="compact"
 						label={props.groupsLabel ?? "Groups"}
 						activeTab={props.selectedGroups[0] ?? ""}
 						onTabChange={props.onGroupToggle}
