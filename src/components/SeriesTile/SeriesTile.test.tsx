@@ -21,6 +21,14 @@ describe("SeriesTile", () => {
 		expect(getByText("9.8")).toBeTruthy();
 	});
 
+	it("puts the subtitle on the title's line", () => {
+		const { getByText } = render(() => <SeriesTile title="FTIR.I_NO2" subtitle="Inlet NO₂ · ppm" />);
+		const title = getByText("FTIR.I_NO2");
+		const subtitle = getByText("Inlet NO₂ · ppm");
+		expect(title.parentElement).toBe(subtitle.parentElement);
+		expect(title.parentElement?.className).toContain("row");
+	});
+
 	it("opens on click, Enter and Space", () => {
 		const onOpen = vi.fn();
 		const { getByRole } = render(() => <SeriesTile title="FTIR.O_NH3" onOpen={onOpen} />);
