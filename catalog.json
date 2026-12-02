@@ -8516,7 +8516,7 @@
     "showcase": "#/role-details-dialog",
     "since": null,
     "file": "src/components/RoleDetailsDialog/RoleDetailsDialog.tsx",
-    "line": 243
+    "line": 252
   },
   {
     "name": "createRow",
@@ -8983,7 +8983,7 @@
     "showcase": "#/sparkline",
     "since": "0.274.0",
     "file": "src/components/Sparkline/Sparkline.tsx",
-    "line": 258
+    "line": 301
   },
   {
     "name": "createStack",
@@ -22130,7 +22130,7 @@
     "showcase": "#/popover-menu",
     "since": "v0.19.0",
     "file": "src/components/PopoverMenu/PopoverMenu.tsx",
-    "line": 127
+    "line": 134
   },
   {
     "name": "PopoverSurface",
@@ -22726,7 +22726,7 @@
     "showcase": "#/ranged-sparkline",
     "since": "0.274.0",
     "file": "src/components/RangedSparkline/RangedSparkline.tsx",
-    "line": 36
+    "line": 38
   },
   {
     "name": "RateDial",
@@ -23360,7 +23360,7 @@
     "showcase": "#/popover-menu",
     "since": "0.225.0",
     "file": "src/components/PopoverMenu/PopoverMenu.tsx",
-    "line": 365
+    "line": 377
   },
   {
     "name": "RingChart",
@@ -23422,7 +23422,7 @@
     "showcase": "#/role-details-dialog",
     "since": "0.269.0",
     "file": "src/components/RoleDetailsDialog/RoleDetailsDialog.tsx",
-    "line": 283
+    "line": 292
   },
   {
     "name": "RoundIconButton",
@@ -26232,7 +26232,7 @@
     "showcase": "#/sparkline",
     "since": "0.105.0",
     "file": "src/components/Sparkline/Sparkline.tsx",
-    "line": 126
+    "line": 144
   },
   {
     "name": "SparseTimelineBar",
@@ -30384,7 +30384,7 @@
     "showcase": "#/user-menu",
     "since": "0.225.0",
     "file": "src/components/UserMenu/UserMenu.tsx",
-    "line": 94
+    "line": 99
   },
   {
     "name": "Val",

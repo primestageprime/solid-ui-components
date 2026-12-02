@@ -8,6 +8,13 @@
 - `ExactPlotClip`, a Chart slot wrapper that clips its children to the plot exactly. The Chart's own plot clip is inflated above and below the plot.
 - `ReferenceLine` takes `labelSeat` (`"inside"` default | `"above"`). With `"above"`, a vertical rule's caption sits in the margin above the plot, clear of the data.
 - `BandedSeriesChart` (and its four curried sizes) takes `offScaleMarks` and `markerCaptions`. `offScaleMarks` draws `ExcursionMarks` for the first series and clips the series and envelope exactly to the plot. `markerCaptions: "above"` seats marker labels above the plot.
+- `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
+
+## 0.278.0 — 2026-12-02
+
+### Changed
+
+- `RoleDetailsDialog`: `onToggleRemoved` is optional. Without it the dialog shows no Remove/Restore button, so a caller can use it to add a role (for example with the title "Add a role" and the save word "Add") and make the role only on confirm.
 
 ## 0.277.0 — 2026-12-02
 

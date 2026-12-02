@@ -3655,6 +3655,18 @@ a.status-badge--link:hover {
   cursor: default;
 }
 
+/* ---- Optional non-interactive footer (e.g. an app's version line) ---- */
+.sui-popover-menu__footer {
+  padding: 8px 16px 6px;
+  margin-top: 4px;
+  border-top: 1px solid var(--sui-border);
+  color: var(--sui-text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: default;
+}
+
 /* ---- Menu items ---- */
 .sui-popover-menu__item {
   display: flex;
@@ -7350,6 +7362,13 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-sparkline__rule {
   stroke-width: 1;
   stroke-dasharray: 2 3;
+}
+
+/* derivedCount: the leading derived values draw dashed in the muted text
+   colour; this rule wins over the stroke attribute the prop sets. */
+.sui-sparkline__line--derived {
+  stroke: var(--sui-text-muted);
+  stroke-dasharray: 3 3;
 }
 
 /* The end dot: the last value, in the line's colour. It overhangs the rect's

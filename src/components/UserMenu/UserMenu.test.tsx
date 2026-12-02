@@ -60,6 +60,24 @@ describe("UserMenu", () => {
     expect(itemLabels()).toEqual(["Settings", "Sign out"]);
   });
 
+  it("footer: a non-interactive line below Sign out", () => {
+    const { container } = render(() => (
+      <UserMenu
+        user={ADA}
+        footer={<span>ui v1.2.3</span>}
+        onSignIn={() => {}}
+        onSignOut={() => {}}
+      />
+    ));
+    open(container);
+    const footer = document.body.querySelector(".sui-popover-menu__footer") as HTMLElement;
+    expect(footer.textContent).toBe("ui v1.2.3");
+    expect(footer.getAttribute("role")).toBe("presentation");
+    const panel = document.body.querySelector(".sui-popover-menu__panel")!;
+    expect(panel.lastElementChild).toBe(footer);
+    expect(itemLabels()).toEqual(["Sign out"]);
+  });
+
   it("signed out: ? avatar, 'Not signed in', and Sign in fires onSignIn", () => {
     const onSignIn = vi.fn();
     const onSignOut = vi.fn();
