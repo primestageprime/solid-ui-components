@@ -45,10 +45,11 @@
 // an error; the content simply waits for the next merge that does.
 // ============================================
 
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { resolve, dirname } from "node:path";
+import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SECTIONS, readFragments, withFragments } from "./changelog-fragments.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -273,7 +274,24 @@ const main = (argv) => {
   const lockPath = resolve(repoRoot, "package-lock.json");
 
   const headPkg = readJson(pkgPath);
-  const changelog = readFileSync(args.changelogPath, "utf8");
+  // The changelog as every reader sees it: the file, plus `changelog.d/`
+  // composed into `## Unreleased`. scripts/changelog-fragments.mjs says why a
+  // synthetic section beats a new format. The RAW text is kept too, because
+  // the rollback below must restore the FILE and never the composite.
+  const changelogRaw = readFileSync(args.changelogPath, "utf8");
+  const { fragments, ignored } = readFragments(repoRoot);
+  if (ignored.length > 0) {
+    // Loudly, not quietly: an unreadable fragment is a release note that
+    // would vanish into a version nobody can amend.
+    console.error(
+      `::error::changelog.d holds ${ignored.length} file(s) this release cannot read: ${ignored.join(", ")}.`,
+    );
+    console.error(
+      `A fragment is <slug>.<section>.md, <section> one of ${SECTIONS.join("/").toLowerCase()}, with a non-empty body.`,
+    );
+    return 1;
+  }
+  const changelog = withFragments(changelogRaw, fragments);
   const head = tryGit("rev-parse", args.head) ?? args.head;
   const base = args.base ?? findBaseRef(args.head);
   const changedFiles = changedFilesSince(base, args.head);
@@ -318,11 +336,19 @@ const main = (argv) => {
 
   const rolled = rollChangelog(changelog, { version: nextVersion, date });
   const originals = {
-    changelog,
+    // The RAW file, not the composite: restoring `changelog` here would write
+    // the synthetic Unreleased section into CHANGELOG.md on a rollback.
+    changelog: changelogRaw,
     pkg: readFileSync(pkgPath, "utf8"),
     lock: readFileSync(lockPath, "utf8"),
+    fragments: fragments.map((f) => ({ path: join(repoRoot, f.file), body: f.body })),
   };
   writeFileSync(args.changelogPath, rolled);
+
+  // The fragments' text is IN the dated section now, so the files go before the
+  // catalog is regenerated: the release commit will not contain them, and CI's
+  // `catalog -- --check` compares against exactly what the commit holds.
+  for (const f of originals.fragments) rmSync(f.path);
 
   headPkg.version = nextVersion;
   writeFileSync(pkgPath, `${JSON.stringify(headPkg, null, 2)}\n`);
@@ -345,11 +371,18 @@ const main = (argv) => {
     writeFileSync(args.changelogPath, originals.changelog);
     writeFileSync(pkgPath, originals.pkg);
     writeFileSync(lockPath, originals.lock);
+    for (const f of originals.fragments) writeFileSync(f.path, `${f.body}\n`);
     console.error(`::error::catalog regeneration failed (${regen.why}); restored package.json, package-lock.json and CHANGELOG.md. Nothing released.`);
     return 1;
   }
 
-  console.log(`\nWrote package.json, package-lock.json, CHANGELOG.md and catalog.json at ${nextVersion}.`);
+  const removedNote =
+    originals.fragments.length > 0
+      ? ` Removed ${originals.fragments.length} changelog.d fragment(s), now rolled into ${nextVersion}.`
+      : "";
+  console.log(
+    `\nWrote package.json, package-lock.json, CHANGELOG.md and catalog.json at ${nextVersion}.${removedNote}`,
+  );
   return 0;
 };
 

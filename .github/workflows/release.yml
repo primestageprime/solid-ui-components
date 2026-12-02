@@ -8,7 +8,8 @@ name: Auto-release
 #     → CI (ci.yml) runs on the merge commit
 #       → THIS WORKFLOW (workflow_run, CI succeeded, branch main)
 #         → scripts/release.mjs decides; if it says release it bumps the minor
-#           in package.json + package-lock.json and rolls CHANGELOG.md
+#           in package.json + package-lock.json, rolls changelog.d/ into
+#           CHANGELOG.md and deletes the fragments
 #         → commit `chore(release): X.Y.0`, tag vX.Y.0 AT THAT COMMIT'S SHA,
 #           atomic push of both to main
 #           → CI runs again on the release commit
@@ -193,7 +194,11 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Only the four files the script writes. Never `git add -A`: a stray
           # file from a previous step would ride into the release commit.
-          git add package.json package-lock.json CHANGELOG.md catalog.json
+          # -A so the DELETED changelog.d fragments are staged too:
+          # scripts/release.mjs rolls their text into the dated section and
+          # removes the files, and a release commit that kept them would
+          # publish the same note twice at the next cut.
+          git add -A package.json package-lock.json CHANGELOG.md catalog.json changelog.d
           git commit -m "chore(release): ${NEXT}"
 
           # TAG THE SHA, NOT THE BRANCH. `git tag vX.Y.0` with no argument tags
