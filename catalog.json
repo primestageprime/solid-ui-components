@@ -22079,7 +22079,7 @@
     "showcase": "#/popover-menu",
     "since": "v0.19.0",
     "file": "src/components/PopoverMenu/PopoverMenu.tsx",
-    "line": 127
+    "line": 134
   },
   {
     "name": "PopoverSurface",
@@ -23309,7 +23309,7 @@
     "showcase": "#/popover-menu",
     "since": "0.225.0",
     "file": "src/components/PopoverMenu/PopoverMenu.tsx",
-    "line": 365
+    "line": 377
   },
   {
     "name": "RingChart",
@@ -30333,7 +30333,7 @@
     "showcase": "#/user-menu",
     "since": "0.225.0",
     "file": "src/components/UserMenu/UserMenu.tsx",
-    "line": 94
+    "line": 99
   },
   {
     "name": "Val",
