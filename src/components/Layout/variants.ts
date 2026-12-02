@@ -35,7 +35,9 @@ import {
   STRIP_COUNT_ROW,
   STRIP_NAME_TOP,
   STRIP_READOUT_ROW,
+  STRIP_DIAL_BOTTOM,
   STRIP_TOTAL_ROW,
+  stripDialTop,
   stripNameRowHeight,
 } from "../MutationSliders/stripRows";
 import {
@@ -276,9 +278,11 @@ export const StripFooterRow: Component<RowDataProps> = createRow({
   style: { height: `${STRIP_BUTTON_ROW}px`, flex: "none" },
 });
 
-// StripScaleBox / StripScaleTrackStack — the shared axis of a strip: a 40px
-// column as tall as the cards, its figures in a stretch that starts and ends
-// where the dials do (`DialScale` states the two offsets from stripRows.ts).
+// StripScaleBox / StripScaleTrackStack / TallStripScaleTrackStack — the shared
+// axis of a strip: a 40px column as tall as the cards, its figures in a
+// stretch that starts and ends where the dials do (the two offsets come from
+// stripRows.ts). `TallStripScaleTrackStack` is the stretch beside cards with a
+// two-line name row; `DialScale` picks one from its `nameLines`.
 // The figures sit 2px in from the stretch's ends, so a 14px line is centred
 // on the track's 9px inset.
 export const StripScaleBox: Component<BoxDataProps> = createBox({
@@ -290,16 +294,29 @@ export const StripScaleBox: Component<BoxDataProps> = createBox({
   },
 });
 
+const STRIP_SCALE_TRACK_STYLE = {
+  position: "absolute",
+  left: "0",
+  right: "0",
+  bottom: `${STRIP_DIAL_BOTTOM}px`,
+  padding: "2px 4px 2px 0",
+  "box-sizing": "border-box",
+} as const;
+
 export const StripScaleTrackStack: Component<StackDataProps> = createStack({
   align: "end",
   justify: "between",
-  style: {
-    position: "absolute",
-    left: "0",
-    right: "0",
-    padding: "2px 4px 2px 0",
-    "box-sizing": "border-box",
-  },
+  style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, {
+    top: `${stripDialTop(1)}px`,
+  }),
+});
+
+export const TallStripScaleTrackStack: Component<StackDataProps> = createStack({
+  align: "end",
+  justify: "between",
+  style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, {
+    top: `${stripDialTop(2)}px`,
+  }),
 });
 
 // ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover

@@ -12,6 +12,7 @@
 // (jsdom, the first frame), it answers `null` and the strip falls back to the
 // length rule.
 // ============================================
+import { find } from "../../fn";
 import { measurerFor } from "../MutationSliders/fitName";
 import type { NameFit } from "../MutationSliders/stripRows";
 
@@ -37,9 +38,10 @@ const fontOf = (el: Element): string => {
 
 /** The name fit of the strip in `root`, or `null` when nothing is laid out. */
 export const nameFitIn = (root: Element): NameFit | null => {
-  const row = Array.from(
-    root.querySelectorAll<HTMLElement>("[data-strip-name-row]"),
-  ).find((el) => el.clientWidth > 0);
+  const row = find(
+    (el) => el.clientWidth > 0,
+    Array.from(root.querySelectorAll<HTMLElement>("[data-strip-name-row]")),
+  );
   const label = row?.querySelector("[data-dial-name]");
   if (row === undefined || label === null || label === undefined) return null;
   let between = 0;

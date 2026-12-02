@@ -45,6 +45,7 @@ import {
 	nameLinesFor,
 } from "../MutationSliders/stripRows";
 import { nameFitIn } from "./nameFit";
+import { flatMap } from "../../fn";
 import { SlideReveal } from "../SlideReveal";
 
 /** One step of the open and close sequence, in ms (the prototype's ROLL_MS). */
@@ -179,7 +180,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 		const namesOf = props.namesOf;
 		if (namesOf === undefined) return props.nameWrap === true ? 2 : 1;
 		return nameLinesFor(
-			props.cards.flatMap((c) => namesOf(c)),
+			flatMap((c) => namesOf(c), props.cards),
 			fit(),
 		);
 	});

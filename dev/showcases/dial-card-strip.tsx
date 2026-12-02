@@ -41,8 +41,8 @@ import {
 	AddDialStack,
 	ClusterRow,
 	Column,
+	DialStripFrame,
 	FillDialStripFrame,
-	FixedHeightBox,
 	GrowBox,
 } from "../../src/components/Layout";
 import {
@@ -758,9 +758,9 @@ export const DialCardStripShowcase: Component = () => (
 			states.
 		</p>
 		<Column>
-			<FixedHeightBox style={{ height: "600px" }}>
+			<DialStripFrame>
 				<PayrollStripScreen start={START_STATES[3]?.start ?? []} />
-			</FixedHeightBox>
+			</DialStripFrame>
 		</Column>
 	</div>
 );

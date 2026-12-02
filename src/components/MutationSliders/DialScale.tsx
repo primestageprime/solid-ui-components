@@ -30,9 +30,10 @@ import {
   StripScaleBox,
   StripScaleTrackStack,
   TallNameSlotRow,
+  TallStripScaleTrackStack,
 } from "../Layout";
 import { DialScaleText } from "../Text";
-import { type NameLines, STRIP_DIAL_BOTTOM, stripDialTop } from "./stripRows";
+import type { NameLines } from "./stripRows";
 
 export interface DialScaleProps {
   /** The figure at the top of the tracks: the scale's high end. */
@@ -87,14 +88,13 @@ const stacked = (props: DialScaleProps): JSX.Element => (
 export const DialScale: Component<DialScaleProps> = (props) => (
   <Show when={props.fill === true} fallback={stacked(props)}>
     <StripScaleBox aria-hidden="true">
-      <StripScaleTrackStack
-        style={{
-          top: `${stripDialTop(props.nameLines ?? 1)}px`,
-          bottom: `${STRIP_DIAL_BOTTOM}px`,
-        }}
+      <Dynamic
+        component={
+          props.nameLines === 2 ? TallStripScaleTrackStack : StripScaleTrackStack
+        }
       >
         {figures(props)}
-      </StripScaleTrackStack>
+      </Dynamic>
     </StripScaleBox>
   </Show>
 );

@@ -20,6 +20,8 @@
 //   card padding + border   4 + 1
 // ============================================
 
+import { some } from "../../fn";
+
 /** The card's border (1px) and padding (4px, `--sui-space-1`) on each side. */
 export const STRIP_CARD_BORDER = 1;
 export const STRIP_CARD_PADDING = 4;
@@ -67,7 +69,7 @@ export const NAME_WRAP_CHARS = 14;
 
 /** Two lines when ANY of the names wraps, else one. */
 export const nameLinesOf = (names: Iterable<string>): NameLines =>
-	Array.from(names).some((name) => name.length > NAME_WRAP_CHARS) ? 2 : 1;
+	some((name) => name.length > NAME_WRAP_CHARS, Array.from(names)) ? 2 : 1;
 
 /** How wide a text is drawn, in px. */
 export type MeasureText = (text: string) => number;
@@ -89,7 +91,7 @@ export const nameLinesFor = (
   fit: NameFit | null,
 ): NameLines => {
   if (fit === null) return nameLinesOf(names);
-  return Array.from(names).some((name) => fit.measure(name) > fit.room)
+  return some((name) => fit.measure(name) > fit.room, Array.from(names))
     ? 2
     : 1;
 };

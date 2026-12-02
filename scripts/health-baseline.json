@@ -2,7 +2,7 @@
   "bareHexCss": 0,
   "bareHexTsx": 0,
   "inlineStyleSrc": 72,
-  "inlineStyleShowcases": 16,
+  "inlineStyleShowcases": 17,
   "dotChains": 7,
   "collectionMethodCalls": 31,
   "bareAccessorColumns": 0,
@@ -27,6 +27,11 @@
       "from": 30,
       "to": 31,
       "reason": "TreeTable flattenTree sorts siblings with a comparator ([...roots].sort(compare)): nulls last in both directions and localeCompare for strings, the same rule as BaseTable's own counted sort. fn has only key-based sortBy, and adding a comparator helper to the public fn namespace needs its own approval."
+    },
+    "inlineStyleShowcases": {
+      "from": 16,
+      "to": 17,
+      "reason": "payroll-dial-strip bench: the panel height is a user choice (384/520/700 buttons), manifested as measured"
     }
   }
 }
