@@ -43,4 +43,21 @@ describe("RangedSparkline", () => {
     expect(container.textContent).toBe("The chart starts once two pull days have stored a balance.");
     expect(container.querySelector("svg")).toBeNull();
   });
+
+  it("passes derivedCount on: leading values draw dashed, the rest solid", () => {
+    const { container } = render(() => (
+      <RangedSparkline
+        values={[1, 2, 3, 4]}
+        derivedCount={2}
+        label="Net worth"
+        ranges={RANGES}
+        range="90"
+        onRangeChange={() => {}}
+        caption="c"
+        fallback="f"
+      />
+    ));
+    expect(container.querySelector(".sui-sparkline__line--derived")).not.toBeNull();
+    expect(container.querySelector(".sui-sparkline__line:not(.sui-sparkline__line--derived)")).not.toBeNull();
+  });
 });

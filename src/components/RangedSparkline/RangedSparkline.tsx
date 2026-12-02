@@ -31,6 +31,8 @@ export interface RangedSparklineProps {
   caption: string;
   /** The muted line shown instead when there are fewer than two values. */
   fallback: string;
+  /** How many LEADING values are derived (computed, not measured). They draw dashed and muted. Default 0. */
+  derivedCount?: number;
 }
 
 export const RangedSparkline: Component<RangedSparklineProps> = (props) => (
@@ -38,7 +40,7 @@ export const RangedSparkline: Component<RangedSparklineProps> = (props) => (
     <NarrowStack>
       <ClusterRow>
         <GrowBox>
-          <AreaSparkline values={props.values} role="img" aria-label={props.label} />
+          <AreaSparkline values={props.values} derivedCount={props.derivedCount} role="img" aria-label={props.label} />
         </GrowBox>
         <SegmentedControl
           options={props.ranges}

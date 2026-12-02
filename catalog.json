@@ -8983,7 +8983,7 @@
     "showcase": "#/sparkline",
     "since": "0.274.0",
     "file": "src/components/Sparkline/Sparkline.tsx",
-    "line": 258
+    "line": 301
   },
   {
     "name": "createStack",
@@ -22675,7 +22675,7 @@
     "showcase": "#/ranged-sparkline",
     "since": "0.274.0",
     "file": "src/components/RangedSparkline/RangedSparkline.tsx",
-    "line": 36
+    "line": 38
   },
   {
     "name": "RateDial",
@@ -26181,7 +26181,7 @@
     "showcase": "#/sparkline",
     "since": "0.105.0",
     "file": "src/components/Sparkline/Sparkline.tsx",
-    "line": 126
+    "line": 144
   },
   {
     "name": "SparseTimelineBar",
