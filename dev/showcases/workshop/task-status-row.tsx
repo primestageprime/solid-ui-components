@@ -165,7 +165,7 @@ const TaskStatusRowBench: Component = () => {
             tag and title, who, progress bar with percent, and a duration line.
             Hover or Tab to the duration line for the exact start, updated and
             due times. Done is muted; doing, overdue and blocked are bright.
-            Monochrome by default (diddit #4675): the last section passes
+            Monochrome by default (diddit #4675; one hue, shades of the theme's foreground, #4681): the last section passes
             `colored`, or flip the Colour checkbox top right for the whole page.
           </MutedBody>
 

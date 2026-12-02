@@ -15,7 +15,8 @@
 // aria-hidden. Nothing here is interactive and nothing moves.
 //
 // Monochrome by default (diddit #4675): the theme's --sui-client-1..8 rest as
-// a grey ramp, so the slot still tells clients apart by lightness; `colored`
+// a lightness ramp of the theme's foreground hue (cyan shades in hud, #4681),
+// so the slot still tells clients apart by lightness; `colored`
 // (or an ancestor's data-sui-color="on") brings back the hues.
 //
 // NO curried variant — every prop is data (`client` / `slot` / `active`),
@@ -40,7 +41,7 @@ export interface ClientTagProps {
   tag: ClientTagData;
   /** The consumer's slug -> slot map, consulted when `tag.slot` is absent. */
   slots?: Readonly<Record<string, ClientSlot>>;
-  /** Draw the slot in its hue instead of the grey ramp. Default: monochrome. */
+  /** Draw the slot in its hue instead of the resting shade ramp. Default: monochrome. */
   colored?: boolean;
 }
 

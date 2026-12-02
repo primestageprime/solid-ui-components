@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
 import { THEMES } from "../manifest";
-import { type RGBA, contrastRatio, over, parseColor, parseTokens } from "./_contrastMath";
+import { type RGB, type RGBA, contrastRatio, over, parseColor, parseTokens } from "./_contrastMath";
 import { parseRules } from "./_cssRules";
 
 // ============================================================================
@@ -155,8 +155,9 @@ describe.each(Object.values(THEMES))("ClientTag wash contrast: $id", (theme) => 
 
 // ============================================================================
 // Colour opt-in overlay (diddit #4675). Monochrome is the default: the :root
-// values of --sui-series-1..8 and --sui-client-1..8 are grey ramps, and the
-// two describes above check them (parseTokens keeps the first declaration).
+// values of --sui-series-1..8 and --sui-client-1..8 are lightness ramps of the
+// theme's foreground hue (hud: cyan, diddit #4681), and the two describes
+// above check them (parseTokens keeps the first declaration).
 // The hues live in a `[data-sui-color="on"]` block and must keep clearing the
 // same thresholds, so overlay that block on the root tokens and check again.
 // ============================================================================
@@ -175,6 +176,9 @@ function colorOverlay(css: string): Record<string, string> {
 
 const CATEGORICAL_PAIRS = PAIRS.filter((p) => /--sui-(series|client)-/.test(p.fg));
 
+/** Themes whose foreground is one saturated hue; see "one hue at rest" at the end of this file (diddit #4681). */
+const ONE_HUE: Record<string, number> = { hud: 190 };
+
 describe.each(Object.values(THEMES))("colour opt-in hues: $id", (theme) => {
   const rest = parseTokens(theme.css);
   const tokens = colorOverlay(theme.css);
@@ -192,7 +196,9 @@ describe.each(Object.values(THEMES))("colour opt-in hues: $id", (theme) => {
     }
   });
 
-  it("rests grey: every slot is a low-chroma grey at :root (tinted in the theme key is fine)", () => {
+  // A theme in ONE_HUE (below) rests in its foreground hue instead, and the
+  // "one hue at rest" describe checks those slots by hue (diddit #4681).
+  it.skipIf(theme.id in ONE_HUE)("rests grey: every slot is a low-chroma grey at :root (tinted in the theme key is fine)", () => {
     for (const i of CLIENT_SLOTS) {
       for (const kind of ["series", "client"]) {
         const c = parseColor(rest[`--sui-${kind}-${i}`], rest);
@@ -224,5 +230,49 @@ describe.each(Object.values(THEMES))("colour opt-in hues: $id", (theme) => {
       const wash = over([fgRgb[0], fgRgb[1], fgRgb[2], CLIENT_WASH_ALPHA], surface);
       expect(contrastRatio(fgRgb, wash), `${theme.id} coloured --sui-client-${i} on wash over ${bg}`).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+// ============================================================================
+// One hue at rest (diddit #4681). Peter: "The monochromatic guidance should
+// have resulted in the cyan foreground that is the default instead of white."
+// A theme whose foreground is a saturated hue (hud: cyan, hsl 190) rests every
+// text token, the chart tick colour and both categorical ramps as shades of
+// that one hue: same hue within a narrow band, any lightness. Themes with a
+// near-neutral foreground are not listed; their ramps are tints of that
+// neutral and the hue of a near-grey is not meaningful.
+// ============================================================================
+const HUE_BAND = 6;
+
+function hueOf([r, g, b]: RGB): number | null {
+  const mx = Math.max(r, g, b);
+  const mn = Math.min(r, g, b);
+  if (mx - mn < 8) return null;
+  let h: number;
+  if (mx === r) h = (g - b) / (mx - mn);
+  else if (mx === g) h = 2 + (b - r) / (mx - mn);
+  else h = 4 + (r - g) / (mx - mn);
+  return (h * 60 + 360) % 360;
+}
+
+const ONE_HUE_TOKENS = [
+  "--sui-text-primary",
+  "--sui-text-secondary",
+  "--sui-text-muted",
+  "--sui-chart-tick-color",
+  ...CLIENT_SLOTS.map((i) => `--sui-series-${i}`),
+  ...CLIENT_SLOTS.map((i) => `--sui-client-${i}`),
+];
+
+describe.each(Object.values(THEMES).filter((t) => t.id in ONE_HUE))("one hue at rest: $id", (theme) => {
+  const tokens = parseTokens(theme.css);
+  const hue = ONE_HUE[theme.id];
+  it.each(ONE_HUE_TOKENS)("%s is a shade of the foreground hue", (token) => {
+    const rgba = parseColor(tokens[token], tokens);
+    expect(rgba, token).not.toBeNull();
+    const h = hueOf([rgba![0], rgba![1], rgba![2]]);
+    expect(h, `${token} = ${tokens[token]} has no hue (grey or white)`).not.toBeNull();
+    const dist = Math.min(Math.abs(h! - hue), 360 - Math.abs(h! - hue));
+    expect(dist, `${token} = ${tokens[token]} hue ${h!.toFixed(1)} vs ${hue}`).toBeLessThanOrEqual(HUE_BAND);
   });
 });

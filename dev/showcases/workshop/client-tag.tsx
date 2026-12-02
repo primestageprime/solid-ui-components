@@ -45,8 +45,8 @@ const ClientTagBench: Component = () => (
       <ContentStack>
         <SectionTitle>Client Tag</SectionTitle>
         <MutedBody>
-          A TagPill in a client slot. Monochrome by default (diddit #4675): the eight slots are a grey
-          ramp, and `colored` (or the Colour checkbox top right) brings back the hues. Switch themes to
+          A TagPill in a client slot. Monochrome by default (diddit #4675): the eight slots are a lightness
+          ramp of the theme's foreground hue (cyan shades in hud, diddit #4681), and `colored` (or the Colour checkbox top right) brings back the hues. Switch themes to
           check both light and dark; the label is always the client name, so the colour is never the
           only signal.
         </MutedBody>

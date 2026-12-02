@@ -74,7 +74,7 @@ Each color comes paired with an `-rgb` triplet for `rgba()` use.
 | `--sui-highlight`, `--sui-highlight-rgb` | Flag a value as notable (Tone `"highlight"`) — distinct from accent (brand/interactive), not part of the danger/warning/success severity ramp. Not part of the required contract test yet (added 2026-08-26); every shipped theme declares it. |
 
 ### Categorical palettes and the colour opt-in (diddit #4675)
-Monochrome is the default. At `:root` a theme declares `--sui-series-1..8` (chart marks, 3:1 on `bg-elevated`) and `--sui-client-1..8` (`ClientTag` text, 4.5:1 on both surfaces and on its own 15% wash) as a **lightness ramp in the theme's grey**, slot 1 brightest. The hues go in a second block:
+Monochrome is the default. At `:root` a theme declares `--sui-series-1..8` (chart marks, 3:1 on `bg-elevated`) and `--sui-client-1..8` (`ClientTag` text, 4.5:1 on both surfaces and on its own 15% wash) as a **lightness ramp of the theme's foreground colour**, slot 1 brightest: one hue in shades, never white or a neutral grey (diddit #4681, Peter: "the cyan foreground that is the default instead of white"). In hud that hue is the cyan accent, `hsl(190 100% L)`, and `--sui-text-primary` is the accent itself; themes with a near-neutral foreground rest as tints of that neutral. `contrast.test.ts` lists the saturated-foreground themes in `ONE_HUE` and checks every rest token's hue. The hues go in a second block:
 
 ```css
 [data-sui-color="on"] {

@@ -97,10 +97,16 @@ body {
   --sui-bg-tertiary: #142535;
   --sui-bg-elevated: #142535;
 
-  /* ---- Text ---- */
-  --sui-text-primary: #e0f4ff;
-  --sui-text-secondary: #7aa8c0;
-  --sui-text-muted: #5d86a2;
+  /* ---- Text ----
+     One hue (diddit #4681; Peter: "the cyan foreground that is the default
+     instead of white"). The theme's foreground IS its accent, hsl(190 100% 50%),
+     and the quieter text is the same hue at lower lightness, never white or a
+     neutral grey. Literal, not var(--sui-accent): .sui-panel--danger and
+     friends re-point --sui-accent inside the panel and body text must not
+     follow. Ratios on bg-primary: 10.5:1, 7.4:1, 5.5:1. */
+  --sui-text-primary: #00d4ff;
+  --sui-text-secondary: #00b3d6;
+  --sui-text-muted: #0099b8;
 
   /* ---- Borders ---- */
   --sui-border: rgba(var(--sui-accent-rgb), 0.3);
@@ -178,9 +184,9 @@ body {
 
   /* ---- Chart chrome ----
      Axis tick + label colour, scoped to chart in-plot chrome (axes, ticks,
-     reference labels). Cool blue-gray reads as quiet HUD chrome against the
-     deep-navy backgrounds. */
-  --sui-chart-tick-color: #5d86a2;
+     reference labels). The muted shade of the foreground hue (diddit #4681),
+     quiet chrome against the deep-navy backgrounds. */
+  --sui-chart-tick-color: #0099b8;
 
   /* ---- Motion ----
      The one reveal duration and easing every SUI open/close shares
@@ -196,10 +202,12 @@ body {
   --chart-violation-band: rgba(255, 0, 64, 0.12);
   --chart-violation-band-border: rgba(255, 0, 64, 0.35);
   --chart-threshold: #ff0040;
-  --chart-warmup: rgba(74, 106, 128, 0.15);
-  --chart-warmup-border: rgba(74, 106, 128, 0.4);
-  --chart-shutdown: rgba(74, 106, 128, 0.15);
-  --chart-shutdown-border: rgba(74, 106, 128, 0.4);
+  /* Warm-up / shutdown windows: the foreground hue at low alpha (diddit #4681),
+     not a blue-grey of their own. */
+  --chart-warmup: rgba(var(--sui-accent-rgb), 0.1);
+  --chart-warmup-border: rgba(var(--sui-accent-rgb), 0.3);
+  --chart-shutdown: rgba(var(--sui-accent-rgb), 0.1);
+  --chart-shutdown-border: rgba(var(--sui-accent-rgb), 0.3);
   --chart-series-1: #00d4ff;
   --chart-series-2: #ff8800;
   --chart-series-3: #ffcc00;
@@ -213,18 +221,21 @@ body {
      chroma floor, and ≥3:1 on the HUD chart surface (--sui-bg-elevated
      #142535). Colour series by index (var(--sui-series-N)); status tokens
      stay reserved and are never a series slot. See default.css for the full note. */
-  /* Monochrome by default (diddit 4675): the slots below are a lightness ramp
-     in this theme's grey, 1 brightest. The hues live in the
-     `[data-sui-color="on"]` block after this one and apply only where that
-     attribute is set (html, an ancestor, or a component's `colored` prop). */
-  --sui-series-1: #f0faff;
-  --sui-series-2: #dbe6ec;
-  --sui-series-3: #c7d2d9;
-  --sui-series-4: #b3bfc7;
-  --sui-series-5: #9eabb4;
-  --sui-series-6: #8a97a1;
-  --sui-series-7: #76848e;
-  --sui-series-8: #62707b;
+  /* Monochrome by default (diddit 4675, one hue per 4681): the slots below are
+     a lightness ramp of the foreground hue, hsl(190 100% L) with L 88, 80, 72,
+     64, 56, 50, 44, 38, slot 1 brightest and slot 6 the accent itself. Every
+     step clears 4.5:1 as text on bg-primary, so the client ramp below shares
+     these values. The hues live in the `[data-sui-color="on"]` block after
+     this one and apply only where that attribute is set (html, an ancestor,
+     or a component's `colored` prop). */
+  --sui-series-1: #c2f5ff;
+  --sui-series-2: #99eeff;
+  --sui-series-3: #70e7ff;
+  --sui-series-4: #47e0ff;
+  --sui-series-5: #1fdaff;
+  --sui-series-6: #00d4ff;
+  --sui-series-7: #00bbe0;
+  --sui-series-8: #00a2c2;
 
   /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
      --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
@@ -233,14 +244,14 @@ body {
      the slot colour. Slots are domain-neutral: the consumer maps its client
      slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
      Contract: src/themes/__tests__/contrast.test.ts. */
-  --sui-client-1: #f0faff;
-  --sui-client-2: #e0ebf1;
-  --sui-client-3: #d1dce4;
-  --sui-client-4: #c1ced6;
-  --sui-client-5: #b2bfc8;
-  --sui-client-6: #a3b1bb;
-  --sui-client-7: #93a2ad;
-  --sui-client-8: #84949f;
+  --sui-client-1: #c2f5ff;
+  --sui-client-2: #99eeff;
+  --sui-client-3: #70e7ff;
+  --sui-client-4: #47e0ff;
+  --sui-client-5: #1fdaff;
+  --sui-client-6: #00d4ff;
+  --sui-client-7: #00bbe0;
+  --sui-client-8: #00a2c2;
 }
 
 /* Colour opt-in (diddit 4675): the categorical hues, applied only under

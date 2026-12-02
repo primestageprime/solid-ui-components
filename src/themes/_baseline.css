@@ -21,7 +21,9 @@
    brand tokens (--sui-accent, --sui-warning, --sui-danger, --sui-success) stay
    as they are for buttons, focus rings and explicit status variants. Status
    and progress paint that used to borrow them now reads these TONE tokens,
-   which rest on the theme's text greys and become the real hue only under a
+   which rest on the theme's text tokens, i.e. shades of the theme's own
+   foreground hue (diddit #4681: hud's text is its cyan, so a resting tone is
+   a cyan shade, not white or grey), and become the real hue only under a
    `data-sui-color="on"` attribute, on <html>, on any ancestor, or on the
    component's own root (the `colored` prop). Custom properties inherit, so
    the attribute colours exactly the subtree it sits on. The theme files do

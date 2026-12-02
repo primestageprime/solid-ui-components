@@ -43,7 +43,7 @@ describe("baseline tone tokens", () => {
     }
   });
 
-  it("rests on text greys and colours from the brand tokens", () => {
+  it("rests on the text tokens (shades of the foreground hue) and colours from the brand tokens", () => {
     for (const t of TONES) {
       expect(root?.decls[t]).toMatch(/--sui-text-/);
       expect(root?.decls[t]).not.toMatch(/--sui-(accent|warning|danger|success)/);

@@ -243,7 +243,8 @@
       "overrides": "{}"
     },
     "overrides": [
-      "pinBelow"
+      "pinBelow",
+      "bigNames"
     ],
     "dataProps": "AccordionDataProps",
     "summary": "Composed (Depth 2).",
@@ -2030,6 +2031,39 @@
     "line": 27
   },
   {
+    "name": "CalendarAccordion",
+    "depth": 2,
+    "kind": "variant",
+    "family": "Accordion",
+    "tags": [
+      "shows:panel",
+      "does:collapse",
+      "does:select",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createAccordion",
+      "overrides": "{\n  pinBelow: true,\n  bigNames: true,\n}"
+    },
+    "overrides": [
+      "pinBelow",
+      "bigNames"
+    ],
+    "dataProps": "AccordionDataProps",
+    "summary": "The week calendar (diddit #4678, Peter's mock): pinned, with one-letter day names at the large size.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The week calendar (diddit #4678, Peter's mock): pinned, with one-letter day names at the large size. Lead row, pills, summary kinds and the `now` tone are per-call data.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Accordion/variants.ts",
+    "line": 27
+  },
+  {
     "name": "CalendarDayGrid",
     "depth": 2,
     "kind": "composite",
@@ -2056,7 +2090,65 @@
     "showcase": null,
     "since": "Unreleased",
     "file": "src/components/CalendarDayGrid/CalendarDayGrid.tsx",
-    "line": 104
+    "line": 149
+  },
+  {
+    "name": "CalendarLaneHeads",
+    "depth": 2,
+    "kind": "composite",
+    "family": "CalendarDayGrid",
+    "tags": [
+      "shows:calendar",
+      "shows:grid",
+      "shows:progress",
+      "does:select",
+      "does:hover",
+      "data:schedule",
+      "role:panel"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "The lane names as a row of their own, sharing the grid's label column and inset so it lines up above several grids (an accordion's lead).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The lane names as a row of their own, sharing the grid's label column and inset so it lines up above several grids (an accordion's lead). Decorative repeat of what each grid's cells say in their titles.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/CalendarDayGrid/CalendarDayGrid.tsx",
+    "line": 110
+  },
+  {
+    "name": "CalendarLegend",
+    "depth": 2,
+    "kind": "composite",
+    "family": "CalendarDayGrid",
+    "tags": [
+      "shows:calendar",
+      "shows:grid",
+      "shows:progress",
+      "does:select",
+      "does:hover",
+      "data:schedule",
+      "role:panel"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "The cell states as a Legend: Past (shaded), Now (the tone's outline), Not available (hatched).",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "The cell states as a Legend: Past (shaded), Now (the tone's outline), Not available (hatched). Swatches are painted by the grid's own cell rules, so the legend cannot drift from the cells.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/CalendarDayGrid/CalendarDayGrid.tsx",
+    "line": 121
   },
   {
     "name": "CandlestickRenderer",
@@ -3220,7 +3312,7 @@
     "showcase": null,
     "since": "Unreleased",
     "file": "src/components/Badge/ClientTag.tsx",
-    "line": 47
+    "line": 48
   },
   {
     "name": "ClipBox",
@@ -4921,7 +5013,8 @@
     "tagsSource": "own",
     "variantOf": null,
     "overrides": [
-      "pinBelow"
+      "pinBelow",
+      "bigNames"
     ],
     "dataProps": "AccordionDataProps",
     "summary": "factory baking `pinBelow`; `sections`/`open`/`onOpen`/`label`/`children` stay runtime.",
@@ -4933,7 +5026,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Accordion/Accordion.tsx",
-    "line": 201
+    "line": 235
   },
   {
     "name": "createActionList",
@@ -20075,7 +20168,8 @@
       "overrides": "{\n  pinBelow: true,\n}"
     },
     "overrides": [
-      "pinBelow"
+      "pinBelow",
+      "bigNames"
     ],
     "dataProps": "AccordionDataProps",
     "summary": "`pinBelow`: in a definite-height host the open section takes the free height, the headers below it sit at the bottom and the body scrolls.",

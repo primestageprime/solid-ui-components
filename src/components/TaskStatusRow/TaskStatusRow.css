@@ -4,7 +4,8 @@
    2px left status bar, the per-kind tinting (data-kind, never inline), the
    title / meta typography and the thin bar height. Every value is a token.
    Monochrome by default (diddit 4675): the bright kinds read the --sui-tone-*
-   tokens, which rest on the text greys and become accent / warning / danger
+   tokens, which rest on the text tokens (shades of the theme's foreground hue,
+   diddit 4681) and become accent / warning / danger
    only under data-sui-color="on" (an ancestor, or the `colored` prop).
    ============================================ */
 

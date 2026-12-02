@@ -1,6 +1,7 @@
 # Monochrome by default; colour is an opt-in attribute
 
-Status: **Accepted.** Recorded 2026-12-01 (diddit #4675) on the owner's word.
+Status: **Accepted.** Recorded 2026-12-01 (diddit #4675) on the owner's word;
+amended the same evening (diddit #4681): monochrome means one hue, see below.
 
 ## The rule
 
@@ -17,9 +18,11 @@ colourful by default and left the consumer no way to say "not here".
 
 ## The decision
 
-1. **The theme rests grey.** Every theme's `:root` declares `--sui-series-1..8`
-   and `--sui-client-1..8` as a lightness ramp in its own grey (slot 1
-   brightest). The hues move to a `[data-sui-color="on"]` block in the same
+1. **The theme rests in its foreground hue.** Every theme's `:root` declares
+   `--sui-series-1..8` and `--sui-client-1..8` as a lightness ramp of its own
+   foreground colour (slot 1 brightest): shades of one hue, not white and not a
+   neutral grey. In hud that hue is the cyan accent (amendment below); in the
+   themes whose foreground is a near-neutral the ramp is a tint of that neutral. The hues move to a `[data-sui-color="on"]` block in the same
    file. The contrast contract (`src/themes/__tests__/contrast.test.ts`) checks
    the resting ramp exactly as it checked the hues, and a second describe
    overlays the colour block so the hues stay AA / 3:1 too.
@@ -55,6 +58,36 @@ consumer app sets once, on `<html>`, to keep today's look while it moves over.
 - Not applied to the heatmap `--status-*` ramp, the legacy JTF
   `ProgressCard` / `WorkProgressCard`, or `StatusBadge` / `StatusChip`
   variants, which stay as they are until someone asks.
+
+## Amendment, 2026-12-01 evening (diddit #4681): monochrome means one hue
+
+The owner, on seeing the #4675 HUD:
+
+> The monochromatic guidance should have resulted in the cyan foreground that
+> is the default instead of white.
+
+The first cut rested the hud ramps on a cool grey and left body text at
+`#e0f4ff`, which reads as white. The rule is **one hue**: the theme's default
+foreground colour, in shades. For hud that is `--sui-accent: #00d4ff`, exactly
+`hsl(190 100% 50%)`, so hud now rests:
+
+| Token | Rest value | Note |
+|---|---|---|
+| `--sui-text-primary` | `#00d4ff` | the foreground is the accent (literal, so a panel that re-points `--sui-accent` does not recolour its text) |
+| `--sui-text-secondary` | `#00b3d6` | L42, 7.4:1 on bg-primary |
+| `--sui-text-muted`, `--sui-chart-tick-color` | `#0099b8` | L36, 5.5:1 |
+| `--sui-series-1..8` = `--sui-client-1..8` | `#c2f5ff #99eeff #70e7ff #47e0ff #1fdaff #00d4ff #00bbe0 #00a2c2` | L 88..38, every step text-safe so the two ramps share values |
+| `--chart-warmup`, `--chart-shutdown` (+ `-border`) | `rgba(var(--sui-accent-rgb), .1 / .3)` | were a blue-grey of their own |
+| `--sui-border*` | unchanged | already `rgba(accent)` |
+
+The tone tokens did not change: they rest on the text tokens, so in hud they
+are now cyan shades by inheritance. `contrast.test.ts` gained a "one hue at
+rest" contract: for a theme listed in `ONE_HUE` (hud, 190°) every text token,
+the tick colour and both ramps must sit within 6° of that hue; the #4675
+"rests grey" check is skipped for those themes and still holds for the rest.
+The other themes' foregrounds (default `#f1f5f9`, bronze-dark `#f4ecd8`, bronze
+`#2b1d14`, colorblind `#eaf1f8`) are near-neutral, so their #4675 ramps already
+are shades of their own foreground and are untouched.
 
 ## Consequences
 

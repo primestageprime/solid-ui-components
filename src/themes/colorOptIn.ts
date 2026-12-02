@@ -3,8 +3,9 @@
 // (diddit #4675). Pure except `setDocumentColor`, which is the browser edge.
 //
 // Monochrome is the default: the theme's --sui-series-1..8 and
-// --sui-client-1..8 are grey ramps and the --sui-tone-* tokens rest on the
-// text greys. Setting `data-sui-color="on"` on <html>, on any ancestor, or on
+// --sui-client-1..8 are lightness ramps of the theme's foreground hue and the
+// --sui-tone-* tokens rest on the text tokens (diddit #4681: in hud that is
+// cyan in shades, not white or grey). Setting `data-sui-color="on"` on <html>, on any ancestor, or on
 // a component root (via its `colored` prop, which calls `colorOptIn`) restores
 // the hues for exactly that subtree. Nothing is removed: explicit colour props
 // and status variants keep working with or without the attribute.
