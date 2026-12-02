@@ -64,7 +64,9 @@ import {
   type Component,
   type JSX,
   Show,
+  createEffect,
   createSignal,
+  onCleanup,
 } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
@@ -174,6 +176,32 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
    */
   const [hovered, setHovered] = createSignal(false);
   const [focused, setFocused] = createSignal(false);
+  /**
+   * Read the true state from the DOM and store it. A browser fires no
+   * mouseleave when the element under the pointer hides or unmounts, and no
+   * focusout when the focused element unmounts. So the signals can stay true
+   * after the reader has gone. This check fixes them.
+   */
+  const sync = (): void => {
+    setHovered(column?.matches(":hover") === true);
+    setFocused(column?.contains(document.activeElement) === true);
+  };
+  /**
+   * While the reveal shows, any pointer move, press or focus change anywhere
+   * in the document re-checks it. A press runs the check after the browser
+   * has moved the focus.
+   */
+  createEffect(() => {
+    if (!hovered() && !focused()) return;
+    const later = () => queueMicrotask(sync);
+    const events = ["pointermove", "pointerdown", "focusin", "keydown"];
+    events.forEach((name) => document.addEventListener(name, later, true));
+    onCleanup(() =>
+      events.forEach((name) =>
+        document.removeEventListener(name, later, true),
+      ),
+    );
+  });
   /** A linked dial always shows its link — it is the group's visible mark. */
   const showLink = (): boolean =>
     props.linked === true || hovered() || focused();
@@ -236,6 +264,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       data-reveal-host=""
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onPointerLeave={sync}
       onFocusIn={() => setFocused(true)}
       onFocusOut={(event: FocusEvent) =>
         setFocused(

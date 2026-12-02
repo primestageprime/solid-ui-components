@@ -121,6 +121,57 @@ describe("MutationDial countAction", () => {
   });
 });
 
+describe("MutationDial reveal state", () => {
+  const slotHidden = () =>
+    screen.getByText("Split").parentElement?.style.visibility === "hidden";
+  const renderDial = () =>
+    render(() => (
+      <MutationDial
+        {...base}
+        subheader={null}
+        countAction={<button type="button">Split</button>}
+      />
+    ));
+  const tick = () => new Promise<void>((r) => queueMicrotask(r));
+
+  it("hides again when focus leaves the column", () => {
+    const { container } = renderDial();
+    const column = container.firstElementChild as HTMLElement;
+    // Reveal by hover first, so the slot is already shown when focus arrives.
+    fireEvent.mouseEnter(column);
+    const split = screen.getByText("Split");
+    split.focus();
+    fireEvent.mouseLeave(column);
+    expect(slotHidden()).toBe(false);
+    split.blur();
+    expect(slotHidden()).toBe(true);
+  });
+
+  it("hides when the focused element unmounts and the reader acts elsewhere", async () => {
+    renderDial();
+    const split = screen.getByText("Split");
+    split.focus();
+    expect(slotHidden()).toBe(false);
+    const host = split.parentElement?.parentElement as HTMLElement;
+    split.remove();
+    document.dispatchEvent(new Event("pointerdown"));
+    await tick();
+    expect(host.querySelector('[style*="visibility: hidden"]')).not.toBeNull();
+  });
+
+  it("hides when the pointer left without a mouseleave", async () => {
+    const { container } = renderDial();
+    const column = container.firstElementChild as HTMLElement;
+    fireEvent.mouseEnter(column);
+    expect(slotHidden()).toBe(false);
+    // jsdom has no hover: the column does not match :hover, as after a
+    // pointer that left while the slot unmounted under it.
+    document.dispatchEvent(new Event("pointermove"));
+    await tick();
+    expect(slotHidden()).toBe(true);
+  });
+});
+
 describe("MutationDial count row pointer", () => {
   it.each([false, true])("the count row takes the pointer (fill=%s)", (fill) => {
     render(() => (
