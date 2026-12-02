@@ -34,22 +34,29 @@
   gap: var(--sui-space-1);
 }
 
-/* The label column: fixed width in ch so every row lines up. */
+/* The label column: fixed width in ch so every row lines up. The ch is the
+   grid's own (control-size, sans) font: the block keeps that size so the
+   column (12ch, "Afternoon" bold is about 10.5) fits the name, and only the hours span goes
+   mono and small (diddit #4678: at 9ch of the 0.75em mono the name spilled
+   into the first cell). */
 .sui-cal-day-grid__label {
   flex: none;
-  width: 9ch;
+  width: 12ch;
   min-width: 0;
 }
 
+/* The heads row keeps the grid's font size so its empty label is the same
+   10ch as the block labels and the names sit over their cells; the size
+   drop is on the names themselves. */
 .sui-cal-day-grid__heads {
   font-weight: 600;
   color: var(--sui-text-secondary);
-  font-size: 0.9em;
 }
 .sui-cal-day-grid__head {
   flex: 1 1 0;
   min-width: 0;
   padding: var(--sui-space-0-5) var(--sui-space-1-5);
+  font-size: 0.9em;
 }
 
 /* Block label: name over hours, a tick to the trunk, accent when current. */
@@ -60,16 +67,17 @@
   justify-content: center;
   gap: var(--sui-space-0-5);
   padding-left: var(--sui-space-1-5);
-  font-family: var(--sui-font-mono);
-  font-size: 0.75em;
   line-height: 1.3;
   color: var(--sui-text-muted);
 }
 .sui-cal-day-grid__block b {
-  font-family: var(--sui-font-family);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--sui-text-secondary);
+}
+.sui-cal-day-grid__block span {
+  font-family: var(--sui-font-mono);
+  font-size: 0.75em;
 }
 .sui-cal-day-grid__block::before {
   content: "";

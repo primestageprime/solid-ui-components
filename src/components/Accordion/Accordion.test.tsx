@@ -79,13 +79,15 @@ describe("Accordion — semantics", () => {
     expect(h.querySelector(".sui-accordion__count")?.textContent).toBe("3");
   });
 
-  it("renders summary and aside slots and no count when count is undefined (a calendar day)", () => {
+  it("renders summary and aside slots and no count when count is undefined (a calendar day); title is the header's hover name", () => {
     const days: AccordionSection[] = [
-      { id: "mon", name: "Mon", summary: "4 done", aside: "24 Nov" },
-      { id: "tue", name: "Tue", summary: "2 done", aside: "25 Nov" },
+      { id: "mon", name: "M", title: "Monday", summary: "4 done", aside: "24 Nov" },
+      { id: "tue", name: "T", summary: "2 done", aside: "25 Nov" },
     ];
     const { headers } = mount(Accordion, "tue", days);
     const h = headers()[0];
+    expect(h.getAttribute("title")).toBe("Monday");
+    expect(headers()[1].getAttribute("title")).toBeNull();
     expect(h.querySelector(".sui-accordion__summary")?.textContent).toBe(
       "4 done",
     );

@@ -12,7 +12,8 @@
 // One section open at a time (the pure `openSection` in ./singleOpen.ts,
 // tested first). Each header is a <button aria-expanded aria-controls> with
 // slots for an icon, the name, a middle summary, a right-hand aside and a
-// count. An empty section (count 0) stays as a collapsed header that cannot
+// count, and an optional hover `title` when the name is an abbreviation (the
+// week calendar's M T W T F, diddit #4678). An empty section (count 0) stays as a collapsed header that cannot
 // open: `aria-disabled`, still focusable so assistive tech can read it, and
 // its clicks are ignored. Controlled: the caller owns `open` and gets
 // `onOpen(next)` only when the reducer changes it (the HUD's pickNext opens
@@ -66,6 +67,8 @@ export type AccordionTone =
 export interface AccordionSection extends SingleOpenSection {
   /** The header's name. Always shown, so colour is never the only signal. */
   name: string;
+  /** The header's hover title, for a name that is an abbreviation ("M" says "Monday"). */
+  title?: string;
   /** Leading glyph in the tinted tile (an Icon, an emoji, any element). */
   icon?: JSX.Element;
   /** Middle slot after the name (a calendar day's "3 done" and its Now pill). */
@@ -158,6 +161,7 @@ export const Accordion: Component<AccordionProps> = (props) => {
               aria-expanded={isOpen(section)}
               aria-controls={bodyId(section.id)}
               aria-disabled={isOpenable(section) ? undefined : "true"}
+              title={section.title}
               onClick={() => activate(section)}
             >
               <Show when={section.icon}>
