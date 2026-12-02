@@ -7,7 +7,8 @@
  * group card holds two or more roles: no range of its own (its box runs from
  * the lowest min to the highest max), a read-only dial at the average, and the
  * yearly total as its big figure. Group and role columns are the same
- * `MutationDial`; only the listed props differ.
+ * `MutationDial`; only the listed props differ. A moved dial draws a band
+ * from its dashed previous-value line to the value: green up, red down.
  *
  * The parts: `DialCardStrip` (`DialScale`, `SlideReveal`), `MutationDial`
  * (`readout="line"`, `fill`, `nameWrap`, `amount`, `countAction`,

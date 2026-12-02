@@ -55,7 +55,9 @@
 // a slider that opts in with `priorLine`): the prior is a DASHED line across
 // the track, and the signed delta ("+$4k") is ALWAYS VISIBLE left of the
 // track, level with the value — accent when up, warning when down. The
-// approved payroll prototype draws it this way. Without `priorLine` the
+// approved payroll prototype draws it this way. A band runs from the dashed
+// line to the value, green up and red down (Peter, 2026-12-02; priorBand.ts).
+// Without `priorLine` the
 // slider is exactly the 2026-11-30 drawing. marks.tsx draws both.
 //
 // THE RANGE CAPS (owner, 2026-12-02): with `onRangeEdge`, the top and bottom
@@ -96,6 +98,7 @@ import {
 import { type RangeEdge, RangeCaps, onCap } from "./caps";
 import { createGlide } from "./glide";
 import { Marks } from "./marks";
+import { priorBandFor } from "./priorBand";
 import "./MarkedSlider.css";
 
 /** Which way each arrow key moves the value. */
@@ -425,6 +428,12 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
         priorText={props.priorText ?? null}
         height={height()}
         priorLine={props.priorLine === true}
+        band={priorBandFor(
+          drawnDomain(),
+          drawn().clampedOld,
+          drawn().clampedValue,
+          height(),
+        )}
       />
       <KobalteSlider.Track class="sui-marked-slider__track" data-takes-pointer={props.readOnly ? undefined : ""}>
         <Show when={!dial().removed}>
