@@ -68,6 +68,7 @@ import {
 } from "../Button";
 import { Icon } from "../Icon";
 import {
+  AmountSlotRow,
   CountSlotBox,
   DialEmptyBox,
   DialFigureStack,
@@ -483,6 +484,9 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       </DialMathStack>
       {/* The amount and its flag line, 2px apart (the mockup's figure). */}
       <DialFigureStack>
+      {/* ONE line height for the static figure and the typed field, so a
+          group column and a role column line up row by row. */}
+      <AmountSlotRow>
       <Show
         when={props.onType !== undefined && !dial().removed}
         fallback={
@@ -498,6 +502,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           onCommit={(text) => props.onType?.(text)}
         />
       </Show>
+      </AmountSlotRow>
       {/* The flag line: held whether or not it has a badge to show. */}
       <Show when={props.flag !== undefined}>
         <FlagLineRow>{props.flag}</FlagLineRow>

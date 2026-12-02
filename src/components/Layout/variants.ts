@@ -307,6 +307,16 @@ export const TallNameSlotRow: Component<RowDataProps> = createRow({
   },
 });
 
+// AmountSlotRow — a dial's amount line: 30px tall whatever it holds (the
+// read-only figure or the field you type it in), centred, never wider than
+// its column. Stated height, so a group column and a role column line up row
+// by row (owner, 2026-12-02).
+export const AmountSlotRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { height: "30px", "min-height": "30px", "max-width": "100%", "min-width": "0" },
+});
+
 // CountSlotBox — the 28px line under a dial's name that holds its count (a
 // `CountInput100`'s − N + stepper, or a `DashedCountText`). Stated height, so
 // every column in a card starts its dial on one line whether or not its slot

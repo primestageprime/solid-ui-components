@@ -226,3 +226,16 @@ describe("MutationDial read-only dial in a toggle column", () => {
     expect(track?.hasAttribute("data-takes-pointer")).toBe(true);
   });
 });
+
+describe("MutationDial amount line", () => {
+  it("holds the figure and the field on one 30px line", () => {
+    const slot = (root: Element | null) =>
+      [...(root?.querySelectorAll<HTMLElement>("*") ?? [])].find(
+        (el) => el.style.getPropertyValue("height") === "30px" && el.style.getPropertyValue("min-height") === "30px",
+      );
+    const shown = render(() => <MutationDial {...base} readOnly />);
+    expect(slot(shown.container)?.textContent).toBe("$74k");
+    const typed = render(() => <MutationDial {...base} onType={() => {}} />);
+    expect(slot(typed.container)?.querySelector("input")).toBeTruthy();
+  });
+});
