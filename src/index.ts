@@ -219,6 +219,7 @@ export * from "./components/HeightReveal";
 export * from "./components/ReservedWidth";
 export * from "./components/ResizableContainer";
 export * from "./components/Tooltip";
+export * from "./components/IconLabel";
 export * from "./components/Select";
 export * from "./components/Combobox";
 export * from "./components/ThemedNumberInput";
