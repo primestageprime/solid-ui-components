@@ -416,7 +416,7 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
         height={height()}
         priorLine={props.priorLine === true}
       />
-      <KobalteSlider.Track class="sui-marked-slider__track" data-takes-pointer="">
+      <KobalteSlider.Track class="sui-marked-slider__track" data-takes-pointer={props.readOnly ? undefined : ""}>
         <Show when={!dial().removed}>
           <KobalteSlider.Thumb
             class="sui-marked-slider__thumb"

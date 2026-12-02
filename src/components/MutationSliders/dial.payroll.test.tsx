@@ -205,3 +205,22 @@ describe("MutationDial nameWrap", () => {
     expect(name?.closest(".sui-tooltip__trigger")).toBeTruthy();
   });
 });
+
+describe("MutationDial read-only dial in a toggle column", () => {
+  it("leaves the read-only track and thumb to the column's cover", () => {
+    const { container } = render(() => (
+      <MutationDial {...base} readOnly onToggle={() => {}} />
+    ));
+    const track = container.querySelector(".sui-marked-slider__track");
+    expect(track?.hasAttribute("data-takes-pointer")).toBe(false);
+    expect(
+      container.querySelector("[role=slider]")?.getAttribute("aria-readonly"),
+    ).toBe("true");
+  });
+
+  it("keeps an editable track taking the pointer", () => {
+    const { container } = render(() => <MutationDial {...base} />);
+    const track = container.querySelector(".sui-marked-slider__track");
+    expect(track?.hasAttribute("data-takes-pointer")).toBe(true);
+  });
+});

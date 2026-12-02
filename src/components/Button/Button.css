@@ -167,14 +167,16 @@
    stacking context). The column takes no pointer itself, so a press on its
    text falls through to the cover; its own controls take the pointer back,
    and so does any element marked `data-takes-pointer` (a slider's drag
-   surface). `CardSelectButton` does the same for a whole card.
+   surface). A READ-ONLY slider has no drag to protect, so its thumb and its
+   track pass a press through to the cover too. `CardSelectButton` does the same for a whole card.
    Hover on the cover lights the whole column. */
 [data-pass-through] {
   pointer-events: none;
   isolation: isolate;
 }
 
-[data-pass-through] :is(button, input, select, textarea, a, [role="slider"], [data-takes-pointer]) {
+[data-pass-through]
+  :is(button, input, select, textarea, a, [role="slider"]:not([aria-readonly="true"]), [data-takes-pointer]) {
   pointer-events: auto;
 }
 
