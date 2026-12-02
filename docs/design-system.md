@@ -14,6 +14,16 @@ A theme is one CSS file in `src/themes/`. It declares the `--sui-*` tokens at `:
 
 The colorblind theme also works as a modifier on top of another theme (`data-colorblind="true"`). The design systems show it only as a standalone theme.
 
+### All themes in one: `design-system/all/`
+
+`design-system/all/` holds every theme in one design system, so one prototype can switch theme. Its `components/bundle.css` loads the baseline and the component CSS once, then each theme file with every rule scoped to `data-theme` on `<html>`. With no attribute, the first theme in the manifest applies. The scoping uses `:where()`, which adds no specificity, so each rule wins and loses exactly where it does in that theme's own folder. A theme's own `@keyframes` get a `--<id>` suffix, and each shared rule that uses one gets a copy for that theme, so HUD's animations stay in HUD.
+
+A Claude Design canvas cannot switch SUI themes from its Theme tab: that tab rewrites colour values in the artboard markup, and SUI components take theirs from `bundle.css`. The prototype sets `document.documentElement.dataset.theme` from its own logic instead; the folder's README shows how.
+
+`tokens.json` in `all/` carries a colour value per theme, but the token format holds one value for type, spacing and radius, so those entries show the first theme. `scripts/design-system/combined.mjs` does the scoping and `all-themes.mjs` assembles the folder.
+
+The per-theme folders stay. Use one when a design targets a single theme; use `all/` when the design must switch.
+
 ## Use it to design or build a screen
 
 1. Read `design-system/README.md` and pick a theme folder.
