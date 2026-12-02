@@ -13684,7 +13684,7 @@
     "useFor": "a series that must not draw into the band past the plot edge.",
     "notes": null,
     "showcase": "#/chart",
-    "since": "Unreleased",
+    "since": "0.279.0",
     "file": "src/components/Chart/ExactPlotClip.tsx",
     "line": 15
   },
@@ -13710,7 +13710,7 @@
     "useFor": "a robust y-fit that leaves spikes off the plot.",
     "notes": null,
     "showcase": "#/chart",
-    "since": "Unreleased",
+    "since": "0.279.0",
     "file": "src/components/Chart/ExcursionMarks.tsx",
     "line": 41
   },
