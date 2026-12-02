@@ -195,7 +195,7 @@ export const notSyncedSection = ({ theme, skipped, entries, familyCount }) =>
     ...skipped.map((s) => `  - \`--${s.name}\`: ${s.reason}.`),
     `- **Component families.** ${entries.length} of ${familyCount} families have a preview: ${entries.map((e) => `\`${e.name}\``).join(", ")}. Add more in \`scripts/design-system/previews.tsx\`.`,
     "- **Live previews.** The previews are static server-rendered markup. They show appearance, not behaviour. The components in `bundle.js` are live; a design built from them is clickable.",
-    `- **Live components.** \`bundle.js\` carries the exports of the previewed families only. Add a family to \`previews.tsx\` and to \`bundle-entry.tsx\` to add it.`,
+    "- **Compound parts across plain markup.** A SUI part (`XAxis`, a tab) shares its SUI parent's context only when it sits straight inside that parent. A plain HTML element between them breaks the link.",
     `- **Rule overrides.** \`tokens.json\` holds tokens only. The ${theme.displayName} rule overrides live in \`components/bundle.css\` and show in the previews.`,
     "- **Font files.** A theme that uses a hosted font loads it from Google Fonts by URL. No font files are copied.",
     "",

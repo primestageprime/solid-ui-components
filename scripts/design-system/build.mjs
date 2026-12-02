@@ -14,6 +14,8 @@
 //   <theme>/components/bundle.css     ← _baseline.css + dist/index.css + the theme (themes.mjs)
 //   <theme>/components/bundle.js      ← bundle-entry.tsx: live React wrappers (bundle.mjs)
 //   <theme>/components/index.d.ts     ← the bundle's props, from src types   (props.mjs)
+//   <theme>/components/<F>/<F>.d.ts   ← one family's props, so an agent reads only what it uses
+//   <theme>/components.md             ← one line per family: what it is for, its exports
 //   <theme>/components/<F>/preview.html, README.md ← previews.tsx + catalog.json
 //   <theme>/gallery.html              ← every preview on one page, for local viewing
 //   <theme>/design-system.json        ← the Design System artifact index
@@ -172,6 +174,11 @@ const themeFiles = ({ theme, themes, shared }) => {
       ["components/bundle.css", css],
       ["components/bundle.js", shared.bundle.js],
       ["components/index.d.ts", shared.bundle.dts],
+      ["components.md", shared.bundle.componentsMd],
+      ...[...shared.bundle.familyDts.entries()].map(([f, text]) => [
+        `components/${f}/${f}.d.ts`,
+        text,
+      ]),
       ["gallery.html", galleryHtml(entries, theme)],
       [
         "design-system.json",
@@ -188,7 +195,7 @@ const main = async () => {
   const themes = readThemes(read("src/themes/manifest.ts"));
   const catalog = JSON.parse(read("catalog.json"));
   const { entries, rendered } = await loadPreviews();
-  const bundle = buildBundle({ root: ROOT, here: HERE, entries });
+  const bundle = buildBundle({ root: ROOT, here: HERE, entries, catalog });
   const shared = {
     bundle,
     entries,
