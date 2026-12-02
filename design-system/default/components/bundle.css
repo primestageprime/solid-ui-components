@@ -10576,29 +10576,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   min-height: 0;
 }
 
-/* `heading`: the collapse tab and the heading share one row, the tab first
-   and the heading right after it. */
-.sui-collapsible-panel__header {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  padding: 12px 12px 8px 8px;
-}
-.sui-collapsible-panel__heading {
-  min-width: 0;
-}
-.sui-collapsible-panel__header > .sui-collapsible-panel__tab {
-  align-self: center;
-  flex: none;
-  margin: 0;
-}
-
-.sui-collapsible-panel__tab {
-  align-self: center;
-  flex: none;
-}
-
 .sui-collapsible-panel__tab {
   align-self: flex-end;
   margin: 4px 6px;
@@ -10617,6 +10594,24 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-collapsible-panel--right > .sui-collapsible-panel__tab {
   align-self: flex-start;
+}
+
+/* `heading`: the collapse tab and the heading share one row, the tab first
+   and the heading right after it. */
+.sui-collapsible-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 12px 8px 8px;
+}
+.sui-collapsible-panel__heading {
+  min-width: 0;
+}
+.sui-collapsible-panel__header > .sui-collapsible-panel__tab {
+  align-self: center;
+  flex: none;
+  margin: 0;
 }
 
 .sui-collapsible-panel__strip {
