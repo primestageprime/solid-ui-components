@@ -25,16 +25,21 @@ the branch's completion criterion holds.
 Follow § *Use it to design or build a screen*.
 
 1. Ask which theme the screen targets, if the request does not say. Default to
-   the theme the consuming app ships.
+   the theme the consuming app ships. For a design that must switch theme,
+   use `design-system/all/`.
 2. Read `design-system/<theme>/README.md` and `tokens.json` before you choose a
    colour, a size or a component.
 3. Find components with `npm run find -- "<need>"`. Use curried public
    variants only.
 4. Check the design in every other theme folder. Users switch themes at run
    time.
+5. Where SUI has no component, follow § *When SUI has no component* in the
+   theme `README.md`: `GapBox` for a missing component, `Placeholder` for
+   content not designed yet, and a hit list of every gap at handover.
 
 **Done when:** every colour and size in the screen is a token name, every
-component is a public SUI export, and you named the themes you checked.
+component is a public SUI export or a marked gap, you named the themes you
+checked, and the handover lists every gap.
 
 ## Branch 2: change a source, or add a theme or preview
 
@@ -57,12 +62,16 @@ and the commit holds both the source and the generated files.
 Follow § *Publish a copy to your own Claude account*. The guide gives the
 rule. These are the mechanics:
 
-1. Run `npm run design-system`, so the copy matches the repo.
+1. Run `npm run design-system`, so the copy matches the repo. This step also
+   builds `components/bundle.js`, which git does not track.
 2. Call the Artifact tool's `quickstart` with `intent: "other"`, then list the
    types and find the "Design System" type.
 3. To update an existing copy, read that artifact first, then publish to its
    URL. To make a new copy, create it from the Design System type.
-4. Publish every file under `design-system/<theme>/` at `project/<path>`. For
+4. Publish every file under `design-system/<theme>/` at `project/<path>`,
+   except `gallery.html`. A call takes at most 255 files, so a theme
+   (about 230 files) fits in one call. Send each `.d.ts` file with
+   `contentType: "text/plain"`, because the tool does not serve `.ts`. For
    example, `tokens.json` goes to `project/tokens.json`, and
    `components/Button/preview.html` goes to
    `project/components/Button/preview.html`. The index `design-system.json`
