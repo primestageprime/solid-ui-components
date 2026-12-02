@@ -59,13 +59,40 @@ export type NameLines = 1 | 2;
 
 /**
  * A name longer than this many characters wraps to two lines (13px semibold
- * in a 102px row). An estimate, not a measure: the prototype's rule.
+ * in a 102px row). An estimate, not a measure: the prototype's rule, and the
+ * FALLBACK where nothing is laid out (jsdom, the first frame). A laid-out
+ * strip measures instead (`nameLinesFor`).
  */
 export const NAME_WRAP_CHARS = 14;
 
 /** Two lines when ANY of the names wraps, else one. */
 export const nameLinesOf = (names: Iterable<string>): NameLines =>
 	Array.from(names).some((name) => name.length > NAME_WRAP_CHARS) ? 2 : 1;
+
+/** How wide a text is drawn, in px. */
+export type MeasureText = (text: string) => number;
+
+/** A real measure of the names: the text's width and the room it has. */
+export interface NameFit {
+  readonly measure: MeasureText;
+  /** The name row's inner width, in px. */
+  readonly room: number;
+}
+
+/**
+ * Two lines when ANY name is drawn wider than the name row's inner width,
+ * else one. Without a measure (`null`: nothing laid out), the length rule
+ * (`nameLinesOf`).
+ */
+export const nameLinesFor = (
+  names: Iterable<string>,
+  fit: NameFit | null,
+): NameLines => {
+  if (fit === null) return nameLinesOf(names);
+  return Array.from(names).some((name) => fit.measure(name) > fit.room)
+    ? 2
+    : 1;
+};
 
 /** The name row's height for `lines` lines. */
 export const stripNameRowHeight = (lines: NameLines): number =>

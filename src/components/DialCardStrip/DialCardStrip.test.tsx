@@ -116,3 +116,10 @@ describe("DialCardStrip shared name rows", () => {
 		expect(top).toBe(`${stripDialTop(1)}px`);
 	});
 });
+
+describe("DialCardStrip name measure without layout", () => {
+	it("answers no fit in jsdom, so the length rule decides", async () => {
+		const { nameFitIn } = await import("./nameFit");
+		expect(nameFitIn(document.body)).toBeNull();
+	});
+});

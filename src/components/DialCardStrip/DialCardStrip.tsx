@@ -15,8 +15,8 @@
 // IT FILLS ITS PARENT'S HEIGHT (the approved payroll prototype, version 82):
 // no card has a fixed height, the dials take the spare height, and the
 // strip scrolls sideways, never down. Every card shares one name-row height
-// (`view.nameLines`, from `namesOf`), and the axis on the left starts and
-// ends where the dials do (stripRows.ts).
+// (`view.nameLines`, from `namesOf`, MEASURED: nameFit.ts), and the axis on
+// the left starts and ends where the dials do (stripRows.ts).
 //
 // WHAT IT OWNS: the sequence and the slide. WHAT IT DOES NOT OWN: a card's
 // content. The consumer draws each card (`card`), given whether the card's
@@ -33,11 +33,18 @@ import {
 	Index,
 	type JSX,
 	onCleanup,
+	onMount,
 	untrack,
 } from "solid-js";
 import { DialCardStripRow, FillScrollXBox } from "../Layout";
 import { DialScale } from "../MutationSliders/DialScale";
-import { type NameLines, nameLinesOf } from "../MutationSliders/stripRows";
+import { observeSize } from "../../internal/dom/observeSize";
+import {
+	type NameFit,
+	type NameLines,
+	nameLinesFor,
+} from "../MutationSliders/stripRows";
+import { nameFitIn } from "./nameFit";
 import { SlideReveal } from "../SlideReveal";
 
 /** One step of the open and close sequence, in ms (the prototype's ROLL_MS). */
@@ -83,9 +90,12 @@ export interface DialCardStripProps<T extends { readonly id: string }> {
 	nameWrap?: boolean;
 	/**
 	 * Every name a card shows (its own and its columns'). The strip gives
-	 * every card two name lines when any name in it is longer than 14
-	 * characters (`nameLinesOf`), else one, and hands that to each card as
-	 * `view.nameLines` and to the shared axis, so they stay aligned.
+	 * every card two name lines when any name is drawn wider than the name
+	 * row (measured in the page with the name's own font, again whenever the
+	 * strip's size changes), else one, and hands that to each card as
+	 * `view.nameLines` and to the shared axis, so they stay aligned. Before
+	 * the strip is laid out (and in jsdom), a name longer than 14 characters
+	 * counts as two lines.
 	 */
 	namesOf?: (card: T) => readonly string[];
 	/** The card whose columns roll out, or `null` as they roll in. */
@@ -143,11 +153,35 @@ export function DialCardStrip<T extends { readonly id: string }>(
 		});
 	};
 
-	/** One name-row height for every card: two lines if any name wraps. */
+	/**
+	 * The measure of the names (nameFit.ts): the name font and the name row's
+	 * room, read once the strip is laid out and again whenever its size
+	 * changes. `null` until then (and in jsdom): the length rule decides.
+	 */
+	const [fit, setFit] = createSignal<NameFit | null>(null);
+	let box: HTMLElement | undefined;
+	const measure = (): void => {
+		if (box !== undefined) setFit(nameFitIn(box));
+	};
+	onMount(() => {
+		if (box === undefined) return;
+		const frame = requestAnimationFrame(measure);
+		const stop = observeSize(box, measure);
+		onCleanup(() => {
+			cancelAnimationFrame(frame);
+			stop();
+		});
+	});
+
+	/** One name-row height for every card: two lines if any name is drawn
+	 *  wider than its row. A memo, so every card reads one value. */
 	const nameLines = createMemo((): NameLines => {
 		const namesOf = props.namesOf;
 		if (namesOf === undefined) return props.nameWrap === true ? 2 : 1;
-		return nameLinesOf(props.cards.flatMap((c) => namesOf(c)));
+		return nameLinesFor(
+			props.cards.flatMap((c) => namesOf(c)),
+			fit(),
+		);
 	});
 
 	const viewOf = (id: Accessor<string>): DialStripView => ({
@@ -165,7 +199,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	});
 
 	return (
-		<FillScrollXBox>
+		<FillScrollXBox ref={(el: HTMLElement) => (box = el)}>
 			<DialCardStripRow>
 				<DialScale
 					fill

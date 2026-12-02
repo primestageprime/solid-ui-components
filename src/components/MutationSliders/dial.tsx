@@ -274,7 +274,10 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           </ColumnToggleButton>
         )}
       </Show>
-      <Dynamic component={nameRow()}>
+      <Dynamic
+        component={nameRow()}
+        data-strip-name-row={props.fill === true ? "" : undefined}
+      >
         {name()}
         {props.headerAction}
       </Dynamic>
