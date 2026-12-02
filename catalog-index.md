@@ -7,6 +7,7 @@ AlarmBands (1) mark chart ~view =range @slot — pure SVG renderer of translucen
 AlarmHotZones (1) mark count chart ~view =range @slot — pure renderer of a striped block + thick border + ×N count badge per HotZone.
 AlarmOverlay (2) mark chart ~view =range =time-series @slot — curried one-call overlay.
 AlarmStripeDefs (1) mark ~view =scalar @slot — SVG <defs> registering the diagonal-stripe pattern used by AlarmHotZones.
+AmountShapeGlyph (2) icon ~hover =enum @inline — the header row of a config form.
 AppBar (3) tabs menu avatar ~navigate =enum @header @shell — the top bar of a full-page app with a few top-level views and an account menu.
 AppMain (0) panel ~layout ~scroll =scalar @shell — the body slot of AppShell;
 AppNavLink (1) link text ~navigate =list @header — a flat, always-visible top-bar link list where SUI's plain NavLink (href-based) 
@@ -19,6 +20,7 @@ AutoStackItem (1) panel ~layout =list @container — wrapping each block passed 
 AutoStackRow (1) panel ~layout =list @container — the layout engine under FormComposite and NestedList — reach for FormComposite d
 Badge (1) table text badge ~view =pair =table @container — inline badges within data lists.
 BalanceReviewChart (2) chart bar ~hover ~view =time-series =multi-series @panel — a monthly review page's "where are we, and how did we get here" chart.
+BalanceTile (3) card money bar legend ~view =scalar @cell — account tiles.
 BandRail (1) gauge bar ~drag ~select =range =scalar @control — a draw dial, a price dial, any "at what point does this stop working" control.
 BarSeries (1) chart bar mark ~view =series =time-series @slot — counts or stacked totals over time or category — but reach for CompletionTimelin
 BaselineDot (1) badge icon ~view =boolean @inline — marking the one baseline scenario in a scenario list/chip row — see "Scenario ma
@@ -27,10 +29,12 @@ BatchBar (1) progress bar ~animate =scalar @inline — a smooth, confidence-read
 BigNumberInput (1) number money field ~edit ~type =scalar @inline — inline editing of a headline money/number figure.
 BottomSheet (1) dialog menu ~dismiss ~reveal =list @overlay — container-scoped action sheets, in-pane detail drawers, mobile-style option pick
 BoxRing (1) mark ~view =boolean @slot — an attention outline (over capacity, invalid).
+BreakdownRow (3) list bar money ~expand ~collapse =grouped @row — a fund summed across accounts.
 BucketQueue (1) list count status ~select ~collapse =grouped =enum @rail — a compliance/triage sidebar where items live in a few lifecycle states you alway
 BuilderBoard (2) chart table field ~edit ~view =schedule =time-series @panel — Composite (Depth 2).
 BulkActionBar (2) button count toolbar ~bulk ~multi-select ~submit =list @toolbar — one-row multi-select bulk actions over a grid (e.g.
 BurndownChart (2) chart bar ~hover ~view =time-series =multi-series @panel — sprint burndown tracking, planned vs actual visualization.
+CadenceGlyph (2) icon calendar ~hover =enum @inline — the header row of a config form.
 CandlestickRenderer (1) mark ~view =time-series =range @slot — price/metric candles, bucket-aggregated statistics (where min/max/avg + open/clo
 CashflowScrubChart (3) chart axis money ~zoom ~drag ~hover =time-series =multi-series @panel — cashflow / coffers visualisations that need both per-day detail (the axis ribbon
 Cell (0) table text ~view =table @cell — building custom table layouts.
@@ -61,6 +65,7 @@ CountInput100 (1) field money number ~type ~edit =scalar @control — Counts up 
 CountInput10K (1) field money number ~type ~edit =scalar @control — Counts up to 9,999.
 createActionList (3) list card button ~select ~multi-select ~hotkey ~bulk =list @panel — Composite (Depth 3). variants: ActionList
 createActionRow (2) button text ~click =scalar @row — Composite (Depth 2). variants: AccentActionRow, DangerActionRow, PlainActionRow
+createActualForecastChart (4) chart ~hover ~view =time-series =multi-series @panel — Fix the words once, then pass data at every call site. variants: ActualForecastChart
 createAlertBox (1) notice status button ~view ~dismiss =text @section — Status-colored alert with title, description, and action slot. variants: DangerAlert, InfoAlert, SuccessAlert, WarningAlert
 createAmountStrip (1) field money number ~edit ~type =scalar @row — Factory behind AmountStrip's curried variants; variants: AmountStrip, HoursAmountStrip, LargeAmountStrip, SeatsAmountStrip, SeatsPriceAmountStrip, SmallAmountStrip +1
 createAnimatedSwimlaneChart (2) flow graph card ~animate ~click ~pan ~zoom =steps =graph @panel — Curried-variant factory. variants: AnimatedSwimlaneChart
@@ -68,15 +73,17 @@ createAppHeader (0) panel ~layout ~scroll =scalar @shell — Factory behind AppH
 createAreaFocusGrid (1) grid table number ~select ~hover =matrix =grouped @panel — Factory: returns an AreaFocusGrid pre-configured with sizing overrides.
 createAssigneeChips (1) chip avatar count ~view =participants =list @inline — Atomic (Depth 1). variants: Assignees, MdAssigneeChips
 createAssigneeIcon (1) avatar icon ~view =participants @inline — Freeze the presentational Override (size) so call sites stay data-only.
+createBandedSeriesChart (2) chart sparkline =time-series =range ~view ~select — Factory: bake the overrides, keep the data runtime. variants: BandedCompactChart, BandedDetailChart, BandedMultipleChart, BandedSparkline
 createBandRail (1) gauge bar ~drag ~select =range =scalar @control — Curry the presentational config — in practice the formatter, which is a static d
-createBaseTable (1) table ~sort ~scroll =table @panel — Sortable data table with sticky header, striped rows, column groups (colspan). variants: CompactTable, DataTable, StickyTable, StripedTable
+createBaseTable (1) table ~sort ~scroll =table @panel — Sortable data table with sticky header, striped rows, column groups (colspan). variants: CompactLabelTable, CompactTable, DataTable, StickyTable, StripedTable
 createBatchBar (1) progress bar ~animate =scalar @inline — Curried BatchBar factory (ADR-0001).
 createBigNumberInput (1) number money field ~edit ~type =scalar @inline — Atomic (Depth 1).
-createBox (0) panel ~layout =scalar @container — Flex child with grow/shrink control. variants: ActionSlot, AnchorBox, AnchorFillBox, ClipBox, ClipFillBox, ConstrainedBox +15
+createBottomTabBar (1) tabs icon link ~navigate =list @rail — Primitive (Depth 1, owns BottomTabBar.css). variants: BottomTabBar
+createBox (0) panel ~layout =scalar @container — Flex child with grow/shrink control. variants: ActionSlot, AnchorBox, AnchorFillBox, ClipBox, ClipFillBox, ConstrainedBox +24
 createBoxRing (1) mark ~view =boolean @slot — a stroked ring standing off the box.
 createBuilderBoard (2) chart table field ~edit ~view =schedule =time-series @panel — Composite (Depth 2).
 createBuilderBoardBelowChart (2) table field ~edit =schedule =list @panel — Composite (Depth 2). variants: BuilderBoardBelowChart
-createButton (1) button icon ~click ~submit =scalar @control — Multi-variant button with loading spinner. variants: DangerButton, DefaultButton, DisclosureButton, GhostButton, GlyphSlotGhostButton, IconOnlyButton +15
+createButton (1) button icon ~click ~submit =scalar @control — Multi-variant button with loading spinner. variants: CardSelectButton, ColumnToggleButton, CountSlotGhostButton, DangerButton, DefaultButton, DialAddButton +28
 createButtonGroup (1) button ~click =list @toolbar — Button arrangement container. variants: BorderedButtonGroup, ButtonGroup, VerticalButtonGroup
 createCadenceStrip (1) field button ~select ~edit =enum =schedule @row — Factory behind CadenceStrip's curried variants; variants: CadenceStrip, MonthlyOrAnnualCadenceStrip, PayCadenceStrip, RecurringCadenceStrip
 createCashflowScrubChart (3) chart axis money ~zoom ~drag ~hover =time-series =multi-series @panel — Domain Composite (Depth 3). variants: FramedCashflowScrubChart, StillCashflowScrubChart
@@ -108,6 +115,7 @@ createEndLabels (1) text mark ~truncate =pair @slot — a lead label at the box'
 createExtractionBoard (4) list progress status card ~view ~animate =grouped =steps @page — Composite (Depth 2) swimlane board for an ETL extraction view.
 createFab (2) button icon ~click =scalar @overlay — Factory that returns a curried Fab component with baked-in presentational defaul variants: AddFab
 createFileDropZone (2) field empty ~upload ~drag =file @container — Composite (Depth 2, owns minimal structural CSS: the dashed outline, its drag-ov variants: CompactFileDropTarget, FileDropTarget
+createFixedCard (2) card dialog ~click ~view =scalar @container — Depth 2, owns CSS (the fixed box and the clip fade). variants: FixedCard
 createFocusLabelBand (1) header progress text ~view =scalar @header — Factory: returns a FocusLabelBand pre-configured with override defaults.
 createFormComposite (2) field money ~edit ~submit =schedule @section — Composite (Depth 2, zero CSS).
 createFormula (1) formula number ~view =list @section — ============================================ createFormula =====================
@@ -118,12 +126,12 @@ createGhostArc (1) mark ~hover =pair @slot — A dashed bezier arc between two c
 createGhostPin (1) mark ~hover =scalar @slot — Renders one ShapeGlyph at ctx.hoverX(), as a Structural Primitive (Depth 1) slot variants: SubtleGhostPin, WarningGhostPin
 createGhostRow (1) text placeholder ~click ~reveal =scalar @row — Atomic (Depth 1, src/components/GhostRow/GhostRow.tsx). variants: IndentedGhostRow
 createGivens (1) formula number ~view =list @section — ============================================ createGivens ======================
-createGrid (1) grid ~layout =list @container — Layout's bare CSS-grid container, a Layout Primitive (Depth 1) owning Layout.css variants: CardGrid, ChipGrid, FillPaneRailGrid, LabelValueGrid, LooseCardGrid, WideCardGrid
+createGrid (1) grid ~layout =list @container — Layout's bare CSS-grid container, a Layout Primitive (Depth 1) owning Layout.css variants: BreakdownRowGrid, CardGrid, CellGrid, ChipGrid, FillPaneRailGrid, LabelValueGrid +4
 createGroupedMutationSliders (3) field number diff ~drag ~edit =grouped =list @panel — Curry a grouped row: lock the axes and the vocabulary once, and the call site is
 createGrowthStrip (2) field number ~edit ~type =schedule @row — a fifth Strips Composite (Depth 2, zero CSS): how a count of units changes each  variants: GrowthStrip, SimpleGrowthStrip, UnitsGrowthStrip
 createHatchPattern (1) mark ~view =scalar @slot — a <pattern> of diagonal stripes, referenced as url(#id).
 createHighlightSegments (1) mark ~view =range @slot — Paints translucent [start, end] bands, as a Structural Primitive (Depth 1) slot  variants: AccentHighlightSegments, FaintHighlightSegments
-createHotkeyButton (2) button kbd ~hotkey ~click =scalar @control — Composite (Depth 2, src/components/HotkeyButton/HotkeyButton.tsx).
+createHotkeyButton (2) button kbd ~hotkey ~click =scalar @control — Composite (Depth 2, src/components/HotkeyButton/HotkeyButton.tsx). variants: HotkeyDangerButton, HotkeyDefaultButton, HotkeyGhostButton, HotkeyPrimaryButton, HotkeyQuietDangerButton, HotkeySecondaryButton +2
 createHourlyWageAmountStrip (1) field money ~edit ~type =scalar @row — Factory behind HourlyWageAmountStrip's curried variants. variants: HourlyWageAmountStrip
 createHUDPanel (1) panel header ~view =scalar @container — Factory behind HUDPanel's curried variants.
 createIcon (1) icon ~view =enum @inline — SVG icon component with 47 named icons across 8 groups (status, navigation, data variants: InlineMetaIcon
@@ -137,11 +145,15 @@ createMarkdownEditor (2) markdown field ~edit ~type =markdown @panel — Composi
 createMarkedSlider (1) field gauge number ~drag ~edit =scalar =range @control — Curry a slider: lock the grid once, and the call site is left with the scale, th variants: ContinuousMarkedSlider
 createMessageBubble (1) thread text avatar ~view =text =participants @row — Atomic Primitive (Depth 1). variants: OtherBubble, SelfBubble
 createModal (1) dialog ~dismiss ~submit =scalar @overlay — Portal-based modal with overlay, escape-to-close, and footer slot. variants: FullscreenModal, LargeModal, Modal
+createMonthDayGrid (1) calendar grid count ~multi-select ~toggle ~hotkey =schedule @control — Primitive (Depth 1, owns MonthDayGrid.css). variants: MondayMonthDayGrid, MonthDayGrid
 createMonthOfYearPicker (1) field date ~pick ~multi-select =enum @control — Atomic (Depth 1).
 createMutationSliders (3) field number diff ~drag ~edit =list =pair @panel — Curry a row: lock the unit, the vocabulary and the grid once, and the call site  variants: CompactCurrencyMutationSliders, NumberMutationSliders
 createMutationToolbar (2) toolbar button date ~submit ~pick =schedule @toolbar — Curry the toolbar's words once, the way createPairedMutationSliders curries its 
+createNumberPickGrid (1) grid number ~pick ~select ~hotkey =range @control — Primitive (Depth 1, owns NumberPickGrid.css). variants: NumberPickGrid
 createOverflowNav (2) tabs menu ~navigate ~select =list @toolbar — Pure Composite (Depth 2). variants: CenteredOverflowNav, OverflowNav
+createPaceProjectionChart (2) chart avatar ~view =multi-series =time-series @panel — Composite (Depth 2, zero CSS). variants: PaceProjectionChart
 createPairedMutationSliders (3) field number diff ~drag ~edit =list =pair @panel — Curry a paired row: lock the two axes and the vocabulary once, and the call site
+createPairwiseMatrix (3) grid table number status ~view =matrix @panel — Composite (Depth 3, zero CSS). variants: PairwiseMatrix
 createPanel (1) panel header ~view =scalar @container — Styled container with corner decorations, glow effects, and edge accents. variants: AccentPanel, CompactPanel, DangerPanel, DecoratedPanel, InfoPanel, SimplePanel +3
 createParticipantAvatar (1) avatar ~view =participants @inline — Atomic Primitive (Depth 1). variants: LgAvatar, MdAvatar, SmAvatar
 createParticipantNameLabel (1) text avatar ~view =participants @inline — Atomic Primitive (Depth 1).
@@ -152,22 +164,29 @@ createPlaceholder (1) placeholder ~view =scalar @container — Bake the compile-
 createProductGridCard (1) card progress text ~select ~click =scalar @row — Factory: returns a ProductGridCard pre-configured with override defaults.
 createProgressCard (1) card progress status flow ~view =steps @row — Create a pre-configured ProgressCard with default props
 createProgressCheck (1) progress icon status ~view =scalar @inline — Three-state progress indicator: empty checkbox (0%), partial fill (1-99%), green variants: LargeProgressCheck, ProgressCheck
-createRangeAmountGroup (2) field money number ~edit ~type =range @section — Atomic (Depth 2).
+createProportionBar (2) bar legend ~view =list @section — Composite (Depth 2). variants: CompactProportionBar, HeadlineProportionBar
+createRangeAmountGroup (2) field money number ~edit ~type =range @section — Composite (Depth 2).
 createRangeDialog (1) dialog field ~edit ~submit =range @overlay — a slider's range (a dial's min/max click), any [min, max] a reader sets by hand.
 createRateGauge (2) gauge number progress ~view =scalar @inline — Bake the wording into a named variant. variants: RateDial
-createRow (0) panel ~layout =list @container — Flex-row container. variants: ActionWrapRow, BarLineRow, BaselineClusterRow, BaselineSpreadRow, BaselineWrapRow, CenteredWrapRow +27
+createRedactedRow (2) placeholder status ~view =scalar @row — Composite (Depth 2, owns RedactedRow.css for the hatched well only). variants: LockedRow
+createRoleDetailsDialog (3) dialog field ~edit ~submit =range @overlay — Composite (Depth 3), zero CSS. variants: RoleDetailsDialog
+createRow (0) panel ~layout =list @container — Flex-row container. variants: ActionWrapRow, AmountSlotRow, BarLineRow, BaselineClusterRow, BaselineSpreadRow, BaselineWrapRow +40
 createScrollRegion (1) panel list ~scroll =scalar @container — Factory: freeze defaults (e.g. variants: ScrollRegionLg, ScrollRegionMd
 createScrubChart (2) chart axis ~zoom ~drag ~hover ~toggle =time-series =multi-series @panel — Factory that returns a curried ScrubChart with the sizing knobs baked in.
 createSection (1) panel header text ~collapse ~view =scalar @section — Collapsible section with title, subtitle, corner decorations, and header action  variants: BorderedSection, CollapsibleSection, DecoratedSection, HUDSection
 createSegmentBar (1) bar progress mark ~view =list @slot — a rounded bar cut into fractional segments ({ from, to, fill }, 0–1 of the box),
 createSegmentedControl (1) button tabs ~select ~toggle =enum @control — Atomic (Depth 1).
 createSegmentedInput (1) button field ~select ~toggle =enum @control — Atomic (Depth 1).
+createSignedText (2) text number ~view =scalar @inline — Composite (Depth 2). variants: SignedChangeLine, SignedShare
 createSlider (1) field number ~drag ~edit =scalar =range @control — Curry the formatter when the unit is a static decision.
+createSlotStackChart (2) chart bar ~view ~hover =time-series =multi-series =grouped @panel — Curry a screen's words, column width, slot gap and inset once.
 createSpanBadge (2) mark badge ~view =scalar @slot — A glyph badge on a corner of the bar, drawn only when when(datum) holds — the ! 
 createSpanEndLabels (2) mark badge ~view =scalar @slot — #3 … $33.8k: a lead and a trail label on the bar, the trail dropped when it does
 createSpanLanes (2) timeline bar ~view =schedule =grouped @slot — Composite (Depth 2), a Chart slot.
 createSpanRing (2) mark badge ~view =scalar @slot — An attention ring round the bar, drawn only when when(datum) holds.
-createStack (0) panel ~layout =list @container — Flex-column container. variants: CenteredColumn, CenteredStack, ClipColumn, ClipFillColumn, ClipFillColumnFlush, Column +25
+createSparkline (0) sparkline ~view =series @inline — Atomic (Depth 1). variants: AreaSparkline
+createStack (0) panel ~layout =list @container — Flex-column container. variants: AddDialStack, BreakdownLinesStack, CenteredColumn, CenteredStack, ClipColumn, ClipFillColumn +42
+createStackedProgressBar (1) progress bar ~view =grouped =list @inline — Multi-segment progress bar. variants: ProportionStrip, ThinProportionStrip
 createStackedTimelineChart (2) chart bar timeline ~hover ~view =time-series =multi-series =events @panel — Curry the crossing, the inset and the tick text once per screen.
 createStampedRow (2) text date avatar ~view =scalar @row — Factory behind StampedRow's curried variants; variants: PinnedStampedRow, StampedRow
 createStatusBadge (1) badge status ~view =enum @inline — Colored status pill with 5 compliance-themed variants. variants: CompliantBadge, DoingBadge, InfoBadge, PendingBadge, SmStatusBadge, TodoBadge +2
@@ -175,15 +194,16 @@ createStatusCard (1) card status text progress ~click ~view =scalar @row — Cur
 createStatusFlowChart (2) flow chart count ~view ~hover =steps =grouped @panel — Curried-variant factory for StatusFlowChart (per ADR-0001).
 createStatusLight (1) status icon ~view =enum @inline — Atomic. variants: MdStatusLight, SmallStatusLight
 createStepTimeline (3) timeline chart progress ~hover ~view =steps =events =time-series @panel — Composite (Depth 3), src/components/StepTimeline/. variants: StepTimeline
-createSurface (0) panel ~view ~layout =scalar @container — Themed container primitive with padding, radius, background, and border control. variants: CardSurface, CenteredSurface, CompactCard, CompactSurface, ContentSurface, DangerSurface +14
+createSurface (0) panel ~view ~layout =scalar @container — Themed container primitive with padding, radius, background, and border control. variants: CardSurface, CenteredSurface, CompactCard, CompactSurface, ContentSurface, DangerSurface +20
 createSwimlaneChart (2) flow graph card ~animate ~click ~pan ~zoom =steps =graph @panel — Atomic Primitive (Depth 1). variants: LinearFlowSwimlaneChart
 createTabbedSidePanel (2) tabs panel ~collapse ~navigate ~toggle =enum @rail — Pure Composite (Depth 2). variants: LeftNavTabbedPanel, RightDetailTabbedPanel
-createTabs (1) tabs ~navigate ~select =enum @header — Tab bar with multiple style variants. variants: BoxedTabs, PillTabs, Tabs, UnderlineTabs
-createText (0) text ~view =text @inline — Polymorphic text element with variant and color. variants: AccentBody, AccentCaptionLabel, AccentEmphasisBody, CaptionLabel, ChipLabel, CompactLabel +49
+createTabs (1) tabs menu ~navigate ~select =enum @header — Tab bar with multiple style variants. variants: BoxedTabs, PillTabs, Tabs, UnderlineTabs
+createText (0) text ~view =text @inline — Polymorphic text element with variant and color. variants: AccentBody, AccentCaptionLabel, AccentEmphasisBody, AnonymousDialNameLabel, BalanceFigure, CaptionLabel +70
 createThreadGroup (1) thread avatar text ~view ~collapse =list =participants @section — Atomic Primitive (Depth 1). variants: FlatThreadGroup, IndentedThreadGroup
 createThreePanelLayout (1) panel ~layout ~scroll =scalar @shell @page — Curry a ThreePanelLayout with its geometry baked (e.g. variants: FluidListDetailThreePanel, InspectorThreePanel, SplitThreePanel, StandardThreePanel
 createThreeSlotRow (2) text status ~view ~layout =scalar @row — Composite (Depth 2), src/components/ThreeSlotRow/. variants: ThreeSlotRow
 createThresholdRail (1) gauge bar ~drag ~select =range =scalar @control — Factory behind ThresholdRail's curried variants.
+createTieableRankList (3) list card button ~drag ~reorder ~toggle ~hotkey =list =grouped @container — Composite (Depth 3, zero CSS). variants: TieableRankList
 createTimelineBar (1) timeline bar ~view =schedule @slot — Draws one rect per datum into a named LANE, as a Structural Primitive (Depth 1)  variants: DenseTimelineBar, SparseTimelineBar
 createToggle (1) field button ~toggle =boolean @control — Checkbox toggle switch with label positioning and accent color. variants: LeftTruthToggle, TruthToggle
 createTreeDiffChart (2) tree diff chart ~view ~hover =tree =pair @panel — Bake the legend decision into a named variant. variants: ScenarioTreeDiff
@@ -191,6 +211,7 @@ createTreemap (1) treemap chart ~hover ~click =grouped =tree @panel — Factory:
 createTruthIndicator (1) status icon ~view =boolean @inline — Atomic (Depth 1). variants: LargeTruthIndicator, SmallTruthIndicator, TruthIndicator
 createValueMatrix (1) grid table number status ~hover ~view =matrix @panel — Curry a domain matrix (e.g.
 createWeekCalendar (2) calendar grid timeline ~select ~view =schedule @panel — Composite (Depth 2).
+createWeightedGroupCard (3) field number diff ~drag ~edit ~expand =grouped @panel — Composite (Depth 3), zero CSS. variants: CompactCurrencyWeightedGroupCard
 createWindowStrip (1) field date ~pick ~edit =range @row — Factory behind WindowStrip's curried variants; variants: EndWindowStrip, StartWindowStrip, WindowStrip
 createWorkflowProgressCard (1) card progress status flow ~view =steps @row — automated workflow progress tracking. variants: CacheProgressCard
 createYAxisLockDialog (2) dialog field ~edit ~submit =range @overlay — Composite (Depth 2), zero CSS. variants: YAxisLockDialog, YAxisLockDialogNumber
@@ -200,6 +221,11 @@ CurrencyInput100M (1) field money number ~type ~edit =scalar @control — Money 
 CurrencyInput10K (1) field money number ~type ~edit =scalar @control — Money up to $9,999.
 CurrencyInput1B (1) field money number ~type ~edit =scalar @control — Money up to $1,000,000,000.
 CurrencyInput1M (1) field money number ~type ~edit =scalar @control — Money up to $999,999.
+CurrencyInputByHundreds (1) field money ~type ~edit =scalar @control — Money whose arrows move $100 (Shift $1,000).
+CurrencyInputByOnes (1) field money ~type ~edit =scalar @control — Money whose arrows move $1 (Shift $10).
+CurrencyInputByScale (1) field money ~type ~edit =scalar @control — Money whose arrows move at the scale of the amount (see stepForAmount).
+CurrencyInputByTens (1) field money ~type ~edit =scalar @control — Money whose arrows move $10 (Shift $100).
+CurrencyInputByThousands (1) field money ~type ~edit =scalar @control — Money whose arrows move $1,000 (Shift $10,000).
 CurrentValueIndicator (1) mark ~view =scalar @slot — highlighting one live/current/selected value on an existing plot;
 DagChart (1) graph flow ~pan ~zoom ~click =graph @panel — task dependency graphs, workflow DAGs, pipeline visualization.
 DailyDateAxis (2) axis date heatmap ~select ~drag =time-series @control — Curried day-cell variant.
@@ -210,14 +236,18 @@ DatePicker (1) field date calendar ~pick =scalar @control — a single-date fiel
 DateRangePicker (1) field date calendar ~pick =range @control — time-range filters, alarm-investigation timespan controls, reporting period sele
 DateTimeCell (1) date text ~view =scalar @cell — the largest table with a timestamp column — reach for FieldTable (fields.dateTim
 DateTimeRange (2) date text ~view =range @inline — displaying time periods.
+DayOfMonthField (2) field date ~pick =enum @control — the one "when" control of a monthly config form.
 DayOfMonthPicker (1) field date ~pick ~multi-select =enum @control — monthly recurring-schedule day selection, day-of-month filters.
 DayOfWeekPicker (1) field date ~pick ~multi-select =enum @control — weekly recurring-schedule day selection, weekday filters.
 DD (1) table text badge ~view =pair =table @container — right-side values in key-value rows.
 DeviationBand (1) mark ~view =range =series @slot — Draws a deviation band as a Chart slot child: one filled <polygon> per run build
 DH (1) table text badge ~view =pair =table @container — column headers in DTableWithHeader.
 DHeader (1) table text badge ~view =pair =table @container — wrapping DH cells.
+DialCardStrip (3) panel axis ~reveal ~animate =list @section — Composite (Depth 3), zero CSS.
+DialScale (2) axis number =range @rail — the scale at the left of a row of dial cards (Thorcasting's payroll roles).
 DiffPair (1) diff ~view =pair @row — any labeled before/after pair display where the two sides need a shared layout +
 DigitRoller (1) number ~animate =scalar @inline — any animated numeric display;
+DirectionGlyph (2) icon ~hover =enum @inline — the header row of a config form.
 DismissibleNoticeBanner (2) notice button ~dismiss =text @header — a top-of-app or top-of-settings notice nudging users toward linking a detected s
 DistributionSparkline (1) sparkline histogram number ~view =list @inline — a dashboard tile, table column or definition list where the reader needs to know
 DnDHierarchySortBar (1) chip toolbar ~drag ~reorder =list @toolbar — tag-hierarchy nest-order controls, dimension ordering in pivot/aggregation UIs.
@@ -260,9 +290,12 @@ GlyphBadge (1) badge mark icon ~view =scalar @slot — !, a padlock, a count.
 Grid (1) mark ~view =series @slot — horizontal/vertical reference gridlines under a plot — but reach for ThroughputC
 GroupBracket (0) mark divider ~view =grouped @cell — a per-row grouping gutter in dense lists/tables where contiguous runs of a group
 GroupedBucketQueue (2) tree list count ~select ~collapse ~filter =grouped =tree @rail — a filter/config sidebar grouped by more than one facet at once (Direction → Cate
+GroupedChipPicker (2) chip count tabs ~multi-select ~toggle =grouped @control — picking instruments and then their channels, categories and then items, where th
 GroupedMutationSliders (3) field number diff ~drag ~edit =grouped =list @panel — a before/after editor where each named thing carries THREE OR MORE bounded quant
 GroupedSelector (2) list header count ~select ~collapse =grouped @rail — any grouped, collapsible, selectable rail — a sidebar whose group headers are co
+HatchedProgressBar (1) progress bar ~view =scalar @inline — a progress line under a list row or a flow node.
 HatchPattern (1) mark ~view =scalar @slot — waiting / blocked / tentative stretches.
+HeadCountInput (1) field money number ~type ~edit =scalar @control — A dial column's head count (the approved payroll prototype, owner 2026-12-02): u
 HeartbeatSparkline (1) sparkline progress ~view =time-series @inline — any "% of budget over time" sparkline (rate-limit headroom, queue depth, heartbe
 Heatmap (1) heatmap grid ~hover ~view =matrix @panel — data completeness grids, coverage matrices.
 HeatmapMulti (1) heatmap grid ~hover ~view =matrix @panel — multi-dimension data completeness (e.g., vessel call coverage by data type).
@@ -272,7 +305,7 @@ HeatStream (1) heatmap timeline ~hover =time-series @panel — horizontal timeli
 HeatStreamGrid (1) heatmap grid ~select ~hover =matrix =time-series @panel — asset-by-time-window data completeness matrices with selection support.
 HeightReveal (1) panel ~collapse ~animate =boolean @container — a collapsible body that should slide shut, such as ChartFrame's chart.
 HighlightSegments (1) mark ~view =range @slot — shading a range (an alarm zone, a selection, a filtered window) behind a plot's 
-HotkeyButton (2) button kbd ~hotkey ~click =scalar @control — the exact [c]laim-style affordance already reused by ActionList's multi-select a
+HotkeyButton (2) button kbd ~hotkey ~click =scalar @control — a button a key presses (Next ↵, Save ↵, Undo ⌘Z);
 HUDButtonGroup (1) button ~click =list @toolbar — Alias for ButtonGroup.
 HUDConfirmationModal (1) dialog button ~dismiss ~submit =scalar @overlay — Alias for ConfirmationModal.
 HUDListItem (1) list status ~select ~click =list @container — Alias for ListItem.
@@ -280,6 +313,7 @@ HUDModal (1) dialog button ~dismiss ~submit =scalar @overlay — Alias for Modal
 HUDPage (1) panel ~view ~scroll =scalar @page — Alias for Page.
 HUDTabs (1) tabs ~navigate ~select =enum @header — Alias for Tabs.
 Icon (1) icon ~view =enum @inline — all iconography.
+IconLabel (2) icon text ~hover @inline — an entity name with its type icon (a vessel and its type) in cards, headers and 
 IdCell (1) text ~truncate ~view =text @cell — ============================================ ID Renderer =======================
 IndentRail (1) tree mark ~view =tree @cell — a hierarchy where a listitem cannot go, e.g.
 InlineChartErrorOverlay (1) notice chart ~view =text @overlay — overlaying error messages on chart areas.
@@ -298,7 +332,7 @@ ListDetailThreePanel (1) panel log ~layout ~scroll =scalar @shell @page — List
 ListItem (1) list status ~select ~click =list @container — items within List.
 LiveHeartbeatTrace (2) sparkline status ~animate =time-series @cell — dropping a live heartbeat trace into a dense table cell or compact row without t
 LocalizationSettings (1) tabs field panel ~navigate ~edit =enum @page — The Localization settings tab body: a locale choice and a 12-hour toggle, on the
-LogLineList (2) log table date ~view ~scroll =list =events @panel — Composed (Depth 2, zero CSS: composes BaseTable / SectionTable).
+LogLineList (2) log table date ~view ~scroll =list =events @panel — Composed (Depth 2, owns LogLineList.css for its plain variant only;
 LongTextCell (1) text ~truncate ~view =text @cell — the largest table with a long free-text column — reach for FieldTable (fields.te
 ManagedListSection (2) list field button ~edit ~submit =list @section — a Settings → Login methods panel where users add/remove ways to sign in to one a
 Markdown (1) markdown text ~view =markdown @container — Atomic (Depth 1).
@@ -313,6 +347,7 @@ MoneyCell (1) number money duration ~view =scalar @cell — the largest table wi
 MonthOfYearPicker (1) field date ~pick ~multi-select =enum @control — yearly/annual-schedule month selection, month-of-year filters.
 MultiSelectFilter (1) field chip ~filter ~multi-select =enum @control — a compact category/status filter that adapts to available width in toolbars and 
 MutableList (3) list card field ~edit ~reorder ~drag ~dismiss =list @panel — editable ordered card lists (rename + reorder + delete), e.g.
+MutationDial (2) field number diff ~drag ~edit — Composite (Depth 2), zero CSS.
 MutationSliders (3) field number diff ~drag ~edit =list =pair @panel — a before/after scenario editor where several bounded quantities move together an
 MutationToolbar (2) toolbar button date ~submit ~pick =schedule @toolbar — the header of any panel that edits a list of dated changes — the Hourly and Lice
 NameInput (1) field text ~type ~edit =text @control — naming a scenario/option/label;
@@ -327,6 +362,8 @@ Page (1) panel ~view ~scroll =scalar @page — top-level page wrapper.
 PairedMutationSliders (3) field number diff ~drag ~edit =list =pair @panel — a before/after editor where each named thing has TWO bounded quantities that mov
 ParticipantNameLabel (1) text avatar ~view =participants @inline — author names inside ThreadGroup headers, mention surfaces, anywhere a colored pa
 ParticipantTimeLabel (1) date duration text ~view =scalar @inline — "5m ago" / "2h ago" captions in conversation headers.
+PayChain (2) text money ~view ~layout =steps @row — a salary or fee schedule in one narrow row.
+PickCountPopover (1) count ~click ~pick ~dismiss @overlay — splitting part of a group off into a group of its own (a payroll role's split ic
 PinMarkers (1) mark icon ~click ~hover =events @slot — a set of clickable/hoverable glyph markers (annotations, flags, events) at data 
 PinnedFillColumn (2) panel header ~scroll ~view =scalar @container @rail — a rail with a pinned search, a centre pane with a pinned current step, a log rai
 PivotGrid (1) grid table ~view =matrix @panel — the base grid when neither cell-href nor heat-coloring is baked at the call site
@@ -335,6 +372,7 @@ PivotTreemap (2) treemap grid progress ~select ~hover =matrix =grouped @panel �
 Placeholder (2) placeholder ~view =scalar @container — skeleton dashboards / section stubs while composing a page before the real conte
 PointCaptions (1) text mark ~view =list @slot — "early" over a dot, "under" below it, a series' end value beside its last point.
 PointSeries (1) chart bar mark ~view =series =time-series @slot — scatter markers or emphasized series endpoints — but reach for ChannelChart firs
+PopoverField (1) field ~click ~dismiss ~pick @overlay — any field whose editor is a small picker (day of month, a colour, a month).
 PopoverMenu (1) menu button ~click ~dismiss =list @overlay — action menus, user menus, account menus, context menus.
 PopoverTooltip (1) tooltip ~hover ~click =text @overlay — anywhere a hover tooltip also needs to work on tap/touch — a Count cell whose po
 ProductGrid (2) grid card progress ~select ~view =matrix =grouped @panel — product-strategy roadmaps, OKR boards (objectives below the line, key results ab
@@ -345,7 +383,8 @@ ProportionalItem (0) panel ~layout ~resize =list @container — wrapping each pa
 ProportionalStack (0) panel ~layout ~resize =list @container — a row/column of panes that should share space by declared importance rather than
 QuadrantGrid (2) grid card ~drag ~reorder =grouped @panel — a generic 2x2 grid of labeled, colored drop zones.
 QuickFilter (2) field ~search ~filter ~type =list @control — text search over any collection — works with lists, tables, trees, or other rend
-RangeAmountGroup (2) field money number ~edit ~type =range @section — min/typical/max amount ranges (budget bands, price tiers, estimate spreads).
+RangeAmountGroup (2) field money number ~edit ~type =range @section — min/max or min/typical/max amount ranges (a role's pay range, budget bands, pric
+RangedSparkline (2) sparkline text ~view ~select =time-series @section — a headline trend with a range switch.
 RateGauge (2) gauge number progress ~view =scalar @inline — Composite (Depth 2).
 RecentStarredSidebar (1) list link ~select ~toggle =list @rail — pure sidebar renderer (no navigation/persistence) built on Layout NarrowStack + 
 ReferenceLine (1) chart bar mark ~view =series =time-series @slot — a threshold, target, "now" marker, or ghost preview rule — but reach for Burndow
@@ -357,6 +396,7 @@ ResultDisplay (1) number text ~view =scalar @inline — primary calculation resu
 ResultPanel (1) number formula ~view =scalar @section — result sections that include formula/variable breakdowns.
 RightPopoverMenu (1) menu button ~click ~dismiss =list @overlay — header action menus, account dropdowns (email header + Logout).
 RingChart (1) gauge chart progress ~view =grouped =scalar @inline — completion gauges, category-breakdown donuts, any "N of total" ring indicator.
+RowCard (2) card text progress ~view =scalar @row — full-width rows in a rail.
 ScenarioDot (1) badge icon ~view =enum @inline — a scenario chip/list row where scenarios are told apart by colour alone.
 ScenarioGlyph (1) badge icon ~view =enum @inline — a scenario chip/list row where scenarios must be distinguishable without relying
 ScrollRegion (1) panel list ~scroll =scalar @container — any scrollable list/panel that must fill its pane's full height and scroll insid
@@ -375,9 +415,11 @@ SegmentedControl (1) button tabs ~select ~toggle =enum @control — mode/overrid
 SegmentedInput (1) button field ~select ~toggle =enum @control — mutually-exclusive choices among a small fixed set (view toggles, filters, mode 
 Select (1) field menu ~select ~multi-select =enum =list @control — priority pickers, status filters, tag selectors, any single- or multi-select for
 SelectableTable (1) table ~multi-select ~bulk ~sort =table @panel — batch operations on table rows.
+SeriesTile (2) card sparkline =time-series ~click — a grid of metrics, each a sparkline that opens a closer look.
 ServiceHealthDot (2) status icon tooltip ~hover =enum @inline — navbar/app-shell service heartbeat indicators, dispatcher health clusters.
 ShapeGlyph (1) mark icon ~view =scalar @slot — ShapeGlyph — pure descriptor → SVG element.
 SharingSettings (1) tabs field panel ~navigate ~edit =enum @page — The Sharing settings tab body: who can open it and an allow-edit toggle, on the 
+ShortcutHelp (2) list ~hotkey ~dismiss @overlay — any screen whose actions have hotkeys.
 Sidebar (1) panel ~resize ~drag ~layout =scalar @rail — the resizable side column of a two-pane app layout — the largest, most-configure
 SidebarPanel (0) panel ~layout =scalar @rail — a sidebar sized once by the app (production layouts) rather than resized by the 
 SidebarSelector (1) list card ~select ~click =list @rail — Sidebar card list with selection content area (generic).
@@ -387,6 +429,8 @@ Slider (1) field number ~drag ~edit =scalar =range @control — a bounded numeri
 SlideReveal (1) panel button ~reveal ~animate =boolean @inline — actions that appear only in a state.
 SliderField (1) field number ~type ~edit =scalar @control — each figure of a valueLabel node, so a person types the reading they hold.
 SlotFillBar (1) progress bar status ~animate =list =steps @inline — a queue of work units progressing one at a time (build steps, batch import slots
+SlotStackChart (2) chart bar ~view ~hover =time-series =multi-series =grouped @panel — money or work against an expectation per bucket, where each category must show w
+SlotStackLegend (2) legend mark ~view =list @inline — Composite (Depth 2), zero CSS.
 SlotTrack (1) mark timeline ~view =schedule @slot — a payment schedule's expected dates against what landed.
 SlotTrackSwatch (1) mark timeline ~view =schedule @slot — One lozenge with a dot, at legend size: a Legend item's swatch.
 SortableFieldTable (2) table status date money number ~sort ~filter ~select ~multi-select =table @panel — Curried sortable variant (ruled 2026-07-18): the table is sortable or it isn't —
@@ -399,12 +443,14 @@ StackedAreaSeries (1) chart ~view =multi-series =time-series @slot — a composi
 StackedProgressBar (1) progress bar ~view =grouped =list @inline — multi-category progress visualization, stacked bar charts.
 StackedTimelineChart (2) chart bar timeline ~hover ~view =time-series =multi-series =events @panel — hours or capacity by source over a year with a threshold and dated changes — the
 StarToggle (1) button icon ~toggle =boolean @inline — a 5-point star <button> that fills when the item is starred;
+StatHeadline (3) number money text ~view =scalar @header — the one figure a page leads with.
 StaticSplitLayout (1) list panel ~view =list @container — the framing around a read-only list of recent items over a composed bottom block
 StatsTable (1) table number ~view =table @panel — quick statistical summary tables.
 StatusCard (2) card status text progress ~click ~view =scalar @row — the largest existing status-card component — a card or full-width list row showi
 StatusCell (1) status chip field ~view ~toggle =enum =boolean @cell — the largest table that already models a status column — reach for FieldTable (fi
 StatusChip (1) chip status ~select ~edit =enum @inline — Atomic Primitive (Depth 1).
 StatusChipDisplay (1) chip status ~view =enum @inline — a card or list row that shows a status and leaves changing it to the detail view
+StepChain (2) text list ~hover ~view ~layout =steps @row — any labelled sequence that must stay on one or two lines in a narrow slot (ramp 
 StickyGroupHeader (1) header text divider ~scroll ~view =scalar @header — Atomic (Depth 1, src/components/Section/StickyGroupHeader.tsx).
 StringCell (1) text ~truncate ~view =text @cell — ============================================ String Renderer ===================
 SwimlaneChart (1) flow graph card ~animate ~click ~pan ~zoom =steps =graph @panel — current-step-in-workflow displays, DOING-centered Kanban, dependency chain visua
