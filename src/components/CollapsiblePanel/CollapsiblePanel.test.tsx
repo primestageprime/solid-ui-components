@@ -100,4 +100,13 @@ describe("CollapsiblePanel", () => {
     ));
     expect(getByTitle("Collapse panel").parentElement?.className).not.toContain("sui-collapsible-panel__header");
   });
+
+  it("gutter marks the panel, so its body pads the side next to the centre pane", () => {
+    const { container } = render(() => (
+      <CollapsiblePanel side="right" label="Pinned" gutter>
+        <div>body</div>
+      </CollapsiblePanel>
+    ));
+    expect(container.querySelector(".sui-collapsible-panel")?.className).toContain("sui-collapsible-panel--gutter");
+  });
 });

@@ -109,6 +109,7 @@ import { SortableListShowcase } from "./showcases/sortable-list";
 import { ActionListShowcase } from "./showcases/action-list";
 import { MutableListShowcase } from "./showcases/mutable-list";
 import { RecentStarredShowcase } from "./showcases/recent-starred";
+import { IconLabelShowcase } from "./showcases/icon-label";
 import { QuadrantGridShowcase } from "./showcases/quadrant-grid";
 import { RingChartShowcase } from "./showcases/ring-chart";
 import { ChartHeaderShowcase } from "./showcases/chart-header";
@@ -994,6 +995,12 @@ const items: Item[] = [
     label: "MutableList",
     component: MutableListShowcase,
     tags: ["depth:2", "list", "form", "container"],
+  },
+  {
+    id: "icon-label",
+    label: "IconLabel",
+    component: IconLabelShowcase,
+    tags: ["depth:2", "text", "icon"],
   },
   {
     id: "recent-starred",

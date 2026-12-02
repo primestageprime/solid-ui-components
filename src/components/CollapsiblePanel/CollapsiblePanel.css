@@ -67,6 +67,14 @@
   margin: 0;
 }
 
+/* gutter: 8px on the body's inner side, the side next to the centre pane. */
+.sui-collapsible-panel--right.sui-collapsible-panel--gutter > .sui-collapsible-panel__body {
+  padding-left: 8px;
+}
+.sui-collapsible-panel--left.sui-collapsible-panel--gutter > .sui-collapsible-panel__body {
+  padding-right: 8px;
+}
+
 .sui-collapsible-panel__strip {
   width: var(--sui-collapsed-strip, 24px);
   flex-shrink: 0;

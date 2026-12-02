@@ -682,6 +682,43 @@ export const PaddedStack: Component<StackDataProps> = createStack({
   style: { padding: "16px" },
 });
 
+// DividedHeaderStack — the header block at the top of a side pane (a title, a
+// filter row, a search field): 12px inset and a faint line under it, so the
+// list below reads as separate. VesselCallPanel's header.
+export const DividedHeaderStack: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: {
+    padding: "12px",
+    "border-bottom": "1px solid rgba(var(--sui-accent-rgb), 0.1)",
+  },
+});
+
+// StickyPaneHeader — a header that sticks to the top of a ThreePanelLayout
+// centre pane while its content scrolls under it. The pane pads itself by
+// --sui-dense-panel-pad, so the header sticks that far up and pads itself by
+// the same amount to cover the strip. Solid background (--sui-bg-primary).
+const stickyPane = {
+  position: "sticky",
+  top: "calc(-1 * var(--sui-dense-panel-pad, 16px))",
+  "margin-top": "calc(-1 * var(--sui-dense-panel-pad, 16px))",
+  "padding-top": "var(--sui-dense-panel-pad, 16px)",
+  "padding-bottom": "8px",
+  "z-index": "5",
+} as const;
+export const StickyPaneHeader: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: { ...stickyPane, background: "var(--sui-bg-primary)" },
+});
+
+// FrostedStickyPaneHeader — StickyPaneHeader for a `transparent`
+// ThreePanelLayout: the frame's own colour (--sui-bg-secondary) and an 8px
+// blur, so content scrolling under it blurs instead of showing through, and no
+// solid block sits on the frame's texture.
+export const FrostedStickyPaneHeader: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: { ...stickyPane, background: "var(--sui-bg-secondary)", "backdrop-filter": "blur(8px)" },
+});
+
 // --- Page-structure columns / rows (full-height layout skeleton) ---
 // These bake the fill/flex/overflow plumbing so route code never hand-rolls
 // `createStack({ fill, style:{flex,min-height,overflow} })` at the call site.
