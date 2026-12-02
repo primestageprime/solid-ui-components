@@ -12068,7 +12068,7 @@
     "useFor": null,
     "notes": "A role's name, renamed in place: 16px tall, 13px, weight 600.",
     "showcase": "#/inputs",
-    "since": "Unreleased",
+    "since": "0.280.0",
     "file": "src/components/Inputs/nameInputs.tsx",
     "line": 27
   },
@@ -27677,7 +27677,7 @@
     "useFor": null,
     "notes": "A group's name, renamed in place: the same at weight 700.",
     "showcase": "#/inputs",
-    "since": "Unreleased",
+    "since": "0.280.0",
     "file": "src/components/Inputs/nameInputs.tsx",
     "line": 30
   },
