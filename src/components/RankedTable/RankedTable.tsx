@@ -94,7 +94,8 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
   const drag = props.drag ?? createDragScope();
   const [said, setSaid] = createSignal("");
   let body!: HTMLTableSectionElement;
-  let moved: string | undefined;
+  /** The row an arrow key sent off, and where it was, until it has moved. */
+  let moved: { id: string; from: number } | undefined;
 
   // Rows are keyed by id, so new item objects for the same id update a row in
   // place instead of replacing it (and the focus inside it).
@@ -135,26 +136,32 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
     e.preventDefault();
     const move = stepRankMove(ids(), id, e.key === "ArrowUp" ? -1 : 1);
     if (!move) return;
-    moved = id;
+    moved = { id, from: ids().indexOf(id) };
     props.onMove(move);
   };
 
-  // Moving a row in the DOM drops focus from its handle. Give it back, so the
-  // next arrow press moves the same row, and say the new rank.
+  // Moving a row in the DOM drops focus from its handle. Give it back once the
+  // new order arrives, so the next arrow press moves the same row, and say the
+  // new rank. The order may come from a server: other changes can arrive first,
+  // and the person may have moved on, so wait for this row to move and never
+  // take focus from something else.
   createEffect(
     on(
       ids,
-      () => {
-        const id = moved;
-        const item = id === undefined ? undefined : byId().get(id);
+      (now) => {
+        if (!moved || now.indexOf(moved.id) === moved.from) return;
+        const { id } = moved;
+        const item = byId().get(id);
         moved = undefined;
-        if (id === undefined || item === undefined) return;
+        if (item === undefined) return;
+        setSaid(`${props.title(item)}, rank ${props.rank(item)}`);
+        const focused = document.activeElement;
+        if (focused && focused !== document.body) return;
         const row = find(
           (el: HTMLElement) => el.dataset.rankRow === id,
           rowElements(),
         );
         row?.querySelector<HTMLElement>(".sui-ranked-table__grip")?.focus();
-        setSaid(`${props.title(item)}, rank ${props.rank(item)}`);
       },
       { defer: true },
     ),
@@ -202,7 +209,7 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
                       type="button"
                       class="sui-ranked-table__grip"
                       aria-label={`Move ${title()}, rank ${props.rank(item())}`}
-                      aria-keyshortcuts="ArrowUp ArrowDown"
+                      aria-keyshortcuts="ArrowUp ArrowDown Alt+ArrowUp Alt+ArrowDown"
                       title="Drag, or press Up or Down"
                       onKeyDown={(e) => onGripKey(e, id)}
                       onPointerDown={(e) =>

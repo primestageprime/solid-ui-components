@@ -91,6 +91,43 @@ describe("RankedTable", () => {
     expect(onMove).toHaveBeenCalledTimes(2);
   });
 
+  /** A table whose new order arrives later, the way a server sends it. */
+  const mountLate = () => {
+    const [items, setItems] = createSignal(ROWS);
+    const onMove = vi.fn();
+    const view = render(() => (
+      <>
+        <input aria-label="elsewhere" />
+        <RankedTable label="t" items={items()} getId={(r) => r.id} rank={(r) => items().indexOf(r) + 1}
+          title={(r) => r.name} headers={HEADERS} lead={() => null} status={(r) => r.status}
+          trailing={() => null} onMove={onMove} />
+      </>
+    ));
+    const grip = () => view.getByRole("button", { name: /^Move Calendar/ });
+    grip().focus();
+    fireEvent.keyDown(grip(), { key: "ArrowDown", altKey: true });
+    return { ...view, setItems, onMove, grip };
+  };
+  const [a, b, c] = ROWS;
+
+  it("Alt with an arrow moves too, and a late order still gives focus back, whatever arrives first", () => {
+    const { setItems, onMove, grip, getByRole } = mountLate();
+    expect(onMove).toHaveBeenCalledWith({ id: "a", targetId: "b", place: "after" });
+    const d = { id: "d", name: "New", status: "" };
+    setItems([a, b, c, d]);
+    grip().blur(); // what the browser does when it moves the row
+    setItems([b, a, c, d]);
+    expect(document.activeElement).toBe(grip());
+    expect(getByRole("status").textContent).toBe("Calendar, rank 2");
+  });
+
+  it("a late order never takes focus from where the person went", () => {
+    const { setItems, getByLabelText } = mountLate();
+    getByLabelText("elsewhere").focus();
+    setItems([b, a, c]);
+    expect(document.activeElement).toBe(getByLabelText("elsewhere"));
+  });
+
   it("new objects for the same rows keep the row elements, so focus inside survives", () => {
     const { container, setItems } = mount();
     const before = container.querySelector('[data-rank-row="b"]');
