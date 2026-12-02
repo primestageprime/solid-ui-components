@@ -10614,6 +10614,14 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   margin: 0;
 }
 
+/* gutter: 8px on the body's inner side, the side next to the centre pane. */
+.sui-collapsible-panel--right.sui-collapsible-panel--gutter > .sui-collapsible-panel__body {
+  padding-left: 8px;
+}
+.sui-collapsible-panel--left.sui-collapsible-panel--gutter > .sui-collapsible-panel__body {
+  padding-right: 8px;
+}
+
 .sui-collapsible-panel__strip {
   width: var(--sui-collapsed-strip, 24px);
   flex-shrink: 0;
@@ -15866,6 +15874,47 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sparkline-pixel {
   width: 1px;
   height: 1px;
+}
+/* ============================================
+   IconLabel — `(icon) Name` on the text baseline
+   ============================================ */
+
+/* Baseline, not center: a flex row takes its baseline from its first
+   baseline-aligned item. Centred, that is the icon, which has no text, so the
+   name would sit above the text beside it in a baseline row. Only the icon is
+   centred, so the name sets the baseline. */
+.sui-icon-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sui-icon-label__icon {
+  align-self: center;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.sui-icon-label__icon[role="img"] {
+  cursor: help;
+}
+
+/* An SVG icon, sized above the text so its outline reads at a glance; it
+   takes the text colour through currentColor. */
+.sui-icon-label__icon svg {
+  width: 1.75em;
+  height: 1.75em;
+  display: block;
+}
+
+.sui-icon-label__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 /* ============================================
  * NestedList — the hierarchical-indent rail.
@@ -21299,15 +21348,16 @@ html[data-colorblind="true"] {
   /* Semantic pair: red→vermilion, green→blue, amber kept.
      danger matches the :root block above — lifted from #e66100 so it stays
      readable as text on its own 15% wash (the danger button's hover).
-     A base theme may set --sui-cb-success / --sui-cb-danger (and -rgb) to
-     replace these where they collide with its accent; see
-     colorblind-modifier.css and README.md, "Colorblind modifier hooks". */
+     A base theme may set --sui-cb-success / --sui-cb-danger /
+     --sui-cb-warning (and -rgb) to replace these where they collide with
+     its accent or lack contrast on its surfaces; see colorblind-modifier.css
+     and README.md, "Colorblind modifier hooks". */
   --sui-danger: var(--sui-cb-danger, #ea7723);
   --sui-danger-rgb: var(--sui-cb-danger-rgb, 234, 119, 35);
   --sui-success: var(--sui-cb-success, #3b82f6);
   --sui-success-rgb: var(--sui-cb-success-rgb, 59, 130, 246);
-  --sui-warning: #e6a700;
-  --sui-warning-rgb: 230, 167, 0;
+  --sui-warning: var(--sui-cb-warning, #e6a700);
+  --sui-warning-rgb: var(--sui-cb-warning-rgb, 230, 167, 0);
 
   /* Heatmap status ramp (blue→amber→vermilion). */
   --status-full: #3b82f6;

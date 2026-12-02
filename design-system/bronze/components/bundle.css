@@ -10615,6 +10615,14 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   margin: 0;
 }
 
+/* gutter: 8px on the body's inner side, the side next to the centre pane. */
+.sui-collapsible-panel--right.sui-collapsible-panel--gutter > .sui-collapsible-panel__body {
+  padding-left: 8px;
+}
+.sui-collapsible-panel--left.sui-collapsible-panel--gutter > .sui-collapsible-panel__body {
+  padding-right: 8px;
+}
+
 .sui-collapsible-panel__strip {
   width: var(--sui-collapsed-strip, 24px);
   flex-shrink: 0;
@@ -15867,6 +15875,47 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sparkline-pixel {
   width: 1px;
   height: 1px;
+}
+/* ============================================
+   IconLabel — `(icon) Name` on the text baseline
+   ============================================ */
+
+/* Baseline, not center: a flex row takes its baseline from its first
+   baseline-aligned item. Centred, that is the icon, which has no text, so the
+   name would sit above the text beside it in a baseline row. Only the icon is
+   centred, so the name sets the baseline. */
+.sui-icon-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sui-icon-label__icon {
+  align-self: center;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.sui-icon-label__icon[role="img"] {
+  cursor: help;
+}
+
+/* An SVG icon, sized above the text so its outline reads at a glance; it
+   takes the text colour through currentColor. */
+.sui-icon-label__icon svg {
+  width: 1.75em;
+  height: 1.75em;
+  display: block;
+}
+
+.sui-icon-label__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 /* ============================================
  * NestedList — the hierarchical-indent rail.
@@ -21160,6 +21209,21 @@ body {
      success token. */
   --sui-highlight: #2f6b66;
   --sui-highlight-rgb: 47, 107, 102;
+
+  /* ---- Colorblind modifier hooks (see README.md) ----
+     The modifier's fallbacks are tuned for dark surfaces: on this page its
+     warning was 1.90:1, danger 2.63:1 and success 3.30:1, and its vermilion
+     danger sat OKLab dE 8.2 from the rust accent. Each value below keeps
+     >= 4.8:1 on bg-primary, bg-secondary, bg-elevated, bg-tertiary and their
+     5-10% washes. Weakest pair, min of normal/protan/deutan: dE 12.0
+     (warning vs accent-dim and text ink). Danger is a deep plum, not a red:
+     the best red found (#6f300e) sat dE 11.6 from the text ink. */
+  --sui-cb-danger: #640061;
+  --sui-cb-danger-rgb: 100, 0, 97;
+  --sui-cb-success: #2945e5;
+  --sui-cb-success-rgb: 41, 69, 229;
+  --sui-cb-warning: #5b3602;
+  --sui-cb-warning-rgb: 91, 54, 2;
 
   /* ---- Backgrounds — bone family ---- */
   --sui-bg-deep: #efeae0;
