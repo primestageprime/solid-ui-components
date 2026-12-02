@@ -209,9 +209,11 @@ export const TRACK_X = VIEW_WIDTH / 2;
 /**
  * The track's inset at BOTH ends. It is the room an arrowhead needs beside the
  * domain's own extremes, so an amount sitting on `max` still draws its arrow
- * inside the canvas.
+ * inside the canvas. 9px: the value arrow's half-height (`ARROW_HALF`), so an
+ * arrow on `max` just fits (the approved payroll prototype, owner 2026-12-02,
+ * changed it from 12px).
  */
-export const TRACK_TOP = 12;
+export const TRACK_TOP = 9;
 export const TRACK_BOTTOM = VIEW_HEIGHT - TRACK_TOP;
 
 /**
@@ -226,6 +228,14 @@ export const TRACK_BOTTOM = VIEW_HEIGHT - TRACK_TOP;
  * fixable, rather than one that silently becomes illegible.
  */
 export const MIN_DIAL_HEIGHT = 180;
+
+/**
+ * The floor of a FILLING dial (MarkedSlider `fill`, the approved payroll
+ * prototype, owner 2026-12-02): the dial takes the height its column leaves,
+ * and never less than this. `--sui-marked-slider-fill-min-height` in
+ * MarkedSlider.css mirrors it; geometry.test.ts pins the pair.
+ */
+export const MIN_FILL_DIAL_HEIGHT = 96;
 
 /** The bottom of the track on a dial of `height` px. */
 export const trackBottomOf = (height: number): number => height - TRACK_TOP;

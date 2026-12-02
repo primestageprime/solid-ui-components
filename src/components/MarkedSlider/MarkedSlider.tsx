@@ -134,6 +134,13 @@ export interface MarkedSliderProps {
   priorText?: string;
   /** The height to draw at, in px. Defaults to the canvas's own 260. */
   height?: number;
+  /**
+   * The slider takes ALL the height its column leaves, with a 96px floor
+   * (`MIN_FILL_DIAL_HEIGHT`), instead of a 260px basis and a 180px floor
+   * (the approved payroll prototype, owner 2026-12-02). Report the height
+   * with `onMeasure` and draw at it.
+   */
+  fill?: boolean;
   /** Round every emitted value onto a grid of this size. */
   snap?: number;
   /** What a POINTER drag moves by. Derived from the domain when omitted. */
@@ -393,7 +400,10 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
     <KobalteSlider
       ref={bind}
       class={`sui-marked-slider${props.class ? ` ${props.class}` : ""}`}
-      classList={{ "sui-marked-slider--active": props.active }}
+      classList={{
+        "sui-marked-slider--active": props.active,
+        "sui-marked-slider--fill": props.fill === true,
+      }}
       orientation="vertical"
       value={[dial().clampedValue ?? dial().range[0]]}
       onChange={(values) => emit(values, false)}

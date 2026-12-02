@@ -1509,8 +1509,8 @@ describe("MutationSliders", () => {
       const d = container
         .querySelector(".sui-marked-slider__track-line")
         ?.getAttribute("d");
-      // 470 - TRACK_TOP(12) = 458 is where the bottom cap must sit.
-      expect(d).toContain("458");
+      // 470 - TRACK_TOP(9) = 461 is where the bottom cap must sit.
+      expect(d).toContain("461");
     });
 
     it("does not shrink past the floor where the labels collide", async () => {
