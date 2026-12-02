@@ -26,6 +26,10 @@
 
 ## 0.278.0 — 2026-12-02
 
+### Added
+
+- `Sparkline` and `RangedSparkline`: `derivedCount?: number` (default 0). The first `derivedCount` values are derived, not measured, and draw as a dashed muted line that joins the solid line with no gap. Line mode only. The area wash still follows the full line.
+
 ### Changed
 
 - `RoleDetailsDialog`: `onToggleRemoved` is optional. Without it the dialog shows no Remove/Restore button, so a caller can use it to add a role (for example with the title "Add a role" and the save word "Add") and make the role only on confirm.
