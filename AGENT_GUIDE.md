@@ -2,6 +2,10 @@
 
 This document is for Claude Code agents and AI assistants working on PrimeStage apps that use this component library.
 
+**Working in a consumer app, not in SUI?** Read `CONSUMER_AGENT_GUIDE.md`
+first. It is the short, app-side version of this guide, and it ships in the
+npm package.
+
 **Spawning a UI subagent** (here or in a consumer repo)? Splice
 `.claude/skills/sui-agent-brief/SKILL.md` into the top of its prompt first —
 it's the standard preamble covering the composition axiom, the push-back
