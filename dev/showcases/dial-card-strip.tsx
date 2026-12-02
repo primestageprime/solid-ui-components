@@ -53,6 +53,7 @@ import {
 	SelectableDialCardSurface,
 	StripDialCardSurface,
 } from "../../src/components/Surface";
+import { ThemedInput } from "../../src/components/Inputs";
 import { HeadCountText, TextSublabel } from "../../src/components/Text";
 
 // ── The data ─────────────────────────────────────────────────────────────
@@ -144,6 +145,106 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 		focus: "name" | "min" | "max";
 	} | null>(null);
 	let seq = 1;
+	/** The name being renamed in place: a role's id or a group card's id. */
+	const [renaming, setRenaming] = createSignal<string | null>(null);
+	/** Bumped to remount the strip, which closes any open card. */
+	const [epoch, setEpoch] = createSignal(0);
+	const remount = (): void => {
+		setZoomed(null);
+		setEpoch(epoch() + 1);
+	};
+
+	/** The rename field, in the count line: Enter keeps, Escape cancels,
+	 *  leaving keeps; an empty name keeps the old one. */
+	const renameField = (
+		label: string,
+		was: string,
+		done: (name: string) => void,
+	): JSX.Element => {
+		let cancelled = false;
+		return (
+			<ThemedInput
+				aria-label={`Rename ${label}`}
+				value={was}
+				ref={(el: HTMLInputElement) =>
+					queueMicrotask(() => {
+						el.focus();
+						el.select();
+					})
+				}
+				onKeyDown={(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => {
+					if (e.key === "Enter") {
+						e.preventDefault();
+						e.currentTarget.blur();
+					}
+					if (e.key === "Escape") {
+						cancelled = true;
+						e.currentTarget.blur();
+					}
+				}}
+				onBlur={(e: FocusEvent & { currentTarget: HTMLInputElement }) => {
+					const name = e.currentTarget.value.trim();
+					setRenaming(null);
+					if (!cancelled && name !== "" && name !== was) done(name);
+				}}
+			/>
+		);
+	};
+
+	/** A new role card on its own at the end, on the axis in view. */
+	const addRole = (): void => {
+		const [lo, hi] = domain();
+		const mid = Math.round((lo + hi) / 2000) * 1000;
+		const id = `role${seq++}`;
+		const r: Role = { id, name: "New role", heads: 1, pay: mid, start: mid, lo, hi, struck: false };
+		setCards([...cards(), { id: `solo-${id}`, name: r.name, solo: true, struck: false, roles: [r] }]);
+		remount();
+	};
+
+	/** Back to the starting state. */
+	const resetAll = (): void => {
+		setCards(cardsOf(props.start));
+		setSelected([]);
+		setDialog(null);
+		setRenaming(null);
+		remount();
+	};
+
+	/**
+	 * Move a role to another group, or out to a role card of its own (`""`)
+	 * placed right after the card it left. There is no group of one: a group
+	 * left with one role becomes that role's card, and one left with none
+	 * goes away (the prototype's moveRole).
+	 */
+	const moveRole = (fromId: string, rid: string, to: string): void => {
+		const from = cards().find((c) => c.id === fromId);
+		const moved = from?.roles.find((r) => r.id === rid);
+		if (from === undefined || moved === undefined) return;
+		const left = from.solo ? [] : from.roles.filter((r) => r.id !== rid);
+		const at = cards().indexOf(from);
+		const next = cards().flatMap((c): Card[] => {
+			if (c.id === fromId) {
+				const only = left[0];
+				if (left.length === 0 || only === undefined) return [];
+				if (left.length === 1)
+					return [{ id: `solo-${only.id}`, name: only.name, solo: true, struck: false, roles: [only] }];
+				return [{ ...c, roles: left }];
+			}
+			if (to !== "" && c.id === to) return [{ ...c, roles: [...c.roles, moved] }];
+			return [c];
+		});
+		const gone = left.length <= 1;
+		const placed =
+			to === ""
+				? [
+						...next.slice(0, at + (gone && !from.solo && left.length === 0 ? 0 : 1)),
+						{ id: `solo-${moved.id}`, name: moved.name, solo: true, struck: false, roles: [moved] },
+						...next.slice(at + (gone && !from.solo && left.length === 0 ? 0 : 1)),
+					]
+				: next;
+		setCards(placed);
+		if (gone || from.solo) remount();
+	};
 
 	const mapCard = (cid: string, fn: (c: Card) => Card): void => {
 		setCards(cards().map((c) => (c.id === cid ? fn(c) : c)));
@@ -225,9 +326,22 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				fill
 				nameWrap
 				readOnly={!editable()}
+				nameAction={{
+					label: `Rename ${r().name}`,
+					act: () => setRenaming(r().id),
+				}}
 				amount={k(r().heads * r().pay)}
 				footnote={r().heads > 1 ? `${r().heads} × ${k(r().pay)}` : ""}
 				subheader={
+					renaming() === r().id ? (
+						renameField(r().name, r().name, (name) =>
+							mapCard(c().id, (card) => ({
+								...card,
+								name: card.solo ? name : card.name,
+								roles: card.roles.map((q) => (q.id === r().id ? { ...q, name } : q)),
+							})),
+						)
+					) : (
 					<HeadCountInput
 						name={`heads-${r().id}`}
 						aria-label={`Heads in ${r().name}`}
@@ -238,6 +352,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 								mapRole(c().id, r().id, (q) => ({ ...q, heads: n }));
 						}}
 					/>
+					)
 				}
 				countAction={
 					<GlyphSlotGhostButton
@@ -303,16 +418,26 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				fill
 				nameWrap
 				readOnly
+				nameAction={{
+					label: `Rename ${c().name}`,
+					act: () => setRenaming(c().id),
+				}}
 				ruled={view.rolled}
 				amount={heads() === 0 ? "—" : k(totalOf(rs()))}
 				footnote={heads() === 0 ? "" : `${heads()} × ${k(avg())} avg`}
 				subheader={
+					renaming() === c().id ? (
+						renameField(c().name, c().name, (name) =>
+							mapCard(c().id, (card) => ({ ...card, name })),
+						)
+					) : (
 					<HeadCountText
 						aria-label={`Heads in ${c().name}`}
 						data-lone={heads() === 1 ? "" : undefined}
 					>
 						{heads()}
 					</HeadCountText>
+					)
 				}
 				flag={null}
 				changed={
@@ -430,7 +555,18 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 						Group {selected().length} roles
 					</SmallPrimaryButton>
 				</Show>
+				<RoundIconButton aria-label="Add a role" title="Add a role" onClick={addRole}>
+					<Icon name="plus" size="sm" />
+				</RoundIconButton>
+				<RoundIconButton
+					aria-label="Reset every change"
+					title="Reset every change"
+					onClick={resetAll}
+				>
+					<Icon name="refresh" size="sm" />
+				</RoundIconButton>
 			</ClusterRow>
+			<Show when={epoch() + 1} keyed>
 			<DialCardStrip
 				cards={cards()}
 				card={card}
@@ -443,6 +579,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 					low: k(domain()[0]),
 				}}
 			/>
+			</Show>
 			<Show when={editing()}>
 				{(e) => (
 					<RoleDetailsDialog
@@ -459,13 +596,20 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 							.map((c) => ({ id: c.id, name: c.name }))}
 						removed={e().r.struck}
 						onSave={(next) => {
-							mapRole(e().c.id, e().r.id, (q) => ({
-								...q,
-								name: next.name,
-								lo: next.min,
-								hi: next.max,
+							const from = e().c;
+							mapCard(from.id, (card) => ({
+								...card,
+								name: card.solo ? next.name : card.name,
+								roles: card.roles.map((q) =>
+									q.id === e().r.id
+										? { ...q, name: next.name, lo: next.min, hi: next.max }
+										: q,
+								),
 							}));
+							const fromGroup = from.solo ? "" : from.id;
+							const rid = e().r.id;
 							setDialog(null);
+							if (next.group !== fromGroup) moveRole(from.id, rid, next.group);
 						}}
 						onToggleRemoved={() => {
 							mapRole(e().c.id, e().r.id, (q) => ({ ...q, struck: !q.struck }));

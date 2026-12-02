@@ -92,4 +92,29 @@ describe("PayrollStripScreen", () => {
 			container.querySelector('input[aria-label="Heads in Field Technicians"]'),
 		).toBeNull();
 	});
+	it("renames a role in place: Enter keeps, Escape cancels, empty keeps", () => {
+		const { container } = render(() => <PayrollStripScreen start={start(0)} />);
+		const rename = (text: string, key: string) => {
+			fireEvent.click(screen.getByRole("button", { name: /^Rename / }));
+			const field = screen.getByRole("textbox", { name: /^Rename / });
+			fireEvent.input(field, { target: { value: text } });
+			fireEvent.keyDown(field, { key });
+			fireEvent.blur(field);
+		};
+		rename("Lead tech", "Enter");
+		expect(container.textContent).toContain("Lead tech");
+		rename("Nobody", "Escape");
+		expect(container.textContent).not.toContain("Nobody");
+		rename("   ", "Enter");
+		expect(container.textContent).toContain("Lead tech");
+	});
+
+	it("adds a role card from the header and resets every change", () => {
+		const { container } = render(() => <PayrollStripScreen start={start(0)} />);
+		fireEvent.click(screen.getByRole("button", { name: "Add a role" }));
+		expect(container.textContent).toContain("New role");
+		fireEvent.click(screen.getByRole("button", { name: "Reset every change" }));
+		expect(container.textContent).not.toContain("New role");
+		expect(container.textContent).toContain("Field tech");
+	});
 });
