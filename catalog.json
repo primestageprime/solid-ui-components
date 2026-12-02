@@ -817,7 +817,7 @@
     "showcase": null,
     "since": "v0.18.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1074
+    "line": 1111
   },
   {
     "name": "AppMain",
@@ -2277,7 +2277,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1090
+    "line": 1127
   },
   {
     "name": "CardSurface",
@@ -3190,7 +3190,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1133
+    "line": 1170
   },
   {
     "name": "ChipLabel",
@@ -3355,7 +3355,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1067
+    "line": 1104
   },
   {
     "name": "ClipFillBox",
@@ -3387,7 +3387,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 959
+    "line": 996
   },
   {
     "name": "ClipFillColumn",
@@ -3422,7 +3422,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 933
+    "line": 970
   },
   {
     "name": "ClipFillColumnFlush",
@@ -3457,7 +3457,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 944
+    "line": 981
   },
   {
     "name": "ClusterRow",
@@ -3545,7 +3545,7 @@
     "showcase": null,
     "since": "0.26.0",
     "file": "src/components/CollapsiblePanel/CollapsiblePanel.tsx",
-    "line": 66
+    "line": 69
   },
   {
     "name": "CollapsibleSection",
@@ -3714,7 +3714,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1077
+    "line": 1114
   },
   {
     "name": "CompactBucketQueue",
@@ -5955,7 +5955,7 @@
     "showcase": null,
     "since": "0.26.0",
     "file": "src/components/CollapsiblePanel/CollapsiblePanel.tsx",
-    "line": 145
+    "line": 149
   },
   {
     "name": "createConfirmationModal",
@@ -11755,6 +11755,41 @@
     "line": 90
   },
   {
+    "name": "DividedHeaderStack",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  gap: \"sm\",\n  style: {\n    padding: \"12px\",\n    \"border-bottom\": \"1px solid rgba(var(--sui-accent-rgb), 0.1)\",\n  },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "curried Stack variant (`gap: \"sm\"`, 12px padding, a faint accent line under it).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a list pane's header (jtf-ui `VesselCallPanel`).",
+    "notes": "DividedHeaderStack — the header block at the top of a side pane (a title, a filter row, a search field): 12px inset and a faint line under it, so the list below reads as separate. VesselCallPanel's header.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 688
+  },
+  {
     "name": "Divider",
     "depth": 1,
     "kind": "variant",
@@ -12622,7 +12657,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1143
+    "line": 1180
   },
   {
     "name": "EndLabels",
@@ -13307,7 +13342,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 692
+    "line": 729
   },
   {
     "name": "FillColumnFlush",
@@ -13342,7 +13377,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 702
+    "line": 739
   },
   {
     "name": "FillFullscreenBox",
@@ -13477,7 +13512,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1009
+    "line": 1046
   },
   {
     "name": "FillTextArea",
@@ -13543,7 +13578,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 987
+    "line": 1024
   },
   {
     "name": "FilterableTable",
@@ -13698,7 +13733,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 763
+    "line": 800
   },
   {
     "name": "FlagLineRow",
@@ -13733,7 +13768,7 @@
     "showcase": null,
     "since": "0.264.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1153
+    "line": 1190
   },
   {
     "name": "FlatThreadGroup",
@@ -14198,6 +14233,41 @@
     "since": "0.186.0",
     "file": "src/components/CashflowScrubChart/CashflowScrubChart.tsx",
     "line": 1039
+  },
+  {
+    "name": "FrostedStickyPaneHeader",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  gap: \"sm\",\n  style: { ...stickyPane, background: \"var(--sui-bg-secondary)\", \"backdrop-filter\": \"blur(8px)\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "FrostedStickyPaneHeader — StickyPaneHeader for a `transparent` ThreePanelLayout: the frame's own colour (--sui-bg-secondary) and an 8px blur, so content scrolling under it blurs instead of showing through, and no solid block sits on the frame's texture.",
+    "summarySource": "jsdoc",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": "FrostedStickyPaneHeader — StickyPaneHeader for a `transparent` ThreePanelLayout: the frame's own colour (--sui-bg-secondary) and an 8px blur, so content scrolling under it blurs instead of showing through, and no solid block sits on the frame's texture.",
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 717
   },
   {
     "name": "FullscreenBox",
@@ -14781,7 +14851,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1036
+    "line": 1073
   },
   {
     "name": "GrowCenterRow",
@@ -14816,7 +14886,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1044
+    "line": 1081
   },
   {
     "name": "GrowClusterRow",
@@ -14886,7 +14956,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 846
+    "line": 883
   },
   {
     "name": "GrowFillBox",
@@ -14918,7 +14988,7 @@
     "showcase": null,
     "since": "0.172.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 736
+    "line": 773
   },
   {
     "name": "GrowStack",
@@ -14953,7 +15023,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 870
+    "line": 907
   },
   {
     "name": "GrowthStrip",
@@ -15023,7 +15093,7 @@
     "showcase": null,
     "since": "0.115.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 882
+    "line": 919
   },
   {
     "name": "GrowWrapRow",
@@ -15058,7 +15128,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 967
+    "line": 1004
   },
   {
     "name": "GutteredFillStretchRow",
@@ -15093,7 +15163,7 @@
     "showcase": null,
     "since": "0.185.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1023
+    "line": 1060
   },
   {
     "name": "HalfFillColumn",
@@ -15130,7 +15200,7 @@
     "showcase": null,
     "since": "0.179.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 780
+    "line": 817
   },
   {
     "name": "HatchedProgressBar",
@@ -16072,7 +16142,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 321
+    "line": 322
   },
   {
     "name": "HUDTabs",
@@ -16164,6 +16234,32 @@
     "since": "0.265.0",
     "file": "src/components/Layout/variants.ts",
     "line": 297
+  },
+  {
+    "name": "IconLabel",
+    "depth": 2,
+    "kind": "composite",
+    "family": "IconLabel",
+    "tags": [
+      "shows:icon",
+      "shows:text",
+      "does:hover",
+      "role:inline"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composite (Depth 2, owns `IconLabel.css`; composes `Tooltip`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "an entity name with its type icon (a vessel and its type) in cards, headers and table cells.",
+    "notes": null,
+    "showcase": "#/icon-label",
+    "since": null,
+    "file": "src/components/IconLabel/IconLabel.tsx",
+    "line": 34
   },
   {
     "name": "IconOnlyButton",
@@ -16608,7 +16704,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1082
+    "line": 1119
   },
   {
     "name": "InlineChartErrorOverlay",
@@ -17988,7 +18084,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1098
+    "line": 1135
   },
   {
     "name": "LooseClusterRow",
@@ -18056,7 +18152,7 @@
     "showcase": null,
     "since": "0.238.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1108
+    "line": 1145
   },
   {
     "name": "LooseWrapRow",
@@ -18123,7 +18219,7 @@
     "showcase": null,
     "since": "0.177.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 799
+    "line": 836
   },
   {
     "name": "ManagedListSection",
@@ -19362,7 +19458,7 @@
     "showcase": null,
     "since": "0.116.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 855
+    "line": 892
   },
   {
     "name": "NoShrinkScrollBox",
@@ -19394,7 +19490,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 808
+    "line": 845
   },
   {
     "name": "NoteCard",
@@ -20193,7 +20289,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 833
+    "line": 870
   },
   {
     "name": "ParticipantNameLabel",
@@ -20560,7 +20656,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 826
+    "line": 863
   },
   {
     "name": "PinnedHeaderBox",
@@ -20592,7 +20688,7 @@
     "showcase": null,
     "since": "0.225.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 818
+    "line": 855
   },
   {
     "name": "PinnedStampedRow",
@@ -22402,7 +22498,7 @@
     "showcase": null,
     "since": "0.78.5",
     "file": "src/components/Layout/variants.ts",
-    "line": 908
+    "line": 945
   },
   {
     "name": "ScrollFillBox",
@@ -22469,7 +22565,7 @@
     "showcase": null,
     "since": "0.103.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 923
+    "line": 960
   },
   {
     "name": "ScrollList",
@@ -25549,6 +25645,41 @@
     "line": 27
   },
   {
+    "name": "StickyPaneHeader",
+    "depth": 0,
+    "kind": "variant",
+    "family": "Layout",
+    "tags": [
+      "shows:panel",
+      "does:layout",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "factory",
+    "variantOf": {
+      "factory": "createStack",
+      "overrides": "{\n  gap: \"sm\",\n  style: { ...stickyPane, background: \"var(--sui-bg-primary)\" },\n}"
+    },
+    "overrides": [
+      "gap",
+      "align",
+      "justify",
+      "fill",
+      "sizeMotion"
+    ],
+    "dataProps": "StackDataProps",
+    "summary": "Flex-column container. A `Stack` variant with `gap: \"sm\"`, `style: { ...stickyPane, background: \"var(--sui-bg-primary)\" }`.",
+    "summarySource": "synthesized",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Layout/variants.ts",
+    "line": 708
+  },
+  {
     "name": "StickyTable",
     "depth": 1,
     "kind": "variant",
@@ -27111,7 +27242,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1054
+    "line": 1091
   },
   {
     "name": "TightSpreadRow",
@@ -28079,7 +28210,7 @@
     "showcase": null,
     "since": "0.231.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 1125
+    "line": 1162
   },
   {
     "name": "UnderlineTabs",
@@ -28548,7 +28679,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 719
+    "line": 756
   },
   {
     "name": "ViolationBadge",
@@ -29076,7 +29207,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Layout/variants.ts",
-    "line": 1116
+    "line": 1153
   },
   {
     "name": "WindowStrip",
@@ -29255,7 +29386,7 @@
     "showcase": null,
     "since": "0.123.0",
     "file": "src/components/Layout/variants.ts",
-    "line": 901
+    "line": 938
   },
   {
     "name": "WrappedClusterRow",
