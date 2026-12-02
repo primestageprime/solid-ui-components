@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.272.0 — 2026-12-02
+
 ### Added
 
 - `AppBar` `nav.menuQuery`: while that media query matches, the nav is a hamburger menu at the bar's right end, each group's pages under its heading.
