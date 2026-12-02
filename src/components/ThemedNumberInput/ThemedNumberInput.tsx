@@ -103,6 +103,14 @@ interface ThemedNumberInputOwnProps {
    * often than it is typed.
    */
   stepper?: "column" | "sides";
+  /**
+   * `"headcount"` (the approved payroll prototype, owner 2026-12-02): a
+   * frameless right-aligned count whose frame and ▲▼ show on hover or focus,
+   * and whose value is hidden while it is a lone 1 — shown again on hover,
+   * on focus, or while an ancestor marked `data-reveal-host` is hovered or
+   * holds focus (a dial column). Omitted, the framed field.
+   */
+  look?: "headcount";
 }
 
 /** `ThemedNumberInput` combines the owned props with kobalte's forwarded root props. */
@@ -177,6 +185,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     "step",
     "stepFor",
     "stepper",
+    "look",
     "size",
   ]);
 
@@ -412,7 +421,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
   const fitted = () => local.maxValue !== undefined;
   const sides = () => local.stepper === "sides";
   const rootClass = () =>
-    `sui-number-input sui-number-input--${local.size ?? DEFAULT_SIZE}${fitted() ? " sui-number-input--fit" : ""}${sides() ? " sui-number-input--sides" : ""}`;
+    `sui-number-input sui-number-input--${local.size ?? DEFAULT_SIZE}${fitted() ? " sui-number-input--fit" : ""}${sides() ? " sui-number-input--sides" : ""}${local.look === "headcount" ? " sui-number-input--headcount" : ""}`;
   const maxWidth = (): string =>
     fitted()
       ? tightNumberWidth({
@@ -427,6 +436,9 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     <KobalteNumberField
       {...(rest as KobalteNumberFieldRootProps)}
       class={rootClass()}
+      data-lone={
+        local.look === "headcount" && local.value?.() === 1 ? "" : undefined
+      }
       style={{ "max-width": maxWidth() }}
       name={local.name}
       value={displayText()}

@@ -1,0 +1,37 @@
+// ============================================
+// ThemedNumberInput `look="headcount"` and the `HeadCountInput` variant (the
+// approved payroll prototype, owner 2026-12-02).
+// ============================================
+import { render } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
+import { describe, expect, it } from "vitest";
+import { HeadCountInput } from "../CurrencyInput";
+import { ThemedNumberInput } from "./ThemedNumberInput";
+
+describe("ThemedNumberInput headcount look", () => {
+  it("marks a lone 1 so it can hide until hover", () => {
+    const [heads, setHeads] = createSignal<number | undefined>(1);
+    const { container } = render(() => (
+      <HeadCountInput
+        name="heads"
+        aria-label="Heads"
+        value={heads}
+        onChange={setHeads}
+      />
+    ));
+    const root = container.querySelector(".sui-number-input");
+    expect(root?.classList.contains("sui-number-input--headcount")).toBe(true);
+    expect(root?.hasAttribute("data-lone")).toBe(true);
+    setHeads(3);
+    expect(root?.hasAttribute("data-lone")).toBe(false);
+  });
+
+  it("keeps the framed field without the look", () => {
+    const { container } = render(() => (
+      <ThemedNumberInput name="n" value={() => 1} />
+    ));
+    const root = container.querySelector(".sui-number-input");
+    expect(root?.classList.contains("sui-number-input--headcount")).toBe(false);
+    expect(root?.hasAttribute("data-lone")).toBe(false);
+  });
+});

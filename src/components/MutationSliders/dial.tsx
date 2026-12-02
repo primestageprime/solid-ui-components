@@ -283,6 +283,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       }
       ref={(el: HTMLElement) => (column = el)}
       data-pass-through={props.onToggle ? "" : undefined}
+      data-reveal-host=""
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusIn={() => setFocused(true)}

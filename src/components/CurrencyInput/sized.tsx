@@ -42,6 +42,18 @@ export const CountInput100 = curry<ThemedNumberInputProps>(ThemedNumberInput, {
   stepper: "sides",
 });
 
+/**
+ * A dial column's head count (the approved payroll prototype, owner
+ * 2026-12-02): up to 99, at least 1, frameless until hovered, a lone 1 hidden
+ * until its dial column is hovered or holds focus.
+ */
+export const HeadCountInput = curry<ThemedNumberInputProps>(ThemedNumberInput, {
+  maxValue: 99,
+  min: 1,
+  size: "sm",
+  look: "headcount",
+});
+
 /** Counts up to 9,999. */
 export const CountInput10K = curry<ThemedNumberInputProps>(ThemedNumberInput, {
   maxValue: 9_999,
