@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.267.0 — 2026-12-02
+
 ### Added
 
 - `Tabs` `size="compact"` (8px × 12px padding, 11px text). `GroupedChipPicker`'s group tabs use it.
