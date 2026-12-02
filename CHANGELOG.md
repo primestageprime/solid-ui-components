@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- A `Refresh the catalog` workflow (`.github/workflows/catalog-refresh.yml`) regenerates `catalog.json` and `catalog-index.md` on a pull request branch and pushes them. A stale catalog was the largest cause of CI failures (22 of 43 runs since 2026-09-30), and the pre-push hook that already refuses it cannot help a checkout that never ran `npm install`: `package.json`'s `prepare` is the only thing that sets `core.hooksPath`, so a fresh clone has no hook. It commits only when the two files really differ, skips its own commits by subject, skips fork pull requests, and never runs `git add -A`.
+
 ## 0.277.0 — 2026-12-02
 
 ### Added

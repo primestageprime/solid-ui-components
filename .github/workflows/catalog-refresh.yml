@@ -1,0 +1,181 @@
+name: Refresh the catalog
+
+# REGENERATES THE DERIVED INDEXES ON A PULL REQUEST BRANCH SO A HUMAN DOES NOT.
+#
+# WHY THIS EXISTS
+# ---------------
+# A stale `catalog.json` was the single largest cause of CI failures: 22 of the
+# 43 failed runs between 2026-09-30 and 2026-12-02. `catalog -- --check` is a
+# gate stage in EVERY tier, so `githooks/pre-push` already refuses it in 3.8s.
+# But the hook is wired by `core.hooksPath`, and `package.json`'s `prepare` is
+# the ONLY thing in this repo that sets it — verified: a fresh clone reports it
+# empty while `githooks/` sits on disk. A checkout that never ran `npm install`
+# has no hook at all, and nothing forces an install: apart from catalog.mjs,
+# the scripts an agent reaches for are plain node and run without dependencies.
+#
+# Every late-November catalog failure was a commit authored AND committed by
+# `Claude <noreply@anthropic.com>` — cloud sessions, with their own clone and
+# their own git config, not this repo's working copy. PR #313 spent two
+# `chore(catalog): regenerate` commits on one mistake.
+#
+# `catalog-index.md` is regenerated beside it because NO gate holds that one
+# fresh at all, and it ships to consumers inside the npm package.
+#
+# WHY A PAT AND NOT `GITHUB_TOKEN`
+# --------------------------------
+# A push authored by `GITHUB_TOKEN` does not trigger workflow runs. The fix
+# commit would land on the branch and the pull request would go on showing the
+# stale-catalog failure with nothing to re-run it. `release.yml` needs
+# `REPO_ACCESS_TOKEN` for the same reason, and the first step below fails
+# loudly by name when it is absent rather than surfacing an opaque 403 later.
+#
+# GUARDS AGAINST LOOPING, AND THERE ARE THREE
+# -------------------------------------------
+#   • It commits only when the two derived files really differ, so its own push
+#     leaves the next run nothing to do.
+#   • It skips a commit it wrote itself, by subject line, so a hand-edited
+#     branch cannot start a cycle through it either.
+#   • `concurrency` cancels an in-flight run when a second push arrives, so no
+#     run can push a catalog generated against a head that has moved.
+# A fork pull request is skipped outright: `pull_request` gives a fork no access
+# to the secret, so there would be nothing to do but fail.
+#
+# THE TOKEN APPEARS IN EXACTLY ONE STEP
+# -------------------------------------
+# The regeneration runs `scripts/catalog.mjs` from the PULL REQUEST BRANCH,
+# which is branch-controlled code. So the checkout persists no credential and
+# that step has an empty env; the PAT is supplied to the single `git push`
+# command, after the branch code has already run, and is never written to
+# `.git/config`. An admin token reaches the whole repository, which is more
+# than the push rights the branch author already holds, so the branch must
+# never be in a position to read it.
+#
+# WHAT IT DOES NOT DO
+# -------------------
+# It never touches `src/`, the manifest, or the changelog, and it never runs
+# `git add -A`. A stale catalog is a bookkeeping miss; everything else on the
+# branch is the author's.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-refresh-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    # Same-repository pull requests only — see the fork note above.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require REPO_ACCESS_TOKEN
+        env:
+          REFRESH_TOKEN: ${{ secrets.REPO_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$REFRESH_TOKEN" ]; then
+            echo "::error::Secret REPO_ACCESS_TOKEN is not set on this repository."
+            echo "The catalog refresh cannot run without it. It must be a Personal"
+            echo "Access Token with 'repo' and 'workflow' scope: a push by"
+            echo "GITHUB_TOKEN does not trigger workflow runs, so the fix commit"
+            echo "would never get a CI run and the pull request would keep"
+            echo "showing the stale-catalog failure."
+            echo "Add it at: Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "REPO_ACCESS_TOKEN is present."
+
+      - name: Check out the branch, not the merge commit
+        uses: actions/checkout@v5
+        with:
+          # `pull_request` checks out an ephemeral merge commit by default, and
+          # that cannot be pushed. Name the head branch so the commit below has
+          # somewhere to go. scripts/catalog.mjs reads the working tree and
+          # walks no history, so the default shallow fetch is enough.
+          ref: ${{ github.event.pull_request.head.ref }}
+          # NO credential is persisted, and the PAT is not used here. The
+          # regeneration step below runs scripts/catalog.mjs FROM THE PULL
+          # REQUEST BRANCH, so it runs branch-controlled code. Were the PAT
+          # in .git/config or in that step's env, that code could read an
+          # admin token whose scope is the whole repository — far more than
+          # the push rights the branch author already has. So the token
+          # appears in exactly one step, after the branch code has run.
+          persist-credentials: false
+
+      - name: Skip a commit this workflow wrote
+        id: selfcheck
+        env:
+          OWN_SUBJECT: "chore(catalog): regenerate the derived indexes"
+        run: |
+          SUBJECT=$(git log -1 --format=%s)
+          if [ "$SUBJECT" = "$OWN_SUBJECT" ]; then
+            echo "HEAD is this workflow's own regeneration — nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.selfcheck.outputs.skip == 'false'
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      # scripts/catalog.mjs imports from node_modules; scripts/catalog-index.mjs
+      # does not. `--ignore-scripts` keeps `prepare`'s full build out of it, the
+      # same bargain every ci.yml job makes (docs/adr/0007).
+      - name: Install dependencies
+        if: steps.selfcheck.outputs.skip == 'false'
+        run: npm ci --ignore-scripts
+
+      - name: Regenerate the derived indexes
+        if: steps.selfcheck.outputs.skip == 'false'
+        # Branch-controlled code runs HERE, with no credential in scope.
+        # Regenerate unconditionally and let git decide whether anything
+        # moved. `catalog -- --check` would gate catalog.json more cheaply,
+        # but it says nothing about catalog-index.md and needs the same
+        # install anyway — nothing to save and a file to miss.
+        run: |
+          npm run catalog
+          node scripts/catalog-index.mjs
+
+      - name: Commit and push if anything moved
+        if: steps.selfcheck.outputs.skip == 'false'
+        env:
+          REFRESH_TOKEN: ${{ secrets.REPO_ACCESS_TOKEN }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Only the two derived files. Never `git add -A`: nothing else on
+          # this branch belongs to this job.
+          git add catalog.json catalog-index.md
+          if git diff --cached --quiet; then
+            echo "Both derived indexes were already fresh — pushing nothing."
+            exit 0
+          fi
+          git commit -m "chore(catalog): regenerate the derived indexes"
+          # The credential is supplied for this one command and never written
+          # to .git/config. refs/heads/ explicitly: a tag sharing the
+          # branch's name would otherwise make the destination ambiguous.
+          AUTH=$(printf "x-access-token:%s" "$REFRESH_TOKEN" | base64 | tr -d "\n")
+          if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" \
+              push "https://github.com/$REPO" "HEAD:refs/heads/$HEAD_REF"; then
+            echo "Pushed a regenerated catalog to $HEAD_REF."
+            exit 0
+          fi
+          # The branch moved while this job ran. Do NOT rebase or force: that
+          # would carry a catalog generated against the old head onto new
+          # work, or drop the new work. Say what to run instead.
+          echo "::error::$HEAD_REF moved while the catalog was regenerating, so the push was refused."
+          echo "Nothing was changed on the branch. Regenerate it yourself:"
+          echo "    npm run catalog && node scripts/catalog-index.mjs"
+          echo "then commit catalog.json and catalog-index.md. Or push any"
+          echo "commit to the branch and this job runs again from the new head."
+          exit 1
