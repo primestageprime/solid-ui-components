@@ -298,6 +298,7 @@ export * from "./components/SplitQueueList";
 export * from "./components/BucketQueue";
 export * from "./components/GroupedBucketQueue";
 export * from "./components/SortableList";
+export * from "./components/AssigneeToggle";
 export * from "./components/ServiceHealthDot";
 export * from "./components/MutableList";
 // ActionList family — the ActionList Depth-3 list and its Depth-2 row. The

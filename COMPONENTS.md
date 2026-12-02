@@ -3019,3 +3019,6 @@ The renderers family is a set of small, composable components for displaying fie
   - **PersistentCountGroup** — `hideWhenEmpty={false}`: stays on the page as "Label (0)". Use for: a group whose absence would read as an error (Blocked).
   - **PendingCountGroup** — `icon="clock"`, hidden at zero. Use for: things waiting on a person.
   - **createCountGroup** — factory baking `icon` / `hideWhenEmpty`; `label`/`count`/`open`/`onToggle`/`children` stay runtime.
+
+## AssigneeToggle
+- **AssigneeToggle** — Atomic (Depth 1, owns `AssigneeToggle.css`). One person on one piece of work as a round button with three states: `off` (outlined), `asked` (dashed, "Adlai?"), `accepted` (filled). Key props: `name`, `state`, `onChange(next)`, `disabled`. The accessible name says the state. `nextAssigneeState(state)` is the cycle. Use for: asking and accepting people in a row of a ranked table or a details form. Not for: a two-state switch (`Toggle`), or showing people without a press (`Assignees`).

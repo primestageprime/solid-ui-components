@@ -13,6 +13,7 @@
 
 ### Added
 
+- **`AssigneeToggle`**: one person on one piece of work, off, asked or accepted (diddit #4725).
 - **`CalendarDayStack`**, **`CompactCalendarAccordion`** and **`CalendarLegend compact`**: the week calendar's phone form (diddit #4713). Centred block headings, one row per person with the name on the left and a list of one-line cards (none, one or several per block), the current ones filled left to right; a content-sized accordion with a solid accent Now pill; a legend of flat rectangles. `CalendarDayGrid`, `CalendarAccordion` and the plain legend are unchanged. Additive.
 - **`BottomTab.badge?`**: a count on a `BottomTabBar` tab's icon (none at 0 or absent, `99+` past 99; pure `badgeText`), also said in the tab's accessible name. The current tab gains a bar on its top edge (diddit #4704, the HUD's phone tabs). Additive.
 - **`TaskStatusRowTask.kind?`** — the consumer may state the row's `TaskKind`; when given it wins over the flag and the percent (`taskKind = task.kind ?? derivedTaskKind(task)`, `derivedTaskKind` newly exported), so the word, icon and duration line follow the consumer's own state: a task at 90% with nothing in flight and `kind: "todo"` reads `Not started` with no `running` text. Absent, every existing law holds. (diddit #4665, the #4663 finding.) Additive.

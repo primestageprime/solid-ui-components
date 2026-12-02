@@ -1000,6 +1000,33 @@
     "line": 10
   },
   {
+    "name": "AssigneeToggle",
+    "depth": 1,
+    "kind": "primitive",
+    "family": "AssigneeToggle",
+    "tags": [
+      "shows:button",
+      "shows:chip",
+      "does:toggle",
+      "data:enum",
+      "role:control"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Atomic (Depth 1, owns `AssigneeToggle.css`).",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "asking and accepting people in a row of a ranked table or a details form. Not for: a two-state switch (`Toggle`), or showing people without a press (`Assignees`).",
+    "notes": null,
+    "showcase": "#/assignee-toggle",
+    "since": "Unreleased",
+    "file": "src/components/AssigneeToggle/AssigneeToggle.tsx",
+    "line": 39
+  },
+  {
     "name": "AsyncProgress",
     "depth": null,
     "kind": "primitive",
@@ -15811,7 +15838,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 326
+    "line": 327
   },
   {
     "name": "HUDTabs",
