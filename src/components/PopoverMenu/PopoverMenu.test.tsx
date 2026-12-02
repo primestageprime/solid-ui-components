@@ -18,6 +18,34 @@ const openPanel = (container: HTMLElement) => {
 const headerEl = (): HTMLElement | null =>
   document.body.querySelector(".sui-popover-menu__header");
 
+describe("PopoverMenu footer slot", () => {
+  it("renders no footer element when footer is omitted", () => {
+    const { container } = render(() => (
+      <PopoverMenu trigger="Account" items={[...ITEMS]} onSelect={() => {}} />
+    ));
+    openPanel(container);
+    expect(document.body.querySelector(".sui-popover-menu__footer")).toBeNull();
+  });
+
+  it("renders the footer below the items, non-interactive and out of keyboard nav", () => {
+    const { container } = render(() => (
+      <PopoverMenu
+        trigger="Account"
+        footer={<span>ui v1.2.3</span>}
+        items={[...ITEMS]}
+        onSelect={() => {}}
+      />
+    ));
+    openPanel(container);
+    const footer = document.body.querySelector(".sui-popover-menu__footer") as HTMLElement;
+    expect(footer.textContent).toBe("ui v1.2.3");
+    expect(footer.getAttribute("role")).toBe("presentation");
+    expect(footer.hasAttribute("tabindex")).toBe(false);
+    const panel = document.body.querySelector(".sui-popover-menu__panel")!;
+    expect(panel.lastElementChild).toBe(footer);
+  });
+});
+
 describe("PopoverMenu header slot", () => {
   it("renders no header element when header is omitted", () => {
     const { container } = render(() => (

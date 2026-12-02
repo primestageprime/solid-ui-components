@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
+
 ## 0.278.0 — 2026-12-02
 
 ### Added
