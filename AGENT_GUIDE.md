@@ -948,8 +948,9 @@ resolves a name that was already undocumented) still needs
 `npm run health -- --update-baseline`, exactly as any other change would —
 the generator does not do this for you, because bare `--update-baseline` can
 only lower a ceiling and the caller should look at what moved first.
-`scripts/health-history.json` changes on every run either way; commit it
-alongside the generated component per the bullet above.
+`scripts/health-history.json` changes on every run either way, and is
+git-ignored telemetry as of 2026-12-02 — leave it alone, there is nothing to
+commit.
 
 `new:variant`'s `dev/` reference is a shared, generator-owned waiting room —
 `dev/showcases/generated-variants.tsx` — created and registered

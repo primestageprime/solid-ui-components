@@ -4,9 +4,8 @@ name: Auto-release
 #
 # The chain this joins, end to end:
 #
-#   PR merged to main
-#     → CI (ci.yml) runs on the merge commit
-#       → THIS WORKFLOW (workflow_run, CI succeeded, branch main)
+#   someone dispatches THIS WORKFLOW on main (see `on:` below for why it is
+#   no longer automatic)
 #         → scripts/release.mjs decides; if it says release it bumps the minor
 #           in package.json + package-lock.json and rolls CHANGELOG.md
 #         → commit `chore(release): X.Y.0`, tag vX.Y.0 AT THAT COMMIT'S SHA,
@@ -60,10 +59,21 @@ name: Auto-release
 # Unreleased content simply waits for the next merge that ships something.
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
-    branches: [main]
+  # MANUAL ONLY as of 2026-12-02 (the owner's call). This used to fire on
+  # every green CI run on `main`, which meant ONE MERGE MOVED `main` TWICE —
+  # the merge, then `chore(release)` — so every other open pull request went
+  # stale twice, and branch protection's strict checks made each of them
+  # merge `main` again and re-run CI. On 2026-12-02 `main` moved ten times
+  # between 18:24 and 21:12, about every nine minutes at its fastest, against
+  # a 5-to-7-minute CI run; four open PRs each needed the same mechanical
+  # resolution three times.
+  #
+  # Releases are a decision now, not a reflex. Ask whether one is owed:
+  #
+  #   npm run release:decide      # scripts/release.mjs --json, writes nothing
+  #
+  # then dispatch this workflow. `release.mjs` still refuses on its own terms:
+  # no shippable path changed, or nothing pending to release.
   workflow_dispatch:
 
 # One release at a time. Two concurrent runs would both read version N and both
@@ -75,11 +85,11 @@ concurrency:
 
 jobs:
   release:
-    # Same shape as publish.yml: a manual dispatch is deliberate and trusted, an
-    # automatic run must follow a CI run that actually passed.
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
+    # A dispatch can be fired from ANY ref. The `workflow_run` trigger's
+    # `branches: [main]` was what stopped a release being cut from a feature
+    # branch, so now that the dispatch is the only way in, say it outright.
+    # Cutting 0.N+1.0 from a feature branch would tag code `main` never had.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
