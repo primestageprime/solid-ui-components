@@ -7,6 +7,10 @@
 - `AddDialStack` takes its card's full height (`height: 100%`, `align-self: stretch`). In a rolled-out strip card, the dashed rule now runs from the card's top to the bottom edge of the dials beside it at any strip height, and the plus sits at its vertical middle. Before, the column stopped short of the card's bottom.
 - `HeadCountInput` and `HeadCountText` are 20px tall (were 18px), and the ▲▼ draw their chevrons at the stepper's own 12px, so both arrows show whole and take a click. The strip's head-count row (`STRIP_COUNT_ROW`, `StripCountRow`) is 20px, so a dial in a `DialCardStrip` starts 2px lower; `StripCountActionBox` centres an 18px button in the row. `BuilderBoard` keeps its 384px bottom-half floor: the dial it keeps there is 156px (was 158px).
 
+### Added
+
+- `MutationDial` `nameEditor`: an editor in place of the name text, in the same name row, so the head count never moves or hides. Pass it while a rename is open, `null` otherwise. New curried `NameInput` variants for it: `DialNameInput` (16px tall, 13px, weight 600, centred, accent border; it takes focus with its text selected) and `StrongDialNameInput` (the same at weight 700, for a group). `NameInput` gains `look` and `autoSelect`, and now passes its field to a `ref`. Enter, Escape, blur and an empty name stay the consumer's logic.
+
 ## 0.278.0 — 2026-12-02
 
 ### Changed

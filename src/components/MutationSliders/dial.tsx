@@ -11,7 +11,8 @@
 //   • the dial itself      → `MarkedSlider` (Depth 1, owns MarkedSlider.css,
 //                            owns the Kobalte root and the SVG overlay)
 //   • the name toggle      → `PressableLabelButton` + `DialNameLabel`, on a
-//                            `NameSlotRow` with any `headerAction` after it
+//                            `NameSlotRow` with any `headerAction` after it;
+//                            the consumer's `nameEditor` in its place
 //   • the count slot       → `CountSlotBox` around the consumer's `subheader`
 //   • the readouts         → the muted lines (`EllipsisMonoMeta` /
 //                            `ReservedEllipsisMonoMeta`) ABOVE the amount
@@ -278,7 +279,11 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         component={nameRow()}
         data-strip-name-row={props.fill === true ? "" : undefined}
       >
-        {name()}
+        {/* A rename takes the name's place in the same row (`nameEditor`),
+            so nothing under it moves. */}
+        <Show when={props.nameEditor != null} fallback={name()}>
+          {props.nameEditor}
+        </Show>
         {props.headerAction}
       </Dynamic>
       <Show when={props.note !== undefined}>
