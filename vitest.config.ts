@@ -51,6 +51,32 @@ export default defineConfig({
     conditions: ["development", "browser"],
   },
   test: {
+    // vmForks, not the default forks pool (2026-12-02). jsdom construction was
+    // the dominant cost: the environment bucket is 270s summed across about 462
+    // jsdom files. A vm pool builds the environment ONCE PER WORKER and runs
+    // each file in a fresh vm context inside it, which takes that bucket to 10s.
+    //
+    // MEASURED, same tree and same transform-cache state, load 6 to 12:
+    //   vmForks   50.9s and 54.6s wall   environment 10s
+    //   forks     86.5s wall             environment 270s
+    // All 7005 tests pass under both.
+    //
+    // A FIRST MEASUREMENT SAID THE OPPOSITE and was wrong: vmForks ran first on
+    // a COLD transform cache and forks second on a warm one, which showed import
+    // at 468s against 126s and made vmForks look 14% slower. If you re-measure,
+    // warm the cache first or alternate the order.
+    //
+    // vmForks and NOT vmThreads: threads share one V8 heap, so every worker's
+    // DOM accumulates in it. Forks keep process isolation, which the default
+    // pool already gave, so this changes one thing rather than two. Worker count
+    // scales with cores, so a 2-core runner holds far less than an 8-core laptop.
+    //
+    // `isolate` stays on. `--no-isolate` was faster still and broke 24 files on
+    // state leaks, which is removing isolation rather than caching it.
+    //
+    // COVERAGE OPTS BACK OUT: a vm pool cannot run with --coverage, so
+    // package.json's `test:coverage` passes `--pool=forks`.
+    pool: "vmForks",
     environment: "jsdom",
     globals: true,
     include: [

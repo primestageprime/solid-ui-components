@@ -96,6 +96,19 @@ on:
   # break together, and only the queue tests them in sequence.
   merge_group:
 
+# Cancel a superseded PULL REQUEST run. Without this a force-push leaves the
+# old run burning minutes and holding a runner slot, which also delays the new
+# one. Added 2026-12-02; this file had no concurrency block.
+#
+# ONLY for pull requests. A cancelled CI run on `main` has a conclusion of
+# `cancelled`, not `success`, and publish.yml triggers on `workflow_run` with
+# `success` — so cancelling on main SKIPS THE PUBLISH. Its own header records
+# that happening: 0.163.0 and 0.164.0 never published. `merge_group` runs are
+# not cancelled either, for the same reason: the queue needs its verdict.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -115,13 +128,8 @@ jobs:
       # else in this file is seconds to a minute. So coverage was the whole
       # pull-request latency.
       #
-      # A faster vitest pool was tried and REJECTED on measurement, 2026-12-02.
-      # `vmForks` builds jsdom once per worker instead of once per file and cut
-      # the environment bucket from 422s to 30s — but import went 159s to 468s
-      # and transform 34s to 120s, because vm contexts do not share the module
-      # registry. Wall time was 139s against 121s for the default `forks`, and
-      # `forks` won while running under HIGHER load. Do not re-propose it from
-      # the environment figure alone.
+      # The plain run uses the vmForks pool (vitest.config.ts), which cannot be
+      # combined with coverage — another reason the two cannot share a step.
       - run: npm test
       # Coverage is the only thing that can MEASURE `componentsNeverExecuted`,
       # so it still has to run — just not on the path a human waits on. It
