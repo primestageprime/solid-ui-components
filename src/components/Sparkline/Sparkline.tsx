@@ -13,7 +13,7 @@
 // and typical band matter as well as its shape, see DistributionSparkline.
 // ============================================
 import { type Component, type JSX, Show, mergeProps, splitProps } from "solid-js";
-import { filter } from "../../fn";
+import { filter, join } from "../../fn";
 import "./Sparkline.css";
 
 export type SparklineMode = "line" | "sawtooth";
@@ -57,6 +57,15 @@ export interface SparklineProps
    * presentational override: curry it (`AreaSparkline`).
    */
   area?: boolean;
+  /**
+   * The number of LEADING values that are derived (computed, not measured).
+   * Line mode only. Default 0. Those values draw as a dashed line in the
+   * muted text colour; the rest draw solid. The two parts join where value
+   * `derivedCount - 1` meets value `derivedCount`, so the line has no gap.
+   * A count of 0 or less draws all solid; a count of `values.length` or more
+   * draws all dashed.
+   */
+  derivedCount?: number;
 }
 
 /** The values and the levels, so the scale holds every rule on the rect. */
@@ -120,6 +129,15 @@ function sawtoothPoints(v: number[], w: number, h: number): string {
   return pts.join(" ");
 }
 
+/** `n` as a whole count in 0..max. */
+const clampCount = (n: number, max: number): number => Math.min(Math.max(Math.trunc(n), 0), max);
+
+/** The points string cut to point indexes [from, to). */
+const pointsBetween = (pts: string, from: number, to?: number): string => {
+  const all = pts.split(" ");
+  return join(" ", all.slice(from, to));
+};
+
 /** The viewBox width of a `width="fill"` strip; the svg stretches it to the container. */
 const FILL_VIEW_WIDTH = 100;
 
@@ -137,6 +155,7 @@ export const Sparkline: Component<SparklineProps> = (props) => {
     "floorColor",
     "goalColor",
     "area",
+    "derivedCount",
   ]);
 
   /** A "fill" strip draws on a 100-unit viewBox that the svg stretches to its box. */
@@ -156,6 +175,19 @@ export const Sparkline: Component<SparklineProps> = (props) => {
     return mode() === "sawtooth"
       ? sawtoothPoints(v, w(), h())
       : linePoints(v, w(), h(), levels());
+  };
+
+  /** How many leading values are derived, clamped to 0..values.length. */
+  const derived = (): number =>
+    mode() === "line" ? clampCount(local.derivedCount ?? 0, (local.values ?? []).length) : 0;
+  /** The dashed part: values 0..derived-1. Null when it holds under two points. */
+  const derivedPoints = (): string | null =>
+    derived() > 1 ? pointsBetween(points(), 0, derived()) : null;
+  /** The solid part: from the last derived value on, so it meets the dashed part. Null when all derived. */
+  const solidPoints = (): string | null => {
+    const d = derived();
+    if (d === 0) return points();
+    return d >= (local.values ?? []).length ? null : pointsBetween(points(), d - 1);
   };
 
   const stroke = () => local.color ?? "var(--sui-accent)";
@@ -226,11 +258,22 @@ export const Sparkline: Component<SparklineProps> = (props) => {
             <polygon class="sui-sparkline__area" points={pts()} fill={stroke()} />
           )}
         </Show>
-        <polyline
-          class="sui-sparkline__line"
-          points={points()}
-          stroke={stroke()}
-        />
+        <Show when={derivedPoints()}>
+          {(pts) => (
+            <polyline
+              class="sui-sparkline__line sui-sparkline__line--derived"
+              points={pts()}
+              stroke={stroke()}
+            />
+          )}
+        </Show>
+        <Show when={solidPoints() !== null}>
+          <polyline
+            class="sui-sparkline__line"
+            points={solidPoints() ?? ""}
+            stroke={stroke()}
+          />
+        </Show>
         <Show when={endDot()}>
           {(d) => (
             <circle
