@@ -21335,7 +21335,7 @@
     "useFor": "the HUD queue item's reply box and any inline answer with a destructive cancel.",
     "notes": "ReplyComposer — three rows at rest. The HUD queue item's reply box.",
     "showcase": null,
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/ReplyComposer/variants.ts",
     "line": 9
   },
@@ -25138,7 +25138,7 @@
     "useFor": null,
     "notes": "StickyFooterBox — sticks to the bottom of its SCROLL container (`position: sticky; bottom: 0`): the HUD reply composer under a scrolling item body (diddit #4632). Opaque on the secondary background so the body slides under it. Distinct from `PinnedFooterBox`, which is the fixed foot of a flex column and does not scroll with anything.",
     "showcase": null,
-    "since": null,
+    "since": "Unreleased",
     "file": "src/components/Layout/variants.ts",
     "line": 353
   },
