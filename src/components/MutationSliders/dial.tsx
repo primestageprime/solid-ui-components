@@ -194,13 +194,16 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
   createEffect(() => {
     if (!hovered() && !focused()) return;
     const later = () => queueMicrotask(sync);
-    const events = ["pointermove", "pointerdown", "focusin", "keydown"];
-    events.forEach((name) => document.addEventListener(name, later, true));
-    onCleanup(() =>
-      events.forEach((name) =>
-        document.removeEventListener(name, later, true),
-      ),
-    );
+    document.addEventListener("pointermove", later, true);
+    document.addEventListener("pointerdown", later, true);
+    document.addEventListener("focusin", later, true);
+    document.addEventListener("keydown", later, true);
+    onCleanup(() => {
+      document.removeEventListener("pointermove", later, true);
+      document.removeEventListener("pointerdown", later, true);
+      document.removeEventListener("focusin", later, true);
+      document.removeEventListener("keydown", later, true);
+    });
   });
   /** A linked dial always shows its link — it is the group's visible mark. */
   const showLink = (): boolean =>
