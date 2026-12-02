@@ -53,3 +53,12 @@
 .surface--shadow {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
+
+/* A row surface with a stated height (`StripDialCardSurface`) hands that
+   height to its inner Row, so columns that fill (MutationDial `fill`) reach
+   the card's bottom edge. With no stated height, 100% of auto is auto: an
+   idle row card is unchanged. Height only; the arrangement stays the Row's. */
+.surface--dir-row > .row {
+  height: 100%;
+  min-height: 0;
+}
