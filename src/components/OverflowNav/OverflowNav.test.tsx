@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, fireEvent, cleanup } from "@solidjs/testing-library";
-import { OverflowNav, createOverflowNav } from "./OverflowNav";
+import { OverflowNav, createOverflowNav, overflowNavMenuRows } from "./OverflowNav";
 import { type FakeSizer, installFakeSizer } from "../../test-utils/fakeSizer";
 
 // jsdom reports offsetWidth=0 / clientWidth=0: every item measures 0, which
@@ -292,3 +292,42 @@ describe("OverflowNav justify", () => {
     expect(container.firstElementChild!.className).toContain("row--justify-center");
   });
 });
+
+describe("OverflowNav groups", () => {
+  const items = (onNox: () => void) => [
+    { id: "calls", label: "Vessel Calls", active: false },
+    {
+      id: "reports",
+      label: "Reports",
+      children: [
+        { id: "fortnight", label: "Fortnight" },
+        { id: "nox", label: "NOx Report", active: true, onClick: onNox },
+      ],
+    },
+  ];
+
+  it("draws a group as a drop-down, active when a child is active", () => {
+    const { container } = render(() => <OverflowNav items={items(() => {})} />);
+    const trigger = container.querySelector("[data-nav-group=reports] button") as HTMLElement;
+    expect(trigger.textContent).toContain("Reports");
+    expect(trigger.className).toMatch(/sui-popover-menu__trigger--active/);
+  });
+
+  it("choosing a child in the drop-down fires the child's onClick", () => {
+    const onNox = vi.fn();
+    const { container } = render(() => <OverflowNav items={items(onNox)} />);
+    fireEvent.click(container.querySelector("[data-nav-group=reports] button") as HTMLElement);
+    const row = Array.from(document.body.querySelectorAll('[role="menuitem"]')).find((r) => r.textContent?.includes("NOx")) as HTMLElement;
+    fireEvent.click(row);
+    expect(onNox).toHaveBeenCalledTimes(1);
+  });
+
+  it("the kebab lists a group's children under the group's label", () => {
+    expect(overflowNavMenuRows(items(() => {})).map((r) => `${r.group ?? "-"}:${r.item.id}`)).toEqual([
+      "-:calls",
+      "Reports:fortnight",
+      "Reports:nox",
+    ]);
+  });
+});
+

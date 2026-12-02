@@ -819,7 +819,7 @@
     "showcase": "#/app-bar",
     "since": "0.225.0",
     "file": "src/components/AppBar/AppBar.tsx",
-    "line": 77
+    "line": 84
   },
   {
     "name": "AppHeader",
@@ -7628,7 +7628,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/OverflowNav/OverflowNav.tsx",
-    "line": 360
+    "line": 440
   },
   {
     "name": "createPaceProjectionChart",
@@ -21415,7 +21415,7 @@
     "showcase": "#/popover-menu",
     "since": "v0.19.0",
     "file": "src/components/PopoverMenu/PopoverMenu.tsx",
-    "line": 101
+    "line": 127
   },
   {
     "name": "PopoverSurface",
@@ -22582,7 +22582,7 @@
     "showcase": "#/popover-menu",
     "since": "0.225.0",
     "file": "src/components/PopoverMenu/PopoverMenu.tsx",
-    "line": 330
+    "line": 365
   },
   {
     "name": "RingChart",

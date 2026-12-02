@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.268.0 — 2026-12-02
+
+### Added
+
+- Nav groups. `AppBar` and `OverflowNav` items take `children`: a drop-down in the bar, and a headed section in the kebab.
+- `PopoverMenu` items take `group` (a heading over each run of one group). `PopoverMenu` takes `triggerStyle="nav"` and `triggerActive`.
+
+## 0.267.0 — 2026-12-02
+
 ### Added
 
 - `Tabs` `size="compact"` (8px × 12px padding, 11px text). `GroupedChipPicker`'s group tabs use it.

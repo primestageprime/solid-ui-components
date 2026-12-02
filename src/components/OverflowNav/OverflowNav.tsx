@@ -20,6 +20,9 @@
 // change, and once web fonts settle (G16: widths cached once went stale, so a
 // narrowed nav kept every tab inline; a 0px container never folded at all).
 //
+// Groups: an item with `children` is a drop-down (a nav-styled PopoverMenu)
+// inline, and a headed section of its children in the kebab.
+//
 // Two optional extras:
 // - Closable items (`closable: true` + the nav's `onClose(id)`) render
 //   a trailing close button beside the NavLink. Closing is the app's
@@ -47,7 +50,7 @@ import { TightNoShrinkClusterRow } from "../Layout/variants";
 import { Button } from "../Button/Button";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { observeSize } from "../../internal/dom/observeSize";
-import { map, find, some } from "../../fn";
+import { map, flatMap, find, some } from "../../fn";
 import { overflowNavVisibleCount } from "./fold";
 
 export interface OverflowNavItem {
@@ -71,7 +74,33 @@ export interface OverflowNavItem {
    * kebab row selects, it never closes. No effect without `onClose`.
    */
   closable?: boolean;
+  /**
+   * A GROUP: the item is a drop-down of these items, not a link. Inline it is
+   * a nav-styled `PopoverMenu`, drawn active when it or a child is active.
+   * In the kebab its children list under a heading with its label. Choosing a
+   * child fires that child's `onClick` (or follows its `href`). One level only.
+   */
+  children?: OverflowNavItem[];
 }
+
+/** An item with no children is a link; one with children is a group. */
+const isGroup = (item: OverflowNavItem): item is OverflowNavItem & { children: OverflowNavItem[] } =>
+  (item.children?.length ?? 0) > 0;
+
+/**
+ * Every item that a menu row can choose: links as they are, and each group's
+ * children with the group's label as their `group`. The kebab lists these.
+ */
+export const overflowNavMenuRows = (
+  items: readonly OverflowNavItem[],
+): { item: OverflowNavItem; group?: string }[] =>
+  flatMap(
+    (item: OverflowNavItem) =>
+      isGroup(item)
+        ? map((child: OverflowNavItem) => ({ item: child, group: item.label }), item.children)
+        : [{ item }],
+    items,
+  );
 
 export interface OverflowNavProps {
   /** Items to render inline; any that don't fit spill into the kebab. */
@@ -210,7 +239,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
   createEffect(() => {
     // Labels, badges and closability change an item's width; the kebab's
     // presence changes the budget. Reading them subscribes to them.
-    map((item) => [item.label, item.badge, item.closable], props.items);
+    map((item) => [item.label, item.badge, item.closable, item.children?.length], props.items);
     explicitOverflow().length;
     remeasureAll();
   });
@@ -240,22 +269,35 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
     if (spill.length === 0) return null;
     // Carry `active` so a collapsed tab keeps its selected mark in the menu.
     return map(
-      (item) => ({ id: item.id, label: item.label, active: item.active }),
-      spill,
+      (row: { item: OverflowNavItem; group?: string }) => ({
+        id: row.item.id,
+        label: row.item.label,
+        active: row.item.active,
+        group: row.group,
+      }),
+      overflowNavMenuRows(spill),
     ) as [PopoverMenuItem, ...PopoverMenuItem[]];
   };
 
-  const handleMenuSelect = (id: string) => {
-    const item =
-      find((x) => x.id === id, props.items) ??
-      find((x) => x.id === id, explicitOverflow());
-    if (!item) return;
+  /** A link, or a group's child, by id: what a menu row chose. */
+  const chosen = (id: string): OverflowNavItem | undefined =>
+    find(
+      (row: { item: OverflowNavItem }) => row.item.id === id,
+      overflowNavMenuRows([...props.items, ...explicitOverflow()]),
+    )?.item;
+
+  const follow = (item: OverflowNavItem) => {
     if (item.onClick) {
       item.onClick();
     } else if (item.href) {
-      // Replicate anchor activation for keyboard / programmatic selection from the menu.
       window.location.href = item.href;
     }
+  };
+
+  const handleMenuSelect = (id: string) => {
+    const item = chosen(id);
+    // Replicate anchor activation for keyboard / programmatic selection from the menu.
+    if (item) follow(item);
   };
 
   return (
@@ -286,10 +328,16 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
               {item.label}
             </NavLink>
           );
+          const group = () =>
+            isGroup(item) ? (
+              <GroupMenu item={item} ref={setRef} onChoose={follow} />
+            ) : (
+              link(setRef)
+            );
           return (
             <Show
-              when={item.closable && props.onClose}
-              fallback={link(setRef)}
+              when={item.closable && props.onClose && !isGroup(item)}
+              fallback={group()}
             >
               <TightNoShrinkClusterRow ref={setRef} data-closable-item={item.id}>
                 {link()}
@@ -323,6 +371,38 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
         )}
       </Show>
     </Row>
+  );
+};
+
+/**
+ * A group inline: a nav-styled drop-down of its children. The wrapper span is
+ * what the fold measures. Active when the group or any child is active.
+ */
+const GroupMenu: Component<{
+  item: OverflowNavItem & { children: OverflowNavItem[] };
+  ref: (el: HTMLElement) => void;
+  onChoose: (item: OverflowNavItem) => void;
+}> = (props) => {
+  const active = () => props.item.active === true || some((c: OverflowNavItem) => c.active === true, props.item.children);
+  return (
+    <TightNoShrinkClusterRow ref={props.ref} data-nav-group={props.item.id}>
+      <PopoverMenu
+        trigger={props.item.label}
+        triggerStyle="nav"
+        triggerActive={active()}
+        align="left"
+        items={
+          map(
+            (c: OverflowNavItem) => ({ id: c.id, label: c.label, active: c.active }),
+            props.item.children,
+          ) as [PopoverMenuItem, ...PopoverMenuItem[]]
+        }
+        onSelect={(id: string) => {
+          const child = find((c: OverflowNavItem) => c.id === id, props.item.children);
+          if (child) props.onChoose(child);
+        }}
+      />
+    </TightNoShrinkClusterRow>
   );
 };
 
