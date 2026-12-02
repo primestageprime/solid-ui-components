@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.279.0 — 2026-12-02
+
 ### Added
 
 - `ExcursionMarks`, a Chart slot: a small triangle just outside the plot where a line leaves a held y domain and where it comes back. Two triangles that would overlap draw as one in the middle. The pure steps are `excursions` and `mergeOverlapping`.
