@@ -14,7 +14,7 @@
 }
 
 .sui-accordion__section {
-  --sui-accordion-tone: var(--sui-accent);
+  --sui-accordion-tone: var(--sui-tone-accent, var(--sui-accent));
   display: flex;
   flex-direction: column;
   flex: 0 0 auto;
@@ -28,18 +28,21 @@
 
 /* The tone is a theme token chosen by class; no inline colour. `now` is the
    theme's single "now" colour (--sui-now, hud.css), the one accent the HUD
-   week calendar keeps when everything else is grey (diddit 4678). */
+   week calendar keeps when everything else is grey (diddit 4678). The status
+   tones are state paint, so they go through the ADR 0013 --sui-tone-* tokens
+   (diddit #4687): at rest a success section is a shade of the foreground, not
+   the brand green; under data-sui-color="on" it is the hue again. */
 .sui-accordion__section--now {
   --sui-accordion-tone: var(--sui-now, var(--sui-accent));
 }
 .sui-accordion__section--success {
-  --sui-accordion-tone: var(--sui-success);
+  --sui-accordion-tone: var(--sui-tone-success, var(--sui-success));
 }
 .sui-accordion__section--warning {
-  --sui-accordion-tone: var(--sui-warning);
+  --sui-accordion-tone: var(--sui-tone-warning, var(--sui-warning));
 }
 .sui-accordion__section--danger {
-  --sui-accordion-tone: var(--sui-danger);
+  --sui-accordion-tone: var(--sui-tone-danger, var(--sui-danger));
 }
 .sui-accordion__section--client-1 {
   --sui-accordion-tone: var(--sui-client-1);
