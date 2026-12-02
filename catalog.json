@@ -8516,7 +8516,7 @@
     "showcase": "#/role-details-dialog",
     "since": null,
     "file": "src/components/RoleDetailsDialog/RoleDetailsDialog.tsx",
-    "line": 243
+    "line": 252
   },
   {
     "name": "createRow",
@@ -23371,7 +23371,7 @@
     "showcase": "#/role-details-dialog",
     "since": "0.269.0",
     "file": "src/components/RoleDetailsDialog/RoleDetailsDialog.tsx",
-    "line": 283
+    "line": 292
   },
   {
     "name": "RoundIconButton",
