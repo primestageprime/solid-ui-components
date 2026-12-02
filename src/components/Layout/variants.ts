@@ -211,11 +211,12 @@ export const TallStripNameRow: Component<RowDataProps> = createRow({
   }),
 });
 
-// StripCountRow — the head-count row: 18px, 2px below the name and pulled 5px
+// StripCountRow — the head-count row: 20px, 2px below the name and pulled 5px
 // into the dial's top inset. Its two slots are placed against the dial's
 // line, the column's centre: the count field ENDS `HEAD_ONES_CENTER` right
 // of it, so its ones digit sits on the line, and the action slot (the split
-// button) starts `HEAD_ACTION_GAP` after the field.
+// button) starts `HEAD_ACTION_GAP` after the field, 1px down, so an 18px
+// button sits at the row's middle.
 export const StripCountRow: Component<BoxDataProps> = createBox({
   style: {
     position: "relative",
@@ -238,9 +239,9 @@ export const StripCountFieldBox: Component<BoxDataProps> = createBox({
 export const StripCountActionBox: Component<BoxDataProps> = createBox({
   style: {
     position: "absolute",
-    top: "0",
+    top: "1px",
     left: `calc(50% + ${HEAD_ONES_CENTER + HEAD_ACTION_GAP}px)`,
-    height: `${STRIP_COUNT_ROW}px`,
+    height: `${STRIP_COUNT_ROW - 2}px`,
   },
 });
 
@@ -339,7 +340,12 @@ export const RuledDialStack: Component<StackDataProps> = createStack({
 
 // AddDialStack — the narrow column at the end of a card of dials that adds
 // one more: 56px, centred, a dashed rule on its left, its buttons stacked at
-// the sm gap (the payroll role-card mockup's add panel, 2026-11-30).
+// the sm gap (the payroll role-card mockup's add panel, 2026-11-30). It
+// takes the card's full height (Peter, 2026-12-02): the dashed rule runs from
+// the card's top to the bottom edge of the dials beside it, at any strip
+// height, and the buttons sit at its vertical middle. `height: 100%` holds
+// inside a `SlideReveal` in a `StripDialCardSurface`, the same as
+// `FillDialStack`.
 export const AddDialStack: Component<StackDataProps> = createStack({
   align: "center",
   justify: "center",
@@ -347,9 +353,11 @@ export const AddDialStack: Component<StackDataProps> = createStack({
   style: {
     width: "56px",
     "min-width": "56px",
+    height: "100%",
     padding: "14px 8px",
     "box-sizing": "border-box",
     flex: "none",
+    "align-self": "stretch",
     "border-left": "1px dashed var(--sui-border)",
   },
 });
