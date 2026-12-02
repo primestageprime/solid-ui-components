@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { boardCellKey, boardTick, boardTime } from "./boardCell";
+import {
+  boardCellFromKey,
+  boardCellKey,
+  boardTick,
+  boardTime,
+} from "./boardCell";
 
 const DAYS = [{ key: "mon" }, { key: "tue" }, { key: "wed" }];
 const BLOCKS = [{ key: "am" }, { key: "pm" }];
 const NOW = { day: "tue", block: "am" };
-const at = (day: string, block: string, now: typeof NOW | null = NOW) => boardTime(DAYS, BLOCKS, now, { day, block });
+const at = (day: string, block: string, now: typeof NOW | null = NOW) =>
+  boardTime(DAYS, BLOCKS, now, { day, block });
 
 describe("boardTime", () => {
   it("has exactly one now, with everything before it past and after it future", () => {
@@ -28,5 +34,12 @@ describe("boardTick", () => {
 });
 
 it("boardCellKey never joins two different cells", () => {
-  expect(boardCellKey({ day: "a|b", block: "c", lane: "d" })).not.toBe(boardCellKey({ day: "a", block: "b|c", lane: "d" }));
+  expect(boardCellKey({ day: "a|b", block: "c", lane: "d" })).not.toBe(
+    boardCellKey({ day: "a", block: "b|c", lane: "d" }),
+  );
+});
+
+it("boardCellFromKey gives back the cell, whatever is in its keys", () => {
+  const cell = { day: "2026-12-02", block: 'a"|b', lane: "Sara, [x]" };
+  expect(boardCellFromKey(boardCellKey(cell))).toEqual(cell);
 });

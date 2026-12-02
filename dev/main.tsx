@@ -1000,7 +1000,7 @@ const items: Item[] = [
     id: "ranked-table",
     label: "RankedTable",
     component: RankedTableShowcase,
-    tags: ["depth:1", "list", "data", "container"],
+    tags: ["depth:2", "list", "data", "container"],
   },
   {
     id: "assignee-toggle",

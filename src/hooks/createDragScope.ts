@@ -64,6 +64,51 @@ export const containsPoint = (
   point.y >= rect.top &&
   point.y <= rect.bottom;
 
+/** Within this many px of the scroller's top or bottom edge, a drag scrolls it. */
+const EDGE_PX = 48;
+const SCROLL_PX = 12;
+
+/** Px to scroll per frame for a pointer at `y`: negative up, 0 in the middle. */
+export const edgeScroll = (
+  y: number,
+  edges: { top: number; bottom: number },
+): number => {
+  if (y < edges.top + EDGE_PX) return -SCROLL_PX;
+  return y > edges.bottom - EDGE_PX ? SCROLL_PX : 0;
+};
+
+const pageScroller = (): Element =>
+  document.scrollingElement ?? document.documentElement;
+
+/** Every ancestor that scrolls up and down, nearest first, then the page. */
+const scrollersOf = (from: Element | null): Element[] => {
+  const found: Element[] = [];
+  for (let el = from; el && el !== document.body; el = el.parentElement) {
+    const { overflowY } = getComputedStyle(el);
+    if (overflowY === "auto" || overflowY === "scroll") found.push(el);
+  }
+  const page = pageScroller();
+  return found[found.length - 1] === page ? found : [...found, page];
+};
+
+/** Scroll one element if `at` is near its edge. True when it really moved, so
+ *  a panel with a pixel to spare hands over to the page behind it. */
+const scrollNear = (el: Element, at: { x: number; y: number }): boolean => {
+  const page = el === pageScroller();
+  const rect = el.getBoundingClientRect();
+  if (!page && !containsPoint(rect, at)) return false;
+  const by = edgeScroll(at.y, {
+    top: page ? 0 : Math.max(0, rect.top),
+    bottom: page
+      ? window.innerHeight
+      : Math.min(window.innerHeight, rect.bottom),
+  });
+  if (by === 0) return false;
+  const before = el.scrollTop;
+  el.scrollTop = before + by;
+  return el.scrollTop !== before;
+};
+
 interface ZoneEntry {
   readonly element: Element;
   readonly zone: DragZone<unknown>;
@@ -115,6 +160,18 @@ export function createDragScope(): DragScope {
     reset();
     const origin = { x: event.clientX, y: event.clientY };
     const pointer = event.pointerId;
+    const scrollers = scrollersOf(event.target as Element | null);
+    let frame = 0;
+
+    // A list longer than the screen, or a board above it: hold the pointer at
+    // an edge and the page comes to it.
+    const scrollAtEdge = () => {
+      const at = point();
+      if (!at) return;
+      if (find((el) => scrollNear(el, at), scrollers))
+        setOver(locate(at, dragged));
+      frame = requestAnimationFrame(scrollAtEdge);
+    };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerId !== pointer) return;
@@ -122,6 +179,7 @@ export function createDragScope(): DragScope {
       const moved = Math.hypot(at.x - origin.x, at.y - origin.y);
       if (!item() && moved < DRAG_THRESHOLD_PX) return;
       e.preventDefault();
+      if (!item()) frame = requestAnimationFrame(scrollAtEdge);
       setItem(dragged);
       setPoint(at);
       setOver(locate(at, dragged));
@@ -151,6 +209,7 @@ export function createDragScope(): DragScope {
     window.addEventListener("pointercancel", onCancel);
     window.addEventListener("keydown", onKey, true);
     stop = () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);

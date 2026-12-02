@@ -152,5 +152,5 @@ export {
 export { focusOnOpen, initialFocusTarget } from "./initialFocus";
 // One pointer drag (mouse, pen, touch) shared by any number of drop zones: the
 // scope a RankedTable and a board share so rows and cards move between them.
-export { createDragScope, containsPoint, DRAG_THRESHOLD_PX } from "./createDragScope";
+export { createDragScope, containsPoint, edgeScroll, DRAG_THRESHOLD_PX } from "./createDragScope";
 export type { DragItem, DragPoint, DragScope, DragZone } from "./createDragScope";

@@ -34,6 +34,9 @@ export interface WeekBoardCardProps {
   /** Press on the title. Absent: the title is text. */
   onPress?: (e: MouseEvent) => void;
   selected: boolean;
+  /** Start dragging the card. Never from its tick or ×. */
+  onGrab?: (e: PointerEvent) => void;
+  dragging?: boolean;
   describedBy?: string;
 }
 
@@ -69,13 +72,22 @@ export const WeekBoardCard: Component<WeekBoardCardProps> = (props) => {
       data-state={props.card.state}
       data-selected={props.selected ? "" : undefined}
       data-dimmed={props.card.dimmed ? "" : undefined}
+      data-grab={props.onGrab ? "" : undefined}
+      data-dragging={props.dragging ? "" : undefined}
+      onPointerDown={(e) => {
+        const on = e.target as Element;
+        if (!on.closest(".sui-week-board__tick, .sui-week-board__remove"))
+          props.onGrab?.(e);
+      }}
     >
       <Show when={props.tick && props.onTick}>
         <button
           type="button"
           class="sui-week-board__tick"
           aria-label={
-            props.tick === "unmeet" ? `Undo met: ${said()}` : `Mark met: ${said()}`
+            props.tick === "unmeet"
+              ? `Undo met: ${said()}`
+              : `Mark met: ${said()}`
           }
           title={props.tick === "unmeet" ? "Undo met" : "Mark met"}
           onClick={() => props.onTick?.()}

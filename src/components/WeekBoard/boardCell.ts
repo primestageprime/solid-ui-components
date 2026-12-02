@@ -47,3 +47,24 @@ export function boardTick(state: BoardCardState, time: BoardTime): BoardTick {
 
 export const boardCellKey = (cell: BoardCell): string =>
   JSON.stringify([cell.day, cell.block, cell.lane]);
+
+export const boardCellFromKey = (key: string): BoardCell => {
+  const [day, block, lane] = JSON.parse(key);
+  return { day, block, lane };
+};
+
+/** `DragItem.source` of a board card; its `from` is the cell's key. */
+export const BOARD_CARD = "board-card";
+
+/** A drop on the board. `from` is absent for an item that was not on it. */
+export interface BoardPlacement {
+  readonly id: string;
+  readonly from?: BoardCell;
+  readonly to: BoardCell;
+}
+
+/** A card dropped off the board. */
+export interface BoardCardDrop {
+  readonly id: string;
+  readonly from: BoardCell;
+}

@@ -1,5 +1,5 @@
 /* ============================================
-   RankedTable — Atomic (Depth 1). One grid shared by the header and every
+   RankedTable — Composed (Depth 2). One grid shared by the header and every
    row, rows parted by a hairline with no box round them. Its own inline-size
    container: at 760px and below the header goes and each row stacks as rank,
    lead and title, then status, then trailing. Theme tokens only.
@@ -21,6 +21,12 @@
   border: 0;
   text-align: left;
   font-weight: inherit;
+}
+
+/* A board card over the table: dropping it here takes it off the board. */
+.sui-ranked-table[data-drop-card] {
+  outline: var(--sui-space-0-5) dashed var(--sui-accent);
+  outline-offset: var(--sui-space-0-5);
 }
 
 .sui-ranked-table__grid {

@@ -8,5 +8,19 @@ export type {
   WeekBoardLane,
 } from "./WeekBoard";
 export type { WeekBoardCardData } from "./WeekBoardCard";
-export { boardTime, boardTick, boardCellKey } from "./boardCell";
-export type { BoardCell, BoardMoment, BoardTime, BoardCardState, BoardTick } from "./boardCell";
+export {
+  boardTime,
+  boardTick,
+  boardCellKey,
+  boardCellFromKey,
+  BOARD_CARD,
+} from "./boardCell";
+export type {
+  BoardCell,
+  BoardMoment,
+  BoardTime,
+  BoardCardState,
+  BoardTick,
+  BoardPlacement,
+  BoardCardDrop,
+} from "./boardCell";

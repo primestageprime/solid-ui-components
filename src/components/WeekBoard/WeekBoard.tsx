@@ -29,13 +29,23 @@ import {
   type JSX,
   on,
   onCleanup,
+  onMount,
   Show,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { find } from "../../fn";
 import {
+  containsPoint,
+  createDragScope,
+  type DragScope,
+} from "../../hooks/createDragScope";
+import { DragLabel } from "../DragLabel/DragLabel";
+import {
+  BOARD_CARD,
   type BoardCell,
   type BoardMoment,
+  type BoardPlacement,
+  boardCellFromKey,
   boardCellKey,
   boardTick,
   boardTime,
@@ -80,6 +90,16 @@ export interface WeekBoardProps {
   onOpen?: (cell: BoardCell) => void;
   /** What a card says on hover, keyboard focus or a tap. */
   details?: (cell: BoardCell) => JSX.Element;
+  /** Muted words in a cell that holds no card, e.g. "No record". */
+  note?: (cell: BoardCell) => string | undefined;
+  /**
+   * Something was dropped on a cell: a planned card from another cell, or an
+   * item from another component that shares `drag`. Past cells refuse. Without
+   * it nothing on the board drags.
+   */
+  onPlace?: (placement: BoardPlacement) => void;
+  /** Share a drag with other zones, e.g. a RankedTable. Default: the board's own. */
+  drag?: DragScope;
   /** The day the narrow form shows. Default: today, then whatever is picked. */
   day?: string;
   onDayChange?: (day: string) => void;
@@ -96,11 +116,13 @@ interface Shown {
 }
 
 export function WeekBoard(props: WeekBoardProps): JSX.Element {
+  const drag = props.drag ?? createDragScope();
   const detailsId = createUniqueId();
   const [picked, setPicked] = createSignal<string>();
   const [selected, setSelected] = createSignal<string | null>(null);
   const [shown, setShown] = createSignal<Shown | null>(null);
   let root!: HTMLElement;
+  let frame!: HTMLDivElement;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let touched = false;
 
@@ -127,7 +149,8 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
   };
   const show = (cell: BoardCell, anchor: HTMLElement) => {
     clearTimeout(timer);
-    if (props.details) setShown({ cell, key: boardCellKey(cell), anchor });
+    if (props.details && !drag.item())
+      setShown({ cell, key: boardCellKey(cell), anchor });
   };
 
   const onPress = (cell: BoardCell, e: MouseEvent) => {
@@ -152,7 +175,8 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
         const card = (e.target as Element | null)?.closest?.(
           ".sui-week-board__card",
         );
-        if (!card?.hasAttribute("data-selected") || !root.contains(card)) clear();
+        if (!card?.hasAttribute("data-selected") || !root.contains(card))
+          clear();
       };
       const onKey = (e: KeyboardEvent) => {
         if (e.key === "Escape") clear();
@@ -170,6 +194,43 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
     }),
   );
   onCleanup(() => clearTimeout(timer));
+
+  // A drop lands in the cell under the pointer. The names stay put while the
+  // days scroll beneath them, so a point on a name is on no cell.
+  const cellAt = (at: { x: number; y: number }): string | undefined => {
+    const holds = (el: HTMLElement) =>
+      containsPoint(el.getBoundingClientRect(), at);
+    const all = (selector: string) => [
+      ...frame.querySelectorAll<HTMLElement>(selector),
+    ];
+    if (find(holds, all(".sui-week-board__lane"))) return undefined;
+    return find(holds, all("[data-cell]"))?.dataset.cell;
+  };
+  onMount(() => {
+    onCleanup(
+      drag.zone<string>(frame, {
+        hit: (point, item) => {
+          const key = props.onPlace && cellAt(point);
+          if (!key || key === item.from) return null;
+          const to = boardCellFromKey(key);
+          const past =
+            boardTime(props.days, props.blocks, props.now, to) === "past";
+          return past ? null : key;
+        },
+        drop: (item, key) =>
+          props.onPlace?.({
+            id: item.id,
+            ...(item.source === BOARD_CARD && item.from
+              ? { from: boardCellFromKey(item.from) }
+              : {}),
+            to: boardCellFromKey(key),
+          }),
+      }),
+    );
+  });
+  createEffect(() => {
+    if (drag.item()) clear();
+  });
 
   // The plan can change under an open card: no details for an empty cell.
   createEffect(() => {
@@ -215,7 +276,9 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
     return (
       <td
         class="sui-week-board__cell"
+        data-cell={key}
         data-time={time()}
+        data-over={drag.targetIn(frame) === key ? "" : undefined}
         data-off-day={cell.day === dayShown() ? undefined : ""}
         onPointerEnter={(e) => {
           if (e.pointerType === "touch" || !card()) return;
@@ -233,7 +296,14 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hide();
         }}
       >
-        <Show when={card()}>
+        <Show
+          when={card()}
+          fallback={
+            <Show when={props.note?.(cell)}>
+              {(text) => <span class="sui-week-board__note">{text()}</span>}
+            </Show>
+          }
+        >
           {(c) => (
             <WeekBoardCard
               card={c()}
@@ -247,6 +317,20 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
                   : undefined
               }
               selected={selected() === key}
+              onGrab={
+                props.onPlace && c().state === "planned"
+                  ? (e) =>
+                      drag.start(e, {
+                        source: BOARD_CARD,
+                        id: c().id,
+                        label: c().title,
+                        from: key,
+                      })
+                  : undefined
+              }
+              dragging={
+                drag.item()?.source === BOARD_CARD && drag.item()?.from === key
+              }
               describedBy={shown()?.key === key ? detailsId : undefined}
             />
           )}
@@ -283,7 +367,11 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
           )}
         </For>
       </div>
-      <div class="sui-week-board__scroll">
+      <div
+        ref={frame}
+        class="sui-week-board__scroll"
+        data-dropping={props.onPlace && drag.item() ? "" : undefined}
+      >
         <table aria-label={props.label}>
           <thead>
             <tr class="sui-week-board__row">
@@ -334,6 +422,7 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
           </For>
         </table>
       </div>
+      <DragLabel drag={drag} source={BOARD_CARD} />
       <Show when={shown()} keyed>
         {(open) => (
           <Portal>
@@ -341,9 +430,7 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
               id={detailsId}
               role="tooltip"
               class="sui-week-board__details"
-              ref={(el) =>
-                queueMicrotask(() => placeDetails(el, open.anchor))
-              }
+              ref={(el) => queueMicrotask(() => placeDetails(el, open.anchor))}
             >
               {props.details?.(open.cell)}
             </div>

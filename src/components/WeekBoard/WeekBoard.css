@@ -133,11 +133,36 @@
   border-inline-width: 1.5px;
   pointer-events: none;
 }
-.sui-week-board__band + .sui-week-board__row .sui-week-board__cell[data-time="now"]::after {
+.sui-week-board__band
+  + .sui-week-board__row
+  .sui-week-board__cell[data-time="now"]::after {
   border-top-width: 1.5px;
 }
 .sui-week-board__row:last-child .sui-week-board__cell[data-time="now"]::after {
   border-bottom-width: 1.5px;
+}
+
+/* During a drag: the cell it would land in is dashed, past ones are out. */
+.sui-week-board .sui-week-board__cell[data-over] {
+  outline: 1.5px dashed var(--sui-accent);
+  outline-offset: -3px;
+  background: color-mix(in srgb, var(--sui-accent) 24%, transparent);
+}
+.sui-week-board__scroll[data-dropping] {
+  cursor: grabbing;
+}
+.sui-week-board__scroll[data-dropping] .sui-week-board__cell[data-time="past"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.sui-week-board__note {
+  display: block;
+  overflow: hidden;
+  padding: 0 5px;
+  line-height: 26px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sui-text-muted);
 }
 
 /* The card. */
@@ -155,6 +180,15 @@
 }
 .sui-week-board__card[data-selected] {
   border-color: var(--sui-accent);
+}
+.sui-week-board__card[data-grab] {
+  user-select: none;
+  -webkit-user-select: none;
+  /* A touch on a card drags it; on the rest of the board it scrolls. */
+  touch-action: none;
+}
+.sui-week-board__card[data-dragging] {
+  opacity: 0.35;
 }
 .sui-week-board__card[data-dimmed] {
   opacity: 0.28;
@@ -270,11 +304,13 @@ button.sui-week-board__main {
 .sui-week-board__remove {
   opacity: 0;
 }
-.sui-week-board__card:is(:hover, :focus-within, [data-selected]) .sui-week-board__remove {
+.sui-week-board__card:is(:hover, :focus-within, [data-selected])
+  .sui-week-board__remove {
   opacity: 1;
 }
 @media (hover: none) {
-  .sui-week-board__card:not([data-selected], :focus-within) .sui-week-board__remove {
+  .sui-week-board__card:not([data-selected], :focus-within)
+    .sui-week-board__remove {
     visibility: hidden;
   }
 }

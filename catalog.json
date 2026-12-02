@@ -21229,8 +21229,8 @@
   },
   {
     "name": "RankedTable",
-    "depth": 1,
-    "kind": "primitive",
+    "depth": 2,
+    "kind": "composite",
     "family": "RankedTable",
     "tags": [
       "shows:table",
@@ -21245,7 +21245,7 @@
     "variantOf": null,
     "overrides": null,
     "dataProps": null,
-    "summary": "Atomic (Depth 1, owns `RankedTable.css`).",
+    "summary": "Composed (Depth 2, owns `RankedTable.css`, composes `DragLabel`).",
     "summarySource": "components-md",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -21254,7 +21254,7 @@
     "showcase": "#/ranked-table",
     "since": "Unreleased",
     "file": "src/components/RankedTable/RankedTable.tsx",
-    "line": 93
+    "line": 101
   },
   {
     "name": "RateDial",
@@ -28730,7 +28730,7 @@
     "showcase": "#/week-board",
     "since": "Unreleased",
     "file": "src/components/WeekBoard/WeekBoard.tsx",
-    "line": 98
+    "line": 118
   },
   {
     "name": "WeekCalendar",

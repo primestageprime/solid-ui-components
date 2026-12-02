@@ -1,5 +1,5 @@
 // ============================================
-// RankedTable — Atomic (Depth 1)
+// RankedTable — Composed (Depth 2)
 // Tags: shows:table, shows:list, does:drag, does:reorder, does:click, data:list, role:container
 // A ranked list with a header row and aligned columns: rank, lead, title,
 // status, trailing. Rows move by dragging the handle (mouse, pen or touch) or
@@ -32,6 +32,12 @@ import {
 } from "solid-js";
 import { find, map } from "../../fn";
 import { createDragScope, type DragScope } from "../../hooks/createDragScope";
+import { DragLabel } from "../DragLabel/DragLabel";
+import {
+  BOARD_CARD,
+  type BoardCardDrop,
+  boardCellFromKey,
+} from "../WeekBoard/boardCell";
 import {
   type RankMove,
   type RowExtent,
@@ -75,6 +81,8 @@ export interface RankedTableProps<T> {
   label: string;
   /** Shown when there are no rows. */
   emptyLabel?: string;
+  /** A WeekBoard card was dropped on the table. Needs the board's `drag`. */
+  onDropCard?: (drop: BoardCardDrop) => void;
   /** Share a drag with other zones, e.g. a board. Default: the table's own. */
   drag?: DragScope;
 }
@@ -93,6 +101,7 @@ const Grip = () => (
 export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
   const drag = props.drag ?? createDragScope();
   const [said, setSaid] = createSignal("");
+  let root!: HTMLDivElement;
   let body!: HTMLTableSectionElement;
   /** The row an arrow key sent off, and where it was, until it has moved. */
   let moved: { id: string; from: number } | undefined;
@@ -115,20 +124,30 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
 
   onMount(() => {
     onCleanup(
-      drag.zone<RankMove>(body, {
-        hit: (point, item) =>
-          item.source === RANKED_ROW
-            ? rankMoveAt(extents(), item.id, point.y)
-            : null,
-        drop: (_item, move) => props.onMove(move),
+      drag.zone<RankMove | typeof BOARD_CARD>(root, {
+        hit: (point, item) => {
+          if (item.source === RANKED_ROW)
+            return rankMoveAt(extents(), item.id, point.y);
+          const card = item.source === BOARD_CARD && item.from;
+          return card && props.onDropCard ? BOARD_CARD : null;
+        },
+        drop: (item, target) => {
+          if (target !== BOARD_CARD) props.onMove(target);
+          else if (item.from)
+            props.onDropCard?.({
+              id: item.id,
+              from: boardCellFromKey(item.from),
+            });
+        },
       }),
     );
   });
 
-  const target = () => drag.targetIn(body) as RankMove | null;
+  const target = () => drag.targetIn(root) as RankMove | string | null;
   const dropMark = (id: string) => {
     const move = target();
-    return move?.targetId === id ? move.place : undefined;
+    if (!move || typeof move === "string") return undefined;
+    return move.targetId === id ? move.place : undefined;
   };
 
   const onGripKey = (e: KeyboardEvent, id: string) => {
@@ -168,7 +187,11 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
   );
 
   return (
-    <div class="sui-ranked-table">
+    <div
+      ref={root}
+      class="sui-ranked-table"
+      data-drop-card={target() === BOARD_CARD ? "" : undefined}
+    >
       <table aria-label={props.label}>
         <thead class="sui-ranked-table__head">
           <tr class="sui-ranked-table__grid">
@@ -197,8 +220,7 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
                   }}
                   data-rank-row={id}
                   data-dragging={
-                    drag.item()?.source === RANKED_ROW &&
-                    drag.item()?.id === id
+                    drag.item()?.source === RANKED_ROW && drag.item()?.id === id
                       ? ""
                       : undefined
                   }
@@ -213,16 +235,18 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
                       title="Drag, or press Up or Down"
                       onKeyDown={(e) => onGripKey(e, id)}
                       onPointerDown={(e) =>
-                        drag.start(e, { source: RANKED_ROW, id, label: title() })
+                        drag.start(e, {
+                          source: RANKED_ROW,
+                          id,
+                          label: title(),
+                        })
                       }
                     >
                       <Grip />
                     </button>
                     <span>{props.rank(item())}</span>
                   </td>
-                  <td class="sui-ranked-table__lead">
-                    {props.lead(item())}
-                  </td>
+                  <td class="sui-ranked-table__lead">{props.lead(item())}</td>
                   <td class="sui-ranked-table__title">
                     <Show when={props.onOpen} fallback={<span>{title()}</span>}>
                       <button
@@ -255,6 +279,7 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
       <Show when={ids().length === 0 && props.emptyLabel}>
         <p class="sui-ranked-table__empty">{props.emptyLabel}</p>
       </Show>
+      <DragLabel drag={drag} source={RANKED_ROW} />
       <span class="sui-ranked-table__sr" role="status">
         {said()}
       </span>

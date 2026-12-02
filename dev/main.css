@@ -3069,3 +3069,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 /* CountFilter showcase: the rail it was drawn for, and a phone. */
 .count-filter-demo--rail { width: 190px; }
 .count-filter-demo--phone { width: 360px; max-width: 100%; }
+
+/* Planning View bench: the mockup's page, a 190px rail beside the list. */
+.planning-demo { container-type: inline-size; max-width: 1288px; }
+.planning-demo__lower { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 14px; }
+@container (max-width: 760px) { .planning-demo__lower { grid-template-columns: minmax(0, 1fr); } }

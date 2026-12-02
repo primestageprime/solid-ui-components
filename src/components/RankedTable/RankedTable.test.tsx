@@ -14,7 +14,13 @@ const ROWS: Row[] = [
   { id: "b", name: "Sync", status: "Met" },
   { id: "c", name: "Report", status: "Needs an owner" },
 ];
-const HEADERS = { rank: "Rank", lead: "Project", title: "Obligation", status: "Status", trailing: "People" };
+const HEADERS = {
+  rank: "Rank",
+  lead: "Project",
+  title: "Obligation",
+  status: "Status",
+  trailing: "People",
+};
 
 let restore: (() => void) | undefined;
 afterEach(async () => {
@@ -29,8 +35,13 @@ const layOut = (root: HTMLElement) => {
   restore = installRects((el) => {
     const i = rowsNow().indexOf(el);
     if (i >= 0) return rectOf({ left: 0, top: i * 40, width: 600, height: 40 });
-    if (el.contains(rowsNow()[0]) && el.tagName === "TBODY")
-      return rectOf({ left: 0, top: 0, width: 600, height: rowsNow().length * 40 });
+    if (el.contains(rowsNow()[0]) && el.className === "sui-ranked-table")
+      return rectOf({
+        left: 0,
+        top: 0,
+        width: 600,
+        height: rowsNow().length * 40,
+      });
     return null;
   });
 };
@@ -41,7 +52,10 @@ const mount = (over: { onOpen?: (id: string) => void; items?: Row[] } = {}) => {
   const onMove = vi.fn((move: RankMove) =>
     // New objects every time, the way a live query hands them over.
     setItems((rows) =>
-      applyRankMove(rows.map((r) => r.id), move).map((id) => ({ ...(rows.find((r) => r.id === id) as Row) })),
+      applyRankMove(
+        rows.map((r) => r.id),
+        move,
+      ).map((id) => ({ ...(rows.find((r) => r.id === id) as Row) })),
     ),
   );
   const view = render(() => (
@@ -54,7 +68,11 @@ const mount = (over: { onOpen?: (id: string) => void; items?: Row[] } = {}) => {
       headers={HEADERS}
       lead={() => <i>tag</i>}
       status={(r) => r.status}
-      trailing={() => <button type="button" onClick={onPerson}>Peter</button>}
+      trailing={() => (
+        <button type="button" onClick={onPerson}>
+          Peter
+        </button>
+      )}
       done={(r) => r.status === "Met"}
       attention={(r) => r.status === "Needs an owner"}
       onMove={onMove}
@@ -62,18 +80,26 @@ const mount = (over: { onOpen?: (id: string) => void; items?: Row[] } = {}) => {
       emptyLabel="No obligations"
     />
   ));
-  const order = () => [...view.container.querySelectorAll<HTMLElement>("[data-rank-row]")].map((r) => r.dataset.rankRow);
-  const grip = (name: string) => view.getByRole("button", { name: new RegExp(`^Move ${name}`) });
+  const order = () =>
+    [...view.container.querySelectorAll<HTMLElement>("[data-rank-row]")].map(
+      (r) => r.dataset.rankRow,
+    );
+  const grip = (name: string) =>
+    view.getByRole("button", { name: new RegExp(`^Move ${name}`) });
   return { ...view, onMove, onPerson, order, grip, setItems };
 };
 
 describe("RankedTable", () => {
   it("is a table with a header row, and says done and needs-attention in more than colour", () => {
     const { getAllByRole, getByText } = mount();
-    expect(getAllByRole("columnheader").map((h) => h.textContent)).toEqual(Object.values(HEADERS));
+    expect(getAllByRole("columnheader").map((h) => h.textContent)).toEqual(
+      Object.values(HEADERS),
+    );
     expect(getAllByRole("row")).toHaveLength(4);
     expect(getAllByRole("row")[2].textContent).toContain("Sync, done");
-    expect(getByText("Needs an owner").hasAttribute("data-attention")).toBe(true);
+    expect(getByText("Needs an owner").hasAttribute("data-attention")).toBe(
+      true,
+    );
     expect(getByText("Met").hasAttribute("data-attention")).toBe(false);
   });
 
@@ -81,7 +107,11 @@ describe("RankedTable", () => {
     const { grip, order, onMove, getByRole } = mount();
     grip("Calendar").focus();
     fireEvent.keyDown(grip("Calendar"), { key: "ArrowDown" });
-    expect(onMove).toHaveBeenCalledWith({ id: "a", targetId: "b", place: "after" });
+    expect(onMove).toHaveBeenCalledWith({
+      id: "a",
+      targetId: "b",
+      place: "after",
+    });
     expect(order()).toEqual(["b", "a", "c"]);
     expect(document.activeElement).toBe(grip("Calendar"));
     expect(getByRole("status").textContent).toBe("Calendar, rank 2");
@@ -98,9 +128,18 @@ describe("RankedTable", () => {
     const view = render(() => (
       <>
         <input aria-label="elsewhere" />
-        <RankedTable label="t" items={items()} getId={(r) => r.id} rank={(r) => items().indexOf(r) + 1}
-          title={(r) => r.name} headers={HEADERS} lead={() => null} status={(r) => r.status}
-          trailing={() => null} onMove={onMove} />
+        <RankedTable
+          label="t"
+          items={items()}
+          getId={(r) => r.id}
+          rank={(r) => items().indexOf(r) + 1}
+          title={(r) => r.name}
+          headers={HEADERS}
+          lead={() => null}
+          status={(r) => r.status}
+          trailing={() => null}
+          onMove={onMove}
+        />
       </>
     ));
     const grip = () => view.getByRole("button", { name: /^Move Calendar/ });
@@ -112,7 +151,11 @@ describe("RankedTable", () => {
 
   it("Alt with an arrow moves too, and a late order still gives focus back, whatever arrives first", () => {
     const { setItems, onMove, grip, getByRole } = mountLate();
-    expect(onMove).toHaveBeenCalledWith({ id: "a", targetId: "b", place: "after" });
+    expect(onMove).toHaveBeenCalledWith({
+      id: "a",
+      targetId: "b",
+      place: "after",
+    });
     const d = { id: "d", name: "New", status: "" };
     setItems([a, b, c, d]);
     grip().blur(); // what the browser does when it moves the row
@@ -142,8 +185,14 @@ describe("RankedTable", () => {
     const p = pointer(grip("Calendar"));
     p.down({ clientX: 10, clientY: 20 });
     p.move({ clientX: 10, clientY: 110 });
-    expect(container.querySelector('[data-rank-row="a"]')?.hasAttribute("data-dragging")).toBe(true);
-    expect(container.querySelector('[data-rank-row="c"]')?.getAttribute("data-drop")).toBe("after");
+    expect(
+      container
+        .querySelector('[data-rank-row="a"]')
+        ?.hasAttribute("data-dragging"),
+    ).toBe(true);
+    expect(
+      container.querySelector('[data-rank-row="c"]')?.getAttribute("data-drop"),
+    ).toBe("after");
     expect(onMove).not.toHaveBeenCalled();
     p.up();
     expect(order()).toEqual(["b", "c", "a"]);

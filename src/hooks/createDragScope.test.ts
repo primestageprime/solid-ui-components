@@ -1,7 +1,7 @@
 import { createRoot } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { flush, installRects, pointer, rectOf } from "../test-utils";
-import { createDragScope, type DragItem } from "./createDragScope";
+import { createDragScope, type DragItem, edgeScroll } from "./createDragScope";
 
 const ITEM: DragItem = { source: "row", id: "a", label: "A" };
 let cleanups: (() => void)[] = [];
@@ -95,4 +95,35 @@ describe("createDragScope", () => {
     handle.click();
     expect(clicked).toHaveBeenCalledTimes(1);
   });
+});
+
+it("edgeScroll moves the page only near an edge, towards that edge", () => {
+  const edges = { top: 100, bottom: 700 };
+  expect([100, 147, 148, 400, 652, 653, 900].map((y) => Math.sign(edgeScroll(y, edges)))).toEqual([-1, -1, 0, 0, 0, 1, 1]);
+});
+
+it("a panel with one spare pixel hands the edge scroll over to the page behind it", async () => {
+  const { handle, p } = setup();
+  const panel = document.body.appendChild(document.createElement("div"));
+  cleanups.push(() => panel.remove());
+  panel.style.overflowY = "auto";
+  panel.append(handle);
+  const page = document.scrollingElement ?? document.documentElement;
+  /** jsdom has no layout, so the two scroll ranges are given by hand. */
+  const range = (el: Element, start: number) => {
+    let top = start;
+    Object.defineProperty(el, "scrollTop", { configurable: true, get: () => top, set: (v: number) => { top = Math.max(0, v); } });
+    cleanups.push(() => Reflect.deleteProperty(el, "scrollTop"));
+  };
+  range(panel, 1);
+  range(page, 300);
+  cleanups.push(installRects((el) => (el === panel ? rectOf({ left: 0, top: 0, width: 300, height: 700 }) : null)));
+  p.down({ clientX: 10, clientY: 400 });
+  p.move({ clientX: 10, clientY: 5 });
+  await vi.waitFor(() => expect(page.scrollTop).toBeLessThan(300));
+  expect(panel.scrollTop).toBe(0);
+  p.up();
+  const rest = page.scrollTop;
+  await new Promise((r) => setTimeout(r, 60));
+  expect(page.scrollTop).toBe(rest);
 });
