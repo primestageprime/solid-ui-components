@@ -65,7 +65,18 @@ Claude's design tools (Design, Slides) use a design system only through a "Desig
 2. Ask Claude Code: "Publish `design-system/<theme>/` as a Design System artifact." It maps each file to `project/<path>` and publishes it with the Artifact tool. It writes nothing into the repo.
 3. Treat that artifact as read-only. To change it, change the repo, regenerate, and publish again to the same artifact.
 
-The copy has no cover (`components/Cover/preview.html`) and no live bundle. Its previews are static.
+The copy has no cover (`components/Cover/preview.html`). Its previews are static, but `components/bundle.js` is live: a design built from `window.SUI` uses the real SUI components and is clickable.
+
+## How the live bundle works
+
+The design agent writes React, and the artifact always loads React 18. `scripts/design-system/bundle-entry.tsx` wraps each previewed export in a small React component that mounts the real Solid component with Solid's `render`. Solid is bundled into `bundle.js`; the product code does not change.
+
+- Props flow through a reactive proxy, so a React re-render updates the Solid component in place.
+- A React element passed as `children` or as a prop (`action`, `label`) renders in a React root inside the Solid tree, so the two nest both ways.
+- `className` becomes `class`, and a React `style` object becomes Solid's kebab-case form with `px` on bare numbers.
+- `scripts/design-system/props.mjs` reads each export's props from the TypeScript source into `components/index.d.ts`.
+
+To add a family: add it to `PREVIEWS` in `previews.tsx` and its exports to `EXPORTS` in `bundle-entry.tsx`. The generator fails when the two lists differ.
 
 ## What the folders do not cover yet
 
