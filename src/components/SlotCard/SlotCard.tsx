@@ -25,6 +25,7 @@ import { InteractiveCard, CompactSurface } from "../Surface/variants";
 import { StarToggle, type StarToggleProps } from "../RecentStarred";
 import {
   SpreadRow,
+  SpreadWrapRow,
   FlexRow,
   TightStack,
   TightClusterRow,
@@ -284,6 +285,10 @@ function createSlotCard(config: SlotCardConfig) {
         <For each={config.rows}>
           {(row, ri) => {
             const multi = row.length > 1;
+            // The name row ellipsises its name to stay on one line. Any other
+            // row wraps whole groups, so a trailing chip moves to its own line
+            // and "date · duration" never breaks in the middle.
+            const titled = row.some((group) => group.some((spec) => specName(spec) === "name"));
             // A row whose every slot is absent renders nothing at all — an
             // empty row would still take the stack's gap. This is what lets a
             // template carry a conditional row (e.g. `error`) without the
@@ -339,11 +344,16 @@ function createSlotCard(config: SlotCardConfig) {
             );
             return (
               <Show when={filled()}>
-                {multi ? (
+                {multi && titled ? (
                   <SpreadRow>
                     {groups}
                     {inlineRemove}
                   </SpreadRow>
+                ) : multi ? (
+                  <SpreadWrapRow>
+                    {groups}
+                    {inlineRemove}
+                  </SpreadWrapRow>
                 ) : (
                   <FlexRow>
                     {groups}

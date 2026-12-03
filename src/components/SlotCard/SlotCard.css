@@ -124,6 +124,8 @@
 }
 .sui-slot-card__trail {
   flex: 0 0 auto;
+  /* On a wrapped row the trail is alone on its line: keep it at the right. */
+  margin-inline-start: auto;
 }
 
 /* The primary slot ellipsises rather than dropping. The chain of min-width:0

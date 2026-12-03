@@ -608,6 +608,15 @@ export const SpreadRow: Component<RowDataProps> = createRow({
   justify: "between",
   gap: "sm",
 });
+/** Spread row that wraps: when the groups do not fit on one line, the trailing
+ *  group moves to its own line instead of each group breaking inside itself
+ *  (e.g. a card's "date · duration" line with a status chip at the end). */
+export const SpreadWrapRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "between",
+  gap: "sm",
+  wrap: true,
+});
 /** Tight spread row — 4px gap, baseline-aligned key+count rows for compact
  *  data displays (pivot cells, legend rows, chip groupings). */
 export const TightSpreadRow: Component<RowDataProps> = createRow({
