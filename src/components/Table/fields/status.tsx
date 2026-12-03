@@ -31,15 +31,17 @@ const BADGE_CHROME_PX = 18;
  *  StatusBadge's variant set is a fixed compliance vocabulary (5 variants,
  *  ruled 2026-05) that predates the broader Tone vocabulary (ruled
  *  2026-07-17) — every Tone must still map to SOME badge, so "accent" and
- *  "highlight" both land on "info" (the neutral/informational badge; neither
- *  is a compliance state a status badge otherwise expresses). */
+ *  "highlight" both land on "info" (the informational badge; neither is a
+ *  compliance state a status badge otherwise expresses). "muted" lands on the
+ *  grey "neutral" badge; before that variant existed it fell back to the
+ *  orange "pending" badge, which read as a warning. */
 const TONE_VARIANT: Record<Tone, StatusBadgeVariant> = {
   default: "pending",
   success: "compliant",
   warning: "warning",
   danger: "violation",
   accent: "info",
-  muted: "pending",
+  muted: "neutral",
   highlight: "info",
 };
 

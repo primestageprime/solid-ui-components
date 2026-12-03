@@ -12,6 +12,7 @@ interface Row {
 const MAP = {
   operator: { label: "Operator", tone: "accent" as const },
   agent: { label: "Agent", tone: "success" as const },
+  none: { label: "None", tone: "muted" as const },
 };
 
 const renderCell = (row: Row) =>
@@ -49,6 +50,12 @@ describe("status field", () => {
     const badge = container.querySelector(".status-badge--info");
     expect(badge).toBeTruthy();
     expect(badge?.textContent).toContain("Operator");
+  });
+
+  it("draws the muted tone as the grey neutral badge, not the orange pending one", () => {
+    const { container } = renderCell({ operator_kind: "none" });
+    expect(container.querySelector(".status-badge--neutral")?.textContent).toContain("None");
+    expect(container.querySelector(".status-badge--pending")).toBeNull();
   });
 
   it("renders blank for null (no empty markers)", () => {
