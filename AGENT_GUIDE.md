@@ -166,8 +166,18 @@ const gaps = { xs, sm };                       // the two that ship
 ### Enforcement — expansion requires confirmation
 
 **If you expand the set of variants / sizes / tokens / props, you MUST confirm
-with Peter first** — explaining *why* you're expanding and *why it's important*.
-This is a hard gate, not a suggestion.
+with the owner first** — explaining *why* you're expanding and *why it's
+important*. This is a hard gate, not a suggestion.
+
+**Who the owner is.** ANY human owner of this repo clears this gate — Peter or
+Adlai. It is not Peter specifically, and an agent that waits for Peter alone
+blocks on a person who may not be there. The repo already records a ruling to
+that effect: `docs/superpowers/plans/2026-07-24-bucket-queue-merge.md` reads
+"**Rule #2 expansion approved by Adlai, 2026-07-24** … Peter's separate
+blessing was offered and not taken. Do not pause execution to re-ask."
+
+Record the approval where the rule lands: **the name, the date and the words**.
+A gate cleared by an owner nobody can name later is not cleared.
 
 **Test-only and showcase-only usage does NOT count as demand.** A showcase that
 exercises every size, or a test that asserts on a tone, is not a shipped
@@ -257,7 +267,7 @@ use it. Search on the *state model* rather than the name you imagined (the
 `sui-gap-analysis` route does exactly this); a component you could not find is
 usually a component that already exists.
 
-**(b) Write a three-line justification and get Peter's confirmation:**
+**(b) Write a three-line justification and get the owner's confirmation:**
 
 1. **What mark or behaviour no existing Primitive provides** — the specific
    thing, not "a card like that one but nicer".
@@ -266,7 +276,7 @@ usually a component that already exists.
 3. **Why a variant of an existing Primitive can't express it** — which
    Primitive you tried and what it could not do.
 
-Then **wait for Peter's confirmation**. Pushing back is the expected
+Then **wait for the owner's confirmation**. Pushing back is the expected
 behaviour, not friction: an agent that silently adds a component or variant has
 broken the rule even when the addition is good. This is the enforcement arm of
 the composition axiom — *no component above Depth 1 contains anything but
@@ -286,7 +296,7 @@ This rule is already load-bearing in the library:
   overflow budget only accounts for the two.
 
 Don't reintroduce a removed value (or add a new one) without a real consumer and
-Peter's sign-off.
+the owner's sign-off.
 
 **When you do change a scale, run `npm run audit:scales`.** It compares every
 string-union prop scale documented in `COMPONENTS.md` against the union actually
@@ -416,10 +426,27 @@ land it, *then* cut the tag. A pushed tag triggers the GitHub Packages publish,
 so a colliding tag can clobber another session's published release. Tagging is
 the one step with no cheap undo.
 
-If you do end up diverged: don't force-push. Preserve the work on a branch,
-`git rebase origin/main`, and expect `CHANGELOG.md` to be the conflict — your
-`[Unreleased]` entries against release sections added at the same anchor. Keep
-yours under `[Unreleased]`, theirs below.
+If you do end up diverged: don't force-push. Preserve the work on a branch and
+`git rebase origin/main`.
+
+**Your changelog entry goes in `changelog.d/`, never in `CHANGELOG.md`.** One
+file per change (`<slug>.<section>.md`), so two branches cannot contend for a
+line. `release.yml` groups the fragments under the dated heading when it cuts,
+then deletes them; `changelog.d/README.md` is the format.
+
+This is not tidiness. `CHANGELOG.md` used to be the conflict on every open
+branch, because every branch writes its bullets at the same `## Unreleased`
+anchor: on 2026-12-02 four open pull requests each needed the same mechanical
+resolution three times in ninety minutes. A release cut rewrites that anchor
+too — it is on demand now, not after every merge, but one cut is still enough.
+
+**And the conflict was the good case.** Once a release rolls that anchor, a
+branch whose bullets sit on it can merge with NO conflict and have its entries
+folded INTO the published release — crediting your change to a version that
+never contained it. That happened on 2026-12-02 (PR #347, fixed in
+`c4eed09d`). A conflict stops you; a clean merge does not. If you are on a
+branch old enough to still carry an inline `## Unreleased` entry, check after
+every merge that the released sections match `origin/main` exactly.
 
 ## Never verify with `npx <tool>` — it can resolve a different package
 
@@ -608,7 +635,7 @@ in the hook or in `ci.yml` alone. It prints each
 step's name and exit status, stops at the first failure, ends with a summary
 that lists EVERY stage (passed, FAILED, warned, skipped and why), and runs `build` and
 `bundle-budget` inside a detached `git worktree` so the live checkout's Vite
-cache is never touched — safe to run next to Peter's dev server. `npm run gate
+cache is never touched — safe to run next to the owner's dev server. `npm run gate
 -- --fast` skips `build`; `npm run gate -- --stage <name>` (alias `--only`) runs
 one stage alone, in full.
 
@@ -619,7 +646,7 @@ green means "the hook and CI will pass" — and `--profile speed` is the push ti
 **deferred**: the gate records `test`, `health`, `build` and `bundle-budget` as
 owed in the machine-wide `workmode` ledger, and `workmode cleanup` runs them
 later one `--stage` at a time. Plain `npm run gate` takes its profile from
-`workmode --json` (speed while Peter is engaged, quality when he asks or goes
+`workmode --json` (speed while the owner is engaged, quality when they ask or go
 idle) and is quality whenever workmode cannot say. The summary's first and last
 lines name the profile; **report "gate passed" with the profile and the
 deferred list, never bare**. **A push that updates main is blocked without a quality receipt**
@@ -639,7 +666,7 @@ without the full suite going unchecked:
 
 | Tier | Runs | Command |
 |---|---|---|
-| push (`githooks/pre-push`) | lint, typecheck, only the tests that reach your diff, catalog freshness, usage-manifest (warn-only) | `node scripts/gate.mjs --pre-push` |
+| push (`githooks/pre-push`) | lint, typecheck, only the tests that reach your diff, health ratchet, catalog freshness, usage-manifest (warn-only) | `node scripts/gate.mjs --pre-push` |
 | PR (CI, or locally) | full suite with coverage, execution-coverage, lint, typecheck, health ratchet, catalog freshness, build, bundle-budget (locally also the usage-manifest warning) | `npm run gate -- --profile quality` |
 | merge | automatic release | none to run |
 
@@ -651,8 +678,12 @@ names it (vitest's graph cannot see a stylesheet a test reads as text). It falls
 back to the FULL suite if the merge-base cannot be computed or a file that
 affects everything changed: vitest/vite config, `package.json`, the lockfile,
 `tsconfig*.json`, `src/styles/**`, `src/themes/**`, `src/test-setup.ts`.
-The health ratchet is not in the push tier; a green push is not a green PR, so
-run `npm run gate -- --only health` before opening one.
+The health ratchet IS in the push tier as of 2026-12-02 (6s, no coverage run).
+On push it runs `healthStepPrePush`: a real regression blocks, and an
+improvement you did not lock in is baselined and committed for you — but that
+commit cannot join the push already in flight, so push again to carry it. A
+green push is still not a green PR: the full suite with coverage,
+execution-coverage, the build and bundle-budget run only at the PR gate.
 
 **Budget for consumer integration.** A first-consumer bench surfaces faults in
 other components that are invisible on their own benches — this board found the
@@ -843,7 +874,7 @@ bundle is ruined anyway. That is what this script is for.
   `.claude/skills/refactor-pass/SKILL.md`, which pins the public API. The rules
   and the document each one comes from are in `scripts/adherence.mjs`'s header;
   exemptions with their reasons are in `scripts/adherence-exemptions.json`.
-  Whether it ever becomes a ratchet is Peter's call.
+  Whether it ever becomes a ratchet is the owner's call.
 - **`docs/usage-manifest.json` is a REPORT, not a gate — and it does not tell
   you your push is safe.** The `pre-push` check warns and never blocks (it
   blocked until 2026-08-05, by which point it had refused four consecutive
@@ -895,20 +926,20 @@ oddity** — it lists what has already been evaluated and rejected, and why.
 
 ## Scaffold generators — the checklist below is now a command
 
-`.claude/skills/sui-build/SKILL.md` step 4 lists ten artefacts a new
-component owes before `health` will pass it: depth header, factory,
-Overrides/DataProps split, barrel export, mounting test, showcase, a
-`dev/main.css` demo class, the `dev/main.tsx` catalog entry, a `COMPONENTS.md`
-line, a `CHANGELOG.md` line. **That list is no longer something a human
+`.claude/skills/sui-build/SKILL.md` step 4 lists eleven artefacts a new
+component owes before `health` will pass it: depth header, `Tags:` header
+line, factory, Overrides/DataProps split, barrel export, mounting test,
+showcase, a `dev/main.css` demo class, the `dev/main.tsx` catalog entry, a
+`COMPONENTS.md` line, a `changelog.d/` fragment. **That list is no longer something a human
 types — it is what these three generators emit, all green at birth:**
 
 ```bash
-npm run new:component -- <Name> --depth <N> [--primitive]
+npm run new:component -- <Name> --depth <N> --tags <facet:value,…> [--primitive]
 npm run new:variant   -- <Primitive> <VariantName> --<override>=<value> ...
 npm run new:bench     -- <slug> [--label "Nice Label"]
 ```
 
-- **`new:component`** writes the ten artefacts above for a brand-new
+- **`new:component`** writes the eleven artefacts above for a brand-new
   Primitive (`--primitive`, Depth 1, owns a `.css` file) or Composite (Depth
   2+, composes `NarrowStack` so it is a real Composite rather than a bare
   `<div>`). Write the body; the scaffolding is already adherence-clean.
@@ -918,7 +949,7 @@ npm run new:bench     -- <slug> [--label "Nice Label"]
   number arriving as a DATA import, not a literal, which this generator
   cannot do for you: fix that up by hand when the override wants one), plus
   its barrel export, a mounting test, a `COMPONENTS.md` line and a
-  CHANGELOG line. It also resolves the Primitive's FOLDER by searching every
+  `changelog.d/` fragment. It also resolves the Primitive's FOLDER by searching every
   `variants.ts` for the one that already imports `create<Primitive>` — Grid's
   factory lives in `src/components/Layout/Grid.tsx`, not a `Grid/` folder of
   its own, the same "namespace folder" shape CONTEXT.md's Badge example
@@ -948,8 +979,9 @@ resolves a name that was already undocumented) still needs
 `npm run health -- --update-baseline`, exactly as any other change would —
 the generator does not do this for you, because bare `--update-baseline` can
 only lower a ceiling and the caller should look at what moved first.
-`scripts/health-history.json` changes on every run either way; commit it
-alongside the generated component per the bullet above.
+`scripts/health-history.json` changes on every run either way, and is
+git-ignored telemetry as of 2026-12-02 — leave it alone, there is nothing to
+commit.
 
 `new:variant`'s `dev/` reference is a shared, generator-owned waiting room —
 `dev/showcases/generated-variants.tsx` — created and registered

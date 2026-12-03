@@ -9,7 +9,7 @@
 // other question — **per component, what does it owe** — and answers it as a
 // worklist an agent can pick one item off.
 //
-// It is NOT a ratchet and deliberately has no baseline (Peter decides whether
+// It is NOT a ratchet and deliberately has no baseline (the owner decides whether
 // it ever becomes one, 2026-09-17). `--quiet` therefore ALWAYS exits 0 unless
 // the script itself crashed: a post-commit hook and a Claude Code SessionStart
 // hook both call it, and a reporting tool that can fail a commit or break
@@ -54,7 +54,7 @@
 //                    variants.ts has no curried path to close a bypass with.
 //   unused-variants  Exported names no production consumer imports
 //                    (docs/usage-manifest.json). INFO, never actionable
-//                    unprompted: §4 puts the variant surface behind a Peter
+//                    unprompted: §4 puts the variant surface behind an owner
 //                    gate in BOTH directions, so "delete it" is his call.
 //
 // ── Why the declared depth is parsed so strictly ────────────────────────────
@@ -703,7 +703,7 @@ export function analyse({
 
     // ── missing-factory: nothing to curry ───────────────────────────────────
     // INFO, not medium: adding a factory ADDS to the public surface, and
-    // BEST_PRACTICES §4 puts every expansion behind Peter's sign-off. So this
+    // BEST_PRACTICES §4 puts every expansion behind the owner's sign-off. So this
     // is a survey of where the curried path does not exist, not a queue an
     // agent may work unprompted.
     //
@@ -731,7 +731,7 @@ export function analyse({
 
     // ── unused-variants ─────────────────────────────────────────────────────
     // Also INFO, and for the same reason in the other direction: §4 gates the
-    // variant surface in BOTH directions, so "delete it" is Peter's call.
+    // variant surface in BOTH directions, so "delete it" is the owner's call.
     // `consumers` comes from docs/usage-manifest.json, whose carried-forward
     // entries count — it records what production imports, not what this
     // machine can see. dev/showcases is not a consumer (§4: "Showcase-only or
