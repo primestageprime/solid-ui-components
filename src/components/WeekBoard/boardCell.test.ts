@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   boardCellFromKey,
+  boardStatus,
   isPastDay,
   boardCellKey,
   boardTick,
@@ -50,4 +51,9 @@ it("isPastDay: only days before today, and none without a now", () => {
   const past = (now: { day: string; block: string } | null) => days.filter((d) => isPastDay(days, now, d.key)).map((d) => d.key);
   expect(past({ day: "tue", block: "am" })).toEqual(["mon"]);
   expect(past(null)).toEqual([]);
+});
+
+it("boardStatus: planned work is in progress only in the current block", () => {
+  expect((["past", "now", "future"] as const).map((t) => boardStatus("planned", t))).toEqual(["planned", "progress", "planned"]);
+  expect([boardStatus("met", "now"), boardStatus("slipped", "past")]).toEqual(["done", "slipped"]);
 });

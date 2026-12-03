@@ -165,15 +165,18 @@
   color: var(--sui-text-muted);
 }
 
-/* The card. */
+/* The card: status, project, title. Its OWN width decides whether the words
+   join the icons; the height and the order never change. */
 .sui-week-board__card {
+  container: sui-week-card / inline-size;
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: var(--sui-space-1);
   height: 26px;
   min-width: 0;
-  padding: 0 3px 0 5px;
+  padding: 0 3px;
   border: var(--sui-space-px) solid var(--sui-border-bright);
   border-radius: var(--sui-radius-sm);
   background: var(--sui-bg-elevated);
@@ -257,15 +260,81 @@ button.sui-week-board__main {
   font-style: italic;
   font-weight: inherit;
 }
-.sui-week-board__slip {
+/* The narrow card: icons only. The names stay for hover and speech. */
+.sui-week-board__status-word,
+.sui-week-board__tag--icon .sui-week-board__tag-name {
+  display: none;
+}
+.sui-week-board__status-word {
   flex: none;
   font-family: var(--sui-font-mono);
   font-size: 0.8em;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--sui-text-muted);
+}
+@container sui-week-card (min-width: 200px) {
+  .sui-week-board__tag--icon .sui-week-board__tag-name {
+    display: inline;
+  }
+}
+@container sui-week-card (min-width: 320px) {
+  .sui-week-board__status-word {
+    display: inline;
+  }
 }
 
-.sui-week-board :is(.sui-week-board__tick, .sui-week-board__remove) {
+.sui-week-board .sui-week-board__status {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sui-text-secondary);
+}
+.sui-week-board__status svg {
+  grid-area: 1 / 1;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sui-week-board .sui-week-board__status:has([data-glyph="progress"]),
+.sui-week-board__card[data-state="met"] .sui-week-board__status {
+  color: var(--sui-accent);
+}
+/* The button's status turns into the tick it would leave behind. */
+.sui-week-board .sui-week-board__tick {
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sui-week-board__tick::after {
+  content: "";
+  position: absolute;
+  inset: -4px -3px;
+}
+.sui-week-board__tick [data-glyph="hint"] {
+  opacity: 0;
+}
+.sui-week-board__tick:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--sui-border-bright);
+}
+.sui-week-board__tick:is(:hover, :focus-visible) [data-glyph="hint"] {
+  opacity: 1;
+}
+.sui-week-board__tick:is(:hover, :focus-visible):has([data-glyph="hint"])
+  [data-glyph]:not([data-glyph="hint"]) {
+  opacity: 0;
+}
+
+.sui-week-board .sui-week-board__remove {
   flex: none;
   display: grid;
   place-items: center;
@@ -277,7 +346,7 @@ button.sui-week-board__main {
   color: var(--sui-text-muted);
   cursor: pointer;
 }
-.sui-week-board :is(.sui-week-board__tick, .sui-week-board__remove) svg {
+.sui-week-board .sui-week-board__remove svg {
   width: 10px;
   height: 10px;
   fill: none;
@@ -286,20 +355,8 @@ button.sui-week-board__main {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.sui-week-board :is(.sui-week-board__tick, .sui-week-board__remove):hover {
+.sui-week-board .sui-week-board__remove:hover {
   color: var(--sui-text-heading, var(--sui-text-primary));
-}
-.sui-week-board .sui-week-board__tick {
-  border-color: var(--sui-border-bright);
-  border-radius: 999px;
-}
-.sui-week-board__card[data-state="met"] .sui-week-board__tick {
-  border-color: transparent;
-  color: var(--sui-accent);
-}
-/* A slipped card's tick sits on the right, as in the mock. */
-.sui-week-board__card[data-state="slipped"] .sui-week-board__tick {
-  order: 1;
 }
 .sui-week-board__remove {
   opacity: 0;
@@ -312,6 +369,32 @@ button.sui-week-board__main {
   .sui-week-board__card:not([data-selected], :focus-within)
     .sui-week-board__remove {
     visibility: hidden;
+  }
+  /* By touch the first tap selects, wherever it lands; then the status is a
+     button, shows its tick and has a finger-sized target. */
+  .sui-week-board__card:not([data-selected]):has(button.sui-week-board__main)
+    .sui-week-board__tick {
+    pointer-events: none;
+  }
+  .sui-week-board__card:not([data-selected])
+    button.sui-week-board__main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .sui-week-board__tick::after {
+    inset: -9px -8px -9px -8px;
+  }
+  .sui-week-board__card[data-selected] .sui-week-board__tick {
+    box-shadow: inset 0 0 0 1px var(--sui-border-bright);
+  }
+  .sui-week-board__card[data-selected] [data-glyph="hint"] {
+    opacity: 1;
+  }
+  .sui-week-board__card[data-selected]
+    .sui-week-board__tick:has([data-glyph="hint"])
+    [data-glyph]:not([data-glyph="hint"]) {
+    opacity: 0;
   }
 }
 .sui-week-board button:focus-visible {
@@ -440,12 +523,8 @@ button.sui-week-board__main {
   .sui-week-board__cell[data-time="past"] {
     opacity: 0.75;
   }
-  /* With an icon, the short form: the name stays for hover and speech. */
-  .sui-week-board__tag--icon .sui-week-board__tag-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  /* One day on a phone keeps the icon alone, as in the mock. */
+  .sui-week-board__card .sui-week-board__tag--icon .sui-week-board__tag-name {
+    display: none;
   }
 }

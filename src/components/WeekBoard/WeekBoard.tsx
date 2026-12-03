@@ -48,6 +48,7 @@ import {
   boardCellFromKey,
   boardCellKey,
   boardTick,
+  boardStatus,
   boardTime,
   isPastDay,
 } from "./boardCell";
@@ -309,6 +310,7 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
             <WeekBoardCard
               card={c()}
               where={`${cellProps.lane.name}, ${cellProps.day.name} ${cellProps.block.name.toLowerCase()}`}
+              status={boardStatus(c().state, time())}
               tick={tick()}
               onTick={onTick()}
               onRemove={props.onRemove && (() => props.onRemove?.(cell))}

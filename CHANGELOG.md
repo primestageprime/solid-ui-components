@@ -14,8 +14,8 @@
 ### Added
 
 - **Dragging between `RankedTable` and `WeekBoard`**: share one `createDragScope` as `drag`, with `onPlace` on the board and `onDropCard` on the table; also `WeekBoard` `note` (diddit #4725).
-- **`CountFilter`**, six `marks` icons (`layers`, `anchor`, `wrench`, `chat-check`, `bolt`, `grid`) and **`ClientTag`** `icon` / `iconOnly`: a project filter with counts, and a mark per project (diddit #4725). A tag without an icon renders as before.
-- **`WeekBoard`**: one week as days by blocks by people, with met, slipped and current cards, and a one-day form on a phone (diddit #4725).
+- **`CountFilter`**, six `marks` icons (`layers`, `anchor`, `wrench`, `chat-check`, `bolt`, `grid`) and **`ClientTag`** `icon` / `iconOnly`: a project filter with counts, and a mark per project (diddit #4725). A tag without an icon renders as before. `ICON_GROUPS` has a new `marks` key, so an exhaustive record over its keys needs one more entry.
+- **`WeekBoard`**: one week as days by blocks by people, with status, project and title on each card (icons alone when the card is narrow), and a one-day form on a phone (diddit #4725).
 - **`RankedTable`** and **`createDragScope`**: a ranked list with aligned columns, reordered by dragging the handle (touch included) or with Up and Down on it, and the shared pointer drag behind it (diddit #4725).
 - **`AssigneeToggle`**: one person on one piece of work, off, asked or accepted (diddit #4725).
 - **`CalendarDayStack`**, **`CompactCalendarAccordion`** and **`CalendarLegend compact`**: the week calendar's phone form (diddit #4713). Centred block headings, one row per person with the name on the left and a list of one-line cards (none, one or several per block), the current ones filled left to right; a content-sized accordion with a solid accent Now pill; a legend of flat rectangles. `CalendarDayGrid`, `CalendarAccordion` and the plain legend are unchanged. Additive.

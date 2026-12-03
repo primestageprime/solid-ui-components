@@ -82,8 +82,9 @@ const mount = (over: Partial<WeekBoardProps> = {}) => {
     button(name).closest<HTMLElement>(".sui-week-board__card") as HTMLElement;
   return { ...view, ...calls, setCards, button, card };
 };
-const NOW_CARD = "Peter, Tuesday morning: diddit, Calendar";
-const NEXT_CARD = "Adlai, Wednesday morning: stax, Charts";
+const NOW_TEXT = "Peter, Tuesday morning: diddit, Calendar";
+const NOW_CARD = `${NOW_TEXT}, in progress`;
+const NEXT_CARD = "Adlai, Wednesday morning: stax, Charts, planned";
 const tap = (el: HTMLElement) => {
   const down = Object.assign(new MouseEvent("pointerdown", { bubbles: true }), {
     pointerType: "touch",
@@ -117,12 +118,12 @@ describe("WeekBoard", () => {
       queryAllByRole("button")
         .map((b) => b.getAttribute("aria-label") ?? "")
         .filter((n) => n.startsWith(start));
-    expect(names("Mark met")).toEqual([
-      "Mark met: Peter, Monday morning: diddit, Calendar, slipped",
-      `Mark met: ${NOW_CARD}`,
+    expect(names("Mark done")).toEqual([
+      "Mark done: Peter, Monday morning: diddit, Calendar, slipped",
+      `Mark done: ${NOW_CARD}`,
     ]);
-    expect(names("Undo met")).toEqual([
-      "Undo met: Adlai, Monday morning: thor, Sync, met",
+    expect(names("Undo done")).toEqual([
+      "Undo done: Adlai, Monday morning: thor, Sync, done",
     ]);
     expect(names("Remove")).toEqual([
       `Remove: ${NOW_CARD}`,
@@ -153,8 +154,8 @@ describe("WeekBoard", () => {
       block: "am",
       lane,
     });
-    fireEvent.click(button(`Mark met: ${NOW_CARD}`));
-    fireEvent.click(button("Undo met: Adlai, Monday morning: thor, Sync, met"));
+    fireEvent.click(button(`Mark done: ${NOW_CARD}`));
+    fireEvent.click(button("Undo done: Adlai, Monday morning: thor, Sync, done"));
     fireEvent.click(button(`Remove: ${NEXT_CARD}`));
     expect(onOpen).not.toHaveBeenCalled();
     fireEvent.click(button(NOW_CARD));
@@ -170,12 +171,12 @@ describe("WeekBoard", () => {
 
   it("meeting the current card keeps its tick button, so focus stays on it", () => {
     const { button, setCards } = mount();
-    const tick = button(`Mark met: ${NOW_CARD}`);
+    const tick = button(`Mark done: ${NOW_CARD}`);
     tick.focus();
     const at = key("tue", "am", "p");
     setCards({ ...CARDS, [at]: { ...CARDS[at], state: "met" } });
     expect(document.activeElement).toBe(tick);
-    expect(tick.getAttribute("aria-label")).toBe(`Undo met: ${NOW_CARD}, met`);
+    expect(tick.getAttribute("aria-label")).toBe(`Undo done: ${NOW_TEXT}, done`);
   });
 
   it("details show on keyboard focus, describe the card, and go on Escape or when the card does", () => {
@@ -353,7 +354,7 @@ describe("WeekBoard dragging", () => {
       expect(container.querySelector("[data-over]")).toBeNull();
       p.up();
     }
-    drag(button(`Mark met: ${NOW_CARD}`), over("wed", "pm", "a")).up();
+    drag(button(`Mark done: ${NOW_CARD}`), over("wed", "pm", "a")).up();
     expect(onPlace).not.toHaveBeenCalled();
   });
 

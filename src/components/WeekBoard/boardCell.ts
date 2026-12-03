@@ -52,6 +52,19 @@ export function boardTick(state: BoardCardState, time: BoardTime): BoardTick {
   return state === "slipped" || time === "now" ? "meet" : undefined;
 }
 
+/** The one word and icon a card shows first. */
+export type BoardStatus = "slipped" | "done" | "planned" | "progress";
+
+/** Planned work in the current block is in progress. */
+export function boardStatus(
+  state: BoardCardState,
+  time: BoardTime,
+): BoardStatus {
+  if (state === "met") return "done";
+  if (state === "slipped") return "slipped";
+  return time === "now" ? "progress" : "planned";
+}
+
 export const boardCellKey = (cell: BoardCell): string =>
   JSON.stringify([cell.day, cell.block, cell.lane]);
 
