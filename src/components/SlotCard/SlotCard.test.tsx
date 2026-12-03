@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { INTENT_DWELL_MS } from "./SlotCard";
@@ -217,6 +218,29 @@ describe("SlotCard", () => {
         />
       ));
       expect(getByLabelText("NOx: no data").textContent).toBe("–");
+    });
+
+    it("puts a status badge after the marks, in the bottom-right corner", () => {
+      const { container } = render(() => (
+        <TitleAssetMarks values={{ ...values, status: { tone: "warning", label: "No data" } }} />
+      ));
+      const trail = container.querySelectorAll(".sui-slot-card__trail")[1];
+      expect(trail.textContent?.endsWith("No data")).toBe(true);
+    });
+
+    it("shows a slot that gets its value after mount", () => {
+      const [status, setStatus] = createSignal<SlotValues["status"]>(undefined);
+      const { queryByText } = render(() => <TitleAssetMarks values={{ ...values, status: status() }} />);
+      expect(queryByText("No data")).toBeNull();
+      setStatus({ tone: "warning", label: "No data" });
+      expect(queryByText("No data")).toBeTruthy();
+    });
+
+    it("draws a neutral status as the grey neutral badge", () => {
+      const { getByText } = render(() => (
+        <TitleAssetMarks values={{ name: { text: "Themis Leader" }, status: { tone: "neutral", label: "Not cached" } }} />
+      ));
+      expect(getByText("Not cached").closest(".status-badge--neutral")).toBeTruthy();
     });
 
     it("omits the separator when only one of date / duration is present", () => {

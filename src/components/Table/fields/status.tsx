@@ -49,6 +49,7 @@ const BADGES: Record<StatusBadgeVariant, Component<StatusBadgeDataProps>> = {
   warning: createStatusBadge({ variant: "warning", size: "sm" }),
   pending: createStatusBadge({ variant: "pending", size: "sm" }),
   info: createStatusBadge({ variant: "info", size: "sm" }),
+  neutral: createStatusBadge({ variant: "neutral", size: "sm" }),
 };
 
 export interface StatusColMapping {

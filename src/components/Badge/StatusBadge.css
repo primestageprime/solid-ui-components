@@ -41,6 +41,12 @@
   border: 1px solid rgba(var(--sui-accent-rgb), 0.4);
 }
 
+.status-badge--neutral {
+  background: color-mix(in srgb, var(--sui-text-muted) 12%, transparent);
+  color: var(--sui-text-muted);
+  border: 1px solid var(--sui-border);
+}
+
 /* Sizes */
 .status-badge--sm {
   padding: 2px 6px;
