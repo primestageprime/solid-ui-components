@@ -1,0 +1,1 @@
+- `catalog-variants.md` ships next to `catalog-index.md` and lists every variant on its own line with its factory, for example `CompactLabel → createText`. The index line folds most variants into a count such as `+49`, so a search by a variant's name found nothing.

@@ -1,0 +1,25 @@
+import { describe, expect, it } from "vitest";
+// @ts-expect-error -- plain .mjs script, no types
+import { buildIndex, buildVariantIndex } from "./catalog-index.mjs";
+
+const records = [
+  { name: "createText", kind: "factory", depth: 0, tags: ["shows:text"], summary: "Polymorphic text." },
+  ...Array.from({ length: 8 }, (_, i) => ({
+    name: `Label${i}`,
+    kind: "variant",
+    variantOf: { factory: "createText" },
+    summary: `Label number ${i}. More text.`,
+  })),
+];
+
+describe("catalog indexes", () => {
+  it("the component index folds variants past six into a count", () => {
+    expect(buildIndex(records)).toContain("+2");
+    expect(buildIndex(records)).not.toContain("Label7");
+  });
+  it("the variant index lists every variant by name with its factory", () => {
+    const text = buildVariantIndex(records);
+    expect(text).toContain("Label7 → createText — Label number 7.");
+    expect(text.split("\n").filter((l) => l.includes("→ createText"))).toHaveLength(8);
+  });
+});

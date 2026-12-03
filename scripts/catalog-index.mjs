@@ -9,7 +9,12 @@
 // doc, and the names of its curried variants folded in. Sized to stay under
 // about 15k tokens (`--check` fails above MAX_CHARS).
 //
-//   node scripts/catalog-index.mjs            # write catalog-index.md
+// catalog-variants.md lists every variant by name, one line each, with its
+// factory. The index line folds a factory's variants into "+49", so a search
+// by a variant's name (CompactLabel) finds nothing there. The variants file
+// has no size budget: a reader searches it, and does not read it whole.
+//
+//   node scripts/catalog-index.mjs            # write both files
 //   node scripts/catalog-index.mjs --check    # exit 1 if stale or too big
 // ============================================
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -19,6 +24,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(root, "catalog-index.md");
+const VARIANTS_OUT = join(root, "catalog-variants.md");
 const MAX_CHARS = 60_000; // ~15k tokens at 4 chars per token
 
 const firstSentence = (s) =>
@@ -46,7 +52,7 @@ export function buildIndex(records) {
   const lines = [
     "# SUI component index",
     "",
-    "One line per component: `Name (depth) tags — doc`. Tag facets: plain = what it shows, `~` = interaction, `=` = data shape, `@` = where it sits. Higher depth = more composed; reach for the highest depth that covers the need. `variants:` are curried, data-only names of the factory on that line.",
+    "One line per component: `Name (depth) tags — doc`. Tag facets: plain = what it shows, `~` = interaction, `=` = data shape, `@` = where it sits. Higher depth = more composed; reach for the highest depth that covers the need. `variants:` are curried, data-only names of the factory on that line. To find a variant by its name, search `catalog-variants.md`.",
     "",
   ];
   for (const r of base.sort((a, b) => a.name.localeCompare(b.name))) {
@@ -59,15 +65,39 @@ export function buildIndex(records) {
   return `${lines.join("\n")}\n`;
 }
 
+/** One line per variant: `Name → factory — doc`, sorted by name. */
+export function buildVariantIndex(records) {
+  const lines = [
+    "# SUI variant index",
+    "",
+    "One line per curried variant: `Name → factory — doc`. Read the factory's line in `catalog-index.md` for its depth and tags.",
+    "",
+    ...records
+      .filter((r) => r.kind === "variant" && r.variantOf)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((r) => {
+        const doc = firstSentence(r.summary ?? r.useFor ?? r.notes);
+        return `${r.name} → ${r.variantOf.factory}${doc ? ` — ${doc}` : ""}`;
+      }),
+  ];
+  return `${lines.join("\n")}\n`;
+}
+
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   // The index is derived from the catalog, which is itself generated.
   ensureCatalog(root);
   const records = JSON.parse(readFileSync(join(root, "catalog.json"), "utf8"));
   const text = buildIndex(records);
+  const variants = buildVariantIndex(records);
   const tokens = Math.round(text.length / 4);
   if (process.argv.includes("--check")) {
     const current = existsSync(OUT) ? readFileSync(OUT, "utf8") : null;
+    const currentVariants = existsSync(VARIANTS_OUT) ? readFileSync(VARIANTS_OUT, "utf8") : null;
+    if (currentVariants !== variants) {
+      console.error("catalog-variants.md is stale. Run `node scripts/catalog-index.mjs`.");
+      process.exit(1);
+    }
     if (current !== text || text.length > MAX_CHARS) {
       console.error(`catalog-index.md is ${current !== text ? "stale" : "too big"} (${text.length} chars, ~${tokens} tokens). Run \`npm run catalog:index\`.`);
       process.exit(1);
@@ -76,5 +106,6 @@ if (isMain) {
     process.exit(0);
   }
   writeFileSync(OUT, text);
+  writeFileSync(VARIANTS_OUT, variants);
   console.log(`catalog-index.md written: ${text.split("\n").length - 5} lines, ${text.length} chars, ~${tokens} tokens${text.length > MAX_CHARS ? " (OVER BUDGET)" : ""}.`);
 }
