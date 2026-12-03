@@ -1,1 +1,0 @@
-- `FillScrollXBox` draws no scrollbar (new `box--no-scrollbar` class in `Layout.css`: `scrollbar-width: none` and a hidden `::-webkit-scrollbar`). The `DialCardStrip` still scrolls sideways by wheel, trackpad and keyboard (the group open animation, owner 2026-12-03).
