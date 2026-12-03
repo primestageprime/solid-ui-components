@@ -11,8 +11,11 @@ import {
   ClientTag,
   CountFilter,
   createDragScope,
+  GhostButton,
   type IconName,
+  LargeSheetModal,
   MutedBody,
+  PrimaryButton,
   RankedTable,
   SimplePanel,
   TextTitle,
@@ -81,6 +84,8 @@ const PlanningView: Component = () => {
   const drag = createDragScope();
   const [obligations, setObligations] = createSignal(START);
   const [project, setProject] = createSignal("all");
+  const [opened, setOpened] = createSignal<string | null>(null);
+  const close = () => setOpened(null);
   const plan = createMemo(() => schedule(obligations()));
   const byId = (id: string) => obligations().find((o) => o.id === id) as Obligation;
   const edit = (id: string, change: Partial<Obligation>) =>
@@ -167,11 +172,27 @@ const PlanningView: Component = () => {
             done={(o) => !!o.met}
             attention={(o) => status(o) === "Needs an owner"}
             onMove={move}
+            onOpen={setOpened}
             drag={drag}
             onDropCard={({ id, from }) => setPerson(id, from.lane, "off")}
           />
         </SimplePanel>
       </div>
+      {/* Centred on a desktop, a bottom sheet at 760px and below. */}
+      <LargeSheetModal
+        open={opened() !== null}
+        onClose={close}
+        onSubmit={close}
+        title={opened() ? byId(opened() as string).title : ""}
+        footer={
+          <>
+            <GhostButton onClick={close}>Cancel</GhostButton>
+            <PrimaryButton type="submit">Save</PrimaryButton>
+          </>
+        }
+      >
+        <MutedBody>{opened() ? status(byId(opened() as string)) : ""}</MutedBody>
+      </LargeSheetModal>
     </div>
   );
 };

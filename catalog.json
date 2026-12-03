@@ -4595,7 +4595,7 @@
     "showcase": null,
     "since": "0.52.0",
     "file": "src/components/Modal/variants.ts",
-    "line": 25
+    "line": 30
   },
   {
     "name": "ConnectionStatus",
@@ -7603,10 +7603,11 @@
     "overrides": [
       "corners",
       "variant",
-      "size"
+      "size",
+      "narrow"
     ],
     "dataProps": "ModalDataProps",
-    "summary": "Portal-based modal with overlay, escape-to-close, and footer slot. Factory behind `Modal`'s curried variants; bakes `corners`, `variant`, `size`.",
+    "summary": "Portal-based modal with overlay, escape-to-close, and footer slot. Factory behind `Modal`'s curried variants; bakes `corners`, `variant`, `size`, `narrow`.",
     "summarySource": "synthesized",
     "preferFirst": null,
     "notToBeConfusedWith": null,
@@ -7615,7 +7616,7 @@
     "showcase": null,
     "since": "0.85.1",
     "file": "src/components/Modal/Modal.tsx",
-    "line": 192
+    "line": 202
   },
   {
     "name": "createMonthDayGrid",
@@ -10235,7 +10236,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Modal/variants.ts",
-    "line": 28
+    "line": 33
   },
   {
     "name": "DangerPanel",
@@ -14047,7 +14048,8 @@
     "overrides": [
       "corners",
       "variant",
-      "size"
+      "size",
+      "narrow"
     ],
     "dataProps": "ModalDataProps",
     "summary": "Fullscreen modal.",
@@ -14059,7 +14061,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Modal/variants.ts",
-    "line": 20
+    "line": 25
   },
   {
     "name": "GapBox",
@@ -15744,7 +15746,7 @@
     "showcase": "#/hud-confirmation-modal",
     "since": null,
     "file": "src/components/Modal/variants.ts",
-    "line": 25
+    "line": 30
   },
   {
     "name": "HUDListItem",
@@ -16948,7 +16950,8 @@
     "overrides": [
       "corners",
       "variant",
-      "size"
+      "size",
+      "narrow"
     ],
     "dataProps": "ModalDataProps",
     "summary": "Large modal.",
@@ -17059,7 +17062,7 @@
     "showcase": null,
     "since": "0.105.0",
     "file": "src/components/Modal/variants.ts",
-    "line": 43
+    "line": 48
   },
   {
     "name": "LargeProgressCheck",
@@ -17093,6 +17096,42 @@
     "since": null,
     "file": "src/components/ProgressCheck/variants.ts",
     "line": 14
+  },
+  {
+    "name": "LargeSheetModal",
+    "depth": 1,
+    "kind": "variant",
+    "family": "Modal",
+    "tags": [
+      "shows:dialog",
+      "shows:button",
+      "does:dismiss",
+      "does:submit",
+      "data:scalar",
+      "role:overlay"
+    ],
+    "tagsSource": "own",
+    "variantOf": {
+      "factory": "createModal",
+      "overrides": "{\n  size: \"lg\",\n  narrow: \"sheet\",\n}"
+    },
+    "overrides": [
+      "corners",
+      "variant",
+      "size",
+      "narrow"
+    ],
+    "dataProps": "ModalDataProps",
+    "summary": "`LargeModal` that becomes a bottom sheet on a screen 760px wide or less (`narrow: \"sheet\"`): full width, top corners rounded, at most the screen's height less 24px, clear of the phone's safe area.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "a details form opened from a phone list. Not for: a sheet bounded to one panel (`BottomSheet`).",
+    "notes": "LargeModal that becomes a bottom sheet on a screen 760px wide or less.",
+    "showcase": null,
+    "since": "Unreleased",
+    "file": "src/components/Modal/variants.ts",
+    "line": 20
   },
   {
     "name": "LargeTruthIndicator",
@@ -18298,7 +18337,8 @@
     "overrides": [
       "corners",
       "variant",
-      "size"
+      "size",
+      "narrow"
     ],
     "dataProps": "ModalDataProps",
     "summary": "Portal-based modal with overlay, escape-to-close, and footer slot.",
@@ -20865,7 +20905,7 @@
     "showcase": null,
     "since": "0.105.0",
     "file": "src/components/Modal/variants.ts",
-    "line": 35
+    "line": 40
   },
   {
     "name": "ProductGrid",

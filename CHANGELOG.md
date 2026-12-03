@@ -13,6 +13,7 @@
 
 ### Added
 
+- **`LargeSheetModal`**: `LargeModal` that becomes a bottom sheet on a phone (`narrow: "sheet"`, opt-in; other modals are unchanged) (diddit #4725).
 - **Dragging between `RankedTable` and `WeekBoard`**: share one `createDragScope` as `drag`, with `onPlace` on the board and `onDropCard` on the table; also `WeekBoard` `note` (diddit #4725).
 - **`CountFilter`**, six `marks` icons (`layers`, `anchor`, `wrench`, `chat-check`, `bolt`, `grid`) and **`ClientTag`** `icon` / `iconOnly`: a project filter with counts, and a mark per project (diddit #4725). A tag without an icon renders as before. `ICON_GROUPS` has a new `marks` key, so an exhaustive record over its keys needs one more entry.
 - **`WeekBoard`**: one week as days by blocks by people, with status, project and title on each card (icons alone when the card is narrow), and a one-day form on a phone (diddit #4725).

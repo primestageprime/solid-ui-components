@@ -88,6 +88,19 @@
   line-height: 1;
   color: var(--sui-text-muted);
 }
+/* Display on an inner box, so the th stays a table header. */
+.sui-week-board__band-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-1);
+}
+.sui-week-board__band-label::after {
+  content: "";
+  flex: 1;
+  height: var(--sui-space-px);
+  margin-left: var(--sui-space-1);
+  background: var(--sui-border);
+}
 .sui-week-board__band b {
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -504,6 +517,9 @@ button.sui-week-board__main {
   }
   .sui-week-board .sui-week-board__band th {
     padding-inline: 0;
+  }
+  .sui-week-board__band-label::after {
+    display: none;
   }
   .sui-week-board__row {
     grid-template-columns: 52px;

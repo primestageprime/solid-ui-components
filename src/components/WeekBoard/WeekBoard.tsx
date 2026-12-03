@@ -424,7 +424,9 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
               >
                 <tr class="sui-week-board__band">
                   <th scope="rowgroup" colSpan={props.days.length + 1}>
-                    <b>{block.name}</b> <span>{block.hours}</span>
+                    <span class="sui-week-board__band-label">
+                      <b>{block.name}</b> <span>{block.hours}</span>
+                    </span>
                   </th>
                 </tr>
                 <For each={props.lanes}>

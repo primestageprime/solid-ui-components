@@ -16,6 +16,11 @@ export const Modal: Component<ModalDataProps> = createModal({});
 export const LargeModal: Component<ModalDataProps> = createModal({
   size: "lg",
 });
+/** LargeModal that becomes a bottom sheet on a screen 760px wide or less. */
+export const LargeSheetModal: Component<ModalDataProps> = createModal({
+  size: "lg",
+  narrow: "sheet",
+});
 /** Fullscreen modal. */
 export const FullscreenModal: Component<ModalDataProps> = createModal({
   size: "fullscreen",
