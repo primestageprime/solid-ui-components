@@ -1,7 +1,7 @@
 /**
  * DialCardStrip showcase, and the payroll screen of the approved prototype
  * (owner, 2026-12-02) built from SUI parts only. The `payroll-dial-strip`
- * workshop bench mounts `PayrollStripScreen` in four starting states.
+ * workshop bench mounts `PayrollStripScreen` in five starting states.
  *
  * A role card is one role: name, head count, one pay, its own min and max. A
  * group card holds two or more roles: no range of its own (its box runs from
@@ -9,6 +9,10 @@
  * yearly total as its big figure. Group and role columns are the same
  * `MutationDial`; only the listed props differ. A moved dial draws a band
  * from its dashed previous-value line to the value: green up, red down.
+ *
+ * An open group's roles slide in one after another (`SlideReveal order`)
+ * as darker strips (`MutationDial strip`), and a count strip on each side
+ * says how many cards are hidden there; a press on it closes the group.
  *
  * The parts: `DialCardStrip` (`DialScale`, `SlideReveal`), `MutationDial`
  * (`readout="line"`, `fill`, `nameWrap`, `amount`, `countAction`,
@@ -310,11 +314,13 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 		c: Accessor<Card>,
 		r: Accessor<Role>,
 		view: DialStripView,
+		strip?: "first" | "next",
 	): JSX.Element => {
 		const editable = (): boolean => !r().struck && !c().struck;
 		const off = (): boolean => r().pay < r().lo || r().pay > r().hi;
 		return (
 			<MutationDial
+				{...(strip === undefined ? {} : { strip })}
 				entity={{
 					id: r().id,
 					label: r().name,
@@ -507,8 +513,10 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 			<StripDialCardSurface>
 				{groupColumn(c, view)}
 				<Index each={c().roles}>
-					{(r) => (
-						<SlideReveal when={view.rolled}>{roleColumn(c, r, view)}</SlideReveal>
+					{(r, i) => (
+						<SlideReveal when={view.rolled} order={i}>
+							{roleColumn(c, r, view, i === 0 ? "first" : "next")}
+						</SlideReveal>
 					)}
 				</Index>
 				<SlideReveal when={view.rolled}>
@@ -640,7 +648,49 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 	);
 };
 
-// ── The four starting states ─────────────────────────────────────────────
+/** A role card, a group of three roles, and two cards after it: the open
+ *  group has a count strip on each side. */
+const BETWEEN: readonly StartCard[] = [
+	{
+		kind: "role",
+		id: "lead",
+		name: "Crew lead",
+		heads: 1,
+		pay: 84_000,
+		lo: 75_000,
+		hi: 92_000,
+	},
+	{
+		kind: "group",
+		id: "ft",
+		name: "Field Technicians",
+		roles: [
+			{ id: "sr", name: "Senior tech", heads: 2, pay: 71_000, lo: 65_000, hi: 78_000 },
+			{ id: "tech", name: "Field tech", heads: 3, pay: 62_000, lo: 55_000, hi: 68_000 },
+			{ id: "jr", name: "Junior tech", heads: 1, pay: 52_000, lo: 46_000, hi: 58_000 },
+		],
+	},
+	{
+		kind: "role",
+		id: "disp",
+		name: "Dispatcher",
+		heads: 1,
+		pay: 54_000,
+		lo: 48_000,
+		hi: 60_000,
+	},
+	{
+		kind: "role",
+		id: "office",
+		name: "Office admin",
+		heads: 1,
+		pay: 47_000,
+		lo: 42_000,
+		hi: 52_000,
+	},
+];
+
+// ── The starting states ─────────────────────────────────────────────
 
 export const START_STATES: readonly {
 	readonly label: string;
@@ -753,6 +803,7 @@ export const START_STATES: readonly {
 			},
 		],
 	},
+	{ label: "A group of three between cards", start: BETWEEN },
 ];
 
 export const DialCardStripShowcase: Component = () => (
@@ -761,12 +812,14 @@ export const DialCardStripShowcase: Component = () => (
 		<p class="text-meta">
 			A no-wrap strip of dial cards, one open at a time. Press a group's column:
 			the other cards slide out, then its roles roll out and the axis zooms.
-			Press again to reverse. The `payroll-dial-strip` bench shows four starting
-			states.
+			Its roles slide in one after another, and a count strip on each side
+			says how many cards are hidden there: press it to close the group. Press
+			the group again to reverse. The `payroll-dial-strip` bench shows five
+			starting states.
 		</p>
 		<Column>
 			<DialStripFrame>
-				<PayrollStripScreen start={START_STATES[3]?.start ?? []} />
+				<PayrollStripScreen start={BETWEEN} />
 			</DialStripFrame>
 		</Column>
 	</div>
