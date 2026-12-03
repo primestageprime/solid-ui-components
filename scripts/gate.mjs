@@ -315,14 +315,15 @@ function healthStepPrePush(cwd) {
     .filter((l) => /^\s*[↓↑]/.test(l))
     .map((l) => l.trim());
 
-  const add = spawnSync(
-    "git",
-    ["add", "scripts/health-baseline.json", "scripts/health-history.json"],
-    { cwd, stdio: "inherit" },
-  );
+  // The baseline only. scripts/health-history.json is git-ignored telemetry
+  // as of 2026-12-02, and `git add` on an ignored path fails.
+  const add = spawnSync("git", ["add", "scripts/health-baseline.json"], {
+    cwd,
+    stdio: "inherit",
+  });
   if (add.status !== 0) {
     console.error("\n✗ Baseline updated on disk but `git add` failed — commit it by hand:");
-    console.error("    git add scripts/health-baseline.json scripts/health-history.json");
+    console.error("    git add scripts/health-baseline.json");
     return 1;
   }
   const message = [

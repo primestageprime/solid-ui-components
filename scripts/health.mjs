@@ -43,6 +43,7 @@ import {
 import { run as runShowcaseCoverage } from "./showcase-coverage.mjs";
 import { run as runRenderCoverage } from "./render-coverage.mjs";
 import { run as runDocCoverage } from "./doc-coverage.mjs";
+import { readChangelogWithFragments } from "./changelog-fragments.mjs";
 import { run as runPropRubric } from "./prop-rubric.mjs";
 import { buildExportSurface } from "./export-surface.mjs";
 import { buildCatalog, loadTagVocabulary } from "./catalog.mjs";
@@ -228,7 +229,7 @@ const catalogRecords = buildCatalog({
   surface: exportSurface,
   readSrc: (file) => readFileSync(join(root, file), "utf8"),
   componentsMd: readFileSync(join(root, "COMPONENTS.md"), "utf8"),
-  changelogSrc: readFileSync(join(root, "CHANGELOG.md"), "utf8"),
+  changelogSrc: readChangelogWithFragments(root),
   mainTsxSrc: readFileSync(join(root, "dev/main.tsx"), "utf8"),
 });
 const catalogSummaryGaps = catalogRecords

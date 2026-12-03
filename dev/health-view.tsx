@@ -5,7 +5,6 @@
 import type { Component, JSX } from "solid-js";
 import { For, Show } from "solid-js";
 import baselineJson from "../scripts/health-baseline.json";
-import historyJson from "../scripts/health-history.json";
 import { DataTable, type TableColumn } from "../src/components/Table";
 import { Icon } from "../src/components/Icon";
 import { Sparkline } from "../src/components/Sparkline";
@@ -28,7 +27,17 @@ const { _raises: _baselineRaises, ...baselineMetrics } = baselineJson as Record<
   unknown
 >;
 const baseline = baselineMetrics as Metrics;
-const history = historyJson as HistoryEntry[];
+// scripts/health-history.json is git-ignored local telemetry, so a fresh
+// clone does not have it. A STATIC import fails `typecheck:dev` and the dev
+// build there with TS2307. `import.meta.glob` resolves to an empty record
+// when the file is absent, so this view shows "no runs yet" instead of
+// breaking the whole gallery for everyone.
+const historyModules = import.meta.glob<{ default: unknown }>(
+  "../scripts/health-history.json",
+  { eager: true },
+);
+const history = (Object.values(historyModules)[0]?.default ??
+  []) as HistoryEntry[];
 
 const latestMetrics = history[history.length - 1]?.metrics ?? baseline;
 
