@@ -25,7 +25,13 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(root, "catalog-index.md");
 const VARIANTS_OUT = join(root, "catalog-variants.md");
-const MAX_CHARS = 60_000; // ~15k tokens at 4 chars per token
+// ~20k tokens at 4 chars per token. The 2026-10-20 search comparison
+// (scripts/experiments/search-comparison-2026-10-20) measured Haiku reading
+// the whole index at 35/44 top-1, the same as Sonnet reading the full
+// COMPONENTS.md (~140k tokens), and far above keyword search (12/44). The
+// budget keeps the index a small fraction of the full docs. It was 60k
+// (15k tokens) at 2026-10 sizes; 497 components needed 61.6k on 2026-12-03.
+const MAX_CHARS = 80_000;
 
 const firstSentence = (s) =>
   (s ?? "")
@@ -109,4 +115,9 @@ if (isMain) {
   writeFileSync(OUT, text);
   writeFileSync(VARIANTS_OUT, variants);
   console.log(`catalog-index.md written: ${text.split("\n").length - 5} lines, ${text.length} chars, ~${tokens} tokens${text.length > MAX_CHARS ? " (OVER BUDGET)" : ""}.`);
+  // `npm run build` runs this script, so an index over budget fails the build and CI.
+  if (text.length > MAX_CHARS) {
+    console.error(`catalog-index.md is over its budget of ${MAX_CHARS} chars. Shorten docs or tags, or raise MAX_CHARS on purpose.`);
+    process.exit(1);
+  }
 }

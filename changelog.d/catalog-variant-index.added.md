@@ -1,1 +1,2 @@
 - `catalog-variants.md` ships next to `catalog-index.md` and lists every variant on its own line with its factory, for example `CompactLabel → createText`. The index line folds most variants into a count such as `+49`, so a search by a variant's name found nothing.
+- `catalog-index.md` lines give a factory's variant count, not six of its names. The index budget is now 80,000 characters, and `npm run build` fails when the index goes over it. `CONSUMER_AGENT_GUIDE.md` tells agents to read the whole index, not to grep it.

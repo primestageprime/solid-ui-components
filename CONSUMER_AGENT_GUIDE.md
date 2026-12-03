@@ -49,12 +49,13 @@ Do not add any of these in the app:
 
 ## 2. Before you write JSX
 
-1. Find the SUI component that does the job. Search
-   `catalog-index.md`, next to this file. It has one line per component, with
-   its depth and tags. Search by what the component shows and does, not by
-   the name you expect. To look up a name you already have, such as
-   `CompactLabel`, search `catalog-variants.md`. It lists each variant on
-   its own line with its factory.
+1. Find the SUI component that does the job. Read all of
+   `catalog-index.md`, next to this file, or give it whole to a Haiku
+   subagent with the need. It has one line per component, with its depth and
+   tags. Do not grep it for the name you expect: a keyword search finds the
+   right component far less often than a full read. To look up a name you
+   already have, such as `CompactLabel`, search `catalog-variants.md`. It
+   lists each variant on its own line with its factory.
 2. Use the component with the highest depth that covers the need. Use a
    table before table parts, and a card before card parts.
 3. Read its props in `dist/index.d.ts` or in the component's own `.d.ts`
