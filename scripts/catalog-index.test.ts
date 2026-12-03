@@ -13,8 +13,8 @@ const records = [
 ];
 
 describe("catalog indexes", () => {
-  it("the component index folds variants past six into a count", () => {
-    expect(buildIndex(records)).toContain("+2");
+  it("the component index counts a factory's variants and names none", () => {
+    expect(buildIndex(records)).toContain("variants: 8");
     expect(buildIndex(records)).not.toContain("Label7");
   });
   it("the variant index lists every variant by name with its factory", () => {

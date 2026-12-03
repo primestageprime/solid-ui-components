@@ -6,7 +6,7 @@
 // --------------------------------------------
 // One line per base component (primitive / composite / factory record in
 // catalog.json): name, depth, the `Tags:` words, the first sentence of its
-// doc, and the names of its curried variants folded in. Sized to stay under
+// doc, and the count of its curried variants. Sized to stay under
 // about 15k tokens (`--check` fails above MAX_CHARS).
 //
 // catalog-variants.md lists every variant by name, one line each, with its
@@ -52,13 +52,14 @@ export function buildIndex(records) {
   const lines = [
     "# SUI component index",
     "",
-    "One line per component: `Name (depth) tags — doc`. Tag facets: plain = what it shows, `~` = interaction, `=` = data shape, `@` = where it sits. Higher depth = more composed; reach for the highest depth that covers the need. `variants:` are curried, data-only names of the factory on that line. To find a variant by its name, search `catalog-variants.md`.",
+    "One line per component: `Name (depth) tags — doc`. Tag facets: plain = what it shows, `~` = interaction, `=` = data shape, `@` = where it sits. Higher depth = more composed; reach for the highest depth that covers the need. `variants: N` counts the curried, data-only variants of the factory on that line; `catalog-variants.md` lists them by name.",
     "",
   ];
   for (const r of base.sort((a, b) => a.name.localeCompare(b.name))) {
     const doc = firstSentence(r.useFor ?? r.summary ?? r.notes);
     const vs = variantsOf.get(r.name) ?? [];
-    const vtext = vs.length ? ` variants: ${vs.slice(0, 6).join(", ")}${vs.length > 6 ? ` +${vs.length - 6}` : ""}` : "";
+    // Only the count: catalog-variants.md lists each variant by name. Six names per factory put the index over MAX_CHARS.
+    const vtext = vs.length ? ` variants: ${vs.length}` : "";
     const depth = r.depth ?? (/Depth\s*([0-9])/.exec(`${r.summary ?? ""} ${r.notes ?? ""}`)?.[1] ?? (r.kind === "composite" ? 2 : 1));
     lines.push(`${r.name} (${depth}) ${shortTags(r.tags)} — ${doc}${vtext}`);
   }
