@@ -47,6 +47,7 @@
 //   node scripts/find.mjs "<need>" --no-lexicon # vocabulary words only (the pre-tuning ranker)
 // ============================================
 import { readFileSync, existsSync } from "node:fs";
+import { ensureCatalog } from "./catalog-ensure.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { length } from "./fn.mjs";
@@ -528,8 +529,22 @@ export function find(
   };
 }
 
-export const loadRecords = (path = CATALOG_PATH) =>
-  JSON.parse(readFileSync(path, "utf8"));
+// THE data access point for the catalog, which is why the ensure lives here
+// and not at the call sites. Everything reaching the catalog comes through
+// this: find.mjs, find-outcome, dup-guard, find-walk, find-bench,
+// find-promote, find-recall, find-embed and scripts/find.test.ts. Putting it
+// at the callers covered four of twelve and CI caught the rest.
+//
+// A stale catalog ranked silently is worse than a missing one: the agent then
+// does not find a component that exists and builds it again, breaking
+// AGENT_GUIDE.md § The #1 Rule with no gate firing.
+//
+// Only the DEFAULT path is ensured. A caller passing its own path means it —
+// a fixture must not be overwritten by a build of the live tree.
+export const loadRecords = (path = CATALOG_PATH) => {
+  if (path === CATALOG_PATH) ensureCatalog(root);
+  return JSON.parse(readFileSync(path, "utf8"));
+};
 
 const isMain =
   process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
@@ -550,10 +565,6 @@ if (isMain) {
       'usage: npm run find -- "<need>" [--json] [--top N] [--no-lexicon]',
     );
     process.exit(2);
-  }
-  if (!existsSync(CATALOG_PATH)) {
-    console.error("catalog.json does not exist — run `npm run catalog` first.");
-    process.exit(1);
   }
   const out = find(query, {
     records: loadRecords(),

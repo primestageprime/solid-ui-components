@@ -26,10 +26,10 @@
 //   8. one CHANGELOG.md ### Added line under [Unreleased].
 //   9. export * from "./components/<Name>"; in src/index.ts.
 //  10. runs `npm run health` before and after, prints the delta.
-//  11. regenerates catalog.json (`catalog --check` is a gate stage in EVERY
-//      tier, so a stale one fails the next push).
+//  11. regenerates catalog.json (generated and git-ignored, so this leaves
+//      the finder warm instead of making the next reader build it).
 //  12. regenerates catalog-index.md (it ships to consumers in the npm
-//      package and no gate holds it fresh).
+//      package, produced by `npm run build`).
 //
 // Refuses atomically (see generator-lib.mjs: the whole plan is validated
 // before anything is written) when ANY target already exists, and is
@@ -459,11 +459,12 @@ const plan = { writes, edits };
 const before = runHealth();
 runPlan(plan, { name: "new:component" });
 
-// The derived indexes. `catalog.json` is committed and `catalog --check` runs
-// in EVERY gate tier, so a scaffold that leaves it stale fails the next push:
-// a stale catalog was 22 of the 43 CI failures between 2026-09-30 and
-// 2026-12-02, the single largest cause. `catalog-index.md` ships to consumers
-// in the npm package and no gate holds it fresh at all.
+// The derived indexes. Both are generated and git-ignored as of 2026-12-02
+// (docs/adr/0014-the-catalog-is-generated-not-committed.md): every reader
+// builds the catalog when it is missing or older than its inputs. Building it
+// here costs the scaffold one 8s run and leaves the finder warm, so the
+// agent's next `npm run find` answers at once. `catalog-index.md` ships to
+// consumers in the npm package, produced by `npm run build`.
 const regenerate = (label, script) => {
   const r = spawnSync("node", [script], { cwd: root, encoding: "utf8" });
   if (r.status === 0) {

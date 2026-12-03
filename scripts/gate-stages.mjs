@@ -38,12 +38,27 @@ export const STAGES = [
   {
     name: "test",
     ciJob: "test",
+    commands: [["npm", "test"]],
+    fast: true,
+    prePush: "affected",
+  },
+  {
+    // Split out of `test` on 2026-12-02. Coverage is the only thing that can
+    // measure `componentsNeverExecuted`, and it is also the whole reason the
+    // `test` job was the slowest in the file — 84-102s plain against 151s with
+    // it. So it runs on `main`, not on the path a pull request waits on.
+    // ci.yml guards both commands with `github.ref == 'refs/heads/main'`.
+    //
+    // Same ciJob as `test`: it is the same job, later steps.
+    name: "coverage",
+    ciJob: "test",
     commands: [
       ["npm", "run", "test:coverage"],
       ["npm", "run", "execution-coverage"],
     ],
-    fast: true,
-    prePush: "affected",
+    fast: false,
+    prePush: false,
+    skipWhy: "runs on `main`; the pull-request gate runs the plain suite",
   },
   {
     name: "lint",
@@ -77,22 +92,6 @@ export const STAGES = [
     // to healthStepPrePush, which auto-commits a baseline the push only failed
     // to lock in and still blocks a real regression.
     prePush: true,
-  },
-  {
-    name: "catalog",
-    // Second command of ci.yml's `health` job. Cheap (no build, no tests), so
-    // it runs in EVERY tier.
-    ciJob: "health",
-    commands: [["npm", "run", "catalog", "--", "--check"]],
-    fast: true,
-    prePush: true,
-    remedy: [
-      "catalog.json is stale — COMPONENTS.md, CHANGELOG.md, dev/main.tsx or src/",
-      "changed without regenerating it. CI's health job and the pre-push hook",
-      "both refuse this.",
-      "",
-      "  npm run catalog     # regenerate, then commit catalog.json",
-    ],
   },
   {
     name: "build",
