@@ -55,6 +55,15 @@ export interface MutationDialProps {
    */
   ruled?: boolean;
   /**
+   * A role column inside an OPEN group card (the group open animation, owner
+   * 2026-12-03): a darker fill (`--sui-bg-deep`) that reaches the card's
+   * border top and bottom, and, for every column but the first (`"next"`), a
+   * faint dashed rule on its left. The column keeps its width. Pass
+   * `i === 0 ? "first" : "next"` for the role columns of a group card; leave
+   * it out anywhere else.
+   */
+  strip?: "first" | "next";
+  /**
    * Words in place of the dial when there is nothing to draw ("No one yet",
    * a role with no members). The column keeps its height.
    */

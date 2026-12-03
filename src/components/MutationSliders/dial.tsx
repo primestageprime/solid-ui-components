@@ -269,6 +269,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       data-change-mark={changeMarkOf(props.mark)}
       data-dial-removed={dial().removed ? "" : undefined}
       data-group-column={groupColumnOf(props.onToggle, props.expanded)}
+      data-strip={props.strip}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onPointerLeave={sync}

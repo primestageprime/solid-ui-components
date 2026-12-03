@@ -98,6 +98,46 @@
   outline-offset: -2px;
 }
 
+/* ── An open group card (the group open animation, owner 2026-12-03) ────────
+   The card is a step lighter (`--surface-bg`, so the stacked edge's cut-out
+   above takes the same colour). Each role column in it (MutationDial
+   `strip`, `data-strip`) is a darker strip that reaches the inner edge of
+   the card's border top and bottom: its own fill, and a 4px shadow above
+   and below it over the card's padding (`STRIP_CARD_PADDING`). No z-index
+   and no transform, so a strip makes NO stacking context: a name's hover box
+   still draws over the next strip, and a toggle's `z-index: -1` still works.
+   A faint dashed rule parts two strips; the column is border-box and of
+   fixed width, so the rule moves nothing. */
+.surface:has(> .row > [data-group-column="open"]) {
+  --surface-bg: var(--sui-bg-elevated);
+}
+
+.surface [data-strip] {
+  background: var(--sui-bg-deep);
+  box-shadow:
+    0 -4px 0 var(--sui-bg-deep),
+    0 4px 0 var(--sui-bg-deep);
+}
+
+.surface [data-strip="next"] {
+  border-left: 1px dashed var(--sui-border);
+}
+
+/* The open group's border, drawn again ABOVE the strips' fills (z 2), and
+   below a strip's change frame (z 3, below). Not on a card whose own border
+   is a change mark: that outline is the border. */
+.surface:has(> .row > [data-group-column="open"]):not(
+    :has(> .row > [data-change-mark="card"])
+  )::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  border: 1px solid rgba(var(--sui-accent-rgb), 0.7);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 .surface [data-change-mark="strip"]::after {
   content: "";
   position: absolute;
