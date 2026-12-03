@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- `ci.yml` answers the `merge_group` event, so a merge queue has checks to run. It is inert until the queue is turned on in branch protection, which makes enabling it a settings-only change. Branch protection's strict checks require a branch to be level with `main`, and `main` moved ten times between 18:24 and 21:12 on 2026-12-02 against a 5-to-7-minute CI run.
+- Coverage runs on `main`, not on every pull request. Jobs run in parallel, so a pull request waits for the slowest, and that is the test job: measured on this tree, 121.5s plain against 151.7s with coverage. `execution-coverage` moves with it, so a `componentsNeverExecuted` regression now fails on `main` rather than on the pull request. The `test` gate stage runs the plain suite; a new `coverage` stage holds both coverage commands and is skipped on the push tier.
+- `catalog.json` and `catalog-index.md` are generated, not committed. Every reader builds the catalog when it is missing or older than its inputs (`scripts/catalog-ensure.mjs`, a 36ms mtime scan). A stale committed copy was the single largest cause of CI failures — 22 of the 43 failed runs between 2026-09-30 and 2026-12-02, nine on `main` — and `npm run find` could rank a stale one silently, so an agent would not find a component that exists and would build it again. The `catalog` gate stage retires with it: there is no committed copy to be stale. `catalog-index.md` still ships in the npm package, produced by `npm run build`; `publish.yml` builds before it publishes. Recorded in `docs/adr/0014-the-catalog-is-generated-not-committed.md`.
+
 ### Removed
 
 - The finished workshop benches whose components have shipped: the import kit (all eight `Import*` components are in `src/unstable.ts`, and their real showcases live in `dev/showcases/import-kit/`, a separate surviving directory), the manual-group kit (`SlotTrack`, `PointCaptions` and `OutOfRangeMarkers` are in `src/components/Chart/`) and the cash-hindcast bench (`ActualForecastChart` is promoted). 26 files. `CONTEXT.md` says a workshop surface is deleted as components are promoted out of it, and `/promote` step 7 does that — these were left behind when it did not run.
