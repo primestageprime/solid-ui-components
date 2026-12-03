@@ -39,6 +39,7 @@ docs/adherence/report.json
 # produced by `npm run build`, which publish.yml runs before publishing.
 catalog.json
 catalog-index.md
+catalog-variants.md
 
 # The design systems' live bundle: 1.7 MB, the same in every theme, and
 # rebuilt by `npm run design-system` (the publish steps run it first).
