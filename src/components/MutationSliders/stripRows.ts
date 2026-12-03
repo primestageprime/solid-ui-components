@@ -56,6 +56,26 @@ export const STRIP_BUTTON_ROW = 36;
 export const HEAD_ONES_CENTER = 31 + 3.6;
 /** The gap between the count field and the split button after it. */
 export const HEAD_ACTION_GAP = 4;
+/** The head-count field's width (`HeadCountInput`, `HeadCountText`: 79px). */
+export const HEAD_FIELD_WIDTH = 79;
+
+/**
+ * A change mark's badge (the payroll change marks, owner 2026-12-03): a pill
+ * 14px tall, centred on the edge it marks, so 7px of it stands out past that
+ * edge.
+ */
+export const MARK_HEIGHT = 14;
+/**
+ * How far a head-count badge's right edge sits right of the count field's
+ * left corner: half a one-character badge, so that badge is centred on the
+ * corner and a longer one grows to the left.
+ */
+export const HEAD_MARK_INSET = 7;
+/**
+ * The room above the cards in a strip (`FillScrollXBox`), so a badge on a
+ * card's top border is not cut off: the 7px that stand out, plus 1px.
+ */
+export const STRIP_MARK_ROOM = 8;
 
 /** How many lines every name row in one strip takes. */
 export type NameLines = 1 | 2;

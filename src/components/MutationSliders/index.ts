@@ -40,6 +40,7 @@ export {
 } from "./variants";
 export { MutationDial } from "./dial";
 export type { MutationDialProps } from "./dial";
+export type { DialMark } from "./dialProps";
 export {
   DEFAULT_LABELS as MUTATION_SLIDER_DEFAULT_LABELS,
   resolveLabels as resolveMutationSliderLabels,

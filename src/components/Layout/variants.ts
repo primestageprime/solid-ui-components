@@ -36,6 +36,7 @@ import {
   STRIP_NAME_TOP,
   STRIP_READOUT_ROW,
   STRIP_DIAL_BOTTOM,
+  STRIP_MARK_ROOM,
   STRIP_TOTAL_ROW,
   stripDialTop,
   stripNameRowHeight,
@@ -453,7 +454,9 @@ export const FillDialStripFrame: Component<StackDataProps> = createStack({
 
 // FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height
 // and never scrolls vertically: the box a `DialCardStrip` scrolls sideways
-// in, so the cards in it can fill its height.
+// in, so the cards in it can fill its height. It keeps `STRIP_MARK_ROOM`
+// clear above the cards, so a change mark's badge on a card's top border is
+// not cut off (the payroll change marks, owner 2026-12-03).
 export const FillScrollXBox: Component<BoxDataProps> = createBox({
   style: {
     "overflow-x": "auto",
@@ -461,6 +464,8 @@ export const FillScrollXBox: Component<BoxDataProps> = createBox({
     flex: "1 1 auto",
     "min-height": "0",
     height: "100%",
+    "box-sizing": "border-box",
+    "padding-top": `${STRIP_MARK_ROOM}px`,
   },
 });
 

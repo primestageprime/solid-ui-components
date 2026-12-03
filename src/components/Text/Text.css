@@ -76,3 +76,15 @@
 [data-reveal-host]:is(:hover, :focus-within) .sui-headcount-text[data-lone] {
   opacity: 1;
 }
+
+/* A derived head count that changed at the change date (MutationDial
+   `mark.heads` sets `data-heads-change` on the count's box): a frame in the
+   change colour, drawn as an inset outline so the figure does not move, and a
+   lone 1 shows. */
+[data-heads-change] .sui-headcount-text {
+  outline: 1px solid var(--sui-change);
+  outline-offset: -1px;
+  border-radius: var(--sui-radius-sm, 6px);
+  color: var(--sui-text-primary);
+  opacity: 1;
+}

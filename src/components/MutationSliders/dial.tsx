@@ -103,6 +103,7 @@ import {
   ReservedEllipsisMonoMeta,
 } from "../Text";
 import { DialFoot } from "./dialFoot";
+import { FreshTab, HeadsTab, changeMarkOf, headsChangeOf } from "./dialMarks";
 import { DialName } from "./dialName";
 import type { MutationDialProps } from "./dialProps";
 import { type DialReadouts, readoutsOf } from "./readouts";
@@ -265,6 +266,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       ref={(el: HTMLElement) => (column = el)}
       data-pass-through={props.onToggle ? "" : undefined}
       data-reveal-host=""
+      data-change-mark={changeMarkOf(props.mark)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onPointerLeave={sync}
@@ -287,6 +289,8 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           short with "…") so a chevron or badge beside it stays in this column
           instead of running into the next one. */}
       {props.edgeAction}
+      {/* The change marks (dialMarks.tsx): the "+" on the card's top border. */}
+      <FreshTab mark={props.mark} />
       {/* THE WHOLE COLUMN IS THE TOGGLE (a group column, the approved payroll
           prototype): a cover button behind the content, its chevron centred
           at the right edge. `data-pass-through` on the column lets a press on
@@ -351,8 +355,12 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         }>
           {/* Filling: the count's ones digit on the dial's line, the action
               just after the field (stripRows.ts). */}
-          <StripCountRow data-takes-pointer="">
+          <StripCountRow
+            data-takes-pointer=""
+            data-heads-change={headsChangeOf(props.mark)}
+          >
             <StripCountFieldBox>{props.subheader}</StripCountFieldBox>
+            <HeadsTab mark={props.mark} />
             <StripCountActionBox>{countAction()}</StripCountActionBox>
           </StripCountRow>
         </Show>

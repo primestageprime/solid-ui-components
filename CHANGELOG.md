@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added
+
+- `MutationDial` takes `mark?: DialMark`, the payroll change marks (owner, 2026-12-03). Every mark says what changed AT the change date in view, and every mark comes from the shared column, so it works on a role card, a closed group card and a role inside an open group. `mark.fresh: { tip, frame }` marks a new role, promotion or group: a "+" badge centred on the card's top border with `tip` as its hover text (a SUI `Tooltip`), and the card's own border in the change colour (`frame: "card"`), or a square frame down that column only (`frame: "strip"`, a role inside an open group; two framed neighbours share one 2px line). `mark.heads: { delta, tip }` marks a head-count change: the count's frame in the change colour and a filled "+", "−", "+n" or "−n" badge, on the count's top-left corner for an increase and its bottom-left corner for a decrease, its right edge pinned 7px right of the corner so it grows to the left. A removed name's strike is now drawn per line, 1px and muted, 3px past each end of every line (`StruckNameText`). New exports: `DialMark`, `ChangeTabText`, `HeadsGainTabText`, `HeadsLossTabText`, `StruckNameText`, `SLIDE_REVEAL_MS`.
+- Theme tokens `--sui-change` and `--sui-on-change` in every theme: the change-mark colour (the prototype's `#b392ff`; `#7048c8` on light bronze) and the text on a filled mark. Rule #2 expansion: the owner settled the change-mark design and its purple in the "Change marks" prototype, 2026-12-03, for thorcasting's payroll strip.
+
+### Changed
+
+- `SlideReveal` clips only while it slides: `SLIDE_REVEAL_MS` after it opens, the box takes `--settled` and its children may draw past its sides, so a change mark on a rolled-out column is not cut off.
+- `FillScrollXBox` keeps 8px clear above the cards (`STRIP_MARK_ROOM`), so a badge on a card's top border is not cut off. The cards in a `DialCardStrip` are 8px shorter.
+
 ### Changed
 
 - `ci.yml` answers the `merge_group` event, so a merge queue has checks to run. It is inert until the queue is turned on in branch protection, which makes enabling it a settings-only change. Branch protection's strict checks require a branch to be level with `main`, and `main` moved ten times between 18:24 and 21:12 on 2026-12-02 against a 5-to-7-minute CI run.

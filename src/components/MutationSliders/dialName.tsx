@@ -14,6 +14,7 @@ import { PressableLabelButton } from "../Button";
 import {
   AnonymousDialNameLabel,
   DialNameLabel,
+  StruckNameText,
   WrapDialNameLabel,
 } from "../Text";
 import { Tooltip } from "../Tooltip";
@@ -75,6 +76,18 @@ export const DialName: Component<DialNameProps> = (props) => {
   };
 
   /**
+   * The text, struck when the entity is removed: 1px, muted, 3px past each end
+   * of every line (`StruckNameText`, the payroll change marks, owner
+   * 2026-12-03). A toggle name is not struck here: its button strikes it
+   * (`data-struck`, Button.css).
+   */
+  const text = (value: string): JSX.Element => (
+    <Show when={props.removed && P.onSelect === undefined} fallback={value}>
+      <StruckNameText data-name-strike="">{value}</StruckNameText>
+    </Show>
+  );
+
+  /**
    * The name's text. Wrapped (`nameWrap`), it runs to two lines and shows
    * whole in a Tooltip; otherwise one line, cut with "…", whole in `title`.
    */
@@ -91,13 +104,13 @@ export const DialName: Component<DialNameProps> = (props) => {
           data-dial-name=""
           title={P.entity.label}
         >
-          {shown()}
+          {text(shown())}
         </Dynamic>
       }
     >
       <Tooltip content={P.entity.label} triggerAs="span">
         <WrapDialNameLabel data-dial-name="">
-          {P.entity.label}
+          {text(P.entity.label)}
         </WrapDialNameLabel>
       </Tooltip>
     </Show>
