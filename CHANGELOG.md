@@ -9,6 +9,8 @@
 - `npm run new:component` regenerates `catalog.json` and `catalog-index.md`. A stale catalog was the largest cause of CI failures (22 of 43), and nothing held `catalog-index.md` fresh although it ships to consumers in the npm package.
 - The `npm run new:component` Primitive template builds its class list with a conditional template instead of `["sui-x", local.class].filter(Boolean).join(" ")`. The chain raised `collectionMethodCalls` and `dotChains` by one each, so every scaffolded Primitive broke the ratchet at birth. A scaffold now reports `health: no metric moved`.
 
+## 0.282.0 — 2026-12-03
+
 ### Fixed
 
 - `MutationDial`: the count row takes the pointer (`data-takes-pointer`). In a solo card inside a `data-pass-through` card, the pointer no longer leaves the column when it moves from the count field to the `countAction` button. The button stays shown and the user can click it.
