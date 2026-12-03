@@ -345,6 +345,7 @@ button.sui-week-board__main {
   background: none;
   color: var(--sui-text-muted);
   cursor: pointer;
+  opacity: 0;
 }
 .sui-week-board .sui-week-board__remove svg {
   width: 10px;
@@ -357,9 +358,6 @@ button.sui-week-board__main {
 }
 .sui-week-board .sui-week-board__remove:hover {
   color: var(--sui-text-heading, var(--sui-text-primary));
-}
-.sui-week-board__remove {
-  opacity: 0;
 }
 .sui-week-board__card:is(:hover, :focus-within, [data-selected])
   .sui-week-board__remove {
