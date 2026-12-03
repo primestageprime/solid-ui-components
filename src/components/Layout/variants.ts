@@ -37,6 +37,10 @@ import {
   STRIP_READOUT_ROW,
   STRIP_DIAL_BOTTOM,
   STRIP_MARK_ROOM,
+  STRIP_CARD_BORDER,
+  FOLDER_TAB_HEIGHT,
+  FOLDER_TAB_RADIUS,
+  FOLDER_TAB_WIDTH,
   STRIP_TOTAL_ROW,
   stripDialTop,
   stripNameRowHeight,
@@ -467,6 +471,42 @@ export const FillScrollXBox: Component<BoxDataProps> = createBox({
     "box-sizing": "border-box",
     "padding-top": `${STRIP_MARK_ROOM}px`,
   },
+});
+
+// ClosedFolderTabBox / OpenFolderTabBox — the folder tab round a group
+// column's roll-out chevron (the approved group look 9, owner 2026-12-03): 15
+// × 30px, vertically centred, inner corners rounded, a fill a little lighter
+// than the card, a border in the group card's bright front colour on the top,
+// left and bottom, open toward the right. It sits in the column's
+// `ColumnToggleButton`, so it is the hinge and never moves to the far right.
+// Closed, the tab's right side lies on the card's outer right edge (the
+// button ends inside the card's border, so 1px further out). Open, it lies on
+// the dashed line after the group column (`OpenColumnToggleButton` ends there).
+const FOLDER_TAB_STYLE = {
+  position: "absolute",
+  top: "50%",
+  "margin-top": `${-FOLDER_TAB_HEIGHT / 2}px`,
+  width: `${FOLDER_TAB_WIDTH}px`,
+  height: `${FOLDER_TAB_HEIGHT}px`,
+  "box-sizing": "border-box",
+  display: "flex",
+  "align-items": "center",
+  "justify-content": "center",
+  background: "var(--sui-bg-elevated)",
+  border: "1px solid rgba(var(--sui-accent-rgb), 0.55)",
+  "border-right": "0",
+  "border-radius": `${FOLDER_TAB_RADIUS}px 0 0 ${FOLDER_TAB_RADIUS}px`,
+  "pointer-events": "none",
+} as const;
+
+export const ClosedFolderTabBox: Component<BoxDataProps> = createBox({
+  style: /* @__PURE__ */ withStyle(FOLDER_TAB_STYLE, {
+    right: `${-STRIP_CARD_BORDER}px`,
+  }),
+});
+
+export const OpenFolderTabBox: Component<BoxDataProps> = createBox({
+  style: /* @__PURE__ */ withStyle(FOLDER_TAB_STYLE, { right: "0" }),
 });
 
 // NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and

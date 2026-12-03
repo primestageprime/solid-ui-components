@@ -76,6 +76,15 @@ export const HEAD_MARK_INSET = 7;
  * card's top border is not cut off: the 7px that stand out, plus 1px.
  */
 export const STRIP_MARK_ROOM = 8;
+/** A strip card's corner radius (`radius: "md"`, Surface.css). */
+export const STRIP_CARD_RADIUS = 8;
+/**
+ * A group card's folder tab (the approved group look 9, owner 2026-12-03):
+ * the small tab round the roll-out chevron, open toward the card's right.
+ */
+export const FOLDER_TAB_WIDTH = 15;
+export const FOLDER_TAB_HEIGHT = 30;
+export const FOLDER_TAB_RADIUS = 6;
 
 /** How many lines every name row in one strip takes. */
 export type NameLines = 1 | 2;

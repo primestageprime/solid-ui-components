@@ -70,7 +70,6 @@ import {
 } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
-  ColumnToggleButton,
   GlyphSlotGhostButton,
   ReservedGlyphSlotButton,
 } from "../Button";
@@ -104,6 +103,7 @@ import {
 } from "../Text";
 import { DialFoot } from "./dialFoot";
 import { FreshTab, HeadsTab, changeMarkOf, headsChangeOf } from "./dialMarks";
+import { GroupToggle, groupColumnOf } from "./dialToggle";
 import { DialName } from "./dialName";
 import type { MutationDialProps } from "./dialProps";
 import { type DialReadouts, readoutsOf } from "./readouts";
@@ -267,6 +267,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       data-pass-through={props.onToggle ? "" : undefined}
       data-reveal-host=""
       data-change-mark={changeMarkOf(props.mark)}
+      data-group-column={groupColumnOf(props.onToggle, props.expanded)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onPointerLeave={sync}
@@ -291,24 +292,14 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       {props.edgeAction}
       {/* The change marks (dialMarks.tsx): the "+" on the card's top border. */}
       <FreshTab mark={props.mark} />
-      {/* THE WHOLE COLUMN IS THE TOGGLE (a group column, the approved payroll
-          prototype): a cover button behind the content, its chevron centred
-          at the right edge. `data-pass-through` on the column lets a press on
-          the text reach it while the column's own buttons keep theirs. */}
+      {/* THE WHOLE COLUMN IS THE TOGGLE (dialToggle.tsx). */}
       <Show when={props.onToggle}>
         {(toggle) => (
-          <ColumnToggleButton
-            aria-expanded={props.expanded === true}
-            aria-label={`${props.expanded ? "Roll up" : "Roll out"} ${props.entity.label}`}
-            title={props.expanded ? "Roll up" : "Roll out"}
-            onClick={() => toggle()()}
-          >
-            <Icon
-              name="chevron-right"
-              size="sm"
-              flipped={props.expanded === true}
-            />
-          </ColumnToggleButton>
+          <GroupToggle
+            label={props.entity.label}
+            expanded={props.expanded === true}
+            onToggle={() => toggle()()}
+          />
         )}
       </Show>
       <Dynamic

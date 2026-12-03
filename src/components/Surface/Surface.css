@@ -63,6 +63,23 @@
   min-height: 0;
 }
 
+/* ── The group card look (group look 9, owner 2026-12-03) ─────────────────
+   A group column (MutationDial `onToggle`) sets `data-group-column` to
+   "closed" or "open" on itself. Its card's front border is brighter than a
+   role card's, and a CLOSED group shows a second, dim card edge behind it,
+   5px right and 5px up, with the same corner radius. An open group shows no
+   edge behind it. A change mark's border (below) replaces the bright front
+   border; the edge behind stays. */
+.surface:has(> .row > [data-group-column]) {
+  border-color: rgba(var(--sui-accent-rgb), 0.55);
+}
+
+.surface:has(> .row > [data-group-column="closed"]) {
+  box-shadow:
+    5px -5px 0 -1px var(--surface-bg, var(--sui-bg-secondary)),
+    5px -5px 0 0 rgba(var(--sui-accent-rgb), 0.2);
+}
+
 /* ── Change marks (the payroll change marks, owner 2026-12-03) ──────────────
    A dial column (MutationDial `mark.fresh`) that is new at the change date
    sets `data-change-mark` on itself. The card shows the mark:
