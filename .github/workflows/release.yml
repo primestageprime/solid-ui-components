@@ -39,8 +39,10 @@ name: Auto-release
 #
 # GUARDS AGAINST RELEASING ITSELF, AND THERE ARE THREE
 # ----------------------------------------------------
-#   • The release commit empties `## Unreleased`, and an empty `## Unreleased`
-#     is a hard "no release" in scripts/release.mjs.
+#   • The release commit rolls the `changelog.d/` fragments into a dated
+#     heading and deletes them, which leaves the composed `## Unreleased`
+#     empty — and an empty `## Unreleased` is a hard "no release" in
+#     scripts/release.mjs.
 #   • The script diffs against the most recent release commit REACHABLE FROM
 #     HEAD, head included. On the release commit, base == head, so the change
 #     set is empty and no path is shippable.
@@ -115,14 +117,17 @@ jobs:
           fi
           echo "REPO_ACCESS_TOKEN is present."
 
-      - name: Checkout the sha CI validated
+      - name: Checkout main
         uses: actions/checkout@v5
         with:
-          # workflow_run defaults to the default branch's HEAD, not the commit
-          # CI actually validated — the same pin publish.yml makes, for the same
-          # reason. fetch-depth 0 because scripts/release.mjs walks history to
-          # find the previous release commit.
-          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
+          # The dispatch ref, which the job guard above pins to main. The old
+          # `workflow_run` trigger needed `github.event.workflow_run.head_sha`
+          # to reach the commit CI validated rather than the branch tip; a
+          # dispatch carries no such event, so that expression always fell
+          # through to `github.ref` and is gone. fetch-depth 0 because
+          # scripts/release.mjs walks history to find the previous release
+          # commit.
+          ref: ${{ github.ref }}
           fetch-depth: 0
           token: ${{ secrets.REPO_ACCESS_TOKEN }}
           persist-credentials: true
