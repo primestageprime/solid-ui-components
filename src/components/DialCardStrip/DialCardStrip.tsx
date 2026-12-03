@@ -1,7 +1,12 @@
 // ============================================
 // DialCardStrip — Composite (Depth 3, zero CSS)
 // Tags: shows:panel, shows:axis, does:reveal, does:animate, data:list, role:section
-// Composes FillScrollXBox + DialCardStripRow + DialScale (Depth 2) + SlideReveal.
+// Composes FillScrollXBox + DialCardStripRow + DialCardSlotBox + DialScale
+// (Depth 2) + SlideReveal.
+//
+// A HIDDEN CARD LEAVES NO GAP: the row has no gap, and each card's 12px
+// before it is inside its own SlideReveal (`DialCardSlotBox`), so the space
+// slides shut with the card.
 //
 // A strip of dial cards that never wraps, with the shared scale's figures at
 // its left (the approved payroll prototype, owner 2026-12-02). ONE CARD IS
@@ -36,7 +41,7 @@ import {
 	onMount,
 	untrack,
 } from "solid-js";
-import { DialCardStripRow, FillScrollXBox } from "../Layout";
+import { DialCardSlotBox, DialCardStripRow, FillScrollXBox } from "../Layout";
 import { DialScale } from "../MutationSliders/DialScale";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
@@ -214,7 +219,11 @@ export function DialCardStrip<T extends { readonly id: string }>(
 					{(card) => {
 						const view = viewOf(() => card().id);
 						const content = untrack(() => props.card(card, view));
-						return <SlideReveal when={view.shown}>{content}</SlideReveal>;
+						return (
+							<SlideReveal when={view.shown}>
+								<DialCardSlotBox>{content}</DialCardSlotBox>
+							</SlideReveal>
+						);
 					}}
 				</Index>
 			</DialCardStripRow>

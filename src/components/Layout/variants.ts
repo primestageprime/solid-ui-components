@@ -429,11 +429,24 @@ export const DialCardRow: Component<RowDataProps> = createRow({
 // DialCardStripRow — a row of dial cards that NEVER WRAPS: one strip, set in
 // a `ScrollXBox` so it scrolls sideways when it runs out of room (the
 // approved payroll prototype, owner 2026-12-02). Cards stretch to the row's
-// full height, 12px apart (the prototype's 10px, snapped to `md`).
+// full height. It has NO GAP: a card that slides shut is a 0-wide item, and
+// a gap stays beside a 0-wide item. Each card holds its own space in a
+// `DialCardSlotBox` instead, so the space slides shut with the card.
 export const DialCardStripRow: Component<RowDataProps> = createRow({
   align: "stretch",
-  gap: "md",
   style: { height: "100%", "min-height": "0" },
+});
+
+// DialCardSlotBox — the place of one item in a `DialCardStripRow`: the item
+// at the full height of the row, 12px after the item before it (the
+// prototype's 10px, snapped to `md`). Put it INSIDE the item's `SlideReveal`,
+// so the 12px closes with the item and a hidden card leaves no gap.
+export const DialCardSlotBox: Component<BoxDataProps> = createBox({
+  style: {
+    height: "100%",
+    "padding-left": "12px",
+    "box-sizing": "border-box",
+  },
 });
 
 // DialStripFrame — the payroll changes panel a `DialCardStrip` fills: a

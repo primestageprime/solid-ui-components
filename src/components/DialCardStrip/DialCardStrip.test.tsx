@@ -82,6 +82,19 @@ describe("DialCardStrip", () => {
 	});
 });
 
+describe("DialCardStrip spacing", () => {
+	it("leaves no gap for a hidden card: each card's 12px slides shut with it", () => {
+		const { container } = mount();
+		const row = container.querySelector(".row") as HTMLElement;
+		expect(row.className).not.toContain("gap");
+		const reveal = screen.getByText("Beta").closest(".sui-slide-reveal");
+		const slot = screen.getByText("Beta").parentElement as HTMLElement;
+		expect(slot.style.getPropertyValue("padding-left")).toBe("12px");
+		// The slot is INSIDE the card's reveal, so it collapses with the card.
+		expect(reveal?.contains(slot)).toBe(true);
+	});
+});
+
 describe("DialCardStrip shared name rows", () => {
 	const lines = (cards: readonly { id: string; name: string }[]) => {
 		const seen: number[] = [];
