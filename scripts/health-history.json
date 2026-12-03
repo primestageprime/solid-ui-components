@@ -12425,6 +12425,126 @@
     }
   },
   {
+    "at": "2026-12-02T23:44:31.059Z",
+    "metrics": {
+      "bareHexCss": 0,
+      "bareHexTsx": 0,
+      "inlineStyleSrc": 72,
+      "inlineStyleShowcases": 17,
+      "dotChains": 7,
+      "collectionMethodCalls": 33,
+      "bareAccessorColumns": 0,
+      "styleRubricViolations": 0,
+      "showcaseStyleRubricViolations": 0,
+      "cssTypedProps": 10,
+      "componentsNeverRendered": 15,
+      "undocumentedExports": 81,
+      "brokenDocImports": 0,
+      "missingDepthHeaders": 0,
+      "componentsWithoutShowcase": 0,
+      "catalogSummaryGaps": 0,
+      "untaggedComponents": 0,
+      "unknownTags": 0
+    },
+    "baseline": {
+      "bareHexCss": 0,
+      "bareHexTsx": 0,
+      "inlineStyleSrc": 72,
+      "inlineStyleShowcases": 17,
+      "dotChains": 7,
+      "collectionMethodCalls": 31,
+      "bareAccessorColumns": 0,
+      "styleRubricViolations": 0,
+      "showcaseStyleRubricViolations": 0,
+      "cssTypedProps": 10,
+      "componentsNeverRendered": 15,
+      "undocumentedExports": 81,
+      "brokenDocImports": 0,
+      "missingDepthHeaders": 0,
+      "componentsWithoutShowcase": 0,
+      "catalogSummaryGaps": 0,
+      "untaggedComponents": 0,
+      "unknownTags": 0,
+      "_raises": {
+        "inlineStyleSrc": {
+          "from": 70,
+          "to": 72,
+          "reason": "A dial's height is a runtime value the row measures: DialScale's track and MutationDial's empty box (No one yet) must equal it, so each takes it as an inline height (style-rubric 'measured')."
+        },
+        "collectionMethodCalls": {
+          "from": 30,
+          "to": 31,
+          "reason": "TreeTable flattenTree sorts siblings with a comparator ([...roots].sort(compare)): nulls last in both directions and localeCompare for strings, the same rule as BaseTable's own counted sort. fn has only key-based sortBy, and adding a comparator helper to the public fn namespace needs its own approval."
+        },
+        "inlineStyleShowcases": {
+          "from": 16,
+          "to": 17,
+          "reason": "payroll-dial-strip bench: the panel height is a user choice (384/520/700 buttons), manifested as measured"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T23:45:11.645Z",
+    "metrics": {
+      "bareHexCss": 0,
+      "bareHexTsx": 0,
+      "inlineStyleSrc": 72,
+      "inlineStyleShowcases": 17,
+      "dotChains": 7,
+      "collectionMethodCalls": 31,
+      "bareAccessorColumns": 0,
+      "styleRubricViolations": 0,
+      "showcaseStyleRubricViolations": 0,
+      "cssTypedProps": 10,
+      "componentsNeverRendered": 15,
+      "undocumentedExports": 81,
+      "brokenDocImports": 0,
+      "missingDepthHeaders": 0,
+      "componentsWithoutShowcase": 0,
+      "catalogSummaryGaps": 0,
+      "untaggedComponents": 0,
+      "unknownTags": 0
+    },
+    "baseline": {
+      "bareHexCss": 0,
+      "bareHexTsx": 0,
+      "inlineStyleSrc": 72,
+      "inlineStyleShowcases": 17,
+      "dotChains": 7,
+      "collectionMethodCalls": 31,
+      "bareAccessorColumns": 0,
+      "styleRubricViolations": 0,
+      "showcaseStyleRubricViolations": 0,
+      "cssTypedProps": 10,
+      "componentsNeverRendered": 15,
+      "undocumentedExports": 81,
+      "brokenDocImports": 0,
+      "missingDepthHeaders": 0,
+      "componentsWithoutShowcase": 0,
+      "catalogSummaryGaps": 0,
+      "untaggedComponents": 0,
+      "unknownTags": 0,
+      "_raises": {
+        "inlineStyleSrc": {
+          "from": 70,
+          "to": 72,
+          "reason": "A dial's height is a runtime value the row measures: DialScale's track and MutationDial's empty box (No one yet) must equal it, so each takes it as an inline height (style-rubric 'measured')."
+        },
+        "collectionMethodCalls": {
+          "from": 30,
+          "to": 31,
+          "reason": "TreeTable flattenTree sorts siblings with a comparator ([...roots].sort(compare)): nulls last in both directions and localeCompare for strings, the same rule as BaseTable's own counted sort. fn has only key-based sortBy, and adding a comparator helper to the public fn namespace needs its own approval."
+        },
+        "inlineStyleShowcases": {
+          "from": 16,
+          "to": 17,
+          "reason": "payroll-dial-strip bench: the panel height is a user choice (384/520/700 buttons), manifested as measured"
+        }
+      }
+    }
+  },
+  {
     "at": "2026-12-02T23:59:42.013Z",
     "metrics": {
       "bareHexCss": 0,
