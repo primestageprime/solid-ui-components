@@ -926,20 +926,20 @@ oddity** — it lists what has already been evaluated and rejected, and why.
 
 ## Scaffold generators — the checklist below is now a command
 
-`.claude/skills/sui-build/SKILL.md` step 4 lists ten artefacts a new
-component owes before `health` will pass it: depth header, factory,
-Overrides/DataProps split, barrel export, mounting test, showcase, a
-`dev/main.css` demo class, the `dev/main.tsx` catalog entry, a `COMPONENTS.md`
-line, a `changelog.d/` fragment. **That list is no longer something a human
+`.claude/skills/sui-build/SKILL.md` step 4 lists eleven artefacts a new
+component owes before `health` will pass it: depth header, `Tags:` header
+line, factory, Overrides/DataProps split, barrel export, mounting test,
+showcase, a `dev/main.css` demo class, the `dev/main.tsx` catalog entry, a
+`COMPONENTS.md` line, a `changelog.d/` fragment. **That list is no longer something a human
 types — it is what these three generators emit, all green at birth:**
 
 ```bash
-npm run new:component -- <Name> --depth <N> [--primitive]
+npm run new:component -- <Name> --depth <N> --tags <facet:value,…> [--primitive]
 npm run new:variant   -- <Primitive> <VariantName> --<override>=<value> ...
 npm run new:bench     -- <slug> [--label "Nice Label"]
 ```
 
-- **`new:component`** writes the ten artefacts above for a brand-new
+- **`new:component`** writes the eleven artefacts above for a brand-new
   Primitive (`--primitive`, Depth 1, owns a `.css` file) or Composite (Depth
   2+, composes `NarrowStack` so it is a real Composite rather than a bare
   `<div>`). Write the body; the scaffolding is already adherence-clean.
