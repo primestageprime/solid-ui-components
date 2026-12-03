@@ -374,6 +374,9 @@ button.sui-week-board__main {
   font-size: 0.9em;
   color: var(--sui-text-muted);
 }
+.sui-week-board__strip [data-past]:not([aria-pressed="true"]) {
+  opacity: 0.6;
+}
 .sui-week-board__strip [aria-current] {
   border-color: var(--sui-accent);
 }

@@ -39,6 +39,13 @@ export function boardTime(
   return gap < 0 ? "past" : gap === 0 ? "now" : "future";
 }
 
+/** A day wholly behind `now`'s day. Today is never past. */
+export const isPastDay = (
+  days: readonly Keyed[],
+  now: BoardMoment | null,
+  day: string,
+): boolean => !!now && place(days, day) < place(days, now.day);
+
 /** What the card's round button does: only now or a slip can be met. */
 export function boardTick(state: BoardCardState, time: BoardTime): BoardTick {
   if (state === "met") return "unmeet";

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   boardCellFromKey,
+  isPastDay,
   boardCellKey,
   boardTick,
   boardTime,
@@ -42,4 +43,11 @@ it("boardCellKey never joins two different cells", () => {
 it("boardCellFromKey gives back the cell, whatever is in its keys", () => {
   const cell = { day: "2026-12-02", block: 'a"|b', lane: "Sara, [x]" };
   expect(boardCellFromKey(boardCellKey(cell))).toEqual(cell);
+});
+
+it("isPastDay: only days before today, and none without a now", () => {
+  const days = [{ key: "mon" }, { key: "tue" }, { key: "wed" }];
+  const past = (now: { day: string; block: string } | null) => days.filter((d) => isPastDay(days, now, d.key)).map((d) => d.key);
+  expect(past({ day: "tue", block: "am" })).toEqual(["mon"]);
+  expect(past(null)).toEqual([]);
 });

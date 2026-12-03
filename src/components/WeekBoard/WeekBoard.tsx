@@ -49,6 +49,7 @@ import {
   boardCellKey,
   boardTick,
   boardTime,
+  isPastDay,
 } from "./boardCell";
 import { WeekBoardCard, type WeekBoardCardData } from "./WeekBoardCard";
 import "./WeekBoard.css";
@@ -359,6 +360,9 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
               aria-pressed={day.key === dayShown()}
               aria-label={`${day.name} ${day.date}`}
               aria-current={day.key === props.now?.day ? "date" : undefined}
+              data-past={
+                isPastDay(props.days, props.now, day.key) ? "" : undefined
+              }
               onClick={() => pickDay(day.key)}
             >
               <b>{day.name.slice(0, 3)}</b>
