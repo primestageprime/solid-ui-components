@@ -473,8 +473,11 @@ export const FillDialStripFrame: Component<StackDataProps> = createStack({
 // and never scrolls vertically: the box a `DialCardStrip` scrolls sideways
 // in, so the cards in it can fill its height. It keeps `STRIP_MARK_ROOM`
 // clear above the cards, so a change mark's badge on a card's top border is
-// not cut off (the payroll change marks, owner 2026-12-03).
+// not cut off (the payroll change marks, owner 2026-12-03). It draws no
+// scrollbar (`box--no-scrollbar`, the group open animation, owner
+// 2026-12-03): the strip still scrolls by wheel, trackpad and keyboard.
 export const FillScrollXBox: Component<BoxDataProps> = createBox({
+  class: "box--no-scrollbar",
   style: {
     "overflow-x": "auto",
     "overflow-y": "hidden",

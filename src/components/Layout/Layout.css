@@ -153,6 +153,14 @@
 .box--no-shrink {
   flex-shrink: 0;
 }
+/* A scroll box that draws no scrollbar (FillScrollXBox): it still scrolls
+   by wheel, trackpad and keyboard. */
+.box--no-scrollbar {
+  scrollbar-width: none;
+}
+.box--no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 
 /* ProportionalStack — children share the container by weight when over-budget,
    shrink-wrap when under-budget. Always fills its parent on both axes. */
