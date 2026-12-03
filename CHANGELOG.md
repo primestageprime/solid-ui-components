@@ -10,6 +10,7 @@
 
 ### Changed
 
+- A group column's hover and keyboard focus fill nothing (group look 9, prototype v179, owner 2026-12-03). Only the folder tab round the chevron lights up: a lighter fill and a brighter border (`--sui-folder-tab-bg`, `--sui-folder-tab-border`, set by `.sui-btn--column-toggle`). A press anywhere on the column still opens the group. This replaces the hover fill that reached the card's border.
 - The group card's stacked edge is a role card's own border colour (accent at 0.3, was 0.2, which read as almost nothing on a dark strip). The group card's front border and its folder tab are accent at 0.7 (was 0.55), so the front reads clearly brighter than a role card's border.
 - A removed `MutationDial` column fades as a whole (opacity 0.4, `data-dial-removed`), and its slider does not fade a second time. Its name is struck per line (`StruckNameText`) also when the name is a toggle button; that button then draws no line-through of its own.
 - `SlideReveal` clips only while it slides: `SLIDE_REVEAL_MS` after it opens, the box takes `--settled` and its children may draw past its sides, so a change mark on a rolled-out column is not cut off.

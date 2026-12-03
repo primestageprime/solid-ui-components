@@ -294,14 +294,16 @@ export const EdgeRoundButton: Component<ButtonDataProps> = createButton({
 // theirs. Pass `aria-expanded`, a "Roll out X" / "Roll up X" `aria-label`, and
 // the chevron Icon in its folder tab as the child.
 //
-// ITS HOVER FILL REACHES THE CARD'S BORDER, as a role card's does (group look
-// 9, owner 2026-12-03): it runs `STRIP_CARD_PADDING` past the column on every
-// side, with the card's inner radius. This one is a CLOSED group's: the column
-// is the whole card. `OpenColumnToggleButton` is an open group's.
+// THE PRESS AREA REACHES THE CARD'S BORDER: it runs `STRIP_CARD_PADDING` past
+// the column on every side, with the card's inner radius. This one is a CLOSED
+// group's: the column is the whole card. `OpenColumnToggleButton` is an open
+// group's. HOVER AND FOCUS FILL NOTHING (group look 9, prototype v179, owner
+// 2026-12-03): only the folder tab round the chevron lights up (Button.css,
+// `sui-btn--column-toggle`).
 export const ColumnToggleButton: Component<ButtonDataProps> = createButton({
   variant: "ghost",
   size: "sm",
-  class: "sui-btn--cover",
+  class: "sui-btn--cover sui-btn--column-toggle",
   style: {
     position: "absolute",
     inset: `${-STRIP_CARD_PADDING}px`,
@@ -313,13 +315,13 @@ export const ColumnToggleButton: Component<ButtonDataProps> = createButton({
   },
 });
 
-// OpenColumnToggleButton — an OPEN group's `ColumnToggleButton`: its fill
-// reaches the card's border on the top, bottom and left, and stops at the
+// OpenColumnToggleButton — an OPEN group's `ColumnToggleButton`: its press
+// area reaches the card's border on the top, bottom and left, and stops at the
 // dashed line after the group column, with square right corners.
 export const OpenColumnToggleButton: Component<ButtonDataProps> = createButton({
   variant: "ghost",
   size: "sm",
-  class: "sui-btn--cover",
+  class: "sui-btn--cover sui-btn--column-toggle",
   style: {
     position: "absolute",
     top: `${-STRIP_CARD_PADDING}px`,

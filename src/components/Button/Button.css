@@ -216,3 +216,23 @@
   outline: 2px solid var(--sui-accent);
   outline-offset: -2px;
 }
+
+/* A GROUP column's toggle (`ColumnToggleButton`, group look 9, prototype v179,
+   owner 2026-12-03): hover and keyboard focus fill nothing. Only the folder
+   tab round the chevron lights up, a step lighter and brighter than at rest
+   (Layout `ClosedFolderTabBox` / `OpenFolderTabBox` read these two custom
+   properties). The whole column still opens the group on a press. */
+.sui-btn--column-toggle:hover:not(:disabled),
+.sui-btn--column-toggle:focus-visible {
+  background: transparent;
+  outline: none;
+}
+
+.sui-btn--column-toggle:is(:hover, :focus-visible):not(:disabled) {
+  --sui-folder-tab-bg: linear-gradient(
+      rgba(var(--sui-accent-rgb), 0.18),
+      rgba(var(--sui-accent-rgb), 0.18)
+    ),
+    var(--sui-bg-elevated);
+  --sui-folder-tab-border: rgba(var(--sui-accent-rgb), 0.95);
+}

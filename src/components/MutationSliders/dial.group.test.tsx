@@ -1,7 +1,7 @@
 // ============================================
 // MutationDial — the group card look (group look 9, owner 2026-12-03): the
 // stacked edge behind a closed group, the bright front border, the folder tab
-// round the chevron, and a hover fill that reaches the card's border. A role
+// round the chevron, and a hover that lights only that tab. A role
 // card does not change.
 // ============================================
 
@@ -26,6 +26,8 @@ afterAll(() => sizer.restore());
 
 const here = dirname(fileURLToPath(import.meta.url));
 const surfaceCss = readFileSync(join(here, "../Surface/Surface.css"), "utf8");
+const buttonCss = readFileSync(join(here, "../Button/Button.css"), "utf8");
+const layoutSrc = readFileSync(join(here, "../Layout/variants.ts"), "utf8");
 
 const column = (
 	id: string,
@@ -119,24 +121,29 @@ describe("group card look 9", () => {
 		expect(document.querySelector('[data-folder-tab="closed"]')).toBeNull();
 	});
 
-	it("a closed group's hover fill covers the card inside its border", () => {
+	it("hover and focus light only the folder tab, never the card", () => {
 		render(() => groupCard(false));
 		const cover = screen.getByRole("button", { name: "Roll out Crew" });
-		expect(cover.style.inset).toBe("-4px");
-		expect(cover.style.borderRadius).toBe("7px");
+		expect(cover.classList.contains("sui-btn--column-toggle")).toBe(true);
+		const tab = document.querySelector<HTMLElement>("[data-folder-tab]");
+		expect(tab?.style.background).toContain("var(--sui-folder-tab-bg");
+		// jsdom drops a \`border\` shorthand that holds var(): read the variant.
+		expect(layoutSrc).toContain(
+			'border: "1px solid var(--sui-folder-tab-border, rgba(var(--sui-accent-rgb), 0.7))"',
+		);
+		expect(buttonCss).toMatch(
+			/\.sui-btn--column-toggle:hover:not\(:disabled\),\s*\.sui-btn--column-toggle:focus-visible \{\s*background: transparent;\s*outline: none;/,
+		);
+		expect(buttonCss).toMatch(
+			/\.sui-btn--column-toggle:is\(:hover, :focus-visible\):not\(:disabled\) \{[^}]*--sui-folder-tab-bg:[^}]*--sui-folder-tab-border: rgba\(var\(--sui-accent-rgb\), 0\.95\);/,
+		);
 	});
 
-	it("an open group's hover fill stops at the dashed line, square on the right", () => {
+	it("the whole open group column still closes the group on a press", () => {
 		const onToggle = vi.fn();
 		render(() => groupCard(true, onToggle));
 		const cover = screen.getByRole("button", { name: "Roll up Crew" });
-		expect([
-			cover.style.top,
-			cover.style.bottom,
-			cover.style.left,
-			cover.style.right,
-		]).toEqual(["-4px", "-4px", "-4px", "0px"]);
-		expect(cover.style.borderRadius).toBe("7px 0 0 7px");
+		expect(cover.style.right).toBe("0px");
 		fireEvent.click(cover);
 		expect(onToggle).toHaveBeenCalledOnce();
 	});

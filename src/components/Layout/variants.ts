@@ -492,8 +492,10 @@ const FOLDER_TAB_STYLE = {
   display: "flex",
   "align-items": "center",
   "justify-content": "center",
-  background: "var(--sui-bg-elevated)",
-  border: "1px solid rgba(var(--sui-accent-rgb), 0.7)",
+  // The two colours come through custom properties, so the column toggle
+  // can light the tab on hover and focus (Button.css).
+  background: "var(--sui-folder-tab-bg, var(--sui-bg-elevated))",
+  border: "1px solid var(--sui-folder-tab-border, rgba(var(--sui-accent-rgb), 0.7))",
   "border-right": "0",
   "border-radius": `${FOLDER_TAB_RADIUS}px 0 0 ${FOLDER_TAB_RADIUS}px`,
   "pointer-events": "none",
