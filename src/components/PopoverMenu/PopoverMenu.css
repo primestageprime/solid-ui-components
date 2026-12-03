@@ -99,7 +99,9 @@
 .sui-popover-menu__panel {
   position: fixed;
   min-width: 140px;
-  z-index: 100;
+  /* Above the modal overlay (1000): the panel portals to <body> beside it.
+     The same 1100 as Tooltip, PopoverField and PickCountPopover. */
+  z-index: 1100;
   margin: 0;
   padding: 4px 0;
   list-style: none;
