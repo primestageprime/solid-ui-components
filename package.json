@@ -88,7 +88,7 @@
   ],
   "scripts": {
     "dev": "vite --port 6006",
-    "build": "npm run build:client && npm run build:server",
+    "build": "npm run build:client && npm run build:server && node scripts/catalog-index.mjs",
     "build:client": "SUI_BUILD_TARGET=client vite build --mode production",
     "build:server": "SUI_BUILD_TARGET=server vite build --mode production --ssr src/index.ts",
     "watch": "vite build --mode production --watch",
@@ -131,7 +131,7 @@
     "check": "node scripts/lint-ci.mjs lint src && tsc --noEmit",
     "gate": "node scripts/gate.mjs",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vitest run --coverage --pool=forks",
     "test:watch": "vitest"
   },
   "keywords": [
