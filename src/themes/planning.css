@@ -97,6 +97,8 @@ body {
   --sui-border: #252c33;
   --sui-border-bright: #37414b;
   --sui-border-focus: #5fd6e2;
+  /* Surface's own hook; unset, its border is a cyan wash. */
+  --surface-border: var(--sui-border);
 
   /* ---- Radii: the mockup's chip, button and panel ---- */
   --sui-radius-sm: 5px;
@@ -420,7 +422,37 @@ body {
   color: var(--sui-text-primary);
 }
 
+/* An outlined button is the same plain button; cyan is for the primary one. */
+.sui-btn--outlined {
+  border-color: var(--sui-border-bright);
+  color: var(--sui-text-secondary);
+}
+.sui-btn--outlined:hover:not(:disabled) {
+  background: var(--sui-bg-elevated);
+  border-color: var(--sui-border-bright);
+  color: var(--sui-text-primary);
+}
+
 /* Dark label on the cyan fill; the baseline's white is 1.7:1 here. */
 .sui-tabs--pill .sui-tab--active {
   color: var(--sui-on-accent);
+}
+
+/* The chosen tab is named in the body colour and only its line is cyan, on
+   the desktop's tabs and links and the phone's bottom bar alike. The warning
+   and danger forms keep their colours. */
+.sui-tabs--default:not(.sui-tabs--danger) .sui-tab--active,
+.sui-tabs--underline:not(.sui-tabs--danger) .sui-tab--active,
+.nav-link--active:not(.nav-link--warning):not(.nav-link--danger):not(.nav-link--success),
+.sui-bottom-tab-bar .sui-bottom-tab-bar__tab[aria-current="page"] {
+  color: var(--sui-text-primary);
+}
+
+/* Captions that fall under 4.5:1: a field label faded by its component, and
+   the chosen project's count on its cyan wash. */
+.sui-section-label.sui-section-label {
+  opacity: 1;
+}
+.sui-count-filter [aria-pressed="true"] {
+  --sui-text-muted: var(--sui-text-secondary);
 }

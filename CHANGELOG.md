@@ -17,7 +17,7 @@
 
 ### Added
 
-- **`planning` theme**: the diddit Planning mockup's look, beside the hud theme, which does not change: grey panels, pale grey-cyan text, one cyan for headings and what is current. Its fonts (Instrument Sans, JetBrains Mono, Bricolage Grotesque; SIL OFL 1.1) ship in `themes/fonts`. An app that uses `loadTheme("planning")` also imports `solid-ui-components/themes/planning-fonts.css` once; other apps download nothing (diddit topic 4729).
+- **`planning` theme**: the diddit Planning mockup's look, beside the hud theme, which does not change: grey panels, pale grey-cyan text, one cyan for headings and what is current. Its fonts (Instrument Sans, JetBrains Mono, Bricolage Grotesque; SIL OFL 1.1) ship in `themes/fonts`. An app that uses `loadTheme("planning")` also imports `solid-ui-components/themes/planning-fonts.css` once; other apps download nothing (diddit topic 4729). Panel borders, outlined buttons and the chosen tab's name take the mockup's quiet colours, and two small captions clear 4.5:1 (diddit topic 4734).
 - **`LargeSheetModal`**: `LargeModal` that becomes a bottom sheet on a phone (`narrow: "sheet"`, opt-in; other modals are unchanged) (diddit #4725).
 - **Dragging between `RankedTable` and `WeekBoard`**: share one `createDragScope` as `drag`, with `onPlace` on the board and `onDropCard` on the table; also `WeekBoard` `note` (diddit #4725).
 - **`CountFilter`**, six `marks` icons (`layers`, `anchor`, `wrench`, `chat-check`, `bolt`, `grid`) and **`ClientTag`** `icon` / `iconOnly`: a project filter with counts, and a mark per project (diddit #4725). A tag without an icon renders as before. `ICON_GROUPS` has a new `marks` key, so an exhaustive record over its keys needs one more entry.
