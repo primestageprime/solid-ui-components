@@ -17,6 +17,13 @@
 //          cards slide back in.
 // A press during a step is ignored.
 //
+// ONE TIMER: the strip keeps one cancellable step timer. Every act that
+// changes the open or the rolled card clears it (and `busy`) first, so a
+// late step of an older act cannot undo a newer one. The roll-out step lasts
+// until the last of the open card's columns has slid in (`SlideReveal`
+// `order`, `openStaggerMs`): 180ms + 60ms + the last column's wait, never
+// less than `STRIP_STEP_MS`.
+//
 // IT FILLS ITS PARENT'S HEIGHT (the approved payroll prototype, version 82):
 // no card has a fixed height, the dials take the spare height, and the
 // strip scrolls sideways, never down. Every card shares one name-row height
@@ -33,6 +40,7 @@
 // ============================================
 import {
 	type Accessor,
+	createEffect,
 	createMemo,
 	createSignal,
 	Index,
@@ -51,10 +59,13 @@ import {
 } from "../MutationSliders/stripRows";
 import { nameFitIn } from "./nameFit";
 import { flatMap } from "../../fn";
-import { SlideReveal } from "../SlideReveal";
+import { SlideReveal, openStaggerMs } from "../SlideReveal";
 
 /** One step of the open and close sequence, in ms (the prototype's ROLL_MS). */
 export const STRIP_STEP_MS = 260;
+
+/** The rest after the last column of an opening card has slid in, in ms. */
+const STAGGER_REST_MS = 60;
 
 /** What a card is told about itself. */
 export interface DialStripView {
@@ -127,37 +138,77 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	const [focus, setFocus] = createSignal<string | null>(null);
 	/** The card whose own columns are rolled out, or `null`. */
 	const [rolled, setRolled] = createSignal<string | null>(null);
+	/** A sequence is running: a press is ignored until it ends. */
 	let busy = false;
-	/** The one pending step: a sequence runs one step at a time. */
+	/** The ONE pending step. A sequence runs one step at a time. */
 	let timer: ReturnType<typeof setTimeout> | undefined;
-	const after = (fn: () => void): void => {
-		timer = setTimeout(fn, STRIP_STEP_MS);
+	let box: HTMLElement | undefined;
+	/** Drop the pending step and the busy mark: a newer act takes over. */
+	const cancel = (): void => {
+		clearTimeout(timer);
+		timer = undefined;
+		busy = false;
 	};
-	onCleanup(() => clearTimeout(timer));
+	const after = (ms: number, fn: () => void): void => {
+		clearTimeout(timer);
+		timer = setTimeout(() => {
+			timer = undefined;
+			fn();
+		}, ms);
+	};
+	const done = (): void => {
+		busy = false;
+	};
+	onCleanup(cancel);
 
-	const toggle = (id: string): void => {
-		if (busy) return;
+	/** The roll-out step: until the open card's last column is in. */
+	const rollOutMs = (): number =>
+		box === undefined
+			? STRIP_STEP_MS
+			: Math.max(STRIP_STEP_MS, openStaggerMs(box) + STAGGER_REST_MS);
+
+	const close = (then?: () => void): void => {
+		cancel();
 		busy = true;
-		if (rolled() === id) {
-			setRolled(null);
-			props.onZoom?.(null);
-			after(() => {
-				setFocus(null);
-				after(() => {
-					busy = false;
-				});
-			});
-			return;
-		}
-		setFocus(id);
-		after(() => {
-			setRolled(id);
-			props.onZoom?.(id);
-			after(() => {
-				busy = false;
+		setRolled(null);
+		props.onZoom?.(null);
+		after(STRIP_STEP_MS, () => {
+			setFocus(null);
+			after(STRIP_STEP_MS, () => {
+				done();
+				then?.();
 			});
 		});
 	};
+
+	const open = (id: string): void => {
+		cancel();
+		busy = true;
+		setFocus(id);
+		after(STRIP_STEP_MS, () => {
+			setRolled(id);
+			props.onZoom?.(id);
+			after(rollOutMs(), done);
+		});
+	};
+
+	const toggle = (id: string): void => {
+		if (busy) return;
+		if (rolled() === id) close();
+		else open(id);
+	};
+
+	/** A card that leaves the strip while open or rolled closes at once. */
+	createEffect(() => {
+		const ids = new Set(props.cards.map((c) => c.id));
+		const f = untrack(focus);
+		const r = untrack(rolled);
+		if ((f === null || ids.has(f)) && (r === null || ids.has(r))) return;
+		cancel();
+		setFocus(null);
+		setRolled(null);
+		if (r !== null) props.onZoom?.(null);
+	});
 
 	/**
 	 * The measure of the names (nameFit.ts): the name font and the name row's
@@ -165,7 +216,6 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	 * changes. `null` until then (and in jsdom): the length rule decides.
 	 */
 	const [fit, setFit] = createSignal<NameFit | null>(null);
-	let box: HTMLElement | undefined;
 	const measure = (): void => {
 		if (box !== undefined) setFit(nameFitIn(box));
 	};
