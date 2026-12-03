@@ -170,7 +170,19 @@ Themes that depend on a specific font face may either:
   Google Fonts), OR
 - Document the font load as a consumer responsibility in this README.
 
-There is no bundled font-self-hosting today.
+- Ship the files. `planning` does: the woff2 files and their licences are in
+  `fonts/`, and `planning-fonts.css` declares them. An app that calls
+  `loadTheme("planning")` imports that stylesheet once itself, because
+  `loadTheme` injects the theme as text and an `@import` or a relative `url()`
+  in it does not resolve to the package:
+
+  ```ts
+  import "solid-ui-components/themes/planning-fonts.css";
+  ```
+
+  The families are named "... Variable", so loading them never changes a theme
+  that asks for "JetBrains Mono". Don't put font files in a theme as base64:
+  every theme is in every consumer's bundle.
 
 ## Caveat for vinxi/SolidStart consumers: don't `?url`-import theme CSS
 

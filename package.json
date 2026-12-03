@@ -46,6 +46,14 @@
       "source": "./src/themes/hud.css",
       "default": "./dist/themes/hud.css"
     },
+    "./themes/planning.css": {
+      "source": "./src/themes/planning.css",
+      "default": "./dist/themes/planning.css"
+    },
+    "./themes/planning-fonts.css": {
+      "source": "./src/themes/planning-fonts.css",
+      "default": "./dist/themes/planning-fonts.css"
+    },
     "./themes/bronze.css": {
       "source": "./src/themes/bronze.css",
       "default": "./dist/themes/bronze.css"

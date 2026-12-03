@@ -11,6 +11,7 @@ import {
   onCleanup,
 } from "solid-js";
 import "../src/styles/global.css";
+import "../src/themes/planning-fonts.css";
 import "./main.css";
 import { ThemeSwitcher } from "./theme-switcher";
 import { Sandbox } from "./sandbox";

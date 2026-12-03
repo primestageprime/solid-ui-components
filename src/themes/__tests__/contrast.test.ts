@@ -182,7 +182,7 @@ function colorOverlay(css: string): Record<string, string> {
 const CATEGORICAL_PAIRS = PAIRS.filter((p) => /--sui-(series|client)-/.test(p.fg));
 
 /** Themes whose foreground is one saturated hue; see "one hue at rest" at the end of this file (diddit #4681). */
-const ONE_HUE: Record<string, number> = { hud: 190 };
+const ONE_HUE: Record<string, number> = { hud: 190, planning: 187 };
 
 describe.each(Object.values(THEMES))("colour opt-in hues: $id", (theme) => {
   const rest = parseTokens(theme.css);

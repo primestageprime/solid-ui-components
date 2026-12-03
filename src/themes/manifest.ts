@@ -2,6 +2,7 @@ import defaultCss from "./default.css?raw";
 import hudCss from "./hud.css?raw";
 import bronzeCss from "./bronze.css?raw";
 import bronzeDarkCss from "./bronze-dark.css?raw";
+import planningCss from "./planning.css?raw";
 import colorblindCss from "./colorblind.css?raw";
 
 export interface ThemeEntry {
@@ -30,6 +31,12 @@ export const THEMES = {
     displayName: "Bronze (dark)",
     mode: "dark",
     css: bronzeDarkCss,
+  },
+  planning: {
+    id: "planning",
+    displayName: "Planning",
+    mode: "dark",
+    css: planningCss,
   },
   colorblind: {
     id: "colorblind",

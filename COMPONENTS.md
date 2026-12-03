@@ -65,7 +65,7 @@ import "solid-ui-components/index.css"; // per-component bundled CSS
 import "solid-ui-components/themes/hud.css"; // theme tokens + global baseline
 ```
 
-Each shipped theme file (`default.css`, `hud.css`, `bronze.css`, `bronze-dark.css`)
+Each shipped theme file (`default.css`, `hud.css`, `bronze.css`, `bronze-dark.css`, `planning.css`)
 starts with `@import "./_baseline.css";`, so importing one theme also pulls in the
 global baseline layer — the page-level rules (`body` background/color, box-sizing
 reset, native `button`/`input`/scrollbar styling, and all `.sui-*` component

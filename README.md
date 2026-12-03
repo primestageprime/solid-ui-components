@@ -72,7 +72,7 @@ import "solid-ui-components/themes/default.css"; // theme tokens + global baseli
 ```
 
 The theme file is **not just tokens** — each shipped theme
-(`default.css`, `hud.css`, `bronze.css`, `bronze-dark.css`) begins with
+(`default.css`, `hud.css`, `bronze.css`, `bronze-dark.css`, `planning.css`) begins with
 `@import "./_baseline.css";`, so importing one theme also pulls in the global
 baseline layer. The baseline supplies page-level rules that are NOT in
 `index.css`:
