@@ -874,7 +874,12 @@ bundle is ruined anyway. That is what this script is for.
   `.claude/skills/refactor-pass/SKILL.md`, which pins the public API. The rules
   and the document each one comes from are in `scripts/adherence.mjs`'s header;
   exemptions with their reasons are in `scripts/adherence-exemptions.json`.
-  Whether it ever becomes a ratchet is the owner's call.
+  Its two HIGH rules ARE a ratchet as of 2026-12-02:
+  `compositesWithIntrinsicHtml` (45) and `compositesWithOwnCss` (38) in
+  `health.mjs` — the owner's call, recorded in
+  `docs/adr/0013-the-high-adherence-rules-are-ratcheted.md`. Every other rule
+  still gates nothing, and whether any of them joins the ratchet is the
+  owner's call.
 - **`docs/usage-manifest.json` is a REPORT, not a gate — and it does not tell
   you your push is safe.** The `pre-push` check warns and never blocks (it
   blocked until 2026-08-05, by which point it had refused four consecutive
