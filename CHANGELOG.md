@@ -10,6 +10,7 @@
 
 ### Changed
 
+- The group card's stacked edge is a role card's own border colour (accent at 0.3, was 0.2, which read as almost nothing on a dark strip). The group card's front border and its folder tab are accent at 0.7 (was 0.55), so the front reads clearly brighter than a role card's border.
 - A removed `MutationDial` column fades as a whole (opacity 0.4, `data-dial-removed`), and its slider does not fade a second time. Its name is struck per line (`StruckNameText`) also when the name is a toggle button; that button then draws no line-through of its own.
 - `SlideReveal` clips only while it slides: `SLIDE_REVEAL_MS` after it opens, the box takes `--settled` and its children may draw past its sides, so a change mark on a rolled-out column is not cut off.
 - `FillScrollXBox` keeps 8px clear above the cards (`STRIP_MARK_ROOM`), so a badge on a card's top border is not cut off. The cards in a `DialCardStrip` are 8px shorter.

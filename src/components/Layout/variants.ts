@@ -493,7 +493,7 @@ const FOLDER_TAB_STYLE = {
   "align-items": "center",
   "justify-content": "center",
   background: "var(--sui-bg-elevated)",
-  border: "1px solid rgba(var(--sui-accent-rgb), 0.55)",
+  border: "1px solid rgba(var(--sui-accent-rgb), 0.7)",
   "border-right": "0",
   "border-radius": `${FOLDER_TAB_RADIUS}px 0 0 ${FOLDER_TAB_RADIUS}px`,
   "pointer-events": "none",
