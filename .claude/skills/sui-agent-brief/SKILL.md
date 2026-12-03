@@ -31,7 +31,8 @@ Before creating any component, variant, or prop expansion:
 2. Either **name the existing component** that covers it and use it, or
    **write a 3-line justification** (what mark no Primitive draws / who the
    real shipping consumer is / why an existing Primitive's variant can't
-   express it) and **STOP for Peter's confirmation** before writing it.
+   express it) and **STOP for the owner's confirmation** before writing it.
+   ANY human owner clears it, not Peter specifically.
 
 **A bench, a showcase, or a test is not a consumer.** Only a shipping app
 screen is demand. Start with the one variant/size/prop a real caller needs —
@@ -42,11 +43,11 @@ never the matrix it could support.
 Compose the smallest renderable thing from curried variants only, on a
 **bench** (`/workshop <name>`) — it appears in **your worktree's** gallery
 (`npm run dev`, port 6006) instantly via `import.meta.glob` auto-discovery.
-But every subagent works in an isolated worktree, and **Peter looks at
-main** — a bench on an unmerged branch is invisible to him, however green.
+But every subagent works in an isolated worktree, and **the owner looks at
+main** — a bench on an unmerged branch is invisible to them, however green.
 So open the bench PR with the `bench` label and get it merged the moment
-it's green; that's what makes it show up in the gallery Peter actually
-looks at. Get his reaction to pixels, not to a description, before
+it's green; that's what makes it show up in the gallery the owner actually
+looks at. Get their reaction to pixels, not to a description, before
 iterating further; spec churn against text is where the hours go (the
 License board took ~5 hours and four PRs off a 40-minute brief). (2026-09-18:
 two green bench PRs sat unmerged while Peter looked at main and reported
@@ -79,7 +80,7 @@ summarizes.
   tab (the old tab's module graph stays poisoned).
 - Browser-pane tabs are `visibilityState === "hidden"` — rAF and
   `observeSize`/ResizeObserver freeze. CSS layout numbers are reliable;
-  measured/viewBox sizes are not. Peter's own screen is ground truth.
+  measured/viewBox sizes are not. The owner's own screen is ground truth.
 - `<Index>`, not `<For>`, over computed geometry — `<For>` remounts the
   whole SVG on every update (keys are referential).
 - Deliver the first size measurement synchronously in `onMount` via
@@ -102,8 +103,8 @@ summarizes.
 - `preview_start({name})` resolves `.claude/launch.json` from your
   **primary working directory**. In a SUI worktree that's SUI's
   `launch.json`, whose only entry is `gallery` on 6006 — so asking for any
-  other name silently starts a **second** gallery on Peter's port
-  (`reused: false`), and stopping "your" mistake kills his. In a SUI
+  other name silently starts a **second** gallery on the owner's port
+  (`reused: false`), and stopping "your" mistake kills theirs. In a SUI
   worktree, never call `preview_start` by name. Need a preview? `pa next`
   for a port, add your **own** uniquely named entry to the `launch.json` of
   the directory you're actually running from, and `preview_stop` only that
@@ -118,8 +119,8 @@ Branch before your first commit. Stage only your own paths — never
 `git add -A`. Never `--amend` or `reset --hard`. Never `git stash` — not
 even tagged, not even in your own worktree. The stash list is
 per-**repository**, shared across every worktree of it: a `pop` or `drop`
-in yours can take another agent's, or Peter's, stash (this happened
-2026-09-18 with his unrelated July stash). To test against clean main, use
+in yours can take another agent's, or the owner's, stash (this happened
+2026-09-18 with an unrelated July stash). To test against clean main, use
 `git worktree add --detach <tmp> origin/main`, never a stash. Push
 immediately after committing (another agent's push otherwise carries your
 local commits to origin on their schedule). Integrate via `gh pr create`.

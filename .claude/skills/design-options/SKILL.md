@@ -31,7 +31,7 @@ needs fewer questions. The memory is one file:
    question/option descriptions. Use ASCII previews when the options differ
    visually.
 4. **If the tree fully decides it**, don't ask a menu — state the choice and
-   the reasoning, apply it, and move on (Peter can always override).
+   the reasoning, apply it, and move on (the owner can always override).
 5. **Apply as a SKELETON — incremental refinement.** A structural choice
    lands as bare bones first (placeholder text per region); each subsequent
    round fills ONE region. The bench visibly evolves skeleton → region by
@@ -54,8 +54,8 @@ needs fewer questions. The memory is one file:
 - The reasons are UX/data-centric ("3+ statuses = the list is a workflow
   surface"), never aesthetic ("looks nicer").
 - One region per refinement round; never fill multiple regions in one step.
-- The choice is Peter's on open discriminators — never pre-apply a
+- The choice is the owner's on open discriminators — never pre-apply a
   non-current option before asking. Tree-decided choices may be applied
   directly, stating the rationale.
 - Do NOT use this skill to propose new components — new-component proposals
-  go through the normal start-minimal-confirm-with-Peter rule.
+  go through the normal start-minimal-confirm-with-the-owner rule.

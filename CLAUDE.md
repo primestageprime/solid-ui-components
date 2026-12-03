@@ -3,6 +3,37 @@
 Repo-specific guidance for Claude Code. Project-wide docs live in `CONTEXT.md`,
 `AGENT_GUIDE.md`, `STYLE_GUIDE.md`, and `DESIGN_LANGUAGE.md`.
 
+## Which skill — one winner per request
+
+Several skills answer the same sentence. Pick from this table, not by name
+match, and read no further than the row you need.
+
+| You say | What runs |
+|---|---|
+| prototype this screen; turn this sketch into a bench; mock up X in SUI | the `sui-composer` agent — it makes its own bench |
+| give me a bench; list benches; remove a bench | `/workshop` (`npm run new:bench -- <slug>` is the one-liner for a new one) |
+| which component should this region use? | `/design-options` |
+| break this bench into components | `/sui-build <bench>` |
+| export this one component | `/promote <Name>` |
+| fix an adherence item | `/refactor-pass <ADH-id>`; a flex/grid CSS item goes to `layout-purity-refactor` instead |
+| design or mock a screen with a theme; change a theme, `Text.css` or a preview | the `design-system` skill |
+| `npm run find` missed a component that exists | `/sui-find-promote` |
+| release it; ship it; cut a version | **nothing.** Merge the pull request |
+
+Four things the table cannot fit:
+
+- **`/promote` needs a folder.** The component must already live at
+  `src/components/<Name>/`. Still inline on a bench? That extraction is
+  `/sui-build` Step 4, which is where the generator runs.
+- **Never hand-build a new component.** `npm run new:component` writes the
+  twelve artefacts and regenerates the derived indexes. See `AGENT_GUIDE.md`
+  § *Scaffold generators — the checklist below is now a command*.
+- **Never bump a version and never tag.** `release.yml` cuts the minor after a
+  merge to `main`; only a patch or a major is hand-cut. A pushed tag fires the
+  publish, and it is the one step with no cheap undo.
+- **Spawning any UI subagent**, here or in a consumer repo: splice
+  `sui-agent-brief` into its prompt before the task-specific brief.
+
 ## Agent skills
 
 ### UI subagent brief
@@ -23,7 +54,7 @@ keep it in step with § *The #1 Rule* and § *The #2 Rule* in `AGENT_GUIDE.md`.
 
 `.claude/agents/sui-composer.md` — spawn this agent to turn a requirement (a
 sketch description, a screen brief, a user story) into a static prototype on
-a workshop bench, one region at a time, stopping for Peter's reaction after
+a workshop bench, one region at a time, stopping for the owner's reaction after
 each. Never for promoting a settled bench (`/sui-build`, `/promote`) or for
 consumer-repo work.
 
