@@ -9,10 +9,27 @@ whether to ratchet the HIGH adherence items: "Take em on").
 
 | Metric | Rule | Baseline | What it counts |
 |---|---|---|---|
-| `compositesWithIntrinsicHtml` | `intrinsic` | 44 | a Composite rendering a raw HTML element instead of a Primitive |
+| `compositesWithIntrinsicHtml` | `intrinsic` | 45 | a Composite rendering a raw HTML element instead of a Primitive |
 | `compositesWithOwnCss` | `css` | 38 | a Composite owning a CSS file |
 
 They may only fall. Every other adherence rule stays a report.
+
+### It caught something within hours, before it even merged
+
+The `intrinsic` ceiling was measured at 44, and CI failed this change at 45.
+The cause was real: `873c8e1d` (#358) changed `Dropdown` from
+`Atomic (Depth 1)` to `Composite (Depth 2)` by composing a `Tooltip`. As a
+Primitive it was allowed to render raw HTML; as a Composite it is not. So its
+**pre-existing** 8 spans, 6 divs and 2 buttons came into the rule's scope.
+
+No raw element was added, and this change touches no `src/` file — so the
+ceiling was raised to 45 by name, with that reason recorded in
+`scripts/health-baseline.json`'s `_raises`.
+
+Two things worth taking from it. **Promoting a Primitive to a Composite
+inherits the composition axiom**, and nothing warned #358 of that. And
+`Dropdown`'s 16 raw elements are now genuine adherence debt that needs its own
+refactor — the raise records the fact, it does not forgive it.
 
 ## Why this needed deciding, not doing
 

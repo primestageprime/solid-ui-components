@@ -17,7 +17,7 @@
   "catalogSummaryGaps": 0,
   "untaggedComponents": 0,
   "unknownTags": 0,
-  "compositesWithIntrinsicHtml": 44,
+  "compositesWithIntrinsicHtml": 45,
   "compositesWithOwnCss": 38,
   "_raises": {
     "inlineStyleSrc": {
@@ -34,6 +34,11 @@
       "from": 16,
       "to": 17,
       "reason": "payroll-dial-strip bench: the panel height is a user choice (384/520/700 buttons), manifested as measured"
+    },
+    "compositesWithIntrinsicHtml": {
+      "from": 44,
+      "to": 45,
+      "reason": "873c8e1d (#358) changed Dropdown from Atomic (Depth 1) to Composite (Depth 2) by composing Tooltip. Its 8 spans, 6 divs and 2 buttons are PRE-EXISTING markup that the depth change brought into the intrinsic rule's scope — no raw element was added. This PR touches no src/ file, so the rise is main's. Dropdown's raw markup is real adherence debt and needs its own refactor."
     }
   }
 }
