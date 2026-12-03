@@ -334,15 +334,20 @@ button.sui-week-board__main {
   opacity: 0;
 }
 
+/* Laid over the end of the title on the card's own ground, so the title has
+   the whole card at rest and never moves when the × shows. */
 .sui-week-board .sui-week-board__remove {
-  flex: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 24px;
   padding: 0;
-  border: var(--sui-space-px) solid transparent;
-  background: none;
+  border: 0;
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-elevated);
   color: var(--sui-text-muted);
   cursor: pointer;
   opacity: 0;

@@ -11,7 +11,7 @@
 // title is the card's main button; the two others are its neighbours.
 //
 // The × shows on hover, on keyboard focus inside the card, and while the card
-// is selected by a tap. It keeps its space, so the title never shifts (Peter,
+// is selected by a tap. It lies over the end of the title, which never shifts (Peter,
 // 2026-12-02: "SUI-wide rule: a remove × shows only on hover").
 // ============================================
 import { type Component, Match, Show, Switch } from "solid-js";
