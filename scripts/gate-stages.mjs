@@ -83,10 +83,15 @@ export const STAGES = [
     ciJob: "health",
     commands: [["npm", "run", "health"]],
     fast: true,
-    // The ratchet needs a full coverage run; `--pre-push --only health` still
-    // reaches gate.mjs's healthStepPrePush.
-    prePush: false,
-    skipWhy: "needs a full coverage run; runs at the PR gate",
+    // RUNS ON PUSH (2026-12-02). It was prePush:false with skipWhy "needs a
+    // full coverage run" — measured false: health.mjs imports the static
+    // analysers (showcase-coverage, render-coverage, doc-coverage) and reads no
+    // coverage artefact, so a full run is 6.3s on 8 cores. The cost of leaving
+    // it to the PR gate was 13 of the 43 CI failures between 2026-09-30 and
+    // 2026-12-02, second only to a stale catalog. gate.mjs routes the push tier
+    // to healthStepPrePush, which auto-commits a baseline the push only failed
+    // to lock in and still blocks a real regression.
+    prePush: true,
   },
   {
     name: "build",

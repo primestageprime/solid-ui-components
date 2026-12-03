@@ -2,9 +2,10 @@
 # SUI gate — gates PUSHES only.
 #
 # Runs `scripts/gate.mjs --pre-push`, and NOTHING else: CI's lint and typecheck
-# commands, only the AFFECTED tests (scripts/affected-tests.mjs), catalog
-# freshness (blocks) and usage-manifest freshness (warns, never blocks), so a
-# push takes minutes, not a full-suite run.
+# commands, only the AFFECTED tests (scripts/affected-tests.mjs), the health
+# ratchet (6s, no coverage run), catalog freshness (blocks) and usage-manifest
+# freshness (warns, never blocks), so a push takes minutes, not a full-suite
+# run.
 #
 # This hook holds NO check of its own. Every check is a stage in
 # scripts/gate-stages.mjs — the one list `npm run gate`, this hook and the CI
@@ -12,13 +13,14 @@
 # catalog and usage-manifest checks were written out here and were not gate
 # stages, so a green `npm run gate` could still be refused at push (thorcasting
 # #4472). To add a push check, add a stage there with `prePush: true`; a
-# command added to this file fails that test. The full suite, coverage, health ratchet and
+# command added to this file fails that test. The full suite, coverage and the
 # builds are the PR gate (CI / `npm run gate`) — pre-push and CI differ in
 # BREADTH only, never in the commands they run.
 # See scripts/gate.mjs's header for the rationale, for the machine-wide lock,
-# and for `healthStepPrePush` (the ratchet's auto-baseline mode, no longer run
-# on push; still reachable via `gate --pre-push --only health`). Commits are
-# never gated (Peter ruling 2026-07-15).
+# and for `healthStepPrePush` (the ratchet's auto-baseline mode, which the
+# push tier runs as of 2026-12-02 — it auto-commits a baseline the push only
+# failed to lock in, and cannot fold that commit into the push in flight, so
+# push again). Commits are never gated (Peter ruling 2026-07-15).
 #
 # Versioned in githooks/; wired via `git config core.hooksPath githooks`,
 # which the npm "prepare" script sets automatically on install.
@@ -34,7 +36,7 @@
 #
 # Other branches are not checked. The check itself is in scripts/gate.mjs
 # (mainPushGuard), not here.
-echo "pre-push: SUI gate (scripts/gate.mjs --pre-push — lint, typecheck, AFFECTED tests, catalog freshness, usage-manifest warning; the full suite, health and builds run at the PR gate)…"
+echo "pre-push: SUI gate (scripts/gate.mjs --pre-push — lint, typecheck, AFFECTED tests, health ratchet, catalog freshness, usage-manifest warning; the full suite and the builds run at the PR gate)…"
 if ! node scripts/gate.mjs --pre-push --push-refs-stdin; then
   {
     echo ""
@@ -42,9 +44,10 @@ if ! node scripts/gate.mjs --pre-push --push-refs-stdin; then
     echo " ✗ PUSH BLOCKED — see the failed step above"
     echo ""
     echo " Push tier = lint + typecheck + only the tests that reach your diff"
-    echo " + catalog freshness (stale catalog.json: npm run catalog, commit it)."
-    echo " The full suite, coverage, health ratchet and builds run at the PR"
-    echo " gate (CI), so a green push is not a green PR."
+    echo " + the health ratchet + catalog freshness (stale catalog.json:"
+    echo " npm run catalog, commit it)."
+    echo " The full suite, coverage and the builds run at the PR gate (CI),"
+    echo " so a green push is not a green PR."
     echo ""
     echo " A push that updates main also needs a quality receipt for the exact"
     echo " commit: run 'npm run gate -- --profile quality' on a clean tree first."

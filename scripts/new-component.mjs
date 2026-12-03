@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // ============================================
-// new:component — scaffold the ten ratchet-enforced artefacts a new SUI
+// new:component — scaffold the twelve ratchet-enforced artefacts a new SUI
 // component owes, all green at birth, so an agent only writes the body.
 //
-//   node scripts/new-component.mjs <Name> --depth <N> [--primitive]
+//   node scripts/new-component.mjs <Name> --depth <N> --tags <facet:value,…> [--primitive]
 //
 // Emits (see AGENT_GUIDE.md § the health ratchet, .claude/skills/sui-build/
 // SKILL.md step 4 — this is that checklist, mechanised):
-//   1. src/components/<Name>/<Name>.tsx   — depth header, create<Name> factory,
+//   1. src/components/<Name>/<Name>.tsx   — depth header, Tags: header line,
+//      create<Name> factory,
 //      Overrides/DataProps split (copied from createButton / createRateGauge).
 //      --primitive: owns <Name>.css. Composite (default): zero CSS, zero
 //      inline style={}, composes a Layout curried variant so it is a real
@@ -27,6 +28,10 @@
 //      the `## Unreleased` anchor (scripts/changelog-fragments.mjs).
 //   9. export * from "./components/<Name>"; in src/index.ts.
 //  10. runs `npm run health` before and after, prints the delta.
+//  11. regenerates catalog.json (generated and git-ignored, so this leaves
+//      the finder warm instead of making the next reader build it).
+//  12. regenerates catalog-index.md (it ships to consumers in the npm
+//      package, produced by `npm run build`).
 //
 // Refuses atomically (see generator-lib.mjs: the whole plan is validated
 // before anything is written) when ANY target already exists, and is
@@ -36,7 +41,8 @@
 // component that already exists"): before anything is scaffolded, print the
 // likely existing equivalents of <Name> so the builder names one or writes
 // the push-back justification. Advisory for now (additive): it never refuses.
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   root,
@@ -70,7 +76,7 @@ const depthValue = depthArg?.includes("=")
 const fail = (msg) => {
   console.error(`new:component: ${msg}`);
   console.error(
-    "usage: node scripts/new-component.mjs <Name> --depth <N> [--primitive]",
+    "usage: node scripts/new-component.mjs <Name> --depth <N> --tags <facet:value,…> [--primitive]",
   );
   process.exit(1);
 };
@@ -85,15 +91,64 @@ if (isPrimitive && depth !== 1)
 if (!isPrimitive && depth < 2)
   fail("a Composite is Depth 2 or higher — pass --primitive for Depth 1");
 
+// ── tags (REQUIRED; closed vocabulary) ───────────────────────────────────
+// `npm run find` ranks on the `Tags:` header line first, so a component
+// without one is a component the finder cannot return — the next agent does
+// not find it and builds it again, breaking The #1 Rule with no gate firing.
+// The health ratchet also counts it (`untaggedComponents`, baselined 0), so a
+// scaffold with no line left the repo red at birth until 2026-12-02.
+const tagsArg = argv.find((a) => a.startsWith("--tags"));
+const tagsValue = !tagsArg
+  ? undefined
+  : tagsArg.includes("=")
+    ? tagsArg.slice(tagsArg.indexOf("=") + 1)
+    : argv[argv.indexOf(tagsArg) + 1];
+const vocabulary = JSON.parse(
+  readFileSync(join(root, "scripts/tags-vocabulary.json"), "utf8"),
+);
+const allowedTags = new Set(
+  Object.entries(vocabulary.facets).flatMap(([facet, f]) =>
+    f.values.map((v) => `${facet}:${v}`),
+  ),
+);
+const facetHelp = Object.entries(vocabulary.facets)
+  .map(([facet, f]) => `  ${facet} — ${f.what}\n    ${f.values.join(", ")}`)
+  .join("\n");
+if (!tagsValue || tagsValue.startsWith("--"))
+  fail(
+    "missing --tags <facet:value,…> — the line `npm run find` ranks on.\n\n" +
+      `${facetHelp}\n\n` +
+      "  e.g. --tags shows:table,does:sort,data:table,role:panel",
+  );
+const tags = tagsValue
+  .split(",")
+  .map((t) => t.trim())
+  .filter(Boolean);
+const unknownTags = tags.filter((t) => !allowedTags.has(t));
+if (unknownTags.length)
+  fail(
+    `unknown tag(s): ${unknownTags.join(", ")}\n\n` +
+      "The vocabulary is CLOSED (health ratchets `unknownTags` at 0) — add the\n" +
+      "word to scripts/tags-vocabulary.json first, then use it here.\n\n" +
+      facetHelp,
+  );
+const tagsLine = `// Tags: ${tags.join(", ")}`;
+
 const kebab = pascalToKebab(name);
 const kind = isPrimitive ? "Atomic" : "Composite";
 
 // ── templates (pure) ────────────────────────────────────────────────────
 
+// The emitted body must be ratchet-clean at birth, which rules out two
+// idioms that read well: a `["sui-x", local.class].filter(Boolean).join(" ")`
+// class join raises `collectionMethodCalls` AND `dotChains` (31 → 32 and
+// 7 → 8, measured 2026-12-02), so the class list is a conditional template
+// instead.
 const componentTsx = () => {
   if (isPrimitive) {
     return `// ============================================
 // ${name} — Atomic (Depth 1)
+${tagsLine}
 // Owns ${name}.css; no component imports.
 // Scaffolded by \`npm run new:component -- ${name} --depth 1 --primitive\`.
 // ============================================
@@ -107,7 +162,7 @@ export interface ${name}Props extends JSX.HTMLAttributes<HTMLDivElement> {
 export const ${name}: Component<${name}Props> = (props) => {
   const [local, others] = splitProps(props, ["children", "class"]);
   const classes = () =>
-    ["sui-${kebab}", local.class].filter(Boolean).join(" ");
+    local.class ? \`sui-${kebab} \${local.class}\` : "sui-${kebab}";
   return (
     <div class={classes()} {...others}>
       {local.children}
@@ -130,6 +185,7 @@ export function create${name}(
   }
   return `// ============================================
 // ${name} — Composite (Depth ${depth})
+${tagsLine}
 // Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
 // composes curried Primitives only). Scaffolded by
 // \`npm run new:component -- ${name} --depth ${depth}\`.
@@ -389,6 +445,27 @@ const plan = { writes, edits };
 
 const before = runHealth();
 runPlan(plan, { name: "new:component" });
+
+// The derived indexes. Both are generated and git-ignored as of 2026-12-02
+// (docs/adr/0014-the-catalog-is-generated-not-committed.md): every reader
+// builds the catalog when it is missing or older than its inputs. Building it
+// here costs the scaffold one 8s run and leaves the finder warm, so the
+// agent's next `npm run find` answers at once. `catalog-index.md` ships to
+// consumers in the npm package, produced by `npm run build`.
+const regenerate = (label, script) => {
+  const r = spawnSync("node", [script], { cwd: root, encoding: "utf8" });
+  if (r.status === 0) {
+    console.log(`  ✓ ${label}`);
+    return;
+  }
+  process.stderr.write(r.stdout ?? "");
+  process.stderr.write(r.stderr ?? "");
+  console.error(`  ✗ ${label} — regenerate it by hand: node ${script}`);
+};
+console.log("\nregenerating the derived indexes…");
+regenerate("catalog.json", "scripts/catalog.mjs");
+regenerate("catalog-index.md", "scripts/catalog-index.mjs");
+
 const after = runHealth();
 printHealthDelta(before.metrics, after.metrics);
 if (!after.ok) {

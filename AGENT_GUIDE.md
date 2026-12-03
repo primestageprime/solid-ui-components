@@ -666,7 +666,7 @@ without the full suite going unchecked:
 
 | Tier | Runs | Command |
 |---|---|---|
-| push (`githooks/pre-push`) | lint, typecheck, only the tests that reach your diff, catalog freshness, usage-manifest (warn-only) | `node scripts/gate.mjs --pre-push` |
+| push (`githooks/pre-push`) | lint, typecheck, only the tests that reach your diff, health ratchet, catalog freshness, usage-manifest (warn-only) | `node scripts/gate.mjs --pre-push` |
 | PR (CI, or locally) | full suite with coverage, execution-coverage, lint, typecheck, health ratchet, catalog freshness, build, bundle-budget (locally also the usage-manifest warning) | `npm run gate -- --profile quality` |
 | merge | automatic release | none to run |
 
@@ -678,8 +678,12 @@ names it (vitest's graph cannot see a stylesheet a test reads as text). It falls
 back to the FULL suite if the merge-base cannot be computed or a file that
 affects everything changed: vitest/vite config, `package.json`, the lockfile,
 `tsconfig*.json`, `src/styles/**`, `src/themes/**`, `src/test-setup.ts`.
-The health ratchet is not in the push tier; a green push is not a green PR, so
-run `npm run gate -- --only health` before opening one.
+The health ratchet IS in the push tier as of 2026-12-02 (6s, no coverage run).
+On push it runs `healthStepPrePush`: a real regression blocks, and an
+improvement you did not lock in is baselined and committed for you — but that
+commit cannot join the push already in flight, so push again to carry it. A
+green push is still not a green PR: the full suite with coverage,
+execution-coverage, the build and bundle-budget run only at the PR gate.
 
 **Budget for consumer integration.** A first-consumer bench surfaces faults in
 other components that are invisible on their own benches — this board found the
