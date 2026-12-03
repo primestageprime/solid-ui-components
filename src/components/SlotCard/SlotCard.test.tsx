@@ -236,11 +236,11 @@ describe("SlotCard", () => {
       expect(queryByText("No data")).toBeTruthy();
     });
 
-    it("draws a neutral status as the muted pending badge", () => {
+    it("draws a neutral status as the grey neutral badge", () => {
       const { getByText } = render(() => (
         <TitleAssetMarks values={{ name: { text: "Themis Leader" }, status: { tone: "neutral", label: "Not cached" } }} />
       ));
-      expect(getByText("Not cached").closest("[class*='pending']")).toBeTruthy();
+      expect(getByText("Not cached").closest(".status-badge--neutral")).toBeTruthy();
     });
 
     it("omits the separator when only one of date / duration is present", () => {
