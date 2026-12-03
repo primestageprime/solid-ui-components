@@ -478,5 +478,5 @@ if (!after.ok) {
 }
 console.log(
   "\nnote: scripts/health-history.json changed (health runs write it on any " +
-    "metric change) — commit it alongside this component, per AGENT_GUIDE.md.",
+    "metric change). It is git-ignored telemetry — nothing to commit.",
 );

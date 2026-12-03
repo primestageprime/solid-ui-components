@@ -22,10 +22,11 @@ it cuts a version, then deletes them. You never edit `CHANGELOG.md` by hand.
 
 ## Why
 
-`release.yml` cuts a version on **every** merge to `main`, and each cut rewrites
-the lines at the `## Unreleased` anchor. An entry written inline there conflicts
-with every merge that follows it — on 2026-12-02 four open pull requests each
-needed the same mechanical resolution three times in ninety minutes.
+Every branch writes its bullets at the same `## Unreleased` anchor, so each
+merge dirties every other open pull request. On 2026-12-02 four open pull
+requests each needed the same mechanical resolution three times in ninety
+minutes. A release cut rewrites that anchor too — it is on demand now, not
+after every merge, but one cut is still enough.
 
 Worse: once a release rolls that anchor, a branch whose bullets sit on it can
 merge with **no conflict** and have its entries folded into the published

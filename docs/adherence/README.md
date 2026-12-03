@@ -59,10 +59,12 @@ advisory, which is the wrong trade for a report that has its own command.
 **Recommended, and implemented: regenerated, git-ignored.** They are listed by
 name in `.gitignore` so this README (in the same directory) stays tracked.
 
-The alternative is in front of us: `scripts/health-history.json` IS tracked and
-changes on every `npm run health` run, and the cost shows up in
-`AGENT_GUIDE.md`, which has to tell every agent *"commit it alongside
-health-affecting work rather than leaving it dirty in a shared checkout"*.
+The alternative WAS in front of us, and this argument is why it is gone:
+`scripts/health-history.json` was tracked and rewritten on every
+`npm run health` run, and the cost showed up in `AGENT_GUIDE.md`, which had to
+tell every agent *"commit it alongside health-affecting work rather than
+leaving it dirty in a shared checkout"*. It was git-ignored on 2026-12-02,
+after two branches that had both run health conflicted on it.
 Several agents share one working tree and one index here. A tracked file that
 a post-commit hook rewrites means:
 
