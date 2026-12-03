@@ -80,6 +80,12 @@ body {
      success token. */
   --sui-highlight: #2f6b66;
   --sui-highlight-rgb: 47, 107, 102;
+  /* "Change" mark tone (added 2026-12-03, the payroll change marks):
+     a role, promotion or group that is new at the change date, and a
+     head-count change. Distinct from the success/danger band of a
+     raise or cut. --sui-on-change is the text on a filled mark. */
+  --sui-change: #7048c8;
+  --sui-on-change: #ffffff;
 
   /* ---- Colorblind modifier hooks (see README.md) ----
      The modifier's fallbacks are tuned for dark surfaces: on this page its
