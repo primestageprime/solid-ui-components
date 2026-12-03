@@ -219,6 +219,21 @@ describe("SlotCard", () => {
       expect(getByLabelText("NOx: no data").textContent).toBe("–");
     });
 
+    it("puts a status badge after the marks, in the bottom-right corner", () => {
+      const { container } = render(() => (
+        <TitleAssetMarks values={{ ...values, status: { tone: "warning", label: "No data" } }} />
+      ));
+      const trail = container.querySelectorAll(".sui-slot-card__trail")[1];
+      expect(trail.textContent?.endsWith("No data")).toBe(true);
+    });
+
+    it("draws a neutral status as the muted pending badge", () => {
+      const { getByText } = render(() => (
+        <TitleAssetMarks values={{ name: { text: "Themis Leader" }, status: { tone: "neutral", label: "Not cached" } }} />
+      ));
+      expect(getByText("Not cached").closest("[class*='pending']")).toBeTruthy();
+    });
+
     it("omits the separator when only one of date / duration is present", () => {
       const { container } = render(() => (
         <TitleAssetMarks values={{ name: { text: "Themis Leader" }, duration: "17.0h" }} />

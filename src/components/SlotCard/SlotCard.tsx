@@ -61,7 +61,8 @@ export interface SlotValues {
    *  domain element (e.g. a typed icon SVG) the client supplies. */
   name?: { text: string; icon?: string | JSX.Element };
   string?: string;
-  status?: { tone: AccentTone; label: string };
+  /** A small badge. `neutral` is the muted tone (e.g. a state not known yet). */
+  status?: { tone: AccentTone | "neutral"; label: string };
   count?: { n: number | string; glyph?: string };
   date?: string;
   range?: string;
@@ -99,7 +100,8 @@ const DOT_COLOR: Record<AccentTone | "neutral", string> = {
 };
 
 // AccentTone is the generic data tone; StatusBadge speaks compliance variants.
-const BADGE_VARIANT: Record<AccentTone, "compliant" | "violation" | "warning" | "info"> = {
+const BADGE_VARIANT: Record<AccentTone | "neutral", "compliant" | "violation" | "warning" | "info" | "pending"> = {
+  neutral: "pending",
   info: "info",
   success: "compliant",
   warning: "warning",
@@ -487,7 +489,8 @@ export const TitleDotsMeta = createSlotCard({
 // TitleAssetMarks — the vessel-call sidebar card (Peter's 2-row sketch, fits a
 // 300px Sidebar). Row 1: name (icon + ellipsised title) with the short asset
 // right-aligned. Row 2: date · duration, with labeled pass/fail marks on the
-// right. An optional row 3 is a caption `label` (e.g. where the call berthed);
+// right, then an optional `status` badge in the bottom-right corner (e.g. "No
+// data"). An optional row 3 is a caption `label` (e.g. where the call berthed);
 // absent, the card is the 2-row sketch. An optional `star` puts a StarToggle
 // after the asset on row 1 (e.g. pin the call). The asset is the first to shed; rows 2
 // and 3 hold (prio 2) in a narrow rail.
@@ -499,7 +502,7 @@ export const TitleAssetMarks = createSlotCard({
         { slot: "date", prio: 2 },
         { slot: "duration", prio: 2 },
       ],
-      ["marks"],
+      ["marks", "status"],
     ],
     [[{ slot: "label", prio: 2 }]],
   ],
