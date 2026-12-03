@@ -15,6 +15,15 @@ export interface BoardMoment {
   readonly block: string;
 }
 
+/** The block under way or, with `started: false`, the next one to come. */
+export interface BoardNow extends BoardMoment {
+  /**
+   * False outside working hours: every block before this one has passed, and
+   * nothing is in progress. Default true.
+   */
+  readonly started?: boolean;
+}
+
 export type BoardTime = "past" | "now" | "future";
 export type BoardCardState = "planned" | "met" | "slipped";
 export type BoardTick = "meet" | "unmeet" | undefined;
@@ -29,20 +38,21 @@ const place = (list: readonly Keyed[], key: string): number =>
 export function boardTime(
   days: readonly Keyed[],
   blocks: readonly Keyed[],
-  now: BoardMoment | null,
+  now: BoardNow | null,
   at: BoardMoment,
 ): BoardTime {
   if (!now) return "future";
   const order = (m: BoardMoment) =>
     place(days, m.day) * blocks.length + place(blocks, m.block);
   const gap = order(at) - order(now);
-  return gap < 0 ? "past" : gap === 0 ? "now" : "future";
+  if (gap < 0) return "past";
+  return gap === 0 && now.started !== false ? "now" : "future";
 }
 
 /** A day wholly behind `now`'s day. Today is never past. */
 export const isPastDay = (
   days: readonly Keyed[],
-  now: BoardMoment | null,
+  now: BoardNow | null,
   day: string,
 ): boolean => !!now && place(days, day) < place(days, now.day);
 

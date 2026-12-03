@@ -307,6 +307,37 @@ describe("WeekBoard", () => {
     });
   });
 
+  it("a now that has not started shows nowhere, but what is before it has passed", () => {
+    const { container, button } = mount({
+      now: { day: "tue", block: "am", started: false },
+    });
+    for (const mark of [
+      ".sui-week-board__now",
+      "[aria-current]",
+      "[data-now]",
+      '[data-time="now"]',
+    ])
+      expect(container.querySelector(mark)).toBeNull();
+    // The card there waits: planned, and nothing to mark.
+    expect(button(`${NOW_TEXT}, planned`)).toBeTruthy();
+    const ticks = [...container.querySelectorAll(".sui-week-board__tick")].map(
+      (t) => t.getAttribute("aria-label"),
+    );
+    expect(ticks).toEqual([
+      "Mark done: Peter, Monday morning: diddit, Calendar, slipped",
+      "Undo done: Adlai, Monday morning: thor, Sync, done",
+    ]);
+    const past = [
+      ...container.querySelectorAll<HTMLElement>('[data-time="past"]'),
+    ].map((c) => JSON.parse(c.dataset.cell ?? "")[0]);
+    expect(new Set(past)).toEqual(new Set(["mon"]));
+    expect(
+      container
+        .querySelector('[aria-pressed="true"]')
+        ?.getAttribute("aria-label"),
+    ).toBe("Tuesday 12-01");
+  });
+
   it("the day strip starts on today, picks another day, and obeys a controlled day", () => {
     const onDayChange = vi.fn();
     const pressed = (root: HTMLElement) =>
@@ -437,6 +468,26 @@ describe("WeekBoard dragging", () => {
     drag(button(NOW_CARD), over("wed", "pm", "a")).up();
     expect([onRefuse.mock.calls.length, onPlace.mock.calls.length]).toEqual([
       1, 1,
+    ]);
+  });
+
+  it("before a block starts, the blocks behind it still refuse and it still takes a drop", () => {
+    const onPlace = vi.fn();
+    const onRefuse = vi.fn();
+    const { button } = mount({
+      onPlace,
+      onRefuse,
+      now: { day: "tue", block: "pm", started: false },
+    });
+    layOut();
+    const from = button(NEXT_CARD);
+    drag(from, over("tue", "am", "a")).up();
+    drag(from, over("tue", "pm", "a")).up();
+    expect(onRefuse.mock.calls.map(([p]) => p.to)).toEqual([
+      { day: "tue", block: "am", lane: "a" },
+    ]);
+    expect(onPlace.mock.calls.map(([p]) => p.to)).toEqual([
+      { day: "tue", block: "pm", lane: "a" },
     ]);
   });
 

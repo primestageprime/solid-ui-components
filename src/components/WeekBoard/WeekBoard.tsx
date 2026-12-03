@@ -43,7 +43,7 @@ import { DragLabel } from "../DragLabel/DragLabel";
 import {
   BOARD_CARD,
   type BoardCell,
-  type BoardMoment,
+  type BoardNow,
   type BoardPlacement,
   boardCellFromKey,
   boardCellKey,
@@ -83,8 +83,12 @@ export interface WeekBoardProps {
   /** Blocks of a day, in order. */
   blocks: readonly WeekBoardBlock[];
   lanes: readonly WeekBoardLane[];
-  /** The current day and block, or null in a week that is not this one. */
-  now: BoardMoment | null;
+  /**
+   * The current day and block, or null in a week that is not this one. Outside
+   * working hours give the next block with `started: false`: what is before it
+   * has passed, and nothing shows as now.
+   */
+  now: BoardNow | null;
   card: (cell: BoardCell) => WeekBoardCardData | undefined;
   onMet?: (cell: BoardCell) => void;
   onUnmet?: (cell: BoardCell) => void;
@@ -145,8 +149,10 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
     setPicked(day);
     props.onDayChange?.(day);
   };
+  const nowDay = () =>
+    props.now?.started === false ? undefined : props.now?.day;
   const isNow = (day: string, block: string) =>
-    props.now?.day === day && props.now.block === block;
+    nowDay() === day && props.now?.block === block;
 
   const hide = () => {
     clearTimeout(timer);
@@ -377,7 +383,7 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
               type="button"
               aria-pressed={day.key === dayShown()}
               aria-label={`${day.name} ${day.date}`}
-              aria-current={day.key === props.now?.day ? "date" : undefined}
+              aria-current={day.key === nowDay() ? "date" : undefined}
               data-past={
                 isPastDay(props.days, props.now, day.key) ? "" : undefined
               }
@@ -403,15 +409,13 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
                   <th
                     scope="col"
                     class="sui-week-board__day"
-                    aria-current={
-                      day.key === props.now?.day ? "date" : undefined
-                    }
+                    aria-current={day.key === nowDay() ? "date" : undefined}
                     data-past={
                       isPastDay(props.days, props.now, day.key) ? "" : undefined
                     }
                   >
                     <abbr title={day.name}>{day.short}</abbr>
-                    <Show when={day.key === props.now?.day}>
+                    <Show when={day.key === nowDay()}>
                       <span class="sui-week-board__now">now</span>
                     </Show>
                     <span class="sui-week-board__date">{day.date}</span>

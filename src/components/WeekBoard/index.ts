@@ -18,6 +18,7 @@ export {
 export type {
   BoardCell,
   BoardMoment,
+  BoardNow,
   BoardTime,
   BoardCardState,
   BoardTick,
