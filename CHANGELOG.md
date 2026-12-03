@@ -9,6 +9,11 @@
 - `/sui-build` Step 4 opens with `npm run new:component` and states that the ten items below are what the generator cannot decide. It described hand-building the folder, the barrel, the test, the showcase, the catalog entry, the manifest and the changelog — all of which the generator writes.
 - `CLAUDE.md` opens with a router: one skill per request, plus the four rules a table cannot hold (`/promote` needs an existing folder, never hand-build a component, never bump or tag, splice `sui-agent-brief` into any UI subagent).
 
+### Fixed
+
+- `MutationDial`: the count row takes the pointer (`data-takes-pointer`). In a solo card inside a `data-pass-through` card, the pointer no longer leaves the column when it moves from the count field to the `countAction` button. The button stays shown and the user can click it.
+- `MutationDial`: the reveal of `countAction` and the link button now follows the real state. Before, the buttons could stay shown after the pointer left, or after the focused button unmounted, because the browser sent no leave or blur event. Now a pointer move, a press, or a focus change anywhere in the page re-checks `:hover` and the focus while the buttons show.
+
 ## 0.281.0 — 2026-12-02
 
 ### Changed
