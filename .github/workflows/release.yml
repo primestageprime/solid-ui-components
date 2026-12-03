@@ -198,7 +198,8 @@ jobs:
           # scripts/release.mjs rolls their text into the dated section and
           # removes the files, and a release commit that kept them would
           # publish the same note twice at the next cut.
-          git add -A package.json package-lock.json CHANGELOG.md catalog.json changelog.d
+          # No catalog.json: it is generated and git-ignored as of 2026-12-02.
+          git add -A package.json package-lock.json CHANGELOG.md changelog.d
           git commit -m "chore(release): ${NEXT}"
 
           # TAG THE SHA, NOT THE BRANCH. `git tag vX.Y.0` with no argument tags

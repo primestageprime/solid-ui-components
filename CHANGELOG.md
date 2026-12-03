@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### Changed
+
+- `ci.yml` answers the `merge_group` event, so a merge queue has checks to run. It is inert until the queue is turned on in branch protection, which makes enabling it a settings-only change. Branch protection's strict checks require a branch to be level with `main`, and `main` moved ten times between 18:24 and 21:12 on 2026-12-02 against a 5-to-7-minute CI run.
+- Coverage runs on `main`, not on every pull request. Jobs run in parallel, so a pull request waits for the slowest, and that is the test job: measured on this tree, 121.5s plain against 151.7s with coverage. `execution-coverage` moves with it, so a `componentsNeverExecuted` regression now fails on `main` rather than on the pull request. The `test` gate stage runs the plain suite; a new `coverage` stage holds both coverage commands and is skipped on the push tier.
+
+### Changed
+
+- `catalog.json` and `catalog-index.md` are generated, not committed. Every reader builds the catalog when it is missing or older than its inputs (`scripts/catalog-ensure.mjs`, a 36ms mtime scan). A stale committed copy was the single largest cause of CI failures — 22 of the 43 failed runs between 2026-09-30 and 2026-12-02, nine on `main` — and `npm run find` could rank a stale one silently, so an agent would not find a component that exists and would build it again. The `catalog` gate stage retires with it: there is no committed copy to be stale. `catalog-index.md` still ships in the npm package, produced by `npm run build`; `publish.yml` builds before it publishes. Recorded in `docs/adr/0014-the-catalog-is-generated-not-committed.md`.
+
+## 0.282.0 — 2026-12-03
+
+### Fixed
+
+- `MutationDial`: the count row takes the pointer (`data-takes-pointer`). In a solo card inside a `data-pass-through` card, the pointer no longer leaves the column when it moves from the count field to the `countAction` button. The button stays shown and the user can click it.
+- `MutationDial`: the reveal of `countAction` and the link button now follows the real state. Before, the buttons could stay shown after the pointer left, or after the focused button unmounted, because the browser sent no leave or blur event. Now a pointer move, a press, or a focus change anywhere in the page re-checks `:hover` and the focus while the buttons show.
+
+## 0.281.0 — 2026-12-02
+
+### Changed
+
+- `Dropdown`: a row's `reason` shows in a SUI `Tooltip` that opens at once on hover and on keyboard focus, on a disabled row too. The row no longer carries the reason as a native `title`, because the browser's title delay is too slow. The `aria-describedby` screen-reader text stays. `Dropdown` now composes `Tooltip`, so it is Composite (Depth 2). `DirtyComboBox` rows get the same tooltip.
+
 ## 0.280.0 — 2026-12-02
 
 ### Fixed
@@ -25,6 +47,10 @@
 - `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
 
 ## 0.278.0 — 2026-12-02
+
+### Added
+
+- `Sparkline` and `RangedSparkline`: `derivedCount?: number` (default 0). The first `derivedCount` values are derived, not measured, and draw as a dashed muted line that joins the solid line with no gap. Line mode only. The area wash still follows the full line.
 
 ### Changed
 

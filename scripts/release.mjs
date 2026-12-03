@@ -252,21 +252,12 @@ const changelogPreview = (body, version, date) => {
   return `+ ## ${version} — ${date}\n+\n${shown.map((l) => `+ ${l}`).join("\n")}${tail}`;
 };
 
-/**
- * Run `node scripts/catalog.mjs` (the `npm run catalog` command). It needs the
- * repo's devDependencies (typescript), so the release workflow runs `npm ci`
- * first when a release is owed.
- */
-const regenerateCatalog = () => {
-  const script = resolve(repoRoot, "scripts", "catalog.mjs");
-  if (!existsSync(script)) return { ok: false, why: `${script} is missing` };
-  try {
-    execFileSync(process.execPath, [script], { cwd: repoRoot, stdio: "inherit" });
-    return { ok: true };
-  } catch (error) {
-    return { ok: false, why: String(error?.message ?? error).split("\n")[0] };
-  }
-};
+// The release commit used to carry a regenerated catalog.json, because the
+// file was committed and CI's `catalog -- --check` compared against it. It is
+// generated and git-ignored as of 2026-12-02 (scripts/catalog-ensure.mjs), so
+// there is nothing for a release to regenerate or carry. catalog-index.md,
+// which DOES ship in the npm package, comes from `npm run build` — publish.yml
+// builds before it publishes.
 
 const main = (argv) => {
   const args = parseArgs(argv);
@@ -345,9 +336,11 @@ const main = (argv) => {
   };
   writeFileSync(args.changelogPath, rolled);
 
-  // The fragments' text is IN the dated section now, so the files go before the
-  // catalog is regenerated: the release commit will not contain them, and CI's
-  // `catalog -- --check` compares against exactly what the commit holds.
+  // The fragments' text is IN the dated section now, so the files go: the
+  // release commit must not carry a note it has already published. Nothing
+  // after this line can fail, so no step restores them. The catalog step that
+  // used to run here, and did restore them when it failed, retired with the
+  // committed catalog on 2026-12-02.
   for (const f of originals.fragments) rmSync(f.path);
 
   headPkg.version = nextVersion;
@@ -361,28 +354,11 @@ const main = (argv) => {
   if (lock.packages?.[""]) lock.packages[""].version = nextVersion;
   writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`);
 
-  // catalog.json embeds the version and each new entry's `since` (Unreleased
-  // becomes X.Y.0 at the roll), and CI's `catalog --check` compares against it,
-  // so the release commit must carry a regenerated one or its own CI fails
-  // health and publish is skipped. Regenerate AFTER the roll. On any failure put
-  // the three files back and exit non-zero: never leave a half-release.
-  const regen = regenerateCatalog();
-  if (!regen.ok) {
-    writeFileSync(args.changelogPath, originals.changelog);
-    writeFileSync(pkgPath, originals.pkg);
-    writeFileSync(lockPath, originals.lock);
-    for (const f of originals.fragments) writeFileSync(f.path, `${f.body}\n`);
-    console.error(`::error::catalog regeneration failed (${regen.why}); restored package.json, package-lock.json and CHANGELOG.md. Nothing released.`);
-    return 1;
-  }
-
   const removedNote =
     originals.fragments.length > 0
       ? ` Removed ${originals.fragments.length} changelog.d fragment(s), now rolled into ${nextVersion}.`
       : "";
-  console.log(
-    `\nWrote package.json, package-lock.json, CHANGELOG.md and catalog.json at ${nextVersion}.${removedNote}`,
-  );
+  console.log(`\nWrote package.json, package-lock.json and CHANGELOG.md at ${nextVersion}.${removedNote}`);
   return 0;
 };
 

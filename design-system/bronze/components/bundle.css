@@ -5706,19 +5706,15 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-number-input--headcount .sui-number-input__group {
   background: transparent;
   border-color: transparent;
-  /* 18px tall: the dial card's head-count row (the approved payroll
-     prototype, version 82). The ▲▼ shrink to fit it. */
-  height: 18px;
+  /* 20px tall: the dial card's head-count row (`STRIP_COUNT_ROW`, Peter
+     2026-12-02: at least 1rem, the prototype's 20px). Each of ▲ and ▼ gets
+     9px, and draws its chevron whole at the stepper's own 12px. */
+  height: 20px;
 }
 
 .sui-number-input--headcount .sui-number-input__trigger {
   min-height: 0;
   overflow: hidden;
-}
-
-.sui-number-input--headcount .sui-number-input__trigger svg {
-  width: 8px;
-  height: 8px;
 }
 
 .sui-number-input--headcount .sui-number-input__input {
@@ -6660,6 +6656,27 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .themed-input::placeholder,
 .themed-textarea::placeholder {
   color: var(--sui-text-muted);
+}
+
+/* The dial-name look (NameInput `look`, Peter 2026-12-02): an in-place
+   rename over a dial's name, at the name row's size. The field takes the
+   name's place, so the row under it never moves. */
+.themed-input.themed-input--dial-name {
+  height: 16px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 3px;
+  border-color: var(--sui-accent);
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.themed-input.themed-input--dial-name.themed-input--strong {
+  font-weight: 700;
 }
 
 .themed-textarea {
@@ -11865,6 +11882,22 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke-width: 2;
   stroke-dasharray: 3 2;
   fill: none;
+}
+
+/* The prior band (Peter, 2026-12-02): from the dashed line to the value,
+   10px wide on the track. Green up, red down — the one exception to the
+   monochrome drawing, because at the ends of the range the dashed line alone
+   is hard to compare by eye. */
+.sui-marked-slider__prior-band {
+  stroke: none;
+}
+
+.sui-marked-slider__prior-band--raise {
+  fill: rgba(var(--sui-success-rgb), 0.55);
+}
+
+.sui-marked-slider__prior-band--cut {
+  fill: rgba(var(--sui-danger-rgb), 0.55);
 }
 
 /* The delta LEFT of the track, level with the value: right-anchored so it
@@ -21493,7 +21526,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    later in this file still win over the imported baseline.
    ============================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap");
 
 *,
 *::before,

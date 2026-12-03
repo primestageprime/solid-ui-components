@@ -13,6 +13,7 @@
 //   node scripts/catalog-index.mjs --check    # exit 1 if stale or too big
 // ============================================
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { ensureCatalog } from "./catalog-ensure.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -60,6 +61,8 @@ export function buildIndex(records) {
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
+  // The index is derived from the catalog, which is itself generated.
+  ensureCatalog(root);
   const records = JSON.parse(readFileSync(join(root, "catalog.json"), "utf8"));
   const text = buildIndex(records);
   const tokens = Math.round(text.length / 4);
