@@ -2,16 +2,14 @@
 
 ## Unreleased
 
-### Added
-
-- Two ratcheted health metrics for the composition axiom: `compositesWithIntrinsicHtml` (45) counts Composites rendering a raw HTML element instead of a Primitive, and `compositesWithOwnCss` (38) counts Composites owning a CSS file. They are the two HIGH rules `scripts/adherence.mjs` has computed since 2026-09-17 while gating nothing, because `githooks/post-commit` discards its exit code. The owner's call, 2026-12-02; `docs/adr/0013-the-high-adherence-rules-are-ratcheted.md` records it, and `docs/adr/0008` already required that a human make it. They may only fall; this is NOT a drive-to-zero.
-
 ### Changed
 
 - `ci.yml` answers the `merge_group` event, so a merge queue has checks to run. It is inert until the queue is turned on in branch protection, which makes enabling it a settings-only change. Branch protection's strict checks require a branch to be level with `main`, and `main` moved ten times between 18:24 and 21:12 on 2026-12-02 against a 5-to-7-minute CI run.
 - Coverage runs on `main`, not on every pull request. Jobs run in parallel, so a pull request waits for the slowest, and that is the test job: measured on this tree, 121.5s plain against 151.7s with coverage. `execution-coverage` moves with it, so a `componentsNeverExecuted` regression now fails on `main` rather than on the pull request. The `test` gate stage runs the plain suite; a new `coverage` stage holds both coverage commands and is skipped on the push tier.
+
+### Changed
+
 - `catalog.json` and `catalog-index.md` are generated, not committed. Every reader builds the catalog when it is missing or older than its inputs (`scripts/catalog-ensure.mjs`, a 36ms mtime scan). A stale committed copy was the single largest cause of CI failures — 22 of the 43 failed runs between 2026-09-30 and 2026-12-02, nine on `main` — and `npm run find` could rank a stale one silently, so an agent would not find a component that exists and would build it again. The `catalog` gate stage retires with it: there is no committed copy to be stale. `catalog-index.md` still ships in the npm package, produced by `npm run build`; `publish.yml` builds before it publishes. Recorded in `docs/adr/0014-the-catalog-is-generated-not-committed.md`.
-- The SessionStart adherence banner leads with the HIGH count and then disowns the rest: `82 HIGH — ratcheted in health.mjs, may only fall (intrinsic 44, css 38).` The 641 total follows with the note that the medium and info items gate nothing, naming `unused-variants` (256) and `missing-factory` (102) as the owner's call per BEST_PRACTICES §4. Before, the banner opened with the 641 and read like a worklist, 40% of which is one info rule nobody acts on. `report.summary` gains `byRule`.
 
 ## 0.282.0 — 2026-12-03
 
