@@ -2,7 +2,7 @@
 // DialCardStrip — Composite (Depth 3, zero CSS)
 // Tags: shows:panel, shows:axis, does:reveal, does:animate, data:list, role:section
 // Composes FillScrollXBox + DialCardStripRow + DialCardSlotBox + DialScale
-// (Depth 2) + SlideReveal.
+// (Depth 2) + SlideReveal + Tooltip + SideCountButton.
 //
 // A HIDDEN CARD LEAVES NO GAP: the row has no gap, and each card's 12px
 // before it is inside its own SlideReveal (`DialCardSlotBox`), so the space
@@ -16,6 +16,16 @@
 //   CLOSE: the columns roll in and the axis zooms back, then the other
 //          cards slide back in.
 // A press during a step is ignored.
+//
+// SIDE COUNT STRIPS (owner 2026-12-03): while a card is open, the cards
+// before it and after it are hidden. A thin strip on each side shows how
+// many (removed cards count: they still show), and a press on it closes the
+// open card, but only once the card is fully open; a press during a step is
+// ignored. After the close, keyboard focus moves to the card's own toggle
+// (its `[aria-expanded]` control), scrolled into view. Each strip is in a
+// `SlideReveal`, so it is inert and hidden while there is nothing on its
+// side, and grows and shrinks with the cards; it keeps its last count while
+// it shrinks, so the number never flashes to 0. Words: `sideLabel`.
 //
 // ONE TIMER: the strip keeps one cancellable step timer. Every act that
 // changes the open or the rolled card clears it (and `busy`) first, so a
@@ -44,12 +54,15 @@ import {
 	createMemo,
 	createSignal,
 	Index,
+	type Component,
 	type JSX,
 	onCleanup,
 	onMount,
 	untrack,
 } from "solid-js";
 import { DialCardSlotBox, DialCardStripRow, FillScrollXBox } from "../Layout";
+import { type ButtonDataProps, SideCountButton } from "../Button";
+import { Tooltip } from "../Tooltip";
 import { DialScale } from "../MutationSliders/DialScale";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
@@ -66,6 +79,13 @@ export const STRIP_STEP_MS = 260;
 
 /** The rest after the last column of an opening card has slid in, in ms. */
 const STAGGER_REST_MS = 60;
+
+/** A side of the open card: the cards before it, or the cards after it. */
+export type DialStripSide = "before" | "after";
+
+/** The English words for a side count strip (`sideLabel`'s default). */
+export const defaultSideLabel = (count: number, side: DialStripSide): string =>
+	`${count} ${count === 1 ? "card" : "cards"} ${side} this group. Click to close the group.`;
 
 /** What a card is told about itself. */
 export interface DialStripView {
@@ -117,6 +137,13 @@ export interface DialCardStripProps<T extends { readonly id: string }> {
 	namesOf?: (card: T) => readonly string[];
 	/** The card whose columns roll out, or `null` as they roll in. */
 	onZoom?: (id: string | null) => void;
+	/**
+	 * The words of a side count strip, its hover text and its accessible
+	 * name: the number of hidden cards on that side. Default: English
+	 * (`defaultSideLabel`), "3 cards before this group. Click to close the
+	 * group."
+	 */
+	sideLabel?: (count: number, side: DialStripSide) => string;
 }
 
 /**
@@ -198,6 +225,64 @@ export function DialCardStrip<T extends { readonly id: string }>(
 		else open(id);
 	};
 
+	/** Close the open card from a side strip: only when it is fully open.
+	 *  Then hand keyboard focus to its own toggle, in view. */
+	const closeFromSide = (): void => {
+		const id = focus();
+		if (busy || id === null || rolled() !== id) return;
+		close(() => {
+			const toggle = box
+				?.querySelector(`[data-strip-card="${CSS.escape(id)}"]`)
+				?.querySelector<HTMLElement>("[aria-expanded]");
+			toggle?.focus({ preventScroll: true });
+			if (typeof toggle?.scrollIntoView === "function")
+				toggle.scrollIntoView({ block: "nearest", inline: "nearest" });
+		});
+	};
+
+	/** The place of the open card in `cards`, or -1. */
+	const focusIndex = createMemo((): number => {
+		const f = focus();
+		return f === null ? -1 : props.cards.findIndex((c) => c.id === f);
+	});
+	/** How many cards are hidden on one side of the open card. */
+	const countOf = (side: DialStripSide): number => {
+		const i = focusIndex();
+		if (i < 0) return 0;
+		return side === "before" ? i : props.cards.length - i - 1;
+	};
+
+	/** One side count strip. It keeps its last count while it shrinks. */
+	const sideStrip = (side: DialStripSide): JSX.Element => {
+		const [last, setLast] = createSignal(0);
+		createEffect(() => {
+			const n = countOf(side);
+			if (n > 0) setLast(n);
+		});
+		const label = (): string =>
+			(props.sideLabel ?? defaultSideLabel)(last(), side);
+		const Trigger: Component<ButtonDataProps> = (p) => (
+			<SideCountButton
+				{...p}
+				aria-label={label()}
+				data-strip-side={side}
+				onClick={(e: MouseEvent & { currentTarget: HTMLButtonElement; target: Element }) => {
+					if (typeof p.onClick === "function") p.onClick(e);
+					closeFromSide();
+				}}
+			/>
+		);
+		return (
+			<SlideReveal when={countOf(side) > 0}>
+				<DialCardSlotBox>
+					<Tooltip content={label} triggerAs={Trigger}>
+						{String(last())}
+					</Tooltip>
+				</DialCardSlotBox>
+			</SlideReveal>
+		);
+	};
+
 	/** A card that leaves the strip while open or rolled closes at once. */
 	createEffect(() => {
 		const ids = new Set(props.cards.map((c) => c.id));
@@ -265,17 +350,21 @@ export function DialCardStrip<T extends { readonly id: string }>(
 					low={props.scale.low}
 					height={props.height ?? 0}
 				/>
+				{sideStrip("before")}
 				<Index each={props.cards}>
 					{(card) => {
 						const view = viewOf(() => card().id);
 						const content = untrack(() => props.card(card, view));
 						return (
 							<SlideReveal when={view.shown}>
-								<DialCardSlotBox>{content}</DialCardSlotBox>
+								<DialCardSlotBox data-strip-card={card().id}>
+									{content}
+								</DialCardSlotBox>
 							</SlideReveal>
 						);
 					}}
 				</Index>
+				{sideStrip("after")}
 			</DialCardStripRow>
 		</FillScrollXBox>
 	);

@@ -410,3 +410,25 @@ export const RowToggleButton: Component<ButtonDataProps> = createButton({
     color: "inherit",
   },
 });
+
+// SideCountButton — the thin strip beside an open group in a `DialCardStrip`
+// that shows how many cards are hidden on that side, and closes the group
+// when pressed (the side count strips, owner 2026-12-03). 28px wide, the
+// strip's full height, the count in the mono font, in a card's border and
+// corner radius. Pass the count as the child and the words as `aria-label`.
+export const SideCountButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  casing: "normal",
+  style: {
+    width: "28px",
+    "min-width": "28px",
+    height: "100%",
+    padding: "0",
+    "box-sizing": "border-box",
+    border: `${STRIP_CARD_BORDER}px solid var(--sui-border)`,
+    "border-radius": `${STRIP_CARD_RADIUS}px`,
+    "font-family": "var(--sui-font-mono)",
+    color: "var(--sui-text-secondary)",
+  },
+});
