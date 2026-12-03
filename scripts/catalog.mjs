@@ -50,6 +50,7 @@ import { fileURLToPath } from "node:url";
 import { length } from "./fn.mjs";
 import { buildExportSurface } from "./export-surface.mjs";
 import { parseDeclaredDepth } from "./adherence.mjs";
+import { readChangelogWithFragments } from "./changelog-fragments.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG_PATH = join(root, "catalog.json");
@@ -941,7 +942,10 @@ export function rankCatalog(records, query, topN = 10) {
 export function run(repoRoot = root) {
   const surface = buildExportSurface({ root: repoRoot });
   const componentsMd = readFileSync(join(repoRoot, "COMPONENTS.md"), "utf8");
-  const changelogSrc = readFileSync(join(repoRoot, "CHANGELOG.md"), "utf8");
+  // CHANGELOG.md plus `changelog.d/` composed into `## Unreleased`:
+  // `sinceOf` below reads `Unreleased` as a version token, so a pending
+  // fragment must be visible or every new component's `since` goes null.
+  const changelogSrc = readChangelogWithFragments(repoRoot);
   const mainTsxSrc = readFileSync(join(repoRoot, "dev/main.tsx"), "utf8");
   return buildCatalog({
     surface,

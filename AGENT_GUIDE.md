@@ -416,10 +416,26 @@ land it, *then* cut the tag. A pushed tag triggers the GitHub Packages publish,
 so a colliding tag can clobber another session's published release. Tagging is
 the one step with no cheap undo.
 
-If you do end up diverged: don't force-push. Preserve the work on a branch,
-`git rebase origin/main`, and expect `CHANGELOG.md` to be the conflict — your
-`[Unreleased]` entries against release sections added at the same anchor. Keep
-yours under `[Unreleased]`, theirs below.
+If you do end up diverged: don't force-push. Preserve the work on a branch and
+`git rebase origin/main`.
+
+**Your changelog entry goes in `changelog.d/`, never in `CHANGELOG.md`.** One
+file per change (`<slug>.<section>.md`), so two branches cannot contend for a
+line. `release.yml` groups the fragments under the dated heading when it cuts,
+then deletes them; `changelog.d/README.md` is the format.
+
+This is not tidiness. `CHANGELOG.md` used to be the conflict on every open
+branch, because a release rewrites the `## Unreleased` anchor on EVERY merge:
+on 2026-12-02 four open pull requests each needed the same mechanical
+resolution three times in ninety minutes.
+
+**And the conflict was the good case.** Once a release rolls that anchor, a
+branch whose bullets sit on it can merge with NO conflict and have its entries
+folded INTO the published release — crediting your change to a version that
+never contained it. That happened on 2026-12-02 (PR #347, fixed in
+`c4eed09d`). A conflict stops you; a clean merge does not. If you are on a
+branch old enough to still carry an inline `## Unreleased` entry, check after
+every merge that the released sections match `origin/main` exactly.
 
 ## Never verify with `npx <tool>` — it can resolve a different package
 
@@ -903,7 +919,7 @@ oddity** — it lists what has already been evaluated and rejected, and why.
 component owes before `health` will pass it: depth header, factory,
 Overrides/DataProps split, barrel export, mounting test, showcase, a
 `dev/main.css` demo class, the `dev/main.tsx` catalog entry, a `COMPONENTS.md`
-line, a `CHANGELOG.md` line. **That list is no longer something a human
+line, a `changelog.d/` fragment. **That list is no longer something a human
 types — it is what these three generators emit, all green at birth:**
 
 ```bash
@@ -922,7 +938,7 @@ npm run new:bench     -- <slug> [--label "Nice Label"]
   number arriving as a DATA import, not a literal, which this generator
   cannot do for you: fix that up by hand when the override wants one), plus
   its barrel export, a mounting test, a `COMPONENTS.md` line and a
-  CHANGELOG line. It also resolves the Primitive's FOLDER by searching every
+  `changelog.d/` fragment. It also resolves the Primitive's FOLDER by searching every
   `variants.ts` for the one that already imports `create<Primitive>` — Grid's
   factory lives in `src/components/Layout/Grid.tsx`, not a `Grid/` folder of
   its own, the same "namespace folder" shape CONTEXT.md's Badge example

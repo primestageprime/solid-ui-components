@@ -23,7 +23,9 @@
 //   6. the import + items entry in dev/main.tsx, tags: ["depth:N", …].
 //   7. a COMPONENTS.md entry (appended; doc-coverage only needs the name to
 //      appear somewhere — a human fills in the real prose).
-//   8. one CHANGELOG.md ### Added line under [Unreleased].
+//   8. one changelog.d/<kebab>.added.md fragment. NOT an edit to
+//      CHANGELOG.md: one file per change, so two branches never contend for
+//      the `## Unreleased` anchor (scripts/changelog-fragments.mjs).
 //   9. export * from "./components/<Name>"; in src/index.ts.
 //  10. runs `npm run health` before and after, prints the delta.
 //  11. regenerates catalog.json (generated and git-ignored, so this leaves
@@ -51,6 +53,7 @@ import {
   runHealth,
   printHealthDelta,
 } from "./generator-lib.mjs";
+import { FRAGMENT_DIR } from "./changelog-fragments.mjs";
 
 // ── args ─────────────────────────────────────────────────────────────────
 
@@ -303,7 +306,7 @@ if (isPrimitive) writes.push(fileWrite(join(componentDir, `${name}.css`), compon
 const mainTsxPath = join(root, "dev/main.tsx");
 const mainCssPath = join(root, "dev/main.css");
 const componentsMdPath = join(root, "COMPONENTS.md");
-const changelogPath = join(root, "CHANGELOG.md");
+const fragmentPath = join(root, FRAGMENT_DIR, `${kebab}.added.md`);
 const indexTsPath = join(root, "src/index.ts");
 
 const GENERATED_IMPORT_MARKER =
@@ -398,28 +401,13 @@ const componentsMdEdit = {
   apply: (text) => `${text.replace(/\n+$/, "\n")}${componentsMdEntry()}`,
 };
 
-// CHANGELOG.md: append the bullet under the existing `### Added` if
-// [Unreleased] already has one (a second generator run this release cycle),
-// else create that subsection.
-const changelogEdit = {
-  path: changelogPath,
-  check: (text) => {
-    if (text.includes(changelogAdded()))
-      return "CHANGELOG.md already lists this component under [Unreleased]";
-    if (!/^## Unreleased$/m.test(text))
-      return "anchor not found — CHANGELOG.md's ## Unreleased heading moved";
-    return null;
-  },
-  apply: (text) => {
-    const unreleasedIdx = text.indexOf("## Unreleased");
-    const nextHeadingIdx = text.indexOf("\n## ", unreleasedIdx + 1);
-    const section = text.slice(unreleasedIdx, nextHeadingIdx);
-    const newSection = /^### Added$/m.test(section)
-      ? section.replace(/^### Added$/m, `### Added\n\n${changelogAdded()}`)
-      : `${section.replace(/\n+$/, "")}\n\n### Added\n\n${changelogAdded()}\n`;
-    return text.slice(0, unreleasedIdx) + newSection + text.slice(nextHeadingIdx);
-  },
-};
+// The changelog entry is a FRAGMENT, not an edit to CHANGELOG.md: one file per
+// change, so two branches never contend for the `## Unreleased` anchor and a
+// release that rolls that anchor cannot fold a branch's entry into itself.
+// scripts/changelog-fragments.mjs has the reasoning; `release.yml` collates
+// the fragments and deletes them when it cuts. A collision is impossible
+// rather than merely unlikely: validatePlan already refuses an existing path.
+writes.push(fileWrite(fragmentPath, `${changelogAdded()}\n`));
 
 const indexTsEdit = {
   path: indexTsPath,
@@ -448,7 +436,6 @@ const edits = [
   mainTsxItemsEdit,
   mainCssEdit,
   componentsMdEdit,
-  changelogEdit,
   indexTsEdit,
 ];
 
