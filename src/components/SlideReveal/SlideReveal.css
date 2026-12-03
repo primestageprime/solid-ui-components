@@ -28,6 +28,12 @@
   white-space: nowrap;
 }
 
+/* Settled open (SlideReveal.tsx): the slide is over, so nothing needs the
+   clip, and a child may draw past the box's sides (a change mark). */
+.sui-slide-reveal--settled > .sui-slide-reveal__inner {
+  overflow-x: visible;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sui-slide-reveal {
     transition: none;
