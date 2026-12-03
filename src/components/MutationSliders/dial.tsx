@@ -64,7 +64,9 @@ import {
   type Component,
   type JSX,
   Show,
+  createEffect,
   createSignal,
+  onCleanup,
 } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
@@ -174,6 +176,35 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
    */
   const [hovered, setHovered] = createSignal(false);
   const [focused, setFocused] = createSignal(false);
+  /**
+   * Read the true state from the DOM and store it. A browser fires no
+   * mouseleave when the element under the pointer hides or unmounts, and no
+   * focusout when the focused element unmounts. So the signals can stay true
+   * after the reader has gone. This check fixes them.
+   */
+  const sync = (): void => {
+    setHovered(column?.matches(":hover") === true);
+    setFocused(column?.contains(document.activeElement) === true);
+  };
+  /**
+   * While the reveal shows, any pointer move, press or focus change anywhere
+   * in the document re-checks it. A press runs the check after the browser
+   * has moved the focus.
+   */
+  createEffect(() => {
+    if (!hovered() && !focused()) return;
+    const later = () => queueMicrotask(sync);
+    document.addEventListener("pointermove", later, true);
+    document.addEventListener("pointerdown", later, true);
+    document.addEventListener("focusin", later, true);
+    document.addEventListener("keydown", later, true);
+    onCleanup(() => {
+      document.removeEventListener("pointermove", later, true);
+      document.removeEventListener("pointerdown", later, true);
+      document.removeEventListener("focusin", later, true);
+      document.removeEventListener("keydown", later, true);
+    });
+  });
   /** A linked dial always shows its link — it is the group's visible mark. */
   const showLink = (): boolean =>
     props.linked === true || hovered() || focused();
@@ -236,6 +267,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       data-reveal-host=""
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onPointerLeave={sync}
       onFocusIn={() => setFocused(true)}
       onFocusOut={(event: FocusEvent) =>
         setFocused(
@@ -300,18 +332,26 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           button). The slot holds its space while hidden, so revealing it
           moves nothing; hidden, it is out of the tab order, so focusing the
           count reveals it and the next Tab lands on it. */}
+      {/* The count row TAKES THE POINTER (`data-takes-pointer`). In a solo
+          card the column sits inside a `data-pass-through` card whose cover
+          button is the column's SIBLING. Without this, the pointer crossing
+          from the field to the hidden action slot lands on that cover, the
+          column fires mouseleave, and the slot hides before a click. Now the
+          gap and the hidden slot belong to the column in every wrapper. Cost:
+          a press on the count row's empty gap no longer reaches a group
+          column's toggle. The area is tiny. */}
       <Show
         when={props.subheader !== undefined || props.countAction !== undefined}
       >
         <Show when={props.fill === true} fallback={
-          <CountSlotBox>
+          <CountSlotBox data-takes-pointer="">
             {props.subheader}
             {countAction()}
           </CountSlotBox>
         }>
           {/* Filling: the count's ones digit on the dial's line, the action
               just after the field (stripRows.ts). */}
-          <StripCountRow>
+          <StripCountRow data-takes-pointer="">
             <StripCountFieldBox>{props.subheader}</StripCountFieldBox>
             <StripCountActionBox>{countAction()}</StripCountActionBox>
           </StripCountRow>

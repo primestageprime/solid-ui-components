@@ -4,8 +4,24 @@
 
 ### Changed
 
+- `ci.yml` answers the `merge_group` event, so a merge queue has checks to run. It is inert until the queue is turned on in branch protection, which makes enabling it a settings-only change. Branch protection's strict checks require a branch to be level with `main`, and `main` moved ten times between 18:24 and 21:12 on 2026-12-02 against a 5-to-7-minute CI run.
+- Coverage runs on `main`, not on every pull request. Jobs run in parallel, so a pull request waits for the slowest, and that is the test job: measured on this tree, 121.5s plain against 151.7s with coverage. `execution-coverage` moves with it, so a `componentsNeverExecuted` regression now fails on `main` rather than on the pull request. The `test` gate stage runs the plain suite; a new `coverage` stage holds both coverage commands and is skipped on the push tier.
+- `catalog.json` and `catalog-index.md` are generated, not committed. Every reader builds the catalog when it is missing or older than its inputs (`scripts/catalog-ensure.mjs`, a 36ms mtime scan). A stale committed copy was the single largest cause of CI failures — 22 of the 43 failed runs between 2026-09-30 and 2026-12-02, nine on `main` — and `npm run find` could rank a stale one silently, so an agent would not find a component that exists and would build it again. The `catalog` gate stage retires with it: there is no committed copy to be stale. `catalog-index.md` still ships in the npm package, produced by `npm run build`; `publish.yml` builds before it publishes. Recorded in `docs/adr/0014-the-catalog-is-generated-not-committed.md`.
 - Releases are cut on demand, not after every merge. `release.yml` drops its `workflow_run` trigger and keeps `workflow_dispatch`; the job is guarded to `refs/heads/main`, which the old trigger's branch filter used to provide. Ask `npm run release:decide` whether one is owed, then dispatch. Firing on every green CI meant one merge moved `main` twice — the merge, then `chore(release)` — so every other open pull request went stale twice and had to be brought level and re-tested twice.
 - `scripts/health-history.json` is git-ignored. It is telemetry: `npm run health` appends a snapshot on every run that moves a metric, so a tracked copy is dirty after every run in a shared checkout, and two branches that both ran health conflict on it. `docs/adherence/README.md` already made this argument, naming the file as the cautionary example it chose not to follow. `scripts/kpi-table.mjs` already handled the file being absent, and `gate.mjs` no longer tries to `git add` it. The ratchet's contract, `scripts/health-baseline.json`, stays tracked.
+
+## 0.282.0 — 2026-12-03
+
+### Fixed
+
+- `MutationDial`: the count row takes the pointer (`data-takes-pointer`). In a solo card inside a `data-pass-through` card, the pointer no longer leaves the column when it moves from the count field to the `countAction` button. The button stays shown and the user can click it.
+- `MutationDial`: the reveal of `countAction` and the link button now follows the real state. Before, the buttons could stay shown after the pointer left, or after the focused button unmounted, because the browser sent no leave or blur event. Now a pointer move, a press, or a focus change anywhere in the page re-checks `:hover` and the focus while the buttons show.
+
+## 0.281.0 — 2026-12-02
+
+### Changed
+
+- `Dropdown`: a row's `reason` shows in a SUI `Tooltip` that opens at once on hover and on keyboard focus, on a disabled row too. The row no longer carries the reason as a native `title`, because the browser's title delay is too slow. The `aria-describedby` screen-reader text stays. `Dropdown` now composes `Tooltip`, so it is Composite (Depth 2). `DirtyComboBox` rows get the same tooltip.
 
 ## 0.280.0 — 2026-12-02
 
