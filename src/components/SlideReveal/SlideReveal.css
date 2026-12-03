@@ -20,6 +20,9 @@
 .sui-slide-reveal--open {
   grid-template-columns: 1fr;
   opacity: 1;
+  /* A reveal with an `order` waits its turn as it OPENS (SlideReveal.tsx);
+     it closes at once, because the closed state sets no wait. */
+  transition-delay: var(--sui-slide-reveal-delay, 0ms);
 }
 
 .sui-slide-reveal__inner {
@@ -34,8 +37,31 @@
   overflow-x: visible;
 }
 
+/* A reveal with an `order` also slides its children in from 28px to the
+   left, with the same wait. Settled, the box has NO transform: a transform
+   makes a stacking context, and a settled column must not make one (a name's
+   hover box draws over the next column). */
+.sui-slide-reveal--slide > .sui-slide-reveal__inner {
+  transform: translateX(-28px);
+  transition: transform 180ms ease-out;
+}
+
+.sui-slide-reveal--slide.sui-slide-reveal--open > .sui-slide-reveal__inner {
+  transform: translateX(0);
+  transition-delay: var(--sui-slide-reveal-delay, 0ms);
+}
+
+.sui-slide-reveal--slide.sui-slide-reveal--settled > .sui-slide-reveal__inner {
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sui-slide-reveal {
+    transition: none;
+  }
+
+  .sui-slide-reveal--slide > .sui-slide-reveal__inner {
+    transform: none;
     transition: none;
   }
 }
