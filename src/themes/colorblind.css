@@ -105,6 +105,12 @@ body {
      reads as its own signal under every common CVD type. */
   --sui-highlight: #cc79a7;
   --sui-highlight-rgb: 204, 121, 167;
+  /* "Change" mark tone (added 2026-12-03, the payroll change marks):
+     a role, promotion or group that is new at the change date, and a
+     head-count change. Distinct from the success/danger band of a
+     raise or cut. --sui-on-change is the text on a filled mark. */
+  --sui-change: #b392ff;
+  --sui-on-change: #0b0f16;
 
   /* ---- Backgrounds (dark, HUD-like) ---- */
   --sui-bg-deep: #0a0f16;

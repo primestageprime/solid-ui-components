@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Added
+
+- `MutationDial` takes `mark?: DialMark`, the payroll change marks (owner, 2026-12-03). Every mark says what changed AT the change date in view, and every mark comes from the shared column, so it works on a role card, a closed group card and a role inside an open group. `mark.fresh: { tip, frame }` marks a new role, promotion or group: a "+" badge centred on the card's top border with `tip` as its hover text (a SUI `Tooltip`), and the card's own border in the change colour (`frame: "card"`), or a square frame down that column only (`frame: "strip"`, a role inside an open group; two framed neighbours share one 2px line). `mark.heads: { delta, tip }` marks a head-count change: the count's frame in the change colour and a filled "+", "−", "+n" or "−n" badge, on the count's top-left corner for an increase and its bottom-left corner for a decrease, its right edge pinned 7px right of the corner so it grows to the left. A removed name's strike is now drawn per line, 1px and muted, 3px past each end of every line (`StruckNameText`). New exports: `DialMark`, `ChangeTabText`, `HeadsGainTabText`, `HeadsLossTabText`, `StruckNameText`, `SLIDE_REVEAL_MS`.
+- Group look 9 (owner, 2026-12-03) on a `MutationDial` group column (`onToggle`): the card's front border is brighter than a role card's, a closed group shows a dim second card edge behind it (5px right, 5px up), and the roll-out chevron sits in a 15 × 30px folder tab on the column's right side, the hinge: on the card's outer right edge when closed, on the dashed line when open. The group column's hover fill reaches the card's border, as a role card's does: the whole card when closed, the card's top, bottom and left up to the dashed line when open. A change mark's border replaces the bright border. New exports: `OpenColumnToggleButton`, `ClosedFolderTabBox`, `OpenFolderTabBox`.
+- Theme tokens `--sui-change` and `--sui-on-change` in every theme: the change-mark colour (the prototype's `#b392ff`; `#7048c8` on light bronze) and the text on a filled mark. Rule #2 expansion: the owner settled the change-mark design and its purple in the "Change marks" prototype, 2026-12-03, for thorcasting's payroll strip. The owner confirmed this record on 2026-12-03: "Yes, record it".
+
+### Changed
+
+- A group column's hover and keyboard focus fill nothing (group look 9, prototype v179, owner 2026-12-03). Only the folder tab round the chevron lights up: a lighter fill and a brighter border (`--sui-folder-tab-bg`, `--sui-folder-tab-border`, set by `.sui-btn--column-toggle`). A press anywhere on the column still opens the group. This replaces the hover fill that reached the card's border.
+- The group card's stacked edge is a role card's own border colour (accent at 0.3, was 0.2, which read as almost nothing on a dark strip). The group card's front border and its folder tab are accent at 0.7 (was 0.55), so the front reads clearly brighter than a role card's border.
+- A removed `MutationDial` column fades as a whole (opacity 0.4, `data-dial-removed`), and its slider does not fade a second time. Its name is struck per line (`StruckNameText`) also when the name is a toggle button; that button then draws no line-through of its own.
+- `SlideReveal` clips only while it slides: `SLIDE_REVEAL_MS` after it opens, the box takes `--settled` and its children may draw past its sides, so a change mark on a rolled-out column is not cut off.
+- `FillScrollXBox` keeps 8px clear above the cards (`STRIP_MARK_ROOM`), so a badge on a card's top border is not cut off. The cards in a `DialCardStrip` are 8px shorter.
+
 ### Changed
 
 - `ci.yml` answers the `merge_group` event, so a merge queue has checks to run. It is inert until the queue is turned on in branch protection, which makes enabling it a settings-only change. Branch protection's strict checks require a branch to be level with `main`, and `main` moved ten times between 18:24 and 21:12 on 2026-12-02 against a 5-to-7-minute CI run.

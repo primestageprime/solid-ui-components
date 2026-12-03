@@ -36,6 +36,11 @@ import {
   STRIP_NAME_TOP,
   STRIP_READOUT_ROW,
   STRIP_DIAL_BOTTOM,
+  STRIP_MARK_ROOM,
+  STRIP_CARD_BORDER,
+  FOLDER_TAB_HEIGHT,
+  FOLDER_TAB_RADIUS,
+  FOLDER_TAB_WIDTH,
   STRIP_TOTAL_ROW,
   stripDialTop,
   stripNameRowHeight,
@@ -424,11 +429,24 @@ export const DialCardRow: Component<RowDataProps> = createRow({
 // DialCardStripRow — a row of dial cards that NEVER WRAPS: one strip, set in
 // a `ScrollXBox` so it scrolls sideways when it runs out of room (the
 // approved payroll prototype, owner 2026-12-02). Cards stretch to the row's
-// full height, 12px apart (the prototype's 10px, snapped to `md`).
+// full height. It has NO GAP: a card that slides shut is a 0-wide item, and
+// a gap stays beside a 0-wide item. Each card holds its own space in a
+// `DialCardSlotBox` instead, so the space slides shut with the card.
 export const DialCardStripRow: Component<RowDataProps> = createRow({
   align: "stretch",
-  gap: "md",
   style: { height: "100%", "min-height": "0" },
+});
+
+// DialCardSlotBox — the place of one item in a `DialCardStripRow`: the item
+// at the full height of the row, 12px after the item before it (the
+// prototype's 10px, snapped to `md`). Put it INSIDE the item's `SlideReveal`,
+// so the 12px closes with the item and a hidden card leaves no gap.
+export const DialCardSlotBox: Component<BoxDataProps> = createBox({
+  style: {
+    height: "100%",
+    "padding-left": "12px",
+    "box-sizing": "border-box",
+  },
 });
 
 // DialStripFrame — the payroll changes panel a `DialCardStrip` fills: a
@@ -453,15 +471,60 @@ export const FillDialStripFrame: Component<StackDataProps> = createStack({
 
 // FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height
 // and never scrolls vertically: the box a `DialCardStrip` scrolls sideways
-// in, so the cards in it can fill its height.
+// in, so the cards in it can fill its height. It keeps `STRIP_MARK_ROOM`
+// clear above the cards, so a change mark's badge on a card's top border is
+// not cut off (the payroll change marks, owner 2026-12-03). It draws no
+// scrollbar (`box--no-scrollbar`, the group open animation, owner
+// 2026-12-03): the strip still scrolls by wheel, trackpad and keyboard.
 export const FillScrollXBox: Component<BoxDataProps> = createBox({
+  class: "box--no-scrollbar",
   style: {
     "overflow-x": "auto",
     "overflow-y": "hidden",
     flex: "1 1 auto",
     "min-height": "0",
     height: "100%",
+    "box-sizing": "border-box",
+    "padding-top": `${STRIP_MARK_ROOM}px`,
   },
+});
+
+// ClosedFolderTabBox / OpenFolderTabBox — the folder tab round a group
+// column's roll-out chevron (the approved group look 9, owner 2026-12-03): 15
+// × 30px, vertically centred, inner corners rounded, a fill a little lighter
+// than the card, a border in the group card's bright front colour on the top,
+// left and bottom, open toward the right. It sits in the column's
+// `ColumnToggleButton`, so it is the hinge and never moves to the far right.
+// Closed, the tab's right side lies on the card's outer right edge (the
+// button ends inside the card's border, so 1px further out). Open, it lies on
+// the dashed line after the group column (`OpenColumnToggleButton` ends there).
+const FOLDER_TAB_STYLE = {
+  position: "absolute",
+  top: "50%",
+  "margin-top": `${-FOLDER_TAB_HEIGHT / 2}px`,
+  width: `${FOLDER_TAB_WIDTH}px`,
+  height: `${FOLDER_TAB_HEIGHT}px`,
+  "box-sizing": "border-box",
+  display: "flex",
+  "align-items": "center",
+  "justify-content": "center",
+  // The two colours come through custom properties, so the column toggle
+  // can light the tab on hover and focus (Button.css).
+  background: "var(--sui-folder-tab-bg, var(--sui-bg-elevated))",
+  border: "1px solid var(--sui-folder-tab-border, rgba(var(--sui-accent-rgb), 0.7))",
+  "border-right": "0",
+  "border-radius": `${FOLDER_TAB_RADIUS}px 0 0 ${FOLDER_TAB_RADIUS}px`,
+  "pointer-events": "none",
+} as const;
+
+export const ClosedFolderTabBox: Component<BoxDataProps> = createBox({
+  style: /* @__PURE__ */ withStyle(FOLDER_TAB_STYLE, {
+    right: `${-STRIP_CARD_BORDER}px`,
+  }),
+});
+
+export const OpenFolderTabBox: Component<BoxDataProps> = createBox({
+  style: /* @__PURE__ */ withStyle(FOLDER_TAB_STYLE, { right: "0" }),
 });
 
 // NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and

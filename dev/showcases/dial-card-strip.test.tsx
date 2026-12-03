@@ -31,6 +31,23 @@ afterEach(() => {
 const start = (i: number) => START_STATES[i]?.start ?? [];
 
 describe("PayrollStripScreen", () => {
+	it("opens a group of three as strips, with a count strip on each side", () => {
+		vi.useFakeTimers();
+		const { container } = render(() => <PayrollStripScreen start={start(4)} />);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Roll out Field Technicians" }),
+		);
+		vi.advanceTimersByTime(1000);
+		const strips = Array.from(container.querySelectorAll("[data-strip]")).map(
+			(el) => el.getAttribute("data-strip"),
+		);
+		expect(strips).toEqual(["first", "next", "next"]);
+		const side = (s: string) =>
+			container.querySelector(`[data-strip-side="${s}"]`)?.textContent;
+		expect(side("before")).toBe("1");
+		expect(side("after")).toBe("2");
+	});
+
 	it("prints the summary and the axis for two groups of two roles", () => {
 		const { container } = render(() => <PayrollStripScreen start={start(3)} />);
 		const text = container.textContent ?? "";

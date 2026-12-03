@@ -1,0 +1,1 @@
+- `DialCardStrip`: a hidden card leaves no gap. `DialCardStripRow` has no gap now, because a card that slides shut is a 0-wide item and a row gap stays beside it. Each card holds its 12px in the new `DialCardSlotBox`, inside its own `SlideReveal`, so the space closes with the card and the open group sits next to the scale.

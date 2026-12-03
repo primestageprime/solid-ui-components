@@ -12,6 +12,13 @@
 import { createButton } from "./Button";
 import type { ButtonDataProps } from "./Button";
 import type { Component } from "solid-js";
+// The strip card's geometry (MutationSliders/stripRows.ts): a group column's
+// cover reaches the card's border.
+import {
+  STRIP_CARD_BORDER,
+  STRIP_CARD_PADDING,
+  STRIP_CARD_RADIUS,
+} from "../MutationSliders/stripRows";
 
 // Default button — standard, no-emphasis action (the no-variant baseline)
 export const DefaultButton: Component<ButtonDataProps> = createButton({
@@ -279,26 +286,52 @@ export const EdgeRoundButton: Component<ButtonDataProps> = createButton({
   },
 });
 
-// Column toggle button — a ghost button that COVERS the positioned column it
-// is in (`inset: 0`), behind the column's own content, with its glyph (a
-// chevron) centred vertically at its right edge: a group column that rolls
-// its roles out (the approved payroll prototype, owner 2026-12-02). The
-// column must carry `data-pass-through` (Button.css): then a press on the
-// column's text reaches this button while its own controls keep theirs.
-// Pass `aria-expanded`, a "Roll out X" / "Roll up X" `aria-label`, and the
-// chevron Icon as the child.
+// Column toggle button — a ghost button behind a group column's content, with
+// its glyph (a chevron in a folder tab) on the column's right side: a group
+// column that rolls its roles out (the approved payroll prototype, owner
+// 2026-12-02). The column must carry `data-pass-through` (Button.css): then a
+// press on the column's text reaches this button while its own controls keep
+// theirs. Pass `aria-expanded`, a "Roll out X" / "Roll up X" `aria-label`, and
+// the chevron Icon in its folder tab as the child.
+//
+// THE PRESS AREA REACHES THE CARD'S BORDER: it runs `STRIP_CARD_PADDING` past
+// the column on every side, with the card's inner radius. This one is a CLOSED
+// group's: the column is the whole card. `OpenColumnToggleButton` is an open
+// group's. HOVER AND FOCUS FILL NOTHING (group look 9, prototype v179, owner
+// 2026-12-03): only the folder tab round the chevron lights up (Button.css,
+// `sui-btn--column-toggle`).
 export const ColumnToggleButton: Component<ButtonDataProps> = createButton({
   variant: "ghost",
   size: "sm",
-  class: "sui-btn--cover",
+  class: "sui-btn--cover sui-btn--column-toggle",
   style: {
     position: "absolute",
-    inset: "0",
+    inset: `${-STRIP_CARD_PADDING}px`,
     "z-index": "-1",
-    padding: "0 5px 0 0",
+    padding: "0",
     "border-width": "0",
-    "border-radius": "6px",
-    "justify-content": "flex-end",
+    "border-radius": `${STRIP_CARD_RADIUS - STRIP_CARD_BORDER}px`,
+    "min-width": "0",
+  },
+});
+
+// OpenColumnToggleButton — an OPEN group's `ColumnToggleButton`: its press
+// area reaches the card's border on the top, bottom and left, and stops at the
+// dashed line after the group column, with square right corners.
+export const OpenColumnToggleButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  class: "sui-btn--cover sui-btn--column-toggle",
+  style: {
+    position: "absolute",
+    top: `${-STRIP_CARD_PADDING}px`,
+    bottom: `${-STRIP_CARD_PADDING}px`,
+    left: `${-STRIP_CARD_PADDING}px`,
+    right: "0",
+    "z-index": "-1",
+    padding: "0",
+    "border-width": "0",
+    "border-radius": `${STRIP_CARD_RADIUS - STRIP_CARD_BORDER}px 0 0 ${STRIP_CARD_RADIUS - STRIP_CARD_BORDER}px`,
     "min-width": "0",
   },
 });
@@ -375,5 +408,27 @@ export const RowToggleButton: Component<ButtonDataProps> = createButton({
     "white-space": "normal",
     border: "none",
     color: "inherit",
+  },
+});
+
+// SideCountButton — the thin strip beside an open group in a `DialCardStrip`
+// that shows how many cards are hidden on that side, and closes the group
+// when pressed (the side count strips, owner 2026-12-03). 28px wide, the
+// strip's full height, the count in the mono font, in a card's border and
+// corner radius. Pass the count as the child and the words as `aria-label`.
+export const SideCountButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  casing: "normal",
+  style: {
+    width: "28px",
+    "min-width": "28px",
+    height: "100%",
+    padding: "0",
+    "box-sizing": "border-box",
+    border: `${STRIP_CARD_BORDER}px solid var(--sui-border)`,
+    "border-radius": `${STRIP_CARD_RADIUS}px`,
+    "font-family": "var(--sui-font-mono)",
+    color: "var(--sui-text-secondary)",
   },
 });

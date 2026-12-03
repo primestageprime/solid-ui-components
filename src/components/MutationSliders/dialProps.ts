@@ -55,6 +55,15 @@ export interface MutationDialProps {
    */
   ruled?: boolean;
   /**
+   * A role column inside an OPEN group card (the group open animation, owner
+   * 2026-12-03): a darker fill (`--sui-bg-deep`) that reaches the card's
+   * border top and bottom, and, for every column but the first (`"next"`), a
+   * faint dashed rule on its left. The column keeps its width. Pass
+   * `i === 0 ? "first" : "next"` for the role columns of a group card; leave
+   * it out anywhere else.
+   */
+  strip?: "first" | "next";
+  /**
    * Words in place of the dial when there is nothing to draw ("No one yet",
    * a role with no members). The column keeps its height.
    */
@@ -203,5 +212,37 @@ export interface MutationDialProps {
    * height whether or not its badge shows; omitted, there is no line at all.
    */
   flag?: JSX.Element | null;
+  /**
+   * What changed AT the change date in view (the payroll change marks, owner
+   * 2026-12-03). Omitted, nothing is marked. A raise or a cut needs no mark
+   * here: the dial's band shows it. A removal needs none either: a removed
+   * entity (`value: null`) fades, and its name is struck.
+   */
+  mark?: DialMark;
+}
+
+/** The change marks of one dial column (`MutationDialProps.mark`). */
+export interface DialMark {
+  /**
+   * The entity is NEW at the change date: a new role, a promotion, a new
+   * group. A "+" badge sits centred on the card's top border, and `tip` is
+   * its hover text ("New role on Jan 5, 2027"). `frame` says what turns the
+   * change colour:
+   * - `"card"`: the card's own border. Use it for a column that stands
+   *   directly in its card (a role card, a group card).
+   * - `"strip"`: a square frame down this column only, from the card's top
+   *   border to its bottom border. Use it for a role inside an open group.
+   * A new entity has no earlier pay: give its entity `old: null`, so the dial
+   * draws no raise or cut band.
+   */
+  fresh?: { readonly tip: string; readonly frame: "card" | "strip" };
+  /**
+   * The net head-count change at the change date, for an entity that existed
+   * before it. The count gets a frame in the change colour and a filled badge
+   * ("+", "−" for one; "+3", "−3" for more): an increase on the count's
+   * top-left corner, a decrease on its bottom-left corner. `0` marks nothing.
+   * `tip` is the badge's hover text ("Heads 2 → 3 on Jan 5, 2027").
+   */
+  heads?: { readonly delta: number; readonly tip: string };
 }
 

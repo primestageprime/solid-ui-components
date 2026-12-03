@@ -265,3 +265,15 @@
   .sui-number-input__input {
   opacity: 1;
 }
+
+/* A head count that changed at the change date (MutationDial `mark.heads`
+   sets `data-heads-change` on the count's box): the frame shows in the
+   change colour at all times, and a lone 1 shows too. */
+[data-heads-change] .sui-number-input--headcount .sui-number-input__group {
+  border-color: var(--sui-change);
+}
+
+[data-heads-change] .sui-number-input--headcount .sui-number-input__input {
+  color: var(--sui-text-primary);
+  opacity: 1;
+}

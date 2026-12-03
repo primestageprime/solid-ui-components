@@ -4,3 +4,4 @@ export type { TextDataProps } from "./Text";
 // Re-export every variant so adding a new one in variants.ts is automatically public.
 export * from "./variants";
 export * from "./figureVariants";
+export * from "./markVariants";
