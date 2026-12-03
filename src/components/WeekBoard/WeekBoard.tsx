@@ -15,8 +15,8 @@
 // remove beside it, and the day strip has to share the desktop board's state.
 // Not WeekCalendar: that is hours by pixels, with events of any length.
 //
-// The accent is the theme's one cyan, not the teal --sui-now: the mock has a
-// single highlight (Peter, 2026-12-02: "one highlight").
+// The one highlight is the theme's accent (Peter, 2026-12-02: "one highlight"),
+// the colour the calendars' --sui-now has too. Both forms use the same colours.
 //
 // NO curried variant — every prop is data or a callback.
 // ============================================
@@ -405,6 +405,9 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
                     class="sui-week-board__day"
                     aria-current={
                       day.key === props.now?.day ? "date" : undefined
+                    }
+                    data-past={
+                      isPastDay(props.days, props.now, day.key) ? "" : undefined
                     }
                   >
                     <abbr title={day.name}>{day.short}</abbr>

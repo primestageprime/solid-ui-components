@@ -64,13 +64,14 @@ body {
      bare bg-primary. */
   --sui-accent-dim: #0a9dbe;
 
-  /* The one "now" colour (diddit #4678, Peter's mock: "everything gray
-     except one teal accent for Now"). Read by Accordion's `now` tone and
-     CalendarDayGrid's tone="now"; nothing else should reach for it. Teal,
-     distinct from the cyan accent so a now mark never reads as a control. */
-  --sui-now: #2dd4bf;
-  --sui-now-rgb: 45, 212, 191;
-  --sui-now-dim: #14b8a6;
+  /* The one "now" colour, for the desktop and the phone calendar alike (Peter,
+     2026-12-02: "The phone and desktop themes should be identical"). It is the
+     theme's accent; it was a teal of its own until diddit #4725. Read by
+     Accordion's `now` tone, CalendarDayGrid's tone="now" and CalendarDayStack;
+     nothing else should reach for it. */
+  --sui-now: var(--sui-accent);
+  --sui-now-rgb: var(--sui-accent-rgb);
+  --sui-now-dim: var(--sui-accent-dim);
 
   /* Label colour for accent/warning fills — see default.css. */
   --sui-on-accent: var(--sui-bg-deep);
@@ -1335,6 +1336,72 @@ body {
 .sui-accordion__summary--note {
   background: none;
   border: 0;
+}
+
+/* The desktop calendar in the phone calendar's colours (diddit #4725): the
+   grounds, inks and dimming of CalendarDayStack and the compact accordion and
+   legend. Colour only; each form keeps its own shapes. Only the calendar's
+   `now` form, so a plain CalendarDayGrid or Accordion is as it was. */
+.sui-accordion--big-names .sui-accordion__section--now .sui-accordion__pill {
+  color: var(--sui-on-accent);
+  background: var(--sui-accordion-tone);
+}
+.sui-accordion--big-names .sui-accordion__section--muted .sui-accordion__content {
+  opacity: 1;
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__block[data-state="past"] b {
+  color: var(--sui-text-secondary);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell {
+  background-color: var(--sui-bg-elevated);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="past"] {
+  opacity: 0.7;
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="current"] {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--sui-now) 18%, transparent) var(--sui-cal-now),
+    transparent var(--sui-cal-now)
+  );
+}
+.sui-cal-day-grid[data-tone="now"]
+  .sui-cal-day-grid__cell[data-state="current"][aria-pressed="true"] {
+  box-shadow: 0 0 0 var(--sui-space-0-5)
+    color-mix(in srgb, var(--sui-now) 40%, transparent);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="n/a"] {
+  border-color: transparent;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-1-5),
+    var(--sui-bg-elevated) var(--sui-space-1-5) var(--sui-space-2)
+  );
+}
+/* The colour opt-in still brings the project hues back. */
+.sui-cal-day-grid[data-tone="now"]:not([data-sui-color="on"], [data-sui-color="on"] *)
+  .sui-client-tag {
+  color: var(--sui-text-muted);
+}
+.sui-cal-day-grid__legend[data-tone="now"] .sui-cal-day-grid__swatch {
+  border-color: transparent;
+  background: var(--sui-bg-elevated);
+  opacity: 1;
+}
+.sui-cal-day-grid__legend[data-tone="now"]
+  .sui-cal-day-grid__swatch[data-state="current"] {
+  border-color: var(--sui-now);
+  background: none;
+}
+.sui-cal-day-grid__legend[data-tone="now"]
+  .sui-cal-day-grid__swatch[data-state="n/a"] {
+  border-color: var(--sui-border);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-0-5),
+    var(--sui-text-muted) var(--sui-space-0-5)
+      calc(var(--sui-space-0-5) + var(--sui-space-px))
+  );
 }
 
 /* Task progress: the bar runs on a filled track (the mock's .bar), not an

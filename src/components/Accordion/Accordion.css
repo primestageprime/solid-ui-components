@@ -285,11 +285,8 @@
   color: var(--sui-text-primary);
 }
 
-/* The phone's week calendar (diddit 4713). Its "now" is the theme's accent,
-   in the mobile mock the same cyan as the headings, and the pill is solid. */
-.sui-accordion--compact-calendar .sui-accordion__section--now {
-  --sui-accordion-tone: var(--sui-accent);
-}
+/* The phone's week calendar (diddit 4713): the `now` tone above, the pill
+   solid. */
 .sui-accordion--compact-calendar .sui-accordion__header {
   min-height: calc(var(--sui-space-6) + var(--sui-space-2));
 }

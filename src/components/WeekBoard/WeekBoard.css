@@ -57,6 +57,10 @@
   font-weight: 650;
   text-decoration: none;
 }
+/* Past, coming and today in the same three inks as the phone's day strip. */
+.sui-week-board__day:not([data-past], [aria-current]) abbr {
+  color: var(--sui-text-secondary);
+}
 .sui-week-board__date {
   font-family: var(--sui-font-mono);
   font-size: 0.95em;
@@ -473,16 +477,19 @@ button.sui-week-board__main {
   font-size: 0.9em;
   color: var(--sui-text-muted);
 }
-.sui-week-board__strip [data-past]:not([aria-pressed="true"]) {
-  opacity: 0.6;
+.sui-week-board__strip [data-past] {
+  color: var(--sui-text-muted);
 }
 .sui-week-board__strip [aria-current] {
   border-color: var(--sui-accent);
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-week-board__strip [aria-current] span {
+  color: inherit;
 }
 .sui-week-board__strip [aria-pressed="true"] {
   border-color: var(--sui-accent);
   background: color-mix(in srgb, var(--sui-accent) 18%, transparent);
-  color: var(--sui-text-heading, var(--sui-text-primary));
 }
 
 @container sui-week-board (max-width: 600px) {
@@ -534,13 +541,11 @@ button.sui-week-board__main {
   .sui-week-board .sui-week-board__cell {
     border: var(--sui-space-px) dashed var(--sui-border);
     border-radius: var(--sui-radius-sm);
-    background: var(--sui-bg-primary);
+    /* The block's own wash shows through, as on the desktop. */
+    background: none;
   }
   .sui-week-board .sui-week-board__cell::after {
     display: none;
-  }
-  .sui-week-board__cell[data-time="past"] {
-    opacity: 0.75;
   }
   /* One day on a phone keeps the icon alone, as in the mock. */
   .sui-week-board__card .sui-week-board__tag--icon .sui-week-board__tag-name {

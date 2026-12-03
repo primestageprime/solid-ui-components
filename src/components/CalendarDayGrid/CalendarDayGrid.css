@@ -284,7 +284,7 @@
 /* The legend on a phone (diddit 4713): flat rectangles, hatching and no
    outline for Not available, the accent for Now. */
 .sui-cal-day-grid__legend--compact {
-  --sui-tone-accent: var(--sui-accent);
+  --sui-tone-accent: var(--sui-now, var(--sui-accent));
 }
 .sui-cal-day-grid__legend--compact .sui-cal-day-grid__swatch {
   width: var(--sui-space-3);

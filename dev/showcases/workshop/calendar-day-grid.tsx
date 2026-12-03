@@ -8,6 +8,7 @@ import { type Component, For, createSignal } from "solid-js";
 import {
   type AccordionSection,
   type CalendarBlock,
+  CalendarAccordion,
   CalendarDayGrid,
   CalendarDayStack,
   type CalendarLane,
@@ -192,7 +193,26 @@ const CalendarDayGridBench: Component = () => {
             <CalendarLegend compact />
           </TightStack>
           <TightStack>
-            <TextSublabel>The phone week (diddit 4713): CompactCalendarAccordion, one day open at a time, at 390px</TextSublabel>
+            <TextSublabel>The same week on a desktop and on a phone, in the same colours (diddit 4725): CalendarAccordion, then CompactCalendarAccordion at 390px</TextSublabel>
+            <div class="desktop-calendar-demo">
+              <CalendarAccordion label="Week, desktop" sections={PHONE_WEEK} open={day()} onOpen={setDay} lead={<CalendarLaneHeads lanes={LANES} />}>
+                {(section) => (
+                  <CalendarDayGrid
+                    day={section.id}
+                    dayIndex={WEEK.find((d) => d.name === section.id)?.index ?? 0}
+                    blocks={BLOCKS}
+                    lanes={LANES}
+                    cells={WEEK.find((d) => d.name === section.id)?.cells ?? {}}
+                    now={NOW}
+                    slots={SLOTS}
+                    selectedLane={lane()}
+                    onSelectLane={setLane}
+                    tone="now"
+                  />
+                )}
+              </CalendarAccordion>
+              <CalendarLegend tone="now" />
+            </div>
             <div class="compact-calendar-demo">
               <CompactCalendarAccordion label="Week" sections={PHONE_WEEK} open={day()} onOpen={setDay}>
                 {(section) => (

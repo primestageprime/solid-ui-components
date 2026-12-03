@@ -2,9 +2,8 @@
    CalendarDayStack — Composed (Depth 2). A day as centred block headings over
    one row per person. Theme tokens only; the fill's share of a current card
    is `--sui-cal-now`, set from data-progress by CalendarDayGrid.css.
-   The one accent is the theme's own (--sui-accent), in the mobile mock the
-   same cyan as the headings (diddit 4713); the grid's teal --sui-now is not
-   used here.
+   "Now" is --sui-now, the value the desktop calendar reads too (diddit
+   4725), or the accent in a theme without one.
    ============================================ */
 .sui-cal-day-stack {
   display: flex;
@@ -52,7 +51,7 @@
   font-size: 0.75em;
 }
 .sui-cal-day-stack__block[data-state="current"] .sui-cal-day-stack__title b {
-  color: var(--sui-accent);
+  color: var(--sui-now, var(--sui-accent));
 }
 
 /* A person's row: the name keeps its column, the items stack beside it. */
@@ -124,10 +123,10 @@
 
 /* Current: outlined, bold, filled left to right up to now. */
 .sui-cal-day-stack__card[data-state="current"] {
-  border-color: var(--sui-accent);
+  border-color: var(--sui-now, var(--sui-accent));
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--sui-accent) 18%, transparent) var(--sui-cal-now, 0%),
+    color-mix(in srgb, var(--sui-now, var(--sui-accent)) 18%, transparent) var(--sui-cal-now, 0%),
     transparent var(--sui-cal-now, 0%)
   );
   cursor: pointer;
@@ -140,7 +139,7 @@
   outline-offset: var(--sui-space-0-5);
 }
 .sui-cal-day-stack__card[data-state="current"][aria-pressed="true"] {
-  box-shadow: 0 0 0 var(--sui-space-0-5) color-mix(in srgb, var(--sui-accent) 40%, transparent);
+  box-shadow: 0 0 0 var(--sui-space-0-5) color-mix(in srgb, var(--sui-now, var(--sui-accent)) 40%, transparent);
 }
 
 .sui-cal-day-stack__card[data-state="n/a"] {

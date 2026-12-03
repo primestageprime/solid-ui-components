@@ -3077,3 +3077,6 @@ th:has(.tf-th-center) .hud-table__header-content {
 
 /* CompactCalendarAccordion showcase: a phone's width. */
 .compact-calendar-demo { width: 390px; max-width: 100%; }
+
+/* The desktop week beside it: the width of the HUD's calendar column. */
+.desktop-calendar-demo { width: 560px; max-width: 100%; }
