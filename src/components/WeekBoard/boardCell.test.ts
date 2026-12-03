@@ -48,12 +48,18 @@ it("boardCellFromKey gives back the cell, whatever is in its keys", () => {
 
 it("isPastDay: only days before today, and none without a now", () => {
   const days = [{ key: "mon" }, { key: "tue" }, { key: "wed" }];
-  const past = (now: { day: string; block: string } | null) => days.filter((d) => isPastDay(days, now, d.key)).map((d) => d.key);
+  const past = (now: { day: string; block: string } | null) =>
+    days.filter((d) => isPastDay(days, now, d.key)).map((d) => d.key);
   expect(past({ day: "tue", block: "am" })).toEqual(["mon"]);
   expect(past(null)).toEqual([]);
 });
 
 it("boardStatus: planned work is in progress only in the current block", () => {
-  expect((["past", "now", "future"] as const).map((t) => boardStatus("planned", t))).toEqual(["planned", "progress", "planned"]);
-  expect([boardStatus("met", "now"), boardStatus("slipped", "past")]).toEqual(["done", "slipped"]);
+  expect(
+    (["past", "now", "future"] as const).map((t) => boardStatus("planned", t)),
+  ).toEqual(["planned", "progress", "planned"]);
+  expect([boardStatus("met", "now"), boardStatus("slipped", "past")]).toEqual([
+    "done",
+    "slipped",
+  ]);
 });

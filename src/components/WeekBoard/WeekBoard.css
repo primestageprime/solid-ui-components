@@ -359,19 +359,19 @@ button.sui-week-board__main {
 .sui-week-board .sui-week-board__remove:hover {
   color: var(--sui-text-heading, var(--sui-text-primary));
 }
-.sui-week-board__card:is(:hover, :focus-within, [data-selected])
+.sui-week-board__card:is(:hover, :has(:focus-visible), [data-selected])
   .sui-week-board__remove {
   opacity: 1;
 }
 @media (hover: none) {
-  .sui-week-board__card:not([data-selected], :focus-within)
+  .sui-week-board__card:not([data-selected], :has(:focus-visible))
     .sui-week-board__remove {
     visibility: hidden;
   }
   /* By touch the first tap selects, wherever it lands; then the status is a
      button, shows its tick and has a finger-sized target. */
   .sui-week-board__card:not([data-selected]):has(button.sui-week-board__main)
-    .sui-week-board__tick {
+  .sui-week-board__tick {
     pointer-events: none;
   }
   .sui-week-board__card:not([data-selected])

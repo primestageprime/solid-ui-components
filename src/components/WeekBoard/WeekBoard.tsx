@@ -100,11 +100,18 @@ export interface WeekBoardProps {
    * it nothing on the board drags.
    */
   onPlace?: (placement: BoardPlacement) => void;
+  /** Something was let go over a past cell: nothing moved; say why if you like. */
+  onRefuse?: (placement: BoardPlacement) => void;
   /** Share a drag with other zones, e.g. a RankedTable. Default: the board's own. */
   drag?: DragScope;
   /** The day the narrow form shows. Default: today, then whatever is picked. */
   day?: string;
   onDayChange?: (day: string) => void;
+}
+
+/** A past cell under the pointer: never marked as a target, only reported. */
+interface Refused {
+  readonly refused: string;
 }
 
 const HOVER_MS = 180;
@@ -157,16 +164,16 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
 
   const onPress = (cell: BoardCell, e: MouseEvent) => {
     const key = boardCellKey(cell);
-    // There is no hover on a touch screen: the first tap selects the card, which
-    // shows its details and its ×, and the next one opens it.
-    if (touched && selected() !== key) {
+    // Selecting holds the card's details and its ×. A touch screen has no hover,
+    // so its first tap always selects; a mouse or a key selects when there is
+    // nothing to open. The next press opens the card, or lets go of it.
+    if (selected() !== key && (touched || !props.onOpen)) {
       setSelected(key);
       show(cell, e.currentTarget as HTMLElement);
       return;
     }
-    if (!props.onOpen) return;
     clear();
-    props.onOpen(cell);
+    props.onOpen?.(cell);
   };
 
   // Escape, or a press anywhere but the selected card, lets go of it.
@@ -210,23 +217,28 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
   };
   onMount(() => {
     onCleanup(
-      drag.zone<string>(frame, {
+      drag.zone<string | Refused>(frame, {
         hit: (point, item) => {
           const key = props.onPlace && cellAt(point);
           if (!key || key === item.from) return null;
           const to = boardCellFromKey(key);
           const past =
             boardTime(props.days, props.blocks, props.now, to) === "past";
-          return past ? null : key;
+          if (!past) return key;
+          return props.onRefuse ? { refused: key } : null;
         },
-        drop: (item, key) =>
-          props.onPlace?.({
+        drop: (item, target) => {
+          const refused = typeof target !== "string";
+          const placement = {
             id: item.id,
             ...(item.source === BOARD_CARD && item.from
               ? { from: boardCellFromKey(item.from) }
               : {}),
-            to: boardCellFromKey(key),
-          }),
+            to: boardCellFromKey(refused ? target.refused : target),
+          };
+          if (refused) props.onRefuse?.(placement);
+          else props.onPlace?.(placement);
+        },
       }),
     );
   });
@@ -284,15 +296,19 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
         data-off-day={cell.day === dayShown() ? undefined : ""}
         onPointerEnter={(e) => {
           if (e.pointerType === "touch" || !card()) return;
+          // A selected card keeps its details while the pointer passes others.
+          if (selected()) return;
           const anchor = e.currentTarget;
           clearTimeout(timer);
           timer = setTimeout(() => show(cell, anchor), shown() ? 0 : HOVER_MS);
         }}
         onPointerLeave={(e) => {
-          if (e.pointerType !== "touch" && selected() !== key) hide();
+          if (e.pointerType !== "touch" && !selected()) hide();
         }}
         onFocusIn={(e) => {
-          if (!touched) show(cell, e.currentTarget);
+          if (touched) return;
+          if (selected() !== key) setSelected(null);
+          show(cell, e.currentTarget);
         }}
         onFocusOut={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hide();

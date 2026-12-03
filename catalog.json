@@ -28730,7 +28730,7 @@
     "showcase": "#/week-board",
     "since": "Unreleased",
     "file": "src/components/WeekBoard/WeekBoard.tsx",
-    "line": 120
+    "line": 127
   },
   {
     "name": "WeekCalendar",

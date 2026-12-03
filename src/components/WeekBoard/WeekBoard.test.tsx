@@ -155,7 +155,9 @@ describe("WeekBoard", () => {
       lane,
     });
     fireEvent.click(button(`Mark done: ${NOW_CARD}`));
-    fireEvent.click(button("Undo done: Adlai, Monday morning: thor, Sync, done"));
+    fireEvent.click(
+      button("Undo done: Adlai, Monday morning: thor, Sync, done"),
+    );
     fireEvent.click(button(`Remove: ${NEXT_CARD}`));
     expect(onOpen).not.toHaveBeenCalled();
     fireEvent.click(button(NOW_CARD));
@@ -176,7 +178,9 @@ describe("WeekBoard", () => {
     const at = key("tue", "am", "p");
     setCards({ ...CARDS, [at]: { ...CARDS[at], state: "met" } });
     expect(document.activeElement).toBe(tick);
-    expect(tick.getAttribute("aria-label")).toBe(`Undo done: ${NOW_TEXT}, done`);
+    expect(tick.getAttribute("aria-label")).toBe(
+      `Undo done: ${NOW_TEXT}, done`,
+    );
   });
 
   it("details show on keyboard focus, describe the card, and go on Escape or when the card does", () => {
@@ -208,6 +212,59 @@ describe("WeekBoard", () => {
     tap(button(NOW_CARD));
     tap(button(NOW_CARD));
     expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it("with nothing to open, a click holds the card until a second click, Escape or a press elsewhere", () => {
+    // Not mount(): Solid ignores an undefined override, so onOpen would stay.
+    const view = render(() => (
+      <WeekBoard
+        label="w"
+        days={DAYS}
+        blocks={BLOCKS}
+        lanes={LANES}
+        now={{ day: "tue", block: "am" }}
+        card={(c) => CARDS[boardCellKey(c)]}
+        details={(c) => <p>{`About ${CARDS[boardCellKey(c)]?.title}`}</p>}
+      />
+    ));
+    const button = (name: string) => view.getByRole("button", { name });
+    const card = (name: string) =>
+      button(name).closest(".sui-week-board__card") as HTMLElement;
+    const held = () => [
+      card(NOW_CARD).hasAttribute("data-selected"),
+      screen.queryByRole("tooltip")?.textContent,
+    ];
+    const click = () => {
+      fireEvent.pointerDown(button(NOW_CARD));
+      fireEvent.click(button(NOW_CARD));
+    };
+    const cell = card(NOW_CARD).closest("td") as HTMLElement;
+    const other = card(NEXT_CARD).closest("td") as HTMLElement;
+    const letGo = [
+      click,
+      () => fireEvent.keyDown(document.body, { key: "Escape" }),
+      () => fireEvent.pointerDown(document.body),
+    ];
+    for (const end of letGo) {
+      click();
+      fireEvent.pointerLeave(cell);
+      fireEvent.pointerEnter(other);
+      fireEvent.pointerLeave(other);
+      expect(held()).toEqual([true, "About Calendar"]);
+      end();
+      expect(held()).toEqual([false, undefined]);
+    }
+    // Keyboard focus on another card moves on from the held one.
+    click();
+    button(NEXT_CARD).focus();
+    expect(held()).toEqual([false, "About Charts"]);
+  });
+
+  it("a click opens a card straight away when there is something to open", () => {
+    const { button, card, onOpen } = mount();
+    fireEvent.click(button(NOW_CARD));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    expect(card(NOW_CARD).hasAttribute("data-selected")).toBe(false);
   });
 
   it("a cell with no card may say why, in plain text", () => {
@@ -356,6 +413,31 @@ describe("WeekBoard dragging", () => {
     }
     drag(button(`Mark done: ${NOW_CARD}`), over("wed", "pm", "a")).up();
     expect(onPlace).not.toHaveBeenCalled();
+  });
+
+  it("a drop on a past cell is reported to onRefuse, never placed, and never outlined", () => {
+    const onPlace = vi.fn();
+    const onRefuse = vi.fn();
+    const { button, container } = mount({ onPlace, onRefuse });
+    layOut();
+    const p = drag(button(NOW_CARD), over("mon", "pm", "a"));
+    expect(container.querySelector("[data-over]")).toBeNull();
+    expect(onRefuse).not.toHaveBeenCalled();
+    p.up();
+    expect(onRefuse.mock.calls).toEqual([
+      [
+        {
+          id: "1",
+          from: { day: "tue", block: "am", lane: "p" },
+          to: { day: "mon", block: "pm", lane: "a" },
+        },
+      ],
+    ]);
+    drag(button(NOW_CARD), over("tue", "am", "p")).up();
+    drag(button(NOW_CARD), over("wed", "pm", "a")).up();
+    expect([onRefuse.mock.calls.length, onPlace.mock.calls.length]).toEqual([
+      1, 1,
+    ]);
   });
 
   it("only planned cards drag, and none without onPlace", () => {
