@@ -7,6 +7,11 @@
 - The finished workshop benches whose components have shipped: the import kit (all eight `Import*` components are in `src/unstable.ts`, and their real showcases live in `dev/showcases/import-kit/`, a separate surviving directory), the manual-group kit (`SlotTrack`, `PointCaptions` and `OutOfRangeMarkers` are in `src/components/Chart/`) and the cash-hindcast bench (`ActualForecastChart` is promoted). 26 files. `CONTEXT.md` says a workshop surface is deleted as components are promoted out of it, and `/promote` step 7 does that — these were left behind when it did not run.
 - `dev/showcases/workshop/import-kit/benches.test.tsx` goes with them: 9 tests that were 31.7% of the suite's summed test-body time, mounting three throwaway bench pages against 360 KB of generated board fixtures. Every component it exercised has its own test in `src/`.
 
+### Fixed
+
+- `MutationDial`: the count row takes the pointer (`data-takes-pointer`). In a solo card inside a `data-pass-through` card, the pointer no longer leaves the column when it moves from the count field to the `countAction` button. The button stays shown and the user can click it.
+- `MutationDial`: the reveal of `countAction` and the link button now follows the real state. Before, the buttons could stay shown after the pointer left, or after the focused button unmounted, because the browser sent no leave or blur event. Now a pointer move, a press, or a focus change anywhere in the page re-checks `:hover` and the focus while the buttons show.
+
 ## 0.281.0 — 2026-12-02
 
 ### Changed
