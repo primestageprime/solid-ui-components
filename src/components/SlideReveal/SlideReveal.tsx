@@ -44,6 +44,7 @@ import {
   on,
   onCleanup,
 } from "solid-js";
+import { filter, length, map } from "../../fn";
 import "./SlideReveal.css";
 
 export interface SlideRevealProps {
@@ -89,12 +90,15 @@ const reducedMotion = (): boolean =>
 const ORDER_ATTR = "data-slide-order";
 
 /** The number of reveals with an `order` among `el` and its siblings. */
-const orderedSiblings = (el: Element): number =>
-  el.parentElement === null
-    ? 1
-    : Array.from(el.parentElement.children).filter((c) =>
-        c.hasAttribute(ORDER_ATTR),
-      ).length;
+const orderedSiblings = (el: Element): number => {
+  const parent = el.parentElement;
+  if (parent === null) return 1;
+  const ordered = filter(
+    (c: Element) => c.hasAttribute(ORDER_ATTR),
+    Array.from(parent.children),
+  );
+  return length(ordered);
+};
 
 /**
  * How long, in ms, until every OPEN reveal with an `order` under `root` has
@@ -107,17 +111,13 @@ export const openStaggerMs = (root: ParentNode): number => {
   const open = Array.from(
     root.querySelectorAll(`.sui-slide-reveal--open[${ORDER_ATTR}]`),
   );
-  return open.length === 0
-    ? 0
-    : Math.max(
-        ...open.map(
-          (el) =>
-            staggerDelayMs(
-              Number(el.getAttribute(ORDER_ATTR)),
-              orderedSiblings(el),
-            ) + SLIDE_REVEAL_MS,
-        ),
-      );
+  const ends = map(
+    (el: Element) =>
+      staggerDelayMs(Number(el.getAttribute(ORDER_ATTR)), orderedSiblings(el)) +
+      SLIDE_REVEAL_MS,
+    open,
+  );
+  return Math.max(0, ...ends);
 };
 
 export const SlideReveal: Component<SlideRevealProps> = (props) => {

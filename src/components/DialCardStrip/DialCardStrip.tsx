@@ -71,7 +71,7 @@ import {
 	nameLinesFor,
 } from "../MutationSliders/stripRows";
 import { nameFitIn } from "./nameFit";
-import { flatMap } from "../../fn";
+import { findIndex, flatMap, map } from "../../fn";
 import { SlideReveal, openStaggerMs } from "../SlideReveal";
 
 /** One step of the open and close sequence, in ms (the prototype's ROLL_MS). */
@@ -243,7 +243,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	/** The place of the open card in `cards`, or -1. */
 	const focusIndex = createMemo((): number => {
 		const f = focus();
-		return f === null ? -1 : props.cards.findIndex((c) => c.id === f);
+		return f === null ? -1 : findIndex((c) => c.id === f, props.cards);
 	});
 	/** How many cards are hidden on one side of the open card. */
 	const countOf = (side: DialStripSide): number => {
@@ -285,7 +285,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 
 	/** A card that leaves the strip while open or rolled closes at once. */
 	createEffect(() => {
-		const ids = new Set(props.cards.map((c) => c.id));
+		const ids = new Set(map((c) => c.id, props.cards));
 		const f = untrack(focus);
 		const r = untrack(rolled);
 		if ((f === null || ids.has(f)) && (r === null || ids.has(r))) return;
