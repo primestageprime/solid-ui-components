@@ -416,10 +416,26 @@ land it, *then* cut the tag. A pushed tag triggers the GitHub Packages publish,
 so a colliding tag can clobber another session's published release. Tagging is
 the one step with no cheap undo.
 
-If you do end up diverged: don't force-push. Preserve the work on a branch,
-`git rebase origin/main`, and expect `CHANGELOG.md` to be the conflict — your
-`[Unreleased]` entries against release sections added at the same anchor. Keep
-yours under `[Unreleased]`, theirs below.
+If you do end up diverged: don't force-push. Preserve the work on a branch and
+`git rebase origin/main`.
+
+**Your changelog entry goes in `changelog.d/`, never in `CHANGELOG.md`.** One
+file per change (`<slug>.<section>.md`), so two branches cannot contend for a
+line. `release.yml` groups the fragments under the dated heading when it cuts,
+then deletes them; `changelog.d/README.md` is the format.
+
+This is not tidiness. `CHANGELOG.md` used to be the conflict on every open
+branch, because a release rewrites the `## Unreleased` anchor on EVERY merge:
+on 2026-12-02 four open pull requests each needed the same mechanical
+resolution three times in ninety minutes.
+
+**And the conflict was the good case.** Once a release rolls that anchor, a
+branch whose bullets sit on it can merge with NO conflict and have its entries
+folded INTO the published release — crediting your change to a version that
+never contained it. That happened on 2026-12-02 (PR #347, fixed in
+`c4eed09d`). A conflict stops you; a clean merge does not. If you are on a
+branch old enough to still carry an inline `## Unreleased` entry, check after
+every merge that the released sections match `origin/main` exactly.
 
 ## Never verify with `npx <tool>` — it can resolve a different package
 
@@ -639,7 +655,7 @@ without the full suite going unchecked:
 
 | Tier | Runs | Command |
 |---|---|---|
-| push (`githooks/pre-push`) | lint, typecheck, only the tests that reach your diff, catalog freshness, usage-manifest (warn-only) | `node scripts/gate.mjs --pre-push` |
+| push (`githooks/pre-push`) | lint, typecheck, only the tests that reach your diff, health ratchet, catalog freshness, usage-manifest (warn-only) | `node scripts/gate.mjs --pre-push` |
 | PR (CI, or locally) | full suite with coverage, execution-coverage, lint, typecheck, health ratchet, catalog freshness, build, bundle-budget (locally also the usage-manifest warning) | `npm run gate -- --profile quality` |
 | merge | automatic release | none to run |
 
@@ -651,8 +667,12 @@ names it (vitest's graph cannot see a stylesheet a test reads as text). It falls
 back to the FULL suite if the merge-base cannot be computed or a file that
 affects everything changed: vitest/vite config, `package.json`, the lockfile,
 `tsconfig*.json`, `src/styles/**`, `src/themes/**`, `src/test-setup.ts`.
-The health ratchet is not in the push tier; a green push is not a green PR, so
-run `npm run gate -- --only health` before opening one.
+The health ratchet IS in the push tier as of 2026-12-02 (6s, no coverage run).
+On push it runs `healthStepPrePush`: a real regression blocks, and an
+improvement you did not lock in is baselined and committed for you — but that
+commit cannot join the push already in flight, so push again to carry it. A
+green push is still not a green PR: the full suite with coverage,
+execution-coverage, the build and bundle-budget run only at the PR gate.
 
 **Budget for consumer integration.** A first-consumer bench surfaces faults in
 other components that are invisible on their own benches — this board found the
@@ -904,7 +924,7 @@ oddity** — it lists what has already been evaluated and rejected, and why.
 component owes before `health` will pass it: depth header, factory,
 Overrides/DataProps split, barrel export, mounting test, showcase, a
 `dev/main.css` demo class, the `dev/main.tsx` catalog entry, a `COMPONENTS.md`
-line, a `CHANGELOG.md` line. **That list is no longer something a human
+line, a `changelog.d/` fragment. **That list is no longer something a human
 types — it is what these three generators emit, all green at birth:**
 
 ```bash
@@ -923,7 +943,7 @@ npm run new:bench     -- <slug> [--label "Nice Label"]
   number arriving as a DATA import, not a literal, which this generator
   cannot do for you: fix that up by hand when the override wants one), plus
   its barrel export, a mounting test, a `COMPONENTS.md` line and a
-  CHANGELOG line. It also resolves the Primitive's FOLDER by searching every
+  `changelog.d/` fragment. It also resolves the Primitive's FOLDER by searching every
   `variants.ts` for the one that already imports `create<Primitive>` — Grid's
   factory lives in `src/components/Layout/Grid.tsx`, not a `Grid/` folder of
   its own, the same "namespace folder" shape CONTEXT.md's Badge example
@@ -953,8 +973,9 @@ resolves a name that was already undocumented) still needs
 `npm run health -- --update-baseline`, exactly as any other change would —
 the generator does not do this for you, because bare `--update-baseline` can
 only lower a ceiling and the caller should look at what moved first.
-`scripts/health-history.json` changes on every run either way; commit it
-alongside the generated component per the bullet above.
+`scripts/health-history.json` changes on every run either way, and is
+git-ignored telemetry as of 2026-12-02 — leave it alone, there is nothing to
+commit.
 
 `new:variant`'s `dev/` reference is a shared, generator-owned waiting room —
 `dev/showcases/generated-variants.tsx` — created and registered
