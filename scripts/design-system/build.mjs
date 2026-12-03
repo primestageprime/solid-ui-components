@@ -40,6 +40,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { ensureCatalog } from "../catalog-ensure.mjs";
 import {
   componentReadme,
   galleryHtml,
@@ -199,6 +200,7 @@ const main = async () => {
   if (!existsSync(join(ROOT, "dist/index.css")))
     fail("dist/index.css is missing. Run `npm run build:client` first.");
   const themes = readThemes(read("src/themes/manifest.ts"));
+  ensureCatalog(ROOT);
   const catalog = JSON.parse(read("catalog.json"));
   const { entries, rendered } = await loadPreviews();
   const bundle = buildBundle({ root: ROOT, here: HERE, entries, catalog });
