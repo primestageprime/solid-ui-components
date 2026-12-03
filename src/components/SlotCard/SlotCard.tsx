@@ -300,7 +300,9 @@ function createSlotCard(config: SlotCardConfig) {
                       <For each={group}>
                         {(spec, si) => {
                           const slot = specName(spec);
-                          const val = props.values[slot];
+                          // A getter, not a read at mount: a slot that gets its value
+                          // later (e.g. a status that loads after the card) still shows.
+                          const val = () => props.values[slot];
                           // A separator only between two present slots: this
                           // slot is present, so it needs one exactly when the
                           // group's first present slot comes before it.
@@ -308,14 +310,14 @@ function createSlotCard(config: SlotCardConfig) {
                             config.dotSeparated === true &&
                             findIndex(hasValue, group) < si();
                           return (
-                            <Show when={val !== undefined}>
+                            <Show when={val() !== undefined}>
                               <Show when={sep()}>
                                 <span data-prio={specPrio(spec)} aria-hidden="true">
                                   <TextSublabel>·</TextSublabel>
                                 </span>
                               </Show>
                               <span data-prio={specPrio(spec)} class={slot === "name" ? "sui-slot-card__name" : undefined}>
-                                {(SLOT_RENDERERS[slot] as (x: unknown) => JSX.Element)(val)}
+                                {(SLOT_RENDERERS[slot] as (x: unknown) => JSX.Element)(val())}
                               </span>
                             </Show>
                           );
