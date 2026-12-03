@@ -337,5 +337,5 @@ runPlan(plan, { name: "new:variant" });
 const after = runHealth();
 printHealthDelta(before.metrics, after.metrics);
 console.log(
-  "\nnote: scripts/health-history.json changed — commit it alongside this variant.",
+  "\nnote: scripts/health-history.json changed. It is git-ignored telemetry — nothing to commit.",
 );
