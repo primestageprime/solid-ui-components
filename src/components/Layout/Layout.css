@@ -347,3 +347,11 @@
 .app-sidebar--right {
   border-left: 1px solid var(--sui-border);
 }
+
+/* A REMOVED dial column (MutationDial sets `data-dial-removed`, the payroll
+   change marks, owner 2026-12-03): the whole column fades, its name, its
+   figures and its buttons with it. The slider inside it does not fade a
+   second time (MarkedSlider.css). */
+.stack[data-dial-removed] {
+  opacity: 0.4;
+}

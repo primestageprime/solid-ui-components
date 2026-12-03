@@ -83,6 +83,12 @@
   opacity: 0.4;
 }
 
+/* In a removed dial column the column fades as a whole (Layout.css), so the
+   slider does not fade a second time. */
+[data-dial-removed] .sui-marked-slider[data-removed] {
+  opacity: 1;
+}
+
 /* The ring is drawn OUTSIDE the box, so it cannot change the height the
    geometry was measured at — an inset ring would shrink the track by two
    pixels and put the drawing and the pointer back out of step. */

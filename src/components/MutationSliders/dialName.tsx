@@ -78,11 +78,11 @@ export const DialName: Component<DialNameProps> = (props) => {
   /**
    * The text, struck when the entity is removed: 1px, muted, 3px past each end
    * of every line (`StruckNameText`, the payroll change marks, owner
-   * 2026-12-03). A toggle name is not struck here: its button strikes it
-   * (`data-struck`, Button.css).
+   * 2026-12-03). A toggle name is struck the same way: its button keeps
+   * `data-struck` and drops its own line-through (Button.css).
    */
   const text = (value: string): JSX.Element => (
-    <Show when={props.removed && P.onSelect === undefined} fallback={value}>
+    <Show when={props.removed} fallback={value}>
       <StruckNameText data-name-strike="">{value}</StruckNameText>
     </Show>
   );

@@ -176,6 +176,12 @@
   text-decoration: line-through;
 }
 
+/* A name that draws its own per-line strike (`StruckNameText`, MutationDial,
+   owner 2026-12-03) needs no second line from the button. */
+.sui-btn.sui-btn--plain-label[data-struck]:has([data-name-strike]) {
+  text-decoration: none;
+}
+
 /* Pressed: a mouse press (`:active`) and a hotkey press (`data-hotkey-flash`,
    ~150ms, set by HotkeyButton) look the same. */
 .sui-btn:active:not(:disabled),
