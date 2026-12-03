@@ -179,6 +179,14 @@ blessing was offered and not taken. Do not pause execution to re-ask."
 Record the approval where the rule lands: **the name, the date and the words**.
 A gate cleared by an owner nobody can name later is not cleared.
 
+**A new colour token also changes a consumer.** thorcasting-ui's theme tuner
+(`src/lib/themeTuner/derive.ts`) must derive every colour token `bronze.css`
+defines, and two of its tests fail on the first UI bump that lacks one. Say so
+in the token's changelog fragment, and name the token in the consumer's bump
+PR. The tuner derives from its seeds: the UI's styling ratchet refuses a new
+colour literal there. (0.283.0 added `--sui-change` and `--sui-on-change`
+without this note and cost the UI bump a CI round, thorcasting backlog #53358.)
+
 **Test-only and showcase-only usage does NOT count as demand.** A showcase that
 exercises every size, or a test that asserts on a tone, is not a shipped
 consumer. Only a real consumer app that actually renders the new variant in
