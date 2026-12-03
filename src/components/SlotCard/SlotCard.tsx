@@ -288,7 +288,7 @@ function createSlotCard(config: SlotCardConfig) {
             // The name row ellipsises its name to stay on one line. Any other
             // row wraps whole groups, so a trailing chip moves to its own line
             // and "date · duration" never breaks in the middle.
-            const titled = row.some((group) => group.some((spec) => specName(spec) === "name"));
+            const titled = pipe(row, flatMap(identity), filter((spec) => specName(spec) === "name"), length) > 0;
             // A row whose every slot is absent renders nothing at all — an
             // empty row would still take the stack's gap. This is what lets a
             // template carry a conditional row (e.g. `error`) without the
