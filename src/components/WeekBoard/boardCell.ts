@@ -34,14 +34,16 @@ interface Keyed {
 const place = (list: readonly Keyed[], key: string): number =>
   findIndex((x: Keyed) => x.key === key, list);
 
-/** Where a day's block sits against `now`. Without a now, all of it is ahead. */
+/** Where a day's block sits against `now`: all ahead without one, all behind
+ *  once the week has "passed". */
 export function boardTime(
   days: readonly Keyed[],
   blocks: readonly Keyed[],
-  now: BoardNow | null,
+  now: BoardNow | "passed" | null,
   at: BoardMoment,
 ): BoardTime {
   if (!now) return "future";
+  if (now === "passed") return "past";
   const order = (m: BoardMoment) =>
     place(days, m.day) * blocks.length + place(blocks, m.block);
   const gap = order(at) - order(now);
@@ -49,12 +51,16 @@ export function boardTime(
   return gap === 0 && now.started !== false ? "now" : "future";
 }
 
-/** A day wholly behind `now`'s day. Today is never past. */
+/** A day wholly behind `now`. Today is never past, even after its last block. */
 export const isPastDay = (
   days: readonly Keyed[],
-  now: BoardNow | null,
+  now: BoardNow | "passed" | null,
   day: string,
-): boolean => !!now && place(days, day) < place(days, now.day);
+  today?: string,
+): boolean => {
+  if (!now || day === today) return false;
+  return now === "passed" || place(days, day) < place(days, now.day);
+};
 
 /** What the card's round button does: only now or a slip can be met. */
 export function boardTick(state: BoardCardState, time: BoardTime): BoardTick {

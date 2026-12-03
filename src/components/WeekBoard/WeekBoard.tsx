@@ -86,9 +86,15 @@ export interface WeekBoardProps {
   /**
    * The current day and block, or null in a week that is not this one. Outside
    * working hours give the next block with `started: false`: what is before it
-   * has passed, and nothing shows as now.
+   * has passed, and nothing shows as now. "passed" is a week with no block left.
    */
-  now: BoardNow | null;
+  now: BoardNow | "passed" | null;
+  /**
+   * Today's key: its name stays lit and the phone form opens on it, whether or
+   * not a block is running. Default: `now`'s day while its block runs. A key
+   * that is not in `days` (a weekend) marks nothing.
+   */
+  today?: string;
   card: (cell: BoardCell) => WeekBoardCardData | undefined;
   onMet?: (cell: BoardCell) => void;
   onUnmet?: (cell: BoardCell) => void;
@@ -139,20 +145,29 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let touched = false;
 
+  /** The moment itself, in a week that has one. */
+  const moment = () => (props.now === "passed" ? undefined : props.now);
+  const nowDay = () =>
+    moment()?.started === false ? undefined : moment()?.day;
+  const today = () => props.today ?? nowDay();
+
   const dayShown = createMemo(() => {
-    const wanted = props.day ?? picked() ?? props.now?.day;
-    const known = find((d: WeekBoardDay) => d.key === wanted, props.days);
-    return (known ?? props.days[0])?.key;
+    const known = (key: string | undefined) =>
+      find((d: WeekBoardDay) => d.key === key, props.days)?.key;
+    const picks = known(props.day ?? picked());
+    // A weekend is on no column: the next block's day, or the week's last.
+    const ends = props.now === "passed" ? props.days.length - 1 : 0;
+    return (
+      picks ?? known(today()) ?? known(moment()?.day) ?? props.days[ends]?.key
+    );
   });
   const pickDay = (day: string) => {
     clear();
     setPicked(day);
     props.onDayChange?.(day);
   };
-  const nowDay = () =>
-    props.now?.started === false ? undefined : props.now?.day;
   const isNow = (day: string, block: string) =>
-    nowDay() === day && props.now?.block === block;
+    nowDay() === day && moment()?.block === block;
 
   const hide = () => {
     clearTimeout(timer);
@@ -383,9 +398,11 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
               type="button"
               aria-pressed={day.key === dayShown()}
               aria-label={`${day.name} ${day.date}`}
-              aria-current={day.key === nowDay() ? "date" : undefined}
+              aria-current={day.key === today() ? "date" : undefined}
               data-past={
-                isPastDay(props.days, props.now, day.key) ? "" : undefined
+                isPastDay(props.days, props.now, day.key, today())
+                  ? ""
+                  : undefined
               }
               onClick={() => pickDay(day.key)}
             >
@@ -409,9 +426,11 @@ export function WeekBoard(props: WeekBoardProps): JSX.Element {
                   <th
                     scope="col"
                     class="sui-week-board__day"
-                    aria-current={day.key === nowDay() ? "date" : undefined}
+                    aria-current={day.key === today() ? "date" : undefined}
                     data-past={
-                      isPastDay(props.days, props.now, day.key) ? "" : undefined
+                      isPastDay(props.days, props.now, day.key, today())
+                        ? ""
+                        : undefined
                     }
                   >
                     <abbr title={day.name}>{day.short}</abbr>

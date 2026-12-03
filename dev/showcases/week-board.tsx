@@ -11,6 +11,7 @@ import {
   TightStack,
   WeekBoard,
   type WeekBoardCardData,
+  type WeekBoardProps,
 } from "../../src";
 
 const DAYS = [
@@ -66,13 +67,14 @@ export const WeekBoardShowcase: Component = () => {
     const { [boardCellKey(cell)]: _gone, ...rest } = cards();
     setCards(rest);
   };
-  const Demo: Component<{ label: string; only?: string; waiting?: boolean }> = (props) => (
+  const Demo: Component<{ label: string; only?: string; now?: WeekBoardProps["now"]; today?: string }> = (props) => (
     <WeekBoard
       label={props.label}
       days={DAYS}
       blocks={BLOCKS}
       lanes={LANES}
-      now={props.waiting ? { day: "thu", block: "am", started: false } : { day: "wed", block: "am" }}
+      now={props.now ?? { day: "wed", block: "am" }}
+      today={props.today ?? "wed"}
       card={(cell) => {
         const card = at(cell);
         return card && { ...card, dimmed: props.only !== undefined && card.tag !== props.only };
@@ -102,7 +104,11 @@ export const WeekBoardShowcase: Component = () => {
       </div>
       <div class="example-group">
         <SectionTitle>After hours on Wednesday</SectionTitle>
-        <Demo label="This week, after hours" waiting />
+        <Demo label="This week, after hours" now={{ day: "thu", block: "am", started: false }} />
+      </div>
+      <div class="example-group">
+        <SectionTitle>After Friday's last block</SectionTitle>
+        <Demo label="This week, passed" now="passed" today="fri" />
       </div>
       <div class="example-group">
         <SectionTitle>Narrow</SectionTitle>

@@ -338,6 +338,67 @@ describe("WeekBoard", () => {
     ).toBe("Tuesday 12-01");
   });
 
+  it("today stays lit and opens the phone form when no block is running", () => {
+    const lit = (root: HTMLElement) =>
+      [...root.querySelectorAll("[aria-current]")].map(
+        (e) => e.getAttribute("aria-label") ?? e.querySelector("abbr")?.title,
+      );
+    const open = (root: HTMLElement) =>
+      root.querySelector('[aria-pressed="true"]')?.getAttribute("aria-label");
+    // Tuesday after the last block: the next one is Wednesday's.
+    const after = mount({
+      now: { day: "wed", block: "am", started: false },
+      today: "tue",
+    }).container;
+    expect([lit(after), open(after)]).toEqual([
+      ["Tuesday 12-01", "Tuesday"],
+      "Tuesday 12-01",
+    ]);
+    expect(after.querySelector(".sui-week-board__now, [data-now]")).toBeNull();
+    expect(
+      [...after.querySelectorAll("th[data-past] abbr")].map((a) =>
+        a.getAttribute("title"),
+      ),
+    ).toEqual(["Monday"]);
+    // A weekend is no column: the next block's day opens, and nothing is lit.
+    const weekend = mount({
+      now: { day: "mon", block: "am", started: false },
+      today: "sun",
+    }).container;
+    expect([lit(weekend), open(weekend)]).toEqual([[], "Monday 11-30"]);
+    // While a block runs, both show.
+    const running = mount({ today: "tue" }).container;
+    expect([
+      lit(running).length,
+      running.querySelectorAll(".sui-week-board__now").length,
+    ]).toEqual([2, 1]);
+  });
+
+  it("a week that has passed: every block is behind, a slip can still be marked, and nothing is now", () => {
+    const { container } = mount({ now: "passed", today: "wed" });
+    const times = new Set(
+      [...container.querySelectorAll("td[data-time]")].map((c) =>
+        c.getAttribute("data-time"),
+      ),
+    );
+    expect(times).toEqual(new Set(["past"]));
+    expect(
+      container.querySelector(".sui-week-board__now, [data-now]"),
+    ).toBeNull();
+    expect(
+      [...container.querySelectorAll(".sui-week-board__tick")].map((t) =>
+        t.getAttribute("aria-label"),
+      ),
+    ).toEqual([
+      "Mark done: Peter, Monday morning: diddit, Calendar, slipped",
+      "Undo done: Adlai, Monday morning: thor, Sync, done",
+    ]);
+    const open = (root: HTMLElement) =>
+      root.querySelector('[aria-pressed="true"]')?.getAttribute("aria-label");
+    expect(open(container)).toBe("Wednesday 12-02");
+    expect(open(mount({ now: "passed" }).container)).toBe("Wednesday 12-02");
+  });
+
   it("the day strip starts on today, picks another day, and obeys a controlled day", () => {
     const onDayChange = vi.fn();
     const pressed = (root: HTMLElement) =>
@@ -488,6 +549,17 @@ describe("WeekBoard dragging", () => {
     ]);
     expect(onPlace.mock.calls.map(([p]) => p.to)).toEqual([
       { day: "tue", block: "pm", lane: "a" },
+    ]);
+  });
+
+  it("a week that has passed refuses every drop", () => {
+    const onPlace = vi.fn();
+    const onRefuse = vi.fn();
+    const { button } = mount({ onPlace, onRefuse, now: "passed" });
+    layOut();
+    drag(button(NEXT_CARD), over("wed", "pm", "a")).up();
+    expect([onPlace.mock.calls.length, onRefuse.mock.calls.length]).toEqual([
+      0, 1,
     ]);
   });
 
