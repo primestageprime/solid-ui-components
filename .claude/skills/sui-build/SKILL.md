@@ -137,7 +137,8 @@ applied to the files it just wrote.
    entry under its depth: name, depth, key props, factory and variants, one
    usage example, and "use for". `doc-coverage` only needs the name to appear
    somewhere, so the stub passes the gate and still tells a reader nothing.
-10. **CHANGELOG.** One `### Added` line under `[Unreleased]`.
+10. **Changelog.** One `changelog.d/<kebab>.added.md` fragment. Never edit
+    `CHANGELOG.md`; `npm run new:component` writes the fragment for you.
 
 ## Step 5 — Rewire the bench
 

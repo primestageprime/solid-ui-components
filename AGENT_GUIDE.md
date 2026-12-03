@@ -435,9 +435,10 @@ line. `release.yml` groups the fragments under the dated heading when it cuts,
 then deletes them; `changelog.d/README.md` is the format.
 
 This is not tidiness. `CHANGELOG.md` used to be the conflict on every open
-branch, because a release rewrites the `## Unreleased` anchor on EVERY merge:
-on 2026-12-02 four open pull requests each needed the same mechanical
-resolution three times in ninety minutes.
+branch, because every branch writes its bullets at the same `## Unreleased`
+anchor: on 2026-12-02 four open pull requests each needed the same mechanical
+resolution three times in ninety minutes. A release cut rewrites that anchor
+too — it is on demand now, not after every merge, but one cut is still enough.
 
 **And the conflict was the good case.** Once a release rolls that anchor, a
 branch whose bullets sit on it can merge with NO conflict and have its entries
