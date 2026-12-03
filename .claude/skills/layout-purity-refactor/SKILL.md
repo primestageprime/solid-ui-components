@@ -23,7 +23,7 @@ component's own CSS or inline `style`. The rule and its exemptions live in
   which can wedge the dev server on port 6006. Do not touch that dev server.
 - **Adding a *composed* Layout variant over the existing scale is fine.**
   Expanding the underlying `Stack`/`Row` *scale* (new `gap` token, new `align`
-  value) needs Peter's sign-off (The #2 Rule) — if a migration truly needs an
+  value) needs the owner's sign-off (The #2 Rule) — if a migration truly needs an
   off-scale gap, that's a BLOCK + report, not a scale expansion.
 
 ## Procedure (per component)
@@ -148,8 +148,8 @@ Tick the component's checkbox in the plan doc IN THE SAME COMMIT.
 ### 7. If visual identity can't be achieved
 
 `git checkout -- <files>` to revert. Mark the component **BLOCKED** in the plan
-doc with the reason (e.g. off-scale gap the Layout scale can't express without a
-Peter-gated expansion; grid geometry with no Layout analogue). Move on. If >3
+doc with the reason (e.g. off-scale gap the Layout scale can't express without an
+owner-gated expansion; grid geometry with no Layout analogue). Move on. If >3
 components block consecutively, stop and report.
 
 ## Stop conditions
