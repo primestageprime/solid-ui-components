@@ -9,8 +9,15 @@
 // other question — **per component, what does it owe** — and answers it as a
 // worklist an agent can pick one item off.
 //
-// It is NOT a ratchet and deliberately has no baseline (the owner decides whether
-// it ever becomes one, 2026-09-17). `--quiet` therefore ALWAYS exits 0 unless
+// MOSTLY A REPORT, AND NOT A GATE. Two rules are the exception: the HIGH
+// `css` and `intrinsic` rules — the composition axiom itself — are ratcheted
+// in scripts/health.mjs as `compositesWithOwnCss` and
+// `compositesWithIntrinsicHtml`, baselined at 38 and 45. That was the owner's
+// call, 2026-12-02 (docs/adr/0013-the-high-adherence-rules-are-ratcheted.md);
+// an agent may not make it, per docs/adr/0008 § the documented-prop-scale
+// audit. Every other rule has no baseline and gates nothing.
+//
+// THIS SCRIPT still fails nothing itself. `--quiet` ALWAYS exits 0 unless
 // the script itself crashed: a post-commit hook and a Claude Code SessionStart
 // hook both call it, and a reporting tool that can fail a commit or break
 // every agent session in the repo is worse than no tool.
@@ -779,6 +786,10 @@ export function analyse({
       high: length(open.filter((i) => i.severity === "high")),
       medium: length(open.filter((i) => i.severity === "medium")),
       info: length(open.filter((i) => i.severity === "info")),
+      // Per-rule totals. The severity totals alone cannot say WHICH rules the
+      // HIGH count is made of, and two of them are ratcheted while the rest
+      // are not — a difference the banner has to be able to state.
+      byRule: open.reduce((acc, i) => ({ ...acc, [i.rule]: (acc[i.rule] ?? 0) + 1 }), {}),
       exempted: length(items) - length(open),
     },
   };
@@ -796,10 +807,20 @@ export function renderOpenItems(report, { at = new Date().toISOString() } = {}) 
   const { summary, items, exempted } = report;
   const line = (i) =>
     `- \`${i.id}\`  **${i.severity.toUpperCase()}**  ${i.component} — ${i.title}`;
+  // The headline leads with the HIGH count because that is the only part that
+  // is ratcheted and the only part that is a worklist. The info total is
+  // reported and then disowned in the same breath: `unused-variants` alone is
+  // over half of it, it changes the public API surface, and BEST_PRACTICES §4
+  // leaves it to the owner — so an agent reading this must not treat the big
+  // number as a task list. docs/adr/0008 records an agent doing exactly that
+  // with `inlineStyleSrc` once already.
+  const byRule = summary.byRule ?? {};
+  const named = (rule) => `${rule} ${byRule[rule] ?? 0}`;
   const out = [
     "# SUI adherence — open items",
     "",
-    `${summary.items} open (${summary.high} high, ${summary.medium} medium, ${summary.info} info) across ${summary.components} components; ${summary.exempted} exempted.`,
+    `${summary.high} HIGH — ratcheted in health.mjs, may only fall (${named("intrinsic")}, ${named("css")}).`,
+    `${summary.items} open in all across ${summary.components} components (${summary.medium} medium, ${summary.info} info; ${summary.exempted} exempted). The medium and info items gate nothing: ${named("unused-variants")} and ${named("missing-factory")} change the public API surface, so BEST_PRACTICES §4 leaves them to the owner. Not a worklist.`,
     "",
     "## Top items",
     "",
@@ -903,7 +924,10 @@ if (isMain) {
     //
     // BANNER_LINES is the whole budget an agent gets at session start, which is
     // why OPEN_ITEMS.md leads with a flat id-first list rather than headings.
-    const BANNER_LINES = 15;
+    // 16, not 15: the headline took a second line on 2026-12-02 to separate the
+    // ratcheted HIGH count from the info pile, and the top-item list should not
+    // pay for that.
+    const BANNER_LINES = 16;
     const head = renderOpenItems(report).split("\n").slice(0, BANNER_LINES);
     console.log(
       JSON.stringify({
