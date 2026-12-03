@@ -75,6 +75,8 @@ Claude's design tools (Design, Slides) use a design system only through a "Desig
 2. Ask Claude Code: "Publish `design-system/<theme>/` as a Design System artifact." It maps each file to `project/<path>` and publishes it with the Artifact tool. It writes nothing into the repo.
 3. Treat that artifact as read-only. To change it, change the repo, regenerate, and publish again to the same artifact.
 
+Each publish stamps the copy's index with the commit it came from (`lastChange.via`: `solid-ui-components@<sha>`). A copy does not update itself, and nothing outside a Claude session can publish one. To find stale copies, ask Claude Code "are my SUI design systems current?". The `design-system` skill compares each stamp with `main` and lists the commits each copy is missing.
+
 The copy has no cover (`components/Cover/preview.html`). Its previews are static, but `components/bundle.js` is live: a design built from `window.SUI` uses the real SUI components and is clickable.
 
 ## How the live bundle works
