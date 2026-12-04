@@ -53,9 +53,14 @@ export const HeadsTab: Component<{ mark: DialMark | undefined }> = (props) => (
   </Show>
 );
 
-/** The column's `data-change-mark`: where its "new" mark draws. */
+/** The column's `data-change-mark`: where its "new" or "reshaped" mark draws.
+ *  A reshaped card draws the same card border as a new one. */
 export const changeMarkOf = (mark: DialMark | undefined): string | undefined =>
-  mark?.fresh?.frame;
+  mark?.fresh?.frame ?? (mark?.reshaped === undefined ? undefined : "card");
+
+/** The column's `aria-description` for a reshaped card (it has no badge to hover). */
+export const reshapedTipOf = (mark: DialMark | undefined): string | undefined =>
+  mark?.fresh === undefined ? mark?.reshaped?.tip : undefined;
 
 /** The count box's `data-heads-change`, set while the count changed. */
 export const headsChangeOf = (mark: DialMark | undefined): "" | undefined =>

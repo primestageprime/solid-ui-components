@@ -102,7 +102,7 @@ import {
   ReservedEllipsisMonoMeta,
 } from "../Text";
 import { DialFoot } from "./dialFoot";
-import { FreshTab, HeadsTab, changeMarkOf, headsChangeOf } from "./dialMarks";
+import { FreshTab, HeadsTab, changeMarkOf, headsChangeOf, reshapedTipOf } from "./dialMarks";
 import { GroupToggle, groupColumnOf } from "./dialToggle";
 import { DialName } from "./dialName";
 import type { MutationDialProps } from "./dialProps";
@@ -267,6 +267,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       data-pass-through={props.onToggle ? "" : undefined}
       data-reveal-host=""
       data-change-mark={changeMarkOf(props.mark)}
+      aria-description={reshapedTipOf(props.mark)}
       data-dial-removed={dial().removed ? "" : undefined}
       data-group-column={groupColumnOf(props.onToggle, props.expanded)}
       data-strip={props.strip}

@@ -1,0 +1,1 @@
+- `DialMark.reshaped` (`{ tip }`): the card border in the change colour with no "+" badge, for an entity whose shape changed at the change date (a role card that a split turned into a group). The tip is the column's `aria-description`. Approved by Adlai, 2026-12-04 ("B, then build the seed command").
