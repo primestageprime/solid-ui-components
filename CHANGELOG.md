@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.287.0 — 2026-12-04
+
+### Fixed
+
+An opened `Modal` or `BottomSheet` focuses the field INSIDE a `data-autofocus` wrapper (a number or currency field takes the mark on its wrapper), so `RoleDetailsDialog` `focus="min"`/`"max"` now lands in Min or Max. The focused text field has its text selected, so typing replaces the value (owner, 2026-12-04).
+
 ## 0.286.0 — 2026-12-04
 
 ### Added
