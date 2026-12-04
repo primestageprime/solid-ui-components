@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+## 0.284.0 — 2026-12-04
+
+### Added
+
+- `TitleAssetMarks` takes an optional `status` badge in its bottom-right corner,
+  after the marks (e.g. "No data" on a vessel call). The SlotCard `status` slot
+  takes a `neutral` tone, drawn with the new grey `StatusBadge` variant
+  `neutral` (muted text colour, theme border).
+- `DialMark.reshaped` (`{ tip }`): the card border in the change colour with no "+" badge, for an entity whose shape changed at the change date (a role card that a split turned into a group). The tip is the column's `aria-description`. Approved by Adlai, 2026-12-04 ("B, then build the seed command").
+
+### Changed
+
+- The Table status field draws the `muted` tone as the grey `neutral` badge.
+  Before, it drew the orange `pending` badge, which read as a warning.
+
+### Fixed
+
+- `SlotCard` rows other than the name row wrap whole groups. When a card's
+  "date · duration" line and a trailing chip do not fit, the chip moves to its
+  own line at the right, and the date no longer breaks in the middle.
+- New Layout variant `SpreadWrapRow`: a spread row that wraps.
+- `SlotCard` reads each slot value reactively. Before, it read the value once
+  at mount, so a slot that got its value later (e.g. a status that loads after
+  the card) never showed, and a changed value never updated.
+
 ## 0.283.0 — 2026-12-03
 
 ### Added
