@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.286.0 — 2026-12-04
+
+### Added
+
+`MutationDial` takes `footerAction`: a third footer control after ✎ Details, drawn only with `onDetails` on an entity that is not removed (owner, 2026-12-04: the payroll prototype's role change button). `Icon` gains `arrow-up-right` (↗).
+
+### Changed
+
+`HeadCountInput` hugs its digits (22px for one, 29px for two), with the ones digit on the dial line; its ▲▼ stand outside the field on focus only, and a heads badge moves with the field (owner, 2026-12-03 prototype; 2026-12-04).
+
 ## 0.285.0 — 2026-12-04
 
 ### Fixed
