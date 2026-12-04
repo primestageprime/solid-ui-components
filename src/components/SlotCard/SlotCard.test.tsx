@@ -243,6 +243,15 @@ describe("SlotCard", () => {
       expect(getByText("Not cached").closest(".status-badge--neutral")).toBeTruthy();
     });
 
+    it("lets row 2 wrap whole groups, so a chip moves to its own line; row 1 never wraps", () => {
+      const { container } = render(() => (
+        <TitleAssetMarks values={{ ...values, status: { tone: "neutral", label: "Not cached" } }} />
+      ));
+      const rows = [...container.querySelectorAll(".sui-slot-card__lead")].map((l) => l.parentElement);
+      expect(rows[0]?.classList.contains("row--wrap")).toBe(false);
+      expect(rows[1]?.classList.contains("row--wrap")).toBe(true);
+    });
+
     it("omits the separator when only one of date / duration is present", () => {
       const { container } = render(() => (
         <TitleAssetMarks values={{ name: { text: "Themis Leader" }, duration: "17.0h" }} />
