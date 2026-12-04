@@ -75,6 +75,42 @@ describe("MutationDial onDetails", () => {
 	});
 });
 
+describe("MutationDial footerAction", () => {
+	const action = () => (
+		<button type="button" aria-label="Change one person's role">↗</button>
+	);
+	it("draws the consumer's control after Details", () => {
+		render(() => (
+			<MutationDial
+				{...base}
+				onReset={() => {}}
+				onDetails={() => {}}
+				footerAction={action()}
+			/>
+		));
+		const names = screen
+			.getAllByRole("button")
+			.map((b) => b.getAttribute("aria-label"));
+		const details = names.indexOf("Details for Field tech");
+		expect(details).toBeGreaterThanOrEqual(0);
+		expect(names[details + 1]).toBe("Change one person's role");
+	});
+
+	it("draws nothing without Details, or on a removed entity", () => {
+		render(() => (
+			<MutationDial
+				{...base}
+				onReset={() => {}}
+				onRemove={() => {}}
+				footerAction={action()}
+			/>
+		));
+		expect(
+			screen.queryByRole("button", { name: "Change one person's role" }),
+		).toBeNull();
+	});
+});
+
 describe("MutationDial amount", () => {
   it("shows the amount as the big figure and keeps the hover per unit", () => {
     const { container } = render(() => (

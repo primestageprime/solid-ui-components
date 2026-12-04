@@ -18,6 +18,7 @@ export const ICON_GROUPS = {
     "chevron-left",
     "chevron-right",
     "arrow-right",
+    "arrow-up-right",
     "arrows-up-down",
   ] as const,
   data: [
@@ -85,6 +86,7 @@ export type IconName =
   | "chevron-left"
   | "chevron-right"
   | "arrow-right"
+  | "arrow-up-right"
   | "arrows-up-down"
   // Data
   | "data"
@@ -206,6 +208,10 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
     "chevron-right": {
       outline: `<path d="M5 3L10 8L5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M5 3L10 8L5 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    "arrow-up-right": {
+      outline: `<path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     },
     "arrow-right": {
       outline: `<path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,

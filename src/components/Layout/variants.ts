@@ -219,9 +219,11 @@ export const TallStripNameRow: Component<RowDataProps> = createRow({
 // StripCountRow — the head-count row: 20px, 2px below the name and pulled 5px
 // into the dial's top inset. Its two slots are placed against the dial's
 // line, the column's centre: the count field ENDS `HEAD_ONES_CENTER` right
-// of it, so its ones digit sits on the line, and the action slot (the split
-// button) starts `HEAD_ACTION_GAP` after the field, 1px down, so an 18px
-// button sits at the row's middle.
+// of it, so its ones digit sits on the line and more digits grow it to the
+// left, and the action slot (the split button) starts `HEAD_ACTION_GAP` after
+// the field, 1px down, so an 18px button sits at the row's middle. While the
+// field holds focus, its ▲▼ stand in that gap and the action steps right
+// (ThemedNumberInput.css, `data-strip-count-action`).
 export const StripCountRow: Component<BoxDataProps> = createBox({
   style: {
     position: "relative",

@@ -65,6 +65,7 @@ import {
   type JSX,
   Show,
   createEffect,
+  children,
   createSignal,
   onCleanup,
 } from "solid-js";
@@ -240,6 +241,11 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
    * is out of the tab order, so focusing the count reveals it and the next
    * Tab lands on it.
    */
+  /** The count field, resolved ONCE: the count box also holds the heads
+   *  badge, and a box whose children change re-reads them, so a field read
+   *  there directly was built anew (and lost focus) when the badge came. */
+  const subheader = children(() => props.subheader);
+
   const countAction = (): JSX.Element => (
     <Show when={props.countAction}>
       {(action) => (
@@ -343,7 +349,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       >
         <Show when={props.fill === true} fallback={
           <CountSlotBox data-takes-pointer="">
-            {props.subheader}
+            {subheader()}
             {countAction()}
           </CountSlotBox>
         }>
@@ -351,11 +357,18 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
               just after the field (stripRows.ts). */}
           <StripCountRow
             data-takes-pointer=""
+            data-strip-count=""
             data-heads-change={headsChangeOf(props.mark)}
           >
-            <StripCountFieldBox>{props.subheader}</StripCountFieldBox>
-            <HeadsTab mark={props.mark} />
-            <StripCountActionBox>{countAction()}</StripCountActionBox>
+            {/* The badge sits in the field's box: it moves with the field
+                as more digits grow it to the left. */}
+            <StripCountFieldBox>
+              {subheader()}
+              <HeadsTab mark={props.mark} />
+            </StripCountFieldBox>
+            <StripCountActionBox data-strip-count-action="">
+              {countAction()}
+            </StripCountActionBox>
           </StripCountRow>
         </Show>
       </Show>
@@ -481,6 +494,9 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           },
           get onDetails() {
             return props.onDetails;
+          },
+          get action() {
+            return props.footerAction;
           },
         }}
       />

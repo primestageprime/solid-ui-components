@@ -167,6 +167,14 @@ export interface MutationDialProps {
    */
   onDetails?: () => void;
   /**
+   * A third footer control after ✎ Details, a `RoundIconButton` (owner,
+   * 2026-12-04, Adlai: "Yes, match prototype" — the payroll prototype's role
+   * change button sits in the footer beside Reset and Details, always shown).
+   * Drawn only with `onDetails`, on an entity that is not removed. Omitted,
+   * the footer is what it always was.
+   */
+  footerAction?: JSX.Element;
+  /**
    * The link button was pressed. Omitted, the column has no link slot at all
    * and is exactly the shape it always was.
    */
