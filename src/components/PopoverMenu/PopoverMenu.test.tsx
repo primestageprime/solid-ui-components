@@ -1,4 +1,6 @@
 import { describe, it, expect, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, fireEvent, cleanup } from "@solidjs/testing-library";
 import { PopoverMenu, RightPopoverMenu } from "./index";
 import { ICON_PATHS, type IconName } from "../Icon/Icon";
@@ -310,5 +312,31 @@ describe("PopoverMenu groups and the nav trigger", () => {
     ));
     expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--nav/);
     expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--active/);
+  });
+});
+
+// The panel portals to `document.body`, where it is a SIBLING of a modal's
+// overlay. At `z-index: 100` it opened behind the overlay (1000): the Tabs
+// overflow kebab in a modal header did nothing visible. jsdom applies no
+// stylesheet, so the numbers are read from the CSS files, as the Tooltip and
+// Select guards do.
+describe("PopoverMenu inside a Modal", () => {
+  it("paints its panel above the modal overlay", () => {
+    const zIndexOf = (css: string, selector: string): number => {
+      const block = css.slice(css.indexOf(selector));
+      const match = block.slice(0, block.indexOf("}")).match(/z-index:\s*(\d+)/);
+      return Number(match?.[1]);
+    };
+    const components = join(__dirname, "..");
+    const panel = zIndexOf(
+      readFileSync(join(components, "PopoverMenu/PopoverMenu.css"), "utf8"),
+      ".sui-popover-menu__panel {",
+    );
+    const overlay = zIndexOf(
+      readFileSync(join(components, "Modal/Modal.css"), "utf8"),
+      ".sui-modal-overlay {",
+    );
+    expect(overlay).toBeGreaterThan(0);
+    expect(panel).toBeGreaterThan(overlay);
   });
 });
