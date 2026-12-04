@@ -129,6 +129,23 @@ describe("MutationDial mark.fresh", () => {
 	});
 });
 
+describe("MutationDial mark.reshaped", () => {
+	it("turns a closed group card's border with no +", () => {
+		render(() => closedGroup({ reshaped: { tip: "Split into a group on Jan 5" } }));
+		expect(screen.queryByText("+")).toBeNull();
+		expect(cardMarked(screen.getByTestId("card"))).toBe(true);
+		expect(columnOf("Crew").getAttribute("aria-description")).toBe("Split into a group on Jan 5");
+	});
+
+	it("gives way to fresh when both are given", () => {
+		render(() =>
+			closedGroup({ fresh: { tip: "New group", frame: "card" }, reshaped: { tip: "Split" } }),
+		);
+		expect(screen.getAllByText("+")).toHaveLength(1);
+		expect(columnOf("Crew").getAttribute("aria-description")).toBeNull();
+	});
+});
+
 describe("MutationDial mark.heads", () => {
 	it.each([
 		[1, "+"],

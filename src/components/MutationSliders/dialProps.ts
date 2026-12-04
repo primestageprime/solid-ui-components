@@ -237,6 +237,17 @@ export interface DialMark {
    */
   fresh?: { readonly tip: string; readonly frame: "card" | "strip" };
   /**
+   * The entity existed before the change date, but its shape changed AT it: a
+   * role card that a split turned into a group card. The card's own border
+   * turns the change colour, as `fresh` with `frame: "card"` does, but no "+"
+   * badge shows. `tip` is the column's accessible description ("Split into a
+   * group on Jan 5, 2027"). `fresh` wins when both are given.
+   *
+   * Rule #2 approval: Adlai, 2026-12-04, asked to approve `reshaped: { tip }`
+   * for "border, no +", answered "B, then build the seed command".
+   */
+  reshaped?: { readonly tip: string };
+  /**
    * The net head-count change at the change date, for an entity that existed
    * before it. The count gets a frame in the change colour and a filled badge
    * ("+", "−" for one; "+3", "−3" for more): an increase on the count's
