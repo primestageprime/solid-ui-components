@@ -177,7 +177,8 @@ describe("MutationDial mark.heads", () => {
 		render(() => roleCard({ heads: { delta: -1, tip: "Heads 3 to 2" } }));
 		const badge = screen.getByText(MINUS);
 		expect(badge.style.top).toBe("13px");
-		expect(badge.style.right).toBe("calc(50% + 37.4px)");
+		// Inside the field's box: 7px right of its left corner, so it moves with the field.
+		expect(badge.style.right).toBe("calc(100% - 7px)");
 	});
 
 	it("marks nothing for a change of 0", () => {

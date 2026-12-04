@@ -580,9 +580,11 @@ export const HeadCountText = createText({
   class: "sui-headcount-text",
   style: {
     display: "inline-block",
-    width: "79px",
     height: "20px",
-    padding: "2px 31px 2px 0",
+    // Hugs its digits as `HeadCountInput` does (owner, 2026-12-03): the ones
+    // digit 6 + 3.6px in from the right edge.
+    padding: "2px 6px",
+    "white-space": "nowrap",
     "box-sizing": "border-box",
     "text-align": "right",
     "font-family": "var(--sui-font-mono)",

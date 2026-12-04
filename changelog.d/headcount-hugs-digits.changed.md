@@ -1,0 +1,1 @@
+`HeadCountInput` hugs its digits (22px for one, 29px for two), with the ones digit on the dial line; its ▲▼ stand outside the field on focus only, and a heads badge moves with the field (owner, 2026-12-03 prototype; 2026-12-04).

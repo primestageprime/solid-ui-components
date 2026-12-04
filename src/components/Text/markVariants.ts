@@ -10,9 +10,7 @@
 // tooltip trigger sets its own class.
 // ============================================
 import {
-  HEAD_FIELD_WIDTH,
   HEAD_MARK_INSET,
-  HEAD_ONES_CENTER,
   MARK_HEIGHT,
   STRIP_CARD_INSET,
   STRIP_COUNT_ROW,
@@ -56,13 +54,15 @@ export const ChangeTabText = createText({
   },
 });
 
-/** Where a head-count badge's right edge sits, from the count row's right. */
-const HEAD_MARK_RIGHT = `calc(50% + ${Number((HEAD_FIELD_WIDTH - HEAD_ONES_CENTER - HEAD_MARK_INSET).toFixed(1))}px)`;
+/** Where a head-count badge's right edge sits: `HEAD_MARK_INSET` right of
+ *  the count field's left corner. The badge sits INSIDE the field's box
+ *  (`StripCountFieldBox`), so it moves left with the field as it grows. */
+const HEAD_MARK_RIGHT = `calc(100% - ${HEAD_MARK_INSET}px)`;
 
 /**
  * A head-count INCREASE ("+", "+3"), on the count field's top-left corner.
  * Its right edge is pinned 7px right of that corner, so it grows to the left
- * as it gains characters. Put it in the count row (`StripCountRow`).
+ * as it gains characters. Put it in the count field's box (`StripCountFieldBox`).
  */
 export const HeadsGainTabText = createText({
   as: "span",

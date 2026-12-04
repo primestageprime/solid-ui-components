@@ -46,18 +46,17 @@ export const STRIP_TOTAL_ROW = 18;
 export const STRIP_BUTTON_ROW = 36;
 
 /**
- * Where the ONES digit of the head count sits, in px left of the count
- * field's right edge. The field puts the figure 31px in from its right edge
- * (1px border, the 20px ▲▼ column and its 1px rule, 8px padding, plus 1px of
- * rounding — the same 31px `HeadCountText` pads by), and a 12px mono digit is
- * 7.2px wide, so the digit's centre is 31 + 3.6 in. The field ends this far
- * right of the dial's line, so the digit is centred on the line.
+ * HEADS FIELD = ITS FRAME (owner, 2026-12-03; the approved prototype): the
+ * field hugs its digits, 1px border and 5px padding each side, and its ▲▼
+ * stand OUTSIDE it, on focus only. A 12px mono digit is 7.2px wide, so the
+ * ones digit's centre is 6 + 3.6 in from the field's right edge. The field
+ * ends this far right of the dial's line, so the digit is centred on the
+ * line, and more digits grow the field to the left.
  */
-export const HEAD_ONES_CENTER = 31 + 3.6;
+export const HEAD_ONES_CENTER = 6 + 3.6;
 /** The gap between the count field and the split button after it. */
 export const HEAD_ACTION_GAP = 4;
-/** The head-count field's width (`HeadCountInput`, `HeadCountText`: 79px). */
-export const HEAD_FIELD_WIDTH = 79;
+
 
 /**
  * A change mark's badge (the payroll change marks, owner 2026-12-03): a pill

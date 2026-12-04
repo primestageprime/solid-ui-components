@@ -1,0 +1,1 @@
+`MutationDial` takes `footerAction`: a third footer control after ✎ Details, drawn only with `onDetails` on an entity that is not removed (owner, 2026-12-04: the payroll prototype's role change button). `Icon` gains `arrow-up-right` (↗).

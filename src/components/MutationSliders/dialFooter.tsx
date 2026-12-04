@@ -8,6 +8,8 @@
 // click can never disagree:
 //   • DETAILS (owner, 2026-12-02, the approved payroll prototype): ⟳ Reset
 //     beside ✎ Details — a role's footer, whose remove lives in its dialog.
+//     A consumer's `action` (owner, 2026-12-04: the role change button) sits
+//     after ✎ Details, in this shape only.
 //   • SPLIT: ⟳ Reset | ⊗ Remove, when the consumer supplies both.
 //   • LONE: ⟳ Reset alone, a collapsed group's footer (`resetOnly`).
 //   • SINGLE: one slot, three states — ⊗ Remove, ↺ Restore on a removed
@@ -39,6 +41,9 @@ export interface DialFooterProps {
 	onRestore?: () => void;
 	/** The ✎ details action. Supplied, the footer is Reset | Details. */
 	onDetails?: () => void;
+	/** A third control after ✎ Details (a `RoundIconButton`). Drawn only
+	 *  with `onDetails`, on an entity that is not removed. */
+	action?: JSX.Element;
 }
 
 export const DialFooter: Component<DialFooterProps> = (props) => {
@@ -149,6 +154,7 @@ export const DialFooter: Component<DialFooterProps> = (props) => {
 					>
 						<Icon name="edit" size="sm" />
 					</RoundIconButton>
+					{props.action}
 				</IconClusterRow>
 			)}
 		</Show>

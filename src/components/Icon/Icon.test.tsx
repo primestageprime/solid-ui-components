@@ -249,6 +249,7 @@ describe("Icon chart-strategy and link glyphs", () => {
   const added = [
     "lock",
     "arrows-up-down",
+    "arrow-up-right",
     "fit",
     "link",
     "fullscreen",
