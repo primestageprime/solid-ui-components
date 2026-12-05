@@ -200,6 +200,9 @@
 .sui-dropdown__trigger {
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border);
+  /* The same corners as a button and an outlined PopoverMenu trigger, so a
+     combo and a drop-down menu side by side match. */
+  border-radius: var(--sui-radius-sm, 4px);
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
   font-weight: 500;

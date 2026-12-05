@@ -1,0 +1,1 @@
+- **`Dropdown` trigger** — rounded with `--sui-radius-sm`, like a button and an outlined `PopoverMenu` trigger.
