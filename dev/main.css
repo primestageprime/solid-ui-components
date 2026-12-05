@@ -3075,3 +3075,9 @@ th:has(.tf-th-center) .hud-table__header-content {
 .sub-header-demo {
   padding: 16px;
 }
+
+/* StackedChartFrame showcase demo frame — scaffolded by npm run new:component. */
+.stacked-chart-frame-demo {
+  padding: 16px;
+  height: 360px;
+}

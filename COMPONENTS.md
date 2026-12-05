@@ -3052,3 +3052,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
     ```tsx
     <SubHeader start={<Subject />} end={<SaveButton />} lens={<HorizonPicker />} />
     ```
+
+## StackedChartFrame
+- **StackedChartFrame** — Composite (Depth 2). One card holding the Cash Flow chart and, under a 1px rule, a second chart on the same time axis. Props: `title`, `actions?`, `children` (upper chart), `lower?: { title, body, actions? }`, `weights?: [upper, lower]` (default `[3, 2]`), `height?: number | "fill"` (default `"fill"`). Both titles are 14px / 600; the upper body keeps 10px bottom padding. Fullscreen button included. Factory `createStackedChartFrame`. Use for a builder page's chart card.
+    ```tsx
+    <StackedChartFrame title="Cash Flow" lower={{ title: "Pay levels", body: <PayChart /> }}><CashChart /></StackedChartFrame>
+    ```

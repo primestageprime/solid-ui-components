@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { StackedChartFrameShowcase } from "./showcases/stacked-chart-frame";
 import { SubHeaderShowcase } from "./showcases/sub-header";
 import { BreakdownRowShowcase } from "./showcases/breakdown-row";
 import { RangedSparklineShowcase } from "./showcases/ranged-sparkline";
@@ -1651,6 +1652,12 @@ const items: Item[] = [
     id: "sub-header",
     label: "SubHeader",
     component: SubHeaderShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "stacked-chart-frame",
+    label: "StackedChartFrame",
+    component: StackedChartFrameShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

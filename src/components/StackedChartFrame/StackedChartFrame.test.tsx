@@ -1,0 +1,100 @@
+import { render } from "@solidjs/testing-library";
+import { describe, expect, it } from "vitest";
+import { StackedChartFrame } from "./index";
+
+const lower = { title: <>Pay levels</>, body: <p>low</p> };
+const el = (c: HTMLElement, sel: string) => c.querySelector<HTMLElement>(sel)!;
+
+describe("StackedChartFrame", () => {
+  it("draws both titles in the same 14px / 600 style", () => {
+    const { container } = render(() => (
+      <StackedChartFrame title="Cash Flow" lower={lower}>
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    const up = el(container, '[data-stacked-title="upper"]');
+    const low = el(container, '[data-stacked-title="lower"]');
+    expect(up.textContent).toBe("Cash Flow");
+    expect(low.textContent).toBe("Pay levels");
+    for (const t of [up, low]) {
+      expect(t.style.fontSize).toBe("14px");
+      expect(t.style.fontWeight).toBe("600");
+    }
+    expect(up.className).toBe(low.className);
+  });
+
+  it("draws the rule and lower body only with `lower`", () => {
+    const one = render(() => (
+      <StackedChartFrame title="Cash Flow">
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    expect(one.container.querySelector("[data-stacked-rule]")).toBeNull();
+    expect(
+      one.container.querySelector('[data-stacked-body="lower"]'),
+    ).toBeNull();
+    one.unmount();
+    const two = render(() => (
+      <StackedChartFrame title="Cash Flow" lower={lower}>
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    expect(two.container.querySelector("[data-stacked-rule]")).toBeTruthy();
+    expect(
+      two.container.querySelector('[data-stacked-body="lower"]'),
+    ).toBeTruthy();
+  });
+
+  it("applies weights, default 3:2, and 10px under the upper body", () => {
+    const { container, unmount } = render(() => (
+      <StackedChartFrame title="t" lower={lower}>
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    const up = el(container, '[data-stacked-body="upper"]');
+    expect(up.style.flexGrow).toBe("3");
+    expect(el(container, '[data-stacked-body="lower"]').style.flex).toContain(
+      "2",
+    );
+    expect(up.style.minHeight).toBe("0px");
+    expect(up.style.paddingBottom).toBe("var(--sui-space-2-5)");
+    unmount();
+    const w = render(() => (
+      <StackedChartFrame title="t" lower={lower} weights={[1, 1]}>
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    expect(el(w.container, '[data-stacked-body="upper"]').style.flex).toContain(
+      "1 1",
+    );
+  });
+
+  it("fills its parent by default and takes px on request", () => {
+    const fill = render(() => (
+      <StackedChartFrame title="t">
+        <p />
+      </StackedChartFrame>
+    ));
+    expect(el(fill.container, "[data-stacked-chart-frame]").style.height).toBe(
+      "100%",
+    );
+    fill.unmount();
+    const px = render(() => (
+      <StackedChartFrame title="t" height={300}>
+        <p />
+      </StackedChartFrame>
+    ));
+    expect(el(px.container, "[data-stacked-chart-frame]").style.height).toBe(
+      "300px",
+    );
+  });
+
+  it("has a fullscreen button", () => {
+    const { getByLabelText } = render(() => (
+      <StackedChartFrame title="t">
+        <p />
+      </StackedChartFrame>
+    ));
+    expect(getByLabelText("Full screen")).toBeTruthy();
+  });
+});
