@@ -282,21 +282,28 @@
    (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
    Width stays each control's own. SubHeader owns no CSS, so each component
    states its own rule here. Outside a sub-header nothing changes. */
-[data-sub-header] .sui-dropdown__trigger,
-[data-sub-header] .sui-dropdown__trigger.sui-dropdown__trigger--slot {
+/* A plain trigger (label, then caret) pads 12px, as a button does. The
+   selector is (0,3,0) and comes later, so it beats the md form-control rule
+   `.sui-dropdown--md:not(.sui-dropdown--subtle) .sui-dropdown__trigger`. */
+[data-sub-header] .sui-dropdown .sui-dropdown__trigger {
   box-sizing: border-box;
-  align-items: stretch;
   height: var(--sui-small-control-height, 28px);
-  /* No padding of its own: the slot's button pads 12px, as a button does. */
-  padding: 0;
+  padding: 0 12px;
   border-radius: var(--sui-radius-md, 8px);
+}
+
+/* A slot trigger (a combo) has no padding of its own: the slot's button pads
+   12px, as a button does. */
+[data-sub-header] .sui-dropdown .sui-dropdown__trigger.sui-dropdown__trigger--slot {
+  align-items: stretch;
+  padding: 0;
 }
 
 /* A slot trigger's own button (a combo's name) sits flat inside the frame: the
    frame is the bordered box, so the button adds no border and no height. */
 /* A slot with no button of its own (a renameable combo: name, then caret)
    pads 12px itself, as a button does. */
-[data-sub-header] .sui-dropdown__trigger.sui-dropdown__trigger--slot:not(:has(.sui-btn--ghost)) {
+[data-sub-header] .sui-dropdown .sui-dropdown__trigger.sui-dropdown__trigger--slot:not(:has(.sui-btn--ghost)) {
   padding-inline: 12px;
 }
 
