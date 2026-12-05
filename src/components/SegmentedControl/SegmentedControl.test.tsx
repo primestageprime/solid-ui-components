@@ -502,4 +502,10 @@ describe("SegmentedControl size", () => {
     const xs = render(() => <Xs value="auto" />);
     expect(xs.container.querySelector(".sui-segmented.sui-segmented--xs")).toBeTruthy();
   });
+
+  it("adds the sm modifier for the toolbar size", () => {
+    const sm = render(() => <SegmentedControl options={OPTS} value="auto" size="sm" />);
+    expect(sm.container.querySelector(".sui-segmented.sui-segmented--sm")).toBeTruthy();
+    expect(sm.container.querySelector(".sui-segmented--xs")).toBeNull();
+  });
 });

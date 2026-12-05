@@ -271,3 +271,31 @@
   font-size: 10px;
   padding: 3px 6px;
 }
+
+/* `size="sm"` — the toolbar lens (a page's sub-header horizon). A 28px pill
+   with an even 2px inset on every side: each segment is its own rounded chip
+   inside it, so the selected fill never touches the border. Centred in its
+   row, where the other sizes sit at the start. */
+.sui-segmented.sui-segmented--sm {
+  --sui-segmented-radius-outer: 4px;
+  --sui-segmented-radius-inner: 4px;
+  align-self: center;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 2px;
+  gap: 2px;
+  border-color: var(--sui-border);
+  border-radius: 6px;
+  background: var(--sui-bg-elevated);
+}
+.sui-segmented--sm .sui-segmented__seg {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 9px;
+}
+/* Chips, not a grooved strip: no seam between segments. */
+.sui-segmented--sm > .sui-segmented__seg:not(:first-child),
+.sui-segmented--sm .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
+  border-left: none;
+  box-shadow: none;
+}
