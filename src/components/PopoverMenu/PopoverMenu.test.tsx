@@ -313,6 +313,14 @@ describe("PopoverMenu groups and the nav trigger", () => {
     expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--nav/);
     expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--active/);
   });
+
+  it('triggerStyle="outlined" draws the small trigger with a border', () => {
+    const { getByRole } = render(() => (
+      <PopoverMenu trigger="Edit in builder" items={[{ id: "a", label: "A" }]} onSelect={() => {}} triggerStyle="outlined" size="sm" />
+    ));
+    expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--outlined/);
+    expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--sm/);
+  });
 });
 
 // The panel portals to `document.body`, where it is a SIBLING of a modal's

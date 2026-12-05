@@ -40,6 +40,18 @@
   color: var(--sui-accent);
 }
 
+/* triggerStyle="outlined": the border and face of a plain SmallButton, so the
+   drop-down matches the bordered buttons beside it. */
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
+  background: var(--sui-bg-elevated);
+  border-color: var(--sui-border);
+  border-radius: var(--sui-radius-sm, 4px);
+}
+
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
+  border-color: var(--sui-accent);
+}
+
 .sui-popover-menu__trigger:focus-visible {
   outline: none;
   border-color: var(--sui-accent);

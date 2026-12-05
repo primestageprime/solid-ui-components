@@ -80,8 +80,10 @@ export interface PopoverMenuProps<Id extends string = string> {
   /**
    * How the trigger looks. `"button"` (default): a small ghost button.
    * `"nav"`: a nav link, as `NavLink` draws it, for a drop-down in a nav bar.
+   * `"outlined"`: the small button with a border, as a plain `SmallButton`
+   * draws it, for a drop-down that sits among bordered buttons.
    */
-  triggerStyle?: "button" | "nav";
+  triggerStyle?: "button" | "nav" | "outlined";
   /** With `triggerStyle="nav"`: draw the trigger as the active link (one of its items is the current page). */
   triggerActive?: boolean;
 }
@@ -292,7 +294,9 @@ export const PopoverMenu = <Id extends string = string>(
   const triggerClass = () =>
     merged.triggerStyle === "nav"
       ? `sui-popover-menu__trigger sui-popover-menu__trigger--nav${merged.triggerActive ? " sui-popover-menu__trigger--active" : ""}`
-      : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}`;
+      : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}${
+          merged.triggerStyle === "outlined" ? " sui-popover-menu__trigger--outlined" : ""
+        }`;
 
   return (
     <div class={containerClass()} ref={containerRef}>
