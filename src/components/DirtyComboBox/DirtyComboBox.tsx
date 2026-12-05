@@ -350,11 +350,13 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 			</ClusterRow>
 			{/* HUG: with no reset or create on show, the empty slot would still
           take the row's loose gap, and the next element would not touch the
-          combo. So a hugging combo draws the slot only while it has a button. */}
+          combo. So a hugging combo draws the slot only while it has a button.
+          With no onCreate the slot draws only ↺, so canCreate alone draws none. */}
 			<Show
 				when={
 					!props.hug ||
-					((props.view.canReset || props.view.canCreate) &&
+					((props.view.canReset ||
+						(props.onCreate !== undefined && props.view.canCreate)) &&
 						saving() !== "spinning")
 				}
 			>
