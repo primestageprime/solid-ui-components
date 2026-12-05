@@ -530,4 +530,10 @@ describe("DirtyComboBox hug", () => {
     expect(draw(false).querySelector('[aria-label="Reset to saved"]')).not.toBeNull();
     expect(draw(true).querySelector('[aria-label="Reset to saved"]')).toBeNull();
   });
+
+  it("sizes the name to the shown label, not the longest one", () => {
+    const sizers = (c: HTMLElement) => c.querySelectorAll(".sui-dropdown-fit__sizer").length;
+    expect(sizers(draw(false))).toBeGreaterThan(1);
+    expect(sizers(draw(true))).toBe(1);
+  });
 });

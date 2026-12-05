@@ -131,8 +131,9 @@ export interface DirtyComboBoxProps {
 	 *  `reference` and `versus` labels are then not drawn. Default false. */
 	hideReference?: boolean;
 	/** Hug the visible control: hold NO invisible room for the dirty state's
-	 *  ✓ ↺ +. What sits after the combo then touches it, and moves aside when
-	 *  those buttons slide in. Default false: the room is held, and nothing
+	 *  ✓ ↺ +, and size the name to the SHOWN label, not the longest one. What
+	 *  sits after the combo then touches it, and moves when the selection or
+	 *  the dirty state changes. Default false: the room is held, and nothing
 	 *  beside the control ever moves. */
 	hug?: boolean;
 }
@@ -163,6 +164,10 @@ const isThenable = (value: unknown): value is PromiseLike<unknown> =>
 	typeof (value as { then?: unknown } | null)?.then === "function";
 
 const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
+	// The name's width: the LONGEST label, so the combo never jumps when the
+	// selection changes. A hugging combo fits its shown label instead.
+	const fitCandidates = (): string[] =>
+		props.hug ? [shownLabel()] : map(labelOf, menuItems());
 	// "idle" → "pending" (a promise is out, ✓ still drawn) → "spinning" (still
 	// out after the delay: the spinner replaces ✓). Clicks are ignored unless idle.
 	const [saving, setSaving] = createSignal<"idle" | "pending" | "spinning">(
@@ -264,7 +269,7 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 											<Swatch item={selectedItem()} />
 											<DropdownFitLabel
 												label={shownLabel()}
-												candidates={map(labelOf, menuItems())}
+												candidates={fitCandidates()}
 											/>
 											<Icon
 												name={state.open ? "chevron-up" : "chevron-down"}
@@ -284,7 +289,7 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 										widest={
 											<DropdownFitLabel
 												label=""
-												candidates={map(labelOf, menuItems())}
+												candidates={fitCandidates()}
 											/>
 										}
 									>
