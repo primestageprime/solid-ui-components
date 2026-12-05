@@ -1,0 +1,1 @@
+- **Controls in a `SubHeader`** — popover triggers, dropdown triggers, status badges and segmented controls share one height (`--sui-small-control-height`, 28px) and the button corner (`--sui-radius-md`).

@@ -62,3 +62,15 @@ a.status-badge--link {
 a.status-badge--link:hover {
   filter: brightness(1.2);
 }
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   Every control in the page-controls row has ONE height, the small button's
+   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
+   Width stays each control's own. SubHeader owns no CSS, so each component
+   states its own rule here. Outside a sub-header nothing changes. */
+[data-sub-header] .status-badge {
+  box-sizing: border-box;
+  height: var(--sui-small-control-height, 28px);
+  padding-block: 0;
+  border-radius: var(--sui-radius-md, 8px);
+}

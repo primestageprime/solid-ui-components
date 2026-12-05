@@ -276,3 +276,26 @@
   flex: 1;
   min-width: 0;
 }
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   Every control in the page-controls row has ONE height, the small button's
+   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
+   Width stays each control's own. SubHeader owns no CSS, so each component
+   states its own rule here. Outside a sub-header nothing changes. */
+[data-sub-header] .sui-dropdown__trigger {
+  box-sizing: border-box;
+  height: var(--sui-small-control-height, 28px);
+  padding-block: 0;
+  border-radius: var(--sui-radius-md, 8px);
+}
+
+/* A slot trigger's own button (a combo's name) sits flat inside the frame: the
+   frame is the bordered box, so the button adds no border and no height. */
+[data-sub-header] .sui-dropdown__trigger--slot .sui-btn:not(.sui-btn--icon-only) {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  padding-block: 0;
+  border-color: transparent;
+  background: transparent;
+}
