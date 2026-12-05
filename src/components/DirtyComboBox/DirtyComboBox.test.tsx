@@ -179,7 +179,9 @@ function mountLive(initial: DirtyComboStore<PayrollConfig>) {
       onReset={() => setStore(dirtyComboReset)}
       onDelete={() => {}}
       onCreate={() =>
-        setStore((s) => dirtyComboCreate(s, { id: `n${++n}`, label: "New scenario" }))
+        setStore((s) =>
+          dirtyComboCreate(s, { id: `n${++n}`, label: "New scenario" }),
+        )
       }
       onRename={(name) => setStore((s) => dirtyComboRename(s, name))}
     />
@@ -201,9 +203,13 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     const createReveal = button("New scenario").closest(".sui-slide-reveal");
     const resetReveal = button("Reset to saved").closest(".sui-slide-reveal");
     expect(isInert(createReveal)).toBe(true);
-    expect(createReveal?.classList.contains("sui-slide-reveal--open")).toBe(false);
+    expect(createReveal?.classList.contains("sui-slide-reveal--open")).toBe(
+      false,
+    );
     expect(isInert(resetReveal)).toBe(true);
-    expect(resetReveal?.classList.contains("sui-slide-reveal--open")).toBe(false);
+    expect(resetReveal?.classList.contains("sui-slide-reveal--open")).toBe(
+      false,
+    );
   });
 
   it("dirty: the split slides out; reset resets and hides it again", () => {
@@ -249,7 +255,9 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     // The rename target is the FILL title: it spans the name slot up to the
     // caret, so the blank space after the text is part of it.
     const title = live().querySelector(".sui-editable-title--fill")!;
-    const target = title.querySelector<HTMLElement>(".sui-editable-title__text")!;
+    const target = title.querySelector<HTMLElement>(
+      ".sui-editable-title__text",
+    )!;
     expect(target.parentElement).toBe(title);
     fireEvent.click(target, { clientX: 999, clientY: 0 });
     await tick();
@@ -278,11 +286,18 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
   it("a disabled row states its reason and cannot be picked; swatches draw", async () => {
     const refused = {
       ...PAYROLL_STORE,
-      items: map((item: (typeof PAYROLL_STORE.items)[number], i: number) =>
-        i === 1
-          ? { ...item, color: "red", disabled: true, reason: "Other baseline" }
-          : { ...item, color: "blue" },
-      PAYROLL_STORE.items),
+      items: map(
+        (item: (typeof PAYROLL_STORE.items)[number], i: number) =>
+          i === 1
+            ? {
+                ...item,
+                color: "red",
+                disabled: true,
+                reason: "Other baseline",
+              }
+            : { ...item, color: "blue" },
+        PAYROLL_STORE.items,
+      ),
     };
     const { live, button, store } = mountLive(refused);
     expect(live().querySelector(".sui-scenario-glyph, svg")).toBeTruthy();
@@ -467,5 +482,24 @@ describe("DirtyComboBox pending save", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("DirtyComboBox hideReference", () => {
+  it("leaves out the reference pill and the versus word", () => {
+    const { container } = render(() => (
+      <ScenarioComboBox
+        items={PAYROLL_STORE.items}
+        selectedId={PAYROLL_STORE.selectedId}
+        view={dirtyComboViewOf(PAYROLL_STORE)}
+        onSelect={() => {}}
+        onSave={() => {}}
+        onReset={() => {}}
+        onDelete={() => {}}
+        hideReference
+      />
+    ));
+    expect(container.textContent).not.toContain("vs");
+    expect(container.textContent).not.toContain("Baseline");
   });
 });
