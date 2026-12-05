@@ -313,3 +313,12 @@
   border-color: transparent;
   background: transparent;
 }
+
+/* In a sub-header a combo fits its SHOWN label, so a list as wide as the
+   trigger cut the other names off. There the list takes its longest row's
+   width: never narrower than the trigger, never wider than 320px. */
+[data-sub-header] .sui-dropdown__menu.sui-dropdown__menu--actions {
+  width: max-content;
+  min-width: 100%;
+  max-width: 320px;
+}
