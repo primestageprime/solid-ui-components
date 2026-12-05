@@ -1,0 +1,1 @@
+In a SubHeader, a hugging combo's rename field now sizes to its text plus its padding, and grows while you type. Before, the field was exactly as wide as the shown name, so its padding cut the name off.
