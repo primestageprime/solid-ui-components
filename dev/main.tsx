@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { SubHeaderShowcase } from "./showcases/sub-header";
 import { BreakdownRowShowcase } from "./showcases/breakdown-row";
 import { RangedSparklineShowcase } from "./showcases/ranged-sparkline";
 import { BalanceTileShowcase } from "./showcases/balance-tile";
@@ -1645,6 +1646,12 @@ const items: Item[] = [
     label: "BreakdownRow",
     component: BreakdownRowShowcase,
     tags: ["depth:3", "data"],
+  },
+  {
+    id: "sub-header",
+    label: "SubHeader",
+    component: SubHeaderShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

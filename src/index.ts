@@ -379,6 +379,7 @@ export * from "./components/StatHeadline";
 export * from "./components/BalanceTile";
 export * from "./components/RangedSparkline";
 export * from "./components/BreakdownRow";
+export * from "./components/SubHeader";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
