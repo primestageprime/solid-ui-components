@@ -1,4 +1,5 @@
 import { render } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
 import { describe, expect, it } from "vitest";
 import { StackedChartFrame } from "./index";
 
@@ -67,6 +68,24 @@ describe("StackedChartFrame", () => {
     expect(el(w.container, '[data-stacked-body="upper"]').style.flex).toContain(
       "1 1",
     );
+  });
+
+  it("follows `lower` and `weights` after mount", () => {
+    const [low, setLow] = createSignal<typeof lower | undefined>(undefined);
+    const [weights, setWeights] = createSignal<[number, number]>([3, 2]);
+    const { container } = render(() => (
+      <StackedChartFrame title="t" lower={low()} weights={weights()}>
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    const up = () => el(container, '[data-stacked-body="upper"]');
+    expect(up().style.flexGrow).toBe("1");
+    expect(up().style.paddingBottom).toBe("");
+    setLow(lower);
+    expect(up().style.flexGrow).toBe("3");
+    expect(up().style.paddingBottom).toBe("var(--sui-space-2-5)");
+    setWeights([1, 1]);
+    expect(up().style.flexGrow).toBe("1");
   });
 
   it("fills its parent by default and takes px on request", () => {

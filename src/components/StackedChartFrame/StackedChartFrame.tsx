@@ -31,9 +31,11 @@ import {
   type Component,
   type JSX,
   Show,
+  createMemo,
   createSignal,
   mergeProps,
 } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import { IconOnlyButton } from "../Button";
 import { ButtonGroup } from "../ButtonGroup";
 import { createDivider } from "../Divider";
@@ -120,23 +122,30 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
     { weights: DEFAULT_STACKED_WEIGHTS, height: "fill" as const },
     rawProps,
   );
-  const Card = cardFor(props.height);
-  const Box = props.height === "fill" ? FillFullscreenBox : FullscreenBox;
+  // The styled parts follow their props. Each one is built from primitive
+  // memos, so a new `lower` element (fresh data) does not remount the charts:
+  // only a change in height, a weight, or whether `lower` exists does.
+  const height = createMemo(() => props.height);
+  const hasLower = createMemo(() => props.lower !== undefined);
+  const upperWeight = createMemo(() => (hasLower() ? props.weights[0] : 1));
+  const lowerWeight = createMemo(() => props.weights[1]);
+  const Card = createMemo(() => cardFor(height()));
+  const Box = createMemo(() =>
+    height() === "fill" ? FillFullscreenBox : FullscreenBox,
+  );
+  const UpperBody = createMemo(() => bodyFor(upperWeight(), hasLower()));
+  const LowerBody = createMemo(() => bodyFor(lowerWeight(), false));
   const [fullscreen, setFullscreen] = createSignal(false);
   const name = () => (fullscreen() ? "Exit full screen" : "Full screen");
-  const UpperBody = bodyFor(
-    props.lower ? props.weights[0] : 1,
-    props.lower !== undefined,
-  );
-  const LowerBody = bodyFor(props.weights[1], false);
 
   return (
-    <Box
+    <Dynamic
+      component={Box()}
       fullscreen={fullscreen()}
       onFullscreenChange={setFullscreen}
       renderCorner={() => null}
     >
-      <Card data-stacked-chart-frame="">
+      <Dynamic component={Card()} data-stacked-chart-frame="">
         <HeaderRow>
           <SpreadRow>
             <StackedTitle data-stacked-title="upper">
@@ -158,9 +167,9 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
             </ClusterRow>
           </SpreadRow>
         </HeaderRow>
-        <UpperBody data-stacked-body="upper">
+        <Dynamic component={UpperBody()} data-stacked-body="upper">
           <GrowFillBox>{props.children}</GrowFillBox>
-        </UpperBody>
+        </Dynamic>
         <Show when={props.lower}>
           {(lower) => (
             <>
@@ -175,14 +184,14 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
                   </Show>
                 </SpreadRow>
               </HeaderRow>
-              <LowerBody data-stacked-body="lower">
+              <Dynamic component={LowerBody()} data-stacked-body="lower">
                 <GrowFillBox>{lower().body}</GrowFillBox>
-              </LowerBody>
+              </Dynamic>
             </>
           )}
         </Show>
-      </Card>
-    </Box>
+      </Dynamic>
+    </Dynamic>
   );
 };
 
