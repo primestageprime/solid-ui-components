@@ -127,8 +127,12 @@
 /* In a sub-header a combo fits its shown name, so a `fill` field exactly as
    wide as the name cut the text off by its own padding. There the field sizes
    to its text plus that padding, and grows while you type. */
-[data-sub-header] .sui-editable-title--fill .sui-editable-title__input {
-  width: auto;
-  min-width: 100%;
-  field-sizing: content;
+@supports (field-sizing: content) {
+  /* Without field-sizing an auto-width input is about 20 characters wide and
+     covers the caret, so a browser without it keeps the 100% field. */
+  [data-sub-header] .sui-editable-title--fill .sui-editable-title__input {
+    width: auto;
+    min-width: 100%;
+    field-sizing: content;
+  }
 }
