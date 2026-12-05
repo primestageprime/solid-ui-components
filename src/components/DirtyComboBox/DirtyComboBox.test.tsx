@@ -503,3 +503,25 @@ describe("DirtyComboBox hideReference", () => {
     expect(container.textContent).not.toContain("Baseline");
   });
 });
+
+describe("DirtyComboBox hug", () => {
+  const draw = (hug: boolean) =>
+    render(() => (
+      <ScenarioComboBox
+        items={PAYROLL_STORE.items}
+        selectedId={PAYROLL_STORE.selectedId}
+        view={dirtyComboViewOf(PAYROLL_STORE)}
+        onSelect={() => {}}
+        onSave={() => {}}
+        onReset={() => {}}
+        onDelete={() => {}}
+        hug={hug}
+      />
+    )).container;
+
+  it("holds no invisible room for the dirty state's buttons", () => {
+    const held = draw(false).querySelectorAll(".sui-reserved-width__widest").length;
+    const hugged = draw(true).querySelectorAll(".sui-reserved-width__widest").length;
+    expect(hugged).toBe(held - 1);
+  });
+});

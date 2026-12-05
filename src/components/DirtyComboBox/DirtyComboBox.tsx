@@ -130,6 +130,11 @@ export interface DirtyComboBoxProps {
 	 *  row that already says what the picker is for, e.g. "Payroll for"). The
 	 *  `reference` and `versus` labels are then not drawn. Default false. */
 	hideReference?: boolean;
+	/** Hug the visible control: hold NO invisible room for the dirty state's
+	 *  ✓ ↺ +. What sits after the combo then touches it, and moves aside when
+	 *  those buttons slide in. Default false: the room is held, and nothing
+	 *  beside the control ever moves. */
+	hug?: boolean;
 }
 
 const labelOf = (item: DirtyComboItem): string => item.label;
@@ -413,6 +418,12 @@ const noop = () => {};
  * 2026-09-24 — "hold the space, but do so invisibly (with an outer element)").
  */
 export const DirtyComboBox: Component<DirtyComboBoxProps> = (props) => (
+	<Show when={!props.hug} fallback={<DirtyComboBoxBody {...props} />}>
+		<ReservedComboBox {...props} />
+	</Show>
+);
+
+const ReservedComboBox: Component<DirtyComboBoxProps> = (props) => (
 	<ReservedWidth
 		widest={
 			<DirtyComboBoxBody
