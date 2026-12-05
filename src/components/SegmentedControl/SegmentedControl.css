@@ -307,9 +307,13 @@
    states its own rule here. Outside a sub-header nothing changes. */
 [data-sub-header] .sui-segmented {
   box-sizing: border-box;
+  align-self: center;
   height: var(--sui-small-control-height, 28px);
   border-radius: var(--sui-radius-md, 8px);
-  /* The segments inset 2px, so their corners follow 2px tighter. */
+}
+/* The sm chips inset 2px, so their corners follow 2px tighter. An md strip
+   keeps its own radii: a large inner radius notches its groove seams. */
+[data-sub-header] .sui-segmented--sm {
   --sui-segmented-radius-outer: calc(var(--sui-radius-md, 8px) - 2px);
   --sui-segmented-radius-inner: calc(var(--sui-radius-md, 8px) - 2px);
 }
