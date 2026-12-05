@@ -64,13 +64,15 @@ a.status-badge--link:hover {
 }
 
 /* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
-   Every control in the page-controls row has ONE height, the small button's
-   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
-   Width stays each control's own. SubHeader owns no CSS, so each component
-   states its own rule here. Outside a sub-header nothing changes. */
+   The controls in the page-controls row share one height (28px). A badge is
+   NOT a control: it keeps its own shorter box and its own corner, so it does
+   not read as a button that a user can click. A fully round pill, shorter
+   than the 8px-cornered controls, so the shape alone tells the two apart.
+   Centre it on the row. */
 [data-sub-header] .status-badge {
+  align-self: center;
   box-sizing: border-box;
-  height: var(--sui-small-control-height, 28px);
-  padding-block: 0;
-  border-radius: var(--sui-radius-md, 8px);
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
 }
