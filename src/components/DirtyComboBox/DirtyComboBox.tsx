@@ -343,6 +343,16 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 					)}
 				/>
 			</ClusterRow>
+			{/* HUG: with no reset or create on show, the empty slot would still
+          take the row's loose gap, and the next element would not touch the
+          combo. So a hugging combo draws the slot only while it has a button. */}
+			<Show
+				when={
+					!props.hug ||
+					((props.view.canReset || props.view.canCreate) &&
+						saving() !== "spinning")
+				}
+			>
 			<Show
 				when={props.onCreate}
 				fallback={
@@ -396,6 +406,7 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 						</IconOnlyButton>
 					</SlideReveal>
 				</TightClusterRow>
+			</Show>
 			</Show>
 		</LooseClusterRow>
 	);

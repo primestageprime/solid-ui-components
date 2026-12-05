@@ -524,4 +524,10 @@ describe("DirtyComboBox hug", () => {
     const hugged = draw(true).querySelectorAll(".sui-reserved-width__widest").length;
     expect(hugged).toBe(held - 1);
   });
+
+  it("draws no empty reset slot while pristine, so nothing holds a gap", () => {
+    // Without hug the slot is mounted (hidden by SlideReveal), so the query finds it.
+    expect(draw(false).querySelector('[aria-label="Reset to saved"]')).not.toBeNull();
+    expect(draw(true).querySelector('[aria-label="Reset to saved"]')).toBeNull();
+  });
 });
