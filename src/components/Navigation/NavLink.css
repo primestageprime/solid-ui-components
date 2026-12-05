@@ -51,3 +51,15 @@
   font-size: 0.8em;
   opacity: 0.8;
 }
+
+/* OverflowNav `closeOnHover`: a closable item's × is invisible until the item
+   is hovered or holds focus. Opacity (not display) keeps its space, so nothing
+   shifts, and keeps it focusable, so Tab reaches it and :focus-within shows it. */
+[data-close-on-hover] [data-closable-item] > button {
+  opacity: 0;
+}
+
+[data-close-on-hover] [data-closable-item]:hover > button,
+[data-close-on-hover] [data-closable-item]:focus-within > button {
+  opacity: 1;
+}
