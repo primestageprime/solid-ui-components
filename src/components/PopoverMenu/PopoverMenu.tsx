@@ -37,6 +37,14 @@ export interface PopoverMenuItem<Id extends string = string> {
    * nav's overflow menu). The heading is not a menu item: no focus, no select.
    */
   group?: string;
+  /**
+   * A row the reader cannot choose now. It draws grayed, sets
+   * `aria-disabled`, and a click or Enter does nothing. It keeps its focus
+   * stop, so the keyboard still reaches it and reads its `description`.
+   */
+  disabled?: boolean;
+  /** A muted second line under the label, e.g. the reason a row is off. */
+  description?: string;
 }
 
 export interface PopoverMenuProps<Id extends string = string> {
@@ -101,10 +109,14 @@ export const groupHeadings = <Id extends string>(
   );
 
 /** Class list for one menu item — adds the modifier when the item is current. */
-const itemClass = (active: boolean | undefined): string =>
-  active === true
-    ? "sui-popover-menu__item sui-popover-menu__item--active"
-    : "sui-popover-menu__item";
+const itemClass = (active: boolean | undefined, disabled?: boolean): string =>
+  [
+    "sui-popover-menu__item",
+    active === true ? "sui-popover-menu__item--active" : "",
+    disabled === true ? "sui-popover-menu__item--disabled" : "",
+  ]
+    .filter((c) => c !== "")
+    .join(" ");
 
 /** Pixel size matching the matching Icon size class. */
 const ICON_SIZE_PX: Record<"xs" | "sm" | "md" | "lg" | "xl", number> = {
@@ -342,16 +354,19 @@ export const PopoverMenu = <Id extends string = string>(
                   </li>
                 </Show>
                 <li
-                  class={itemClass(item.active)}
+                  class={itemClass(item.active, item.disabled)}
                   aria-current={item.active === true ? "true" : undefined}
+                  aria-disabled={item.disabled === true ? "true" : undefined}
                   // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: intentional ARIA menu composite — <ul> panel with role="menuitem" <li>s; full keyboard support (tabIndex + Enter/Space onKeyDown) provided below
                   role="menuitem"
                   tabIndex={0}
-                  onClick={() => select(item.id)}
+                  onClick={() => {
+                    if (item.disabled !== true) select(item.id);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      select(item.id);
+                      if (item.disabled !== true) select(item.id);
                     } else handleItemNav(e);
                   }}
                 >
@@ -360,7 +375,12 @@ export const PopoverMenu = <Id extends string = string>(
                       <InlineIcon name={item.icon!} size="sm" />
                     </span>
                   </Show>
-                  <span class="sui-popover-menu__item-label">{item.label}</span>
+                  <span class="sui-popover-menu__item-label">
+                    {item.label}
+                    <Show when={item.description}>
+                      <span class="sui-popover-menu__item-description">{item.description}</span>
+                    </Show>
+                  </span>
                 </li>
                 </>
               )}

@@ -185,6 +185,27 @@
   min-width: 0;
 }
 
+/* The muted second line (`PopoverMenuItem.description`). */
+.sui-popover-menu__item-description {
+  display: block;
+  margin-top: 2px;
+  color: var(--sui-text-muted);
+  font-size: 11.5px;
+  white-space: normal;
+  max-width: 280px;
+}
+
+/* A row the reader cannot choose now (`disabled`): the label grays, the row
+   takes no hover tint, and the cursor is not a hand. The description stays
+   legible, because it says why. */
+.sui-popover-menu__item--disabled,
+.sui-popover-menu__item--disabled:hover,
+.sui-popover-menu__item--disabled:focus-visible {
+  background: transparent;
+  color: var(--sui-text-muted);
+  cursor: default;
+}
+
 /* A group heading over a run of items (`PopoverMenuItem.group`). */
 .sui-popover-menu__group {
   padding: 8px 12px 4px;

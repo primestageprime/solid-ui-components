@@ -85,3 +85,13 @@
     opacity: 1;
   }
 }
+
+/* A link the reader cannot follow now (`disabled`): grayed, no hover colour,
+   no hand cursor. The active underline does not apply. */
+.nav-link--disabled,
+.nav-link--disabled:hover {
+  color: var(--sui-text-muted);
+  opacity: 0.5;
+  cursor: default;
+  border-bottom-color: transparent;
+}

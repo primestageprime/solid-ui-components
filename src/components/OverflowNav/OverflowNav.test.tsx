@@ -422,3 +422,90 @@ describe("OverflowNav closeOnHover", () => {
     expect(css).toContain(":hover > button");
   });
 });
+
+describe("OverflowNav disabled items", () => {
+  afterEach(cleanup);
+
+  it("grays an inline tab, drops its href and ignores a click", () => {
+    const onClick = vi.fn();
+    const { container } = render(() => (
+      <OverflowNav
+        items={[
+          {
+            id: "t",
+            label: "Timeline",
+            href: "/timeline",
+            disabled: true,
+            disabledReason: "Set a starting balance first.",
+            onClick,
+          },
+        ]}
+      />
+    ));
+    const a = container.querySelector<HTMLAnchorElement>("a.nav-link")!;
+    expect(a.classList.contains("nav-link--disabled")).toBe(true);
+    expect(a.getAttribute("aria-disabled")).toBe("true");
+    expect(a.hasAttribute("href")).toBe(false);
+    expect(a.tabIndex).toBe(0);
+    fireEvent.click(a);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("puts the reason on an inline tab in a tooltip trigger, not a title", () => {
+    const { container } = render(() => (
+      <OverflowNav
+        items={[
+          {
+            id: "t",
+            label: "Timeline",
+            disabled: true,
+            disabledReason: "Set a starting balance first.",
+          },
+        ]}
+      />
+    ));
+    const a = container.querySelector("a.nav-link")!;
+    expect(a.closest("span")).not.toBeNull();
+    expect(container.querySelector("[title]")).toBeNull();
+  });
+
+  it("grays a kebab row, shows its reason, and ignores a choice", () => {
+    const onPick = vi.fn();
+    const { container } = render(() => (
+      <OverflowNav
+        items={[{ id: "a", label: "Alpha", href: "/a" }]}
+        overflowItems={[
+          {
+            id: "t",
+            label: "Timeline",
+            disabled: true,
+            disabledReason: "Set a starting balance first.",
+            onClick: onPick,
+          },
+        ]}
+      />
+    ));
+    fireEvent.click(container.querySelector(".sui-popover-menu__trigger")!);
+    const row = document.body.querySelector<HTMLElement>(
+      ".sui-popover-menu__item",
+    )!;
+    expect(row.classList.contains("sui-popover-menu__item--disabled")).toBe(
+      true,
+    );
+    expect(row.getAttribute("aria-disabled")).toBe("true");
+    expect(row.textContent).toContain("Set a starting balance first.");
+    fireEvent.click(row);
+    fireEvent.keyDown(row, { key: "Enter" });
+    expect(onPick).not.toHaveBeenCalled();
+  });
+
+  it("leaves an enabled tab as it was", () => {
+    const { container } = render(() => (
+      <OverflowNav items={[{ id: "a", label: "Alpha", href: "/a" }]} />
+    ));
+    const a = container.querySelector<HTMLAnchorElement>("a.nav-link")!;
+    expect(a.getAttribute("href")).toBe("/a");
+    expect(a.hasAttribute("aria-disabled")).toBe(false);
+    expect(a.classList.contains("nav-link--disabled")).toBe(false);
+  });
+});

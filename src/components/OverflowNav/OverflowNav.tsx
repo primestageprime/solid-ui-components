@@ -5,7 +5,8 @@
 // Tags: shows:tabs, shows:menu, does:navigate, does:select, data:list, role:toolbar
 // Composes Row (Layout Primitive) + NavLink (Atomic Primitive)
 // + PopoverMenu (Atomic Primitive) + Button (Atomic Primitive, the
-// close affordance on closable items).
+// close affordance on closable items) + Tooltip (the reason on a
+// disabled item).
 //
 // Owns zero CSS files and zero inline `style={}` other than
 // `style={props.style}` passthrough. All visual treatment lives in
@@ -51,6 +52,7 @@ import { Row } from "../Layout/Row";
 import { NavLink, type NavLinkColor } from "../Navigation/NavLink";
 import { TightNoShrinkClusterRow } from "../Layout/variants";
 import { Button } from "../Button/Button";
+import { Tooltip } from "../Tooltip/Tooltip";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { observeSize } from "../../internal/dom/observeSize";
 import { map, flatMap, find, some } from "../../fn";
@@ -84,6 +86,17 @@ export interface OverflowNavItem {
    * child fires that child's `onClick` (or follows its `href`). One level only.
    */
   children?: OverflowNavItem[];
+  /**
+   * A tab the reader cannot open now. Inline it is a grayed NavLink that
+   * ignores a click; in the kebab it is a grayed row that cannot be chosen.
+   * Give `disabledReason` too: a grayed tab must say why.
+   */
+  disabled?: boolean;
+  /**
+   * Why the tab is off. Inline it is a tooltip on the tab (hover or keyboard
+   * focus); in the kebab it is the row's muted second line.
+   */
+  disabledReason?: string;
 }
 
 /** An item with no children is a link; one with children is a group. */
@@ -290,6 +303,8 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
         label: row.item.label,
         active: row.item.active,
         group: row.group,
+        disabled: row.item.disabled,
+        description: row.item.disabled ? row.item.disabledReason : undefined,
       }),
       overflowNavMenuRows(spill),
     ) as [PopoverMenuItem, ...PopoverMenuItem[]];
@@ -303,6 +318,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
     )?.item;
 
   const follow = (item: OverflowNavItem) => {
+    if (item.disabled) return;
     if (item.onClick) {
       item.onClick();
     } else if (item.href) {
@@ -331,13 +347,14 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
           const setRef = (el: HTMLElement) => {
             itemRefs[i()] = el;
           };
-          const link = (ref?: (el: HTMLAnchorElement) => void) => (
+          const anchor = (ref?: (el: HTMLAnchorElement) => void) => (
             <NavLink
               ref={ref}
               href={item.href}
               active={item.active}
               color={item.color}
               badge={item.badge}
+              disabled={item.disabled}
               onClick={
                 item.onClick ? (e: MouseEvent) => item.onClick!(e) : undefined
               }
@@ -345,6 +362,16 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
               {item.label}
             </NavLink>
           );
+          // A grayed tab states why in a SUI tooltip. The ref stays on the
+          // anchor, so the fold measures the same box as before.
+          const link = (ref?: (el: HTMLAnchorElement) => void) =>
+            item.disabled && item.disabledReason ? (
+              <Tooltip content={item.disabledReason} triggerAs="span">
+                {anchor(ref)}
+              </Tooltip>
+            ) : (
+              anchor(ref)
+            );
           const group = () =>
             isGroup(item) ? (
               <GroupMenu item={item} ref={setRef} onChoose={follow} />
