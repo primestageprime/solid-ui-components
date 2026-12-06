@@ -1,0 +1,1 @@
+`PairedMutationSliders`: each dial now fills its column (MarkedSlider `fill`, 96px floor) and draws at its own measured height, as `MutationSliders` does for payroll. With the 180px floor, a short card shrank the row below its content and the readouts drew over the summary line.
