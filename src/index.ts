@@ -381,6 +381,7 @@ export * from "./components/RangedSparkline";
 export * from "./components/BreakdownRow";
 export * from "./components/SubHeader";
 export * from "./components/StackedChartFrame";
+export * from "./components/FoldingSegmentedControl";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
