@@ -1,0 +1,1 @@
+- **`FoldingSegmentedControl`** — new composite (Depth 2). A segmented bar that folds to a drop-down (`PopoverMenu`) when its parent row has no room for the whole bar. It reads the room from the row (fixed siblings and gaps out, a growing spacer counts as free), so its siblings stay beside it in `SubHeader`'s `start` slot.

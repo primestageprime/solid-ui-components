@@ -3081,3 +3081,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   padding: 16px;
   height: 360px;
 }
+
+/* FoldingSegmentedControl showcase demo frame — scaffolded by npm run new:component. */
+.folding-segmented-control-demo {
+  padding: 16px;
+}
