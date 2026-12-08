@@ -1,7 +1,7 @@
 // SubHeader — the 48px page-controls row: subject + scenario left, actions
 // right, then a rule and the horizon control.
 import type { Component } from "solid-js";
-import { Button } from "../../src/components/Button";
+import { SmallButton as Button } from "../../src/components/Button";
 import { SubHeader } from "../../src/components/SubHeader";
 import { MutedBody, SectionTitle, TextLabel } from "../../src/components/Text";
 
