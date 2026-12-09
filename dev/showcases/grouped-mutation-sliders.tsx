@@ -337,6 +337,8 @@ export const GroupedMutationSlidersShowcase: Component = () => {
     createSignal<readonly GroupedMutationEntity[]>(FOUR);
   const [selected, setSelected] = createSignal<readonly string[]>([]);
   const [tall, setTall] = createSignal<readonly GroupedMutationEntity[]>(THREE);
+  const [filled, setFilled] =
+    createSignal<readonly GroupedMutationEntity[]>(THREE);
   const [framed, setFramed] =
     createSignal<readonly GroupedMutationEntity[]>(THREE);
   const [curried, setCurried] =
@@ -473,6 +475,23 @@ export const GroupedMutationSlidersShowcase: Component = () => {
               summary={product}
               onChange={(id, measure, value) =>
                 setTall((current) => withMeasure(current, id, measure, value))
+              }
+            />
+          </FillCardSurface>
+        </div>
+      </div>
+
+      <div class="example-group">
+        <h3>fill — each dial takes its column's height, down to 96px</h3>
+        <div class="grouped-mutation-sliders-demo">
+          <FillCardSurface>
+            <GroupedMutationSliders
+              entities={filled()}
+              axes={THREE_AXES}
+              summary={product}
+              fill
+              onChange={(id, measure, value) =>
+                setFilled((current) => withMeasure(current, id, measure, value))
               }
             />
           </FillCardSurface>

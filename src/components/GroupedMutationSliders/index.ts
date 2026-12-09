@@ -28,10 +28,8 @@
 // every consumer's entities carry. There is no generic N the way there is a
 // generic number for `NumberMutationSliders`. The consumer curries once with
 // `createGroupedMutationSliders` and imports its own curried name thereafter.
-export {
-  GroupedMutationSliders,
-  createGroupedMutationSliders,
-} from "./GroupedMutationSliders";
+export { GroupedMutationSliders } from "./GroupedMutationSliders";
+export { createGroupedMutationSliders } from "./variants";
 export type {
   GroupedMutationSlidersProps,
   GroupedMutationSlidersOverrides,
