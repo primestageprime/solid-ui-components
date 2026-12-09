@@ -7,7 +7,9 @@ const lower = { title: <>Pay levels</>, body: <p>low</p> };
 const el = (c: HTMLElement, sel: string) => c.querySelector<HTMLElement>(sel)!;
 
 describe("StackedChartFrame", () => {
-  it("draws both titles in the same 14px / 600 style", () => {
+  // ONE CHART TITLE TYPE (owner, 2026-12-09): both titles are ChartFrame's
+  // TextTitle (18px / 600 from the title class), with no size of their own.
+  it("draws both titles in ChartFrame's title type", () => {
     const { container } = render(() => (
       <StackedChartFrame title="Cash Flow" lower={lower}>
         <p>up</p>
@@ -18,8 +20,8 @@ describe("StackedChartFrame", () => {
     expect(up.textContent).toBe("Cash Flow");
     expect(low.textContent).toBe("Pay levels");
     for (const t of [up, low]) {
-      expect(t.style.fontSize).toBe("14px");
-      expect(t.style.fontWeight).toBe("600");
+      expect(t.classList).toContain("text--title");
+      expect(t.style.fontSize).toBe("");
     }
     expect(up.className).toBe(low.className);
   });

@@ -620,6 +620,17 @@ export const SpreadRow: Component<RowDataProps> = createRow({
   justify: "between",
   gap: "sm",
 });
+/** A chart card's title row: the spread row at ONE fixed height, so every
+ *  chart title bar is the same height whatever sits in it (owner, 2026-12-09:
+ *  "the height of this title bar is different to the height of the title bars
+ *  of the other graphs. they should all be the same"). 30px holds an 18px
+ *  title, a 26px icon button and a 29px `sm` field. */
+export const ChartTitleRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "between",
+  gap: "sm",
+  style: { height: "30px", "flex-shrink": "0" },
+});
 /** Spread row that wraps: when the groups do not fit on one line, the trailing
  *  group moves to its own line instead of each group breaking inside itself
  *  (e.g. a card's "date · duration" line with a status chip at the end). */

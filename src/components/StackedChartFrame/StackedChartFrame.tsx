@@ -24,7 +24,7 @@
 // Text. Without `lower` it is a single fill chart card.
 //
 // Reuses ChartFrame's header pieces: FullscreenBox (the toggle keeps the
-// charts mounted), ButtonGroup + IconOnlyButton + Icon, and the SpreadRow /
+// charts mounted), ButtonGroup + IconOnlyButton + Icon, and the ChartTitleRow /
 // ClusterRow header rows.
 // ============================================
 import {
@@ -42,14 +42,14 @@ import { createDivider } from "../Divider";
 import { FillFullscreenBox, FullscreenBox } from "../FullscreenBox";
 import { createIcon } from "../Icon";
 import {
+  ChartTitleRow,
   ClusterRow,
   GrowFillBox,
-  SpreadRow,
   createStack,
   createBox,
 } from "../Layout";
 import { createSurface } from "../Surface";
-import { createText } from "../Text";
+import { TextTitle } from "../Text";
 
 /** The upper and lower body shares of the card's height. */
 export type StackedWeights = readonly [number, number];
@@ -78,11 +78,10 @@ export interface StackedChartFrameProps {
   height?: number | "fill";
 }
 
-/** Both titles: 14px, weight 600 (ChartFrame's own title is 18px). */
-const StackedTitle = createText({
-  variant: "title",
-  style: { "font-size": "14px", "font-weight": "600" },
-});
+/** Both titles: ChartFrame's own title type, 18px weight 600, so every chart
+ *  card title is one size (owner, 2026-12-09: "the font size should be the
+ *  same in the chart titles across the application"). */
+const StackedTitle = TextTitle;
 
 const ButtonIcon = createIcon({ variant: "outline", size: "sm" });
 
@@ -147,7 +146,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
     >
       <Dynamic component={Card()} data-stacked-chart-frame="">
         <HeaderRow>
-          <SpreadRow>
+          <ChartTitleRow>
             <StackedTitle data-stacked-title="upper">
               {props.title}
             </StackedTitle>
@@ -165,7 +164,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
                 </IconOnlyButton>
               </ButtonGroup>
             </ClusterRow>
-          </SpreadRow>
+          </ChartTitleRow>
         </HeaderRow>
         <Dynamic component={UpperBody()} data-stacked-body="upper">
           <GrowFillBox>{props.children}</GrowFillBox>
@@ -175,14 +174,14 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
             <>
               <Rule data-stacked-rule="" />
               <HeaderRow>
-                <SpreadRow>
+                <ChartTitleRow>
                   <StackedTitle data-stacked-title="lower">
                     {lower().title}
                   </StackedTitle>
                   <Show when={lower().actions}>
                     <ClusterRow>{lower().actions}</ClusterRow>
                   </Show>
-                </SpreadRow>
+                </ChartTitleRow>
               </HeaderRow>
               <Dynamic component={LowerBody()} data-stacked-body="lower">
                 <GrowFillBox>{lower().body}</GrowFillBox>

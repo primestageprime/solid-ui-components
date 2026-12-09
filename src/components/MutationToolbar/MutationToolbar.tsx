@@ -1,7 +1,7 @@
 // MutationToolbar — Composite (Depth 2). The header row of a "changes" panel:
 // Tags: shows:toolbar, shows:button, shows:date, does:submit, does:pick, data:schedule, role:toolbar
 // a title, the as-of chips that pick which change is being edited, and the
-// panel's actions. Composes SpreadRow / ClusterRow (Layout), TextTitle /
+// panel's actions. Composes ChartTitleRow / ClusterRow (Layout), TextTitle /
 // NoteText (Atomic), SegmentedControl and Tooltip (Atomic), the Buttons and Icon —
 // every one Depth 1, so this is Depth 2 and owns no CSS.
 //
@@ -35,7 +35,7 @@ import {
   PrimaryButton,
 } from "../Button";
 import { Icon } from "../Icon";
-import { ClusterRow, SpreadRow } from "../Layout";
+import { ChartTitleRow, ClusterRow } from "../Layout";
 import { SegmentedControl } from "../SegmentedControl";
 import { NoteText, TextTitle } from "../Text";
 import { Tooltip } from "../Tooltip";
@@ -121,7 +121,7 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
     ...props.labels,
   });
   return (
-    <SpreadRow>
+    <ChartTitleRow>
       <TextTitle>{props.title}</TextTitle>
       <Show when={props.changes.length > 0} fallback={<NoteText>{props.emptyNote}</NoteText>}>
         <SegmentedControl
@@ -137,6 +137,8 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
           onValueChange={props.onSelect}
           onRemove={props.onRemove}
           aria-label={labels().chips}
+          // SMALL, so the chips fit the one chart-title row height (owner, 2026-12-09).
+          size="sm"
         />
       </Show>
       <ClusterRow>
@@ -185,7 +187,7 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
           )}
         </Show>
       </ClusterRow>
-    </SpreadRow>
+    </ChartTitleRow>
   );
 };
 
