@@ -5,6 +5,7 @@
 import { type Component, createMemo, createSignal } from "solid-js";
 import {
   type CashflowCell,
+  FixedAxisFramedCashflowScrubChart,
   FramedCashflowScrubChart,
   StillCashflowScrubChart,
 } from "../../src/components/CashflowScrubChart";
@@ -48,6 +49,28 @@ const balanceFit = (cells: readonly CashflowCell[]): FitDomain => {
 
 const toCents = (dollars: number | undefined): number | undefined =>
   dollars === undefined ? undefined : dollars * 100;
+
+/** The framed chart with its y-axis column fixed at 56px: "Next data"
+ *  rescales the balances, and the axis does not move. */
+const FixedAxisExample: Component = () => {
+  const [scaleIndex, setScaleIndex] = createSignal(0);
+  const cells = createMemo(() => scaled(SCALES[scaleIndex()]));
+  return (
+    <>
+      <ChartFrame title="Cash balance" yTitle="Cash balance ($)">
+        <FixedAxisFramedCashflowScrubChart
+          cells={cells()}
+          chartHeight="fill"
+          scrub={false}
+          showGridlines
+        />
+      </ChartFrame>
+      <GhostButton onClick={() => setScaleIndex((scaleIndex() + 1) % SCALES.length)}>
+        Next data
+      </GhostButton>
+    </>
+  );
+};
 
 /** G1 — a ScrubChart driven by its FRAME: `FramedCashflowScrubChart` draws no
  *  controls of its own; ChartFrame's split button + `createYAxisStrategy`
@@ -309,6 +332,10 @@ export const ChartFrameShowcase: Component = () => {
           rescales the balances.
         </MutedBody>
         <StrategyExample />
+      </div>
+      <div class="example-group">
+        <h3>FixedAxisFramedCashflowScrubChart — the y-axis never moves</h3>
+        <FixedAxisExample />
       </div>
       <div class="example-group">
         <h3>YAxisLockDialogNumber — a count axis (hours, headcount)</h3>

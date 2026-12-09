@@ -1,0 +1,1 @@
+- **`FixedAxisFramedCashflowScrubChart`** — new `CashflowScrubChart` variant: the framed chart with its y-axis column fixed at 56px (`CASHFLOW_FIXED_Y_AXIS_WIDTH`), so the axis never moves between pages.
