@@ -49,7 +49,12 @@ import {
 import { Dynamic } from "solid-js/web";
 import { find, map } from "../../fn";
 import { ScenarioGlyph, TagPill } from "../Badge";
-import { IconOnlyButton, SmallGhostButton } from "../Button";
+import {
+	IconOnlyButton,
+	SmallButton,
+	SmallGhostButton,
+	SmallPrimaryButton,
+} from "../Button";
 import { VerticalDivider } from "../Divider";
 import {
 	CompactDropdown,
@@ -346,6 +351,7 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 									</IconOnlyButton>
 								</TightClusterRow>
 							</Show>
+<Show when={props.size !== "title"}>
 							<SlideReveal when={props.view.canSave}>
 								<TightClusterRow>
 									<VerticalDivider />
@@ -370,9 +376,49 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 									</IconOnlyButton>
 								</TightClusterRow>
 							</SlideReveal>
+							</Show>
 						</FlexRow>
 					)}
 				/>
+				{/* TITLE SIZE (owner, 2026-12-09): the name is the page's title, plain
+          text with no frame. ✓ ↺ + stand beside it as three separate 28px
+          buttons, ✓ the primary one, as the prototype draws them. */}
+				<Show when={props.size === "title"}>
+					<TightClusterRow>
+						<SlideReveal when={props.view.canSave}>
+							<SmallPrimaryButton
+								aria-label={
+									saving() === "spinning"
+										? (props.labels.saving ?? "Saving…")
+										: props.labels.save
+								}
+								aria-busy={saving() !== "idle"}
+								onClick={save}
+							>
+								<Icon
+									name={saving() === "spinning" ? "spinner" : "check"}
+									size="sm"
+								/>
+							</SmallPrimaryButton>
+						</SlideReveal>
+						<SlideReveal when={props.view.canReset && saving() !== "spinning"}>
+							<SmallButton aria-label={props.labels.reset} onClick={props.onReset}>
+								<Icon name="undo" size="sm" />
+							</SmallButton>
+						</SlideReveal>
+						<SlideReveal
+							when={
+								props.onCreate !== undefined &&
+								props.view.canCreate &&
+								saving() !== "spinning"
+							}
+						>
+							<SmallButton aria-label={props.labels.create} onClick={create}>
+								<Icon name="plus" size="sm" />
+							</SmallButton>
+						</SlideReveal>
+					</TightClusterRow>
+				</Show>
 			</ClusterRow>
 			{/* HUG: with no reset or create on show, the empty slot would still
           take the row's loose gap, and the next element would not touch the
@@ -380,10 +426,11 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
           With no onCreate the slot draws only ↺, so canCreate alone draws none. */}
 			<Show
 				when={
-					!props.hug ||
+					props.size !== "title" &&
+					(!props.hug ||
 					((props.view.canReset ||
 						(props.onCreate !== undefined && props.view.canCreate)) &&
-						saving() !== "spinning")
+						saving() !== "spinning"))
 				}
 			>
 			<Show

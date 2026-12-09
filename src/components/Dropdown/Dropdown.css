@@ -346,3 +346,20 @@
 .sui-dropdown--title .sui-dropdown__trigger {
   padding: 0 8px;
 }
+/* The title is plain text, not a boxed control (owner, 2026-12-09): no border
+   and no fill. Hover fills it, so it still reads as a menu. */
+.sui-dropdown.sui-dropdown--title .sui-dropdown__trigger,
+[data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger,
+[data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger.sui-dropdown__trigger--slot:not(:has(.sui-btn--ghost)) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  /* The frame shows only on hover, so the text, not the frame, lines up
+     with the page edge. */
+  padding-inline: 10px;
+  margin-left: -10px;
+}
+.sui-dropdown.sui-dropdown--title .sui-dropdown__trigger:hover,
+[data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger:hover {
+  background: var(--sui-bg-hover, rgba(255, 255, 255, 0.06));
+}

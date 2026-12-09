@@ -579,4 +579,38 @@ describe("DirtyComboBox size", () => {
     expect(dropdown.classList).toContain("sui-dropdown--sm");
     expect(dropdown.querySelector(".text--title")).toBeNull();
   });
+  // TITLE SIZE (owner, 2026-12-09): the name is plain text with no frame, and
+  // ✓ ↺ + stand beside it as three separate buttons, ✓ the primary one.
+  const drawDirty = (size: "md" | "title") =>
+    render(() => (
+      <ScenarioComboBox
+        items={PAYROLL_STORE.items}
+        selectedId={PAYROLL_STORE.selectedId}
+        view={{ ...dirtyComboViewOf(PAYROLL_STORE), dirty: true, canSave: true, canReset: true, canCreate: true }}
+        onSelect={() => {}}
+        onSave={() => {}}
+        onReset={() => {}}
+        onDelete={() => {}}
+        onCreate={() => {}}
+        hug
+        size={size}
+      />
+    )).container;
+  const button = (c: HTMLElement, label: string) =>
+    c.querySelector<HTMLElement>(`[aria-label="${label}"]`);
+
+  it("puts ✓ ↺ + beside the title, outside its frame, with ✓ the primary button", () => {
+    const c = drawDirty("title");
+    const save = button(c, "Save")!;
+    expect(save).not.toBeNull();
+    expect(save.closest(".sui-dropdown")).toBeNull();
+    expect(save.classList).toContain("sui-btn--primary");
+    expect(button(c, "Reset to saved")!.closest(".sui-dropdown")).toBeNull();
+    expect(button(c, "New scenario")!.closest(".sui-dropdown")).toBeNull();
+  });
+
+  it("keeps ✓ inside the frame at the md size", () => {
+    const c = drawDirty("md");
+    expect(button(c, "Save")!.closest(".sui-dropdown")).not.toBeNull();
+  });
 });
