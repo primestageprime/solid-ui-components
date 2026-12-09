@@ -1,0 +1,1 @@
+- **`GroupedMutationSliders`** `fill`: each dial takes the height its column leaves, down to 96px. **`TabTray`** exports `trayTint(color)`, the tray fill for a tab colour. **`FolderTab`**: the active tab is 40px, the bar's height; it paints over the bar's bottom line, and its side lines end on it.

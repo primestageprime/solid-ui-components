@@ -1,0 +1,1 @@
+- **`DirtyComboBox`** `size="title"`: the swatch beside the title is a plain 12px dot in the item's colour; the md size and the menu rows keep the shaped mark. The chart `pin` shape now fills y −7..7 centred on its origin, like the other shapes.

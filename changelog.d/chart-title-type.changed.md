@@ -1,0 +1,1 @@
+- **Chart titles**: every chart card title is `TextTitle` (18px/600), and every chart title bar is a `ChartTitleRow` (30px). `StackedChartFrame` titles were 14px. **`ChartTitleRow`** is a new Layout variant.
