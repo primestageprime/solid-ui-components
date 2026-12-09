@@ -146,7 +146,7 @@ export interface DirtyComboBoxProps {
 	hug?: boolean;
 	/** `title`: the selected name reads as the page title — 26px, weight
 	 *  800 — in a 44px frame with 8px corners. The rename field takes the
-	 *  same type, and the swatch grows to 18px. The caret and the ✓ ↺ +
+	 *  same type, and the swatch is a 12px dot. The caret and the ✓ ↺ +
 	 *  keep their size.
 	 *  Default `md`. */
 	size?: "md" | "title";
@@ -154,10 +154,9 @@ export interface DirtyComboBoxProps {
 
 const labelOf = (item: DirtyComboItem): string => item.label;
 
-/** The swatch's box in px, per size. At `title` the mark scales with the
- *  26px name (owner, 2026-12-09: "scale it with the title"): at 8px it read
- *  as a speck beside the title, not as the scenario's mark. */
-const SWATCH_PX = { md: 8, title: 18 } as const;
+/** The swatch's box in px, per size. At `title` it is a 12px dot beside the
+ *  26px name (owner, 2026-12-09): an 8px mark read as a speck there. */
+const SWATCH_PX = { md: 8, title: 12 } as const;
 
 /** The trigger's swatch: the selected row's identity mark, the same one the
  *  menu draws on its row. Nothing when the row carries no colour. */
@@ -169,7 +168,10 @@ const Swatch: Component<{
 		{(color) => (
 			<ScenarioGlyph
 				color={color()}
-				shape={props.item?.shape ?? "circle"}
+				// THE TITLE SWATCH IS A PLAIN DOT (owner, 2026-12-09: "replace this
+				// icon with just a dot"): the scenario's colour, no shape. The menu
+				// rows keep the shape.
+				shape={props.size === "title" ? "circle" : (props.item?.shape ?? "circle")}
 				filled
 				size={SWATCH_PX[props.size ?? "md"]}
 			/>

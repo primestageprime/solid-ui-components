@@ -574,13 +574,13 @@ describe("DirtyComboBox size", () => {
     expect(dropdown.querySelector(".text--title .sui-editable-title")).not.toBeNull();
   });
 
-  // THE SWATCH SCALES WITH THE TITLE (owner, 2026-12-09): 8px beside a 26px
-  // name read as a speck.
-  it("draws the swatch at 18px beside the title and 8px at the md size", () => {
+  // THE TITLE SWATCH IS A 12px DOT (owner, 2026-12-09): no shape beside the
+  // title; the md size keeps the 8px shaped mark.
+  it("draws a 12px dot beside the title and the 8px shape at the md size", () => {
     const coloured = PAYROLL_STORE.items.map((item) =>
       item.id === PAYROLL_STORE.selectedId ? { ...item, color: "#ca8a04", shape: "pin" as const } : item,
     );
-    const swatchPx = (size: "md" | "title") =>
+    const swatch = (size: "md" | "title") =>
       liveTrigger(
         render(() => (
           <ScenarioComboBox
@@ -595,10 +595,11 @@ describe("DirtyComboBox size", () => {
           />
         )).container,
       )
-        .querySelector(".sui-scenario-glyph")
-        ?.getAttribute("width");
-    expect(swatchPx("title")).toBe("18");
-    expect(swatchPx("md")).toBe("8");
+        .querySelector(".sui-scenario-glyph");
+    expect(swatch("title")?.getAttribute("width")).toBe("12");
+    expect(swatch("title")?.querySelector("circle")).not.toBeNull();
+    expect(swatch("md")?.getAttribute("width")).toBe("8");
+    expect(swatch("md")?.querySelector("circle")).toBeNull();
   });
 
   it("keeps the md frame and no title type by default", () => {
