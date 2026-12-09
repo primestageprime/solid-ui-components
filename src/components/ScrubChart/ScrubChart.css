@@ -146,6 +146,12 @@
   fill: var(--sui-text-muted, rgba(255, 255, 255, 0.55));
   font-size: 10px;
 }
+/* `highlightXAxis`: the x labels take the accent (the selected horizon
+   segment's colour) at weight 700. No transition. */
+.sui-scrub-chart__label--highlight {
+  fill: var(--sui-accent);
+  font-weight: 700;
+}
 
 /* Hover readout layer — crosshair + tooltip drawn above all chrome.
    Transparent to the pointer so the gesture overlay beneath still works. */

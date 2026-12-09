@@ -978,6 +978,7 @@ export const ScrubChart = <C extends Cell>(
               yTicks={yTicks}
               xTicks={xTicks}
               formatY={fmtY}
+              highlightX={() => props.highlightXAxis === true}
             />
           </Show>
           {/* Window-band overlay — owned by ScrubChart so consumers don't
