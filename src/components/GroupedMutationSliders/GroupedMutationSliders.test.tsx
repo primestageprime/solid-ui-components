@@ -16,7 +16,10 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";
 import { ADD_SLOT, ARROW_SLOT, DIAL_SLOT } from "../MutationSliders/rows";
 import { GroupedMutationSliders } from "./GroupedMutationSliders";
-import { createGroupedMutationSliders } from "./variants";
+import {
+  createFillFramedGroupedMutationSliders,
+  createGroupedMutationSliders,
+} from "./variants";
 import type { GroupedMeasureAxes } from "./axes";
 import { type GroupedMutationEntity, slotFor } from "./groups";
 
@@ -854,6 +857,21 @@ describe("GroupedMutationSliders showNames", () => {
 });
 
 describe("GroupedMutationSliders fill", () => {
+  it("createFillFramedGroupedMutationSliders bakes the frame and fill", () => {
+    const Dials = createFillFramedGroupedMutationSliders({
+      axes: LICENCE_AXES,
+    });
+    const { container } = render(() => (
+      <Dials entities={TWO} onChange={() => {}} />
+    ));
+    expect(container.querySelector(".sui-marked-slider--fill")).not.toBeNull();
+    // One ItemTintSurface frame per entity: borderless, padding-free.
+    const row = container.querySelector('[role="group"]') as HTMLElement;
+    const frames = row.querySelectorAll(":scope > .surface");
+    expect(frames).toHaveLength(TWO.length);
+    expect(frames[0]?.classList.contains("surface--padding-none")).toBe(true);
+  });
+
   const drawnHeight = (container: HTMLElement): number => {
     const svg = container.querySelector(
       ".sui-marked-slider__marks",
