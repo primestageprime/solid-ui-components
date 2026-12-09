@@ -1,6 +1,6 @@
 // ============================================
 // FixedAxisFramedCashflowScrubChart — curried variant (Depth inherited, zero CSS)
-// Tags: shows:chart, shows:money, shows:time, does:scrub, data:series, role:chart
+// Tags: shows:chart, shows:axis, shows:money, does:zoom, does:drag, does:hover, data:time-series, data:multi-series, role:panel
 // Composes FramedCashflowScrubChart; owns no CSS.
 //
 // THE Y-AXIS NEVER MOVES (owner, 2026-12-09: "the y-axis ... should never

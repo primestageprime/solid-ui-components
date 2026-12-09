@@ -1,3 +1,7 @@
+// ============================================
+// GroupedMutationSliders factories — Composite (Depth 3), zero CSS
+// Tags: shows:field, shows:number, shows:diff, does:drag, does:edit, data:grouped, data:list, role:panel
+// ============================================
 // The curry for GroupedMutationSliders: `createGroupedMutationSliders` locks
 // the presentational overrides (axes, labels, entityFrame, showNames, fill)
 // once, and the call site passes data and callbacks only.

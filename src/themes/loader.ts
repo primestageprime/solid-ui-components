@@ -4,6 +4,7 @@
 // All DOM/localStorage access is guarded so importing (or calling) from a
 // non-browser context is a safe no-op — consumers boot themes client-side.
 import baselineCss from "./_baseline.css?raw";
+import { every, filter, map, some } from "../fn";
 import { THEMES, type ThemeId } from "./manifest";
 
 const BASELINE_TAG_ID = "sui-baseline";
@@ -39,16 +40,21 @@ const isThemeTag = (node: Node | null): boolean =>
   (node.id === BASELINE_TAG_ID || node.id === THEME_TAG_ID);
 
 const moveThemeTagsLast = (): void => {
-  const tags = [BASELINE_TAG_ID, THEME_TAG_ID]
-    .map((id) => document.getElementById(id))
-    .filter(
-      (el): el is HTMLElement => el !== null && el.parentNode === document.head,
-    );
-  const inPlace = tags.every(
-    (el, i) =>
+  const found = map(
+    (id: string): HTMLElement | null => document.getElementById(id),
+    [BASELINE_TAG_ID, THEME_TAG_ID],
+  );
+  const tags = filter(
+    (el: HTMLElement | null): el is HTMLElement =>
+      el !== null && el.parentNode === document.head,
+    found,
+  );
+  const inPlace = every(
+    (el: HTMLElement, i: number) =>
       document.head.children[
         document.head.children.length - tags.length + i
       ] === el,
+    tags,
   );
   if (inPlace) return;
   for (const el of tags) document.head.appendChild(el);
@@ -62,13 +68,16 @@ const keepThemeLast = (): void => {
   headObserver = new MutationObserver((records) => {
     // Only an added STYLESHEET can override the theme. A <script> or <meta>
     // landing after it changes nothing, so the tags stay where they are.
-    const foreign = records.some((r) =>
-      [...r.addedNodes].some(
-        (n) =>
-          (n instanceof HTMLStyleElement ||
-            (n instanceof HTMLLinkElement && n.rel === "stylesheet")) &&
-          !isThemeTag(n),
-      ),
+    const foreign = some(
+      (r: MutationRecord) =>
+        some(
+          (n: Node) =>
+            (n instanceof HTMLStyleElement ||
+              (n instanceof HTMLLinkElement && n.rel === "stylesheet")) &&
+            !isThemeTag(n),
+          [...r.addedNodes],
+        ),
+      records,
     );
     if (foreign) moveThemeTagsLast();
   });
