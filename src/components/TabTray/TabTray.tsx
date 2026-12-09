@@ -1,0 +1,264 @@
+// ============================================
+// TabTray — Composite (Depth 2)
+// Tags: shows:tabs, does:select, does:navigate, role:container
+// Owns zero CSS files and zero inline style={{}} (STYLE_GUIDE Layout Purity —
+// composes Primitives only). The paint that follows the active tab goes
+// through Surface's `bg` / `borderColor` and FolderTab's `color`.
+//
+// A tab bar over a tinted tray. The active tab is a folder tab that opens
+// into the tray, so the tab and the tray read as one surface:
+//
+//   [lead…] │ LABEL [tab] [tab] [tab] ·········· [summary]
+//   ┌──────────────────────────────────────────────────────┐
+//   │ children (the tray: the active tab's colour at 13%)  │
+//   └──────────────────────────────────────────────────────┘
+//
+//   * The bar is 40px, on the page background, with NO top line. A 1px line
+//     in the active colour runs along its bottom; the active tab covers it.
+//   * `lead` tabs come first and a short vertical rule sets them off.
+//   * The tray fills the remaining height and holds `children` in a 12px-gap
+//     column.
+//   * `bleed` spans the bar and the tray edge to edge inside `AppMain padded`
+//     (padding 16px 20px) and keeps the tab row aligned with the page
+//     padding. The tray also reaches the page bottom.
+//
+// Keyboard: one tablist (lead + tabs). Arrow keys move the focus, Home/End
+// go to the ends, Enter/Space select. No motion anywhere.
+// ============================================
+import {
+	type Component,
+	createMemo,
+	For,
+	type JSX,
+	mergeProps,
+	Show,
+	splitProps,
+} from "solid-js";
+import { find } from "../../fn";
+import { createDivider } from "../Divider";
+import { FolderTab } from "../FolderTab";
+import { createRow, FillColumnFlush, GrowBox } from "../Layout";
+import { Surface } from "../Surface/Surface";
+import { createText } from "../Text";
+
+/** The bar's stated height in px. */
+export const TAB_TRAY_BAR_HEIGHT = 40;
+
+/** One tab: a stable id, its text, and its own colour. */
+export interface TabTrayTab {
+	id: string;
+	label: string;
+	color: string;
+}
+
+/** The tray tint for a colour: the same value as the active tab's fill. */
+const trayTint = (color: string): string =>
+	`color-mix(in srgb, ${color} 13%, var(--sui-bg-primary))`;
+
+// AppMain padded is 16px 20px (Layout.css); bleed cancels it.
+const BAR_STYLE: JSX.CSSProperties = {
+	height: `${TAB_TRAY_BAR_HEIGHT}px`,
+	"box-sizing": "border-box",
+	"border-width": "0 0 1px 0",
+	"white-space": "nowrap",
+	"flex-shrink": "0",
+};
+const BLEED_BAR_STYLE: JSX.CSSProperties = {
+	...BAR_STYLE,
+	margin: "0 -20px",
+	padding: "0 20px",
+};
+const TRAY_STYLE: JSX.CSSProperties = {
+	border: "0",
+	"padding-top": "12px",
+	flex: "1 1 auto",
+	"min-height": "0",
+};
+const BLEED_TRAY_STYLE: JSX.CSSProperties = {
+	...TRAY_STYLE,
+	margin: "0 -20px -16px",
+	padding: "12px 20px 16px",
+};
+
+/** The rule after the lead tabs: 20px, centred, 10px before and 12px after. */
+const LeadRule = createDivider({
+	orientation: "vertical",
+	style: {
+		height: "20px",
+		"min-height": "0",
+		"align-self": "center",
+		margin: "0 12px 0 10px",
+	},
+});
+
+/** The small uppercase label before the tabs ("Builders"). */
+const TabTrayLabel = createText({
+	variant: "label",
+	color: "var(--sui-text-muted)",
+	style: {
+		"font-size": "11px",
+		"font-weight": "700",
+		"text-transform": "uppercase",
+		"letter-spacing": "0.08em",
+		"align-self": "center",
+		"margin-right": "10px",
+	},
+});
+
+/** The right-hand summary: muted 13px, centred on the bar. */
+const SummaryRow = createRow({
+	align: "center",
+	style: {
+		height: `${TAB_TRAY_BAR_HEIGHT}px`,
+		color: "var(--sui-text-muted)",
+		"font-size": "13px",
+	},
+});
+
+export interface TabTrayProps {
+	/** Tabs before the rule, e.g. one "Compare" tab. */
+	lead?: readonly TabTrayTab[];
+	/** A small uppercase label before `tabs`, e.g. "Builders". */
+	label?: string;
+	/** The main tabs. */
+	tabs: readonly TabTrayTab[];
+	/** The active tab's id (in `lead` or `tabs`). */
+	value: string;
+	/** Called with a tab's id when the person picks it. */
+	onChange: (id: string) => void;
+	/** Right-aligned text on the bar. */
+	summary?: JSX.Element;
+	/** Span the bar and the tray edge to edge inside `AppMain padded`. */
+	bleed?: boolean;
+	/** The tablist's accessible name. Default "Tabs". */
+	"aria-label"?: string;
+	/** The tray body. */
+	children?: JSX.Element;
+}
+
+const TAB_ID_ATTR = "data-tab-tray-id";
+
+/** Where a key moves the focus to, from tab `here` of `count`. */
+const focusTarget = (
+	key: string,
+	here: number,
+	count: number,
+): number | undefined =>
+	new Map([
+		["ArrowRight", here + 1],
+		["ArrowDown", here + 1],
+		["ArrowLeft", here - 1],
+		["ArrowUp", here - 1],
+		["Home", 0],
+		["End", count - 1],
+	]).get(key);
+
+const PICK_KEYS = new Set(["Enter", " "]);
+
+/** Arrow / Home / End move the focus along the tablist; Enter / Space pick. */
+const handleKeyDown =
+	(pick: (id: string) => void) =>
+	(event: KeyboardEvent & { currentTarget: HTMLDivElement }): void => {
+		const tabs = Array.from(
+			event.currentTarget.querySelectorAll<HTMLButtonElement>(
+				`[${TAB_ID_ATTR}]`,
+			),
+		);
+		const here = tabs.indexOf(document.activeElement as HTMLButtonElement);
+		if (here < 0) return;
+		const target = focusTarget(event.key, here, tabs.length);
+		if (target !== undefined) {
+			event.preventDefault();
+			tabs[(target + tabs.length) % tabs.length]?.focus();
+		} else if (PICK_KEYS.has(event.key)) {
+			event.preventDefault();
+			const id = tabs[here]?.getAttribute(TAB_ID_ATTR);
+			if (id != null) pick(id);
+		}
+	};
+
+const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
+	const props = mergeProps({ "aria-label": "Tabs" }, rawProps);
+	const [local] = splitProps(props, [
+		"lead",
+		"label",
+		"tabs",
+		"value",
+		"onChange",
+		"summary",
+		"bleed",
+		"aria-label",
+		"children",
+	]);
+
+	const activeColor = createMemo(
+		() =>
+			find(
+				(tab) => tab.id === local.value,
+				[...(local.lead ?? []), ...local.tabs],
+			)?.color ?? "var(--sui-border)",
+	);
+
+	const renderTab = (tab: TabTrayTab): JSX.Element => (
+		<FolderTab
+			label={tab.label}
+			color={tab.color}
+			active={tab.id === local.value}
+			data-tab-tray-id={tab.id}
+			onClick={() => local.onChange(tab.id)}
+		/>
+	);
+
+	return (
+		<FillColumnFlush data-tab-tray="">
+			<Surface
+				role="tablist"
+				aria-label={local["aria-label"]}
+				padding="none"
+				radius="none"
+				direction="row"
+				align="start"
+				bg="var(--sui-bg-primary)"
+				borderColor={activeColor()}
+				style={local.bleed ? BLEED_BAR_STYLE : BAR_STYLE}
+				onKeyDown={handleKeyDown(local.onChange)}
+			>
+				<For each={local.lead ?? []}>{renderTab}</For>
+				<Show when={(local.lead ?? []).length > 0}>
+					<LeadRule />
+				</Show>
+				<Show when={local.label}>
+					<TabTrayLabel>{local.label}</TabTrayLabel>
+				</Show>
+				<For each={local.tabs}>{renderTab}</For>
+				<GrowBox />
+				<Show when={local.summary}>
+					<SummaryRow>{local.summary}</SummaryRow>
+				</Show>
+			</Surface>
+			<Surface
+				role="tabpanel"
+				padding="none"
+				radius="none"
+				direction="column"
+				gap="md"
+				bg={trayTint(activeColor())}
+				style={local.bleed ? BLEED_TRAY_STYLE : TRAY_STYLE}
+			>
+				{local.children}
+			</Surface>
+		</FillColumnFlush>
+	);
+};
+
+/** Props that are visual/static overrides — locked at variant-definition time. */
+export type TabTrayOverrides = Pick<TabTrayProps, never>;
+
+/** Props that remain available to consumers of a curried TabTray variant. */
+export type TabTrayDataProps = Omit<TabTrayProps, keyof TabTrayOverrides>;
+
+export function createTabTray(
+	defaults: Partial<TabTrayOverrides>,
+): Component<TabTrayDataProps> {
+	return (props) => <TabTrayBase {...mergeProps(defaults, props)} />;
+}

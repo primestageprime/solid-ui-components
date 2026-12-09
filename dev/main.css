@@ -3086,3 +3086,16 @@ th:has(.tf-th-center) .hud-table__header-content {
 .folding-segmented-control-demo {
   padding: 16px;
 }
+
+/* FolderTab showcase demo frame — scaffolded by npm run new:component. */
+.folder-tab-demo {
+  padding: 16px;
+}
+
+/* TabTray showcase demo frame: a stated height, so the tray has room to fill. */
+.tab-tray-demo {
+  display: flex;
+  flex-direction: column;
+  height: 280px;
+  padding: 16px;
+}

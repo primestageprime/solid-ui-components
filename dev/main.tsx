@@ -213,6 +213,8 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { TabTrayShowcase } from "./showcases/tab-tray";
+import { FolderTabShowcase } from "./showcases/folder-tab";
 import { FoldingSegmentedControlShowcase } from "./showcases/folding-segmented-control";
 import { StackedChartFrameShowcase } from "./showcases/stacked-chart-frame";
 import { SubHeaderShowcase } from "./showcases/sub-header";
@@ -1665,6 +1667,18 @@ const items: Item[] = [
     id: "folding-segmented-control",
     label: "FoldingSegmentedControl",
     component: FoldingSegmentedControlShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "folder-tab",
+    label: "FolderTab",
+    component: FolderTabShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "tab-tray",
+    label: "TabTray",
+    component: TabTrayShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

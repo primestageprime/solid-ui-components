@@ -3065,3 +3065,17 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
     ```tsx
     <SubHeader start={<><FoldingSegmentedControl aria-label="Builder" options={builders} value={current()} onValueChange={open} /><MutedBody>for</MutedBody><ScenarioCombo /></>} />
     ```
+
+## FolderTab
+- **FolderTab** — Atomic (Depth 1). One tab of a `TabTray`: a 9px square dot in the tab's own `color`, then the `label` (13px, weight 600). `active` gives the folder shape: rounded top corners, the tray tint (`color` at 13% over the page background), a 2px top line and 1px side lines in `color`, no bottom line. It is 1px taller than the 40px bar, so it covers the bar's bottom line. `role="tab"`, `aria-selected`, and the only tab stop when active. No motion; hover brightens the text only. Factory `createFolderTab`. Use for: the tabs inside `TabTray`. Use `Tabs` for a plain tab strip.
+    ```tsx
+    <FolderTab label="Payroll" color="#2dd4bf" active onClick={() => open("payroll")} />
+    ```
+
+## TabTray
+- **TabTray** — Composite (Depth 2). A 40px tab bar over a tinted tray. Left to right: the `lead` tabs, a short vertical rule, an uppercase `label`, the `tabs`, then `summary` on the right. The active tab is a `FolderTab` that opens into the tray. The tray takes the active colour at 13% over the page background, fills the remaining height and holds `children` in a 12px-gap column. `value` is the active id (lead or tabs); `onChange(id)` fires on a click and on Enter/Space; the arrow keys, Home and End move the focus along one tablist. `bleed` spans the bar and the tray edge to edge inside `AppMain padded`. Factory `createTabTray`. Use for: a picker whose tabs each own a colour and whose body belongs to the open tab (the Thorcasting builder sub-header). Not `Tabs` (no per-tab colour, no folder variant) and not `TabPanelSurface` (an accent wash under an underline strip).
+    ```tsx
+    <TabTray lead={[{ id: "compare", label: "Compare", color: "#94a3b8" }]} label="Builders" tabs={builders} value={id()} onChange={setId} summary={<>Payroll · $434k/yr</>} bleed>
+      <BuilderCards />
+    </TabTray>
+    ```

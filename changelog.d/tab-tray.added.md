@@ -1,0 +1,1 @@
+- **`TabTray`** — new composite (Depth 2): a 40px tab bar (lead tabs, rule, label, tabs, summary) over a tray tinted in the active tab's colour. `bleed` spans it edge to edge inside `AppMain padded`.
