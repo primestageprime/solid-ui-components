@@ -8,4 +8,4 @@ export type {
 	TabTrayOverrides,
 	TabTrayTab,
 } from "./TabTray";
-export { createTabTray, TAB_TRAY_BAR_HEIGHT } from "./TabTray";
+export { createTabTray, TAB_TRAY_BAR_HEIGHT, trayTint } from "./TabTray";

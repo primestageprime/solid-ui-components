@@ -57,7 +57,12 @@ import {
   ReservedGlyphSlotButton,
 } from "../Button";
 import { Icon } from "../Icon";
-import { FillStretchRow, TightCenteredColumn } from "../Layout";
+import {
+  FillCenteredColumn,
+  FillStretchRow,
+  GrowStretchRow,
+  TightCenteredColumn,
+} from "../Layout";
 import { MarkedSlider } from "../MarkedSlider";
 import {
   type DialGeometry,
@@ -120,6 +125,9 @@ export interface GroupedDialProps {
   selected: boolean;
   /** Draw the entity name over the dials. False for a row that holds one entity whose name is already on screen. */
   showName: boolean;
+  /** FILL: every column takes the row's height and each slider the height its
+   *  column leaves (`MarkedSlider` `fill`). Default false. */
+  fill?: boolean;
   /** The name was clicked. */
   onSelect: () => void;
   /** A dial's box was measured — every dial in a row shares one height. */
@@ -210,8 +218,12 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
       : null;
   };
 
+  /** The column: a filling one in a fill chain, else the content-height one. */
+  const column = () => (props.fill === true ? FillCenteredColumn : TightCenteredColumn);
+  /** A row under a header: it grows into the column when filling. */
+  const runRow = () => (props.fill === true ? GrowStretchRow : FillStretchRow);
   return (
-    <TightCenteredColumn>
+    <Dynamic component={column()}>
       {/* ONE name over EVERY dial — that is the shape this component is for.
           It is the SELECT control, a real button so Tab and Enter work without
           this component inventing key handling, and `aria-pressed` because it
@@ -230,10 +242,10 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
       {/* The runs. `FillStretchRow` is the same `sm`-gap (8px) fill chain the
           ROW uses, which is why `slotFor` is exactly N dial slots and not a
           second constant that can drift out of step with the Layout variant. */}
-      <FillStretchRow role="group" aria-label={props.entity.label}>
+      <Dynamic component={runRow()} role="group" aria-label={props.entity.label}>
         <Index each={props.runs}>
           {(run) => (
-            <TightCenteredColumn>
+            <Dynamic component={column()}>
               {/* The caption, centred over exactly the dials it names because
                   it is their column's header rather than a span across a grid.
                   Drawn only when SOME run in the row is captioned, and then on
@@ -248,7 +260,8 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
                   {run().caption || NBSP}
                 </Dynamic>
               </Show>
-              <FillStretchRow
+              <Dynamic
+                component={runRow()}
                 role="group"
                 aria-label={
                   run().caption === ""
@@ -259,7 +272,7 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
                 <Index each={run().indices}>
                   {(index) => (
                     <Show when={props.axes[index()] !== undefined}>
-                      <TightCenteredColumn>
+                      <Dynamic component={column()}>
                         {/* ONE height feeds everything: the viewBox, the track
                             path AND every value→y mapping behind the range, the
                             arrows, the change line and the delta label.
@@ -277,6 +290,7 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
                           value={props.entity.measures[index()]?.value ?? null}
                           prior={props.entity.measures[index()]?.prior ?? null}
                           height={props.height}
+                          fill={props.fill === true}
                           snap={props.axes[index()]?.snap}
                           dragStep={props.axes[index()]?.dragStep}
                           keyStep={props.axes[index()]?.keyStep}
@@ -351,15 +365,15 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
                             )}
                           </Show>
                         </Show>
-                      </TightCenteredColumn>
+                      </Dynamic>
                     </Show>
                   )}
                 </Index>
-              </FillStretchRow>
-            </TightCenteredColumn>
+              </Dynamic>
+            </Dynamic>
           )}
         </Index>
-      </FillStretchRow>
+      </Dynamic>
       {/* The consumer's own reading of the WHOLE entity — `$5.9k/mo` for 120
           monthly seats at $15 plus 60 annual ones at 85% of that. This
           component runs no arithmetic across the measures and could not: their
@@ -394,6 +408,6 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
           </GlyphSlotGhostButton>
         )}
       </Show>
-    </TightCenteredColumn>
+    </Dynamic>
   );
 };

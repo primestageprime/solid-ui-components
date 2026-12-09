@@ -51,8 +51,9 @@ export interface TabTrayTab {
 	color: string;
 }
 
-/** The tray tint for a colour: the same value as the active tab's fill. */
-const trayTint = (color: string): string =>
+/** The tray tint for a colour: the same value as the active tab's fill. Exported so
+ *  a pinned element inside the tray (a sticky header) can paint the tray's own colour. */
+export const trayTint = (color: string): string =>
 	`color-mix(in srgb, ${color} 13%, var(--sui-bg-primary))`;
 
 // AppMain padded is 16px 20px (Layout.css); bleed cancels it.

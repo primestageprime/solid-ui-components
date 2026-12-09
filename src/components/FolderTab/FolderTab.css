@@ -32,11 +32,12 @@
 }
 
 /* The active tab: the tray tint, a 2px top line and 1px side lines in its
-   colour, no bottom line. 1px taller than the bar, so it covers the bar's
-   bottom line and opens into the tray. */
+   colour, no bottom line. The tab is the bar's 40px, so it paints over the
+   bar's bottom line (its last pixel row) and opens into the tray, and its side
+   lines END ON that line, the top of the tray (owner, 2026-12-09). */
 .sui-folder-tab--active {
   position: relative;
-  height: 41px;
+  height: 40px;
   border-color: var(--sui-folder-tab-color);
   background: color-mix(
     in srgb,

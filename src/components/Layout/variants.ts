@@ -123,6 +123,16 @@ export const TightCenteredColumn: Component<StackDataProps> = createStack({
   gap: "xs",
 });
 
+/** FillCenteredColumn — a `TightCenteredColumn` that takes its parent's whole
+ *  height (`height:100%; min-height:0`). A link in a FILL CHAIN: a column of
+ *  dials whose slider takes the height its column leaves (GroupedMutationSliders
+ *  `fill`). Its parent must give it a definite height (a stretched row item). */
+export const FillCenteredColumn: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "xs",
+  style: { height: "100%", "min-height": "0" },
+});
+
 // DialStack — a centered xs-gap stack as wide as the dial's column
 // (`DIAL_COLUMN_WIDTH`, 128px: the canvas plus a margin either side), never
 // sized by its text: a name, readout or note that
@@ -1392,6 +1402,15 @@ export const FillWrapRow: Component<RowDataProps> = createRow({
 export const FillStretchRow: Component<RowDataProps> = createRow({
   gap: "sm",
   style: { height: "100%", "min-height": "0" },
+});
+
+/** GrowStretchRow — a `FillStretchRow` that GROWS into what its column leaves
+ *  (`flex:1 1 0; min-height:0`) instead of taking the column's whole height.
+ *  For a row under a header in a fill chain: `height:100%` beside a header
+ *  overflows the column by the header's height. */
+export const GrowStretchRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  style: { flex: "1 1 0", "min-height": "0" },
 });
 
 /** GutteredFillStretchRow — a `FillStretchRow` with an XL (24px) gap instead

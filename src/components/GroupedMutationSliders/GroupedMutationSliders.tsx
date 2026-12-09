@@ -107,6 +107,8 @@ import {
   type Entity,
   dialGeometry,
   dialHeightFor,
+  MIN_FILL_DIAL_HEIGHT,
+  VIEW_HEIGHT,
 } from "../MarkedSlider/geometry";
 import {
   type RowLayout,
@@ -264,6 +266,13 @@ export interface GroupedMutationSlidersProps {
    * a detail view — so the name is not said twice.
    */
   showNames?: boolean;
+  /**
+   * FILL (owner, 2026-12-09): each dial takes the height its column leaves,
+   * down to `MIN_FILL_DIAL_HEIGHT` (96px), the same rule as `MutationSliders`'
+   * filling dials. Put the row in a box of definite height. Default `false`:
+   * the dials draw at 260px with a 180px floor.
+   */
+  fill?: boolean;
 }
 
 /**
@@ -277,7 +286,7 @@ export interface GroupedMutationSlidersProps {
  */
 export type GroupedMutationSlidersOverrides = Pick<
   GroupedMutationSlidersProps,
-  "axes" | "labels" | "entityFrame" | "showNames"
+  "axes" | "labels" | "entityFrame" | "showNames" | "fill"
 >;
 
 /** What a curried variant exposes: everything except the curried overrides. */
@@ -338,7 +347,11 @@ export const GroupedMutationSliders: Component<GroupedMutationSlidersProps> = (
     selection().length > 1 && isSelected(id);
 
   /** The height to DRAW at: the container's, floored, or the fixed default. */
-  const dialHeight = (): number => dialHeightFor(measuredDialHeight());
+  const dialHeight = (): number => {
+    const measured = measuredDialHeight();
+    if (props.fill !== true) return dialHeightFor(measured);
+    return measured > 0 ? Math.max(Math.round(measured), MIN_FILL_DIAL_HEIGHT) : VIEW_HEIGHT;
+  };
 
   /**
    * A zero reading is no information, not a measurement — writing it would
@@ -570,6 +583,7 @@ export const GroupedMutationSliders: Component<GroupedMutationSlidersProps> = (
               summary={summaryOf(entity())}
               selected={isSelected(entity().id)}
               showName={props.showNames ?? true}
+              fill={props.fill === true}
               onSelect={() => toggleSelection(entity().id)}
               onMeasure={measureDial}
               onMove={(index, value) => move(entity(), index, value, false)}
