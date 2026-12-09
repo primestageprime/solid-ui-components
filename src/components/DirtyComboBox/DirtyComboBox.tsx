@@ -146,30 +146,40 @@ export interface DirtyComboBoxProps {
 	hug?: boolean;
 	/** `title`: the selected name reads as the page title — 26px, weight
 	 *  800 — in a 44px frame with 8px corners. The rename field takes the
-	 *  same type. The swatch, the caret and the ✓ ↺ + keep their size.
+	 *  same type, and the swatch grows to 18px. The caret and the ✓ ↺ +
+	 *  keep their size.
 	 *  Default `md`. */
 	size?: "md" | "title";
 }
 
 const labelOf = (item: DirtyComboItem): string => item.label;
 
+/** The swatch's box in px, per size. At `title` the mark scales with the
+ *  26px name (owner, 2026-12-09: "scale it with the title"): at 8px it read
+ *  as a speck beside the title, not as the scenario's mark. */
+const SWATCH_PX = { md: 8, title: 18 } as const;
+
 /** The trigger's swatch: the selected row's identity mark, the same one the
  *  menu draws on its row. Nothing when the row carries no colour. */
-const Swatch: Component<{ item: DirtyComboItem | undefined }> = (props) => (
+const Swatch: Component<{
+	item: DirtyComboItem | undefined;
+	size: DirtyComboBoxProps["size"];
+}> = (props) => (
 	<Show when={props.item?.color}>
 		{(color) => (
 			<ScenarioGlyph
 				color={color()}
 				shape={props.item?.shape ?? "circle"}
 				filled
-				size={8}
+				size={SWATCH_PX[props.size ?? "md"]}
 			/>
 		)}
 	</Show>
 );
 
 /** The name's type: the title type at `size="title"`, else the row's own.
- *  The swatch and the caret sit OUTSIDE it, so they keep their size. */
+ *  The swatch and the caret sit OUTSIDE it: the caret keeps its size, and
+ *  the swatch takes its size from `SWATCH_PX`. */
 const NameType: Component<{
 	size: DirtyComboBoxProps["size"];
 	children: JSX.Element;
@@ -293,7 +303,7 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 								fallback={
 									<SmallGhostButton onClick={state.toggle}>
 										<TightClusterRow>
-											<Swatch item={selectedItem()} />
+											<Swatch item={selectedItem()} size={props.size} />
 											<NameType size={props.size}>
 												<DropdownFitLabel
 													label={shownLabel()}
@@ -313,7 +323,7 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
                     alone opens the menu. The name holds the longest label's
                     width, so opening the field moves nothing. */}
 								<TightClusterRow>
-									<Swatch item={selectedItem()} />
+									<Swatch item={selectedItem()} size={props.size} />
 									<NameType size={props.size}>
 										<ReservedWidth
 											widest={
