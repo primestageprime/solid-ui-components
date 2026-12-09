@@ -52,8 +52,10 @@ export interface FixedCardProps extends JSX.HTMLAttributes<HTMLDivElement> {
   detail?: JSX.Element;
   /** Draws the card selected (an accent border), e.g. the focused division. */
   active?: boolean;
-  /** The card's one size. Only `md` (320 x 240) has a consumer so far. */
-  size?: "md";
+  /** The card's size. `md` is one fixed 320 x 240 box. `shrink` takes its
+   *  row's height and shares the row's width, from 320px down to 200px
+   *  (`ShrinkFixedCard` in a `ShrinkCardRow`). */
+  size?: "md" | "shrink";
 }
 
 export const FixedCardBase: Component<FixedCardProps> = (rawProps) => {

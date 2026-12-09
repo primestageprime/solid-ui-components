@@ -4,8 +4,13 @@
 // summary (no button), a long summary (button opens it in full) and a card
 // with a `detail` slot (button always shows and opens the detail).
 import { type Component, createSignal } from "solid-js";
-import { FixedCard } from "../../src/components/FixedCard";
-import { WrapRow, TightStack } from "../../src/components/Layout/variants";
+import { FixedCard, ShrinkFixedCard } from "../../src/components/FixedCard";
+import {
+  FixedHeightBox,
+  ShrinkCardRow,
+  TightStack,
+  WrapRow,
+} from "../../src/components/Layout/variants";
 import {
   MutedBody,
   SectionTitle,
@@ -72,6 +77,27 @@ export const FixedCardShowcase: Component = () => {
             </FixedCard>
           </WrapRow>
         </div>
+      </div>
+      <div class="example-group">
+        <SectionTitle>ShrinkFixedCard in a ShrinkCardRow</SectionTitle>
+        <MutedBody>
+          Each card is the row's height and shares the row's width, from 320px
+          down to 200px. Narrow the window: past the floor the row scrolls
+          sideways.
+        </MutedBody>
+        <FixedHeightBox>
+          <ShrinkCardRow>
+            <ShrinkFixedCard title="Loader">
+              <TextTitle>Loader</TextTitle>
+            </ShrinkFixedCard>
+            <ShrinkFixedCard title="Truck">
+              <TextTitle>Truck</TextTitle>
+            </ShrinkFixedCard>
+            <ShrinkFixedCard title="Crane">
+              <TextTitle>Crane</TextTitle>
+            </ShrinkFixedCard>
+          </ShrinkCardRow>
+        </FixedHeightBox>
       </div>
     </div>
   );
