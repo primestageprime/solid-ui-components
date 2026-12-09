@@ -161,7 +161,9 @@ export interface DropdownProps {
   /** Optional footer element (e.g. "Add new" action) */
   footer?: JSX.Element;
   /** Size variant */
-  size?: "sm" | "md";
+  /** `title`: the framed trigger is 44px tall with 8px corners, to hold a
+   *  page-title name (see `TitleDropdown`). The content sets its own type. */
+  size?: "sm" | "md" | "title";
   /** Subtle mode: trigger looks like read-only text until hovered */
   subtle?: boolean;
   /** Optional class for the container */
@@ -652,5 +654,13 @@ export const InlineSubtleDropdown = createDropdown({
  *  form a combo takes inside a dense strip (DirtyComboBox). */
 export const CompactDropdown = createDropdown({
   size: "sm",
+  subtle: false,
+});
+
+/** Title-size framed picker: a 44px frame with 8px corners, for a combo whose
+ *  name is the page title (DirtyComboBox `size="title"`). The slot draws the
+ *  title type itself (DisplayTitleText). */
+export const TitleDropdown = createDropdown({
+  size: "title",
   subtle: false,
 });

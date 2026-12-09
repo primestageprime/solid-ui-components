@@ -537,3 +537,46 @@ describe("DirtyComboBox hug", () => {
     expect(sizers(draw(true))).toBe(1);
   });
 });
+
+describe("DirtyComboBox size", () => {
+  const draw = (size: "md" | "title" | undefined, rename = false) =>
+    render(() => (
+      <ScenarioComboBox
+        items={PAYROLL_STORE.items}
+        selectedId={PAYROLL_STORE.selectedId}
+        view={dirtyComboViewOf(PAYROLL_STORE)}
+        onSelect={() => {}}
+        onSave={() => {}}
+        onReset={() => {}}
+        onDelete={() => {}}
+        onRename={rename ? () => {} : undefined}
+        size={size}
+      />
+    )).container;
+  // The live control only: ReservedWidth also draws an inert widest copy.
+  const liveTrigger = (c: HTMLElement) =>
+    [...c.querySelectorAll(".sui-dropdown")].find(
+      (el) => !el.closest(".sui-reserved-width__widest"),
+    )!;
+
+  it("puts the name in the title type and the frame in the title size", () => {
+    const dropdown = liveTrigger(draw("title"));
+    expect(dropdown.classList).toContain("sui-dropdown--title");
+    const name = dropdown.querySelector(".text--title")!;
+    expect(name).not.toBeNull();
+    expect((name as HTMLElement).style.fontSize).toBe("26px");
+    expect((name as HTMLElement).style.fontWeight).toBe("800");
+    expect(name.textContent).toContain(dirtyComboViewOf(PAYROLL_STORE).selectedLabel);
+  });
+
+  it("gives the rename field the same title type", () => {
+    const dropdown = liveTrigger(draw("title", true));
+    expect(dropdown.querySelector(".text--title .sui-editable-title")).not.toBeNull();
+  });
+
+  it("keeps the md frame and no title type by default", () => {
+    const dropdown = liveTrigger(draw(undefined));
+    expect(dropdown.classList).toContain("sui-dropdown--sm");
+    expect(dropdown.querySelector(".text--title")).toBeNull();
+  });
+});

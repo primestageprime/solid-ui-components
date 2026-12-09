@@ -329,3 +329,20 @@
   min-width: 100%;
   max-width: 320px;
 }
+
+/* Title size: the frame of a combo whose name is the page title. 44px tall
+   with 8px corners, in AND out of a sub-header. The selector is (0,3,0) and
+   comes last, so it beats the sub-header's 28px rule. The slot's content
+   draws the title type (DisplayTitleText), so the caret and the buttons keep
+   their own size. */
+.sui-dropdown.sui-dropdown--title .sui-dropdown__trigger,
+[data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger {
+  box-sizing: border-box;
+  height: 44px;
+  border-radius: 8px;
+}
+/* Outside a sub-header the frame pads as `sm` does. Inside one, the
+   sub-header's slot rules (more specific) set the padding. */
+.sui-dropdown--title .sui-dropdown__trigger {
+  padding: 0 8px;
+}

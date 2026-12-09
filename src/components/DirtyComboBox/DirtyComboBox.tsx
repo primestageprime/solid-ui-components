@@ -40,11 +40,13 @@
 // ============================================
 import {
 	type Component,
+	type JSX,
 	createSignal,
 	mergeProps,
 	onCleanup,
 	Show,
 } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import { find, map } from "../../fn";
 import { ScenarioGlyph, TagPill } from "../Badge";
 import { IconOnlyButton, SmallGhostButton } from "../Button";
@@ -52,6 +54,7 @@ import { VerticalDivider } from "../Divider";
 import {
 	CompactDropdown,
 	DropdownFitLabel,
+	TitleDropdown,
 	type DropdownItem,
 	type DropdownItemActionProps,
 } from "../Dropdown";
@@ -65,7 +68,7 @@ import {
 } from "../Layout";
 import { ReservedWidth } from "../ReservedWidth";
 import { SlideReveal } from "../SlideReveal";
-import { TextSublabel } from "../Text";
+import { DisplayTitleText, TextSublabel } from "../Text";
 import {
 	DIRTY_COMBO_NONE_ID,
 	type DirtyComboItem,
@@ -136,6 +139,11 @@ export interface DirtyComboBoxProps {
 	 *  the dirty state changes. Default false: the room is held, and nothing
 	 *  beside the control ever moves. */
 	hug?: boolean;
+	/** `title`: the selected name reads as the page title — 26px, weight
+	 *  800 — in a 44px frame with 8px corners. The rename field takes the
+	 *  same type. The swatch, the caret and the ✓ ↺ + keep their size.
+	 *  Default `md`. */
+	size?: "md" | "title";
 }
 
 const labelOf = (item: DirtyComboItem): string => item.label;
@@ -152,6 +160,17 @@ const Swatch: Component<{ item: DirtyComboItem | undefined }> = (props) => (
 				size={8}
 			/>
 		)}
+	</Show>
+);
+
+/** The name's type: the title type at `size="title"`, else the row's own.
+ *  The swatch and the caret sit OUTSIDE it, so they keep their size. */
+const NameType: Component<{
+	size: DirtyComboBoxProps["size"];
+	children: JSX.Element;
+}> = (props) => (
+	<Show when={props.size === "title"} fallback={props.children}>
+		<DisplayTitleText>{props.children}</DisplayTitleText>
 	</Show>
 );
 
@@ -251,7 +270,10 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 					<TagPill tag={{ label: props.labels.reference }} />
 					<TextSublabel>{props.labels.versus}</TextSublabel>
 				</Show>
-				<CompactDropdown
+				<Dynamic
+					component={
+						props.size === "title" ? TitleDropdown : CompactDropdown
+					}
 					items={menuItems()}
 					value={props.selectedId}
 					onChange={props.onSelect}
@@ -267,10 +289,12 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 									<SmallGhostButton onClick={state.toggle}>
 										<TightClusterRow>
 											<Swatch item={selectedItem()} />
-											<DropdownFitLabel
-												label={shownLabel()}
-												candidates={fitCandidates()}
-											/>
+											<NameType size={props.size}>
+												<DropdownFitLabel
+													label={shownLabel()}
+													candidates={fitCandidates()}
+												/>
+											</NameType>
 											<Icon
 												name={state.open ? "chevron-up" : "chevron-down"}
 												size="xs"
@@ -285,29 +309,31 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
                     width, so opening the field moves nothing. */}
 								<TightClusterRow>
 									<Swatch item={selectedItem()} />
-									<ReservedWidth
-										widest={
-											<DropdownFitLabel
-												label=""
-												candidates={fitCandidates()}
-											/>
-										}
-									>
-										<Show when={props.selectedId} keyed>
-											{/* Inert under "None": there is nothing to rename,
-                          but the name keeps the same type and place. */}
-											<EditableTitle
-												fill
-												title={shownLabel()}
-												onChange={
-													props.view.canRename
-														? (name) => props.onRename?.(name)
-														: undefined
-												}
-												autoEdit={takeNameNext()}
-											/>
-										</Show>
-									</ReservedWidth>
+									<NameType size={props.size}>
+										<ReservedWidth
+											widest={
+												<DropdownFitLabel
+													label=""
+													candidates={fitCandidates()}
+												/>
+											}
+										>
+											<Show when={props.selectedId} keyed>
+												{/* Inert under "None": there is nothing to rename,
+	                          but the name keeps the same type and place. */}
+												<EditableTitle
+													fill
+													title={shownLabel()}
+													onChange={
+														props.view.canRename
+															? (name) => props.onRename?.(name)
+															: undefined
+													}
+													autoEdit={takeNameNext()}
+												/>
+											</Show>
+										</ReservedWidth>
+									</NameType>
 									<IconOnlyButton
 										aria-label={props.labels.choose}
 										title={props.labels.choose}
