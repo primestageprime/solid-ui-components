@@ -60,8 +60,15 @@ const keepThemeLast = (): void => {
   moveThemeTagsLast();
   if (headObserver !== null || typeof MutationObserver === "undefined") return;
   headObserver = new MutationObserver((records) => {
+    // Only an added STYLESHEET can override the theme. A <script> or <meta>
+    // landing after it changes nothing, so the tags stay where they are.
     const foreign = records.some((r) =>
-      [...r.addedNodes].some((n) => !isThemeTag(n)),
+      [...r.addedNodes].some(
+        (n) =>
+          (n instanceof HTMLStyleElement ||
+            (n instanceof HTMLLinkElement && n.rel === "stylesheet")) &&
+          !isThemeTag(n),
+      ),
     );
     if (foreign) moveThemeTagsLast();
   });
