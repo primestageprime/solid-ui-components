@@ -9,3 +9,5 @@ export type {
 	TabTrayTab,
 } from "./TabTray";
 export { createTabTray, TAB_TRAY_BAR_HEIGHT, trayTint } from "./TabTray";
+export { TrayPinnedBox } from "./pinnedBox";
+export type { TrayPinnedBoxProps } from "./pinnedBox";

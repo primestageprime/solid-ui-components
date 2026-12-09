@@ -2,7 +2,11 @@
 // its own colour that opens into the tray. Shown with the six builders and a
 // Compare lead tab, as the Thorcasting builder sub-header uses it.
 import { type Component, createSignal } from "solid-js";
-import { TabTray, type TabTrayTab } from "../../src/components/TabTray";
+import {
+	TabTray,
+	type TabTrayTab,
+	TrayPinnedBox,
+} from "../../src/components/TabTray";
 import { MutedBody, SectionTitle, TextBody } from "../../src/components/Text";
 
 const lead: readonly TabTrayTab[] = [
@@ -41,6 +45,16 @@ export const TabTrayShowcase: Component = () => {
 						onChange={setValue}
 						summary={<>{labelOf(value())} · $434k/yr</>}
 					>
+						<TrayPinnedBox
+							color={
+								[...lead, ...builders].find((tab) => tab.id === value())
+									?.color ?? "#94a3b8"
+							}
+						>
+							<TextBody>
+								A TrayPinnedBox: a sticky header in the tray's own tint.
+							</TextBody>
+						</TrayPinnedBox>
 						<TextBody>The {labelOf(value())} builder's cards go here.</TextBody>
 						<TextBody>The tray fills the remaining height.</TextBody>
 					</TabTray>
