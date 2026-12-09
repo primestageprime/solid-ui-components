@@ -657,10 +657,11 @@ export const CompactDropdown = createDropdown({
   subtle: false,
 });
 
-/** Title-size framed picker: a 44px frame with 8px corners, for a combo whose
- *  name is the page title (DirtyComboBox `size="title"`). The slot draws the
- *  title type itself (DisplayTitleText). */
+/** Title-size picker: a plain page title that shows its 44px frame (8px
+ *  corners) and the accent tint only on hover, from the `--subtle` modifier.
+ *  For a combo whose name is the page title (DirtyComboBox `size="title"`).
+ *  The slot draws the title type itself (DisplayTitleText). */
 export const TitleDropdown = createDropdown({
   size: "title",
-  subtle: false,
+  subtle: true,
 });

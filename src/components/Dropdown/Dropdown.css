@@ -330,36 +330,14 @@
   max-width: 320px;
 }
 
-/* Title size: the frame of a combo whose name is the page title. 44px tall
-   with 8px corners, in AND out of a sub-header. The selector is (0,3,0) and
-   comes last, so it beats the sub-header's 28px rule. The slot's content
-   draws the title type (DisplayTitleText), so the caret and the buttons keep
-   their own size. */
+/* Title size: a combo whose name is the page title. 44px tall with 8px
+   corners, in AND out of a sub-header. The selector is (0,3,0) and comes
+   last, so it beats the sub-header's 28px rule. The title variant is also
+   `--subtle`, so the frame and the accent tint show only on hover. The
+   slot's content draws the title type (DisplayTitleText). */
 .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger,
 [data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger {
   box-sizing: border-box;
   height: 44px;
   border-radius: 8px;
-}
-/* Outside a sub-header the frame pads as `sm` does. Inside one, the
-   sub-header's slot rules (more specific) set the padding. */
-.sui-dropdown--title .sui-dropdown__trigger {
-  padding: 0 8px;
-}
-/* The title is plain text, not a boxed control (owner, 2026-12-09): no border
-   and no fill. Hover fills it, so it still reads as a menu. */
-.sui-dropdown.sui-dropdown--title .sui-dropdown__trigger,
-[data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger,
-[data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger.sui-dropdown__trigger--slot:not(:has(.sui-btn--ghost)) {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-  /* The frame shows only on hover, so the text, not the frame, lines up
-     with the page edge. */
-  padding-inline: 10px;
-  margin-left: -10px;
-}
-.sui-dropdown.sui-dropdown--title .sui-dropdown__trigger:hover,
-[data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger:hover {
-  background: var(--sui-bg-hover, rgba(255, 255, 255, 0.06));
 }
