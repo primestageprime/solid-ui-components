@@ -69,6 +69,9 @@
     },
     "src/components/SvgMarks/HatchPattern.tsx": {
       "color": "SVG mark paint handed in by the caller — colour is data under the box contract (ADR 0003 data-driven paint; ADR 0010 marks)."
+    },
+    "src/components/FolderTab/FolderTab.tsx": {
+      "color": "The tab's caller-owned identity colour (a builder's colour), data-driven paint (ADR 0003)."
     }
   }
 }
