@@ -1,0 +1,1 @@
+- **`SmallThemedNumberInput`** — new `ThemedNumberInput` variant with `size: "sm"` baked, so a call site never passes the size. The `ThemedNumberInput` JSDoc example now uses it.
