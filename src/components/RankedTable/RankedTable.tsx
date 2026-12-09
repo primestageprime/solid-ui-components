@@ -15,6 +15,10 @@
 //
 // The title is the row's one button and its hit area covers the row, so the
 // row opens from anywhere without nesting the trailing controls inside it.
+// With `onRename` the title is an EditableTitle (double click edits, the
+// file-list idiom) and a separate screen-reader-named button covers the row.
+// With `onRemove` a sixth column holds an x per row, shown on hover or
+// focus-within only, in the row's own colour, with no visible text.
 //
 // NO curried variant — every prop is data or a callback (the SortableList
 // exemption).
@@ -33,6 +37,7 @@ import {
 import { find, map } from "../../fn";
 import { createDragScope, type DragScope } from "../../hooks/createDragScope";
 import { DragLabel } from "../DragLabel/DragLabel";
+import { EditableTitle } from "../EditableTitle/EditableTitle";
 import {
   BOARD_CARD,
   type BoardCardDrop,
@@ -77,6 +82,13 @@ export interface RankedTableProps<T> {
   onMove: (move: RankMove) => void;
   /** Open the row's details. Without it the title is plain text. */
   onOpen?: (id: string) => void;
+  /** Take the row out. Adds an x at the row end, visible on hover or
+   *  focus-within, named "Remove <title>" for assistive tech only. */
+  onRemove?: (id: string) => void;
+  /** Rename in place: a double click on the title opens an inline editor, a
+   *  single click still opens the row. Called on Enter or blur with the new
+   *  title; Escape cancels. */
+  onRename?: (id: string, title: string) => void;
   /** Accessible name of the table. */
   label: string;
   /** Shown when there are no rows. */
@@ -86,6 +98,12 @@ export interface RankedTableProps<T> {
   /** Share a drag with other zones, e.g. a board. Default: the table's own. */
   drag?: DragScope;
 }
+
+const Cross = () => (
+  <svg viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M2 2l8 8M10 2l-8 8" />
+  </svg>
+);
 
 const Grip = () => (
   <svg viewBox="0 0 12 14" aria-hidden="true">
@@ -190,6 +208,7 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
     <div
       ref={root}
       class="sui-ranked-table"
+      classList={{ "sui-ranked-table--removable": !!props.onRemove }}
       data-drop-card={target() === BOARD_CARD ? "" : undefined}
     >
       <table aria-label={props.label}>
@@ -200,6 +219,11 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
             <th scope="col">{props.headers.title}</th>
             <th scope="col">{props.headers.status}</th>
             <th scope="col">{props.headers.trailing}</th>
+            <Show when={props.onRemove}>
+              <th scope="col" class="sui-ranked-table__remove-head">
+                <span class="sui-ranked-table__sr">Remove</span>
+              </th>
+            </Show>
           </tr>
         </thead>
         <tbody ref={body}>
@@ -248,14 +272,55 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
                   </td>
                   <td class="sui-ranked-table__lead">{props.lead(item())}</td>
                   <td class="sui-ranked-table__title">
-                    <Show when={props.onOpen} fallback={<span>{title()}</span>}>
-                      <button
-                        type="button"
-                        aria-haspopup="dialog"
-                        onClick={() => props.onOpen?.(id)}
+                    <Show
+                      when={props.onRename}
+                      fallback={
+                        <Show
+                          when={props.onOpen}
+                          fallback={<span>{title()}</span>}
+                        >
+                          <button
+                            type="button"
+                            aria-haspopup="dialog"
+                            onClick={() => props.onOpen?.(id)}
+                          >
+                            {title()}
+                          </button>
+                        </Show>
+                      }
+                    >
+                      {/* The editable text sits above the row-wide open
+                          button, so a double click reaches it; its single
+                          click opens the row by hand, since the button is a
+                          sibling, not an ancestor. A click inside the editor
+                          stays there. */}
+                      {/* biome-ignore lint/a11y/noStaticElementInteractions: the span only relays a pointer click to onOpen; the keyboard route is the sibling Open button. */}
+                      {/* biome-ignore lint/a11y/useKeyWithClickEvents: same; the Open button is the keyboard control. */}
+                      <span
+                        class="sui-ranked-table__rename"
+                        onClick={(e) => {
+                          if ((e.target as HTMLElement).closest("input")) return;
+                          props.onOpen?.(id);
+                        }}
                       >
-                        {title()}
-                      </button>
+                        <EditableTitle
+                          title={title()}
+                          editTrigger="doubleClick"
+                          onChange={(t) => props.onRename?.(id, t)}
+                        />
+                      </span>
+                      <Show when={props.onOpen}>
+                        <button
+                          type="button"
+                          class="sui-ranked-table__open"
+                          aria-haspopup="dialog"
+                          onClick={() => props.onOpen?.(id)}
+                        >
+                          <span class="sui-ranked-table__sr">
+                            Open {title()}
+                          </span>
+                        </button>
+                      </Show>
                     </Show>
                     <Show when={props.done?.(item())}>
                       <span class="sui-ranked-table__sr">, done</span>
@@ -270,6 +335,17 @@ export function RankedTable<T>(props: RankedTableProps<T>): JSX.Element {
                   <td class="sui-ranked-table__trailing">
                     {props.trailing(item())}
                   </td>
+                  <Show when={props.onRemove}>
+                    <td class="sui-ranked-table__remove">
+                      <button
+                        type="button"
+                        aria-label={`Remove ${title()}`}
+                        onClick={() => props.onRemove?.(id)}
+                      >
+                        <Cross />
+                      </button>
+                    </td>
+                  </Show>
                 </tr>
               );
             }}

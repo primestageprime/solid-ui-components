@@ -37,6 +37,10 @@
   padding: var(--sui-space-2);
   border-bottom: var(--sui-space-px) solid var(--sui-border);
 }
+/* With onRemove a sixth, narrow column holds the x. */
+.sui-ranked-table--removable .sui-ranked-table__grid {
+  grid-template-columns: 44px 120px minmax(0, 1fr) 200px 190px 28px;
+}
 .sui-ranked-table__head .sui-ranked-table__grid {
   padding-top: 0;
   font-family: var(--sui-font-mono);
@@ -141,6 +145,16 @@
   outline: var(--sui-space-0-5) solid var(--sui-border-focus);
   outline-offset: calc(-1 * var(--sui-space-0-5));
 }
+/* With onRename: the title is an EditableTitle above a row-wide Open button. */
+.sui-ranked-table__rename {
+  position: relative;
+  z-index: 1;
+}
+.sui-ranked-table__open {
+  /* No visible text of its own: the shared ::after hit area is the row. */
+  width: 0;
+  height: 0;
+}
 .sui-ranked-table__row--done .sui-ranked-table__title {
   color: var(--sui-text-muted);
 }
@@ -167,6 +181,54 @@
   pointer-events: auto;
 }
 
+/* The x: the row's own colour, no box, seen only while the row is hovered or
+   holds focus (and always where there is no hover to wait for). */
+.sui-ranked-table__remove {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+.sui-ranked-table__remove button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sui-radius-sm);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.sui-ranked-table__remove button svg {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sui-ranked-table__row:hover .sui-ranked-table__remove button,
+.sui-ranked-table__row:focus-within .sui-ranked-table__remove button {
+  opacity: 1;
+}
+.sui-ranked-table__remove button:hover {
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-ranked-table__remove button:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: calc(-1 * var(--sui-space-0-5));
+}
+@media (hover: none) {
+  .sui-ranked-table__remove button {
+    opacity: 1;
+  }
+}
+
 .sui-ranked-table__empty {
   margin: 0;
   padding: var(--sui-space-4) var(--sui-space-2);
@@ -191,6 +253,16 @@
       "rank lead title"
       ". status status"
       ". trailing trailing";
+  }
+  .sui-ranked-table--removable .sui-ranked-table__grid {
+    grid-template-columns: 44px auto minmax(0, 1fr) 28px;
+    grid-template-areas:
+      "rank lead title remove"
+      ". status status status"
+      ". trailing trailing trailing";
+  }
+  .sui-ranked-table__remove {
+    grid-area: remove;
     gap: var(--sui-space-1-5) var(--sui-space-2);
     padding-inline: var(--sui-space-1);
   }

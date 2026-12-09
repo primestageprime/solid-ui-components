@@ -1,5 +1,7 @@
 // RankedTable: rows ranked by dragging the handle or with Up and Down on it.
-// The same rows at full width and in a 360px box, where they stack.
+// The same rows at full width and in a 360px box, where they stack. The first
+// list also renames (double click the title) and removes (the x at the row end,
+// seen on hover or focus).
 import { type Component, createSignal, For } from "solid-js";
 import {
   applyRankMove,
@@ -42,7 +44,9 @@ export const RankedTableShowcase: Component = () => {
   const move = (m: RankMove) => setRows(applyRankMove(rows().map((r) => r.id), m).map(byId));
   const setPerson = (id: string, name: string, state: AssigneeState) =>
     setRows(rows().map((r) => (r.id === id ? { ...r, people: { ...r.people, [name]: state } } : r)));
-  const Demo: Component<{ label: string; items: Obligation[] }> = (props) => (
+  const rename = (id: string, title: string) => setRows(rows().map((r) => (r.id === id ? { ...r, title } : r)));
+  const remove = (id: string) => setRows(rows().filter((r) => r.id !== id));
+  const Demo: Component<{ label: string; items: Obligation[]; edit?: boolean }> = (props) => (
     <RankedTable
       label={props.label}
       items={props.items}
@@ -65,6 +69,8 @@ export const RankedTableShowcase: Component = () => {
       attention={(r) => r.status === "Needs an owner"}
       onMove={move}
       onOpen={setOpened}
+      onRename={props.edit ? rename : undefined}
+      onRemove={props.edit ? remove : undefined}
       emptyLabel="No obligations"
     />
   );
@@ -73,7 +79,7 @@ export const RankedTableShowcase: Component = () => {
       <div class="example-group">
         <SectionTitle>RankedTable</SectionTitle>
         <MutedBody>Opened: {opened()}</MutedBody>
-        <Demo label="Obligations" items={rows()} />
+        <Demo label="Obligations" items={rows()} edit />
       </div>
       <div class="example-group">
         <SectionTitle>Filtered: ranks stay those of the whole list</SectionTitle>

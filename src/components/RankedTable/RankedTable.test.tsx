@@ -46,7 +46,14 @@ const layOut = (root: HTMLElement) => {
   });
 };
 
-const mount = (over: { onOpen?: (id: string) => void; items?: Row[] } = {}) => {
+const mount = (
+  over: {
+    onOpen?: (id: string) => void;
+    onRemove?: (id: string) => void;
+    onRename?: (id: string, title: string) => void;
+    items?: Row[];
+  } = {},
+) => {
   const [items, setItems] = createSignal(over.items ?? ROWS);
   const onPerson = vi.fn();
   const onMove = vi.fn((move: RankMove) =>
@@ -77,6 +84,8 @@ const mount = (over: { onOpen?: (id: string) => void; items?: Row[] } = {}) => {
       attention={(r) => r.status === "Needs an owner"}
       onMove={onMove}
       onOpen={over.onOpen}
+      onRemove={over.onRemove}
+      onRename={over.onRename}
       emptyLabel="No obligations"
     />
   ));
@@ -232,5 +241,50 @@ describe("RankedTable", () => {
     expect(queryByRole("button", { name: "Report" })).toBeNull();
     expect(getByText("Report")).toBeTruthy();
     expect(mount({ items: [] }).getByText("No obligations")).toBeTruthy();
+  });
+
+  it("without onRemove there is no x; with it each row ends in one that removes only that row", () => {
+    expect(mount().queryByRole("button", { name: /^Remove/ })).toBeNull();
+    const onRemove = vi.fn();
+    const onOpen = vi.fn();
+    const { getAllByRole, getByRole, container } = mount({ onRemove, onOpen });
+    expect(getAllByRole("button", { name: /^Remove/ })).toHaveLength(3);
+    const x = getByRole("button", { name: "Remove Sync" });
+    // No visible text or tooltip: the name is for assistive tech only.
+    expect(x.textContent?.trim()).toBe("");
+    expect(x.getAttribute("title")).toBeNull();
+    fireEvent.click(x);
+    expect(onRemove).toHaveBeenCalledWith("b");
+    expect(onOpen).not.toHaveBeenCalled();
+    expect(container.querySelector("button button")).toBeNull();
+    expect(container.querySelector(".sui-ranked-table")?.className).toContain(
+      "sui-ranked-table--removable",
+    );
+  });
+
+  it("with onRename a double click on the title edits it in place; a single click still opens the row", () => {
+    const onRename = vi.fn();
+    const onOpen = vi.fn();
+    const { getByText, getByRole, container } = mount({ onRename, onOpen });
+    fireEvent.click(getByText("Report"));
+    expect(onOpen).toHaveBeenCalledWith("c");
+    expect(getByRole("button", { name: "Open Report" })).toBeTruthy();
+    fireEvent.dblClick(getByText("Report"));
+    const input = container.querySelector("input") as HTMLInputElement;
+    expect(input).toBeTruthy();
+    fireEvent.input(input, { target: { value: "Quarterly report" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onRename).toHaveBeenCalledWith("c", "Quarterly report");
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    expect(container.querySelector("button input")).toBeNull();
+  });
+
+  it("onRename without onOpen: the title edits, and a single click opens nothing", () => {
+    const onRename = vi.fn();
+    const { getByText, queryByRole, container } = mount({ onRename });
+    fireEvent.click(getByText("Report"));
+    expect(queryByRole("button", { name: /^Open/ })).toBeNull();
+    fireEvent.dblClick(getByText("Report"));
+    expect(container.querySelector("input")).toBeTruthy();
   });
 });
