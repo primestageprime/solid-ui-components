@@ -8,8 +8,9 @@
 // as its fill, a 2px line in its colour along its top and 1px lines down its
 // sides, and NO bottom line, so it opens into the tray below it.
 //
-// The tab is 40px tall. The active tab is 1px taller, so it covers the 1px
-// line under the bar and the bar line breaks where the tab opens.
+// The tab and the active tab are both 40px tall. The active tab paints over
+// the bar's bottom line, so the bar line breaks where the tab opens, and its
+// side lines end on that line.
 //
 // The colour reaches the CSS through one custom property,
 // `--sui-folder-tab-color` (the data-driven paint bridge). No motion: no

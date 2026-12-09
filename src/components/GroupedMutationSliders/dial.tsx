@@ -239,9 +239,10 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
           <NowrapLabel>{props.entity.label}</NowrapLabel>
         </PressableLabelButton>
       </Show>
-      {/* The runs. `FillStretchRow` is the same `sm`-gap (8px) fill chain the
-          ROW uses, which is why `slotFor` is exactly N dial slots and not a
-          second constant that can drift out of step with the Layout variant. */}
+      {/* The runs. `FillStretchRow` (`GrowStretchRow` when filling) is the
+          same `sm`-gap (8px) chain the ROW uses, which is why `slotFor` is
+          exactly N dial slots and not a second constant that can drift out of
+          step with the Layout variant. */}
       <Dynamic component={runRow()} role="group" aria-label={props.entity.label}>
         <Index each={props.runs}>
           {(run) => (

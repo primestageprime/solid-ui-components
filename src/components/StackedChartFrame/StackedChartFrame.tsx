@@ -19,9 +19,9 @@
 // The upper body keeps 10px of bottom padding so the y-axis labels at the
 // bottom of the upper chart never touch the rule.
 //
-// Both titles are 14px / 600 — the sub-header-era page's title size. ChartFrame's
-// own title is 18px and stays so; this frame sets its own through a curried
-// Text. Without `lower` it is a single fill chart card.
+// Both titles are ChartFrame's own title type, TextTitle (18px / 600), so
+// every chart card title is one size (owner, 2026-12-09). Without `lower` it
+// is a single fill chart card.
 //
 // Reuses ChartFrame's header pieces: FullscreenBox (the toggle keeps the
 // charts mounted), ButtonGroup + IconOnlyButton + Icon, and the ChartTitleRow /
@@ -78,10 +78,6 @@ export interface StackedChartFrameProps {
   height?: number | "fill";
 }
 
-/** Both titles: ChartFrame's own title type, 18px weight 600, so every chart
- *  card title is one size (owner, 2026-12-09: "the font size should be the
- *  same in the chart titles across the application"). */
-const StackedTitle = TextTitle;
 
 const ButtonIcon = createIcon({ variant: "outline", size: "sm" });
 
@@ -147,9 +143,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       <Dynamic component={Card()} data-stacked-chart-frame="">
         <HeaderRow>
           <ChartTitleRow>
-            <StackedTitle data-stacked-title="upper">
-              {props.title}
-            </StackedTitle>
+            <TextTitle data-stacked-title="upper">{props.title}</TextTitle>
             <ClusterRow>
               {props.actions}
               <ButtonGroup>
@@ -175,9 +169,9 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
               <Rule data-stacked-rule="" />
               <HeaderRow>
                 <ChartTitleRow>
-                  <StackedTitle data-stacked-title="lower">
+                  <TextTitle data-stacked-title="lower">
                     {lower().title}
-                  </StackedTitle>
+                  </TextTitle>
                   <Show when={lower().actions}>
                     <ClusterRow>{lower().actions}</ClusterRow>
                   </Show>
