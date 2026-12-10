@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **`Markdown` renders links, images, GFM tables, fenced code and strikethrough** (diddit #4861). Links take `http`, `https` or a relative URL (`/`, `#`, `./`); any other scheme or a protocol-relative URL stays text, and absolute links open in a new tab with `rel="noopener noreferrer"`. Images render from a relative path, or from an absolute URL whose origin is in the new optional **`imageOrigins`** prop (also `renderMarkdownHtml(source, { imageOrigins })`); `alt` is kept and `loading="lazy"` set. Tables honour alignment colons through `data-align`; fenced code keeps its contents verbatim with a `language-x` class; `~~x~~` is `<del>`. The source is still escaped first, so raw HTML is always text. Additive: existing output is unchanged, no new dependency.
+
 ## 0.287.0 — 2026-12-04
 
 ### Fixed
