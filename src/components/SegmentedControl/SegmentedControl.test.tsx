@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { render, fireEvent } from "@solidjs/testing-library";
-import { SegmentedControl, createSegmentedControl } from "./index";
+import { SegmentedControl, SmallSegmentedControl, createSegmentedControl } from "./index";
 import type { SegmentOption } from "./index";
 
 const OPTS: SegmentOption[] = [
@@ -507,5 +507,11 @@ describe("SegmentedControl size", () => {
     const sm = render(() => <SegmentedControl options={OPTS} value="auto" size="sm" />);
     expect(sm.container.querySelector(".sui-segmented.sui-segmented--sm")).toBeTruthy();
     expect(sm.container.querySelector(".sui-segmented--xs")).toBeNull();
+  });
+
+  it("SmallSegmentedControl bakes the sm size and keeps options as data", () => {
+    const sm = render(() => <SmallSegmentedControl options={OPTS} value="auto" aria-label="Mode" />);
+    expect(sm.container.querySelector(".sui-segmented.sui-segmented--sm")).toBeTruthy();
+    expect(sm.container.querySelectorAll('[role="radio"]').length).toBe(OPTS.length);
   });
 });

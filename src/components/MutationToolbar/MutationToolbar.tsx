@@ -2,7 +2,8 @@
 // Tags: shows:toolbar, shows:button, shows:date, does:submit, does:pick, data:schedule, role:toolbar
 // a title, the as-of chips that pick which change is being edited, and the
 // panel's actions. Composes ChartTitleRow / ClusterRow (Layout), TextTitle /
-// NoteText (Atomic), SegmentedControl and Tooltip (Atomic), the Buttons and Icon —
+// NoteText (Atomic), SmallSegmentedControl (the 28px chips, so they fit the 30px
+// title row) and Tooltip (Atomic), the Buttons and Icon —
 // every one Depth 1, so this is Depth 2 and owns no CSS.
 //
 // WHY IT EXISTS: the Scenario Board and Hourly Board benches built this row by
@@ -36,7 +37,7 @@ import {
 } from "../Button";
 import { Icon } from "../Icon";
 import { ChartTitleRow, ClusterRow } from "../Layout";
-import { SegmentedControl } from "../SegmentedControl";
+import { SmallSegmentedControl } from "../SegmentedControl";
 import { NoteText, TextTitle } from "../Text";
 import { Tooltip } from "../Tooltip";
 
@@ -124,7 +125,7 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
     <ChartTitleRow>
       <TextTitle>{props.title}</TextTitle>
       <Show when={props.changes.length > 0} fallback={<NoteText>{props.emptyNote}</NoteText>}>
-        <SegmentedControl
+        <SmallSegmentedControl
           options={map(
             (change: MutationToolbarChange) => ({
               value: change.id,
@@ -137,8 +138,6 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
           onValueChange={props.onSelect}
           onRemove={props.onRemove}
           aria-label={labels().chips}
-          // SMALL, so the chips fit the one chart-title row height (owner, 2026-12-09).
-          size="sm"
         />
       </Show>
       <ClusterRow>
