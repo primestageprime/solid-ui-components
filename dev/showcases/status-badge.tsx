@@ -16,6 +16,7 @@ import { StatusChipDisplay } from "../../src/components/Badge/StatusChipDisplay"
 import { BaselineDot } from "../../src/components/Badge/BaselineDot";
 import { ScenarioDot } from "../../src/components/Badge/ScenarioDot";
 import { ScenarioGlyph } from "../../src/components/Badge/ScenarioGlyph";
+import { ScenarioBadge } from "../../src/components/Badge/ScenarioBadge";
 import { TextBody, TextSublabel } from "../../src/components/Text";
 import {
   ClusterRow,
@@ -163,6 +164,17 @@ export const StatusBadgeShowcase: Component = () => {
               </ClusterRow>
             )}
           </For>
+          <TextSublabel>
+            ScenarioBadge — a scenario named in a page sub-header: a 22px round
+            outline pill, not a control.
+          </TextSublabel>
+          <ClusterRow>
+            <For each={SCENARIOS}>
+              {(sc) => (
+                <ScenarioBadge color={sc.color} shape={sc.shape} label={sc.name} />
+              )}
+            </For>
+          </ClusterRow>
         </NarrowStack>
       </div>
 

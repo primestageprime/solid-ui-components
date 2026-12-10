@@ -7,6 +7,9 @@
     "src/components/Badge/ScenarioGlyph.tsx": {
       "color": "Scenario's caller-owned accent identity colour (ADR 0003)."
     },
+    "src/components/Badge/ScenarioBadge.tsx": {
+      "color": "Scenario's caller-owned accent identity colour, passed to its ScenarioGlyph (ADR 0003)."
+    },
     "src/components/Cell/Cell.tsx": {
       "color": "Caller/data-driven cell text colour (ADR 0003 data-driven paint)."
     },
