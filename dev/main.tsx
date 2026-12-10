@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { TooltipIconButtonShowcase } from "./showcases/tooltip-icon-button";
 import { TabTrayShowcase } from "./showcases/tab-tray";
 import { FolderTabShowcase } from "./showcases/folder-tab";
 import { FoldingSegmentedControlShowcase } from "./showcases/folding-segmented-control";
@@ -1679,6 +1680,12 @@ const items: Item[] = [
     id: "tab-tray",
     label: "TabTray",
     component: TabTrayShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tooltip-icon-button",
+    label: "TooltipIconButton",
+    component: TooltipIconButtonShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

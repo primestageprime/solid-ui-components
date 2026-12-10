@@ -3,7 +3,7 @@
 // Tags: shows:field, shows:menu, shows:status, does:select, does:edit, data:enum, role:control
 // Owns no CSS. Composes CompactDropdown (trigger slot + itemAction +
 // onItemDelete + DropdownFitLabel), SlideReveal, ReservedWidth, TagPill,
-// TextSublabel, DisplayTitleText, Icon,
+// TextSublabel, DisplayTitleText, Icon, Tooltip, TooltipIconButton,
 // the SmallGhostButton / IconOnlyButton / SmallButton / SmallPrimaryButton
 // curried variants, VerticalDivider and the ClusterRow / TightClusterRow /
 // LooseClusterRow Layout variants. The prop interfaces live in ./props.ts and
@@ -71,6 +71,8 @@ import {
 import { ReservedWidth } from "../ReservedWidth";
 import { SlideReveal } from "../SlideReveal";
 import { DisplayTitleText, TextSublabel } from "../Text";
+import { Tooltip } from "../Tooltip";
+import { TooltipIconButton } from "../TooltipIconButton";
 import { type ActionsProps, ResetCreateSlot, TitleActions } from "./actions";
 import {
 	DIRTY_COMBO_NONE_ID,
@@ -199,13 +201,11 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 	// Nor does "None": it is not an item.
 	const DeleteAction: Component<DropdownItemActionProps> = (row) => (
 		<Show when={isDeletable(row.item.id)}>
-			<IconOnlyButton
-				aria-label={props.labels.deleteItem(row.item.label)}
-				title={props.labels.deleteItem(row.item.label)}
+			<TooltipIconButton
+				icon="trash"
+				label={props.labels.deleteItem(row.item.label)}
 				onClick={() => props.onDelete(row.item.id)}
-			>
-				<Icon name="trash" size="sm" />
-			</IconOnlyButton>
+			/>
 		</Show>
 	);
 
@@ -314,30 +314,35 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 											</Show>
 										</ReservedWidth>
 									</NameType>
-									<IconOnlyButton
-										aria-label={props.labels.choose}
-										title={props.labels.choose}
-										onClick={state.toggle}
-									>
-										<Icon
-											name={state.open ? "chevron-up" : "chevron-down"}
-											size="xs"
-										/>
-									</IconOnlyButton>
+									{/* An xs caret, so not TooltipIconButton (sm): a
+									    SUI Tooltip names it, never a native title. */}
+									<Tooltip content={props.labels.choose} triggerAs="span">
+										<IconOnlyButton
+											aria-label={props.labels.choose}
+											onClick={state.toggle}
+										>
+											<Icon
+												name={state.open ? "chevron-up" : "chevron-down"}
+												size="xs"
+											/>
+										</IconOnlyButton>
+									</Tooltip>
 								</TightClusterRow>
 							</Show>
 <Show when={!isTitle()}>
 							<SlideReveal when={props.view.canSave}>
 								<TightClusterRow>
 									<VerticalDivider />
-									<IconOnlyButton
-										aria-label={saveLabel()}
-										title={saveLabel()}
-										aria-busy={saving() !== "idle"}
-										onClick={save}
-									>
-										<Icon name={saveIcon()} size="sm" />
-									</IconOnlyButton>
+									{/* Carries aria-busy, so not TooltipIconButton. */}
+									<Tooltip content={saveLabel()} triggerAs="span">
+										<IconOnlyButton
+											aria-label={saveLabel()}
+											aria-busy={saving() !== "idle"}
+											onClick={save}
+										>
+											<Icon name={saveIcon()} size="sm" />
+										</IconOnlyButton>
+									</Tooltip>
 								</TightClusterRow>
 							</SlideReveal>
 						</Show>

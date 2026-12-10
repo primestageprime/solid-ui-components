@@ -2,11 +2,12 @@
 // (TitleActions) and the md reset/create slot after the combo
 // (ResetCreateSlot). Both read one ActionsProps that the body derives.
 import { type Component, Show } from "solid-js";
-import { IconOnlyButton, SmallButton, SmallPrimaryButton } from "../Button";
+import { SmallButton, SmallPrimaryButton } from "../Button";
 import { VerticalDivider } from "../Divider";
 import { Icon } from "../Icon";
 import { TightClusterRow } from "../Layout";
 import { SlideReveal } from "../SlideReveal";
+import { TooltipIconButton } from "../TooltipIconButton";
 import type { DirtyComboView } from "./dirtyComboModel";
 import type { DirtyComboBoxLabels } from "./props";
 
@@ -62,13 +63,11 @@ export const TitleActions: Component<ActionsProps> = (props) => (
 export const ResetCreateSlot: Component<ActionsProps> = (props) => {
 	const ResetButton = () => (
 		<SlideReveal when={props.view.canReset && !props.spinning}>
-			<IconOnlyButton
-				aria-label={props.labels.reset}
-				title={props.labels.reset}
+			<TooltipIconButton
+				icon="undo"
+				label={props.labels.reset}
 				onClick={props.reset}
-			>
-				<Icon name="undo" size="sm" />
-			</IconOnlyButton>
+			/>
 		</SlideReveal>
 	);
 	return (
@@ -91,13 +90,11 @@ export const ResetCreateSlot: Component<ActionsProps> = (props) => {
 					<VerticalDivider />
 				</Show>
 				<SlideReveal when={props.view.canCreate && !props.spinning}>
-					<IconOnlyButton
-						aria-label={props.labels.create}
-						title={props.labels.create}
+					<TooltipIconButton
+						icon="plus"
+						label={props.labels.create ?? ""}
 						onClick={props.create}
-					>
-						<Icon name="plus" size="sm" />
-					</IconOnlyButton>
+					/>
 				</SlideReveal>
 			</TightClusterRow>
 		</Show>

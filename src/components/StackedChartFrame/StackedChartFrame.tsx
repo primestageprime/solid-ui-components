@@ -24,7 +24,7 @@
 // is a single fill chart card.
 //
 // Reuses ChartFrame's header pieces: FullscreenBox (the toggle keeps the
-// charts mounted), ButtonGroup + IconOnlyButton + Icon, and the ChartTitleRow /
+// charts mounted), ButtonGroup + TooltipIconButton, and the ChartTitleRow /
 // ClusterRow header rows.
 // ============================================
 import {
@@ -36,11 +36,9 @@ import {
   mergeProps,
 } from "solid-js";
 import { Dynamic } from "solid-js/web";
-import { IconOnlyButton } from "../Button";
 import { ButtonGroup } from "../ButtonGroup";
 import { createDivider } from "../Divider";
 import { FillFullscreenBox, FullscreenBox } from "../FullscreenBox";
-import { createIcon } from "../Icon";
 import {
   ChartTitleRow,
   ClusterRow,
@@ -50,6 +48,7 @@ import {
 } from "../Layout";
 import { createSurface } from "../Surface";
 import { TextTitle } from "../Text";
+import { TooltipIconButton } from "../TooltipIconButton";
 
 /** The upper and lower body shares of the card's height. */
 export type StackedWeights = readonly [number, number];
@@ -77,9 +76,6 @@ export interface StackedChartFrameProps {
   /** px, or `"fill"` to take a parent of definite height. Default `"fill"`. */
   height?: number | "fill";
 }
-
-
-const ButtonIcon = createIcon({ variant: "outline", size: "sm" });
 
 /** A rule between the two charts: the subtle border token, 1px. */
 const Rule = createDivider({ spacing: "sm" });
@@ -147,15 +143,11 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
             <ClusterRow>
               {props.actions}
               <ButtonGroup>
-                <IconOnlyButton
+                <TooltipIconButton
+                  icon={fullscreen() ? "fullscreen-exit" : "fullscreen"}
+                  label={name()}
                   onClick={() => setFullscreen(!fullscreen())}
-                  aria-label={name()}
-                  title={name()}
-                >
-                  <ButtonIcon
-                    name={fullscreen() ? "fullscreen-exit" : "fullscreen"}
-                  />
-                </IconOnlyButton>
+                />
               </ButtonGroup>
             </ClusterRow>
           </ChartTitleRow>
