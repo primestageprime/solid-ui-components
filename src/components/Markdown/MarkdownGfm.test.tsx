@@ -82,6 +82,16 @@ describe("tables", () => {
     const html = md("| a | b |\n|---|---|\n| `x|y` | c \\| d |");
     expect(html).toContain("<td><code>x|y</code></td><td>c | d</td>");
   });
+  it("a separator needs only one dash per column, as GFM allows", () => {
+    const html = md("| a | b |\n|-|--:|\n| 1 | 2 |");
+    expect(html).toContain("<table>");
+    expect(html).toContain('<th>a</th><th data-align="right">b</th>');
+    expect(md("| a |\n|:-:|\n| 1 |")).toContain('<td data-align="center">1</td>');
+    expect(md("x | y\n-|-\n1 | 2")).toContain("<table>");
+  });
+  it("a list item under a pipe line is not a separator", () => {
+    expect(md("a | b\n- item")).not.toContain("<table>");
+  });
   it("a pipe line without a separator row is just a paragraph", () => {
     expect(md("a | b")).toContain("<p>a | b</p>");
   });
