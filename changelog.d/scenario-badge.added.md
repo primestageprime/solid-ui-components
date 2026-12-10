@@ -1,1 +1,0 @@
-- **`ScenarioBadge`** (Badge): a scenario as a 22px round outline pill with a hollow `ScenarioGlyph` and its name. It is a badge, not a control. Props: `color`, `shape`, `label`.

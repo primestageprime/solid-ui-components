@@ -1,1 +1,0 @@
-- **`DirtyComboBox`** `size="title"`: the title is plain text. The frame and the accent tint show only on hover (`TitleDropdown` is now `subtle`). ✓ ↺ + stand beside the title as three separate 28px buttons, ✓ the primary one.

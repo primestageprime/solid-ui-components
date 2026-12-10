@@ -1,1 +1,0 @@
-`NavLink` takes `disabled`: it draws grayed, drops its `href` and ignores a click. `PopoverMenuItem` takes `disabled` and `description` (a muted second line). `OverflowNavItem` takes `disabled` and `disabledReason`: inline, the reason is a tooltip on the grayed tab; in the overflow menu, it is the grayed row's second line.

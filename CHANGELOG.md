@@ -2,6 +2,65 @@
 
 ## Unreleased
 
+## 0.288.0 — 2026-12-10
+
+### Added
+
+- **`DirtyComboBox`** — `hideReference` leaves out the `[reference] versus` lead, so the picker stands alone in a row that already names its purpose (e.g. "Payroll for"). Opt-in.
+- **`DirtyComboBox` `hug`** — holds no invisible room for the dirty-state buttons, so what follows the combo sits against it.
+- **`Dropdown` `size="title"`** and the curried **`TitleDropdown`** (`size: "title"`, `subtle`): a 44px trigger frame with 8px corners that holds a page-title name. The frame shows on hover. **`DirtyComboBox` `size="title"`** uses it to show the selected name as the page title.
+- **`EllipsizedSubtleDropdown`**: a subtle `Dropdown` whose trigger stops at 360px, shrinks inside a row and ends its label in an ellipsis. It replaces consumer CSS that reached into `.sui-dropdown__trigger` and `.sui-dropdown__label`.
+- **`createFillFramedGroupedMutationSliders`** — new `GroupedMutationSliders` factory with `entityFrame: ItemTintSurface` and `fill: true` baked. The consumer states only its axes and words.
+- **`ShrinkCardRow`** and **`FillMinHeightBox`** — new Layout variants. `ShrinkCardRow` is a full-height row of `ShrinkFixedCard`s that scrolls sideways past the cards' 200px floor. `FillMinHeightBox` fills its parent and never goes below 160px.
+- **`ChartTitleRow`** stamps `data-chart-title-row`, so a test finds a chart title bar by the marker. `ChartTitleRow`, `GrowStretchRow` and `FillCenteredColumn` now have catalog entries and mount tests.
+- **`FixedAxisFramedCashflowScrubChart`** — new `CashflowScrubChart` variant: the framed chart with its y-axis column fixed at 56px (`CASHFLOW_FIXED_Y_AXIS_WIDTH`), so the axis never moves between pages.
+- **`FolderTab`** — new atomic (Depth 1): one tab of a `TabTray`, a coloured dot and a label; the active one is a folder tab that opens into the tray.
+- **`FoldingSegmentedControl`** — new composite (Depth 2). A segmented bar that folds to a drop-down (`PopoverMenu`) when its parent row has no room for the whole bar. It reads the room from the row (fixed siblings and gaps out, a growing spacer counts as free), so its siblings stay beside it in `SubHeader`'s `start` slot.
+- **`GroupedMutationSliders`** `fill`: each dial takes the height its column leaves, down to 96px. **`TabTray`** exports `trayTint(color)`, the tray fill for a tab colour. **`FolderTab`**: the active tab is 40px, the bar's height; it paints over the bar's bottom line, and its side lines end on it.
+- **`highlightXAxis`** on `ScrubChart`, `CashflowScrubChart` and `LevelsTimeline`: the x-axis tick labels draw in the accent at weight 700. A page uses it to show that a control (its horizon buttons) drives this axis. The y axis never changes. Default false.
+- **Icon `arrows-left-right`** (⇄): right on top, left below. It is the transpose of `arrows-up-down` and joins the navigation group.
+- **`MatchedWidthItem`** (Layout): a `ProportionalItem` that takes a measured `width: number | undefined` as data. A number sets `width: <n>px; max-width: 100%`; `undefined` or 0 sets nothing. It replaces a call-site `style` that matched a chart to a measured column.
+`NavLink` takes `disabled`: it draws grayed, drops its `href` and ignores a click. `PopoverMenuItem` takes `disabled` and `description` (a muted second line). `OverflowNavItem` takes `disabled` and `disabledReason`: inline, the reason is a tooltip on the grayed tab; in the overflow menu, it is the grayed row's second line.
+- **`OverflowNav`** — `overflowLabel` draws a text + caret trigger ("More") in place of the ⋮ kebab, with a wider fold reserve; `closeOnHover` hides a closable item's × until hover or focus-within. Both opt-in.
+- **`PopoverMenu` `triggerStyle="outlined"`** — the trigger with the border and face of a plain `SmallButton`.
+- **`ScenarioBadge`** (Badge): a scenario as a 22px round outline pill with a hollow `ScenarioGlyph` and its name. It is a badge, not a control. Props: `color`, `shape`, `label`.
+- **`SegmentedControl` `size="sm"`** — a 28px toolbar pill with an even 2px inset, centred in its row.
+- **`ShrinkFixedCard`** — new `FixedCard` variant (`size: "shrink"`). In a `ShrinkCardRow` it takes the row's height and shares the row's width, from 320px down to 200px.
+- **`SmallSegmentedControl`** — new curried `SegmentedControl` with `size: "sm"` baked and `options` left as data. `MutationToolbar` now uses it, so it passes no size at render time.
+- **`SmallThemedNumberInput`** — new `ThemedNumberInput` variant with `size: "sm"` baked, so a call site never passes the size. The `ThemedNumberInput` JSDoc example now uses it.
+- **`SpacedClusterRow`** (Layout): a centred `Row` at the md (12px) gap, between `ClusterRow` (sm) and `LooseClusterRow` (lg). It replaces a call-site `<Row align="center" gap="md">`.
+- **`StackedChartFrame`** — one card, two charts on one time axis (`lower`, `weights`, `height`), 14px titles, fills its parent by default.
+- **`SubHeaderMenu`**: a curried `PopoverMenu` for a page sub-header. It bakes the outlined small trigger and `align="left"`. The trigger text is a `label` string.
+- **`SubHeader`** — the 48px page-controls row under the top bar: `start`, a spacer, `end`, then a rule and `lens` when given.
+- **`TabTray`** — new composite (Depth 2): a 40px tab bar (lead tabs, rule, label, tabs, summary) over a tray tinted in the active tab's colour. `bleed` spans it edge to edge inside `AppMain padded`.
+- **`TooltipIconButton`**: an icon-only button that names itself in a SUI Tooltip. Props: `icon`, `label` (the tooltip text and the accessible name), `onClick`, `disabled?`. Use it in place of an `IconOnlyButton` with a native `title`. StackedChartFrame's fullscreen button and DirtyComboBox's reset, create and delete buttons now use it.
+- **`TooltipTable`**: the content of a wide Tooltip. It draws a title, one sentence and a table whose first column is a name. A value cell can take a colour as data. Props: `title`, `sentence`, `columns`, `rows` (`{ name, cells }`, a cell is a string or `{ text, color? }`).
+- **`TrayPinnedBox`** — new curried Box in the `TabTray` family: a sticky cell that paints `trayTint(color)`. The caller passes only the tab colour.
+
+### Changed
+
+- **Chart titles**: every chart card title is `TextTitle` (18px/600), and every chart title bar is a `ChartTitleRow` (30px). `StackedChartFrame` titles were 14px. **`ChartTitleRow`** is a new Layout variant.
+With OverflowNav closeOnHover on a device that can hover, the close button no longer takes room in the row. It sits over the link's right padding, so the gaps between tabs stay even.
+- **`DirtyComboBox`** `size="title"`: the title is plain text. The frame and the accent tint show only on hover (`TitleDropdown` is now `subtle`). ✓ ↺ + stand beside the title as three separate 28px buttons, ✓ the primary one.
+- **`Dropdown` trigger** — rounded with `--sui-radius-sm`, like a button and an outlined `PopoverMenu` trigger.
+- **`ScrubChart` under `chrome: "frame"`** draws no background or border of its own; the frame is the card.
+In a SubHeader, a StatusBadge is no longer forced to the 28px control height and 8px corner. It is a shorter, fully round pill, centred on the row, so it does not look like a button that a user can click.
+- **Controls in a `SubHeader`** — popover triggers, dropdown triggers, status badges and segmented controls share one height (`--sui-small-control-height`, 28px) and the button corner (`--sui-radius-md`).
+- **`TabTray`** draws its `label` with `SectionLabel` (10.5px, weight 600, letter-spacing 0.06em, opacity 0.85) in place of its own 11px / 700 / 0.08em text. Its 10px and 12px spacings use the `--sui-space-*` tokens.
+
+### Fixed
+
+With OverflowNav closeOnHover, the close button stays visible on a device that cannot hover, such as a touch screen.
+- **`DirtyComboBox`** `size="title"`: the swatch beside the title is a plain 12px dot in the item's colour; the md size and the menu rows keep the shaped mark. The chart `pin` shape now fills y −7..7 centred on its origin, like the other shapes.
+A hugging DirtyComboBox with no onCreate no longer draws an empty slot when only canCreate is true.
+`PairedMutationSliders`: each dial now fills its column (MarkedSlider `fill`, 96px floor) and draws at its own measured height, as `MutationSliders` does for payroll. With the 180px floor, a short card shrank the row below its content and the readouts drew over the summary line.
+StackedChartFrame now follows its height, weights and lower props after mount. Before, a lower chart that arrived after the first render kept the upper body at weight 1 with no gap.
+In a SubHeader, a plain Dropdown (not a combo) is now 28px tall with 12px side padding. Before, an md trigger stayed 43px tall, and an sm trigger lost its padding.
+A browser without field-sizing support keeps the full-width rename field in a SubHeader, so the field no longer covers the combo's caret.
+In a SubHeader, a hugging combo's rename field now sizes to its text plus its padding, and grows while you type. Before, the field was exactly as wide as the shown name, so its padding cut the name off.
+In a SubHeader, an md SegmentedControl now centres on the row and keeps its own corner radii. Only the sm size takes the tighter inset radii.
+- **Themes**: the baseline and theme tags stay last in `<head>`. A stylesheet that lands after them moves them back to the end, so a late sheet cannot override the theme. A `<script>` or `<meta>` does not move them.
+
 ## 0.287.0 — 2026-12-04
 
 ### Fixed

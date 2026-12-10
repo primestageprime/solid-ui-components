@@ -1,1 +1,0 @@
-- **`EllipsizedSubtleDropdown`**: a subtle `Dropdown` whose trigger stops at 360px, shrinks inside a row and ends its label in an ellipsis. It replaces consumer CSS that reached into `.sui-dropdown__trigger` and `.sui-dropdown__label`.

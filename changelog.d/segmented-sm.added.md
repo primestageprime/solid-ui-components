@@ -1,1 +1,0 @@
-- **`SegmentedControl` `size="sm"`** — a 28px toolbar pill with an even 2px inset, centred in its row.

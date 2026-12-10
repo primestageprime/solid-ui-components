@@ -1,1 +1,0 @@
-- **Icon `arrows-left-right`** (⇄): right on top, left below. It is the transpose of `arrows-up-down` and joins the navigation group.

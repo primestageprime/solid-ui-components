@@ -1,1 +1,0 @@
-- **`ShrinkFixedCard`** — new `FixedCard` variant (`size: "shrink"`). In a `ShrinkCardRow` it takes the row's height and shares the row's width, from 320px down to 200px.

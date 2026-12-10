@@ -1,1 +1,0 @@
-- **`TabTray`** draws its `label` with `SectionLabel` (10.5px, weight 600, letter-spacing 0.06em, opacity 0.85) in place of its own 11px / 700 / 0.08em text. Its 10px and 12px spacings use the `--sui-space-*` tokens.

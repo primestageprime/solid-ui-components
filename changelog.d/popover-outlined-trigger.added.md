@@ -1,1 +1,0 @@
-- **`PopoverMenu` `triggerStyle="outlined"`** — the trigger with the border and face of a plain `SmallButton`.

@@ -1,1 +1,0 @@
-- **`SubHeader`** — the 48px page-controls row under the top bar: `start`, a spacer, `end`, then a rule and `lens` when given.

@@ -1,2 +1,0 @@
-- **`ShrinkCardRow`** and **`FillMinHeightBox`** — new Layout variants. `ShrinkCardRow` is a full-height row of `ShrinkFixedCard`s that scrolls sideways past the cards' 200px floor. `FillMinHeightBox` fills its parent and never goes below 160px.
-- **`ChartTitleRow`** stamps `data-chart-title-row`, so a test finds a chart title bar by the marker. `ChartTitleRow`, `GrowStretchRow` and `FillCenteredColumn` now have catalog entries and mount tests.

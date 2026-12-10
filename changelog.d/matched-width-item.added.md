@@ -1,1 +1,0 @@
-- **`MatchedWidthItem`** (Layout): a `ProportionalItem` that takes a measured `width: number | undefined` as data. A number sets `width: <n>px; max-width: 100%`; `undefined` or 0 sets nothing. It replaces a call-site `style` that matched a chart to a measured column.

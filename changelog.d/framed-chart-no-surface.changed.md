@@ -1,1 +1,0 @@
-- **`ScrubChart` under `chrome: "frame"`** draws no background or border of its own; the frame is the card.

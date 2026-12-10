@@ -1,1 +1,0 @@
-- **`DirtyComboBox` `hug`** — holds no invisible room for the dirty-state buttons, so what follows the combo sits against it.

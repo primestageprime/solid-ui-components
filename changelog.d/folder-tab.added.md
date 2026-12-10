@@ -1,1 +1,0 @@
-- **`FolderTab`** — new atomic (Depth 1): one tab of a `TabTray`, a coloured dot and a label; the active one is a folder tab that opens into the tray.

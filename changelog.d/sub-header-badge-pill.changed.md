@@ -1,1 +1,0 @@
-In a SubHeader, a StatusBadge is no longer forced to the 28px control height and 8px corner. It is a shorter, fully round pill, centred on the row, so it does not look like a button that a user can click.
