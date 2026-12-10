@@ -86,7 +86,12 @@ import {
   LargePlaceholder,
   Placeholder,
 } from "../../src/components/Placeholder";
-import { ContentStack, ClusterRow } from "../../src/components/Layout";
+import {
+  ContentStack,
+  ClusterRow,
+  MatchedWidthItem,
+  ProportionalStack,
+} from "../../src/components/Layout";
 import {
   SubsectionTitle,
   TextSublabel,
@@ -566,6 +571,24 @@ export const LayoutVariantsShowcase: Component = () => (
     <Group title="Columns" specs={COLUMNS} />
     <Group title="Boxes â clipping and scrolling" specs={BOXES} />
     <Group title="Grids" specs={GRIDS} />
+
+    <ContentStack>
+      <SubsectionTitle>MatchedWidthItem</SubsectionTitle>
+      <TextSublabel>
+        A ProportionalItem at a measured px width, capped at its parent with
+        max-width 100%. The width is data; undefined leaves it natural.
+      </TextSublabel>
+      <div class="layout-demo-frame">
+        <ProportionalStack>
+          <MatchedWidthItem width={240}>
+            <Placeholder label="width={240}" />
+          </MatchedWidthItem>
+          <MatchedWidthItem width={undefined}>
+            <Placeholder label="width={undefined}" />
+          </MatchedWidthItem>
+        </ProportionalStack>
+      </div>
+    </ContentStack>
 
     <ContentStack>
       <SubsectionTitle>App chrome</SubsectionTitle>
