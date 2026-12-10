@@ -58,6 +58,25 @@
   text-align: left;
 }
 
+/* EllipsizedSubtleDropdown: a long name stops at 360px and ends in an
+   ellipsis. The dropdown shrinks inside a row, so the row's other items keep
+   their room. */
+.sui-dropdown--ellipsized {
+  max-width: 360px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.sui-dropdown--ellipsized .sui-dropdown__trigger {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.sui-dropdown--ellipsized .sui-dropdown__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Caret */
 .sui-dropdown__caret {
   font-size: 8px;

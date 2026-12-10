@@ -1,6 +1,7 @@
 import { type Component, Show, createSignal } from "solid-js";
 import {
   Dropdown,
+  EllipsizedSubtleDropdown,
   InlineSubtleDropdown,
   type DropdownItem,
   type DropdownTriggerState,
@@ -342,6 +343,27 @@ export const DropdownShowcase: Component = () => {
             { id: "us-east-1", label: "us-east-1" },
             { id: "us-west-2", label: "us-west-2" },
             { id: "eu-west-1", label: "eu-west-1" },
+          ]}
+        />
+      </div>
+
+      <div class="example-group">
+        <h3>EllipsizedSubtleDropdown — subtle, capped at 360px</h3>
+        <p class="text-meta">
+          A subtle picker for a long name, such as a company switcher in a top
+          bar. The trigger stops at 360px, shrinks inside its row and ends the
+          name in an ellipsis.
+        </p>
+        <EllipsizedSubtleDropdown
+          value="long"
+          onChange={() => {}}
+          items={[
+            {
+              id: "long",
+              label:
+                "Northwind Traders International Holdings and Logistics Group, Incorporated",
+            },
+            { id: "short", label: "Acme" },
           ]}
         />
       </div>

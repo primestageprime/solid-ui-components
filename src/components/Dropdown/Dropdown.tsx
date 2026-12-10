@@ -665,3 +665,27 @@ export const TitleDropdown = createDropdown({
   size: "title",
   subtle: true,
 });
+
+/** A subtle picker whose name may be long: the trigger stops at 360px, shrinks
+ *  inside a row (min-width 0, flex-shrink 1) and ends the label in an
+ *  ellipsis. For a header switcher (a company name) that must leave its row's
+ *  other items their room. The `--ellipsized` modifier in Dropdown.css holds
+ *  the rules, so a call site never reaches into `.sui-dropdown__trigger`.
+ *
+ *  Approved by the owner, 2026-12-10. */
+export const EllipsizedSubtleDropdown: Component<DropdownDataProps> = (
+  props,
+) => {
+  const [local, rest] = splitProps(props, ["class"]);
+  return (
+    <Dropdown
+      {...rest}
+      subtle
+      class={
+        local.class === undefined
+          ? "sui-dropdown--ellipsized"
+          : `sui-dropdown--ellipsized ${local.class}`
+      }
+    />
+  );
+};
