@@ -1,0 +1,1 @@
+- **`TrayPinnedBox`** — new curried Box in the `TabTray` family: a sticky cell that paints `trayTint(color)`. The caller passes only the tab colour.

@@ -4,6 +4,7 @@
 // All DOM/localStorage access is guarded so importing (or calling) from a
 // non-browser context is a safe no-op — consumers boot themes client-side.
 import baselineCss from "./_baseline.css?raw";
+import { every, filter, map, some } from "../fn";
 import { THEMES, type ThemeId } from "./manifest";
 
 const BASELINE_TAG_ID = "sui-baseline";
@@ -22,6 +23,65 @@ const upsertStyleTag = (id: string, css: string): void => {
     document.head.appendChild(el);
   }
   el.textContent = css;
+  keepThemeLast();
+};
+
+/**
+ * THE THEME STAYS LAST IN <head> (owner, 2026-12-09: "the light/dark theme
+ * switching doesn't seem to be working"). A theme overrides the default tokens
+ * (`:root { --sui-bg-primary: … }`) by ORDER alone, at the same specificity. A
+ * sheet that arrives after it wins: a route's CSS chunk, or, in a consumer's
+ * dev server, the default tokens again, injected when a route loads. So the
+ * baseline and then the theme move back to the end of <head> whenever another
+ * node lands after them. One observer, set up on the first load.
+ */
+const isThemeTag = (node: Node | null): boolean =>
+  node instanceof HTMLElement &&
+  (node.id === BASELINE_TAG_ID || node.id === THEME_TAG_ID);
+
+const moveThemeTagsLast = (): void => {
+  const found = map(
+    (id: string): HTMLElement | null => document.getElementById(id),
+    [BASELINE_TAG_ID, THEME_TAG_ID],
+  );
+  const tags = filter(
+    (el: HTMLElement | null): el is HTMLElement =>
+      el !== null && el.parentNode === document.head,
+    found,
+  );
+  const inPlace = every(
+    (el: HTMLElement, i: number) =>
+      document.head.children[
+        document.head.children.length - tags.length + i
+      ] === el,
+    tags,
+  );
+  if (inPlace) return;
+  for (const el of tags) document.head.appendChild(el);
+};
+
+let headObserver: MutationObserver | null = null;
+
+const keepThemeLast = (): void => {
+  moveThemeTagsLast();
+  if (headObserver !== null || typeof MutationObserver === "undefined") return;
+  headObserver = new MutationObserver((records) => {
+    // Only an added STYLESHEET can override the theme. A <script> or <meta>
+    // landing after it changes nothing, so the tags stay where they are.
+    const foreign = some(
+      (r: MutationRecord) =>
+        some(
+          (n: Node) =>
+            (n instanceof HTMLStyleElement ||
+              (n instanceof HTMLLinkElement && n.rel === "stylesheet")) &&
+            !isThemeTag(n),
+          [...r.addedNodes],
+        ),
+      records,
+    );
+    if (foreign) moveThemeTagsLast();
+  });
+  headObserver.observe(document.head, { childList: true });
 };
 
 const isThemeId = (v: unknown): v is ThemeId =>
@@ -34,7 +94,9 @@ const isThemeId = (v: unknown): v is ThemeId =>
  * never returns undefined, so `getPersistedTheme() ?? mine` can never reach
  * `mine`.
  */
-export const getPersistedTheme = (fallback: ThemeId = DEFAULT_THEME): ThemeId => {
+export const getPersistedTheme = (
+  fallback: ThemeId = DEFAULT_THEME,
+): ThemeId => {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     return isThemeId(stored) ? stored : fallback;

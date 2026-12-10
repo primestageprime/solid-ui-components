@@ -328,3 +328,11 @@ describe("Icon flipped", () => {
     expect(el.classList.contains("jtf-icon--turnable")).toBe(false);
   });
 });
+
+describe("arrows-left-right", () => {
+  it("is a navigation icon with both variants, like arrows-up-down", () => {
+    expect(ICON_GROUPS.navigation).toContain("arrows-left-right");
+    expect(ICON_PATHS["arrows-left-right"].outline).toContain("M2 5h12");
+    expect(ICON_PATHS["arrows-left-right"].solid).toContain("M2 5h12");
+  });
+});

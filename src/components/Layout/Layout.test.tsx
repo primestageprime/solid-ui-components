@@ -9,6 +9,7 @@ import {
   ProportionalItem,
   TightStack,
   ClusterRow,
+  SpacedClusterRow,
   DelineatedSidebar,
   PageCanvas,
   ScrollPanel,
@@ -67,6 +68,13 @@ describe("Layout curried variants", () => {
     expect(style).toMatch(new RegExp(`height: ?${DEFAULT_CHART_HEIGHT}px`));
     expect(style).toMatch(/min-height: ?0/);
     expect(style).toMatch(/overflow: ?hidden/);
+  });
+
+  it("SpacedClusterRow uses gap-md + align-center", () => {
+    const { container } = render(() => <SpacedClusterRow>x</SpacedClusterRow>);
+    const cls = container.firstElementChild!.className;
+    expect(cls).toMatch(/row--gap-md/);
+    expect(cls).toMatch(/row--align-center/);
   });
 
   it("ClusterRow uses gap-sm + align-center", () => {

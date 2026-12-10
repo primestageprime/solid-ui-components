@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import {
   Dropdown,
   DropdownFitLabel,
+  EllipsizedSubtleDropdown,
   type DropdownItem,
   type DropdownItemActionProps,
   type DropdownProps,
@@ -713,5 +714,32 @@ describe("Dropdown — onItemDelete (Delete/Backspace on a focused option)", () 
       press(container.querySelector('[role="option"]')!, "Delete"),
     ).not.toThrow();
     expect(picked).toEqual([]);
+  });
+});
+
+describe("EllipsizedSubtleDropdown", () => {
+  it("is subtle and carries the ellipsized modifier beside the caller's class", () => {
+    const { container } = render(() => (
+      <EllipsizedSubtleDropdown
+        items={items}
+        value="a"
+        onChange={() => {}}
+        class="company-switcher"
+      />
+    ));
+    const root = container.querySelector(".sui-dropdown")!;
+    expect(root.classList.contains("sui-dropdown--subtle")).toBe(true);
+    expect(root.classList.contains("sui-dropdown--ellipsized")).toBe(true);
+    expect(root.classList.contains("company-switcher")).toBe(true);
+    expect(container.querySelector(".sui-dropdown__label")!.textContent).toBe("Apple");
+  });
+
+  it("states the 360px cap, the shrink and the ellipsis in Dropdown.css", () => {
+    const css = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), "Dropdown.css"),
+      "utf8",
+    );
+    expect(css).toMatch(/\.sui-dropdown--ellipsized \{[^}]*max-width: 360px;[^}]*min-width: 0;[^}]*flex-shrink: 1;/);
+    expect(css).toMatch(/\.sui-dropdown--ellipsized \.sui-dropdown__label \{[^}]*text-overflow: ellipsis;/);
   });
 });

@@ -5,7 +5,8 @@
 // Tags: shows:tabs, shows:menu, does:navigate, does:select, data:list, role:toolbar
 // Composes Row (Layout Primitive) + NavLink (Atomic Primitive)
 // + PopoverMenu (Atomic Primitive) + Button (Atomic Primitive, the
-// close affordance on closable items).
+// close affordance on closable items) + Tooltip (the reason on a
+// disabled item).
 //
 // Owns zero CSS files and zero inline `style={}` other than
 // `style={props.style}` passthrough. All visual treatment lives in
@@ -22,6 +23,9 @@
 //
 // Groups: an item with `children` is a drop-down (a nav-styled PopoverMenu)
 // inline, and a headed section of its children in the kebab.
+//
+// A labelled trigger (`overflowLabel`) and a hover-revealed × (`closeOnHover`,
+// CSS in NavLink.css) are opt-in; omit them and the nav is as it always was.
 //
 // Two optional extras:
 // - Closable items (`closable: true` + the nav's `onClose(id)`) render
@@ -48,10 +52,11 @@ import { Row } from "../Layout/Row";
 import { NavLink, type NavLinkColor } from "../Navigation/NavLink";
 import { TightNoShrinkClusterRow } from "../Layout/variants";
 import { Button } from "../Button/Button";
+import { Tooltip } from "../Tooltip/Tooltip";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { observeSize } from "../../internal/dom/observeSize";
 import { map, flatMap, find, some } from "../../fn";
-import { overflowNavVisibleCount } from "./fold";
+import { overflowNavVisibleCount, overflowTriggerReservePx } from "./fold";
 
 export interface OverflowNavItem {
   /** Stable id — used as the PopoverMenu select id when this item overflows. */
@@ -81,10 +86,23 @@ export interface OverflowNavItem {
    * child fires that child's `onClick` (or follows its `href`). One level only.
    */
   children?: OverflowNavItem[];
+  /**
+   * A tab the reader cannot open now. Inline it is a grayed NavLink that
+   * ignores a click; in the kebab it is a grayed row that cannot be chosen.
+   * Give `disabledReason` too: a grayed tab must say why.
+   */
+  disabled?: boolean;
+  /**
+   * Why the tab is off. Inline it is a tooltip on the tab (hover or keyboard
+   * focus); in the kebab it is the row's muted second line.
+   */
+  disabledReason?: string;
 }
 
 /** An item with no children is a link; one with children is a group. */
-const isGroup = (item: OverflowNavItem): item is OverflowNavItem & { children: OverflowNavItem[] } =>
+const isGroup = (
+  item: OverflowNavItem,
+): item is OverflowNavItem & { children: OverflowNavItem[] } =>
   (item.children?.length ?? 0) > 0;
 
 /**
@@ -97,7 +115,10 @@ export const overflowNavMenuRows = (
   flatMap(
     (item: OverflowNavItem) =>
       isGroup(item)
-        ? map((child: OverflowNavItem) => ({ item: child, group: item.label }), item.children)
+        ? map(
+            (child: OverflowNavItem) => ({ item: child, group: item.label }),
+            item.children,
+          )
         : [{ item }],
     items,
   );
@@ -126,18 +147,23 @@ export interface OverflowNavProps {
    * never folds. Curried as `CenteredOverflowNav`.
    */
   justify?: "center";
+  /**
+   * Text for the overflow trigger ("More"), drawn with the caret in place of
+   * the ⋮ glyph. The trigger's accessible name is this text. The fold reserves
+   * a wider trigger for it. Default: the ⋮ kebab, unchanged.
+   */
+  overflowLabel?: string;
+  /**
+   * Hide each closable item's × until the item is hovered or has focus inside
+   * it. The × keeps its space (no layout shift) and stays in the tab order, so
+   * a keyboard user reaches it and sees it on focus. Default false.
+   */
+  closeOnHover?: boolean;
   /** Class appended to the outer Row. */
   class?: string;
   /** Passthrough inline style on the outer Row. */
   style?: JSX.CSSProperties | string;
 }
-
-/**
- * Width budget reserved for the kebab trigger when computing overflow.
- * Slightly larger than the trigger's natural width so we don't oscillate
- * between "fits with kebab" and "fits without kebab" at the boundary.
- */
-const KEBAB_RESERVE_PX = 48;
 
 export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
   const props = mergeProps(
@@ -178,7 +204,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
       containerWidth: containerRef.clientWidth,
       itemWidths: widths,
       gapPx: gapPx(),
-      kebabReservePx: KEBAB_RESERVE_PX,
+      kebabReservePx: overflowTriggerReservePx(props.overflowLabel),
       // An explicit overflow list means the kebab is always there, so its
       // reserve always applies.
       kebabForced: explicitOverflow().length > 0,
@@ -239,7 +265,10 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
   createEffect(() => {
     // Labels, badges and closability change an item's width; the kebab's
     // presence changes the budget. Reading them subscribes to them.
-    map((item) => [item.label, item.badge, item.closable, item.children?.length], props.items);
+    map(
+      (item) => [item.label, item.badge, item.closable, item.children?.length],
+      props.items,
+    );
     explicitOverflow().length;
     remeasureAll();
   });
@@ -274,6 +303,8 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
         label: row.item.label,
         active: row.item.active,
         group: row.group,
+        disabled: row.item.disabled,
+        description: row.item.disabled ? row.item.disabledReason : undefined,
       }),
       overflowNavMenuRows(spill),
     ) as [PopoverMenuItem, ...PopoverMenuItem[]];
@@ -287,6 +318,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
     )?.item;
 
   const follow = (item: OverflowNavItem) => {
+    if (item.disabled) return;
     if (item.onClick) {
       item.onClick();
     } else if (item.href) {
@@ -308,19 +340,21 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
       justify={props.justify}
       class={props.class}
       style={props.style}
+      data-close-on-hover={props.closeOnHover ? "" : undefined}
     >
       <For each={visibleItems()}>
         {(item, i) => {
           const setRef = (el: HTMLElement) => {
             itemRefs[i()] = el;
           };
-          const link = (ref?: (el: HTMLAnchorElement) => void) => (
+          const anchor = (ref?: (el: HTMLAnchorElement) => void) => (
             <NavLink
               ref={ref}
               href={item.href}
               active={item.active}
               color={item.color}
               badge={item.badge}
+              disabled={item.disabled}
               onClick={
                 item.onClick ? (e: MouseEvent) => item.onClick!(e) : undefined
               }
@@ -328,6 +362,16 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
               {item.label}
             </NavLink>
           );
+          // A grayed tab states why in a SUI tooltip. The ref stays on the
+          // anchor, so the fold measures the same box as before.
+          const link = (ref?: (el: HTMLAnchorElement) => void) =>
+            item.disabled && item.disabledReason ? (
+              <Tooltip content={item.disabledReason} triggerAs="span">
+                {anchor(ref)}
+              </Tooltip>
+            ) : (
+              anchor(ref)
+            );
           const group = () =>
             isGroup(item) ? (
               <GroupMenu item={item} ref={setRef} onChoose={follow} />
@@ -339,7 +383,10 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
               when={item.closable && props.onClose && !isGroup(item)}
               fallback={group()}
             >
-              <TightNoShrinkClusterRow ref={setRef} data-closable-item={item.id}>
+              <TightNoShrinkClusterRow
+                ref={setRef}
+                data-closable-item={item.id}
+              >
                 {link()}
                 <Button
                   variant="icon-only"
@@ -362,7 +409,8 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
       <Show when={menuItems()}>
         {(menu) => (
           <PopoverMenu
-            trigger={<KebabGlyph />}
+            trigger={props.overflowLabel ?? <KebabGlyph />}
+            triggerLabel={props.overflowLabel}
             items={menu()}
             onSelect={handleMenuSelect}
             align="right"
@@ -383,7 +431,9 @@ const GroupMenu: Component<{
   ref: (el: HTMLElement) => void;
   onChoose: (item: OverflowNavItem) => void;
 }> = (props) => {
-  const active = () => props.item.active === true || some((c: OverflowNavItem) => c.active === true, props.item.children);
+  const active = () =>
+    props.item.active === true ||
+    some((c: OverflowNavItem) => c.active === true, props.item.children);
   return (
     <TightNoShrinkClusterRow ref={props.ref} data-nav-group={props.item.id}>
       <PopoverMenu
@@ -393,12 +443,19 @@ const GroupMenu: Component<{
         align="left"
         items={
           map(
-            (c: OverflowNavItem) => ({ id: c.id, label: c.label, active: c.active }),
+            (c: OverflowNavItem) => ({
+              id: c.id,
+              label: c.label,
+              active: c.active,
+            }),
             props.item.children,
           ) as [PopoverMenuItem, ...PopoverMenuItem[]]
         }
         onSelect={(id: string) => {
-          const child = find((c: OverflowNavItem) => c.id === id, props.item.children);
+          const child = find(
+            (c: OverflowNavItem) => c.id === id,
+            props.item.children,
+          );
           if (child) props.onChoose(child);
         }}
       />

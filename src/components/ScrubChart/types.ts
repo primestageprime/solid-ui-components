@@ -553,6 +553,10 @@ export interface ScrubChartProps<C extends Cell> {
    *  an inset, never narrow it below what this chart needs. Optional: with no
    *  lock the chart draws exactly as before. */
   plotLock?: PlotLock;
+  /** Draw the x-axis tick labels in the accent at weight 700 — a page shows
+   *  that a control (its horizon buttons) drives this axis. The y axis never
+   *  changes. No motion. Default false. */
+  highlightXAxis?: boolean;
   /** Fires with the frame's measured width in px whenever it changes (after
    *  the first real measurement). For a caller whose `rightGutter` depends on
    *  the room there is — `CashflowScrubChart` caps its right-zone labels at a

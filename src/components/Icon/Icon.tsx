@@ -20,6 +20,7 @@ export const ICON_GROUPS = {
     "arrow-right",
     "arrow-up-right",
     "arrows-up-down",
+    "arrows-left-right",
   ] as const,
   data: [
     "data",
@@ -88,6 +89,7 @@ export type IconName =
   | "arrow-right"
   | "arrow-up-right"
   | "arrows-up-down"
+  | "arrows-left-right"
   // Data
   | "data"
   | "table"
@@ -463,6 +465,12 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
     "arrows-up-down": {
       outline: `<path d="M5 14V2M2.5 4.5L5 2l2.5 2.5M11 2v12M8.5 11.5L11 14l2.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M5 14V2M2.5 4.5L5 2l2.5 2.5M11 2v12M8.5 11.5L11 14l2.5-2.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    // ⇄ Right on top, left below: a swap, or a move between two places.
+    // The transpose of arrows-up-down.
+    "arrows-left-right": {
+      outline: `<path d="M2 5h12M11.5 2.5L14 5l-2.5 2.5M14 11H2M4.5 8.5L2 11l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M2 5h12M11.5 2.5L14 5l-2.5 2.5M14 11H2M4.5 8.5L2 11l2.5 2.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     },
     "external-link": {
       outline: `<path d="M10 2h4v4M14 2L7 9M6 3H3v10h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,

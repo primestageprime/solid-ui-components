@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { type FakeSizer, installFakeSizer } from "../../test-utils/fakeSizer";
-import { FixedCard, createFixedCard } from ".";
+import { FixedCard, ShrinkFixedCard, createFixedCard } from ".";
+import { ShrinkCardRow } from "../Layout";
 
 // jsdom does no layout, so a clip is staged by giving the body element the
 // scroll/client numbers a browser would report, then firing its observer.
@@ -137,5 +138,20 @@ describe("FixedCard", () => {
       <Curried title="Roofing">content</Curried>
     ));
     expect(container.textContent).toBe("content");
+  });
+});
+
+describe("ShrinkFixedCard", () => {
+  it("draws the shrink size in a ShrinkCardRow, and FixedCard keeps md", () => {
+    const { container } = render(() => (
+      <ShrinkCardRow>
+        <ShrinkFixedCard title="Roofing">summary</ShrinkFixedCard>
+        <FixedCard title="Siding">summary</FixedCard>
+      </ShrinkCardRow>
+    ));
+    const [shrink, fixed] = container.querySelectorAll(".sui-fixed-card");
+    expect(shrink?.classList.contains("sui-fixed-card--shrink")).toBe(true);
+    expect(shrink?.classList.contains("sui-fixed-card--md")).toBe(false);
+    expect(fixed?.classList.contains("sui-fixed-card--md")).toBe(true);
   });
 });

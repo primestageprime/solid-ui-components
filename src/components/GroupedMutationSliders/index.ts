@@ -28,10 +28,15 @@
 // every consumer's entities carry. There is no generic N the way there is a
 // generic number for `NumberMutationSliders`. The consumer curries once with
 // `createGroupedMutationSliders` and imports its own curried name thereafter.
+// `createFillFramedGroupedMutationSliders` is the same factory with the
+// per-entity frame and `fill` baked (owner, 2026-12-09): still a factory, for
+// the same reason.
+export { GroupedMutationSliders } from "./GroupedMutationSliders";
 export {
-  GroupedMutationSliders,
+  createFillFramedGroupedMutationSliders,
   createGroupedMutationSliders,
-} from "./GroupedMutationSliders";
+} from "./variants";
+export type { FillFramedGroupedMutationSlidersOverrides } from "./variants";
 export type {
   GroupedMutationSlidersProps,
   GroupedMutationSlidersOverrides,

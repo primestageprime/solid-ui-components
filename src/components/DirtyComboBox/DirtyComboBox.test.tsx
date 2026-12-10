@@ -179,7 +179,9 @@ function mountLive(initial: DirtyComboStore<PayrollConfig>) {
       onReset={() => setStore(dirtyComboReset)}
       onDelete={() => {}}
       onCreate={() =>
-        setStore((s) => dirtyComboCreate(s, { id: `n${++n}`, label: "New scenario" }))
+        setStore((s) =>
+          dirtyComboCreate(s, { id: `n${++n}`, label: "New scenario" }),
+        )
       }
       onRename={(name) => setStore((s) => dirtyComboRename(s, name))}
     />
@@ -201,9 +203,13 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     const createReveal = button("New scenario").closest(".sui-slide-reveal");
     const resetReveal = button("Reset to saved").closest(".sui-slide-reveal");
     expect(isInert(createReveal)).toBe(true);
-    expect(createReveal?.classList.contains("sui-slide-reveal--open")).toBe(false);
+    expect(createReveal?.classList.contains("sui-slide-reveal--open")).toBe(
+      false,
+    );
     expect(isInert(resetReveal)).toBe(true);
-    expect(resetReveal?.classList.contains("sui-slide-reveal--open")).toBe(false);
+    expect(resetReveal?.classList.contains("sui-slide-reveal--open")).toBe(
+      false,
+    );
   });
 
   it("dirty: the split slides out; reset resets and hides it again", () => {
@@ -249,7 +255,9 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     // The rename target is the FILL title: it spans the name slot up to the
     // caret, so the blank space after the text is part of it.
     const title = live().querySelector(".sui-editable-title--fill")!;
-    const target = title.querySelector<HTMLElement>(".sui-editable-title__text")!;
+    const target = title.querySelector<HTMLElement>(
+      ".sui-editable-title__text",
+    )!;
     expect(target.parentElement).toBe(title);
     fireEvent.click(target, { clientX: 999, clientY: 0 });
     await tick();
@@ -278,11 +286,18 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
   it("a disabled row states its reason and cannot be picked; swatches draw", async () => {
     const refused = {
       ...PAYROLL_STORE,
-      items: map((item: (typeof PAYROLL_STORE.items)[number], i: number) =>
-        i === 1
-          ? { ...item, color: "red", disabled: true, reason: "Other baseline" }
-          : { ...item, color: "blue" },
-      PAYROLL_STORE.items),
+      items: map(
+        (item: (typeof PAYROLL_STORE.items)[number], i: number) =>
+          i === 1
+            ? {
+                ...item,
+                color: "red",
+                disabled: true,
+                reason: "Other baseline",
+              }
+            : { ...item, color: "blue" },
+        PAYROLL_STORE.items,
+      ),
     };
     const { live, button, store } = mountLive(refused);
     expect(live().querySelector(".sui-scenario-glyph, svg")).toBeTruthy();
@@ -467,5 +482,163 @@ describe("DirtyComboBox pending save", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("DirtyComboBox hideReference", () => {
+  it("leaves out the reference pill and the versus word", () => {
+    const { container } = render(() => (
+      <ScenarioComboBox
+        items={PAYROLL_STORE.items}
+        selectedId={PAYROLL_STORE.selectedId}
+        view={dirtyComboViewOf(PAYROLL_STORE)}
+        onSelect={() => {}}
+        onSave={() => {}}
+        onReset={() => {}}
+        onDelete={() => {}}
+        hideReference
+      />
+    ));
+    expect(container.textContent).not.toContain("vs");
+    expect(container.textContent).not.toContain("Baseline");
+  });
+});
+
+describe("DirtyComboBox hug", () => {
+  const draw = (hug: boolean) =>
+    render(() => (
+      <ScenarioComboBox
+        items={PAYROLL_STORE.items}
+        selectedId={PAYROLL_STORE.selectedId}
+        view={dirtyComboViewOf(PAYROLL_STORE)}
+        onSelect={() => {}}
+        onSave={() => {}}
+        onReset={() => {}}
+        onDelete={() => {}}
+        hug={hug}
+      />
+    )).container;
+
+  it("holds no invisible room for the dirty state's buttons", () => {
+    const held = draw(false).querySelectorAll(".sui-reserved-width__widest").length;
+    const hugged = draw(true).querySelectorAll(".sui-reserved-width__widest").length;
+    expect(hugged).toBe(held - 1);
+  });
+
+  it("draws no empty reset slot while pristine, so nothing holds a gap", () => {
+    // Without hug the slot is mounted (hidden by SlideReveal), so the query finds it.
+    expect(draw(false).querySelector('[aria-label="Reset to saved"]')).not.toBeNull();
+    expect(draw(true).querySelector('[aria-label="Reset to saved"]')).toBeNull();
+  });
+
+  it("sizes the name to the shown label, not the longest one", () => {
+    const sizers = (c: HTMLElement) => c.querySelectorAll(".sui-dropdown-fit__sizer").length;
+    expect(sizers(draw(false))).toBeGreaterThan(1);
+    expect(sizers(draw(true))).toBe(1);
+  });
+});
+
+describe("DirtyComboBox size", () => {
+  const draw = (size: "md" | "title" | undefined, rename = false) =>
+    render(() => (
+      <ScenarioComboBox
+        items={PAYROLL_STORE.items}
+        selectedId={PAYROLL_STORE.selectedId}
+        view={dirtyComboViewOf(PAYROLL_STORE)}
+        onSelect={() => {}}
+        onSave={() => {}}
+        onReset={() => {}}
+        onDelete={() => {}}
+        onRename={rename ? () => {} : undefined}
+        size={size}
+      />
+    )).container;
+  // The live control only: ReservedWidth also draws an inert widest copy.
+  const liveTrigger = (c: HTMLElement) =>
+    [...c.querySelectorAll(".sui-dropdown")].find(
+      (el) => !el.closest(".sui-reserved-width__widest"),
+    )!;
+
+  it("puts the name in the title type and the frame in the title size", () => {
+    const dropdown = liveTrigger(draw("title"));
+    expect(dropdown.classList).toContain("sui-dropdown--title");
+    const name = dropdown.querySelector(".text--title")!;
+    expect(name).not.toBeNull();
+    expect((name as HTMLElement).style.fontSize).toBe("26px");
+    expect((name as HTMLElement).style.fontWeight).toBe("800");
+    expect(name.textContent).toContain(dirtyComboViewOf(PAYROLL_STORE).selectedLabel);
+  });
+
+  it("gives the rename field the same title type", () => {
+    const dropdown = liveTrigger(draw("title", true));
+    expect(dropdown.querySelector(".text--title .sui-editable-title")).not.toBeNull();
+  });
+
+  // THE TITLE SWATCH IS A 12px DOT (owner, 2026-12-09): no shape beside the
+  // title; the md size keeps the 8px shaped mark.
+  it("draws a 12px dot beside the title and the 8px shape at the md size", () => {
+    const coloured = PAYROLL_STORE.items.map((item) =>
+      item.id === PAYROLL_STORE.selectedId ? { ...item, color: "#ca8a04", shape: "pin" as const } : item,
+    );
+    const swatch = (size: "md" | "title") =>
+      liveTrigger(
+        render(() => (
+          <ScenarioComboBox
+            items={coloured}
+            selectedId={PAYROLL_STORE.selectedId}
+            view={dirtyComboViewOf(PAYROLL_STORE)}
+            onSelect={() => {}}
+            onSave={() => {}}
+            onReset={() => {}}
+            onDelete={() => {}}
+            size={size}
+          />
+        )).container,
+      )
+        .querySelector(".sui-scenario-glyph");
+    expect(swatch("title")?.getAttribute("width")).toBe("12");
+    expect(swatch("title")?.querySelector("circle")).not.toBeNull();
+    expect(swatch("md")?.getAttribute("width")).toBe("8");
+    expect(swatch("md")?.querySelector("circle")).toBeNull();
+  });
+
+  it("keeps the md frame and no title type by default", () => {
+    const dropdown = liveTrigger(draw(undefined));
+    expect(dropdown.classList).toContain("sui-dropdown--sm");
+    expect(dropdown.querySelector(".text--title")).toBeNull();
+  });
+  // TITLE SIZE (owner, 2026-12-09): the name is plain text with no frame, and
+  // ✓ ↺ + stand beside it as three separate buttons, ✓ the primary one.
+  const drawDirty = (size: "md" | "title") =>
+    render(() => (
+      <ScenarioComboBox
+        items={PAYROLL_STORE.items}
+        selectedId={PAYROLL_STORE.selectedId}
+        view={{ ...dirtyComboViewOf(PAYROLL_STORE), dirty: true, canSave: true, canReset: true, canCreate: true }}
+        onSelect={() => {}}
+        onSave={() => {}}
+        onReset={() => {}}
+        onDelete={() => {}}
+        onCreate={() => {}}
+        hug
+        size={size}
+      />
+    )).container;
+  const button = (c: HTMLElement, label: string) =>
+    c.querySelector<HTMLElement>(`[aria-label="${label}"]`);
+
+  it("puts ✓ ↺ + beside the title, outside its frame, with ✓ the primary button", () => {
+    const c = drawDirty("title");
+    const save = button(c, "Save")!;
+    expect(save).not.toBeNull();
+    expect(save.closest(".sui-dropdown")).toBeNull();
+    expect(save.classList).toContain("sui-btn--primary");
+    expect(button(c, "Reset to saved")!.closest(".sui-dropdown")).toBeNull();
+    expect(button(c, "New scenario")!.closest(".sui-dropdown")).toBeNull();
+  });
+
+  it("keeps ✓ inside the frame at the md size", () => {
+    const c = drawDirty("md");
+    expect(button(c, "Save")!.closest(".sui-dropdown")).not.toBeNull();
   });
 });

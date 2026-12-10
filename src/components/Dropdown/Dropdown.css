@@ -58,6 +58,25 @@
   text-align: left;
 }
 
+/* EllipsizedSubtleDropdown: a long name stops at 360px and ends in an
+   ellipsis. The dropdown shrinks inside a row, so the row's other items keep
+   their room. */
+.sui-dropdown--ellipsized {
+  max-width: 360px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.sui-dropdown--ellipsized .sui-dropdown__trigger {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.sui-dropdown--ellipsized .sui-dropdown__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Caret */
 .sui-dropdown__caret {
   font-size: 8px;
@@ -200,6 +219,9 @@
 .sui-dropdown__trigger {
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border);
+  /* The same corners as a button and an outlined PopoverMenu trigger, so a
+     combo and a drop-down menu side by side match. */
+  border-radius: var(--sui-radius-sm, 4px);
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
   font-weight: 500;
@@ -272,4 +294,69 @@
 .sui-dropdown__row > .sui-dropdown__item {
   flex: 1;
   min-width: 0;
+}
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   Every control in the page-controls row has ONE height, the small button's
+   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
+   Width stays each control's own. SubHeader owns no CSS, so each component
+   states its own rule here. Outside a sub-header nothing changes. */
+/* A plain trigger (label, then caret) pads 12px, as a button does. The
+   selector is (0,3,0) and comes later, so it beats the md form-control rule
+   `.sui-dropdown--md:not(.sui-dropdown--subtle) .sui-dropdown__trigger`. */
+[data-sub-header] .sui-dropdown .sui-dropdown__trigger {
+  box-sizing: border-box;
+  height: var(--sui-small-control-height, 28px);
+  padding: 0 12px;
+  border-radius: var(--sui-radius-md, 8px);
+}
+
+/* A slot trigger (a combo) has no padding of its own: the slot's button pads
+   12px, as a button does. */
+[data-sub-header] .sui-dropdown .sui-dropdown__trigger.sui-dropdown__trigger--slot {
+  align-items: stretch;
+  padding: 0;
+}
+
+/* A slot trigger's own button (a combo's name) sits flat inside the frame: the
+   frame is the bordered box, so the button adds no border and no height. */
+/* A slot with no button of its own (a renameable combo: name, then caret)
+   pads 12px itself, as a button does. */
+[data-sub-header] .sui-dropdown .sui-dropdown__trigger.sui-dropdown__trigger--slot:not(:has(.sui-btn--ghost)) {
+  padding-inline: 12px;
+}
+
+[data-sub-header] .sui-dropdown__trigger--slot > * {
+  align-self: stretch;
+}
+
+[data-sub-header] .sui-dropdown__trigger--slot .sui-btn:not(.sui-btn--icon-only) {
+  box-sizing: border-box;
+  align-self: stretch;
+  height: auto;
+  min-height: 0;
+  padding-block: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+/* In a sub-header a combo fits its SHOWN label, so a list as wide as the
+   trigger cut the other names off. There the list takes its longest row's
+   width: never narrower than the trigger, never wider than 320px. */
+[data-sub-header] .sui-dropdown__menu.sui-dropdown__menu--actions {
+  width: max-content;
+  min-width: 100%;
+  max-width: 320px;
+}
+
+/* Title size: a combo whose name is the page title. 44px tall with 8px
+   corners, in AND out of a sub-header. The selector is (0,3,0) and comes
+   last, so it beats the sub-header's 28px rule. The title variant is also
+   `--subtle`, so the frame and the accent tint show only on hover. The
+   slot's content draws the title type (DisplayTitleText). */
+.sui-dropdown.sui-dropdown--title .sui-dropdown__trigger,
+[data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger {
+  box-sizing: border-box;
+  height: 44px;
+  border-radius: 8px;
 }

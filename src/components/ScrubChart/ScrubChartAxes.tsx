@@ -62,6 +62,9 @@ export interface ScrubChartAxesProps {
   yTicks: () => ScrubChartYTick[];
   xTicks: () => ScrubChartXTick[];
   formatY: () => (value: number) => string;
+  /** Draw the x labels in the accent at weight 700 (`highlightXAxis`). The
+   *  y labels never take it. */
+  highlightX: () => boolean;
 }
 
 /**
@@ -237,6 +240,8 @@ export const ScrubChartAxes = (props: ScrubChartAxesProps): JSX.Element => (
             />
             <text
               class="sui-scrub-chart__label sui-scrub-chart__label--x"
+              classList={{ "sui-scrub-chart__label--highlight": props.highlightX() }}
+              data-highlight={props.highlightX() ? "" : undefined}
               x={tick.x}
               y={props.plotBottom() + X_LABEL_BASELINE_GAP}
               text-anchor="middle"

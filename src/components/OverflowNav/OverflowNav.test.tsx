@@ -1,6 +1,12 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, fireEvent, cleanup } from "@solidjs/testing-library";
-import { OverflowNav, createOverflowNav, overflowNavMenuRows } from "./OverflowNav";
+import { readFileSync } from "node:fs";
+import {
+  OverflowNav,
+  createOverflowNav,
+  overflowNavMenuRows,
+} from "./OverflowNav";
+import { overflowTriggerReservePx } from "./fold";
 import { type FakeSizer, installFakeSizer } from "../../test-utils/fakeSizer";
 
 // jsdom reports offsetWidth=0 / clientWidth=0: every item measures 0, which
@@ -171,7 +177,12 @@ describe("OverflowNav explicit overflow list", () => {
         items={[{ id: "a", label: "Alpha", href: "/a" }]}
         overflowItems={[
           { id: "x", label: "Configure", onClick: () => onPick("x") },
-          { id: "y", label: "Import", active: true, onClick: () => onPick("y") },
+          {
+            id: "y",
+            label: "Import",
+            active: true,
+            onClick: () => onPick("y"),
+          },
         ]}
       />
     ));
@@ -283,13 +294,17 @@ describe("OverflowNav justify", () => {
 
   it("packs to the start by default — no justify class at all", () => {
     const { container } = render(() => <OverflowNav items={ITEMS} />);
-    expect(container.firstElementChild!.className).not.toContain("row--justify");
+    expect(container.firstElementChild!.className).not.toContain(
+      "row--justify",
+    );
   });
 
   it("CenteredOverflowNav centres the items inside its own box", async () => {
     const { CenteredOverflowNav } = await import("./variants");
     const { container } = render(() => <CenteredOverflowNav items={ITEMS} />);
-    expect(container.firstElementChild!.className).toContain("row--justify-center");
+    expect(container.firstElementChild!.className).toContain(
+      "row--justify-center",
+    );
   });
 });
 
@@ -308,7 +323,9 @@ describe("OverflowNav groups", () => {
 
   it("draws a group as a drop-down, active when a child is active", () => {
     const { container } = render(() => <OverflowNav items={items(() => {})} />);
-    const trigger = container.querySelector("[data-nav-group=reports] button") as HTMLElement;
+    const trigger = container.querySelector(
+      "[data-nav-group=reports] button",
+    ) as HTMLElement;
     expect(trigger.textContent).toContain("Reports");
     expect(trigger.className).toMatch(/sui-popover-menu__trigger--active/);
   });
@@ -316,18 +333,179 @@ describe("OverflowNav groups", () => {
   it("choosing a child in the drop-down fires the child's onClick", () => {
     const onNox = vi.fn();
     const { container } = render(() => <OverflowNav items={items(onNox)} />);
-    fireEvent.click(container.querySelector("[data-nav-group=reports] button") as HTMLElement);
-    const row = Array.from(document.body.querySelectorAll('[role="menuitem"]')).find((r) => r.textContent?.includes("NOx")) as HTMLElement;
+    fireEvent.click(
+      container.querySelector("[data-nav-group=reports] button") as HTMLElement,
+    );
+    const row = Array.from(
+      document.body.querySelectorAll('[role="menuitem"]'),
+    ).find((r) => r.textContent?.includes("NOx")) as HTMLElement;
     fireEvent.click(row);
     expect(onNox).toHaveBeenCalledTimes(1);
   });
 
   it("the kebab lists a group's children under the group's label", () => {
-    expect(overflowNavMenuRows(items(() => {})).map((r) => `${r.group ?? "-"}:${r.item.id}`)).toEqual([
-      "-:calls",
-      "Reports:fortnight",
-      "Reports:nox",
-    ]);
+    expect(
+      overflowNavMenuRows(items(() => {})).map(
+        (r) => `${r.group ?? "-"}:${r.item.id}`,
+      ),
+    ).toEqual(["-:calls", "Reports:fortnight", "Reports:nox"]);
   });
 });
 
+describe("OverflowNav overflowLabel", () => {
+  afterEach(() => cleanup());
+  const items = [{ id: "a", label: "Alpha" }];
+  const spill = [{ id: "z", label: "Zed" }];
+
+  it("shows the label in the trigger, named by it", () => {
+    const { container } = render(() => (
+      <OverflowNav items={items} overflowItems={spill} overflowLabel="More" />
+    ));
+    const trigger = container.querySelector("button[aria-label='More']")!;
+    expect(trigger.textContent).toContain("More");
+    expect(trigger.querySelector("svg circle")).toBeNull();
+  });
+
+  it("keeps the kebab glyph when no label is set", () => {
+    const { container } = render(() => (
+      <OverflowNav items={items} overflowItems={spill} />
+    ));
+    expect(container.querySelector("svg circle")).toBeTruthy();
+  });
+
+  it("reserves a wider trigger for a label", () => {
+    expect(overflowTriggerReservePx()).toBe(48);
+    expect(overflowTriggerReservePx("")).toBe(48);
+    expect(overflowTriggerReservePx("More")).toBeGreaterThan(48);
+    expect(overflowTriggerReservePx("More options")).toBeGreaterThan(
+      overflowTriggerReservePx("More"),
+    );
+  });
+});
+
+describe("OverflowNav closeOnHover", () => {
+  afterEach(() => cleanup());
+  const items = [{ id: "b", label: "Beta", closable: true }];
+
+  it("marks the nav so the × is hidden until hover or focus", () => {
+    const { container } = render(() => (
+      <OverflowNav items={items} onClose={() => {}} closeOnHover />
+    ));
+    expect(container.querySelector("[data-close-on-hover]")).toBeTruthy();
+  });
+
+  it("keeps the × in the DOM and focusable, and unmarked by default", () => {
+    const { container, unmount } = render(() => (
+      <OverflowNav items={items} onClose={() => {}} closeOnHover />
+    ));
+    const close = container.querySelector<HTMLButtonElement>(
+      "button[aria-label='Close Beta']",
+    )!;
+    expect(close.disabled).toBe(false);
+    expect(close.tabIndex).toBeGreaterThanOrEqual(0);
+    unmount();
+    const plain = render(() => (
+      <OverflowNav items={items} onClose={() => {}} />
+    ));
+    expect(plain.container.querySelector("[data-close-on-hover]")).toBeNull();
+  });
+
+  it("hides the × by a rule that hover and focus-within undo", () => {
+    const css = readFileSync(
+      "src/components/Navigation/NavLink.css",
+      "utf8",
+    );
+    expect(css).toContain(
+      "[data-close-on-hover] [data-closable-item] > button",
+    );
+    expect(css).toContain(":focus-within > button");
+    expect(css).toContain(":hover > button");
+  });
+});
+
+describe("OverflowNav disabled items", () => {
+  afterEach(cleanup);
+
+  it("grays an inline tab, drops its href and ignores a click", () => {
+    const onClick = vi.fn();
+    const { container } = render(() => (
+      <OverflowNav
+        items={[
+          {
+            id: "t",
+            label: "Timeline",
+            href: "/timeline",
+            disabled: true,
+            disabledReason: "Set a starting balance first.",
+            onClick,
+          },
+        ]}
+      />
+    ));
+    const a = container.querySelector<HTMLAnchorElement>("a.nav-link")!;
+    expect(a.classList.contains("nav-link--disabled")).toBe(true);
+    expect(a.getAttribute("aria-disabled")).toBe("true");
+    expect(a.hasAttribute("href")).toBe(false);
+    expect(a.tabIndex).toBe(0);
+    fireEvent.click(a);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("puts the reason on an inline tab in a tooltip trigger, not a title", () => {
+    const { container } = render(() => (
+      <OverflowNav
+        items={[
+          {
+            id: "t",
+            label: "Timeline",
+            disabled: true,
+            disabledReason: "Set a starting balance first.",
+          },
+        ]}
+      />
+    ));
+    const a = container.querySelector("a.nav-link")!;
+    expect(a.closest("span")).not.toBeNull();
+    expect(container.querySelector("[title]")).toBeNull();
+  });
+
+  it("grays a kebab row, shows its reason, and ignores a choice", () => {
+    const onPick = vi.fn();
+    const { container } = render(() => (
+      <OverflowNav
+        items={[{ id: "a", label: "Alpha", href: "/a" }]}
+        overflowItems={[
+          {
+            id: "t",
+            label: "Timeline",
+            disabled: true,
+            disabledReason: "Set a starting balance first.",
+            onClick: onPick,
+          },
+        ]}
+      />
+    ));
+    fireEvent.click(container.querySelector(".sui-popover-menu__trigger")!);
+    const row = document.body.querySelector<HTMLElement>(
+      ".sui-popover-menu__item",
+    )!;
+    expect(row.classList.contains("sui-popover-menu__item--disabled")).toBe(
+      true,
+    );
+    expect(row.getAttribute("aria-disabled")).toBe("true");
+    expect(row.textContent).toContain("Set a starting balance first.");
+    fireEvent.click(row);
+    fireEvent.keyDown(row, { key: "Enter" });
+    expect(onPick).not.toHaveBeenCalled();
+  });
+
+  it("leaves an enabled tab as it was", () => {
+    const { container } = render(() => (
+      <OverflowNav items={[{ id: "a", label: "Alpha", href: "/a" }]} />
+    ));
+    const a = container.querySelector<HTMLAnchorElement>("a.nav-link")!;
+    expect(a.getAttribute("href")).toBe("/a");
+    expect(a.hasAttribute("aria-disabled")).toBe(false);
+    expect(a.classList.contains("nav-link--disabled")).toBe(false);
+  });
+});

@@ -1,0 +1,1 @@
+- **`createFillFramedGroupedMutationSliders`** — new `GroupedMutationSliders` factory with `entityFrame: ItemTintSurface` and `fill: true` baked. The consumer states only its axes and words.

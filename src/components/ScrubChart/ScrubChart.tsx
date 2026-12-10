@@ -859,7 +859,10 @@ export const ScrubChart = <C extends Cell>(
       // line — the bar would stretch down the container with the restore
       // button floating in the middle of it. While the bar is up the root
       // sizes from its content, like every other minimized chart.
-      classList={{ "sui-scrub-chart--fill": filling() && !minimized() }}
+      classList={{
+        "sui-scrub-chart--fill": filling() && !minimized(),
+        "sui-scrub-chart--framed": !ownChrome(),
+      }}
     >
       <Show
         when={!minimized()}
@@ -975,6 +978,7 @@ export const ScrubChart = <C extends Cell>(
               yTicks={yTicks}
               xTicks={xTicks}
               formatY={fmtY}
+              highlightX={() => props.highlightXAxis === true}
             />
           </Show>
           {/* Window-band overlay — owned by ScrubChart so consumers don't

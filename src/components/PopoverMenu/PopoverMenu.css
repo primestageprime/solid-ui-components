@@ -40,6 +40,18 @@
   color: var(--sui-accent);
 }
 
+/* triggerStyle="outlined": the border and face of a plain SmallButton, so the
+   drop-down matches the bordered buttons beside it. */
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
+  background: var(--sui-bg-elevated);
+  border-color: var(--sui-border);
+  border-radius: var(--sui-radius-sm, 4px);
+}
+
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
+  border-color: var(--sui-accent);
+}
+
 .sui-popover-menu__trigger:focus-visible {
   outline: none;
   border-color: var(--sui-accent);
@@ -173,6 +185,27 @@
   min-width: 0;
 }
 
+/* The muted second line (`PopoverMenuItem.description`). */
+.sui-popover-menu__item-description {
+  display: block;
+  margin-top: 2px;
+  color: var(--sui-text-muted);
+  font-size: 11.5px;
+  white-space: normal;
+  max-width: 280px;
+}
+
+/* A row the reader cannot choose now (`disabled`): the label grays, the row
+   takes no hover tint, and the cursor is not a hand. The description stays
+   legible, because it says why. */
+.sui-popover-menu__item--disabled,
+.sui-popover-menu__item--disabled:hover,
+.sui-popover-menu__item--disabled:focus-visible {
+  background: transparent;
+  color: var(--sui-text-muted);
+  cursor: default;
+}
+
 /* A group heading over a run of items (`PopoverMenuItem.group`). */
 .sui-popover-menu__group {
   padding: 8px 12px 4px;
@@ -182,4 +215,17 @@
   text-transform: uppercase;
   color: var(--sui-text-muted);
   list-style: none;
+}
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   Every control in the page-controls row has ONE height, the small button's
+   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
+   Width stays each control's own. SubHeader owns no CSS, so each component
+   states its own rule here. Outside a sub-header nothing changes. */
+[data-sub-header] .sui-popover-menu__trigger {
+  box-sizing: border-box;
+  height: var(--sui-small-control-height, 28px);
+  padding-block: 0;
+  font-size: 12px;
+  border-radius: var(--sui-radius-md, 8px);
 }

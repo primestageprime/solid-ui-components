@@ -63,6 +63,12 @@
   stroke: none;
   font-size: 9px;
 }
+/* `highlightXAxis`: the x labels take the accent (the selected horizon
+   segment's colour) at weight 700. No transition. */
+.sui-levels-timeline__tick-label--highlight {
+  fill: var(--sui-accent);
+  font-weight: 700;
+}
 
 /* ---- The flags' rules ----
 

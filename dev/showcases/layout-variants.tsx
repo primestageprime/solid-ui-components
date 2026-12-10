@@ -15,6 +15,7 @@ import {
   BaselineWrapRow,
   LooseWrapRow,
   IconClusterRow,
+  SpacedClusterRow,
   GrowClusterRow,
   GrowCenterRow,
   GrowWrapRow,
@@ -22,7 +23,11 @@ import {
   TightNoShrinkClusterRow,
   ChipCluster,
   PaneRow,
+  ChartTitleRow,
+  GrowStretchRow,
+  ShrinkCardRow,
   // columns
+  FillCenteredColumn,
   CenteredColumn,
   SmallTightStack,
   SpacedStack,
@@ -56,6 +61,7 @@ import {
   ScrollFillBox,
   ScrollPanel,
   NoShrinkScrollBox,
+  FillMinHeightBox,
   // grids
   CardGrid,
   LooseCardGrid,
@@ -81,7 +87,12 @@ import {
   LargePlaceholder,
   Placeholder,
 } from "../../src/components/Placeholder";
-import { ContentStack, ClusterRow } from "../../src/components/Layout";
+import {
+  ContentStack,
+  ClusterRow,
+  MatchedWidthItem,
+  ProportionalStack,
+} from "../../src/components/Layout";
 import {
   SubsectionTitle,
   TextSublabel,
@@ -104,6 +115,25 @@ interface VariantSpec {
 }
 
 const ROWS: VariantSpec[] = [
+  {
+    name: "ChartTitleRow",
+    note: "a chart card's title bar: title left, actions right, always 30px tall; stamps data-chart-title-row",
+    Variant: ChartTitleRow,
+  },
+  {
+    name: "GrowStretchRow",
+    note: "a stretch row that GROWS into what its column leaves (flex:1 1 0): the dial row under a header in a fill chain",
+    Variant: GrowStretchRow,
+    kind: "tall",
+    bounded: true,
+  },
+  {
+    name: "ShrinkCardRow",
+    note: "full-height row of ShrinkFixedCards: the cards share its width down to 200px, then it scrolls sideways",
+    Variant: ShrinkCardRow,
+    kind: "blocks",
+    bounded: true,
+  },
   {
     name: "StretchRow",
     note: "children stretch to equal height â a swimlane of cards",
@@ -129,6 +159,11 @@ const ROWS: VariantSpec[] = [
     name: "LooseWrapRow",
     note: "WrapRow at the sm (8px) step â align left UNSET so tiles sharing a line stretch to equal height",
     Variant: LooseWrapRow,
+  },
+  {
+    name: "SpacedClusterRow",
+    note: "a centred cluster at the md (12px) gap: between ClusterRow (sm) and LooseClusterRow (lg)",
+    Variant: SpacedClusterRow,
   },
   {
     name: "IconClusterRow",
@@ -174,6 +209,13 @@ const ROWS: VariantSpec[] = [
 ];
 
 const COLUMNS: VariantSpec[] = [
+  {
+    name: "FillCenteredColumn",
+    note: "a tight centred column that takes its parent's whole height: one entity's dials when GroupedMutationSliders fills",
+    Variant: FillCenteredColumn,
+    kind: "tall",
+    bounded: true,
+  },
   {
     name: "CenteredColumn",
     note: "children centred on the cross axis â a stat cell",
@@ -272,6 +314,13 @@ const COLUMNS: VariantSpec[] = [
 ];
 
 const BOXES: VariantSpec[] = [
+  {
+    name: "FillMinHeightBox",
+    note: "fills its parent and never goes below 160px: a definite height for a self-measuring chart",
+    Variant: FillMinHeightBox,
+    kind: "tall",
+    bounded: true,
+  },
   {
     name: "AnchorBox",
     note: "the CONTAINING BLOCK for an absolutely-positioned affordance (position:relative), no size of its own â the corner chip below is a TopRightOverlayBox",
@@ -528,6 +577,24 @@ export const LayoutVariantsShowcase: Component = () => (
     <Group title="Columns" specs={COLUMNS} />
     <Group title="Boxes â clipping and scrolling" specs={BOXES} />
     <Group title="Grids" specs={GRIDS} />
+
+    <ContentStack>
+      <SubsectionTitle>MatchedWidthItem</SubsectionTitle>
+      <TextSublabel>
+        A ProportionalItem at a measured px width, capped at its parent with
+        max-width 100%. The width is data; undefined leaves it natural.
+      </TextSublabel>
+      <div class="layout-demo-frame">
+        <ProportionalStack>
+          <MatchedWidthItem width={240}>
+            <Placeholder label="width={240}" />
+          </MatchedWidthItem>
+          <MatchedWidthItem width={undefined}>
+            <Placeholder label="width={undefined}" />
+          </MatchedWidthItem>
+        </ProportionalStack>
+      </div>
+    </ContentStack>
 
     <ContentStack>
       <SubsectionTitle>App chrome</SubsectionTitle>

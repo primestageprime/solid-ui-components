@@ -14,9 +14,10 @@ import {
   createSignal,
   onCleanup,
   mergeProps,
+  splitProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
-import { map } from "../../fn";
+import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
 import "./PopoverMenu.css";
@@ -37,6 +38,14 @@ export interface PopoverMenuItem<Id extends string = string> {
    * nav's overflow menu). The heading is not a menu item: no focus, no select.
    */
   group?: string;
+  /**
+   * A row the reader cannot choose now. It draws grayed, sets
+   * `aria-disabled`, and a click or Enter does nothing. It keeps its focus
+   * stop, so the keyboard still reaches it and reads its `description`.
+   */
+  disabled?: boolean;
+  /** A muted second line under the label, e.g. the reason a row is off. */
+  description?: string;
 }
 
 export interface PopoverMenuProps<Id extends string = string> {
@@ -80,8 +89,10 @@ export interface PopoverMenuProps<Id extends string = string> {
   /**
    * How the trigger looks. `"button"` (default): a small ghost button.
    * `"nav"`: a nav link, as `NavLink` draws it, for a drop-down in a nav bar.
+   * `"outlined"`: the small button with a border, as a plain `SmallButton`
+   * draws it, for a drop-down that sits among bordered buttons.
    */
-  triggerStyle?: "button" | "nav";
+  triggerStyle?: "button" | "nav" | "outlined";
   /** With `triggerStyle="nav"`: draw the trigger as the active link (one of its items is the current page). */
   triggerActive?: boolean;
 }
@@ -99,10 +110,12 @@ export const groupHeadings = <Id extends string>(
   );
 
 /** Class list for one menu item — adds the modifier when the item is current. */
-const itemClass = (active: boolean | undefined): string =>
-  active === true
-    ? "sui-popover-menu__item sui-popover-menu__item--active"
-    : "sui-popover-menu__item";
+const itemClass = (active: boolean | undefined, disabled?: boolean): string =>
+  join(" ", [
+    "sui-popover-menu__item",
+    ...(active === true ? ["sui-popover-menu__item--active"] : []),
+    ...(disabled === true ? ["sui-popover-menu__item--disabled"] : []),
+  ]);
 
 /** Pixel size matching the matching Icon size class. */
 const ICON_SIZE_PX: Record<"xs" | "sm" | "md" | "lg" | "xl", number> = {
@@ -292,7 +305,9 @@ export const PopoverMenu = <Id extends string = string>(
   const triggerClass = () =>
     merged.triggerStyle === "nav"
       ? `sui-popover-menu__trigger sui-popover-menu__trigger--nav${merged.triggerActive ? " sui-popover-menu__trigger--active" : ""}`
-      : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}`;
+      : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}${
+          merged.triggerStyle === "outlined" ? " sui-popover-menu__trigger--outlined" : ""
+        }`;
 
   return (
     <div class={containerClass()} ref={containerRef}>
@@ -338,16 +353,19 @@ export const PopoverMenu = <Id extends string = string>(
                   </li>
                 </Show>
                 <li
-                  class={itemClass(item.active)}
+                  class={itemClass(item.active, item.disabled)}
                   aria-current={item.active === true ? "true" : undefined}
+                  aria-disabled={item.disabled === true ? "true" : undefined}
                   // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: intentional ARIA menu composite — <ul> panel with role="menuitem" <li>s; full keyboard support (tabIndex + Enter/Space onKeyDown) provided below
                   role="menuitem"
                   tabIndex={0}
-                  onClick={() => select(item.id)}
+                  onClick={() => {
+                    if (item.disabled !== true) select(item.id);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      select(item.id);
+                      if (item.disabled !== true) select(item.id);
                     } else handleItemNav(e);
                   }}
                 >
@@ -356,7 +374,12 @@ export const PopoverMenu = <Id extends string = string>(
                       <InlineIcon name={item.icon!} size="sm" />
                     </span>
                   </Show>
-                  <span class="sui-popover-menu__item-label">{item.label}</span>
+                  <span class="sui-popover-menu__item-label">
+                    {item.label}
+                    <Show when={item.description}>
+                      <span class="sui-popover-menu__item-description">{item.description}</span>
+                    </Show>
+                  </span>
                 </li>
                 </>
               )}
@@ -382,4 +405,37 @@ export const RightPopoverMenu = <Id extends string = string>(
     props,
   );
   return <PopoverMenu {...merged} />;
+};
+
+/** Props for {@link SubHeaderMenu}: PopoverMenu's data props, with the
+ *  trigger's text as a `label` string. */
+export type SubHeaderMenuProps<Id extends string = string> = Omit<
+  PopoverMenuProps<Id>,
+  "align" | "size" | "triggerStyle" | "triggerActive" | "trigger"
+> & {
+  /** The trigger's visible text. Also its accessible name unless
+   *  `triggerLabel` names it otherwise. */
+  label: string;
+};
+
+/**
+ * A page sub-header's drop-down: the small outlined trigger, left-aligned so
+ * the menu grows right, into the page. The trigger's text is the `label`
+ * string, so a call site passes no markup.
+ *
+ * Approved by the owner, 2026-12-10.
+ */
+export const SubHeaderMenu = <Id extends string = string>(
+  props: SubHeaderMenuProps<Id>,
+) => {
+  const [local, rest] = splitProps(props, ["label"]);
+  return (
+    <PopoverMenu
+      {...rest}
+      trigger={local.label}
+      triggerStyle="outlined"
+      size="sm"
+      align="left"
+    />
+  );
 };

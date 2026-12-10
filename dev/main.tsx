@@ -213,6 +213,13 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { TooltipTableShowcase } from "./showcases/tooltip-table";
+import { TooltipIconButtonShowcase } from "./showcases/tooltip-icon-button";
+import { TabTrayShowcase } from "./showcases/tab-tray";
+import { FolderTabShowcase } from "./showcases/folder-tab";
+import { FoldingSegmentedControlShowcase } from "./showcases/folding-segmented-control";
+import { StackedChartFrameShowcase } from "./showcases/stacked-chart-frame";
+import { SubHeaderShowcase } from "./showcases/sub-header";
 import { BreakdownRowShowcase } from "./showcases/breakdown-row";
 import { RangedSparklineShowcase } from "./showcases/ranged-sparkline";
 import { BalanceTileShowcase } from "./showcases/balance-tile";
@@ -1645,6 +1652,48 @@ const items: Item[] = [
     label: "BreakdownRow",
     component: BreakdownRowShowcase,
     tags: ["depth:3", "data"],
+  },
+  {
+    id: "sub-header",
+    label: "SubHeader",
+    component: SubHeaderShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "stacked-chart-frame",
+    label: "StackedChartFrame",
+    component: StackedChartFrameShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "folding-segmented-control",
+    label: "FoldingSegmentedControl",
+    component: FoldingSegmentedControlShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "folder-tab",
+    label: "FolderTab",
+    component: FolderTabShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "tab-tray",
+    label: "TabTray",
+    component: TabTrayShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tooltip-icon-button",
+    label: "TooltipIconButton",
+    component: TooltipIconButtonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tooltip-table",
+    label: "TooltipTable",
+    component: TooltipTableShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

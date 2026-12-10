@@ -255,6 +255,10 @@ export interface CashflowScrubChartProps {
    * publishes its x ticks for the others. Optional (thorcasting #4395).
    */
   plotLock?: PlotLock;
+  /** Draw the x-axis tick labels in the accent at weight 700 — a page shows
+   *  that a control (its horizon buttons) drives this axis. The y axis never
+   *  changes. No motion. Default false. */
+  highlightXAxis?: boolean;
   /**
    * Shaded bands over day ranges, forwarded to the inner ScrubChart. Drawn
    * beneath the balance line and every overlay series — "this stretch of the

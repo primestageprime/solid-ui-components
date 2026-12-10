@@ -1,0 +1,1 @@
+- **`DirtyComboBox`** — `hideReference` leaves out the `[reference] versus` lead, so the picker stands alone in a row that already names its purpose (e.g. "Payroll for"). Opt-in.

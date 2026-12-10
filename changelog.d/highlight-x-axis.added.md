@@ -1,0 +1,1 @@
+- **`highlightXAxis`** on `ScrubChart`, `CashflowScrubChart` and `LevelsTimeline`: the x-axis tick labels draw in the accent at weight 700. A page uses it to show that a control (its horizon buttons) drives this axis. The y axis never changes. Default false.

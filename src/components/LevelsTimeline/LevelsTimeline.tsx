@@ -127,6 +127,10 @@ export interface LevelsTimelineProps {
    * Read once at mount. Omitted, the axis is the dated one and nothing moves.
    */
   plotLock?: PlotLock;
+  /** Draw the x-axis tick labels in the accent at weight 700 — a page shows
+   *  that a control (its horizon buttons) drives this axis. The y axis never
+   *  changes. No motion. Default false. */
+  highlightXAxis?: boolean;
   /** Which mutation is lit. Its flag and rule take the accent; the rest mute. */
   selectedMutationId?: string;
   /** Provided => the flags become buttons. Omitted => the chart is a readout. */
@@ -880,6 +884,11 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 <Show when={tick().showLabel}>
                   <text
                     class="sui-levels-timeline__tick-label"
+                    classList={{
+                      "sui-levels-timeline__tick-label--highlight":
+                        props.highlightXAxis === true,
+                    }}
+                    data-highlight={props.highlightXAxis ? "" : undefined}
                     x={tick().labelX}
                     y={tick().labelY}
                     text-anchor={tick().labelAnchor}

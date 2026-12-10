@@ -123,6 +123,17 @@ export const TightCenteredColumn: Component<StackDataProps> = createStack({
   gap: "xs",
 });
 
+/** FillCenteredColumn — a `TightCenteredColumn` that takes its parent's whole
+ *  height (`height:100%; min-height:0`). A link in a FILL CHAIN: a column of
+ *  dials whose slider takes the height its column leaves (GroupedMutationSliders
+ *  `fill`). Its parent must give it a definite height (a stretched row item).
+ *  Approved by the owner, 2026-12-09, with GroupedMutationSliders `fill`. */
+export const FillCenteredColumn: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "xs",
+  style: { height: "100%", "min-height": "0" },
+});
+
 // DialStack — a centered xs-gap stack as wide as the dial's column
 // (`DIAL_COLUMN_WIDTH`, 128px: the canvas plus a margin either side), never
 // sized by its text: a name, readout or note that
@@ -610,6 +621,24 @@ export const SpreadRow: Component<RowDataProps> = createRow({
   justify: "between",
   gap: "sm",
 });
+/** A chart card's title row: the spread row at ONE fixed height, so every
+ *  chart title bar is the same height whatever sits in it (owner, 2026-12-09:
+ *  "the height of this title bar is different to the height of the title bars
+ *  of the other graphs. they should all be the same"). 30px holds an 18px
+ *  title, a 26px icon button and a 29px `sm` field. Approved by the owner,
+ *  2026-12-09. It stamps `data-chart-title-row`, so a consumer's layout test
+ *  can find every chart title bar by the marker, not by its style string. */
+// A data-* attribute is not in RowProps' type, so the marker joins the
+// defaults by spread (no excess-property check); createRow passes every
+// default through to the element.
+const CHART_TITLE_ROW_MARKER = { "data-chart-title-row": "" };
+export const ChartTitleRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "between",
+  gap: "sm",
+  style: { height: "30px", "flex-shrink": "0" },
+  ...CHART_TITLE_ROW_MARKER,
+});
 /** Spread row that wraps: when the groups do not fit on one line, the trailing
  *  group moves to its own line instead of each group breaking inside itself
  *  (e.g. a card's "date · duration" line with a status chip at the end). */
@@ -636,6 +665,15 @@ export const ClusterRow: Component<RowDataProps> = createRow({
 export const LooseClusterRow: Component<RowDataProps> = createRow({
   align: "center",
   gap: "lg",
+});
+// SpacedClusterRow — a centred cluster at the md (12px) gap, between
+// ClusterRow (sm) and LooseClusterRow (lg). "Spaced" names the md step, as
+// SpacedStack does for a column. For a settings row whose label and control
+// want more air than ClusterRow gives (thorcasting's display tab).
+// Approved by the owner, 2026-12-10.
+export const SpacedClusterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  gap: "md",
 });
 // IconClusterRow — a row of icon-only action buttons spaced so adjacent
 // GLYPHS sit ~one icon-width apart (ruled 2026-07-17): the sm gap plus each
@@ -1392,6 +1430,48 @@ export const FillWrapRow: Component<RowDataProps> = createRow({
 export const FillStretchRow: Component<RowDataProps> = createRow({
   gap: "sm",
   style: { height: "100%", "min-height": "0" },
+});
+
+/** GrowStretchRow — a `FillStretchRow` that GROWS into what its column leaves
+ *  (`flex:1 1 0; min-height:0`) instead of taking the column's whole height.
+ *  For a row under a header in a fill chain: `height:100%` beside a header
+ *  overflows the column by the header's height. Approved by the owner,
+ *  2026-12-09, with GroupedMutationSliders `fill`. */
+export const GrowStretchRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  style: { flex: "1 1 0", "min-height": "0" },
+});
+
+/** ShrinkCardRow — a row of `ShrinkFixedCard`s that takes its parent's whole
+ *  height and stretches every card to it (`align:stretch; height:100%;
+ *  min-height:0`, sm gap). The cards shrink to share its width; past their
+ *  200px floor the row scrolls sideways and never wraps (CapEx asset cards,
+ *  owner 2026-12-09: "shrink everything where possible, down to a minimum.
+ *  at that point, lists may scroll"). */
+export const ShrinkCardRow: Component<RowDataProps> = createRow({
+  align: "stretch",
+  gap: "sm",
+  style: {
+    height: "100%",
+    "min-height": "0",
+    "overflow-x": "auto",
+    "overflow-y": "hidden",
+  },
+});
+
+/** The least height of a `FillMinHeightBox`, in px. */
+export const FILL_MIN_HEIGHT_BOX_PX = 160;
+
+/** FillMinHeightBox — a box that fills its parent (`height:100%;
+ *  min-width:0`) and never goes below 160px. It gives a self-measuring chart
+ *  a definite height to measure (the Projections chart, owner 2026-12-09:
+ *  "everything should fit in the window available"). */
+export const FillMinHeightBox: Component<BoxDataProps> = createBox({
+  style: {
+    height: "100%",
+    "min-height": `${FILL_MIN_HEIGHT_BOX_PX}px`,
+    "min-width": "0",
+  },
 });
 
 /** GutteredFillStretchRow — a `FillStretchRow` with an XL (24px) gap instead

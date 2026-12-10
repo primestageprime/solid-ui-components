@@ -161,7 +161,9 @@ export interface DropdownProps {
   /** Optional footer element (e.g. "Add new" action) */
   footer?: JSX.Element;
   /** Size variant */
-  size?: "sm" | "md";
+  /** `title`: the framed trigger is 44px tall with 8px corners, to hold a
+   *  page-title name (see `TitleDropdown`). The content sets its own type. */
+  size?: "sm" | "md" | "title";
   /** Subtle mode: trigger looks like read-only text until hovered */
   subtle?: boolean;
   /** Optional class for the container */
@@ -654,3 +656,36 @@ export const CompactDropdown = createDropdown({
   size: "sm",
   subtle: false,
 });
+
+/** Title-size picker: a plain page title that shows its 44px frame (8px
+ *  corners) and the accent tint only on hover, from the `--subtle` modifier.
+ *  For a combo whose name is the page title (DirtyComboBox `size="title"`).
+ *  The slot draws the title type itself (DisplayTitleText). */
+export const TitleDropdown = createDropdown({
+  size: "title",
+  subtle: true,
+});
+
+/** A subtle picker whose name may be long: the trigger stops at 360px, shrinks
+ *  inside a row (min-width 0, flex-shrink 1) and ends the label in an
+ *  ellipsis. For a header switcher (a company name) that must leave its row's
+ *  other items their room. The `--ellipsized` modifier in Dropdown.css holds
+ *  the rules, so a call site never reaches into `.sui-dropdown__trigger`.
+ *
+ *  Approved by the owner, 2026-12-10. */
+export const EllipsizedSubtleDropdown: Component<DropdownDataProps> = (
+  props,
+) => {
+  const [local, rest] = splitProps(props, ["class"]);
+  return (
+    <Dropdown
+      {...rest}
+      subtle
+      class={
+        local.class === undefined
+          ? "sui-dropdown--ellipsized"
+          : `sui-dropdown--ellipsized ${local.class}`
+      }
+    />
+  );
+};

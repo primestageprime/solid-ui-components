@@ -3,9 +3,11 @@
 // Tags: shows:field, shows:menu, shows:status, does:select, does:edit, data:enum, role:control
 // Owns no CSS. Composes CompactDropdown (trigger slot + itemAction +
 // onItemDelete + DropdownFitLabel), SlideReveal, ReservedWidth, TagPill,
-// TextSublabel, Icon,
-// the SmallGhostButton / IconOnlyButton curried variants, VerticalDivider and
-// the ClusterRow / TightClusterRow / LooseClusterRow Layout variants.
+// TextSublabel, DisplayTitleText, Icon, Tooltip, TooltipIconButton,
+// the SmallGhostButton / IconOnlyButton / SmallButton / SmallPrimaryButton
+// curried variants, VerticalDivider and the ClusterRow / TightClusterRow /
+// LooseClusterRow Layout variants. The prop interfaces live in ./props.ts and
+// the action clusters (TitleActions, ResetCreateSlot) in ./actions.tsx.
 //
 //   [Baseline] vs [ name… ▾ │ ✓ ]      ↺
 //
@@ -39,357 +41,347 @@
 //       item.disabled/reason → Dropdown's own refused row with its reason.
 // ============================================
 import {
-  type Component,
-  Show,
-  createSignal,
-  mergeProps,
-  onCleanup,
+	type Component,
+	type JSX,
+	createSignal,
+	mergeProps,
+	onCleanup,
+	Show,
 } from "solid-js";
-import {
-  CompactDropdown,
-  DropdownFitLabel,
-  type DropdownItem,
-  type DropdownItemActionProps,
-} from "../Dropdown";
+import { Dynamic } from "solid-js/web";
+import { find, map } from "../../fn";
 import { ScenarioGlyph, TagPill } from "../Badge";
-import { EditableTitle } from "../EditableTitle";
-import { TextSublabel } from "../Text";
-import { Icon } from "../Icon";
 import { IconOnlyButton, SmallGhostButton } from "../Button";
 import { VerticalDivider } from "../Divider";
-import { SlideReveal } from "../SlideReveal";
-import { ReservedWidth } from "../ReservedWidth";
 import {
-  ClusterRow,
-  FlexRow,
-  LooseClusterRow,
-  TightClusterRow,
+	CompactDropdown,
+	DropdownFitLabel,
+	TitleDropdown,
+	type DropdownItem,
+	type DropdownItemActionProps,
+} from "../Dropdown";
+import { EditableTitle } from "../EditableTitle";
+import { Icon } from "../Icon";
+import {
+	ClusterRow,
+	FlexRow,
+	LooseClusterRow,
+	TightClusterRow,
 } from "../Layout";
-import { find, map } from "../../fn";
+import { ReservedWidth } from "../ReservedWidth";
+import { SlideReveal } from "../SlideReveal";
+import { DisplayTitleText, TextSublabel } from "../Text";
+import { Tooltip } from "../Tooltip";
+import { TooltipIconButton } from "../TooltipIconButton";
+import { type ActionsProps, ResetCreateSlot, TitleActions } from "./actions";
 import {
-  DIRTY_COMBO_NONE_ID,
-  type DirtyComboItem,
-  type DirtyComboView,
+	DIRTY_COMBO_NONE_ID,
+	type DirtyComboItem,
+	type DirtyComboView,
 } from "./dirtyComboModel";
+import type { DirtyComboBoxProps } from "./props";
 
-/** The words the control speaks. Presentational: a curry states them once
- *  (`createDirtyComboBox({ labels })`), never a call site. */
-export interface DirtyComboBoxLabels {
-  /** The fixed left-hand pill, e.g. "Baseline". */
-  reference: string;
-  /** The word between the pill and the combo, e.g. "vs". */
-  versus: string;
-  /** The save button's accessible name and tooltip. */
-  save: string;
-  /** The spinner's accessible name while a slow save is out. Default "Saving…". */
-  saving?: string;
-  /** The reset button's accessible name and tooltip. */
-  reset: string;
-  /** A row trash's accessible name and tooltip, from the row's label. */
-  deleteItem: (label: string) => string;
-  /** The "new" half of the [ reset | new ] split's accessible name and
-   *  tooltip. Read only when `onCreate` is given. */
-  create?: string;
-  /** The caret's accessible name and tooltip once the name is a rename
-   *  target (with `onRename`), so the caret alone opens the menu. */
-  choose?: string;
-  /** Names the "compare against nothing" row, which then leads the menu
-   *  (`DIRTY_COMBO_NONE_ID`). Absent: no such row. */
-  none?: string;
-}
-
-export interface DirtyComboBoxProps {
-  /** The words. See `DirtyComboBoxLabels`. */
-  labels: DirtyComboBoxLabels;
-  items: DirtyComboItem[];
-  selectedId: string;
-  /** From `dirtyComboModel` — the control draws only what this says. */
-  view: DirtyComboView;
-  onSelect: (id: string) => void;
-  /**
-   * Commit the draft. May return a promise (a save that round-trips): while
-   * it is pending the control ignores further saves, and past
-   * `DIRTY_COMBO_SAVE_SPINNER_DELAY_MS` the ✓ becomes a spinner ("Saving…").
-   * Resolve → the usual dirty→pristine collapse follows from `view`; reject →
-   * the ✓ comes back and the draft stays dirty.
-   */
-  // `unknown`, not `void | Promise<void>`: a `() => void` prop accepts any
-  // return (`() => list.push(x)`), and narrowing it would break such callers.
-  onSave: () => unknown;
-  onReset: () => void;
-  /** Delete a row. Never called for the selected row. */
-  onDelete: (id: string) => void;
-  /** Create an item and select it (`dirtyComboCreate`). Given, the reset
-   *  becomes a split [ ↺ reset | + new ] that always stands — reset disabled
-   *  while pristine — and "new" opens the name field on the new item. */
-  onCreate?: () => void;
-  /** Rename the selected item (`dirtyComboRename`). Given, clicking the name
-   *  turns it into a text field: Enter or blur saves, Esc cancels. */
-  onRename?: (name: string) => void;
-}
+export type { DirtyComboBoxLabels, DirtyComboBoxProps } from "./props";
 
 const labelOf = (item: DirtyComboItem): string => item.label;
 
+/** The swatch's box in px, per size. At `title` it is a 12px dot beside the
+ *  26px name (owner, 2026-12-09): an 8px mark read as a speck there. */
+const SWATCH_PX = { md: 8, title: 12 } as const;
+
 /** The trigger's swatch: the selected row's identity mark, the same one the
  *  menu draws on its row. Nothing when the row carries no colour. */
-const Swatch: Component<{ item: DirtyComboItem | undefined }> = (props) => (
-  <Show when={props.item?.color}>
-    {(color) => (
-      <ScenarioGlyph
-        color={color()}
-        shape={props.item?.shape ?? "circle"}
-        filled
-        size={8}
-      />
-    )}
-  </Show>
+const Swatch: Component<{
+	item: DirtyComboItem | undefined;
+	size: DirtyComboBoxProps["size"];
+}> = (props) => (
+	<Show when={props.item?.color}>
+		{(color) => (
+			<ScenarioGlyph
+				color={color()}
+				// THE TITLE SWATCH IS A PLAIN DOT (owner, 2026-12-09: "replace this
+				// icon with just a dot"): the scenario's colour, no shape. The menu
+				// rows keep the shape.
+				shape={props.size === "title" ? "circle" : (props.item?.shape ?? "circle")}
+				filled
+				size={SWATCH_PX[props.size ?? "md"]}
+			/>
+		)}
+	</Show>
 );
 
-/** The drawn control, in whatever state `view` says. */
+/** The name's type: the title type at `size="title"`, else the row's own.
+ *  The swatch and the caret sit OUTSIDE it: the caret keeps its size, and
+ *  the swatch takes its size from `SWATCH_PX`. */
+const NameType: Component<{
+	size: DirtyComboBoxProps["size"];
+	children: JSX.Element;
+}> = (props) => (
+	<Show when={props.size === "title"} fallback={props.children}>
+		<DisplayTitleText>{props.children}</DisplayTitleText>
+	</Show>
+);
+
 /** A save quicker than this never shows a spinner — no flash on a fast save
  *  (Peter, 2026-09-25). */
 export const DIRTY_COMBO_SAVE_SPINNER_DELAY_MS = 200;
 
 const isThenable = (value: unknown): value is PromiseLike<unknown> =>
-  typeof (value as { then?: unknown } | null)?.then === "function";
+	typeof (value as { then?: unknown } | null)?.then === "function";
 
+/** The drawn control, in whatever state `view` says. */
 const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
-  // "idle" → "pending" (a promise is out, ✓ still drawn) → "spinning" (still
-  // out after the delay: the spinner replaces ✓). Clicks are ignored unless idle.
-  const [saving, setSaving] = createSignal<"idle" | "pending" | "spinning">(
-    "idle",
-  );
-  let spinnerTimer: ReturnType<typeof setTimeout> | undefined;
-  const settle = () => {
-    if (spinnerTimer !== undefined) clearTimeout(spinnerTimer);
-    spinnerTimer = undefined;
-    setSaving("idle");
-  };
-  onCleanup(() => {
-    if (spinnerTimer !== undefined) clearTimeout(spinnerTimer);
-  });
-  const save = () => {
-    if (saving() !== "idle") return;
-    const result = props.onSave();
-    if (!isThenable(result)) return;
-    setSaving("pending");
-    spinnerTimer = setTimeout(
-      () => setSaving("spinning"),
-      DIRTY_COMBO_SAVE_SPINNER_DELAY_MS,
-    );
-    result.then(settle, settle);
-  };
-  // "None" leads the menu when the labels name it.
-  const noneRow = (): DirtyComboItem[] =>
-    props.labels.none === undefined
-      ? []
-      : [{ id: DIRTY_COMBO_NONE_ID, label: props.labels.none }];
-  const menuItems = (): DirtyComboItem[] => [...noneRow(), ...props.items];
-  const selectedItem = () =>
-    find((item) => item.id === props.selectedId, props.items);
-  const shownLabel = () =>
-    props.view.none ? (props.labels.none ?? "") : props.view.selectedLabel;
-  const isDeletable = (id: string) =>
-    id !== props.selectedId && id !== DIRTY_COMBO_NONE_ID;
+	// The name's width: the LONGEST label, so the combo never jumps when the
+	// selection changes. A hugging combo fits its shown label instead.
+	const fitCandidates = (): string[] =>
+		props.hug ? [shownLabel()] : map(labelOf, menuItems());
+	// "idle" → "pending" (a promise is out, ✓ still drawn) → "spinning" (still
+	// out after the delay: the spinner replaces ✓). Clicks are ignored unless idle.
+	const [saving, setSaving] = createSignal<"idle" | "pending" | "spinning">(
+		"idle",
+	);
+	let spinnerTimer: ReturnType<typeof setTimeout> | undefined;
+	const settle = () => {
+		if (spinnerTimer !== undefined) clearTimeout(spinnerTimer);
+		spinnerTimer = undefined;
+		setSaving("idle");
+	};
+	onCleanup(() => {
+		if (spinnerTimer !== undefined) clearTimeout(spinnerTimer);
+	});
+	const save = () => {
+		if (saving() !== "idle") return;
+		const result = props.onSave();
+		if (!isThenable(result)) return;
+		setSaving("pending");
+		spinnerTimer = setTimeout(
+			() => setSaving("spinning"),
+			DIRTY_COMBO_SAVE_SPINNER_DELAY_MS,
+		);
+		result.then(settle, settle);
+	};
+	const spinning = () => saving() === "spinning";
+	const saveLabel = () =>
+		spinning() ? (props.labels.saving ?? "Saving…") : props.labels.save;
+	const saveIcon = () => (spinning() ? "spinner" : "check");
+	const isTitle = () => props.size === "title";
+	// "None" leads the menu when the labels name it.
+	const noneRow = (): DirtyComboItem[] =>
+		props.labels.none === undefined
+			? []
+			: [{ id: DIRTY_COMBO_NONE_ID, label: props.labels.none }];
+	const menuItems = (): DirtyComboItem[] => [...noneRow(), ...props.items];
+	const selectedItem = () =>
+		find((item) => item.id === props.selectedId, props.items);
+	const shownLabel = () =>
+		props.view.none ? (props.labels.none ?? "") : props.view.selectedLabel;
+	const isDeletable = (id: string) =>
+		id !== props.selectedId && id !== DIRTY_COMBO_NONE_ID;
 
-  // "new" hands the NEXT mounted name field an autoEdit: the caller's create
-  // selects the new item synchronously, the keyed name remounts on it, and
-  // that mount takes (and clears) the flag. A create that selected nothing
-  // must not leave it armed for some later selection, so it is dropped after
-  // the click either way.
-  let nameNext = false;
-  const takeNameNext = (): boolean => {
-    const armed = nameNext;
-    nameNext = false;
-    return armed;
-  };
-  const create = () => {
-    nameNext = true;
-    props.onCreate?.();
-    queueMicrotask(() => {
-      nameNext = false;
-    });
-  };
+	// "new" hands the NEXT mounted name field an autoEdit: the caller's create
+	// selects the new item synchronously, the keyed name remounts on it, and
+	// that mount takes (and clears) the flag. A create that selected nothing
+	// must not leave it armed for some later selection, so it is dropped after
+	// the click either way.
+	let nameNext = false;
+	const takeNameNext = (): boolean => {
+		const armed = nameNext;
+		nameNext = false;
+		return armed;
+	};
+	const create = () => {
+		nameNext = true;
+		props.onCreate?.();
+		queueMicrotask(() => {
+			nameNext = false;
+		});
+	};
 
-  // The row's trash. The selected row draws nothing: it cannot be deleted.
-  // Nor does "None": it is not an item.
-  const DeleteAction: Component<DropdownItemActionProps> = (row) => (
-    <Show when={isDeletable(row.item.id)}>
-      <IconOnlyButton
-        aria-label={props.labels.deleteItem(row.item.label)}
-        title={props.labels.deleteItem(row.item.label)}
-        onClick={() => props.onDelete(row.item.id)}
-      >
-        <Icon name="trash" size="sm" />
-      </IconOnlyButton>
-    </Show>
-  );
+	// The row's trash. The selected row draws nothing: it cannot be deleted.
+	// Nor does "None": it is not an item.
+	const DeleteAction: Component<DropdownItemActionProps> = (row) => (
+		<Show when={isDeletable(row.item.id)}>
+			<TooltipIconButton
+				icon="trash"
+				label={props.labels.deleteItem(row.item.label)}
+				onClick={() => props.onDelete(row.item.id)}
+			/>
+		</Show>
+	);
 
-  // The keyboard twin of the trash, with the same refusal.
-  const deleteFromKeyboard = (item: DropdownItem) => {
-    if (isDeletable(item.id)) props.onDelete(item.id);
-  };
+	// The keyboard twin of the trash, with the same refusal.
+	const deleteFromKeyboard = (item: DropdownItem) => {
+		if (isDeletable(item.id)) props.onDelete(item.id);
+	};
 
-  return (
-    <LooseClusterRow>
-      <ClusterRow>
-        <TagPill tag={{ label: props.labels.reference }} />
-        <TextSublabel>{props.labels.versus}</TextSublabel>
-        <CompactDropdown
-          items={menuItems()}
-          value={props.selectedId}
-          onChange={props.onSelect}
-          itemAction={DeleteAction}
-          onItemDelete={deleteFromKeyboard}
-          trigger={(state) => (
-            // Gapless, so a collapsed save segment leaves no blank space
-            // inside the frame after the caret.
-            <FlexRow>
-              <Show
-                when={props.onRename}
-                fallback={
-                  <SmallGhostButton onClick={state.toggle}>
-                    <TightClusterRow>
-                      <Swatch item={selectedItem()} />
-                      <DropdownFitLabel
-                        label={shownLabel()}
-                        candidates={map(labelOf, menuItems())}
-                      />
-                      <Icon
-                        name={state.open ? "chevron-up" : "chevron-down"}
-                        size="xs"
-                      />
-                    </TightClusterRow>
-                  </SmallGhostButton>
-                }
-              >
-                {/* RENAMEABLE: the name is its own click target (a text
+	const actions: ActionsProps = {
+		get labels() {
+			return props.labels;
+		},
+		get view() {
+			return props.view;
+		},
+		get hasCreate() {
+			return props.onCreate !== undefined;
+		},
+		get spinning() {
+			return spinning();
+		},
+		get busy() {
+			return saving() !== "idle";
+		},
+		get saveLabel() {
+			return saveLabel();
+		},
+		get saveIcon() {
+			return saveIcon();
+		},
+		save,
+		reset: () => props.onReset(),
+		create,
+	};
+
+	return (
+		// The title's ✓ ↺ + sit the sm gap from it; the md reset sits a LOOSE
+		// gap from save, out of fat-finger reach.
+		<Dynamic component={isTitle() ? ClusterRow : LooseClusterRow}>
+			<ClusterRow>
+				<Show when={!props.hideReference}>
+					<TagPill tag={{ label: props.labels.reference }} />
+					<TextSublabel>{props.labels.versus}</TextSublabel>
+				</Show>
+				<Dynamic
+					component={
+						isTitle() ? TitleDropdown : CompactDropdown
+					}
+					items={menuItems()}
+					value={props.selectedId}
+					onChange={props.onSelect}
+					itemAction={DeleteAction}
+					onItemDelete={deleteFromKeyboard}
+					trigger={(state) => (
+						// Gapless, so a collapsed save segment leaves no blank space
+						// inside the frame after the caret.
+						<FlexRow>
+							<Show
+								when={props.onRename}
+								fallback={
+									<SmallGhostButton onClick={state.toggle}>
+										<TightClusterRow>
+											<Swatch item={selectedItem()} size={props.size} />
+											<NameType size={props.size}>
+												<DropdownFitLabel
+													label={shownLabel()}
+													candidates={fitCandidates()}
+												/>
+											</NameType>
+											<Icon
+												name={state.open ? "chevron-up" : "chevron-down"}
+												size="xs"
+											/>
+										</TightClusterRow>
+									</SmallGhostButton>
+								}
+							>
+								{/* RENAMEABLE: the name is its own click target (a text
                     field on click, or at once after "new"), so the caret
                     alone opens the menu. The name holds the longest label's
                     width, so opening the field moves nothing. */}
-                <TightClusterRow>
-                  <Swatch item={selectedItem()} />
-                  <ReservedWidth
-                    widest={
-                      <DropdownFitLabel
-                        label=""
-                        candidates={map(labelOf, menuItems())}
-                      />
-                    }
-                  >
-                    <Show when={props.selectedId} keyed>
-                      {/* Inert under "None": there is nothing to rename,
-                          but the name keeps the same type and place. */}
-                      <EditableTitle
-                        fill
-                        title={shownLabel()}
-                        onChange={
-                          props.view.canRename
-                            ? (name) => props.onRename?.(name)
-                            : undefined
-                        }
-                        autoEdit={takeNameNext()}
-                      />
-                    </Show>
-                  </ReservedWidth>
-                  <IconOnlyButton
-                    aria-label={props.labels.choose}
-                    title={props.labels.choose}
-                    onClick={state.toggle}
-                  >
-                    <Icon
-                      name={state.open ? "chevron-up" : "chevron-down"}
-                      size="xs"
-                    />
-                  </IconOnlyButton>
-                </TightClusterRow>
-              </Show>
-              <SlideReveal when={props.view.canSave}>
-                <TightClusterRow>
-                  <VerticalDivider />
-                  <IconOnlyButton
-                    aria-label={
-                      saving() === "spinning"
-                        ? (props.labels.saving ?? "Saving…")
-                        : props.labels.save
-                    }
-                    title={
-                      saving() === "spinning"
-                        ? (props.labels.saving ?? "Saving…")
-                        : props.labels.save
-                    }
-                    aria-busy={saving() !== "idle"}
-                    onClick={save}
-                  >
-                    <Icon
-                      name={saving() === "spinning" ? "spinner" : "check"}
-                      size="sm"
-                    />
-                  </IconOnlyButton>
-                </TightClusterRow>
-              </SlideReveal>
-            </FlexRow>
-          )}
-        />
-      </ClusterRow>
-      <Show
-        when={props.onCreate}
-        fallback={
-          <SlideReveal when={props.view.canReset && saving() !== "spinning"}>
-            <IconOnlyButton
-              aria-label={props.labels.reset}
-              title={props.labels.reset}
-              onClick={props.onReset}
-            >
-              <Icon name="undo" size="sm" />
-            </IconOnlyButton>
-          </SlideReveal>
-        }
-      >
-        {/* THE SPLIT [ ↺ reset | + new ] (Peter, 2026-09-24). Shown ONLY
-            while dirty — a new item that differs from no existing one makes
-            no sense — so it slides in with the ✓ segment, inside the same
-            ReservedWidth, and nothing outside the control moves. ↺ and + are
-            gated INDEPENDENTLY on canReset/canCreate (2026-09-28): a caller
-            with nothing of its own to drop (canReset false) still gets +
-            alone — thorcasting's ScenarioChips no longer has to hide the
-            whole split to hide the reset half. */}
-        {/* Hidden while a slow save shows its spinner (Peter, 2026-09-25):
-            nothing to reset or fork mid-save. Back on reject. */}
-        <TightClusterRow>
-          <SlideReveal when={props.view.canReset && saving() !== "spinning"}>
-            <IconOnlyButton
-              aria-label={props.labels.reset}
-              title={props.labels.reset}
-              onClick={props.onReset}
-            >
-              <Icon name="undo" size="sm" />
-            </IconOnlyButton>
-          </SlideReveal>
-          <Show when={props.view.canReset && props.view.canCreate && saving() !== "spinning"}>
-            <VerticalDivider />
-          </Show>
-          <SlideReveal when={props.view.canCreate && saving() !== "spinning"}>
-            <IconOnlyButton
-              aria-label={props.labels.create}
-              title={props.labels.create}
-              onClick={create}
-            >
-              <Icon name="plus" size="sm" />
-            </IconOnlyButton>
-          </SlideReveal>
-        </TightClusterRow>
-      </Show>
-    </LooseClusterRow>
-  );
+								<TightClusterRow>
+									<Swatch item={selectedItem()} size={props.size} />
+									<NameType size={props.size}>
+										<ReservedWidth
+											widest={
+												<DropdownFitLabel
+													label=""
+													candidates={fitCandidates()}
+												/>
+											}
+										>
+											<Show when={props.selectedId} keyed>
+												{/* Inert under "None": there is nothing to rename,
+	                          but the name keeps the same type and place. */}
+												<EditableTitle
+													fill
+													title={shownLabel()}
+													onChange={
+														props.view.canRename
+															? (name) => props.onRename?.(name)
+															: undefined
+													}
+													autoEdit={takeNameNext()}
+												/>
+											</Show>
+										</ReservedWidth>
+									</NameType>
+									{/* An xs caret, so not TooltipIconButton (sm): a
+									    SUI Tooltip names it, never a native title. */}
+									<Tooltip content={props.labels.choose} triggerAs="span">
+										<IconOnlyButton
+											aria-label={props.labels.choose}
+											onClick={state.toggle}
+										>
+											<Icon
+												name={state.open ? "chevron-up" : "chevron-down"}
+												size="xs"
+											/>
+										</IconOnlyButton>
+									</Tooltip>
+								</TightClusterRow>
+							</Show>
+<Show when={!isTitle()}>
+							<SlideReveal when={props.view.canSave}>
+								<TightClusterRow>
+									<VerticalDivider />
+									{/* Carries aria-busy, so not TooltipIconButton. */}
+									<Tooltip content={saveLabel()} triggerAs="span">
+										<IconOnlyButton
+											aria-label={saveLabel()}
+											aria-busy={saving() !== "idle"}
+											onClick={save}
+										>
+											<Icon name={saveIcon()} size="sm" />
+										</IconOnlyButton>
+									</Tooltip>
+								</TightClusterRow>
+							</SlideReveal>
+						</Show>
+						</FlexRow>
+					)}
+				/>
+			</ClusterRow>
+			<Show
+				when={isTitle()}
+				fallback={
+					// HUG: with no reset or create on show, the empty slot would
+					// still take the row's loose gap, and the next element would not
+					// touch the combo. So a hugging combo draws the slot only while
+					// it has a button. With no onCreate the slot draws only ↺, so
+					// canCreate alone draws none. The title size skips the slot.
+					<Show
+						when={
+							!props.hug ||
+							((props.view.canReset ||
+								(props.onCreate !== undefined && props.view.canCreate)) &&
+								!spinning())
+						}
+					>
+						<ResetCreateSlot {...actions} />
+					</Show>
+				}
+			>
+				<TitleActions {...actions} />
+			</Show>
+		</Dynamic>
+	);
 };
 
 /** Every action shown: the widest the control ever gets. */
 const widestView = (view: DirtyComboView): DirtyComboView => ({
-  ...view,
-  canSave: true,
-  canReset: true,
-  canCreate: true,
+	...view,
+	canSave: true,
+	canReset: true,
+	canCreate: true,
 });
 
 const noop = () => {};
@@ -401,22 +393,28 @@ const noop = () => {};
  * 2026-09-24 — "hold the space, but do so invisibly (with an outer element)").
  */
 export const DirtyComboBox: Component<DirtyComboBoxProps> = (props) => (
-  <ReservedWidth
-    widest={
-      <DirtyComboBoxBody
-        {...props}
-        view={widestView(props.view)}
-        onSelect={noop}
-        onSave={noop}
-        onReset={noop}
-        onDelete={noop}
-        onCreate={props.onCreate && noop}
-        onRename={props.onRename && noop}
-      />
-    }
-  >
-    <DirtyComboBoxBody {...props} />
-  </ReservedWidth>
+	<Show when={!props.hug} fallback={<DirtyComboBoxBody {...props} />}>
+		<ReservedComboBox {...props} />
+	</Show>
+);
+
+const ReservedComboBox: Component<DirtyComboBoxProps> = (props) => (
+	<ReservedWidth
+		widest={
+			<DirtyComboBoxBody
+				{...props}
+				view={widestView(props.view)}
+				onSelect={noop}
+				onSave={noop}
+				onReset={noop}
+				onDelete={noop}
+				onCreate={props.onCreate && noop}
+				onRename={props.onRename && noop}
+			/>
+		}
+	>
+		<DirtyComboBoxBody {...props} />
+	</ReservedWidth>
 );
 
 // ── currying ─────────────────────────────────────────────────────────────
@@ -426,14 +424,14 @@ export type DirtyComboBoxOverrides = Pick<DirtyComboBoxProps, "labels">;
 
 /** Props left to the call site: data and callbacks only. */
 export type DirtyComboBoxDataProps = Omit<
-  DirtyComboBoxProps,
-  keyof DirtyComboBoxOverrides
+	DirtyComboBoxProps,
+	keyof DirtyComboBoxOverrides
 >;
 
 /** Curry the control's words once — the vocabulary belongs to the SCREEN
  *  (scenarios vs Baseline, presets vs Default), not to any one render. */
 export function createDirtyComboBox(
-  defaults: DirtyComboBoxOverrides,
+	defaults: DirtyComboBoxOverrides,
 ): Component<DirtyComboBoxDataProps> {
-  return (props) => <DirtyComboBox {...mergeProps(defaults, props)} />;
+	return (props) => <DirtyComboBox {...mergeProps(defaults, props)} />;
 }

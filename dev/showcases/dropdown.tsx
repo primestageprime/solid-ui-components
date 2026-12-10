@@ -1,12 +1,17 @@
 import { type Component, Show, createSignal } from "solid-js";
 import {
   Dropdown,
+  EllipsizedSubtleDropdown,
   InlineSubtleDropdown,
+  TitleDropdown,
   type DropdownItem,
   type DropdownTriggerState,
 } from "../../src/components/Dropdown";
 import { ShapeGlyph } from "../../src/components/Chart/shapes";
 import { Icon } from "../../src/components/Icon";
+import { IconOnlyButton } from "../../src/components/Button";
+import { ClusterRow } from "../../src/components/Layout";
+import { DisplayTitleText } from "../../src/components/Text";
 import { Stack } from "../../src/components/Layout/Stack";
 
 const SCENARIOS: DropdownItem[] = [
@@ -71,6 +76,7 @@ export const DropdownShowcase: Component = () => {
     { id: "growth", label: "Growth", color: "#f97316", shape: "chevron" },
   ]);
   const [picked, setPicked] = createSignal<string>("baseline");
+  const [titled, setTitled] = createSignal<string>("growth");
   const [editing, setEditing] = createSignal(false);
   const [draft, setDraft] = createSignal("");
   let renameRef: HTMLInputElement | undefined;
@@ -342,6 +348,52 @@ export const DropdownShowcase: Component = () => {
             { id: "us-east-1", label: "us-east-1" },
             { id: "us-west-2", label: "us-west-2" },
             { id: "eu-west-1", label: "eu-west-1" },
+          ]}
+        />
+      </div>
+
+      <div class="example-group">
+        <h3>TitleDropdown — curried (size "title", subtle)</h3>
+        <p class="text-meta">
+          A picker whose name is the page title. The 44px frame with 8px
+          corners and the accent tint show only on hover. The trigger slot
+          draws the title type itself (<code>DisplayTitleText</code>).
+          DirtyComboBox <code>size="title"</code> uses it.
+        </p>
+        <TitleDropdown
+          items={SCENARIOS}
+          value={titled()}
+          onChange={(id) => setTitled(id)}
+          trigger={(state: DropdownTriggerState) => (
+            <ClusterRow>
+              <DisplayTitleText>
+                {SCENARIOS.find((item) => item.id === titled())?.label ?? ""}
+              </DisplayTitleText>
+              <IconOnlyButton aria-label="Choose a scenario" onClick={state.toggle}>
+                <Icon name={state.open ? "chevron-up" : "chevron-down"} size="sm" />
+              </IconOnlyButton>
+            </ClusterRow>
+          )}
+        />
+      </div>
+
+      <div class="example-group">
+        <h3>EllipsizedSubtleDropdown — subtle, capped at 360px</h3>
+        <p class="text-meta">
+          A subtle picker for a long name, such as a company switcher in a top
+          bar. The trigger stops at 360px, shrinks inside its row and ends the
+          name in an ellipsis.
+        </p>
+        <EllipsizedSubtleDropdown
+          value="long"
+          onChange={() => {}}
+          items={[
+            {
+              id: "long",
+              label:
+                "Northwind Traders International Holdings and Logistics Group, Incorporated",
+            },
+            { id: "short", label: "Acme" },
           ]}
         />
       </div>

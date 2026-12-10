@@ -1,0 +1,1 @@
+- **`OverflowNav`** — `overflowLabel` draws a text + caret trigger ("More") in place of the ⋮ kebab, with a wider fold reserve; `closeOnHover` hides a closable item's × until hover or focus-within. Both opt-in.

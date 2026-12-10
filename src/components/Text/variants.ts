@@ -399,6 +399,18 @@ export const RecordTitle = createText({
   as: "h2",
   style: { "font-size": "1.25rem", "line-height": "1.2" },
 });
+/** A name shown AS the page title inside a control (a title-size picker's
+ *  selected name): 26px, weight 800, letter-spacing -0.01em. A `<span>`, so it
+ *  can sit in a button. EditableTitle inside it takes the same type. */
+export const DisplayTitleText = createText({
+  variant: "title",
+  style: {
+    "font-size": "26px",
+    "font-weight": "800",
+    "letter-spacing": "-0.01em",
+    "line-height": "1.15",
+  },
+});
 export const SectionTitle = createText({ variant: "title", as: "h2" });
 export const SubsectionTitle = createText({ variant: "title", as: "h3" });
 export const TopicTitle = createText({ variant: "title", as: "h4" });

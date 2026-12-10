@@ -1,0 +1,1 @@
+- **`TooltipTable`**: the content of a wide Tooltip. It draws a title, one sentence and a table whose first column is a name. A value cell can take a colour as data. Props: `title`, `sentence`, `columns`, `rows` (`{ name, cells }`, a cell is a string or `{ text, color? }`).

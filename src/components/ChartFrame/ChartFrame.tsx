@@ -83,7 +83,7 @@ import { createIcon } from "../Icon";
 import {
   ClusterRow,
   GrowFillBox,
-  SpreadRow,
+  ChartTitleRow,
   createRow,
   createStack,
 } from "../Layout";
@@ -304,7 +304,7 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
       renderCorner={() => null}
     >
       <FrameColumn style={contentSized() ? CONTENT_SIZED : undefined}>
-        <SpreadRow>
+        <ChartTitleRow>
           <TextTitle>{props.title}</TextTitle>
           <Show when={props.actions} fallback={buttons()}>
             <ClusterRow>
@@ -312,7 +312,7 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
               {buttons()}
             </ClusterRow>
           </Show>
-        </SpreadRow>
+        </ChartTitleRow>
         <HeightReveal when={!collapsed()}>
           <Body>
             <Show when={props.yTitle}>

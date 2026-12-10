@@ -246,10 +246,15 @@ export const trackBottomOf = (height: number): number => height - TRACK_TOP;
  * `0` means nothing was measured — no ResizeObserver, or not yet — and that
  * falls back to the fixed `VIEW_HEIGHT` the dial had before it could fill.
  * Unknown is not short, exactly as unknown is not narrow in `rowLayout`.
+ * `floor` is the least height drawn: `MIN_DIAL_HEIGHT` by default, and
+ * `MIN_FILL_DIAL_HEIGHT` for a filling dial.
  */
-export const dialHeightFor = (measured: number): number => {
+export const dialHeightFor = (
+  measured: number,
+  floor: number = MIN_DIAL_HEIGHT,
+): number => {
   if (!Number.isFinite(measured) || measured <= 0) return VIEW_HEIGHT;
-  return Math.max(Math.round(measured), MIN_DIAL_HEIGHT);
+  return Math.max(Math.round(measured), floor);
 };
 
 /** Half-width of the ticks that mark the shared domain's two ends. */

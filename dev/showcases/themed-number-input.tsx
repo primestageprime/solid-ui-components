@@ -1,5 +1,8 @@
 import { type Component, createSignal } from "solid-js";
-import { ThemedNumberInput } from "../../src/components/ThemedNumberInput";
+import {
+  SmallThemedNumberInput,
+  ThemedNumberInput,
+} from "../../src/components/ThemedNumberInput";
 import { Stack } from "../../src/components/Layout/Stack";
 import { Row } from "../../src/components/Layout/Row";
 import { NarrowStack } from "../../src/components/Layout";
@@ -129,7 +132,7 @@ export const ThemedNumberInputShowcase: Component = () => {
       </div>
 
       <div class="example-group">
-        <h3>Toolbar size (`size="sm"`)</h3>
+        <h3>Toolbar size (`SmallThemedNumberInput`, `size="sm"`)</h3>
         <NarrowStack>
           <div class="text-meta">
             29px tall, so it lines up with `Button size="sm"` and `Dropdown
@@ -140,9 +143,8 @@ export const ThemedNumberInputShowcase: Component = () => {
           </div>
           <Row gap="sm" align="center">
             <div class="demo-maxw-240">
-              <ThemedNumberInput
+              <SmallThemedNumberInput
                 name="y-max-sm"
-                size="sm"
                 value={compact}
                 onChange={setCompact}
               />

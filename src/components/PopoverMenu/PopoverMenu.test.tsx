@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, fireEvent, cleanup } from "@solidjs/testing-library";
-import { PopoverMenu, RightPopoverMenu } from "./index";
+import { PopoverMenu, RightPopoverMenu, SubHeaderMenu } from "./index";
 import { ICON_PATHS, type IconName } from "../Icon/Icon";
 
 // The panel portals to document.body (5081e93: ancestor overflow must not
@@ -313,6 +313,14 @@ describe("PopoverMenu groups and the nav trigger", () => {
     expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--nav/);
     expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--active/);
   });
+
+  it('triggerStyle="outlined" draws the small trigger with a border', () => {
+    const { getByRole } = render(() => (
+      <PopoverMenu trigger="Edit in builder" items={[{ id: "a", label: "A" }]} onSelect={() => {}} triggerStyle="outlined" size="sm" />
+    ));
+    expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--outlined/);
+    expect(getByRole("button").className).toMatch(/sui-popover-menu__trigger--sm/);
+  });
 });
 
 // The panel portals to `document.body`, where it is a SIBLING of a modal's
@@ -338,5 +346,43 @@ describe("PopoverMenu inside a Modal", () => {
     );
     expect(overlay).toBeGreaterThan(0);
     expect(panel).toBeGreaterThan(overlay);
+  });
+});
+
+describe("SubHeaderMenu", () => {
+  it("draws the label as an outlined small trigger, menu left-aligned", () => {
+    let picked = "";
+    const { container } = render(() => (
+      <SubHeaderMenu
+        label="Edit in builder"
+        items={[{ id: "payroll", label: "Payroll" }]}
+        onSelect={(id) => {
+          picked = id;
+        }}
+      />
+    ));
+    const trigger = container.querySelector(".sui-popover-menu__trigger")!;
+    expect(trigger.textContent).toContain("Edit in builder");
+    expect(trigger.classList.contains("sui-popover-menu__trigger--outlined")).toBe(true);
+    expect(trigger.classList.contains("sui-popover-menu__trigger--sm")).toBe(true);
+    openPanel(container);
+    const item = Array.from(document.body.querySelectorAll("[role=menuitem]")).find(
+      (el) => el.textContent === "Payroll",
+    ) as HTMLElement;
+    fireEvent.click(item);
+    expect(picked).toBe("payroll");
+  });
+
+  it("names the trigger with triggerLabel when given", () => {
+    const { container } = render(() => (
+      <SubHeaderMenu
+        label="Payroll"
+        triggerLabel="Builder"
+        items={[{ id: "payroll", label: "Payroll" }]}
+        onSelect={() => {}}
+      />
+    ));
+    const trigger = container.querySelector(".sui-popover-menu__trigger")!;
+    expect(trigger.getAttribute("aria-label")).toBe("Builder");
   });
 });

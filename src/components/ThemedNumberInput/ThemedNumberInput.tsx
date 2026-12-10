@@ -181,8 +181,9 @@ const DEFAULT_SIZE = "md";
  *     errorMessage={rpmError()}
  *   />
  *
- *   // Toolbar size — 29px tall, lines up with <Button size="sm" />
- *   <ThemedNumberInput name="y-max" size="sm" value={yMax} onChange={setYMax} />
+ *   // Toolbar size — 29px tall, level with <SmallButton />. Use the
+ *   // curried variant; a call site never passes `size`.
+ *   <SmallThemedNumberInput name="y-max" value={yMax} onChange={setYMax} />
  */
 export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
   const [local, rest] = splitProps(props, [

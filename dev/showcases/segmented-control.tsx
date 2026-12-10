@@ -1,6 +1,7 @@
 import { type Component, createSignal } from "solid-js";
 import {
   SegmentedControl,
+  SmallSegmentedControl,
   createSegmentedControl,
   type SegmentOption,
 } from "../../src/components/SegmentedControl";
@@ -69,6 +70,20 @@ export const SegmentedControlShowcase: Component = () => {
           color="success"
         />
         <div class="text-meta">View: {view()}</div>
+      </div>
+
+      <div class="example-group">
+        <h3>SmallSegmentedControl — the 28px toolbar size, options as data</h3>
+        <SmallSegmentedControl
+          options={[
+            { value: "day", label: "Day" },
+            { value: "week", label: "Week" },
+            { value: "month", label: "Month" },
+          ]}
+          value={view()}
+          onValueChange={setView}
+          aria-label="View"
+        />
       </div>
 
       <div class="example-group">

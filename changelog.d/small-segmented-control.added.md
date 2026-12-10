@@ -1,0 +1,1 @@
+- **`SmallSegmentedControl`** — new curried `SegmentedControl` with `size: "sm"` baked and `options` left as data. `MutationToolbar` now uses it, so it passes no size at render time.

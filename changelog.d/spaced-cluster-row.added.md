@@ -1,0 +1,1 @@
+- **`SpacedClusterRow`** (Layout): a centred `Row` at the md (12px) gap, between `ClusterRow` (sm) and `LooseClusterRow` (lg). It replaces a call-site `<Row align="center" gap="md">`.

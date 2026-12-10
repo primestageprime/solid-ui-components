@@ -1,0 +1,1 @@
+- **`TooltipIconButton`**: an icon-only button that names itself in a SUI Tooltip. Props: `icon`, `label` (the tooltip text and the accessible name), `onClick`, `disabled?`. Use it in place of an `IconOnlyButton` with a native `title`. StackedChartFrame's fullscreen button and DirtyComboBox's reset, create and delete buttons now use it.

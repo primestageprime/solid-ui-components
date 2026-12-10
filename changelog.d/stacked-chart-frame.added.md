@@ -1,0 +1,1 @@
+- **`StackedChartFrame`** — one card, two charts on one time axis (`lower`, `weights`, `height`), 14px titles, fills its parent by default.

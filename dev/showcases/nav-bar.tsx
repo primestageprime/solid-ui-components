@@ -1,7 +1,10 @@
 import { type Component, createMemo, createSignal } from "solid-js";
 import { NavLink } from "../../src/components/Navigation";
 import { TightClusterRow, NarrowStack } from "../../src/components/Layout";
-import { OverflowNav, type OverflowNavItem } from "../../src/components/OverflowNav";
+import {
+  OverflowNav,
+  type OverflowNavItem,
+} from "../../src/components/OverflowNav";
 import { ResizableContainer } from "../../src/components/ResizableContainer";
 import { MutedBody } from "../../src/components/Text";
 
@@ -65,7 +68,13 @@ const PinnableTabsDemo: Component = () => {
   };
   return (
     <NarrowStack>
-      <OverflowNav items={inline()} overflowItems={hidden()} onClose={close} />
+      <OverflowNav
+        items={inline()}
+        overflowItems={hidden()}
+        onClose={close}
+        overflowLabel="More"
+        closeOnHover
+      />
       <MutedBody>
         on: {current()} · pinned: {[...pinned()].join(", ")}
       </MutedBody>
@@ -149,9 +158,9 @@ export const NavBarShowcase: Component<Depth2Props> = (props) => {
       <p class="text-meta">
         Items marked <code>closable</code> get a trailing close button that
         calls the nav's <code>onClose(id)</code>. <code>overflowItems</code>{" "}
-        always live in the kebab, whatever the width — here, the tabs the
-        reader has closed. Picking one from the kebab re-opens it. Kebab rows
-        keep <code>active</code>.
+        always live in the kebab, whatever the width — here, the tabs the reader
+        has closed. Picking one from the kebab re-opens it. Kebab rows keep{" "}
+        <code>active</code>.
       </p>
       <div class="example-group">
         <PinnableTabsDemo />

@@ -1,0 +1,1 @@
+- **Themes**: the baseline and theme tags stay last in `<head>`. A stylesheet that lands after them moves them back to the end, so a late sheet cannot override the theme. A `<script>` or `<meta>` does not move them.
