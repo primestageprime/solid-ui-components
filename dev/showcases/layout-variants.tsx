@@ -15,6 +15,7 @@ import {
   BaselineWrapRow,
   LooseWrapRow,
   IconClusterRow,
+  SpacedClusterRow,
   GrowClusterRow,
   GrowCenterRow,
   GrowWrapRow,
@@ -158,6 +159,11 @@ const ROWS: VariantSpec[] = [
     name: "LooseWrapRow",
     note: "WrapRow at the sm (8px) step â align left UNSET so tiles sharing a line stretch to equal height",
     Variant: LooseWrapRow,
+  },
+  {
+    name: "SpacedClusterRow",
+    note: "a centred cluster at the md (12px) gap: between ClusterRow (sm) and LooseClusterRow (lg)",
+    Variant: SpacedClusterRow,
   },
   {
     name: "IconClusterRow",

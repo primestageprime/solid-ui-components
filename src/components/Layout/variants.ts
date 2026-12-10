@@ -666,6 +666,15 @@ export const LooseClusterRow: Component<RowDataProps> = createRow({
   align: "center",
   gap: "lg",
 });
+// SpacedClusterRow — a centred cluster at the md (12px) gap, between
+// ClusterRow (sm) and LooseClusterRow (lg). "Spaced" names the md step, as
+// SpacedStack does for a column. For a settings row whose label and control
+// want more air than ClusterRow gives (thorcasting's display tab).
+// Approved by the owner, 2026-12-10.
+export const SpacedClusterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  gap: "md",
+});
 // IconClusterRow — a row of icon-only action buttons spaced so adjacent
 // GLYPHS sit ~one icon-width apart (ruled 2026-07-17): the sm gap plus each
 // IconOnlyButton's internal padding sums to ≈1em of visual separation.
