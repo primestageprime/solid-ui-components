@@ -23,7 +23,7 @@
     "inlineStyleSrc": {
       "from": 71,
       "to": 72,
-      "reason": "FolderTab's tab colour is data: the consumer passes it at runtime, so FolderTab bridges it to the --sui-folder-tab-color custom property inline (style-rubric 'cssvar'). Approved by the owner, 2026-12-10."
+      "reason": "Earlier raise: a dial's height is a runtime value the row measures: DialScale's track and MutationDial's empty box (No one yet) must equal it, so each takes it as an inline height (style-rubric 'measured'). This raise: FolderTab's tab colour is data: the consumer passes it at runtime, so FolderTab bridges it to the --sui-folder-tab-color custom property inline (style-rubric 'cssvar'). Approved by the owner, 2026-12-10."
     },
     "collectionMethodCalls": {
       "from": 30,
