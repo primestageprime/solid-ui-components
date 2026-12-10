@@ -1,0 +1,1 @@
+- **`Dropdown` `size="title"`** and the curried **`TitleDropdown`** (`size: "title"`, `subtle`): a 44px trigger frame with 8px corners that holds a page-title name. The frame shows on hover. **`DirtyComboBox` `size="title"`** uses it to show the selected name as the page title.
