@@ -14,6 +14,7 @@ import {
   createSignal,
   onCleanup,
   mergeProps,
+  splitProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { join, map } from "../../fn";
@@ -404,4 +405,37 @@ export const RightPopoverMenu = <Id extends string = string>(
     props,
   );
   return <PopoverMenu {...merged} />;
+};
+
+/** Props for {@link SubHeaderMenu}: PopoverMenu's data props, with the
+ *  trigger's text as a `label` string. */
+export type SubHeaderMenuProps<Id extends string = string> = Omit<
+  PopoverMenuProps<Id>,
+  "align" | "size" | "triggerStyle" | "triggerActive" | "trigger"
+> & {
+  /** The trigger's visible text. Also its accessible name unless
+   *  `triggerLabel` names it otherwise. */
+  label: string;
+};
+
+/**
+ * A page sub-header's drop-down: the small outlined trigger, left-aligned so
+ * the menu grows right, into the page. The trigger's text is the `label`
+ * string, so a call site passes no markup.
+ *
+ * Approved by the owner, 2026-12-10.
+ */
+export const SubHeaderMenu = <Id extends string = string>(
+  props: SubHeaderMenuProps<Id>,
+) => {
+  const [local, rest] = splitProps(props, ["label"]);
+  return (
+    <PopoverMenu
+      {...rest}
+      trigger={local.label}
+      triggerStyle="outlined"
+      size="sm"
+      align="left"
+    />
+  );
 };

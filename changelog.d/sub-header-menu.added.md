@@ -1,0 +1,1 @@
+- **`SubHeaderMenu`**: a curried `PopoverMenu` for a page sub-header. It bakes the outlined small trigger and `align="left"`. The trigger text is a `label` string.

@@ -1,5 +1,9 @@
 import { type Component, createSignal } from "solid-js";
-import { PopoverMenu, RightPopoverMenu } from "../../src/components/PopoverMenu";
+import {
+  PopoverMenu,
+  RightPopoverMenu,
+  SubHeaderMenu,
+} from "../../src/components/PopoverMenu";
 import { Row } from "../../src/components/Layout/Row";
 import { ConstrainedBox, SpreadRow, NarrowStack } from "../../src/components/Layout";
 import { CardSurface } from "../../src/components/Surface";
@@ -69,6 +73,23 @@ export const PopoverMenuShowcase: Component = () => {
             onSelect={(id) => setLast(id as string)}
           />
         </div>
+      </div>
+
+      <p class="text-meta">
+        <code>SubHeaderMenu</code> — a page sub-header's drop-down. It bakes
+        the outlined small trigger and <code>align="left"</code>, so the menu
+        grows right, into the page. The trigger text is a <code>label</code>{" "}
+        string.
+      </p>
+      <div class="example-group">
+        <SubHeaderMenu
+          label="Edit in builder"
+          items={[
+            { id: "payroll", label: "Payroll" },
+            { id: "hourly", label: "Hourly" },
+          ]}
+          onSelect={(id) => setLast(id as string)}
+        />
       </div>
 
       <p class="text-meta">
