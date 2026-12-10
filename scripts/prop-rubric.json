@@ -7,6 +7,9 @@
     "src/components/Badge/ScenarioGlyph.tsx": {
       "color": "Scenario's caller-owned accent identity colour (ADR 0003)."
     },
+    "src/components/TooltipTable/TooltipTable.tsx": {
+      "color": "A value cell's caller-owned paint, such as a scenario's accent colour (ADR 0003 data-driven paint)."
+    },
     "src/components/Badge/ScenarioBadge.tsx": {
       "color": "Scenario's caller-owned accent identity colour, passed to its ScenarioGlyph (ADR 0003)."
     },

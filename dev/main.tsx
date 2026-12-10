@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { TooltipTableShowcase } from "./showcases/tooltip-table";
 import { TooltipIconButtonShowcase } from "./showcases/tooltip-icon-button";
 import { TabTrayShowcase } from "./showcases/tab-tray";
 import { FolderTabShowcase } from "./showcases/folder-tab";
@@ -1686,6 +1687,12 @@ const items: Item[] = [
     id: "tooltip-icon-button",
     label: "TooltipIconButton",
     component: TooltipIconButtonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tooltip-table",
+    label: "TooltipTable",
+    component: TooltipTableShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

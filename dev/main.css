@@ -3104,3 +3104,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .tooltip-icon-button-demo {
   padding: 16px;
 }
+
+/* TooltipTable showcase demo frame — scaffolded by npm run new:component. */
+.tooltip-table-demo {
+  padding: 16px;
+}

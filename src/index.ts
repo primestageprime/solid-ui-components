@@ -385,6 +385,7 @@ export * from "./components/FoldingSegmentedControl";
 export * from "./components/FolderTab";
 export * from "./components/TabTray";
 export * from "./components/TooltipIconButton";
+export * from "./components/TooltipTable";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
