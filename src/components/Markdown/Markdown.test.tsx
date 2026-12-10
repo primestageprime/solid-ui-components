@@ -1,10 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
-import {
-  Markdown,
-  createMarkdown,
-  renderMarkdownHtml,
-} from "./Markdown";
+import { Markdown, createMarkdown, renderMarkdownHtml } from "./Markdown";
 import { MarkdownEditor } from "./MarkdownEditor";
 
 describe("renderMarkdownHtml", () => {

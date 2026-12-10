@@ -107,3 +107,66 @@
   background: var(--sui-bg-deep, rgba(0, 0, 0, 0.2));
   overflow-y: auto;
 }
+
+/* ============================================
+   Links, images, tables, fenced code, strikethrough
+   ============================================ */
+.sui-markdown a {
+  color: var(--sui-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sui-markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 0.8em 0;
+  border: 1px solid var(--sui-border);
+  border-radius: 4px;
+}
+
+.sui-markdown table {
+  border-collapse: collapse;
+  margin: 0 0 0.8em 0;
+  font-size: 0.95em;
+}
+
+.sui-markdown th,
+.sui-markdown td {
+  border: 1px solid var(--sui-border);
+  padding: 3px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sui-markdown th {
+  font-weight: 600;
+  background: var(--sui-bg-elevated);
+}
+
+.sui-markdown [data-align="center"] {
+  text-align: center;
+}
+.sui-markdown [data-align="right"] {
+  text-align: right;
+}
+
+.sui-markdown pre {
+  margin: 0 0 0.8em 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--sui-bg-elevated);
+}
+
+.sui-markdown pre code {
+  padding: 0;
+  background: none;
+  white-space: pre;
+}
+
+.sui-markdown del {
+  text-decoration: line-through;
+  color: var(--sui-text-secondary, inherit);
+}
