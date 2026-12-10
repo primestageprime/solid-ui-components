@@ -114,7 +114,7 @@ function renderInline(s: string, opts: MarkdownOptions = {}): string {
 
 type Align = "left" | "center" | "right" | null;
 
-const SEPARATOR = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/;
+const SEPARATOR = /^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?$/;
 
 /** Split a table row on its pipes, keeping escaped pipes and pipes inside code spans in the cell. */
 function cellsOf(line: string): string[] {
