@@ -38,8 +38,8 @@ import { find } from "../../fn";
 import { createDivider } from "../Divider";
 import { FolderTab } from "../FolderTab";
 import { createRow, FillColumnFlush, GrowBox } from "../Layout";
+import { SectionLabel } from "../Section";
 import { Surface } from "../Surface/Surface";
-import { createText } from "../Text";
 
 /** The bar's stated height in px. */
 export const TAB_TRAY_BAR_HEIGHT = 40;
@@ -71,14 +71,14 @@ const BLEED_BAR_STYLE: JSX.CSSProperties = {
 };
 const TRAY_STYLE: JSX.CSSProperties = {
 	border: "0",
-	"padding-top": "12px",
+	"padding-top": "var(--sui-space-3)",
 	flex: "1 1 auto",
 	"min-height": "0",
 };
 const BLEED_TRAY_STYLE: JSX.CSSProperties = {
 	...TRAY_STYLE,
 	margin: "0 -20px -16px",
-	padding: "12px 20px 16px",
+	padding: "var(--sui-space-3) var(--sui-space-5) var(--sui-space-4)",
 };
 
 /** The rule after the lead tabs: 20px, centred, 10px before and 12px after. */
@@ -88,23 +88,16 @@ const LeadRule = createDivider({
 		height: "20px",
 		"min-height": "0",
 		"align-self": "center",
-		margin: "0 12px 0 10px",
+		margin: "0 var(--sui-space-3) 0 var(--sui-space-2-5)",
 	},
 });
 
-/** The small uppercase label before the tabs ("Builders"). */
-const TabTrayLabel = createText({
-	variant: "label",
-	color: "var(--sui-text-muted)",
-	style: {
-		"font-size": "11px",
-		"font-weight": "700",
-		"text-transform": "uppercase",
-		"letter-spacing": "0.08em",
-		"align-self": "center",
-		"margin-right": "10px",
-	},
-});
+/** Where the label before the tabs ("Builders") sits on the bar. Its type is
+ *  SUI's SectionLabel (small, uppercase, muted). */
+const TAB_TRAY_LABEL_PLACE: JSX.CSSProperties = {
+	"align-self": "center",
+	"margin-right": "var(--sui-space-2-5)",
+};
 
 /** The right-hand summary: muted 13px, centred on the bar. */
 const SummaryRow = createRow({
@@ -229,7 +222,7 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 					<LeadRule />
 				</Show>
 				<Show when={local.label}>
-					<TabTrayLabel>{local.label}</TabTrayLabel>
+					<SectionLabel style={TAB_TRAY_LABEL_PLACE}>{local.label}</SectionLabel>
 				</Show>
 				<For each={local.tabs}>{renderTab}</For>
 				<GrowBox />
