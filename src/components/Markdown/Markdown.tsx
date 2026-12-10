@@ -147,16 +147,20 @@ const alignOf = (cell: string): Align => {
 };
 
 function renderTable(rows: string[], opts: MarkdownOptions): string {
-  const aligns = cellsOf(rows[1] ?? "").map(alignOf);
-  const row = (line: string, tag: "th" | "td") =>
-    `<tr>${aligns
-      .map((a, i) => {
-        const cell = cellsOf(line)[i] ?? "";
-        return `<${tag}${a ? ` data-align="${a}"` : ""}>${renderInline(cell, opts)}</${tag}>`;
-      })
-      .join("")}</tr>`;
-  const body = rows.slice(2).map((l) => row(l, "td"));
-  return `<table><thead>${row(rows[0] ?? "", "th")}</thead>${body.length ? `<tbody>${body.join("")}</tbody>` : ""}</table>`;
+  const aligns: Align[] = [];
+  for (const c of cellsOf(rows[1] ?? "")) aligns.push(alignOf(c));
+  const row = (line: string, tag: "th" | "td"): string => {
+    const cells = cellsOf(line);
+    let html = "<tr>";
+    for (let i = 0; i < aligns.length; i++) {
+      const a = aligns[i];
+      html += `<${tag}${a ? ` data-align="${a}"` : ""}>${renderInline(cells[i] ?? "", opts)}</${tag}>`;
+    }
+    return `${html}</tr>`;
+  };
+  let body = "";
+  for (let i = 2; i < rows.length; i++) body += row(rows[i] ?? "", "td");
+  return `<table><thead>${row(rows[0] ?? "", "th")}</thead>${body ? `<tbody>${body}</tbody>` : ""}</table>`;
 }
 
 export function renderMarkdownHtml(
@@ -187,17 +191,14 @@ export function renderMarkdownHtml(
       flushParagraph();
       closeList();
       const lang = line.slice(3).trim();
-      const code: string[] = [];
-      for (
-        i++;
-        i < lines.length && !(lines[i] ?? "").trim().startsWith("```");
-        i++
-      )
-        code.push(lines[i] ?? "");
+      let code = "";
+      for (i++; i < lines.length; i++) {
+        const next = lines[i] ?? "";
+        if (next.trim().startsWith("```")) break;
+        code += `${escapeHtml(next)}\n`;
+      }
       const cls = /^[\w+#.-]+$/.test(lang) ? ` class="language-${lang}"` : "";
-      out.push(
-        `<pre><code${cls}>${code.map((c) => `${escapeHtml(c)}\n`).join("")}</code></pre>`,
-      );
+      out.push(`<pre><code${cls}>${code}</code></pre>`);
       continue;
     }
     // A GFM table: a pipe row followed by a separator row, then every pipe row after it.
