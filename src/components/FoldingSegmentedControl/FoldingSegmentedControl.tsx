@@ -37,7 +37,7 @@ import { TightNoShrinkClusterRow } from "../Layout/variants";
 import { SegmentedControl } from "../SegmentedControl";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { observeSize } from "../../internal/dom/observeSize";
-import { find, map } from "../../fn";
+import { find, join, map } from "../../fn";
 import { type FoldingForm, foldingForm } from "./fold";
 import { measureRowRoom, rowSiblings } from "./room";
 
@@ -128,10 +128,13 @@ const FoldingSegmentedControlBase: Component<FoldingSegmentedControlProps> = (
   createEffect(
     on(
       () =>
-        map(
-          (o: FoldingSegmentedOption) => `${o.value}\u0000${o.label}`,
-          props.options,
-        ).join("\u0001"),
+        join(
+          "\u0001",
+          map(
+            (o: FoldingSegmentedOption) => `${o.value}\u0000${o.label}`,
+            props.options,
+          ),
+        ),
       remeasure,
       { defer: true },
     ),

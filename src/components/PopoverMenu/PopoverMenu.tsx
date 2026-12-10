@@ -16,7 +16,7 @@ import {
   mergeProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
-import { map } from "../../fn";
+import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
 import "./PopoverMenu.css";
@@ -110,13 +110,11 @@ export const groupHeadings = <Id extends string>(
 
 /** Class list for one menu item — adds the modifier when the item is current. */
 const itemClass = (active: boolean | undefined, disabled?: boolean): string =>
-  [
+  join(" ", [
     "sui-popover-menu__item",
-    active === true ? "sui-popover-menu__item--active" : "",
-    disabled === true ? "sui-popover-menu__item--disabled" : "",
-  ]
-    .filter((c) => c !== "")
-    .join(" ");
+    ...(active === true ? ["sui-popover-menu__item--active"] : []),
+    ...(disabled === true ? ["sui-popover-menu__item--disabled"] : []),
+  ]);
 
 /** Pixel size matching the matching Icon size class. */
 const ICON_SIZE_PX: Record<"xs" | "sm" | "md" | "lg" | "xl", number> = {

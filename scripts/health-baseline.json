@@ -1,7 +1,7 @@
 {
   "bareHexCss": 0,
   "bareHexTsx": 0,
-  "inlineStyleSrc": 71,
+  "inlineStyleSrc": 72,
   "inlineStyleShowcases": 17,
   "dotChains": 7,
   "collectionMethodCalls": 31,
@@ -10,7 +10,7 @@
   "showcaseStyleRubricViolations": 0,
   "cssTypedProps": 10,
   "componentsNeverRendered": 15,
-  "undocumentedExports": 81,
+  "undocumentedExports": 80,
   "brokenDocImports": 0,
   "missingDepthHeaders": 0,
   "componentsWithoutShowcase": 0,
@@ -21,9 +21,9 @@
   "compositesWithOwnCss": 38,
   "_raises": {
     "inlineStyleSrc": {
-      "from": 70,
+      "from": 71,
       "to": 72,
-      "reason": "A dial's height is a runtime value the row measures: DialScale's track and MutationDial's empty box (No one yet) must equal it, so each takes it as an inline height (style-rubric 'measured')."
+      "reason": "FolderTab's tab colour is data: the consumer passes it at runtime, so FolderTab bridges it to the --sui-folder-tab-color custom property inline (style-rubric 'cssvar'). Approved by the owner, 2026-12-10."
     },
     "collectionMethodCalls": {
       "from": 30,
