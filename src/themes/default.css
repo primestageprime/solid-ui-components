@@ -44,6 +44,22 @@
      success severity ramp. */
   --sui-highlight: #2dd4bf;
   --sui-highlight-rgb: 45, 212, 191;
+  /* "Change" mark tone (added 2026-12-03, the payroll change marks):
+     a role, promotion or group that is new at the change date, and a
+     head-count change. Distinct from the success/danger band of a
+     raise or cut. --sui-on-change is the text on a filled mark. */
+  --sui-change: #b392ff;
+  --sui-on-change: #0b0f16;
+
+  /* ---- Colorblind modifier hooks (optional, see README.md) ----
+     The success colour colorblind-modifier.css uses on this theme. Its
+     fallback, #3b82f6, IS this theme's accent, so without this hook a success
+     state matched info, selection and primary buttons (OKLab dE 0). This sky
+     blue sits dE 15.9 from the accent, 11.3 from --sui-highlight and >= 25
+     from the modifier's danger and warning (protan/deutan), and keeps
+     >= 5.5:1 on bg-primary, bg-secondary, bg-elevated and their 5-10% washes. */
+  --sui-cb-success: #38bdf8;
+  --sui-cb-success-rgb: 56, 189, 248;
 
   /* ---- Backgrounds ---- */
   --sui-bg-deep: #0d0d1a;
@@ -71,7 +87,7 @@
      The dense defaults Peter ruled on 2026-10-15: flush buckets with one
      shared 1px divider, no gaps between sections or list rows, 28px group
      headers, a 4px selected bar, emphasis from edges rather than spacing.
-     Declared here and in hud.css only; bronze, stax and colorblind keep the
+     Declared here and in hud.css only; bronze and colorblind keep the
      legacy spacing by declaring none of these. */
   --sui-dense-section-gap: 0px;
   --sui-dense-item-gap: 0px;

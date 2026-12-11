@@ -40,6 +40,18 @@
   color: var(--sui-accent);
 }
 
+/* triggerStyle="outlined": the border and face of a plain SmallButton, so the
+   drop-down matches the bordered buttons beside it. */
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
+  background: var(--sui-bg-elevated);
+  border-color: var(--sui-border);
+  border-radius: var(--sui-radius-sm, 4px);
+}
+
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
+  border-color: var(--sui-accent);
+}
+
 .sui-popover-menu__trigger:focus-visible {
   outline: none;
   border-color: var(--sui-accent);
@@ -49,6 +61,23 @@
 .sui-popover-menu__trigger:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+/* triggerStyle="nav": drawn as a NavLink (NavLink.css), so a drop-down
+   sits in a nav bar beside plain links. */
+.sui-popover-menu__trigger--nav {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--sui-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active {
+  color: var(--sui-accent);
+  font-weight: 600;
+  border-bottom-color: var(--sui-accent);
 }
 
 .sui-popover-menu__trigger-content {
@@ -82,7 +111,9 @@
 .sui-popover-menu__panel {
   position: fixed;
   min-width: 140px;
-  z-index: 100;
+  /* Above the modal overlay (1000): the panel portals to <body> beside it.
+     The same 1100 as Tooltip, PopoverField and PickCountPopover. */
+  z-index: 1100;
   margin: 0;
   padding: 4px 0;
   list-style: none;
@@ -97,6 +128,18 @@
   padding: 6px 16px 8px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--sui-border);
+  color: var(--sui-text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ---- Optional non-interactive footer (e.g. an app's version line) ---- */
+.sui-popover-menu__footer {
+  padding: 8px 16px 6px;
+  margin-top: 4px;
+  border-top: 1px solid var(--sui-border);
   color: var(--sui-text-muted);
   font-size: 12px;
   line-height: 1.3;
@@ -140,4 +183,49 @@
 .sui-popover-menu__item-label {
   flex: 1;
   min-width: 0;
+}
+
+/* The muted second line (`PopoverMenuItem.description`). */
+.sui-popover-menu__item-description {
+  display: block;
+  margin-top: 2px;
+  color: var(--sui-text-muted);
+  font-size: 11.5px;
+  white-space: normal;
+  max-width: 280px;
+}
+
+/* A row the reader cannot choose now (`disabled`): the label grays, the row
+   takes no hover tint, and the cursor is not a hand. The description stays
+   legible, because it says why. */
+.sui-popover-menu__item--disabled,
+.sui-popover-menu__item--disabled:hover,
+.sui-popover-menu__item--disabled:focus-visible {
+  background: transparent;
+  color: var(--sui-text-muted);
+  cursor: default;
+}
+
+/* A group heading over a run of items (`PopoverMenuItem.group`). */
+.sui-popover-menu__group {
+  padding: 8px 12px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sui-text-muted);
+  list-style: none;
+}
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   Every control in the page-controls row has ONE height, the small button's
+   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
+   Width stays each control's own. SubHeader owns no CSS, so each component
+   states its own rule here. Outside a sub-header nothing changes. */
+[data-sub-header] .sui-popover-menu__trigger {
+  box-sizing: border-box;
+  height: var(--sui-small-control-height, 28px);
+  padding-block: 0;
+  font-size: 12px;
+  border-radius: var(--sui-radius-md, 8px);
 }

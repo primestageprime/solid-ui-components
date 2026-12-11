@@ -41,7 +41,7 @@
 // would be the bug this whole component is a defence against: two dollars-per
 // -hour dials moving because somebody dragged an hours-per-week one.
 // ============================================
-import { type Component, type JSX, Index, Show } from "solid-js";
+import { type Component, type JSX, Index, Show, createSignal } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
   GlyphSlotGhostButton,
@@ -126,12 +126,26 @@ export interface PairedDialProps {
 export const PairedDial: Component<PairedDialProps> = (props) => {
   const removed = (): boolean => isRemoved(props.entity);
 
+  /**
+   * THE DIALS FILL THEIR COLUMN (owner 2026-12-06), as payroll's do
+   * (MutationDial `fill`). With the fixed 180px floor, a short card shrank
+   * the row below its content, and the readouts drew over the summary line.
+   * A filling dial takes what the column leaves, down to 96px, and draws at
+   * its own measured height.
+   */
+  const [measured, setMeasured] = createSignal<number | null>(null);
+  const height = (): number => measured() ?? props.height;
+  const measure = (h: number): void => {
+    if (h > 0) setMeasured(h);
+    props.onMeasure(h);
+  };
+
   /** One measure's geometry, on that measure's own scale. */
   const dial = (index: MeasureIndex): DialGeometry =>
     dialGeometry(
       props.axes[index].domain,
       measureEntity(props.entity, index),
-      props.height,
+      height(),
     );
 
   /** The required line under one dial: what this measure will be. */
@@ -225,7 +239,8 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
                 range={dial(index()).range}
                 value={props.entity.measures[index()].value}
                 prior={props.entity.measures[index()].prior}
-                height={props.height}
+                height={height()}
+                fill
                 snap={props.axes[index()].snap}
                 dragStep={props.axes[index()].dragStep}
                 keyStep={props.axes[index()].keyStep}
@@ -240,7 +255,7 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
                   dial(index()).delta,
                 )}
                 active={props.selected}
-                onMeasure={props.onMeasure}
+                onMeasure={measure}
                 onChange={(value) => props.onMove(index(), value)}
                 onChangeEnd={(value) => props.onCommit(index(), value)}
               />

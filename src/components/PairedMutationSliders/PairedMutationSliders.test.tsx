@@ -305,6 +305,20 @@ describe("PairedMutationSliders", () => {
       expect(container.querySelectorAll(".text--sublabel")).toHaveLength(6);
     });
 
+    it("fills each dial to its column, so a short card never pushes the readouts over the summary", () => {
+      const { container } = render(() => (
+        <PairedMutationSliders
+          entities={[THREE[0]]}
+          axes={AXES}
+          summary={() => "$15k"}
+          onChange={() => {}}
+        />
+      ));
+      const sliders = container.querySelectorAll(".sui-marked-slider");
+      expect(sliders).toHaveLength(2);
+      expect([...sliders].map((el) => el.classList.contains("sui-marked-slider--fill"))).toEqual([true, true]);
+    });
+
     it("draws the summary line only when the consumer computes one, and keeps it when empty", () => {
       const bare = render(() => (
         <PairedMutationSliders

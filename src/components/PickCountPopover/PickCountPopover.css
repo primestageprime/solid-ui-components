@@ -1,0 +1,44 @@
+/* ============================================
+   PickCountPopover — Structural
+   The icon trigger and the "lead [− n +] of N" panel. Tokens only.
+   ============================================ */
+.sui-pick-count__trigger {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sui-text-secondary);
+  cursor: pointer;
+}
+
+.sui-pick-count__trigger:hover,
+.sui-pick-count__trigger[data-expanded] {
+  color: var(--sui-accent);
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+.sui-pick-count__trigger:focus-visible {
+  outline: 2px solid var(--sui-border-focus, hsl(200 98% 39%));
+  outline-offset: 2px;
+}
+
+.sui-pick-count__content {
+  /* Above Modal's 1000, below Toast's 9999, like PopoverField. */
+  z-index: 1100;
+  display: grid;
+  gap: 8px;
+  width: 188px;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid var(--sui-border, hsl(240 5% 84%));
+  border-radius: 8px;
+  background: var(--sui-bg-primary, hsl(214, 55%, 14%));
+  color: var(--sui-text-primary, white);
+  font-size: 13px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}

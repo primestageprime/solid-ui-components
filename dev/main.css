@@ -1609,6 +1609,10 @@
 .range-amount-group-demo__narrow {
   width: 260px;
 }
+.range-amount-group-demo__mid {
+  width: 360px;
+  margin-bottom: var(--sui-space-3, 12px);
+}
 .cell-renderers-demo__cell {
   max-width: 320px;
 }
@@ -2120,6 +2124,16 @@
   min-height: 260px;
   border: 1px dashed var(--sui-border);
 }
+.hud-tabs-demo__resizable {
+  resize: horizontal;
+  overflow: hidden;
+  width: 560px;
+  min-width: 120px;
+  max-width: 100%;
+  padding-bottom: 4px;
+  border-right: 1px dashed var(--sui-border);
+}
+
 .hud-tabs-demo__row {
   display: flex;
   min-height: 180px;
@@ -2983,3 +2997,115 @@ th:has(.tf-th-center) .hud-table__header-content {
 
 /* ShortcutHelp showcase. */
 .shortcut-help-demo { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+
+/* SlotStackChart showcase. The chart fills its box, so each demo frame is a
+   box of a definite size: a flex column the measured host stretches in. */
+.slot-stack-chart-demo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.slot-stack-chart-demo--single { width: 200px; height: 220px; }
+.slot-stack-chart-demo--wide { width: 420px; max-width: 100%; height: 240px; }
+.slot-stack-chart-demo--run { height: 300px; max-width: 640px; }
+.slot-stack-chart-demo--small { width: 300px; height: 130px; }
+/* The mockup's own frame, for a side-by-side with it. */
+.slot-stack-chart-demo--mock { width: 680px; max-width: 100%; height: 270px; }
+/* The label stress run: a 130px plot (156px box less its insets), wide. */
+.slot-stack-chart-demo--stress { width: 680px; max-width: 100%; height: 156px; }
+.slot-stack-chart-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+}
+.slot-stack-chart-demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+}
+.slot-stack-chart-demo-card:has(.slot-stack-chart-demo--single) { max-width: 200px; }
+
+/* RateGauge showcase — a full-screen-shaped box (wide, fixed height) for the
+   `align: "center"` and `textScale` specimens (thorcasting #4517). */
+.rate-gauge-demo--wide { width: 100%; height: 320px; }
+
+/* WeightedGroupCard showcase demo frame — scaffolded by npm run new:component. */
+.weighted-group-card-demo {
+  padding: 16px;
+}
+
+/* FixedCard showcase demo frame — scaffolded by npm run new:component. */
+.fixed-card-demo {
+  padding: 16px;
+}
+
+/* SignedText showcase demo frame — scaffolded by npm run new:component. */
+.signed-text-demo {
+  padding: 16px;
+}
+
+/* ProportionBar showcase demo frame — scaffolded by npm run new:component. */
+.proportion-bar-demo {
+  padding: 16px;
+}
+
+/* StatHeadline showcase demo frame — scaffolded by npm run new:component. */
+.stat-headline-demo {
+  padding: 16px;
+}
+
+/* BalanceTile showcase demo frame — scaffolded by npm run new:component. */
+.balance-tile-demo {
+  padding: 16px;
+}
+
+/* RangedSparkline showcase demo frame — scaffolded by npm run new:component. */
+.ranged-sparkline-demo {
+  padding: 16px;
+}
+
+/* BreakdownRow showcase demo frame — scaffolded by npm run new:component. */
+.breakdown-row-demo {
+  padding: 16px;
+}
+
+/* SubHeader showcase demo frame — scaffolded by npm run new:component. */
+.sub-header-demo {
+  padding: 16px;
+}
+
+/* StackedChartFrame showcase demo frame — scaffolded by npm run new:component. */
+.stacked-chart-frame-demo {
+  padding: 16px;
+  height: 360px;
+}
+
+/* FoldingSegmentedControl showcase demo frame — scaffolded by npm run new:component. */
+.folding-segmented-control-demo {
+  padding: 16px;
+}
+
+/* FolderTab showcase demo frame — scaffolded by npm run new:component. */
+.folder-tab-demo {
+  padding: 16px;
+}
+
+/* TabTray showcase demo frame: a stated height, so the tray has room to fill. */
+.tab-tray-demo {
+  display: flex;
+  flex-direction: column;
+  height: 280px;
+  padding: 16px;
+}
+
+/* TooltipIconButton showcase demo frame — scaffolded by npm run new:component. */
+.tooltip-icon-button-demo {
+  padding: 16px;
+}
+
+/* TooltipTable showcase demo frame — scaffolded by npm run new:component. */
+.tooltip-table-demo {
+  padding: 16px;
+}

@@ -15,3 +15,4 @@ export {
   type MarkedSliderDataProps,
 } from "./MarkedSlider";
 export { ContinuousMarkedSlider } from "./variants";
+export type { RangeEdge as MarkedSliderRangeEdge } from "./caps";

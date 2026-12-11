@@ -1,29 +1,66 @@
 /* ============================================
    RangeAmountGroup Component — Structural
-   Responsive trio: all three slots on one line,
-   or each on its own line — never 2+1. The
-   "holy albatross": below --rag-break the basis
-   explodes past 100% (forcing one per line);
-   above it the negative basis lets flex-grow
-   split the row three ways.
+   Responsive row of any number of slots: all on
+   one line, or each on its own line — never a
+   partial wrap such as 2+1. The "holy albatross":
+   below the break width the basis explodes past
+   100% (forcing one per line); above it the
+   negative basis lets flex-grow split the row.
    ============================================ */
 /* The holy-albatross responsive container stays INTRINSIC. AutoStackRow /
    AutoStackItem provide the same mechanic, BUT their albatross basis lives only
    on `.auto-stack-item` children, whereas RangeAmountGroup applies it to `> *`
-   so its `children` passthrough API (arbitrary triple content, NOT wrapped in
+   so its `children` passthrough API (arbitrary content, NOT wrapped in
    AutoStackItem) stays responsive. Composing AutoStackRow would force callers to
    wrap each child in AutoStackItem — a breaking change. Candidate to migrate if
    the `children` API is dropped or AutoStackRow gains a raw-child mode.
    The label|input SLOT column composes TightStack instead (see the .tsx). */
+
+/* The break width grows with the slot count: --rag-slot-min per slot, so a
+   pair breaks at 20rem and a trio at 30rem (the old fixed value). The count
+   comes from the component's data-slots attribute. A caller's --rag-break
+   (set through `style`) overrides the computed width. */
 .sui-range-amount-group {
+  --rag-slots: 3;
   display: flex;
   flex-wrap: wrap;
   gap: var(--sui-space-2, 8px);
 }
 
+.sui-range-amount-group[data-slots="1"] {
+  --rag-slots: 1;
+}
+.sui-range-amount-group[data-slots="2"] {
+  --rag-slots: 2;
+}
+.sui-range-amount-group[data-slots="3"] {
+  --rag-slots: 3;
+}
+.sui-range-amount-group[data-slots="4"] {
+  --rag-slots: 4;
+}
+.sui-range-amount-group[data-slots="5"] {
+  --rag-slots: 5;
+}
+.sui-range-amount-group[data-slots="6"] {
+  --rag-slots: 6;
+}
+.sui-range-amount-group[data-slots="7"] {
+  --rag-slots: 7;
+}
+.sui-range-amount-group[data-slots="8"] {
+  --rag-slots: 8;
+}
+
 .sui-range-amount-group > * {
   flex-grow: 1;
-  flex-basis: calc((var(--rag-break, 30rem) - 100%) * 999);
+  flex-basis: calc(
+    (
+      var(--rag-break, calc(var(--rag-slot-min, 10rem) * var(--rag-slots))) -
+      100%
+    ) *
+    999
+  );
   min-width: 0;
 }
 

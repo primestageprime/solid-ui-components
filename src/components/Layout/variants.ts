@@ -25,7 +25,30 @@ import { DEFAULT_CHART_HEIGHT } from "../ScrubChart/helpers";
 // Same disposition, other axis — see FillPaneRailGrid.
 import { NATURAL_GAUGE_WIDTH } from "../RateGauge/geometry";
 // Same disposition — see FixedDialColumn.
-import { VIEW_WIDTH as DIAL_VIEW_WIDTH } from "../MarkedSlider/geometry";
+// Same disposition — the dial card's stated rows (the strip variants below).
+import {
+  HEAD_ACTION_GAP,
+  HEAD_ONES_CENTER,
+  STRIP_BUTTON_ROW,
+  STRIP_COUNT_ABOVE,
+  STRIP_COUNT_BELOW,
+  STRIP_COUNT_ROW,
+  STRIP_NAME_TOP,
+  STRIP_READOUT_ROW,
+  STRIP_DIAL_BOTTOM,
+  STRIP_MARK_ROOM,
+  STRIP_CARD_BORDER,
+  FOLDER_TAB_HEIGHT,
+  FOLDER_TAB_RADIUS,
+  FOLDER_TAB_WIDTH,
+  STRIP_TOTAL_ROW,
+  stripDialTop,
+  stripNameRowHeight,
+} from "../MutationSliders/stripRows";
+import {
+  DIAL_COLUMN_WIDTH as DIAL_VIEW_WIDTH,
+  VIEW_WIDTH as VIEW_WIDTH_FOR_EMPTY,
+} from "../MarkedSlider/geometry";
 
 // Plain flex column, no baked gap — a bare vertical stack whose children space
 // themselves (own margins) or sit flush. For a wrapper that just needs a flex
@@ -100,21 +123,468 @@ export const TightCenteredColumn: Component<StackDataProps> = createStack({
   gap: "xs",
 });
 
-// DialStack — a centered xs-gap stack as wide as the dial's canvas
-// (`DIAL_VIEW_WIDTH`), never sized by its text: a name, readout or note that
+/** FillCenteredColumn — a `TightCenteredColumn` that takes its parent's whole
+ *  height (`height:100%; min-height:0`). A link in a FILL CHAIN: a column of
+ *  dials whose slider takes the height its column leaves (GroupedMutationSliders
+ *  `fill`). Its parent must give it a definite height (a stretched row item).
+ *  Approved by the owner, 2026-12-09, with GroupedMutationSliders `fill`. */
+export const FillCenteredColumn: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "xs",
+  style: { height: "100%", "min-height": "0" },
+});
+
+// DialStack — a centered xs-gap stack as wide as the dial's column
+// (`DIAL_COLUMN_WIDTH`, 128px: the canvas plus a margin either side), never
+// sized by its text: a name, readout or note that
 // changes with the data ("roofer x 4", "$119.6K") must not thicken it. Text
 // inside should ellipsize (Text `Ellipsis*` variants). `flex: none` keeps a flex
 // parent from squeezing it. `DIAL_VIEW_WIDTH` is a data import, not a component
 // import — see `FixedHeightBox`.
+// It is POSITIONED (an `EdgeRoundButton` in it sits on its right edge) and
+// padded top and bottom, with an sm gap between its parts (the payroll
+// role-card mockup, 2026-11-30).
+const DIAL_STACK_STYLE = {
+  position: "relative",
+  width: `${DIAL_VIEW_WIDTH}px`,
+  "min-width": `${DIAL_VIEW_WIDTH}px`,
+  "max-width": `${DIAL_VIEW_WIDTH}px`,
+  padding: "14px 0 12px",
+  "box-sizing": "border-box",
+  flex: "none",
+} as const;
+
+// A top-level object spread is a side effect to a bundler, so it keeps the
+// variant in every bundle. A PURE call to this helper lets it drop the variant.
+const withStyle = <A extends object, B extends object>(base: A, extra: B): A & B => ({ ...base, ...extra });
+
 export const DialStack: Component<StackDataProps> = createStack({
   align: "center",
+  gap: "sm",
+  style: DIAL_STACK_STYLE,
+});
+
+// FillDialStack — a dial column that FILLS its card's height (MutationDial
+// `fill`, the approved payroll prototype, version 82, owner 2026-12-02): no
+// padding and no gap, because every row under it states its own height and
+// margins (MutationSliders/stripRows.ts), and the dial takes what the rows
+// leave. `min-height: 0` lets a short card shrink it to the dial's floor.
+const FILL_STYLE = {
+  position: "relative",
+  width: `${DIAL_VIEW_WIDTH}px`,
+  "min-width": `${DIAL_VIEW_WIDTH}px`,
+  "max-width": `${DIAL_VIEW_WIDTH}px`,
+  "box-sizing": "border-box",
+  flex: "none",
+  height: "100%",
+  "min-height": "0",
+  "align-self": "stretch",
+} as const;
+
+export const FillDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  style: FILL_STYLE,
+});
+
+// FillRuledDialStack — a `FillDialStack` with a dashed rule on its right.
+export const FillRuledDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  style: /* @__PURE__ */ withStyle(FILL_STYLE, {
+    "border-right": "1px dashed var(--sui-border)",
+  }),
+});
+
+// ── The rows of a filling dial column (MutationSliders/stripRows.ts) ──────
+//
+// StripNameRow / TallStripNameRow — the name row: one or two 16px lines, the
+// name at the TOP of the row and centred. Every card in a strip takes the
+// same one, so the dials share one top.
+const STRIP_NAME_ROW_STYLE = {
+  "margin-top": `${STRIP_NAME_TOP}px`,
+  width: "100%",
+  "max-width": "100%",
+  "min-width": "0",
+  padding: "0 6px",
+  "box-sizing": "border-box",
+  flex: "none",
+} as const;
+
+export const StripNameRow: Component<RowDataProps> = createRow({
+  align: "start",
+  justify: "center",
   gap: "xs",
+  style: /* @__PURE__ */ withStyle(STRIP_NAME_ROW_STYLE, {
+    height: `${stripNameRowHeight(1)}px`,
+  }),
+});
+
+export const TallStripNameRow: Component<RowDataProps> = createRow({
+  align: "start",
+  justify: "center",
+  gap: "xs",
+  style: /* @__PURE__ */ withStyle(STRIP_NAME_ROW_STYLE, {
+    height: `${stripNameRowHeight(2)}px`,
+  }),
+});
+
+// StripCountRow — the head-count row: 20px, 2px below the name and pulled 5px
+// into the dial's top inset. Its two slots are placed against the dial's
+// line, the column's centre: the count field ENDS `HEAD_ONES_CENTER` right
+// of it, so its ones digit sits on the line and more digits grow it to the
+// left, and the action slot (the split button) starts `HEAD_ACTION_GAP` after
+// the field, 1px down, so an 18px button sits at the row's middle. While the
+// field holds focus, its ▲▼ stand in that gap and the action steps right
+// (ThemedNumberInput.css, `data-strip-count-action`).
+export const StripCountRow: Component<BoxDataProps> = createBox({
   style: {
-    width: `${DIAL_VIEW_WIDTH}px`,
-    "min-width": `${DIAL_VIEW_WIDTH}px`,
-    "max-width": `${DIAL_VIEW_WIDTH}px`,
+    position: "relative",
+    width: "100%",
+    height: `${STRIP_COUNT_ROW}px`,
+    margin: `${STRIP_COUNT_ABOVE}px 0 ${STRIP_COUNT_BELOW}px`,
     flex: "none",
   },
+});
+
+export const StripCountFieldBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "absolute",
+    top: "0",
+    right: `calc(50% - ${HEAD_ONES_CENTER}px)`,
+    height: `${STRIP_COUNT_ROW}px`,
+  },
+});
+
+export const StripCountActionBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "absolute",
+    top: "1px",
+    left: `calc(50% + ${HEAD_ONES_CENTER + HEAD_ACTION_GAP}px)`,
+    height: `${STRIP_COUNT_ROW - 2}px`,
+  },
+});
+
+// StripReadoutRow — ONE muted line under the dial, at the row's bottom. The
+// off-range tag takes the line's place when the role is off range.
+export const StripReadoutRow: Component<RowDataProps> = createRow({
+  align: "end",
+  justify: "center",
+  style: {
+    width: "100%",
+    height: `${STRIP_READOUT_ROW}px`,
+    "max-width": "100%",
+    "min-width": "0",
+    flex: "none",
+  },
+});
+
+// StripTotalRow — the total, or the field it is typed in, on one 18px row.
+export const StripTotalRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: {
+    height: `${STRIP_TOTAL_ROW}px`,
+    "max-width": "100%",
+    "min-width": "0",
+    flex: "none",
+  },
+});
+
+// StripFooterRow — the round buttons at the bottom of a 36px row: a 6px gap
+// above the 30px buttons.
+export const StripFooterRow: Component<RowDataProps> = createRow({
+  align: "end",
+  justify: "center",
+  style: { height: `${STRIP_BUTTON_ROW}px`, flex: "none" },
+});
+
+// StripScaleBox / StripScaleTrackStack / TallStripScaleTrackStack — the shared
+// axis of a strip: a 40px column as tall as the cards, its figures in a
+// stretch that starts and ends where the dials do (the two offsets come from
+// stripRows.ts). `TallStripScaleTrackStack` is the stretch beside cards with a
+// two-line name row; `DialScale` picks one from its `nameLines`.
+// The figures sit 2px in from the stretch's ends, so a 14px line is centred
+// on the track's 9px inset.
+export const StripScaleBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "relative",
+    width: "40px",
+    flex: "none",
+    "align-self": "stretch",
+  },
+});
+
+const STRIP_SCALE_TRACK_STYLE = {
+  position: "absolute",
+  left: "0",
+  right: "0",
+  bottom: `${STRIP_DIAL_BOTTOM}px`,
+  padding: "2px 4px 2px 0",
+  "box-sizing": "border-box",
+} as const;
+
+export const StripScaleTrackStack: Component<StackDataProps> = createStack({
+  align: "end",
+  justify: "between",
+  style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, {
+    top: `${stripDialTop(1)}px`,
+  }),
+});
+
+export const TallStripScaleTrackStack: Component<StackDataProps> = createStack({
+  align: "end",
+  justify: "between",
+  style: /* @__PURE__ */ withStyle(STRIP_SCALE_TRACK_STYLE, {
+    top: `${stripDialTop(2)}px`,
+  }),
+});
+
+// ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover
+// reveals (MutationDial `countAction`): the same box, visible or
+// `visibility: hidden`, so revealing it moves nothing, and a hidden one is
+// out of the tab order and the accessibility tree.
+export const ShownSlotBox: Component<BoxDataProps> = createBox({});
+export const HiddenSlotBox: Component<BoxDataProps> = createBox({
+  style: { visibility: "hidden" },
+});
+
+// RuledDialStack — a `DialStack` with a dashed rule on its right: the summary
+// column of a card whose own columns follow it (a role rolled out, the payroll
+// role-card mockup, 2026-11-30).
+export const RuledDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "sm",
+  style: /* @__PURE__ */ withStyle(DIAL_STACK_STYLE, { "border-right": "1px dashed var(--sui-border)" }),
+});
+
+// AddDialStack — the narrow column at the end of a card of dials that adds
+// one more: 56px, centred, a dashed rule on its left, its buttons stacked at
+// the sm gap (the payroll role-card mockup's add panel, 2026-11-30). It
+// takes the card's full height (Peter, 2026-12-02): the dashed rule runs from
+// the card's top to the bottom edge of the dials beside it, at any strip
+// height, and the buttons sit at its vertical middle. `height: 100%` holds
+// inside a `SlideReveal` in a `StripDialCardSurface`, the same as
+// `FillDialStack`.
+export const AddDialStack: Component<StackDataProps> = createStack({
+  align: "center",
+  justify: "center",
+  gap: "sm",
+  style: {
+    width: "56px",
+    "min-width": "56px",
+    height: "100%",
+    padding: "14px 8px",
+    "box-sizing": "border-box",
+    flex: "none",
+    "align-self": "stretch",
+    "border-left": "1px dashed var(--sui-border)",
+  },
+});
+
+// DialMathStack — a dial's muted lines of figures, stacked with no gap
+// between them ("3 × $72k" over "$216k"), never wider than the column.
+export const DialMathStack: Component<StackDataProps> = createStack({
+  align: "center",
+  style: { gap: "0", "max-width": "100%", "min-width": "0" },
+});
+
+// DialFigureStack — a dial's amount over its flag line, at the xs gap (the
+// mockup's figure block).
+export const DialFigureStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "xs",
+  style: { "max-width": "100%", "min-width": "0" },
+});
+
+// DialEmptyBox — the dial's place when it has nothing to draw: as wide as
+// the drawing, its words a third of the way down. The caller states the
+// height (the dial's own), so the column keeps its height.
+export const DialEmptyBox: Component<BoxDataProps> = createBox({
+  style: {
+    width: `${VIEW_WIDTH_FOR_EMPTY}px`,
+    "padding-top": "100px",
+    "box-sizing": "border-box",
+    flex: "none",
+  },
+});
+
+// DialScaleStack — the column a `DialScale` stands in: padded and spaced like
+// a `DialStack` (and 1px lower, for the card border), so its figures sit
+// level with the dials of the cards beside it. As wide as its figures.
+export const DialScaleStack: Component<StackDataProps> = createStack({
+  align: "end",
+  gap: "sm",
+  style: {
+    padding: "15px 0 12px",
+    "box-sizing": "border-box",
+    flex: "none",
+  },
+});
+
+// DialScaleTrackStack — the stretch of a `DialScale` beside the dials: its
+// two figures at its ends, each centred on the end of a track
+// (`TRACK_TOP` in, less half a 16px line). The caller states the height.
+export const DialScaleTrackStack: Component<StackDataProps> = createStack({
+  align: "end",
+  justify: "between",
+  style: { padding: "4px 0", "box-sizing": "border-box" },
+});
+
+// DialCardRow — a row of dial cards (and the `DialScale` before them): 16px
+// apart, tops aligned, wrapping when the row runs out of room (the payroll
+// role-card mockup's row, 2026-11-30, side by side and wrapping per Adlai,
+// 2026-11-30).
+export const DialCardRow: Component<RowDataProps> = createRow({
+  align: "start",
+  wrap: true,
+  gap: "lg",
+});
+
+// DialCardStripRow — a row of dial cards that NEVER WRAPS: one strip, set in
+// a `ScrollXBox` so it scrolls sideways when it runs out of room (the
+// approved payroll prototype, owner 2026-12-02). Cards stretch to the row's
+// full height. It has NO GAP: a card that slides shut is a 0-wide item, and
+// a gap stays beside a 0-wide item. Each card holds its own space in a
+// `DialCardSlotBox` instead, so the space slides shut with the card.
+export const DialCardStripRow: Component<RowDataProps> = createRow({
+  align: "stretch",
+  style: { height: "100%", "min-height": "0" },
+});
+
+// DialCardSlotBox — the place of one item in a `DialCardStripRow`: the item
+// at the full height of the row, 12px after the item before it (the
+// prototype's 10px, snapped to `md`). Put it INSIDE the item's `SlideReveal`,
+// so the 12px closes with the item and a hidden card leaves no gap.
+export const DialCardSlotBox: Component<BoxDataProps> = createBox({
+  style: {
+    height: "100%",
+    "padding-left": "12px",
+    "box-sizing": "border-box",
+  },
+});
+
+// DialStripFrame — the payroll changes panel a `DialCardStrip` fills: a
+// column 600px tall (the approved prototype's 640px panel less its padding),
+// its parts at the sm gap, the strip taking the height left.
+export const DialStripFrame: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: { height: "600px", "min-height": "0" },
+});
+
+// FillDialStripFrame — a `DialStripFrame` that FILLS a parent of definite
+// height instead of standing 600px tall (the approved payroll prototype,
+// version 82): its parts 6px apart (`--sui-space-1-5`), the strip taking the
+// height left. Put it in the changes panel; the dials take the spare height.
+export const FillDialStripFrame: Component<StackDataProps> = createStack({
+  style: {
+    height: "100%",
+    "min-height": "0",
+    gap: "var(--sui-space-1-5)",
+  },
+});
+
+// FillScrollXBox — a `ScrollXBox` that fills the rest of a column's height
+// and never scrolls vertically: the box a `DialCardStrip` scrolls sideways
+// in, so the cards in it can fill its height. It keeps `STRIP_MARK_ROOM`
+// clear above the cards, so a change mark's badge on a card's top border is
+// not cut off (the payroll change marks, owner 2026-12-03). It draws no
+// scrollbar (`box--no-scrollbar`, the group open animation, owner
+// 2026-12-03): the strip still scrolls by wheel, trackpad and keyboard.
+export const FillScrollXBox: Component<BoxDataProps> = createBox({
+  class: "box--no-scrollbar",
+  style: {
+    "overflow-x": "auto",
+    "overflow-y": "hidden",
+    flex: "1 1 auto",
+    "min-height": "0",
+    height: "100%",
+    "box-sizing": "border-box",
+    "padding-top": `${STRIP_MARK_ROOM}px`,
+  },
+});
+
+// ClosedFolderTabBox / OpenFolderTabBox — the folder tab round a group
+// column's roll-out chevron (the approved group look 9, owner 2026-12-03): 15
+// × 30px, vertically centred, inner corners rounded, a fill a little lighter
+// than the card, a border in the group card's bright front colour on the top,
+// left and bottom, open toward the right. It sits in the column's
+// `ColumnToggleButton`, so it is the hinge and never moves to the far right.
+// Closed, the tab's right side lies on the card's outer right edge (the
+// button ends inside the card's border, so 1px further out). Open, it lies on
+// the dashed line after the group column (`OpenColumnToggleButton` ends there).
+const FOLDER_TAB_STYLE = {
+  position: "absolute",
+  top: "50%",
+  "margin-top": `${-FOLDER_TAB_HEIGHT / 2}px`,
+  width: `${FOLDER_TAB_WIDTH}px`,
+  height: `${FOLDER_TAB_HEIGHT}px`,
+  "box-sizing": "border-box",
+  display: "flex",
+  "align-items": "center",
+  "justify-content": "center",
+  // The two colours come through custom properties, so the column toggle
+  // can light the tab on hover and focus (Button.css).
+  background: "var(--sui-folder-tab-bg, var(--sui-bg-elevated))",
+  border: "1px solid var(--sui-folder-tab-border, rgba(var(--sui-accent-rgb), 0.7))",
+  "border-right": "0",
+  "border-radius": `${FOLDER_TAB_RADIUS}px 0 0 ${FOLDER_TAB_RADIUS}px`,
+  "pointer-events": "none",
+} as const;
+
+export const ClosedFolderTabBox: Component<BoxDataProps> = createBox({
+  style: /* @__PURE__ */ withStyle(FOLDER_TAB_STYLE, {
+    right: `${-STRIP_CARD_BORDER}px`,
+  }),
+});
+
+export const OpenFolderTabBox: Component<BoxDataProps> = createBox({
+  style: /* @__PURE__ */ withStyle(FOLDER_TAB_STYLE, { right: "0" }),
+});
+
+// NameSlotRow — a dial's name line: 24px tall whatever it holds, centred, and
+// never wider than its column, so a name with an icon after it (split, link)
+// shrinks with an ellipsis instead of running into the next column. Its height
+// is stated so a `DialScale` beside the row can reserve the same line.
+export const NameSlotRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "xs",
+  style: { height: "24px", "max-width": "100%", "min-width": "0" },
+});
+
+// TallNameSlotRow — a `NameSlotRow` 36px tall, for a name that wraps to two
+// lines (MutationDial `nameWrap`, the approved payroll prototype, owner
+// 2026-12-02). Stated height, so every column's dial starts on one line.
+export const TallNameSlotRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "xs",
+  style: {
+    height: "36px",
+    "max-width": "100%",
+    "min-width": "0",
+    padding: "0 6px",
+    "box-sizing": "border-box",
+  },
+});
+
+// AmountSlotRow — a dial's amount line: 30px tall whatever it holds (the
+// read-only figure or the field you type it in), centred, never wider than
+// its column. Stated height, so a group column and a role column line up row
+// by row (owner, 2026-12-02).
+export const AmountSlotRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { height: "30px", "min-height": "30px", "max-width": "100%", "min-width": "0" },
+});
+
+// CountSlotBox — the 28px line under a dial's name that holds its count (a
+// `CountInput100`'s − N + stepper, or a `DashedCountText`). Stated height, so
+// every column in a card starts its dial on one line whether or not its slot
+// is filled, and a `DialScale` can reserve the same line.
+export const CountSlotBox: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { height: "28px", "min-height": "28px" },
 });
 
 // Empty regions — centered stacks with size-specific padding and min-height
@@ -151,6 +621,33 @@ export const SpreadRow: Component<RowDataProps> = createRow({
   justify: "between",
   gap: "sm",
 });
+/** A chart card's title row: the spread row at ONE fixed height, so every
+ *  chart title bar is the same height whatever sits in it (owner, 2026-12-09:
+ *  "the height of this title bar is different to the height of the title bars
+ *  of the other graphs. they should all be the same"). 30px holds an 18px
+ *  title, a 26px icon button and a 29px `sm` field. Approved by the owner,
+ *  2026-12-09. It stamps `data-chart-title-row`, so a consumer's layout test
+ *  can find every chart title bar by the marker, not by its style string. */
+// A data-* attribute is not in RowProps' type, so the marker joins the
+// defaults by spread (no excess-property check); createRow passes every
+// default through to the element.
+const CHART_TITLE_ROW_MARKER = { "data-chart-title-row": "" };
+export const ChartTitleRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "between",
+  gap: "sm",
+  style: { height: "30px", "flex-shrink": "0" },
+  ...CHART_TITLE_ROW_MARKER,
+});
+/** Spread row that wraps: when the groups do not fit on one line, the trailing
+ *  group moves to its own line instead of each group breaking inside itself
+ *  (e.g. a card's "date · duration" line with a status chip at the end). */
+export const SpreadWrapRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "between",
+  gap: "sm",
+  wrap: true,
+});
 /** Tight spread row — 4px gap, baseline-aligned key+count rows for compact
  *  data displays (pivot cells, legend rows, chip groupings). */
 export const TightSpreadRow: Component<RowDataProps> = createRow({
@@ -168,6 +665,15 @@ export const ClusterRow: Component<RowDataProps> = createRow({
 export const LooseClusterRow: Component<RowDataProps> = createRow({
   align: "center",
   gap: "lg",
+});
+// SpacedClusterRow — a centred cluster at the md (12px) gap, between
+// ClusterRow (sm) and LooseClusterRow (lg). "Spaced" names the md step, as
+// SpacedStack does for a column. For a settings row whose label and control
+// want more air than ClusterRow gives (thorcasting's display tab).
+// Approved by the owner, 2026-12-10.
+export const SpacedClusterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  gap: "md",
 });
 // IconClusterRow — a row of icon-only action buttons spaced so adjacent
 // GLYPHS sit ~one icon-width apart (ruled 2026-07-17): the sm gap plus each
@@ -560,6 +1066,43 @@ export const PaddedStack: Component<StackDataProps> = createStack({
   style: { padding: "16px" },
 });
 
+// DividedHeaderStack — the header block at the top of a side pane (a title, a
+// filter row, a search field): 12px inset and a faint line under it, so the
+// list below reads as separate. VesselCallPanel's header.
+export const DividedHeaderStack: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: {
+    padding: "12px",
+    "border-bottom": "1px solid rgba(var(--sui-accent-rgb), 0.1)",
+  },
+});
+
+// StickyPaneHeader — a header that sticks to the top of a ThreePanelLayout
+// centre pane while its content scrolls under it. The pane pads itself by
+// --sui-dense-panel-pad, so the header sticks that far up and pads itself by
+// the same amount to cover the strip. Solid background (--sui-bg-primary).
+const stickyPane = {
+  position: "sticky",
+  top: "calc(-1 * var(--sui-dense-panel-pad, 16px))",
+  "margin-top": "calc(-1 * var(--sui-dense-panel-pad, 16px))",
+  "padding-top": "var(--sui-dense-panel-pad, 16px)",
+  "padding-bottom": "8px",
+  "z-index": "5",
+} as const;
+export const StickyPaneHeader: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: { ...stickyPane, background: "var(--sui-bg-primary)" },
+});
+
+// FrostedStickyPaneHeader — StickyPaneHeader for a `transparent`
+// ThreePanelLayout: the frame's own colour (--sui-bg-secondary) and an 8px
+// blur, so content scrolling under it blurs instead of showing through, and no
+// solid block sits on the frame's texture.
+export const FrostedStickyPaneHeader: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: { ...stickyPane, background: "var(--sui-bg-secondary)", "backdrop-filter": "blur(8px)" },
+});
+
 // --- Page-structure columns / rows (full-height layout skeleton) ---
 // These bake the fill/flex/overflow plumbing so route code never hand-rolls
 // `createStack({ fill, style:{flex,min-height,overflow} })` at the call site.
@@ -889,6 +1432,48 @@ export const FillStretchRow: Component<RowDataProps> = createRow({
   style: { height: "100%", "min-height": "0" },
 });
 
+/** GrowStretchRow — a `FillStretchRow` that GROWS into what its column leaves
+ *  (`flex:1 1 0; min-height:0`) instead of taking the column's whole height.
+ *  For a row under a header in a fill chain: `height:100%` beside a header
+ *  overflows the column by the header's height. Approved by the owner,
+ *  2026-12-09, with GroupedMutationSliders `fill`. */
+export const GrowStretchRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  style: { flex: "1 1 0", "min-height": "0" },
+});
+
+/** ShrinkCardRow — a row of `ShrinkFixedCard`s that takes its parent's whole
+ *  height and stretches every card to it (`align:stretch; height:100%;
+ *  min-height:0`, sm gap). The cards shrink to share its width; past their
+ *  200px floor the row scrolls sideways and never wraps (CapEx asset cards,
+ *  owner 2026-12-09: "shrink everything where possible, down to a minimum.
+ *  at that point, lists may scroll"). */
+export const ShrinkCardRow: Component<RowDataProps> = createRow({
+  align: "stretch",
+  gap: "sm",
+  style: {
+    height: "100%",
+    "min-height": "0",
+    "overflow-x": "auto",
+    "overflow-y": "hidden",
+  },
+});
+
+/** The least height of a `FillMinHeightBox`, in px. */
+export const FILL_MIN_HEIGHT_BOX_PX = 160;
+
+/** FillMinHeightBox — a box that fills its parent (`height:100%;
+ *  min-width:0`) and never goes below 160px. It gives a self-measuring chart
+ *  a definite height to measure (the Projections chart, owner 2026-12-09:
+ *  "everything should fit in the window available"). */
+export const FillMinHeightBox: Component<BoxDataProps> = createBox({
+  style: {
+    height: "100%",
+    "min-height": `${FILL_MIN_HEIGHT_BOX_PX}px`,
+    "min-width": "0",
+  },
+});
+
 /** GutteredFillStretchRow — a `FillStretchRow` with an XL (24px) gap instead
  *  of `sm` (8px): the same fill chain, with a GUTTER between instruments that
  *  their own labels may run into.
@@ -1013,6 +1598,23 @@ export const ChipGrid: Component<GridDataProps> = createGrid({
   gap: "xs",
 });
 
+/** CellGrid — small equal cells (≥100px), packed: three across on a 390px
+ *  phone, more as the width grows. auto-FILL, so a short last row keeps the
+ *  cell width. For a grid of compact readouts (a call's metrics on a phone).
+ *  Dense flow: a `FullRowCell` placed after a cell opens a row under that
+ *  cell's row, and the cells after it fill the row above first. */
+export const CellGrid: Component<GridDataProps> = createGrid({
+  columns: "repeat(auto-fill, minmax(100px, 1fr))",
+  gap: "xs",
+  style: { "grid-auto-flow": "row dense" },
+});
+
+/** FullRowCell — a grid child that spans every column (`grid-column: 1 / -1`).
+ *  In a `CellGrid`, the detail a tapped cell opens, under the cell's row. */
+export const FullRowCell: Component<BoxDataProps> = createBox({
+  style: { "grid-column": "1 / -1" },
+});
+
 /** EndClusterRow — a trailing cluster packed to the END of its box, centred on
  *  the cross axis, xs gap, and NO wrap. The non-wrapping sibling of
  *  `EndWrapRow`: that one wraps at phone width, which in a fixed-height app
@@ -1022,4 +1624,31 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
   justify: "end",
   align: "center",
   gap: "xs",
+});
+
+/** FlagLineRow — ONE line of a stated 20px height, centred, never wider than
+ *  its parent: the slot for a small status badge (Off range) that comes and
+ *  goes with the data. Empty, it still holds its line, so a column of dials
+ *  keeps one height whatever the badge does (MutationDial `flag`). */
+export const FlagLineRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  style: { height: "20px", "max-width": "100%", "min-width": "0" },
+});
+
+// BreakdownRowGrid — the header line of an expandable breakdown row: a 180px
+// name column, a growing bar column, a 120px value column and a 56px share
+// column, centred on one line at the `md` (12px) step. `BreakdownRow` draws it.
+export const BreakdownRowGrid: Component<GridDataProps> = createGrid({
+  columns: "180px minmax(0, 1fr) 120px 56px",
+  gap: "md",
+  align: "center",
+});
+
+// BreakdownLinesStack — the opened detail under a `BreakdownRow` header: an
+// `sm` column inset to line up with the header's 14px side padding, with
+// 12px under the last line. `BreakdownRow` draws it.
+export const BreakdownLinesStack: Component<StackDataProps> = createStack({
+  gap: "sm",
+  style: { padding: "0 14px 12px" },
 });

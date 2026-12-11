@@ -1,0 +1,58 @@
+/* FolderTab — one tab of a TabTray. The dot and the label sit centred in the
+   tab's own box (intrinsic element styling: STYLE_GUIDE Layout Purity,
+   "Child arrangement vs intrinsic element styling"). No transitions. */
+.sui-folder-tab {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 40px;
+  margin: 0 2px 0 0;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-top: 0;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--sui-text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sui-folder-tab:hover {
+  color: var(--sui-text-primary);
+}
+
+.sui-folder-tab:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}
+
+/* The active tab: the tray tint, a 2px top line and 1px side lines in its
+   colour, no bottom line. The tab is the bar's 40px, so it paints over the
+   bar's bottom line (its last pixel row) and opens into the tray, and its side
+   lines END ON that line, the top of the tray (owner, 2026-12-09). */
+.sui-folder-tab--active {
+  position: relative;
+  height: 40px;
+  border-color: var(--sui-folder-tab-color);
+  background: color-mix(
+    in srgb,
+    var(--sui-folder-tab-color) 13%,
+    var(--sui-bg-primary)
+  );
+  box-shadow: inset 0 2px 0 var(--sui-folder-tab-color);
+  color: var(--sui-text-primary);
+  cursor: default;
+}
+
+.sui-folder-tab__dot {
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 2px;
+  background: var(--sui-folder-tab-color);
+}

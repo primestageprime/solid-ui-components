@@ -67,6 +67,7 @@ import { ProgressBarShowcase } from "./showcases/progress-bar";
 import { AsyncProgressShowcase } from "./showcases/async-progress";
 import { MarkdownEditorShowcase } from "./showcases/markdown-editor";
 import { RangeAmountGroupShowcase } from "./showcases/range-amount-group";
+import { RoleDetailsDialogShowcase } from "./showcases/role-details-dialog";
 import { InlineChartErrorOverlayShowcase } from "./showcases/inline-chart-error-overlay";
 import { ScrollRegionShowcase } from "./showcases/scroll-region";
 import { SectionShowcase } from "./showcases/section";
@@ -109,6 +110,7 @@ import { SortableListShowcase } from "./showcases/sortable-list";
 import { ActionListShowcase } from "./showcases/action-list";
 import { MutableListShowcase } from "./showcases/mutable-list";
 import { RecentStarredShowcase } from "./showcases/recent-starred";
+import { IconLabelShowcase } from "./showcases/icon-label";
 import { QuadrantGridShowcase } from "./showcases/quadrant-grid";
 import { RingChartShowcase } from "./showcases/ring-chart";
 import { ChartHeaderShowcase } from "./showcases/chart-header";
@@ -130,7 +132,9 @@ import { ThroughputChartShowcase } from "./showcases/throughput-chart";
 import { BandRailShowcase } from "./showcases/band-rail";
 import { MarkedSliderShowcase } from "./showcases/marked-slider";
 import { MutationSlidersShowcase } from "./showcases/mutation-sliders";
+import { DialCardStripShowcase } from "./showcases/dial-card-strip";
 import { GroupedMutationSlidersShowcase } from "./showcases/grouped-mutation-sliders";
+import { DialCardsShowcase } from "./showcases/dial-cards";
 import { PairedMutationSlidersShowcase } from "./showcases/paired-mutation-sliders";
 import { SliderShowcase } from "./showcases/slider";
 import { ExtractionBoardShowcase } from "./showcases/extraction-board";
@@ -209,6 +213,22 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { TooltipTableShowcase } from "./showcases/tooltip-table";
+import { TooltipIconButtonShowcase } from "./showcases/tooltip-icon-button";
+import { TabTrayShowcase } from "./showcases/tab-tray";
+import { FolderTabShowcase } from "./showcases/folder-tab";
+import { FoldingSegmentedControlShowcase } from "./showcases/folding-segmented-control";
+import { StackedChartFrameShowcase } from "./showcases/stacked-chart-frame";
+import { SubHeaderShowcase } from "./showcases/sub-header";
+import { BreakdownRowShowcase } from "./showcases/breakdown-row";
+import { RangedSparklineShowcase } from "./showcases/ranged-sparkline";
+import { BalanceTileShowcase } from "./showcases/balance-tile";
+import { StatHeadlineShowcase } from "./showcases/stat-headline";
+import { ProportionBarShowcase } from "./showcases/proportion-bar";
+import { SignedTextShowcase } from "./showcases/signed-text";
+import { WeightedGroupCardShowcase } from "./showcases/weighted-group-card";
+import { FixedCardShowcase } from "./showcases/fixed-card";
+import { SlotStackChartShowcase } from "./showcases/slot-stack-chart";
 import { MonthDayGridShowcase } from "./showcases/month-day-grid";
 import { PayChainShowcase } from "./showcases/pay-chain";
 import { ConfigGlyphsShowcase } from "./showcases/config-glyphs";
@@ -233,6 +253,9 @@ import { VarianceStripChartShowcase } from "./showcases/variance-strip-chart";
 import { VarianceStripShowcase } from "./showcases/variance-strip";
 import { BalanceReviewChartShowcase } from "./showcases/balance-review-chart";
 import { ChannelChartShowcase } from "./showcases/channel-chart";
+import { BandedSeriesChartShowcase } from "./showcases/banded-series-chart";
+import { SeriesTileShowcase } from "./showcases/series-tile";
+import { GroupedChipPickerShowcase } from "./showcases/grouped-chip-picker";
 import {
   ImportAutoStepShowcase,
   ImportStepShellShowcase,
@@ -549,6 +572,12 @@ const items: Item[] = [
     label: "RangeAmountGroup",
     component: RangeAmountGroupShowcase,
     tags: ["depth:2", "input"],
+  },
+  {
+    id: "role-details-dialog",
+    label: "RoleDetailsDialog",
+    component: RoleDetailsDialogShowcase,
+    tags: ["depth:3", "form"],
   },
   {
     id: "inline-chart-error-overlay",
@@ -869,6 +898,12 @@ const items: Item[] = [
     tags: ["depth:3", "form", "data"],
   },
   {
+    id: "dial-card-strip",
+    label: "DialCardStrip",
+    component: DialCardStripShowcase,
+    tags: ["depth:3", "layout"],
+  },
+  {
     id: "paired-mutation-sliders",
     label: "PairedMutationSliders",
     component: PairedMutationSlidersShowcase,
@@ -878,6 +913,12 @@ const items: Item[] = [
     id: "grouped-mutation-sliders",
     label: "GroupedMutationSliders",
     component: GroupedMutationSlidersShowcase,
+    tags: ["depth:3", "form", "data"],
+  },
+  {
+    id: "dial-cards",
+    label: "Dial cards (payroll role mockup)",
+    component: DialCardsShowcase,
     tags: ["depth:3", "form", "data"],
   },
   {
@@ -981,6 +1022,12 @@ const items: Item[] = [
     label: "MutableList",
     component: MutableListShowcase,
     tags: ["depth:2", "list", "form", "container"],
+  },
+  {
+    id: "icon-label",
+    label: "IconLabel",
+    component: IconLabelShowcase,
+    tags: ["depth:2", "text", "icon"],
   },
   {
     id: "recent-starred",
@@ -1552,12 +1599,126 @@ const items: Item[] = [
     component: ShortcutHelpShowcase,
     tags: ["depth:2"],
   },
+  {
+    id: "slot-stack-chart",
+    label: "SlotStackChart",
+    component: SlotStackChartShowcase,
+    tags: ["depth:2", "chart", "time", "data"],
+  },
+  {
+    id: "weighted-group-card",
+    label: "WeightedGroupCard",
+    component: WeightedGroupCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "fixed-card",
+    label: "FixedCard",
+    component: FixedCardShowcase,
+    tags: ["depth:2", "card", "modal"],
+  },
+  {
+    id: "signed-text",
+    label: "SignedText",
+    component: SignedTextShowcase,
+    tags: ["depth:2", "data"],
+  },
+  {
+    id: "proportion-bar",
+    label: "ProportionBar",
+    component: ProportionBarShowcase,
+    tags: ["depth:2", "chart"],
+  },
+  {
+    id: "stat-headline",
+    label: "StatHeadline",
+    component: StatHeadlineShowcase,
+    tags: ["depth:3", "data"],
+  },
+  {
+    id: "balance-tile",
+    label: "BalanceTile",
+    component: BalanceTileShowcase,
+    tags: ["depth:3", "card"],
+  },
+  {
+    id: "ranged-sparkline",
+    label: "RangedSparkline",
+    component: RangedSparklineShowcase,
+    tags: ["depth:2", "chart"],
+  },
+  {
+    id: "breakdown-row",
+    label: "BreakdownRow",
+    component: BreakdownRowShowcase,
+    tags: ["depth:3", "data"],
+  },
+  {
+    id: "sub-header",
+    label: "SubHeader",
+    component: SubHeaderShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "stacked-chart-frame",
+    label: "StackedChartFrame",
+    component: StackedChartFrameShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "folding-segmented-control",
+    label: "FoldingSegmentedControl",
+    component: FoldingSegmentedControlShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "folder-tab",
+    label: "FolderTab",
+    component: FolderTabShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "tab-tray",
+    label: "TabTray",
+    component: TabTrayShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tooltip-icon-button",
+    label: "TooltipIconButton",
+    component: TooltipIconButtonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tooltip-table",
+    label: "TooltipTable",
+    component: TooltipTableShowcase,
+    tags: ["depth:2"],
+  },
   // Generated component entries (npm run new:component) — appended above this line.
   {
     id: "channel-chart",
     label: "ChannelChart",
     component: ChannelChartShowcase,
     tags: ["depth:2", "chart", "data"],
+  },
+  {
+    id: "banded-series-chart",
+    label: "BandedSeriesChart",
+    component: BandedSeriesChartShowcase,
+    tags: ["depth:2", "chart", "data"],
+  },
+  {
+    id: "series-tile",
+    label: "SeriesTile",
+    component: SeriesTileShowcase,
+    tags: ["depth:2", "card", "chart"],
+  },
+  {
+    id: "grouped-chip-picker",
+    label: "GroupedChipPicker",
+    component: GroupedChipPickerShowcase,
+    tags: ["depth:2", "chip", "form"],
   },
   {
     id: "fullscreen-box",

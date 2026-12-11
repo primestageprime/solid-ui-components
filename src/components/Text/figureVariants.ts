@@ -1,0 +1,37 @@
+// ============================================
+// Text Curried Variants — money figures (Depth 1, zero CSS).
+// Bold tabular figures for a balance page, split out of `variants.ts` (over
+// 500 lines). `tone` stays live on each: the sign of the figure is data.
+// ============================================
+import { createText } from "./Text";
+
+const TABULAR = { "font-variant-numeric": "tabular-nums" } as const;
+
+/** The page's headline figure: 40px bold tabular (net worth). */
+export const HeadlineFigure = createText({
+  variant: "value",
+  as: "div",
+  style: { ...TABULAR, "font-size": "2.5rem", "font-weight": "700", "line-height": "1.1" },
+});
+
+/** A card's figure: 24px bold tabular (an account balance). Pass
+ *  `tone="danger"` when the balance is below zero. */
+export const BalanceFigure = createText({
+  variant: "value",
+  as: "div",
+  style: { ...TABULAR, "font-size": "1.5rem", "font-weight": "700" },
+});
+
+/** A change line under a figure: 14px semibold, coloured by `tone`
+ *  ("▲ $1,234.00 (+2.1%) in the last 90 days"). */
+export const ChangeLine = createText({
+  variant: "label",
+  as: "div",
+  style: { "font-size": "0.875rem" },
+});
+
+/** A money value in a row: body size, primary colour, tabular, one line. */
+export const TabularBody = createText({
+  variant: "body",
+  style: { ...TABULAR, color: "var(--sui-text-primary)", "white-space": "nowrap" },
+});

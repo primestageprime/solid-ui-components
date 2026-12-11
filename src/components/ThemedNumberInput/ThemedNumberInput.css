@@ -156,3 +156,151 @@
 .sui-number-input--fit .sui-number-input__input {
   font-variant-numeric: tabular-nums;
 }
+
+/* ── The sides stepper (`stepper="sides"`) ───────────────────────────────
+   − number + in one 28px box, the number centred in mono, the two signs as
+   borderless buttons at either end (the payroll role-card mockup,
+   2026-11-30). The count variants lock it. */
+.sui-number-input--sides .sui-number-input__group {
+  align-items: center;
+  height: 28px;
+  background: transparent;
+}
+
+.sui-number-input--sides .sui-number-input__input {
+  padding: 0 2px;
+  line-height: 26px;
+  text-align: center;
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.sui-number-input__side {
+  flex: none;
+  width: 24px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--sui-text-secondary);
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.sui-number-input__side:hover:not(:disabled) {
+  color: var(--sui-accent);
+}
+
+.sui-number-input__side:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── The head-count look (`look="headcount"`, owner 2026-12-02) ──────────
+   A count that sits quietly in a dial column: no frame and no ▲▼ until the
+   field is hovered or focused, the figure right-aligned and muted. A lone 1
+   is hidden until then too, or until its `data-reveal-host` ancestor (the
+   dial column) is hovered or holds focus. */
+.sui-number-input--headcount .sui-number-input__group {
+  background: transparent;
+  border-color: transparent;
+  /* 20px tall: the dial card's head-count row (`STRIP_COUNT_ROW`, Peter
+     2026-12-02: at least 1rem, the prototype's 20px). Each of ▲ and ▼ gets
+     9px, and draws its chevron whole at the stepper's own 12px. */
+  height: 20px;
+}
+
+.sui-number-input--headcount .sui-number-input__trigger {
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
+  border: 1px solid var(--sui-border);
+  border-radius: 3px;
+}
+
+.sui-number-input--headcount .sui-number-input__trigger:hover {
+  border-color: var(--sui-accent);
+  color: var(--sui-text-primary);
+}
+
+/* HEADS FIELD = ITS FRAME (owner, 2026-12-03): the field hugs its digits
+   (its width is set from them), 1px border and 5px padding each side, so the
+   ones digit sits 9.6px in from the right edge. */
+.sui-number-input--headcount .sui-number-input__input {
+  padding: 0 5px;
+  text-align: right;
+  line-height: 16px;
+  color: var(--sui-text-secondary);
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  transition: opacity 120ms ease;
+}
+
+/* The ▲▼ stand OUTSIDE the field, 2px after its right edge, 12 × 18px, and
+   show only while the field holds focus (the approved prototype). */
+.sui-number-input--headcount .sui-number-input__triggers {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: calc(100% + 3px);
+  width: 12px;
+  height: 18px;
+  gap: 1px;
+  border-left: none;
+  z-index: 2;
+}
+
+.sui-number-input--headcount:focus-within .sui-number-input__triggers {
+  display: flex;
+}
+
+/* The control after the count (the split button, `StripCountActionBox`)
+   steps right past the ▲▼ while they show. */
+[data-strip-count]:focus-within [data-strip-count-action] {
+  transform: translateX(14px);
+}
+
+.sui-number-input--headcount:hover .sui-number-input__group,
+.sui-number-input--headcount:focus-within .sui-number-input__group,
+[data-reveal-host]:hover .sui-number-input--headcount .sui-number-input__group {
+  border-color: var(--sui-border);
+}
+
+.sui-number-input--headcount:focus-within .sui-number-input__group {
+  border-color: var(--sui-accent);
+}
+
+.sui-number-input--headcount:hover .sui-number-input__input,
+.sui-number-input--headcount:focus-within .sui-number-input__input,
+[data-reveal-host]:hover .sui-number-input--headcount .sui-number-input__input {
+  color: var(--sui-text-primary);
+}
+
+.sui-number-input--headcount[data-lone] .sui-number-input__input {
+  opacity: 0;
+}
+
+.sui-number-input--headcount[data-lone]:hover .sui-number-input__input,
+.sui-number-input--headcount[data-lone]:focus-within .sui-number-input__input,
+[data-reveal-host]:is(:hover, :focus-within)
+  .sui-number-input--headcount[data-lone]
+  .sui-number-input__input {
+  opacity: 1;
+}
+
+/* A head count that changed at the change date (MutationDial `mark.heads`
+   sets `data-heads-change` on the count's box): the frame shows in the
+   change colour at all times, and a lone 1 shows too. */
+[data-heads-change] .sui-number-input--headcount .sui-number-input__group {
+  border-color: var(--sui-change);
+}
+
+[data-heads-change] .sui-number-input--headcount .sui-number-input__input {
+  color: var(--sui-text-primary);
+  opacity: 1;
+}

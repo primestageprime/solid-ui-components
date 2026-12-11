@@ -1,6 +1,7 @@
 // ============================================
-// MutationDial — ONE entity's column. Composite (Depth 2), private to
-// MutationSliders.
+// MutationDial — ONE entity's column. Composite (Depth 2), public: MutationSliders
+// draws one per entity, and a consumer composes its own card from it.
+// Tags: shows:field, shows:number, shows:diff, does:drag, does:edit
 //
 // ZERO CSS AND ZERO INTRINSIC ELEMENTS, as of 2026-09-17 (Peter's axiom: no
 // component above Depth 1 contains anything but existing SUI components — no
@@ -9,20 +10,38 @@
 //
 //   • the dial itself      → `MarkedSlider` (Depth 1, owns MarkedSlider.css,
 //                            owns the Kobalte root and the SVG overlay)
-//   • the name toggle      → `PressableLabelButton` + `EllipsisLabel`
-//   • the two readouts     → `EllipsisMonoValue`, `EllipsisMonoMeta` /
-//                            `ReservedEllipsisMonoMeta`
-//   • the footer slot      → `GlyphSlotGhostButton` / `ReservedGlyphSlotButton`
+//   • the name toggle      → `PressableLabelButton` + `DialNameLabel`, on a
+//                            `NameSlotRow` with any `headerAction` after it;
+//                            the consumer's `nameEditor` in its place
+//   • the count slot       → `CountSlotBox` around the consumer's `subheader`
+//   • the readouts         → the muted lines (`EllipsisMonoMeta` /
+//                            `ReservedEllipsisMonoMeta`) ABOVE the amount
+//                            (`EllipsisMonoValue`, or `SliderField` to type)
+//   • the footer           → `RoundIconButton` / `ReservedRoundIconButton`
 //                            + `Icon`
-//   • the column           → `DialStack` (stated width: no text widens it)
+//   • the edge chevron     → the consumer's `edgeAction` (`EdgeRoundButton`)
+//   • the column           → `DialStack` (128px, stated: no text widens it)
+//
+// THE COLUMN, TOP TO BOTTOM (the payroll role-card mockup approved
+// 2026-11-30, applied in place 2026-12-01): the name with an icon after it,
+// the 28px count slot, the dial, the muted lines ("3 × $72K" over "$216K"),
+// the amount you press to type (warning colour when off range), the flag
+// line, then round Reset and Remove buttons.
+//
+// FILLING (`fill`, the approved payroll prototype, version 82, owner
+// 2026-12-02): no padding and no gap; every row states its height
+// (stripRows.ts) and the dial takes the rest — the name row (1 or 2 lines,
+// `nameLines`), the 20px count row with the ones digit on the dial's line,
+// the dial, ONE muted line (the `flag` replaces it), the 18px total, and the
+// buttons at the bottom of a 36px row. The name lives in dialName.tsx, and
+// everything under the dial in dialFoot.tsx.
 //
 // Lowercase filename ON PURPOSE, the same disposition as geometry.ts and
 // BandRail/bands.tsx: `isEntryPath` in scripts/render-coverage.mjs matches any
 // PascalCase `.tsx` under src/components/, so a `MutationDial.tsx` here would
-// register as a published component owing its own showcase, its own catalog
-// entry and its own COMPONENTS.md section. Nobody has asked for a standalone
-// column yet (SUI: start minimal, expand on demand), so the seam is real and
-// the export is not.
+// register as a separate component owing its own showcase and catalog entry.
+// It IS exported (MutationSliders/index.ts, since Adlai 2026-11-26): its
+// showcase and its COMPONENTS.md entry live with MutationSliders'.
 //
 // WHAT THIS OWNS: one entity's column — which words go in the two readouts,
 // which of the two actions the one footer slot is offering, and the fact that
@@ -45,34 +64,52 @@ import {
   type Component,
   type JSX,
   Show,
+  createEffect,
+  children,
   createSignal,
-  onMount,
+  onCleanup,
 } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
   GlyphSlotGhostButton,
-  PressableLabelButton,
   ReservedGlyphSlotButton,
 } from "../Button";
 import { Icon } from "../Icon";
-import { DialStack, TightClusterRow } from "../Layout";
+import {
+  CountSlotBox,
+  DialEmptyBox,
+  DialStack,
+  FillDialStack,
+  FillRuledDialStack,
+  HiddenSlotBox,
+  ShownSlotBox,
+  NameSlotRow,
+  StripCountActionBox,
+  StripCountFieldBox,
+  StripCountRow,
+  StripNameRow,
+  TallNameSlotRow,
+  TallStripNameRow,
+  RuledDialStack,
+} from "../Layout";
 import { MarkedSlider } from "../MarkedSlider";
-import { SliderField } from "../Slider";
 import {
   type DialGeometry,
-  type Domain,
-  type Entity,
   dialGeometry,
 } from "../MarkedSlider/geometry";
 import {
-  EllipsisLabel,
+  DialEmptyText,
   EllipsisMonoMeta,
-  EllipsisMonoValue,
   ReservedEllipsisMonoMeta,
 } from "../Text";
-import { fitName, measurerFor } from "./fitName";
-import type { ResolvedLabels } from "./labels";
-import { type DialReadouts, type ReadoutMode, readoutsOf } from "./readouts";
+import { DialFoot } from "./dialFoot";
+import { FreshTab, HeadsTab, changeMarkOf, headsChangeOf, reshapedTipOf } from "./dialMarks";
+import { GroupToggle, groupColumnOf } from "./dialToggle";
+import { DialName } from "./dialName";
+import type { MutationDialProps } from "./dialProps";
+import { type DialReadouts, readoutsOf } from "./readouts";
+
+export type { MutationDialProps } from "./dialProps";
 
 /**
  * The placeholder an empty text slot carries.
@@ -84,109 +121,28 @@ import { type DialReadouts, type ReadoutMode, readoutsOf } from "./readouts";
 const NBSP = " ";
 
 /**
- * The remove affordance. Peter's sketch draws a circled cross, and this is
- * that character rather than an `Icon`: the closest glyph in the set is
- * `error`, whose NAME would misdescribe the action everywhere it was read.
- * Restore beside it IS an Icon (`undo`), because one exists that means it.
- */
-const REMOVE_MARK = "⊗";
-
-/**
  * The link affordance — the Icon set's `link` (Peter approved it 2026-09-24,
  * replacing the interim text chain). A function, not a const, so the hidden
  * placeholder and the live button each get their own node.
  */
 const linkMark = (): JSX.Element => <Icon name="link" size="sm" />;
 
-export interface MutationDialProps {
-  /** The entity this dial draws. */
-  entity: Entity;
-  /** The shared track every dial in the row is on. */
-  domain: Domain;
-  /** The height to draw at, in px — already floored by the row. */
-  height: number;
-  /** The consumer's unit. */
-  format: (value: number) => string;
-  /** Every word the dial says on the consumer's behalf, already resolved. */
-  labels: ResolvedLabels;
-  /** Where the figures go. Default `"stacked"` — see readouts.ts. */
-  readout?: ReadoutMode;
-  /** The grid emitted values land on, or `undefined` for a continuous drag. */
-  snap?: number;
-  /** What a POINTER drag moves by — Kobalte's own `step`. */
-  dragStep: number;
-  /** What one ARROW KEY moves by. Ten of these for a page key. */
-  keyStep: number;
-  /** Whether the name reads as selected. */
-  selected: boolean;
-  /**
-   * The name was clicked. Omitted, the name is plain text, not a toggle — a
-   * role group's aggregate dial never joins the selection.
-   */
-  onSelect?: () => void;
-  /**
-   * A control beside the name — a role group's disclosure chevron. Omitted,
-   * the name stands alone, as it always did.
-   */
-  headerAction?: JSX.Element;
-  /**
-   * A muted line UNDER the name: a group's spread ("avg · $40K–$60K") or a
-   * group-of-one's person. `""` holds the line empty, so every dial in a
-   * grouped row is the same height; omitted, there is no line at all.
-   */
-  note?: string;
-  /**
-   * The footer is a lone Reset, with no Delete: a collapsed role group's
-   * footer. Needs `onReset`.
-   */
-  resetOnly?: boolean;
-  /**
-   * Whether Reset has anything to undo, when the dial's own two amounts
-   * cannot say — a group whose mean is back on its old mean can still hold
-   * members that moved. Omitted, the dial decides from its own amounts.
-   */
-  changed?: boolean;
-  /** The dial's box was measured — every dial in a row shares one height. */
-  onMeasure: (height: number) => void;
-  /** A pointer went down on the dial: a drag starts (MarkedSlider). */
-  onDragStart?: () => void;
-  /** An intermediate value. Already settled onto range + grid. */
-  onMove: (value: number) => void;
-  /** A COMMITTED value — a released pointer, or one arrow key. */
-  onCommit: (value: number) => void;
-  /** The footer's action on a present entity. Omitted, no ⊗ is drawn. */
-  onRemove?: () => void;
-  /** The footer's action on a removed entity. Omitted, no ↺ is drawn. */
-  onRestore?: () => void;
-  /**
-   * A figure was TYPED into the amount and committed. Supplied, the amount
-   * under the dial is an editable field; omitted, it is the static readout it
-   * always was. The raw text goes up — parsing belongs to the row.
-   */
-  onType?: (text: string) => void;
-  /**
-   * The footer's RESET on a present entity: put it back where it started.
-   * Supplied together with `onRemove`, the footer becomes a split pair —
-   * Reset | Delete — instead of the single ⊗. Omitted, the footer is exactly
-   * the one slot it always was.
-   */
-  onReset?: () => void;
-  /**
-   * The link button was pressed. Omitted, the column has no link slot at all
-   * and is exactly the shape it always was.
-   */
-  onLink?: () => void;
-  /** Whether this dial is in the row's link group (of two or more). */
-  linked?: boolean;
-}
-
 /**
  * One entity's column: its name, its dial, its two readouts and its one footer
  * slot.
  */
 export const MutationDial: Component<MutationDialProps> = (props) => {
+  /**
+   * The slider's own measured height, used in place of `height` when the
+   * column FILLS its card: the dial then takes what the column leaves.
+   */
+  const [measured, setMeasured] = createSignal<number | null>(null);
+  const height = (): number => {
+    const own = measured();
+    return props.fill === true && own !== null ? own : props.height;
+  };
   const dial = (): DialGeometry =>
-    dialGeometry(props.domain, props.entity, props.height);
+    dialGeometry(props.domain, props.entity, height());
 
   /**
    * Every figure this column prints, decided in readouts.ts so each mode
@@ -197,41 +153,21 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
     readoutsOf(props.readout ?? "stacked", dial(), props.format, props.labels);
   /** The required line: what this entity will be. */
   const futureReadout = (): string => readouts().value;
-  /** The muted line beneath it, or `""` when there is nothing to say. */
-  const priorReadout = (): string => readouts().meta;
-
   /**
-   * What the one footer slot does right now, or `null` when the consumer has
-   * given it nothing to do.
-   *
-   * Resolved in ONE place so the label, the glyph, the disabled state and the
-   * click can never disagree about which state the button is in — the failure
-   * that shape prevents is a ⊗ that says Remove and calls restore.
+   * The big figure: the consumer's `amount` when it gives one (a role's
+   * total, heads × pay), else the value itself. The thumb's hover text and
+   * the delta stay per unit.
    */
-  const footer = (): {
-    label: string;
-    glyph: JSX.Element;
-    act: () => void;
-  } | null => {
-    if (dial().removed) {
-      const onRestore = props.onRestore;
-      return onRestore
-        ? {
-            label: `${props.labels.restore} ${props.entity.label}`,
-            glyph: <Icon name="undo" size="sm" />,
-            act: onRestore,
-          }
-        : null;
-    }
-    const onRemove = props.onRemove;
-    return onRemove
-      ? {
-          label: `${props.labels.remove} ${props.entity.label}`,
-          glyph: REMOVE_MARK,
-          act: onRemove,
-        }
-      : null;
+  const amount = (): string => props.amount ?? futureReadout();
+  /** The muted line beneath it, or `""` when there is nothing to say. */
+  const priorReadout = (): string => {
+    const meta = readouts().meta;
+    const footnote = props.footnote;
+    if (footnote === undefined) return meta;
+    return meta === "" ? footnote : `${meta} · ${footnote}`;
   };
+  /** The muted lines above the amount: at least one, so the line holds. */
+  const mutedLines = (): readonly string[] => priorReadout().split("\n");
 
   /**
    * Whether the pointer is over the column or focus is inside it — the two
@@ -242,123 +178,108 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
    */
   const [hovered, setHovered] = createSignal(false);
   const [focused, setFocused] = createSignal(false);
+  /**
+   * Read the true state from the DOM and store it. A browser fires no
+   * mouseleave when the element under the pointer hides or unmounts, and no
+   * focusout when the focused element unmounts. So the signals can stay true
+   * after the reader has gone. This check fixes them.
+   */
+  const sync = (): void => {
+    setHovered(column?.matches(":hover") === true);
+    setFocused(column?.contains(document.activeElement) === true);
+  };
+  /**
+   * While the reveal shows, any pointer move, press or focus change anywhere
+   * in the document re-checks it. A press runs the check after the browser
+   * has moved the focus.
+   */
+  createEffect(() => {
+    if (!hovered() && !focused()) return;
+    const later = () => queueMicrotask(sync);
+    document.addEventListener("pointermove", later, true);
+    document.addEventListener("pointerdown", later, true);
+    document.addEventListener("focusin", later, true);
+    document.addEventListener("keydown", later, true);
+    onCleanup(() => {
+      document.removeEventListener("pointermove", later, true);
+      document.removeEventListener("pointerdown", later, true);
+      document.removeEventListener("focusin", later, true);
+      document.removeEventListener("keydown", later, true);
+    });
+  });
   /** A linked dial always shows its link — it is the group's visible mark. */
   const showLink = (): boolean =>
     props.linked === true || hovered() || focused();
 
-  /** The split footer's two actions, or `null` for the single slot. */
-  const split = (): { reset: () => void; remove: () => void } | null => {
-    const reset = props.onReset;
-    const remove = props.onRemove;
-    return reset && remove && !dial().removed && !props.resetOnly
-      ? { reset, remove }
-      : null;
-  };
-  /** The lone Reset of a collapsed group, or `null`. */
-  const loneReset = (): (() => void) | null =>
-    props.resetOnly && props.onReset && !dial().removed ? props.onReset : null;
   /** Whether there is anything for Reset to undo. */
   const changed = (): boolean =>
     props.changed ??
     (dial().isNew || dial().clampedOld !== dial().clampedValue);
 
-  /**
-   * The name: a toggle when the row lets this dial join the selection, plain
-   * text when it does not (a group's aggregate dial).
-   */
-  /** The header font, read once the column is in the page. */
-  const [font, setFont] = createSignal<string | null>(null);
+  /** The column, for the name to read its font from (dialName.tsx). */
   let column: HTMLElement | undefined;
-  // Read the font from this column's name once it is painted, else from any
-  // dial name (they share one font). Read at mount alone, the name was not
-  // found, the font stayed null and no name was ever shortened.
-  onMount(() => {
-    requestAnimationFrame(() => {
-      const el = column?.querySelector("[data-dial-name]") ?? document.querySelector("[data-dial-name]");
-      // Build the font from its longhands: Chrome answers "" for the `font`
-      // shorthand when a longhand it cannot express is set (tabular figures),
-      // and canvas then measures in its 10px default, so every name "fits".
-      if (el) {
-        const cs = getComputedStyle(el);
-        setFont(`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`);
-      }
-    });
-  });
-  /** The name shortened to fit the 88px column (fitName.ts). */
-  const shown = (): string => {
-    const f = font();
-    const measure = f === null ? null : measurerFor(f);
-    // Room: the column, less the chevron beside a group name and the button's padding.
-    const room = 88 - 6 - (props.headerAction ? 28 : 0) - (props.onSelect ? 12 : 0);
-    if (measure === null) return props.entity.label;
-    // A role label (a group's header, or a group-of-one whose note names the
-    // person) is not a person's name: it shows whole, never "r. × 3" (owner).
-    const isRole = props.headerAction !== undefined || (props.note !== undefined && props.note !== "");
-    return isRole ? props.entity.label : fitName(props.entity.label, room, measure);
+  const name = (): JSX.Element => (
+    <DialName dial={props} removed={dial().removed} column={() => column} />
+  );
+
+  /**
+   * The name row. Filling, one or two 16px lines (`nameLines`, shared by every
+   * card in a strip; default two with `nameWrap`, else one); otherwise the
+   * 24px line, or the 36px one with `nameWrap`.
+   */
+  const nameRow = (): typeof NameSlotRow => {
+    if (props.fill === true) {
+      const lines = props.nameLines ?? (props.nameWrap === true ? 2 : 1);
+      return lines === 2 ? TallStripNameRow : StripNameRow;
+    }
+    return props.nameWrap === true ? TallNameSlotRow : NameSlotRow;
   };
 
-  const name = (): JSX.Element => (
-    <Show
-      when={props.onSelect}
-      fallback={
-        <EllipsisLabel data-dial-name="" title={props.entity.label}>
-          {shown()}
-        </EllipsisLabel>
-      }
-    >
-      {(onSelect) => (
-        <PressableLabelButton
-          active={props.selected}
-          aria-pressed={props.selected}
-          data-struck={dial().removed ? "" : undefined}
-          onClick={() => onSelect()()}
-        >
-          <EllipsisLabel data-dial-name="" title={props.entity.label}>
-            {shown()}
-          </EllipsisLabel>
-        </PressableLabelButton>
-      )}
-    </Show>
-  );
+  /**
+   * The slot a hover or focus reveals beside the count (a split button). It
+   * holds its space while hidden, so revealing it moves nothing; hidden, it
+   * is out of the tab order, so focusing the count reveals it and the next
+   * Tab lands on it.
+   */
+  /** The count field, resolved ONCE: the count box also holds the heads
+   *  badge, and a box whose children change re-reads them, so a field read
+   *  there directly was built anew (and lost focus) when the badge came. */
+  const subheader = children(() => props.subheader);
 
-  /** A collapsed group's footer: Reset alone, disabled with nothing to undo. */
-  const lone = (reset: () => void): JSX.Element => (
-    <GlyphSlotGhostButton
-      aria-label={`Reset ${props.entity.label}`}
-      title="Reset"
-      disabled={!changed()}
-      onClick={() => reset()}
-    >
-      <Icon name="refresh" size="sm" />
-    </GlyphSlotGhostButton>
-  );
-
-  /** ONE slot, three states — the footer every row had before the split. */
-  const single = (): JSX.Element => (
-    <Show
-      when={footer()}
-      fallback={
-        <ReservedGlyphSlotButton disabled aria-hidden="true">
-          {REMOVE_MARK}
-        </ReservedGlyphSlotButton>
-      }
-    >
-      {(slot) => (
-        <GlyphSlotGhostButton
-          aria-label={slot().label}
-          onClick={() => slot().act()}
+  const countAction = (): JSX.Element => (
+    <Show when={props.countAction}>
+      {(action) => (
+        <Dynamic
+          component={hovered() || focused() ? ShownSlotBox : HiddenSlotBox}
         >
-          {slot().glyph}
-        </GlyphSlotGhostButton>
+          {action()}
+        </Dynamic>
       )}
     </Show>
   );
 
   return (
-    <DialStack
+    <Dynamic
+      component={
+        props.fill === true
+          ? props.ruled === true
+            ? FillRuledDialStack
+            : FillDialStack
+          : props.ruled === true
+            ? RuledDialStack
+            : DialStack
+      }
       ref={(el: HTMLElement) => (column = el)}
+      data-pass-through={props.onToggle ? "" : undefined}
+      data-reveal-host=""
+      data-change-mark={changeMarkOf(props.mark)}
+      aria-description={reshapedTipOf(props.mark)}
+      data-dial-removed={dial().removed ? "" : undefined}
+      data-group-column={groupColumnOf(props.onToggle, props.expanded)}
+      data-strip={props.strip}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onPointerLeave={sync}
       onFocusIn={() => setFocused(true)}
       onFocusOut={(event: FocusEvent) =>
         setFocused(
@@ -374,14 +295,33 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           says "Adlai, pressed" instead of leaving the state to the colour.
           `data-struck` is the removal, which the strike says a second time for
           anyone who cannot see the colour. */}
-      <Show when={props.headerAction} fallback={name()}>
-        {(action) => (
-          <TightClusterRow>
-            {name()}
-            {action()}
-          </TightClusterRow>
+      {/* The header never grows past the column: the name shrinks (and is cut
+          short with "…") so a chevron or badge beside it stays in this column
+          instead of running into the next one. */}
+      {props.edgeAction}
+      {/* The change marks (dialMarks.tsx): the "+" on the card's top border. */}
+      <FreshTab mark={props.mark} />
+      {/* THE WHOLE COLUMN IS THE TOGGLE (dialToggle.tsx). */}
+      <Show when={props.onToggle}>
+        {(toggle) => (
+          <GroupToggle
+            label={props.entity.label}
+            expanded={props.expanded === true}
+            onToggle={() => toggle()()}
+          />
         )}
       </Show>
+      <Dynamic
+        component={nameRow()}
+        data-strip-name-row={props.fill === true ? "" : undefined}
+      >
+        {/* A rename takes the name's place in the same row (`nameEditor`),
+            so nothing under it moves. */}
+        <Show when={props.nameEditor != null} fallback={name()}>
+          {props.nameEditor}
+        </Show>
+        {props.headerAction}
+      </Dynamic>
       <Show when={props.note !== undefined}>
         <Dynamic
           component={
@@ -391,6 +331,46 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
         >
           {props.note || NBSP}
         </Dynamic>
+      </Show>
+      {/* The count, and beside it the slot a hover or focus reveals (a split
+          button). The slot holds its space while hidden, so revealing it
+          moves nothing; hidden, it is out of the tab order, so focusing the
+          count reveals it and the next Tab lands on it. */}
+      {/* The count row TAKES THE POINTER (`data-takes-pointer`). In a solo
+          card the column sits inside a `data-pass-through` card whose cover
+          button is the column's SIBLING. Without this, the pointer crossing
+          from the field to the hidden action slot lands on that cover, the
+          column fires mouseleave, and the slot hides before a click. Now the
+          gap and the hidden slot belong to the column in every wrapper. Cost:
+          a press on the count row's empty gap no longer reaches a group
+          column's toggle. The area is tiny. */}
+      <Show
+        when={props.subheader !== undefined || props.countAction !== undefined}
+      >
+        <Show when={props.fill === true} fallback={
+          <CountSlotBox data-takes-pointer="">
+            {subheader()}
+            {countAction()}
+          </CountSlotBox>
+        }>
+          {/* Filling: the count's ones digit on the dial's line, the action
+              just after the field (stripRows.ts). */}
+          <StripCountRow
+            data-takes-pointer=""
+            data-strip-count=""
+            data-heads-change={headsChangeOf(props.mark)}
+          >
+            {/* The badge sits in the field's box: it moves with the field
+                as more digits grow it to the left. */}
+            <StripCountFieldBox>
+              {subheader()}
+              <HeadsTab mark={props.mark} />
+            </StripCountFieldBox>
+            <StripCountActionBox data-strip-count-action="">
+              {countAction()}
+            </StripCountActionBox>
+          </StripCountRow>
+        </Show>
       </Show>
       {/* The LINK slot, directly UNDER the name, and only for a row that
           links. Under rather than above so the tab order is name → link →
@@ -433,100 +413,93 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           grid, which is data here rather than a decision this file gets to
           make. That is the same case the barrel already documents for
           `MutationSliders` itself. */}
+      <Show
+        when={props.empty === undefined}
+        fallback={
+          <DialEmptyBox style={{ height: `${height()}px` }}>
+            <DialEmptyText>{props.empty}</DialEmptyText>
+          </DialEmptyBox>
+        }
+      >
       <MarkedSlider
         domain={props.domain}
         range={dial().range}
         value={props.entity.value}
         prior={props.entity.old}
-        height={props.height}
+        height={height()}
         snap={props.snap}
         dragStep={props.dragStep}
         keyStep={props.keyStep}
         label={props.entity.label}
         valueText={futureReadout()}
+        priorText={
+          props.entity.old === null
+            ? undefined
+            : `${props.labels.started} ${props.format(dial().clampedOld ?? props.entity.old)}`
+        }
         deltaLabel={readouts().deltaLabel}
         priorLabel={readouts().priorLabel}
+        priorLine={props.readout === "line"}
         active={props.selected}
-        onMeasure={props.onMeasure}
+        readOnly={props.readOnly}
+        fill={props.fill === true}
+        onMeasure={(h) => {
+          setMeasured(h);
+          props.onMeasure(h);
+        }}
         onDragStart={() => props.onDragStart?.()}
+        onRangeEdge={props.onRangeEdge}
         onChange={(value) => props.onMove(value)}
         onChangeEnd={(value) => props.onCommit(value)}
       />
-      {/* The required line, then where it came from — if anywhere. The second
-          line is ALWAYS RENDERED and merely hidden when it has nothing to say
-          (Peter, 2026-09-16: "elements that become invisible but don't hold
-          their space ... the control moves around when you change it").
-          Dragging a value onto its prior amount used to delete this row, which
-          jumped the big figure and the button up under the pointer
-          mid-gesture. */}
-      {/* The amount. With a `precision` the row made it EDITABLE (Peter,
-          2026-09-24): `SliderField` owns the typing — Enter and blur commit,
-          Escape reverts — and hands the text to the row, which parses, rounds
-          and clamps it (typed.ts). A removed entity has no amount to edit. */}
-      <Show
-        when={props.onType !== undefined && !dial().removed}
-        fallback={
-          <EllipsisMonoValue title={futureReadout()}>
-            {futureReadout()}
-          </EllipsisMonoValue>
-        }
-      >
-        <SliderField
-          label={`${props.entity.label} amount`}
-          value={futureReadout()}
-          editValue={String(dial().clampedValue ?? "")}
-          onCommit={(text) => props.onType?.(text)}
-        />
       </Show>
-      <Dynamic
-        component={
-          priorReadout() === "" ? ReservedEllipsisMonoMeta : EllipsisMonoMeta
-        }
-        title={priorReadout() || undefined}
-      >
-        {priorReadout() || NBSP}
-      </Dynamic>
-      {/* ONE slot, three states. A present entity offers ⊗ Remove; a removed
-          one offers ↺ Restore in the same place; and where the consumer
-          supplies neither callback the button still holds its space, hidden. A
-          disabled ⊗ was the wrong shape: it said "you did this and there is
-          nothing more to do", when what the reader wants is the way back. */}
-      {/* SPLIT, when the consumer supplies both Reset and Delete: a present
-          entity offers ⟳ Reset | ⊗ Delete side by side in the same 24px row
-          the single slot occupies — so the column is the same height in every
-          state. No divider between them: `VerticalDivider`'s 16px margins
-          widened the pair to 118px, past the 88px dial it sits under, which
-          widens the column and breaks the row's paging arithmetic (DIAL_SLOT). Reset is DISABLED when there is nothing to reset
-          rather than hidden, so Delete never slides under the pointer. The
-          confirm on Delete is the consumer's: this only reports the intent. */}
-      <Show
-        when={split()}
-        fallback={
-          <Show when={loneReset()} fallback={single()}>
-            {(reset) => lone(reset())}
-          </Show>
-        }
-      >
-        {(pair) => (
-          <TightClusterRow>
-            <GlyphSlotGhostButton
-              aria-label={`Reset ${props.entity.label}`}
-              title="Reset"
-              disabled={!changed()}
-              onClick={() => pair().reset()}
-            >
-              <Icon name="refresh" size="sm" />
-            </GlyphSlotGhostButton>
-            <GlyphSlotGhostButton
-              aria-label={`${props.labels.remove} ${props.entity.label}`}
-              title={props.labels.remove}
-              onClick={() => pair().remove()}
-            >
-              {REMOVE_MARK}
-            </GlyphSlotGhostButton>
-          </TightClusterRow>
-        )}
-      </Show>
-    </DialStack>
+      {/* The muted line(s), the amount and the buttons (dialFoot.tsx). The
+          amount is EDITABLE with an `onType` (Peter, 2026-09-24):
+          `SliderField` owns the typing and hands the text to the row. A
+          removed entity has no amount to edit. */}
+      <DialFoot
+        fill={props.fill === true}
+        lines={mutedLines()}
+        amount={amount()}
+        editValue={props.amount ?? String(dial().clampedValue ?? "")}
+        label={props.entity.label}
+        offRange={dial().offRange}
+        typable={props.onType !== undefined && !dial().removed}
+        onType={(text) => props.onType?.(text)}
+        flag={props.flag}
+        footer={{
+          get label() {
+            return props.entity.label;
+          },
+          get words() {
+            return props.labels;
+          },
+          get removed() {
+            return dial().removed;
+          },
+          get changed() {
+            return changed();
+          },
+          get resetOnly() {
+            return props.resetOnly;
+          },
+          get onReset() {
+            return props.onReset;
+          },
+          get onRemove() {
+            return props.onRemove;
+          },
+          get onRestore() {
+            return props.onRestore;
+          },
+          get onDetails() {
+            return props.onDetails;
+          },
+          get action() {
+            return props.footerAction;
+          },
+        }}
+      />
+    </Dynamic>
   );
 };

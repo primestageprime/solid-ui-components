@@ -122,7 +122,7 @@ describe("MutationSliders role groups", () => {
         range: [0, 200_000],
       },
     ]);
-    expect(short[0]).toBe("88px");
+    expect(short[0]).toBe("128px");
     expect(long).toEqual(short);
   });
 

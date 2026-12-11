@@ -1,0 +1,22 @@
+/* ============================================
+   ScenarioBadge — a 22px round outline pill: hollow glyph + name, no fill.
+   Matches thorcasting's sub-header scenario pill (2026-12-05).
+   ============================================ */
+.sui-scenario-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--sui-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sui-text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}

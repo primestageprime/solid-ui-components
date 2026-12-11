@@ -223,6 +223,23 @@ export const CashflowScrubChartShowcase: Component = () => {
       </div>
 
       <div class="example-group">
+        <h3>Highlighted x axis</h3>
+        <p class="text-meta">
+          <code>highlightXAxis</code> draws the x-axis tick labels in the accent
+          at weight 700. A page sets it to show that a control (its horizon
+          buttons) drives this axis. The y axis never changes. No motion.
+        </p>
+
+        <CashflowScrubChart
+          cells={cells}
+          selected={selectedIdx()}
+          onScrub={(i) => setSelectedIdx(i)}
+          today={PINNED_TODAY}
+          highlightXAxis
+        />
+      </div>
+
+      <div class="example-group">
         <h3>Hover crosshair readout</h3>
         <p class="text-meta">
           Enable <code>hover</code> for a transient vertical crosshair that

@@ -15,10 +15,11 @@ import { ItemTintSurface } from "../Surface";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";
 import { ADD_SLOT, ARROW_SLOT, DIAL_SLOT } from "../MutationSliders/rows";
+import { GroupedMutationSliders } from "./GroupedMutationSliders";
 import {
-  GroupedMutationSliders,
+  createFillFramedGroupedMutationSliders,
   createGroupedMutationSliders,
-} from "./GroupedMutationSliders";
+} from "./variants";
 import type { GroupedMeasureAxes } from "./axes";
 import { type GroupedMutationEntity, slotFor } from "./groups";
 
@@ -852,5 +853,57 @@ describe("GroupedMutationSliders showNames", () => {
     expect(
       container.querySelectorAll("button[aria-pressed]").length,
     ).toBeGreaterThan(0);
+  });
+});
+
+describe("GroupedMutationSliders fill", () => {
+  it("createFillFramedGroupedMutationSliders bakes the frame and fill", () => {
+    const Dials = createFillFramedGroupedMutationSliders({
+      axes: LICENCE_AXES,
+    });
+    const { container } = render(() => (
+      <Dials entities={TWO} onChange={() => {}} />
+    ));
+    expect(container.querySelector(".sui-marked-slider--fill")).not.toBeNull();
+    // One ItemTintSurface frame per entity: borderless, padding-free.
+    const row = container.querySelector('[role="group"]') as HTMLElement;
+    const frames = row.querySelectorAll(":scope > .surface");
+    expect(frames).toHaveLength(TWO.length);
+    expect(frames[0]?.classList.contains("surface--padding-none")).toBe(true);
+  });
+
+  const drawnHeight = (container: HTMLElement): number => {
+    const svg = container.querySelector(
+      ".sui-marked-slider__marks",
+    ) as SVGSVGElement;
+    return Number(svg.getAttribute("viewBox")?.split(" ")[3]);
+  };
+  const drawShort = async (fill: boolean): Promise<HTMLElement> => {
+    const { container } = render(() => (
+      <GroupedMutationSliders
+        entities={TWO}
+        axes={LICENCE_AXES}
+        fill={fill}
+        onChange={() => {}}
+      />
+    ));
+    const dial = container.querySelector(".sui-marked-slider") as HTMLElement;
+    // 120px is below the 180px floor and above the 96px fill floor.
+    await sizer.resize(dial, { width: 88, height: 120 });
+    return container;
+  };
+
+  it("draws a filling dial at the height it is given, down to 96px", async () => {
+    const container = await drawShort(true);
+    expect(drawnHeight(container)).toBe(120);
+    expect(
+      container.querySelector(".sui-marked-slider--fill"),
+    ).not.toBeNull();
+  });
+
+  it("keeps the 180px floor without fill", async () => {
+    const container = await drawShort(false);
+    expect(drawnHeight(container)).toBe(180);
+    expect(container.querySelector(".sui-marked-slider--fill")).toBeNull();
   });
 });

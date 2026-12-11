@@ -1,6 +1,6 @@
 {
   "name": "@primestageprime/solid-ui-components",
-  "version": "0.254.0",
+  "version": "0.288.0",
   "description": "SolidJS UI Components Library",
   "repository": {
     "type": "git",
@@ -54,10 +54,6 @@
       "source": "./src/themes/bronze-dark.css",
       "default": "./dist/themes/bronze-dark.css"
     },
-    "./themes/stax.css": {
-      "source": "./src/themes/stax.css",
-      "default": "./dist/themes/stax.css"
-    },
     "./themes/colorblind.css": {
       "source": "./src/themes/colorblind.css",
       "default": "./dist/themes/colorblind.css"
@@ -76,9 +72,16 @@
     },
     "./index.css": "./dist/index.css"
   },
+  "bin": {
+    "sui-check-styling": "bin/sui-check-styling.mjs"
+  },
   "files": [
     "dist",
-    "src"
+    "src",
+    "bin",
+    "CONSUMER_AGENT_GUIDE.md",
+    "catalog-index.md",
+    "catalog-variants.md"
   ],
   "_sideEffects": "PAIRED with output.preserveModules in vite.config.ts — see docs/adr/0005-per-module-dist-and-sideeffects.md. Neither setting does anything alone; together they let a consumer's bundler delete unused SUI modules AND the heavyweight deps they import (katex, d3-dag). Removing either silently re-adds ~318 KB to every consumer bundle. Guarded by scripts/build-config.test.ts.",
   "sideEffects": [
@@ -86,7 +89,7 @@
   ],
   "scripts": {
     "dev": "vite --port 6006",
-    "build": "npm run build:client && npm run build:server",
+    "build": "npm run build:client && npm run build:server && node scripts/catalog-index.mjs",
     "build:client": "SUI_BUILD_TARGET=client vite build --mode production",
     "build:server": "SUI_BUILD_TARGET=server vite build --mode production --ssr src/index.ts",
     "watch": "vite build --mode production --watch",
@@ -103,6 +106,7 @@
     "execution-coverage": "node scripts/execution-coverage.mjs",
     "kpi": "node scripts/kpi-table.mjs",
     "catalog": "node scripts/catalog.mjs",
+    "design-system": "npm run build:client && node scripts/design-system/build.mjs",
     "find": "node scripts/find.mjs",
     "find:legacy": "node scripts/catalog.mjs --find",
     "find:bench": "node scripts/find-bench.mjs",
@@ -128,7 +132,7 @@
     "check": "node scripts/lint-ci.mjs lint src && tsc --noEmit",
     "gate": "node scripts/gate.mjs",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vitest run --coverage --pool=forks",
     "test:watch": "vitest"
   },
   "keywords": [

@@ -45,6 +45,13 @@ export interface LegendItem {
   line?: boolean | { readonly dash?: string };
   /** Human-readable label rendered next to the swatch. */
   label: string;
+  /**
+   * `"danger"`: the item names something OWED, not a share — a class whose
+   * total is negative ("Card owed $12.00"). Drawn as danger text with no
+   * swatch, since it has no stretch of the paired bar to point at. Data, not
+   * presentation: the sign of the row decides it.
+   */
+  tone?: "danger";
 }
 
 /** The `stroke-dasharray` a line swatch draws with, or undefined for solid. */
@@ -123,11 +130,13 @@ export const Legend: Component<LegendProps> = (rawProps) => {
             classList={{
               "sui-legend__item--highlighted":
                 local.highlightedLabel === item.label,
+              "sui-legend__item--danger": item.tone === "danger",
             }}
             role="listitem"
             onMouseEnter={() => local.onItemHover?.(item.label)}
             onMouseLeave={() => local.onItemHover?.(null)}
           >
+            <Show when={item.tone !== "danger"}>
             <Show
               when={item.swatch}
               fallback={
@@ -157,6 +166,7 @@ export const Legend: Component<LegendProps> = (rawProps) => {
               <span class="sui-legend__mark" aria-hidden="true">
                 {item.swatch}
               </span>
+            </Show>
             </Show>
             <span class="sui-legend__label">{item.label}</span>
           </div>

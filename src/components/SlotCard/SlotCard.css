@@ -69,6 +69,21 @@
   opacity: 1;
 }
 
+/* removeInline: the ✕ closes the first row, pushed to its end and centred on
+   the name, not floated over the card's corner. */
+.sui-slot-card__remove.sui-slot-card__remove--inline {
+  position: static;
+  margin-left: auto;
+  align-self: center;
+  flex: none;
+  padding-left: 6px;
+}
+
+/* removeShown: the ✕ is there at rest, at the hover strength. */
+.sui-slot-card__remove--shown {
+  opacity: 0.6;
+}
+
 /* Accent rail — a tone-colored left border. Base reserves the space so the
    card doesn't shift when a tone is applied. */
 .sui-slot-card__accent {
@@ -109,6 +124,8 @@
 }
 .sui-slot-card__trail {
   flex: 0 0 auto;
+  /* On a wrapped row the trail is alone on its line: keep it at the right. */
+  margin-inline-start: auto;
 }
 
 /* The primary slot ellipsises rather than dropping. The chain of min-width:0

@@ -8,8 +8,11 @@
 // element. A plain container can call it too.
 //
 // THE ORDER (`initialFocusTarget`):
-//   1. an element marked `data-autofocus` or `autofocus` (or the first field
-//      inside a marked wrapper);
+//   1. an element marked `data-autofocus` or `autofocus`: the first field
+//      INSIDE it when it holds one (a number field takes the mark on its
+//      wrapper, which cannot take focus; owner 2026-12-04: "if I click the
+//      top of the whisker, the max range should be default focus"), else the
+//      element itself;
 //   2. the first enabled, visible FORM FIELD in DOM order — an `<input>`, a
 //      `<textarea>`, a `<select>`, a combobox input or a select trigger
 //      (`aria-haspopup="listbox"`). SUI's `ThemedInput`, `ThemedNumberInput`,
@@ -22,6 +25,9 @@
 // the tab order (`tabindex="-1"`, as Kobalte's hidden native `<select>` is),
 // or inside a `hidden` / `aria-hidden="true"` / `display: none` /
 // `visibility: hidden` ancestor.
+//
+// A focused text field has its text SELECTED, so typing replaces the value
+// (the approved payroll prototype selects on focus; owner 2026-12-04).
 //
 // WHEN: one animation frame after the container mounts, so the portal is in
 // the document and the open transition has started, with `preventScroll` so
@@ -96,7 +102,7 @@ export function initialFocusTarget(root: HTMLElement): HTMLElement {
     (el: HTMLElement | undefined) => el !== undefined,
     map(
       (el: Element) =>
-        isFocusable(el, root) ? el : firstOf(el, FIELD_SELECTOR),
+        firstOf(el, FIELD_SELECTOR) ?? (isFocusable(el, root) ? el : undefined),
       allOf(root, MARKED_SELECTOR),
     ),
   );
@@ -108,12 +114,19 @@ export function initialFocusTarget(root: HTMLElement): HTMLElement {
   );
 }
 
+/** What an opened container focuses: its initial target (THE ORDER above), or itself. */
+export type InitialFocus = "field" | "container";
+
 /**
  * Focus `root`'s initial target one frame after it mounts, and give focus
  * back to the opener when the calling owner is disposed (the container
  * closes). Call it from the container's `ref`.
+ *
+ * `initial: "container"` focuses `root` itself, not its first field: for a
+ * picker on a touch screen, where a focused field opens the on-screen
+ * keyboard over the list. The opener still gets focus back on close.
  */
-export function focusOnOpen(root: HTMLElement): void {
+export function focusOnOpen(root: HTMLElement, initial: InitialFocus = "field"): void {
   const opener =
     document.activeElement instanceof HTMLElement
       ? document.activeElement
@@ -122,7 +135,12 @@ export function focusOnOpen(root: HTMLElement): void {
   const frame = requestAnimationFrame(() => {
     if (!root.isConnected) return;
     if (root.contains(document.activeElement)) return;
-    initialFocusTarget(root).focus({ preventScroll: true });
+    const target = initial === "container" ? root : initialFocusTarget(root);
+    target.focus({ preventScroll: true });
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+      // On an input type with no text selection (a checkbox), `select()` does nothing.
+      target.select();
+    }
   });
   onCleanup(() => {
     cancelAnimationFrame(frame);

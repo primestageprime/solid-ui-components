@@ -42,6 +42,7 @@ import {
   tightNumberWidth,
 } from "../../internal/fieldWidth/fieldWidth";
 import "./ThemedNumberInput.css";
+import { noAutofillAttrs } from "../Inputs/noAutofill";
 
 /** Props owned by `ThemedNumberInput`; everything else is kobalte passthrough. */
 interface ThemedNumberInputOwnProps {
@@ -93,7 +94,37 @@ interface ThemedNumberInputOwnProps {
    * (dside `sui`#12583).
    */
   size?: "sm" | "md";
+  /**
+   * Where the stepper goes. `"column"` (the default): ▲ over ▼ at the
+   * trailing edge, the form field's stepper. `"sides"`: − before the number
+   * and + after it, in a 28px box with the number centred (the payroll
+   * role-card mockup, 2026-11-30). The count variants (`CountInput100`,
+   * `CountInput10K`) lock `"sides"`: a count is stepped one at a time far more
+   * often than it is typed.
+   */
+  stepper?: "column" | "sides";
+  /**
+   * `"headcount"` (the approved payroll prototype, owner 2026-12-02): a
+   * frameless right-aligned count whose frame shows on hover or focus, and
+   * whose value is hidden while it is a lone 1 — shown again on hover, on
+   * focus, or while an ancestor marked `data-reveal-host` is hovered or holds
+   * focus (a dial column). HEADS FIELD = ITS FRAME (owner, 2026-12-03): the
+   * field hugs its digits (`headcountWidth`), and its ▲▼ stand outside it,
+   * on focus only. Omitted, the framed field.
+   */
+  look?: "headcount";
 }
+
+/** A 12px mono digit's width, and the head-count field's frame: 1px border
+ *  and 5px padding on each side, plus 2px of room (the approved prototype,
+ *  owner 2026-12-03). The width rounds UP: an input clips a glyph that
+ *  overruns its box by a fraction of a pixel (owner, 2026-12-04: "it's
+ *  cutting off part of the number"). */
+const HEADCOUNT_DIGIT = 7.2;
+const HEADCOUNT_FRAME = 14;
+/** The head-count field's width for `digits` digits: 22px for one, 29px for two. */
+export const headcountWidth = (digits: number): number =>
+  Math.ceil(Math.max(1, digits) * HEADCOUNT_DIGIT) + HEADCOUNT_FRAME;
 
 /** `ThemedNumberInput` combines the owned props with kobalte's forwarded root props. */
 export type ThemedNumberInputProps = ThemedNumberInputOwnProps &
@@ -110,6 +141,8 @@ export type ThemedNumberInputProps = ThemedNumberInputOwnProps &
   >;
 
 const DEFAULT_STEP = 1;
+/** A real minus sign (U+2212) for the sides stepper, not a hyphen. */
+const MINUS = "\u2212";
 /** Shift+↑/↓ and shift-click ▲▼ move this many steps (PageUp/PageDown too). */
 const SHIFT_MULTIPLIER = 10;
 
@@ -148,8 +181,9 @@ const DEFAULT_SIZE = "md";
  *     errorMessage={rpmError()}
  *   />
  *
- *   // Toolbar size — 29px tall, lines up with <Button size="sm" />
- *   <ThemedNumberInput name="y-max" size="sm" value={yMax} onChange={setYMax} />
+ *   // Toolbar size — 29px tall, level with <SmallButton />. Use the
+ *   // curried variant; a call site never passes `size`.
+ *   <SmallThemedNumberInput name="y-max" value={yMax} onChange={setYMax} />
  */
 export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
   const [local, rest] = splitProps(props, [
@@ -164,6 +198,8 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     "maxValue",
     "step",
     "stepFor",
+    "stepper",
+    "look",
     "size",
   ]);
 
@@ -186,6 +222,8 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
   // `rawValue` effect. A blur after a clear shows the caller's value, or a
   // blank when the caller holds nothing.
   const [focused, setFocused] = createSignal(false);
+  /** The text in the field as typed, for the head-count look's width. */
+  const [typed, setTyped] = createSignal<string | null>(null);
   const [focusValue, setFocusValue] = createSignal<number | undefined>();
   const [focusText, setFocusText] = createSignal("");
 
@@ -395,10 +433,27 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
       NUMBER_CHROME_REM,
     );
 
+  // The head-count look hugs the digits it shows (the typed text while
+  // focused, else the value), so it grows as a digit is typed.
+  const headcountDigits = (): number =>
+    ((focused() ? typed() : null) ?? String(local.value?.() ?? "")).replace(/\D/g, "").length;
+
+  // The head-count look's width is written to the group element by an
+  // effect of the component's own, not by a style in the JSX: the group is
+  // drawn inside a `Show` fallback, and a style read there rebuilt the field
+  // (and lost focus) as each digit was typed.
+  const [groupEl, setGroupEl] = createSignal<HTMLDivElement>();
+  createEffect(() => {
+    const el = groupEl();
+    if (el === undefined || local.look !== "headcount") return;
+    el.style.width = `${headcountWidth(headcountDigits())}px`;
+  });
+
   // `maxValue` sizes in ch, so the root carries the input's font size.
   const fitted = () => local.maxValue !== undefined;
+  const sides = () => local.stepper === "sides";
   const rootClass = () =>
-    `sui-number-input sui-number-input--${local.size ?? DEFAULT_SIZE}${fitted() ? " sui-number-input--fit" : ""}`;
+    `sui-number-input sui-number-input--${local.size ?? DEFAULT_SIZE}${fitted() ? " sui-number-input--fit" : ""}${sides() ? " sui-number-input--sides" : ""}${local.look === "headcount" ? " sui-number-input--headcount" : ""}`;
   const maxWidth = (): string =>
     fitted()
       ? tightNumberWidth({
@@ -413,7 +468,10 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     <KobalteNumberField
       {...(rest as KobalteNumberFieldRootProps)}
       class={rootClass()}
-      style={{ "max-width": maxWidth() }}
+      data-lone={
+        local.look === "headcount" && local.value?.() === 1 ? "" : undefined
+      }
+      style={local.look === "headcount" ? undefined : { "max-width": maxWidth() }}
       name={local.name}
       value={displayText()}
       onChange={setFocusText}
@@ -435,40 +493,74 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
         }}
       />
       <KobalteNumberField.HiddenInput />
-      <div class="sui-number-input__group">
-        <KobalteNumberField.Input
-          class="sui-number-input__input"
-          ref={wireInput}
-        />
-        <div class="sui-number-input__triggers">
-          <KobalteNumberField.IncrementTrigger
-            aria-label="Increment"
-            onClick={triggerClick(1)}
-            class="sui-number-input__trigger sui-number-input__trigger--increment"
-          >
-            <svg
-              width={12}
-              height={12}
-              viewBox="0 0 16 16"
-              fill="none"
-              innerHTML={ICON_PATHS["chevron-up"].outline}
+      {/* Two layouts over the same three Kobalte parts: the stacked column
+          (▲ over ▼ after the number) or the sides (− number +). */}
+      <Show
+        when={sides()}
+        fallback={
+          <div class="sui-number-input__group" ref={setGroupEl}>
+            <KobalteNumberField.Input
+              {...noAutofillAttrs()}
+              class="sui-number-input__input"
+              ref={wireInput}
+              onInput={(event: InputEvent & { currentTarget: HTMLInputElement }) =>
+                setTyped(event.currentTarget.value)
+              }
+              onBlur={() => setTyped(null)}
             />
-          </KobalteNumberField.IncrementTrigger>
+            <div class="sui-number-input__triggers">
+              <KobalteNumberField.IncrementTrigger
+                aria-label="Increment"
+                onClick={triggerClick(1)}
+                class="sui-number-input__trigger sui-number-input__trigger--increment"
+              >
+                <svg
+                  width={12}
+                  height={12}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  innerHTML={ICON_PATHS["chevron-up"].outline}
+                />
+              </KobalteNumberField.IncrementTrigger>
+              <KobalteNumberField.DecrementTrigger
+                aria-label="Decrement"
+                onClick={triggerClick(-1)}
+                class="sui-number-input__trigger sui-number-input__trigger--decrement"
+              >
+                <svg
+                  width={12}
+                  height={12}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  innerHTML={ICON_PATHS["chevron-down"].outline}
+                />
+              </KobalteNumberField.DecrementTrigger>
+            </div>
+          </div>
+        }
+      >
+        <div class="sui-number-input__group">
           <KobalteNumberField.DecrementTrigger
-            aria-label="Decrement"
+            aria-label="One fewer"
             onClick={triggerClick(-1)}
-            class="sui-number-input__trigger sui-number-input__trigger--decrement"
+            class="sui-number-input__side sui-number-input__side--decrement"
           >
-            <svg
-              width={12}
-              height={12}
-              viewBox="0 0 16 16"
-              fill="none"
-              innerHTML={ICON_PATHS["chevron-down"].outline}
-            />
+            {MINUS}
           </KobalteNumberField.DecrementTrigger>
+          <KobalteNumberField.Input
+            {...noAutofillAttrs()}
+            class="sui-number-input__input"
+            ref={wireInput}
+          />
+          <KobalteNumberField.IncrementTrigger
+            aria-label="One more"
+            onClick={triggerClick(1)}
+            class="sui-number-input__side sui-number-input__side--increment"
+          >
+            +
+          </KobalteNumberField.IncrementTrigger>
         </div>
-      </div>
+      </Show>
       <Show when={local.errorMessage}>
         <KobalteNumberField.ErrorMessage class="sui-number-input__error">
           {local.errorMessage}

@@ -41,6 +41,12 @@
   border: 1px solid rgba(var(--sui-accent-rgb), 0.4);
 }
 
+.status-badge--neutral {
+  background: color-mix(in srgb, var(--sui-text-muted) 12%, transparent);
+  color: var(--sui-text-muted);
+  border: 1px solid var(--sui-border);
+}
+
 /* Sizes */
 .status-badge--sm {
   padding: 2px 6px;
@@ -55,4 +61,18 @@ a.status-badge--link {
 
 a.status-badge--link:hover {
   filter: brightness(1.2);
+}
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   The controls in the page-controls row share one height (28px). A badge is
+   NOT a control: it keeps its own shorter box and its own corner, so it does
+   not read as a button that a user can click. A fully round pill, shorter
+   than the 8px-cornered controls, so the shape alone tells the two apart.
+   Centre it on the row. */
+[data-sub-header] .status-badge {
+  align-self: center;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
 }

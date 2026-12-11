@@ -12,6 +12,7 @@
 // wider than its magnitude needs. Named by the ceiling:
 //
 //   CountInput100      counts up to 99        (seats added a period)
+//                      (both counts step from the sides: − 3 +)
 //   CountInput10K      counts up to 9,999     (seats, units)
 //   CurrencyInput10K   money up to $9,999
 //   CurrencyInput1M    money up to $999,999
@@ -38,11 +39,25 @@ const curry = <P extends object>(
 /** Counts up to 99. */
 export const CountInput100 = curry<ThemedNumberInputProps>(ThemedNumberInput, {
   maxValue: 99,
+  stepper: "sides",
+});
+
+/**
+ * A dial column's head count (the approved payroll prototype, owner
+ * 2026-12-02): up to 99, at least 1, frameless until hovered, a lone 1 hidden
+ * until its dial column is hovered or holds focus.
+ */
+export const HeadCountInput = curry<ThemedNumberInputProps>(ThemedNumberInput, {
+  maxValue: 99,
+  min: 1,
+  size: "sm",
+  look: "headcount",
 });
 
 /** Counts up to 9,999. */
 export const CountInput10K = curry<ThemedNumberInputProps>(ThemedNumberInput, {
   maxValue: 9_999,
+  stepper: "sides",
 });
 
 /** Money up to $9,999. */

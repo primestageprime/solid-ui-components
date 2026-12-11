@@ -80,6 +80,27 @@ body {
      success token. */
   --sui-highlight: #2f6b66;
   --sui-highlight-rgb: 47, 107, 102;
+  /* "Change" mark tone (added 2026-12-03, the payroll change marks):
+     a role, promotion or group that is new at the change date, and a
+     head-count change. Distinct from the success/danger band of a
+     raise or cut. --sui-on-change is the text on a filled mark. */
+  --sui-change: #7048c8;
+  --sui-on-change: #ffffff;
+
+  /* ---- Colorblind modifier hooks (see README.md) ----
+     The modifier's fallbacks are tuned for dark surfaces: on this page its
+     warning was 1.90:1, danger 2.63:1 and success 3.30:1, and its vermilion
+     danger sat OKLab dE 8.2 from the rust accent. Each value below keeps
+     >= 4.8:1 on bg-primary, bg-secondary, bg-elevated, bg-tertiary and their
+     5-10% washes. Weakest pair, min of normal/protan/deutan: dE 12.0
+     (warning vs accent-dim and text ink). Danger is a deep plum, not a red:
+     the best red found (#6f300e) sat dE 11.6 from the text ink. */
+  --sui-cb-danger: #640061;
+  --sui-cb-danger-rgb: 100, 0, 97;
+  --sui-cb-success: #2945e5;
+  --sui-cb-success-rgb: 41, 69, 229;
+  --sui-cb-warning: #5b3602;
+  --sui-cb-warning-rgb: 91, 54, 2;
 
   /* ---- Backgrounds — bone family ---- */
   --sui-bg-deep: #efeae0;

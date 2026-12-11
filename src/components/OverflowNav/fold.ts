@@ -59,3 +59,19 @@ export function overflowNavVisibleCount(
   while (count < total && edges[count] <= budget) count++;
   return count;
 }
+
+/** Width held back for the icon-only kebab trigger, px. */
+export const KEBAB_RESERVE_PX = 48;
+/** Rough px per label character at the trigger's small size. */
+const LABEL_CHAR_PX = 8;
+
+/**
+ * Width held back for the overflow trigger, px. The kebab is a fixed 48. A
+ * labelled trigger ("More") is the label plus the same chrome (caret, padding,
+ * the oscillation margin), so its reserve grows with the label's length; it
+ * never drops below the kebab's.
+ */
+export function overflowTriggerReservePx(label?: string): number {
+  if (label === undefined || label.length === 0) return KEBAB_RESERVE_PX;
+  return KEBAB_RESERVE_PX + Math.ceil(label.length * LABEL_CHAR_PX);
+}

@@ -72,8 +72,8 @@ describe("MarkedSlider", () => {
     ).toBeTruthy();
   });
 
-  it("tones the change line by direction", () => {
-    const rise = render(() => (
+  it("draws no change line: the two arrows say the move", () => {
+    const { container } = render(() => (
       <MarkedSlider
         domain={DOMAIN}
         range={RANGE}
@@ -82,21 +82,78 @@ describe("MarkedSlider", () => {
         label="Up"
       />
     ));
+    expect(container.querySelector(".sui-marked-slider__change")).toBeNull();
     expect(
-      rise.container.querySelector(".sui-marked-slider__change--raise"),
+      container.querySelector(".sui-marked-slider__arrow--prior"),
     ).toBeTruthy();
-    const fall = render(() => (
+    expect(
+      container.querySelector(".sui-marked-slider__arrow--future"),
+    ).toBeTruthy();
+  });
+
+  it("draws the prior arrow only once the value has moved off it", () => {
+    const { container } = render(() => (
       <MarkedSlider
         domain={DOMAIN}
         range={RANGE}
-        prior={52}
-        value={44}
-        label="Down"
+        prior={48}
+        value={48}
+        label="Still"
+      />
+    ));
+    expect(container.querySelector(".sui-marked-slider__arrow--prior")).toBeNull();
+  });
+
+  it("shows each figure on hover: the value on the thumb, the prior on its arrow", () => {
+    const { container } = render(() => (
+      <MarkedSlider
+        domain={DOMAIN}
+        range={RANGE}
+        prior={44}
+        value={52}
+        label="Ana"
+        valueText="$52K"
+        priorText="Started at $44K"
       />
     ));
     expect(
-      fall.container.querySelector(".sui-marked-slider__change--cut"),
+      container.querySelector("[role=slider]")?.getAttribute("title"),
+    ).toBe("$52K");
+    expect(
+      container.querySelector(".sui-marked-slider__arrow--prior title")
+        ?.textContent,
+    ).toBe("Started at $44K");
+  });
+
+  it("draws a value outside its range outside the box, in the warning tone", () => {
+    const { container } = render(() => (
+      <MarkedSlider
+        domain={DOMAIN}
+        range={RANGE}
+        prior={44}
+        value={90}
+        label="Typed"
+      />
+    ));
+    expect(
+      container.querySelector(".sui-marked-slider__arrow--off"),
     ).toBeTruthy();
+    expect(container.querySelector("[data-off-range]")).toBeTruthy();
+  });
+
+  it("lets a value outside its range reach the whole domain, and holds one inside to the range", () => {
+    const inside = render(() => (
+      <MarkedSlider domain={DOMAIN} range={RANGE} prior={44} value={50} label="In" />
+    ));
+    const outside = render(() => (
+      <MarkedSlider domain={DOMAIN} range={RANGE} prior={44} value={90} label="Out" />
+    ));
+    const bounds = (r: typeof inside) => {
+      const thumb = r.container.querySelector("[role=slider]") as HTMLElement;
+      return [thumb.getAttribute("aria-valuemin"), thumb.getAttribute("aria-valuemax")];
+    };
+    expect(bounds(inside)).toEqual([String(RANGE[0]), String(RANGE[1])]);
+    expect(bounds(outside)).toEqual([String(DOMAIN[0]), String(DOMAIN[1])]);
   });
 
   it("prints the caller's delta label, and holds its space without one", () => {
@@ -211,6 +268,32 @@ describe("MarkedSlider", () => {
     // One arrow key is a whole gesture: it moves AND it commits.
     expect(onChange).toHaveBeenCalledWith(55);
     expect(onChangeEnd).toHaveBeenCalledWith(55);
+  });
+
+  it("is read-only when asked: keys move nothing and the thumb says so", () => {
+    const onChange = vi.fn();
+    const onChangeEnd = vi.fn();
+    const { container } = render(() => (
+      <MarkedSlider
+        domain={DOMAIN}
+        range={RANGE}
+        prior={44}
+        value={50}
+        label="Carpenters"
+        keyStep={5}
+        readOnly
+        onChange={onChange}
+        onChangeEnd={onChangeEnd}
+      />
+    ));
+    const thumb = container.querySelector('[role="slider"]') as HTMLElement;
+    fireEvent.keyDown(thumb, { key: "ArrowUp" });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onChangeEnd).not.toHaveBeenCalled();
+    expect(thumb.getAttribute("aria-readonly")).toBe("true");
+    expect(
+      container.querySelector(".sui-marked-slider")?.hasAttribute("data-readonly"),
+    ).toBe(true);
   });
 
   it("never emits past the allowed range, however far the key pushes", () => {

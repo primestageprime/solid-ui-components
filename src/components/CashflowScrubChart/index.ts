@@ -4,6 +4,11 @@ export {
   StillCashflowScrubChart,
   createCashflowScrubChart,
 } from "./CashflowScrubChart";
+export {
+  CASHFLOW_FIXED_Y_AXIS_WIDTH,
+  FixedAxisFramedCashflowScrubChart,
+} from "./fixedAxis";
+export type { FixedAxisCashflowScrubChartDataProps } from "./fixedAxis";
 export type {
   CashflowScrubChartOverrides,
   CashflowScrubChartDataProps,

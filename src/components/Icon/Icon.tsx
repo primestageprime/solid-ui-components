@@ -18,7 +18,9 @@ export const ICON_GROUPS = {
     "chevron-left",
     "chevron-right",
     "arrow-right",
+    "arrow-up-right",
     "arrows-up-down",
+    "arrows-left-right",
   ] as const,
   data: [
     "data",
@@ -45,6 +47,7 @@ export const ICON_GROUPS = {
     "refresh",
     "undo",
     "download",
+    "split",
     "pause",
     "edit",
     "trash",
@@ -52,6 +55,7 @@ export const ICON_GROUPS = {
   ui: [
     "spinner",
     "menu",
+    "more-vertical",
     "settings",
     "gear",
     "external-link",
@@ -83,7 +87,9 @@ export type IconName =
   | "chevron-left"
   | "chevron-right"
   | "arrow-right"
+  | "arrow-up-right"
   | "arrows-up-down"
+  | "arrows-left-right"
   // Data
   | "data"
   | "table"
@@ -110,12 +116,14 @@ export type IconName =
   | "refresh"
   | "undo"
   | "download"
+  | "split"
   | "pause"
   | "edit"
   | "trash"
   // UI
   | "spinner"
   | "menu"
+  | "more-vertical"
   | "settings"
   | "gear"
   | "external-link"
@@ -202,6 +210,10 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
     "chevron-right": {
       outline: `<path d="M5 3L10 8L5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M5 3L10 8L5 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    "arrow-up-right": {
+      outline: `<path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     },
     "arrow-right": {
       outline: `<path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
@@ -368,6 +380,12 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
       solid: `<path d="M3.5 6H9.5A3 3 0 0 1 9.5 12H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <path d="M5.5 4L3.5 6L5.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     },
+    // One stem forking into two legs: take part of a group off into a group of
+    // its own. Not `dependency` (a root box over two child boxes, a relation).
+    split: {
+      outline: `<path d="M8 2V6.5M8 6.5L4 10.5V14M8 6.5L12 10.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M8 2V6.5M8 6.5L4 10.5V14M8 6.5L12 10.5V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
     // Downward arrow into a tray (outline style: shaft + arrowhead + open U-tray).
     download: {
       outline: `<path d="M8 2V10M5 7L8 10L11 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -414,6 +432,11 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
       outline: `<path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>`,
       solid: `<path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>`,
     },
+    // Kebab — three vertical dots, the "more" overflow trigger.
+    "more-vertical": {
+      outline: `<circle cx="8" cy="3" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="13" r="1.4" fill="currentColor"/>`,
+      solid: `<circle cx="8" cy="3" r="1.7" fill="currentColor"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/><circle cx="8" cy="13" r="1.7" fill="currentColor"/>`,
+    },
     settings: {
       outline: `<circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
               <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5l1.5 1.5M3 13l1.5-1.5M11.5 4.5l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>`,
@@ -442,6 +465,12 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
     "arrows-up-down": {
       outline: `<path d="M5 14V2M2.5 4.5L5 2l2.5 2.5M11 2v12M8.5 11.5L11 14l2.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M5 14V2M2.5 4.5L5 2l2.5 2.5M11 2v12M8.5 11.5L11 14l2.5-2.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    // ⇄ Right on top, left below: a swap, or a move between two places.
+    // The transpose of arrows-up-down.
+    "arrows-left-right": {
+      outline: `<path d="M2 5h12M11.5 2.5L14 5l-2.5 2.5M14 11H2M4.5 8.5L2 11l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M2 5h12M11.5 2.5L14 5l-2.5 2.5M14 11H2M4.5 8.5L2 11l2.5 2.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     },
     "external-link": {
       outline: `<path d="M10 2h4v4M14 2L7 9M6 3H3v10h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,

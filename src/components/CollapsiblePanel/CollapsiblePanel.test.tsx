@@ -75,4 +75,38 @@ describe("CollapsiblePanel", () => {
       true,
     );
   });
+
+  it("draws a heading on the collapse tab's row, the tab first and the heading right after it", () => {
+    for (const side of ["right", "left"] as const) {
+      const r = render(() => (
+        <CollapsiblePanel side={side} label="Pinned" heading={<span>Pinned (3)</span>}>
+          <div>body</div>
+        </CollapsiblePanel>
+      ));
+      const tab = r.getByTitle("Collapse panel");
+      const row = tab.parentElement as HTMLElement;
+      expect(row.className).toContain("sui-collapsible-panel__header");
+      expect(row.firstElementChild).toBe(tab);
+      expect(row.contains(r.getByText("Pinned (3)"))).toBe(true);
+      r.unmount();
+    }
+  });
+
+  it("without a heading, keeps the tab on its own row as before", () => {
+    const { getByTitle } = render(() => (
+      <CollapsiblePanel side="right" label="Pinned">
+        <div>body</div>
+      </CollapsiblePanel>
+    ));
+    expect(getByTitle("Collapse panel").parentElement?.className).not.toContain("sui-collapsible-panel__header");
+  });
+
+  it("gutter marks the panel, so its body pads the side next to the centre pane", () => {
+    const { container } = render(() => (
+      <CollapsiblePanel side="right" label="Pinned" gutter>
+        <div>body</div>
+      </CollapsiblePanel>
+    ));
+    expect(container.querySelector(".sui-collapsible-panel")?.className).toContain("sui-collapsible-panel--gutter");
+  });
 });

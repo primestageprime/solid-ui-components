@@ -1,10 +1,11 @@
 /* ============================================
    MarkedSlider — Atomic Primitive (Depth 1), structural
 
-   ONE vertical slider, marked: a thin line running the whole shared `domain`,
-   a shaded ALLOWED RANGE box on it, a muted PRIOR arrowhead and an accent
-   VALUE arrowhead pointing at the track from opposite sides, a wider coloured
-   line between them, and a small figure beside that line.
+   ONE vertical slider, marked (the payroll role-card mockup, 2026-11-30): a
+   line running the whole shared `domain` with a tick across each end, a
+   shaded, bordered ALLOWED RANGE box on it, an accent VALUE arrow (solid ◁)
+   on the right of the track and, once the value has moved, an outline PRIOR
+   arrow (▷) on the left. No change line: the two arrows say the move.
 
    Everything positional in the SVG overlay is decided in geometry.ts. The only
    numbers repeated HERE are the ones the Kobalte track must agree with — the
@@ -13,11 +14,9 @@
    `geometry.ts` maps the domain onto. `geometry.test.ts` pins the two files
    together, so a change to one fails until the other follows.
 
-   COLOUR. The change line is green for a rise and red for a fall (Peter,
-   2026-09-16, superseding the earlier accent-only ruling). Hue is never the
-   ONLY cue: the two arrowheads carry the same reading by POSITION — the value
-   above the prior is a rise, below it is a fall — so the colourblind theme
-   loses nothing but the reinforcement.
+   COLOUR. The value arrow is the accent; outside its range (typed there) it
+   takes the warning colour; read-only it is muted. The consumer says the
+   same in words (an "Off range" badge), so hue is never the only cue.
 
    LAYOUT PURITY — AUDITED INTRINSIC. Every part styled here is this
    Primitive's OWN mark, not a caller's child, and each one places itself
@@ -49,7 +48,8 @@
   --sui-marked-slider-height: 260px;
   --sui-marked-slider-width: 88px;
   --sui-marked-slider-min-height: 180px;
-  --sui-marked-slider-track-inset: 12px;
+  --sui-marked-slider-fill-min-height: 96px;
+  --sui-marked-slider-track-inset: 9px;
   /* The drag surface is wider than any drawn mark, so a press anywhere on the
      slider starts a drag — Kobalte slides from the TRACK, not only from the
      thumb, which is what lets the value arrowhead stay small. */
@@ -59,8 +59,8 @@
   /* The grab handle over the value arrowhead. It draws nothing: the SVG
      already drew the arrow, so both arrowheads come from one geometry
      function and cannot drift apart in shape. */
-  --sui-marked-slider-thumb-width: 12px;
-  --sui-marked-slider-thumb-height: 12px;
+  --sui-marked-slider-thumb-width: 22px;
+  --sui-marked-slider-thumb-height: 18px;
   position: relative;
   width: var(--sui-marked-slider-width);
   flex: 1 1 var(--sui-marked-slider-height);
@@ -68,11 +68,25 @@
   font-family: var(--sui-font-family, system-ui, sans-serif);
 }
 
+/* A FILLING slider (`fill`, the approved payroll prototype, owner
+   2026-12-02): it takes all the height its column leaves, with no basis of
+   its own, down to a lower floor (`MIN_FILL_DIAL_HEIGHT`). */
+.sui-marked-slider--fill {
+  flex: 1 1 auto;
+  min-height: var(--sui-marked-slider-fill-min-height);
+}
+
 /* A slider with no value keeps its range box and its prior arrow and loses the
    value one. Dimming says "this is still the same thing, it just has no value
    in this state" — hiding the drawing would lose the comparison entirely. */
 .sui-marked-slider[data-removed] {
   opacity: 0.4;
+}
+
+/* In a removed dial column the column fades as a whole (Layout.css), so the
+   slider does not fade a second time. */
+[data-dial-removed] .sui-marked-slider[data-removed] {
+  opacity: 1;
 }
 
 /* The ring is drawn OUTSIDE the box, so it cannot change the height the
@@ -101,36 +115,24 @@
 
 .sui-marked-slider__track-line {
   stroke: var(--sui-border);
-  stroke-width: 1.5;
-  stroke-linecap: round;
+  stroke-width: 2;
   fill: none;
 }
 
-/* The ALLOWED RANGE. Translucent so the track line reads THROUGH it — the box
-   is the span the value is permitted, not a mark that hides the scale it sits
-   on. */
+/* The two end ticks: a shade darker than the track, because they mark where
+   the scale stops. */
+.sui-marked-slider__ticks {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 2;
+  fill: none;
+}
+
+/* The ALLOWED RANGE: a faintly tinted box with a border, which the track line
+   runs through. */
 .sui-marked-slider__band {
-  fill: var(--sui-text-secondary);
-  /* Measured in the browser, not guessed: at 0.14 the band was invisible on a
-     dark surface and the slider read as marks floating on a bare line. */
-  fill-opacity: 0.28;
-  stroke: none;
-}
-
-/* ── The change, in colour ───────────────────────────────────────────────
-   Green up, red down, nothing when the value did not move. The tone is
-   written as a modifier rather than an inline fill, so the theme owns the two
-   hues and a new theme can change them without touching this component. */
-.sui-marked-slider__change {
-  stroke: none;
-}
-
-.sui-marked-slider__change--raise {
-  fill: var(--sui-success);
-}
-
-.sui-marked-slider__change--cut {
-  fill: var(--sui-danger);
+  fill: rgba(var(--sui-accent-rgb), 0.1);
+  stroke: var(--sui-border);
+  stroke-width: 1;
 }
 
 /* ── The signed delta label ──────────────────────────────────────────────
@@ -170,17 +172,31 @@
   fill: var(--sui-text-secondary);
 }
 
-/* ── The two arrowheads ──────────────────────────────────────────────────
-   Same shape, mirrored, pointing at the track from opposite sides. The PRIOR
-   one is read-only and recedes; the VALUE one is the thing being dragged and
-   carries the accent. */
+/* ── The two arrows ──────────────────────────────────────────────────────
+   Mirrored, pointing at the track from opposite sides. The PRIOR one is an
+   outline that recedes, and takes the pointer so a hover shows its figure
+   (its <title>); the VALUE one is solid and carries the accent. */
 .sui-marked-slider__arrow--prior {
-  fill: var(--sui-text-secondary);
-  fill-opacity: 0.7;
+  fill: none;
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  pointer-events: visiblePainted;
 }
 
 .sui-marked-slider__arrow--future {
   fill: var(--sui-accent);
+}
+
+/* Outside its range: the warning colour, which the consumer's badge restates
+   in words. */
+.sui-marked-slider__arrow--future.sui-marked-slider__arrow--off {
+  fill: var(--sui-warning);
+}
+
+/* A derived value: muted, nothing to grab. */
+.sui-marked-slider[data-readonly] .sui-marked-slider__arrow--future {
+  fill: var(--sui-text-secondary);
 }
 
 /* ── The drag surface ────────────────────────────────────────────────────
@@ -210,9 +226,8 @@
    horizontal placement is a `left`/`width` pair rather than the other half of
    a two-axis transform, which would be silently dropped. */
 .sui-marked-slider__thumb {
-  left: calc(
-    var(--sui-marked-slider-grip-width) - var(--sui-marked-slider-thumb-width)
-  );
+  /* Over the value arrow: from the track's centre line rightward. */
+  left: calc(var(--sui-marked-slider-grip-width) / 2 + 1px);
   width: var(--sui-marked-slider-thumb-width);
   height: var(--sui-marked-slider-thumb-height);
   background: transparent;
@@ -222,7 +237,7 @@
   transition: box-shadow 120ms ease;
 }
 
-.sui-marked-slider__thumb:hover:not([data-disabled]) {
+.sui-marked-slider:not([data-readonly]) .sui-marked-slider__thumb:hover:not([data-disabled]) {
   box-shadow: 0 0 0 3px rgba(var(--sui-accent-rgb), 0.2);
 }
 
@@ -236,6 +251,15 @@
   box-shadow: 0 0 0 3px rgba(var(--sui-accent-rgb), 0.6);
 }
 
+/* A derived value: nothing to grab, so no hand, no grabbing hand and no hover
+   ring (the hover rule above is `:not([data-readonly])`). After the thumb's
+   own rules, so the more specific selector comes last. */
+.sui-marked-slider[data-readonly] .sui-marked-slider__track,
+.sui-marked-slider[data-readonly] .sui-marked-slider__thumb,
+.sui-marked-slider[data-readonly] .sui-marked-slider__thumb:active {
+  cursor: default;
+}
+
 /* ── A mark that holds its space ─────────────────────────────────────────
    Peter, 2026-09-16: "You have elements that become invisible (was L7) but
    they don't hold their space. That means the control moves around when you
@@ -247,4 +271,92 @@
    conditional node somewhere it DOES matter. */
 .sui-marked-slider__reserved {
   visibility: hidden;
+}
+
+/* ── The prior line (`priorLine`, owner 2026-12-02) ─────────────────────
+   A dashed dash across the track at the prior value: where the value
+   started. Muted like the prior arrow it replaces. */
+.sui-marked-slider__prior-line {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+  fill: none;
+}
+
+/* The prior band (Peter, 2026-12-02): from the dashed line to the value,
+   10px wide on the track. Green up, red down — the one exception to the
+   monochrome drawing, because at the ends of the range the dashed line alone
+   is hard to compare by eye. */
+.sui-marked-slider__prior-band {
+  stroke: none;
+}
+
+.sui-marked-slider__prior-band--raise {
+  fill: rgba(var(--sui-success-rgb), 0.55);
+}
+
+.sui-marked-slider__prior-band--cut {
+  fill: rgba(var(--sui-danger-rgb), 0.55);
+}
+
+/* The delta LEFT of the track, level with the value: right-anchored so it
+   grows away from the track; smaller, and toned like the prototype — accent
+   up, warning down. The sign character says the same without hue. */
+.sui-marked-slider__delta--left {
+  font-size: 10px;
+  text-anchor: end;
+}
+
+.sui-marked-slider__delta--left.sui-marked-slider__delta--raise {
+  fill: var(--sui-accent);
+}
+
+.sui-marked-slider__delta--left.sui-marked-slider__delta--cut {
+  fill: var(--sui-warning);
+}
+
+/* ── The range caps (`onRangeEdge`, owner 2026-12-02) ────────────────────
+   An SVG overlay of two caps (caps.tsx), above the drag surface. The overlay
+   takes no pointer; each cap does, through its 30×12 hit box. A cap draws a
+   short bar that widens and takes the accent on hover and focus. */
+.sui-marked-slider__caps {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sui-marked-slider__cap {
+  pointer-events: all;
+  cursor: pointer;
+  outline: none;
+}
+
+.sui-marked-slider__cap-hit {
+  fill: transparent;
+}
+
+.sui-marked-slider__cap-bar {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease;
+}
+
+.sui-marked-slider__cap:hover .sui-marked-slider__cap-bar,
+.sui-marked-slider__cap:focus-visible .sui-marked-slider__cap-bar {
+  stroke: var(--sui-accent);
+  stroke-width: 3;
+  transform: scaleX(1.4);
+}
+
+.sui-marked-slider__cap:focus-visible .sui-marked-slider__cap-hit {
+  stroke: var(--sui-accent);
+  stroke-width: 1.5;
 }

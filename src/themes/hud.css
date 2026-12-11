@@ -81,6 +81,12 @@ body {
      doesn't read as any of those. */
   --sui-highlight: #c084fc;
   --sui-highlight-rgb: 192, 132, 252;
+  /* "Change" mark tone (added 2026-12-03, the payroll change marks):
+     a role, promotion or group that is new at the change date, and a
+     head-count change. Distinct from the success/danger band of a
+     raise or cut. --sui-on-change is the text on a filled mark. */
+  --sui-change: #b392ff;
+  --sui-on-change: #0b0f16;
 
   /* ---- Backgrounds ---- */
   --sui-bg-deep: #030810;
@@ -108,7 +114,7 @@ body {
      The dense defaults Peter ruled on 2026-10-15: flush buckets with one
      shared 1px divider, no gaps between sections or list rows, 28px group
      headers, a 4px selected bar, emphasis from edges rather than spacing.
-     Declared here and in default.css only; bronze, stax and colorblind keep the
+     Declared here and in default.css only; bronze and colorblind keep the
      legacy spacing by declaring none of these. */
   --sui-dense-section-gap: 0px;
   --sui-dense-item-gap: 0px;

@@ -146,6 +146,12 @@
   fill: var(--sui-text-muted, rgba(255, 255, 255, 0.55));
   font-size: 10px;
 }
+/* `highlightXAxis`: the x labels take the accent (the selected horizon
+   segment's colour) at weight 700. No transition. */
+.sui-scrub-chart__label--highlight {
+  fill: var(--sui-accent);
+  font-weight: 700;
+}
 
 /* Hover readout layer — crosshair + tooltip drawn above all chrome.
    Transparent to the pointer so the gesture overlay beneath still works. */
@@ -403,4 +409,20 @@
   border: 1px solid var(--sui-border-bright);
   border-radius: var(--sui-radius-md);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* `chrome: "frame"`: the chart sits in a frame (ChartFrame, StackedChartFrame)
+   that is already the card. A second surface inside it drew a box within the
+   box, so a framed chart paints no background and no border of its own, and
+   the plot sits flush on the card. thorcasting hid the same surface from the
+   app side (`.dc-chart-shell .sui-scrub-chart`). At the END of the file: the
+   tests read the base `.sui-scrub-chart__frame {` block by substring, and a
+   compound selector holding that text earlier would shadow it. */
+.sui-scrub-chart.sui-scrub-chart--framed {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sui-scrub-chart--framed .sui-scrub-chart__frame {
+  background: transparent;
 }

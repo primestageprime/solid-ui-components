@@ -25,8 +25,6 @@ export interface StarToggleProps {
    * "Starred"/"Not starred" — override with something domain-specific
    * if the surrounding context isn't clear. */
   ariaLabel?: (isStarred: boolean) => string;
-  /** Override the rendered title (browser tooltip). */
-  title?: string;
 }
 
 export const StarToggle: Component<StarToggleProps> = (props) => {
@@ -45,7 +43,6 @@ export const StarToggle: Component<StarToggleProps> = (props) => {
       aria-label={
         props.ariaLabel?.(isOn()) ?? (isOn() ? "Starred" : "Not starred")
       }
-      title={props.title}
       onClick={onClick}
     >
       <svg viewBox="0 0 20 20" aria-hidden="true">

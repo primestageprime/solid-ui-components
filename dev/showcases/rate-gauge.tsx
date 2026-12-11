@@ -27,6 +27,8 @@ import { createSignal, type Component } from "solid-js";
 import {
   createRateGauge,
   RateDial,
+  rateGaugeCalloutLabels,
+  rateGaugeLeadersFitWidth,
   type RateGaugeDomain,
 } from "../../src/components/RateGauge";
 import { Slider } from "../../src/components/Slider";
@@ -100,6 +102,67 @@ const MonthlyRateDial = createRateGauge({
   formatAgainst: againstBreakeven,
   formatDelta: asPayroll,
 });
+
+/** The same wording, centred in a box wider than the drawing (thorcasting #4517). */
+const CentredRateDial = createRateGauge({
+  baselineLabel: "Breakeven",
+  formatAgainst: againstBreakeven,
+  formatDelta: asPayroll,
+  align: "center",
+});
+
+/**
+ * A full-screen-shaped box: far wider than the height-bound leader drawing.
+ * The default sits on the left margin; `align: "center"` centres the dial plus
+ * its column, measured against the widest words it can carry so the dial does
+ * not drift as the value moves. `textScale` then draws the words, gaps and
+ * strokes larger, for a full-screen gauge whose dial has grown.
+ */
+const WIDE_HEIGHT = 320;
+
+/** The exact width past which this box's leader dial is height-bound. */
+const wideFitWidth = Math.ceil(
+  rateGaugeLeadersFitWidth(
+    WIDE_HEIGHT,
+    rateGaugeCalloutLabels({
+      domain: DOMAIN,
+      baseline: 5000,
+      value: 23000,
+      label: "Scenario A",
+      baselineLabel: "Breakeven",
+      formatAgainst: againstBreakeven,
+      formatDelta: asPayroll,
+    }),
+  ),
+);
+
+const WideSpecimens: Component = () => (
+  <TightStack>
+    <SubsectionTitle>A wide box (full screen)</SubsectionTitle>
+    <CaptionLabel>
+      rateGaugeLeadersFitWidth({WIDE_HEIGHT}, labels) = {wideFitWidth}px: past this width the
+      dial is height-bound and the words no longer move the ring
+    </CaptionLabel>
+    <CaptionLabel>align: "start" (default)</CaptionLabel>
+    <div class="rate-gauge-demo--wide">
+      <MonthlyRateDial domain={DOMAIN} baseline={5000} value={23000} label="Scenario A" />
+    </div>
+    <CaptionLabel>align: "center"</CaptionLabel>
+    <div class="rate-gauge-demo--wide">
+      <CentredRateDial domain={DOMAIN} baseline={5000} value={23000} label="Scenario A" />
+    </div>
+    <CaptionLabel>align: "center", textScale=1.6 — words, gaps and strokes 1.6× (both layouts)</CaptionLabel>
+    <div class="rate-gauge-demo--wide">
+      <CentredRateDial
+        domain={DOMAIN}
+        baseline={5000}
+        value={23000}
+        label="Scenario A"
+        textScale={1.6}
+      />
+    </div>
+  </TightStack>
+);
 
 /**
  * One card, exactly as a consumer would compose it around the gauge.
@@ -287,6 +350,8 @@ export const RateGaugeShowcase: Component = () => (
           <GenericSpecimen />
         </WrapRow>
       </TightStack>
+
+      <WideSpecimens />
     </SpacedStack>
   </div>
 );

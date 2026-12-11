@@ -3,10 +3,16 @@
 // gate — exactly what CI runs (.github/workflows/ci.yml), in one command,
 // safe to run next to a live dev server.
 //
-//   node scripts/gate.mjs                 # every job, in ci.yml's order
-//   node scripts/gate.mjs --fast          # same, but skip the two isolated builds
-//   node scripts/gate.mjs --only lint     # one job only (comma-separated ok)
-//   node scripts/gate.mjs --pre-push      # used by githooks/pre-push: lint + typecheck + AFFECTED tests only
+//   node scripts/gate.mjs                    # the profile `workmode` names (speed or quality);
+//                                            # quality when workmode cannot say
+//   node scripts/gate.mjs --profile quality  # every stage, in ci.yml's order — what CI runs
+//   node scripts/gate.mjs --profile speed    # the push tier now; the rest DEFERRED to the workmode ledger
+//   node scripts/gate.mjs --stage lint       # that stage alone, in full (comma-separated ok; --only is the same flag)
+//   node scripts/gate.mjs --fast             # every stage but the two isolated builds
+//   node scripts/gate.mjs --pre-push      # used by githooks/pre-push: lint + typecheck + AFFECTED tests + catalog
+//                                         # freshness + usage-manifest (warn-only)
+//                                         # with --push-refs-stdin (the hook passes it): a push that updates
+//                                         # main is BLOCKED unless workmode holds a quality receipt for the commit
 //   node scripts/gate.mjs --no-lock       # skip the machine-wide lock (see below)
 //
 // WHY THIS EXISTS
@@ -26,10 +32,21 @@
 //   • Piping any of the above into `head` or `less` hides the exit status,
 //     so a red step reads as done.
 //
-// This script is the fix: it derives its step list FROM ci.yml (read the
-// workflow if this drifts — the list below is a transcription, not a
-// reimplementation) runs the same commands CI runs, and isolates the two
-// steps that build.
+// This script is the fix: it runs the same commands CI runs and isolates the
+// two steps that build. The stage list is scripts/gate-stages.mjs — ONE
+// definition, shared with githooks/pre-push (which only calls this script) and
+// checked against ci.yml by scripts/gate-stages.test.ts, so no check can live
+// in the hook or in CI without being a stage here. A green `npm run gate`
+// therefore means: the pre-push hook will pass and CI's checks will pass.
+// The summary lists EVERY stage, run or skipped.
+//
+// That promise belongs to the QUALITY profile (every stage, in full). Stages
+// are composable: each runs alone (`--stage <name>`), and a profile is a named
+// composition of them (gate-stages.mjs PROFILES). The SPEED profile runs the
+// push tier and hands the rest to the machine-wide `workmode` ledger as owed
+// work, which `workmode cleanup` later runs one `--stage` at a time; its
+// summary says "SPEED profile only" and never claims a CI-equivalent pass.
+// `--pre-push` never reads workmode and refuses `--profile`.
 //
 // WHY EVERY STEP SKIPS `npm ci --ignore-scripts`
 //
@@ -107,15 +124,24 @@ import {
   mkdtempSync,
   mkdirSync,
   readdirSync,
+  readFileSync,
   rmSync,
   symlinkSync,
   existsSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { acquireGateLock } from "./gate-lock.mjs";
 import { planTests } from "./affected-tests.mjs";
+import {
+  PROFILES,
+  ledgerCalls,
+  mainPushCommits,
+  planStages,
+  receiptStages,
+  resolveProfile,
+} from "./gate-stages.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -289,14 +315,15 @@ function healthStepPrePush(cwd) {
     .filter((l) => /^\s*[↓↑]/.test(l))
     .map((l) => l.trim());
 
-  const add = spawnSync(
-    "git",
-    ["add", "scripts/health-baseline.json", "scripts/health-history.json"],
-    { cwd, stdio: "inherit" },
-  );
+  // The baseline only. scripts/health-history.json is git-ignored telemetry
+  // as of 2026-12-02, and `git add` on an ignored path fails.
+  const add = spawnSync("git", ["add", "scripts/health-baseline.json"], {
+    cwd,
+    stdio: "inherit",
+  });
   if (add.status !== 0) {
     console.error("\n✗ Baseline updated on disk but `git add` failed — commit it by hand:");
-    console.error("    git add scripts/health-baseline.json scripts/health-history.json");
+    console.error("    git add scripts/health-baseline.json");
     return 1;
   }
   const message = [
@@ -342,85 +369,103 @@ function testStepAffected(cwd) {
   return run("npx", ["vitest", "run", ...files], { cwd }).status ?? 1;
 }
 
-// ── step list — derived from .github/workflows/ci.yml, same order ───────
+// ── stage list — scripts/gate-stages.mjs is the ONE definition ──────────
+//
+// The list, the tiers and the commands live in gate-stages.mjs (shared with
+// githooks/pre-push, which only calls this script, and checked against ci.yml
+// by scripts/gate-stages.test.ts). Here: how a stage is executed.
 
-const STEPS = [
-  {
-    name: "test",
-    // ci.yml `test` job: npm run test:coverage && npm run execution-coverage
-    run: (cwd) => {
-      const cov = run("npm", ["run", "test:coverage"], { cwd });
-      if (cov.status !== 0) return cov.status ?? 1;
-      return run("npm", ["run", "execution-coverage"], { cwd }).status ?? 1;
-    },
-  },
-  {
-    name: "lint",
-    // ci.yml `lint` job: npm run lint:ci (NOT plain `lint` — see header)
-    run: (cwd) => run("npm", ["run", "lint:ci"], { cwd }).status ?? 1,
-  },
-  {
-    name: "typecheck",
-    // ci.yml `typecheck` job: npx tsc --noEmit && npm run typecheck:dev
-    run: (cwd) => {
-      const src = run("npx", ["tsc", "--noEmit"], { cwd });
-      if (src.status !== 0) return src.status ?? 1;
-      return run("npm", ["run", "typecheck:dev"], { cwd }).status ?? 1;
-    },
-  },
-  {
-    name: "health",
-    // ci.yml `health` job: npm run health — mode swapped by --pre-push, see above.
-    run: null, // filled in below once `prePush` is known
-  },
-  {
-    name: "build",
-    // ci.yml `build` job: npm run build — isolated (see header §"HOW build...").
-    run: (cwd) => run("npm", ["run", "build"], { cwd }).status ?? 1,
-    isolate: true,
-  },
-  {
-    name: "bundle-budget",
-    // ci.yml `bundle-budget` job: npm run bundle-budget — also builds
-    // (scripts/bundle-budget.mjs calls `npm run build` itself), so it is
-    // isolated for the same reason `build` is.
-    run: (cwd) => run("npm", ["run", "bundle-budget"], { cwd }).status ?? 1,
-    isolate: true,
-  },
-];
+// Default runner: the stage's commands in order, stopping at the first failure.
+function runCommands(stage, cwd) {
+  for (const [cmd, ...args] of stage.commands) {
+    const status = run(cmd, args, { cwd }).status ?? 1;
+    if (status !== 0) return status;
+  }
+  return 0;
+}
+
+// ── the workmode ledger (machine-wide; ~/.claude/toolbox/workmode) ──────
+//
+// `workmode` says whether this machine is in speed or quality mode, and keeps
+// the ledger of what speed runs skipped. Every call here is BEST-EFFORT: the
+// tool missing, slow or broken never fails the gate and never weakens it —
+// with no answer the profile is quality. `GATE_WORKMODE_BIN` points at another
+// binary (tests use a stub).
+// Resolved from GATE_WORKMODE_BIN, else PATH, else ~/.local/bin/workmode (a
+// git hook's PATH often lacks ~/.local/bin).
+const WORKMODE_CANDIDATES = process.env.GATE_WORKMODE_BIN
+  ? [process.env.GATE_WORKMODE_BIN]
+  : ["workmode", join(homedir(), ".local", "bin", "workmode")];
+
+function workmode(args, opts = {}) {
+  let r;
+  for (const bin of WORKMODE_CANDIDATES) {
+    r = spawnSync(bin, args, { cwd: root, encoding: "utf8", timeout: 10_000, ...opts });
+    if (r.error?.code !== "ENOENT") break;
+  }
+  if (r.error) return { ok: false, why: r.error.code === "ENOENT" ? "workmode was not found" : r.error.message };
+  if (r.status !== 0) return { ok: false, status: r.status, why: `exit ${r.status}${r.stderr ? `: ${r.stderr.trim().split("\n")[0]}` : ""}` };
+  return { ok: true, stdout: r.stdout ?? "" };
+}
+
+function readWorkmode() {
+  const r = workmode(["--json"]);
+  if (!r.ok) return null;
+  try {
+    return JSON.parse(r.stdout);
+  } catch {
+    return null;
+  }
+}
 
 // ── CLI ──────────────────────────────────────────────────────────────────
 
 const argv = process.argv.slice(2);
+const flagValue = (name) => {
+  const i = argv.indexOf(name);
+  return i !== -1 ? (argv[i + 1] ?? "") : null;
+};
 const fast = argv.includes("--fast");
 const prePush = argv.includes("--pre-push");
 const noLock = argv.includes("--no-lock");
-const onlyFlagIdx = argv.indexOf("--only");
-const onlyNames = onlyFlagIdx !== -1 ? (argv[onlyFlagIdx + 1] ?? "").split(",").map((s) => s.trim()) : null;
+// `--stage` and `--only` are the same flag: run just the named stages.
+const named = [flagValue("--stage"), flagValue("--only")].filter((v) => v !== null);
+const onlyNames = named.length > 0 ? named.flatMap((v) => v.split(",").map((s) => s.trim())).filter(Boolean) : null;
+const profileFlag = flagValue("--profile");
 
-for (const step of STEPS) {
-  if (step.name === "health") step.run = prePush ? healthStepPrePush : healthStepCi;
-  if (step.name === "test" && prePush) step.run = testStepAffected;
-}
-
-if (onlyNames) {
-  const known = new Set(STEPS.map((s) => s.name));
-  const unknown = onlyNames.filter((n) => !known.has(n));
-  if (unknown.length > 0) {
-    console.error(`✗ --only names unknown step(s): ${unknown.join(", ")}`);
-    console.error(`  Known steps: ${[...known].join(", ")}`);
-    process.exit(1);
-  }
-}
-
-const stepsToRun = STEPS.filter((s) => {
-  if (onlyNames) return onlyNames.includes(s.name);
-  if ((fast || prePush) && (s.name === "build" || s.name === "bundle-budget")) return false;
-  // Pre-push drops the ratchet: it needs a full coverage run. CI and plain
-  // `gate` still run it; `--pre-push --only health` still reaches healthStepPrePush.
-  if (prePush && s.name === "health") return false;
-  return true;
+// The profile: --profile, else (no tier flag, no named stage) whatever
+// `workmode --json` says, else quality. `--pre-push` never reads workmode.
+const wantsWorkmode = profileFlag === null && !fast && !prePush && !onlyNames;
+const resolved = resolveProfile({
+  flag: profileFlag,
+  fast,
+  prePush,
+  only: onlyNames,
+  workmode: wantsWorkmode ? readWorkmode() : null,
 });
+if (resolved.error) {
+  console.error(`✗ ${resolved.error}`);
+  process.exit(2);
+}
+const profile = resolved.profile;
+
+// The stages a narrowed tier runs differently (same list, different runner).
+function runnerFor(stage, mode) {
+  if (prePush && stage.name === "health") return healthStepPrePush;
+  if (mode === "affected" && stage.name === "test") return testStepAffected;
+  return (cwd) => runCommands(stage, cwd);
+}
+
+let plan;
+try {
+  plan = planStages({ fast, prePush, only: onlyNames, profile });
+} catch (err) {
+  console.error(`✗ ${err.message}`);
+  if (err.known) console.error(`  Known stages: ${err.known.join(", ")}`);
+  process.exit(1);
+}
+
+if (profile) console.log(`gate: ${profile} profile — ${PROFILES[profile]} [${resolved.source}]`);
 
 // ── machine-wide lock ────────────────────────────────────────────────────
 //
@@ -433,29 +478,162 @@ const lock = noLock ? null : await acquireGateLock(root);
 
 // ── run ──────────────────────────────────────────────────────────────────
 
+const printRemedy = (stage) => {
+  if (!stage.remedy) return;
+  console.error("");
+  for (const line of stage.remedy) console.error(`  ${line}`);
+};
+
+// ── push tier only: a push that updates main needs a QUALITY receipt ─────
+//
+// See gate-stages.mjs ("a push that updates main needs a QUALITY receipt").
+// githooks/pre-push passes `--push-refs-stdin`, and git's list of pushed refs
+// arrives on stdin. For each commit headed for main/master, workmode must
+// confirm a clean pass receipt for every blocking stage at that exact commit.
+// FAILS CLOSED: workmode missing, timing out or erroring blocks the push.
+// Runs first: it is instant, and nothing else matters if it refuses.
+function mainPushGuard() {
+  if (process.stdin.isTTY) return { state: "skipped", note: "no pushed refs on stdin (run by hand)" };
+  let stdinText = "";
+  try {
+    stdinText = readFileSync(0, "utf8");
+  } catch {
+    /* no stdin at all: nothing is being pushed through this run */
+  }
+  const commits = mainPushCommits(stdinText);
+  if (commits.length === 0) return { state: "skipped", note: "this push does not update main" };
+  const stages = receiptStages().join(",");
+  for (const { sha, remoteRef } of commits) {
+    console.log(`\n▶ main-receipt — ${remoteRef} ← ${sha.slice(0, 8)}: needs a quality receipt for ${stages}`);
+    const r = workmode(["passed", "--for-main-push", "--stages", stages, "--commit", sha], {
+      stdio: ["ignore", "inherit", "inherit"],
+    });
+    if (!r.ok) {
+      console.error(
+        r.status === 1
+          ? `\n  A push to main always needs the full set (Peter, 2026-11-12). On a clean tree at ${sha.slice(0, 8)}:\n\n    npm run gate -- --profile quality\n\n  then push again.`
+          : `\n  Could not ask workmode (${r.why}) — blocking, because a push to main is never allowed on an unanswered check.`,
+      );
+      return { state: "FAILED", note: `${sha.slice(0, 8)} → ${remoteRef}: ${r.status === 1 ? "no quality receipt at this commit" : `workmode unavailable (${r.why})`}` };
+    }
+    console.log(`✓ main-receipt — ${sha.slice(0, 8)} has a quality receipt`);
+  }
+  return { state: "passed", note: commits.map((c) => `${c.sha.slice(0, 8)} → ${c.remoteRef}`).join(", ") };
+}
+
+// One row per stage in gate-stages.mjs — run or not — so the summary names
+// everything "gate passed" does and does not cover.
 const results = [];
 let overall = 0;
-for (const step of stepsToRun) {
-  lock?.setStep(step.name);
-  console.log(`\n▶ ${step.name}`);
-  const status = step.isolate ? withDetachedWorktree(step.run) : step.run(root);
+if (prePush && argv.includes("--push-refs-stdin")) {
+  const guard = mainPushGuard();
+  // mode "guard": listed in the summary, never settled or deferred.
+  results.push({ stage: { name: "main-receipt" }, mode: "guard", ...guard });
+  if (guard.state === "FAILED") overall = 1;
+}
+for (const { stage, action, mode, why, deferred } of plan) {
+  if (action === "skip") {
+    results.push({ stage, mode, state: deferred ? "deferred" : "skipped", note: why });
+    continue;
+  }
+  if (overall !== 0) {
+    results.push({ stage, mode, state: "not run", note: "an earlier stage failed" });
+    continue;
+  }
+  lock?.setStep(stage.name);
+  console.log(`\n▶ ${stage.name}`);
+  const runner = runnerFor(stage, mode);
+  const status = stage.isolate ? withDetachedWorktree(runner) : runner(root);
   const ok = status === 0;
-  console.log(`${ok ? "✓" : "✗"} ${step.name} — ${ok ? "passed" : `FAILED (exit ${status})`}`);
-  results.push({ name: step.name, status });
-  if (!ok) {
+  const affectedNote =
+    profile === "speed" ? "affected tests only; full suite deferred" : "affected tests only";
+  const note = mode === "affected" ? affectedNote : "";
+  if (ok) {
+    console.log(`✓ ${stage.name} — passed`);
+    results.push({ stage, mode, state: "passed", note });
+  } else if (stage.warnOnly) {
+    console.log(`⚠ ${stage.name} — WARNING (exit ${status}), not blocking`);
+    printRemedy(stage);
+    results.push({ stage, mode, state: "warned", note: `exit ${status}, warn-only: does not fail the gate` });
+  } else {
+    console.log(`✗ ${stage.name} — FAILED (exit ${status})`);
+    printRemedy(stage);
+    results.push({ stage, mode, state: "FAILED", note: `exit ${status}` });
     overall = status;
-    break;
   }
 }
 
 lock?.release();
 
-console.log("\n── gate summary ──────────────────────────");
-for (const { name, status } of results) {
-  console.log(`  ${status === 0 ? "✓" : "✗"} ${name.padEnd(16)} exit ${status}`);
+// ── ledger: pass receipts, and what a speed run owes ─────────────────────
+//
+// settle = "these stages passed in full at HEAD"; defer = "this speed run left
+// these for later" (`workmode cleanup` runs them with `gate.mjs --stage <name>`).
+// A receipt from a dirty tree is marked `--dirty`: it is not valid for a push.
+const ledgerNotes = [];
+let deferFailed = false;
+{
+  const { settle, defer } = ledgerCalls(results, { profile, passed: overall === 0 });
+  if (settle.length > 0) {
+    const status = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" });
+    const dirty = status.status !== 0 || status.stdout.trim() !== "";
+    const r = workmode(["settle", "--stages", settle.join(","), "--by", "gate", ...(dirty ? ["--dirty"] : [])]);
+    ledgerNotes.push(
+      r.ok
+        ? `workmode: pass receipts for ${settle.join(", ")}${dirty ? " (dirty tree: not valid for a push)" : ""}`
+        : `workmode: no pass receipts written (${r.why})`,
+    );
+  }
+  if (defer.length > 0) {
+    const r = workmode(["defer", "--stages", defer.join(","), "--by", "gate"]);
+    if (r.ok) {
+      ledgerNotes.push(`workmode: DEFERRED ${defer.join(", ")} — owed; \`workmode owed\` lists them, \`workmode cleanup\` runs them`);
+    } else {
+      deferFailed = true;
+      ledgerNotes.push(
+        `✗ workmode: COULD NOT RECORD the deferred stages (${r.why}). NOTHING remembers that ${defer.join(", ")} still have to run — run \`npm run gate -- --profile quality\` yourself before this goes anywhere.`,
+      );
+    }
+  }
 }
-const skipped = stepsToRun.length < STEPS.length && !onlyNames;
-if (skipped) console.log(prePush ? "  (build, bundle-budget, health skipped — pre-push gates lint, typecheck and AFFECTED tests; the PR gate (CI / npm run gate) runs the full suite, builds and health)" : "  (build + bundle-budget skipped — --fast)");
-console.log(overall === 0 ? "\n✓ gate passed" : "\n✗ gate FAILED");
+
+const MARK = { passed: "✓", warned: "⚠", FAILED: "✗", skipped: "–", deferred: "…", "not run": "–" };
+const tierLabel = onlyNames
+  ? `--stage ${onlyNames.join(",")}${prePush ? " (--pre-push)" : ""}`
+  : prePush
+    ? "--pre-push (push tier)"
+    : fast
+      ? "--fast"
+      : `${profile} profile [${resolved.source}]`;
+const count = (state) => results.filter((r) => r.state === state).length;
+const ran = count("passed") + count("warned") + count("FAILED");
+const narrowed = results.filter((r) => r.mode === "affected" && r.state === "passed").length;
+
+console.log(`\n── gate summary — ${tierLabel} ──────────────────────────`);
+for (const { stage, state, note } of results) {
+  console.log(`  ${MARK[state]} ${stage.name.padEnd(16)} ${state.padEnd(8)}${note ? ` ${note}` : ""}`.trimEnd());
+}
+console.log(
+  `  ${ran} of ${results.length} stages ran` +
+    (count("deferred") ? `, ${count("deferred")} deferred` : "") +
+    (count("skipped") ? `, ${count("skipped")} skipped` : "") +
+    (count("not run") ? `, ${count("not run")} not run` : "") +
+    (count("warned") ? `, ${count("warned")} warned` : ""),
+);
+for (const line of ledgerNotes) console.log(`  ${line}`);
+
+if (overall !== 0) {
+  console.log("\n✗ gate FAILED");
+} else if (!prePush && ran === results.length && narrowed === 0) {
+  console.log("\n✓ gate passed — QUALITY: every stage ran in full; the pre-push hook and CI run nothing else");
+} else if (profile === "speed") {
+  console.log(
+    `\n✓ gate passed — SPEED profile only: ${ran} of ${results.length} stages, tests narrowed to the diff. NOT a CI-equivalent pass; the deferred stages above are ${deferFailed ? "NOT RECORDED ANYWHERE" : "owed in the workmode ledger"}. A push to main needs \`npm run gate -- --profile quality\`.`,
+  );
+} else {
+  console.log(
+    `\n✓ gate passed — ${ran} of ${results.length} stages only; the skipped ones above still run at the PR gate (CI / \`npm run gate -- --profile quality\`)`,
+  );
+}
 
 process.exit(overall);

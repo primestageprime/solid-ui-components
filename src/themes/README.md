@@ -85,7 +85,7 @@ Component density (list and bucket spacing, header heights, cell and panel
 padding) is a theme choice since 0.223.0. Every consuming rule is written
 `var(--sui-dense-<x>, <legacy px>)`, so a theme that declares **none** of these
 renders exactly as it did before the group existed. `default.css` and `hud.css`
-declare the dense values below; `bronze*`, `stax` and `colorblind` declare
+declare the dense values below; `bronze*` and `colorblind` declare
 nothing and keep the legacy spacing. Declare a subset to move only part of the
 UI. `BucketQueue`'s water-fill reads the gap, the bucket overlap and the bucket
 borders back out of the live DOM, so these three can change per theme without
@@ -125,6 +125,40 @@ Small-text font (buttons, tabs, subtitles, list metadata). If a theme does
 NOT declare `--sui-font-utility`, baseline rules fall back to
 `--sui-font-family` via CSS var fallback — so dark themes that don't
 distinguish prose vs utility fonts can simply omit it.
+
+### Optional: colorblind modifier hooks
+`colorblind-modifier.css` (and the modifier block in `colorblind.css`)
+replaces success, danger and warning with a blue/vermilion/amber set when
+`data-colorblind="true"` is set. The modifier cannot see the base theme, so
+a base theme whose accent sits near one of those hues, or whose surfaces
+give them too little contrast, declares its own replacement at `:root`. The
+modifier uses it and falls back to its own value when the theme declares
+nothing.
+
+| Token | Modifier fallback | Declare it when |
+|---|---|---|
+| `--sui-cb-success`, `--sui-cb-success-rgb` | `#3b82f6` / `59, 130, 246` | the theme's accent is blue, or the fallback lacks contrast |
+| `--sui-cb-danger`, `--sui-cb-danger-rgb` | `#ea7723` / `234, 119, 35` | the theme's accent is orange or vermilion, or the fallback lacks contrast |
+| `--sui-cb-warning`, `--sui-cb-warning-rgb` | `#e6a700` / `230, 167, 0` | the fallback lacks contrast (any light theme) |
+
+The fallbacks are tuned for dark surfaces. A light theme needs all three.
+
+**The hard rule:** each value keeps 4.6:1 as text on `bg-primary`,
+`bg-secondary`, `bg-elevated`, `bg-tertiary` and their 5–10% washes.
+
+**The target:** each value sits at least OKLab ΔE 15 from the theme's
+`--sui-accent`, `--sui-accent-dim`, `--sui-highlight`, `--sui-text-primary`
+and the other two colours, measured as the minimum over normal, protan and
+deutan vision. A warm theme cannot always reach it; then maximise the
+weakest pair and record it in the theme's comment. Always declare the
+`-rgb` twin with the same colour.
+
+| Theme | Declares | Weakest pair |
+|---|---|---|
+| default | success `#38bdf8` | ΔE 11.3 (success vs highlight) |
+| bronze | danger `#640061`, success `#2945e5`, warning `#5b3602` | ΔE 12.0 (warning vs accent-dim, text ink) |
+| bronze-dark | danger `#fea2f5`, success `#9095fd` | ΔE 8.9 (danger vs success); a joint search found no better set |
+| hud, colorblind | nothing | — |
 
 ### Chart status colors
 | Token | Purpose |

@@ -12,6 +12,37 @@ by `scripts/veronica-context.sh` (SessionStart and SubagentStart hooks in `.clau
 agent brief in this repo disagree, the persona wins. It is generated in singularity (`personae/veronica`),
 so change it there, not here (Peter, 2026-11-06: "I want every SUI session to use veronica").
 
+## Which skill — one winner per request
+
+Several skills answer the same sentence. Pick from this table, not by name
+match, and read no further than the row you need.
+
+| You say | What runs |
+|---|---|
+| prototype this screen; turn this sketch into a bench; mock up X in SUI | the `sui-composer` agent — it makes its own bench |
+| give me a bench; list benches; remove a bench | `/workshop` (`npm run new:bench -- <slug>` is the one-liner for a new one) |
+| which component should this region use? | `/design-options` |
+| break this bench into components | `/sui-build <bench>` |
+| export this one component | `/promote <Name>` |
+| fix an adherence item | `/refactor-pass <ADH-id>`; a flex/grid CSS item goes to `layout-purity-refactor` instead |
+| design or mock a screen with a theme; change a theme, `Text.css` or a preview | the `design-system` skill |
+| `npm run find` missed a component that exists | `/sui-find-promote` |
+| release it; ship it; cut a version | **nothing.** Merge the pull request |
+
+Four things the table cannot fit:
+
+- **`/promote` needs a folder.** The component must already live at
+  `src/components/<Name>/`. Still inline on a bench? That extraction is
+  `/sui-build` Step 4, which is where the generator runs.
+- **Never hand-build a new component.** `npm run new:component` writes the
+  twelve artefacts and regenerates the derived indexes. See `AGENT_GUIDE.md`
+  § *Scaffold generators — the checklist below is now a command*.
+- **Never bump a version and never tag.** `release.yml` cuts the minor after a
+  merge to `main`; only a patch or a major is hand-cut. A pushed tag fires the
+  publish, and it is the one step with no cheap undo.
+- **Spawning any UI subagent**, here or in a consumer repo: splice
+  `sui-agent-brief` into its prompt before the task-specific brief.
+
 ## Agent skills
 
 ### UI subagent brief
@@ -21,13 +52,30 @@ subagent's prompt (SUI or a consumer repo) before the task-specific brief;
 covers the composition axiom, the push-back gate, the build loop, and the
 trap list.
 
+### Consumer apps
+
+`CONSUMER_AGENT_GUIDE.md` is the guide for agents that work in an app that
+uses SUI. It ships in the npm package with `catalog-index.md`, so each app
+reads the copy that matches its installed SUI version. Keep it short and
+keep it in step with § *The #1 Rule* and § *The #2 Rule* in `AGENT_GUIDE.md`.
+
 ### Composing a prototype from a requirement
 
 `.claude/agents/sui-composer.md` — spawn this agent to turn a requirement (a
 sketch description, a screen brief, a user story) into a static prototype on
-a workshop bench, one region at a time, stopping for Peter's reaction after
+a workshop bench, one region at a time, stopping for the owner's reaction after
 each. Never for promoting a settled bench (`/sui-build`, `/promote`) or for
 consumer-repo work.
+
+### Design system
+
+`design-system/` holds one generated design system per theme, built from
+the source by `npm run design-system`; the repo is its only source. The
+`design-system` skill (`.claude/skills/design-system/SKILL.md`) runs each
+task: design or mock a screen; change a theme, `Text.css` or
+`DESIGN_LANGUAGE.md` (regenerate in the same commit); add a theme or a
+component preview; or publish a copy to a Claude account. The full guide is
+`docs/design-system.md`.
 
 ### Issue tracker
 

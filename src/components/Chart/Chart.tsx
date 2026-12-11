@@ -82,6 +82,8 @@ export interface ChartProps {
   fill?: boolean;
   /** Where the title sits: `center` (default) or `start`, flush left over the plot like a tile heading. Additive. */
   titleAlign?: "center" | "start";
+  /** The title's size: `md` (default) heads a chart; `sm` is a muted caption for a chart inside a tile that has its own heading. Additive. */
+  titleSize?: "md" | "sm";
   class?: string;
   style?: JSX.CSSProperties | string;
   children?: JSX.Element;
@@ -148,6 +150,7 @@ export const Chart: Component<ChartProps> = (props) => {
     "annotationLaneHeight",
     "title",
     "titleAlign",
+    "titleSize",
     "responsive",
     "fill",
     "class",
@@ -172,13 +175,18 @@ export const Chart: Component<ChartProps> = (props) => {
   // measurement (display: none, first frame) keeps the stated size, so the
   // scales never divide by nothing.
   let rootEl: HTMLDivElement | undefined;
+  // The title is an HTML <div> above the SVG, inside the measured box, so the
+  // SVG gets the box's height less the title's: else it overflows the box.
+  let titleEl: HTMLDivElement | undefined;
   const [box, setBox] = createSignal<{ width: number; height: number } | null>(
     null,
   );
   onMount(() => {
     if (!local.fill || !rootEl) return;
     onCleanup(
-      observeSize(rootEl, (s) => setBox({ width: s.width, height: s.height })),
+      observeSize(rootEl, (s) =>
+        setBox({ width: s.width, height: s.height - (titleEl?.offsetHeight ?? 0) }),
+      ),
     );
   });
   const fillBox = () => (local.fill ? box() : null);
@@ -402,7 +410,8 @@ export const Chart: Component<ChartProps> = (props) => {
       >
         <Show when={local.title}>
           <div
-            class={`sui-chart__title${local.titleAlign === "start" ? " sui-chart__title--start" : ""}`}
+            ref={titleEl}
+            class={`sui-chart__title${local.titleAlign === "start" ? " sui-chart__title--start" : ""}${local.titleSize === "sm" ? " sui-chart__title--sm" : ""}`}
           >
             {local.title}
           </div>

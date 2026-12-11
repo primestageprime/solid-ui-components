@@ -1,0 +1,51 @@
+/* FixedCard — the fixed box and the clip fade. Chrome (border, background,
+   active accent) and the column layout come from the composed Surface; the
+   clipping body is ClipFillBox. */
+
+/* ONE SIZE, NEVER GROWS: a flex item that neither grows nor shrinks, so a
+   wrapping row of these cards keeps every card the same box whatever its
+   content. The size reads custom properties so a theme can retune it. */
+.sui-fixed-card--md {
+  --sui-fixed-card-width: 320px;
+  --sui-fixed-card-height: 240px;
+}
+
+.sui-fixed-card {
+  box-sizing: border-box;
+  width: var(--sui-fixed-card-width);
+  height: var(--sui-fixed-card-height);
+  flex: none;
+  overflow: hidden;
+}
+
+/* SHRINK (CapEx asset cards, owner 2026-12-09: "shrink everything where
+   possible, down to a minimum. at that point, lists may scroll"). The card
+   takes its row's height (`ShrinkCardRow` stretches it) and shares the row's
+   width, from 320px down to 200px. The body's content box fills the body, so
+   a filling column inside can hand its leftover height to a dial. */
+.sui-fixed-card.sui-fixed-card--shrink {
+  --sui-fixed-card-width: 320px;
+  --sui-fixed-card-height: auto;
+  flex: 1 1 0;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.sui-fixed-card--shrink .sui-fixed-card__body > div {
+  height: 100%;
+}
+
+.sui-fixed-card--clickable {
+  cursor: pointer;
+}
+
+/* A clipped summary fades out at the bottom, so the cut reads as "there is
+   more" rather than as a broken line. */
+.sui-fixed-card__body--clipped {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - 24px),
+    transparent
+  );
+  mask-image: linear-gradient(to bottom, black calc(100% - 24px), transparent);
+}

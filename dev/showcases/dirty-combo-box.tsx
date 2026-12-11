@@ -168,6 +168,30 @@ export const DirtyComboBoxShowcase: Component = () => {
           </ClusterRow>
         </SpacedStack>
       </div>
+
+      <div class="example-group">
+        <h3>size="title" — the name as the page title</h3>
+        <p class="text-meta">
+          The name takes the title type (26px, weight 800) in a 44px frame
+          with 8px corners. The rename field takes the same type. The swatch,
+          the caret and the ✓ ↺ + keep their size.
+        </p>
+        <ClusterRow>
+          <ScenarioComboBox
+            size="title"
+            hideReference
+            items={store().items}
+            selectedId={store().selectedId}
+            view={view()}
+            onSelect={(id) => setStore((s) => dirtyComboSelect(s, id))}
+            onSave={() => setStore(dirtyComboSave)}
+            onReset={() => setStore(dirtyComboReset)}
+            onDelete={(id) => setStore((s) => dirtyComboRemove(s, id))}
+            onCreate={create}
+            onRename={(name) => setStore((s) => dirtyComboRename(s, name))}
+          />
+        </ClusterRow>
+      </div>
     </div>
   );
 };

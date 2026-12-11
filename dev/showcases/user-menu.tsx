@@ -59,6 +59,21 @@ export const UserMenuShowcase: Component = () => {
           </EndClusterRow>
         </div>
       </div>
+
+      <div class="example-group">
+        <h3>With a footer line (e.g. the app's version, below Sign out)</h3>
+        <div class="user-menu-demo">
+          <EndClusterRow>
+            <UserMenu
+              user={{ name: "Grace Hopper", email: "grace@example.com" }}
+              items={SETTINGS}
+              footer={<span>ui v1.4.0 · api v2.0.1</span>}
+              onSignIn={() => {}}
+              onSignOut={() => {}}
+            />
+          </EndClusterRow>
+        </div>
+      </div>
     </div>
   );
 };

@@ -41,11 +41,22 @@
 
 /* Tone matrix — orthogonal to variant. Mirrors the accent/outline/muted
    trio used by the inline button factories in dside-ui. */
-.sui-btn--tone-accent {
+/* The filled tone is lifted to (0,2,0), as `--pill` is: the theme's own
+   `.sui-btn` rule sits at (0,1,0) and is injected after this file, so at
+   (0,1,0) the fill lost to the theme's elevated background and the tone read
+   as a plain button. Hover stays filled (a shade darker, as `--primary`
+   does), because a picked chip that turns into a tint under the pointer reads
+   as unpicked; (0,4,0) beats the theme's `.sui-btn:hover:not(:disabled)`. */
+.sui-btn.sui-btn--tone-accent {
   border: 1px solid var(--sui-accent);
   background: var(--sui-accent);
   color: var(--sui-bg-deep, #001018);
   font-weight: 500;
+}
+.sui-btn.sui-btn--tone-accent:hover:not(:disabled) {
+  border-color: var(--sui-accent-dim);
+  background: var(--sui-accent-dim);
+  color: var(--sui-on-accent, #ffffff);
 }
 .sui-btn--tone-outline {
   border: 1px solid var(--sui-accent);
@@ -75,6 +86,28 @@
   display: inline-flex;
   align-items: center;
   gap: inherit;
+}
+
+/* fill: the content span takes the button's whole width, left-aligned, so a
+   grid or a growing bar inside it gets real width (a `1fr` track in a
+   shrink-wrapped span resolves to 0px). RowToggleButton bakes it. */
+.sui-btn--fill .sui-btn__content {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* fill, one step down: the content span is a flex container, so its child
+   (a grid, a bar) is a flex item that shrinks to its content by default. Let
+   it grow to the span's width, or a `1fr` track inside it still resolves to
+   0px (measured on BreakdownRow: 180px 0px 120px 56px before, 180px 1240px
+   120px 56px after). */
+.sui-btn--fill > .sui-btn__content > * {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* Loading state */
@@ -109,6 +142,10 @@
    chosen. */
 .sui-btn.sui-btn--plain-label {
   display: block;
+  /* A name in a column as wide as its dial (MutationDial) must shrink and let
+     its EllipsisLabel cut it short, not push the column wider. */
+  min-width: 0;
+  max-width: 100%;
   padding: 0;
   border: none;
   background: none;
@@ -139,9 +176,63 @@
   text-decoration: line-through;
 }
 
+/* A name that draws its own per-line strike (`StruckNameText`, MutationDial,
+   owner 2026-12-03) needs no second line from the button. */
+.sui-btn.sui-btn--plain-label[data-struck]:has([data-name-strike]) {
+  text-decoration: none;
+}
+
 /* Pressed: a mouse press (`:active`) and a hotkey press (`data-hotkey-flash`,
    ~150ms, set by HotkeyButton) look the same. */
 .sui-btn:active:not(:disabled),
 .sui-btn[data-hotkey-flash] {
   filter: brightness(0.85);
+}
+
+/* ── A column that passes the pointer to its cover button ─────────────────
+   `ColumnToggleButton` (the approved payroll prototype, owner 2026-12-02)
+   covers its column BEHIND the content (`z-index: -1` in the column's own
+   stacking context). The column takes no pointer itself, so a press on its
+   text falls through to the cover; its own controls take the pointer back,
+   and so does any element marked `data-takes-pointer` (a slider's drag
+   surface). A READ-ONLY slider has no drag to protect, so its thumb and its
+   track pass a press through to the cover too. `CardSelectButton` does the same for a whole card.
+   Hover on the cover lights the whole column. */
+[data-pass-through] {
+  pointer-events: none;
+  isolation: isolate;
+}
+
+[data-pass-through]
+  :is(button, input, select, textarea, a, [role="slider"]:not([aria-readonly="true"]), [data-takes-pointer]) {
+  pointer-events: auto;
+}
+
+.sui-btn--cover:hover:not(:disabled) {
+  background: rgba(var(--sui-accent-rgb), 0.07);
+}
+
+.sui-btn--cover:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}
+
+/* A GROUP column's toggle (`ColumnToggleButton`, group look 9, prototype v179,
+   owner 2026-12-03): hover and keyboard focus fill nothing. Only the folder
+   tab round the chevron lights up, a step lighter and brighter than at rest
+   (Layout `ClosedFolderTabBox` / `OpenFolderTabBox` read these two custom
+   properties). The whole column still opens the group on a press. */
+.sui-btn--column-toggle:hover:not(:disabled),
+.sui-btn--column-toggle:focus-visible {
+  background: transparent;
+  outline: none;
+}
+
+.sui-btn--column-toggle:is(:hover, :focus-visible):not(:disabled) {
+  --sui-folder-tab-bg: linear-gradient(
+      rgba(var(--sui-accent-rgb), 0.18),
+      rgba(var(--sui-accent-rgb), 0.18)
+    ),
+    var(--sui-bg-elevated);
+  --sui-folder-tab-border: rgba(var(--sui-accent-rgb), 0.95);
 }

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
 import { BottomSheet } from "./index";
@@ -19,6 +21,22 @@ describe("BottomSheet", () => {
       </BottomSheet>
     ));
     expect(queryByText("sheet body content")).toBeTruthy();
+  });
+
+  it("fill adds the fill class to the sheet; the default does not", () => {
+    const { container } = render(() => (
+      <>
+        <BottomSheet open onClose={() => {}} fill label="filled">
+          <span>a</span>
+        </BottomSheet>
+        <BottomSheet open onClose={() => {}} label="fitted">
+          <span>b</span>
+        </BottomSheet>
+      </>
+    ));
+    const [filled, fitted] = Array.from(container.querySelectorAll(".sui-bottom-sheet"));
+    expect(filled.classList.contains("sui-bottom-sheet--fill")).toBe(true);
+    expect(fitted.classList.contains("sui-bottom-sheet--fill")).toBe(false);
   });
 
   it("fires onClose when the grabber is clicked", () => {
@@ -79,5 +97,34 @@ describe("BottomSheet", () => {
     ));
     const dialog = container.querySelector('[role="dialog"]')!;
     expect(dialog.getAttribute("aria-label")).toBe("Filter options");
+  });
+
+  it("hides the closed sheet, so a container that does not clip never shows its grabber", () => {
+    const css = readFileSync(join(__dirname, "BottomSheet.css"), "utf8");
+    const rule = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf("}", css.indexOf(`${sel} {`)));
+    expect(rule(".sui-bottom-sheet")).toMatch(/visibility:\s*hidden/);
+    expect(rule(".sui-bottom-sheet--open")).toMatch(/visibility:\s*visible/);
+  });
+
+  const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r(undefined)));
+
+  it("focuses the body's first field on open", async () => {
+    const { getByPlaceholderText } = render(() => (
+      <BottomSheet open onClose={() => {}}>
+        <input placeholder="filter" />
+      </BottomSheet>
+    ));
+    await nextFrame();
+    expect(document.activeElement).toBe(getByPlaceholderText("filter"));
+  });
+
+  it('with initialFocus="container", focuses the body, not its field', async () => {
+    const { container } = render(() => (
+      <BottomSheet open onClose={() => {}} initialFocus="container">
+        <input placeholder="filter" />
+      </BottomSheet>
+    ));
+    await nextFrame();
+    expect(document.activeElement).toBe(container.querySelector(".sui-bottom-sheet__body"));
   });
 });

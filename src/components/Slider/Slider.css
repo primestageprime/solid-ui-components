@@ -79,6 +79,42 @@
 
 .sui-slider__field:hover:not([data-disabled]) {
   border-color: var(--sui-border);
+  /* Press to type: the tint says the figure is a control (the payroll
+     role-card mockup, 2026-11-30). */
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+/* A value outside its slider's range, typed there. */
+.sui-slider__field[data-tone="warning"] {
+  color: var(--sui-warning);
+}
+
+/* The big amount under a dial. */
+.sui-slider__field[data-size="lg"],
+.sui-slider__field[data-size="lg"] .sui-slider__value {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.sui-slider__field[data-size="lg"] {
+  padding: 2px 4px;
+}
+
+/* A dial card's total (`size="total"`): the same figure as `DialTotalText`
+   — 14px bold, 6px in from each side — in an 18px box, its 1px border
+   inside the box. */
+.sui-slider__field[data-size="total"],
+.sui-slider__field[data-size="total"] .sui-slider__value {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.sui-slider__field[data-size="total"] {
+  box-sizing: border-box;
+  height: 18px;
+  padding: 0 5px;
+  align-items: center;
 }
 
 .sui-slider__field:focus-within {

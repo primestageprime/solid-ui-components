@@ -20,9 +20,12 @@
    duration + optional badge), rendered as either a <div> OR a semantic <a>
    link (href). Layout's Row is div-only so it can't express the link case;
    kept as-is (own-content + anchor duality). */
+/* Baseline, not center: the title (1.125rem), the mono range and duration
+   (0.875rem) and the asset chip (0.75rem) differ in size, and centring lines up
+   their middles, so the bottoms of the letters step up and down. */
 .sui-titled-time-range-header__main {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
   min-width: 0;
   flex-wrap: wrap;
@@ -39,6 +42,7 @@
 .sui-titled-time-range-header__badge {
   display: inline-flex;
   align-items: center;
+  align-self: center;
 }
 
 /* Matches the typography the old composed NowrapBody (`.text--body`)
@@ -55,6 +59,7 @@
 }
 
 .sui-titled-time-range-header__duration {
+  font-family: monospace;
   color: var(--sui-accent);
   font-size: 0.875rem;
   font-weight: 500;
@@ -68,6 +73,7 @@
   border-radius: 4px;
   font-family: monospace;
   font-size: 0.75rem;
+  line-height: 1;
   color: var(--sui-text-secondary);
   white-space: nowrap;
 }
@@ -84,4 +90,10 @@
 
 .sui-titled-time-range-header__link:hover .sui-titled-time-range-header__title {
   text-decoration: underline;
+}
+
+/* The action (a pin star, a button) sits in the top-right corner, not centred
+   on a header whose content line has wrapped onto two lines. */
+.sui-titled-time-range-header__action {
+  align-self: flex-start;
 }

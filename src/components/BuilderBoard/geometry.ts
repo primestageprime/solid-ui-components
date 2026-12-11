@@ -30,6 +30,8 @@ import {
   NATURAL_GAUGE_WIDTH,
   VIEW_HEIGHT as GAUGE_VIEW_HEIGHT,
 } from "../RateGauge/geometry";
+// Data import: a dial card's stated rows, for the bottom half's floor.
+import { STRIP_DIAL_BOTTOM, stripDialTop } from "../MutationSliders/stripRows";
 
 /** The Stack/Row/Grid gap steps, in px, as `Layout.css` states them.
  *  `builderBoard.test.ts` reads the stylesheet and asserts these agree with
@@ -55,6 +57,44 @@ export const RAIL_WIDTH_PX: Readonly<Record<RailWidth, number>> = {
   gauge: NATURAL_GAUGE_WIDTH,
 };
 
+// ── The split between the halves (split layout) ─────────────────────────
+//
+// The bottom half (C changes + D rail) takes 46% of the column less its one
+// `sm` gutter, and never less than `LOWER_HALF_FLOOR`; the top half (A over
+// B) takes the rest (the approved payroll prototype, version 82, owner
+// 2026-12-02 — every builder tab, because the board is shared). The board
+// never scrolls: the bottom half ends at the board's bottom edge.
+
+/** The bottom half's share of the column, less the gutter. */
+export const LOWER_HALF_SHARE = 0.46;
+
+/** A dial card's stated rows with a two-line name (MutationSliders/
+ *  stripRows.ts): 57px above the dial and 75px under it. */
+export const DIAL_CARD_ROWS = stripDialTop(2) + STRIP_DIAL_BOTTOM;
+
+/** The changes panel's own chrome around the dial strip: its header row,
+ *  gaps, padding and borders, and the C card's. */
+export const CHANGES_PANEL_CHROME = 96;
+
+/** The dial a card keeps at the floor: 156px, so the floor stays 384px
+ *  when the head-count row grew to 20px (2026-12-02). */
+export const FLOOR_DIAL_HEIGHT = 156;
+
+/**
+ * The bottom half's floor, in px: 384 — a dial card's rows (132) plus the
+ * dial it keeps (156) plus the panel's chrome (96). Below it, the payroll
+ * dials are too short to drag.
+ */
+export const LOWER_HALF_FLOOR =
+  DIAL_CARD_ROWS + FLOOR_DIAL_HEIGHT + CHANGES_PANEL_CHROME;
+
+/** The bottom half's height for a column `height` px tall. */
+export const lowerHalfHeight = (height: number): number =>
+  Math.max(LOWER_HALF_FLOOR, LOWER_HALF_SHARE * (height - HALF_GUTTER));
+
+/** The same rule as CSS, for the bottom half's box: the column is `100%`. */
+export const LOWER_HALF_CSS_HEIGHT = `max(${LOWER_HALF_FLOOR}px, calc((100% - ${HALF_GUTTER}px) * ${LOWER_HALF_SHARE}))`;
+
 /** A viewport the frame is asked to fill, in px. */
 export interface Viewport {
   readonly width: number;
@@ -77,9 +117,9 @@ export type BuilderBoardRects = Readonly<Record<PanelId, Rect>>;
 /**
  * The four rects, derived exactly as the flex/grid layout resolves them:
  *
- *   • the column splits its height into two equal halves around one `sm`
- *     gutter (`HalfFillColumn` is `flex: 1 1 0`, so the split ignores
- *     content);
+ *   • the column splits its height around one `sm` gutter: the bottom half
+ *     is `lowerHalfHeight` (46%, at least `LOWER_HALF_FLOOR`) and the top
+ *     half (`flex: 1 1 0`, so the split ignores content) takes the rest;
  *   • the top half splits again into A over B around one `xs` gutter;
  *   • the bottom half is a `minmax(0, 1fr)` pane track beside a rail track
  *     stated at the rail token's width, around one `sm` gutter.
@@ -92,16 +132,17 @@ export const builderBoardRects = (
   viewport: Viewport,
   rail: RailWidth = "gauge",
 ): BuilderBoardRects => {
-  const half = (viewport.height - HALF_GUTTER) / 2;
-  const chart = (half - PAIR_GUTTER) / 2;
+  const lower = lowerHalfHeight(viewport.height);
+  const upper = viewport.height - HALF_GUTTER - lower;
+  const chart = (upper - PAIR_GUTTER) / 2;
   const railWidth = RAIL_WIDTH_PX[rail];
   const paneWidth = viewport.width - railWidth - HALF_GUTTER;
-  const bottomY = half + HALF_GUTTER;
+  const bottomY = upper + HALF_GUTTER;
   return {
     a: { x: 0, y: 0, width: viewport.width, height: chart },
     b: { x: 0, y: chart + PAIR_GUTTER, width: viewport.width, height: chart },
-    c: { x: 0, y: bottomY, width: paneWidth, height: half },
-    d: { x: paneWidth + HALF_GUTTER, y: bottomY, width: railWidth, height: half },
+    c: { x: 0, y: bottomY, width: paneWidth, height: lower },
+    d: { x: paneWidth + HALF_GUTTER, y: bottomY, width: railWidth, height: lower },
   };
 };
 

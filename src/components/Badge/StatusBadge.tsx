@@ -4,7 +4,7 @@
 // StatusBadge — Atomic (Depth 1)
 // Tags: shows:badge, shows:status, does:view, data:enum, role:inline
 // Owns CSS (StatusBadge.css), no component imports.
-// Compliance-themed status badge with 5 variants.
+// Compliance-themed status badge with 6 variants.
 // When href is provided, renders as an anchor tag.
 // ============================================
 import {
@@ -21,7 +21,9 @@ export type StatusBadgeVariant =
   | "violation"
   | "warning"
   | "pending"
-  | "info";
+  | "info"
+  /** Grey: a state that is neither good nor bad (e.g. not fetched yet). */
+  | "neutral";
 export type StatusBadgeSize = "sm" | "md";
 
 export interface StatusBadgeProps extends JSX.HTMLAttributes<HTMLSpanElement> {

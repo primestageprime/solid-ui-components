@@ -60,10 +60,12 @@ export interface SegmentedControlProps
   /**
    * Segment size. `"md"` (default) is the form-control size. `"xs"` is the
    * chart-furniture size — 10px type on a 3px pad, for a switch that lives
-   * inside a chart's axis chrome (ScrubChart's y-axis mode switch). A
+   * inside a chart's axis chrome (ScrubChart's y-axis mode switch). `"sm"`
+   * is the toolbar size — a 28px pill with an even 2px inset around its
+   * segments, centred in its row, for a lens in a page's sub-header. A
    * presentational override: curry it with `createSegmentedControl`.
    */
-  size?: "md" | "xs";
+  size?: "md" | "sm" | "xs";
   /**
    * Makes every segment removable: each one grows a × that fires this with the
    * segment's value. Omit and no segment carries one — the control is a pure
@@ -104,6 +106,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
     const cl = ["sui-segmented"];
     if (local.disabled) cl.push("sui-segmented--disabled");
     if (local.size === "xs") cl.push("sui-segmented--xs");
+    if (local.size === "sm") cl.push("sui-segmented--sm");
     if (local.class) cl.push(local.class);
     return cl.join(" ");
   };
