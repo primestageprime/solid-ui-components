@@ -73,7 +73,50 @@
 .sui-lane-chart__bar--unmatched {
   fill: var(--sui-warning);
 }
+/* A replay (laneReplay.ts) moves these with a FLIP transform from their own
+   top-left corner. */
+.sui-lane-chart__slot,
+.sui-lane-chart__part,
+.sui-lane-chart__bar {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
 .sui-lane-chart__hot {
   stroke: var(--sui-accent);
   stroke-width: 1.5;
+}
+/* Hover preview: payment marks outside `previewKeys` dim. The opacity change
+   fades only when motion is allowed, and takes no room. */
+.sui-lane-chart__dim {
+  opacity: 0.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sui-lane-chart__bar,
+  .sui-lane-chart__part {
+    transition: opacity 120ms ease;
+  }
+}
+/* A ghost slot: an empty dashed outline in accent, with no fill, so it reads
+   apart from a missing slot (red hatch). It never takes the pointer. */
+.sui-lane-chart__ghost {
+  pointer-events: none;
+}
+.sui-lane-chart__ghost--slot {
+  fill: none;
+  stroke: var(--sui-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+/* A ghost payment: the accent at low strength, so it reads as "would be"
+   beside the solid payments it stacks on. */
+.sui-lane-chart__ghost--part {
+  fill: var(--sui-accent);
+  fill-opacity: 0.25;
+  stroke: var(--sui-accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+.sui-lane-chart__ghost--bar {
+  fill: var(--sui-accent);
+  opacity: 0.7;
 }

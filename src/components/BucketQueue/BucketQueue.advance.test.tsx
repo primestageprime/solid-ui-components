@@ -212,3 +212,26 @@ describe("BucketQueue — triage advance", () => {
     expect(rowFor(container, "1").getAttribute("tabindex")).toBe("-1");
   });
 });
+
+describe("BucketQueue — followSelection={false}", () => {
+  it("never calls onSelect when the selected item moves; the row stays selected", () => {
+    const [items, setItems] = createSignal<Item[]>(inA("1", "2", "3"));
+    const selectCalls: (string | null)[] = [];
+    render(() => (
+      <BucketQueue<Item>
+        buckets={BUCKETS}
+        items={items()}
+        bucketOf={(i) => i.bucket}
+        keyOf={(i) => i.id}
+        renderItem={(i) => <span>{i.id}</span>}
+        height={600}
+        selectedKey="2"
+        followSelection={false}
+        onSelect={(key) => selectCalls.push(key)}
+      />
+    ));
+    setItems((rows) => rows.map((r) => (r.id === "2" ? { ...r, bucket: "b" } : r)));
+    expect(selectCalls).toEqual([]);
+    expect(document.querySelector('[aria-selected="true"], [data-selected="true"]')?.textContent).toContain("2");
+  });
+});

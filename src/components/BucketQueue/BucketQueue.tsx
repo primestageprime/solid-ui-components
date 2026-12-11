@@ -308,6 +308,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
       const selectedKey = props.selectedKey;
       const onSelect = props.onSelect;
       if (selectedKey == null || onSelect == null) return;
+      if (props.followSelection === false) return;
       const moved = find((m) => m.key === selectedKey, moves);
       if (!moved) return;
       const advance = advanceSelection({

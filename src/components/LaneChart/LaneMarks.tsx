@@ -9,13 +9,14 @@
 // names, the Unmatched lane's month boxes (the lane is left out while it is
 // empty, see `showsUnmatched`), each config lane's slots (one
 // layer per payment), catch-up links and payment bars. The data comes in
-// already scaled (see `scaleLanes`). Colours come from LaneChart.css; the
+// already stacked and scaled (see `stackLanes`, `scaleLanes`). Colours come from LaneChart.css; the
 // late layers and the missing slots fill from the two pattern ids the
 // caller defines. A hover on a bar or a layer calls `onHover` with its key,
 // and with null on leave. The mark whose key is `hotKey` gets an accent edge.
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import "./LaneChart.css";
+import { filter } from "../../fn";
 import {
 	LANE_HEAD_HEIGHT,
 	LANE_LINE_HEIGHT,
@@ -25,7 +26,8 @@ import {
 	laneNameLines,
 	laneY,
 } from "./laneGeometry";
-import type { LaneBar, LaneChartData, LaneSlot } from "./types";
+import { LANE_SLOT_FLOOR } from "./laneStack";
+import type { LaneBar, LaneChartData, LaneGhostSlot, LaneSlot } from "./types";
 
 export interface LaneMarksProps {
 	/** The scaled data. */
@@ -40,25 +42,48 @@ export interface LaneMarksProps {
 	readonly dotsId: string;
 	readonly hotKey?: string;
 	readonly onHover?: (key: string | null) => void;
+	/** Keys that stay lit; every other payment mark dims. Unset: no dim. */
+	readonly previewKeys?: ReadonlySet<string>;
+	/** Ghost slots, already scaled to the px track. */
+	readonly ghosts?: readonly LaneGhostSlot[];
 }
 
 const hotClass = (on: boolean): string => (on ? " sui-lane-chart__hot" : "");
+
+/** The dim class for a payment mark: dim when a preview is set and the mark is outside it and is not the hot mark. */
+const dimClass = (
+	key: string,
+	preview: ReadonlySet<string> | undefined,
+	hotKey: string | undefined,
+): string =>
+	preview && !preview.has(key) && key !== hotKey ? " sui-lane-chart__dim" : "";
 
 /** A slot's outline state: missing wins over late; open is the default. */
 const slotState = (s: LaneSlot): "missing" | "late" | "open" =>
 	s.missing ? "missing" : s.late ? "late" : "open";
 
+/** A slot's floor. Stacked data (`stackLanes`) sets every one. */
+const floorOf = (s: LaneSlot): number => s.bottom ?? LANE_SLOT_FLOOR;
+
+/** Where a ghost's bottom edge sits, from the lane floor; null when its `slot` is out of range. */
+const ghostFloor = (slots: readonly LaneSlot[], g: LaneGhostSlot): number | null => {
+	if (g.slot === undefined) return g.bottom ?? LANE_SLOT_FLOOR;
+	const s = slots[g.slot];
+	return s === undefined ? null : floorOf(s) + (g.bottom ?? 0);
+};
+
 const Bars: Component<{
 	row: LaneRow;
 	bars: readonly LaneBar[];
 	hotKey?: string;
+	previewKeys?: ReadonlySet<string>;
 	onHover?: (key: string | null) => void;
 }> = (props) => (
 	<For each={props.bars}>
 		{(b) => (
 			// biome-ignore lint/a11y/noStaticElementInteractions: hover only mirrors the payments pane, which is the keyboard path; the mark is not a control.
 			<rect
-				class={`sui-lane-chart__bar sui-lane-chart__bar--${b.kind}${hotClass(props.hotKey === b.key)}`}
+				class={`sui-lane-chart__bar sui-lane-chart__bar--${b.kind}${hotClass(props.hotKey === b.key)}${dimClass(b.key, props.previewKeys, props.hotKey)}`}
 				data-key={b.key}
 				x={b.x}
 				y={laneY(props.row, b.bottom, b.height)}
@@ -174,20 +199,22 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 					row={unRow()}
 					bars={props.data.unmatched.bars}
 					hotKey={props.hotKey}
+					previewKeys={props.previewKeys}
 					onHover={props.onHover}
 				/>
 			</Show>
 			<For each={props.data.lanes}>
 				{(l, i) => (
-					<g>
+					<g class="sui-lane-chart__lane">
 						<LaneLabel row={laneRow(i())} name={l.name} sub={l.sub} />
 						<For each={l.slots}>
-							{(s) => (
+							{(s, j) => (
 								<g>
 									<rect
 										class={`sui-lane-chart__slot sui-lane-chart__slot--${slotState(s)}`}
+										data-slot={`${i()}:${j()}`}
 										x={s.x}
-										y={laneY(laneRow(i()), s.bottom, s.height)}
+										y={laneY(laneRow(i()), floorOf(s), s.height)}
 										width={s.width}
 										height={s.height}
 										rx={3}
@@ -199,10 +226,10 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 										{(p) => (
 											// biome-ignore lint/a11y/noStaticElementInteractions: hover only mirrors the payments pane, which is the keyboard path; the mark is not a control.
 											<rect
-												class={`sui-lane-chart__part sui-lane-chart__part--${p.kind}${hotClass(props.hotKey === p.key)}`}
+												class={`sui-lane-chart__part sui-lane-chart__part--${p.kind}${hotClass(props.hotKey === p.key)}${dimClass(p.key, props.previewKeys, props.hotKey)}`}
 												data-key={p.key}
 												x={s.x}
-												y={laneY(laneRow(i()), s.bottom + p.bottom, p.height)}
+												y={laneY(laneRow(i()), floorOf(s) + p.bottom, p.height)}
 												width={s.width}
 												height={p.height}
 												fill={
@@ -227,10 +254,24 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 								/>
 							)}
 						</For>
+						<For each={filter((g: LaneGhostSlot) => g.lane === i() && ghostFloor(l.slots, g) !== null, props.ghosts ?? [])}>
+							{(g) => (
+								<rect
+									class={`sui-lane-chart__ghost sui-lane-chart__ghost--${g.kind ?? "slot"}`}
+									data-ghost={`${i()}`}
+									x={g.x}
+									y={laneY(laneRow(i()), ghostFloor(l.slots, g) ?? 0, g.height)}
+									width={g.width}
+									height={Math.max(1, g.height)}
+									rx={g.kind === "bar" ? 0 : 3}
+								/>
+							)}
+						</For>
 						<Bars
 							row={laneRow(i())}
 							bars={l.bars}
 							hotKey={props.hotKey}
+							previewKeys={props.previewKeys}
 							onHover={props.onHover}
 						/>
 					</g>
