@@ -99,6 +99,9 @@ export interface ManualProjectionCardRailProps {
 	/** The key of the open group. */
 	readonly currentKey?: string;
 	readonly onPick: (key: string) => void;
+	/** Default `true`. `false` keeps the open group selected when it moves to
+	 *  another section; `onPick` then fires only for a click or Enter. */
+	readonly followSelection?: boolean;
 }
 
 /** The rail with each group drawn as a `ManualRailCard`. Selection, sections
@@ -120,6 +123,7 @@ export const ManualProjectionCardRail: Component<
 		bucketOf={(i) => i.section}
 		keyOf={(i) => i.key}
 		selectedKey={props.currentKey}
+		followSelection={props.followSelection}
 		onSelect={(key) => {
 			const item = find(
 				(i: ManualRailCardItem) => i.key === key,
