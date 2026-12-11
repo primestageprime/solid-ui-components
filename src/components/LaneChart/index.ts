@@ -20,6 +20,14 @@ export {
 	showsUnmatched,
 } from "./laneGeometry";
 export type { LaneRow } from "./laneGeometry";
+export {
+	LANE_SLOT_FLOOR,
+	LANE_SLOT_GAP,
+	LANE_TOP_ROOM,
+	stackFloors,
+	stackLane,
+	stackLanes,
+} from "./laneStack";
 export type {
 	Lane,
 	LaneBar,

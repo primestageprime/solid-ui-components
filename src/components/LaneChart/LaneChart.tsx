@@ -13,8 +13,10 @@
 // No SUI mark draws this: SlotTrack has one height per track and three
 // states, SpanLanes packs rows with one bar height, TickSeries has one tick
 // length. So LaneMarks (Depth 1) draws the raw SVG. The consumer computes
-// every position (see ./types.ts for the units); this component only fits
-// the track to its panel. It measures the panel on mount and on resize
+// every position (see ./types.ts for the units) but one: a slot with no
+// `bottom` is stacked over the earlier slots its window overlaps, and its
+// lane grows to fit (./laneStack.ts). Then the chart fits the track to its
+// panel. It measures the panel on mount and on resize
 // (observeSize) and scales the x positions, so every month shows.
 //
 // No CSS of its own: LaneChart.css belongs to LaneMarks. Composes Chart
@@ -40,6 +42,7 @@ import {
 	scaleLanes,
 } from "./laneGeometry";
 import { LaneDotsPattern, LaneMarks } from "./LaneMarks";
+import { stackLanes } from "./laneStack";
 import type { LaneChartData } from "./types";
 
 export interface LaneChartProps {
@@ -65,8 +68,9 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 			observeSize(box, (size) => size.width > 0 && setBoxWidth(size.width)),
 		);
 	});
+	const stacked = createMemo(() => stackLanes(props.data));
 	const data = createMemo(() =>
-		scaleLanes(props.data, laneScale(props.data.trackWidth, boxWidth())),
+		scaleLanes(stacked(), laneScale(props.data.trackWidth, boxWidth())),
 	);
 	const rows = createMemo(() => laneRows(data()));
 	const height = () => laneChartHeight(rows());

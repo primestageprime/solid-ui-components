@@ -105,14 +105,17 @@ export const laneLabelHeight = (lines: number): number =>
 export const showsUnmatched = (u: LaneUnmatched): boolean =>
 	u.bars.length > 0 || u.boxes.length > 0;
 
-/** The rows: the Unmatched lane first (0 high when it does not draw), then one per config
+/** The rows (of stacked data, see `stackLanes`): the Unmatched lane first (0 high when it does not draw), then one per config
  *  lane, each at least as tall as its wrapped label. */
 export const laneRows = (c: LaneChartData): LaneRow[] => {
 	const heights = [
 		showsUnmatched(c.unmatched) ? c.unmatched.height : 0,
 		...map(
 			(l: Lane) =>
-				Math.max(l.height, laneLabelHeight(laneNameLines(l.name).length)),
+				Math.max(
+					l.height ?? 0,
+					laneLabelHeight(laneNameLines(l.name).length),
+				),
 			c.lanes,
 		),
 	];

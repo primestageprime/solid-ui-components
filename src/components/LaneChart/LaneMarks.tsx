@@ -9,7 +9,7 @@
 // names, the Unmatched lane's month boxes (the lane is left out while it is
 // empty, see `showsUnmatched`), each config lane's slots (one
 // layer per payment), catch-up links and payment bars. The data comes in
-// already scaled (see `scaleLanes`). Colours come from LaneChart.css; the
+// already stacked and scaled (see `stackLanes`, `scaleLanes`). Colours come from LaneChart.css; the
 // late layers and the missing slots fill from the two pattern ids the
 // caller defines. A hover on a bar or a layer calls `onHover` with its key,
 // and with null on leave. The mark whose key is `hotKey` gets an accent edge.
@@ -25,6 +25,7 @@ import {
 	laneNameLines,
 	laneY,
 } from "./laneGeometry";
+import { LANE_SLOT_FLOOR } from "./laneStack";
 import type { LaneBar, LaneChartData, LaneSlot } from "./types";
 
 export interface LaneMarksProps {
@@ -47,6 +48,9 @@ const hotClass = (on: boolean): string => (on ? " sui-lane-chart__hot" : "");
 /** A slot's outline state: missing wins over late; open is the default. */
 const slotState = (s: LaneSlot): "missing" | "late" | "open" =>
 	s.missing ? "missing" : s.late ? "late" : "open";
+
+/** A slot's floor. Stacked data (`stackLanes`) sets every one. */
+const floorOf = (s: LaneSlot): number => s.bottom ?? LANE_SLOT_FLOOR;
 
 const Bars: Component<{
 	row: LaneRow;
@@ -187,7 +191,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 									<rect
 										class={`sui-lane-chart__slot sui-lane-chart__slot--${slotState(s)}`}
 										x={s.x}
-										y={laneY(laneRow(i()), s.bottom, s.height)}
+										y={laneY(laneRow(i()), floorOf(s), s.height)}
 										width={s.width}
 										height={s.height}
 										rx={3}
@@ -202,7 +206,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 												class={`sui-lane-chart__part sui-lane-chart__part--${p.kind}${hotClass(props.hotKey === p.key)}`}
 												data-key={p.key}
 												x={s.x}
-												y={laneY(laneRow(i()), s.bottom + p.bottom, p.height)}
+												y={laneY(laneRow(i()), floorOf(s) + p.bottom, p.height)}
 												width={s.width}
 												height={p.height}
 												fill={
