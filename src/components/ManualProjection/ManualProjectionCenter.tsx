@@ -17,6 +17,7 @@
 // SmallOutlinedButton, MutedEmptyState, Layout variants and Text variants.
 // ============================================
 import { type Component, For, Show } from "solid-js";
+import { findIndex } from "../../fn";
 import { SmStatusBadge } from "../Badge";
 import { IconOnlyButton, SmallButton, SmallOutlinedButton } from "../Button";
 import { MutedEmptyState, SuccessAlert, WarningAlert } from "../Feedback";
@@ -166,7 +167,7 @@ export const ManualSuggestionCards: Component<{
 				<For each={props.items}>
 					{(s) => {
 						const picked = (): number | null => {
-							const i = s.options?.findIndex((o) => o.key === s.picked) ?? -1;
+							const i = findIndex((o: { key: string }) => o.key === s.picked, s.options ?? []);
 							return i < 0 ? null : i;
 						};
 						return (

@@ -16,6 +16,7 @@
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import "./LaneChart.css";
+import { filter } from "../../fn";
 import {
 	LANE_HEAD_HEIGHT,
 	LANE_LINE_HEIGHT,
@@ -253,7 +254,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 								/>
 							)}
 						</For>
-						<For each={props.ghosts?.filter((g) => g.lane === i() && ghostFloor(l.slots, g) !== null)}>
+						<For each={filter((g: LaneGhostSlot) => g.lane === i() && ghostFloor(l.slots, g) !== null, props.ghosts ?? [])}>
 							{(g) => (
 								<rect
 									class={`sui-lane-chart__ghost sui-lane-chart__ghost--${g.kind ?? "slot"}`}

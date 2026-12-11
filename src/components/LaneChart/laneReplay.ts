@@ -8,10 +8,10 @@
 // every 200ms, each move 360ms in-out. Without `Element.animate` (jsdom) or
 // under `prefers-reduced-motion`, nothing moves: the marks are already at
 // their end state, which the DOM always holds.
-import { filter, map } from "../../fn";
+import { filter, flatMap, map, sortBy } from "../../fn";
 import { type LaneRow, laneY } from "./laneGeometry";
 import { LANE_SLOT_FLOOR } from "./laneStack";
-import type { LaneBar, LaneChartData } from "./types";
+import type { Lane, LaneBar, LaneChartData, LaneSlot } from "./types";
 
 /** A mark's box in the chart's plot coordinates, in px. */
 export interface LaneRect {
@@ -104,15 +104,19 @@ export const laneReplayPlan = (
 	focus: string,
 	from: ReadonlyMap<string, LaneRect>,
 ): LaneReplayStep[] => {
-	const lanes = data.lanes.map((l, i) => ({ l, row: rows[i + 1] }));
-	const slots = lanes.flatMap(({ l, row }, i) =>
-		row
-			? l.slots.flatMap((s, j) =>
-					s.group === focus ? [{ s, row, select: `[data-slot=${quoted(`${i}:${j}`)}]` }] : [],
-				)
-			: [],
+	const lanes = map((l: Lane, i: number) => ({ l, row: rows[i + 1] }), data.lanes);
+	const slots = flatMap(
+		({ l, row }: (typeof lanes)[number], i: number) =>
+			row
+				? flatMap(
+						(s: LaneSlot, j: number) =>
+							s.group === focus ? [{ s, row, select: `[data-slot=${quoted(`${i}:${j}`)}]` }] : [],
+						l.slots,
+					)
+				: [],
+		lanes,
 	);
-	const fades = slots.map(({ s, row, select }, n): LaneReplayStep => {
+	const fades = map(({ s, row, select }: (typeof slots)[number], n: number): LaneReplayStep => {
 		const end = {
 			x: s.x,
 			y: laneY(row, s.bottom ?? LANE_SLOT_FLOOR, s.height),
@@ -131,8 +135,8 @@ export const laneReplayPlan = (
 			duration: REPLAY_FADE_MS,
 			easing: OUT,
 		};
-	});
-	const parts = slots.flatMap(({ s, row }) =>
+	}, slots);
+	const parts = flatMap(({ s, row }: (typeof slots)[number]) =>
 		map(
 			(p): Moving => ({
 				select: `.sui-lane-chart__lane .sui-lane-chart__part[data-key=${quoted(p.key)}]`,
@@ -147,8 +151,8 @@ export const laneReplayPlan = (
 			}),
 			s.parts,
 		),
-	);
-	const bars = lanes.flatMap(({ l, row }) =>
+	slots);
+	const bars = flatMap(({ l, row }: (typeof lanes)[number]) =>
 		row
 			? map(
 					(b: LaneBar): Moving => ({
@@ -160,24 +164,24 @@ export const laneReplayPlan = (
 					filter((b: LaneBar) => b.group === focus, l.bars),
 				)
 			: [],
-	);
+	lanes);
 	const moving = filter(
 		(m: Moving) => m.end.width > 0 && m.end.height > 0,
 		[...parts, ...bars],
 	);
 	// One step per payment key, ordered by its leftmost mark.
-	const firstX = moving.reduce<Map<string, number>>((acc, m) => {
-		acc.set(m.key, Math.min(acc.get(m.key) ?? Number.POSITIVE_INFINITY, m.end.x));
-		return acc;
-	}, new Map());
-	const order = [...firstX.entries()]
-		.sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
-		.map(([k]) => k);
-	const stepOf = new Map(order.map((k, i) => [k, i] as const));
+	const firstX = new Map<string, number>();
+	for (const m of moving) {
+		firstX.set(m.key, Math.min(firstX.get(m.key) ?? Number.POSITIVE_INFINITY, m.end.x));
+	}
+	// sortBy is stable: sort by key, then by x, so equal x keeps key order.
+	const byKey = sortBy(([k]: [string, number]) => k, [...firstX.entries()]);
+	const order = map(([k]: [string, number]) => k, sortBy(([, x]: [string, number]) => x, byKey));
+	const stepOf = new Map(map((k: string, i: number) => [k, i] as const, order));
 	const setupEnd =
 		REPLAY_LEAD_MS + (fades.length > 0 ? REPLAY_SETUP_MS : REPLAY_NO_SETUP_MS);
-	const moves = moving.map(
-		(m): LaneReplayStep => ({
+	const moves = map(
+		(m: Moving): LaneReplayStep => ({
 			select: m.select,
 			kind: "move",
 			start: (m.origin !== undefined ? from.get(m.origin) : undefined) ?? floorOf(m.end),
@@ -186,6 +190,7 @@ export const laneReplayPlan = (
 			duration: REPLAY_MOVE_MS,
 			easing: IN_OUT,
 		}),
+		moving,
 	);
 	return [...fades, ...moves];
 };
@@ -213,20 +218,21 @@ export const runLaneReplay = (
 	steps: readonly LaneReplayStep[],
 ): (() => void) => {
 	if (prefersReducedMotion()) return () => {};
-	const animations = steps.flatMap((s) =>
-		Array.from(root.querySelectorAll(s.select)).flatMap((el) =>
-			typeof (el as Element & { animate?: unknown }).animate === "function"
-				? [
-						el.animate(keyframesOf(s), {
-							duration: s.duration,
-							delay: s.delay,
-							easing: s.easing,
-							fill: "backwards",
-						}),
-					]
-				: [],
-		),
-	);
+	const animations: Animation[] = [];
+	for (const s of steps) {
+		for (const el of root.querySelectorAll(s.select)) {
+			if (typeof (el as Element & { animate?: unknown }).animate === "function") {
+				animations.push(
+					el.animate(keyframesOf(s), {
+						duration: s.duration,
+						delay: s.delay,
+						easing: s.easing,
+						fill: "backwards",
+					}),
+				);
+			}
+		}
+	}
 	return () => {
 		for (const a of animations) a.cancel();
 	};

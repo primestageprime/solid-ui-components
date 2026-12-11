@@ -33,6 +33,7 @@ import {
 	onCleanup,
 	onMount,
 } from "solid-js";
+import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Chart } from "../Chart";
 import { HatchPattern } from "../SvgMarks";
@@ -101,12 +102,13 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 	);
 	const ghosts = createMemo(() => {
 		const k = laneScale(props.data.trackWidth, boxWidth());
-		return (props.ghostSlots ?? []).map(
-			(g): LaneGhostSlot => ({
+		return map(
+			(g: LaneGhostSlot): LaneGhostSlot => ({
 				...g,
 				x: g.x * k,
 				width: g.kind === "bar" ? g.width : g.width * k,
 			}),
+			props.ghostSlots ?? [],
 		);
 	});
 	const rows = createMemo(() => laneRows(data()));
