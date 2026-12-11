@@ -66,6 +66,20 @@ describe("LaneChart", () => {
 			expect(container.querySelectorAll(".sui-lane-chart__ghost")).toHaveLength(1);
 			expect(container.querySelectorAll(".sui-lane-chart__slot--missing")).toHaveLength(1);
 		});
+		it("stacks a ghost payment on a slot of the lane and drops one on a slot out of range", () => {
+			const { container } = render(() => (
+				<LaneChart
+					data={LANE_CHART_DATA}
+					ghostSlots={[
+						{ lane: 0, kind: "part", slot: 0, x: 0, width: 5, bottom: 2, height: 4 },
+						{ lane: 0, kind: "bar", slot: 0, x: 1, width: 3, bottom: 2, height: 4 },
+						{ lane: 0, kind: "part", slot: 99, x: 0, width: 5, height: 4 },
+					]}
+				/>
+			));
+			expect(container.querySelectorAll(".sui-lane-chart__ghost--part")).toHaveLength(1);
+			expect(container.querySelectorAll(".sui-lane-chart__ghost--bar")).toHaveLength(1);
+		});
 	});
 
 	describe("replay", () => {

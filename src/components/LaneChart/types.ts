@@ -130,16 +130,25 @@ export interface LaneChartData {
 }
 
 /**
- * A preview slot: a dashed empty outline in lane `lane`, drawn over the lane's
- * own slots. It takes no room: the lane keeps its height. `x` and `width` are
- * in track units, `bottom` and `height` in px, as for `LaneSlot`.
+ * A preview mark in lane `lane`, drawn over the lane's own marks. It takes no
+ * room: the lane keeps its height. `x` and `width` are in track units (a `bar`
+ * width is in px, as for `LaneBar`), `bottom` and `height` in px.
+ *
+ * - `slot` (default): a dashed empty outline, a slot that waits for a payment.
+ * - `part`: a faint filled block, a payment layer stacked in a slot.
+ * - `bar`: a faint tick, a payment on its day.
  */
 export interface LaneGhostSlot {
 	/** The index of the lane in `LaneChartData.lanes`. An index out of range draws nothing. */
 	readonly lane: number;
+	readonly kind?: "slot" | "part" | "bar";
+	/** Stack on this slot of the lane (its index in `Lane.slots`): `bottom` counts from that
+	 *  slot's floor, which SUI sets when it stacks the lane. An index out of range draws nothing. */
+	readonly slot?: number;
 	readonly x: number;
 	readonly width: number;
-	/** From the lane floor. Default: the lane's slot floor. */
+	/** From the floor: the slot's floor when `slot` is set (default 0), else the lane floor
+	 *  (default: the lane's slot floor). */
 	readonly bottom?: number;
 	readonly height: number;
 }

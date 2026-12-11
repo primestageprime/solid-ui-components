@@ -64,6 +64,13 @@ const slotState = (s: LaneSlot): "missing" | "late" | "open" =>
 /** A slot's floor. Stacked data (`stackLanes`) sets every one. */
 const floorOf = (s: LaneSlot): number => s.bottom ?? LANE_SLOT_FLOOR;
 
+/** Where a ghost's bottom edge sits, from the lane floor; null when its `slot` is out of range. */
+const ghostFloor = (slots: readonly LaneSlot[], g: LaneGhostSlot): number | null => {
+	if (g.slot === undefined) return g.bottom ?? LANE_SLOT_FLOOR;
+	const s = slots[g.slot];
+	return s === undefined ? null : floorOf(s) + (g.bottom ?? 0);
+};
+
 const Bars: Component<{
 	row: LaneRow;
 	bars: readonly LaneBar[];
@@ -246,16 +253,16 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 								/>
 							)}
 						</For>
-						<For each={props.ghosts?.filter((g) => g.lane === i())}>
+						<For each={props.ghosts?.filter((g) => g.lane === i() && ghostFloor(l.slots, g) !== null)}>
 							{(g) => (
 								<rect
-									class="sui-lane-chart__ghost"
+									class={`sui-lane-chart__ghost sui-lane-chart__ghost--${g.kind ?? "slot"}`}
 									data-ghost={`${i()}`}
 									x={g.x}
-									y={laneY(laneRow(i()), g.bottom ?? LANE_SLOT_FLOOR, g.height)}
+									y={laneY(laneRow(i()), ghostFloor(l.slots, g) ?? 0, g.height)}
 									width={g.width}
-									height={g.height}
-									rx={3}
+									height={Math.max(1, g.height)}
+									rx={g.kind === "bar" ? 0 : 3}
 								/>
 							)}
 						</For>

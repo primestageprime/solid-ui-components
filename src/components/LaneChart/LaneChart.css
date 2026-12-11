@@ -99,9 +99,24 @@
 /* A ghost slot: an empty dashed outline in accent, with no fill, so it reads
    apart from a missing slot (red hatch). It never takes the pointer. */
 .sui-lane-chart__ghost {
+  pointer-events: none;
+}
+.sui-lane-chart__ghost--slot {
   fill: none;
   stroke: var(--sui-accent);
   stroke-width: 1.5;
   stroke-dasharray: 4 3;
-  pointer-events: none;
+}
+/* A ghost payment: the accent at low strength, so it reads as "would be"
+   beside the solid payments it stacks on. */
+.sui-lane-chart__ghost--part {
+  fill: var(--sui-accent);
+  fill-opacity: 0.25;
+  stroke: var(--sui-accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+.sui-lane-chart__ghost--bar {
+  fill: var(--sui-accent);
+  opacity: 0.7;
 }

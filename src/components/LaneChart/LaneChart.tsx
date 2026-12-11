@@ -102,7 +102,11 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 	const ghosts = createMemo(() => {
 		const k = laneScale(props.data.trackWidth, boxWidth());
 		return (props.ghostSlots ?? []).map(
-			(g): LaneGhostSlot => ({ ...g, x: g.x * k, width: g.width * k }),
+			(g): LaneGhostSlot => ({
+				...g,
+				x: g.x * k,
+				width: g.kind === "bar" ? g.width : g.width * k,
+			}),
 		);
 	});
 	const rows = createMemo(() => laneRows(data()));
