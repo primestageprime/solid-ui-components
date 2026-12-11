@@ -7,7 +7,27 @@
             "type": "command",
             "command": "node scripts/adherence.mjs --banner 2>/dev/null || true",
             "timeout": 30,
-            "statusMessage": "SUI adherence — open items"
+            "statusMessage": "SUI adherence \u2014 open items"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/veronica-context.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/veronica-context.sh\"",
+            "timeout": 5
           }
         ]
       }
