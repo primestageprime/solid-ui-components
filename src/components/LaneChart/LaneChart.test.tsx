@@ -30,6 +30,44 @@ describe("LaneChart", () => {
 		expect(seen).toEqual(["r0p0", null]);
 	});
 
+	describe("preview", () => {
+		const keys = (c: HTMLElement, cls: string): string[] =>
+			[...c.querySelectorAll(`.${cls}`)].map((e) => e.getAttribute("data-key") ?? "");
+		it("dims no mark when previewKeys is unset", () => {
+			const { container } = render(() => <LaneChart data={LANE_CHART_DATA} />);
+			expect(container.querySelectorAll(".sui-lane-chart__dim")).toHaveLength(0);
+		});
+		it("keeps the marks in previewKeys lit and dims the rest", () => {
+			const { container } = render(() => (
+				<LaneChart data={LANE_CHART_DATA} previewKeys={new Set(["r0p0"])} />
+			));
+			const dim = keys(container, "sui-lane-chart__dim");
+			expect(dim.length).toBeGreaterThan(0);
+			expect(dim).not.toContain("r0p0");
+			expect(
+				container.querySelector('[data-key="r0p0"]')?.classList.contains("sui-lane-chart__dim"),
+			).toBe(false);
+		});
+		it("lets hotKey stay lit and edged outside previewKeys", () => {
+			const { container } = render(() => (
+				<LaneChart data={LANE_CHART_DATA} previewKeys={new Set(["r0p0"])} hotKey="r0b0" />
+			));
+			const hot = container.querySelector('[data-key="r0b0"]');
+			expect(hot?.classList.contains("sui-lane-chart__hot")).toBe(true);
+			expect(hot?.classList.contains("sui-lane-chart__dim")).toBe(false);
+		});
+		it("draws ghost slots as dashed outlines apart from missing slots", () => {
+			const { container } = render(() => (
+				<LaneChart
+					data={LANE_CHART_DATA}
+					ghostSlots={[{ lane: 0, x: 10, width: 20, height: 12 }, { lane: 9, x: 0, width: 1, height: 1 }]}
+				/>
+			));
+			expect(container.querySelectorAll(".sui-lane-chart__ghost")).toHaveLength(1);
+			expect(container.querySelectorAll(".sui-lane-chart__slot--missing")).toHaveLength(1);
+		});
+	});
+
 	describe("replay", () => {
 		const grouped: LaneChartData = {
 			...LANE_CHART_DATA,

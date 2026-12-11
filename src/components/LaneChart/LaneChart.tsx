@@ -53,7 +53,7 @@ import {
 	runLaneReplay,
 } from "./laneReplay";
 import { stackLanes } from "./laneStack";
-import type { LaneChartData } from "./types";
+import type { LaneChartData, LaneGhostSlot } from "./types";
 
 export interface LaneChartProps {
 	readonly data: LaneChartData;
@@ -61,6 +61,16 @@ export interface LaneChartProps {
 	readonly hotKey?: string;
 	/** Called with a mark's key on hover, and with null on leave. */
 	readonly onHover?: (key: string | null) => void;
+	/**
+	 * Keys that stay lit while the rest dim (a hover preview). Unset: nothing
+	 * dims. The `hotKey` mark stays lit and edged when both are set.
+	 */
+	readonly previewKeys?: ReadonlySet<string>;
+	/**
+	 * Preview slots drawn as dashed empty outlines, apart from Missing (red
+	 * hatch). They take no room: the chart does not change height.
+	 */
+	readonly ghostSlots?: readonly LaneGhostSlot[];
 	/**
 	 * Replays one config. On each new value, the marks of `focus` move from
 	 * their payment's old Unmatched bar (`origin`) into the config's windows,
@@ -89,6 +99,12 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 	const data = createMemo(() =>
 		scaleLanes(stacked(), laneScale(props.data.trackWidth, boxWidth())),
 	);
+	const ghosts = createMemo(() => {
+		const k = laneScale(props.data.trackWidth, boxWidth());
+		return (props.ghostSlots ?? []).map(
+			(g): LaneGhostSlot => ({ ...g, x: g.x * k, width: g.width * k }),
+		);
+	});
 	const rows = createMemo(() => laneRows(data()));
 	const height = () => laneChartHeight(rows());
 	// The data drawn before the current data: a replay moves marks from its
@@ -144,6 +160,8 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 				hatchId={hatchId}
 				dotsId={dotsId}
 				hotKey={props.hotKey}
+				previewKeys={props.previewKeys}
+				ghosts={ghosts()}
 				onHover={props.onHover}
 			/>
 		</Chart>

@@ -128,3 +128,18 @@ export interface LaneChartData {
 	readonly unmatched: LaneUnmatched;
 	readonly lanes: readonly Lane[];
 }
+
+/**
+ * A preview slot: a dashed empty outline in lane `lane`, drawn over the lane's
+ * own slots. It takes no room: the lane keeps its height. `x` and `width` are
+ * in track units, `bottom` and `height` in px, as for `LaneSlot`.
+ */
+export interface LaneGhostSlot {
+	/** The index of the lane in `LaneChartData.lanes`. An index out of range draws nothing. */
+	readonly lane: number;
+	readonly x: number;
+	readonly width: number;
+	/** From the lane floor. Default: the lane's slot floor. */
+	readonly bottom?: number;
+	readonly height: number;
+}

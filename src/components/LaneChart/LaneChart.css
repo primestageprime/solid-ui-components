@@ -85,3 +85,23 @@
   stroke: var(--sui-accent);
   stroke-width: 1.5;
 }
+/* Hover preview: payment marks outside `previewKeys` dim. The opacity change
+   fades only when motion is allowed, and takes no room. */
+.sui-lane-chart__dim {
+  opacity: 0.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sui-lane-chart__bar,
+  .sui-lane-chart__part {
+    transition: opacity 120ms ease;
+  }
+}
+/* A ghost slot: an empty dashed outline in accent, with no fill, so it reads
+   apart from a missing slot (red hatch). It never takes the pointer. */
+.sui-lane-chart__ghost {
+  fill: none;
+  stroke: var(--sui-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}

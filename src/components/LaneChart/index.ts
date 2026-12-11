@@ -40,6 +40,7 @@ export type {
 	LaneBar,
 	LaneBox,
 	LaneChartData,
+	LaneGhostSlot,
 	LaneGridLine,
 	LaneLink,
 	LaneMarkKind,
