@@ -1,5 +1,5 @@
 import { type Component, createSignal } from "solid-js";
-import { MarkdownEditor } from "../../src/components/Markdown";
+import { Markdown, MarkdownEditor } from "../../src/components/Markdown";
 
 /**
  * MarkdownEditor showcase — closes the showcase gap so the layout-purity
@@ -7,6 +7,20 @@ import { MarkdownEditor } from "../../src/components/Markdown";
  * visually verifiable. The `.sui-markdown` prose + the preview's own scroll
  * stay intrinsic.
  */
+/** The GFM additions: a link, an image, a table, fenced code and strikethrough. */
+const GFM_SAMPLE = `A [relative link](#top), a bare link https://example.com, and ~~struck~~ text.
+
+| Task | State | Minutes |
+|:---|:---:|---:|
+| attach | DONE | 9 |
+| shot | \`wip\` | 12 |
+
+\`\`\`ts
+const shot = await runShot(cmd, poster); // verbatim, **not bold**
+\`\`\`
+
+![a 1x1 pixel](data:image/gif;base64,R0lGODlhAQABAAAAACw=) stays text: only relative or allowed-origin images render.`;
+
 const SAMPLE = `# Markdown Editor
 
 Type on the **left**, see the rendered preview on the **right**.
@@ -25,6 +39,11 @@ export const MarkdownEditorShowcase: Component = () => {
         50/50 split: a monospace textarea beside a live <code>Markdown</code>{" "}
         preview. Two equal columns via the <code>Grid</code> primitive.
       </p>
+
+      <div class="example-group">
+        <h3>Markdown: links, tables, fenced code, strikethrough</h3>
+        <Markdown source={GFM_SAMPLE} />
+      </div>
 
       <div class="example-group">
         <h3>Editable</h3>
