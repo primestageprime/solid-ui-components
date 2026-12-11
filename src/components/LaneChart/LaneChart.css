@@ -96,6 +96,12 @@
     transition: opacity 120ms ease;
   }
 }
+/* A ghost lane (`Lane.ghost`): its name reads as "would be". */
+.sui-lane-chart__name--ghost {
+  fill: var(--sui-accent);
+  opacity: 0.6;
+  font-style: italic;
+}
 /* A ghost slot: an empty dashed outline in accent, with no fill, so it reads
    apart from a missing slot (red hatch). It never takes the pointer. */
 .sui-lane-chart__ghost {

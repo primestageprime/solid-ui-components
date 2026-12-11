@@ -48,6 +48,26 @@ describe("LaneChart", () => {
 				container.querySelector('[data-key="r0p0"]')?.classList.contains("sui-lane-chart__dim"),
 			).toBe(false);
 		});
+		it("edges the marks in previewKeys as it edges the hot mark", () => {
+			const { container } = render(() => (
+				<LaneChart data={LANE_CHART_DATA} previewKeys={new Set(["r0p0"])} />
+			));
+			expect(keys(container, "sui-lane-chart__hot")).toEqual(["r0p0"]);
+		});
+		it("draws a ghost lane's name faint and keeps its row for ghost slots", () => {
+			const data = {
+				...LANE_CHART_DATA,
+				lanes: [...LANE_CHART_DATA.lanes, { name: "One-time", sub: "", height: 40, slots: [], bars: [], links: [], ghost: true }],
+			};
+			const ghost = LANE_CHART_DATA.lanes.length;
+			const { container } = render(() => (
+				<LaneChart data={data} ghostSlots={[{ lane: ghost, kind: "bar", x: 4, width: 3, height: 10 }]} />
+			));
+			const names = [...container.querySelectorAll(".sui-lane-chart__name--ghost")].map((e) => e.textContent);
+			expect(names).toEqual(["One-time"]);
+			expect(container.querySelectorAll(".sui-lane-chart__lane--ghost .sui-lane-chart__name")).toHaveLength(1);
+			expect(container.querySelectorAll(".sui-lane-chart__ghost--bar")).toHaveLength(1);
+		});
 		it("lets hotKey stay lit and edged outside previewKeys", () => {
 			const { container } = render(() => (
 				<LaneChart data={LANE_CHART_DATA} previewKeys={new Set(["r0p0"])} hotKey="r0b0" />

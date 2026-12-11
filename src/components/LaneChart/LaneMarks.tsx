@@ -48,7 +48,9 @@ export interface LaneMarksProps {
 	readonly ghosts?: readonly LaneGhostSlot[];
 }
 
-const hotClass = (on: boolean): string => (on ? " sui-lane-chart__hot" : "");
+/** The accent edge: on the hot mark, and on every mark a preview holds (one highlight for both). */
+const hotClass = (key: string, hotKey: string | undefined, preview: ReadonlySet<string> | undefined): string =>
+	key === hotKey || preview?.has(key) ? " sui-lane-chart__hot" : "";
 
 /** The dim class for a payment mark: dim when a preview is set and the mark is outside it and is not the hot mark. */
 const dimClass = (
@@ -83,7 +85,7 @@ const Bars: Component<{
 		{(b) => (
 			// biome-ignore lint/a11y/noStaticElementInteractions: hover only mirrors the payments pane, which is the keyboard path; the mark is not a control.
 			<rect
-				class={`sui-lane-chart__bar sui-lane-chart__bar--${b.kind}${hotClass(props.hotKey === b.key)}${dimClass(b.key, props.previewKeys, props.hotKey)}`}
+				class={`sui-lane-chart__bar sui-lane-chart__bar--${b.kind}${hotClass(b.key, props.hotKey, props.previewKeys)}${dimClass(b.key, props.previewKeys, props.hotKey)}`}
 				data-key={b.key}
 				x={b.x}
 				y={laneY(props.row, b.bottom, b.height)}
@@ -101,13 +103,14 @@ const LaneLabel: Component<{
 	name: string;
 	sub: string;
 	warn?: boolean;
+	ghost?: boolean;
 }> = (props) => {
 	// SVG text does not wrap: one tspan per line of the name, the sub under the last.
 	const lines = () => laneNameLines(props.name);
 	return (
 		<>
 			<text
-				class="sui-lane-chart__name"
+				class={`sui-lane-chart__name${props.ghost ? " sui-lane-chart__name--ghost" : ""}`}
 				x={-LANE_NAME_WIDTH + 4}
 				y={props.row.top + LANE_NAME_TOP}
 			>
@@ -205,8 +208,8 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 			</Show>
 			<For each={props.data.lanes}>
 				{(l, i) => (
-					<g class="sui-lane-chart__lane">
-						<LaneLabel row={laneRow(i())} name={l.name} sub={l.sub} />
+					<g class={`sui-lane-chart__lane${l.ghost ? " sui-lane-chart__lane--ghost" : ""}`}>
+						<LaneLabel row={laneRow(i())} name={l.name} sub={l.sub} ghost={l.ghost} />
 						<For each={l.slots}>
 							{(s, j) => (
 								<g>
@@ -226,7 +229,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 										{(p) => (
 											// biome-ignore lint/a11y/noStaticElementInteractions: hover only mirrors the payments pane, which is the keyboard path; the mark is not a control.
 											<rect
-												class={`sui-lane-chart__part sui-lane-chart__part--${p.kind}${hotClass(props.hotKey === p.key)}${dimClass(p.key, props.previewKeys, props.hotKey)}`}
+												class={`sui-lane-chart__part sui-lane-chart__part--${p.kind}${hotClass(p.key, props.hotKey, props.previewKeys)}${dimClass(p.key, props.previewKeys, props.hotKey)}`}
 												data-key={p.key}
 												x={s.x}
 												y={laneY(laneRow(i()), floorOf(s) + p.bottom, p.height)}
