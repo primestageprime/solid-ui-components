@@ -7,12 +7,13 @@
 // `ManualProjectionHeader`: the done alert, the drop warning, the group
 // title with its reason badge, and two muted lines. `ManualChartLegend`: the
 // legend of the lane chart. `ManualSuggestionCards`: the new config
-// suggestions, each with Add. `ManualConfigCards`: the group's configs, each
+// suggestions, each with Add; a card may carry amount guesses as chips
+// (`options`, the `picked` one pressed) and a muted `reason` line. `ManualConfigCards`: the group's configs, each
 // with edit and delete icon buttons. Each card list has its section title
 // and an empty state.
 //
 // No CSS. Composes SuccessAlert, WarningAlert, SmStatusBadge, Legend,
-// CompactSurface, LooseFillCardGrid, IconOnlyButton, Icon, SmallButton,
+// CompactSurface, LooseFillCardGrid, WrapRow, IconOnlyButton, Icon, SmallButton,
 // SmallOutlinedButton, MutedEmptyState, Layout variants and Text variants.
 // ============================================
 import { type Component, For, Show } from "solid-js";
@@ -26,13 +27,16 @@ import {
 	LooseFillCardGrid,
 	SpreadRow,
 	TightStack,
+	WrapRow,
 } from "../Layout";
 import { Legend } from "../Legend";
 import { CompactSurface } from "../Surface";
 import {
+	MonoMeta,
 	MonoValue,
 	MutedBody,
 	SectionTitle,
+	TextSublabel,
 	TextTitle,
 } from "../Text";
 import type { ManualConfig, ManualDoneNotice, ManualSuggestion } from "./types";
@@ -99,9 +103,34 @@ const LEGEND = [
 /** The legend of the LaneChart marks. */
 export const ManualChartLegend: Component = () => <Legend items={LEGEND} />;
 
+/** A suggestion's amount guesses as pressable chips. */
+const SuggestionOptions: Component<{
+	s: ManualSuggestion;
+	onPick?: (suggestionKey: string, optionKey: string) => void;
+}> = (props) => (
+	<Show when={(props.s.options?.length ?? 0) > 0}>
+		<WrapRow role="group" aria-label={`${props.s.title} amount guesses`}>
+			<For each={props.s.options}>
+				{(o) => (
+					<SmallButton
+						casing="normal"
+						active={o.key === props.s.picked}
+						aria-pressed={o.key === props.s.picked}
+						onClick={() => props.onPick?.(props.s.key, o.key)}
+					>
+						{o.label} <MonoMeta>{o.amount}</MonoMeta>
+					</SmallButton>
+				)}
+			</For>
+		</WrapRow>
+	</Show>
+);
+
 export const ManualSuggestionCards: Component<{
 	items: readonly ManualSuggestion[];
 	onAdd: (key: string) => void;
+	/** Called when the user picks an amount guess on a card. */
+	onPickOption?: (suggestionKey: string, optionKey: string) => void;
 }> = (props) => (
 	<ContentStack>
 		<SectionTitle>NEW CONFIG SUGGESTIONS</SectionTitle>
@@ -119,6 +148,10 @@ export const ManualSuggestionCards: Component<{
 								<TextTitle>{s.title}</TextTitle>
 								<MonoValue>{s.amount}</MonoValue>
 								<MutedBody>{s.sub}</MutedBody>
+								<SuggestionOptions s={s} onPick={props.onPickOption} />
+								<Show when={s.reason}>
+									<TextSublabel>{s.reason}</TextSublabel>
+								</Show>
 								<SmallOutlinedButton onClick={() => props.onAdd(s.key)}>
 									Add
 								</SmallOutlinedButton>

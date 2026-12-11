@@ -152,6 +152,48 @@ describe("Manual center pieces", () => {
 		expect(screen.getByText("On time")).toBeTruthy();
 	});
 
+	it("draws amount guesses as chips, marks the picked one, and calls back with both keys", () => {
+		const seen: string[] = [];
+		render(() => (
+			<ManualSuggestionCards
+				items={[
+					{
+						key: "s0",
+						title: "Fixed",
+						amount: "$100",
+						sub: "monthly",
+						options: [
+							{ key: "latest", label: "Latest", amount: "$100" },
+							{ key: "common", label: "Most common", amount: "$90" },
+						],
+						picked: "latest",
+						reason: "The last two payments agree.",
+					},
+				]}
+				onAdd={() => {}}
+				onPickOption={(s, o) => seen.push(`${s} ${o}`)}
+			/>
+		));
+		const latest = screen.getByText("Latest").closest("button");
+		const common = screen.getByText("Most common").closest("button");
+		expect(latest?.getAttribute("aria-pressed")).toBe("true");
+		expect(common?.getAttribute("aria-pressed")).toBe("false");
+		expect(screen.getByText("The last two payments agree.")).toBeTruthy();
+		if (common) fireEvent.click(common);
+		expect(seen).toEqual(["s0 common"]);
+	});
+
+	it("draws no chip group and no reason for a card without options", () => {
+		render(() => (
+			<ManualSuggestionCards
+				items={[{ key: "s0", title: "Fixed", amount: "$100", sub: "monthly" }]}
+				onAdd={() => {}}
+			/>
+		));
+		expect(screen.queryByRole("group")).toBeNull();
+		expect(screen.getAllByRole("button")).toHaveLength(1);
+	});
+
 	it("shows the empty states", () => {
 		render(() => (
 			<>
