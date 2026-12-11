@@ -212,8 +212,19 @@ const ConfigCard: Component<{
 	cfg: ManualConfig;
 	onEdit: (key: string) => void;
 	onDelete: (key: string) => void;
+	onPreview?: (configKey: string | null) => void;
 }> = (props) => (
-	<CompactSurface>
+	<CompactSurface
+		onPointerEnter={() => props.onPreview?.(props.cfg.key)}
+		onPointerLeave={() => props.onPreview?.(null)}
+		onFocusIn={() => props.onPreview?.(props.cfg.key)}
+		onFocusOut={(e: FocusEvent) =>
+			e.currentTarget instanceof Node &&
+			e.relatedTarget instanceof Node &&
+			e.currentTarget.contains(e.relatedTarget)
+				? undefined
+				: props.onPreview?.(null)}
+	>
 		<TightStack>
 			<SpreadRow>
 				<TextTitle>{props.cfg.name}</TextTitle>
@@ -245,6 +256,11 @@ export const ManualConfigCards: Component<{
 	onEdit: (key: string) => void;
 	/** Called on the delete button. The consumer asks to confirm. */
 	onDelete: (key: string) => void;
+	/**
+	 * Called with the card's config key when the pointer or the focus enters a
+	 * card, and with `null` when both leave it.
+	 */
+	onPreview?: (configKey: string | null) => void;
 }> = (props) => (
 	<ContentStack>
 		<SectionTitle>CONFIGS</SectionTitle>
@@ -257,7 +273,12 @@ export const ManualConfigCards: Component<{
 			<LooseFillCardGrid>
 				<For each={props.items}>
 					{(c) => (
-						<ConfigCard cfg={c} onEdit={props.onEdit} onDelete={props.onDelete} />
+						<ConfigCard
+							cfg={c}
+							onEdit={props.onEdit}
+							onDelete={props.onDelete}
+							onPreview={props.onPreview}
+						/>
 					)}
 				</For>
 			</LooseFillCardGrid>

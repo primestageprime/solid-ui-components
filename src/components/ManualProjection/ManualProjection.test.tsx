@@ -399,3 +399,29 @@ describe("hover preview", () => {
 		expect(seen).toEqual([["s1", null]]);
 	});
 });
+
+describe("ManualConfigCards hover preview", () => {
+	const items = [
+		{ key: "c0", name: "Rent", amount: "$2,000", sub: "1st", editLabel: "Edit Rent", deleteLabel: "Delete Rent" },
+	];
+	const cards = (seen: unknown[]) => (
+		<ManualConfigCards items={items} onEdit={() => {}} onDelete={() => {}} onPreview={(k) => seen.push(k)} />
+	);
+	it("fires the config key on card enter and null on leave", () => {
+		const seen: unknown[] = [];
+		render(() => cards(seen));
+		const card = screen.getByText("Rent").closest(".surface") as HTMLElement;
+		fireEvent.pointerEnter(card);
+		fireEvent.pointerLeave(card);
+		expect(seen).toEqual(["c0", null]);
+	});
+	it("fires on focus-within, and null only when focus leaves the card", () => {
+		const seen: unknown[] = [];
+		render(() => cards(seen));
+		const edit = screen.getByLabelText("Edit Rent");
+		fireEvent.focusIn(edit);
+		fireEvent.focusOut(edit, { relatedTarget: screen.getByLabelText("Delete Rent") });
+		fireEvent.focusOut(edit, { relatedTarget: document.body });
+		expect(seen).toEqual(["c0", null]);
+	});
+});
