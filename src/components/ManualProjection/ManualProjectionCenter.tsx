@@ -103,19 +103,33 @@ const LEGEND = [
 /** The legend of the LaneChart marks. */
 export const ManualChartLegend: Component = () => <Legend items={LEGEND} />;
 
+/** The option index of the chip that holds `el` (or is it), or null. */
+const chipIndex = (el: EventTarget | null): number | null => {
+	const n = el instanceof Element ? el.closest("[data-option-index]") : null;
+	const v = n?.getAttribute("data-option-index");
+	return v === null || v === undefined ? null : Number(v);
+};
+
 /** A suggestion's amount guesses as pressable chips. */
 const SuggestionOptions: Component<{
 	s: ManualSuggestion;
 	onPick?: (suggestionKey: string, optionKey: string) => void;
+	/** Called with a chip's index on hover or focus; with the picked index on leave. */
+	onChip?: (optionIndex: number | null) => void;
+	/** The picked option's index, or null. */
+	pickedIndex: number | null;
 }> = (props) => (
 	<Show when={(props.s.options?.length ?? 0) > 0}>
 		<WrapRow role="group" aria-label={`${props.s.title} amount guesses`}>
 			<For each={props.s.options}>
-				{(o) => (
+				{(o, i) => (
 					<SmallButton
 						casing="normal"
 						active={o.key === props.s.picked}
 						aria-pressed={o.key === props.s.picked}
+						onPointerEnter={() => props.onChip?.(i())}
+						onPointerLeave={() => props.onChip?.(props.pickedIndex)}
+						data-option-index={i()}
 						onClick={() => props.onPick?.(props.s.key, o.key)}
 					>
 						{o.label} <MonoMeta>{o.amount}</MonoMeta>
@@ -131,6 +145,14 @@ export const ManualSuggestionCards: Component<{
 	onAdd: (key: string) => void;
 	/** Called when the user picks an amount guess on a card. */
 	onPickOption?: (suggestionKey: string, optionKey: string) => void;
+	/**
+	 * A hover preview. Called with the card's key and an option index:
+	 * on pointer enter or focus-within of a card, with the picked option's
+	 * index (null when the card has no picked option); while a chip is hovered
+	 * or focused, with that chip's index; and with `(null, null)` when the
+	 * pointer and the focus both leave the card.
+	 */
+	onPreview?: (suggestionKey: string | null, optionIndex: number | null) => void;
 }> = (props) => (
 	<ContentStack>
 		<SectionTitle>NEW CONFIG SUGGESTIONS</SectionTitle>
@@ -142,13 +164,34 @@ export const ManualSuggestionCards: Component<{
 		>
 			<LooseFillCardGrid>
 				<For each={props.items}>
-					{(s) => (
-						<CompactSurface>
+					{(s) => {
+						const picked = (): number | null => {
+							const i = s.options?.findIndex((o) => o.key === s.picked) ?? -1;
+							return i < 0 ? null : i;
+						};
+						return (
+						<CompactSurface
+							onPointerEnter={() => props.onPreview?.(s.key, picked())}
+							onPointerLeave={() => props.onPreview?.(null, null)}
+							onFocusIn={(e: FocusEvent) =>
+								props.onPreview?.(s.key, chipIndex(e.target) ?? picked())}
+							onFocusOut={(e: FocusEvent) =>
+								e.currentTarget instanceof Node &&
+								e.relatedTarget instanceof Node &&
+								e.currentTarget.contains(e.relatedTarget)
+									? undefined
+									: props.onPreview?.(null, null)}
+						>
 							<TightStack>
 								<TextTitle>{s.title}</TextTitle>
 								<MonoValue>{s.amount}</MonoValue>
 								<MutedBody>{s.sub}</MutedBody>
-								<SuggestionOptions s={s} onPick={props.onPickOption} />
+								<SuggestionOptions
+									s={s}
+									onPick={props.onPickOption}
+									pickedIndex={picked()}
+									onChip={(i) => props.onPreview?.(s.key, i)}
+								/>
 								<Show when={s.reason}>
 									<TextSublabel>{s.reason}</TextSublabel>
 								</Show>
@@ -157,7 +200,8 @@ export const ManualSuggestionCards: Component<{
 								</SmallOutlinedButton>
 							</TightStack>
 						</CompactSurface>
-					)}
+						);
+					}}
 				</For>
 			</LooseFillCardGrid>
 		</Show>

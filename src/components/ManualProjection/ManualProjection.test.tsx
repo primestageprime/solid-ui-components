@@ -318,3 +318,84 @@ describe("ManualEditConfigModal — the compact one-row layout (#4372)", () => {
 		expect(seen).toEqual(["close"]);
 	});
 });
+
+describe("hover preview", () => {
+	const groups = [
+		{ key: "g", name: "Retainer", desc: "", count: "2", total: "$9,000", expanded: true, warn: false },
+	];
+	const rows = [
+		{ key: "r1", group: "g", date: "2026-01-03", amount: "$6,000", of: "" },
+		{ key: "r2", group: "g", date: "2026-02-09", amount: "$3,000", of: "" },
+	];
+	const rowOf = (text: string): HTMLElement => {
+		const el = screen.getByText(text).closest("[data-preview-dim], [style], div");
+		if (!el) throw new Error("no row");
+		return el as HTMLElement;
+	};
+	it("dims no pane row without previewKeys", () => {
+		const { container } = render(() => (
+			<ManualPaymentsPane groups={groups} rows={rows} onHover={() => {}} />
+		));
+		expect(container.querySelectorAll("[data-preview-dim]")).toHaveLength(0);
+	});
+	it("keeps previewKeys rows lit and dims the rest", () => {
+		const { container } = render(() => (
+			<ManualPaymentsPane groups={groups} rows={rows} previewKeys={new Set(["r1"])} onHover={() => {}} />
+		));
+		expect(container.querySelectorAll("[data-preview-dim]")).toHaveLength(1);
+		expect(container.querySelector("[data-preview-dim]")?.textContent).toContain("2026-02-09");
+		expect(rowOf("2026-01-03").hasAttribute("data-preview-dim")).toBe(false);
+	});
+	it("keeps the hot row lit outside previewKeys", () => {
+		const { container } = render(() => (
+			<ManualPaymentsPane groups={groups} rows={rows} previewKeys={new Set(["r1"])} hotKey="r2" onHover={() => {}} />
+		));
+		expect(container.querySelectorAll("[data-preview-dim]")).toHaveLength(0);
+	});
+
+	const cards = (seen: unknown[]) => (
+		<ManualSuggestionCards
+			items={[
+				{
+					key: "s0",
+					title: "Fixed",
+					amount: "$100",
+					sub: "monthly",
+					options: [
+						{ key: "latest", label: "Latest", amount: "$100" },
+						{ key: "common", label: "Common", amount: "$90" },
+					],
+					picked: "common",
+				},
+				{ key: "s1", title: "Plain", amount: "$5", sub: "weekly" },
+			]}
+			onAdd={() => {}}
+			onPreview={(k, i) => seen.push([k, i])}
+		/>
+	);
+	it("fires the picked index on card enter, the chip index on a chip, and null on leave", () => {
+		const seen: unknown[] = [];
+		render(() => cards(seen));
+		const card = screen.getByText("Fixed").closest(".surface") as HTMLElement;
+		fireEvent.pointerEnter(card);
+		const chip = screen.getByText("Latest").closest("button") as HTMLElement;
+		fireEvent.pointerEnter(chip);
+		fireEvent.pointerLeave(chip);
+		fireEvent.pointerLeave(card);
+		expect(seen).toEqual([["s0", 1], ["s0", 0], ["s0", 1], [null, null]]);
+	});
+	it("fires on focus-within, the focused chip's index, and null when focus leaves", () => {
+		const seen: unknown[] = [];
+		render(() => cards(seen));
+		const chip = screen.getByText("Latest").closest("button") as HTMLElement;
+		fireEvent.focusIn(chip);
+		fireEvent.focusOut(chip, { relatedTarget: document.body });
+		expect(seen).toEqual([["s0", 0], [null, null]]);
+	});
+	it("fires a null index for a card with no options", () => {
+		const seen: unknown[] = [];
+		render(() => cards(seen));
+		fireEvent.pointerEnter(screen.getByText("Plain").closest(".surface") as HTMLElement);
+		expect(seen).toEqual([["s1", null]]);
+	});
+});

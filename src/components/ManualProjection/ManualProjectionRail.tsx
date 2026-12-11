@@ -145,12 +145,24 @@ export interface ManualPaymentsPaneProps {
 	readonly hotKey?: string;
 	readonly onHover: (key: string | null) => void;
 	/**
+	 * Row keys that stay lit while every other row dims (a hover preview).
+	 * Unset: no row dims. The `hotKey` row stays lit. The dim is opacity only:
+	 * no row moves.
+	 */
+	readonly previewKeys?: ReadonlySet<string>;
+	/**
 	 * How each row's date reads — `DateCell`'s `format` (a preset such as
 	 * `"medium"`, or a pattern such as `"MM/DD/YYYY"`). Unset, ISO
 	 * `YYYY-MM-DD`, as before. Dates are formatted in UTC either way.
 	 */
 	readonly dateFormat?: DateCellProps["format"];
 }
+
+/** True when a preview is set and the row is outside it and is not the hot row. */
+const dimmed = (
+	key: string,
+	p: { previewKeys?: ReadonlySet<string>; hotKey?: string },
+): boolean => p.previewKeys !== undefined && !p.previewKeys.has(key) && key !== p.hotKey;
 
 export const ManualPaymentsPane: Component<ManualPaymentsPaneProps> = (
 	props,
@@ -173,7 +185,10 @@ export const ManualPaymentsPane: Component<ManualPaymentsPaneProps> = (
 		selectedKey={props.hotKey}
 		onFocusChange={(key) => props.onHover(key ?? null)}
 		renderItem={(r) => (
-			<SpreadRow>
+			<SpreadRow
+				data-preview-dim={dimmed(r.key, props) || undefined}
+				style={dimmed(r.key, props) ? { opacity: 0.4 } : undefined}
+			>
 				<DateCell value={r.date} format={props.dateFormat} timeZone="UTC" />
 				<MonoMeta tone={r.tone}>{oneLine(`${r.amount}${r.of}`)}</MonoMeta>
 			</SpreadRow>
