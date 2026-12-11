@@ -1,1 +1,0 @@
-- `ManualConfigCards` takes `onPreview(configKey | null)`, called with the card key on pointer or focus enter and with `null` on leave. The consumer lights the payments that config holds.

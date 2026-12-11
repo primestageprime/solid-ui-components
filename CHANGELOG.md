@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 0.290.0 — 2026-12-11
+
+### Added
+
+- `BucketQueue` takes `followSelection` (default `true`). Pass `false` and the
+  queue never moves the selection by itself; `ManualProjectionCardRail` passes
+  it through.
+- `ManualConfigCards` takes `onPreview(configKey | null)`, called with the card key on pointer or focus enter and with `null` on leave. The consumer lights the payments that config holds.
+- Hover preview for the Manual step. `LaneChart` takes `previewKeys` (marks
+  outside the set dim) and `ghostSlots` (dashed empty outlines that take no
+  room). `ManualPaymentsPane` takes `previewKeys` (rows outside the set dim).
+  `ManualSuggestionCards` takes `onPreview`, called on pointer or focus
+  enter, on a chip, and on leave.
+
 ## 0.289.0 — 2026-12-11
 
 ### Added
