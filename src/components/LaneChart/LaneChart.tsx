@@ -16,17 +16,20 @@
 // every position (see ./types.ts for the units) but one: a slot with no
 // `bottom` is stacked over the earlier slots its window overlaps, and its
 // lane grows to fit (./laneStack.ts). Then the chart fits the track to its
-// panel. It measures the panel on mount and on resize
-// (observeSize) and scales the x positions, so every month shows.
+// panel: it measures the panel on mount and on resize (observeSize) and
+// scales the x positions, so every month shows. A `replay` animates one
+// config's marks (./laneReplay.ts).
 //
 // No CSS of its own: LaneChart.css belongs to LaneMarks. Composes Chart
 // (Depth 1), HatchPattern (Depth 1) and LaneMarks (Depth 1).
 // ============================================
 import {
 	type Component,
+	createEffect,
 	createMemo,
 	createSignal,
 	createUniqueId,
+	on,
 	onCleanup,
 	onMount,
 } from "solid-js";
@@ -42,6 +45,13 @@ import {
 	scaleLanes,
 } from "./laneGeometry";
 import { LaneDotsPattern, LaneMarks } from "./LaneMarks";
+import {
+	type LaneRect,
+	type LaneReplay,
+	laneReplayPlan,
+	laneUnmatchedRects,
+	runLaneReplay,
+} from "./laneReplay";
 import { stackLanes } from "./laneStack";
 import type { LaneChartData } from "./types";
 
@@ -51,6 +61,13 @@ export interface LaneChartProps {
 	readonly hotKey?: string;
 	/** Called with a mark's key on hover, and with null on leave. */
 	readonly onHover?: (key: string | null) => void;
+	/**
+	 * Replays one config. On each new value, the marks of `focus` move from
+	 * their payment's old Unmatched bar (`origin`) into the config's windows,
+	 * in arrival order; every other mark stays still. Pass a new object for
+	 * each replay. Nothing moves under `prefers-reduced-motion`.
+	 */
+	readonly replay?: LaneReplay;
 }
 
 export const LaneChart: Component<LaneChartProps> = (props) => {
@@ -74,6 +91,38 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 	);
 	const rows = createMemo(() => laneRows(data()));
 	const height = () => laneChartHeight(rows());
+	// The data drawn before the current data: a replay moves marks from its
+	// Unmatched bars.
+	const history = createMemo<{ prev?: LaneChartData; cur: LaneChartData }>(
+		(h) => (h?.cur === props.data ? h : { prev: h?.cur, cur: props.data }),
+	);
+	let stop = (): void => {};
+	onCleanup(() => stop());
+	// Only a new `replay` starts one: the data, the scale and the history are
+	// read untracked, so a resize never replays.
+	createEffect(
+		on(
+			() => props.replay,
+			(r) => {
+				stop();
+				if (!r) return;
+				const box = document.querySelector(`.${boxClass}`);
+				if (!box) return;
+				const k = laneScale(props.data.trackWidth, boxWidth());
+				const prev = history().prev;
+				const prevData = prev ? scaleLanes(stackLanes(prev), k) : undefined;
+				const from: ReadonlyMap<string, LaneRect> =
+					r.from ??
+					(prevData
+						? laneUnmatchedRects(prevData, laneRows(prevData))
+						: new Map());
+				stop = runLaneReplay(
+					box,
+					laneReplayPlan(data(), rows(), r.focus, from),
+				);
+			},
+		),
+	);
 	return (
 		<Chart
 			class={boxClass}

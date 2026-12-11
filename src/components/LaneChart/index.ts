@@ -21,6 +21,13 @@ export {
 } from "./laneGeometry";
 export type { LaneRow } from "./laneGeometry";
 export {
+	flipTransform,
+	laneReplayPlan,
+	laneUnmatchedRects,
+	runLaneReplay,
+} from "./laneReplay";
+export type { LaneRect, LaneReplay, LaneReplayStep } from "./laneReplay";
+export {
 	LANE_SLOT_FLOOR,
 	LANE_SLOT_GAP,
 	LANE_TOP_ROOM,

@@ -1,7 +1,9 @@
 import { fireEvent, render } from "@solidjs/testing-library";
-import { describe, expect, it } from "vitest";
+import { createSignal } from "solid-js";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { LANE_CHART_DATA } from "./fixtures";
 import { LaneChart } from "./LaneChart";
+import type { LaneChartData } from "./types";
 
 describe("LaneChart", () => {
 	it("draws the lanes, the slots and the bars, and edges the hot mark", () => {
@@ -26,5 +28,50 @@ describe("LaneChart", () => {
 		fireEvent.mouseEnter(part);
 		fireEvent.mouseLeave(part);
 		expect(seen).toEqual(["r0p0", null]);
+	});
+
+	describe("replay", () => {
+		const grouped: LaneChartData = {
+			...LANE_CHART_DATA,
+			lanes: [
+				{
+					...LANE_CHART_DATA.lanes[0]!,
+					slots: LANE_CHART_DATA.lanes[0]!.slots.map((sl, i) =>
+						i === 0 ? { ...sl, group: "rent" } : sl,
+					),
+				},
+			],
+		};
+		const animated = (): Element[] => {
+			const seen: Element[] = [];
+			const proto = Element.prototype as unknown as { animate?: unknown };
+			proto.animate = function (this: Element) {
+				seen.push(this);
+				return { cancel: () => {} };
+			};
+			return seen;
+		};
+		afterEach(() => {
+			delete (Element.prototype as unknown as { animate?: unknown }).animate;
+			vi.unstubAllGlobals();
+		});
+
+		it("animates only the focus config's marks, once per new replay", () => {
+			const seen = animated();
+			const [replay, setReplay] = createSignal<{ focus: string } | undefined>();
+			render(() => <LaneChart data={grouped} replay={replay()} />);
+			expect(seen).toHaveLength(0);
+			setReplay({ focus: "rent" });
+			const marks = seen.map((e) => e.getAttribute("data-key") ?? e.getAttribute("data-slot"));
+			// The window fades in and its one layer moves; the bar has no group, so it stays.
+			expect(marks).toEqual(["0:0", "r0p0"]);
+		});
+
+		it("moves nothing under prefers-reduced-motion", () => {
+			const seen = animated();
+			vi.stubGlobal("matchMedia", () => ({ matches: true }));
+			render(() => <LaneChart data={grouped} replay={{ focus: "rent" }} />);
+			expect(seen).toHaveLength(0);
+		});
 	});
 });

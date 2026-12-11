@@ -73,6 +73,14 @@
 .sui-lane-chart__bar--unmatched {
   fill: var(--sui-warning);
 }
+/* A replay (laneReplay.ts) moves these with a FLIP transform from their own
+   top-left corner. */
+.sui-lane-chart__slot,
+.sui-lane-chart__part,
+.sui-lane-chart__bar {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
 .sui-lane-chart__hot {
   stroke: var(--sui-accent);
   stroke-width: 1.5;

@@ -183,13 +183,14 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 			</Show>
 			<For each={props.data.lanes}>
 				{(l, i) => (
-					<g>
+					<g class="sui-lane-chart__lane">
 						<LaneLabel row={laneRow(i())} name={l.name} sub={l.sub} />
 						<For each={l.slots}>
-							{(s) => (
+							{(s, j) => (
 								<g>
 									<rect
 										class={`sui-lane-chart__slot sui-lane-chart__slot--${slotState(s)}`}
+										data-slot={`${i()}:${j()}`}
 										x={s.x}
 										y={laneY(laneRow(i()), floorOf(s), s.height)}
 										width={s.width}
