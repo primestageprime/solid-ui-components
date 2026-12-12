@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.291.0 — 2026-12-12
+
+### Added
+
+- `LaneChart`: a mark in `previewKeys` gets the same accent edge as the hot mark, so a hover preview and a hover on a payment look the same.
+- `Lane.ghost`: a lane that does not exist yet. Its name draws faint. A consumer keeps it as a spare row that ghost slots fill on hover, so the chart height does not change under the pointer.
+
 ## 0.290.0 — 2026-12-11
 
 ### Added
