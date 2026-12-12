@@ -87,6 +87,12 @@ export interface Lane {
 	readonly slots: readonly LaneSlot[];
 	readonly bars: readonly LaneBar[];
 	readonly links: readonly LaneLink[];
+	/**
+	 * A ghost lane: a lane that does not exist yet. Its name draws faint. Use
+	 * it to keep a spare row that a hover preview fills with ghost slots, so
+	 * the chart height does not change under the pointer.
+	 */
+	readonly ghost?: boolean;
 }
 
 /** A dashed box around one month of unmatched payments. */
