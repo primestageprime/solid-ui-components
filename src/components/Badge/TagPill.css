@@ -35,3 +35,11 @@
   border-right: 1px solid currentColor;
   font-weight: 700;
 }
+/* An icon before the label (diddit #4925): the pill lines up its mark and its
+   words on one baseline; the gap is the only spacing the icon adds. */
+.sui-tag-pill--with-icon:not(.sui-tag-pill--split),
+.sui-tag-pill--with-icon .sui-tag-pill__ns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
