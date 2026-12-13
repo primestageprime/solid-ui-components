@@ -1,0 +1,1 @@
+- `ActivityChip`: a bordered pill holding a short glyph and a `Sparkline`, with `active`, `idle` (dimmed) and `stale` (muted) states, for an app header's live activity readouts. Ported from diddit-ui's own `ActivityChip` so apps stop hand-rolling it (diddit #4925).

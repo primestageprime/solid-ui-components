@@ -3057,3 +3057,12 @@ The renderers family is a set of small, composable components for displaying fie
   ```
 - **ClientTag `icon` and `iconOnly`** — `tag.icon` draws a mark in place of the dot. `iconOnly` shows the mark alone and keeps the name for hover and speech; `iconOnly="narrow"` does so only inside a `RankedTable` in its stacked form. Without an icon both change nothing.
 - **Icon `marks`** — `layers`, `anchor`, `wrench`, `chat-check`, `bolt`, `grid`: one mark per project or client, named by shape. The app maps its projects to them.
+
+## ActivityChip
+- **ActivityChip** — Atomic (Depth 1), composes `Sparkline`. A bordered pill holding a short `glyph` and a one-stroke `Sparkline` of `values`, for an app header's live activity readouts (agents, a database's events per minute). `state` is `active` (the theme's foreground ink), `idle` (the same ink dimmed) or `stale` (muted grey); the line, border and glyph all ride `currentColor`. Data-only, no curried variant. Rest props land on the root span, so a `Tooltip` can wrap it:
+    ```tsx
+    <Tooltip content="3 agents, 8 events in the last minute">
+      <ActivityChip glyph="⇄" values={perMinute} state="active" aria-label="3 agents" />
+    </Tooltip>
+    ```
+  Use for: a status-at-a-glance chip whose words sit in a tooltip. For a count with a label use `CountChip`; for a text status use `StatusChipDisplay`.

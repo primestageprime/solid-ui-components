@@ -3080,3 +3080,10 @@ th:has(.tf-th-center) .hud-table__header-content {
 
 /* The desktop week beside it: the width of the HUD's calendar column. */
 .desktop-calendar-demo { width: 560px; max-width: 100%; }
+
+/* ActivityChip showcase demo frame: the three states side by side. */
+.activity-chip-demo {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+}
