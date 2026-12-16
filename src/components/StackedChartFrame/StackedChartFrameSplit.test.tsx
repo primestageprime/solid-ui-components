@@ -1,6 +1,7 @@
 // StackedChartFrame `split`: two cards, the layout's gap between them, no rule; each
 // card in its own border colour. Without `lower`, `split` changes nothing.
 import { render } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
 import { describe, expect, it } from "vitest";
 import { StackedChartFrame } from "./index";
 
@@ -38,4 +39,23 @@ describe("StackedChartFrame split", () => {
 		expect(container.querySelector("[data-stacked-card]")).toBeNull();
 		expect(container.querySelector("[data-stacked-chart-frame]")).not.toBeNull();
 	});
+});
+
+// A NEW `lower` REPLACES THE OLD ONE (2026-12-16: a scenario tab switch kept the
+// first tab's chart in the lower card, because the split parts read `lower`
+// once in an untracked Show child).
+describe("StackedChartFrame lower follows its prop", () => {
+	for (const split of [undefined, {}] as const) {
+		it(`shows the new lower chart (${split ? "split" : "one card"})`, () => {
+			const [lower, setLower] = createSignal({ title: <>Pay levels</>, body: <p>pay</p> });
+			const { container } = render(() => (
+				<StackedChartFrame title="Cash Flow" lower={lower()} split={split}>
+					<p>up</p>
+				</StackedChartFrame>
+			));
+			setLower({ title: <>Work mix</>, body: <p>work</p> });
+			expect(container.querySelector('[data-stacked-title="lower"]')?.textContent).toBe("Work mix");
+			expect(container.querySelector('[data-stacked-body="lower"]')?.textContent).toBe("work");
+		});
+	}
 });

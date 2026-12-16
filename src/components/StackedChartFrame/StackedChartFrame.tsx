@@ -196,19 +196,22 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       </ChartTitleRow>
     </HeaderRow>
   );
-  const lowerHeader = (lower: StackedLower): JSX.Element => (
+  /* Every part takes the ACCESSOR and reads it inside JSX. A non-keyed Show
+     calls its child once, untracked: a value read there would keep the first
+     `lower` for good, so a new tab's chart would never replace the old one. */
+  const lowerHeader = (lower: () => StackedLower): JSX.Element => (
     <HeaderRow>
       <ChartTitleRow>
-        <TextTitle data-stacked-title="lower">{lower.title}</TextTitle>
-        <Show when={lower.actions}>
-          <ClusterRow>{lower.actions}</ClusterRow>
+        <TextTitle data-stacked-title="lower">{lower().title}</TextTitle>
+        <Show when={lower().actions}>
+          <ClusterRow>{lower().actions}</ClusterRow>
         </Show>
       </ChartTitleRow>
     </HeaderRow>
   );
   /* The two cards. Each body is a plain column filling its card: the card
      carries the weight. */
-  const splitCards = (lower: StackedLower): JSX.Element => (
+  const splitCards = (lower: () => StackedLower): JSX.Element => (
     <Dynamic component={SplitColumn()} data-stacked-chart-frame="" data-stacked-split="">
       <Dynamic
         component={UpperCard()}
@@ -225,7 +228,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       >
         {lowerHeader(lower)}
         <SplitBody data-stacked-body="lower">
-          <GrowFillBox>{lower.body}</GrowFillBox>
+          <GrowFillBox>{lower().body}</GrowFillBox>
         </SplitBody>
       </Dynamic>
     </Dynamic>
@@ -250,7 +253,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
               {(lower) => (
                 <>
                   <Rule data-stacked-rule="" />
-                  {lowerHeader(lower())}
+                  {lowerHeader(lower)}
                   <Dynamic component={LowerBody()} data-stacked-body="lower">
                     <GrowFillBox>{lower().body}</GrowFillBox>
                   </Dynamic>
@@ -260,7 +263,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
           </Dynamic>
         }
       >
-        {(lower) => splitCards(lower())}
+        {(lower) => splitCards(lower)}
       </Show>
     </Dynamic>
   );
