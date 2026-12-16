@@ -21,6 +21,7 @@
 // hover is read from the Chart root's pointer signal, so this mark adds no
 // listener of its own; a part answers the pointer with an SVG <title>.
 // ============================================
+import type { PeriodCalendar } from "../Chart/lockedTimeAxis";
 import { type Component, For, Index, Show, createMemo } from "solid-js";
 import { useChart } from "../Chart/context";
 import { seriesPaint } from "../Chart/StackedAreaSeries";
@@ -60,6 +61,11 @@ export interface SlotStackMarksProps {
   readonly expand?: SlotStackExpand;
   /** The chart's periods: the columns the pointer can be over. */
   readonly periods: readonly number[];
+  /**
+   * The periods on the calendar, when the chart's x axis is TIME (a locked
+   * chart). Omitted, the x axis is in period units, as before.
+   */
+  readonly calendar?: PeriodCalendar;
   /** What a column's own slot is called in its hover text. */
   readonly totalLabel: string;
   /** Unique per chart: the hatch patterns' ids are built on it. */
@@ -139,7 +145,17 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
 
   /* The one piece of state, and it is the Chart root's: where the pointer is.
      A memo, so moving WITHIN a column re-places nothing. */
-  const hovered = createMemo(() => hoveredPeriod(ctx.hoverX(), props.periods));
+  /* Period-space ↔ the Chart's own x domain: the identity, or the calendar. */
+  const hoverPeriodX = (): number | null => {
+    const x = ctx.hoverX();
+    return x === null || props.calendar === undefined ? x : props.calendar.toPeriod(x);
+  };
+  const periodScale = (): ((value: number) => number) => {
+    const scale = ctx.xScale();
+    const calendar = props.calendar;
+    return calendar === undefined ? scale : (value) => scale(calendar.toTime(value));
+  };
+  const hovered = createMemo(() => hoveredPeriod(hoverPeriodX(), props.periods));
 
   /* A memo over the scales, never a read inside a row: `For` keeps a row's
      nodes, so a scale read there runs once and the marks would stay laid out
@@ -153,7 +169,7 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
         hovered(),
         props.totalLabel,
       ),
-      ctx.xScale(),
+      periodScale(),
       ctx.yScale(),
       { band: props.band, gap: props.gap, thin: THIN },
     ),

@@ -59,6 +59,14 @@ import {
 import { observeSize } from "../../internal/dom/observeSize";
 import { Chart, Grid, ReferenceLine, XAxis, YAxis } from "../Chart";
 import type { Margin } from "../Chart/context";
+import {
+  type PeriodCalendar,
+  dayCellDomain,
+  joinLockedAxis,
+  lockedXTicks,
+  periodCalendar,
+} from "../Chart/lockedTimeAxis";
+import type { PlotLock } from "../Chart/plotLock";
 import { createBox } from "../Layout";
 import { thinTicks } from "../StackedTimelineChart/layout";
 import { targetBarAxis } from "../TargetBarChart/targetBarGeometry";
@@ -176,6 +184,24 @@ export interface SlotStackChartProps {
    * curried.
    */
   readonly labelFormat?: (value: number) => string;
+  /**
+   * Stand on a lead time chart's x axis (a ScrubChart's), through its
+   * `createPlotLock()`. The chart reports its own inset as its natural insets
+   * and draws its plot at the lock's. The x axis becomes TIME: `xDomain` is the
+   * lead chart's first and last days (UTC midnight), each day sits at its
+   * day-cell centre, and period `periods[i]` covers the days from
+   * `periodStarts[i]` (ms, UTC midnight) to the day before the next start; the
+   * last runs to `xDomain[1]`. So a 31-day month is wider than a 28-day one,
+   * as on the lead chart. The lead chart's ticks and labels replace
+   * `periodLabel` on the axis. Read once at mount. Omitted, nothing changes.
+   *
+   * ONE PROP, so a lock cannot arrive without the calendar it needs.
+   */
+  readonly lockedTime?: {
+    readonly plotLock: PlotLock;
+    readonly xDomain: readonly [Date, Date];
+    readonly periodStarts: readonly number[];
+  };
 }
 
 /** What an unmeasured chart draws at: a plausible panel, never zero. */
@@ -224,6 +250,29 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
   const chrome = createMemo(() =>
     slotStackChrome(box(), axis(), props.periods.length, props.margin),
   );
+  /* THE LOCK, when there is one (`lockedTimeAxis`). */
+  const insets = joinLockedAxis(
+    props.lockedTime?.plotLock,
+    () => ({ left: chrome().margin.left, right: chrome().margin.right }),
+    box,
+    () => frame,
+  );
+  const margin = createMemo(() => ({ ...chrome().margin, ...insets() }));
+  const calendar = createMemo((): PeriodCalendar | undefined => {
+    const locked = props.lockedTime;
+    return locked === undefined
+      ? undefined
+      : periodCalendar(props.periods, locked.periodStarts, locked.xDomain[1].getTime());
+  });
+  const lockedTicks = createMemo(() => {
+    const locked = props.lockedTime;
+    const ticks = locked?.plotLock.ticks();
+    return locked === undefined || ticks === undefined
+      ? undefined
+      : lockedXTicks(ticks, locked.xDomain);
+  });
+  /* A period-space value in the Chart's own x units. */
+  const periodX = (value: number): number => calendar()?.toTime(value) ?? value;
   const first = () => props.periods[0] ?? 0;
   const last = () => props.periods[props.periods.length - 1] ?? 0;
   /* `now` may be 0 (the first period), so it is tested against undefined. */
@@ -237,16 +286,33 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
       <Chart
         width={box().width}
         height={box().height}
-        xDomain={[first() - 0.5, last() + 0.5]}
+        xDomain={
+          props.lockedTime === undefined
+            ? [first() - 0.5, last() + 0.5]
+            : dayCellDomain(props.lockedTime.xDomain)
+        }
         yDomain={[0, axis().top]}
-        margin={chrome().margin}
+        margin={margin()}
       >
         <Grid tickCount={chrome().gridSteps} />
         <YAxis tickValues={[...chrome().yTicks]} tickFormat={props.valueFormat} />
-        <XAxis
-          tickValues={thinTicks(props.periods, chrome().xLabelStep)}
-          tickFormat={(p) => props.periodLabel(Math.round(p))}
-        />
+        <Show
+          when={lockedTicks()}
+          fallback={
+            <XAxis
+              tickValues={
+                calendar() === undefined
+                  ? thinTicks(props.periods, chrome().xLabelStep)
+                  : thinTicks(props.periods, chrome().xLabelStep).map(periodX)
+              }
+              tickFormat={(x) =>
+                props.periodLabel(Math.round(calendar()?.toPeriod(x) ?? x))
+              }
+            />
+          }
+        >
+          {(locked) => <XAxis tickValues={locked().values} tickFormat={locked().format} />}
+        </Show>
         <SlotStackMarks
           series={props.series}
           paintId={paintId}
@@ -255,6 +321,7 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
           totals={props.totals}
           expand={props.expand}
           periods={props.periods}
+          calendar={calendar()}
           totalLabel={words().total}
           totalPaint={props.totalPaint}
           labels={props.labels}
@@ -282,7 +349,7 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
         <Show when={nowInView()}>
           <ReferenceLine
             orientation="vertical"
-            value={props.now ?? 0}
+            value={periodX(props.now ?? 0)}
             label={props.nowLabel ?? "now"}
             stroke="var(--sui-text-primary)"
             strokeDasharray="4 3"
