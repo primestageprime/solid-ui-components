@@ -5,7 +5,7 @@
 //
 // THREE MONTH COLUMNS WHOSE DAY SQUARES FIT THE WIDTH. The outer box is a
 // size container (`container-type: inline-size`); the inner grid lays its
-// children (month tiles) in three max-content columns, centred, and sets
+// children (month tiles) in three columns one square month wide, centred, and sets
 // `--sui-month-day-size` from the container's width:
 //
 //   clamp(5px, (100cqi - 40px) / 21 - 1px, 50px)

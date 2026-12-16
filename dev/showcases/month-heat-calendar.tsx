@@ -34,7 +34,11 @@ const monthOf = (
     days[`${key}-${pad(d)}`] =
       h === 0 ? { enabled: false } : { fill: h * (0.25 + 0.75 * done) };
   }
-  return { month: key, days, dimmed: resolved === 0 };
+  const caption =
+    resolved > 0 && resolved < 1
+      ? `${key.slice(5)} · 412 / 980 resolved`
+      : undefined;
+  return { month: key, caption, days, dimmed: resolved === 0 };
 };
 
 // Fourteen months: eight done, one half way, five waiting.

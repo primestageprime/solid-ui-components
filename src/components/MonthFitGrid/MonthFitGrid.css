@@ -9,8 +9,16 @@
 .sui-month-fit-grid__grid {
   --sui-month-day-size: clamp(5px, calc((100cqi - 40px) / 21 - 1px), 50px);
   display: grid;
-  grid-template-columns: repeat(3, max-content);
+  /* Each column is exactly one square month wide (7 days + 6 one-pixel
+     gaps), so every year's grid puts its columns in the same places and a
+     long caption cannot widen a column past the fit. */
+  grid-template-columns: repeat(3, calc(var(--sui-month-day-size) * 7 + 6px));
   justify-content: center;
   align-items: start;
   gap: calc(var(--sui-month-day-size) * 1.2) 10px;
+}
+/* A tile's caption wraps inside its column rather than widening it. */
+.sui-month-fit-grid__grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
