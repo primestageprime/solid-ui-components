@@ -177,6 +177,15 @@
   opacity: 0.85;
   pointer-events: none;
 }
+/* SHARED HOVER: another chart's hovered day (Chart `hoverLock`). The SAME
+   look as the crosshair guide, so one hover reads as one line down the stack. */
+.sui-chart__shared-hover {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+  opacity: 0.85;
+  pointer-events: none;
+}
 .sui-chart__crosshair-dot {
   fill: var(--sui-bg, #111);
   stroke: var(--sui-accent);

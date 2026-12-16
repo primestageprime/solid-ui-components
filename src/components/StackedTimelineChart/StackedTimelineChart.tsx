@@ -51,6 +51,12 @@ import {
 	YAxis,
 } from "../Chart";
 import { type Margin, useChart } from "../Chart/context";
+import {
+	dayCellDomain,
+	joinLockedAxis,
+	lockedXTicks,
+} from "../Chart/lockedTimeAxis";
+import type { PlotLock } from "../Chart/plotLock";
 import { seriesPaint } from "../Chart/StackedAreaSeries";
 import { stackBuckets } from "../Chart/stackedArea";
 import { createBox } from "../Layout";
@@ -241,6 +247,16 @@ export interface StackedTimelineChartProps {
 	segmentGap?: number;
 	/** Plot inset. Presentational — curried. */
 	margin?: Partial<Margin>;
+	/**
+	 * Join a `createPlotLock()` shared with a time chart stacked above or below
+	 * (a ScrubChart, a LevelsTimeline). The chart reports its own inset as its
+	 * natural insets, draws its plot at the lock's, draws each day of `xDomain`
+	 * at its day-cell centre (the rule ScrubChart draws by) and draws the lead
+	 * chart's ticks and labels in place of `xTickValues`. So `xDomain` must be
+	 * the lead chart's: its first and last days, at UTC midnight. Read once at
+	 * mount. Omitted, nothing changes.
+	 */
+	plotLock?: PlotLock;
 	/** X tick text. Presentational — curried. */
 	xTickFormat?: (value: number) => string;
 	/** Y tick text. Presentational — curried. */
@@ -275,6 +291,9 @@ const MeasuredHost = createBox({
 });
 
 /** What an unmeasured chart draws at: a plausible card, never zero. */
+/** One day in ms: a locked column starts on its first day's cell boundary. */
+const DAY_MS = 86_400_000;
+
 export const STACKED_TIMELINE_FALLBACK_SIZE = {
 	width: 640,
 	height: 220,
@@ -310,6 +329,22 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 			? { ...base, margin: { ...base.margin, top: MUTATION_FLAG_LANE } }
 			: base;
 	});
+	/* THE LOCK, when there is one: the plot's two ends, and the domain that
+	   puts each day at its cell's centre (`lockedTimeAxis`). */
+	const insets = joinLockedAxis(
+		props.plotLock,
+		() => ({ left: layout().margin.left, right: layout().margin.right }),
+		box,
+		() => frame,
+	);
+	const margin = createMemo(() => ({ ...layout().margin, ...insets() }));
+	const domain = createMemo((): [Date, Date] =>
+		props.plotLock === undefined ? props.xDomain : dayCellDomain(props.xDomain),
+	);
+	const lockedTicks = createMemo(() => {
+		const ticks = props.plotLock?.ticks();
+		return ticks === undefined ? undefined : lockedXTicks(ticks, props.xDomain);
+	});
 	const pick = (at: Date): void => {
 		const strategy = props.pickAt;
 		const raw = at.getTime();
@@ -320,6 +355,8 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		);
 	};
 	const xTicks = createMemo(() => {
+		const locked = lockedTicks();
+		if (locked !== undefined) return [...locked.values];
 		const values = props.xTickValues;
 		return values === undefined
 			? undefined
@@ -348,7 +385,8 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		);
 		return stackBuckets(series, [
 			...map(timeOf, edges),
-			props.xDomain[1].getTime(),
+			// Locked, the last bucket runs to the END of the last day's cell.
+			props.xDomain[1].getTime() + (props.plotLock === undefined ? 0 : DAY_MS),
 		]);
 	});
 
@@ -364,11 +402,12 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 	return (
 		<MeasuredHost ref={frame}>
 			<Chart
+				hoverLock={props.plotLock}
 				width={box().width}
 				height={box().height}
-				xDomain={props.xDomain}
+				xDomain={domain()}
 				yDomain={props.yDomain}
-				margin={layout().margin}
+				margin={margin()}
 				onPick={(at) => pick(at instanceof Date ? at : new Date(at))}
 			>
 				<Grid />
@@ -376,7 +415,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 				<XAxis
 					tickCount={layout().xTickCount}
 					tickValues={xTicks()}
-					tickFormat={props.xTickFormat}
+					tickFormat={lockedTicks()?.format ?? props.xTickFormat}
 				/>
 				{/* `columns` selects the mark. One prop, so a caller cannot ask for
 				    columns and leave the chart without a bucket grid to draw them on. */}
@@ -388,7 +427,10 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 				>
 					<BarSeries
 						data={buckets()}
-						x={(bucket) => (bucket.from + bucket.to) / 2}
+						x={(bucket) =>
+							(bucket.from + bucket.to) / 2 -
+							(props.plotLock === undefined ? 0 : DAY_MS / 2)
+						}
 						step={columnStep}
 						bandWidth={props.columnWidth ?? 0.84}
 						segmentGap={props.segmentGap ?? 1}

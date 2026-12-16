@@ -8,6 +8,11 @@
 // as its fill, a 2px line in its colour along its top and 1px lines down its
 // sides, and NO bottom line, so it opens into the tray below it.
 //
+// `opens="up"` mirrors it for a tab bar UNDER its tray (TabTray
+// `placement="bottom"`): rounded bottom corners, lines down its sides and
+// along its bottom, no top line, and the tray card's ground as its fill. It
+// covers the card's bottom border by 1px, so it hangs from the card.
+//
 // The tab and the active tab are both 40px tall. The active tab paints over
 // the bar's bottom line, so the bar line breaks where the tab opens, and its
 // side lines end on that line.
@@ -31,6 +36,11 @@ export interface FolderTabProps
 	color: string;
 	/** The open tab. Gets the folder shape and the only tab stop. */
 	active?: boolean;
+	/**
+	 * Which way the open tab opens: `"down"` into a tray below the bar (the
+	 * default), or `"up"` into a card above it, for a bar under its tray.
+	 */
+	opens?: "down" | "up";
 }
 
 const FolderTabBase: Component<FolderTabProps> = (props) => {
@@ -38,12 +48,14 @@ const FolderTabBase: Component<FolderTabProps> = (props) => {
 		"label",
 		"color",
 		"active",
+		"opens",
 		"class",
 	]);
 	const classes = () =>
 		join(" ", [
 			"sui-folder-tab",
 			...(local.active ? ["sui-folder-tab--active"] : []),
+			...(local.opens === "up" ? ["sui-folder-tab--opens-up"] : []),
 			...(local.class ? [local.class] : []),
 		]);
 	return (
