@@ -1,7 +1,7 @@
 {
   "bareHexCss": 0,
   "bareHexTsx": 0,
-  "inlineStyleSrc": 72,
+  "inlineStyleSrc": 73,
   "inlineStyleShowcases": 17,
   "dotChains": 7,
   "collectionMethodCalls": 31,
@@ -21,9 +21,9 @@
   "compositesWithOwnCss": 38,
   "_raises": {
     "inlineStyleSrc": {
-      "from": 71,
-      "to": 72,
-      "reason": "Earlier raise: a dial's height is a runtime value the row measures: DialScale's track and MutationDial's empty box (No one yet) must equal it, so each takes it as an inline height (style-rubric 'measured'). This raise: FolderTab's tab colour is data: the consumer passes it at runtime, so FolderTab bridges it to the --sui-folder-tab-color custom property inline (style-rubric 'cssvar'). Approved by the owner, 2026-12-10."
+      "from": 72,
+      "to": 73,
+      "reason": "MonthDayGrid day fill is a data-driven 0..1 value carried by a --sui-month-day-fill cssvar bridge (ADR 0003 cssvar category; diddit #4978)"
     },
     "collectionMethodCalls": {
       "from": 30,

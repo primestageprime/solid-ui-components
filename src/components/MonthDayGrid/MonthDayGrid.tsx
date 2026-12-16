@@ -20,6 +20,13 @@
 // could happen, members ticking the ones they can make. Stack several for a
 // season.
 //
+// DENSITY (additive, diddit #4978): `fill` (0..1) per day lays an accent
+// wash at that strength over the day, a heat calendar's density. The
+// `cell: "square"` override drops the weekday heads and day numbers and sizes
+// each day to `--sui-month-day-size` (default 44px) with 1px gaps, so a
+// container (MonthFitGrid) can fit many months to its width. `dimmed` fades
+// the whole month (a month still waiting).
+//
 // KEYBOARD: one tab stop per month (roving tabindex); arrows move a day / a
 // week, Home/End the ends of the week row, Enter/Space toggle.
 // ============================================
@@ -41,6 +48,8 @@ export interface MonthDayState {
   readonly count?: number;
   /** Background wash: accent marks an available day, muted a quiet one. */
   readonly tone?: "accent" | "muted";
+  /** Density 0..1: an accent wash at this strength over the day. Absent = none. Clamped. */
+  readonly fill?: number;
 }
 
 export interface MonthDayGridProps {
@@ -59,12 +68,25 @@ export interface MonthDayGridProps {
   readonly onDayClick?: (iso: string) => void;
   /** Accessible name; defaults to the month's name, e.g. "November 2026". */
   readonly label?: string;
+  /** Fade the whole month, e.g. one still waiting its turn. */
+  readonly dimmed?: boolean;
 }
 
 /** Visual override: the first column. 0 = Sunday (default, as DayOfWeekPicker), 1 = Monday. */
 export interface MonthDayGridOverrides {
   readonly weekStart?: 0 | 1;
+  /**
+   * "button" (default): 44px day buttons with numbers under weekday heads.
+   * "square": no heads or numbers, square days sized by `--sui-month-day-size`.
+   */
+  readonly cell?: "button" | "square";
 }
+
+/** A day's fill clamped to 0..1, or null when it has none. */
+export const dayFill = (s: MonthDayState): number | null =>
+  s.fill === undefined || Number.isNaN(s.fill)
+    ? null
+    : Math.min(1, Math.max(0, s.fill));
 
 const longDate = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
@@ -83,6 +105,7 @@ export const MonthDayGrid: Component<
   MonthDayGridProps & MonthDayGridOverrides
 > = (props) => {
   const ws = () => props.weekStart ?? 0;
+  const square = () => props.cell === "square";
   const weeks = (): MonthWeek[] =>
     visibleWeeks(monthLayout(props.month, ws()), props.hideWeeksBefore);
   const state = (iso: string): MonthDayState => props.days?.[iso] ?? {};
@@ -128,9 +151,14 @@ export const MonthDayGrid: Component<
     <div
       ref={root}
       class="sui-month-day-grid"
+      classList={{
+        "sui-month-day-grid--square": square(),
+        "sui-month-day-grid--dimmed": props.dimmed === true,
+      }}
       role="group"
       aria-label={props.label ?? monthName.format(asDate(`${props.month}-01`))}
     >
+      <Show when={!square()}>
       <div class="sui-month-day-grid__row">
         <For each={weekdayLabels(ws())}>
           {(d) => (
@@ -144,6 +172,7 @@ export const MonthDayGrid: Component<
           )}
         </For>
       </div>
+      </Show>
       <For each={weeks()}>
         {(week) => (
           <div class="sui-month-day-grid__row">
@@ -172,7 +201,20 @@ export const MonthDayGrid: Component<
                         onClick={() => activate(day())}
                         onKeyDown={(e) => onKeyDown(e, day())}
                       >
-                        {Number(day().substring(8))}
+                        <Show when={dayFill(state(day()))}>
+                          {(f) => (
+                            <span
+                              class="sui-month-day-grid__fill"
+                              aria-hidden="true"
+                              style={{ "--sui-month-day-fill": f() }}
+                            />
+                          )}
+                        </Show>
+                        <Show when={!square()}>
+                          <span class="sui-month-day-grid__num">
+                            {Number(day().substring(8))}
+                          </span>
+                        </Show>
                         <Show when={(state(day()).count ?? 0) > 0}>
                           <span
                             class="sui-month-day-grid__count"

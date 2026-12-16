@@ -82,3 +82,47 @@
   background: var(--sui-on-accent);
   color: var(--sui-accent);
 }
+
+/* Density fill (diddit #4978): an accent wash at the day's fill strength,
+   under the number. */
+.sui-month-day-grid__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sui-accent);
+  opacity: var(--sui-month-day-fill, 0);
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.sui-month-day-grid__num {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sui-month-day-grid__fill {
+    transition: none;
+  }
+}
+
+/* Dimmed: a month still waiting its turn. */
+.sui-month-day-grid--dimmed {
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+
+/* Square cells: no heads, no numbers; each day a square of
+   --sui-month-day-size on a 1px gap (MonthFitGrid sets the size). */
+.sui-month-day-grid--square {
+  grid-template-columns: repeat(7, var(--sui-month-day-size, 44px));
+  grid-auto-rows: var(--sui-month-day-size, 44px);
+  gap: 1px;
+}
+.sui-month-day-grid--square .sui-month-day-grid__day {
+  min-height: 0;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--sui-bg-tertiary);
+}
+.sui-month-day-grid--square .sui-month-day-grid__day:hover {
+  outline: 1px solid var(--sui-accent);
+}

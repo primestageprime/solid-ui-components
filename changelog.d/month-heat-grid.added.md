@@ -1,0 +1,2 @@
+- **`MonthDayState.fill`** (0..1) on `MonthDayGrid`: an accent wash at that strength over the day, and a **`dimmed`** prop that fades the whole month. Additive; absent keeps today's look (diddit #4978).
+- **`MonthHeatGrid`**: a new curried `MonthDayGrid` variant (`cell: "square"`) with square day cells, no numbers or weekday heads, sized by `--sui-month-day-size`: a heat calendar month.

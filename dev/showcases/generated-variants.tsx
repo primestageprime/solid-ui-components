@@ -8,6 +8,7 @@ import { Sparkline } from "../../src/components/Sparkline";
 import { TightStack } from "../../src/components/Layout";
 import { SectionTitle, MutedBody, TextLabel, TextValue } from "../../src/components/Text";
 // GENERATED IMPORTS — npm run new:variant appends below this line.
+import { MonthHeatGrid } from "../../src/components/MonthDayGrid";
 import { FieldHeightGhostButton } from "../../src/components/Button";
 import { EndClusterRow } from "../../src/components/Layout";
 import { SplitCard } from "../../src/components/Surface";
@@ -20,6 +21,14 @@ export const GeneratedVariantsShowcase: Component = () => (
       on the left, its picture on the right.
     </MutedBody>
     {/* GENERATED DEMOS — npm run new:variant appends below this line. */}
+    <MonthHeatGrid
+      month="2026-11"
+      days={{
+        "2026-11-03": { fill: 0.2 },
+        "2026-11-10": { fill: 0.6 },
+        "2026-11-17": { fill: 1 },
+      }}
+    />
     <FieldHeightGhostButton>FieldHeightGhostButton</FieldHeightGhostButton>
     <EndClusterRow>EndClusterRow</EndClusterRow>
     <SplitCard>

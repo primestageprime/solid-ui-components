@@ -3095,3 +3095,5 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
       <BuilderCards />
     </TabTray>
     ```
+
+- **MonthHeatGrid** — curried `MonthDayGrid` variant (`createMonthDayGrid({ cell: "square" })`): a heat calendar month, square days with no numbers or weekday heads, each washed in accent at its `fill` (0..1); days size to `--sui-month-day-size` (44px default; `MonthFitGrid` fits it to the width). `MonthDayState.fill` and `dimmed` also work on the button variants.
