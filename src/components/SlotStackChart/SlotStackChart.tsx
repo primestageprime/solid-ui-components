@@ -56,6 +56,7 @@ import {
   onCleanup,
   onMount,
 } from "solid-js";
+import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Chart, Grid, ReferenceLine, XAxis, YAxis } from "../Chart";
 import type { Margin } from "../Chart/context";
@@ -304,7 +305,7 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
               tickValues={
                 calendar() === undefined
                   ? thinTicks(props.periods, chrome().xLabelStep)
-                  : thinTicks(props.periods, chrome().xLabelStep).map(periodX)
+                  : map(periodX, thinTicks(props.periods, chrome().xLabelStep))
               }
               tickFormat={(x) =>
                 props.periodLabel(Math.round(calendar()?.toPeriod(x) ?? x))

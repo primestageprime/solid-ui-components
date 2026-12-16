@@ -99,7 +99,7 @@ import {
   widenToYFitBounds,
 } from "./yScaleMode";
 import "./ScrubChart.css";
-import { map, filter } from "../../fn";
+import { map, filter, findIndex } from "../../fn";
 
 /** UTC-midnight ms of the day a cell starts on (the plot lock's date key). */
 const utcDay = (d: Date): number =>
@@ -527,8 +527,9 @@ export const ScrubChart = <C extends Cell>(
   const echoIndex = createMemo((): number | null => {
     const at = hoverMember?.echo();
     if (at === undefined) return null;
-    const i = props.cells.findIndex(
-      (cell) => utcDay(cell.start) <= at && at < utcDay(cell.end),
+    const i = findIndex(
+      (cell: C) => utcDay(cell.start) <= at && at < utcDay(cell.end),
+      props.cells,
     );
     return i < 0 ? null : i;
   });

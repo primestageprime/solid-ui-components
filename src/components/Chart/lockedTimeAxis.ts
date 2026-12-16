@@ -16,7 +16,7 @@
 // with `pitch = width / days`. A linear scale over `[first - ½day, last + ½day]`
 // puts it at exactly that place, so no member needs a scale of its own.
 import { type Accessor, createEffect, createMemo, onCleanup } from "solid-js";
-import { find } from "../../fn";
+import { filter, find, length, map } from "../../fn";
 import type { PlotInsets, PlotLock, PlotTick } from "./plotLock";
 
 const MS_PER_DAY = 86_400_000;
@@ -39,11 +39,11 @@ export const lockedXTicks = (
 	readonly values: readonly number[];
 	readonly format: (value: number) => string;
 } => {
-	const inView = ticks.filter(
-		(tick) => tick.at >= domain[0].getTime() && tick.at <= domain[1].getTime(),
-	);
+	const first = domain[0].getTime();
+	const last = domain[1].getTime();
+	const inView = filter((tick: PlotTick) => tick.at >= first && tick.at <= last, ticks);
 	return {
-		values: inView.map((tick) => tick.at),
+		values: map((tick: PlotTick) => tick.at, inView),
 		format: (value) =>
 			find((tick: PlotTick) => tick.at === value, inView)?.label ?? "",
 	};
@@ -75,7 +75,7 @@ export const periodCalendar = (
 	const firstEdge = (periods[0] ?? 0) - 0.5;
 	// count + 1 boundaries, in ms.
 	const edges = [
-		...starts.slice(0, count).map((start) => start - HALF_DAY),
+		...map((start: number) => start - HALF_DAY, starts.slice(0, count)),
 		end + HALF_DAY,
 	];
 	const at = (k: number): number => edges[k] ?? 0;
@@ -87,7 +87,7 @@ export const periodCalendar = (
 			return at(k) + (position - k) * (at(k + 1) - at(k));
 		},
 		toPeriod: (time) => {
-			const k = clampK(edges.filter((edge) => edge <= time).length - 1);
+			const k = clampK(length(filter((edge: number) => edge <= time, edges)) - 1);
 			return firstEdge + k + (time - at(k)) / (at(k + 1) - at(k) || 1);
 		},
 	};
