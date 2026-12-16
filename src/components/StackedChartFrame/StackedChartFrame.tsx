@@ -62,6 +62,12 @@ export interface StackedLower {
   actions?: JSX.Element;
 }
 
+/** Two cards in place of one: each card's border colour (omitted = the surface's own). */
+export interface StackedSplit {
+  readonly upperBorder?: string;
+  readonly lowerBorder?: string;
+}
+
 export interface StackedChartFrameProps {
   /** The upper chart's title. */
   title: JSX.Element;
@@ -83,10 +89,7 @@ export interface StackedChartFrameProps {
    * neutral upper card over a lower card in the open tab's colour. Ignored
    * without `lower`.
    */
-  split?: {
-    readonly upperBorder?: string;
-    readonly lowerBorder?: string;
-  };
+  split?: StackedSplit;
 }
 
 /** A rule between the two charts: the subtle border token, 1px. */
