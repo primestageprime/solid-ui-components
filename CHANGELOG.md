@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## 0.292.0 — 2026-12-16
+
+### Added
+
+- `TabTray` takes `placement="bottom"`: the tray is a card bordered in the open
+  tab's colour, and the tab bar sits under it. `FolderTab` takes `opens="up"`,
+  so the open tab hangs from that card.
+- `StackedChartFrame` takes `split` (type `StackedSplit`): the two charts draw
+  as two cards with the layout's gap between them, each in its own border
+  colour, and keep one frame.
+- `StackedTimelineChart` takes `plotLock`, and `SlotStackChart` takes
+  `lockedTime`: both draw on a plot lock's day cells and ticks, so they line up
+  under a `CashflowScrubChart` on the same lock. New helpers `dayCellDomain`,
+  `lockedXTicks`, `periodCalendar` and `joinLockedAxis`.
+- A plot lock carries a shared hover: `joinHover()` gives a chart `publish(day)`
+  and `echo()`, and `hoverDayOf` names the day an x falls in. `Chart` takes
+  `hoverLock` and draws a dashed line at the hovered day; `ScrubChart` and
+  `LevelsTimeline` show their readout at a day another chart hovers.
+
 ## 0.291.0 — 2026-12-12
 
 ### Added
