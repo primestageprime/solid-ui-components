@@ -1,0 +1,1 @@
+- **`MonthFitGrid`**: new Layout primitive (Depth 1). Three month columns whose `MonthHeatGrid` day squares fit the container's width through a container query (5px to 50px). Diddit #4978.

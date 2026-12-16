@@ -28,19 +28,33 @@ describe("MonthHeatGrid", () => {
     ));
     const root = getByRole("group");
     expect(root.classList.contains("sui-month-day-grid--square")).toBe(true);
-    expect(container.querySelectorAll(".sui-month-day-grid__head")).toHaveLength(0);
-    expect(container.querySelectorAll(".sui-month-day-grid__num")).toHaveLength(0);
+    expect(
+      container.querySelectorAll(".sui-month-day-grid__head"),
+    ).toHaveLength(0);
+    expect(container.querySelectorAll(".sui-month-day-grid__num")).toHaveLength(
+      0,
+    );
     expect(container.querySelectorAll("[data-day]")).toHaveLength(30);
-    expect(fillOf(container, "2026-11-03")).toContain("--sui-month-day-fill: 0.25");
-    expect(fillOf(container, "2026-11-04")).toContain("--sui-month-day-fill: 1");
+    expect(fillOf(container, "2026-11-03")).toContain(
+      "--sui-month-day-fill: 0.25",
+    );
+    expect(fillOf(container, "2026-11-04")).toContain(
+      "--sui-month-day-fill: 1",
+    );
     expect(fillOf(container, "2026-11-05")).toBeNull();
-    const day = container.querySelector('[data-day="2026-11-03"]') as HTMLElement;
+    const day = container.querySelector(
+      '[data-day="2026-11-03"]',
+    ) as HTMLElement;
     expect(day.getAttribute("aria-label")).toBe("Tuesday, November 3");
   });
 
   it("dims the whole month when asked", () => {
-    const { getByRole } = render(() => <MonthHeatGrid month="2026-11" dimmed />);
-    expect(getByRole("group").classList.contains("sui-month-day-grid--dimmed")).toBe(true);
+    const { getByRole } = render(() => (
+      <MonthHeatGrid month="2026-11" dimmed />
+    ));
+    expect(
+      getByRole("group").classList.contains("sui-month-day-grid--dimmed"),
+    ).toBe(true);
   });
 });
 
@@ -49,9 +63,15 @@ describe("MonthDayGrid fill (button cells)", () => {
     const { container } = render(() => (
       <MonthDayGrid month="2026-11" days={{ "2026-11-10": { fill: 0.5 } }} />
     ));
-    expect(container.querySelectorAll(".sui-month-day-grid__head")).toHaveLength(7);
-    const tenth = container.querySelector('[data-day="2026-11-10"]') as HTMLElement;
+    expect(
+      container.querySelectorAll(".sui-month-day-grid__head"),
+    ).toHaveLength(7);
+    const tenth = container.querySelector(
+      '[data-day="2026-11-10"]',
+    ) as HTMLElement;
     expect(tenth.textContent).toBe("10");
-    expect(fillOf(container, "2026-11-10")).toContain("--sui-month-day-fill: 0.5");
+    expect(fillOf(container, "2026-11-10")).toContain(
+      "--sui-month-day-fill: 0.5",
+    );
   });
 });

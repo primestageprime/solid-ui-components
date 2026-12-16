@@ -386,6 +386,8 @@ export * from "./components/FolderTab";
 export * from "./components/TabTray";
 export * from "./components/TooltipIconButton";
 export * from "./components/TooltipTable";
+export * from "./components/MonthFitGrid";
+export * from "./components/MonthHeatCalendar";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/

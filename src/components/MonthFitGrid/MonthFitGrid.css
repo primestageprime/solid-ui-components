@@ -1,0 +1,16 @@
+/* MonthFitGrid — three month columns whose day squares fit the width.
+   The outer box is the size container; the inner grid derives
+   --sui-month-day-size from it (cqi never resolves against the element that
+   declares the container). */
+.sui-month-fit-grid {
+  container-type: inline-size;
+  min-width: 0;
+}
+.sui-month-fit-grid__grid {
+  --sui-month-day-size: clamp(5px, calc((100cqi - 40px) / 21 - 1px), 50px);
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: center;
+  align-items: start;
+  gap: calc(var(--sui-month-day-size) * 1.2) 10px;
+}

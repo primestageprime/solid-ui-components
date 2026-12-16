@@ -3097,3 +3097,26 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
     ```
 
 - **MonthHeatGrid** — curried `MonthDayGrid` variant (`createMonthDayGrid({ cell: "square" })`): a heat calendar month, square days with no numbers or weekday heads, each washed in accent at its `fill` (0..1); days size to `--sui-month-day-size` (44px default; `MonthFitGrid` fits it to the width). `MonthDayState.fill` and `dimmed` also work on the button variants.
+
+## MonthFitGrid
+- **MonthFitGrid** — Layout (Depth 1). Three month columns whose day squares fit the width: the outer box is a size container and the inner grid sets `--sui-month-day-size` to `clamp(5px, (100cqi - 40px) / 21 - 1px, 50px)`, which each `MonthHeatGrid` child reads. CSS only, no measuring; height is not fitted. Props: `children` (month tiles), `label` (group name, e.g. the year). Factory `createMonthFitGrid`; variant `MonthFitGrid`.
+  ```tsx
+  <MonthFitGrid label="2026">
+    <MonthHeatGrid month="2026-01" days={jan} />
+    <MonthHeatGrid month="2026-02" days={feb} />
+    <MonthHeatGrid month="2026-03" days={mar} dimmed />
+  </MonthFitGrid>
+  ```
+  Use for: a quarter or a year of heat calendars that must fit one screen's width. Most callers want `MonthHeatCalendar`.
+
+## MonthHeatCalendar
+- **MonthHeatCalendar** — Composite (Depth 2). A run of months as heat calendars, three to a row, squares fitted to the width (`MonthFitGrid` of `MonthHeatGrid`), headed by its year when the months span years. Props: `months: HeatMonth[]` in date order (`{ month: "YYYY-MM", caption?, days?: Record<iso, MonthDayState>, dimmed?, label? }`; a day's `fill` 0..1 is its density), `onDayClick?`. Pure helpers `monthsByYear`, `shortMonth`, and `heatCalendarTable` (the headless text observation). Factory `createMonthHeatCalendar`; variant `MonthHeatCalendar`.
+  ```tsx
+  <MonthHeatCalendar
+    months={[
+      { month: "2026-02", caption: "Feb · 412 / 980", days: { "2026-02-03": { fill: 0.6 } } },
+      { month: "2026-03", dimmed: true },
+    ]}
+  />
+  ```
+  Use for: import or backfill progress by day, activity density over months.

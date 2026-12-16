@@ -3109,3 +3109,18 @@ th:has(.tf-th-center) .hud-table__header-content {
 .tooltip-table-demo {
   padding: 16px;
 }
+
+/* MonthFitGrid showcase demo frame — scaffolded by npm run new:component. */
+.month-fit-grid-demo {
+  padding: 16px;
+}
+.month-fit-grid-demo--narrow,
+.month-heat-calendar-demo--narrow {
+  width: 360px;
+  border: 1px dashed var(--sui-border);
+}
+
+/* MonthHeatCalendar showcase demo frame — scaffolded by npm run new:component. */
+.month-heat-calendar-demo {
+  padding: 16px;
+}
