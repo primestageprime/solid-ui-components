@@ -75,6 +75,18 @@ export interface StackedChartFrameProps {
   weights?: StackedWeights;
   /** px, or `"fill"` to take a parent of definite height. Default `"fill"`. */
   height?: number | "fill";
+  /**
+   * Draw the two charts as TWO CARDS, the layout's gap (`--sui-space-2`)
+   * between them, in place of one card with a rule. The charts keep one
+   * frame: one fullscreen, one column, one set of weights, so a plot lock
+   * across them still holds. Each border is the card's own colour, e.g. a
+   * neutral upper card over a lower card in the open tab's colour. Ignored
+   * without `lower`.
+   */
+  split?: {
+    readonly upperBorder?: string;
+    readonly lowerBorder?: string;
+  };
 }
 
 /** A rule between the two charts: the subtle border token, 1px. */
@@ -105,6 +117,35 @@ const bodyFor = (weight: number, bottomGap: boolean) =>
     },
   });
 
+/** SPLIT: a column of two cards with the layout's gap, and one card of the pair. */
+const splitColumnFor = (height: NonNullable<StackedChartFrameProps["height"]>) =>
+  createStack({
+    gap: "sm",
+    style: {
+      height: height === "fill" ? "100%" : `${height}px`,
+      "min-height": "0",
+    },
+  });
+const splitCardFor = (weight: number, borderColor: string | undefined) =>
+  createSurface({
+    ...(borderColor === undefined ? {} : { borderColor }),
+    padding: "sm",
+    radius: "md",
+    direction: "column",
+    gap: "xs",
+    style: {
+      "flex-grow": `${weight}`,
+      "flex-shrink": "1",
+      "flex-basis": "0%",
+      "min-height": "0",
+    },
+  });
+
+/** A split card's body: it fills what its header leaves. */
+const SplitBody = createStack({
+  style: { "flex-grow": "1", "flex-shrink": "1", "flex-basis": "0%", "min-height": "0" },
+});
+
 /** A title row that keeps its own height. */
 const HeaderRow = createBox({ style: { flex: "0 0 auto" } });
 
@@ -128,6 +169,64 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const LowerBody = createMemo(() => bodyFor(lowerWeight(), false));
   const [fullscreen, setFullscreen] = createSignal(false);
   const name = () => (fullscreen() ? "Exit full screen" : "Full screen");
+  const split = createMemo(() => hasLower() && props.split !== undefined);
+  const SplitColumn = createMemo(() => splitColumnFor(height()));
+  const upperBorder = createMemo(() => props.split?.upperBorder);
+  const lowerBorder = createMemo(() => props.split?.lowerBorder);
+  const UpperCard = createMemo(() => splitCardFor(props.weights[0], upperBorder()));
+  const LowerCard = createMemo(() => splitCardFor(lowerWeight(), lowerBorder()));
+
+  const upperHeader = (): JSX.Element => (
+    <HeaderRow>
+      <ChartTitleRow>
+        <TextTitle data-stacked-title="upper">{props.title}</TextTitle>
+        <ClusterRow>
+          {props.actions}
+          <ButtonGroup>
+            <TooltipIconButton
+              icon={fullscreen() ? "fullscreen-exit" : "fullscreen"}
+              label={name()}
+              onClick={() => setFullscreen(!fullscreen())}
+            />
+          </ButtonGroup>
+        </ClusterRow>
+      </ChartTitleRow>
+    </HeaderRow>
+  );
+  const lowerHeader = (lower: StackedLower): JSX.Element => (
+    <HeaderRow>
+      <ChartTitleRow>
+        <TextTitle data-stacked-title="lower">{lower.title}</TextTitle>
+        <Show when={lower.actions}>
+          <ClusterRow>{lower.actions}</ClusterRow>
+        </Show>
+      </ChartTitleRow>
+    </HeaderRow>
+  );
+  /* The two cards. Each body is a plain column filling its card: the card
+     carries the weight. */
+  const splitCards = (lower: StackedLower): JSX.Element => (
+    <Dynamic component={SplitColumn()} data-stacked-chart-frame="" data-stacked-split="">
+      <Dynamic
+        component={UpperCard()}
+        data-stacked-card="upper"
+      >
+        {upperHeader()}
+        <SplitBody data-stacked-body="upper">
+          <GrowFillBox>{props.children}</GrowFillBox>
+        </SplitBody>
+      </Dynamic>
+      <Dynamic
+        component={LowerCard()}
+        data-stacked-card="lower"
+      >
+        {lowerHeader(lower)}
+        <SplitBody data-stacked-body="lower">
+          <GrowFillBox>{lower.body}</GrowFillBox>
+        </SplitBody>
+      </Dynamic>
+    </Dynamic>
+  );
 
   return (
     <Dynamic
@@ -136,46 +235,30 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       onFullscreenChange={setFullscreen}
       renderCorner={() => null}
     >
-      <Dynamic component={Card()} data-stacked-chart-frame="">
-        <HeaderRow>
-          <ChartTitleRow>
-            <TextTitle data-stacked-title="upper">{props.title}</TextTitle>
-            <ClusterRow>
-              {props.actions}
-              <ButtonGroup>
-                <TooltipIconButton
-                  icon={fullscreen() ? "fullscreen-exit" : "fullscreen"}
-                  label={name()}
-                  onClick={() => setFullscreen(!fullscreen())}
-                />
-              </ButtonGroup>
-            </ClusterRow>
-          </ChartTitleRow>
-        </HeaderRow>
-        <Dynamic component={UpperBody()} data-stacked-body="upper">
-          <GrowFillBox>{props.children}</GrowFillBox>
-        </Dynamic>
-        <Show when={props.lower}>
-          {(lower) => (
-            <>
-              <Rule data-stacked-rule="" />
-              <HeaderRow>
-                <ChartTitleRow>
-                  <TextTitle data-stacked-title="lower">
-                    {lower().title}
-                  </TextTitle>
-                  <Show when={lower().actions}>
-                    <ClusterRow>{lower().actions}</ClusterRow>
-                  </Show>
-                </ChartTitleRow>
-              </HeaderRow>
-              <Dynamic component={LowerBody()} data-stacked-body="lower">
-                <GrowFillBox>{lower().body}</GrowFillBox>
-              </Dynamic>
-            </>
-          )}
-        </Show>
-      </Dynamic>
+      <Show
+        when={split() ? props.lower : undefined}
+        fallback={
+          <Dynamic component={Card()} data-stacked-chart-frame="">
+            {upperHeader()}
+            <Dynamic component={UpperBody()} data-stacked-body="upper">
+              <GrowFillBox>{props.children}</GrowFillBox>
+            </Dynamic>
+            <Show when={props.lower}>
+              {(lower) => (
+                <>
+                  <Rule data-stacked-rule="" />
+                  {lowerHeader(lower())}
+                  <Dynamic component={LowerBody()} data-stacked-body="lower">
+                    <GrowFillBox>{lower().body}</GrowFillBox>
+                  </Dynamic>
+                </>
+              )}
+            </Show>
+          </Dynamic>
+        }
+      >
+        {(lower) => splitCards(lower())}
+      </Show>
     </Dynamic>
   );
 };

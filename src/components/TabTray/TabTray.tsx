@@ -22,6 +22,19 @@
 //     (padding 16px 20px) and keeps the tab row aligned with the page
 //     padding. The tray also reaches the page bottom.
 //
+// `placement="bottom"` puts the bar UNDER the tray, as a spreadsheet does:
+//
+//   ┌──────────────────────────────────────────────────────┐
+//   │ children (a card, bordered in the active tab's colour)│
+//   └──────────┐      ┌──────────────────────────────────────┘
+//   [lead…] │ LABEL [tab] [tab] ·········· [summary]
+//
+//   * The tray is a card: the raised ground, a 1px border in the active
+//     tab's colour, rounded corners. Nothing above it but the page.
+//   * The bar has no line of its own. The open tab hangs from the card
+//     (FolderTab `opens="up"`) and breaks the card's bottom border.
+//   * `bleed` does not apply: the card keeps the page padding.
+//
 // Keyboard: one tablist (lead + tabs). Arrow keys move the focus, Home/End
 // go to the ends, Enter/Space select. No motion anywhere.
 // ============================================
@@ -81,6 +94,18 @@ const BLEED_TRAY_STYLE: JSX.CSSProperties = {
 	padding: "var(--sui-space-3) var(--sui-space-5) var(--sui-space-4)",
 };
 
+// BOTTOM: the bar is the tabs' height with no line and no ground; the tray is a
+// card that fills what is left above it.
+const BOTTOM_BAR_STYLE: JSX.CSSProperties = {
+	...BAR_STYLE,
+	"border-width": "0",
+	padding: "0 var(--sui-space-2)",
+};
+const BOTTOM_TRAY_STYLE: JSX.CSSProperties = {
+	flex: "1 1 auto",
+	"min-height": "0",
+};
+
 /** The rule after the lead tabs: 20px, centred, 10px before and 12px after. */
 const LeadRule = createDivider({
 	orientation: "vertical",
@@ -122,8 +147,13 @@ export interface TabTrayProps {
 	onChange: (id: string) => void;
 	/** Right-aligned text on the bar. */
 	summary?: JSX.Element;
-	/** Span the bar and the tray edge to edge inside `AppMain padded`. */
+	/** Span the bar and the tray edge to edge inside `AppMain padded`. Top placement only. */
 	bleed?: boolean;
+	/**
+	 * Where the bar sits: `"top"` over a tinted tray (the default), or
+	 * `"bottom"` under a card tray that the open tab hangs from.
+	 */
+	placement?: "top" | "bottom";
 	/** The tablist's accessible name. Default "Tabs". */
 	"aria-label"?: string;
 	/** The tray body. */
@@ -181,6 +211,7 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 		"onChange",
 		"summary",
 		"bleed",
+		"placement",
 		"aria-label",
 		"children",
 	]);
@@ -193,54 +224,82 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 			)?.color ?? "var(--sui-border)",
 	);
 
+	const bottom = (): boolean => local.placement === "bottom";
+
 	const renderTab = (tab: TabTrayTab): JSX.Element => (
 		<FolderTab
 			label={tab.label}
 			color={tab.color}
 			active={tab.id === local.value}
+			opens={local.placement === "bottom" ? "up" : "down"}
 			data-tab-tray-id={tab.id}
 			onClick={() => local.onChange(tab.id)}
 		/>
 	);
 
+	const bar = (): JSX.Element => (
+		<Surface
+			role="tablist"
+			aria-label={local["aria-label"]}
+			padding="none"
+			radius="none"
+			direction="row"
+			align="start"
+			bg={bottom() ? "transparent" : "var(--sui-bg-primary)"}
+			borderColor={bottom() ? "transparent" : activeColor()}
+			style={bottom() ? BOTTOM_BAR_STYLE : local.bleed ? BLEED_BAR_STYLE : BAR_STYLE}
+			onKeyDown={handleKeyDown(local.onChange)}
+		>
+			<For each={local.lead ?? []}>{renderTab}</For>
+			<Show when={(local.lead ?? []).length > 0}>
+				<LeadRule />
+			</Show>
+			<Show when={local.label}>
+				<SectionLabel style={TAB_TRAY_LABEL_PLACE}>{local.label}</SectionLabel>
+			</Show>
+			<For each={local.tabs}>{renderTab}</For>
+			<GrowBox />
+			<Show when={local.summary}>
+				<SummaryRow>{local.summary}</SummaryRow>
+			</Show>
+		</Surface>
+	);
+
 	return (
-		<FillColumnFlush data-tab-tray="">
-			<Surface
-				role="tablist"
-				aria-label={local["aria-label"]}
-				padding="none"
-				radius="none"
-				direction="row"
-				align="start"
-				bg="var(--sui-bg-primary)"
-				borderColor={activeColor()}
-				style={local.bleed ? BLEED_BAR_STYLE : BAR_STYLE}
-				onKeyDown={handleKeyDown(local.onChange)}
+		<FillColumnFlush data-tab-tray="" data-tab-tray-placement={bottom() ? "bottom" : "top"}>
+			<Show
+				when={bottom()}
+				fallback={
+					<>
+						{bar()}
+						<Surface
+							role="tabpanel"
+							padding="none"
+							radius="none"
+							direction="column"
+							gap="md"
+							bg={trayTint(activeColor())}
+							style={local.bleed ? BLEED_TRAY_STYLE : TRAY_STYLE}
+						>
+							{local.children}
+						</Surface>
+					</>
+				}
 			>
-				<For each={local.lead ?? []}>{renderTab}</For>
-				<Show when={(local.lead ?? []).length > 0}>
-					<LeadRule />
-				</Show>
-				<Show when={local.label}>
-					<SectionLabel style={TAB_TRAY_LABEL_PLACE}>{local.label}</SectionLabel>
-				</Show>
-				<For each={local.tabs}>{renderTab}</For>
-				<GrowBox />
-				<Show when={local.summary}>
-					<SummaryRow>{local.summary}</SummaryRow>
-				</Show>
-			</Surface>
-			<Surface
-				role="tabpanel"
-				padding="none"
-				radius="none"
-				direction="column"
-				gap="md"
-				bg={trayTint(activeColor())}
-				style={local.bleed ? BLEED_TRAY_STYLE : TRAY_STYLE}
-			>
-				{local.children}
-			</Surface>
+				<Surface
+					role="tabpanel"
+					padding="md"
+					radius="md"
+					direction="column"
+					gap="md"
+					bg="var(--sui-bg-secondary)"
+					borderColor={activeColor()}
+					style={BOTTOM_TRAY_STYLE}
+				>
+					{local.children}
+				</Surface>
+				{bar()}
+			</Show>
 		</FillColumnFlush>
 	);
 };

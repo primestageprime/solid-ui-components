@@ -26,3 +26,12 @@ describe("FolderTab", () => {
 		expect(tab.classList.contains("sui-folder-tab--active")).toBe(true);
 	});
 });
+
+describe("FolderTab opens", () => {
+	it("opens down by default and up on request", () => {
+		const down = render(() => <FolderTab label="A" color="red" active />).getByRole("tab");
+		const up = render(() => <FolderTab label="B" color="red" active opens="up" />).getByRole("tab");
+		expect(down.classList.contains("sui-folder-tab--opens-up")).toBe(false);
+		expect(up.classList.contains("sui-folder-tab--opens-up")).toBe(true);
+	});
+});

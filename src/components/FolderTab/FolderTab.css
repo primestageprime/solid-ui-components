@@ -49,6 +49,22 @@
   cursor: default;
 }
 
+/* OPENS UP: the bar sits under its tray, and the open tab hangs from the tray's
+   card. Rounded bottom corners; side and bottom lines in its colour; no top
+   line; the card's ground as its fill. It rises 1px over the card's bottom
+   border, so that border breaks where the tab opens (owner, 2026-12-16). */
+.sui-folder-tab--opens-up {
+  border-radius: 0 0 8px 8px;
+}
+
+.sui-folder-tab--opens-up.sui-folder-tab--active {
+  z-index: 1;
+  margin-top: -1px;
+  border-bottom: 1px solid var(--sui-folder-tab-color);
+  background: var(--sui-bg-secondary);
+  box-shadow: none;
+}
+
 .sui-folder-tab__dot {
   width: 9px;
   height: 9px;
