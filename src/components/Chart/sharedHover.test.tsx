@@ -76,12 +76,16 @@ describe("Chart hoverLock", () => {
     expect(other.echo()).toBeUndefined();
   });
 
-  it("draws no rule for its own hover", () => {
+  it("draws the rule at its own hovered day too", () => {
     const lock = createPlotLock();
     const { container } = mount(lock);
     const svg = container.querySelector("svg")!;
     svg.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100, right: 200, bottom: 100, x: 0, y: 0, toJSON: () => ({}) });
     fireEvent.pointerMove(svg, { clientX: 50 });
+    // x 50 is in day 2 (cells 20px wide); the rule sits on day 2's centre, 50px.
+    const rule = container.querySelector("[data-shared-hover]");
+    expect(Number(rule?.getAttribute("x1"))).toBeCloseTo(50, 6);
+    fireEvent.pointerLeave(svg);
     expect(container.querySelector("[data-shared-hover]")).toBeNull();
   });
 });

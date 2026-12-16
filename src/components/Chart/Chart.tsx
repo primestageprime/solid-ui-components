@@ -231,14 +231,19 @@ export const Chart: Component<ChartProps> = (props) => {
     ? local.hoverLock?.joinHover()
     : undefined;
   if (hoverMember) onCleanup(() => hoverMember.leave());
-  const echoX = createMemo((): number | undefined => {
-    const at = hoverMember?.echo();
+
+  const [hoverX, setHoverX] = createSignal<number | null>(null);
+  // The line marks the hovered DAY on every chart of the lock, this one too: its
+  // own pointer first, else another chart's (owner, 2026-12-16: one hover line
+  // must cross the whole stack).
+  const sharedHoverX = createMemo((): number | undefined => {
+    if (!hoverMember) return undefined;
+    const own = hoverX();
+    const at = own === null ? hoverMember.echo() : hoverDayOf(own);
     if (at === undefined) return undefined;
     const x = xScale()(at);
     return x >= 0 && x <= innerWidth() ? x : undefined;
   });
-
-  const [hoverX, setHoverX] = createSignal<number | null>(null);
   if (hoverMember)
     createEffect(() => {
       const x = hoverX();
@@ -530,9 +535,9 @@ export const Chart: Component<ChartProps> = (props) => {
               />
             </Show>
             {local.children}
-            {/* ANOTHER chart's hovered day, last so it paints over the marks.
-                No pointer events: it must never take this chart's hover. */}
-            <Show when={echoX()}>
+            {/* The hovered day (this chart's or another's), last so it paints
+                over the marks. No pointer events: it must never take a hover. */}
+            <Show when={sharedHoverX()}>
               {(x) => (
                 <line
                   class="sui-chart__shared-hover"
