@@ -184,6 +184,7 @@ export {
   dayCellX,
   dayCellEnds,
   dayCount,
+  hoverDayOf,
 } from "./plotLock";
 export type {
   PlotLock,
@@ -191,4 +192,5 @@ export type {
   PlotLockReport,
   PlotInsets,
   PlotTick,
+  SharedHoverMember,
 } from "./plotLock";

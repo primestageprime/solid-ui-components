@@ -512,6 +512,28 @@ export const ScrubChart = <C extends Cell>(
   });
   const lockMember = props.plotLock?.join();
   if (lockMember) onCleanup(() => lockMember.leave());
+  // SHARED HOVER (owner, 2026-12-16): this chart publishes its hovered cell's
+  // day, and reads out at the day another chart on the lock hovers.
+  const hoverMember = props.hover ? props.plotLock?.joinHover() : undefined;
+  if (hoverMember) {
+    onCleanup(() => hoverMember.leave());
+    createEffect(() => {
+      const i = hoverIndex();
+      const cell = i === null ? undefined : props.cells[i];
+      hoverMember.publish(cell === undefined ? undefined : utcDay(cell.start));
+    });
+  }
+  /** The cell holding another chart's hovered day, or null. */
+  const echoIndex = createMemo((): number | null => {
+    const at = hoverMember?.echo();
+    if (at === undefined) return null;
+    const i = props.cells.findIndex(
+      (cell) => utcDay(cell.start) <= at && at < utcDay(cell.end),
+    );
+    return i < 0 ? null : i;
+  });
+  /** The readout's cell: this chart's own hover first, else the shared one. */
+  const readoutIndex = (): number | null => hoverIndex() ?? echoIndex();
   const hSpan = () => {
     const locked = lockMember?.insets();
     return locked
@@ -1096,13 +1118,13 @@ export const ScrubChart = <C extends Cell>(
               props.hover &&
               props.renderHoverOverlay &&
               chartWidth() > 0 &&
-              hoverIndex() !== null
+              readoutIndex() !== null
             }
           >
             <div class="sui-scrub-chart__hover-layer">
               {props.renderHoverOverlay!({
                 ...ctx(),
-                hoverIndex: hoverIndex(),
+                hoverIndex: readoutIndex(),
               })}
             </div>
           </Show>

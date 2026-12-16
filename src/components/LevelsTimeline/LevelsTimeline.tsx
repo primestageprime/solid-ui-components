@@ -83,13 +83,16 @@ import {
   type PickStrategy,
   hoverAt,
   isoDayOf,
+  levelsAt,
+  timeAtX,
+  xScaleFor,
   levelsRailGeometry,
   monthLabelOf,
   mutationNumbers,
   timeOf,
 } from "./geometry";
 import { placeTooltipX } from "../Chart/tooltipPlacement";
-import type { PlotLock } from "../Chart/plotLock";
+import { hoverDayOf, type PlotLock } from "../Chart/plotLock";
 import { find, join, map, sortBy } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import "./LevelsTimeline.css";
@@ -629,10 +632,36 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
    * instead of leaving the pre-click counts on screen until it moves.
    */
   const [hoverX, setHoverX] = createSignal<number | undefined>();
+  // SHARED HOVER (owner, 2026-12-16): publish the DAY under the pointer (not
+  // the picked month, so the other charts follow the pointer), and read out
+  // at the day another chart on the lock hovers when this one has no pointer.
+  const hoverMember = props.plotLock?.joinHover();
+  if (hoverMember) {
+    onCleanup(() => hoverMember.leave());
+    createEffect(() => {
+      const x = hoverX();
+      hoverMember.publish(
+        x === undefined
+          ? undefined
+          : hoverDayOf(timeAtX(props.domain, x, frame())),
+      );
+    });
+  }
+  const echoHover = (): Hover | undefined => {
+    const at = hoverMember?.echo();
+    if (at === undefined) return undefined;
+    if (at < timeOf(props.domain[0]) || at > timeOf(props.domain[1]))
+      return undefined;
+    return {
+      at,
+      x: xScaleFor(props.domain, frame())(at),
+      rows: levelsAt(props.levels, at),
+    };
+  };
   const hover = createMemo((): Hover | undefined => {
     const x = hoverX();
     return x === undefined
-      ? undefined
+      ? echoHover()
       : hoverAt(props.levels, props.domain, x, frame(), props.pickAt);
   });
   const [panelWidth, setPanelWidth] = createSignal(PANEL_MIN_WIDTH);

@@ -146,9 +146,31 @@ export interface PlotLockMember {
   leave: () => void;
 }
 
+/**
+ * A chart's handle on the lock's SHARED HOVER: the day under one chart's
+ * pointer, which every other chart on the lock marks with a rule, so a hover
+ * reads across the whole stack (owner, 2026-12-16).
+ */
+export interface SharedHoverMember {
+  /** Say which day is under this chart's pointer (ms at UTC midnight), or undefined when none. */
+  publish: (at: number | undefined) => void;
+  /** The day ANOTHER chart hovers. Undefined when none does, or when this chart hovers. */
+  echo: Accessor<number | undefined>;
+  /** Leave (on unmount). A hover this chart published is cleared. */
+  leave: () => void;
+}
+
+/** The day a time-axis x falls in: day cells centre on UTC midnight (`dayCellX`). */
+export const hoverDayOf = (ms: number): number =>
+  Math.round(ms / DAY_MS) * DAY_MS;
+
 /** The lock a page creates once and hands to every chart in the stack. */
 export interface PlotLock {
   join: () => PlotLockMember;
+  /** Join the shared hover. Separate from `join`: a chart may share its hover and not its insets. */
+  joinHover: () => SharedHoverMember;
+  /** The hovered day and who hovers it — the headless observation. */
+  hovered: Accessor<{ readonly at: number; readonly by: number } | undefined>;
   /** The ticks every member draws: the first publisher's, or undefined. */
   ticks: Accessor<readonly PlotTick[] | undefined>;
   /** Every member's current insets, in join order — the headless observation. */
@@ -174,6 +196,31 @@ export const createPlotLock = (): PlotLock => {
     ReadonlyMap<number, readonly PlotTick[]>
   >(new Map());
   let next = 0;
+  const [hovered, setHovered] = createSignal<
+    { readonly at: number; readonly by: number } | undefined
+  >(undefined);
+  let nextHover = 0;
+
+  const joinHover = (): SharedHoverMember => {
+    const id = nextHover;
+    nextHover += 1;
+    const clearMine = (): void => {
+      if (hovered()?.by === id) setHovered(undefined);
+    };
+    return {
+      publish: (at) => {
+        if (at === undefined) return clearMine();
+        const now = hovered();
+        if (now?.by === id && now.at === at) return;
+        setHovered({ at, by: id });
+      },
+      echo: () => {
+        const now = hovered();
+        return now === undefined || now.by === id ? undefined : now.at;
+      },
+      leave: clearMine,
+    };
+  };
 
   const resolved = (): ReadonlyMap<number, PlotInsets> => {
     const ids: number[] = [];
@@ -242,5 +289,5 @@ export const createPlotLock = (): PlotLock => {
     return out;
   };
 
-  return { join, ticks, observe };
+  return { join, joinHover, hovered, ticks, observe };
 };

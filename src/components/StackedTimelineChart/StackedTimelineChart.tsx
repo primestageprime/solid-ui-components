@@ -402,6 +402,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 	return (
 		<MeasuredHost ref={frame}>
 			<Chart
+				hoverLock={props.plotLock}
 				width={box().width}
 				height={box().height}
 				xDomain={domain()}

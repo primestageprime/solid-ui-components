@@ -284,6 +284,7 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
   return (
     <MeasuredHost ref={frame}>
       <Chart
+        hoverLock={props.lockedTime?.plotLock}
         width={box().width}
         height={box().height}
         xDomain={

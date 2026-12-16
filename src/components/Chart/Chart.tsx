@@ -12,6 +12,7 @@ import {
   createMemo,
   createSignal,
   createUniqueId,
+  createEffect,
   onCleanup,
   onMount,
   splitProps,
@@ -28,6 +29,7 @@ import {
 import { linearScale, scaleTime, type Scale } from "./scales";
 import { DEFAULT_GLYPH_SIZE } from "./shapes";
 import type { Id } from "./slot-types";
+import { hoverDayOf, type PlotLock } from "./plotLock";
 import "./Chart.css";
 
 /** What a pick carries besides the x value: where on the SCREEN it happened,
@@ -87,6 +89,13 @@ export interface ChartProps {
   class?: string;
   style?: JSX.CSSProperties | string;
   children?: JSX.Element;
+  /**
+   * SHARED HOVER (owner, 2026-12-16). On a time axis, the chart publishes the
+   * day under its pointer to this lock, and draws a rule at the day another
+   * chart on the lock hovers. Its own slots still read only its own `hoverX`.
+   * Insets are not touched: a chart joins those itself (`joinLockedAxis`).
+   */
+  hoverLock?: PlotLock;
   /**
    * Provided => clicking inside the PLOT AREA reports the x under the pointer.
    * Omitted => no click listener and no cursor change at all, so a readout
@@ -156,6 +165,7 @@ export const Chart: Component<ChartProps> = (props) => {
     "class",
     "style",
     "children",
+    "hoverLock",
     "onPick",
     "onPointerMove",
     "onPointerDown",
@@ -216,7 +226,24 @@ export const Chart: Component<ChartProps> = (props) => {
     linearScale(local.yDomain, [innerHeight(), 0]),
   );
 
+  // SHARED HOVER: only a time axis has days to share.
+  const hoverMember = isDateDomain(local.xDomain)
+    ? local.hoverLock?.joinHover()
+    : undefined;
+  if (hoverMember) onCleanup(() => hoverMember.leave());
+  const echoX = createMemo((): number | undefined => {
+    const at = hoverMember?.echo();
+    if (at === undefined) return undefined;
+    const x = xScale()(at);
+    return x >= 0 && x <= innerWidth() ? x : undefined;
+  });
+
   const [hoverX, setHoverX] = createSignal<number | null>(null);
+  if (hoverMember)
+    createEffect(() => {
+      const x = hoverX();
+      hoverMember.publish(x === null ? undefined : hoverDayOf(x));
+    });
   const [dragRange, setDragRange] = createSignal<DragRange | null>(null);
   const [committedDragRange, setCommittedDragRange] =
     createSignal<DragRange | null>(null);
@@ -503,6 +530,20 @@ export const Chart: Component<ChartProps> = (props) => {
               />
             </Show>
             {local.children}
+            {/* ANOTHER chart's hovered day, last so it paints over the marks.
+                No pointer events: it must never take this chart's hover. */}
+            <Show when={echoX()}>
+              {(x) => (
+                <line
+                  class="sui-chart__shared-hover"
+                  data-shared-hover=""
+                  x1={x()}
+                  x2={x()}
+                  y1={0}
+                  y2={innerHeight()}
+                />
+              )}
+            </Show>
           </g>
         </svg>
         <div ref={(el) => setTooltipMount(el)} class="sui-chart__overlay" />
