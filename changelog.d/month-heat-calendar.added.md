@@ -1,1 +1,0 @@
-- **`MonthHeatCalendar`**: new composite (Depth 2). Months as heat calendars, three to a row, fitted to the width, with year rows when the run spans years; each day's `fill` (0..1) is its density. Pure helpers `monthsByYear`, `shortMonth`, `heatCalendarTable`. Diddit #4978.

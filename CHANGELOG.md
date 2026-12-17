@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.293.0 — 2026-12-17
+
+### Added
+
+- **`MonthFitGrid`**: new Layout primitive (Depth 1). Three month columns whose `MonthHeatGrid` day squares fit the container's width through a container query (5px to 50px). Diddit #4978.
+- **`MonthHeatCalendar`**: new composite (Depth 2). Months as heat calendars, three to a row, fitted to the width, with year rows when the run spans years; each day's `fill` (0..1) is its density. Pure helpers `monthsByYear`, `shortMonth`, `heatCalendarTable`. Diddit #4978.
+- **`MonthDayState.fill`** (0..1) on `MonthDayGrid`: an accent wash at that strength over the day, and a **`dimmed`** prop that fades the whole month. Additive; absent keeps today's look (diddit #4978).
+- **`MonthHeatGrid`**: a new curried `MonthDayGrid` variant (`cell: "square"`) with square day cells, no numbers or weekday heads, sized by `--sui-month-day-size`: a heat calendar month.
+
 ## 0.292.0 — 2026-12-16
 
 ### Added
