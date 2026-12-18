@@ -1478,13 +1478,11 @@ describe("thin ring pills", () => {
   });
 });
 
-describe("cone ring", () => {
-  it("draws each zone as a wedge from the pivot, the needles as on the band ring", () => {
-    const input = { domain: [-20_000, 20_000] as const, baseline: 5_000, value: 4_000 };
-    const band = gaugeGeometry(input);
-    const cone = gaugeGeometry({ ...input, ring: "cone" });
-    expect(cone.metrics.ringInner).toBe(0);
-    expect(cone.metrics.valueNeedle).toBe(band.metrics.valueNeedle);
-    expect(cone.metrics.baselineNeedle).toBe(band.metrics.baselineNeedle);
+describe("thin-joined ring", () => {
+  it("rounds only the ring's two outer ends; zones meet at straight seams", () => {
+    const g = gaugeGeometry({ domain: [-20_000, 20_000], baseline: 0, value: 4_000, caution: 8_000, ring: "thin-joined" });
+    const half = (g.metrics.ringOuter - g.metrics.ringInner) / 2;
+    const rounds = g.bands.map((b) => b.path.match(new RegExp(`A ${half} ${half} 0 0 0`, "g"))?.length ?? 0);
+    expect(rounds).toEqual([1, 0, 1]);
   });
 });

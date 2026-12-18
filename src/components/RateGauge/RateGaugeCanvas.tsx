@@ -36,7 +36,6 @@ import {
   For,
   Index,
   createMemo,
-  createUniqueId,
   createSignal,
   onCleanup,
   onMount,
@@ -130,7 +129,7 @@ export interface RateGaugeCanvasProps {
    * blocks instead. Never chosen here — see `calloutModeFor` in geometry.ts.
    */
   callouts?: CalloutMode;
-  /** `band` (default) or `thin`: a hairline ring of round-ended pills. */
+  /** `band` (default), `thin` (round-ended pills) or `thin-joined` (straight seams). */
   ring?: RingStyle;
   /** Under `dial`: the scale's two ends in the caller's words, [bottom, top],
    *  drawn by the ring's two ends. */
@@ -241,8 +240,6 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
     }),
   );
   const tone = () => geometry().tone;
-  const coneFadeId = `${createUniqueId()}-cone-fade`;
-  const coneMaskId = `${coneFadeId}-mask`;
 
   return (
     // biome-ignore lint/a11y/useSemanticElements: intentional ARIA meter; a native <meter> is a replaced element with its own UA bar rendering and cannot host the SVG dial that IS this readout.
@@ -265,30 +262,9 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
         {/* The ring's bands. Only the one holding the needle is lit — two of
             them normally, three once a caution threshold splits the positive
             half. */}
-        {/* A cone ring fades in from the pivot to the edge: the zones as the
-            spread of what may happen, faint near the reading's origin. */}
-        <Show when={geometry().ring === "cone"}>
-          <defs>
-            <radialGradient
-              id={coneFadeId}
-              gradientUnits="userSpaceOnUse"
-              cx={geometry().metrics.center.cx}
-              cy={geometry().metrics.center.cy}
-              r={geometry().metrics.ringOuter}
-            >
-              <stop offset="0%" stop-color="white" stop-opacity="0.15" />
-              <stop offset="100%" stop-color="white" stop-opacity="1" />
-            </radialGradient>
-            <mask id={coneMaskId}>
-              <rect x="-10000" y="-10000" width="20000" height="20000" fill={`url(#${coneFadeId})`} />
-            </mask>
-          </defs>
-        </Show>
-        <g mask={geometry().ring === "cone" ? `url(#${coneMaskId})` : undefined}>
-          <For each={geometry().bands}>
-            {(band) => <path class={bandClass(band)} d={band.path} />}
-          </For>
-        </g>
+        <For each={geometry().bands}>
+          {(band) => <path class={bandClass(band)} d={band.path} />}
+        </For>
 
         {/* The scale's ends, by the ring's ends (dial mode only). */}
         <Show when={geometry().calloutMode === "dial" ? props.scaleLabels : undefined}>

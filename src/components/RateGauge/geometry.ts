@@ -798,13 +798,21 @@ export const ringPillPath = (
   outer: number,
   from: number,
   to: number,
+  /** Which ends are round: both (`pills`, apart by `PILL_GAP`), or only an
+   *  end at the ring's own pole (`joined`, the zones meet at straight seams). */
+  ends: "pills" | "joined" = "pills",
 ): string => {
   if (from === to) return "";
   const half = (outer - inner) / 2;
   const mid = (outer + inner) / 2;
-  const inset = (((half * (1 + PILL_GAP)) / mid) * 180) / Math.PI;
-  const lo = Math.min(from, to) + inset;
-  const hi = Math.max(from, to) - inset;
+  const capAngle = (radius: number): number => ((radius / mid) * 180) / Math.PI;
+  const lo0 = Math.min(from, to);
+  const hi0 = Math.max(from, to);
+  const roundLo = ends === "pills" || lo0 <= -QUARTER_TURN;
+  const roundHi = ends === "pills" || hi0 >= QUARTER_TURN;
+  const inset = ends === "pills" ? capAngle(half * (1 + PILL_GAP)) : capAngle(half);
+  const lo = roundLo ? lo0 + inset : lo0;
+  const hi = roundHi ? hi0 - inset : hi0;
   if (hi <= lo) {
     const at = pointAt(center, mid, (from + to) / 2);
     return `M ${at.x - half} ${at.y} a ${half} ${half} 0 1 0 ${half * 2} 0 a ${half} ${half} 0 1 0 ${-half * 2} 0 Z`;
@@ -813,12 +821,14 @@ export const ringPillPath = (
   const outerHi = pointAt(center, outer, hi);
   const innerHi = pointAt(center, inner, hi);
   const innerLo = pointAt(center, inner, lo);
+  const end = (round: boolean, to: Point): string =>
+    round ? `A ${half} ${half} 0 0 0 ${to.x} ${to.y}` : `L ${to.x} ${to.y}`;
   return [
     `M ${outerLo.x} ${outerLo.y}`,
     `A ${outer} ${outer} 0 ${arcFlags(lo, hi)} ${outerHi.x} ${outerHi.y}`,
-    `A ${half} ${half} 0 0 0 ${innerHi.x} ${innerHi.y}`,
+    end(roundHi, innerHi),
     `A ${inner} ${inner} 0 ${arcFlags(hi, lo)} ${innerLo.x} ${innerLo.y}`,
-    `A ${half} ${half} 0 0 0 ${outerLo.x} ${outerLo.y}`,
+    end(roundLo, outerLo),
     "Z",
   ].join(" ");
 };
@@ -1123,11 +1133,10 @@ export interface GaugeInput {
  * carry the reading and the ring only the zones. No scale ticks (Adlai: they
  * made it read as a speedometer). Its needles keep the band ring's clearance
  * from the ring's inner edge, so they reach further in.
- * `cone` (Adlai 2026-12-18, "light cones"): each zone a wedge from the pivot
- * out to the ring's edge, fading in outward, so the zones read as the spread
- * of what may happen rather than as a scale. Needles as on the band ring.
+ * `thin-joined`: the same thin ring with its zones meeting at straight
+ * seams, round only at the ring's two outer ends (Adlai 2026-12-18).
  */
-export type RingStyle = "band" | "thin" | "cone";
+export type RingStyle = "band" | "thin" | "thin-joined";
 
 /** The thin ring's inner radius as a fraction of the outer one. */
 export const THIN_RING_INNER = 0.9;
@@ -1135,7 +1144,6 @@ export const THIN_RING_INNER = 0.9;
  *  keep their clearance from it. `band` returns them unchanged. */
 export const metricsForRing = (metrics: Metrics, ring: RingStyle): Metrics => {
   if (ring === "band") return metrics;
-  if (ring === "cone") return { ...metrics, ringInner: 0 };
   const outer = metrics.ringOuter;
   const inner = outer * THIN_RING_INNER;
   const shift = inner - metrics.ringInner;
@@ -2025,13 +2033,17 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
         tone: range.tone,
         from: range.from,
         to: range.to,
-        path: (ring === "thin" ? ringPillPath : ringArcPath)(
-          metrics.center,
-          metrics.ringInner,
-          metrics.ringOuter,
-          range.from,
-          range.to,
-        ),
+        path:
+          ring === "band"
+            ? ringArcPath(metrics.center, metrics.ringInner, metrics.ringOuter, range.from, range.to)
+            : ringPillPath(
+                metrics.center,
+                metrics.ringInner,
+                metrics.ringOuter,
+                range.from,
+                range.to,
+                ring === "thin" ? "pills" : "joined",
+              ),
         lit: range.tone === tone,
       }),
       bandRanges(input.domain, input.caution),

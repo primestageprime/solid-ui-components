@@ -351,7 +351,8 @@
 
    A hairline ring of pills: each zone a band with round ends, the gaps
    drawn by geometry (`ringPillPath`), so no gap stroke. */
-.sui-rate-gauge__canvas[data-ring="thin"] .sui-rate-gauge__band {
+.sui-rate-gauge__canvas[data-ring="thin"] .sui-rate-gauge__band,
+.sui-rate-gauge__canvas[data-ring="thin-joined"] .sui-rate-gauge__band {
   stroke-width: 0;
 }
 
