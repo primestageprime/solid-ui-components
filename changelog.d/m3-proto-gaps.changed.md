@@ -1,6 +1,6 @@
 - **`LevelsTimeline`** — `railColors: "series"` paints each level in its series colour (`levelColorAt`), keyed by `levelKeyItems(levels)` for a `Legend`; `formatFlag` names flags by day on a pill; `today` draws a dotted "Today" rule (`todayLabel`). Defaults unchanged.
 - **`Legend`** — `marker` on an item draws a point marker (circle, triangle, square, diamond, triangle-down, star, plus, pentagon; `legendMarkerAt`).
-- **`RateGauge`** — `ring: "thin"`: a hairline ring of round-ended pills (`thin-joined`: straight seams between zones, round only at the outer ends); needles keep their clearance from the ring's inner edge.
+- **`RateGauge`** — `ring: "thin"`: a hairline ring of round-ended pills (`thin-close`: the pills nearer; `thin-joined`: straight seams between zones, round only at the outer ends); needles keep their clearance from the ring's inner edge.
 - **`GroupPayRow`** — the group's name takes its own width (up to 60% of the row) instead of the role rows' 120px column, so it no longer truncates.
 - **`PayRow`** — `badge`: a status badge after the name ("New").
 - **`StackedRolePayRow`**, **`StackedGroupPayRow`** — new: the pay slider on its own line, the row's whole width.

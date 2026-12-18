@@ -784,6 +784,8 @@ export const ringArcPath = (
 
 /** The air between two pill bands, as a fraction of the ring's width. */
 export const PILL_GAP = 0.6;
+/** The `thin-close` ring's air between pills. */
+export const PILL_GAP_CLOSE = 0.15;
 
 /**
  * One band of the THIN ring as a pill: the annular band between two radii,
@@ -801,6 +803,7 @@ export const ringPillPath = (
   /** Which ends are round: both (`pills`, apart by `PILL_GAP`), or only an
    *  end at the ring's own pole (`joined`, the zones meet at straight seams). */
   ends: "pills" | "joined" = "pills",
+  gap: number = PILL_GAP,
 ): string => {
   if (from === to) return "";
   const half = (outer - inner) / 2;
@@ -810,7 +813,7 @@ export const ringPillPath = (
   const hi0 = Math.max(from, to);
   const roundLo = ends === "pills" || lo0 <= -QUARTER_TURN;
   const roundHi = ends === "pills" || hi0 >= QUARTER_TURN;
-  const inset = ends === "pills" ? capAngle(half * (1 + PILL_GAP)) : capAngle(half);
+  const inset = ends === "pills" ? capAngle(half * (1 + gap)) : capAngle(half);
   const lo = roundLo ? lo0 + inset : lo0;
   const hi = roundHi ? hi0 - inset : hi0;
   if (hi <= lo) {
@@ -1133,10 +1136,11 @@ export interface GaugeInput {
  * carry the reading and the ring only the zones. No scale ticks (Adlai: they
  * made it read as a speedometer). Its needles keep the band ring's clearance
  * from the ring's inner edge, so they reach further in.
+ * `thin-close`: the pills a quarter of the gap apart (`PILL_GAP_CLOSE`).
  * `thin-joined`: the same thin ring with its zones meeting at straight
  * seams, round only at the ring's two outer ends (Adlai 2026-12-18).
  */
-export type RingStyle = "band" | "thin" | "thin-joined";
+export type RingStyle = "band" | "thin" | "thin-close" | "thin-joined";
 
 /** The thin ring's inner radius as a fraction of the outer one. */
 export const THIN_RING_INNER = 0.9;
@@ -2042,7 +2046,8 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
                 metrics.ringOuter,
                 range.from,
                 range.to,
-                ring === "thin" ? "pills" : "joined",
+                ring === "thin-joined" ? "joined" : "pills",
+                ring === "thin-close" ? PILL_GAP_CLOSE : PILL_GAP,
               ),
         lit: range.tone === tone,
       }),

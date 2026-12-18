@@ -129,7 +129,7 @@ export interface RateGaugeCanvasProps {
    * blocks instead. Never chosen here — see `calloutModeFor` in geometry.ts.
    */
   callouts?: CalloutMode;
-  /** `band` (default), `thin` (round-ended pills) or `thin-joined` (straight seams). */
+  /** `band` (default), `thin` (round-ended pills), `thin-close` (pills nearer) or `thin-joined` (straight seams). */
   ring?: RingStyle;
   /** Under `dial`: the scale's two ends in the caller's words, [bottom, top],
    *  drawn by the ring's two ends. */
