@@ -6,6 +6,7 @@ export interface NavLinkProps {
   active?: boolean;
   color?: "warning" | "success" | "danger" | "accent";
   badge?: string | number;
+  disabled?: boolean;
   title?: string;
   className?: string;
   id?: string;

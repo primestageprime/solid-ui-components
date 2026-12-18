@@ -8,6 +8,7 @@ export interface CashflowScrubChartProps {
   onScrub?: (index: number, cell: CashflowCell) => void;
   scrub?: boolean;
   plotLock?: PlotLock;
+  highlightXAxis?: boolean;
   highlights?: ScrubChartHighlight[];
   markers?: CashflowChartMarker[];
   onMarkerClick?: (index: number, cell: CashflowCell) => void;
@@ -61,6 +62,7 @@ export interface FramedCashflowScrubChartProps {
   onScrub?: (index: number, cell: CashflowCell) => void;
   scrub?: boolean;
   plotLock?: PlotLock;
+  highlightXAxis?: boolean;
   highlights?: ScrubChartHighlight[];
   markers?: CashflowChartMarker[];
   onMarkerClick?: (index: number, cell: CashflowCell) => void;
@@ -101,3 +103,50 @@ export declare const FramedCashflowScrubChart: (props: FramedCashflowScrubChartP
 
 export type StillCashflowScrubChartProps = FramedCashflowScrubChartProps;
 export declare const StillCashflowScrubChart: (props: StillCashflowScrubChartProps) => ReactElement;
+
+export interface FixedAxisFramedCashflowScrubChartProps {
+  yAxisMode?: "auto" | "fixed" | "autoscale";
+  onYAxisModeChange?: (mode: ScrubChartYAxisMode) => void;
+  selected?: number;
+  onExpandedChange?: (expanded: boolean) => void;
+  cells: Cell & { cashflowCents: number; balanceCents: number; }[];
+  onScrub?: (index: number, cell: CashflowCell) => void;
+  scrub?: boolean;
+  plotLock?: PlotLock;
+  highlightXAxis?: boolean;
+  highlights?: ScrubChartHighlight[];
+  markers?: CashflowChartMarker[];
+  onMarkerClick?: (index: number, cell: CashflowCell) => void;
+  horizontalMarkers?: CashflowHorizontalMarker[];
+  centerOn?: null | { index: number; };
+  today?: Date;
+  chartHeight?: number | "fill";
+  chartHeightExpanded?: number;
+  expanded?: boolean;
+  topAction?: boolean | ScrubChartTopAction;
+  minimized?: boolean;
+  onMinimizedChange?: (minimized: boolean) => void;
+  renderMinimized?: (ctx: ScrubChartMinimizedContext<CashflowCell>) => Element;
+  cellWidth?: number;
+  balanceSeries?: CashflowBalanceSeries[];
+  yMax?: null | number;
+  yMin?: null | number;
+  yPadFraction?: number;
+  yFitDomain?: (from: number, to: number) => [number, number] | null;
+  yFitMargin?: number;
+  yTickCount?: number;
+  yFitBounds?: { series?: ScrubChartYFitBound | undefined; visible?: ScrubChartYFitBound | undefined; };
+  yScaleMode?: "series" | "visible";
+  onYScaleModeChange?: (mode: ScrubChartYScaleMode) => void;
+  onYRangeChange?: (range: ScrubChartYRange) => void;
+  balanceLineCells?: CashflowCell[];
+  lineClass?: string;
+  lineLabel?: string;
+  lineLabelPlacement?: "auto" | "right" | "body" | "below";
+  stripAccent?: string;
+  stripAccentDashed?: boolean;
+  showGridlines?: boolean;
+  hover?: boolean;
+  renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+}
+export declare const FixedAxisFramedCashflowScrubChart: (props: FixedAxisFramedCashflowScrubChartProps) => ReactElement;

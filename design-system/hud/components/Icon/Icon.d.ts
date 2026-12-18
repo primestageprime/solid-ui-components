@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface IconProps {
-  name: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrows-up-down" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  name: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   variant?: "outline" | "solid";
   size?: "sm" | "md" | "xs" | "lg" | "xl";
   flipped?: boolean;
@@ -23,7 +23,7 @@ export interface InlineMetaIconProps {
   id?: string;
   style?: CSSProperties;
   onClick?: (event: MouseEvent) => void;
-  name: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrows-up-down" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  name: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   flipped?: boolean;
 }
 export declare const InlineMetaIcon: (props: InlineMetaIconProps) => ReactElement;

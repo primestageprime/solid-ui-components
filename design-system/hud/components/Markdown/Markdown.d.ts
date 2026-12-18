@@ -5,6 +5,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 export interface MarkdownProps {
   source: string;
   className?: string;
+  imageOrigins?: readonly string[];
 }
 export declare const Markdown: (props: MarkdownProps) => ReactElement;
 

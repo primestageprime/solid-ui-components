@@ -18,7 +18,7 @@ export interface SwimlaneChartStaticProps {
   responsiveCollapse?: boolean;
   routingStyle?: "stacked" | "bezier" | "orthogonal";
   fitColumns?: boolean;
-  align?: "center" | "start";
+  align?: "start" | "center";
   rowOrder?: "barycentric" | "input";
   edgeLabels?: boolean;
 }

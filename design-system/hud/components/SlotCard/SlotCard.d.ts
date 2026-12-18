@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface TitleStatusProps {
-  values: { name?: { text: string; icon?: string | Element; }; string?: string; status?: { tone: AccentTone; label: string; }; count?: { n: string | number; glyph?: string | undefined; }; date?: string; range?: string; duration?: string; relTime?: string; dots?: { label: string; tone: "neutral" | AccentTone; }[]; marks?: { label: string; ok: boolean | null; }[]; text?: string; value?: { value: string | number; units?: string | undefined; }; label?: string; icon?: { name: string; tone?: AccentTone | undefined; }; error?: string };
+  values: { name?: { text: string; icon?: string | Element; }; string?: string; status?: { tone: "neutral" | AccentTone; label: string; }; count?: { n: string | number; glyph?: string | undefined; }; date?: string; range?: string; duration?: string; relTime?: string; dots?: { label: string; tone: "neutral" | AccentTone; }[]; marks?: { label: string; ok: boolean | null; }[]; text?: string; value?: { value: string | number; units?: string | undefined; }; label?: string; icon?: { name: string; tone?: AccentTone | undefined; }; error?: string };
   active?: boolean;
   onSelect?: () => void;
   accent?: "warning" | "info" | "success" | "danger";

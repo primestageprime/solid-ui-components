@@ -64,6 +64,7 @@ export interface MutationDialProps {
   edgeAction?: ReactNode;
   nameTone?: "anonymous";
   ruled?: boolean;
+  strip?: "first" | "next";
   empty?: string;
   note?: string;
   resetOnly?: boolean;
@@ -85,6 +86,7 @@ export interface MutationDialProps {
   amount?: string;
   countAction?: ReactNode;
   onDetails?: () => void;
+  footerAction?: ReactNode;
   onLink?: () => void;
   linked?: boolean;
   readOnly?: boolean;
@@ -93,6 +95,7 @@ export interface MutationDialProps {
   subheader?: ReactNode;
   footnote?: string;
   flag?: ReactNode;
+  mark?: DialMark;
 }
 export declare const MutationDial: (props: MutationDialProps) => ReactElement;
 

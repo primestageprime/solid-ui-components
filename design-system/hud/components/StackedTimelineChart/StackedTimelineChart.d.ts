@@ -24,6 +24,7 @@ export interface StackedTimelineChartProps {
   columnWidth?: number;
   segmentGap?: number;
   margin?: { top?: number | undefined; right?: number | undefined; bottom?: number | undefined; left?: number | undefined; };
+  plotLock?: PlotLock;
   xTickFormat?: (value: number) => string;
   yTickFormat?: (value: number) => string;
 }

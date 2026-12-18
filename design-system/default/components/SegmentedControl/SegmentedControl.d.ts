@@ -2,13 +2,29 @@
 // each component is a React component that mounts the SUI (Solid) one.
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
+export interface SmallSegmentedControlProps {
+  title?: string;
+  children?: ReactNode;
+  color?: "default" | "warning" | "success" | "danger" | "primary";
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  onClick?: (event: MouseEvent) => void;
+  value: string;
+  onRemove?: (value: string) => void;
+  disabled?: boolean;
+  options: ({ value: string; label?: ReactNode; group?: string; color?: "default" | "warning" | "success" | "danger" | "primary"; disabled?: boolean; removable?: boolean })[];
+  onValueChange?: (value: string) => void;
+}
+export declare const SmallSegmentedControl: (props: SmallSegmentedControlProps) => ReactElement;
+
 export interface SegmentedControlProps {
   options: ({ value: string; label?: ReactNode; group?: string; color?: "default" | "warning" | "success" | "danger" | "primary"; disabled?: boolean; removable?: boolean })[];
   value: string;
   onValueChange?: (value: string) => void;
   color?: "default" | "warning" | "success" | "danger" | "primary";
   disabled?: boolean;
-  size?: "md" | "xs";
+  size?: "sm" | "md" | "xs";
   onRemove?: (value: string) => void;
   title?: string;
   children?: ReactNode;

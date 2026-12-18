@@ -139,6 +139,9 @@ export declare const PageTitle: (props: PageTitleProps) => ReactElement;
 export type RecordTitleProps = TextValueProps;
 export declare const RecordTitle: (props: RecordTitleProps) => ReactElement;
 
+export type DisplayTitleTextProps = TextValueProps;
+export declare const DisplayTitleText: (props: DisplayTitleTextProps) => ReactElement;
+
 export type SectionTitleProps = TextValueProps;
 export declare const SectionTitle: (props: SectionTitleProps) => ReactElement;
 
@@ -237,3 +240,15 @@ export declare const ChangeLine: (props: ChangeLineProps) => ReactElement;
 
 export type TabularBodyProps = TextValueProps;
 export declare const TabularBody: (props: TabularBodyProps) => ReactElement;
+
+export type ChangeTabTextProps = TextValueProps;
+export declare const ChangeTabText: (props: ChangeTabTextProps) => ReactElement;
+
+export type HeadsGainTabTextProps = TextValueProps;
+export declare const HeadsGainTabText: (props: HeadsGainTabTextProps) => ReactElement;
+
+export type HeadsLossTabTextProps = TextValueProps;
+export declare const HeadsLossTabText: (props: HeadsLossTabTextProps) => ReactElement;
+
+export type StruckNameTextProps = TextValueProps;
+export declare const StruckNameText: (props: StruckNameTextProps) => ReactElement;

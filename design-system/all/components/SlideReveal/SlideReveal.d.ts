@@ -4,6 +4,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface SlideRevealProps {
   when: boolean;
+  order?: number;
   children: ReactNode;
 }
 export declare const SlideReveal: (props: SlideRevealProps) => ReactElement;

@@ -13,3 +13,6 @@ export interface FixedCardProps {
   detail?: ReactNode;
 }
 export declare const FixedCard: (props: FixedCardProps) => ReactElement;
+
+export type ShrinkFixedCardProps = FixedCardProps;
+export declare const ShrinkFixedCard: (props: ShrinkFixedCardProps) => ReactElement;

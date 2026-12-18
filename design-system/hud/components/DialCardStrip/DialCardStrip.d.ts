@@ -10,5 +10,6 @@ export interface DialCardStripProps {
   nameWrap?: boolean;
   namesOf?: (card: T) => readonly string[];
   onZoom?: (id: string | null) => void;
+  sideLabel?: (count: number, side: DialStripSide) => string;
 }
 export declare const DialCardStrip: (props: DialCardStripProps) => ReactElement;
