@@ -241,8 +241,6 @@
           <${U.ChipCluster}>${later.map((l) => h`<${U.SmallOutlinedButton} key=${l.role.id} onClick=${() => pickChange(l.change)}>${`${l.role.name} · ${dayLabel(l.at)}`}<//>`)}<//>
         <//>` : null}
         ${gap(1, "A \"New\" badge on a role's row (RolePayRow has no badge slot)", "RolePayRow + TagPill")}
-        ${gap(6, "Undo for payroll edits (button in the sub-header, Cmd+Z)", "none in SUI", "behaviour")}
-        ${gap(7, "Keyboard shortcuts: [ ] step changes, n new change, u undo, s save", "ShortcutHelp lists them; the keys are page logic", "behaviour")}
       <//>
     <//>`;
   }
@@ -255,7 +253,12 @@
     const [horizon, setHorizon] = useState("1y");
     const [scenarioId, setScenarioId] = useState("hire");
     const [savedById, setSavedById] = useState(() => Object.fromEntries(SCENARIOS.map((s) => [s.id, s.events])));
-    const [events, setEvents] = useState(savedById.hire);
+    // Undo (gap 6, SUI UndoRedoControl + undoHistory): the payroll edits keep a history.
+    const [hist, setHist] = useState(() => L.createUndoHistory(savedById.hire));
+    const events = hist.present;
+    const setEvents = (next) => setHist((h0) => L.pushHistory(h0, next));
+    // One drag is one undo step: its first move pushes, the rest replace the present.
+    const dragging = React.useRef(false);
     const [selId, setSelId] = useState("hire-1");
     const [tab, setTab] = useState("payroll");
     const [openGroup, setOpenGroup] = useState(null);
@@ -270,6 +273,7 @@
     const blockedDay = React.useRef(null);
     // Gap 2: a change dragged onto a day that has one stays put, and says why once the drag ends.
     const endMove = () => {
+      dragging.current = false;
       if (blockedDay.current === null) return;
       notify(`That change cannot move to ${dayLabel(blockedDay.current)}: another change is already on that day.`, "warning");
       blockedDay.current = null;
@@ -319,7 +323,7 @@
     const select = (picked) => {
       const id = picked === NONE ? "baseline" : picked;
       setScenarioId(id);
-      setEvents(savedById[id]);
+      setHist(L.createUndoHistory(savedById[id]));
       setSelId(sorted(savedById[id])[0]?.id ?? null);
     };
     const save = () => {
@@ -344,7 +348,9 @@
       const day = dayOf(at);
       if (events.some((e) => e.id !== id && e.at === day)) { blockedDay.current = day; return; }
       blockedDay.current = null;
-      setEvents(events.map((e) => (e.id === id ? { ...e, at: day } : e)));
+      const next = events.map((e) => (e.id === id ? { ...e, at: day } : e));
+      if (dragging.current) setHist((h0) => ({ ...h0, present: next }));
+      else { dragging.current = true; setEvents(next); }
     };
     const removeChange = (id) => {
       const rest = events.filter((e) => e.id !== id);
@@ -629,6 +635,8 @@
         start=${h`<${Slot}><${U.ScenarioComboBox} size="title" items=${items} selectedId=${comboId} view=${view}
           onSelect=${select} onSave=${save} onReset=${reset} onDelete=${() => notHere("Deleting a scenario")} hideReference /><//>`}
         end=${h`<${Slot}><${U.ClusterRow}>
+          <${U.UndoRedoControl} canUndo=${L.canUndo(hist)} canRedo=${L.canRedo(hist)}
+            onUndo=${() => setHist(L.undoHistory)} onRedo=${() => setHist(L.redoHistory)} />
           <${U.SegmentedControl} size="sm" value=${horizon} onValueChange=${setHorizon} options=${HORIZONS} />
           <${U.SmallOutlinedButton} disabled=${dirty || scenarioId === "baseline"} onClick=${() => notHere("Promoting a scenario")}>Promote<//>
           <${U.SmallOutlinedButton} onClick=${() => notHere("The Timeline page")}>Open in Timeline<//>
@@ -639,6 +647,19 @@
         <//>
       <//>
       ${dialogs}
+      <${U.PageShortcuts} shortcuts=${(() => {
+        const order = sorted(events);
+        const at = order.findIndex((e) => e.id === selId);
+        const step = (d) => order.length && setSelId(order[Math.min(order.length - 1, Math.max(0, (at < 0 ? 0 : at + d)))].id);
+        const lastDay = order.length ? order[order.length - 1].at : Math.max(CHANGE, TODAY + DAY);
+        return [
+          { key: "[", label: "Previous change", run: () => step(-1), group: "Changes" },
+          { key: "]", label: "Next change", run: () => step(1), group: "Changes" },
+          { key: "n", label: "New change, a month after the last", run: () => addChange(lastDay + 30 * DAY), group: "Changes" },
+          { key: "u", label: "Undo", run: () => setHist(L.undoHistory), group: "Edit" },
+          { key: "s", label: "Save the scenario", run: () => dirty && save(), group: "Edit" },
+        ];
+      })()} />
     <//>
     ${React.createElement(S.ToastRegion, null, React.createElement(S.ToastList))}
     <//>`;
