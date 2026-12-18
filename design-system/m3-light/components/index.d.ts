@@ -1010,6 +1010,9 @@ export declare const HintText: (props: HintTextProps) => ReactElement;
 export type EllipsisLabelProps = TextValueProps;
 export declare const EllipsisLabel: (props: EllipsisLabelProps) => ReactElement;
 
+export type RowNameLabelProps = TextValueProps;
+export declare const RowNameLabel: (props: RowNameLabelProps) => ReactElement;
+
 export type EllipsisMonoValueProps = TextValueProps;
 export declare const EllipsisMonoValue: (props: EllipsisMonoValueProps) => ReactElement;
 
@@ -1624,6 +1627,7 @@ export declare const P95Sparkline: (props: P95SparklineProps) => ReactElement;
 export interface RateGaugeProps {
   domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@903: () => ArrayIterator<number>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   baseline: number;
+  formatScale?: (value: number) => string;
   value: number;
   label: string;
   formatAgainst?: (value: number) => string;
@@ -2812,6 +2816,9 @@ export declare const FieldHeightGhostButton: (props: FieldHeightGhostButtonProps
 
 export type RoundIconButtonProps = DefaultButtonProps;
 export declare const RoundIconButton: (props: RoundIconButtonProps) => ReactElement;
+
+export type TonalStepButtonProps = DefaultButtonProps;
+export declare const TonalStepButton: (props: TonalStepButtonProps) => ReactElement;
 
 export type ReservedRoundIconButtonProps = DefaultButtonProps;
 export declare const ReservedRoundIconButton: (props: ReservedRoundIconButtonProps) => ReactElement;
@@ -6702,3 +6709,38 @@ export interface CardGaugeTilesLayoutProps {
   head: ReactNode;
 }
 export declare const CardGaugeTilesLayout: (props: CardGaugeTilesLayoutProps) => ReactElement;
+
+export interface RolePayRowProps {
+  onToggle?: () => void;
+  value: number;
+  range: readonly [number, number];
+  format: (value: number) => string;
+  onType?: (text: string) => void;
+  name: string;
+  step?: number;
+  menu?: readonly PopoverMenuItem<string>[];
+  changed?: boolean;
+  onRename?: () => void;
+  expanded?: boolean;
+  saved?: number;
+  amount: string;
+  delta?: string;
+  heads: number;
+  struck?: boolean;
+  offRange?: boolean;
+  nameEditor?: ReactNode;
+  onMenu?: (id: string) => void;
+  onMove?: (value: number) => void;
+  onCommit?: (value: number) => void;
+  onHeads?: (heads: number) => void;
+}
+export declare const RolePayRow: (props: RolePayRowProps) => ReactElement;
+
+export type GroupPayRowProps = RolePayRowProps;
+export declare const GroupPayRow: (props: GroupPayRowProps) => ReactElement;
+
+export type PayRowListProps = HUDButtonGroupProps;
+export declare const PayRowList: (props: PayRowListProps) => ReactElement;
+
+export type PayRowIndentProps = HUDButtonGroupProps;
+export declare const PayRowIndent: (props: PayRowIndentProps) => ReactElement;

@@ -187,6 +187,9 @@ export declare const HintText: (props: HintTextProps) => ReactElement;
 export type EllipsisLabelProps = TextValueProps;
 export declare const EllipsisLabel: (props: EllipsisLabelProps) => ReactElement;
 
+export type RowNameLabelProps = TextValueProps;
+export declare const RowNameLabel: (props: RowNameLabelProps) => ReactElement;
+
 export type EllipsisMonoValueProps = TextValueProps;
 export declare const EllipsisMonoValue: (props: EllipsisMonoValueProps) => ReactElement;
 

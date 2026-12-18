@@ -108,6 +108,15 @@ export const TREATMENT_TOKENS = [
   "--sui-gauge-lit-alpha",
   "--sui-gauge-dim-alpha",
   "--sui-gauge-caution-dim-alpha",
+  // A rate gauge's bands drawn apart: a stroke of the panel's own fill around
+  // each band, so the ring reads thinner, the bands stand apart and their
+  // corners round. 0px draws none.
+  "--sui-gauge-band-gap",
+  "--sui-gauge-band-gap-color",
+  // The width of the line a reader is working on (a consumer's focused
+  // series; Material 3 draws the scenario line at 3.5px). `initial` keeps the
+  // consumer's own width.
+  "--sui-chart-focus-line",
 ] as const;
 
 export type TreatmentToken = (typeof TREATMENT_TOKENS)[number];
@@ -179,6 +188,9 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-gauge-lit-alpha": "0.85",
   "--sui-gauge-dim-alpha": "0.14",
   "--sui-gauge-caution-dim-alpha": "0.4",
+  "--sui-gauge-band-gap": "0px",
+  "--sui-gauge-band-gap-color": "transparent",
+  "--sui-chart-focus-line": "initial",
 };
 
 /**
@@ -254,4 +266,7 @@ export const M3_TREATMENT: Treatment = {
   "--sui-gauge-lit-alpha": "0.55",
   "--sui-gauge-dim-alpha": "0.28",
   "--sui-gauge-caution-dim-alpha": "0.4",
+  "--sui-gauge-band-gap": "6px",
+  "--sui-gauge-band-gap-color": "var(--sui-panel-bg)",
+  "--sui-chart-focus-line": "3.5px",
 };

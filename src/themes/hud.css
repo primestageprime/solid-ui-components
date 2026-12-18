@@ -1222,6 +1222,11 @@ body {
   --sui-brand-size: 13px;
   --sui-brand-weight: 600;
   --sui-brand-stretch: 100%;
+  --sui-btn-bg: initial;
+  --sui-btn-border: initial;
+  --sui-btn-ink: initial;
+  --sui-btn-radius: initial;
+  --sui-btn-weight: initial;
   --sui-nav-radius: 0px;
   --sui-nav-line: 2px;
   --sui-nav-weight: 400;
@@ -1266,4 +1271,7 @@ body {
   --sui-gauge-lit-alpha: 0.85;
   --sui-gauge-dim-alpha: 0.14;
   --sui-gauge-caution-dim-alpha: 0.4;
+  --sui-gauge-band-gap: 0px;
+  --sui-gauge-band-gap-color: transparent;
+  --sui-chart-focus-line: initial;
 }

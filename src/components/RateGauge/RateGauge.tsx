@@ -97,6 +97,9 @@ export interface RateGaugeProps {
   domain: Domain;
   /** The value to compare against, drawn as the dashed needle. */
   baseline: number;
+  /** Under `callouts: "dial"`, the words for the scale's two ends (the
+   *  domain's), drawn by the ring's ends. Absent: no scale words. */
+  formatScale?: (value: number) => string;
   /** The value right now, drawn as the solid needle. Clamped to the domain. */
   value: number;
   /** What the current value IS — its name, shown beside its needle. */
@@ -436,6 +439,9 @@ export const RateGauge: Component<RateGaugeProps> = (props) => {
       ariaLabel={props.label}
       renderLabel={renderLabel}
       callouts={props.callouts}
+      {...(props.formatScale === undefined
+        ? {}
+        : { scaleLabels: [props.formatScale(props.domain[0]), props.formatScale(props.domain[1])] as const })}
       cornerLabels={cornerLabels()}
       cornerLines={cornerLines}
       align={props.align}
@@ -461,6 +467,7 @@ export type RateGaugeOverrides = Pick<
   | "callouts"
   | "formatCornerDelta"
   | "align"
+  | "formatScale"
 >;
 
 /**

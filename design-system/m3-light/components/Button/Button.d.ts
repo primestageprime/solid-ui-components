@@ -100,6 +100,9 @@ export declare const FieldHeightGhostButton: (props: FieldHeightGhostButtonProps
 export type RoundIconButtonProps = DefaultButtonProps;
 export declare const RoundIconButton: (props: RoundIconButtonProps) => ReactElement;
 
+export type TonalStepButtonProps = DefaultButtonProps;
+export declare const TonalStepButton: (props: TonalStepButtonProps) => ReactElement;
+
 export type ReservedRoundIconButtonProps = DefaultButtonProps;
 export declare const ReservedRoundIconButton: (props: ReservedRoundIconButtonProps) => ReactElement;
 

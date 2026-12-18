@@ -2,7 +2,7 @@
 // bar at the mean) and its role rows (drag the pay, type the amount, step the
 // heads, rename, ⋯).
 import { type Component, createSignal, For, Show } from "solid-js";
-import { GroupPayRow, RolePayRow } from "../../src/components/PayRow";
+import { GroupPayRow, PayRowIndent, PayRowList, RolePayRow } from "../../src/components/PayRow";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 
 const k = (v: number) => `$${Math.round(v / 1000)}k`;
@@ -21,11 +21,12 @@ export const PayRowShowcase: Component = () => {
   return (
     <div class="component-section component-section--full">
       <div class="example-group">
-        <SectionTitle>RolePayRow · GroupPayRow</SectionTitle>
+        <SectionTitle>RolePayRow · GroupPayRow · PayRowList · PayRowIndent</SectionTitle>
         <MutedBody>A group, open, with its roles: drag a pay, type an amount, step the heads.</MutedBody>
-        <div class="pay-row-demo">
+        <PayRowList class="pay-row-demo">
           <GroupPayRow name="Field Technicians" value={mean()} range={[55_000, 80_000]} format={k} amount={k(mean())} heads={roles().reduce((s, r) => s + r.heads, 0)} expanded={open()} onToggle={() => setOpen(!open())} />
           <Show when={open()}>
+            <PayRowIndent>
             <For each={roles()}>
               {(r) => (
                 <RolePayRow
@@ -47,8 +48,9 @@ export const PayRowShowcase: Component = () => {
                 />
               )}
             </For>
+            </PayRowIndent>
           </Show>
-        </div>
+        </PayRowList>
       </div>
     </div>
   );

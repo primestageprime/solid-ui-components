@@ -277,14 +277,17 @@ body {
 }
 
 /* ---- Button ---- */
+/* The rest look is the theme's treatment (src/themes/treatment.ts): a filled
+   chip in the old themes (which declare `initial`, so these fallbacks hold),
+   an outlined pill with primary ink in Material 3. */
 .sui-btn {
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md);
-  color: var(--sui-text-primary);
+  background: var(--sui-btn-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-btn-border, var(--sui-border));
+  border-radius: var(--sui-btn-radius, var(--sui-radius-md));
+  color: var(--sui-btn-ink, var(--sui-text-primary));
   font-family: var(--sui-font-utility, var(--sui-font-family));
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--sui-btn-weight, 500);
   text-transform: none;
   letter-spacing: normal;
 }
@@ -1566,7 +1569,9 @@ span[class*="sui-field-tone--"] :is(.sui-value-longtext, .sui-value-longtext.sui
   flex-direction: column;
   height: 100vh;
   min-height: 0;
-  background: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
+  /* The page ground (treatment token): bg-deep in the old themes, the
+     surface in Material 3. */
+  background: var(--sui-page-bg, var(--sui-bg-deep, var(--sui-bg-primary, transparent)));
   color: var(--sui-text-primary, inherit);
 }
 
@@ -1584,7 +1589,29 @@ span[class*="sui-field-tone--"] :is(.sui-value-longtext, .sui-value-longtext.sui
   justify-content: space-between;
   gap: 12px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--sui-border);
+  background: var(--sui-header-bg, transparent);
+  border-bottom: var(--sui-header-rule, 1px) solid var(--sui-border);
+}
+/* The header's icon buttons take the theme's treatment (src/themes/treatment.ts).
+   A theme that declares the token `initial` keeps each button's own value. */
+.app-header .sui-btn--icon-only {
+  width: var(--sui-header-icon-size, 1.4rem);
+  height: var(--sui-header-icon-size, 1.4rem);
+  min-width: var(--sui-header-icon-size, 1.4rem);
+  border-radius: var(--sui-header-icon-radius, var(--sui-radius-md));
+  color: var(--sui-header-icon-ink, var(--sui-accent-dim));
+}
+.app-header .sui-btn--icon-only:not(:hover) {
+  background: var(--sui-header-icon-bg, transparent);
+}
+.app-header .sui-notification-center__trigger {
+  width: var(--sui-header-icon-size, 32px);
+  height: var(--sui-header-icon-size, 32px);
+  border-radius: var(--sui-header-icon-radius, var(--sui-radius-sm, 4px));
+  color: var(--sui-header-icon-ink, var(--sui-text-secondary));
+}
+.app-header .sui-notification-center__trigger:not(:hover):not(.sui-notification-center__trigger--open) {
+  background: var(--sui-header-icon-bg, transparent);
 }
 .app-header--sm {
   padding: 8px 12px;
@@ -4127,9 +4154,12 @@ a.status-badge--link:hover {
   color: var(--sui-text-secondary);
   text-decoration: none;
   font-size: 0.9rem;
-  font-weight: 400;
+  /* Weight, corner, underline and the open page's fill are treatment tokens:
+     an underline in the old themes, a tonal pill in Material 3. */
+  font-weight: var(--sui-nav-weight, 400);
   padding: 0.5rem 1rem;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--sui-nav-radius, 0);
+  border-bottom: var(--sui-nav-line, 2px) solid transparent;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
@@ -4140,7 +4170,8 @@ a.status-badge--link:hover {
 
 /* Active state */
 .nav-link--active {
-  color: var(--sui-accent);
+  color: var(--sui-nav-active-ink, var(--sui-accent));
+  background: var(--sui-nav-active-bg, transparent);
   font-weight: 600;
   border-bottom-color: var(--sui-accent);
 }
@@ -5686,18 +5717,20 @@ polyline.sui-cashflow-scrub-chart__line--floor {
      segment therefore follows a curve one pixel tighter than the container's
      own radius. Both values come from --sui-radius-md, so a theme change moves
      the container and the fills together. */
-  --sui-segmented-radius-outer: calc(var(--sui-radius-md) - 1px);
+  --sui-segmented-radius-outer: calc(var(--sui-segment-radius, var(--sui-radius-md)) - 1px);
   /* A corner that does not touch a container corner takes this small radius.
      Keep it small. A large value cuts a visible notch out of the groove seam
      between two segments. */
   --sui-segmented-radius-inner: calc(var(--sui-radius-md) / 4);
+  /* The corner, outline, seam and the selected segment's fill, ink and mark
+     are treatment tokens (src/themes/treatment.ts). */
   display: inline-flex;
   align-items: stretch;
   /* Always content-width: don't get stretched by an align-items:stretch flex parent. */
   align-self: start;
   width: fit-content;
-  border: 1px solid var(--sui-border-bright);
-  border-radius: var(--sui-radius-md);
+  border: 1px solid var(--sui-segment-outline, var(--sui-border-bright));
+  border-radius: var(--sui-segment-radius, var(--sui-radius-md));
   overflow: hidden;
   user-select: none;
   background: transparent;
@@ -5748,8 +5781,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    boundary between adjacent segments reads as a tactile groove. */
 .sui-segmented > .sui-segmented__seg:not(:first-child),
 .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
-  border-left: 1px solid var(--sui-bg-deep, #001018);
-  box-shadow: inset 1px 0 0 var(--sui-border-bright);
+  border-left: 1px solid var(--sui-segment-seam, var(--sui-bg-deep, #001018));
+  box-shadow: inset 1px 0 0 var(--sui-segment-ridge, var(--sui-border-bright));
 }
 
 .sui-segmented__seg:hover:not(.sui-segmented__seg--disabled):not(
@@ -5766,12 +5799,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 /* Selected — default accent */
 .sui-segmented__seg--selected {
-  background: var(--sui-accent);
+  background: var(--sui-segment-selected-bg, var(--sui-accent));
   /* The label on an accent FILL is the theme's --sui-on-accent (see
      _baseline.css .sui-btn--primary). --sui-bg-deep only works on dark themes:
      on a light theme with a lime accent it put a pale grey label on lime at 1.5:1. Dark
      themes define --sui-on-accent as --sui-bg-deep, so they are unchanged. */
-  color: var(--sui-on-accent, var(--sui-bg-deep));
+  color: var(--sui-segment-selected-ink, var(--sui-on-accent, var(--sui-bg-deep)));
+}
+.sui-segmented__seg--selected::before {
+  content: var(--sui-segment-mark, none);
+  font-weight: 800;
 }
 
 /* Selected — color modifiers (primary maps to accent) */
@@ -5961,11 +5998,11 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   align-self: center;
   box-sizing: border-box;
   height: 28px;
-  padding: 2px;
-  gap: 2px;
-  border-color: var(--sui-border);
+  padding: var(--sui-segment-inset, 2px);
+  gap: var(--sui-segment-inset, 2px);
+  border-color: var(--sui-segment-chip-outline, var(--sui-border));
   border-radius: 6px;
-  background: var(--sui-bg-elevated);
+  background: var(--sui-segment-chip-bg, var(--sui-bg-elevated));
 }
 .sui-segmented--sm .sui-segmented__seg {
   font-size: 12px;
@@ -5975,7 +6012,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 /* Chips, not a grooved strip: no seam between segments. */
 .sui-segmented--sm > .sui-segmented__seg:not(:first-child),
 .sui-segmented--sm .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
-  border-left: none;
+  border-left: var(--sui-segment-chip-seam, none);
   box-shadow: none;
 }
 
@@ -5988,13 +6025,13 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   box-sizing: border-box;
   align-self: center;
   height: var(--sui-small-control-height, 28px);
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-segment-chip-frame-radius, var(--sui-radius-md, 8px));
 }
 /* The sm chips inset 2px, so their corners follow 2px tighter. An md strip
    keeps its own radii: a large inner radius notches its groove seams. */
 [data-sub-header] .sui-segmented--sm {
-  --sui-segmented-radius-outer: calc(var(--sui-radius-md, 8px) - 2px);
-  --sui-segmented-radius-inner: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-segmented-radius-outer: var(--sui-segment-chip-end-radius, calc(var(--sui-radius-md, 8px) - 2px));
+  --sui-segmented-radius-inner: var(--sui-segment-chip-radius, calc(var(--sui-radius-md, 8px) - 2px));
 }
 /* ============================================
    ThemedNumberInput — Structural
@@ -15719,6 +15756,165 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   line-height: 1;
   white-space: nowrap;
 }
+/* ============================================
+   PaySlider — the gapped track of one pay (Material 3's slider)
+   ============================================
+   Every part is placed from the custom properties the component writes on
+   its root: --at (the pay), --saved (the pay before the change), --lo and
+   --hi (the range's ends), each a percentage of the track. The handle is
+   Kobalte's thumb, which places itself at the value. */
+.sui-pay-slider {
+  --sui-pay-slider-height: 24px;
+  --sui-pay-slider-track: 12px;
+  --sui-pay-slider-handle: 4px;
+  /* Half the handle plus the gap on each side of it. */
+  --sui-pay-slider-clear: 6px;
+  --sui-pay-slider-fill: var(--sui-primary, var(--sui-accent));
+  --sui-pay-slider-rest: var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.18));
+  --sui-pay-slider-raise: color-mix(in srgb, var(--sui-pay-slider-fill) 45%, var(--sui-pay-slider-rest));
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 48px;
+  height: var(--sui-pay-slider-height);
+  touch-action: none;
+  user-select: none;
+}
+
+.sui-pay-slider__track {
+  position: absolute;
+  inset: 0 2px;
+  cursor: pointer;
+}
+
+.sui-pay-slider[data-disabled] .sui-pay-slider__track {
+  cursor: not-allowed;
+}
+
+.sui-pay-slider__active,
+.sui-pay-slider__change,
+.sui-pay-slider__rest,
+.sui-pay-slider__stop,
+.sui-pay-slider__tick {
+  position: absolute;
+  top: 50%;
+  height: var(--sui-pay-slider-track);
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.sui-pay-slider__active {
+  left: 0;
+  width: max(0px, calc(var(--at) - var(--sui-pay-slider-clear)));
+  background: var(--sui-pay-slider-fill);
+  border-radius: 6px 2px 2px 6px;
+}
+
+.sui-pay-slider__rest {
+  left: calc(var(--at) + var(--sui-pay-slider-clear));
+  right: 0;
+  background: var(--sui-pay-slider-rest);
+  border-radius: 2px 6px 6px 2px;
+}
+
+/* A raise: the active part stops at the saved pay, and a lighter stretch runs
+   from there to the handle. */
+.sui-pay-slider[data-direction="up"] .sui-pay-slider__active {
+  width: var(--saved);
+}
+.sui-pay-slider[data-direction="up"] .sui-pay-slider__change {
+  left: var(--saved);
+  width: max(0px, calc(var(--at) - var(--saved) - var(--sui-pay-slider-clear)));
+  background: var(--sui-pay-slider-raise);
+  border-radius: 0 2px 2px 0;
+}
+
+/* A cut: the old fill past the handle, as a dashed outline over the rest. */
+.sui-pay-slider[data-direction="down"] .sui-pay-slider__change {
+  left: calc(var(--at) + var(--sui-pay-slider-clear));
+  width: max(0px, calc(var(--saved) - var(--at) - var(--sui-pay-slider-clear)));
+  border: 1.5px dashed var(--sui-pay-slider-fill);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.sui-pay-slider[data-direction="flat"] .sui-pay-slider__change {
+  display: none;
+}
+
+/* The range's ends: a 4px stop dot inside the track, drawn only where the
+   track there is the inactive part. */
+.sui-pay-slider__stop {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sui-pay-slider-fill);
+  z-index: 1;
+}
+.sui-pay-slider__stop--lo {
+  left: calc(var(--lo) + 2px);
+  display: none;
+}
+.sui-pay-slider__stop--hi {
+  left: calc(var(--hi) - 6px);
+}
+
+/* The saved pay: a small caret under the track. */
+.sui-pay-slider__caret {
+  position: absolute;
+  left: var(--saved);
+  bottom: -3px;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--sui-on-surface-variant, var(--sui-text-secondary));
+  pointer-events: none;
+}
+
+.sui-pay-slider__handle {
+  top: 0;
+  width: var(--sui-pay-slider-handle);
+  height: var(--sui-pay-slider-height);
+  background: var(--sui-pay-slider-fill);
+  border-radius: 2px;
+  cursor: grab;
+  outline: none;
+  z-index: 2;
+  transition: width 120ms ease;
+}
+.sui-pay-slider__handle:active:not([data-disabled]) {
+  cursor: grabbing;
+  width: 2px;
+}
+.sui-pay-slider__handle:focus-visible {
+  outline: 2px solid var(--sui-border-focus, var(--sui-accent));
+  outline-offset: 3px;
+}
+.sui-pay-slider[data-disabled] .sui-pay-slider__handle {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* A group's bar: thinner, no handle, a tick at the value. */
+.sui-pay-slider--bar {
+  --sui-pay-slider-height: 16px;
+  --sui-pay-slider-track: 8px;
+  --sui-pay-slider-clear: 3px;
+}
+.sui-pay-slider--bar .sui-pay-slider__active,
+.sui-pay-slider--bar .sui-pay-slider__rest {
+  opacity: 0.85;
+}
+.sui-pay-slider--bar .sui-pay-slider__tick {
+  left: calc(var(--at) - 1px);
+  width: 2px;
+  height: var(--sui-pay-slider-height);
+  background: var(--sui-pay-slider-fill);
+  border-radius: 1px;
+}
 /* GroupedBucketQueue — nested headers over BucketQueue's row classes (see the
    import in GroupedBucketQueue.tsx: .bucket-queue__row, __header, __title,
    __chevron*, __count*, __checkbox*, __content, __body, __empty are all
@@ -19639,6 +19835,15 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    colour-dependent. A dimmed band stays visible — it is where the value could
    swing to, and hiding it would lose the scale. */
 
+/* Bands drawn apart (treatment `--sui-gauge-band-gap`): a stroke of the
+   panel's fill around each band thins the ring, opens a gap between bands
+   and rounds their corners. 0px in the old themes draws nothing. */
+.sui-rate-gauge__band {
+  stroke: var(--sui-gauge-band-gap-color, transparent);
+  stroke-width: var(--sui-gauge-band-gap, 0px);
+  stroke-linejoin: round;
+}
+
 .sui-rate-gauge__band--success.sui-rate-gauge__band--lit {
   fill: rgba(var(--sui-success-rgb), var(--sui-gauge-lit-alpha));
 }
@@ -19664,6 +19869,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-rate-gauge__band--danger.sui-rate-gauge__band--dim {
   fill: rgba(var(--sui-danger-rgb), var(--sui-gauge-dim-alpha));
+}
+
+/* The scale's ends in dial mode: small muted words by the ring's ends. */
+.sui-rate-gauge__scale {
+  font-size: 10px;
+  fill: var(--sui-text-secondary);
 }
 
 /* ---- The reference marks ---- */
@@ -23740,6 +23951,45 @@ body {
 
 /* ---- Treatment: how surfaces are drawn (src/themes/treatment.ts, LEGACY_TREATMENT) ---- */
 :root {
+  --sui-page-bg: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
+  --sui-header-bg: var(--sui-bg-primary);
+  --sui-header-rule: 1px;
+  --sui-header-icon-size: initial;
+  --sui-header-icon-bg: initial;
+  --sui-header-icon-radius: initial;
+  --sui-header-icon-ink: initial;
+  --sui-avatar-size: 24px;
+  --sui-avatar-bg: var(--sui-bg-elevated);
+  --sui-avatar-ink: var(--sui-text-primary);
+  --sui-avatar-radius: 50%;
+  --sui-avatar-border: 1px solid var(--sui-border);
+  --sui-brand-size: 13px;
+  --sui-brand-weight: 600;
+  --sui-brand-stretch: 100%;
+  --sui-btn-bg: initial;
+  --sui-btn-border: initial;
+  --sui-btn-ink: initial;
+  --sui-btn-radius: initial;
+  --sui-btn-weight: initial;
+  --sui-nav-radius: 0px;
+  --sui-nav-line: 2px;
+  --sui-nav-weight: 400;
+  --sui-nav-active-bg: transparent;
+  --sui-nav-active-ink: var(--sui-accent);
+  --sui-segment-radius: var(--sui-radius-md);
+  --sui-segment-outline: var(--sui-border-bright);
+  --sui-segment-seam: var(--sui-bg-deep, #001018);
+  --sui-segment-ridge: var(--sui-border-bright);
+  --sui-segment-selected-bg: var(--sui-accent);
+  --sui-segment-selected-ink: var(--sui-on-accent, var(--sui-bg-deep));
+  --sui-segment-mark: none;
+  --sui-segment-inset: 2px;
+  --sui-segment-chip-bg: var(--sui-bg-elevated);
+  --sui-segment-chip-outline: var(--sui-border);
+  --sui-segment-chip-seam: none;
+  --sui-segment-chip-frame-radius: var(--sui-radius-md, 8px);
+  --sui-segment-chip-end-radius: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-segment-chip-radius: calc(var(--sui-radius-md, 8px) - 2px);
   --sui-panel-bg: var(--sui-bg-secondary);
   --sui-panel-radius: 8px;
   --sui-panel-border-width: 1px;
@@ -23765,4 +24015,7 @@ body {
   --sui-gauge-lit-alpha: 0.85;
   --sui-gauge-dim-alpha: 0.14;
   --sui-gauge-caution-dim-alpha: 0.4;
+  --sui-gauge-band-gap: 0px;
+  --sui-gauge-band-gap-color: transparent;
+  --sui-chart-focus-line: initial;
 }

@@ -118,6 +118,11 @@ html {
   --sui-brand-size: 17px;
   --sui-brand-weight: 800;
   --sui-brand-stretch: 115%;
+  --sui-btn-bg: transparent;
+  --sui-btn-border: var(--sui-outline);
+  --sui-btn-ink: var(--sui-primary);
+  --sui-btn-radius: var(--sui-radius-full);
+  --sui-btn-weight: 600;
   --sui-nav-radius: var(--sui-radius-full);
   --sui-nav-line: 0px;
   --sui-nav-weight: 600;
@@ -162,6 +167,9 @@ html {
   --sui-gauge-lit-alpha: 0.55;
   --sui-gauge-dim-alpha: 0.28;
   --sui-gauge-caution-dim-alpha: 0.4;
+  --sui-gauge-band-gap: 6px;
+  --sui-gauge-band-gap-color: var(--sui-panel-bg);
+  --sui-chart-focus-line: 3.5px;
 
   /* ---- Legacy names: surfaces and text, as roles ---- */
   /* Surfaces by M3 use: page, card, menu-on-card, dialog. */

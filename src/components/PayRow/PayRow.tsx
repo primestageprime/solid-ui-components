@@ -10,7 +10,7 @@
 // (2026-12-17 17:39 PT):
 //
 //   [name ⋯] [━━━━━━━┃░░░░░ •] [+4k $63k] [− 1 +]
-//    104px     the rest         84px        64px
+//    124px     the rest         80px        72px
 //
 // * ROLE ROW: the name is one click to rename (`onRename`); a ⋯ menu after it
 //   holds the role's other acts (`menu`, `onMenu`); the slider moves the pay
@@ -26,18 +26,18 @@
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
 import { SmStatusBadge } from "../Badge";
-import { GhostButton, IconOnlyButton, SmallGhostButton } from "../Button";
+import { PressableLabelButton, SmallGhostButton, TonalStepButton } from "../Button";
 import { Icon } from "../Icon";
-import { createBox, createRow } from "../Layout";
+import { createBox, createRow, createStack } from "../Layout";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
 import { SliderField } from "../Slider";
-import { CountText, EllipsisLabel } from "../Text";
+import { CountText, RowNameLabel } from "../Text";
 
 const FRAME = {
   width: "100%",
   "min-height": "30px",
-  padding: "1px 4px 1px 10px",
+  padding: "2px 6px 2px 10px",
   "box-sizing": "border-box",
   "border-radius": "12px",
   "min-width": "0",
@@ -67,19 +67,22 @@ const StruckFrame = createRow({
 
 const NameColumn = createRow({
   align: "center",
-  style: { width: "104px", "min-width": "0", flex: "none", overflow: "hidden" },
+  style: { width: "124px", "min-width": "0", flex: "none", overflow: "hidden" },
 });
+/** The name inside its column: it shrinks first, so the ⋯ always shows. */
+const NameSlot = createBox({ style: { flex: "1 1 auto", "min-width": "0", overflow: "hidden" } });
 const TrackColumn = createBox({ grow: true, style: { "min-width": "48px" } });
 const AmountColumn = createRow({
   align: "center",
   justify: "end",
   gap: "xs",
-  style: { width: "88px", flex: "none", "white-space": "nowrap" },
+  style: { width: "80px", flex: "none", "white-space": "nowrap" },
 });
 const HeadsColumn = createRow({
   align: "center",
   justify: "end",
-  style: { width: "64px", flex: "none" },
+  gap: "xs",
+  style: { width: "72px", flex: "none" },
 });
 
 const RoleSlider = createPaySlider({});
@@ -135,7 +138,8 @@ const RowMenu: Component<Pick<PayRowProps, "menu" | "onMenu" | "name">> = (props
   <Show when={props.menu !== undefined && props.menu.length > 0 ? props.menu : undefined}>
     {(items) => (
       <PopoverMenu
-        trigger={<Icon name="more-vertical" size="sm" />}
+        trigger={null}
+        caretIcon="more-vertical"
         triggerLabel={`More for ${props.name}`}
         size="sm"
         items={items() as [PopoverMenuItem, ...PopoverMenuItem[]]}
@@ -169,11 +173,11 @@ export const PayRow: Component<PayRowProps> = (raw) => {
       fallback={
         <Show
           when={props.onRename !== undefined && !props.struck}
-          fallback={<EllipsisLabel title={props.name}>{props.name}</EllipsisLabel>}
+          fallback={<RowNameLabel title={props.name}>{props.name}</RowNameLabel>}
         >
-          <GhostButton aria-label={`Rename ${props.name}`} title={props.name} onClick={() => props.onRename?.()}>
-            <EllipsisLabel>{props.name}</EllipsisLabel>
-          </GhostButton>
+          <PressableLabelButton aria-label={`Rename ${props.name}`} title={props.name} onClick={() => props.onRename?.()}>
+            <RowNameLabel>{props.name}</RowNameLabel>
+          </PressableLabelButton>
         </Show>
       }
     >
@@ -183,16 +187,18 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         onClick={() => props.onToggle?.()}
       >
         <Icon name={props.expanded ? "chevron-down" : "chevron-right"} size="xs" />
-        <EllipsisLabel>{props.name}</EllipsisLabel>
+        <RowNameLabel>{props.name}</RowNameLabel>
       </SmallGhostButton>
     </Show>
   );
   return (
     <Frame>
       <NameColumn>
-        <Show when={props.nameEditor} fallback={name()}>
-          {props.nameEditor}
-        </Show>
+        <NameSlot>
+          <Show when={props.nameEditor} fallback={name()}>
+            {props.nameEditor}
+          </Show>
+        </NameSlot>
         <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
       </NameColumn>
       <TrackColumn>
@@ -234,13 +240,13 @@ export const PayRow: Component<PayRowProps> = (raw) => {
       </AmountColumn>
       <HeadsColumn>
         <Show when={props.onHeads !== undefined && !props.struck} fallback={<CountText>{props.heads}</CountText>}>
-          <IconOnlyButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
+          <TonalStepButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
             <Icon name="minus" size="xs" />
-          </IconOnlyButton>
+          </TonalStepButton>
           <CountText>{props.heads}</CountText>
-          <IconOnlyButton aria-label={`One more head in ${props.name}`} onClick={() => props.onHeads?.(props.heads + 1)}>
+          <TonalStepButton aria-label={`One more head in ${props.name}`} onClick={() => props.onHeads?.(props.heads + 1)}>
             <Icon name="plus" size="xs" />
-          </IconOnlyButton>
+          </TonalStepButton>
         </Show>
       </HeadsColumn>
     </Frame>
@@ -261,3 +267,11 @@ export function createPayRow(defaults: Partial<PayRowOverrides>): Component<PayR
 export const RolePayRow: Component<PayRowDataProps> = createPayRow({});
 /** A group's row: toggles open, a read-only bar at the mean. */
 export const GroupPayRow: Component<PayRowDataProps> = createPayRow({ group: true });
+
+/** The list of rows: 4px apart, scrolling inside its own frame when it must. */
+export const PayRowList = createStack({
+  gap: "xs",
+  style: { "min-height": "0", "overflow-y": "auto", flex: "1 1 auto" },
+});
+/** An open group's roles: the same 4px apart, set in 14px under the group row. */
+export const PayRowIndent = createStack({ gap: "xs", style: { "padding-left": "14px" } });
