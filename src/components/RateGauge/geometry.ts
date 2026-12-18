@@ -1530,6 +1530,10 @@ const placeCallouts = (
  *  reading beside it in its own type (the Material 3 slope card, 2026-12-18). */
 export type CalloutMode = "leaders" | "corners" | "dial";
 
+/** The two layouts a breakpoint chooses between (`calloutModeFor`); `dial` is
+ *  a card's choice, never a breakpoint's. */
+export type BreakpointCalloutMode = Exclude<CalloutMode, "dial">;
+
 /** The two blocks a corner layout carries: the current value's (name, where
  *  it stands, the difference) and the reference needle's (name, where it
  *  stands). */
@@ -1671,9 +1675,9 @@ export const CALLOUT_HYSTERESIS = 8;
 export const calloutModeFor = (
   box: Box,
   labels: readonly string[],
-  previous?: CalloutMode,
+  previous?: BreakpointCalloutMode,
   options?: CalloutModeOptions,
-): CalloutMode => {
+): BreakpointCalloutMode => {
   const scale = validScale(options?.textScale);
   const drawn = { width: box.width / scale, height: box.height / scale };
   const slack = (previous === "leaders" ? CALLOUT_HYSTERESIS : 0) / scale;
