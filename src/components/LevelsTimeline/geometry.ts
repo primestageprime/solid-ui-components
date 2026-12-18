@@ -762,6 +762,12 @@ export interface Level {
   /** The level's own figure. Decides its y, and RANK in the stack. */
   readonly value: number;
   readonly points: readonly CountPoint[];
+  /**
+   * Under `railColors: "series"`, take the colour of the level with this id
+   * rather than a place of its own: a role's pay BEFORE a change is the same
+   * role as its pay after. Such a level takes no key entry of its own.
+   */
+  readonly colorOf?: string;
 }
 
 /**

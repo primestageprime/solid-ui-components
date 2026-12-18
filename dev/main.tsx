@@ -214,6 +214,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
 import { BrandMarkShowcase } from "./showcases/brand-mark";
+import { ProtoGapsShowcase } from "./showcases/proto-gaps";
 import { PayRowShowcase } from "./showcases/pay-row";
 import { PaySliderShowcase } from "./showcases/pay-slider";
 import { GaugeTilesLayoutShowcase } from "./showcases/gauge-tiles-layout";
@@ -1750,6 +1751,12 @@ const items: Item[] = [
     label: "BrandMark",
     component: BrandMarkShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "proto-gaps",
+    label: "Scenarios prototype parts (review)",
+    component: ProtoGapsShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

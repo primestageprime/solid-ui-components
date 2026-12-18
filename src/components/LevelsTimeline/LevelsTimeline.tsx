@@ -100,7 +100,7 @@ import { measureLabelWidth } from "../ScrubChart/helpers";
 import { nearestLineAt } from "../CashflowScrubChart/lineAt";
 import { railLabelYs } from "./railLabels";
 import { legendMarkerAt, type LegendMarker } from "../Legend/markers";
-import { filter, find, join, map, sortBy } from "../../fn";
+import { filter, find, flatMap, join, map, sortBy } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import "./LevelsTimeline.css";
 
@@ -250,17 +250,33 @@ export const levelColorAt = (index: number): string =>
 export const levelKeyItems = (
   levels: readonly Level[],
 ): readonly { label: string; color: string; marker: LegendMarker }[] =>
-  filter(
-    (item: { label: string }) => item.label !== "",
-    map(
-      (level: Level, index: number) => ({
-        label: level.label,
-        color: levelColorAt(index),
-        marker: legendMarkerAt(index),
-      }),
-      levels,
-    ),
+  map(
+    (level: Level, index: number) => ({
+      label: level.label,
+      color: levelColorAt(index),
+      marker: legendMarkerAt(index),
+    }),
+    colouredLevels(levels),
   );
+
+/** The levels that take a colour of their own, in order: every level that
+ *  borrows none (`colorOf`) and has a name. Their place is their colour. */
+const colouredLevels = (levels: readonly Level[]): readonly Level[] =>
+  filter((level: Level) => level.colorOf === undefined && level.label !== "", levels);
+
+/** Each level's series colour, by id: its own place, or the place of the
+ *  level it borrows from. A level with neither keeps the accent. */
+export const levelColors = (levels: readonly Level[]): ReadonlyMap<string, string> => {
+  const own = new Map(
+    map((level: Level, index: number) => [level.id, levelColorAt(index)] as const, colouredLevels(levels)),
+  );
+  return new Map(
+    flatMap((level: Level) => {
+      const color = own.get(level.colorOf ?? level.id);
+      return color === undefined ? [] : [[level.id, color] as const];
+    }, levels),
+  );
+};
 
 const EMPTY_TRANSFERS: readonly Transfer[] = [];
 
@@ -790,9 +806,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   const emphasised = (): string | null => props.emphasis ?? pointedAt();
   /** Each level's colour under `railColors: "series"`; empty = the accent. */
   const colorOf = createMemo((): ReadonlyMap<string, string> =>
-    props.railColors === "series"
-      ? new Map(map((level: Level, index: number) => [level.id, levelColorAt(index)] as const, props.levels))
-      : new Map(),
+    props.railColors === "series" ? levelColors(props.levels) : new Map(),
   );
   /** A rail's or a flow's own colour (a flow takes its destination's, else its source's). */
   const inkOf = (id: string | undefined): { color: string } | undefined => {

@@ -2,7 +2,7 @@
 // (Scenarios prototype gaps, 2026-12-18).
 import { render } from "@solidjs/testing-library";
 import { describe, expect, it } from "vitest";
-import { LevelsTimeline, levelColorAt, levelKeyItems } from "./LevelsTimeline";
+import { LevelsTimeline, levelColorAt, levelColors, levelKeyItems } from "./LevelsTimeline";
 import { FLAG_BOX_WIDTH, flagBoxWidthFor, flagPositions, todayXOf } from "./geometry";
 import type { Level, Mutation, TimeDomain } from "./geometry";
 
@@ -36,6 +36,17 @@ describe("railColors: series", () => {
       { label: "Ana Torres", color: levelColorAt(0), marker: "circle" },
       { label: "Ben Okafor", color: levelColorAt(1), marker: "triangle" },
     ]);
+  });
+});
+
+describe("colorOf", () => {
+  it("lends a level its owner's colour and keeps it out of the key", () => {
+    const levels: readonly Level[] = [
+      ...LEVELS,
+      { id: "ana-was", label: "", value: 59_000, colorOf: "ana", points: [{ at: DOMAIN[0], count: 1 }] },
+    ];
+    expect(levelColors(levels).get("ana-was")).toBe(levelColors(levels).get("ana"));
+    expect(levelKeyItems(levels).length).toBe(2);
   });
 });
 
