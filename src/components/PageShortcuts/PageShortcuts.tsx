@@ -1,6 +1,6 @@
 // ============================================
 // PageShortcuts — Composite (Depth 3)
-// Tags: shows:kbd, does:hotkey, data:list, role:page
+// Tags: shows:button, does:hotkey, data:list, role:page
 // Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity).
 // Composes ShortcutHelp (Depth 2).
 //
