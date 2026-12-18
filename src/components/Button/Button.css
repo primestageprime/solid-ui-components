@@ -18,6 +18,16 @@
   white-space: nowrap;
 }
 
+/* `hit`: a 32px hit area round a smaller button, drawn at its own size. */
+.sui-btn--hit {
+  position: relative;
+}
+.sui-btn--hit::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - 32px) / 2));
+}
+
 .sui-btn:disabled {
   cursor: not-allowed;
 }

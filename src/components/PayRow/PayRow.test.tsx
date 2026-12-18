@@ -125,3 +125,40 @@ describe("StackedGroupPayRow columns", () => {
     expect(heads?.querySelectorAll("button[tabindex='-1']").length).toBe(2);
   });
 });
+
+describe("stacked rows' ⋯ menu", () => {
+  const menu = [{ id: "remove", label: "Remove" }] as const;
+  it("stands last on the top line, out of the name column", () => {
+    const { container, getByLabelText } = render(() => (
+      <StackedRolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={1} onHeads={() => {}} menu={menu} />
+    ));
+    const top = container.querySelector("[data-layout='stacked']")?.firstElementChild;
+    const column = top?.lastElementChild;
+    expect(column?.hasAttribute("data-menu-column")).toBe(true);
+    expect(column?.contains(getByLabelText("More for Ana"))).toBe(true);
+  });
+  it("keeps the empty column on a row with no menu, so menus line up", () => {
+    const { container } = render(() => (
+      <StackedGroupPayRow name="Office" value={66_000} range={[55_000, 80_000]} format={k} amount="$65k" heads={1} />
+    ));
+    const column = container.querySelector("[data-menu-column]");
+    expect(column).not.toBeNull();
+    expect(column?.childElementCount).toBe(0);
+  });
+  it("draws a stacked group's bar as the range's span", () => {
+    const { container } = render(() => (
+      <StackedGroupPayRow name="Office" value={66_000} range={[55_000, 80_000]} format={k} amount="$65k" heads={1} />
+    ));
+    expect(container.querySelector(".sui-pay-slider--span")).not.toBeNull();
+  });
+});
+
+describe("one-line rows' ⋯ menu", () => {
+  it("stays in the name column", () => {
+    const { container, getByLabelText } = render(() => (
+      <RolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={1} menu={[{ id: "remove", label: "Remove" }]} />
+    ));
+    expect(container.querySelector("[data-menu-column]")).toBeNull();
+    expect(getByLabelText("More for Ana")).not.toBeNull();
+  });
+});

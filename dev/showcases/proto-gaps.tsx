@@ -79,6 +79,14 @@ const MUTATIONS: readonly Mutation[] = [
 
 type RowComponent = Component<PayRowDataProps>;
 
+/** Every sample row's ⋯ menu, so the review shows where it stands. */
+const ROW_MENU = [
+  { id: "rename", label: "Rename" },
+  { id: "remove", label: "Remove" },
+];
+/** The axis all the sample rows share. */
+const AXIS = [40_000, 80_000] as const;
+
 /** The sample rows, in either layout. */
 const PayRows: Component<{ Group: RowComponent; Role: RowComponent; open: boolean; onToggle: () => void }> = (p) => {
   const [ana, setAna] = createSignal(63_000);
@@ -92,6 +100,8 @@ const PayRows: Component<{ Group: RowComponent; Role: RowComponent; open: boolea
         format={k}
         amount="$542k"
         heads={8}
+        axis={AXIS}
+        menu={ROW_MENU}
         expanded={p.open}
         onToggle={p.onToggle}
       />
@@ -103,12 +113,13 @@ const PayRows: Component<{ Group: RowComponent; Role: RowComponent; open: boolea
           changed={ana() !== 61_000}
           delta={ana() === 61_000 ? "" : `${ana() > 61_000 ? "+" : "−"}${k(Math.abs(ana() - 61_000)).slice(1)}`}
           range={[55_000, 70_000]}
-          axis={[40_000, 80_000]}
+          axis={AXIS}
           step={250}
           format={k}
           amount={k(ana())}
           heads={1}
           onMove={setAna}
+          menu={ROW_MENU}
           onHeads={() => {}}
           onType={() => {}}
         />
@@ -117,17 +128,18 @@ const PayRows: Component<{ Group: RowComponent; Role: RowComponent; open: boolea
           badge="New"
           value={apprentice()}
           range={[38_000, 48_000]}
-          axis={[40_000, 80_000]}
+          axis={AXIS}
           step={250}
           format={k}
           amount={k(apprentice())}
           heads={1}
           onMove={setApprentice}
+          menu={ROW_MENU}
           onHeads={() => {}}
           onType={() => {}}
         />
       </PayRowIndent>
-      <p.Group name="Office" value={65_000} range={[60_000, 70_000]} format={k} amount="$65k" heads={1} />
+      <p.Group name="Office" value={65_000} range={[60_000, 70_000]} axis={AXIS} format={k} amount="$65k" heads={1} />
     </PayRowList>
   );
 };

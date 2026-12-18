@@ -29,6 +29,9 @@
 // * While dragging, a value pill floats over the handle; at a range end it
 //   says so (`edgeLabels`).
 // * `readOnly` is a group's bar: thinner, no handle, a tick at the mean.
+//   `bar: "span"` draws it as the range's span only (no fill from the axis's
+//   start), so it does not read as a slider (stacked PayRow, 2026-12-18).
+// * The handle's hit area is 32px wide; it draws 4px.
 //
 // The value is in the CONSUMER'S UNITS; `format` only feeds aria-valuetext.
 // ============================================
@@ -66,6 +69,9 @@ export interface PaySliderProps {
   step?: number;
   /** A group's read-only bar: thin, no handle, a tick at the value. */
   readOnly?: boolean;
+  /** How a read-only bar draws: `fill` (default) up to the value, or `span`,
+   *  the range's span with the tick at the value. Without a range, `fill`. */
+  bar?: "fill" | "span";
   /** The handle cannot move. */
   disabled?: boolean;
   /** What the pill says at a range end. Default `PAY_SLIDER_EDGE_LABELS`. */
@@ -116,6 +122,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
     "format",
     "step",
     "readOnly",
+    "bar",
     "disabled",
     "edgeLabels",
     "onChange",
@@ -179,7 +186,11 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
     <Show
       when={!local.readOnly}
       fallback={
-        <div class="sui-pay-slider sui-pay-slider--bar" style={vars()} aria-hidden="true">
+        <div
+          class={`sui-pay-slider sui-pay-slider--bar${local.bar === "span" && local.range !== null ? " sui-pay-slider--span" : ""}`}
+          style={vars()}
+          aria-hidden="true"
+        >
           <span class="sui-pay-slider__active" />
           <span class="sui-pay-slider__rest" />
           <span class="sui-pay-slider__tick" />
@@ -238,7 +249,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
 };
 
 /** Props that are visual/static overrides — locked at variant-definition time. */
-export type PaySliderOverrides = Pick<PaySliderProps, "readOnly">;
+export type PaySliderOverrides = Pick<PaySliderProps, "readOnly" | "bar">;
 
 /** Props that remain available to consumers of a curried PaySlider variant. */
 export type PaySliderDataProps = Omit<PaySliderProps, keyof PaySliderOverrides>;

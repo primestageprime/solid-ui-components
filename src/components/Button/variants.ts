@@ -244,13 +244,15 @@ export const RoundIconButton: Component<ButtonDataProps> = createButton({
   },
 });
 
-// Tonal step button — a 24px circle in the secondary container holding one
+// Tonal step button — a 24px circle (a 32px hit area) in the secondary container holding one
 // Icon: the − and + of a head count in a payroll row (Material 3 tonal icon
 // button, the Scenarios prototype, 2026-12-18). Pinned box. Pass an
 // `aria-label`; it has no text of its own.
 export const TonalStepButton: Component<ButtonDataProps> = createButton({
   variant: "ghost",
   size: "sm",
+  // A 32px hit area round the 24px circle (stacked PayRow, 2026-12-18).
+  hit: true,
   style: {
     width: "24px",
     height: "24px",

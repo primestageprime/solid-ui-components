@@ -158,8 +158,15 @@ const AlignedCount: Component<{ heads: number }> = (p) => (
   </HeadsColumn>
 );
 
+/** The stacked layout's trailing ⋯ column: the sm trigger's 38px, so the menu stands
+ *  at the same x on every row, and a row with no menu keeps the space. */
+const MenuColumn = createRow({ align: "center", justify: "center", style: { width: "38px", flex: "none" } });
+
 const RoleSlider = createPaySlider({});
 const GroupBar = createPaySlider({ readOnly: true });
+/** A stacked group's bar: the range's span and a tick at the mean, no fill,
+ *  so a full-width bar does not read as a slider. */
+const GroupSpanBar = createPaySlider({ readOnly: true, bar: "span" });
 
 export interface PayRowProps {
   /** The role's or the group's name. */
@@ -271,7 +278,9 @@ export const PayRow: Component<PayRowProps> = (raw) => {
       </SmallGhostButton>
     </Show>
   );
-  const nameColumn = (
+  /** The name column; the one-line layout keeps the ⋯ in it, the stacked
+   *  layout moves it to the top line's trailing column. */
+  const nameColumn = (withMenu: boolean) => (
     <>
         <Show
           when={props.group}
@@ -283,19 +292,23 @@ export const PayRow: Component<PayRowProps> = (raw) => {
                 </Show>
               </NameSlot>
               <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
-              <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+              <Show when={withMenu}>
+                <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+              </Show>
             </NameColumn>
           }
         >
           <GroupNameColumn data-group-name="">
             {name()}
             <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
-            <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+            <Show when={withMenu}>
+              <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+            </Show>
           </GroupNameColumn>
         </Show>
     </>
   );
-  const track = (
+  const track = (stacked: boolean) => (
     <>
         <TrackColumn>
           <Show
@@ -315,13 +328,26 @@ export const PayRow: Component<PayRowProps> = (raw) => {
               />
             }
           >
-            <GroupBar
-              label={props.name}
-              value={props.value}
-              range={props.range}
-              {...(props.axis === undefined ? {} : { axis: props.axis })}
-              {...(props.saved === undefined ? {} : { saved: props.saved })}
-            />
+            <Show
+              when={stacked}
+              fallback={
+                <GroupBar
+                  label={props.name}
+                  value={props.value}
+                  range={props.range}
+                  {...(props.axis === undefined ? {} : { axis: props.axis })}
+                  {...(props.saved === undefined ? {} : { saved: props.saved })}
+                />
+              }
+            >
+              <GroupSpanBar
+                label={props.name}
+                value={props.value}
+                range={props.range}
+                {...(props.axis === undefined ? {} : { axis: props.axis })}
+                {...(props.saved === undefined ? {} : { saved: props.saved })}
+              />
+            </Show>
           </Show>
         </TrackColumn>
     </>
@@ -411,17 +437,20 @@ export const PayRow: Component<PayRowProps> = (raw) => {
   return props.layout === "stacked" ? (
     <Frame stacked>
       <TopLine>
-        {nameColumn}
+        {nameColumn(false)}
         <GrowSpacer />
         {amount}
         {heads}
+        <MenuColumn data-menu-column="">
+          <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+        </MenuColumn>
       </TopLine>
-      {track}
+      {track(true)}
     </Frame>
   ) : (
     <Frame>
-      {nameColumn}
-      {track}
+      {nameColumn(true)}
+      {track(false)}
       {amount}
       {heads}
     </Frame>

@@ -230,6 +230,13 @@
   z-index: 2;
   transition: width 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+/* The hit area: 32px wide and 8px taller than the handle, the drawn handle
+   unchanged (a 4px handle is hard to catch with a pointer). */
+.sui-pay-slider__handle::before {
+  content: "";
+  position: absolute;
+  inset: -4px -14px;
+}
 .sui-pay-slider[data-dragging] .sui-pay-slider__handle {
   cursor: grabbing;
   width: 2px;
@@ -286,6 +293,18 @@
 }
 .sui-pay-slider--bar .sui-pay-slider__rest {
   clip-path: inset(0 0 0 var(--at) round 1px 4px 4px 1px);
+}
+/* A group's bar as a span (`bar="span"`): the range only, no fill from the
+   axis's start, so it does not read as a slider; the tick marks the mean. */
+.sui-pay-slider--span {
+  --sui-pay-slider-track: 6px;
+}
+.sui-pay-slider--span .sui-pay-slider__active {
+  display: none;
+}
+.sui-pay-slider--span .sui-pay-slider__rest {
+  background: color-mix(in srgb, var(--sui-pay-slider-fill) 55%, var(--sui-pay-slider-rest));
+  clip-path: inset(0 calc(100% - var(--hi)) 0 var(--lo) round 3px);
 }
 .sui-pay-slider__tick {
   position: absolute;
