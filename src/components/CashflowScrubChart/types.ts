@@ -68,6 +68,19 @@ export type CashflowLabelZone = LabelZone;
  * where the series exceeds the reference, red where it falls short. The band
  * is split at every crossing so the colour flips exactly where the lines meet.
  */
+/**
+ * WHAT A LINE IS, SO THE THEME CAN DRAW IT (Material 3 Scenarios prototype,
+ * 2026-12-18): with a tone a line needs no consumer class.
+ * - `"focus"`: the line the reader works on: primary, the theme's focus width
+ *   and dash (`--sui-chart-focus-line`, `--sui-chart-focus-dash`).
+ * - `"context"`: the line it is read against (a baseline): the outline colour,
+ *   the theme's context dash (`--sui-chart-context-dash`).
+ * - `"edge"`: a range edge (P10, P90): primary, thin and faint.
+ * - `"floor"`: a level not to cross (a cash floor): the error colour, dotted.
+ * A consumer class still wins over a tone (presentation attributes).
+ */
+export type CashflowLineTone = "focus" | "context" | "edge" | "floor";
+
 export interface CashflowSeriesFill {
   /** Reference line the deviation is measured against. Defaults to the primary
    *  running-balance line (`cell.balanceCents`). Return `null` to break the
@@ -79,6 +92,9 @@ export interface CashflowSeriesFill {
   /** CSS class for the region where the series is below the reference
    *  (negative deviation). Falls back to the default red band style. */
   negativeClass?: string;
+  /** `"focus"`: one primary wash whatever the sign (a range band around the
+   *  focused line), in place of the green/red default. */
+  tone?: "focus";
 }
 
 /**
@@ -113,6 +129,8 @@ export interface CashflowBalanceSeries {
    *  A deviation band is the exception: it carries the polarity classes of
    *  `fill` instead, because its two halves mean different things. */
   class?: string;
+  /** The line's tone (`CashflowLineTone`): colour, width and dash from the theme. */
+  tone?: CashflowLineTone;
   /** Balance in cents for the cell at `index`, or `null` to break the line
    *  (e.g. to draw a forecast only for cells after `today`). */
   balanceCents: (cell: CashflowCell, index: number) => number | null;
@@ -511,6 +529,8 @@ export interface CashflowScrubChartProps {
    *  draws itself, and it reaches the same set of marks that one does. Color /
    *  dash / opacity are the consumer's to define on this class. */
   lineClass?: string;
+  /** The primary line's tone (`CashflowLineTone`), as a series' `tone`. */
+  lineTone?: CashflowLineTone;
   /**
    * Label DRAWN on the chart for the PRIMARY running-balance line — the
    * counterpart of `CashflowBalanceSeries.label` for the line the chart draws

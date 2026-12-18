@@ -27,7 +27,16 @@
 // rather than hidden. Per-series, so one chart can hold both.
 // ============================================
 
-import { type Component, For, Show, createEffect, createMemo, createSignal, mergeProps, on } from "solid-js";
+import {
+  type Component,
+  For,
+  Show,
+  createEffect,
+  createMemo,
+  createSignal,
+  mergeProps,
+  on,
+} from "solid-js";
 import {
   ScrubChart,
   ScrubChartBand,
@@ -79,6 +88,20 @@ import "./CashflowScrubChart.css";
 import { filter, flatMap, join, map, pipe, some } from "../../fn";
 import { type LineAtDay, nearestLineAt } from "./lineAt";
 
+import { FOCUS_BAND_FILL, lineStrokeOf, type LineStroke } from "./lineTone";
+
+/** A series line's own default stroke (no tone). */
+const SERIES_STROKE: LineStroke = {
+  stroke:
+    "var(--sui-cashflow-series-stroke, var(--sui-text-muted, rgba(255, 255, 255, 0.45)))",
+  "stroke-width": "1.4",
+};
+/** The primary line's own default stroke (no tone). */
+const PRIMARY_STROKE: LineStroke = {
+  stroke:
+    "var(--sui-cashflow-line-stroke, var(--sui-accent, rgba(0, 168, 204, 1)))",
+  "stroke-width": "1.6",
+};
 // Re-export the public type surface so the folder barrel (and existing
 // consumers importing from this module) keep resolving the same names.
 export type {
@@ -382,6 +405,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
       (s: CashflowBalanceSeries) => ({
         id: s.id,
         class: s.class,
+        tone: s.tone,
         over: s.layer === "over",
         segments: buildLineSegments(
           ctx.cells,
@@ -426,8 +450,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // rules keep their double-class selectors and still win, which
                 // is what keeps a highlighted line at full strength.
                 fill="none"
-                stroke="var(--sui-cashflow-series-stroke, var(--sui-text-muted, rgba(255, 255, 255, 0.45)))"
-                stroke-width="1.4"
+                {...lineStrokeOf(series.tone, SERIES_STROKE)}
               />
             )}
           </For>
@@ -542,8 +565,16 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                     "sui-cashflow-scrub-chart__band",
                     `series:${s.id}`,
                   )}`}
-                  positiveFill="var(--sui-cashflow-band-positive, rgba(0, 200, 120, 0.18))"
-                  negativeFill="var(--sui-cashflow-band-negative, rgba(230, 70, 70, 0.18))"
+                  positiveFill={
+                    fill.tone === "focus"
+                      ? FOCUS_BAND_FILL
+                      : "var(--sui-cashflow-band-positive, rgba(0, 200, 120, 0.18))"
+                  }
+                  negativeFill={
+                    fill.tone === "focus"
+                      ? FOCUS_BAND_FILL
+                      : "var(--sui-cashflow-band-negative, rgba(230, 70, 70, 0.18))"
+                  }
                 />
               );
             }}
@@ -568,8 +599,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             // Presentation attributes, so `lineClass` wins on a plain single
             // class whatever the stylesheet order — see the series line above.
             fill="none"
-            stroke="var(--sui-cashflow-line-stroke, var(--sui-accent, rgba(0, 168, 204, 1)))"
-            stroke-width="1.6"
+            {...lineStrokeOf(props.lineTone, PRIMARY_STROKE)}
           />
           {/* `layer: "over"` series paint last so a dashed line laid exactly
               over the solid primary stays visible instead of being buried. */}
@@ -886,7 +916,9 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     createEffect(() => {
       const i = ctx.liveHoverIndex();
       const y = ctx.liveHoverY();
-      setLineHover(i === null || y === null ? null : nearestLineAt(linesAt(ctx, i), y));
+      setLineHover(
+        i === null || y === null ? null : nearestLineAt(linesAt(ctx, i), y),
+      );
     });
     return renderOverlayParts(ctx);
   };
@@ -1068,7 +1100,9 @@ export function createCashflowScrubChart(
   defaults: Partial<CashflowScrubChartOverrides>,
 ): Component<CashflowScrubChartDataProps> {
   return (props) => (
-    <CashflowScrubChart {...(mergeProps(defaults, props) as CashflowScrubChartProps)} />
+    <CashflowScrubChart
+      {...(mergeProps(defaults, props) as CashflowScrubChartProps)}
+    />
   );
 }
 

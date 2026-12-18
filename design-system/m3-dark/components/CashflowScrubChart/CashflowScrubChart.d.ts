@@ -43,6 +43,7 @@ export interface CashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
+  lineTone?: "floor" | "focus" | "context" | "edge";
   lineLabel?: string;
   emphasis?: null | string;
   onEmphasis?: (id: string | null) => void;
@@ -93,6 +94,7 @@ export interface FramedCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
+  lineTone?: "floor" | "focus" | "context" | "edge";
   lineLabel?: string;
   emphasis?: null | string;
   onEmphasis?: (id: string | null) => void;
@@ -145,6 +147,7 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   onYRangeChange?: (range: ScrubChartYRange) => void;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
+  lineTone?: "floor" | "focus" | "context" | "edge";
   lineLabel?: string;
   emphasis?: null | string;
   onEmphasis?: (id: string | null) => void;
