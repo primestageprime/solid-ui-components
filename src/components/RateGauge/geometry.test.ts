@@ -1477,3 +1477,14 @@ describe("thin ring pills", () => {
     }
   });
 });
+
+describe("cone ring", () => {
+  it("draws each zone as a wedge from the pivot, the needles as on the band ring", () => {
+    const input = { domain: [-20_000, 20_000] as const, baseline: 5_000, value: 4_000 };
+    const band = gaugeGeometry(input);
+    const cone = gaugeGeometry({ ...input, ring: "cone" });
+    expect(cone.metrics.ringInner).toBe(0);
+    expect(cone.metrics.valueNeedle).toBe(band.metrics.valueNeedle);
+    expect(cone.metrics.baselineNeedle).toBe(band.metrics.baselineNeedle);
+  });
+});

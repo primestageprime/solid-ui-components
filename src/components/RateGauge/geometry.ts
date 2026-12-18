@@ -1121,11 +1121,13 @@ export interface GaugeInput {
  * `thin` (Material 3 Scenarios prototype, 2026-12-18): a hairline ring a
  * tenth of the radius wide, each zone a round-ended pill, so the needles
  * carry the reading and the ring only the zones. No scale ticks (Adlai: they
- * made it read as a speedometer). The needles keep the same
- * clearance from the ring's inner edge in both, so they reach further in
- * `thin`.
+ * made it read as a speedometer). Its needles keep the band ring's clearance
+ * from the ring's inner edge, so they reach further in.
+ * `cone` (Adlai 2026-12-18, "light cones"): each zone a wedge from the pivot
+ * out to the ring's edge, fading in outward, so the zones read as the spread
+ * of what may happen rather than as a scale. Needles as on the band ring.
  */
-export type RingStyle = "band" | "thin";
+export type RingStyle = "band" | "thin" | "cone";
 
 /** The thin ring's inner radius as a fraction of the outer one. */
 export const THIN_RING_INNER = 0.9;
@@ -1133,6 +1135,7 @@ export const THIN_RING_INNER = 0.9;
  *  keep their clearance from it. `band` returns them unchanged. */
 export const metricsForRing = (metrics: Metrics, ring: RingStyle): Metrics => {
   if (ring === "band") return metrics;
+  if (ring === "cone") return { ...metrics, ringInner: 0 };
   const outer = metrics.ringOuter;
   const inner = outer * THIN_RING_INNER;
   const shift = inner - metrics.ringInner;

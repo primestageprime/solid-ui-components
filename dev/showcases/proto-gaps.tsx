@@ -187,13 +187,25 @@ export const ProtoGapsShowcase: Component = () => {
 
       <Part
         title="3. Gain/Loss gauge: the thin ring"
-        note="RateGauge ring thin: a hairline ring of round-ended pills, the green band above the caution line, the dashed baseline needle. Right: the band ring as it is today."
+        note="RateGauge ring thin: a hairline ring of round-ended pills, the green band above the caution line, the dashed baseline needle. Middle: ring cone, each zone a wedge from the centre out, fading in outward (light cones). Right: the band ring as it is today."
       >
         <div class="proto-gaps-row">
           <div class="proto-gaps-gauge">
             <RateGauge
               callouts="dial"
               ring="thin"
+              domain={[-20_000, 20_000]}
+              baseline={11_500}
+              value={4_604}
+              caution={8_000}
+              label="Slope"
+              formatScale={perMonth}
+            />
+          </div>
+          <div class="proto-gaps-gauge">
+            <RateGauge
+              callouts="dial"
+              ring="cone"
               domain={[-20_000, 20_000]}
               baseline={11_500}
               value={4_604}

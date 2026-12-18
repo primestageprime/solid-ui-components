@@ -4,3 +4,4 @@
 - **`GroupPayRow`** — the group's name takes its own width (up to 60% of the row) instead of the role rows' 120px column, so it no longer truncates.
 - **`PayRow`** — `badge`: a status badge after the name ("New").
 - **`StackedRolePayRow`**, **`StackedGroupPayRow`** — new: the pay slider on its own line, the row's whole width.
+- **`RateGauge`** — `ring: "cone"`: each zone a wedge from the pivot to the edge, fading in outward.
