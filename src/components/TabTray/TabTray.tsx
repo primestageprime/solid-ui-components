@@ -60,8 +60,11 @@ import { createBox, createRow, FillColumnFlush, GrowBox } from "../Layout";
 import { SectionLabel } from "../Section";
 import { Surface } from "../Surface/Surface";
 
-/** The bar's stated height in px. */
+/** The bar's default height in px. The bar is as tall as one tab
+ *  (`--sui-tab-height`: 40px in the hand themes, 32px in Material 3, owner
+ *  2026-12-18: no space above and below the tabs). */
 export const TAB_TRAY_BAR_HEIGHT = 40;
+const BAR_HEIGHT = `var(--sui-tab-height, ${TAB_TRAY_BAR_HEIGHT}px)`;
 
 /** One tab: a stable id, its text, and its own colour. */
 export interface TabTrayTab {
@@ -79,7 +82,7 @@ export const trayTint = (color: string): string =>
 
 // AppMain padded is 16px 20px (Layout.css); bleed cancels it.
 const BAR_STYLE: JSX.CSSProperties = {
-	height: `${TAB_TRAY_BAR_HEIGHT}px`,
+	height: BAR_HEIGHT,
 	"box-sizing": "border-box",
 	"border-width": "0 0 var(--sui-tab-border-width) 0",
 	"white-space": "nowrap",
@@ -97,7 +100,7 @@ const TRAY_STYLE: JSX.CSSProperties = {
 	"border-radius": "var(--sui-tray-radius)",
 	"margin-top": "calc(var(--sui-tray-radius) / 4)",
 	padding:
-		"var(--sui-space-3) calc(var(--sui-tray-radius) / 2) calc(var(--sui-tray-radius) / 2)",
+		"var(--sui-space-2) calc(var(--sui-tray-radius) / 2) calc(var(--sui-tray-radius) / 2)",
 	flex: "1 1 auto",
 	"min-height": "0",
 };
@@ -163,7 +166,7 @@ const MorePlace = createBox({ style: { "align-self": "center", flex: "0 0 auto" 
 const SummaryRow = createRow({
 	align: "center",
 	style: {
-		height: `${TAB_TRAY_BAR_HEIGHT}px`,
+		height: BAR_HEIGHT,
 		color: "var(--sui-text-muted)",
 		"font-size": "13px",
 	},

@@ -60,3 +60,18 @@ describe("GroupPayRow", () => {
     expect(container.querySelector(".sui-pay-slider--bar")).not.toBeNull();
   });
 });
+
+describe("PayRow heads column", () => {
+  it("is narrow on a row with no stepper, so the bar gets the room", () => {
+    const { container } = render(() => (
+      <>
+        <GroupPayRow name="Crew" value={65_000} range={[55_000, 75_000]} format={k} amount="$65k" heads={15} />
+        <RolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={1} onHeads={() => {}} />
+      </>
+    ));
+    const [group, role] = [...container.querySelectorAll<HTMLElement>("[data-heads]")];
+    expect(group?.style.width).toBe("28px");
+    expect(group?.textContent).toBe("15");
+    expect(role?.style.width).toBe("64px");
+  });
+});

@@ -17,8 +17,8 @@
 //   axis widens only to hold this row's pay, saved pay and range.
 // * Material 3's gapped track: the active part up to the handle, a gap, a 4px
 //   handle, a gap, the inactive part, lighter outside the role's range.
-// * THE RANGE ENDS ARE BRACKETS, "[" at the bottom and "]" at the top (owner,
-//   2026-12-18: a dot does not say which end it is). No range, no brackets.
+// * THE RANGE IS A SIDEWAYS WHISKER: a tick at each end joined by a thin
+//   line (owner, 2026-12-18; it replaced brackets). No range, no whisker.
 // * A DRAG CLAMPS TO THE RANGE while the pay is inside it. A pay already
 //   outside (it was typed) drags over the whole axis until it lands back in.
 //   Off the range the fill past the top, or the stretch up to the bottom,
@@ -200,6 +200,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
             <span />
           </span>
           <span class="sui-pay-slider__stop sui-pay-slider__stop--lo" data-in={lo() < at(local.value) ? "" : undefined} />
+          <span class="sui-pay-slider__whisker" />
           <span class="sui-pay-slider__stop sui-pay-slider__stop--hi" data-in={hi() < at(local.value) ? "" : undefined} />
           <Show when={direction() !== "flat"}>
             <span class="sui-pay-slider__caret" />

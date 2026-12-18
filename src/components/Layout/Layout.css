@@ -340,6 +340,9 @@
 .app-main--padded {
   padding: 16px 20px;
 }
+.app-main--flush-top {
+  padding-top: 0;
+}
 
 /* AppNavLink — top-bar router nav button. */
 .app-nav-link {

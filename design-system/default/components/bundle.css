@@ -1636,6 +1636,9 @@ span[class*="sui-field-tone--"] :is(.sui-value-longtext, .sui-value-longtext.sui
 .app-main--padded {
   padding: 16px 20px;
 }
+.app-main--flush-top {
+  padding-top: 0;
+}
 
 /* AppNavLink — top-bar router nav button. */
 .app-nav-link {
@@ -15907,41 +15910,57 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   display: block;
 }
 
-/* RANGE ENDS AS BRACKETS (owner, 2026-12-18: a lone dot does not say which
-   end it is). The bottom is "[" and opens toward the range, the top is "]".
-   Material 3's stop indicator is a dot: this departs from it. */
+/* THE RANGE AS A SIDEWAYS WHISKER (owner, 2026-12-18: "2 vertical lines
+   with a line between them, going horizontally"): a tick at each end and a
+   thin line joining them across the track. It replaced brackets, which
+   replaced Material 3's stop dots (a dot does not say which end it is): a
+   stated departure from M3. On the fill it takes the fill's ink. */
 .sui-pay-slider__stop {
   position: absolute;
   top: 50%;
-  width: 4px;
+  width: 2px;
   height: 10px;
-  box-sizing: border-box;
-  border: 2px solid var(--sui-pay-slider-mark);
   border-radius: 1px;
+  background: var(--sui-pay-slider-mark);
   opacity: 0.75;
   pointer-events: none;
   z-index: 1;
 }
 .sui-pay-slider__stop--lo {
   left: var(--lo);
-  border-right: 0;
-  transform: translate(-1px, -50%);
+  transform: translate(0, -50%);
 }
 .sui-pay-slider__stop--hi {
   left: var(--hi);
-  border-left: 0;
-  transform: translate(calc(-100% + 1px), -50%);
+  transform: translate(-100%, -50%);
 }
-/* A bracket on the fill takes the fill's ink. */
 .sui-pay-slider__stop[data-in] {
-  border-color: var(--sui-on-primary, #fff);
+  background: var(--sui-on-primary, #fff);
+}
+.sui-pay-slider__whisker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to right,
+    var(--sui-on-primary, #fff) var(--at),
+    var(--sui-pay-slider-mark) var(--at)
+  );
+  clip-path: inset(0 calc(100% - var(--hi)) 0 var(--lo));
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 1;
 }
 .sui-pay-slider[data-side="below"] .sui-pay-slider__stop--lo {
-  border-color: var(--sui-pay-slider-off);
+  background: var(--sui-pay-slider-off);
   opacity: 1;
 }
-/* No range stated: no brackets. */
-.sui-pay-slider[data-free] .sui-pay-slider__stop {
+/* No range stated: no whisker. */
+.sui-pay-slider[data-free] .sui-pay-slider__stop,
+.sui-pay-slider[data-free] .sui-pay-slider__whisker {
   display: none;
 }
 

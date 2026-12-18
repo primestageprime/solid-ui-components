@@ -111,6 +111,7 @@ export declare const AppShell: (props: AppShellProps) => ReactElement;
 
 export interface AppMainProps {
   padded?: boolean;
+  flushTop?: boolean;
   title?: string;
   className?: string;
   id?: string;

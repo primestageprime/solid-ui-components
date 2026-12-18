@@ -96,6 +96,13 @@ const HeadsColumn = createRow({
   gap: "xs",
   style: { width: "64px", flex: "none" },
 });
+/** A row with no stepper (a group) shows its heads as a bare count: a narrow
+ *  column, so its bar takes the room the − + would (owner, 2026-12-18). */
+const CountColumn = createRow({
+  align: "center",
+  justify: "end",
+  style: { width: "28px", flex: "none" },
+});
 
 const RoleSlider = createPaySlider({});
 const GroupBar = createPaySlider({ readOnly: true });
@@ -249,17 +256,26 @@ export const PayRow: Component<PayRowProps> = (raw) => {
           />
         </Show>
       </AmountColumn>
-      <HeadsColumn>
-        <Show when={props.onHeads !== undefined && !props.struck} fallback={<CountText>{props.heads}</CountText>}>
-          <TonalStepButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
-            <Icon name="minus" size="xs" />
-          </TonalStepButton>
-          <CountText>{props.heads}</CountText>
-          <TonalStepButton aria-label={`One more head in ${props.name}`} onClick={() => props.onHeads?.(props.heads + 1)}>
-            <Icon name="plus" size="xs" />
-          </TonalStepButton>
-        </Show>
-      </HeadsColumn>
+      <Show
+        when={props.onHeads !== undefined}
+        fallback={
+          <CountColumn data-heads="">
+            <CountText>{props.heads}</CountText>
+          </CountColumn>
+        }
+      >
+        <HeadsColumn data-heads="">
+          <Show when={!props.struck} fallback={<CountText>{props.heads}</CountText>}>
+            <TonalStepButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
+              <Icon name="minus" size="xs" />
+            </TonalStepButton>
+            <CountText>{props.heads}</CountText>
+            <TonalStepButton aria-label={`One more head in ${props.name}`} onClick={() => props.onHeads?.(props.heads + 1)}>
+              <Icon name="plus" size="xs" />
+            </TonalStepButton>
+          </Show>
+        </HeadsColumn>
+      </Show>
     </Frame>
   );
 };

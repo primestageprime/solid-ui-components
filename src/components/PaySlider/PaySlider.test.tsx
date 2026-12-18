@@ -65,9 +65,10 @@ describe("PaySlider", () => {
     expect(down.container.querySelector("[data-direction]")?.getAttribute("data-direction")).toBe("down");
   });
 
-  it("marks the range ends as brackets, and none with no range", () => {
+  it("draws the range as a whisker, and none with no range", () => {
     const ranged = render(() => <PaySlider label="a" value={70} range={[60, 80]} />);
     expect(ranged.container.querySelectorAll(".sui-pay-slider__stop")).toHaveLength(2);
+    expect(ranged.container.querySelector(".sui-pay-slider__whisker")).not.toBeNull();
     expect(ranged.container.querySelector("[data-free]")).toBeNull();
     const free = render(() => <PaySlider label="b" value={70} range={null} axis={[40, 90]} />);
     expect(free.container.querySelector("[data-free]")).not.toBeNull();
