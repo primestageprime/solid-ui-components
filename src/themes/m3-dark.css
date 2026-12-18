@@ -169,7 +169,7 @@ html {
   --sui-gauge-caution-dim-alpha: 0.4;
   --sui-gauge-band-gap: 6px;
   --sui-gauge-band-gap-color: var(--sui-panel-bg);
-  --sui-chart-focus-line: 3.5px;
+  --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
   --sui-chart-context-dash: 6 4;
 
