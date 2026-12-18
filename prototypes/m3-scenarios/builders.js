@@ -27,6 +27,16 @@
         { id: "rep", name: "Repair jobs", per: 9, avg: 180_000 },
         { id: "ins", name: "Installs", per: 2, avg: 1_150_000 },
       ],
+      // Projections: a per-month override of a type's dollars, else per × avg.
+      proj: {},
+      list: [
+        { id: "k1", client: "Northgate Schools", type: "Service agreements", start: "Jan 2027", value: 5_040_000, status: "Signed" },
+        { id: "k2", client: "Harbor Clinic", type: "Installs", start: "Feb 2027", value: 1_150_000, status: "Signed" },
+        { id: "k3", client: "Elm St Lofts", type: "Repair jobs", start: "Mar 2027", value: 360_000, status: "Quoted" },
+        { id: "k4", client: "County Library", type: "Service agreements", start: "Apr 2027", value: 4_200_000, status: "Quoted" },
+        { id: "k5", client: "Riverside Diner", type: "Repair jobs", start: "May 2027", value: 180_000, status: "Lead" },
+      ],
+      strategy: ["even", "front"],
     },
     hourly: {
       cap: 80,
@@ -157,6 +167,76 @@
   /** The Changes panel for a builder tab. `rerender` redraws after a mock edit; `toast` says what is not built. */
   [...MODELS.hourly.services, ...MODELS.licenses.products].forEach((q) => { q.base = { ...q }; });
 
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const NOW_MONTH = 0;
+  const projOf = (c, t, m) => c.proj[`${t.id}:${m}`] ?? t.per * t.avg;
+  const STRATEGIES = [
+    { value: "even", label: "Even" },
+    { value: "front", label: "Front-load" },
+    { value: "season", label: "Seasonal" },
+  ];
+  const weightOf = (st, m) => (st === "front" ? 1.3 - m * 0.05 : st === "season" ? 1 + 0.25 * Math.sin(((m - 2) / 12) * 2 * Math.PI) : 1);
+  const ROLE_HOURS = [{ id: "tech", name: "Field tech", per: { svc: 12, rep: 6, ins: 40 }, onHand: 480 }, { id: "disp", name: "Dispatcher", per: { svc: 2, rep: 1, ins: 4 }, onHand: 160 }];
+
+  /** The Contracts builder's other sub-tabs, each from the SUI parts the app uses there. */
+  const contractSub = (U, c, edit) => {
+    if (c.sub === "projections") {
+      const bar = (t, m) => {
+        const projected = projOf(c, t, m);
+        const confirmed = m <= NOW_MONTH + 2 ? Math.round(projected * (m <= NOW_MONTH ? 0.9 : 0.5)) : 0;
+        return { period: m, projected, invoiced: m < NOW_MONTH ? confirmed : 0, confirmed, planned: 0,
+          missing: Math.max(0, projected - confirmed), above: 0 };
+      };
+      return h`<${U.FillColumn}>
+        <${U.TargetBarChart}
+          series=${c.types.map((t) => ({ id: t.id, label: t.name, step: 10_000, bars: MON.map((_, m) => bar(t, m)) }))}
+          periods=${MON.map((_, m) => m)} periodLabel=${(m) => MON[m]} now=${NOW_MONTH} valueFormat=${k}
+          onProjectionChange=${(sid, m, v) => edit(() => { c.proj[`${sid}:${m}`] = Math.max(0, Math.round(v)); })()} />
+      <//>`;
+    }
+    if (c.sub === "contracts") {
+      return h`<${U.StripedTable} data=${c.list} rowId=${(r) => r.id}
+        columns=${[
+          { id: "client", header: "Client", accessor: "client" },
+          { id: "type", header: "Type", accessor: "type" },
+          { id: "start", header: "Starts", accessor: "start" },
+          { id: "value", header: "Value", accessor: (r) => usd(r.value), align: "right" },
+          { id: "status", header: "Status", accessor: "status" },
+        ]} />`;
+    }
+    if (c.sub === "capacity") {
+      const rows = MON.map((mon, m) => ({ id: mon, mon, ...Object.fromEntries(ROLE_HOURS.map((r) => {
+        const need = c.types.reduce((sum, t) => sum + Math.round((projOf(c, t, m) / t.avg) * r.per[t.id]), 0);
+        return [r.id, `${need} of ${r.onHand} h${need > r.onHand ? " — short" : ""}`];
+      })) }));
+      return h`<${U.StripedTable} data=${rows} rowId=${(r) => r.id}
+        columns=${[{ id: "mon", header: "Month", accessor: "mon" }, ...ROLE_HOURS.map((r) => ({ id: r.id, header: `${r.name} hours`, accessor: r.id, align: "right" }))]} />`;
+    }
+    // strategies
+    const [a, b] = c.strategy;
+    const total = (st, m) => c.types.reduce((sum, t) => sum + projOf(c, t, m) * weightOf(st, m), 0);
+    const signed = (v) => `${v < 0 ? "−" : "+"}${k(v)}`;
+    const rows = MON.map((mon, m) => ({ id: mon, mon, a: k(total(a, m)), b: k(total(b, m)), d: signed(total(b, m) - total(a, m)) }));
+    const name = (v) => STRATEGIES.find((x) => x.value === v).label;
+    return h`<${U.TightStack}>
+      <${U.ClusterRow}>
+        <${U.MutedBody}>Compare<//>
+        <${U.SegmentedControl} size="sm" options=${STRATEGIES} value=${a} onValueChange=${edit((v) => { c.strategy = [v, b]; })} />
+      <//>
+      <${U.ClusterRow}>
+        <${U.MutedBody}>with<//>
+        <${U.SegmentedControl} size="sm" options=${STRATEGIES} value=${b} onValueChange=${edit((v) => { c.strategy = [a, v]; })} />
+      <//>
+      <${U.StripedTable} data=${rows} rowId=${(r) => r.id}
+        columns=${[
+          { id: "mon", header: "Month", accessor: "mon" },
+          { id: "a", header: name(a), accessor: "a", align: "right" },
+          { id: "b", header: name(b), accessor: "b", align: "right" },
+          { id: "d", header: "Difference", accessor: "d", align: "right" },
+        ]} />
+    <//>`;
+  };
+
   const changes = (U, id, rerender, toast) => {
     const m = MODELS;
     const edit = (f) => (v) => { f(v); rerender(); };
@@ -176,8 +256,7 @@
           ? h`<${U.CardGrid}>${c.types.map((t) => card(U, t.name,
               count(U, `per-${t.id}`, "Contracts a month", t.per, 1, edit((v) => { t.per = v; })),
               `Average ${usd(t.avg)}, ${k(t.per * t.avg)} a month`))}<//>`
-          : h`<${U.GapBox} title=${`5. The ${subs.find((x) => x.id === c.sub).label} sub-tab`} kind="visual"
-              nearest=${c.sub === "projections" ? "StackedTimelineChart (bars a month by contract type)" : "per sub-tab, later"} />`}
+          : contractSub(U, c, edit)}
       <//>`;
     }
     if (id === "hourly") {
