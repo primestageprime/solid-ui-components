@@ -361,19 +361,3 @@
   border-radius: 8px;
 }
 
-/* ---- Switcher: the header's company picker (SwitcherDropdown) ----
-   A tonal pill whose caret always shows. */
-.sui-dropdown--switcher .sui-dropdown__trigger {
-  border: 0;
-  border-radius: var(--sui-radius-full, 999px);
-  background: var(--sui-secondary-container, var(--sui-bg-elevated));
-  color: var(--sui-on-secondary-container, var(--sui-text-primary));
-  font-weight: 600;
-  padding-inline: 12px 10px;
-}
-.sui-dropdown--switcher .sui-dropdown__trigger:hover {
-  background: color-mix(in srgb, var(--sui-on-secondary-container, var(--sui-text-primary)) 8%, var(--sui-secondary-container, var(--sui-bg-elevated)));
-}
-.sui-dropdown--switcher .sui-dropdown__caret {
-  opacity: 0.8;
-}

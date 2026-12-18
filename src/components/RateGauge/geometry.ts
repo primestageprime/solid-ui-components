@@ -782,6 +782,47 @@ export const ringArcPath = (
   ].join(" ");
 };
 
+/** The air between two pill bands, as a fraction of the ring's width. */
+export const PILL_GAP = 0.6;
+
+/**
+ * One band of the THIN ring as a pill: the annular band between two radii,
+ * with each end a half circle the ring's width across (Material 3's soft
+ * ends, Adlai 2026-12-18). The ends are pulled in by their own radius plus
+ * half a gap, so the pills keep the band's footprint and stand apart. A band
+ * too short for its two ends is a dot at its middle.
+ */
+export const ringPillPath = (
+  center: Center,
+  inner: number,
+  outer: number,
+  from: number,
+  to: number,
+): string => {
+  if (from === to) return "";
+  const half = (outer - inner) / 2;
+  const mid = (outer + inner) / 2;
+  const inset = (((half * (1 + PILL_GAP)) / mid) * 180) / Math.PI;
+  const lo = Math.min(from, to) + inset;
+  const hi = Math.max(from, to) - inset;
+  if (hi <= lo) {
+    const at = pointAt(center, mid, (from + to) / 2);
+    return `M ${at.x - half} ${at.y} a ${half} ${half} 0 1 0 ${half * 2} 0 a ${half} ${half} 0 1 0 ${-half * 2} 0 Z`;
+  }
+  const outerLo = pointAt(center, outer, lo);
+  const outerHi = pointAt(center, outer, hi);
+  const innerHi = pointAt(center, inner, hi);
+  const innerLo = pointAt(center, inner, lo);
+  return [
+    `M ${outerLo.x} ${outerLo.y}`,
+    `A ${outer} ${outer} 0 ${arcFlags(lo, hi)} ${outerHi.x} ${outerHi.y}`,
+    `A ${half} ${half} 0 0 0 ${innerHi.x} ${innerHi.y}`,
+    `A ${inner} ${inner} 0 ${arcFlags(hi, lo)} ${innerLo.x} ${innerLo.y}`,
+    `A ${half} ${half} 0 0 0 ${outerLo.x} ${outerLo.y}`,
+    "Z",
+  ].join(" ");
+};
+
 /**
  * The cap across a needle's tip: a short arc CONCENTRIC with the ring, not a
  * straight chord.
@@ -2011,7 +2052,7 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
         tone: range.tone,
         from: range.from,
         to: range.to,
-        path: ringArcPath(
+        path: (ring === "thin" ? ringPillPath : ringArcPath)(
           metrics.center,
           metrics.ringInner,
           metrics.ringOuter,

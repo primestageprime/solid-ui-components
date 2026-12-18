@@ -32,15 +32,10 @@ export const TREATMENT_TOKENS = [
   "--sui-avatar-ink",
   "--sui-avatar-radius",
   "--sui-avatar-border",
-  // The app's name in the header: size, weight, stretch. Then the mark
-  // before it (BrandMark): its edge, its corner, and its outline shape
-  // (`none`, or a clip-path: M3's scalloped badge).
+  // The app's name in the header: size, weight, stretch.
   "--sui-brand-size",
   "--sui-brand-weight",
   "--sui-brand-stretch",
-  "--sui-brand-mark-size",
-  "--sui-brand-mark-radius",
-  "--sui-brand-mark-clip",
   // A plain (secondary) button at rest: fill, outline colour, ink, corner,
   // weight. `initial` keeps the base button's own value.
   "--sui-btn-bg",
@@ -149,9 +144,6 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-brand-size": "13px",
   "--sui-brand-weight": "600",
   "--sui-brand-stretch": "100%",
-  "--sui-brand-mark-size": "18px",
-  "--sui-brand-mark-radius": "5px",
-  "--sui-brand-mark-clip": "none",
   "--sui-btn-bg": "initial",
   "--sui-btn-border": "initial",
   "--sui-btn-ink": "initial",
@@ -232,10 +224,6 @@ export const M3_TREATMENT: Treatment = {
   "--sui-brand-size": "17px",
   "--sui-brand-weight": "800",
   "--sui-brand-stretch": "115%",
-  "--sui-brand-mark-size": "22px",
-  "--sui-brand-mark-radius": "0px",
-  "--sui-brand-mark-clip":
-    "polygon(50% 0%, 61% 11%, 75% 7%, 79% 21%, 93% 25%, 89% 39%, 100% 50%, 89% 61%, 93% 75%, 79% 79%, 75% 93%, 61% 89%, 50% 100%, 39% 89%, 25% 93%, 21% 79%, 7% 75%, 11% 61%, 0% 50%, 11% 39%, 7% 25%, 21% 21%, 25% 7%, 39% 11%)",
   "--sui-btn-bg": "transparent",
   "--sui-btn-border": "var(--sui-outline)",
   "--sui-btn-ink": "var(--sui-primary)",

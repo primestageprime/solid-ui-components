@@ -349,10 +349,11 @@
 
 /* ---- The thin ring (`ring="thin"`, Scenarios prototype 2026-12-18) ----
 
-   A hairline ring: the zones in their tones, the band gap halved so it still
-   parts them without eating the ring, and muted scale ticks inside it. */
+   A hairline ring of pills: each zone a band with round ends, the gaps
+   drawn by geometry (`ringPillPath`), so no gap stroke; muted scale ticks
+   inside it. */
 .sui-rate-gauge__canvas[data-ring="thin"] .sui-rate-gauge__band {
-  stroke-width: calc(var(--sui-gauge-band-gap, 0px) / 2);
+  stroke-width: 0;
 }
 
 .sui-rate-gauge__tick {

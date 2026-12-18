@@ -1470,3 +1470,13 @@ describe("thin ring (ring: thin)", () => {
     expect(g.ticks).toEqual([]);
   });
 });
+
+describe("thin ring pills", () => {
+  it("draws each band with two half-circle ends, the ring's width across", () => {
+    const g = gaugeGeometry({ domain: [-20_000, 20_000], baseline: 0, value: 4_000, ring: "thin" });
+    const half = (g.metrics.ringOuter - g.metrics.ringInner) / 2;
+    for (const band of g.bands) {
+      expect(band.path.match(new RegExp(`A ${half} ${half} 0 0 0`, "g"))?.length).toBe(2);
+    }
+  });
+});

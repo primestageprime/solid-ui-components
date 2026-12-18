@@ -213,7 +213,6 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
-import { BrandMarkShowcase } from "./showcases/brand-mark";
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
 import { PayRowShowcase } from "./showcases/pay-row";
 import { PaySliderShowcase } from "./showcases/pay-slider";
@@ -1745,12 +1744,6 @@ const items: Item[] = [
     label: "PayRow",
     component: PayRowShowcase,
     tags: ["depth:2"],
-  },
-  {
-    id: "brand-mark",
-    label: "BrandMark",
-    component: BrandMarkShowcase,
-    tags: ["depth:1"],
   },
   {
     id: "proto-gaps",

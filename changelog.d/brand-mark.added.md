@@ -1,1 +1,0 @@
-- **`BrandMark`** — the header brand: a theme-drawn badge (M3: scalloped) then the app name in the brand type. New treatment tokens `--sui-brand-mark-size`, `--sui-brand-mark-radius`, `--sui-brand-mark-clip`.

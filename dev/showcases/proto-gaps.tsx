@@ -2,8 +2,7 @@
 // (Adlai, 2026-12-18): each part as SUI draws it, with the sample data the
 // prototype uses. Pick the Material 3 theme in the top bar.
 import { type Component, type JSX, createSignal } from "solid-js";
-import { HeaderBrandMark } from "../../src/components/BrandMark";
-import { SwitcherDropdown } from "../../src/components/Dropdown";
+import { EllipsizedSubtleDropdown } from "../../src/components/Dropdown";
 import { Legend } from "../../src/components/Legend";
 import {
   LevelsTimeline,
@@ -92,12 +91,11 @@ export const ProtoGapsShowcase: Component = () => {
   return (
     <div class="component-section component-section--full">
       <Part
-        title="1. Brand mark and company picker"
-        note="HeaderBrandMark (the theme draws the badge: M3's scalloped one) and SwitcherDropdown, a tonal pill whose caret always shows."
+        title="1. Company picker"
+        note="The switcher SUI already has (EllipsizedSubtleDropdown, the app's company switcher). Its caret shows on hover; my extra switcher is gone."
       >
         <div class="proto-gaps-row">
-          <HeaderBrandMark name="thorcasting" />
-          <SwitcherDropdown
+          <EllipsizedSubtleDropdown
             value={company()}
             onChange={setCompany}
             items={[

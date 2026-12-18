@@ -3174,13 +3174,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   padding: 16px;
 }
 
-/* BrandMark showcase demo frame — scaffolded by npm run new:component. */
-.brand-mark-demo {
-  padding: 16px;
-}
-
 /* Scenarios prototype parts (review page, dev/showcases/proto-gaps.tsx). */
 .proto-gaps-row { display: flex; align-items: center; gap: 24px; }
 .proto-gaps-levels { height: 280px; max-width: 820px; }
 .proto-gaps-gauge { width: 140px; height: 180px; }
-.proto-gaps-rows { width: 380px; }
+.proto-gaps-rows { width: 410px; }
