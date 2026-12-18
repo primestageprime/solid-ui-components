@@ -16,9 +16,12 @@ export const PaySliderShowcase: Component = () => {
         <SectionTitle>PaySlider</SectionTitle>
         <MutedBody>Drag the first; the saved pay is $62k. Then a cut, and a group's bar.</MutedBody>
         <div class="pay-slider-demo">
-          <Pay label="Pay" value={pay()} saved={62_000} range={[55_000, 75_000]} format={k} step={1000} onChange={setPay} />
-          <Pay label="Cut" value={58_000} saved={64_000} range={[55_000, 75_000]} format={k} />
-          <Bar label="Group" value={67_000} range={[55_000, 80_000]} />
+          <Pay label="Pay" value={pay()} saved={62_000} range={[55_000, 75_000]} axis={[45_000, 90_000]} format={k} step={1000} onChange={setPay} />
+          <Pay label="Cut" value={58_000} saved={64_000} range={[55_000, 75_000]} axis={[45_000, 90_000]} format={k} />
+          <Pay label="Above its range (typed)" value={86_000} range={[65_000, 80_000]} axis={[45_000, 90_000]} format={k} />
+          <Pay label="Below its range" value={48_000} range={[55_000, 75_000]} axis={[45_000, 90_000]} format={k} />
+          <Pay label="No range" value={71_000} range={null} axis={[45_000, 90_000]} format={k} />
+          <Bar label="Group" value={67_000} range={[55_000, 80_000]} axis={[45_000, 90_000]} />
         </div>
       </div>
     </div>

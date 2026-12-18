@@ -83,7 +83,7 @@ export declare const ScrubChartBand: (props: ScrubChartBandProps) => ReactElemen
 
 export interface ScrubChartLabelsProps {
   ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
-  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "body" | "below"; x: number; y: number; endY: number })[];
+  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "below" | "right" | "body"; x: number; y: number; endY: number })[];
   polylines: { x: number; y: number }[][];
   reservedSpace: { rightGutter: number; belowRows: number };
   classPrefix: string;

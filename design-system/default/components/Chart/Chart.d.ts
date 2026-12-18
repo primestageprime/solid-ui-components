@@ -108,7 +108,7 @@ export interface ReferenceLineProps {
   strokeDasharray?: string;
   opacity?: number;
   label?: string;
-  labelSeat?: "inside" | "above";
+  labelSeat?: "above" | "inside";
   color?: string;
   labelColor?: string;
   orientation: "horizontal" | "vertical";

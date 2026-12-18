@@ -5,7 +5,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 export interface RolePayRowProps {
   onToggle?: () => void;
   value: number;
-  range: readonly [number, number];
+  range: null | readonly [number, number];
   format: (value: number) => string;
   onType?: (text: string) => void;
   name: string;
@@ -15,6 +15,7 @@ export interface RolePayRowProps {
   onRename?: () => void;
   expanded?: boolean;
   saved?: number;
+  axis?: readonly [number, number];
   amount: string;
   delta?: string;
   heads: number;

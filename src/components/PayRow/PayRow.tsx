@@ -14,7 +14,7 @@
 //
 // * ROLE ROW: the name is one click to rename (`onRename`); a ⋯ menu after it
 //   holds the role's other acts (`menu`, `onMenu`); the slider moves the pay
-//   (PaySlider, the role's own range); the amount is typed in place
+//   (PaySlider on the rows' shared `axis`, its range in brackets); the amount is typed in place
 //   (`onType`); − and + step the heads (`onHeads`).
 // * GROUP ROW (`group`): the name toggles the group open (`onToggle`, with a
 //   ▸/▾ caret); the bar is read-only at the group's mean; the heads are a
@@ -102,8 +102,10 @@ export interface PayRowProps {
   value: number;
   /** The pay before this change. */
   saved?: number;
-  /** The role's range (a group: the span of its roles' ranges). */
-  range: readonly [number, number];
+  /** The role's range (a group: the span of its roles' ranges); null when none is stated. */
+  range: readonly [number, number] | null;
+  /** The axis the rows around this one share (a group's roles, a panel's role rows). */
+  axis?: readonly [number, number];
   /** How a pay reads: "$63k". */
   format: (value: number) => string;
   /** The amount column's figure, already formatted. */
@@ -216,6 +218,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
               label={`Pay of ${props.name}`}
               value={props.value}
               range={props.range}
+              {...(props.axis === undefined ? {} : { axis: props.axis })}
               format={props.format}
               step={props.step}
               disabled={props.struck ?? false}
@@ -229,6 +232,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
             label={props.name}
             value={props.value}
             range={props.range}
+            {...(props.axis === undefined ? {} : { axis: props.axis })}
             {...(props.saved === undefined ? {} : { saved: props.saved })}
           />
         </Show>

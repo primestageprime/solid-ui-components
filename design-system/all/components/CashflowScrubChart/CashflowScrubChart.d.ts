@@ -44,7 +44,7 @@ export interface CashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "right" | "body" | "below";
+  lineLabelPlacement?: "auto" | "below" | "right" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;
@@ -92,7 +92,7 @@ export interface FramedCashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "right" | "body" | "below";
+  lineLabelPlacement?: "auto" | "below" | "right" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;
@@ -142,7 +142,7 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "right" | "body" | "below";
+  lineLabelPlacement?: "auto" | "below" | "right" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;

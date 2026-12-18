@@ -2118,7 +2118,7 @@ export interface ReferenceLineProps {
   strokeDasharray?: string;
   opacity?: number;
   label?: string;
-  labelSeat?: "inside" | "above";
+  labelSeat?: "above" | "inside";
   color?: string;
   labelColor?: string;
   orientation: "horizontal" | "vertical";
@@ -5471,7 +5471,7 @@ export declare const ScrubChartBand: (props: ScrubChartBandProps) => ReactElemen
 
 export interface ScrubChartLabelsProps {
   ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
-  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "body" | "below"; x: number; y: number; endY: number })[];
+  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "below" | "right" | "body"; x: number; y: number; endY: number })[];
   polylines: { x: number; y: number }[][];
   reservedSpace: { rightGutter: number; belowRows: number };
   classPrefix: string;
@@ -5550,7 +5550,7 @@ export interface CashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "right" | "body" | "below";
+  lineLabelPlacement?: "auto" | "below" | "right" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;
@@ -5598,7 +5598,7 @@ export interface FramedCashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "right" | "body" | "below";
+  lineLabelPlacement?: "auto" | "below" | "right" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;
@@ -5648,7 +5648,7 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "right" | "body" | "below";
+  lineLabelPlacement?: "auto" | "below" | "right" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;
@@ -6129,7 +6129,7 @@ export interface BandedSparklineProps {
   series: { id: string; points: BandedPoint[]; color?: string }[];
   xDomain: [number, number];
   offScaleMarks?: boolean;
-  markerCaptions?: "inside" | "above";
+  markerCaptions?: "above" | "inside";
   band?: BandedRange;
   spans?: readonly BandedSpan[];
   selection?: { from: number; to: number; };
@@ -6713,7 +6713,7 @@ export declare const CardGaugeTilesLayout: (props: CardGaugeTilesLayoutProps) =>
 export interface RolePayRowProps {
   onToggle?: () => void;
   value: number;
-  range: readonly [number, number];
+  range: null | readonly [number, number];
   format: (value: number) => string;
   onType?: (text: string) => void;
   name: string;
@@ -6723,6 +6723,7 @@ export interface RolePayRowProps {
   onRename?: () => void;
   expanded?: boolean;
   saved?: number;
+  axis?: readonly [number, number];
   amount: string;
   delta?: string;
   heads: number;
