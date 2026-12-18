@@ -46,6 +46,7 @@ export interface ScrubChartProps {
   yAxisWidth?: number;
   rightGutter?: number;
   plotLock?: PlotLock;
+  highlightXAxis?: boolean;
   onChartWidthChange?: (width: number) => void;
   xTickCadence?: "auto" | "none" | "year" | "week" | "month" | "quarter";
   xMaxTicks?: number;

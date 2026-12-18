@@ -26,6 +26,19 @@ export interface ProportionalItemProps {
 }
 export declare const ProportionalItem: (props: ProportionalItemProps) => ReactElement;
 
+export interface MatchedWidthItemProps {
+  width: number;
+  weight?: number;
+  scrollWhenSmall?: boolean;
+  title?: string;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+  onClick?: (event: MouseEvent) => void;
+}
+export declare const MatchedWidthItem: (props: MatchedWidthItemProps) => ReactElement;
+
 export interface NestedListProps {
   title?: string;
   className?: string;
@@ -183,6 +196,9 @@ export declare const CenteredColumn: (props: CenteredColumnProps) => ReactElemen
 export type TightCenteredColumnProps = ColumnProps;
 export declare const TightCenteredColumn: (props: TightCenteredColumnProps) => ReactElement;
 
+export type FillCenteredColumnProps = ColumnProps;
+export declare const FillCenteredColumn: (props: FillCenteredColumnProps) => ReactElement;
+
 export type DialStackProps = ColumnProps;
 export declare const DialStack: (props: DialStackProps) => ReactElement;
 
@@ -266,6 +282,9 @@ export declare const DialCardRow: (props: DialCardRowProps) => ReactElement;
 export type DialCardStripRowProps = StripNameRowProps;
 export declare const DialCardStripRow: (props: DialCardStripRowProps) => ReactElement;
 
+export type DialCardSlotBoxProps = ColumnProps;
+export declare const DialCardSlotBox: (props: DialCardSlotBoxProps) => ReactElement;
+
 export type DialStripFrameProps = ColumnProps;
 export declare const DialStripFrame: (props: DialStripFrameProps) => ReactElement;
 
@@ -274,6 +293,12 @@ export declare const FillDialStripFrame: (props: FillDialStripFrameProps) => Rea
 
 export type FillScrollXBoxProps = ColumnProps;
 export declare const FillScrollXBox: (props: FillScrollXBoxProps) => ReactElement;
+
+export type ClosedFolderTabBoxProps = ColumnProps;
+export declare const ClosedFolderTabBox: (props: ClosedFolderTabBoxProps) => ReactElement;
+
+export type OpenFolderTabBoxProps = ColumnProps;
+export declare const OpenFolderTabBox: (props: OpenFolderTabBoxProps) => ReactElement;
 
 export type NameSlotRowProps = StripNameRowProps;
 export declare const NameSlotRow: (props: NameSlotRowProps) => ReactElement;
@@ -299,6 +324,12 @@ export declare const LgRegion: (props: LgRegionProps) => ReactElement;
 export type SpreadRowProps = StripNameRowProps;
 export declare const SpreadRow: (props: SpreadRowProps) => ReactElement;
 
+export type ChartTitleRowProps = StripNameRowProps;
+export declare const ChartTitleRow: (props: ChartTitleRowProps) => ReactElement;
+
+export type SpreadWrapRowProps = StripNameRowProps;
+export declare const SpreadWrapRow: (props: SpreadWrapRowProps) => ReactElement;
+
 export type TightSpreadRowProps = StripNameRowProps;
 export declare const TightSpreadRow: (props: TightSpreadRowProps) => ReactElement;
 
@@ -307,6 +338,9 @@ export declare const ClusterRow: (props: ClusterRowProps) => ReactElement;
 
 export type LooseClusterRowProps = StripNameRowProps;
 export declare const LooseClusterRow: (props: LooseClusterRowProps) => ReactElement;
+
+export type SpacedClusterRowProps = StripNameRowProps;
+export declare const SpacedClusterRow: (props: SpacedClusterRowProps) => ReactElement;
 
 export type IconClusterRowProps = StripNameRowProps;
 export declare const IconClusterRow: (props: IconClusterRowProps) => ReactElement;
@@ -508,6 +542,15 @@ export declare const FillWrapRow: (props: FillWrapRowProps) => ReactElement;
 
 export type FillStretchRowProps = StripNameRowProps;
 export declare const FillStretchRow: (props: FillStretchRowProps) => ReactElement;
+
+export type GrowStretchRowProps = StripNameRowProps;
+export declare const GrowStretchRow: (props: GrowStretchRowProps) => ReactElement;
+
+export type ShrinkCardRowProps = StripNameRowProps;
+export declare const ShrinkCardRow: (props: ShrinkCardRowProps) => ReactElement;
+
+export type FillMinHeightBoxProps = ColumnProps;
+export declare const FillMinHeightBox: (props: FillMinHeightBoxProps) => ReactElement;
 
 export type GutteredFillStretchRowProps = StripNameRowProps;
 export declare const GutteredFillStretchRow: (props: GutteredFillStretchRowProps) => ReactElement;

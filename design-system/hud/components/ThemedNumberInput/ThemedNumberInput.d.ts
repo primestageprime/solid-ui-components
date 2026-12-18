@@ -21,3 +21,22 @@ export interface ThemedNumberInputProps {
   disabled?: boolean;
 }
 export declare const ThemedNumberInput: (props: ThemedNumberInputProps) => ReactElement;
+
+export interface SmallThemedNumberInputProps {
+  description?: string;
+  label?: string;
+  id?: string;
+  onChange?: (value: number | undefined) => void;
+  value?: () => number | undefined;
+  disabled?: boolean;
+  name: string;
+  max?: number;
+  min?: number;
+  step?: number;
+  look?: "headcount";
+  maxValue?: number;
+  errorMessage?: string;
+  stepFor?: (value: number, direction: 1 | -1) => number;
+  stepper?: "sides" | "column";
+}
+export declare const SmallThemedNumberInput: (props: SmallThemedNumberInputProps) => ReactElement;

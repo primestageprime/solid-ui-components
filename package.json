@@ -46,6 +46,14 @@
       "source": "./src/themes/hud.css",
       "default": "./dist/themes/hud.css"
     },
+    "./themes/m3-light.css": {
+      "source": "./src/themes/m3-light.css",
+      "default": "./dist/themes/m3-light.css"
+    },
+    "./themes/m3-dark.css": {
+      "source": "./src/themes/m3-dark.css",
+      "default": "./dist/themes/m3-dark.css"
+    },
     "./themes/bronze.css": {
       "source": "./src/themes/bronze.css",
       "default": "./dist/themes/bronze.css"
@@ -153,6 +161,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.2",
     "@huggingface/transformers": "^4.3.1",
+    "@material/material-color-utilities": "^0.3.0",
     "@solidjs/testing-library": "^0.8.10",
     "@types/d3-scale": "^4.0.8",
     "@types/node": "^26.1.0",

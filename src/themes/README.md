@@ -35,6 +35,32 @@ needs to.
 
 The dev `ThemeSwitcher` picks the new entry up automatically.
 
+## Material 3 themes: the role contract
+
+`m3-light.css` and `m3-dark.css` are generated, not written. Each comes from
+a seed record in `m3/specs.ts` (seed colour, mode, contrast level and a few
+named source colours), through `m3/generate.ts` and Google's
+`@material/material-color-utilities` (`SchemeTonalSpot`). To change one, edit
+its record and run:
+
+```bash
+M3_WRITE=1 npx vitest run src/themes/__tests__/m3.test.ts
+```
+
+Without `M3_WRITE`, that test fails when a checked-in file differs from its
+record, so a hand edit cannot land.
+
+An M3 theme declares every Material 3 colour role as `--sui-<role>`
+(`--sui-primary`, `--sui-on-primary-container`, `--sui-surface-container-high`,
+… the list is `M3_ROLE_TOKENS` in `m3/roles.ts`) and the shape scale
+`--sui-radius-xs` to `--sui-radius-full`. These roles are the token contract
+going forward. The legacy names below are declared too, as aliases of the
+roles where M3 has one (`--sui-accent: var(--sui-primary)`,
+`--sui-bg-elevated: var(--sui-surface-container-high)`), and as custom
+colours fitted to the same surfaces where it has none (success, warning,
+highlight, series). The plan is to port the older themes onto the roles,
+move components to the role names, then drop the aliases.
+
 ## Token contract
 
 Every theme MUST declare these custom properties at `:root`. The contract

@@ -13,7 +13,7 @@ export interface RateGaugeProps {
   caution?: number;
   callouts?: "corners" | "leaders";
   formatCornerDelta?: (delta: number, baseline: number) => string;
-  align?: "center" | "start";
+  align?: "start" | "center";
   textScale?: number;
 }
 export declare const RateGauge: (props: RateGaugeProps) => ReactElement;

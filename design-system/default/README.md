@@ -113,7 +113,7 @@ Default Theme — Clean/Standard Tokens. Declares the --sui-* token contract. Th
 No component rules. The components take this theme from its tokens alone.
 
 
-Other themes: [HUD](../hud/README.md), [Bronze](../bronze/README.md), [Bronze (dark)](../bronze-dark/README.md), [Colorblind-safe](../colorblind/README.md).
+Other themes: [HUD](../hud/README.md), [Bronze](../bronze/README.md), [Bronze (dark)](../bronze-dark/README.md), [Colorblind-safe](../colorblind/README.md), [Material 3](../m3-light/README.md), [Material 3 (dark)](../m3-dark/README.md).
 
 ## Not synced
 
@@ -126,7 +126,7 @@ The generator leaves these out. It never invents a value.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
-- **Component families.** 7 of 220 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
+- **Component families.** 7 of 229 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
 - **Live previews.** The previews are static server-rendered markup. They show appearance, not behaviour. The components in `bundle.js` are live; a design built from them is clickable.
 - **Compound parts across plain markup.** A SUI part (`XAxis`, a tab) shares its SUI parent's context only when it sits straight inside that parent. A plain HTML element between them breaks the link.
 - **Rule overrides.** `tokens.json` holds tokens only. The Default rule overrides live in `components/bundle.css` and show in the previews.

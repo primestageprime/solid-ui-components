@@ -1,0 +1,204 @@
+/* ============================================
+   Material 3 (dark) Theme — M3 colour roles from seed #6750a4
+   ============================================
+   GENERATED, do not edit. Written by src/themes/m3/generate.ts
+   from the "m3-dark" record in src/themes/m3/specs.ts
+   (dark, contrast 0). Change the record, then run
+     M3_WRITE=1 npx vitest run src/themes/__tests__/m3.test.ts
+   The M3 colour roles are the token contract; the legacy names below them
+   are aliases of the roles, or custom colours fitted to the same surfaces.
+   ============================================ */
+@import "./_baseline.css";
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--sui-font-family);
+  background-color: var(--sui-bg-primary);
+  color: var(--sui-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Global scrollbar default: thin, themed, quiet (as in bronze.css). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sui-border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--sui-border);
+  border-radius: var(--sui-radius-sm, 4px);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--sui-border-bright);
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html {
+  color-scheme: dark;
+}
+
+:root {
+  /* ---- M3 colour roles ---- */
+  /* The contract. Names: m3.material.io/styles/color/roles. */
+  --sui-primary: #cfbdfe;
+  --sui-on-primary: #36275d;
+  --sui-primary-container: #4d3d75;
+  --sui-on-primary-container: #e9ddff;
+  --sui-inverse-primary: #65558f;
+  --sui-secondary: #cbc2db;
+  --sui-on-secondary: #332d41;
+  --sui-secondary-container: #4a4458;
+  --sui-on-secondary-container: #e8def8;
+  --sui-tertiary: #efb8c8;
+  --sui-on-tertiary: #4a2532;
+  --sui-tertiary-container: #633b48;
+  --sui-on-tertiary-container: #ffd9e3;
+  --sui-error: #ffb4ab;
+  --sui-on-error: #690005;
+  --sui-error-container: #93000a;
+  --sui-on-error-container: #ffdad6;
+  --sui-background: #141218;
+  --sui-on-background: #e6e0e9;
+  --sui-surface: #141218;
+  --sui-on-surface: #e6e0e9;
+  --sui-surface-variant: #49454e;
+  --sui-on-surface-variant: #cac4cf;
+  --sui-surface-dim: #141218;
+  --sui-surface-bright: #3b383e;
+  --sui-surface-container-lowest: #0f0d13;
+  --sui-surface-container-low: #1d1b20;
+  --sui-surface-container: #211f24;
+  --sui-surface-container-high: #2b292f;
+  --sui-surface-container-highest: #36343a;
+  --sui-inverse-surface: #e6e0e9;
+  --sui-inverse-on-surface: #322f35;
+  --sui-outline: #948f99;
+  --sui-outline-variant: #49454e;
+  --sui-shadow: #000000;
+  --sui-scrim: #000000;
+  --sui-surface-tint: #cfbdfe;
+
+  /* ---- M3 shape scale ---- */
+  --sui-radius-xs: 4px;
+  --sui-radius-sm: 8px;
+  --sui-radius-md: 12px;
+  --sui-radius-lg: 16px;
+  --sui-radius-xl: 28px;
+  --sui-radius-full: 9999px;
+
+  /* ---- Legacy names: surfaces and text, as roles ---- */
+  /* Surfaces by M3 use: page, card, menu-on-card, dialog. */
+  --sui-bg-deep: var(--sui-surface-dim);
+  --sui-bg-primary: var(--sui-surface);
+  --sui-bg-secondary: var(--sui-surface-container-low);
+  --sui-bg-tertiary: var(--sui-surface-container-highest);
+  --sui-bg-elevated: var(--sui-surface-container-high);
+  --sui-text-primary: var(--sui-on-surface);
+  --sui-text-secondary: var(--sui-on-surface-variant);
+  --sui-text-muted: var(--sui-on-surface-variant);
+  --sui-chart-tick-color: var(--sui-on-surface-variant);
+  --sui-border: var(--sui-outline-variant);
+  --sui-border-bright: var(--sui-outline);
+  --sui-border-focus: var(--sui-primary);
+
+  /* ---- Legacy names: accent and danger, as roles ---- */
+  /* --sui-accent-dim: primary's palette, fitted as text on a 12% primary wash. */
+  --sui-accent: var(--sui-primary);
+  --sui-accent-rgb: 207, 189, 254;
+  --sui-accent-dim: #dccdff;
+  --sui-on-accent: var(--sui-on-primary);
+  --sui-danger: var(--sui-error);
+  --sui-danger-rgb: 255, 180, 171;
+
+  /* ---- Custom colours ---- */
+  /* Sources harmonized to the seed; tone fitted to clear 4.6:1 on every surface. */
+  --sui-success: #76daa1;
+  --sui-success-rgb: 118, 218, 161;
+  --sui-warning: #ffb77f;
+  --sui-warning-rgb: 255, 183, 127;
+  --sui-on-warning: #4e2600;
+  --sui-highlight: #72d6da;
+  --sui-highlight-rgb: 114, 214, 218;
+  --sui-change: #d0bcff;
+  --sui-on-change: #3b0091;
+
+  /* ---- Colorblind modifier hooks ---- */
+  /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */
+  --sui-cb-danger: #ffb690;
+  --sui-cb-danger-rgb: 255, 182, 144;
+  --sui-cb-success: #97cbff;
+  --sui-cb-success-rgb: 151, 203, 255;
+  --sui-cb-warning: #ffba40;
+  --sui-cb-warning-rgb: 255, 186, 64;
+
+  /* ---- Chart status colours ---- */
+  --status-full: var(--sui-success);
+  --status-partial: var(--sui-warning);
+  --status-sparse: #ffb4a2;
+  --status-missing: var(--sui-error);
+
+  /* ---- Categorical series palette ---- */
+  /* Fixed hues; tone fitted to clear 3.1:1 on every surface. */
+  --sui-series-1: #6aaeff;
+  --sui-series-2: #ff8d48;
+  --sui-series-3: #52bcac;
+  --sui-series-4: #ff86a0;
+  --sui-series-5: #be99ff;
+  --sui-series-6: #62bf62;
+  --sui-series-7: #a9b318;
+  --sui-series-8: #c7a497;
+
+  /* ---- Chart semantics ---- */
+  --chart-violation-band: rgba(255, 180, 171, 0.12);
+  --chart-violation-band-border: rgba(255, 180, 171, 0.4);
+  --chart-threshold: var(--sui-error);
+  --chart-warmup: rgba(148, 143, 153, 0.14);
+  --chart-warmup-border: rgba(148, 143, 153, 0.35);
+  --chart-shutdown: rgba(148, 143, 153, 0.14);
+  --chart-shutdown-border: rgba(148, 143, 153, 0.35);
+  --chart-series-1: var(--sui-series-1);
+  --chart-series-2: var(--sui-series-2);
+  --chart-series-3: var(--sui-series-3);
+  --chart-series-4: var(--sui-series-4);
+  --chart-series-5: var(--sui-series-5);
+  --chart-series-6: var(--sui-series-6);
+
+  /* ---- Clip sizes ---- */
+  --sui-clip-sm: 8px;
+  --sui-clip-md: 12px;
+  --sui-clip-lg: 16px;
+  --sui-clip-xl: 24px;
+
+  /* ---- Spacing scale (identical across themes) ---- */
+  --sui-space-0: 0;
+  --sui-space-px: 1px;
+  --sui-space-0-5: 2px;
+  --sui-space-1: 4px;
+  --sui-space-1-5: 6px;
+  --sui-space-2: 8px;
+  --sui-space-2-5: 10px;
+  --sui-space-3: 12px;
+  --sui-space-4: 16px;
+  --sui-space-5: 20px;
+  --sui-space-6: 24px;
+
+  /* ---- Typography ---- */
+  --sui-font-family: "Roboto Flex", Roboto, system-ui, sans-serif;
+  --sui-font-utility: "Roboto Flex", Roboto, system-ui, sans-serif;
+  --sui-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}

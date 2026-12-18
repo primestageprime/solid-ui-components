@@ -10,6 +10,7 @@ export interface BucketQueueProps {
   renderItem: (item: T) => Element;
   selectedKey?: string;
   onSelect?: (key: string | null) => void;
+  followSelection?: boolean;
   focusedKey?: string;
   onFocusChange?: (key: string | null) => void;
   checkedKeys?: ReadonlySet<string>;
@@ -33,6 +34,7 @@ export interface CompactBucketQueueProps {
   bucketOf: (item: T) => string;
   keyOf: (item: T) => string;
   renderItem: (item: T) => Element;
+  followSelection?: boolean;
   focusedKey?: string;
   onFocusChange?: (key: string | null) => void;
   checkedKeys?: ReadonlySet<string>;

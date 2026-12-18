@@ -12,11 +12,12 @@ export interface ChartProps {
   title?: string;
   responsive?: boolean;
   fill?: boolean;
-  titleAlign?: "center" | "start";
+  titleAlign?: "start" | "center";
   titleSize?: "sm" | "md";
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
+  hoverLock?: PlotLock;
   onPick?: (x: number | Date, meta: ChartPickMeta) => void;
 }
 export declare const Chart: (props: ChartProps) => ReactElement;

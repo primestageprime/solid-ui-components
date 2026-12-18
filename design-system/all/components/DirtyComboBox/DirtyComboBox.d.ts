@@ -3,6 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface ScenarioComboBoxProps {
+  size?: "title" | "md";
   onReset: () => void;
   onSelect: (id: string) => void;
   selectedId: string;
@@ -12,5 +13,7 @@ export interface ScenarioComboBoxProps {
   onSave: () => unknown;
   onCreate?: () => void;
   onRename?: (name: string) => void;
+  hideReference?: boolean;
+  hug?: boolean;
 }
 export declare const ScenarioComboBox: (props: ScenarioComboBoxProps) => ReactElement;

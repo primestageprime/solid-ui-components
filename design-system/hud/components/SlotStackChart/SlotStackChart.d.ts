@@ -21,6 +21,7 @@ export interface SlotStackChartProps {
   labels?: "hover" | "always" | "never";
   labelParts?: "all" | "present";
   labelFormat?: (value: number) => string;
+  lockedTime?: { readonly plotLock: PlotLock; readonly xDomain: readonly [Date, Date]; readonly periodStarts: readonly number[]; };
 }
 export declare const SlotStackChart: (props: SlotStackChartProps) => ReactElement;
 

@@ -6,8 +6,10 @@ export interface OverflowNavProps {
   onClose?: (id: string) => void;
   className?: string;
   style?: CSSProperties;
-  items: ({ id: string; label: string; href?: string; active?: boolean; color?: "warning" | "success" | "danger" | "accent"; badge?: string | number; onClick?: (event?: MouseEvent | undefined) => void; closable?: boolean; children?: OverflowNavItem[] })[];
+  items: ({ id: string; label: string; href?: string; active?: boolean; color?: "warning" | "success" | "danger" | "accent"; badge?: string | number; onClick?: (event?: MouseEvent | undefined) => void; closable?: boolean; children?: OverflowNavItem[]; disabled?: boolean; disabledReason?: string })[];
   overflowItems?: OverflowNavItem[];
+  overflowLabel?: string;
+  closeOnHover?: boolean;
 }
 export declare const OverflowNav: (props: OverflowNavProps) => ReactElement;
 
