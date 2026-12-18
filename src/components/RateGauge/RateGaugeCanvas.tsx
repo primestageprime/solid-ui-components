@@ -48,6 +48,7 @@ import {
   type Callout,
   type CalloutAlign,
   type CalloutMode,
+  type RingStyle,
   type CornerBlock,
   type CornerId,
   type CornerLabels,
@@ -128,6 +129,8 @@ export interface RateGaugeCanvasProps {
    * blocks instead. Never chosen here — see `calloutModeFor` in geometry.ts.
    */
   callouts?: CalloutMode;
+  /** `band` (default) or `thin`: a hairline ring with scale ticks. */
+  ring?: RingStyle;
   /** Under `dial`: the scale's two ends in the caller's words, [bottom, top],
    *  drawn by the ring's two ends. */
   scaleLabels?: readonly [string, string];
@@ -230,6 +233,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
       labels: props.labels,
       box: scaledBox(box(), props.textScale),
       callouts: props.callouts,
+      ring: props.ring,
       cornerLabels: props.cornerLabels,
       align: props.align,
       alignLabels: props.alignLabels,
@@ -251,6 +255,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
     >
       <svg
         class="sui-rate-gauge__canvas"
+        data-ring={geometry().ring}
         viewBox={geometry().viewBox}
         aria-hidden="true"
       >
@@ -259,6 +264,18 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
             half. */}
         <For each={geometry().bands}>
           {(band) => <path class={bandClass(band)} d={band.path} />}
+        </For>
+        {/* The thin ring's scale ticks, inside it. */}
+        <For each={geometry().ticks}>
+          {(tick) => (
+            <line
+              class="sui-rate-gauge__tick"
+              x1={tick.x1}
+              y1={tick.y1}
+              x2={tick.x2}
+              y2={tick.y2}
+            />
+          )}
         </For>
 
         {/* The scale's ends, by the ring's ends (dial mode only). */}

@@ -3173,3 +3173,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   gap: 4px;
   padding: 16px;
 }
+
+/* BrandMark showcase demo frame — scaffolded by npm run new:component. */
+.brand-mark-demo {
+  padding: 16px;
+}

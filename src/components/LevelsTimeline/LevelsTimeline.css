@@ -324,3 +324,46 @@
 .sui-levels-timeline__rail-label--muted {
   opacity: 0.3;
 }
+
+/* ---- Dated flags: pills (`formatFlag`, Scenarios prototype 2026-12-18) ----
+
+   A pill names its day, so it reads as a chip, not a boxed number: the
+   secondary container at rest, the primary when selected (M3's filled vs
+   tonal chip). Falls back to the boxed flag's colours on a theme without
+   the M3 roles. */
+.sui-levels-timeline[data-flag-shape="pill"] .sui-levels-timeline__flag-box {
+  fill: var(--sui-secondary-container, var(--sui-bg-elevated));
+  stroke: none;
+}
+.sui-levels-timeline[data-flag-shape="pill"] .sui-levels-timeline__flag-label {
+  fill: var(--sui-on-secondary-container, var(--sui-text-primary));
+  font-size: 9px;
+}
+.sui-levels-timeline[data-flag-shape="pill"]
+  .sui-levels-timeline__flag--selected
+  .sui-levels-timeline__flag-box {
+  fill: var(--sui-primary, var(--sui-text-primary));
+}
+.sui-levels-timeline[data-flag-shape="pill"]
+  .sui-levels-timeline__flag--selected
+  .sui-levels-timeline__flag-label {
+  fill: var(--sui-on-primary, var(--sui-bg-elevated));
+}
+.sui-levels-timeline[data-flag-shape="pill"] .sui-levels-timeline__rule--selected {
+  stroke: var(--sui-primary, var(--sui-text-primary));
+}
+
+/* ---- Today ---- */
+.sui-levels-timeline__today {
+  pointer-events: none;
+}
+.sui-levels-timeline__today-rule {
+  stroke: var(--sui-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 1 3;
+}
+.sui-levels-timeline__today-label {
+  fill: var(--sui-text-muted);
+  stroke: none;
+  font-size: 8px;
+}

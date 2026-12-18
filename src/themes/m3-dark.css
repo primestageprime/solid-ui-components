@@ -118,6 +118,9 @@ html {
   --sui-brand-size: 17px;
   --sui-brand-weight: 800;
   --sui-brand-stretch: 115%;
+  --sui-brand-mark-size: 22px;
+  --sui-brand-mark-radius: 0px;
+  --sui-brand-mark-clip: polygon(50% 0%, 61% 11%, 75% 7%, 79% 21%, 93% 25%, 89% 39%, 100% 50%, 89% 61%, 93% 75%, 79% 79%, 75% 93%, 61% 89%, 50% 100%, 39% 89%, 25% 93%, 21% 79%, 7% 75%, 11% 61%, 0% 50%, 11% 39%, 7% 25%, 21% 21%, 25% 7%, 39% 11%);
   --sui-btn-bg: transparent;
   --sui-btn-border: var(--sui-outline);
   --sui-btn-ink: var(--sui-primary);

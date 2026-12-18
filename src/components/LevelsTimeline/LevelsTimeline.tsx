@@ -99,6 +99,7 @@ import { LABEL_GUTTER_GAP } from "../Chart/labelPlacement";
 import { measureLabelWidth } from "../ScrubChart/helpers";
 import { nearestLineAt } from "../CashflowScrubChart/lineAt";
 import { railLabelYs } from "./railLabels";
+import { legendMarkerAt, type LegendMarker } from "../Legend/markers";
 import { filter, find, join, map, sortBy } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import "./LevelsTimeline.css";
@@ -208,7 +209,58 @@ export interface LevelsTimelineProps {
    * strategies existed. @deprecated as a default: pass a pick strategy.
    */
   pickAt?: PickStrategy;
+  /**
+   * How the rails are coloured. `"accent"` (default): the whole chart in one
+   * colour, told apart by height (Peter, 2026-09-16: a colour per PAY LEVEL
+   * reads as a judgement). `"series"`: each level takes the categorical
+   * series colour of its place in `levels` (`levelColorAt`), for a chart
+   * whose levels are IDENTITIES (a role, a person) rather than ranks, keyed
+   * by `levelKeyItems` in the frame's head (Adlai's Scenarios prototype,
+   * 2026-12-18). Presentational: curried.
+   */
+  railColors?: LevelsRailColors;
+  /**
+   * Name each flag by its day ("Jan 27") on a pill instead of its number.
+   * Presentational: curried. The tooltip, the announcement and the order are
+   * unchanged.
+   */
+  formatFlag?: (at: number) => string;
+  /**
+   * Today: a dotted rule through the plot with `todayLabel` at its foot, when
+   * it falls inside the domain. Data.
+   */
+  today?: TimeValue;
+  /** The word under the today rule. Default "Today". Curried. */
+  todayLabel?: string;
 }
+
+/** How a levels chart colours its rails. */
+export type LevelsRailColors = "accent" | "series";
+
+/** The series colour of the level at `index` in `levels` (cycles past 8). */
+export const levelColorAt = (index: number): string =>
+  `var(--sui-series-${(index % 8) + 1})`;
+
+/**
+ * A key for a `railColors: "series"` chart: one Legend item per named level,
+ * in the chart's own colour, with a point marker per place so the key reads
+ * without colour too. Built from the same index as the rails, so the key and
+ * the chart cannot drift apart.
+ */
+export const levelKeyItems = (
+  levels: readonly Level[],
+): readonly { label: string; color: string; marker: LegendMarker }[] =>
+  filter(
+    (item: { label: string }) => item.label !== "",
+    map(
+      (level: Level, index: number) => ({
+        label: level.label,
+        color: levelColorAt(index),
+        marker: legendMarkerAt(index),
+      }),
+      levels,
+    ),
+  );
 
 const EMPTY_TRANSFERS: readonly Transfer[] = [];
 
@@ -354,6 +406,8 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
       // The axis labels and the hover readout share one formatter, so the
       // gutter is sized in the same units the reader is shown.
       formatValue: props.formatValue,
+      formatFlag: props.formatFlag,
+      today: props.today,
       // The lock answers once any member (this one included) has reported.
       locked: (() => {
         const insets = lockMember?.insets();
@@ -734,6 +788,17 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   const pointedAt = (): string | null => labelHover() ?? railHover();
   createEffect(on(pointedAt, (id) => props.onEmphasis?.(id), { defer: true }));
   const emphasised = (): string | null => props.emphasis ?? pointedAt();
+  /** Each level's colour under `railColors: "series"`; empty = the accent. */
+  const colorOf = createMemo((): ReadonlyMap<string, string> =>
+    props.railColors === "series"
+      ? new Map(map((level: Level, index: number) => [level.id, levelColorAt(index)] as const, props.levels))
+      : new Map(),
+  );
+  /** A rail's or a flow's own colour (a flow takes its destination's, else its source's). */
+  const inkOf = (id: string | undefined): { color: string } | undefined => {
+    const color = id === undefined ? undefined : colorOf().get(id);
+    return color === undefined ? undefined : { color };
+  };
   const railClass = (id: string): string => {
     const e = emphasised();
     return e === null
@@ -885,6 +950,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     <div
       ref={host}
       class="sui-levels-timeline"
+      data-flag-shape={props.formatFlag === undefined ? undefined : "pill"}
       data-selected-mutation={props.selectedMutationId}
       data-dragging-mutation={draggingId()}
     >
@@ -1016,6 +1082,28 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
             )}
           </Index>
 
+          {/* TODAY: a dotted rule through the plot, its word at the foot. */}
+          <Show when={geometry().todayX}>
+            {(x) => (
+              <g class="sui-levels-timeline__today" data-today="">
+                <line
+                  class="sui-levels-timeline__today-rule"
+                  x1={x()}
+                  x2={x()}
+                  y1={frame().plotTop}
+                  y2={frame().plotBottom}
+                />
+                <text
+                  class="sui-levels-timeline__today-label"
+                  x={x() + 3}
+                  y={frame().plotBottom - 3}
+                >
+                  {props.todayLabel ?? "Today"}
+                </text>
+              </g>
+            )}
+          </Show>
+
           {/* The flags' rules, under everything: a rule locates a change, it
               does not compete with one. A flag whose box was nudged clear of
               a neighbour gets a LEADER from the box down to its rule, which
@@ -1049,6 +1137,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
             {(flow) => (
               <path
                 class={flowClass(flow())}
+                style={inkOf(flow().toId ?? flow().fromId)}
                 d={flow().path}
                 fill={
                   isOpen(flow()) ? `url(#${gradientId(flow())})` : undefined
@@ -1059,7 +1148,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
 
           <Index each={geometry().rails}>
             {(rail) => (
-              <g class={railClass(rail().id)} data-level={rail().id}>
+              <g class={railClass(rail().id)} style={inkOf(rail().id)} data-level={rail().id}>
                 <Index each={rail().runs}>
                   {(run) => <path class={RAIL_CLASS} d={run().path} />}
                 </Index>
@@ -1217,7 +1306,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 y={flag().boxY}
                 width={flag().boxWidth}
                 height={flag().boxHeight}
-                rx="3"
+                rx={props.formatFlag === undefined ? 3 : flag().boxHeight / 2}
               />
               <text
                 class="sui-levels-timeline__flag-label"
@@ -1292,7 +1381,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
  */
 export type LevelsTimelineOverrides = Pick<
   LevelsTimelineProps,
-  "formatValue" | "pickAt"
+  "formatValue" | "pickAt" | "railColors" | "formatFlag" | "todayLabel"
 >;
 
 /** What a curried variant's call site still supplies: data and callbacks. */

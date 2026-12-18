@@ -2,6 +2,7 @@ import { type Component, Show, createSignal } from "solid-js";
 import {
   Dropdown,
   EllipsizedSubtleDropdown,
+  SwitcherDropdown,
   InlineSubtleDropdown,
   TitleDropdown,
   type DropdownItem,
@@ -394,6 +395,22 @@ export const DropdownShowcase: Component = () => {
                 "Northwind Traders International Holdings and Logistics Group, Incorporated",
             },
             { id: "short", label: "Acme" },
+          ]}
+        />
+      </div>
+
+      <div class="example-group">
+        <h3>SwitcherDropdown — the header's company picker</h3>
+        <p class="text-meta">
+          A tonal pill whose caret always shows, so the name reads as a menu.
+          Long names ellipsize as above.
+        </p>
+        <SwitcherDropdown
+          value="riverbend"
+          onChange={() => {}}
+          items={[
+            { id: "riverbend", label: "Riverbend Mechanical" },
+            { id: "northside", label: "Northside Plumbing" },
           ]}
         />
       </div>

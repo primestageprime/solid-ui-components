@@ -75,3 +75,27 @@ describe("PayRow heads column", () => {
     expect(role?.style.width).toBe("64px");
   });
 });
+
+describe("GroupPayRow name", () => {
+  // "Field cr…" (prototype gap list, 2026-12-18): a group's name takes its own
+  // width rather than the role rows' 120px column.
+  it("sets the group name in its own content-width column, not the role column", () => {
+    const { container } = render(() => (
+      <GroupPayRow name="Field Technicians" value={66_000} range={[55_000, 80_000]} format={k} amount="$542k" heads={8} />
+    ));
+    const column = container.querySelector<HTMLElement>("[data-group-name]");
+    expect(column).not.toBeNull();
+    expect(column!.style.width).toBe("");
+    expect(column!.textContent).toContain("Field Technicians");
+  });
+});
+
+describe("RolePayRow badge", () => {
+  it("draws the status badge after the name", () => {
+    const { container } = render(() => (
+      <RolePayRow name="Apprentice" badge="New" value={40_000} range={[35_000, 45_000]} format={k} amount="$40k" heads={1} />
+    ));
+    const text = container.textContent ?? "";
+    expect(text.indexOf("New")).toBeGreaterThan(text.indexOf("Apprentice"));
+  });
+});

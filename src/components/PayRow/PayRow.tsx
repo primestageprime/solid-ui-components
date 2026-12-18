@@ -81,6 +81,14 @@ const NameColumn = createRow({
   align: "center",
   style: { width: "120px", "min-width": "0", flex: "none", overflow: "hidden" },
 });
+/** A group row's name column takes its name's own width (up to 60% of the
+ *  row), so "Field Technicians" reads whole; the read-only bar takes the rest.
+ *  A group row has no rename and no stepper to line up with, so it need not
+ *  share the role rows' 120px (prototype gap list, 2026-12-18). */
+const GroupNameColumn = createRow({
+  align: "center",
+  style: { flex: "0 1 auto", "min-width": "0", "max-width": "60%", overflow: "hidden" },
+});
 /** The name inside its column: it shrinks first, so the ⋯ always shows. */
 const NameSlot = createBox({ style: { flex: "1 1 auto", "min-width": "0", overflow: "hidden" } });
 const TrackColumn = createBox({ grow: true, style: { "min-width": "48px" } });
@@ -162,6 +170,9 @@ export interface PayRowProps {
   onRename?: () => void;
   /** Stands in the name's place while renaming (the caller's field). */
   nameEditor?: JSX.Element;
+  /** A status badge after the name, already worded ("New" for a role this
+   *  change adds). Absent or empty draws none. */
+  badge?: string;
   /** The ⋯ menu's items. Absent, no ⋯. */
   menu?: readonly PopoverMenuItem[];
   onMenu?: (id: string) => void;
@@ -228,14 +239,26 @@ export const PayRow: Component<PayRowProps> = (raw) => {
   );
   return (
     <Frame>
-      <NameColumn>
-        <NameSlot>
-          <Show when={props.nameEditor} fallback={name()}>
-            {props.nameEditor}
-          </Show>
-        </NameSlot>
-        <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
-      </NameColumn>
+      <Show
+        when={props.group}
+        fallback={
+          <NameColumn>
+            <NameSlot>
+              <Show when={props.nameEditor} fallback={name()}>
+                {props.nameEditor}
+              </Show>
+            </NameSlot>
+            <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
+            <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+          </NameColumn>
+        }
+      >
+        <GroupNameColumn data-group-name="">
+          {name()}
+          <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
+          <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+        </GroupNameColumn>
+      </Show>
       <TrackColumn>
         <Show
           when={props.group}

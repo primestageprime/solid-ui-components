@@ -10,6 +10,7 @@
 import { describe, expect, it } from "vitest";
 import {
   angleFor,
+  THIN_RING_INNER,
   bandAt,
   bandRanges,
   cautionDegrees,
@@ -1447,5 +1448,25 @@ describe("leadersFitWidth and calloutModeFor's holdDial", () => {
     expect(calloutModeFor(box, LABELS, undefined, { textScale: 2 })).toBe(
       calloutModeFor({ width: 450, height: 150 }, LABELS),
     );
+  });
+});
+
+describe("thin ring (ring: thin)", () => {
+  const input = { domain: [-20_000, 20_000] as const, baseline: 5_000, value: 4_000 };
+  it("draws a ring a tenth of its radius wide, with nine ticks bottom pole to top", () => {
+    const g = gaugeGeometry({ ...input, ring: "thin" });
+    expect(g.metrics.ringInner / g.metrics.ringOuter).toBeCloseTo(THIN_RING_INNER);
+    expect(g.ticks.map((t) => t.angle)).toEqual([-90, -67.5, -45, -22.5, 0, 22.5, 45, 67.5, 90]);
+  });
+  it("keeps each needle's clearance from the ring's inner edge", () => {
+    const band = gaugeGeometry(input);
+    const thin = gaugeGeometry({ ...input, ring: "thin" });
+    expect(thin.metrics.ringInner - thin.metrics.valueNeedle).toBeCloseTo(band.metrics.ringInner - band.metrics.valueNeedle);
+    expect(thin.metrics.ringInner - thin.metrics.baselineNeedle).toBeCloseTo(band.metrics.ringInner - band.metrics.baselineNeedle);
+  });
+  it("leaves the band ring as it was, with no ticks", () => {
+    const g = gaugeGeometry(input);
+    expect(g.ring).toBe("band");
+    expect(g.ticks).toEqual([]);
   });
 });

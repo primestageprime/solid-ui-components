@@ -689,3 +689,24 @@ export const EllipsizedSubtleDropdown: Component<DropdownDataProps> = (
     />
   );
 };
+
+/** The header's company picker (Material 3 Scenarios prototype, 2026-12-18):
+ *  a tonal pill (the secondary container, full corners) whose ▾ always shows,
+ *  as an M3 menu chip's trailing icon does; a subtle trigger hid it until
+ *  hover, so nothing said the name opened a menu. Long names ellipsize as
+ *  `EllipsizedSubtleDropdown`'s do. The `--switcher` modifier in Dropdown.css
+ *  holds the rules. */
+export const SwitcherDropdown: Component<DropdownDataProps> = (props) => {
+  const [local, rest] = splitProps(props, ["class"]);
+  return (
+    <Dropdown
+      {...rest}
+      size="sm"
+      class={
+        local.class === undefined
+          ? "sui-dropdown--ellipsized sui-dropdown--switcher"
+          : `sui-dropdown--ellipsized sui-dropdown--switcher ${local.class}`
+      }
+    />
+  );
+};
