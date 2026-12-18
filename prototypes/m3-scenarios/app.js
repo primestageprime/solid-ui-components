@@ -531,7 +531,9 @@
           : tab === "compare" ? compareTiles
           : h`<${U.FillColumn}>
               ${B.toolbar(U, tab, () => setTick((t) => t + 1))}
-              ${gap(3, "The app's own builder cards", "CompactCurrencyWeightedGroupCard, DialCardStrip")}
+              ${{ contracts: "ContractTypeCard", divisions: "DivisionCard", capex: "AssetCard" }[tab]
+                ? gap(3, `The app's ${{ contracts: "ContractTypeCard", divisions: "DivisionCard", capex: "AssetCard" }[tab]} (built in the app, not in SUI)`, "CardSurface + MarkedSlider")
+                : null}
               ${B.changes(U, tab, () => setTick((t) => t + 1), (text) => notify(text, "info", false))}
             <//>`}<//>
       <//>

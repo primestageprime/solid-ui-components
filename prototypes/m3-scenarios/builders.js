@@ -155,6 +155,8 @@
   <//>`;
 
   /** The Changes panel for a builder tab. `rerender` redraws after a mock edit; `toast` says what is not built. */
+  [...MODELS.hourly.services, ...MODELS.licenses.products].forEach((q) => { q.base = { ...q }; });
+
   const changes = (U, id, rerender, toast) => {
     const m = MODELS;
     const edit = (f) => (v) => { f(v); rerender(); };
@@ -181,20 +183,36 @@
     if (id === "hourly") {
       const x = m.hourly;
       return h`<${U.FillColumn}>
-        ${head(U, "Changes", "To change a service, click the Work Mix chart to say which week.", notHere("Adding a service"), "Add")}
         ${count(U, "cap", "Weekly hour cap", x.cap, 5, edit((v) => { x.cap = v; }))}
-        <${U.CardGrid}>${x.services.map((s) => card(U, s.name,
-          count(U, `hours-${s.id}`, "Hours a week", s.hours, 2, edit((v) => { s.hours = v; })),
-          `${usd(s.rate)}/h, ${k((s.hours * s.rate * 52) / 12)} a month`))}<//>
+        <${U.PairedMutationSliders}
+          axes=${[
+            { label: "Hrs/wk", format: (v) => `${Math.round(v)}h`, snap: 1, domain: [0, 80] },
+            { label: "$/hr", format: (v) => `$${Math.round(v)}`, snap: 5, domain: [40, 250] },
+          ]}
+          labels=${{ remove: "Drop", restore: "Reinstate", new: "new service" }}
+          onAdd=${notHere("Adding a service")}
+          entities=${x.services.map((sv) => ({ id: sv.id, label: sv.name, measures: [
+            { prior: sv.base.hours, value: sv.hours, range: [0, 80] },
+            { prior: sv.base.rate / 100, value: sv.rate / 100, range: [40, 250] },
+          ] }))}
+          summary=${(e) => { const sv = x.services.find((q) => q.id === e.id); return `${k((sv.hours * sv.rate * 52) / 12)} a month`; }}
+          onChange=${(sid, i, v) => { const sv = x.services.find((q) => q.id === sid); if (i === 0) sv.hours = v; else sv.rate = Math.round(v * 100); rerender(); }} />
       <//>`;
     }
     if (id === "licenses") {
       const l = m.licenses;
       return h`<${U.FillColumn}>
-        ${head(U, "Changes", "To change a product, click the License Mix chart to say which month.", notHere("Launching a product"), "Add")}
-        <${U.CardGrid}>${l.products.map((p) => card(U, p.name,
-          count(U, `seats-${p.id}`, "Seats", p.seats, 10, edit((v) => { p.seats = v; })),
-          `${usd(p.price)}/mo a seat, ${k(p.seats * p.price)} a month today`))}<//>
+        <${U.GroupedMutationSliders} fill=${true} onAdd=${notHere("Launching a product")}
+          axes=${[
+            { label: "Seats", format: (v) => `${Math.round(v)}`, snap: 1, domain: [0, 400] },
+            { label: "$/mo a seat", format: (v) => `$${Math.round(v)}`, snap: 1, domain: [0, 60] },
+          ]}
+          entities=${l.products.map((p) => ({ id: p.id, label: p.name, measures: [
+            { prior: p.base.seats, value: p.seats, range: [0, 400] },
+            { prior: p.base.price / 100, value: p.price / 100, range: [0, 60] },
+          ] }))}
+          summary=${(e) => { const p = l.products.find((q) => q.id === e.id); return `${k(p.seats * p.price)} a month`; }}
+          onChange=${(pid, i, v) => { const p = l.products.find((q) => q.id === pid); if (i === 0) p.seats = v; else p.price = Math.round(v * 100); rerender(); }} />
       <//>`;
     }
     if (id === "divisions") {
