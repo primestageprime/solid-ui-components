@@ -7,8 +7,6 @@ import { type Component, createSignal } from "solid-js";
 import { SmallButton } from "../../src/components/Button";
 import { ClusterRow } from "../../src/components/Layout";
 import {
-	createRoleDetailsDialog,
-	ROLE_DETAILS_LABELS,
 	type RoleDetails,
 	RoleDetailsDialog,
 	type RoleDetailsField,
@@ -18,11 +16,6 @@ const GROUPS = [
 	{ id: "ft", name: "Field Technicians" },
 	{ id: "ap", name: "Apprentices" },
 ];
-
-/** The add mode: its own words, and no onToggleRemoved, so no Remove. */
-const AddRoleDialog = createRoleDetailsDialog({
-	labels: { ...ROLE_DETAILS_LABELS, title: "Add a role", save: "Add" },
-});
 
 const NEW_ROLE: RoleDetails = { name: "", min: 50_000, max: 60_000, group: "" };
 
@@ -72,7 +65,9 @@ export const RoleDetailsDialogShowcase: Component = () => {
 				</ClusterRow>
 				<p class="text-meta">{added()?.name ?? "Nothing added yet"}</p>
 			</div>
-			<AddRoleDialog
+			{/* The add mode: no onToggleRemoved, so no Remove, and the words
+			    "Add a role" and "Add". */}
+			<RoleDetailsDialog
 				open={adding()}
 				role={NEW_ROLE}
 				groups={GROUPS}
