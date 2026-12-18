@@ -60,6 +60,8 @@ export const ICON_GROUPS = {
     "gear",
     "external-link",
     "bell",
+    "light-mode",
+    "dark-mode",
     "lock",
     "lock-open",
     "link",
@@ -128,6 +130,8 @@ export type IconName =
   | "gear"
   | "external-link"
   | "bell"
+  | "light-mode"
+  | "dark-mode"
   | "lock"
   | "lock-open"
   | "link"
@@ -509,6 +513,19 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
               <path d="M6.8 11.5a1.3 1.3 0 0 0 2.4 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M8 2a3 3 0 0 0-3 3c0 3.5-1.5 4.5-1.5 4.5h9S11 8.5 11 5a3 3 0 0 0-3-3Z" fill="currentColor"/>
             <path d="M6.8 11.5a1.3 1.3 0 0 0 2.4 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>`,
+    },
+
+    // M3 light_mode / dark_mode: a sun with eight rays and a crescent moon,
+    // for a theme switch (owner, 2026-12-18: "use the sun/moon icon from M3").
+    "light-mode": {
+      outline: `<circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3" fill="none"/>
+              <path d="M13.3 8h1.5M8 13.3v1.5M2.7 8H1.2M8 2.7V1.2M11.75 11.75l1.06 1.06M4.25 11.75l-1.06 1.06M4.25 4.25 3.19 3.19M11.75 4.25l1.06-1.06" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>`,
+      solid: `<circle cx="8" cy="8" r="3.4" fill="currentColor"/>
+            <path d="M13.3 8h1.5M8 13.3v1.5M2.7 8H1.2M8 2.7V1.2M11.75 11.75l1.06 1.06M4.25 11.75l-1.06 1.06M4.25 4.25 3.19 3.19M11.75 4.25l1.06-1.06" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>`,
+    },
+    "dark-mode": {
+      outline: `<path d="M13.5 9.8A5.8 5.8 0 1 1 6.2 2.5a4.6 4.6 0 0 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M13.5 9.8A5.8 5.8 0 1 1 6.2 2.5a4.6 4.6 0 0 0 7.3 7.3Z" fill="currentColor"/>`,
     },
 
     // === AUTH ICONS ===

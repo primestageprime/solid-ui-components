@@ -2,7 +2,7 @@
 
 Every SUI component in `components/bundle.js`: 893 exports in 232 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 294 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 295 KB.
 
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
 - **ActionListItem** - shows card, status, button; does select, hotkey. `ActionListItem`
