@@ -137,6 +137,27 @@ const FigureColumn = createRow({
   style: { flex: "none", "white-space": "nowrap" },
 });
 
+/** A stepper's footprint with nothing in it: keeps a bare count in the
+ *  stepper's column, centred where a role's count stands. */
+const StepperGhost = createBox({ style: { visibility: "hidden" } });
+
+/** A bare head count in the stepper's column (stacked rows). */
+const AlignedCount: Component<{ heads: number }> = (p) => (
+  <HeadsColumn data-heads="" data-aligned="">
+    <StepperGhost aria-hidden="true">
+      <TonalStepButton tabindex={-1} aria-hidden="true">
+        <Icon name="minus" size="xs" />
+      </TonalStepButton>
+    </StepperGhost>
+    <CountText>{p.heads}</CountText>
+    <StepperGhost aria-hidden="true">
+      <TonalStepButton tabindex={-1} aria-hidden="true">
+        <Icon name="plus" size="xs" />
+      </TonalStepButton>
+    </StepperGhost>
+  </HeadsColumn>
+);
+
 const RoleSlider = createPaySlider({});
 const GroupBar = createPaySlider({ readOnly: true });
 
@@ -305,15 +326,33 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         </TrackColumn>
     </>
   );
+  /** Stacked rows have the room to keep every row's amount and heads in the
+   *  same columns: a group's (or a struck row's) count stands where a role's
+   *  stepper count does (Adlai, 2026-12-18). Read once: `layout` is curried. */
+  const stacked = props.layout === "stacked";
   const amount = (
     <>
         <Show
           when={props.onType !== undefined}
           fallback={
-            <FigureColumn>
-              <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
-              <CountText>{props.amount}</CountText>
-            </FigureColumn>
+            <Show
+              when={stacked}
+              fallback={
+                <FigureColumn>
+                  <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
+                  <CountText>{props.amount}</CountText>
+                </FigureColumn>
+              }
+            >
+              <AmountColumn>
+                <BadgeSlot>
+                  <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
+                </BadgeSlot>
+                <FigureSlot>
+                  <CountText>{props.amount}</CountText>
+                </FigureSlot>
+              </AmountColumn>
+            </Show>
           }
         >
           <AmountColumn>
@@ -340,13 +379,23 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         <Show
           when={props.onHeads !== undefined}
           fallback={
-            <CountColumn data-heads="">
-              <CountText>{props.heads}</CountText>
-            </CountColumn>
+            <Show
+              when={stacked}
+              fallback={
+                <CountColumn data-heads="">
+                  <CountText>{props.heads}</CountText>
+                </CountColumn>
+              }
+            >
+              <AlignedCount heads={props.heads} />
+            </Show>
           }
         >
           <HeadsColumn data-heads="">
-            <Show when={!props.struck} fallback={<CountText>{props.heads}</CountText>}>
+            <Show
+              when={!props.struck}
+              fallback={stacked ? <AlignedCount heads={props.heads} /> : <CountText>{props.heads}</CountText>}
+            >
               <TonalStepButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
                 <Icon name="minus" size="xs" />
               </TonalStepButton>

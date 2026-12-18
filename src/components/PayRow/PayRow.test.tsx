@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { render, fireEvent } from "@solidjs/testing-library";
-import { RolePayRow, GroupPayRow, StackedRolePayRow } from "./index";
+import { RolePayRow, GroupPayRow, StackedRolePayRow, StackedGroupPayRow } from "./index";
 
 const k = (v: number) => `$${Math.round(v / 1000)}k`;
 
@@ -111,5 +111,17 @@ describe("StackedRolePayRow", () => {
     // The slider's column is a direct child of the frame, after the top line.
     expect(slider?.closest("[data-layout='stacked'] > *")).toBe(frame?.lastElementChild);
     expect(frame?.firstElementChild?.textContent).toContain("Ana");
+  });
+});
+
+describe("StackedGroupPayRow columns", () => {
+  it("sets the group's count in the role rows' stepper column", () => {
+    const { container } = render(() => (
+      <StackedGroupPayRow name="Field Technicians" value={66_000} range={[55_000, 80_000]} format={k} amount="$542k" heads={8} />
+    ));
+    const heads = container.querySelector("[data-heads][data-aligned]");
+    expect(heads?.textContent).toContain("8");
+    // The ghosts hold the steppers' room and are out of reach.
+    expect(heads?.querySelectorAll("button[tabindex='-1']").length).toBe(2);
   });
 });
