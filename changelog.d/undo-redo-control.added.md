@@ -1,0 +1,1 @@
+- **`UndoRedoControl`** — new composite (Depth 3): undo and redo icon buttons, disabled when there is nothing to step to, with ⌘Z / Ctrl+Z and ⇧⌘Z / Ctrl+Shift+Z. Ships the pure history helper `createUndoHistory` / `pushHistory` / `undoHistory` / `redoHistory` / `canUndo` / `canRedo` (cap `UNDO_HISTORY_CAP` = 80), and the `redo` icon.

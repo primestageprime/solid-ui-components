@@ -46,6 +46,7 @@ export const ICON_GROUPS = {
     "filter",
     "refresh",
     "undo",
+    "redo",
     "download",
     "split",
     "pause",
@@ -117,6 +118,7 @@ export type IconName =
   | "filter"
   | "refresh"
   | "undo"
+  | "redo"
   | "download"
   | "split"
   | "pause"
@@ -383,6 +385,13 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
               <path d="M5.5 4L3.5 6L5.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M3.5 6H9.5A3 3 0 0 1 9.5 12H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <path d="M5.5 4L3.5 6L5.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
+    // `undo` mirrored left to right: the head sits at the right end.
+    redo: {
+      outline: `<path d="M12.5 6H6.5A3 3 0 0 0 6.5 12H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M10.5 4L12.5 6L10.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M12.5 6H6.5A3 3 0 0 0 6.5 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M10.5 4L12.5 6L10.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     },
     // One stem forking into two legs: take part of a group off into a group of
     // its own. Not `dependency` (a root box over two child boxes, a relation).

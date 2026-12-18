@@ -3173,3 +3173,11 @@ th:has(.tf-th-center) .hud-table__header-content {
   gap: 4px;
   padding: 16px;
 }
+
+/* UndoRedoControl showcase demo frame: the +1 button beside the control. */
+.undo-redo-control-demo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
