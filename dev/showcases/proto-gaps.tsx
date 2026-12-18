@@ -187,7 +187,7 @@ export const ProtoGapsShowcase: Component = () => {
 
       <Part
         title="3. Gain/Loss gauge: the thin ring"
-        note="RateGauge ring thin: a hairline ring with nine ticks, the green band above the caution line, the dashed baseline needle. Right: the band ring as it is today."
+        note="RateGauge ring thin: a hairline ring of round-ended pills, the green band above the caution line, the dashed baseline needle. Right: the band ring as it is today."
       >
         <div class="proto-gaps-row">
           <div class="proto-gaps-gauge">

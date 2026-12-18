@@ -1089,8 +1089,8 @@ export interface GaugeInput {
    * `calloutModeFor`.
    */
   readonly callouts?: CalloutMode;
-  /** How the ring is drawn: the wide `band` (default) or a `thin` ring with
-   *  scale ticks (`ringStyle` below). */
+  /** How the ring is drawn: the wide `band` (default) or a `thin` ring of
+   *  round-ended pills (`RingStyle` below). */
   readonly ring?: RingStyle;
   /**
    * The lines each corner block will carry, for sizing the corner layout —
@@ -1119,8 +1119,9 @@ export interface GaugeInput {
 /**
  * How the ring is drawn. `band`: the wide annulus the gauge always drew.
  * `thin` (Material 3 Scenarios prototype, 2026-12-18): a hairline ring a
- * tenth of the radius wide with scale ticks inside it, so the needles carry
- * the reading and the ring only the zones. The needles keep the same
+ * tenth of the radius wide, each zone a round-ended pill, so the needles
+ * carry the reading and the ring only the zones. No scale ticks (Adlai: they
+ * made it read as a speedometer). The needles keep the same
  * clearance from the ring's inner edge in both, so they reach further in
  * `thin`.
  */
@@ -1128,20 +1129,6 @@ export type RingStyle = "band" | "thin";
 
 /** The thin ring's inner radius as a fraction of the outer one. */
 export const THIN_RING_INNER = 0.9;
-/** Ticks on the thin ring: one every eighth of the half turn (9 in all). */
-export const RING_TICK_COUNT = 9;
-/** A tick's length, as a fraction of the outer radius, inward of the ring. */
-export const RING_TICK_LENGTH = 0.08;
-
-/** One scale tick: a short radial line inside the ring. */
-export interface RingTick {
-  readonly angle: number;
-  readonly x1: number;
-  readonly y1: number;
-  readonly x2: number;
-  readonly y2: number;
-}
-
 /** The metrics re-cut for a ring style: the inner edge, and the needles that
  *  keep their clearance from it. `band` returns them unchanged. */
 export const metricsForRing = (metrics: Metrics, ring: RingStyle): Metrics => {
@@ -1157,21 +1144,6 @@ export const metricsForRing = (metrics: Metrics, ring: RingStyle): Metrics => {
     sector: metrics.sector + shift,
   };
 };
-
-/** The thin ring's scale ticks, bottom pole to top; none on a `band` ring. */
-export const ringTicks = (metrics: Metrics, ring: RingStyle): readonly RingTick[] =>
-  ring === "band"
-    ? []
-    : Array.from({ length: RING_TICK_COUNT }, (_, k) => {
-        const angle = -QUARTER_TURN + (2 * QUARTER_TURN * k) / (RING_TICK_COUNT - 1);
-        const from = pointAt(metrics.center, metrics.ringInner - 1, angle);
-        const to = pointAt(
-          metrics.center,
-          metrics.ringInner - 1 - metrics.ringOuter * RING_TICK_LENGTH,
-          angle,
-        );
-        return { angle, x1: from.x, y1: from.y, x2: to.x, y2: to.y };
-      });
 
 /** Where a leader drawing sits in a box wider than it needs. */
 export type CalloutAlign = "start" | "center";
@@ -1218,8 +1190,6 @@ export interface GaugeGeometry {
   readonly calloutMode: CalloutMode;
   /** The ring style drawn — the input's `ring`, echoed. */
   readonly ring: RingStyle;
-  /** The thin ring's scale ticks; empty on a band ring. */
-  readonly ticks: readonly RingTick[];
   /** The corner blocks, placed — only in `corners` mode, where `callouts`
    *  is empty. */
   readonly corners: readonly CornerBlock[] | undefined;
@@ -2106,6 +2076,5 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
     calloutMode,
     corners: calloutMode === "corners" ? placeCorners(cornerBox, cornerLabels) : undefined,
     ring,
-    ticks: ringTicks(metrics, ring),
   };
 };

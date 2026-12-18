@@ -265,18 +265,6 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
         <For each={geometry().bands}>
           {(band) => <path class={bandClass(band)} d={band.path} />}
         </For>
-        {/* The thin ring's scale ticks, inside it. */}
-        <For each={geometry().ticks}>
-          {(tick) => (
-            <line
-              class="sui-rate-gauge__tick"
-              x1={tick.x1}
-              y1={tick.y1}
-              x2={tick.x2}
-              y2={tick.y2}
-            />
-          )}
-        </For>
 
         {/* The scale's ends, by the ring's ends (dial mode only). */}
         <Show when={geometry().calloutMode === "dial" ? props.scaleLabels : undefined}>
