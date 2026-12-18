@@ -223,7 +223,7 @@ export interface LongTextCellProps {
   expandable?: boolean;
   clampLines?: number;
   reveal?: "inline" | "tooltip";
-  tooltipPlacement?: "left" | "right" | "top" | "bottom";
+  tooltipPlacement?: "top" | "bottom" | "left" | "right";
   value: null | string;
   row?: unknown;
 }

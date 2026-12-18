@@ -1,8 +1,8 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 884 exports in 228 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 887 exports in 231 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 291 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 292 KB.
 
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
 - **ActionListItem** - shows card, status, button; does select, hotkey. `ActionListItem`
@@ -21,6 +21,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **BandRail** - shows gauge, bar; does drag, select. `BandRail`, `ThresholdRail`
 - **BatchBar** - shows progress, bar; does animate. `BatchBar`
 - **BigNumberInput** - shows number, money, field; does edit, type. `BigNumberInput`
+- **BoardGrid** - The scenario page's board: side (tabs + Changes), charts, rail (the slope). `ScenarioBoardGrid`
 - **BottomSheet** - shows dialog, menu; does dismiss, reveal. `BottomSheet`
 - **BottomTabBar** - shows tabs, icon, link; does navigate. `BottomTabBar`
 - **BreakdownRow** - shows list, bar, money; does expand, collapse. `BreakdownRow`
@@ -85,6 +86,8 @@ Pick the families a screen needs from this list. Then read only their props file
 - **FormulaCaption** - shows formula, number, text; does view. `FormulaCaption`
 - **FullscreenBox** - shows panel; does expand, toggle. `FullscreenBox`, `FillFullscreenBox`
 - **GapBox** - shows placeholder, text; does view. `GapBox`
+- **GaugeTilesLayout** - The card's layout, as one fixed variant. `CardGaugeTilesLayout`
+- **GaugeTilesPanel** - The scenario page's slope card: the gauge with its two runway tiles. `SlopeTilesPanel`
 - **GhostRow** - shows text, placeholder; does click, reveal. `GhostRow`, `IndentedGhostRow`
 - **Glyphs** - shows icon, calendar; does hover. `DirectionGlyph`, `CadenceGlyph`, `AmountShapeGlyph`
 - **GroupBracket** - shows mark, divider; does view. `GroupBracket`

@@ -15,10 +15,10 @@ const barTabs = (root: HTMLElement) =>
 	);
 
 describe("TabTray overflow", () => {
-	// Layout stub: every tab is 100px; the tabs region is 270px (two tabs beside "+N").
+	// Layout stub: every tab is 100px; the tabs region is 280px (two tabs beside "+N").
 	beforeEach(() => {
 		vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
-		vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(270);
+		vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(280);
 		vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => cb(0));
 	});
 	afterEach(() => {

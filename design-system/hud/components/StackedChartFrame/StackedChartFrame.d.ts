@@ -10,5 +10,6 @@ export interface StackedChartFrameProps {
   split?: StackedSplit;
   weights?: readonly [number, number];
   lower?: StackedLower;
+  panelControls?: boolean;
 }
 export declare const StackedChartFrame: (props: StackedChartFrameProps) => ReactElement;

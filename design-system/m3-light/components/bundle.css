@@ -3498,6 +3498,237 @@ a.status-badge--link:hover {
   border-radius: 2px;
   background: var(--sui-folder-tab-color);
 }
+/* ============================================
+   PopoverMenu — Atomic Primitive (Depth 1)
+   Self-contained: trigger button + positioned dropdown.
+   Does not depend on classes from other components.
+   ============================================ */
+.sui-popover-menu {
+  position: relative;
+  display: inline-block;
+}
+
+/* ---- Trigger button ---- */
+.sui-popover-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--sui-radius-md, 4px);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-family);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+  white-space: nowrap;
+}
+
+.sui-popover-menu__trigger--sm {
+  padding: 6px 12px;
+  gap: 6px;
+}
+
+.sui-popover-menu__trigger:hover:not(:disabled) {
+  background: rgba(var(--sui-accent-rgb), 0.08);
+  border-color: transparent;
+  color: var(--sui-accent);
+}
+
+/* triggerStyle="outlined": the border and face of a plain SmallButton, so the
+   drop-down matches the bordered buttons beside it. */
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
+  background: var(--sui-bg-elevated);
+  border-color: var(--sui-border);
+  border-radius: var(--sui-radius-sm, 4px);
+}
+
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
+  border-color: var(--sui-accent);
+}
+
+.sui-popover-menu__trigger:focus-visible {
+  outline: none;
+  border-color: var(--sui-accent);
+  box-shadow: 0 0 0 2px rgba(var(--sui-accent-rgb), 0.25);
+}
+
+.sui-popover-menu__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* triggerStyle="nav": drawn as a NavLink (NavLink.css), so a drop-down
+   sits in a nav bar beside plain links. */
+.sui-popover-menu__trigger--nav {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--sui-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active {
+  color: var(--sui-accent);
+  font-weight: 600;
+  border-bottom-color: var(--sui-accent);
+}
+
+.sui-popover-menu__trigger-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sui-popover-menu__caret {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.15s ease;
+}
+
+.sui-popover-menu--open .sui-popover-menu__caret {
+  transform: rotate(180deg);
+}
+
+/* A non-chevron caret (a hamburger) does not turn over. */
+.sui-popover-menu--open .sui-popover-menu__caret--still {
+  transform: none;
+}
+
+/* ---- Menu panel ----
+   Portaled to document.body (see PopoverMenu.tsx) so no ancestor's overflow
+   can clip it. Positioned via inline `position: fixed` + measured top/left/right
+   coordinates from the trigger; the component sets those inline. Alignment is
+   likewise handled inline (right vs left edge), so there are no
+   `--align-*` positioning rules here — the panel is no longer a descendant of
+   the `.sui-popover-menu` container once portaled. Colors stay token-driven. */
+.sui-popover-menu__panel {
+  position: fixed;
+  min-width: 140px;
+  /* Above the modal overlay (1000): the panel portals to <body> beside it.
+     The same 1100 as Tooltip, PopoverField and PickCountPopover. */
+  z-index: 1100;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--sui-bg-secondary);
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md, 4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Optional non-interactive header (e.g. account email) ---- */
+.sui-popover-menu__header {
+  padding: 6px 16px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--sui-border);
+  color: var(--sui-text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ---- Optional non-interactive footer (e.g. an app's version line) ---- */
+.sui-popover-menu__footer {
+  padding: 8px 16px 6px;
+  margin-top: 4px;
+  border-top: 1px solid var(--sui-border);
+  color: var(--sui-text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ---- Menu items ---- */
+.sui-popover-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: var(--sui-text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.sui-popover-menu__item:hover,
+.sui-popover-menu__item:focus-visible {
+  background: rgba(var(--sui-accent-rgb), 0.08);
+  color: var(--sui-accent);
+  outline: none;
+}
+
+.sui-popover-menu__item--active {
+  background: rgba(var(--sui-accent-rgb), 0.15);
+  color: var(--sui-accent);
+}
+
+.sui-popover-menu__item-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--sui-accent);
+}
+
+.sui-popover-menu__item-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The muted second line (`PopoverMenuItem.description`). */
+.sui-popover-menu__item-description {
+  display: block;
+  margin-top: 2px;
+  color: var(--sui-text-muted);
+  font-size: 11.5px;
+  white-space: normal;
+  max-width: 280px;
+}
+
+/* A row the reader cannot choose now (`disabled`): the label grays, the row
+   takes no hover tint, and the cursor is not a hand. The description stays
+   legible, because it says why. */
+.sui-popover-menu__item--disabled,
+.sui-popover-menu__item--disabled:hover,
+.sui-popover-menu__item--disabled:focus-visible {
+  background: transparent;
+  color: var(--sui-text-muted);
+  cursor: default;
+}
+
+/* A group heading over a run of items (`PopoverMenuItem.group`). */
+.sui-popover-menu__group {
+  padding: 8px 12px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sui-text-muted);
+  list-style: none;
+}
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   Every control in the page-controls row has ONE height, the small button's
+   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
+   Width stays each control's own. SubHeader owns no CSS, so each component
+   states its own rule here. Outside a sub-header nothing changes. */
+[data-sub-header] .sui-popover-menu__trigger {
+  box-sizing: border-box;
+  height: var(--sui-small-control-height, 28px);
+  padding-block: 0;
+  font-size: 12px;
+  border-radius: var(--sui-radius-md, 8px);
+}
 .surface {
   border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
   background: var(--surface-bg, var(--sui-bg-secondary, #0d1a2a));
@@ -3966,237 +4197,6 @@ a.status-badge--link:hover {
   opacity: 0.5;
   cursor: default;
   border-bottom-color: transparent;
-}
-/* ============================================
-   PopoverMenu — Atomic Primitive (Depth 1)
-   Self-contained: trigger button + positioned dropdown.
-   Does not depend on classes from other components.
-   ============================================ */
-.sui-popover-menu {
-  position: relative;
-  display: inline-block;
-}
-
-/* ---- Trigger button ---- */
-.sui-popover-menu__trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--sui-radius-md, 4px);
-  color: var(--sui-text-primary);
-  font-family: var(--sui-font-family);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-  white-space: nowrap;
-}
-
-.sui-popover-menu__trigger--sm {
-  padding: 6px 12px;
-  gap: 6px;
-}
-
-.sui-popover-menu__trigger:hover:not(:disabled) {
-  background: rgba(var(--sui-accent-rgb), 0.08);
-  border-color: transparent;
-  color: var(--sui-accent);
-}
-
-/* triggerStyle="outlined": the border and face of a plain SmallButton, so the
-   drop-down matches the bordered buttons beside it. */
-.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
-  background: var(--sui-bg-elevated);
-  border-color: var(--sui-border);
-  border-radius: var(--sui-radius-sm, 4px);
-}
-
-.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
-  border-color: var(--sui-accent);
-}
-
-.sui-popover-menu__trigger:focus-visible {
-  outline: none;
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 0 2px rgba(var(--sui-accent-rgb), 0.25);
-}
-
-.sui-popover-menu__trigger:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-/* triggerStyle="nav": drawn as a NavLink (NavLink.css), so a drop-down
-   sits in a nav bar beside plain links. */
-.sui-popover-menu__trigger--nav {
-  padding: 0.5rem 1rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  color: var(--sui-text-secondary);
-  font-size: 0.9rem;
-  font-weight: 400;
-}
-.sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active {
-  color: var(--sui-accent);
-  font-weight: 600;
-  border-bottom-color: var(--sui-accent);
-}
-
-.sui-popover-menu__trigger-content {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.sui-popover-menu__caret {
-  display: inline-flex;
-  align-items: center;
-  transition: transform 0.15s ease;
-}
-
-.sui-popover-menu--open .sui-popover-menu__caret {
-  transform: rotate(180deg);
-}
-
-/* A non-chevron caret (a hamburger) does not turn over. */
-.sui-popover-menu--open .sui-popover-menu__caret--still {
-  transform: none;
-}
-
-/* ---- Menu panel ----
-   Portaled to document.body (see PopoverMenu.tsx) so no ancestor's overflow
-   can clip it. Positioned via inline `position: fixed` + measured top/left/right
-   coordinates from the trigger; the component sets those inline. Alignment is
-   likewise handled inline (right vs left edge), so there are no
-   `--align-*` positioning rules here — the panel is no longer a descendant of
-   the `.sui-popover-menu` container once portaled. Colors stay token-driven. */
-.sui-popover-menu__panel {
-  position: fixed;
-  min-width: 140px;
-  /* Above the modal overlay (1000): the panel portals to <body> beside it.
-     The same 1100 as Tooltip, PopoverField and PickCountPopover. */
-  z-index: 1100;
-  margin: 0;
-  padding: 4px 0;
-  list-style: none;
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md, 4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* ---- Optional non-interactive header (e.g. account email) ---- */
-.sui-popover-menu__header {
-  padding: 6px 16px 8px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--sui-border);
-  color: var(--sui-text-muted);
-  font-size: 12px;
-  line-height: 1.3;
-  white-space: nowrap;
-  cursor: default;
-}
-
-/* ---- Optional non-interactive footer (e.g. an app's version line) ---- */
-.sui-popover-menu__footer {
-  padding: 8px 16px 6px;
-  margin-top: 4px;
-  border-top: 1px solid var(--sui-border);
-  color: var(--sui-text-muted);
-  font-size: 12px;
-  line-height: 1.3;
-  white-space: nowrap;
-  cursor: default;
-}
-
-/* ---- Menu items ---- */
-.sui-popover-menu__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  color: var(--sui-text-primary);
-  font-size: 13px;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-
-.sui-popover-menu__item:hover,
-.sui-popover-menu__item:focus-visible {
-  background: rgba(var(--sui-accent-rgb), 0.08);
-  color: var(--sui-accent);
-  outline: none;
-}
-
-.sui-popover-menu__item--active {
-  background: rgba(var(--sui-accent-rgb), 0.15);
-  color: var(--sui-accent);
-}
-
-.sui-popover-menu__item-icon {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  color: var(--sui-accent);
-}
-
-.sui-popover-menu__item-label {
-  flex: 1;
-  min-width: 0;
-}
-
-/* The muted second line (`PopoverMenuItem.description`). */
-.sui-popover-menu__item-description {
-  display: block;
-  margin-top: 2px;
-  color: var(--sui-text-muted);
-  font-size: 11.5px;
-  white-space: normal;
-  max-width: 280px;
-}
-
-/* A row the reader cannot choose now (`disabled`): the label grays, the row
-   takes no hover tint, and the cursor is not a hand. The description stays
-   legible, because it says why. */
-.sui-popover-menu__item--disabled,
-.sui-popover-menu__item--disabled:hover,
-.sui-popover-menu__item--disabled:focus-visible {
-  background: transparent;
-  color: var(--sui-text-muted);
-  cursor: default;
-}
-
-/* A group heading over a run of items (`PopoverMenuItem.group`). */
-.sui-popover-menu__group {
-  padding: 8px 12px 4px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--sui-text-muted);
-  list-style: none;
-}
-
-/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
-   Every control in the page-controls row has ONE height, the small button's
-   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
-   Width stays each control's own. SubHeader owns no CSS, so each component
-   states its own rule here. Outside a sub-header nothing changes. */
-[data-sub-header] .sui-popover-menu__trigger {
-  box-sizing: border-box;
-  height: var(--sui-small-control-height, 28px);
-  padding-block: 0;
-  font-size: 12px;
-  border-radius: var(--sui-radius-md, 8px);
 }
 /* ============================================
  * ParticipantAvatar — circular avatar with
@@ -10749,6 +10749,103 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-size: 0.75rem;
   color: var(--sui-warning);
   white-space: nowrap;
+}
+/* GaugeTilesPanel: tall = tiles above and below the gauge; wide = gauge on the
+   left under the title, tiles stacked on the right at even heights. The panel
+   is a size container, so the choice follows its own box, not the window. */
+.sui-gauge-tiles {
+  container-type: size;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: var(--sui-space-2);
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md);
+  background: var(--sui-bg-secondary);
+}
+
+.sui-gauge-tiles__grid {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  gap: var(--sui-space-2);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head"
+    "top"
+    "gauge"
+    "bottom";
+}
+
+/* Tall: the two wrappers dissolve and their children take the grid's areas. */
+.sui-gauge-tiles__main,
+.sui-gauge-tiles__tiles {
+  display: contents;
+}
+
+.sui-gauge-tiles__head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.sui-gauge-tiles__gauge {
+  grid-area: gauge;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sui-gauge-tiles__top {
+  grid-area: top;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sui-gauge-tiles__bottom {
+  grid-area: bottom;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@container (orientation: landscape) {
+  .sui-gauge-tiles__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "main tiles";
+  }
+
+  .sui-gauge-tiles__main,
+  .sui-gauge-tiles__tiles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sui-space-2);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .sui-gauge-tiles__main {
+    grid-area: main;
+  }
+
+  .sui-gauge-tiles__tiles {
+    grid-area: tiles;
+  }
+
+  .sui-gauge-tiles__gauge {
+    flex: 1 1 0;
+  }
+
+  .sui-gauge-tiles__top,
+  .sui-gauge-tiles__bottom {
+    flex: 1 1 0;
+    min-height: 0;
+  }
 }
 /* ============================================
    GapCell — structural geometry for the count + %/bar stack. Severity color
@@ -20037,6 +20134,48 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-weight: 500;
   line-height: 16px;
   white-space: nowrap;
+}
+/* BoardGrid: three regions, one page, rearranged at 1600px (see BoardGrid.tsx). */
+.sui-board-grid {
+  display: grid;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  gap: var(--sui-space-2);
+  grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 36fr) minmax(0, 64fr);
+  grid-template-areas:
+    "rail charts"
+    "side charts";
+}
+
+.sui-board-grid__cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sui-board-grid__cell--side {
+  grid-area: side;
+}
+
+.sui-board-grid__cell--charts {
+  grid-area: charts;
+}
+
+.sui-board-grid__cell--rail {
+  grid-area: rail;
+}
+
+@media (min-width: 1600px) {
+  .sui-board-grid {
+    grid-template-columns: minmax(340px, 410px) minmax(0, 1fr) minmax(220px, 250px);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "side charts rail";
+  }
 }
 /* ScenarioDot — a small circular scenario-identity marker. The colour is the
    scenario's accent (set inline by the consumer); this file owns only the

@@ -2297,7 +2297,7 @@ export interface TimelineBarProps {
   bandY?: { anchor: "top"; } | { anchor: "bottom"; } | { anchor: "margin-bottom"; gapPx?: number | undefined; } | { y: number; };
   label?: string;
   rotateLabel?: boolean;
-  labelAlign?: "center" | "top" | "bottom";
+  labelAlign?: "top" | "bottom" | "center";
   segmentStroke?: string;
   segmentStrokeWidth?: number;
   onBarClick?: (item: T, event: PointerEvent) => void;
@@ -2415,7 +2415,7 @@ export interface DenseTimelineBarProps {
   hoveredIds?: null | ReadonlySet<Id>;
   highlightedState?: null | string;
   rotateLabel?: boolean;
-  labelAlign?: "center" | "top" | "bottom";
+  labelAlign?: "top" | "bottom" | "center";
   onBarClick?: (item: TimelineBarDatum, event: PointerEvent) => void;
   onBarHover?: (item: TimelineBarDatum | null, event: PointerEvent) => void;
 }
@@ -3914,7 +3914,7 @@ export interface LongTextCellProps {
   expandable?: boolean;
   clampLines?: number;
   reveal?: "inline" | "tooltip";
-  tooltipPlacement?: "left" | "right" | "top" | "bottom";
+  tooltipPlacement?: "top" | "bottom" | "left" | "right";
   value: null | string;
   row?: unknown;
 }
@@ -4685,7 +4685,7 @@ export interface TooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "legend" | "view" | "mask" | "summary" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "head" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "legend" | "view" | "mask" | "summary" | "head" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   id?: string;
   disabled?: boolean;
 }
@@ -4695,7 +4695,7 @@ export interface PopoverTooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "legend" | "view" | "mask" | "summary" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "head" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "legend" | "view" | "mask" | "summary" | "head" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   contentClass?: string;
   closeDelay?: number;
   id?: string;
@@ -6598,6 +6598,7 @@ export interface StackedChartFrameProps {
   split?: StackedSplit;
   weights?: readonly [number, number];
   lower?: StackedLower;
+  panelControls?: boolean;
 }
 export declare const StackedChartFrame: (props: StackedChartFrameProps) => ReactElement;
 
@@ -6631,6 +6632,7 @@ export interface TabTrayProps {
   "aria-label"?: string;
   value: string;
   placement?: "top" | "bottom";
+  overflow?: boolean;
   lead?: readonly TabTrayTab[];
   summary?: ReactNode;
   bleed?: boolean;
@@ -6674,3 +6676,26 @@ export interface MonthHeatCalendarProps {
   onDayClick?: (iso: string) => void;
 }
 export declare const MonthHeatCalendar: (props: MonthHeatCalendarProps) => ReactElement;
+
+export interface ScenarioBoardGridProps {
+  rail: ReactNode;
+  side: ReactNode;
+  charts: ReactNode;
+}
+export declare const ScenarioBoardGrid: (props: ScenarioBoardGridProps) => ReactElement;
+
+export interface SlopeTilesPanelProps {
+  title: ReactNode;
+  gauge: ReactNode;
+  top: ReactNode;
+  bottom: ReactNode;
+}
+export declare const SlopeTilesPanel: (props: SlopeTilesPanelProps) => ReactElement;
+
+export interface CardGaugeTilesLayoutProps {
+  gauge: ReactNode;
+  top: ReactNode;
+  bottom: ReactNode;
+  head: ReactNode;
+}
+export declare const CardGaugeTilesLayout: (props: CardGaugeTilesLayoutProps) => ReactElement;

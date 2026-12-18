@@ -10,6 +10,7 @@ export interface TabTrayProps {
   "aria-label"?: string;
   value: string;
   placement?: "top" | "bottom";
+  overflow?: boolean;
   lead?: readonly TabTrayTab[];
   summary?: ReactNode;
   bleed?: boolean;

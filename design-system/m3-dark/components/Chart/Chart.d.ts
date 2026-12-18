@@ -292,7 +292,7 @@ export interface TimelineBarProps {
   bandY?: { anchor: "top"; } | { anchor: "bottom"; } | { anchor: "margin-bottom"; gapPx?: number | undefined; } | { y: number; };
   label?: string;
   rotateLabel?: boolean;
-  labelAlign?: "center" | "top" | "bottom";
+  labelAlign?: "top" | "bottom" | "center";
   segmentStroke?: string;
   segmentStrokeWidth?: number;
   onBarClick?: (item: T, event: PointerEvent) => void;
@@ -410,7 +410,7 @@ export interface DenseTimelineBarProps {
   hoveredIds?: null | ReadonlySet<Id>;
   highlightedState?: null | string;
   rotateLabel?: boolean;
-  labelAlign?: "center" | "top" | "bottom";
+  labelAlign?: "top" | "bottom" | "center";
   onBarClick?: (item: TimelineBarDatum, event: PointerEvent) => void;
   onBarHover?: (item: TimelineBarDatum | null, event: PointerEvent) => void;
 }

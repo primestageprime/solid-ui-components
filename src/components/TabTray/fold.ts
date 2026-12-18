@@ -43,4 +43,4 @@ export function tabTrayVisible(input: TabTrayFoldInput): readonly number[] | nul
 }
 
 /** Width held back for the "+N" trigger, px. */
-export const TAB_TRAY_MORE_RESERVE_PX = 56;
+export const TAB_TRAY_MORE_RESERVE_PX = 72;
