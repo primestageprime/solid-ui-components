@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { THEMES } from "../manifest";
+import { TREATMENT_TOKENS } from "../treatment";
 
 // The contract: every theme MUST declare these. Custom properties not in this
 // list are theme-specific and not required of every theme.
@@ -65,6 +66,8 @@ const REQUIRED_TOKENS: readonly string[] = [
   "--status-missing",
   // Chart chrome (in-plot axis/tick/label colour, distinct from --sui-text-muted)
   "--sui-chart-tick-color",
+  // Treatment: how surfaces are drawn (treatment.ts)
+  ...TREATMENT_TOKENS,
 ];
 
 // Themes to validate — derived from the manifest so a newly registered theme

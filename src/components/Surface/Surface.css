@@ -23,6 +23,25 @@
   border-radius: 8px;
 }
 
+/* A board panel: the theme's treatment (treatment.ts) in place of the radius
+   scale. After the radius rules, so it wins on source order. */
+.surface--panel {
+  border-width: var(--sui-panel-border-width);
+  border-radius: var(--sui-panel-radius);
+  background: var(--surface-bg, var(--sui-panel-bg));
+}
+
+/* A panel of a scope (an open tab): the scope's colour is its outline, and a
+   share of its fill. A theme with a 0% share keeps the plain panel fill. */
+.surface--panel.surface--scoped {
+  border-color: var(--surface-scope);
+  background: color-mix(
+    in srgb,
+    var(--surface-scope) var(--sui-panel-scope-share),
+    var(--sui-panel-bg)
+  );
+}
+
 /* Layout (direction/align/gap) is delegated to a composed Stack/Row in
    Surface.tsx — Surface owns no flex/gap/align-items geometry (layout-purity).
    The surface--dir-/align-/gap- classes remain as inert back-compat hooks. The

@@ -110,7 +110,7 @@ Bronze Dark Theme — Dark, Serif, Friendly. The night-mode twin of Bronze. Same
 
 ### Rules this theme overrides
 
-No component rules. The components take this theme from its tokens alone.
+Component rules (the theme restyles these families beyond their tokens): `:root` (1).
 Page-level rules: `*` (7), `body` (1).
 
 Other themes: [Default](../default/README.md), [HUD](../hud/README.md), [Bronze](../bronze/README.md), [Colorblind-safe](../colorblind/README.md), [Material 3](../m3-light/README.md), [Material 3 (dark)](../m3-dark/README.md).

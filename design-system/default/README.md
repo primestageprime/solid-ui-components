@@ -110,7 +110,7 @@ Default Theme — Clean/Standard Tokens. Declares the --sui-* token contract. Th
 
 ### Rules this theme overrides
 
-No component rules. The components take this theme from its tokens alone.
+Component rules (the theme restyles these families beyond their tokens): `:root` (1).
 
 
 Other themes: [HUD](../hud/README.md), [Bronze](../bronze/README.md), [Bronze (dark)](../bronze-dark/README.md), [Colorblind-safe](../colorblind/README.md), [Material 3](../m3-light/README.md), [Material 3 (dark)](../m3-dark/README.md).

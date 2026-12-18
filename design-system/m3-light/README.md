@@ -120,6 +120,27 @@ Other themes: [Default](../default/README.md), [HUD](../hud/README.md), [Bronze]
 The generator leaves these out. It never invents a value.
 
 - **Theme variables the token format cannot hold.** `components/bundle.css` still declares each one:
+  - `--sui-panel-radius`: references --sui-radius-xl, which is not a colour.
+  - `--sui-panel-border-width`: value has no place in the token format.
+  - `--sui-panel-scope-share`: value has no place in the token format.
+  - `--sui-tile-radius`: value has no place in the token format.
+  - `--sui-tile-border-width`: value has no place in the token format.
+  - `--sui-label-transform`: value has no place in the token format.
+  - `--sui-label-tracking`: value has no place in the token format.
+  - `--sui-display-weight`: value has no place in the token format.
+  - `--sui-display-stretch`: value has no place in the token format.
+  - `--sui-tab-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-tab-foot-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-tab-height`: value has no place in the token format.
+  - `--sui-tab-border-width`: value has no place in the token format.
+  - `--sui-tab-line`: value has no place in the token format.
+  - `--sui-tab-dot-radius`: value has no place in the token format.
+  - `--sui-tab-scope-share`: value has no place in the token format.
+  - `--sui-tray-radius`: references --sui-radius-xl, which is not a colour.
+  - `--sui-tray-scope-share`: value has no place in the token format.
+  - `--sui-gauge-lit-alpha`: value has no place in the token format.
+  - `--sui-gauge-dim-alpha`: value has no place in the token format.
+  - `--sui-gauge-caution-dim-alpha`: value has no place in the token format.
   - `--sui-accent-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-danger-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.

@@ -64,7 +64,8 @@ export interface StackedLower {
   actions?: JSX.Element;
 }
 
-/** Two cards in place of one: each card's border colour (omitted = the surface's own). */
+/** Two cards in place of one: each card's scope colour (omitted = the surface's own): its
+ *  border, and in a theme that tints a scope (`--sui-panel-scope-share`) a share of its fill. */
 export interface StackedSplit {
   readonly upperBorder?: string;
   readonly lowerBorder?: string;
@@ -111,7 +112,7 @@ const Rule = createDivider({ spacing: "sm" });
 const cardFor = (height: NonNullable<StackedChartFrameProps["height"]>) =>
   createSurface({
     padding: "sm",
-    radius: "md",
+    panel: true,
     direction: "column",
     gap: "xs",
     style: {
@@ -141,15 +142,10 @@ const splitColumnFor = (height: NonNullable<StackedChartFrameProps["height"]>) =
       "min-height": "0",
     },
   });
-const splitCardFor = (
-  weight: number,
-  borderColor: string | undefined,
-  minimized = false,
-) =>
+const splitCardFor = (weight: number, minimized = false) =>
   createSurface({
-    ...(borderColor === undefined ? {} : { borderColor }),
     padding: "sm",
-    radius: "md",
+    panel: true,
     direction: "column",
     gap: "xs",
     style: minimized
@@ -197,8 +193,8 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const SplitColumn = createMemo(() => splitColumnFor(height()));
   const upperBorder = createMemo(() => props.split?.upperBorder);
   const lowerBorder = createMemo(() => props.split?.lowerBorder);
-  const UpperCard = createMemo(() => splitCardFor(props.weights[0], upperBorder()));
-  const LowerCard = createMemo(() => splitCardFor(lowerWeight(), lowerBorder()));
+  const UpperCard = createMemo(() => splitCardFor(props.weights[0]));
+  const LowerCard = createMemo(() => splitCardFor(lowerWeight()));
 
   // PANEL CONTROLS: which card is full screen, and which are minimized.
   const panels = createMemo(() => split() && props.panelControls === true);
@@ -222,10 +218,10 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const upperMin = createMemo(() => isMin("upper"));
   const lowerMin = createMemo(() => isMin("lower"));
   const UpperPanelCard = createMemo(() =>
-    splitCardFor(props.weights[0], upperBorder(), upperMin() && full() === null),
+    splitCardFor(props.weights[0], upperMin() && full() === null),
   );
   const LowerPanelCard = createMemo(() =>
-    splitCardFor(lowerWeight(), lowerBorder(), lowerMin() && full() === null),
+    splitCardFor(lowerWeight(), lowerMin() && full() === null),
   );
   const panelButtons = (p: StackedPanel): JSX.Element => {
     const isFull = () => full() === p;
@@ -304,6 +300,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
     <Dynamic component={SplitColumn()} data-stacked-chart-frame="" data-stacked-split="">
       <Dynamic
         component={UpperCard()}
+        scope={upperBorder()}
         data-stacked-card="upper"
       >
         {upperHeader()}
@@ -313,6 +310,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       </Dynamic>
       <Dynamic
         component={LowerCard()}
+        scope={lowerBorder()}
         data-stacked-card="lower"
       >
         {lowerHeader(lower)}
@@ -330,6 +328,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       <Show when={full() !== "lower"}>
         <Dynamic
           component={UpperPanelCard()}
+          scope={upperBorder()}
           data-stacked-card="upper"
           data-stacked-minimized={upperMin() && full() === null ? "" : undefined}
         >
@@ -344,6 +343,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       <Show when={full() !== "upper"}>
         <Dynamic
           component={LowerPanelCard()}
+          scope={lowerBorder()}
           data-stacked-card="lower"
           data-stacked-minimized={lowerMin() && full() === null ? "" : undefined}
         >

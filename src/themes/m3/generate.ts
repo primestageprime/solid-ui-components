@@ -37,6 +37,7 @@ import {
   roleToken,
 } from "./roles";
 import type { Hex, M3ThemeSpec } from "./specs";
+import { M3_TREATMENT } from "../treatment";
 
 type Argb = number;
 type Roles = Readonly<Record<M3RoleKey, Argb>>;
@@ -221,6 +222,11 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
     {
       title: "M3 shape scale",
       decls: map(([n, v]) => decl(n, v), Object.entries(M3_SHAPE)),
+    },
+    {
+      title: "Treatment: how surfaces are drawn",
+      note: "src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines.",
+      decls: map(([n, v]) => decl(n, v), Object.entries(M3_TREATMENT)),
     },
     {
       title: "Legacy names: surfaces and text, as roles",

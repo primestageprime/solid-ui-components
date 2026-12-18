@@ -189,3 +189,32 @@ body {
   --sui-series-7: #868604;
   --sui-series-8: #ca488f;
 }
+
+/* ---- Treatment: how surfaces are drawn (src/themes/treatment.ts, LEGACY_TREATMENT) ---- */
+:root {
+  --sui-panel-bg: var(--sui-bg-secondary);
+  --sui-panel-radius: 8px;
+  --sui-panel-border-width: 1px;
+  --sui-panel-scope-share: 0%;
+  --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
+  --sui-tile-radius: 6px;
+  --sui-tile-border-width: 1px;
+  --sui-label-transform: uppercase;
+  --sui-label-tracking: 0.5px;
+  --sui-display-weight: 600;
+  --sui-display-stretch: 100%;
+  --sui-tab-radius: 8px;
+  --sui-tab-foot-radius: 0px;
+  --sui-tab-height: 40px;
+  --sui-tab-border-width: 1px;
+  --sui-tab-line: 2px;
+  --sui-tab-dot-radius: 2px;
+  --sui-tab-scope-share: 13%;
+  --sui-tab-scope-ground: var(--sui-bg-primary);
+  --sui-tray-radius: 0px;
+  --sui-tray-scope-share: 13%;
+  --sui-tray-scope-ground: var(--sui-bg-primary);
+  --sui-gauge-lit-alpha: 0.85;
+  --sui-gauge-dim-alpha: 0.14;
+  --sui-gauge-caution-dim-alpha: 0.4;
+}

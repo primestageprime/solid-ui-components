@@ -70,16 +70,18 @@ export interface TabTrayTab {
 	color: string;
 }
 
-/** The tray tint for a colour: the same value as the active tab's fill. Exported so
- *  a pinned element inside the tray (a sticky header) can paint the tray's own colour. */
+/** The tray tint for a colour: the theme's share of it over the tray's ground
+ *  (`--sui-tray-scope-*`; the same value as the open tab's fill in the folder-tab
+ *  themes). Exported so a pinned element inside the tray (a sticky header) can
+ *  paint the tray's own colour. */
 export const trayTint = (color: string): string =>
-	`color-mix(in srgb, ${color} 13%, var(--sui-bg-primary))`;
+	`color-mix(in srgb, ${color} var(--sui-tray-scope-share), var(--sui-tray-scope-ground))`;
 
 // AppMain padded is 16px 20px (Layout.css); bleed cancels it.
 const BAR_STYLE: JSX.CSSProperties = {
 	height: `${TAB_TRAY_BAR_HEIGHT}px`,
 	"box-sizing": "border-box",
-	"border-width": "0 0 1px 0",
+	"border-width": "0 0 var(--sui-tab-border-width) 0",
 	"white-space": "nowrap",
 	"flex-shrink": "0",
 };
@@ -88,9 +90,14 @@ const BLEED_BAR_STYLE: JSX.CSSProperties = {
 	margin: "0 -20px",
 	padding: "0 20px",
 };
+// The tray's corner is the theme's (`--sui-tray-radius`); a rounded tray stands
+// a quarter of its radius off the bar and keeps its content half a radius in.
 const TRAY_STYLE: JSX.CSSProperties = {
 	border: "0",
-	"padding-top": "var(--sui-space-3)",
+	"border-radius": "var(--sui-tray-radius)",
+	"margin-top": "calc(var(--sui-tray-radius) / 4)",
+	padding:
+		"var(--sui-space-3) calc(var(--sui-tray-radius) / 2) calc(var(--sui-tray-radius) / 2)",
 	flex: "1 1 auto",
 	"min-height": "0",
 };

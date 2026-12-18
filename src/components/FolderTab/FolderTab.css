@@ -5,13 +5,17 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  height: 40px;
-  margin: 0 2px 0 0;
+  /* The theme's tab treatment (treatment.ts): a folder tab, or a chip centred
+     on the 40px bar. */
+  height: var(--sui-tab-height);
+  margin: calc((40px - var(--sui-tab-height)) / 2) 2px
+    calc((40px - var(--sui-tab-height)) / 2) 0;
   padding: 0 12px;
-  border: 1px solid transparent;
-  border-top: 0;
-  border-bottom: 0;
-  border-radius: 8px 8px 0 0;
+  border: 0 solid transparent;
+  border-left-width: var(--sui-tab-border-width);
+  border-right-width: var(--sui-tab-border-width);
+  border-radius: var(--sui-tab-radius) var(--sui-tab-radius)
+    var(--sui-tab-foot-radius) var(--sui-tab-foot-radius);
   background: transparent;
   color: var(--sui-text-muted);
   font: inherit;
@@ -37,14 +41,13 @@
    lines END ON that line, the top of the tray (owner, 2026-12-09). */
 .sui-folder-tab--active {
   position: relative;
-  height: 40px;
   border-color: var(--sui-folder-tab-color);
   background: color-mix(
     in srgb,
-    var(--sui-folder-tab-color) 13%,
-    var(--sui-bg-primary)
+    var(--sui-folder-tab-color) var(--sui-tab-scope-share),
+    var(--sui-tab-scope-ground)
   );
-  box-shadow: inset 0 2px 0 var(--sui-folder-tab-color);
+  box-shadow: inset 0 var(--sui-tab-line) 0 var(--sui-folder-tab-color);
   color: var(--sui-text-primary);
   cursor: default;
 }
@@ -54,13 +57,14 @@
    line; the card's ground as its fill. It rises 1px over the card's bottom
    border, so that border breaks where the tab opens (owner, 2026-12-16). */
 .sui-folder-tab--opens-up {
-  border-radius: 0 0 8px 8px;
+  border-radius: var(--sui-tab-foot-radius) var(--sui-tab-foot-radius)
+    var(--sui-tab-radius) var(--sui-tab-radius);
 }
 
 .sui-folder-tab--opens-up.sui-folder-tab--active {
   z-index: 1;
   margin-top: -1px;
-  border-bottom: 1px solid var(--sui-folder-tab-color);
+  border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color);
   background: var(--sui-bg-secondary);
   box-shadow: none;
 }
@@ -69,6 +73,6 @@
   width: 9px;
   height: 9px;
   margin-right: 7px;
-  border-radius: 2px;
+  border-radius: var(--sui-tab-dot-radius);
   background: var(--sui-folder-tab-color);
 }

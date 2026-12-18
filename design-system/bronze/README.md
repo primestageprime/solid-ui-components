@@ -110,7 +110,7 @@ Bronze Theme — Light, Serif, Friendly. Lora for prose, Inter for utility text 
 
 ### Rules this theme overrides
 
-Component rules (the theme restyles these families beyond their tokens): `.sui-btn` (5), `.sui-dag` (4), `.sui-panel` (3).
+Component rules (the theme restyles these families beyond their tokens): `.sui-btn` (5), `.sui-dag` (4), `.sui-panel` (3), `:root` (1).
 Page-level rules: `*` (7), `body` (1).
 
 Other themes: [Default](../default/README.md), [HUD](../hud/README.md), [Bronze (dark)](../bronze-dark/README.md), [Colorblind-safe](../colorblind/README.md), [Material 3](../m3-light/README.md), [Material 3 (dark)](../m3-dark/README.md).

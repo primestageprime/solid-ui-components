@@ -1107,6 +1107,7 @@ export interface CardSurfaceProps {
   id?: string;
   style?: CSSProperties;
   onClick?: (event: MouseEvent) => void;
+  scope?: string;
   edgeColor?: string;
   active?: boolean;
 }
