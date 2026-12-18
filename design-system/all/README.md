@@ -72,7 +72,7 @@ A design shows what SUI can build today and names what it cannot. Each gap a des
 
 ## Switching themes
 
-This design system holds all 5 SUI themes. `components/bundle.css` keys each one to the `data-theme` attribute on `<html>`. With no attribute, the page shows Default.
+This design system holds all 7 SUI themes. `components/bundle.css` keys each one to the `data-theme` attribute on `<html>`. With no attribute, the page shows Default.
 
 | `data-theme` | Theme | Mode | What it is |
 | --- | --- | --- | --- |
@@ -81,6 +81,8 @@ This design system holds all 5 SUI themes. `components/bundle.css` keys each one
 | `bronze` | Bronze | light | Bronze Theme — Light, Serif, Friendly |
 | `bronze-dark` | Bronze (dark) | dark | Bronze Dark Theme — Dark, Serif, Friendly |
 | `colorblind` | Colorblind-safe | dark | Colorblind-Safe Theme — red/green deuteranopia & protanopia friendly |
+| `m3-light` | Material 3 | light | Material 3 Theme — M3 colour roles from seed #6750a4 |
+| `m3-dark` | Material 3 (dark) | dark | Material 3 (dark) Theme — M3 colour roles from seed #6750a4 |
 
 **In a Claude Design canvas.** The canvas's Theme tab does not switch SUI themes: it rewrites colour values in the artboard markup, and SUI components take their colours from `bundle.css`. To let a prototype switch, set the attribute from the artboard's own logic. For example, put a `SUI.SegmentedControl` with one option per theme in the artboard, and in its handler run `document.documentElement.dataset.theme = value`. Give the plain markup around the components `var(--sui-*)` colours, never fixed values, so it follows the switch too.
 
