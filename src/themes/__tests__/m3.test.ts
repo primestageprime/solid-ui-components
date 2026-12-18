@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { find } from "../../fn";
 import { THEMES } from "../manifest";
 import { generateTheme } from "../m3/generate";
 import { M3_ROLE_TOKENS } from "../m3/roles";
@@ -29,7 +30,7 @@ describe.each(M3_THEMES)("M3 theme $id", (spec) => {
   });
 
   it("is registered in the manifest with its record's mode", () => {
-    const entry = Object.values(THEMES).find((t) => t.id === spec.id);
+    const entry = find((t) => t.id === spec.id, Object.values(THEMES));
     expect(entry?.mode).toBe(spec.mode);
   });
 

@@ -12,6 +12,7 @@
 // ============================================
 
 import { MaterialDynamicColors } from "@material/material-color-utilities";
+import { map } from "../../fn";
 
 /** A role's camelCase key on `MaterialDynamicColors`. */
 export type M3RoleKey =
@@ -99,7 +100,7 @@ export const roleToken = (key: M3RoleKey): string =>
   `--sui-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
 
 /** Every role's token name: the M3 half of the contract. */
-export const M3_ROLE_TOKENS: readonly string[] = M3_ROLE_KEYS.map(roleToken);
+export const M3_ROLE_TOKENS: readonly string[] = map(roleToken, M3_ROLE_KEYS);
 
 /** The library's dynamic colour for a role. */
 export const dynamicColorOf = (key: M3RoleKey) => MaterialDynamicColors[key];

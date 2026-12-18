@@ -28,6 +28,7 @@ import {
   hexFromArgb,
   redFromArgb,
 } from "@material/material-color-utilities";
+import { every, filter, find, flatMap, join, map, pipe } from "../../fn";
 import {
   M3_ROLE_KEYS,
   M3_SHAPE,
@@ -89,12 +90,12 @@ const fitTone = (
   surfaces: readonly Argb[],
   min: number,
 ): Argb => {
-  const tones = Array.from({ length: 101 }, (_, i) =>
-    dark ? start + i : start - i,
-  ).filter((t) => t >= 0 && t <= 100);
-  const fit = tones
-    .map((t) => palette.tone(t))
-    .find((c) => surfaces.every((s) => ratio(c, s) >= min));
+  const fit = pipe(
+    Array.from({ length: 101 }, (_, i) => (dark ? start + i : start - i)),
+    filter((t: number) => t >= 0 && t <= 100),
+    map((t: number) => palette.tone(t)),
+    find((c: Argb) => every((s: Argb) => ratio(c, s) >= min, surfaces)),
+  );
   if (fit === undefined) {
     throw new Error(`no tone clears ${min}:1 on every surface`);
   }
@@ -114,7 +115,7 @@ const schemeOf = (spec: M3ThemeSpec): SchemeTonalSpot =>
 
 const rolesOf = (scheme: SchemeTonalSpot): Roles =>
   Object.fromEntries(
-    M3_ROLE_KEYS.map((k) => [k, dynamicColorOf(k).getArgb(scheme)]),
+    map((k) => [k, dynamicColorOf(k).getArgb(scheme)], M3_ROLE_KEYS),
   ) as Roles;
 
 /** Text floor with a margin over WCAG AA's 4.5, for rounding to 8 bits. */
@@ -176,14 +177,16 @@ const paletteOf = (spec: M3ThemeSpec) => {
       danger: custom(s.colorblind.danger, false).color,
       warning: custom(s.colorblind.warning, false).color,
     },
-    series: s.series.map((src) =>
-      fitTone(
-        TonalPalette.fromInt(argbFromHex(src)),
-        dark ? SERIES_TONE.dark : SERIES_TONE.light,
-        dark,
-        surfaces,
-        MARK_MIN,
-      ),
+    series: map(
+      (src) =>
+        fitTone(
+          TonalPalette.fromInt(argbFromHex(src)),
+          dark ? SERIES_TONE.dark : SERIES_TONE.light,
+          dark,
+          surfaces,
+          MARK_MIN,
+        ),
+      s.series,
     ),
     // The text-safe accent, and the filled button's hover. It is read as
     // text on the baseline's 8-12% primary washes, so it is fitted on those,
@@ -192,7 +195,7 @@ const paletteOf = (spec: M3ThemeSpec) => {
       scheme.primaryPalette,
       Hct.fromInt(roles.primary).tone + (dark ? HOVER_STEP : -HOVER_STEP),
       dark,
-      surfaces.flatMap((s) => [s, layer(s, roles.primary, PRIMARY_WASH)]),
+      flatMap((s) => [s, layer(s, roles.primary, PRIMARY_WASH)], surfaces),
       TEXT_MIN,
     ),
   };
@@ -213,11 +216,11 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
     {
       title: "M3 colour roles",
       note: "The contract. Names: m3.material.io/styles/color/roles.",
-      decls: M3_ROLE_KEYS.map((k) => decl(roleToken(k), hex(r[k]))),
+      decls: map((k) => decl(roleToken(k), hex(r[k])), M3_ROLE_KEYS),
     },
     {
       title: "M3 shape scale",
-      decls: Object.entries(M3_SHAPE).map(([n, v]) => decl(n, v)),
+      decls: map(([n, v]) => decl(n, v), Object.entries(M3_SHAPE)),
     },
     {
       title: "Legacy names: surfaces and text, as roles",
@@ -267,10 +270,13 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
     {
       title: "Colorblind modifier hooks",
       note: "Okabe-Ito sources, not harmonized; tone fitted like the custom colours.",
-      decls: (["danger", "success", "warning"] as const).flatMap((k) => [
-        decl(`--sui-cb-${k}`, hex(p.cb[k])),
-        decl(`--sui-cb-${k}-rgb`, triplet(p.cb[k])),
-      ]),
+      decls: flatMap(
+        (k) => [
+          decl(`--sui-cb-${k}`, hex(p.cb[k])),
+          decl(`--sui-cb-${k}-rgb`, triplet(p.cb[k])),
+        ],
+        ["danger", "success", "warning"] as const,
+      ),
     },
     {
       title: "Chart status colours",
@@ -284,7 +290,7 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
     {
       title: "Categorical series palette",
       note: "Fixed hues; tone fitted to clear 3.1:1 on every surface.",
-      decls: p.series.map((c, i) => decl(`--sui-series-${i + 1}`, hex(c))),
+      decls: map((c, i) => decl(`--sui-series-${i + 1}`, hex(c)), p.series),
     },
     {
       title: "Chart semantics",
@@ -296,8 +302,9 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
         decl("--chart-warmup-border", rgba(r.outline, 0.35)),
         decl("--chart-shutdown", rgba(r.outline, 0.14)),
         decl("--chart-shutdown-border", rgba(r.outline, 0.35)),
-        ...[1, 2, 3, 4, 5, 6].map((i) =>
-          decl(`--chart-series-${i}`, `var(--sui-series-${i})`),
+        ...map(
+          (i) => decl(`--chart-series-${i}`, `var(--sui-series-${i})`),
+          [1, 2, 3, 4, 5, 6],
         ),
       ],
     },
@@ -314,19 +321,22 @@ const CLIP: readonly Decl[] = [
   decl("--sui-clip-xl", "24px"),
 ];
 
-const SPACING: readonly Decl[] = [
-  ["0", "0"],
-  ["px", "1px"],
-  ["0-5", "2px"],
-  ["1", "4px"],
-  ["1-5", "6px"],
-  ["2", "8px"],
-  ["2-5", "10px"],
-  ["3", "12px"],
-  ["4", "16px"],
-  ["5", "20px"],
-  ["6", "24px"],
-].map(([k, v]) => decl(`--sui-space-${k}`, v));
+const SPACING: readonly Decl[] = map(
+  ([k, v]) => decl(`--sui-space-${k}`, v),
+  [
+    ["0", "0"],
+    ["px", "1px"],
+    ["0-5", "2px"],
+    ["1", "4px"],
+    ["1-5", "6px"],
+    ["2", "8px"],
+    ["2-5", "10px"],
+    ["3", "12px"],
+    ["4", "16px"],
+    ["5", "20px"],
+    ["6", "24px"],
+  ],
+);
 
 const TYPE: readonly Decl[] = [
   decl("--sui-font-family", '"Roboto Flex", Roboto, system-ui, sans-serif'),
@@ -391,15 +401,15 @@ body {
 }`;
 
 const renderSection = (s: Section): string =>
-  [
+  join("\n", [
     `  /* ---- ${s.title} ---- */`,
     ...(s.note ? [`  /* ${s.note} */`] : []),
-    ...s.decls.map((d) => `  ${d.name}: ${d.value};`),
-  ].join("\n");
+    ...map((d) => `  ${d.name}: ${d.value};`, s.decls),
+  ]);
 
 /** The stylesheet for one seed record. Pure: same record, same bytes. */
 export const generateTheme = (spec: M3ThemeSpec): string =>
-  [
+  join("\n", [
     header(spec),
     '@import "./_baseline.css";',
     `@import url("${FONTS}");`,
@@ -408,6 +418,6 @@ export const generateTheme = (spec: M3ThemeSpec): string =>
     "",
     `html {\n  color-scheme: ${spec.mode};\n}`,
     "",
-    `:root {\n${sectionsOf(spec).map(renderSection).join("\n\n")}\n}`,
+    `:root {\n${join("\n\n", map(renderSection, sectionsOf(spec)))}\n}`,
     "",
-  ].join("\n");
+  ]);
