@@ -1,0 +1,197 @@
+// The five other builders, as SUI parts over small mock models: each tab's
+// chart (SUI StackedTimelineChart) and its Changes panel (SUI cards, number
+// inputs, tabs, a toggle). Only Payroll is a working builder; these show the
+// real layout of the others. Loaded before app.js; exposes window.Builders.
+(() => {
+  const h = htm.bind(React.createElement);
+  const DAY = 86_400_000;
+  const season = (m) => [93, 90, 97, 103, 108, 110, 108, 106, 104, 100, 95, 92][m % 12];
+  const usd = (cents) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
+  const k = (cents) => {
+    const v = Math.abs(cents) / 100_000;
+    return v >= 1000 ? `$${Math.round(v / 10) / 100}M` : `$${v >= 100 ? Math.round(v) : Math.round(v * 10) / 10}k`;
+  };
+
+  /** Month starts (UTC ms) from `from` for `days` days. */
+  const monthStarts = (from, days) => {
+    const d0 = new Date(from);
+    const end = from + days * DAY;
+    return Array.from({ length: 30 }, (_, i) => Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + i, 1)).filter((t) => t >= from - 31 * DAY && t < end);
+  };
+
+  const MODELS = {
+    contracts: {
+      sub: "types",
+      types: [
+        { id: "svc", name: "Service agreements", per: 3, avg: 420_000 },
+        { id: "rep", name: "Repair jobs", per: 9, avg: 180_000 },
+        { id: "ins", name: "Installs", per: 2, avg: 1_150_000 },
+      ],
+    },
+    hourly: {
+      cap: 80,
+      services: [
+        { id: "calls", name: "Service calls", hours: 34, rate: 11_500 },
+        { id: "maint", name: "Maintenance visits", hours: 22, rate: 9_500 },
+        { id: "eng", name: "Engineering hours", hours: 12, rate: 16_000 },
+      ],
+    },
+    licenses: {
+      products: [
+        { id: "mon", name: "Remote monitoring", seats: 140, price: 1_900 },
+        { id: "app", name: "Customer app", seats: 60, price: 900 },
+      ],
+    },
+    divisions: {
+      list: [
+        { id: "res", name: "Residential", rev: 5_200_000, exp: 3_900_000 },
+        { id: "com", name: "Commercial", rev: 4_800_000, exp: 4_100_000 },
+        { id: "plans", name: "Service plans", rev: 1_800_000, exp: 900_000 },
+      ],
+    },
+    capex: {
+      assets: [
+        { id: "van", name: "Service van", on: true, cost: 5_800_000, month: 3, uses: 2400 },
+        { id: "lift", name: "Scissor lift", on: false, cost: 2_100_000, month: 7, uses: 300 },
+      ],
+    },
+  };
+
+  /** Each builder's chart title, hint, series (one point a month) and y format. */
+  const chartOf = (id, today, days) => {
+    const ms = monthStarts(today, days);
+    const month = (t) => new Date(t).getUTCMonth();
+    const pts = (f) => ms.map((t, i) => ({ at: t, value: f(t, i) }));
+    const m = MODELS;
+    return {
+      contracts: () => ({
+        title: "Projected dollars by job type", fmt: k,
+        series: m.contracts.types.map((c) => ({ id: c.id, label: c.name, points: pts((t) => Math.round((c.per * c.avg * season(month(t))) / 100)) })),
+      }),
+      hourly: () => ({
+        title: "Work Mix", fmt: (v) => `${Math.round(v)} h`,
+        series: m.hourly.services.map((s) => ({ id: s.id, label: s.name, points: pts((t) => Math.round((s.hours * season(month(t))) / 100)) })),
+        rule: m.hourly.cap,
+      }),
+      licenses: () => ({
+        title: "License Mix", fmt: k,
+        series: m.licenses.products.map((p) => ({ id: p.id, label: p.name, points: pts((_, i) => Math.round(p.seats * (1 + 0.03 * i) * p.price)) })),
+      }),
+      divisions: () => ({
+        title: "Revenue and expense by division", fmt: k,
+        series: m.divisions.list.flatMap((d) => [
+          { id: `${d.id}-rev`, label: `${d.name} revenue`, points: pts((t) => Math.round((d.rev * season(month(t))) / 100)) },
+          { id: `${d.id}-exp`, label: `${d.name} expense`, points: pts(() => -d.exp) },
+        ]),
+      }),
+      capex: () => ({
+        title: "Spend", fmt: k,
+        series: m.capex.assets.filter((a) => a.on).map((a) => ({ id: a.id, label: a.name, points: pts((_, i) => (i === a.month ? a.cost : 0)) })),
+      }),
+    }[id]();
+  };
+
+  /** The chart for a builder tab: SUI StackedTimelineChart on its own time axis. */
+  const chart = (U, id, today, days) => {
+    const c = chartOf(id, today, days);
+    const values = c.series.flatMap((s) => s.points.map((p) => p.value));
+    const sums = c.series[0] ? c.series[0].points.map((_, i) => c.series.reduce((n, s) => n + Math.max(0, s.points[i].value), 0)) : [0];
+    const neg = c.series[0] ? c.series[0].points.map((_, i) => c.series.reduce((n, s) => n + Math.min(0, s.points[i].value), 0)) : [0];
+    const hi = Math.max(1, ...sums, c.rule ?? 0, ...values) * 1.1;
+    const lo = Math.min(0, ...neg) * 1.1;
+    return {
+      title: c.title,
+      body: c.series.length
+        ? h`<${U.StackedTimelineChart} series=${c.series} xDomain=${[new Date(today), new Date(today + (days - 1) * DAY)]}
+            yDomain=${[lo, hi]} yTickFormat=${c.fmt} curve="smoothStep"
+            rule=${c.rule ? { value: c.rule, label: `Cap ${c.rule} h` } : undefined} />`
+        : h`<${U.MutedEmptyState} title="No spend planned" message="Include an asset to see its spend here." />`,
+    };
+  };
+
+  /** One card: a name, a number input, and a line under it. */
+  const card = (U, name, input, foot) => h`<${U.CardSurface} key=${name}>
+    <${U.TightStack}><${U.TextTitle}>${name}<//>${input}<${U.MutedBody}>${foot}<//><//>
+  <//>`;
+  const count = (U, name, label, value, step, set) => h`<${U.SmallThemedNumberInput} name=${name} label=${label}
+    value=${() => value} step=${step} min=${0} onChange=${(v) => v !== undefined && set(v)} />`;
+
+  const head = (U, title, hint, onAdd, addLabel) => h`<${U.SpreadRow}>
+    <${U.TightStack}><${U.TextTitle}>${title}<//>${hint ? h`<${U.MutedBody}>${hint}<//>` : null}<//>
+    ${onAdd ? h`<${U.SmallOutlinedButton} onClick=${onAdd}>${addLabel}<//>` : null}
+  <//>`;
+
+  /** The Changes panel for a builder tab. `rerender` redraws after a mock edit; `toast` says what is not built. */
+  const changes = (U, id, rerender, toast) => {
+    const m = MODELS;
+    const edit = (f) => (v) => { f(v); rerender(); };
+    const notHere = (what) => () => toast(`${what} is not part of this prototype.`);
+    if (id === "contracts") {
+      const c = m.contracts;
+      const subs = [
+        { id: "projections", label: "Projections" },
+        { id: "types", label: "Contract types" },
+        { id: "contracts", label: "Contracts" },
+        { id: "capacity", label: "Capacity" },
+        { id: "strategies", label: "Strategies" },
+      ];
+      return h`<${U.FillColumn}>
+        <${U.UnderlineTabs} tabs=${subs} activeTab=${c.sub} onTabChange=${edit((s) => { c.sub = s; })} />
+        ${c.sub === "types"
+          ? h`<${U.CardGrid}>${c.types.map((t) => card(U, t.name,
+              count(U, `per-${t.id}`, "Contracts a month", t.per, 1, edit((v) => { t.per = v; })),
+              `Average ${usd(t.avg)}, ${k(t.per * t.avg)} a month`))}<//>`
+          : h`<${U.MutedEmptyState} title="Nothing here in the prototype" message="This sub-tab keeps production's place, so the strip reads right." />`}
+      <//>`;
+    }
+    if (id === "hourly") {
+      const x = m.hourly;
+      return h`<${U.FillColumn}>
+        ${head(U, "Changes", "To change a service, click the Work Mix chart to say which week.", notHere("Adding a service"), "Add")}
+        ${count(U, "cap", "Weekly hour cap", x.cap, 5, edit((v) => { x.cap = v; }))}
+        <${U.CardGrid}>${x.services.map((s) => card(U, s.name,
+          count(U, `hours-${s.id}`, "Hours a week", s.hours, 2, edit((v) => { s.hours = v; })),
+          `${usd(s.rate)}/h, ${k((s.hours * s.rate * 52) / 12)} a month`))}<//>
+      <//>`;
+    }
+    if (id === "licenses") {
+      const l = m.licenses;
+      return h`<${U.FillColumn}>
+        ${head(U, "Changes", "To change a product, click the License Mix chart to say which month.", notHere("Launching a product"), "Add")}
+        <${U.CardGrid}>${l.products.map((p) => card(U, p.name,
+          count(U, `seats-${p.id}`, "Seats", p.seats, 10, edit((v) => { p.seats = v; })),
+          `${usd(p.price)}/mo a seat, ${k(p.seats * p.price)} a month today`))}<//>
+      <//>`;
+    }
+    if (id === "divisions") {
+      return h`<${U.FillColumn}>
+        ${head(U, "Divisions", "Click the chart, or Add segment, to start a segment.", notHere("Adding a segment"), "Add segment")}
+        <${U.CardGrid}>${m.divisions.list.map((d) => {
+          const net = d.rev - d.exp;
+          return h`<${U.CardSurface} key=${d.id}>
+            <${U.TightStack}>
+              <${U.TextTitle}>${d.name}<//>
+              <${U.MetricCard} label="Revenue a month" value=${k(d.rev)} />
+              <${U.MetricCard} label="Expense a month" value=${k(d.exp)} />
+              <${U.SignedChangeLine} value=${net}>${`${net >= 0 ? "+" : "−"}${k(net)} a month, ${Math.round((net / d.rev) * 100)}% margin`}<//>
+            <//>
+          <//>`;
+        })}<//>
+      <//>`;
+    }
+    // capex
+    return h`<${U.FillColumn}>
+      ${head(U, "Cost per use", "Add an asset to see what each use of it costs.", notHere("Adding an asset"), "Add asset")}
+      <${U.CardGrid}>${m.capex.assets.map((a, i) => h`<${U.CardSurface} key=${a.id}>
+        <${U.TightStack}>
+          <${U.TextTitle}>${`${i + 1}. ${a.name}`}<//>
+          <${U.Toggle} label="Include" checked=${a.on} onCheckedChange=${edit((on) => { a.on = on; })} />
+          <${U.MetricCard} label="Cost" value=${usd(a.cost)} />
+          <${U.MutedBody}>${`${usd(a.cost / a.uses)} a use over ${a.uses.toLocaleString("en-US")} uses`}<//>
+        <//>
+      <//>`)}<//>
+    <//>`;
+  };
+
+  window.Builders = { chart, changes };
+})();
