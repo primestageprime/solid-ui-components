@@ -15993,9 +15993,11 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   cursor: grabbing;
   width: 2px;
 }
-.sui-pay-slider__handle:focus-visible {
+/* The focus ring is for the keyboard: a drag focuses the handle too, and a
+   ring left after it covered the row (owner, 2026-12-18). */
+.sui-pay-slider:not([data-pointed]) .sui-pay-slider__handle:focus-visible {
   outline: 2px solid var(--sui-border-focus, var(--sui-accent));
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 .sui-pay-slider[data-disabled] .sui-pay-slider__handle {
   cursor: not-allowed;

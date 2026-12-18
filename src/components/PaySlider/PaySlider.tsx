@@ -147,6 +147,18 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
   };
 
   const [dragging, setDragging] = createSignal(false);
+  /** The last input was the pointer: the focus ring is for the keyboard only
+   *  (owner, 2026-12-18: the ring stayed after a drag and covered the row).
+   *  Capture listeners, so a handler that stops the event cannot hide it. */
+  const [pointed, setPointed] = createSignal(false);
+  const onPointer = () => setPointed(true);
+  const onKey = () => setPointed(false);
+  window.addEventListener("pointerdown", onPointer, true);
+  window.addEventListener("keydown", onKey, true);
+  onCleanup(() => {
+    window.removeEventListener("pointerdown", onPointer, true);
+    window.removeEventListener("keydown", onKey, true);
+  });
   const stop = () => setDragging(false);
   window.addEventListener("pointerup", stop);
   window.addEventListener("pointercancel", stop);
@@ -180,6 +192,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
         data-side={side() ?? undefined}
         data-free={local.range === null ? "" : undefined}
         data-dragging={dragging() ? "" : undefined}
+        data-pointed={pointed() ? "" : undefined}
         style={vars()}
         value={[local.value]}
         minValue={domain()[0]}
