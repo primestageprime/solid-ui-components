@@ -326,7 +326,7 @@ export declare const AppNavLink: (props: AppNavLinkProps) => ReactElement;
 
 export interface SidebarPanelProps {
   width?: number;
-  side?: "left" | "right";
+  side?: "right" | "left";
   title?: string;
   className?: string;
   id?: string;
@@ -338,7 +338,7 @@ export declare const SidebarPanel: (props: SidebarPanelProps) => ReactElement;
 
 export interface SidebarProps {
   id: string;
-  handle?: "left" | "right";
+  handle?: "right" | "left";
   gap?: "sm" | "xs";
   children?: ReactNode;
   title?: string;
@@ -2647,7 +2647,7 @@ export interface RecentStarredSidebarProps {
 export declare const RecentStarredSidebar: (props: RecentStarredSidebarProps) => ReactElement;
 
 export interface CellProps {
-  align?: "center" | "left" | "right";
+  align?: "right" | "center" | "left";
   color?: string;
   weight?: "normal" | "medium" | "semibold";
   as?: "td" | "th";
@@ -3149,7 +3149,7 @@ export interface ResultPanelProps {
 export declare const ResultPanel: (props: ResultPanelProps) => ReactElement;
 
 export interface StatsTableProps {
-  columns: ({ header: string; accessor: keyof T | (row: T) => string | Element; align?: "center" | "left" | "right"; width?: string })[];
+  columns: ({ header: string; accessor: keyof T | (row: T) => string | Element; align?: "right" | "center" | "left"; width?: string })[];
   rows: T[];
   getRowClass?: (row: T, index: number) => string | undefined;
   caption?: string;
@@ -3220,7 +3220,7 @@ export declare const MutedEmptyState: (props: MutedEmptyStateProps) => ReactElem
 export interface CheckboxProps {
   size?: "sm" | "md" | "lg";
   label?: string;
-  labelPosition?: "left" | "right";
+  labelPosition?: "right" | "left";
   color?: "default" | "warning" | "success" | "danger" | "primary";
   onCheckedChange?: (checked: boolean) => void;
   indeterminate?: boolean;
@@ -3408,7 +3408,7 @@ export declare const CenteredOverflowNav: (props: CenteredOverflowNavProps) => R
 export interface ToggleProps {
   size?: "sm" | "md" | "lg";
   label?: string;
-  labelPosition?: "left" | "right";
+  labelPosition?: "right" | "left";
   variant?: "default" | "minimal" | "thematic";
   color?: "default" | "warning" | "success" | "danger" | "primary";
   onCheckedChange?: (checked: boolean) => void;
@@ -3762,7 +3762,7 @@ export declare const MinuteDateTimeCell: (props: MinuteDateTimeCellProps) => Rea
 export interface FilterableTableProps {
   filterPlaceholder?: string;
   data: T[];
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   maxHeight?: string;
   fill?: boolean;
   stickyHeader?: boolean;
@@ -3798,7 +3798,7 @@ export interface SectionTableProps {
   total?: number;
   countNoun?: string;
   data: T[];
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   maxHeight?: string;
   fill?: boolean;
   stickyHeader?: boolean;
@@ -3845,7 +3845,7 @@ export declare const GapCell: (props: GapCellProps) => ReactElement;
 
 export interface BaseTableProps {
   data: T[];
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   maxHeight?: string;
   fill?: boolean;
   stickyHeader?: boolean;
@@ -3881,7 +3881,7 @@ export interface SelectableTableProps {
   selectionStore: { selected: () => Set<string>; setSelected: { <U extends Set<string>>(value: Exclude<U, Function> | ((prev: Set<string>) => U)): U; <U extends Set<string>>(value: (prev: Set<string>) => U): U; <U extends Set<string>>(value: Exclude<U, Function>): U; <U extends Set<string>>(value: Exclude<U, Function> | ((prev: Set<string>) => U)): U; } };
   selectionActions?: SelectionAction<T>[];
   resultCount?: { shown: number; total: number; };
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   title?: string;
   className?: string;
   id?: string;
@@ -3922,7 +3922,7 @@ export interface LongTextCellProps {
   expandable?: boolean;
   clampLines?: number;
   reveal?: "inline" | "tooltip";
-  tooltipPlacement?: "top" | "bottom" | "left" | "right";
+  tooltipPlacement?: "right" | "top" | "bottom" | "left";
   value: null | string;
   row?: unknown;
 }
@@ -4021,7 +4021,7 @@ export declare const DataTable: (props: DataTableProps) => ReactElement;
 
 export interface TreeTableProps {
   data: T[];
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   childrenOf: (row: T) => readonly T[] | undefined;
   getRowId: (row: T) => string;
   getRowLabel: (row: T) => string;
@@ -4253,7 +4253,7 @@ export type PillTabsProps = HUDTabsProps;
 export declare const PillTabs: (props: PillTabsProps) => ReactElement;
 
 export interface TabbedSidePanelProps {
-  side?: "left" | "right";
+  side?: "right" | "left";
   tabsVariant?: "default" | "pill" | "underline" | "boxed";
   color?: "default" | "warning" | "success" | "danger" | "primary";
   contentPadding?: "sm" | "md" | "none";
@@ -4302,7 +4302,7 @@ export interface PopoverMenuProps {
   footer?: ReactNode;
   items: [PopoverMenuItem<Id>, ...PopoverMenuItem<Id>[]];
   onSelect: (id: Id) => void;
-  align?: "left" | "right";
+  align?: "right" | "left";
   size?: "sm" | "md";
   caretIcon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   triggerLabel?: string;
@@ -4407,7 +4407,7 @@ export interface DHeaderProps {
 export declare const DHeader: (props: DHeaderProps) => ReactElement;
 
 export interface DHProps {
-  align?: "center" | "left" | "right";
+  align?: "right" | "center" | "left";
   className?: string;
   children?: ReactNode;
 }
@@ -4693,7 +4693,7 @@ export interface TooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "legend" | "view" | "mask" | "summary" | "head" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   id?: string;
   disabled?: boolean;
 }
@@ -4703,7 +4703,7 @@ export interface PopoverTooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "legend" | "view" | "mask" | "summary" | "head" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   contentClass?: string;
   closeDelay?: number;
   id?: string;
@@ -5310,7 +5310,7 @@ export interface BigNumberInputProps {
   onChange: (n: number) => void;
   locale?: string;
   currency?: string;
-  align?: "left" | "right";
+  align?: "right" | "left";
   selectOnFocus?: boolean;
   title?: string;
   children?: ReactNode;
@@ -5324,7 +5324,7 @@ export interface BigNumberInputProps {
 export declare const BigNumberInput: (props: BigNumberInputProps) => ReactElement;
 
 export interface CollapsiblePanelProps {
-  side: "left" | "right";
+  side: "right" | "left";
   heading?: ReactNode;
   gutter?: boolean;
   label: string;
@@ -5433,6 +5433,7 @@ export interface ScrubChartProps {
   showGridlines?: boolean;
   yAxisWidth?: number;
   rightGutter?: number;
+  labelGutter?: number;
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
   onChartWidthChange?: (width: number) => void;
@@ -5445,7 +5446,7 @@ export interface ScrubChartProps {
 export declare const ScrubChart: (props: ScrubChartProps) => ReactElement;
 
 export interface ScrubChartReferenceLineProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
   value: number;
   label?: string;
   className?: string;
@@ -5458,7 +5459,7 @@ export interface ScrubChartReferenceLineProps {
 export declare const ScrubChartReferenceLine: (props: ScrubChartReferenceLineProps) => ReactElement;
 
 export interface ScrubChartBandProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
   items: C[];
   series: (item: C, index: number) => number | null;
   reference: (item: C, index: number) => number | null;
@@ -5470,8 +5471,8 @@ export interface ScrubChartBandProps {
 export declare const ScrubChartBand: (props: ScrubChartBandProps) => ReactElement;
 
 export interface ScrubChartLabelsProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
-  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "below" | "right" | "body"; x: number; y: number; endY: number })[];
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
+  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "below" | "body"; x: number; y: number; endY: number })[];
   polylines: { x: number; y: number }[][];
   reservedSpace: { rightGutter: number; belowRows: number };
   classPrefix: string;
@@ -5482,7 +5483,7 @@ export interface ScrubChartLabelsProps {
 export declare const ScrubChartLabels: (props: ScrubChartLabelsProps) => ReactElement;
 
 export interface ScrubChartCrosshairProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
   hoverIndex?: null | number;
   series: ({ id: string; value: (cell: C, index: number) => number | null; class?: string })[];
   guide?: boolean;
@@ -5499,7 +5500,7 @@ export interface ScrubChartCrosshairProps {
 export declare const ScrubChartCrosshair: (props: ScrubChartCrosshairProps) => ReactElement;
 
 export interface ScrubChartTooltipProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
   anchorX: number;
   anchorY: number;
   offset?: { x: number; y: number; };
@@ -5550,7 +5551,9 @@ export interface CashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "below" | "right" | "body";
+  emphasis?: null | string;
+  onEmphasis?: (id: string | null) => void;
+  lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;
@@ -5598,7 +5601,9 @@ export interface FramedCashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "below" | "right" | "body";
+  emphasis?: null | string;
+  onEmphasis?: (id: string | null) => void;
+  lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;
@@ -5648,7 +5653,9 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
   lineLabel?: string;
-  lineLabelPlacement?: "auto" | "below" | "right" | "body";
+  emphasis?: null | string;
+  onEmphasis?: (id: string | null) => void;
+  lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
   stripAccentDashed?: boolean;
   showGridlines?: boolean;
@@ -5945,6 +5952,8 @@ export interface LevelsTimelineProps {
   onMoveMutation?: (id: string, at: TimeValue) => void;
   flagsPassNeighbours?: boolean;
   onMoveMutationEnd?: () => void;
+  emphasis?: null | string;
+  onEmphasis?: (id: string | null) => void;
   formatValue?: (value: number) => string;
   onPick?: (at: TimeValue) => void;
   pickAt?: (raw: number, domain: TimeDomain) => number;
@@ -5955,6 +5964,8 @@ export interface LevelsRailChartProps {
   domain: { 0: number | Date; 1: number | Date; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<TimeValue>[]): TimeValue[]; (...items: (TimeValue | ConcatArray<TimeValue>)[]): TimeValue[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => TimeValue[]; indexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; every: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => U, thisArg?: any) => U[]; filter: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue[]; }; reduce: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; find: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue | undefined; }; findIndex: (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, TimeValue]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<TimeValue>; includes: (searchElement: TimeValue, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: TimeValue, index: number, array: TimeValue[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => TimeValue | undefined; __@iterator@903: () => ArrayIterator<TimeValue>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
+  emphasis?: null | string;
+  onEmphasis?: (id: string | null) => void;
   levels: { id: string; label: string; value: number; points: CountPoint[] }[];
   transfers?: readonly Transfer[];
   mutations: ({ id: string; at: number | Date; label: string; details?: readonly string[]; dragRange?: readonly [TimeValue | undefined, TimeValue | undefined] })[];
@@ -6604,6 +6615,7 @@ export interface StackedChartFrameProps {
   children: ReactNode;
   actions?: ReactNode;
   split?: StackedSplit;
+  legend?: ReactNode;
   weights?: readonly [number, number];
   lower?: StackedLower;
   panelControls?: boolean;

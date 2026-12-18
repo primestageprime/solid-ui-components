@@ -18422,6 +18422,27 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke: none;
   font-size: 9px;
 }
+
+/* ---- Rail names and emphasis (shared labels, owner 2026-12-18) ---- */
+
+.sui-levels-timeline__rail-label {
+  fill: var(--sui-text-secondary);
+  stroke: none;
+  font-size: 11px;
+  cursor: default;
+}
+.sui-levels-timeline__rail-label--highlighted {
+  fill: var(--sui-text-primary);
+  font-weight: 600;
+}
+.sui-levels-timeline__rail-group,
+.sui-levels-timeline__rail-label {
+  transition: opacity 120ms ease;
+}
+.sui-levels-timeline__rail-group--muted,
+.sui-levels-timeline__rail-label--muted {
+  opacity: 0.3;
+}
 /* Link — the unpadded accent anchor for inline CTAs.
  *
  * The type scale is deliberate, not incidental. `Link` previously declared only

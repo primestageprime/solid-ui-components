@@ -8,6 +8,7 @@ export interface StackedChartFrameProps {
   children: ReactNode;
   actions?: ReactNode;
   split?: StackedSplit;
+  legend?: ReactNode;
   weights?: readonly [number, number];
   lower?: StackedLower;
   panelControls?: boolean;

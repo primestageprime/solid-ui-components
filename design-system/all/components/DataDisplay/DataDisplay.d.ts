@@ -85,7 +85,7 @@ export interface ResultPanelProps {
 export declare const ResultPanel: (props: ResultPanelProps) => ReactElement;
 
 export interface StatsTableProps {
-  columns: ({ header: string; accessor: keyof T | (row: T) => string | Element; align?: "center" | "left" | "right"; width?: string })[];
+  columns: ({ header: string; accessor: keyof T | (row: T) => string | Element; align?: "right" | "center" | "left"; width?: string })[];
   rows: T[];
   getRowClass?: (row: T, index: number) => string | undefined;
   caption?: string;

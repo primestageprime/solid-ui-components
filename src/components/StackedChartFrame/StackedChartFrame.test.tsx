@@ -26,6 +26,26 @@ describe("StackedChartFrame", () => {
     expect(up.className).toBe(low.className);
   });
 
+  // THE KEY IN THE HEAD (owner, 2026-12-18): a legend sits on its own line
+  // under the title row, outside the title's type.
+  it("puts each legend under its title row, outside the title", () => {
+    const { container } = render(() => (
+      <StackedChartFrame
+        title="Cash Flow"
+        legend={<i data-k="up">key up</i>}
+        lower={{ ...lower, legend: <i data-k="low">key low</i> }}
+      >
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    for (const [k, title] of [["up", "upper"], ["low", "lower"]] as const) {
+      const key = el(container, `[data-k="${k}"]`);
+      const t = el(container, `[data-stacked-title="${title}"]`);
+      expect(t.contains(key)).toBe(false);
+      expect(key.parentElement).toBe(t.parentElement!.parentElement);
+    }
+  });
+
   it("draws the rule and lower body only with `lower`", () => {
     const one = render(() => (
       <StackedChartFrame title="Cash Flow">

@@ -5,7 +5,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 export interface ToggleProps {
   size?: "sm" | "md" | "lg";
   label?: string;
-  labelPosition?: "left" | "right";
+  labelPosition?: "right" | "left";
   variant?: "default" | "minimal" | "thematic";
   color?: "default" | "warning" | "success" | "danger" | "primary";
   onCheckedChange?: (checked: boolean) => void;

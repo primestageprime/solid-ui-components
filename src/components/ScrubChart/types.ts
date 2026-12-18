@@ -159,6 +159,10 @@ export interface ScrubChartContext<C extends Cell> {
    * pointer movement without ScrubChart re-invoking the whole slot.
    */
   liveHoverIndex: () => number | null;
+  /** The pointer's y over the frame (px from its top) while it hovers, else
+   *  null: with `yToPlot`, which line the pointer is on. Same accessor in
+   *  every slot, like `liveHoverIndex`. */
+  liveHoverY: () => number | null;
   /**
    * Clip references ScrubChart owns, so a consumer never hand-rolls one.
    *
@@ -546,6 +550,11 @@ export interface ScrubChartProps<C extends Cell> {
    *  right-zone labels) — the caller states the width it needs. Default 0,
    *  so no existing chart's plot narrows until a caller asks for the room. */
   rightGutter?: number;
+  /** On a lock made with `{ labels: "shared" }`: the right gutter this
+   *  chart's line labels want, reported apart from `rightGutter`. The lock
+   *  adds it to the plot's right inset only while its `labelMode` is
+   *  "right". Ignored with no lock. */
+  labelGutter?: number;
   /** Join a `createPlotLock()` so this chart's plot box, day→x rule and x ticks
    *  agree with every other chart holding the same lock (thorcasting #4395).
    *  The chart still reports its OWN natural insets (y-label column and
@@ -609,6 +618,7 @@ export type ScrubChartOverrides<C extends Cell> = Pick<
   | "yAxisWidth"
   | "xAxisHeight"
   | "rightGutter"
+  | "labelGutter"
   | "xAxisExtraHeight"
 >;
 

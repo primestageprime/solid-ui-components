@@ -181,6 +181,7 @@ export type { ValueHandleProps, ValueHandleMeta } from "./ValueHandle";
 export {
   createPlotLock,
   lockedInsets,
+  lockLabelMode,
   dayCellX,
   dayCellEnds,
   dayCount,
@@ -190,6 +191,8 @@ export type {
   PlotLock,
   PlotLockMember,
   PlotLockReport,
+  PlotLockOptions,
+  PlotLabelMode,
   PlotInsets,
   PlotTick,
   SharedHoverMember,

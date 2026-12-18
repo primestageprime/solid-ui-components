@@ -527,6 +527,19 @@ export interface CashflowScrubChartProps {
    */
   lineLabel?: string;
   /**
+   * The line the PAGE emphasises (a legend item under the pointer): an id in
+   * the label vocabulary, `primary` or `series:<id>`. While it is set, that
+   * line keeps full strength and the others step back, as for a label hover.
+   * null or absent: the chart's own hover decides.
+   */
+  emphasis?: string | null;
+  /**
+   * The line the reader points at on THIS chart (its label, or the line
+   * itself within a few px at the hovered day), or null when none: what a
+   * page legend lights up. Only labelled lines answer.
+   */
+  onEmphasis?: (id: string | null) => void;
+  /**
    * Where `lineLabel` prefers to sit. Defaults to `"auto"`, which walks
    * body → right → below and takes the first zone the text fits.
    *

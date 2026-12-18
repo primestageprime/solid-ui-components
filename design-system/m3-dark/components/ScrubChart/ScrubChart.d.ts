@@ -45,6 +45,7 @@ export interface ScrubChartProps {
   showGridlines?: boolean;
   yAxisWidth?: number;
   rightGutter?: number;
+  labelGutter?: number;
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
   onChartWidthChange?: (width: number) => void;
@@ -57,7 +58,7 @@ export interface ScrubChartProps {
 export declare const ScrubChart: (props: ScrubChartProps) => ReactElement;
 
 export interface ScrubChartReferenceLineProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
   value: number;
   label?: string;
   className?: string;
@@ -70,7 +71,7 @@ export interface ScrubChartReferenceLineProps {
 export declare const ScrubChartReferenceLine: (props: ScrubChartReferenceLineProps) => ReactElement;
 
 export interface ScrubChartBandProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
   items: C[];
   series: (item: C, index: number) => number | null;
   reference: (item: C, index: number) => number | null;
@@ -82,8 +83,8 @@ export interface ScrubChartBandProps {
 export declare const ScrubChartBand: (props: ScrubChartBandProps) => ReactElement;
 
 export interface ScrubChartLabelsProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
-  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "below" | "right" | "body"; x: number; y: number; endY: number })[];
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
+  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "below" | "body"; x: number; y: number; endY: number })[];
   polylines: { x: number; y: number }[][];
   reservedSpace: { rightGutter: number; belowRows: number };
   classPrefix: string;
@@ -94,7 +95,7 @@ export interface ScrubChartLabelsProps {
 export declare const ScrubChartLabels: (props: ScrubChartLabelsProps) => ReactElement;
 
 export interface ScrubChartCrosshairProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
   hoverIndex?: null | number;
   series: ({ id: string; value: (cell: C, index: number) => number | null; class?: string })[];
   guide?: boolean;
@@ -111,7 +112,7 @@ export interface ScrubChartCrosshairProps {
 export declare const ScrubChartCrosshair: (props: ScrubChartCrosshairProps) => ReactElement;
 
 export interface ScrubChartTooltipProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
   anchorX: number;
   anchorY: number;
   offset?: { x: number; y: number; };

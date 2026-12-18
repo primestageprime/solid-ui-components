@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface TabbedSidePanelProps {
-  side?: "left" | "right";
+  side?: "right" | "left";
   tabsVariant?: "default" | "pill" | "underline" | "boxed";
   color?: "default" | "warning" | "success" | "danger" | "primary";
   contentPadding?: "sm" | "md" | "none";

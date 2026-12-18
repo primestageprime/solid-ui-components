@@ -5,6 +5,7 @@ import {
   dayCellEnds,
   dayCellX,
   dayCount,
+  lockLabelMode,
   lockedInsets,
 } from "./plotLock";
 
@@ -104,6 +105,49 @@ describe("createPlotLock", () => {
       expect(lock.ticks()).toEqual([{ at: day("2026-11-01"), label: "Nov" }]);
       a.leave();
       expect(lock.ticks()).toEqual([{ at: day("2026-11-06"), label: "2026-11-06" }]);
+      dispose();
+    });
+  });
+});
+
+describe("shared labels", () => {
+  const report = (gutter: number, width = 1000) => ({ natural: { left: 60, right: 14 }, origin: 0, width, gutter });
+
+  it("names lines on the right while the widest gutter takes at most a quarter of the plot it leaves", () => {
+    expect(lockLabelMode([report(100), report(0)])).toBe("right");
+    expect(lockLabelMode([report(200), report(100)])).toBe("right");
+    expect(lockLabelMode([report(201), report(100)])).toBe("legend");
+    // The narrowest member decides.
+    expect(lockLabelMode([report(100, 1000), report(0, 400)])).toBe("legend");
+    expect(lockLabelMode([])).toBe("right");
+  });
+
+  it("adds the widest gutter to every member's plot in right mode, and none in legend mode", () => {
+    createRoot((dispose) => {
+      const lock = createPlotLock({ labels: "shared" });
+      const cash = lock.join();
+      const levels = lock.join();
+      cash.report({ natural: { left: 88, right: 0 }, origin: 0, width: 1000, gutter: 120 });
+      levels.report({ natural: { left: 61, right: 14 }, origin: 0, width: 1000, gutter: 90 });
+      expect(lock.labelMode()).toBe("right");
+      expect(cash.insets()).toEqual({ left: 88, right: 120 });
+      expect(levels.insets()).toEqual({ left: 88, right: 120 });
+      levels.report({ natural: { left: 61, right: 14 }, origin: 0, width: 1000, gutter: 260 });
+      expect(lock.labelMode()).toBe("legend");
+      expect(cash.insets()).toEqual({ left: 88, right: 14 });
+      expect(levels.insets()).toEqual({ left: 88, right: 14 });
+      dispose();
+    });
+  });
+
+  it("ignores gutters on a lock that does not share labels", () => {
+    createRoot((dispose) => {
+      const lock = createPlotLock();
+      const a = lock.join();
+      a.report({ natural: { left: 10, right: 0 }, origin: 0, width: 1000, gutter: 500 });
+      expect(lock.sharesLabels).toBe(false);
+      expect(lock.labelMode()).toBe("right");
+      expect(a.insets()).toEqual({ left: 10, right: 0 });
       dispose();
     });
   });

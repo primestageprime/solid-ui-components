@@ -54,6 +54,7 @@ import {
   Show,
   type Component,
   createEffect,
+  on,
   createMemo,
   createSignal,
   createUniqueId,
@@ -69,6 +70,7 @@ import {
   Y_LABEL_GAP,
   Y_TICK_LENGTH,
   type Flag,
+  type Rail,
   type Level,
   type Mutation,
   type TimeValue,
@@ -93,7 +95,11 @@ import {
 } from "./geometry";
 import { placeTooltipX } from "../Chart/tooltipPlacement";
 import { hoverDayOf, type PlotLock } from "../Chart/plotLock";
-import { find, join, map, sortBy } from "../../fn";
+import { LABEL_GUTTER_GAP } from "../Chart/labelPlacement";
+import { measureLabelWidth } from "../ScrubChart/helpers";
+import { nearestLineAt } from "../CashflowScrubChart/lineAt";
+import { railLabelYs } from "./railLabels";
+import { filter, find, join, map, sortBy } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import "./LevelsTimeline.css";
 
@@ -165,6 +171,17 @@ export interface LevelsTimelineProps {
    * A consumer that previews a drag commits on this.
    */
   onMoveMutationEnd?: () => void;
+  /**
+   * The level the PAGE emphasises (its legend item under the pointer), by
+   * `Level.id`: that rail keeps full strength and the others step back.
+   * null or absent: the chart's own hover decides.
+   */
+  emphasis?: string | null;
+  /**
+   * The level the reader points at on THIS chart (its rail, or its label in
+   * the right gutter), or null: what a page legend lights up.
+   */
+  onEmphasis?: (id: string | null) => void;
   /**
    * Formatter for a level's value in the hover readout. The chart never
    * invents a format — without this the raw number is shown, which is honest
@@ -314,6 +331,18 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
 
   const lockMember = props.plotLock?.join();
   if (lockMember) onCleanup(() => lockMember.leave());
+  // RAIL LABELS (owner, 2026-12-18). On a lock made with `{ labels: "shared" }`
+  // each rail is named at its right end, in the gutter the lock shares with
+  // the chart above, while the lock's mode is "right"; in "legend" mode the
+  // page names them in the chart's head instead. With no shared lock the
+  // chart names nothing, as before: a level is told apart by where it sits.
+  const sharedLabels = (): boolean => props.plotLock?.sharesLabels === true;
+  const railLabelsShown = (): boolean =>
+    sharedLabels() && props.plotLock?.labelMode() === "right";
+  const wantedGutter = createMemo((): number => {
+    const widest = Math.max(0, ...map((l: Level) => (l.label === "" ? 0 : measureLabelWidth(l.label)), props.levels));
+    return widest === 0 ? 0 : widest + LABEL_GUTTER_GAP;
+  });
   const geometry = createMemo(() =>
     levelsRailGeometry({
       levels: props.levels,
@@ -346,6 +375,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
         natural,
         origin: host?.getBoundingClientRect().left ?? 0,
         width: measured.width,
+        ...(sharedLabels() ? { gutter: wantedGutter() } : {}),
       });
     });
   const frame = () => geometry().frame;
@@ -678,7 +708,47 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     const x = pointerX(event);
     if (x === undefined) return;
     setHoverX(x);
+    setHoverY(pointerY(event));
   };
+
+  // ── emphasis: a rail under the pointer, or the page's legend item ────────
+  const [hoverY, setHoverY] = createSignal<number | undefined>();
+  const [labelHover, setLabelHover] = createSignal<string | null>(null);
+  const pointerY = (event: PointerEvent): number | undefined => {
+    const svg = (event.currentTarget as SVGGraphicsElement).ownerSVGElement;
+    const rect = svg?.getBoundingClientRect();
+    if (rect === undefined || rect.height === 0) return undefined;
+    return ((event.clientY - rect.top) / rect.height) * frame().viewHeight;
+  };
+  /** The rail the pointer is on: the nearest drawn at the hovered x. */
+  const railHover = createMemo((): string | null => {
+    const y = hoverY();
+    const h = hover();
+    if (y === undefined || hoverX() === undefined || h === undefined) return null;
+    const held = new Set(map((row: { readonly levelId: string; readonly count: number }) => (row.count > 0 ? row.levelId : ""), h.rows));
+    const rails = filter((r: Rail) => held.has(r.id), geometry().rails);
+    return nearestLineAt(map((r: Rail) => ({ id: r.id, y: r.y }), rails), y);
+  });
+  const pointedAt = (): string | null => labelHover() ?? railHover();
+  createEffect(on(pointedAt, (id) => props.onEmphasis?.(id), { defer: true }));
+  const emphasised = (): string | null => props.emphasis ?? pointedAt();
+  const railClass = (id: string): string => {
+    const e = emphasised();
+    return e === null
+      ? "sui-levels-timeline__rail-group"
+      : e === id
+        ? "sui-levels-timeline__rail-group sui-levels-timeline__rail-group--highlighted"
+        : "sui-levels-timeline__rail-group sui-levels-timeline__rail-group--muted";
+  };
+  /** Each named rail's label y, spread so no two overlap. */
+  const labelYs = createMemo(() =>
+    railLabelYs(
+      map((r: Rail) => ({ id: r.id, y: r.y }), filter((r: Rail) => r.label !== "" && r.runs.length > 0, geometry().rails)),
+      12 * (frame().viewWidth / Math.max(1, box()?.width ?? frame().viewWidth)),
+      frame().plotTop,
+      frame().plotBottom,
+    ),
+  );
 
   const onPlotClick = (event: MouseEvent): void => {
     if (props.onPick === undefined) return;
@@ -987,13 +1057,36 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
 
           <Index each={geometry().rails}>
             {(rail) => (
-              <g class="sui-levels-timeline__rail-group">
+              <g class={railClass(rail().id)} data-level={rail().id}>
                 <Index each={rail().runs}>
                   {(run) => <path class={RAIL_CLASS} d={run().path} />}
                 </Index>
               </g>
             )}
           </Index>
+
+          {/* The rails' names, at their right ends in the shared gutter. */}
+          <Show when={railLabelsShown()}>
+            <Index each={geometry().rails}>
+              {(rail) => (
+                <Show when={labelYs().get(rail().id)}>
+                  {(y) => (
+                    // biome-ignore lint/a11y/noStaticElementInteractions: pointing at a name emphasises its rail; the names are also in the announcement.
+                    <text
+                      class={`sui-levels-timeline__rail-label ${railClass(rail().id).replace(/rail-group/g, "rail-label")}`}
+                      x={frame().plotRight + LABEL_GUTTER_GAP * (frame().viewWidth / Math.max(1, box()?.width ?? frame().viewWidth))}
+                      y={y()}
+                      dominant-baseline="central"
+                      onPointerEnter={() => setLabelHover(rail().id)}
+                      onPointerLeave={() => setLabelHover(null)}
+                    >
+                      {rail().label}
+                    </text>
+                  )}
+                </Show>
+              )}
+            </Index>
+          </Show>
         </g>
 
         {/* The hover surface. It covers the PLOT only, so it can never
@@ -1013,7 +1106,10 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
           width={frame().plotRight - frame().plotLeft}
           height={frame().plotBottom - frame().plotTop}
           onPointerMove={onPlotMove}
-          onPointerLeave={() => setHoverX(undefined)}
+          onPointerLeave={() => {
+            setHoverX(undefined);
+            setHoverY(undefined);
+          }}
           onClick={onPlotClick}
         />
 

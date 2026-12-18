@@ -31,6 +31,7 @@
 // A chart with no lock draws exactly as it did — every member prop is optional.
 // ============================================
 import { createSignal, type Accessor } from "solid-js";
+import { MAX_RIGHT_GUTTER_SHARE } from "./labelPlacement";
 
 const DAY_MS = 86_400_000;
 
@@ -55,7 +56,44 @@ export interface PlotLockReport {
   readonly natural: PlotInsets;
   readonly origin: number;
   readonly width: number;
+  /**
+   * The right gutter this member's line labels want, in px, kept OUT of
+   * `natural.right`. Read only by a lock made with `{ labels: "shared" }`,
+   * which decides one `labelMode` for every member and adds the gutter to the
+   * insets only when it is "right".
+   */
+  readonly gutter?: number;
 }
+
+/**
+ * How the members of a shared-labels lock name their lines: in the right
+ * gutter, or (the gutter would not fit) in a legend the page draws in each
+ * chart's head (owner, 2026-12-18).
+ */
+export type PlotLabelMode = "right" | "legend";
+
+/**
+ * ONE label mode for every member, so their plots keep one width: "right"
+ * while the widest gutter any member wants takes at most
+ * `MAX_RIGHT_GUTTER_SHARE` of the narrowest plot it leaves, else "legend".
+ * No gutter asked, or nothing measured yet, is "right".
+ */
+export const lockLabelMode = (reports: readonly PlotLockReport[]): PlotLabelMode => {
+  let gutter = 0;
+  let width = Number.POSITIVE_INFINITY;
+  for (const report of reports) {
+    gutter = Math.max(gutter, report.gutter ?? 0);
+    if (report.width > 0) width = Math.min(width, report.width);
+  }
+  if (gutter === 0 || width === Number.POSITIVE_INFINITY) return "right";
+  return gutter <= MAX_RIGHT_GUTTER_SHARE * (width - gutter) ? "right" : "legend";
+};
+
+/** A report's natural insets with its gutter counted, under `mode`. */
+export const withGutter = (report: PlotLockReport, mode: PlotLabelMode): PlotLockReport =>
+  mode === "right" && (report.gutter ?? 0) > 0
+    ? { ...report, natural: { ...report.natural, right: report.natural.right + (report.gutter ?? 0) } }
+    : report;
 
 /** One x tick, as a date and the words under it. */
 export interface PlotTick {
@@ -173,6 +211,13 @@ export interface PlotLock {
   hovered: Accessor<{ readonly at: number; readonly by: number } | undefined>;
   /** The ticks every member draws: the first publisher's, or undefined. */
   ticks: Accessor<readonly PlotTick[] | undefined>;
+  /**
+   * True for a lock made with `{ labels: "shared" }`: its members name their
+   * lines as `labelMode` says, and report their label gutter as `gutter`.
+   */
+  sharesLabels: boolean;
+  /** How every member names its lines (always "right" unless `sharesLabels`). */
+  labelMode: Accessor<PlotLabelMode>;
   /** Every member's current insets, in join order — the headless observation. */
   observe: () => readonly { readonly id: number; readonly report: PlotLockReport | undefined; readonly insets: PlotInsets | undefined }[];
 }
@@ -187,7 +232,17 @@ export interface PlotLock {
  * <LevelsTimeline plotLock={lock} … />
  * ```
  */
-export const createPlotLock = (): PlotLock => {
+export interface PlotLockOptions {
+  /**
+   * "shared": the members decide one label mode together (`lockLabelMode`):
+   * lines named in one right gutter when it fits every chart, else in a legend
+   * in each chart's head, so the plots keep one width either way.
+   */
+  readonly labels?: "shared";
+}
+
+export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
+  const sharesLabels = options.labels === "shared";
   const [reports, setReports] = createSignal<
     ReadonlyMap<number, PlotLockReport | undefined>
   >(new Map());
@@ -222,15 +277,23 @@ export const createPlotLock = (): PlotLock => {
     };
   };
 
+  const given = (): readonly PlotLockReport[] => {
+    const out: PlotLockReport[] = [];
+    for (const report of reports().values()) if (report !== undefined) out.push(report);
+    return out;
+  };
+  const labelMode = (): PlotLabelMode => (sharesLabels ? lockLabelMode(given()) : "right");
+
   const resolved = (): ReadonlyMap<number, PlotInsets> => {
     const ids: number[] = [];
-    const given: PlotLockReport[] = [];
+    const counted: PlotLockReport[] = [];
+    const mode = labelMode();
     for (const [id, report] of reports()) {
       if (report === undefined) continue;
       ids.push(id);
-      given.push(report);
+      counted.push(sharesLabels ? withGutter(report, mode) : report);
     }
-    const answers = lockedInsets(given);
+    const answers = lockedInsets(counted);
     const out = new Map<number, PlotInsets>();
     for (let i = 0; i < ids.length; i += 1) out.set(ids[i], answers[i]);
     return out;
@@ -241,7 +304,8 @@ export const createPlotLock = (): PlotLock => {
     a.origin === b.origin &&
     a.width === b.width &&
     a.natural.left === b.natural.left &&
-    a.natural.right === b.natural.right;
+    a.natural.right === b.natural.right &&
+    (a.gutter ?? 0) === (b.gutter ?? 0);
 
   const join = (): PlotLockMember => {
     const id = next;
@@ -289,5 +353,5 @@ export const createPlotLock = (): PlotLock => {
     return out;
   };
 
-  return { join, joinHover, hovered, ticks, observe };
+  return { join, joinHover, hovered, ticks, sharesLabels, labelMode, observe };
 };

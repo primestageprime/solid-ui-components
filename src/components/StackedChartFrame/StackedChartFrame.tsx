@@ -62,6 +62,8 @@ export interface StackedLower {
   body: JSX.Element;
   /** Icon buttons at the right of the lower title row. */
   actions?: JSX.Element;
+  /** The lower chart's key, on its own line under the title row. */
+  legend?: JSX.Element;
 }
 
 /** Two cards in place of one: each card's scope colour (omitted = the surface's own): its
@@ -76,6 +78,12 @@ export interface StackedChartFrameProps {
   title: JSX.Element;
   /** Icon buttons in the upper header, before the fullscreen button. */
   actions?: JSX.Element;
+  /**
+   * The upper chart's key, on its own line under the title row (the title,
+   * readout and buttons keep line 1). Omit it when the chart names its lines
+   * itself, e.g. labels in a right gutter.
+   */
+  legend?: JSX.Element;
   /** The upper chart. */
   children: JSX.Element;
   /** The second chart, under a rule. Omit it for a single chart card. */
@@ -276,6 +284,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
           </Show>
         </ClusterRow>
       </ChartTitleRow>
+      {props.legend}
     </HeaderRow>
   );
   /* Every part takes the ACCESSOR and reads it inside JSX. A non-keyed Show
@@ -292,6 +301,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
           </ClusterRow>
         </Show>
       </ChartTitleRow>
+      {lower().legend}
     </HeaderRow>
   );
   /* The two cards. Each body is a plain column filling its card: the card
