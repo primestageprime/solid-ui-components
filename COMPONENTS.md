@@ -3071,6 +3071,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## StackedChartFrame
 - **StackedChartFrame** — Composite (Depth 2). One card holding the Cash Flow chart and, under a 1px rule, a second chart on the same time axis. Props: `title`, `actions?`, `children` (upper chart), `lower?: { title, body, actions? }`, `weights?: [upper, lower]` (default `[3, 2]`), `height?: number | "fill"` (default `"fill"`). Both titles are ChartFrame's own `TextTitle` (18px / 600), so every chart card title is one size (owner, 2026-12-09), and each title row is a `ChartTitleRow` (30px); the upper body keeps 10px bottom padding. Fullscreen button included. Factory `createStackedChartFrame`. Use for a builder page's chart card.
+  With `split`, `panelControls` gives each card its own full-screen and minimize buttons: full screen shows one card alone, a minimized card keeps only its header.
     ```tsx
     <StackedChartFrame title="Cash Flow" lower={{ title: "Pay levels", body: <PayChart /> }}><CashChart /></StackedChartFrame>
     ```
