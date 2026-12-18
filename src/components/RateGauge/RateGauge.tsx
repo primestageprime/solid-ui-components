@@ -153,7 +153,7 @@ export interface RateGaugeProps {
   callouts?: CalloutMode;
   /**
    * How the ring is drawn: `band` (default), the wide annulus, or `thin`, a
-   * hairline ring of round-ended pills whose needles reach nearer the edge (the
+   * hairline pill ring (straight seams between zones, round outer ends) whose needles reach nearer the edge (the
    * Material 3 Scenarios prototype, 2026-12-18). Presentational: curries.
    */
   ring?: RingStyle;

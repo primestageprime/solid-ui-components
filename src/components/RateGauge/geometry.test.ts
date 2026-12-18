@@ -1468,19 +1468,9 @@ describe("thin ring (ring: thin)", () => {
   });
 });
 
-describe("thin ring pills", () => {
-  it("draws each band with two half-circle ends, the ring's width across", () => {
-    const g = gaugeGeometry({ domain: [-20_000, 20_000], baseline: 0, value: 4_000, ring: "thin" });
-    const half = (g.metrics.ringOuter - g.metrics.ringInner) / 2;
-    for (const band of g.bands) {
-      expect(band.path.match(new RegExp(`A ${half} ${half} 0 0 0`, "g"))?.length).toBe(2);
-    }
-  });
-});
-
-describe("thin-joined ring", () => {
+describe("thin ring as one pill", () => {
   it("rounds only the ring's two outer ends; zones meet at straight seams", () => {
-    const g = gaugeGeometry({ domain: [-20_000, 20_000], baseline: 0, value: 4_000, caution: 8_000, ring: "thin-joined" });
+    const g = gaugeGeometry({ domain: [-20_000, 20_000], baseline: 0, value: 4_000, caution: 8_000, ring: "thin" });
     const half = (g.metrics.ringOuter - g.metrics.ringInner) / 2;
     const rounds = g.bands.map((b) => b.path.match(new RegExp(`A ${half} ${half} 0 0 0`, "g"))?.length ?? 0);
     expect(rounds).toEqual([1, 0, 1]);

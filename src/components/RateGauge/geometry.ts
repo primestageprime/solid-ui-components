@@ -782,17 +782,13 @@ export const ringArcPath = (
   ].join(" ");
 };
 
-/** The air between two pill bands, as a fraction of the ring's width. */
-export const PILL_GAP = 0.6;
-/** The `thin-close` ring's air between pills. */
-export const PILL_GAP_CLOSE = 0.15;
-
 /**
- * One band of the THIN ring as a pill: the annular band between two radii,
- * with each end a half circle the ring's width across (Material 3's soft
- * ends, Adlai 2026-12-18). The ends are pulled in by their own radius plus
- * half a gap, so the pills keep the band's footprint and stand apart. A band
- * too short for its two ends is a dot at its middle.
+ * One band of the THIN ring: the annular band between two radii. Zones meet
+ * at straight seams; only an end at the ring's own pole is round, a half
+ * circle the ring's width across (Material 3's soft ends, Adlai 2026-12-18:
+ * "a single pill" with straight lines between the zones). A round end is
+ * pulled in by its own radius, so the ring keeps its footprint. A band too
+ * short for its round end is a dot at its middle.
  */
 export const ringPillPath = (
   center: Center,
@@ -800,10 +796,6 @@ export const ringPillPath = (
   outer: number,
   from: number,
   to: number,
-  /** Which ends are round: both (`pills`, apart by `PILL_GAP`), or only an
-   *  end at the ring's own pole (`joined`, the zones meet at straight seams). */
-  ends: "pills" | "joined" = "pills",
-  gap: number = PILL_GAP,
 ): string => {
   if (from === to) return "";
   const half = (outer - inner) / 2;
@@ -811,9 +803,9 @@ export const ringPillPath = (
   const capAngle = (radius: number): number => ((radius / mid) * 180) / Math.PI;
   const lo0 = Math.min(from, to);
   const hi0 = Math.max(from, to);
-  const roundLo = ends === "pills" || lo0 <= -QUARTER_TURN;
-  const roundHi = ends === "pills" || hi0 >= QUARTER_TURN;
-  const inset = ends === "pills" ? capAngle(half * (1 + gap)) : capAngle(half);
+  const roundLo = lo0 <= -QUARTER_TURN;
+  const roundHi = hi0 >= QUARTER_TURN;
+  const inset = capAngle(half);
   const lo = roundLo ? lo0 + inset : lo0;
   const hi = roundHi ? hi0 - inset : hi0;
   if (hi <= lo) {
@@ -1132,15 +1124,13 @@ export interface GaugeInput {
 /**
  * How the ring is drawn. `band`: the wide annulus the gauge always drew.
  * `thin` (Material 3 Scenarios prototype, 2026-12-18): a hairline ring a
- * tenth of the radius wide, each zone a round-ended pill, so the needles
- * carry the reading and the ring only the zones. No scale ticks (Adlai: they
- * made it read as a speedometer). Its needles keep the band ring's clearance
- * from the ring's inner edge, so they reach further in.
- * `thin-close`: the pills a quarter of the gap apart (`PILL_GAP_CLOSE`).
- * `thin-joined`: the same thin ring with its zones meeting at straight
- * seams, round only at the ring's two outer ends (Adlai 2026-12-18).
+ * tenth of the radius wide, one pill whose zones meet at straight seams,
+ * round only at its two outer ends, so the needles carry the reading and the
+ * ring only the zones. No scale ticks (Adlai: they made it read as a
+ * speedometer). Its needles keep the band ring's clearance from the ring's
+ * inner edge, so they reach further in.
  */
-export type RingStyle = "band" | "thin" | "thin-close" | "thin-joined";
+export type RingStyle = "band" | "thin";
 
 /** The thin ring's inner radius as a fraction of the outer one. */
 export const THIN_RING_INNER = 0.9;
@@ -2046,8 +2036,6 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
                 metrics.ringOuter,
                 range.from,
                 range.to,
-                ring === "thin-joined" ? "joined" : "pills",
-                ring === "thin-close" ? PILL_GAP_CLOSE : PILL_GAP,
               ),
         lit: range.tone === tone,
       }),
