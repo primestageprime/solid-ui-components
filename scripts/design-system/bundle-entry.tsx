@@ -8,8 +8,13 @@
 // so the two compose both ways.
 import {
   $PROXY,
+  batch,
   createComponent,
+  createEffect,
+  createMemo,
+  createRoot,
   createSignal,
+  untrack,
   type Component,
 } from "solid-js";
 import { render } from "solid-js/web";
@@ -239,6 +244,9 @@ export default {
   // functions and constants a screen needs beside its components, such as
   // `createPlotLock` (one lock shared by two charts) or `dirtyComboModel`.
   lib: Sui,
+  // Solid's reactive core, for the state SUI's hooks keep (`createYAxisStrategy`
+  // needs a root and a signal to read). Same instance as the components use.
+  solid: { batch, createEffect, createMemo, createRoot, createSignal, untrack },
   // A component a factory returns (`createRateGauge({...})`), as a React one.
   wrap: (component: Component<Props>, name = "Custom") =>
     toReact(component, name),

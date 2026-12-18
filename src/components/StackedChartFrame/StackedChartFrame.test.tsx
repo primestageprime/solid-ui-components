@@ -1,6 +1,6 @@
 import { render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { StackedChartFrame } from "./index";
 
 const lower = { title: <>Pay levels</>, body: <p>low</p> };
@@ -137,5 +137,33 @@ describe("StackedChartFrame", () => {
       </StackedChartFrame>
     ));
     expect(getByLabelText("Full screen")).toBeTruthy();
+  });
+});
+
+describe("StackedChartFrame y-axis and readout", () => {
+  it("draws SUI's y-axis button and the readout in each card's header", () => {
+    const onPress = vi.fn();
+    const { container, getAllByText, getByLabelText } = render(() => (
+      <StackedChartFrame
+        title="Cash Flow"
+        yAxis={{ mode: "auto", onModeChange: () => {}, onPress }}
+        readout={{ date: "Mar 3", value: "$512k", change: { text: "−$40k", tone: "down" } }}
+        lower={{
+          title: "Pay Levels",
+          body: <p>low</p>,
+          yAxis: { mode: "fixed", onModeChange: () => {}, onPress: () => {} },
+          readout: { date: "Mar 3", value: "$68k" },
+        }}
+      >
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    expect(getAllByText("Y-axis mode")).toHaveLength(2);
+    getByLabelText("Shrink y-axis to fit current values").click();
+    expect(onPress).toHaveBeenCalled();
+    const readouts = container.querySelectorAll("[data-stacked-readout]");
+    expect(readouts).toHaveLength(2);
+    expect(readouts[0]?.textContent).toBe("Mar 3$512k−$40k");
+    expect(readouts[1]?.textContent).toBe("Mar 3$68k");
   });
 });
