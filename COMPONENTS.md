@@ -3154,4 +3154,5 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   ```
   The names are **RowNameLabel** (13px semibold, one line, ellipsised). **PayRowList** stacks the rows 4px apart and scrolls inside its own frame; **PayRowIndent** sets an open group's role rows in 14px under it.
   Use for: payroll roles and groups in a narrow column (the Scenarios page's Changes panel).
+  **StackedRolePayRow** / **StackedGroupPayRow** (`layout: "stacked"`) put the slider on a line of its own, the row's whole width, under the name, amount and heads: several times the handle's travel in the same column, for finer pay drags (Adlai, 2026-12-18). Rows are taller; `PayRowList` scrolls inside its frame. `badge` sets a status badge ("New") after a role's name.
 

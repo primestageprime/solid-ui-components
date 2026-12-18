@@ -14,6 +14,9 @@ import {
   PayRowIndent,
   PayRowList,
   RolePayRow,
+  StackedGroupPayRow,
+  StackedRolePayRow,
+  type PayRowDataProps,
 } from "../../src/components/PayRow";
 import { RateGauge } from "../../src/components/RateGauge";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
@@ -73,6 +76,61 @@ const TRANSFERS = ROLES.flatMap(([, before, after, heads], i) =>
 const MUTATIONS: readonly Mutation[] = [
   { id: "m1", at: CHANGE, label: "Pay changes", details: ["5 role changes"] },
 ];
+
+type RowComponent = Component<PayRowDataProps>;
+
+/** The sample rows, in either layout. */
+const PayRows: Component<{ Group: RowComponent; Role: RowComponent; open: boolean; onToggle: () => void }> = (p) => {
+  const [ana, setAna] = createSignal(63_000);
+  const [apprentice, setApprentice] = createSignal(42_000);
+  return (
+    <PayRowList>
+      <p.Group
+        name="Field Technicians"
+        value={66_000}
+        range={[55_000, 80_000]}
+        format={k}
+        amount="$542k"
+        heads={8}
+        expanded={p.open}
+        onToggle={p.onToggle}
+      />
+      <PayRowIndent>
+        <p.Role
+          name="Ana Torres"
+          value={ana()}
+          saved={61_000}
+          changed={ana() !== 61_000}
+          delta={ana() === 61_000 ? "" : `${ana() > 61_000 ? "+" : "−"}${k(Math.abs(ana() - 61_000)).slice(1)}`}
+          range={[55_000, 70_000]}
+          axis={[40_000, 80_000]}
+          step={250}
+          format={k}
+          amount={k(ana())}
+          heads={1}
+          onMove={setAna}
+          onHeads={() => {}}
+          onType={() => {}}
+        />
+        <p.Role
+          name="Apprentice"
+          badge="New"
+          value={apprentice()}
+          range={[38_000, 48_000]}
+          axis={[40_000, 80_000]}
+          step={250}
+          format={k}
+          amount={k(apprentice())}
+          heads={1}
+          onMove={setApprentice}
+          onHeads={() => {}}
+          onType={() => {}}
+        />
+      </PayRowIndent>
+      <p.Group name="Office" value={65_000} range={[60_000, 70_000]} format={k} amount="$65k" heads={1} />
+    </PayRowList>
+  );
+};
 
 const Part: Component<{ title: string; note: string; children: JSX.Element }> = (p) => (
   <div class="example-group">
@@ -159,58 +217,16 @@ export const ProtoGapsShowcase: Component = () => {
       </Part>
 
       <Part
-        title="4. Payroll rows: whole group names, a status badge"
-        note="GroupPayRow's name takes its own width; RolePayRow takes badge New after the name."
+        title="4. Payroll rows: one line, or the slider on its own line"
+        note="Left: today's one-line rows (whole group names, a New badge). Right: StackedRolePayRow / StackedGroupPayRow, the slider the row's whole width under the name, amount and heads. Both at the prototype's 410px column."
       >
-        <div class="proto-gaps-rows">
-          <PayRowList>
-            <GroupPayRow
-              name="Field Technicians"
-              value={66_000}
-              range={[55_000, 80_000]}
-              format={k}
-              amount="$542k"
-              heads={8}
-              expanded={open()}
-              onToggle={() => setOpen(!open())}
-            />
-            <PayRowIndent>
-              <RolePayRow
-                name="Ana Torres"
-                value={63_000}
-                saved={61_000}
-                changed
-                delta="+2k"
-                range={[55_000, 70_000]}
-                axis={[40_000, 80_000]}
-                format={k}
-                amount="$63k"
-                heads={1}
-                onHeads={() => {}}
-                onType={() => {}}
-              />
-              <RolePayRow
-                name="Apprentice"
-                badge="New"
-                value={42_000}
-                range={[38_000, 48_000]}
-                axis={[40_000, 80_000]}
-                format={k}
-                amount="$42k"
-                heads={1}
-                onHeads={() => {}}
-                onType={() => {}}
-              />
-            </PayRowIndent>
-            <GroupPayRow
-              name="Office"
-              value={65_000}
-              range={[60_000, 70_000]}
-              format={k}
-              amount="$65k"
-              heads={1}
-            />
-          </PayRowList>
+        <div class="proto-gaps-row proto-gaps-top">
+          <div class="proto-gaps-rows">
+            <PayRows Group={GroupPayRow} Role={RolePayRow} open={open()} onToggle={() => setOpen(!open())} />
+          </div>
+          <div class="proto-gaps-rows">
+            <PayRows Group={StackedGroupPayRow} Role={StackedRolePayRow} open={open()} onToggle={() => setOpen(!open())} />
+          </div>
         </div>
       </Part>
     </div>

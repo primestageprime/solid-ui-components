@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { render, fireEvent } from "@solidjs/testing-library";
-import { RolePayRow, GroupPayRow } from "./index";
+import { RolePayRow, GroupPayRow, StackedRolePayRow } from "./index";
 
 const k = (v: number) => `$${Math.round(v / 1000)}k`;
 
@@ -97,5 +97,19 @@ describe("RolePayRow badge", () => {
     ));
     const text = container.textContent ?? "";
     expect(text.indexOf("New")).toBeGreaterThan(text.indexOf("Apprentice"));
+  });
+});
+
+describe("StackedRolePayRow", () => {
+  it("sets the slider on its own line under the name, amount and heads", () => {
+    const { container } = render(() => (
+      <StackedRolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={1} onHeads={() => {}} onType={() => {}} />
+    ));
+    const frame = container.querySelector("[data-layout='stacked']");
+    expect(frame).not.toBeNull();
+    const slider = container.querySelector(".sui-pay-slider");
+    // The slider's column is a direct child of the frame, after the top line.
+    expect(slider?.closest("[data-layout='stacked'] > *")).toBe(frame?.lastElementChild);
+    expect(frame?.firstElementChild?.textContent).toContain("Ana");
   });
 });

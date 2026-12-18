@@ -3179,3 +3179,4 @@ th:has(.tf-th-center) .hud-table__header-content {
 .proto-gaps-levels { height: 280px; max-width: 820px; }
 .proto-gaps-gauge { width: 140px; height: 180px; }
 .proto-gaps-rows { width: 410px; }
+.proto-gaps-top { align-items: flex-start; }

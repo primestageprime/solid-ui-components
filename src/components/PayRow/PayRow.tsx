@@ -55,6 +55,12 @@ const STEPPED =
  *  and the browser drops a drag whose element leaves the document (the drag
  *  stuck on the first move off the saved pay). */
 const RowFrame = createRow({ align: "center", gap: "xs", style: FRAME });
+/** The stacked layout's frame: the name, amount and heads on one line, the
+ *  slider the row's whole width under them (Adlai 2026-12-18: "more room to
+ *  pull on that handlebar"). */
+const StackedFrame = createStack({ gap: "xs", style: { ...FRAME, "padding-bottom": "6px" } });
+const TopLine = createRow({ align: "center", gap: "xs", style: { width: "100%", "min-width": "0" } });
+const GrowSpacer = createBox({ grow: true });
 
 /** What the frame shows: at rest, changed, or removed. */
 export type PayRowFrameState = "rest" | "changed" | "struck";
@@ -163,6 +169,9 @@ export interface PayRowProps {
   offRange?: boolean;
   /** A group row: the name toggles, the bar is read-only. */
   group?: boolean;
+  /** `line` (default): one line, the slider between name and amount.
+   *  `stacked`: the slider on a line of its own, the row's whole width. */
+  layout?: "line" | "stacked";
   /** A group row is open. */
   expanded?: boolean;
   onToggle?: () => void;
@@ -203,16 +212,20 @@ const RowMenu: Component<Pick<PayRowProps, "menu" | "onMenu" | "name">> = (props
 export const PayRow: Component<PayRowProps> = (raw) => {
   const props = mergeProps({ step: 1 }, raw);
   const state = (): PayRowFrameState => payRowFrameStateOf(props);
-  const Frame = (p: { children: JSX.Element }) => (
-    <RowFrame
-      data-pay-row=""
-      data-changed={state() === "changed" ? "" : undefined}
-      data-struck={state() === "struck" ? "" : undefined}
-      style={frameStyleOf(state())}
-    >
-      {p.children}
-    </RowFrame>
-  );
+  const Frame = (p: { children: JSX.Element; stacked?: boolean }) => {
+    const Box = p.stacked ? StackedFrame : RowFrame;
+    return (
+      <Box
+        data-pay-row=""
+        data-layout={p.stacked ? "stacked" : undefined}
+        data-changed={state() === "changed" ? "" : undefined}
+        data-struck={state() === "struck" ? "" : undefined}
+        style={frameStyleOf(state())}
+      >
+        {p.children}
+      </Box>
+    );
+  };
   const name = (): JSX.Element => (
     <Show
       when={props.group}
@@ -237,107 +250,137 @@ export const PayRow: Component<PayRowProps> = (raw) => {
       </SmallGhostButton>
     </Show>
   );
-  return (
-    <Frame>
-      <Show
-        when={props.group}
-        fallback={
-          <NameColumn>
-            <NameSlot>
-              <Show when={props.nameEditor} fallback={name()}>
-                {props.nameEditor}
-              </Show>
-            </NameSlot>
-            <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
-            <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
-          </NameColumn>
-        }
-      >
-        <GroupNameColumn data-group-name="">
-          {name()}
-          <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
-          <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
-        </GroupNameColumn>
-      </Show>
-      <TrackColumn>
+  const nameColumn = (
+    <>
         <Show
           when={props.group}
           fallback={
-            <RoleSlider
-              label={`Pay of ${props.name}`}
+            <NameColumn>
+              <NameSlot>
+                <Show when={props.nameEditor} fallback={name()}>
+                  {props.nameEditor}
+                </Show>
+              </NameSlot>
+              <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
+              <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+            </NameColumn>
+          }
+        >
+          <GroupNameColumn data-group-name="">
+            {name()}
+            <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
+            <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+          </GroupNameColumn>
+        </Show>
+    </>
+  );
+  const track = (
+    <>
+        <TrackColumn>
+          <Show
+            when={props.group}
+            fallback={
+              <RoleSlider
+                label={`Pay of ${props.name}`}
+                value={props.value}
+                range={props.range}
+                {...(props.axis === undefined ? {} : { axis: props.axis })}
+                format={props.format}
+                step={props.step}
+                disabled={props.struck ?? false}
+                {...(props.saved === undefined ? {} : { saved: props.saved })}
+                {...(props.onMove === undefined ? {} : { onChange: props.onMove })}
+                {...(props.onCommit === undefined ? {} : { onChangeEnd: props.onCommit })}
+              />
+            }
+          >
+            <GroupBar
+              label={props.name}
               value={props.value}
               range={props.range}
               {...(props.axis === undefined ? {} : { axis: props.axis })}
-              format={props.format}
-              step={props.step}
-              disabled={props.struck ?? false}
               {...(props.saved === undefined ? {} : { saved: props.saved })}
-              {...(props.onMove === undefined ? {} : { onChange: props.onMove })}
-              {...(props.onCommit === undefined ? {} : { onChangeEnd: props.onCommit })}
             />
+          </Show>
+        </TrackColumn>
+    </>
+  );
+  const amount = (
+    <>
+        <Show
+          when={props.onType !== undefined}
+          fallback={
+            <FigureColumn>
+              <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
+              <CountText>{props.amount}</CountText>
+            </FigureColumn>
           }
         >
-          <GroupBar
-            label={props.name}
-            value={props.value}
-            range={props.range}
-            {...(props.axis === undefined ? {} : { axis: props.axis })}
-            {...(props.saved === undefined ? {} : { saved: props.saved })}
-          />
+          <AmountColumn>
+            <BadgeSlot>
+              <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
+            </BadgeSlot>
+            <FigureSlot>
+              <Show when={!props.struck} fallback={<CountText>{props.amount}</CountText>}>
+                <SliderField
+                  label={`Pay of ${props.name}`}
+                  value={props.amount}
+                  size="total"
+                  {...(props.offRange ? { tone: "warning" as const } : {})}
+                  onCommit={(text: string) => props.onType?.(text)}
+                />
+              </Show>
+            </FigureSlot>
+          </AmountColumn>
         </Show>
-      </TrackColumn>
-      <Show
-        when={props.onType !== undefined}
-        fallback={
-          <FigureColumn>
-            <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
-            <CountText>{props.amount}</CountText>
-          </FigureColumn>
-        }
-      >
-        <AmountColumn>
-          <BadgeSlot>
-            <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
-          </BadgeSlot>
-          <FigureSlot>
-            <Show when={!props.struck} fallback={<CountText>{props.amount}</CountText>}>
-              <SliderField
-                label={`Pay of ${props.name}`}
-                value={props.amount}
-                size="total"
-                {...(props.offRange ? { tone: "warning" as const } : {})}
-                onCommit={(text: string) => props.onType?.(text)}
-              />
+    </>
+  );
+  const heads = (
+    <>
+        <Show
+          when={props.onHeads !== undefined}
+          fallback={
+            <CountColumn data-heads="">
+              <CountText>{props.heads}</CountText>
+            </CountColumn>
+          }
+        >
+          <HeadsColumn data-heads="">
+            <Show when={!props.struck} fallback={<CountText>{props.heads}</CountText>}>
+              <TonalStepButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
+                <Icon name="minus" size="xs" />
+              </TonalStepButton>
+              <CountText>{props.heads}</CountText>
+              <TonalStepButton aria-label={`One more head in ${props.name}`} onClick={() => props.onHeads?.(props.heads + 1)}>
+                <Icon name="plus" size="xs" />
+              </TonalStepButton>
             </Show>
-          </FigureSlot>
-        </AmountColumn>
-      </Show>
-      <Show
-        when={props.onHeads !== undefined}
-        fallback={
-          <CountColumn data-heads="">
-            <CountText>{props.heads}</CountText>
-          </CountColumn>
-        }
-      >
-        <HeadsColumn data-heads="">
-          <Show when={!props.struck} fallback={<CountText>{props.heads}</CountText>}>
-            <TonalStepButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
-              <Icon name="minus" size="xs" />
-            </TonalStepButton>
-            <CountText>{props.heads}</CountText>
-            <TonalStepButton aria-label={`One more head in ${props.name}`} onClick={() => props.onHeads?.(props.heads + 1)}>
-              <Icon name="plus" size="xs" />
-            </TonalStepButton>
-          </Show>
-        </HeadsColumn>
-      </Show>
+          </HeadsColumn>
+        </Show>
+    </>
+  );
+  return props.layout === "stacked" ? (
+    <Frame stacked>
+      <TopLine>
+        {nameColumn}
+        <GrowSpacer />
+        {amount}
+        {heads}
+      </TopLine>
+      {track}
+    </Frame>
+  ) : (
+    <Frame>
+      {nameColumn}
+      {track}
+      {amount}
+      {heads}
     </Frame>
   );
 };
 
 /** Props that are visual/static overrides — locked at variant-definition time. */
-export type PayRowOverrides = Pick<PayRowProps, "group">;
+export type PayRowOverrides = Pick<PayRowProps, "group" | "layout">;
 
 /** Props that remain available to consumers of a curried PayRow variant. */
 export type PayRowDataProps = Omit<PayRowProps, keyof PayRowOverrides>;
@@ -350,6 +393,11 @@ export function createPayRow(defaults: Partial<PayRowOverrides>): Component<PayR
 export const RolePayRow: Component<PayRowDataProps> = createPayRow({});
 /** A group's row: toggles open, a read-only bar at the mean. */
 export const GroupPayRow: Component<PayRowDataProps> = createPayRow({ group: true });
+
+/** A role's row with the slider on its own line, the row's whole width. */
+export const StackedRolePayRow: Component<PayRowDataProps> = createPayRow({ layout: "stacked" });
+/** A group's row with its bar on its own line. */
+export const StackedGroupPayRow: Component<PayRowDataProps> = createPayRow({ group: true, layout: "stacked" });
 
 /** The list of rows: 4px apart, scrolling inside its own frame when it must. */
 export const PayRowList = createStack({
