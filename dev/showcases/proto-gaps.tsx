@@ -83,8 +83,6 @@ const Part: Component<{ title: string; note: string; children: JSX.Element }> = 
   </div>
 );
 
-const row = { display: "flex", "align-items": "center", gap: "24px" } as const;
-
 export const ProtoGapsShowcase: Component = () => {
   const [company, setCompany] = createSignal("riverbend");
   const [open, setOpen] = createSignal(true);
@@ -97,7 +95,7 @@ export const ProtoGapsShowcase: Component = () => {
         title="1. Brand mark and company picker"
         note="HeaderBrandMark (the theme draws the badge: M3's scalloped one) and SwitcherDropdown, a tonal pill whose caret always shows."
       >
-        <div style={row}>
+        <div class="proto-gaps-row">
           <HeaderBrandMark name="thorcasting" />
           <SwitcherDropdown
             value={company()}
@@ -115,7 +113,7 @@ export const ProtoGapsShowcase: Component = () => {
         note="LevelsTimeline with railColors series, formatFlag and today. The key is a Legend fed by levelKeyItems(levels), so key and rails share one colour index. Click the pill to select it."
       >
         <Legend items={[...key]} highlightedLabel={emphasis()} onItemHover={setEmphasis} />
-        <div style={{ height: "280px", "max-width": "820px" }}>
+        <div class="proto-gaps-levels">
           <LevelsTimeline
             levels={LEVELS}
             transfers={TRANSFERS}
@@ -135,8 +133,8 @@ export const ProtoGapsShowcase: Component = () => {
         title="3. Gain/Loss gauge: the thin ring"
         note="RateGauge ring thin: a hairline ring with nine ticks, the green band above the caution line, the dashed baseline needle. Right: the band ring as it is today."
       >
-        <div style={row}>
-          <div style={{ width: "140px", height: "180px" }}>
+        <div class="proto-gaps-row">
+          <div class="proto-gaps-gauge">
             <RateGauge
               callouts="dial"
               ring="thin"
@@ -148,7 +146,7 @@ export const ProtoGapsShowcase: Component = () => {
               formatScale={perMonth}
             />
           </div>
-          <div style={{ width: "140px", height: "180px" }}>
+          <div class="proto-gaps-gauge">
             <RateGauge
               callouts="dial"
               domain={[-20_000, 20_000]}
@@ -166,7 +164,7 @@ export const ProtoGapsShowcase: Component = () => {
         title="4. Payroll rows: whole group names, a status badge"
         note="GroupPayRow's name takes its own width; RolePayRow takes badge New after the name."
       >
-        <div style={{ width: "380px" }}>
+        <div class="proto-gaps-rows">
           <PayRowList>
             <GroupPayRow
               name="Field Technicians"
