@@ -258,7 +258,9 @@ export const TonalStepButton: Component<ButtonDataProps> = createButton({
     padding: "0",
     "border-radius": "50%",
     "line-height": "1",
-    background: "var(--sui-secondary-container, var(--sui-bg-elevated))",
+    // A container on the secondary container sets --sui-tonal-step-bg (a
+    // changed PayRow), so the button steps a tone and stays visible.
+    background: "var(--sui-tonal-step-bg, var(--sui-secondary-container, var(--sui-bg-elevated)))",
     color: "var(--sui-on-secondary-container, var(--sui-text-primary))",
   },
 });

@@ -12,7 +12,12 @@
   /* Half the handle plus the gap on each side of it. */
   --sui-pay-slider-clear: 6px;
   --sui-pay-slider-fill: var(--sui-primary, var(--sui-accent));
-  --sui-pay-slider-rest: var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.18));
+  /* A container may set --sui-pay-slider-rest-on when its own fill is the
+     secondary container (a changed PayRow), so the rest stays visible. */
+  --sui-pay-slider-rest: var(
+    --sui-pay-slider-rest-on,
+    var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.18))
+  );
   --sui-pay-slider-raise: color-mix(in srgb, var(--sui-pay-slider-fill) 45%, var(--sui-pay-slider-rest));
   position: relative;
   display: block;

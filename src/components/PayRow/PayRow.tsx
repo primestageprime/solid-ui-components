@@ -43,6 +43,10 @@ const FRAME = {
   "min-width": "0",
 } as const;
 
+/** One tone off the secondary container, for what sits on a changed row. */
+const STEPPED =
+  "color-mix(in srgb, var(--sui-on-secondary-container, var(--sui-text-primary)) 14%, var(--sui-secondary-container, var(--sui-bg-elevated)))";
+
 /** A row at rest: the tile fill. */
 const RestFrame = createRow({
   align: "center",
@@ -56,6 +60,9 @@ const ChangedFrame = createRow({
   style: {
     ...FRAME,
     background: "var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.12))",
+    // The track's rest and the − + step a tone off the row's own fill.
+    "--sui-pay-slider-rest-on": STEPPED,
+    "--sui-tonal-step-bg": STEPPED,
   },
 });
 /** A removed row: dimmed. */
