@@ -16,6 +16,61 @@
 // ============================================
 
 export const TREATMENT_TOKENS = [
+  // The page: the ground under every panel, the app header's and the
+  // sub-header's fill, and the rule under each of them.
+  "--sui-page-bg",
+  "--sui-header-bg",
+  "--sui-header-rule",
+  // The app header's icon buttons (bell, settings) and its account avatar:
+  // size, fill, corner, ink. `initial` leaves each button its own value.
+  "--sui-header-icon-size",
+  "--sui-header-icon-bg",
+  "--sui-header-icon-radius",
+  "--sui-header-icon-ink",
+  "--sui-avatar-size",
+  "--sui-avatar-bg",
+  "--sui-avatar-ink",
+  "--sui-avatar-radius",
+  "--sui-avatar-border",
+  // The app's name in the header: size, weight, stretch.
+  "--sui-brand-size",
+  "--sui-brand-weight",
+  "--sui-brand-stretch",
+  // A plain (secondary) button at rest: fill, outline colour, ink, corner,
+  // weight. `initial` keeps the base button's own value.
+  "--sui-btn-bg",
+  "--sui-btn-border",
+  "--sui-btn-ink",
+  "--sui-btn-radius",
+  "--sui-btn-weight",
+  // A primary nav link: its corner, the underline of the open page, its
+  // weight, and the open page's fill and ink.
+  "--sui-nav-radius",
+  "--sui-nav-line",
+  "--sui-nav-weight",
+  "--sui-nav-active-bg",
+  "--sui-nav-active-ink",
+  // A segmented control: its corner, its outline, the seam between two
+  // segments (a line and a ridge beside it), the selected segment's fill and
+  // ink, and the mark before the selected label (`none`, or a string).
+  "--sui-segment-radius",
+  "--sui-segment-outline",
+  "--sui-segment-seam",
+  "--sui-segment-ridge",
+  "--sui-segment-selected-bg",
+  "--sui-segment-selected-ink",
+  "--sui-segment-mark",
+  // The small (toolbar) segmented control: chips inset in a frame in the old
+  // themes, plain outlined segments in Material 3. The inset, the frame's fill
+  // and outline, the seam between chips, the frame's corner, the corner of an
+  // end chip's outer side and of every other chip corner.
+  "--sui-segment-inset",
+  "--sui-segment-chip-bg",
+  "--sui-segment-chip-outline",
+  "--sui-segment-chip-seam",
+  "--sui-segment-chip-frame-radius",
+  "--sui-segment-chip-end-radius",
+  "--sui-segment-chip-radius",
   // A board panel (a chart card, the slope card): its fill, corner and outline.
   "--sui-panel-bg",
   "--sui-panel-radius",
@@ -60,6 +115,45 @@ export type Treatment = Readonly<Record<TreatmentToken, string>>;
 
 /** Today's look: outlined cards, small corners, uppercase labels, folder tabs. */
 export const LEGACY_TREATMENT: Treatment = {
+  "--sui-page-bg": "var(--sui-bg-deep, var(--sui-bg-primary, transparent))",
+  "--sui-header-bg": "var(--sui-bg-primary)",
+  "--sui-header-rule": "1px",
+  "--sui-header-icon-size": "initial",
+  "--sui-header-icon-bg": "initial",
+  "--sui-header-icon-radius": "initial",
+  "--sui-header-icon-ink": "initial",
+  "--sui-avatar-size": "24px",
+  "--sui-avatar-bg": "var(--sui-bg-elevated)",
+  "--sui-avatar-ink": "var(--sui-text-primary)",
+  "--sui-avatar-radius": "50%",
+  "--sui-avatar-border": "1px solid var(--sui-border)",
+  "--sui-brand-size": "13px",
+  "--sui-brand-weight": "600",
+  "--sui-brand-stretch": "100%",
+  "--sui-btn-bg": "initial",
+  "--sui-btn-border": "initial",
+  "--sui-btn-ink": "initial",
+  "--sui-btn-radius": "initial",
+  "--sui-btn-weight": "initial",
+  "--sui-nav-radius": "0px",
+  "--sui-nav-line": "2px",
+  "--sui-nav-weight": "400",
+  "--sui-nav-active-bg": "transparent",
+  "--sui-nav-active-ink": "var(--sui-accent)",
+  "--sui-segment-radius": "var(--sui-radius-md)",
+  "--sui-segment-outline": "var(--sui-border-bright)",
+  "--sui-segment-seam": "var(--sui-bg-deep, #001018)",
+  "--sui-segment-ridge": "var(--sui-border-bright)",
+  "--sui-segment-selected-bg": "var(--sui-accent)",
+  "--sui-segment-selected-ink": "var(--sui-on-accent, var(--sui-bg-deep))",
+  "--sui-segment-mark": "none",
+  "--sui-segment-inset": "2px",
+  "--sui-segment-chip-bg": "var(--sui-bg-elevated)",
+  "--sui-segment-chip-outline": "var(--sui-border)",
+  "--sui-segment-chip-seam": "none",
+  "--sui-segment-chip-frame-radius": "var(--sui-radius-md, 8px)",
+  "--sui-segment-chip-end-radius": "calc(var(--sui-radius-md, 8px) - 2px)",
+  "--sui-segment-chip-radius": "calc(var(--sui-radius-md, 8px) - 2px)",
   "--sui-panel-bg": "var(--sui-bg-secondary)",
   "--sui-panel-radius": "8px",
   "--sui-panel-border-width": "1px",
@@ -89,12 +183,52 @@ export const LEGACY_TREATMENT: Treatment = {
 
 /**
  * Material 3 Expressive: filled tonal containers on the page surface, no
- * outlines, extra-large corners for panels, chips for tabs, heavy wide type
+ * outlines, no rules under the headers, pill nav and segmented buttons with
+ * the selected one tonal and checked, extra-large corners for panels, chips for tabs, heavy wide type
  * for figures, softer gauge bands. The open tab's chip takes 18% of its colour
  * over the page; its tray and its chart card a faint 7% over the container
  * fill (the Material 3 prototype's values, 2026-12-17).
  */
 export const M3_TREATMENT: Treatment = {
+  "--sui-page-bg": "var(--sui-surface)",
+  "--sui-header-bg": "transparent",
+  "--sui-header-rule": "0px",
+  "--sui-header-icon-size": "40px",
+  "--sui-header-icon-bg": "var(--sui-surface-container-high)",
+  "--sui-header-icon-radius": "var(--sui-radius-full)",
+  "--sui-header-icon-ink": "var(--sui-on-surface-variant)",
+  "--sui-avatar-size": "34px",
+  "--sui-avatar-bg": "var(--sui-tertiary-container)",
+  "--sui-avatar-ink": "var(--sui-on-tertiary-container)",
+  "--sui-avatar-radius": "12px",
+  "--sui-avatar-border": "0px solid transparent",
+  "--sui-brand-size": "17px",
+  "--sui-brand-weight": "800",
+  "--sui-brand-stretch": "115%",
+  "--sui-btn-bg": "transparent",
+  "--sui-btn-border": "var(--sui-outline)",
+  "--sui-btn-ink": "var(--sui-primary)",
+  "--sui-btn-radius": "var(--sui-radius-full)",
+  "--sui-btn-weight": "600",
+  "--sui-nav-radius": "var(--sui-radius-full)",
+  "--sui-nav-line": "0px",
+  "--sui-nav-weight": "600",
+  "--sui-nav-active-bg": "var(--sui-secondary-container)",
+  "--sui-nav-active-ink": "var(--sui-on-secondary-container)",
+  "--sui-segment-radius": "var(--sui-radius-full)",
+  "--sui-segment-outline": "var(--sui-outline)",
+  "--sui-segment-seam": "var(--sui-outline)",
+  "--sui-segment-ridge": "transparent",
+  "--sui-segment-selected-bg": "var(--sui-secondary-container)",
+  "--sui-segment-selected-ink": "var(--sui-on-secondary-container)",
+  "--sui-segment-mark": "\"✓ \"",
+  "--sui-segment-inset": "0px",
+  "--sui-segment-chip-bg": "transparent",
+  "--sui-segment-chip-outline": "var(--sui-outline)",
+  "--sui-segment-chip-seam": "1px solid var(--sui-outline)",
+  "--sui-segment-chip-frame-radius": "var(--sui-radius-full)",
+  "--sui-segment-chip-end-radius": "var(--sui-radius-full)",
+  "--sui-segment-chip-radius": "0px",
   "--sui-panel-bg": "var(--sui-surface-container)",
   "--sui-panel-radius": "var(--sui-radius-xl)",
   "--sui-panel-border-width": "0px",

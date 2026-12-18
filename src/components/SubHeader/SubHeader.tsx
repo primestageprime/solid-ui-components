@@ -39,8 +39,9 @@ const SubHeaderRow = createRow({
     height: `${SUB_HEADER_HEIGHT}px`,
     "box-sizing": "border-box",
     padding: "0 var(--sui-space-5)",
-    "border-bottom": "1px solid var(--sui-border)",
-    background: "var(--sui-bg-primary)",
+    // The rule and the fill are treatment tokens: Material 3 draws neither.
+    "border-bottom": "var(--sui-header-rule, 1px) solid var(--sui-border)",
+    background: "var(--sui-header-bg, var(--sui-bg-primary))",
     "white-space": "nowrap",
     "flex-shrink": "0",
   },

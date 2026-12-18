@@ -103,6 +103,40 @@ html {
 
   /* ---- Treatment: how surfaces are drawn ---- */
   /* src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines. */
+  --sui-page-bg: var(--sui-surface);
+  --sui-header-bg: transparent;
+  --sui-header-rule: 0px;
+  --sui-header-icon-size: 40px;
+  --sui-header-icon-bg: var(--sui-surface-container-high);
+  --sui-header-icon-radius: var(--sui-radius-full);
+  --sui-header-icon-ink: var(--sui-on-surface-variant);
+  --sui-avatar-size: 34px;
+  --sui-avatar-bg: var(--sui-tertiary-container);
+  --sui-avatar-ink: var(--sui-on-tertiary-container);
+  --sui-avatar-radius: 12px;
+  --sui-avatar-border: 0px solid transparent;
+  --sui-brand-size: 17px;
+  --sui-brand-weight: 800;
+  --sui-brand-stretch: 115%;
+  --sui-nav-radius: var(--sui-radius-full);
+  --sui-nav-line: 0px;
+  --sui-nav-weight: 600;
+  --sui-nav-active-bg: var(--sui-secondary-container);
+  --sui-nav-active-ink: var(--sui-on-secondary-container);
+  --sui-segment-radius: var(--sui-radius-full);
+  --sui-segment-outline: var(--sui-outline);
+  --sui-segment-seam: var(--sui-outline);
+  --sui-segment-ridge: transparent;
+  --sui-segment-selected-bg: var(--sui-secondary-container);
+  --sui-segment-selected-ink: var(--sui-on-secondary-container);
+  --sui-segment-mark: "✓ ";
+  --sui-segment-inset: 0px;
+  --sui-segment-chip-bg: transparent;
+  --sui-segment-chip-outline: var(--sui-outline);
+  --sui-segment-chip-seam: 1px solid var(--sui-outline);
+  --sui-segment-chip-frame-radius: var(--sui-radius-full);
+  --sui-segment-chip-end-radius: var(--sui-radius-full);
+  --sui-segment-chip-radius: 0px;
   --sui-panel-bg: var(--sui-surface-container);
   --sui-panel-radius: var(--sui-radius-xl);
   --sui-panel-border-width: 0px;

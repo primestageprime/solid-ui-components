@@ -7,18 +7,20 @@
      segment therefore follows a curve one pixel tighter than the container's
      own radius. Both values come from --sui-radius-md, so a theme change moves
      the container and the fills together. */
-  --sui-segmented-radius-outer: calc(var(--sui-radius-md) - 1px);
+  --sui-segmented-radius-outer: calc(var(--sui-segment-radius, var(--sui-radius-md)) - 1px);
   /* A corner that does not touch a container corner takes this small radius.
      Keep it small. A large value cuts a visible notch out of the groove seam
      between two segments. */
   --sui-segmented-radius-inner: calc(var(--sui-radius-md) / 4);
+  /* The corner, outline, seam and the selected segment's fill, ink and mark
+     are treatment tokens (src/themes/treatment.ts). */
   display: inline-flex;
   align-items: stretch;
   /* Always content-width: don't get stretched by an align-items:stretch flex parent. */
   align-self: start;
   width: fit-content;
-  border: 1px solid var(--sui-border-bright);
-  border-radius: var(--sui-radius-md);
+  border: 1px solid var(--sui-segment-outline, var(--sui-border-bright));
+  border-radius: var(--sui-segment-radius, var(--sui-radius-md));
   overflow: hidden;
   user-select: none;
   background: transparent;
@@ -69,8 +71,8 @@
    boundary between adjacent segments reads as a tactile groove. */
 .sui-segmented > .sui-segmented__seg:not(:first-child),
 .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
-  border-left: 1px solid var(--sui-bg-deep, #001018);
-  box-shadow: inset 1px 0 0 var(--sui-border-bright);
+  border-left: 1px solid var(--sui-segment-seam, var(--sui-bg-deep, #001018));
+  box-shadow: inset 1px 0 0 var(--sui-segment-ridge, var(--sui-border-bright));
 }
 
 .sui-segmented__seg:hover:not(.sui-segmented__seg--disabled):not(
@@ -87,12 +89,16 @@
 
 /* Selected — default accent */
 .sui-segmented__seg--selected {
-  background: var(--sui-accent);
+  background: var(--sui-segment-selected-bg, var(--sui-accent));
   /* The label on an accent FILL is the theme's --sui-on-accent (see
      _baseline.css .sui-btn--primary). --sui-bg-deep only works on dark themes:
      on a light theme with a lime accent it put a pale grey label on lime at 1.5:1. Dark
      themes define --sui-on-accent as --sui-bg-deep, so they are unchanged. */
-  color: var(--sui-on-accent, var(--sui-bg-deep));
+  color: var(--sui-segment-selected-ink, var(--sui-on-accent, var(--sui-bg-deep)));
+}
+.sui-segmented__seg--selected::before {
+  content: var(--sui-segment-mark, none);
+  font-weight: 800;
 }
 
 /* Selected — color modifiers (primary maps to accent) */
@@ -282,11 +288,11 @@
   align-self: center;
   box-sizing: border-box;
   height: 28px;
-  padding: 2px;
-  gap: 2px;
-  border-color: var(--sui-border);
+  padding: var(--sui-segment-inset, 2px);
+  gap: var(--sui-segment-inset, 2px);
+  border-color: var(--sui-segment-chip-outline, var(--sui-border));
   border-radius: 6px;
-  background: var(--sui-bg-elevated);
+  background: var(--sui-segment-chip-bg, var(--sui-bg-elevated));
 }
 .sui-segmented--sm .sui-segmented__seg {
   font-size: 12px;
@@ -296,7 +302,7 @@
 /* Chips, not a grooved strip: no seam between segments. */
 .sui-segmented--sm > .sui-segmented__seg:not(:first-child),
 .sui-segmented--sm .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
-  border-left: none;
+  border-left: var(--sui-segment-chip-seam, none);
   box-shadow: none;
 }
 
@@ -309,11 +315,11 @@
   box-sizing: border-box;
   align-self: center;
   height: var(--sui-small-control-height, 28px);
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-segment-chip-frame-radius, var(--sui-radius-md, 8px));
 }
 /* The sm chips inset 2px, so their corners follow 2px tighter. An md strip
    keeps its own radii: a large inner radius notches its groove seams. */
 [data-sub-header] .sui-segmented--sm {
-  --sui-segmented-radius-outer: calc(var(--sui-radius-md, 8px) - 2px);
-  --sui-segmented-radius-inner: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-segmented-radius-outer: var(--sui-segment-chip-end-radius, calc(var(--sui-radius-md, 8px) - 2px));
+  --sui-segmented-radius-inner: var(--sui-segment-chip-radius, calc(var(--sui-radius-md, 8px) - 2px));
 }

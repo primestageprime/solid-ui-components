@@ -627,14 +627,25 @@ describe("DirtyComboBox size", () => {
   const button = (c: HTMLElement, label: string) =>
     c.querySelector<HTMLElement>(`[aria-label="${label}"]`);
 
-  it("puts ✓ ↺ + beside the title, outside its frame, with ✓ the primary button", () => {
+  it("puts the unsaved badge, Reset and Save beside the title, outside its frame, Save the filled one", () => {
     const c = drawDirty("title");
     const save = button(c, "Save")!;
     expect(save).not.toBeNull();
     expect(save.closest(".sui-dropdown")).toBeNull();
     expect(save.classList).toContain("sui-btn--primary");
-    expect(button(c, "Reset to saved")!.closest(".sui-dropdown")).toBeNull();
-    expect(button(c, "New scenario")!.closest(".sui-dropdown")).toBeNull();
+    expect(save.textContent).toBe("Save");
+    const reset = button(c, "Reset to saved")!;
+    expect(reset.closest(".sui-dropdown")).toBeNull();
+    expect(reset.textContent).toContain("Reset");
+    expect(c.textContent).toContain("Unsaved changes");
+  });
+
+  it("offers New in the name menu's footer at the title size, not beside the title", () => {
+    const c = drawDirty("title");
+    expect(button(c, "New scenario")).toBeNull();
+    fireEvent.click(button(c, "Choose a scenario") ?? c.querySelector("button")!);
+    const footer = document.querySelector(".sui-dropdown__footer");
+    expect(footer?.querySelector('[aria-label="New scenario"]')).not.toBeNull();
   });
 
   it("keeps ✓ inside the frame at the md size", () => {

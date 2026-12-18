@@ -273,7 +273,9 @@
   flex-direction: column;
   height: 100vh;
   min-height: 0;
-  background: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
+  /* The page ground (treatment token): bg-deep in the old themes, the
+     surface in Material 3. */
+  background: var(--sui-page-bg, var(--sui-bg-deep, var(--sui-bg-primary, transparent)));
   color: var(--sui-text-primary, inherit);
 }
 
@@ -291,7 +293,29 @@
   justify-content: space-between;
   gap: 12px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--sui-border);
+  background: var(--sui-header-bg, transparent);
+  border-bottom: var(--sui-header-rule, 1px) solid var(--sui-border);
+}
+/* The header's icon buttons take the theme's treatment (src/themes/treatment.ts).
+   A theme that declares the token `initial` keeps each button's own value. */
+.app-header .sui-btn--icon-only {
+  width: var(--sui-header-icon-size, 1.4rem);
+  height: var(--sui-header-icon-size, 1.4rem);
+  min-width: var(--sui-header-icon-size, 1.4rem);
+  border-radius: var(--sui-header-icon-radius, var(--sui-radius-md));
+  color: var(--sui-header-icon-ink, var(--sui-accent-dim));
+}
+.app-header .sui-btn--icon-only:not(:hover) {
+  background: var(--sui-header-icon-bg, transparent);
+}
+.app-header .sui-notification-center__trigger {
+  width: var(--sui-header-icon-size, 32px);
+  height: var(--sui-header-icon-size, 32px);
+  border-radius: var(--sui-header-icon-radius, var(--sui-radius-sm, 4px));
+  color: var(--sui-header-icon-ink, var(--sui-text-secondary));
+}
+.app-header .sui-notification-center__trigger:not(:hover):not(.sui-notification-center__trigger--open) {
+  background: var(--sui-header-icon-bg, transparent);
 }
 .app-header--sm {
   padding: 8px 12px;

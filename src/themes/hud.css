@@ -1207,6 +1207,40 @@ body {
 
 /* ---- Treatment: how surfaces are drawn (src/themes/treatment.ts, LEGACY_TREATMENT) ---- */
 :root {
+  --sui-page-bg: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
+  --sui-header-bg: var(--sui-bg-primary);
+  --sui-header-rule: 1px;
+  --sui-header-icon-size: initial;
+  --sui-header-icon-bg: initial;
+  --sui-header-icon-radius: initial;
+  --sui-header-icon-ink: initial;
+  --sui-avatar-size: 24px;
+  --sui-avatar-bg: var(--sui-bg-elevated);
+  --sui-avatar-ink: var(--sui-text-primary);
+  --sui-avatar-radius: 50%;
+  --sui-avatar-border: 1px solid var(--sui-border);
+  --sui-brand-size: 13px;
+  --sui-brand-weight: 600;
+  --sui-brand-stretch: 100%;
+  --sui-nav-radius: 0px;
+  --sui-nav-line: 2px;
+  --sui-nav-weight: 400;
+  --sui-nav-active-bg: transparent;
+  --sui-nav-active-ink: var(--sui-accent);
+  --sui-segment-radius: var(--sui-radius-md);
+  --sui-segment-outline: var(--sui-border-bright);
+  --sui-segment-seam: var(--sui-bg-deep, #001018);
+  --sui-segment-ridge: var(--sui-border-bright);
+  --sui-segment-selected-bg: var(--sui-accent);
+  --sui-segment-selected-ink: var(--sui-on-accent, var(--sui-bg-deep));
+  --sui-segment-mark: none;
+  --sui-segment-inset: 2px;
+  --sui-segment-chip-bg: var(--sui-bg-elevated);
+  --sui-segment-chip-outline: var(--sui-border);
+  --sui-segment-chip-seam: none;
+  --sui-segment-chip-frame-radius: var(--sui-radius-md, 8px);
+  --sui-segment-chip-end-radius: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-segment-chip-radius: calc(var(--sui-radius-md, 8px) - 2px);
   --sui-panel-bg: var(--sui-bg-secondary);
   --sui-panel-radius: 8px;
   --sui-panel-border-width: 1px;
