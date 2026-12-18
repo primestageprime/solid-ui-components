@@ -172,7 +172,7 @@
   const dollarsFit = (values) => ({ min: Math.floor(Math.min(...values) / 100), max: Math.ceil(Math.max(...values) / 100) });
 
   // ---------- the payroll Changes panel ----------
-  function PayrollChanges({ roles, savedRoles, patch, resetRole, openRole, toolbar, openGroup, setOpenGroup, readAt }) {
+  function PayrollChanges({ roles, savedRoles, patch, resetRole, openRole, toolbar, openGroup, setOpenGroup, readAt, later, pickChange }) {
     const savedOf = (r) => savedRoles.find((s) => s.id === r.id) ?? { ...r, heads: 0 };
     const axisOf = (rs) => [Math.min(...rs.map((r) => Math.min(r.range[0], r.pay))), Math.max(...rs.map((r) => Math.max(r.range[1], r.pay)))];
     const roleMenu = (r) => [
@@ -236,8 +236,11 @@
       <${U.PayRowList}>
         ${groups.map(groupRow)}
         ${solo.map((r) => roleRow(r, panelAxis))}
-        ${gap(1, "\"Starts later\" chips and \"New\" badges on roles", "TagPill, StatusChip")}
-        ${gap(2, "Warning when a change cannot be made (e.g. a change dragged onto a day that has one)", "WarningAlert, or a warning toast + bell row")}
+        ${later.length ? h`<${U.TightStack} key="later">
+          <${U.SectionLabel}>Starts later<//>
+          <${U.ChipCluster}>${later.map((l) => h`<${U.SmallOutlinedButton} key=${l.role.id} onClick=${() => pickChange(l.change)}>${`${l.role.name} · ${dayLabel(l.at)}`}<//>`)}<//>
+        <//>` : null}
+        ${gap(1, "A \"New\" badge on a role's row (RolePayRow has no badge slot)", "RolePayRow + TagPill")}
         ${gap(6, "Undo for payroll edits (button in the sub-header, Cmd+Z)", "none in SUI", "behaviour")}
         ${gap(7, "Keyboard shortcuts: [ ] step changes, n new change, u undo, s save", "ShortcutHelp lists them; the keys are page logic", "behaviour")}
       <//>
@@ -264,6 +267,13 @@
     const [numDlg, setNumDlg] = useState(null);
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [gapPage, setGapPage] = useState(null);
+    const blockedDay = React.useRef(null);
+    // Gap 2: a change dragged onto a day that has one stays put, and says why once the drag ends.
+    const endMove = () => {
+      if (blockedDay.current === null) return;
+      notify(`That change cannot move to ${dayLabel(blockedDay.current)}: another change is already on that day.`, "warning");
+      blockedDay.current = null;
+    };
     const [notes, setNotes] = useState([{ id: "n0", title: "Imported 41 payments from QuickBooks.", when: "Today 9:12", read: false, tone: "info" }]);
     const [, setTick] = useState(0);
     const labelMode = useLabelMode();
@@ -280,7 +290,7 @@
     // Feedback from an action is a notification: a toast now, and a row in the bell.
     const notify = (title, variant = "success", keep = true) => {
       L.showToast({ title, variant });
-      if (keep) setNotes((ns) => [{ id: mint("n"), title, when: "Just now", read: false, tone: "info" }, ...ns]);
+      if (keep) setNotes((ns) => [{ id: mint("n"), title, when: "Just now", read: false, tone: variant === "warning" ? "warning" : "info" }, ...ns]);
     };
     const notHere = (what) => notify(`${what} is not part of this prototype.`, "info", false);
 
@@ -332,7 +342,8 @@
     };
     const moveChange = (id, at) => {
       const day = dayOf(at);
-      if (events.some((e) => e.id !== id && e.at === day)) return;
+      if (events.some((e) => e.id !== id && e.at === day)) { blockedDay.current = day; return; }
+      blockedDay.current = null;
       setEvents(events.map((e) => (e.id === id ? { ...e, at: day } : e)));
     };
     const removeChange = (id) => {
@@ -456,11 +467,11 @@
       yMin=${cashY.cents?.[0]} yMax=${cashY.cents?.[1]}
       markers=${ordered.map((e) => ({ index: Math.round((e.at - TODAY) / DAY), label: "Pay changes", variant: "rule" }))} />`;
 
-    const builder = tab !== "payroll" && tab !== "compare" ? B.chart(U, tab, TODAY, days) : null;
+    const builder = tab !== "payroll" && tab !== "compare" ? B.chart(U, tab, TODAY, days, () => setTick((t) => t + 1)) : null;
     const lowerBody = tab === "payroll"
       ? h`<${U.LevelsTimeline} levels=${levels.levels} transfers=${levels.transfers}
           mutations=${mutations} selectedMutationId=${selId ?? undefined}
-          onSelectMutation=${setSelId} onMoveMutation=${moveChange} onPick=${addChange}
+          onSelectMutation=${setSelId} onMoveMutation=${moveChange} onMoveMutationEnd=${endMove} onPick=${addChange}
           pickAt=${(raw) => dayOf(raw)}
           domain=${[new Date(TODAY), new Date(TODAY + (days - 1) * DAY)]} plotLock=${lock}
           formatValue=${k} emphasis=${emphasis} onEmphasis=${setEmphasis}
@@ -514,10 +525,12 @@
           ? h`<${PayrollChanges} roles=${rosterAt(events, readAt)} savedRoles=${rosterAt(saved, readAt)}
               patch=${patch} resetRole=${resetRole} toolbar=${toolbar} readAt=${readAt}
               openRole=${(role, group) => setRoleDlg({ role, group })}
-              openGroup=${openGroup} setOpenGroup=${setOpenGroup} />`
+              openGroup=${openGroup} setOpenGroup=${setOpenGroup}
+              later=${ordered.filter((e) => e.at > readAt).flatMap((e) => e.adds.map((role) => ({ role, at: e.at, change: e.id })))}
+              pickChange=${setSelId} />`
           : tab === "compare" ? compareTiles
           : h`<${U.FillColumn}>
-              ${gap(4, "Click the builder chart to say which week or month", "StackedTimelineChart onPick + mutations, as on Pay Levels", "behaviour")}
+              ${B.toolbar(U, tab, () => setTick((t) => t + 1))}
               ${gap(3, "The app's own builder cards", "CompactCurrencyWeightedGroupCard, DialCardStrip")}
               ${B.changes(U, tab, () => setTick((t) => t + 1), (text) => notify(text, "info", false))}
             <//>`}<//>

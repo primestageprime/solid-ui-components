@@ -92,7 +92,35 @@
   };
 
   /** The chart for a builder tab: SUI StackedTimelineChart on its own time axis. */
-  const chart = (U, id, today, days) => {
+  // Each builder's dated changes: a click on its chart adds one (gap 4).
+  const DAY_MS = 86_400_000;
+  const dated = Object.fromEntries(["contracts", "hourly", "licenses", "divisions", "capex"].map((id) => [id, { list: [], sel: null }]));
+  const dayLabel = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const pick = (id, at, rerender) => {
+    const d = dated[id];
+    const day = Math.round(+at / DAY_MS) * DAY_MS;
+    const there = d.list.find((c) => c.at === day);
+    if (there) d.sel = there.id;
+    else {
+      const c = { id: `${id}-${day}`, at: day };
+      d.list = [...d.list, c].sort((a, b) => a.at - b.at);
+      d.sel = c.id;
+    }
+    rerender();
+  };
+
+  /** The builder's change chips: SUI MutationToolbar over its dated changes. */
+  const toolbar = (U, id, hint, rerender) => {
+    const d = dated[id];
+    return h`<${U.MutationToolbar} title="Changes"
+      changes=${d.list.map((c) => ({ id: c.id, label: dayLabel(c.at), removable: true }))}
+      selected=${d.sel} onSelect=${(cid) => { d.sel = cid; rerender(); }}
+      onRemove=${(cid) => { d.list = d.list.filter((c) => c.id !== cid); if (d.sel === cid) d.sel = d.list[0]?.id ?? null; rerender(); }}
+      emptyNote=${hint} />`;
+  };
+
+  const chart = (U, id, today, days, rerender) => {
+    const d = dated[id];
     const c = chartOf(id, today, days);
     const values = c.series.flatMap((s) => s.points.map((p) => p.value));
     const sums = c.series[0] ? c.series[0].points.map((_, i) => c.series.reduce((n, s) => n + Math.max(0, s.points[i].value), 0)) : [0];
@@ -104,6 +132,11 @@
       body: c.series.length
         ? h`<${U.StackedTimelineChart} series=${c.series} xDomain=${[new Date(today), new Date(today + (days - 1) * DAY)]}
             yDomain=${[lo, hi]} yTickFormat=${c.fmt} curve="smoothStep"
+            mutations=${d.list.map((m) => ({ id: m.id, at: m.at, label: "Change", details: [dayLabel(m.at)] }))}
+            selectedMutationId=${d.sel ?? undefined}
+            onSelectMutation=${(mid) => { d.sel = mid; rerender(); }}
+            onMoveMutation=${(mid, at) => { const day = Math.round(+at / DAY_MS) * DAY_MS; if (!d.list.some((m) => m.id !== mid && m.at === day)) { d.list = d.list.map((m) => (m.id === mid ? { ...m, at: day } : m)); rerender(); } }}
+            onPick=${(at) => pick(id, at, rerender)}
             rule=${c.rule ? { value: c.rule, label: `Cap ${c.rule} h` } : undefined} />`
         : h`<${U.MutedEmptyState} title="No spend planned" message="Include an asset to see its spend here." />`,
     };
@@ -194,5 +227,12 @@
     <//>`;
   };
 
-  window.Builders = { chart, changes };
+  const HINTS = {
+    contracts: "To change a contract type, click the chart to say which month.",
+    hourly: "To change a service, click the Work Mix chart to say which week.",
+    licenses: "To change a product, click the License Mix chart to say which month.",
+    divisions: "To start a segment, click the chart to say which month.",
+    capex: "To plan a purchase, click the Spend chart to say which month.",
+  };
+  window.Builders = { chart, changes, toolbar: (U, id, rerender) => toolbar(U, id, HINTS[id], rerender) };
 })();
