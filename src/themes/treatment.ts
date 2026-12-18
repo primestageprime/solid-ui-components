@@ -117,6 +117,11 @@ export const TREATMENT_TOKENS = [
   // series; Material 3 draws the scenario line at 3.5px). `initial` keeps the
   // consumer's own width.
   "--sui-chart-focus-line",
+  // The dash of that focused line and of the line it is read against (the
+  // baseline). Material 3 draws the scenario solid and the baseline dashed.
+  // `initial` keeps the consumer's own dashes.
+  "--sui-chart-focus-dash",
+  "--sui-chart-context-dash",
 ] as const;
 
 export type TreatmentToken = (typeof TREATMENT_TOKENS)[number];
@@ -191,6 +196,8 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-gauge-band-gap": "0px",
   "--sui-gauge-band-gap-color": "transparent",
   "--sui-chart-focus-line": "initial",
+  "--sui-chart-focus-dash": "initial",
+  "--sui-chart-context-dash": "initial",
 };
 
 /**
@@ -269,4 +276,6 @@ export const M3_TREATMENT: Treatment = {
   "--sui-gauge-band-gap": "6px",
   "--sui-gauge-band-gap-color": "var(--sui-panel-bg)",
   "--sui-chart-focus-line": "3.5px",
+  "--sui-chart-focus-dash": "none",
+  "--sui-chart-context-dash": "6 4",
 };

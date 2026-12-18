@@ -10,7 +10,10 @@
 // (2026-12-17 17:39 PT):
 //
 //   [name ⋯] [━━━━━━━┃░░░░░ •] [+4k $63k] [− 1 +]
-//    124px     the rest         80px        72px
+//    120px     the rest         84px        64px
+//
+// The prototype's widths (2026-12-18 gap list): at 1280 the track gets about
+// 100px, as there.
 //
 // * ROLE ROW: the name is one click to rename (`onRename`); a ⋯ menu after it
 //   holds the role's other acts (`menu`, `onMenu`); the slider moves the pay
@@ -74,7 +77,7 @@ const StruckFrame = createRow({
 
 const NameColumn = createRow({
   align: "center",
-  style: { width: "124px", "min-width": "0", flex: "none", overflow: "hidden" },
+  style: { width: "120px", "min-width": "0", flex: "none", overflow: "hidden" },
 });
 /** The name inside its column: it shrinks first, so the ⋯ always shows. */
 const NameSlot = createBox({ style: { flex: "1 1 auto", "min-width": "0", overflow: "hidden" } });
@@ -83,13 +86,13 @@ const AmountColumn = createRow({
   align: "center",
   justify: "end",
   gap: "xs",
-  style: { width: "80px", flex: "none", "white-space": "nowrap" },
+  style: { width: "84px", flex: "none", "white-space": "nowrap" },
 });
 const HeadsColumn = createRow({
   align: "center",
   justify: "end",
   gap: "xs",
-  style: { width: "72px", flex: "none" },
+  style: { width: "64px", flex: "none" },
 });
 
 const RoleSlider = createPaySlider({});

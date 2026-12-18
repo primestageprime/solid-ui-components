@@ -169,6 +169,8 @@ The generator leaves these out. It never invents a value.
   - `--sui-gauge-band-gap`: value has no place in the token format.
   - `--sui-gauge-band-gap-color`: references --sui-panel-bg, which is not a colour.
   - `--sui-chart-focus-line`: value has no place in the token format.
+  - `--sui-chart-focus-dash`: value has no place in the token format.
+  - `--sui-chart-context-dash`: value has no place in the token format.
   - `--sui-accent-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-danger-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.

@@ -260,4 +260,6 @@
   --sui-gauge-band-gap: 0px;
   --sui-gauge-band-gap-color: transparent;
   --sui-chart-focus-line: initial;
+  --sui-chart-focus-dash: initial;
+  --sui-chart-context-dash: initial;
 }

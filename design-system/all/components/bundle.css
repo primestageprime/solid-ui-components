@@ -23100,6 +23100,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-gauge-band-gap: 0px;
   --sui-gauge-band-gap-color: transparent;
   --sui-chart-focus-line: initial;
+  --sui-chart-focus-dash: initial;
+  --sui-chart-context-dash: initial;
 }
 /* 3.2. src/themes/hud.css, scoped to data-theme="hud" */
 :where([data-theme="hud"]) .sui-modal-overlay {
@@ -24153,6 +24155,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-gauge-band-gap: 0px;
   --sui-gauge-band-gap-color: transparent;
   --sui-chart-focus-line: initial;
+  --sui-chart-focus-dash: initial;
+  --sui-chart-context-dash: initial;
 }
 /* 3.3. src/themes/bronze.css, scoped to data-theme="bronze" */
 
@@ -24420,6 +24424,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-gauge-band-gap: 0px;
   --sui-gauge-band-gap-color: transparent;
   --sui-chart-focus-line: initial;
+  --sui-chart-focus-dash: initial;
+  --sui-chart-context-dash: initial;
 }
 /* 3.4. src/themes/bronze-dark.css, scoped to data-theme="bronze-dark" */
 
@@ -24636,6 +24642,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-gauge-band-gap: 0px;
   --sui-gauge-band-gap-color: transparent;
   --sui-chart-focus-line: initial;
+  --sui-chart-focus-dash: initial;
+  --sui-chart-context-dash: initial;
 }
 /* 3.5. src/themes/colorblind.css, scoped to data-theme="colorblind" */
 
@@ -24889,6 +24897,8 @@ html:where([data-theme="colorblind"])[data-colorblind="true"] {
   --sui-gauge-band-gap: 0px;
   --sui-gauge-band-gap-color: transparent;
   --sui-chart-focus-line: initial;
+  --sui-chart-focus-dash: initial;
+  --sui-chart-context-dash: initial;
 }
 /* 3.6. src/themes/m3-light.css, scoped to data-theme="m3-light" */
 
@@ -25046,6 +25056,8 @@ html:where([data-theme="m3-light"]) {
   --sui-gauge-band-gap: 6px;
   --sui-gauge-band-gap-color: var(--sui-panel-bg);
   --sui-chart-focus-line: 3.5px;
+  --sui-chart-focus-dash: none;
+  --sui-chart-context-dash: 6 4;
 
   
   
@@ -25304,6 +25316,8 @@ html:where([data-theme="m3-dark"]) {
   --sui-gauge-band-gap: 6px;
   --sui-gauge-band-gap-color: var(--sui-panel-bg);
   --sui-chart-focus-line: 3.5px;
+  --sui-chart-focus-dash: none;
+  --sui-chart-context-dash: 6 4;
 
   
   
