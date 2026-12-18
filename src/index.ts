@@ -428,3 +428,7 @@ export {
   persistTheme,
 } from "./themes/loader";
 export type { ThemeId, ThemeEntry } from "./themes/manifest";
+// The treatment contract: how a theme draws its surfaces (treatment.ts). A tool
+// that writes a theme file (a consumer's theme tuner) states LEGACY_TREATMENT.
+export { LEGACY_TREATMENT, M3_TREATMENT, TREATMENT_TOKENS } from "./themes/treatment";
+export type { Treatment, TreatmentToken } from "./themes/treatment";
