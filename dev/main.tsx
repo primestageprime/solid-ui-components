@@ -213,6 +213,9 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { GaugeTilesLayoutShowcase } from "./showcases/gauge-tiles-layout";
+import { GaugeTilesPanelShowcase } from "./showcases/gauge-tiles-panel";
+import { BoardGridShowcase } from "./showcases/board-grid";
 import { MonthHeatCalendarShowcase } from "./showcases/month-heat-calendar";
 import { MonthFitGridShowcase } from "./showcases/month-fit-grid";
 import { TooltipTableShowcase } from "./showcases/tooltip-table";
@@ -1708,6 +1711,24 @@ const items: Item[] = [
     label: "MonthHeatCalendar",
     component: MonthHeatCalendarShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "board-grid",
+    label: "BoardGrid",
+    component: BoardGridShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "gauge-tiles-panel",
+    label: "GaugeTilesPanel",
+    component: GaugeTilesPanelShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "gauge-tiles-layout",
+    label: "GaugeTilesLayout",
+    component: GaugeTilesLayoutShowcase,
+    tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

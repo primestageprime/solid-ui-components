@@ -3124,3 +3124,36 @@ th:has(.tf-th-center) .hud-table__header-content {
 .month-heat-calendar-demo {
   padding: 16px;
 }
+
+/* BoardGrid showcase demo frame: a fixed height, as the page would give it. */
+.board-grid-demo {
+  display: flex;
+  height: 480px;
+  padding: 16px;
+}
+
+/* GaugeTilesPanel showcase demo frame — scaffolded by npm run new:component. */
+.gauge-tiles-panel-demo {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+}
+.gauge-tiles-panel-demo__tall {
+  display: flex;
+  width: 240px;
+  height: 460px;
+}
+.gauge-tiles-panel-demo__wide {
+  display: flex;
+  width: 400px;
+  height: 230px;
+}
+
+/* GaugeTilesLayout showcase demo frame — scaffolded by npm run new:component. */
+.gauge-tiles-layout-demo {
+  display: flex;
+  width: 400px;
+  height: 230px;
+  padding: 16px;
+}

@@ -3120,3 +3120,12 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   />
   ```
   Use for: import or backfill progress by day, activity density over months.
+
+## BoardGrid
+- **BoardGrid** — Atomic (Depth 1). A one-page board of three regions, `side`, `charts` and `rail`, that rearranges at 1600px wide. Narrower: `rail` top-left, `side` under it, `charts` on the right at full height. From 1600px: `side`, `charts`, `rail` side by side, each full height. `charts` always takes the remaining width, so a chart pair inside keeps one width. The grid fills its parent and never scrolls. Factory `createBoardGrid`; variant `ScenarioBoardGrid` (the Scenarios page: tabs and Changes, Cash Flow over the builder chart, the slope). Use for a page that must fit one screen with a working column, a chart area and a summary rail.
+
+## GaugeTilesPanel
+- **GaugeTilesPanel** — Composite (Depth 2). Composes `GaugeTilesLayout`, `FillFullscreenBox`, `TooltipIconButton` and `TextTitle`. A gauge card with a title, a full-screen button and two tiles. Props: `title`, `gauge`, `top`, `bottom`. Tall: `top` above the gauge, `bottom` under it. Wide: the title over the gauge only, `top` and `bottom` splitting the card's full height on the right. Factory `createGaugeTilesPanel`; variant `SlopeTilesPanel` (the Gain/Loss Slope card with its Runway goal and Runway tiles).
+
+## GaugeTilesLayout
+- **GaugeTilesLayout** — Atomic (Depth 1). The four regions of a gauge card, `head`, `gauge`, `top`, `bottom`, laid out by the card's own box (a size container query on orientation). Tall: head, top, gauge, bottom in a column. Wide: head over gauge on the left, top and bottom at even heights on the right. Factory `createGaugeTilesLayout`; variant `CardGaugeTilesLayout`. Use through `GaugeTilesPanel` unless the card needs a different head.

@@ -1,0 +1,1 @@
+- `GaugeTilesLayout` (`CardGaugeTilesLayout`): the head, gauge and two tile regions of a gauge card, laid out by the card's own shape.

@@ -1,0 +1,97 @@
+/* GaugeTilesPanel: tall = tiles above and below the gauge; wide = gauge on the
+   left under the title, tiles stacked on the right at even heights. The panel
+   is a size container, so the choice follows its own box, not the window. */
+.sui-gauge-tiles {
+  container-type: size;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: var(--sui-space-2);
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md);
+  background: var(--sui-bg-secondary);
+}
+
+.sui-gauge-tiles__grid {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  gap: var(--sui-space-2);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head"
+    "top"
+    "gauge"
+    "bottom";
+}
+
+/* Tall: the two wrappers dissolve and their children take the grid's areas. */
+.sui-gauge-tiles__main,
+.sui-gauge-tiles__tiles {
+  display: contents;
+}
+
+.sui-gauge-tiles__head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.sui-gauge-tiles__gauge {
+  grid-area: gauge;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sui-gauge-tiles__top {
+  grid-area: top;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sui-gauge-tiles__bottom {
+  grid-area: bottom;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@container (orientation: landscape) {
+  .sui-gauge-tiles__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "main tiles";
+  }
+
+  .sui-gauge-tiles__main,
+  .sui-gauge-tiles__tiles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sui-space-2);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .sui-gauge-tiles__main {
+    grid-area: main;
+  }
+
+  .sui-gauge-tiles__tiles {
+    grid-area: tiles;
+  }
+
+  .sui-gauge-tiles__gauge {
+    flex: 1 1 0;
+  }
+
+  .sui-gauge-tiles__top,
+  .sui-gauge-tiles__bottom {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+}

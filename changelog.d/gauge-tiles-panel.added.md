@@ -1,0 +1,1 @@
+- `GaugeTilesPanel` (`SlopeTilesPanel`): a gauge card with two tiles, above and below the gauge when tall, stacked beside it when wide.

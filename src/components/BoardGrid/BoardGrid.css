@@ -1,0 +1,42 @@
+/* BoardGrid: three regions, one page, rearranged at 1600px (see BoardGrid.tsx). */
+.sui-board-grid {
+  display: grid;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  gap: var(--sui-space-2);
+  grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 36fr) minmax(0, 64fr);
+  grid-template-areas:
+    "rail charts"
+    "side charts";
+}
+
+.sui-board-grid__cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sui-board-grid__cell--side {
+  grid-area: side;
+}
+
+.sui-board-grid__cell--charts {
+  grid-area: charts;
+}
+
+.sui-board-grid__cell--rail {
+  grid-area: rail;
+}
+
+@media (min-width: 1600px) {
+  .sui-board-grid {
+    grid-template-columns: minmax(340px, 410px) minmax(0, 1fr) minmax(220px, 250px);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "side charts rail";
+  }
+}
