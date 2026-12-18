@@ -41,6 +41,7 @@ import { insetSpan } from "../../internal/geometry/insetSpan";
 import { clamp } from "../../internal/math/clamp";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
 import { DateAxis, type Cell } from "../DateAxis";
+import { standsApart } from "../Chart/plotLock";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { ScrubChartExpandControl } from "./ScrubChartExpandControl";
 import { ScrubChartMinimizedBar } from "./ScrubChartMinimizedBar";
@@ -551,6 +552,8 @@ export const ScrubChart = <C extends Cell>(
         origin: frameEl?.getBoundingClientRect().left ?? 0,
         width: chartWidth(),
         ...(props.labelGutter === undefined ? {} : { gutter: props.labelGutter }),
+        // Opening full screen resizes the chart, so this re-reports then.
+        apart: standsApart(frameEl),
       });
     });
   const plotLeft = () => hSpan().start;

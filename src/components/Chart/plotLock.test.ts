@@ -152,3 +152,22 @@ describe("shared labels", () => {
     });
   });
 });
+
+describe("a member that stands apart", () => {
+  it("neither widens the others nor takes the lock's answer (a full-screen chart)", () => {
+    createRoot((dispose) => {
+      const lock = createPlotLock();
+      const cash = lock.join();
+      const pay = lock.join();
+      cash.report({ natural: { left: 40, right: 0 }, origin: 0, width: 800 });
+      pay.report({ natural: { left: 60, right: 0 }, origin: 0, width: 800 });
+      expect(cash.insets()).toEqual({ left: 60, right: 0 });
+      cash.report({ natural: { left: 40, right: 0 }, origin: 0, width: 1280, apart: true });
+      expect(cash.insets()).toEqual({ left: 40, right: 0 });
+      expect(pay.insets()).toEqual({ left: 60, right: 0 });
+      cash.report({ natural: { left: 40, right: 0 }, origin: 0, width: 800 });
+      expect(cash.insets()).toEqual({ left: 60, right: 0 });
+      dispose();
+    });
+  });
+});

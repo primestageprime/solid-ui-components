@@ -62,7 +62,7 @@ describe("GroupPayRow", () => {
 });
 
 describe("PayRow heads column", () => {
-  it("is narrow on a row with no stepper, so the bar gets the room", () => {
+  it("fits its text on a row with no stepper, so the bar gets the room", () => {
     const { container } = render(() => (
       <>
         <GroupPayRow name="Crew" value={65_000} range={[55_000, 75_000]} format={k} amount="$65k" heads={15} />
@@ -70,7 +70,7 @@ describe("PayRow heads column", () => {
       </>
     ));
     const [group, role] = [...container.querySelectorAll<HTMLElement>("[data-heads]")];
-    expect(group?.style.width).toBe("28px");
+    expect(group?.style.width).toBe("");
     expect(group?.textContent).toBe("15");
     expect(role?.style.width).toBe("64px");
   });

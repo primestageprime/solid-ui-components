@@ -94,7 +94,7 @@ import {
   timeOf,
 } from "./geometry";
 import { placeTooltipX } from "../Chart/tooltipPlacement";
-import { hoverDayOf, type PlotLock } from "../Chart/plotLock";
+import { hoverDayOf, type PlotLock, standsApart } from "../Chart/plotLock";
 import { LABEL_GUTTER_GAP } from "../Chart/labelPlacement";
 import { measureLabelWidth } from "../ScrubChart/helpers";
 import { nearestLineAt } from "../CashflowScrubChart/lineAt";
@@ -376,6 +376,8 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
         origin: host?.getBoundingClientRect().left ?? 0,
         width: measured.width,
         ...(sharedLabels() ? { gutter: wantedGutter() } : {}),
+        // Opening full screen resizes the chart, so this re-reports then.
+        apart: standsApart(host),
       });
     });
   const frame = () => geometry().frame;

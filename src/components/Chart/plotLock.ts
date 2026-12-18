@@ -43,6 +43,12 @@ export interface PlotInsets {
   readonly right: number;
 }
 
+/** True when a member's element sits in a box opened full screen (a
+ *  `FullscreenBox` marks itself `data-fullscreen="true"`), so it stands apart
+ *  from the lock. Read from the DOM, so it holds across render roots. */
+export const standsApart = (el: Element | undefined): boolean =>
+  el?.closest('[data-fullscreen="true"]') != null;
+
 /**
  * What one member tells the lock: its natural insets and its box.
  *
@@ -63,6 +69,14 @@ export interface PlotLockReport {
    * insets only when it is "right".
    */
   readonly gutter?: number;
+  /**
+   * True while this member stands apart, such as a chart opened full screen
+   * (owner, 2026-12-18: a full-screen chart drew at its locked column width).
+   * An apart member neither widens the others' insets nor takes the lock's
+   * answer: its `insets()` are its own natural ones (plus its label gutter
+   * in the lock's label mode), so it keeps its labels and the lock's ticks.
+   */
+  readonly apart?: boolean;
 }
 
 /**
@@ -279,7 +293,7 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
 
   const given = (): readonly PlotLockReport[] => {
     const out: PlotLockReport[] = [];
-    for (const report of reports().values()) if (report !== undefined) out.push(report);
+    for (const report of reports().values()) if (report !== undefined && !report.apart) out.push(report);
     return out;
   };
   const labelMode = (): PlotLabelMode => (sharesLabels ? lockLabelMode(given()) : "right");
@@ -289,13 +303,17 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     const counted: PlotLockReport[] = [];
     const mode = labelMode();
     for (const [id, report] of reports()) {
-      if (report === undefined) continue;
+      if (report === undefined || report.apart) continue;
       ids.push(id);
       counted.push(sharesLabels ? withGutter(report, mode) : report);
     }
     const answers = lockedInsets(counted);
     const out = new Map<number, PlotInsets>();
     for (let i = 0; i < ids.length; i += 1) out.set(ids[i], answers[i]);
+    // An apart member draws with its own insets (and its label gutter in the
+    // lock's mode), so it keeps its labels and the lock's ticks.
+    for (const [id, report] of reports())
+      if (report?.apart) out.set(id, (sharesLabels ? withGutter(report, mode) : report).natural);
     return out;
   };
 
@@ -305,7 +323,8 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     a.width === b.width &&
     a.natural.left === b.natural.left &&
     a.natural.right === b.natural.right &&
-    (a.gutter ?? 0) === (b.gutter ?? 0);
+    (a.gutter ?? 0) === (b.gutter ?? 0) &&
+    (a.apart ?? false) === (b.apart ?? false);
 
   const join = (): PlotLockMember => {
     const id = next;

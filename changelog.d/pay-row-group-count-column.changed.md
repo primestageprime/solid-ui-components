@@ -1,1 +1,1 @@
-PayRow: a row without `onHeads` (a group row) shows its head count in a 28px column instead of the 64px stepper column, so its bar is wider.
+PayRow: a row without `onHeads` or `onType` (a group row) shows its bare count and amount in columns only as wide as their text, so its bar gets the room.

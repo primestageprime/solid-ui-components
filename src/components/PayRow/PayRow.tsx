@@ -10,7 +10,7 @@
 // (2026-12-17 17:39 PT):
 //
 //   [name ⋯] [━━━━━━━┃░░░░░ •] [+4k $63k] [− 1 +]
-//    120px     the rest         84px        64px
+//    120px     the rest         96px        64px
 //
 // The prototype's widths (2026-12-18 gap list): at 1280 the track gets about
 // 100px, as there.
@@ -84,24 +84,43 @@ const NameColumn = createRow({
 /** The name inside its column: it shrinks first, so the ⋯ always shows. */
 const NameSlot = createBox({ style: { flex: "1 1 auto", "min-width": "0", overflow: "hidden" } });
 const TrackColumn = createBox({ grow: true, style: { "min-width": "48px" } });
+/** The change badge and the amount, each in a fixed slot, so a badge stands
+ *  at the same x on every row whatever the amount's digits, and never
+ *  touches the track (owner, 2026-12-18). Figures are tabular. */
 const AmountColumn = createRow({
   align: "center",
-  justify: "end",
   gap: "xs",
-  style: { width: "84px", flex: "none", "white-space": "nowrap" },
+  style: {
+    width: "96px",
+    flex: "none",
+    "white-space": "nowrap",
+    "padding-left": "var(--sui-space-1)",
+    "box-sizing": "border-box",
+    "font-variant-numeric": "tabular-nums",
+  },
 });
+const BadgeSlot = createRow({ align: "center", justify: "end", style: { width: "40px", flex: "none" } });
+const FigureSlot = createRow({ align: "center", justify: "end", style: { flex: "1 1 auto", "min-width": "0" } });
 const HeadsColumn = createRow({
   align: "center",
   justify: "end",
   gap: "xs",
   style: { width: "64px", flex: "none" },
 });
-/** A row with no stepper (a group) shows its heads as a bare count: a narrow
- *  column, so its bar takes the room the − + would (owner, 2026-12-18). */
+/** A row with no stepper (a group) shows its heads as a bare count, and a
+ *  row with no typed amount shows a bare figure: each column is only as wide
+ *  as its text, so the bar takes the rest (owner, 2026-12-18: "still space to
+ *  the left of the headcount"). */
 const CountColumn = createRow({
   align: "center",
   justify: "end",
-  style: { width: "28px", flex: "none" },
+  style: { flex: "none" },
+});
+const FigureColumn = createRow({
+  align: "center",
+  justify: "end",
+  gap: "xs",
+  style: { flex: "none", "white-space": "nowrap" },
 });
 
 const RoleSlider = createPaySlider({});
@@ -244,18 +263,32 @@ export const PayRow: Component<PayRowProps> = (raw) => {
           />
         </Show>
       </TrackColumn>
-      <AmountColumn>
-        <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
-        <Show when={props.onType !== undefined && !props.struck} fallback={<CountText>{props.amount}</CountText>}>
-          <SliderField
-            label={`Pay of ${props.name}`}
-            value={props.amount}
-            size="total"
-            {...(props.offRange ? { tone: "warning" as const } : {})}
-            onCommit={(text: string) => props.onType?.(text)}
-          />
-        </Show>
-      </AmountColumn>
+      <Show
+        when={props.onType !== undefined}
+        fallback={
+          <FigureColumn>
+            <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
+            <CountText>{props.amount}</CountText>
+          </FigureColumn>
+        }
+      >
+        <AmountColumn>
+          <BadgeSlot>
+            <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
+          </BadgeSlot>
+          <FigureSlot>
+            <Show when={!props.struck} fallback={<CountText>{props.amount}</CountText>}>
+              <SliderField
+                label={`Pay of ${props.name}`}
+                value={props.amount}
+                size="total"
+                {...(props.offRange ? { tone: "warning" as const } : {})}
+                onCommit={(text: string) => props.onType?.(text)}
+              />
+            </Show>
+          </FigureSlot>
+        </AmountColumn>
+      </Show>
       <Show
         when={props.onHeads !== undefined}
         fallback={
