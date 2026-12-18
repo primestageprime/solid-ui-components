@@ -1,0 +1,38 @@
+import { describe, it, expect, vi } from "vitest";
+import { render, fireEvent } from "@solidjs/testing-library";
+import { RolePayRow, GroupPayRow } from "./index";
+
+const k = (v: number) => `$${Math.round(v / 1000)}k`;
+
+describe("RolePayRow", () => {
+  it("draws the name, a pay slider, the amount and the heads stepper", () => {
+    const onHeads = vi.fn();
+    const { getByLabelText, container } = render(() => (
+      <RolePayRow name="Field tech" value={71_000} range={[60_000, 80_000]} format={k} amount="$71k" heads={2} onHeads={onHeads} onType={() => {}} />
+    ));
+    expect(container.textContent).toContain("Field tech");
+    expect(container.querySelector(".sui-pay-slider")).not.toBeNull();
+    fireEvent.click(getByLabelText("One more head in Field tech"));
+    expect(onHeads).toHaveBeenCalledWith(3);
+  });
+
+  it("takes the changed fill and shows the delta when changed", () => {
+    const { container } = render(() => (
+      <RolePayRow name="Ana" value={63_000} saved={59_000} range={[55_000, 70_000]} format={k} amount="$63k" delta="+4k" heads={1} changed />
+    ));
+    expect(container.querySelector("[data-changed]")).not.toBeNull();
+    expect(container.textContent).toContain("+4k");
+  });
+});
+
+describe("GroupPayRow", () => {
+  it("toggles open from its name and draws a read-only bar", () => {
+    const onToggle = vi.fn();
+    const { getByLabelText, container } = render(() => (
+      <GroupPayRow name="Office" value={65_000} range={[55_000, 75_000]} format={k} amount="$65k" heads={1} onToggle={onToggle} />
+    ));
+    fireEvent.click(getByLabelText("Open Office"));
+    expect(onToggle).toHaveBeenCalled();
+    expect(container.querySelector(".sui-pay-slider--bar")).not.toBeNull();
+  });
+});

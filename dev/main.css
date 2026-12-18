@@ -3157,3 +3157,19 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 230px;
   padding: 16px;
 }
+
+/* PaySlider showcase demo frame — scaffolded by npm run new:component. */
+.pay-slider-demo {
+  width: 220px;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* PayRow showcase demo frame — scaffolded by npm run new:component. */
+.pay-row-demo {
+  width: 410px;
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+}

@@ -391,6 +391,8 @@ export * from "./components/MonthHeatCalendar";
 export * from "./components/BoardGrid";
 export * from "./components/GaugeTilesPanel";
 export * from "./components/GaugeTilesLayout";
+export * from "./components/PaySlider";
+export * from "./components/PayRow";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/

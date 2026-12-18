@@ -1,0 +1,263 @@
+// ============================================
+// PayRow — Composite (Depth 2)
+// Tags: shows:field, shows:number, shows:diff, does:drag, does:edit, data:scalar, role:control
+// Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
+// composes curried Primitives only; its columns are module-level curried
+// Layout variants, as SubHeader's row is).
+//
+// ONE ROW OF THE PAYROLL LIST (the payroll pay sliders, owner 2026-12-17; the
+// Material 3 prototype's Changes rows). The columns, in the owner's order
+// (2026-12-17 17:39 PT):
+//
+//   [name ⋯] [━━━━━━━┃░░░░░ •] [+4k $63k] [− 1 +]
+//    104px     the rest         84px        64px
+//
+// * ROLE ROW: the name is one click to rename (`onRename`); a ⋯ menu after it
+//   holds the role's other acts (`menu`, `onMenu`); the slider moves the pay
+//   (PaySlider, the role's own range); the amount is typed in place
+//   (`onType`); − and + step the heads (`onHeads`).
+// * GROUP ROW (`group`): the name toggles the group open (`onToggle`, with a
+//   ▸/▾ caret); the bar is read-only at the group's mean; the heads are a
+//   plain count.
+// * A CHANGED ROW takes the secondary container; a delta badge ("+4k") shares
+//   the amount's column. An off-range pay draws its amount in the warning
+//   colour. A struck (removed) row is dimmed and still restorable through its
+//   menu.
+// ============================================
+import { type Component, type JSX, Show, mergeProps } from "solid-js";
+import { SmStatusBadge } from "../Badge";
+import { GhostButton, IconOnlyButton, SmallGhostButton } from "../Button";
+import { Icon } from "../Icon";
+import { createBox, createRow } from "../Layout";
+import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
+import { createPaySlider } from "../PaySlider";
+import { SliderField } from "../Slider";
+import { CountText, EllipsisLabel } from "../Text";
+
+const FRAME = {
+  width: "100%",
+  "min-height": "30px",
+  padding: "1px 4px 1px 10px",
+  "box-sizing": "border-box",
+  "border-radius": "12px",
+  "min-width": "0",
+} as const;
+
+/** A row at rest: the tile fill. */
+const RestFrame = createRow({
+  align: "center",
+  gap: "xs",
+  style: { ...FRAME, background: "var(--sui-tile-bg, var(--sui-bg-secondary))" },
+});
+/** A changed row: the secondary container. */
+const ChangedFrame = createRow({
+  align: "center",
+  gap: "xs",
+  style: {
+    ...FRAME,
+    background: "var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.12))",
+  },
+});
+/** A removed row: dimmed. */
+const StruckFrame = createRow({
+  align: "center",
+  gap: "xs",
+  style: { ...FRAME, background: "var(--sui-tile-bg, var(--sui-bg-secondary))", opacity: "0.55" },
+});
+
+const NameColumn = createRow({
+  align: "center",
+  style: { width: "104px", "min-width": "0", flex: "none", overflow: "hidden" },
+});
+const TrackColumn = createBox({ grow: true, style: { "min-width": "48px" } });
+const AmountColumn = createRow({
+  align: "center",
+  justify: "end",
+  gap: "xs",
+  style: { width: "88px", flex: "none", "white-space": "nowrap" },
+});
+const HeadsColumn = createRow({
+  align: "center",
+  justify: "end",
+  style: { width: "64px", flex: "none" },
+});
+
+const RoleSlider = createPaySlider({});
+const GroupBar = createPaySlider({ readOnly: true });
+
+export interface PayRowProps {
+  /** The role's or the group's name. */
+  name: string;
+  /** The pay a head now (a group: the mean). */
+  value: number;
+  /** The pay before this change. */
+  saved?: number;
+  /** The role's range (a group: the span of its roles' ranges). */
+  range: readonly [number, number];
+  /** How a pay reads: "$63k". */
+  format: (value: number) => string;
+  /** The amount column's figure, already formatted. */
+  amount: string;
+  /** The change, already formatted ("+4k"); absent or empty draws no badge. */
+  delta?: string;
+  /** Heads. */
+  heads: number;
+  /** A drag's snap step. */
+  step?: number;
+  /** The row was changed in this draft. */
+  changed?: boolean;
+  /** The row was removed in this draft. */
+  struck?: boolean;
+  /** The pay sits outside the range. */
+  offRange?: boolean;
+  /** A group row: the name toggles, the bar is read-only. */
+  group?: boolean;
+  /** A group row is open. */
+  expanded?: boolean;
+  onToggle?: () => void;
+  /** Rename: the name is a button that calls this. */
+  onRename?: () => void;
+  /** Stands in the name's place while renaming (the caller's field). */
+  nameEditor?: JSX.Element;
+  /** The ⋯ menu's items. Absent, no ⋯. */
+  menu?: readonly PopoverMenuItem[];
+  onMenu?: (id: string) => void;
+  onMove?: (value: number) => void;
+  onCommit?: (value: number) => void;
+  /** The typed text of the amount, on Enter or blur. Absent: the amount is plain text. */
+  onType?: (text: string) => void;
+  /** A step of the heads. Absent: the heads are plain text. */
+  onHeads?: (heads: number) => void;
+}
+
+/** The ⋯ menu, when the row has one. */
+const RowMenu: Component<Pick<PayRowProps, "menu" | "onMenu" | "name">> = (props) => (
+  <Show when={props.menu !== undefined && props.menu.length > 0 ? props.menu : undefined}>
+    {(items) => (
+      <PopoverMenu
+        trigger={<Icon name="more-vertical" size="sm" />}
+        triggerLabel={`More for ${props.name}`}
+        size="sm"
+        items={items() as [PopoverMenuItem, ...PopoverMenuItem[]]}
+        onSelect={(id: string) => props.onMenu?.(id)}
+      />
+    )}
+  </Show>
+);
+
+export const PayRow: Component<PayRowProps> = (raw) => {
+  const props = mergeProps({ step: 1 }, raw);
+  const Frame = (p: { children: JSX.Element }) => (
+    <Show
+      when={props.struck}
+      fallback={
+        <Show when={props.changed} fallback={<RestFrame data-pay-row="">{p.children}</RestFrame>}>
+          <ChangedFrame data-pay-row="" data-changed="">
+            {p.children}
+          </ChangedFrame>
+        </Show>
+      }
+    >
+      <StruckFrame data-pay-row="" data-struck="">
+        {p.children}
+      </StruckFrame>
+    </Show>
+  );
+  const name = (): JSX.Element => (
+    <Show
+      when={props.group}
+      fallback={
+        <Show
+          when={props.onRename !== undefined && !props.struck}
+          fallback={<EllipsisLabel title={props.name}>{props.name}</EllipsisLabel>}
+        >
+          <GhostButton aria-label={`Rename ${props.name}`} title={props.name} onClick={() => props.onRename?.()}>
+            <EllipsisLabel>{props.name}</EllipsisLabel>
+          </GhostButton>
+        </Show>
+      }
+    >
+      <SmallGhostButton
+        aria-expanded={props.expanded ?? false}
+        aria-label={`${props.expanded ? "Close" : "Open"} ${props.name}`}
+        onClick={() => props.onToggle?.()}
+      >
+        <Icon name={props.expanded ? "chevron-down" : "chevron-right"} size="xs" />
+        <EllipsisLabel>{props.name}</EllipsisLabel>
+      </SmallGhostButton>
+    </Show>
+  );
+  return (
+    <Frame>
+      <NameColumn>
+        <Show when={props.nameEditor} fallback={name()}>
+          {props.nameEditor}
+        </Show>
+        <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
+      </NameColumn>
+      <TrackColumn>
+        <Show
+          when={props.group}
+          fallback={
+            <RoleSlider
+              label={`Pay of ${props.name}`}
+              value={props.value}
+              range={props.range}
+              format={props.format}
+              step={props.step}
+              disabled={props.struck ?? false}
+              {...(props.saved === undefined ? {} : { saved: props.saved })}
+              {...(props.onMove === undefined ? {} : { onChange: props.onMove })}
+              {...(props.onCommit === undefined ? {} : { onChangeEnd: props.onCommit })}
+            />
+          }
+        >
+          <GroupBar
+            label={props.name}
+            value={props.value}
+            range={props.range}
+            {...(props.saved === undefined ? {} : { saved: props.saved })}
+          />
+        </Show>
+      </TrackColumn>
+      <AmountColumn>
+        <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
+        <Show when={props.onType !== undefined && !props.struck} fallback={<CountText>{props.amount}</CountText>}>
+          <SliderField
+            label={`Pay of ${props.name}`}
+            value={props.amount}
+            size="total"
+            {...(props.offRange ? { tone: "warning" as const } : {})}
+            onCommit={(text: string) => props.onType?.(text)}
+          />
+        </Show>
+      </AmountColumn>
+      <HeadsColumn>
+        <Show when={props.onHeads !== undefined && !props.struck} fallback={<CountText>{props.heads}</CountText>}>
+          <IconOnlyButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
+            <Icon name="minus" size="xs" />
+          </IconOnlyButton>
+          <CountText>{props.heads}</CountText>
+          <IconOnlyButton aria-label={`One more head in ${props.name}`} onClick={() => props.onHeads?.(props.heads + 1)}>
+            <Icon name="plus" size="xs" />
+          </IconOnlyButton>
+        </Show>
+      </HeadsColumn>
+    </Frame>
+  );
+};
+
+/** Props that are visual/static overrides — locked at variant-definition time. */
+export type PayRowOverrides = Pick<PayRowProps, "group">;
+
+/** Props that remain available to consumers of a curried PayRow variant. */
+export type PayRowDataProps = Omit<PayRowProps, keyof PayRowOverrides>;
+
+export function createPayRow(defaults: Partial<PayRowOverrides>): Component<PayRowDataProps> {
+  return (props) => <PayRow {...mergeProps(defaults, props)} />;
+}
+
+/** A role's row: drag, type, step heads, rename, ⋯. */
+export const RolePayRow: Component<PayRowDataProps> = createPayRow({});
+/** A group's row: toggles open, a read-only bar at the mean. */
+export const GroupPayRow: Component<PayRowDataProps> = createPayRow({ group: true });

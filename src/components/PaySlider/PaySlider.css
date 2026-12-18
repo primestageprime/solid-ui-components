@@ -1,0 +1,159 @@
+/* ============================================
+   PaySlider — the gapped track of one pay (Material 3's slider)
+   ============================================
+   Every part is placed from the custom properties the component writes on
+   its root: --at (the pay), --saved (the pay before the change), --lo and
+   --hi (the range's ends), each a percentage of the track. The handle is
+   Kobalte's thumb, which places itself at the value. */
+.sui-pay-slider {
+  --sui-pay-slider-height: 24px;
+  --sui-pay-slider-track: 12px;
+  --sui-pay-slider-handle: 4px;
+  /* Half the handle plus the gap on each side of it. */
+  --sui-pay-slider-clear: 6px;
+  --sui-pay-slider-fill: var(--sui-primary, var(--sui-accent));
+  --sui-pay-slider-rest: var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.18));
+  --sui-pay-slider-raise: color-mix(in srgb, var(--sui-pay-slider-fill) 45%, var(--sui-pay-slider-rest));
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 48px;
+  height: var(--sui-pay-slider-height);
+  touch-action: none;
+  user-select: none;
+}
+
+.sui-pay-slider__track {
+  position: absolute;
+  inset: 0 2px;
+  cursor: pointer;
+}
+
+.sui-pay-slider[data-disabled] .sui-pay-slider__track {
+  cursor: not-allowed;
+}
+
+.sui-pay-slider__active,
+.sui-pay-slider__change,
+.sui-pay-slider__rest,
+.sui-pay-slider__stop,
+.sui-pay-slider__tick {
+  position: absolute;
+  top: 50%;
+  height: var(--sui-pay-slider-track);
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.sui-pay-slider__active {
+  left: 0;
+  width: max(0px, calc(var(--at) - var(--sui-pay-slider-clear)));
+  background: var(--sui-pay-slider-fill);
+  border-radius: 6px 2px 2px 6px;
+}
+
+.sui-pay-slider__rest {
+  left: calc(var(--at) + var(--sui-pay-slider-clear));
+  right: 0;
+  background: var(--sui-pay-slider-rest);
+  border-radius: 2px 6px 6px 2px;
+}
+
+/* A raise: the active part stops at the saved pay, and a lighter stretch runs
+   from there to the handle. */
+.sui-pay-slider[data-direction="up"] .sui-pay-slider__active {
+  width: var(--saved);
+}
+.sui-pay-slider[data-direction="up"] .sui-pay-slider__change {
+  left: var(--saved);
+  width: max(0px, calc(var(--at) - var(--saved) - var(--sui-pay-slider-clear)));
+  background: var(--sui-pay-slider-raise);
+  border-radius: 0 2px 2px 0;
+}
+
+/* A cut: the old fill past the handle, as a dashed outline over the rest. */
+.sui-pay-slider[data-direction="down"] .sui-pay-slider__change {
+  left: calc(var(--at) + var(--sui-pay-slider-clear));
+  width: max(0px, calc(var(--saved) - var(--at) - var(--sui-pay-slider-clear)));
+  border: 1.5px dashed var(--sui-pay-slider-fill);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.sui-pay-slider[data-direction="flat"] .sui-pay-slider__change {
+  display: none;
+}
+
+/* The range's ends: a 4px stop dot inside the track, drawn only where the
+   track there is the inactive part. */
+.sui-pay-slider__stop {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sui-pay-slider-fill);
+  z-index: 1;
+}
+.sui-pay-slider__stop--lo {
+  left: calc(var(--lo) + 2px);
+  display: none;
+}
+.sui-pay-slider__stop--hi {
+  left: calc(var(--hi) - 6px);
+}
+
+/* The saved pay: a small caret under the track. */
+.sui-pay-slider__caret {
+  position: absolute;
+  left: var(--saved);
+  bottom: -3px;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--sui-on-surface-variant, var(--sui-text-secondary));
+  pointer-events: none;
+}
+
+.sui-pay-slider__handle {
+  top: 0;
+  width: var(--sui-pay-slider-handle);
+  height: var(--sui-pay-slider-height);
+  background: var(--sui-pay-slider-fill);
+  border-radius: 2px;
+  cursor: grab;
+  outline: none;
+  z-index: 2;
+  transition: width 120ms ease;
+}
+.sui-pay-slider__handle:active:not([data-disabled]) {
+  cursor: grabbing;
+  width: 2px;
+}
+.sui-pay-slider__handle:focus-visible {
+  outline: 2px solid var(--sui-border-focus, var(--sui-accent));
+  outline-offset: 3px;
+}
+.sui-pay-slider[data-disabled] .sui-pay-slider__handle {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* A group's bar: thinner, no handle, a tick at the value. */
+.sui-pay-slider--bar {
+  --sui-pay-slider-height: 16px;
+  --sui-pay-slider-track: 8px;
+  --sui-pay-slider-clear: 3px;
+}
+.sui-pay-slider--bar .sui-pay-slider__active,
+.sui-pay-slider--bar .sui-pay-slider__rest {
+  opacity: 0.85;
+}
+.sui-pay-slider--bar .sui-pay-slider__tick {
+  left: calc(var(--at) - 1px);
+  width: 2px;
+  height: var(--sui-pay-slider-height);
+  background: var(--sui-pay-slider-fill);
+  border-radius: 1px;
+}

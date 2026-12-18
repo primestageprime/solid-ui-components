@@ -1,0 +1,1 @@
+RolePayRow and GroupPayRow (PayRow, Depth 2): one row of the payroll list, name · PaySlider · amount · heads. A role row renames, drags, types and steps heads, with a ⋯ menu; a group row toggles open over a read-only bar at its mean.

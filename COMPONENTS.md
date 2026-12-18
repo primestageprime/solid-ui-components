@@ -3131,3 +3131,23 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## GaugeTilesLayout
 - **GaugeTilesLayout** — Atomic (Depth 1). The regions of a gauge card, `head`, `gauge`, `top`, `bottom` and the optional `reading` (a headline figure in the theme's display weight and width, sized to the card, and a muted note), laid out by the card's own box (a size container query on orientation). Tall: head, top, gauge, bottom in a column. Wide: head over gauge on the left, top and bottom at even heights on the right. Factory `createGaugeTilesLayout`; variant `CardGaugeTilesLayout`. Use through `GaugeTilesPanel` unless the card needs a different head.
+
+## PaySlider
+- **PaySlider** — Atomic (Depth 1). One pay on a horizontal, Material 3 gapped track: the active part to a 4px handle, a gap, the inactive part, stop dots at the range's ends. The track runs from the bottom of the role's `range` to its top; only a pay (or `saved` pay) outside the range widens it (`payDomainOf`). Given `saved`, a raise shows as a lighter stretch from the saved pay to the handle, a cut as a dashed outline of the old fill, and a caret marks the saved pay. `readOnly` is a group's thin bar with a tick at the value. The value is in the caller's units; `format` feeds the handle's `aria-valuetext`. Factory `createPaySlider({ readOnly })`; `payDomainOf(value, range, saved?)` and `payPercentOf(value, domain)` are the pure placement.
+  ```tsx
+  const Pay = createPaySlider({});
+  <Pay label="Pay of Field tech" value={71_000} saved={68_000} range={[65_000, 80_000]}
+       format={k} step={1000} onChange={preview} onChangeEnd={commit} />
+  ```
+  Use for: a pay (or any per-row amount with its own range) in a list of rows. Not for a labelled setting with a readout (`Slider`) or a vertical dial (`MutationDial`).
+
+## PayRow
+- **RolePayRow** / **GroupPayRow** — Composite (Depth 2). One row of the payroll list, in four columns: the name (104px), a `PaySlider` (the rest), the amount (88px, with a delta badge such as "+4k" when `delta` is given) and the heads (64px). **RolePayRow**: the name is one click to rename (`onRename`; `nameEditor` stands in its place while renaming), a ⋯ `PopoverMenu` after it holds the other acts (`menu`, `onMenu`), the slider moves the pay (`onMove`, `onCommit`), the amount is typed in place (`onType`, `SliderField`, warning ink when `offRange`), − and + step the heads (`onHeads`). **GroupPayRow**: the name toggles the group (`onToggle`, `expanded`, a ▸/▾ caret), the bar is read-only at the mean, the heads are a count. `changed` fills the row with the secondary container; `struck` dims it. Factory `createPayRow({ group })`.
+  ```tsx
+  <GroupPayRow name="Field Technicians" value={mean} range={span} format={k} amount={k(mean)}
+               heads={8} expanded={open()} onToggle={toggle} />
+  <RolePayRow name="Ana Torres" value={63_000} saved={59_000} range={[55_000, 70_000]} format={k}
+              amount="$63k" delta="+4k" heads={1} changed onMove={move} onType={type} onHeads={heads}
+              menu={[{ id: "reset", label: "Reset" }]} onMenu={act} />
+  ```
+  Use for: payroll roles and groups in a narrow column (the Scenarios page's Changes panel).
