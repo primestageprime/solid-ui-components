@@ -129,7 +129,7 @@ export interface RateGaugeCanvasProps {
    * blocks instead. Never chosen here — see `calloutModeFor` in geometry.ts.
    */
   callouts?: CalloutMode;
-  /** `band` (default) or `thin`: a hairline ring with scale ticks. */
+  /** `band` (default) or `thin`: a hairline ring of round-ended pills. */
   ring?: RingStyle;
   /** Under `dial`: the scale's two ends in the caller's words, [bottom, top],
    *  drawn by the ring's two ends. */
