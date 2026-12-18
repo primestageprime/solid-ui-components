@@ -1043,8 +1043,9 @@ export interface GaugeInput {
   /**
    * Which callout layout to draw. `leaders` (the default) is the leader
    * column, exactly as it always was; `corners` sets the words in the box's
-   * right-hand corners with no leaders. The gauge never picks — a layout
-   * does, with `calloutModeFor`.
+   * right-hand corners with no leaders; `dial` draws no words, the dial as
+   * tall as the box allows. The gauge never picks — a layout does, with
+   * `calloutModeFor`.
    */
   readonly callouts?: CalloutMode;
   /**
@@ -1524,8 +1525,10 @@ const placeCallouts = (
 // screen shows is the LAYOUT's decision, at one breakpoint — `calloutModeFor`
 // below is that breakpoint, pure, for a layout to call.
 
-/** The two callout layouts a gauge can be asked to draw. */
-export type CalloutMode = "leaders" | "corners";
+/** The callout layouts a gauge can be asked to draw. `dial` draws no words at
+ *  all: the dial alone, as tall as the box allows, for a layout that sets the
+ *  reading beside it in its own type (the Material 3 slope card, 2026-12-18). */
+export type CalloutMode = "leaders" | "corners" | "dial";
 
 /** The two blocks a corner layout carries: the current value's (name, where
  *  it stands, the difference) and the reference needle's (name, where it
@@ -1872,10 +1875,13 @@ export const leaderConflicts = (
 /**
  * How far to move a leader drawing right to centre it in its box: half the
  * width the drawing leaves unused, measured against the widest column it can
- * carry (`alignLabels`) so the dial does not drift as the words change. Never
- * negative, and 0 for the default alignment, the corner layout, or no box.
+ * carry (`alignLabels`) so the dial does not drift as the words change. A
+ * `dial` gauge (no words) always centres its dial. Never negative, and 0 for
+ * the default alignment, the corner layout, or no box.
  */
 const centringOffset = (input: GaugeInput, metrics: Metrics): number => {
+  if (input.callouts === "dial" && input.box !== undefined)
+    return Math.max(0, (input.box.width - (CANVAS_MARGIN * 2 + cornerExtentOf(metrics.ringOuter))) / 2);
   if (input.align !== "center" || input.box === undefined) return 0;
   if ((input.callouts ?? "leaders") !== "leaders") return 0;
   const room = input.box.width - metrics.textX - CANVAS_MARGIN;
@@ -1901,9 +1907,9 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
   const cornerLabels = input.cornerLabels ?? NO_CORNERS;
   const cornerBox = input.box ?? defaultCornerBox(cornerLabels);
   const metrics =
-    calloutMode === "corners"
+    calloutMode !== "leaders"
       ? metricsWithRing(
-          cornerRingFor(cornerBox, cornerLabels),
+          cornerRingFor(cornerBox, calloutMode === "dial" ? NO_CORNERS : cornerLabels),
           cornerBox,
           wantedColumnWidth(labels),
           wantedColumnWidth(labels),
@@ -1912,7 +1918,7 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
   const zoneEnd = pointAt(metrics.center, metrics.ringOuter, zero);
   const collapsed = drawn === drawnBaseline;
   const tone = bandAt(input.domain, input.value, input.caution);
-  const brace = bracePath(
+  const brace = calloutMode === "dial" ? "" : bracePath(
     metrics.center,
     metrics.brace,
     baselineAngle,
@@ -1976,7 +1982,7 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
     offsetX,
     labelWidth: metrics.labelWidth,
     callouts:
-      calloutMode === "corners"
+      calloutMode !== "leaders"
         ? []
         : placeCallouts(
             { zero, baseline: baselineAngle, value: valueAngle },

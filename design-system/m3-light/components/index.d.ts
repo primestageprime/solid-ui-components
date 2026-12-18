@@ -1630,7 +1630,7 @@ export interface RateGaugeProps {
   formatDelta?: (delta: number) => string;
   baselineLabel?: string;
   caution?: number;
-  callouts?: "corners" | "leaders";
+  callouts?: "corners" | "leaders" | "dial";
   formatCornerDelta?: (delta: number, baseline: number) => string;
   align?: "start" | "center";
   textScale?: number;
@@ -6690,6 +6690,7 @@ export interface SlopeTilesPanelProps {
   gauge: ReactNode;
   top: ReactNode;
   bottom: ReactNode;
+  reading?: GaugeReading;
 }
 export declare const SlopeTilesPanel: (props: SlopeTilesPanelProps) => ReactElement;
 
@@ -6697,6 +6698,7 @@ export interface CardGaugeTilesLayoutProps {
   gauge: ReactNode;
   top: ReactNode;
   bottom: ReactNode;
+  reading?: GaugeReading;
   head: ReactNode;
 }
 export declare const CardGaugeTilesLayout: (props: CardGaugeTilesLayoutProps) => ReactElement;

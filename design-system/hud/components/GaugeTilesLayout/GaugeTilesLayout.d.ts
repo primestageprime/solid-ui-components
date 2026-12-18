@@ -6,6 +6,7 @@ export interface CardGaugeTilesLayoutProps {
   gauge: ReactNode;
   top: ReactNode;
   bottom: ReactNode;
+  reading?: GaugeReading;
   head: ReactNode;
 }
 export declare const CardGaugeTilesLayout: (props: CardGaugeTilesLayoutProps) => ReactElement;

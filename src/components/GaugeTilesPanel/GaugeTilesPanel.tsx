@@ -20,7 +20,7 @@
 import { type Component, type JSX, createSignal, mergeProps } from "solid-js";
 import { ButtonGroup } from "../ButtonGroup";
 import { FillFullscreenBox } from "../FullscreenBox";
-import { CardGaugeTilesLayout } from "../GaugeTilesLayout";
+import { CardGaugeTilesLayout, type GaugeReading } from "../GaugeTilesLayout";
 import { ChartTitleRow, ClusterRow } from "../Layout";
 import { TextTitle } from "../Text";
 import { TooltipIconButton } from "../TooltipIconButton";
@@ -34,6 +34,8 @@ export interface GaugeTilesPanelProps {
   top: JSX.Element;
   /** The second tile: under the gauge when tall, bottom right when wide. */
   bottom: JSX.Element;
+  /** The gauge's reading in words: under the dial when tall, beside it when wide. */
+  reading?: GaugeReading;
 }
 
 export const GaugeTilesPanel: Component<GaugeTilesPanelProps> = (props) => {
@@ -62,6 +64,7 @@ export const GaugeTilesPanel: Component<GaugeTilesPanelProps> = (props) => {
         gauge={props.gauge}
         top={props.top}
         bottom={props.bottom}
+        {...(props.reading === undefined ? {} : { reading: props.reading })}
       />
     </FillFullscreenBox>
   );

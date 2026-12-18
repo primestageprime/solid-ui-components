@@ -1,0 +1,1 @@
+`RateGauge`: `callouts: "dial"` draws the dial alone (no words, no brace), centred and as tall as its box allows. `GaugeTilesPanel` and `GaugeTilesLayout` gain `reading` (`GaugeReading`: a headline figure and a note), set beside the dial when the card is wide and under it when tall.

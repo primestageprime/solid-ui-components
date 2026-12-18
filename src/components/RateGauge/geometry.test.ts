@@ -51,6 +51,7 @@ import {
   LEADERS_MIN_HEIGHT,
   CALLOUT_HYSTERESIS,
   leadersFitWidth,
+  type CalloutMode,
 } from "./geometry";
 
 const DOMAIN: readonly [number, number] = [-30000, 30000];
@@ -1108,7 +1109,7 @@ describe("callouts — the leaders/corners breakpoint, and the corner layout", (
     baseline: ["Baseline", "$37,978/mo"],
   };
   const reading = { domain: [-40000, 40000] as const, baseline: 37978, value: 35058 };
-  const draw = (callouts: "leaders" | "corners", box?: { width: number; height: number }) =>
+  const draw = (callouts: CalloutMode, box?: { width: number; height: number }) =>
     gaugeGeometry({ ...reading, labels, cornerLabels, callouts, box });
   /** What a layout does: pick by the breakpoint, then draw that gauge. */
   const picked = (width: number, height: number) => {
@@ -1224,6 +1225,17 @@ describe("callouts — the leaders/corners breakpoint, and the corner layout", (
       cornerRingFor({ width: 10000, height: 500 }, cornerLabels),
     );
     expect(g.metrics.ringOuter).toBeGreaterThanOrEqual(18);
+  });
+
+  it("in dial: no words, no brace, the dial centred and as tall as the box allows", () => {
+    const box = { width: 260, height: 300 };
+    const g = draw("dial", box);
+    expect(g.callouts).toEqual([]);
+    expect(g.corners).toBeUndefined();
+    expect(g.brace).toBe("");
+    expect(g.metrics.ringOuter).toBeCloseTo(cornerRingFor(box, { value: [], baseline: [] }));
+    expect(g.offsetX).toBeGreaterThan(0);
+    expect(JSON.stringify(g)).not.toMatch(/NaN/);
   });
 
   it("an unmeasured corners gauge draws the default dial on a canvas cut to it", () => {

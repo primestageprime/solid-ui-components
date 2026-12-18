@@ -7,5 +7,6 @@ export interface SlopeTilesPanelProps {
   gauge: ReactNode;
   top: ReactNode;
   bottom: ReactNode;
+  reading?: GaugeReading;
 }
 export declare const SlopeTilesPanel: (props: SlopeTilesPanelProps) => ReactElement;

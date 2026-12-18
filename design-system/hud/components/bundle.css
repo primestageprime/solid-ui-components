@@ -10794,18 +10794,46 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   min-height: 0;
   gap: var(--sui-space-2);
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
   grid-template-areas:
     "head"
     "top"
     "gauge"
+    "reading"
     "bottom";
 }
 
-/* Tall: the two wrappers dissolve and their children take the grid's areas. */
+/* Tall: the wrappers dissolve and their children take the grid's areas. */
 .sui-gauge-tiles__main,
+.sui-gauge-tiles__dial,
 .sui-gauge-tiles__tiles {
   display: contents;
+}
+
+/* The reading: a headline figure in the theme's display weight and width,
+   sized to the panel, and a muted note under it. Centred under the dial when
+   tall; beside it, left-aligned, when wide. */
+.sui-gauge-tiles__reading {
+  grid-area: reading;
+  min-width: 0;
+  text-align: center;
+}
+
+.sui-gauge-tiles__figure {
+  font-size: clamp(18px, 11cqi, 34px);
+  font-weight: var(--sui-display-weight);
+  font-stretch: var(--sui-display-stretch);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--sui-text-primary);
+  white-space: nowrap;
+}
+
+.sui-gauge-tiles__note {
+  margin-top: var(--sui-space-1);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--sui-text-secondary);
 }
 
 .sui-gauge-tiles__head {
@@ -10859,8 +10887,30 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     grid-area: tiles;
   }
 
-  .sui-gauge-tiles__gauge {
+  .sui-gauge-tiles__dial {
+    display: flex;
     flex: 1 1 0;
+    align-items: center;
+    gap: var(--sui-space-2);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* The dial and its words share the row: the words take what they need of
+     their 55%, and the dial, drawn as tall as the row allows, the rest. */
+  .sui-gauge-tiles__gauge {
+    flex: 1 1 45%;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .sui-gauge-tiles__reading {
+    flex: 0 1 55%;
+    text-align: start;
+  }
+
+  .sui-gauge-tiles__figure {
+    font-size: clamp(16px, 5.2cqi, 28px);
   }
 
   .sui-gauge-tiles__top,

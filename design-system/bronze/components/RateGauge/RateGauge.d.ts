@@ -11,7 +11,7 @@ export interface RateGaugeProps {
   formatDelta?: (delta: number) => string;
   baselineLabel?: string;
   caution?: number;
-  callouts?: "corners" | "leaders";
+  callouts?: "corners" | "leaders" | "dial";
   formatCornerDelta?: (delta: number, baseline: number) => string;
   align?: "start" | "center";
   textScale?: number;
