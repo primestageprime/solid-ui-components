@@ -141,7 +141,8 @@
           ? h`<${U.CardGrid}>${c.types.map((t) => card(U, t.name,
               count(U, `per-${t.id}`, "Contracts a month", t.per, 1, edit((v) => { t.per = v; })),
               `Average ${usd(t.avg)}, ${k(t.per * t.avg)} a month`))}<//>`
-          : h`<${U.MutedEmptyState} title="Nothing here in the prototype" message="This sub-tab keeps production's place, so the strip reads right." />`}
+          : h`<${U.GapBox} title=${`5. The ${subs.find((x) => x.id === c.sub).label} sub-tab`} kind="visual"
+              nearest=${c.sub === "projections" ? "StackedTimelineChart (bars a month by contract type)" : "per sub-tab, later"} />`}
       <//>`;
     }
     if (id === "hourly") {

@@ -166,6 +166,9 @@
     dialog: h`<${U.YAxisLockDialog} open=${snap.open} lock=${snap.lock} onClose=${a.axis.closeDialog} onLock=${a.axis.setLock} />`,
     cents: snap.domain === null ? null : [snap.domain[0] * 100, snap.domain[1] * 100],
   });
+  // A numbered mark for an item on the gap list (Adlai, 2026-12-18): SUI's own placeholder.
+  const gap = (n, title, nearest, kind = "visual") =>
+    h`<${U.GapBox} key=${`gap-${n}`} title=${`${n}. ${title}`} kind=${kind} nearest=${nearest} />`;
   const dollarsFit = (values) => ({ min: Math.floor(Math.min(...values) / 100), max: Math.ceil(Math.max(...values) / 100) });
 
   // ---------- the payroll Changes panel ----------
@@ -233,6 +236,10 @@
       <${U.PayRowList}>
         ${groups.map(groupRow)}
         ${solo.map((r) => roleRow(r, panelAxis))}
+        ${gap(1, "\"Starts later\" chips and \"New\" badges on roles", "TagPill, StatusChip")}
+        ${gap(2, "Warning when a change cannot be made (e.g. a change dragged onto a day that has one)", "WarningAlert, or a warning toast + bell row")}
+        ${gap(6, "Undo for payroll edits (button in the sub-header, Cmd+Z)", "none in SUI", "behaviour")}
+        ${gap(7, "Keyboard shortcuts: [ ] step changes, n new change, u undo, s save", "ShortcutHelp lists them; the keys are page logic", "behaviour")}
       <//>
     <//>`;
   }
@@ -256,6 +263,7 @@
     const [roleDlg, setRoleDlg] = useState(null);
     const [numDlg, setNumDlg] = useState(null);
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const [gapPage, setGapPage] = useState(null);
     const [notes, setNotes] = useState([{ id: "n0", title: "Imported 41 payments from QuickBooks.", when: "Today 9:12", read: false, tone: "info" }]);
     const [, setTick] = useState(0);
     const labelMode = useLabelMode();
@@ -508,7 +516,11 @@
               openRole=${(role, group) => setRoleDlg({ role, group })}
               openGroup=${openGroup} setOpenGroup=${setOpenGroup} />`
           : tab === "compare" ? compareTiles
-          : B.changes(U, tab, () => setTick((t) => t + 1), (text) => notify(text, "info", false))}<//>
+          : h`<${U.FillColumn}>
+              ${gap(4, "Click the builder chart to say which week or month", "StackedTimelineChart onPick + mutations, as on Pay Levels", "behaviour")}
+              ${gap(3, "The app's own builder cards", "CompactCurrencyWeightedGroupCard, DialCardStrip")}
+              ${B.changes(U, tab, () => setTick((t) => t + 1), (text) => notify(text, "info", false))}
+            <//>`}<//>
       <//>
     <//>`;
 
@@ -552,6 +564,9 @@
           min=${numDlg.min} max=${numDlg.max} step=${numDlg.step}
           onChange=${(v) => v !== undefined && setNumDlg({ ...numDlg, value: v })} />
       <//>` : null}
+      <${U.Modal} open=${gapPage !== null} title=${gapPage ?? ""} onClose=${() => setGapPage(null)}>
+        ${gap(8, `The ${gapPage} page (the original prototype has Briefing, Timeline, Compare, Configure, Import)`, "per page, later")}
+      <//>
       <${U.Modal} open=${settingsOpen} title="Settings" onClose=${() => setSettingsOpen(false)}
         footer=${h`<${Slot}><${U.PrimaryButton} onClick=${() => setSettingsOpen(false)}>Done<//><//>`}>
         <${U.TightStack}>
@@ -579,7 +594,7 @@
           <${U.TitleDropdown} items=${COMPANIES} value=${company}
             onChange=${(id) => { setCompany(id); if (id !== "riverbend") notHere("Switching companies"); }} />
           <${U.GrowBox}>
-            <${U.OverflowNav} items=${NAV.map((n) => ({ id: n, label: n, active: n === "Scenarios", onClick: () => n !== "Scenarios" && notHere(`The ${n} page`) }))} overflowLabel="More" />
+            <${U.OverflowNav} items=${NAV.map((n) => ({ id: n, label: n, active: n === "Scenarios", onClick: () => n !== "Scenarios" && setGapPage(n) }))} overflowLabel="More" />
           <//>
         <//>
         <${U.ClusterRow}>
