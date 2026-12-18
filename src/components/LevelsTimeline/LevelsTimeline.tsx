@@ -1071,7 +1071,6 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
               {(rail) => (
                 <Show when={labelYs().get(rail().id)}>
                   {(y) => (
-                    // biome-ignore lint/a11y/noStaticElementInteractions: pointing at a name emphasises its rail; the names are also in the announcement.
                     <text
                       class={`sui-levels-timeline__rail-label ${railClass(rail().id).replace(/rail-group/g, "rail-label")}`}
                       x={frame().plotRight + LABEL_GUTTER_GAP * (frame().viewWidth / Math.max(1, box()?.width ?? frame().viewWidth))}
