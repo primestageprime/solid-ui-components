@@ -21,6 +21,6 @@ export const ScenarioComboBox: Component<DirtyComboBoxDataProps> =
       deleteItem: (label) => `Delete ${label}`,
       create: "New scenario",
       choose: "Choose a scenario",
-      none: "None",
+      none: "Baseline",
     },
   });

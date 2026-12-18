@@ -112,7 +112,7 @@ describe("DirtyComboBox (as ScenarioComboBox)", () => {
       el.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
       );
-    // options[0] is "None" (ScenarioComboBox names it), which is no item.
+    // options[0] is "Baseline" (ScenarioComboBox's none row), which is no item.
     press(options[0]!);
     press(options[1]!); // the selected row
     press(options[3]!);
@@ -123,7 +123,7 @@ describe("DirtyComboBox (as ScenarioComboBox)", () => {
     const [store] = createSignal(PAYROLL_STORE);
     const { container, calls, open } = mount(store());
     await open();
-    // [0] is "None", [1] the selected row.
+    // [0] is "Baseline" (the none row), [1] the selected row.
     (container.querySelectorAll('[role="option"]')[2] as HTMLElement).click();
     expect(calls).toEqual(["select:s2"]);
   });
@@ -266,12 +266,12 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     expect(field()!.closest(".sui-editable-title--fill")).toBe(title);
   });
 
-  it("None leads the menu, carries no trash, and makes the name inert", async () => {
+  it("the none row (Baseline) leads the menu, carries no trash, and makes the name inert", async () => {
     const { live, button, store } = mountLive(PAYROLL_STORE);
     button("Choose a scenario").click();
     await tick();
     const options = live().querySelectorAll('[role="option"]');
-    expect(options[0]?.textContent).toContain("None");
+    expect(options[0]?.textContent).toContain("Baseline");
     expect(options[0]?.querySelector('[aria-label^="Delete"]')).toBeNull();
     (options[0] as HTMLElement).click();
     await tick();
@@ -279,7 +279,7 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     const name = live().querySelector<HTMLButtonElement>(
       ".sui-editable-title__text",
     )!;
-    expect(name.textContent).toBe("None");
+    expect(name.textContent).toBe("Baseline");
     expect(name.disabled).toBe(true);
   });
 
@@ -500,7 +500,8 @@ describe("DirtyComboBox hideReference", () => {
       />
     ));
     expect(container.textContent).not.toContain("vs");
-    expect(container.textContent).not.toContain("Baseline");
+    // The reference pill is gone. ("Baseline" still names the none row.)
+    expect(container.querySelector(".sui-tag-pill")).toBeNull();
   });
 });
 
