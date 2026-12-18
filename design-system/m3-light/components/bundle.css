@@ -15801,8 +15801,10 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-pay-slider {
   --sui-pay-slider-height: 24px;
   --sui-pay-slider-track: 16px;
-  /* The gap each side of the handle. */
-  --sui-pay-slider-gap: 6px;
+  /* The gap each side of the handle. 0: the owner dropped Material 3's
+     gapped track (2026-12-18: the light gap round the handle covered the
+     whisker and the caret), a stated departure from M3. */
+  --sui-pay-slider-gap: 0px;
   --sui-pay-slider-fill: var(--sui-primary, var(--sui-accent));
   /* A container may set --sui-pay-slider-rest-on when its own fill is the
      secondary container (a changed PayRow), so the rest stays visible. */
