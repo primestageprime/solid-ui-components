@@ -50,30 +50,32 @@ const FRAME = {
 const STEPPED =
   "color-mix(in srgb, var(--sui-on-secondary-container, var(--sui-text-primary)) 14%, var(--sui-secondary-container, var(--sui-bg-elevated)))";
 
-/** A row at rest: the tile fill. */
-const RestFrame = createRow({
-  align: "center",
-  gap: "xs",
-  style: { ...FRAME, background: "var(--sui-tile-bg, var(--sui-bg-secondary))" },
-});
-/** A changed row: the secondary container. */
-const ChangedFrame = createRow({
-  align: "center",
-  gap: "xs",
-  style: {
-    ...FRAME,
-    background: "var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.12))",
-    // The track's rest and the − + step a tone off the row's own fill.
-    "--sui-pay-slider-rest-on": STEPPED,
-    "--sui-tonal-step-bg": STEPPED,
-  },
-});
-/** A removed row: dimmed. */
-const StruckFrame = createRow({
-  align: "center",
-  gap: "xs",
-  style: { ...FRAME, background: "var(--sui-tile-bg, var(--sui-bg-secondary))", opacity: "0.55" },
-});
+/** The row's one frame. Its fill follows the row's state through `frameStyleOf`
+ *  rather than three frames swapped in and out: a swap re-parents the slider,
+ *  and the browser drops a drag whose element leaves the document (the drag
+ *  stuck on the first move off the saved pay). */
+const RowFrame = createRow({ align: "center", gap: "xs", style: FRAME });
+
+/** What the frame shows: at rest, changed, or removed. */
+export type PayRowFrameState = "rest" | "changed" | "struck";
+
+export const payRowFrameStateOf = (p: { readonly struck?: boolean; readonly changed?: boolean }): PayRowFrameState =>
+  p.struck ? "struck" : p.changed ? "changed" : "rest";
+
+const TILE = "var(--sui-tile-bg, var(--sui-bg-secondary))";
+
+/** The frame's fill (and, when changed, the tone the track and steppers take). */
+export const frameStyleOf = (state: PayRowFrameState): JSX.CSSProperties =>
+  state === "changed"
+    ? {
+        background: "var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.12))",
+        // The track's rest and the − + step a tone off the row's own fill.
+        "--sui-pay-slider-rest-on": STEPPED,
+        "--sui-tonal-step-bg": STEPPED,
+      }
+    : state === "struck"
+      ? { background: TILE, opacity: "0.55" }
+      : { background: TILE };
 
 const NameColumn = createRow({
   align: "center",
@@ -163,21 +165,16 @@ const RowMenu: Component<Pick<PayRowProps, "menu" | "onMenu" | "name">> = (props
 
 export const PayRow: Component<PayRowProps> = (raw) => {
   const props = mergeProps({ step: 1 }, raw);
+  const state = (): PayRowFrameState => payRowFrameStateOf(props);
   const Frame = (p: { children: JSX.Element }) => (
-    <Show
-      when={props.struck}
-      fallback={
-        <Show when={props.changed} fallback={<RestFrame data-pay-row="">{p.children}</RestFrame>}>
-          <ChangedFrame data-pay-row="" data-changed="">
-            {p.children}
-          </ChangedFrame>
-        </Show>
-      }
+    <RowFrame
+      data-pay-row=""
+      data-changed={state() === "changed" ? "" : undefined}
+      data-struck={state() === "struck" ? "" : undefined}
+      style={frameStyleOf(state())}
     >
-      <StruckFrame data-pay-row="" data-struck="">
-        {p.children}
-      </StruckFrame>
-    </Show>
+      {p.children}
+    </RowFrame>
   );
   const name = (): JSX.Element => (
     <Show

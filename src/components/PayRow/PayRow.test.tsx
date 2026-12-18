@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { createSignal } from "solid-js";
 import { render, fireEvent } from "@solidjs/testing-library";
 import { RolePayRow, GroupPayRow } from "./index";
 
@@ -22,6 +23,29 @@ describe("RolePayRow", () => {
     ));
     expect(container.querySelector("[data-changed]")).not.toBeNull();
     expect(container.textContent).toContain("+4k");
+  });
+});
+
+describe("RolePayRow frame", () => {
+  // A drag holds pointer capture on the slider's handle. Swapping the row's
+  // frame when it turns changed re-parented the handle, the browser dropped
+  // the capture, and the drag stuck on its first move (owner, 2026-12-18).
+  it("keeps the same slider element when the row turns changed, struck and back", () => {
+    const [changed, setChanged] = createSignal(false);
+    const [struck, setStruck] = createSignal(false);
+    const { container } = render(() => (
+      <RolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={1} changed={changed()} struck={struck()} />
+    ));
+    const slider = container.querySelector(".sui-pay-slider");
+    setChanged(true);
+    expect(container.querySelector("[data-changed]")).not.toBeNull();
+    setStruck(true);
+    expect(container.querySelector("[data-struck]")).not.toBeNull();
+    setStruck(false);
+    setChanged(false);
+    expect(container.querySelector("[data-changed]")).toBeNull();
+    expect(container.querySelector(".sui-pay-slider")).toBe(slider);
+    expect(slider?.isConnected).toBe(true);
   });
 });
 
