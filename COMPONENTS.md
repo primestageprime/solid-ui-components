@@ -3164,3 +3164,15 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
     onUndo={() => setH(undoHistory)} onRedo={() => setH(redoHistory)} />
   ```
   Use for: an editor's undo in a sub-header or toolbar.
+
+## PageShortcuts
+- **PageShortcuts** — Composite (Depth 3). Single-key shortcuts for a page or a panel, and their `?` help (it renders ShortcutHelp with the same rows). Data-only prop: `shortcuts: { key, label, run, group? }[]`. Each key is a page-layer claim on the hotkey registry with exact match, so a key is ignored while focus is in an input, textarea, select or contentEditable; with ⌘, Ctrl or Alt held (and Shift+N is not `n`); and while a SUI Modal, the help overlay, any `aria-modal="true"` element or an open `<dialog>` is in the document.
+  `usePageShortcuts(() => shortcuts)` is the same claims without the help, for a Solid page. `pageShortcutRows(shortcuts)` maps the list to ShortcutHelp rows (pure).
+  ```tsx
+  <PageShortcuts shortcuts={[
+    { key: "[", label: "Previous change", run: prev, group: "Move" },
+    { key: "]", label: "Next change", run: next, group: "Move" },
+    { key: "n", label: "New change", run: add },
+  ]} />
+  ```
+  Use for: a page's own letter keys. Not for a key a button owns: give that button `hotkeys` (HotkeyButton).

@@ -3181,3 +3181,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   gap: 8px;
   padding: 16px;
 }
+
+/* PageShortcuts showcase demo frame. */
+.page-shortcuts-demo {
+  padding: 16px;
+}

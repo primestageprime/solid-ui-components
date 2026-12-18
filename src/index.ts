@@ -394,6 +394,7 @@ export * from "./components/GaugeTilesLayout";
 export * from "./components/PaySlider";
 export * from "./components/PayRow";
 export * from "./components/UndoRedoControl";
+export * from "./components/PageShortcuts";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
