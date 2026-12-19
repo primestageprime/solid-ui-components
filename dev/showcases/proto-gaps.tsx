@@ -1,14 +1,15 @@
 // The Scenarios prototype's missing parts, side by side for review
 // (Adlai, 2026-12-18): each part as SUI draws it, with the sample data the
 // prototype uses. Pick the Material 3 theme in the top bar.
-import { type Component, type JSX, createSignal } from "solid-js";
+import { type Component, For, type JSX, Show, createSignal } from "solid-js";
 import { EllipsizedSubtleDropdown } from "../../src/components/Dropdown";
 import { Legend } from "../../src/components/Legend";
 import {
   LevelsTimeline,
   levelKeyItems,
 } from "../../src/components/LevelsTimeline/LevelsTimeline";
-import type { Level, Mutation, TimeDomain } from "../../src/components/LevelsTimeline";
+import type { TimeDomain } from "../../src/components/LevelsTimeline";
+import { DAY, GROUPS, type SamplePayroll, TODAY, createSamplePayroll, deltaOf, groupOf, k } from "./proto-gaps-payroll";
 import {
   GroupPayRow,
   PayRowIndent,
@@ -22,61 +23,10 @@ import {
 import { RateGauge } from "../../src/components/RateGauge";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 
-const DAY = 86_400_000;
-const TODAY = Date.UTC(2026, 11, 26);
 const DOMAIN: TimeDomain = [new Date(TODAY), new Date(TODAY + 548 * DAY)];
-const CHANGE = Date.UTC(2027, 0, 27);
-const k = (v: number): string => `$${Math.round(v / 1000)}k`;
 const perMonth = (v: number): string => `${v < 0 ? "−" : "+"}${k(Math.abs(v))}/mo`;
 const short = (at: number): string =>
   new Date(at).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-
-/** name, pay before the change, pay after, heads */
-const ROLES: readonly (readonly [string, number, number, number])[] = [
-  ["Ana Torres", 61_000, 63_000, 1],
-  ["Ben Okafor", 60_000, 61_000, 1],
-  ["Carla Diaz", 62_000, 62_000, 1],
-  ["Dev Patel", 70_000, 72_000, 1],
-  ["Senior tech ×2", 69_000, 71_000, 2],
-  ["Field tech ×2", 71_000, 71_000, 2],
-  ["Office manager", 65_000, 65_000, 1],
-  ["Jo Reyes", 44_000, 44_000, 1],
-  ["Sam Cole", 43_000, 43_000, 1],
-];
-
-/** One named rail per role at its pay after the change; a raised role's old
- *  pay is an unnamed rail that empties into it on the change's day. */
-const LEVELS: readonly Level[] = ROLES.flatMap(([name, before, after, heads], i): Level[] =>
-  before === after
-    ? [{ id: `r${i}`, label: name, value: before, points: [{ at: TODAY, count: heads }] }]
-    : [
-        {
-          id: `r${i}`,
-          label: name,
-          value: after,
-          points: [
-            { at: TODAY, count: 0 },
-            { at: CHANGE, count: heads },
-          ],
-        },
-        {
-          id: `r${i}-was`,
-          label: "",
-          colorOf: `r${i}`,
-          value: before,
-          points: [
-            { at: TODAY, count: heads },
-            { at: CHANGE, count: 0 },
-          ],
-        },
-      ],
-);
-const TRANSFERS = ROLES.flatMap(([, before, after, heads], i) =>
-  before === after ? [] : [{ at: CHANGE, from: `r${i}-was`, to: `r${i}`, count: heads }],
-);
-const MUTATIONS: readonly Mutation[] = [
-  { id: "m1", at: CHANGE, label: "Pay changes", details: ["5 role changes"] },
-];
 
 type RowComponent = Component<PayRowDataProps>;
 
@@ -88,62 +38,68 @@ const ROW_MENU = [
 /** The axis all the sample rows share. */
 const AXIS = [40_000, 80_000] as const;
 
-/** The sample rows, in either layout. */
-const PayRows: Component<{ Group: RowComponent; Role: RowComponent; open: boolean; onToggle: () => void }> = (p) => {
-  const [ana, setAna] = createSignal(63_000);
-  const [apprentice, setApprentice] = createSignal(42_000);
-  return (
-    <PayRowList>
-      <p.Group
-        name="Field Technicians"
-        value={66_000}
-        range={[55_000, 80_000]}
-        format={k}
-        amount="$542k"
-        heads={8}
-        axis={AXIS}
-        menu={ROW_MENU}
-        expanded={p.open}
-        onToggle={p.onToggle}
-      />
-      <PayRowIndent>
-        <p.Role
-          name="Ana Torres"
-          value={ana()}
-          saved={61_000}
-          changed={ana() !== 61_000}
-          delta={ana() === 61_000 ? "" : `${ana() > 61_000 ? "+" : "−"}${k(Math.abs(ana() - 61_000)).slice(1)}`}
-          range={[55_000, 70_000]}
-          axis={AXIS}
-          step={250}
-          format={k}
-          amount={k(ana())}
-          heads={1}
-          onMove={setAna}
-          menu={ROW_MENU}
-          onHeads={() => {}}
-          onType={() => {}}
-        />
-        <p.Role
-          name="Apprentice"
-          badge="New"
-          value={apprentice()}
-          range={[38_000, 48_000]}
-          axis={AXIS}
-          step={250}
-          format={k}
-          amount={k(apprentice())}
-          heads={1}
-          onMove={setApprentice}
-          menu={ROW_MENU}
-          onHeads={() => {}}
-          onType={() => {}}
-        />
-      </PayRowIndent>
-      <p.Group name="Office" value={65_000} range={[60_000, 70_000]} axis={AXIS} format={k} amount="$65k" heads={1} />
-    </PayRowList>
-  );
-};
+/** The sample rows, in any layout, all on the page's one payroll: a drag,
+ *  a typed amount or a − / + here moves the same role everywhere, the
+ *  chart included. Groups are read-only; their bar and figures follow
+ *  their roles. */
+const PayRows: Component<{
+  Group: RowComponent;
+  Role: RowComponent;
+  payroll: SamplePayroll;
+  open: (group: string) => boolean;
+  onToggle: (group: string) => void;
+}> = (p) => (
+  <PayRowList>
+    <For each={GROUPS}>
+      {(group) => {
+        const g = () => groupOf(p.payroll.roles, group);
+        return (
+          <>
+            <p.Group
+              name={group}
+              value={g().mean}
+              range={g().range}
+              format={k}
+              amount={k(g().payroll)}
+              heads={g().heads}
+              axis={AXIS}
+              menu={ROW_MENU}
+              expanded={p.open(group)}
+              onToggle={() => p.onToggle(group)}
+            />
+            <Show when={p.open(group)}>
+              <PayRowIndent>
+                <For each={g().roles}>
+                  {(r) => (
+                    <p.Role
+                      name={r.name}
+                      {...(r.before === null ? { badge: "New" } : { saved: r.before })}
+                      value={r.pay}
+                      changed={r.before !== null && r.pay !== r.before}
+                      delta={deltaOf(r)}
+                      range={r.range}
+                      offRange={r.pay < r.range[0] || r.pay > r.range[1]}
+                      axis={AXIS}
+                      step={250}
+                      format={k}
+                      amount={k(r.pay)}
+                      heads={r.heads}
+                      menu={ROW_MENU}
+                      onMove={(v) => p.payroll.setPay(r.id, v)}
+                      onCommit={(v) => p.payroll.setPay(r.id, v)}
+                      onType={(text) => p.payroll.typePay(r.id, text)}
+                      onHeads={(n) => p.payroll.setHeads(r.id, n)}
+                    />
+                  )}
+                </For>
+              </PayRowIndent>
+            </Show>
+          </>
+        );
+      }}
+    </For>
+  </PayRowList>
+);
 
 const Part: Component<{ title: string; note: string; children: JSX.Element }> = (p) => (
   <div class="example-group">
@@ -155,10 +111,19 @@ const Part: Component<{ title: string; note: string; children: JSX.Element }> = 
 
 export const ProtoGapsShowcase: Component = () => {
   const [company, setCompany] = createSignal("riverbend");
-  const [open, setOpen] = createSignal(true);
+  const payroll = createSamplePayroll();
+  const [openGroups, setOpenGroups] = createSignal<ReadonlySet<string>>(new Set(["Field Technicians"]));
+  const isOpen = (group: string): boolean => openGroups().has(group);
+  const toggle = (group: string) =>
+    setOpenGroups((now) => {
+      const next = new Set(now);
+      if (next.has(group)) next.delete(group);
+      else next.add(group);
+      return next;
+    });
   const [emphasis, setEmphasis] = createSignal<string | null>(null);
   const [selected, setSelected] = createSignal<string | undefined>(undefined);
-  const key = levelKeyItems(LEVELS);
+  const key = () => levelKeyItems(payroll.levels());
   return (
     <div class="component-section component-section--full">
       <Part
@@ -179,14 +144,15 @@ export const ProtoGapsShowcase: Component = () => {
 
       <Part
         title="2. Pay Levels: a colour per role, a key with markers, date pills, Today"
-        note="LevelsTimeline with railColors series, formatFlag and today. The key is a Legend fed by levelKeyItems(levels), so key and rails share one colour index. Click the pill to select it."
+        note="LevelsTimeline with railColors series, formatFlag and today. The key is a Legend fed by levelKeyItems(levels), so key and rails share one colour index. Click the pill to select it; drag it (or use the arrow keys) to move the change date. Each line follows the pay rows below: drag a row and its role's line moves."
       >
-        <Legend items={[...key]} highlightedLabel={emphasis()} onItemHover={setEmphasis} />
+        <Legend items={[...key()]} highlightedLabel={emphasis()} onItemHover={setEmphasis} />
         <div class="proto-gaps-levels">
           <LevelsTimeline
-            levels={LEVELS}
-            transfers={TRANSFERS}
-            mutations={MUTATIONS}
+            levels={payroll.levels()}
+            transfers={payroll.transfers()}
+            mutations={payroll.mutations()}
+            onMoveMutation={(_id, at) => payroll.moveChange(+at)}
             domain={DOMAIN}
             railColors="series"
             formatFlag={short}
@@ -220,17 +186,17 @@ export const ProtoGapsShowcase: Component = () => {
 
       <Part
         title="4. Payroll rows: one line, the slider on its own line, or one line that expands"
-        note="Left: today's one-line rows (whole group names, a New badge). Middle: StackedRolePayRow / StackedGroupPayRow, the slider the row's whole width under the name, amount and heads. Right: ExpandingRolePayRow, one line, the slider 3x wider while you drag its handle (finer $ per px). All at the prototype's 410px column."
+        note="Left: today's one-line rows (whole group names, a New badge). Middle: StackedRolePayRow / StackedGroupPayRow, the slider the row's whole width under the name, amount and heads. Right: ExpandingRolePayRow, one line, the slider 3x wider while you drag its handle (finer $ per px). All at the prototype's 410px column, all on one payroll: drag, type or step heads in any column and the others and the chart above follow. Groups are read-only; their bar, payroll and heads follow their roles. Open Office to see its roles."
       >
         <div class="proto-gaps-row proto-gaps-top">
           <div class="proto-gaps-rows">
-            <PayRows Group={GroupPayRow} Role={RolePayRow} open={open()} onToggle={() => setOpen(!open())} />
+            <PayRows Group={GroupPayRow} Role={RolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
           </div>
           <div class="proto-gaps-rows">
-            <PayRows Group={StackedGroupPayRow} Role={StackedRolePayRow} open={open()} onToggle={() => setOpen(!open())} />
+            <PayRows Group={StackedGroupPayRow} Role={StackedRolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
           </div>
           <div class="proto-gaps-rows">
-            <PayRows Group={GroupPayRow} Role={ExpandingRolePayRow} open={open()} onToggle={() => setOpen(!open())} />
+            <PayRows Group={GroupPayRow} Role={ExpandingRolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
           </div>
         </div>
       </Part>
