@@ -18,7 +18,8 @@
 // * ROLE ROW: the name is one click to rename (`onRename`); a ⋯ menu after it
 //   holds the role's other acts (`menu`, `onMenu`); the slider moves the pay
 //   (PaySlider on the rows' shared `axis`, its range in brackets); the amount is typed in place
-//   (`onType`); − and + step the heads (`onHeads`).
+//   (`onType`); − and + step the heads (`onHeads`). Short tags ("New") stand
+//   after the name as TagPills (`badges`); the name shrinks first.
 // * GROUP ROW (`group`): the name toggles the group open (`onToggle`, with a
 //   ▸/▾ caret); the bar is read-only at the group's mean; the heads are a
 //   plain count.
@@ -27,8 +28,8 @@
 //   colour. A struck (removed) row is dimmed and still restorable through its
 //   menu.
 // ============================================
-import { type Component, type JSX, Show, mergeProps } from "solid-js";
-import { SmStatusBadge } from "../Badge";
+import { type Component, type JSX, Index, Show, mergeProps } from "solid-js";
+import { SmStatusBadge, TagPill } from "../Badge";
 import { PressableLabelButton, SmallGhostButton, TonalStepButton } from "../Button";
 import { Icon } from "../Icon";
 import { createBox, createRow, createStack } from "../Layout";
@@ -162,6 +163,8 @@ export interface PayRowProps {
   onRename?: () => void;
   /** Stands in the name's place while renaming (the caller's field). */
   nameEditor?: JSX.Element;
+  /** Short tags after the name, each a TagPill ("New"). Absent or empty, none. */
+  badges?: readonly string[];
   /** The ⋯ menu's items. Absent, no ⋯. */
   menu?: readonly PopoverMenuItem[];
   onMenu?: (id: string) => void;
@@ -234,6 +237,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
             {props.nameEditor}
           </Show>
         </NameSlot>
+        <Index each={props.badges ?? []}>{(label) => <TagPill tag={{ label: label() }} />}</Index>
         <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
       </NameColumn>
       <TrackColumn>
