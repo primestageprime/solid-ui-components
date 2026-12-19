@@ -89,6 +89,14 @@ const termShown = (t: AssetTerm): number =>
 const termStated = (t: AssetTerm, n: number | undefined): number =>
 	t.kind === "money" ? toCents(n ?? 0) : Math.max(1, Math.round(n ?? 1));
 
+/** Pass an edit on only when it moves the figure. A number field reports
+ *  its value as it mounts; forwarding that echo made a page that rebuilds
+ *  its cards on each edit remount the fields, which echoed again, forever
+ *  (the AssetCard showcase hung the tab, 2026-12-18). */
+const whenMoved = <T,>(shown: T, next: T, state: (next: T) => void): void => {
+	if (next !== shown) state(next);
+};
+
 /** The asset's full editor: name, payee, switch, cost × quantity, uses, acquisition, terms. */
 export const AssetDetails: Component<AssetDetailsProps> = (props) => (
 	<SpacedStack>
@@ -129,7 +137,7 @@ export const AssetDetails: Component<AssetDetailsProps> = (props) => (
 				min={0}
 				step={500}
 				value={() => toDollars(props.priceCents)}
-				onChange={(n) => props.onPrice(toCents(n ?? 0))}
+				onChange={(n) => whenMoved(props.priceCents, toCents(n ?? 0), props.onPrice)}
 			/>
 			<TextBody>×</TextBody>
 			<SmallThemedNumberInput
@@ -138,7 +146,9 @@ export const AssetDetails: Component<AssetDetailsProps> = (props) => (
 				min={0}
 				step={1}
 				value={() => props.quantity}
-				onChange={(n) => props.onQuantity(Math.max(0, Math.round(n ?? 0)))}
+				onChange={(n) =>
+					whenMoved(props.quantity, Math.max(0, Math.round(n ?? 0)), props.onQuantity)
+				}
 			/>
 			<TextBody>=</TextBody>
 			<TightStack>
@@ -159,7 +169,7 @@ export const AssetDetails: Component<AssetDetailsProps> = (props) => (
 			<SegmentedControl
 				options={[...props.acquisitions]}
 				value={props.acquisition}
-				onValueChange={(v: string) => props.onAcquisition(v)}
+				onValueChange={(v: string) => whenMoved(props.acquisition, v, props.onAcquisition)}
 			/>
 		</TightStack>
 		<Show when={props.acquisition !== ""}>
@@ -177,7 +187,9 @@ export const AssetDetails: Component<AssetDetailsProps> = (props) => (
 									min={t.kind === "count" ? 1 : 0}
 									step={t.kind === "count" ? 1 : 100}
 									value={() => termShown(t)}
-									onChange={(n) => props.onTerm(t.id, termStated(t, n))}
+									onChange={(n) =>
+										whenMoved(t.value, termStated(t, n), (v) => props.onTerm(t.id, v))
+									}
 								/>
 							</Tooltip>
 						)}
