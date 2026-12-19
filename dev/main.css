@@ -3201,3 +3201,10 @@ th:has(.tf-th-center) .hud-table__header-content {
   width: 320px;
   height: 300px;
 }
+
+/* AssetCard showcase: a row of cards at the builder panel's height. */
+.asset-card-demo {
+  padding: 16px;
+  height: 340px;
+  display: flex;
+}
