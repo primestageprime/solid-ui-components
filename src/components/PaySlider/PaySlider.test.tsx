@@ -93,3 +93,23 @@ describe("PaySlider", () => {
     expect(container.querySelector(".sui-pay-slider--bar")).not.toBeNull();
   });
 });
+
+describe("pointer drags", () => {
+  // Kobalte measures the track it registered through its own ref. A `ref`
+  // passed to the Track replaced that registration, and every pointer press
+  // then failed (2026-12-19): only keys moved the pay.
+  it("moves the pay on a pointer press on the track", async () => {
+    const { fireEvent } = await import("@solidjs/testing-library");
+    const { vi } = await import("vitest");
+    const Slider = createPaySlider({});
+    const onChange = vi.fn();
+    const { container } = render(() => (
+      <Slider label="Pay" value={50_000} range={[40_000, 60_000]} axis={[40_000, 60_000]} step={1_000} onChange={onChange} />
+    ));
+    const track = container.querySelector(".sui-pay-slider__track") as HTMLElement;
+    track.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 24, right: 100, bottom: 24, x: 0, y: 0, toJSON: () => ({}) });
+    track.setPointerCapture = () => {};
+    fireEvent.pointerDown(track, { clientX: 75, clientY: 12, pointerId: 1 });
+    expect(onChange).toHaveBeenCalledWith(55_000);
+  });
+});

@@ -143,24 +143,37 @@ export const ProtoGapsShowcase: Component = () => {
       </Part>
 
       <Part
-        title="2. Pay Levels: a colour per role, a key with markers, date pills, Today"
-        note="LevelsTimeline with railColors series, formatFlag and today. The key is a Legend fed by levelKeyItems(levels), so key and rails share one colour index. Click the pill to select it; drag it (or use the arrow keys) to move the change date. Each line follows the pay rows below: drag a row and its role's line moves."
+        title="2. Pay Levels and the payroll rows that drive them"
+        note="The chart stays pinned at the top while you scroll the rows. Drag, type or step heads in any row: every column and the chart follow (one sample payroll). Drag the Jan 27 pill, or use the arrow keys on it, to move the change date. Rows, left to right: one line (RolePayRow); the slider on its own line (StackedRolePayRow); one line whose slider widens 3x while you drag its handle (ExpandingRolePayRow). Groups are read-only; their bar, payroll and heads follow their roles."
       >
-        <Legend items={[...key()]} highlightedLabel={emphasis()} onItemHover={setEmphasis} />
-        <div class="proto-gaps-levels">
-          <LevelsTimeline
-            levels={payroll.levels()}
-            transfers={payroll.transfers()}
-            mutations={payroll.mutations()}
-            onMoveMutation={(_id, at) => payroll.moveChange(+at)}
-            domain={DOMAIN}
-            railColors="series"
-            formatFlag={short}
-            today={TODAY}
-            formatValue={k}
-            selectedMutationId={selected()}
-            onSelectMutation={(id) => setSelected(selected() === id ? undefined : id)}
-          />
+        <div class="proto-gaps-pinned">
+          <Legend items={[...key()]} highlightedLabel={emphasis()} onItemHover={setEmphasis} />
+          <div class="proto-gaps-levels">
+            <LevelsTimeline
+              levels={payroll.levels()}
+              transfers={payroll.transfers()}
+              mutations={payroll.mutations()}
+              onMoveMutation={(_id, at) => payroll.moveChange(+at)}
+              domain={DOMAIN}
+              railColors="series"
+              formatFlag={short}
+              today={TODAY}
+              formatValue={k}
+              selectedMutationId={selected()}
+              onSelectMutation={(id) => setSelected(selected() === id ? undefined : id)}
+            />
+          </div>
+        </div>
+        <div class="proto-gaps-row proto-gaps-top">
+          <div class="proto-gaps-rows">
+            <PayRows Group={GroupPayRow} Role={RolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
+          </div>
+          <div class="proto-gaps-rows">
+            <PayRows Group={StackedGroupPayRow} Role={StackedRolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
+          </div>
+          <div class="proto-gaps-rows">
+            <PayRows Group={GroupPayRow} Role={ExpandingRolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
+          </div>
         </div>
       </Part>
 
@@ -184,22 +197,6 @@ export const ProtoGapsShowcase: Component = () => {
         </div>
       </Part>
 
-      <Part
-        title="4. Payroll rows: one line, the slider on its own line, or one line that expands"
-        note="Left: today's one-line rows (whole group names, a New badge). Middle: StackedRolePayRow / StackedGroupPayRow, the slider the row's whole width under the name, amount and heads. Right: ExpandingRolePayRow, one line, the slider 3x wider while you drag its handle (finer $ per px). All at the prototype's 410px column, all on one payroll: drag, type or step heads in any column and the others and the chart above follow. Groups are read-only; their bar, payroll and heads follow their roles. Open Office to see its roles."
-      >
-        <div class="proto-gaps-row proto-gaps-top">
-          <div class="proto-gaps-rows">
-            <PayRows Group={GroupPayRow} Role={RolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
-          </div>
-          <div class="proto-gaps-rows">
-            <PayRows Group={StackedGroupPayRow} Role={StackedRolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
-          </div>
-          <div class="proto-gaps-rows">
-            <PayRows Group={GroupPayRow} Role={ExpandingRolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
-          </div>
-        </div>
-      </Part>
     </div>
   );
 };

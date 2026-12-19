@@ -293,13 +293,16 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
         onChangeEnd={(v: number[]) => end(v[0] ?? local.value)}
         getValueLabel={(p) => local.format(p.values[0] ?? local.value)}
       >
-        <KobalteSlider.Track
-          class="sui-pay-slider__track"
-          ref={(el: HTMLElement) => {
-            trackEl = el;
-          }}
-        >
-          <span class="sui-pay-slider__active" />
+        {/* No `ref` on the Track: Kobalte spreads it after its own and so
+            drops its track registration, and every pointer drag then fails
+            (2026-12-19). The track is found from its first child instead. */}
+        <KobalteSlider.Track class="sui-pay-slider__track">
+          <span
+            class="sui-pay-slider__active"
+            ref={(el: HTMLElement) => {
+              trackEl = el.parentElement ?? undefined;
+            }}
+          />
           <span class="sui-pay-slider__rest" />
           <span class="sui-pay-slider__lost">
             <span />
