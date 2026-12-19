@@ -3208,3 +3208,11 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 340px;
   display: flex;
 }
+
+/* DivisionCard showcase: a wrapping row of fixed cards. */
+.division-card-demo {
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
