@@ -3186,3 +3186,18 @@ th:has(.tf-th-center) .hud-table__header-content {
 .page-shortcuts-demo {
   padding: 16px;
 }
+
+/* ContractTypeCard showcase: the cards in a row at the builder's height. */
+.contract-type-card-demo {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-auto-rows: 420px;
+  gap: 12px;
+}
+
+.contract-type-dials-demo {
+  padding: 16px;
+  width: 320px;
+  height: 300px;
+}

@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
 import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
 import { UndoRedoControlShowcase } from "./showcases/undo-redo-control";
 import { PayRowShowcase } from "./showcases/pay-row";
@@ -1757,6 +1758,12 @@ const items: Item[] = [
     label: "PageShortcuts",
     component: PageShortcutsShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "contract-type-card",
+    label: "ContractTypeCard",
+    component: ContractTypeCardShowcase,
+    tags: ["depth:4"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

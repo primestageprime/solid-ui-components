@@ -3176,3 +3176,14 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   ]} />
   ```
   Use for: a page's own letter keys. Not for a key a button owns: give that button `hotkeys` (HotkeyButton).
+
+## ContractTypeCard
+- **ContractTypeCard** — Composite (Depth 4). One projected contract type as a card (Thorcasting's Contracts builder): a `ThemedInput` name, an optional `WarningAlert` (`warning`) and `NoteText` (`notes`), then **ContractTypeDials** — three vertical `MutationSliders` dials side by side, Avg amount (whole dollars on screen, integer cents at the edges: `amountCents`, `onAmount`), Avg duration (days) and Cost share (whole percent) — and a footer: reset (`undo` icon, live when `touched`), remove (`trash`) and Details (`onDetails`; absent, no button). Each dial's prior mark is the saved figure (`savedAmountCents`, `savedDays`, `savedCostPct`). The card holds no state; each control calls back with its figure. Data-only, no factory.
+  **NewContractTypeCard** — the "+ New type" card: a title, the name (Enter adds), the same dials `fresh` (no prior, read "New", no cost dial) and a `PrimaryButton` "New contract type" (`onAdd`). The page holds the draft (`name`, `amountCents`, `days`). Helpers: `contractDialPriorOf`, `contractTypeResetHint`, `contractTypeRemoveHint`, `CONTRACT_TYPE_AMOUNT_LABEL` / `_DURATION_LABEL` / `_COST_LABEL`, `NEW_CONTRACT_TYPE_LABEL`.
+  ```tsx
+  <ContractTypeCard id="roof" name="Roofing" amountCents={1_250_000} savedAmountCents={1_000_000}
+    days={12} savedDays={12} costPct={60} savedCostPct={60} touched={false}
+    ranges={{ amountMaxCents: 5_000_000, amountStepCents: 10_000, daysMax: 60 }}
+    onName={…} onAmount={…} onDays={…} onCostPct={…} onReset={…} onRemove={…} onDetails={…} />
+  ```
+  Use for: a builder card of figures on vertical dials with reset and remove. Not for one figure on a slider row: use RolePayRow.
