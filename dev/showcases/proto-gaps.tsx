@@ -11,13 +11,10 @@ import {
 import type { TimeDomain } from "../../src/components/LevelsTimeline";
 import { DAY, GROUPS, type SamplePayroll, TODAY, createSamplePayroll, deltaOf, groupOf, k } from "./proto-gaps-payroll";
 import {
-  GroupPayRow,
   PayRowIndent,
   PayRowList,
-  RolePayRow,
   StackedGroupPayRow,
   StackedRolePayRow,
-  ExpandingRolePayRow,
   type PayRowDataProps,
 } from "../../src/components/PayRow";
 import { RateGauge } from "../../src/components/RateGauge";
@@ -144,7 +141,7 @@ export const ProtoGapsShowcase: Component = () => {
 
       <Part
         title="2. Pay Levels and the payroll rows that drive them"
-        note="The chart stays pinned at the top while you scroll the rows. Drag, type or step heads in any row: every column and the chart follow (one sample payroll). Drag the Jan 27 pill, or use the arrow keys on it, to move the change date. Rows, left to right: one line (RolePayRow); the slider on its own line (StackedRolePayRow); one line whose slider widens 3x while you drag its handle (ExpandingRolePayRow). Groups are read-only; their bar, payroll and heads follow their roles."
+        note="The chart stays pinned at the top while you scroll the rows. Drag, type or step heads in any row: the chart follows (one sample payroll). Drag the Jan 27 pill, or use the arrow keys on it, to move the change date. The rows are StackedRolePayRow / StackedGroupPayRow (Adlai and Peter, 2026-12-18: the two-line row): the slider on its own line, the row's whole width. Groups are read-only; their bar, payroll and heads follow their roles."
       >
         <div class="proto-gaps-pinned">
           <Legend items={[...key()]} highlightedLabel={emphasis()} onItemHover={setEmphasis} />
@@ -166,13 +163,7 @@ export const ProtoGapsShowcase: Component = () => {
         </div>
         <div class="proto-gaps-row proto-gaps-top">
           <div class="proto-gaps-rows">
-            <PayRows Group={GroupPayRow} Role={RolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
-          </div>
-          <div class="proto-gaps-rows">
             <PayRows Group={StackedGroupPayRow} Role={StackedRolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
-          </div>
-          <div class="proto-gaps-rows">
-            <PayRows Group={GroupPayRow} Role={ExpandingRolePayRow} payroll={payroll} open={isOpen} onToggle={toggle} />
           </div>
         </div>
       </Part>

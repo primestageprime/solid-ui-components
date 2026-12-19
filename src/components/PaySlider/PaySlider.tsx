@@ -32,18 +32,11 @@
 //   `bar: "span"` draws it as the range's span only (no fill from the axis's
 //   start), so it does not read as a slider (stacked PayRow, 2026-12-18).
 // * The handle's hit area is 32px wide; it draws 4px.
-// * `expand` (a factor, e.g. 3): a grab on the handle widens the track that
-//   many times, and at least to the width of the nearest `data-slider-room`
-//   ancestor, as an overlay over the row (no reflow), with the held value
-//   under the pointer; the drag maps through the wide scale, so each pixel
-//   moves the pay less. On release the track shrinks back. Keyboard and a
-//   click on the track are unchanged. Geometry: `expand.ts`.
 //
 // The value is in the CONSUMER'S UNITS; `format` only feeds aria-valuetext.
 // ============================================
 import { Slider as KobalteSlider } from "@kobalte/core/slider";
-import { type Component, Show, createSignal, mergeProps, onCleanup, onMount, splitProps } from "solid-js";
-import { type ExpandedScale, expandedScaleOf, restingScaleOf, valueAtX, xOfValue } from "./expand";
+import { type Component, Show, createSignal, mergeProps, onCleanup, splitProps } from "solid-js";
 import "./PaySlider.css";
 
 export type PayRange = readonly [number, number];
@@ -79,8 +72,6 @@ export interface PaySliderProps {
   /** How a read-only bar draws: `fill` (default) up to the value, or `span`,
    *  the range's span with the tick at the value. Without a range, `fill`. */
   bar?: "fill" | "span";
-  /** A grab on the handle widens the track this many times while dragging. */
-  expand?: number;
   /** The handle cannot move. */
   disabled?: boolean;
   /** What the pill says at a range end. Default `PAY_SLIDER_EDGE_LABELS`. */
@@ -132,7 +123,6 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
     "step",
     "readOnly",
     "bar",
-    "expand",
     "disabled",
     "edgeLabels",
     "onChange",
@@ -192,86 +182,6 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
     local.onChangeEnd?.(clamp(v, payDragRangeOf(local.value, local.range, domain())));
   };
 
-  // ---- Expand while dragging (`expand`) ----
-  /** The overlay's state: the resting and the wide scale, the domain frozen
-   *  at the grab, the track's box, and whether it stands open. */
-  interface Wide {
-    readonly rest: ExpandedScale;
-    readonly wide: ExpandedScale;
-    readonly dom: PayRange;
-    readonly top: number;
-    readonly height: number;
-    readonly open: boolean;
-  }
-  const [wide, setWide] = createSignal<Wide | null>(null);
-  let trackEl: HTMLElement | undefined;
-  /** The track's first child; the track is its parent once mounted. A ref
-   *  callback runs before the element joins its parent, so the parent is
-   *  read in onMount, not in the ref (2026-12-19: the expand never armed). */
-  let activeEl: HTMLElement | undefined;
-  const scaleOf = (w: Wide): ExpandedScale => (w.open ? w.wide : w.rest);
-  const snap = (v: number): number => Math.round(v / local.step) * local.step;
-  const onWideMove = (e: PointerEvent) => {
-    const w = wide();
-    if (w !== null) move(snap(valueAtX(w.wide, w.dom, e.clientX)));
-  };
-  const onWideUp = (e: PointerEvent) => {
-    const w = wide();
-    trackEl?.removeEventListener("pointermove", onWideMove);
-    trackEl?.removeEventListener("pointerup", onWideUp);
-    trackEl?.removeEventListener("pointercancel", onWideUp);
-    if (trackEl?.hasPointerCapture(e.pointerId)) trackEl.releasePointerCapture(e.pointerId);
-    end(local.value);
-    if (w === null) return;
-    setWide({ ...w, open: false });
-    window.setTimeout(() => setWide(null), 160);
-  };
-  const onGrab = (e: PointerEvent) => {
-    const factor = local.expand ?? 1;
-    const target = e.target instanceof Element ? e.target : null;
-    if (factor <= 1 || local.disabled || trackEl === undefined || target?.closest(".sui-pay-slider__handle") == null) return;
-    // The grab is this overlay's: Kobalte never sees it, so its own drag
-    // does not also move the pay.
-    e.stopPropagation();
-    e.preventDefault();
-    const box = trackEl.getBoundingClientRect();
-    const dom = domain();
-    setWide({
-      rest: restingScaleOf(box.left, box.width),
-      wide: expandedScaleOf({
-        trackLeft: box.left,
-        trackWidth: box.width,
-        domain: dom,
-        grab: local.value,
-        pointerX: e.clientX,
-        factor,
-        // At least as wide as the nearest `data-slider-room` (a PayRow's
-        // frame): 3x a 44px track is too small to notice.
-        minWidth: trackEl.closest("[data-slider-room]")?.getBoundingClientRect().width ?? 0,
-        bounds: [8, window.innerWidth - 8],
-      }),
-      dom,
-      top: box.top,
-      height: box.height,
-      open: false,
-    });
-    // Solid has written the closed overlay; reading its width makes the
-    // browser apply that style, so the open width below transitions from it.
-    // (requestAnimationFrame did this once, and stalled in a background tab.)
-    void trackEl.closest(".sui-pay-slider")?.querySelector(".sui-pay-slider__wide")?.getBoundingClientRect().width;
-    setWide((w) => (w === null ? null : { ...w, open: true }));
-    setDragging(true);
-    trackEl.setPointerCapture(e.pointerId);
-    trackEl.addEventListener("pointermove", onWideMove);
-    trackEl.addEventListener("pointerup", onWideUp);
-    trackEl.addEventListener("pointercancel", onWideUp);
-  };
-  onMount(() => {
-    trackEl = activeEl?.parentElement ?? undefined;
-    trackEl?.addEventListener("pointerdown", onGrab, true);
-  });
-  onCleanup(() => trackEl?.removeEventListener("pointerdown", onGrab, true));
-
   return (
     <Show
       when={!local.readOnly}
@@ -294,7 +204,6 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
         data-free={local.range === null ? "" : undefined}
         data-dragging={dragging() ? "" : undefined}
         data-pointed={pointed() ? "" : undefined}
-        data-wide={wide() === null ? undefined : ""}
         style={vars()}
         value={[local.value]}
         minValue={domain()[0]}
@@ -310,14 +219,9 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
       >
         {/* No `ref` on the Track: Kobalte spreads it after its own and so
             drops its track registration, and every pointer drag then fails
-            (2026-12-19). The track is found from its first child instead. */}
+            (2026-12-19). */}
         <KobalteSlider.Track class="sui-pay-slider__track">
-          <span
-            class="sui-pay-slider__active"
-            ref={(el: HTMLElement) => {
-              activeEl = el;
-            }}
-          />
+          <span class="sui-pay-slider__active" />
           <span class="sui-pay-slider__rest" />
           <span class="sui-pay-slider__lost">
             <span />
@@ -336,42 +240,6 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
             <KobalteSlider.Input />
           </KobalteSlider.Thumb>
         </KobalteSlider.Track>
-        <Show when={wide()}>
-          {(w) => {
-            const scale = () => scaleOf(w());
-            return (
-              <>
-                <div
-                  class="sui-pay-slider__wide"
-                  aria-hidden="true"
-                  style={`left: ${scale().windowLeft}px; top: ${w().top}px; width: ${scale().windowRight - scale().windowLeft}px; height: ${w().height}px`}
-                >
-                  <div
-                    class="sui-pay-slider__wide-track"
-                    style={`left: ${scale().x0 - scale().windowLeft}px; width: ${scale().width}px`}
-                  >
-                    <span class="sui-pay-slider__active" />
-                    <span class="sui-pay-slider__rest" />
-                    <span class="sui-pay-slider__stop sui-pay-slider__stop--lo" />
-                    <span class="sui-pay-slider__whisker" />
-                    <span class="sui-pay-slider__stop sui-pay-slider__stop--hi" />
-                    <Show when={direction() !== "flat"}>
-                      <span class="sui-pay-slider__caret" />
-                    </Show>
-                    <span class="sui-pay-slider__wide-handle" />
-                  </div>
-                </div>
-                <span
-                  class="sui-pay-slider__value sui-pay-slider__value--wide"
-                  aria-hidden="true"
-                  style={`left: ${xOfValue(scale(), w().dom, local.value)}px; top: ${w().top}px`}
-                >
-                  {local.format(local.value)}
-                </span>
-              </>
-            );
-          }}
-        </Show>
         <span class="sui-pay-slider__value" data-edge={edge() === null ? undefined : ""} aria-hidden="true">
           {(() => {
             const e = edge();
@@ -384,7 +252,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
 };
 
 /** Props that are visual/static overrides — locked at variant-definition time. */
-export type PaySliderOverrides = Pick<PaySliderProps, "readOnly" | "bar" | "expand">;
+export type PaySliderOverrides = Pick<PaySliderProps, "readOnly" | "bar">;
 
 /** Props that remain available to consumers of a curried PaySlider variant. */
 export type PaySliderDataProps = Omit<PaySliderProps, keyof PaySliderOverrides>;

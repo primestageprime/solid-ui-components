@@ -3180,6 +3180,6 @@ th:has(.tf-th-center) .hud-table__header-content {
 /* The chart and its key stay in view while the rows under them scroll. */
 .proto-gaps-pinned { position: sticky; top: 0; z-index: 5; padding-bottom: 12px; background: var(--sui-bg-primary); }
 .proto-gaps-gauge { width: 140px; height: 180px; }
-/* The prototype's 410px column, narrower when three must fit side by side. */
-.proto-gaps-rows { width: min(410px, calc((100% - 48px) / 3)); flex: none; }
+/* The prototype's 410px column. */
+.proto-gaps-rows { width: 410px; flex: none; }
 .proto-gaps-top { align-items: flex-start; }
