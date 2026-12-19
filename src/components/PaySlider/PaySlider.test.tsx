@@ -113,3 +113,25 @@ describe("pointer drags", () => {
     expect(onChange).toHaveBeenCalledWith(55_000);
   });
 });
+
+describe("expand", () => {
+  // The listener that opens the wide track must arm on mount. It once read
+  // the track's element in a ref callback, before the element had a parent,
+  // so it never armed and the track never widened (2026-12-19).
+  it("opens the wide track on a press on the handle", async () => {
+    const { fireEvent } = await import("@solidjs/testing-library");
+    const Slider = createPaySlider({ expand: 3 });
+    const { container } = render(() => (
+      <div data-slider-room="">
+        <Slider label="Pay" value={50_000} range={[40_000, 60_000]} axis={[40_000, 60_000]} />
+      </div>
+    ));
+    const track = container.querySelector(".sui-pay-slider__track") as HTMLElement;
+    track.getBoundingClientRect = () => ({ left: 0, top: 0, width: 44, height: 24, right: 44, bottom: 24, x: 0, y: 0, toJSON: () => ({}) });
+    track.setPointerCapture = () => {};
+    const handle = container.querySelector(".sui-pay-slider__handle") as HTMLElement;
+    expect(container.querySelector(".sui-pay-slider__wide")).toBeNull();
+    fireEvent.pointerDown(handle, { clientX: 22, clientY: 12, pointerId: 1 });
+    expect(container.querySelector(".sui-pay-slider__wide")).not.toBeNull();
+  });
+});

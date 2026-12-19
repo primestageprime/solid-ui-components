@@ -66,3 +66,11 @@ describe("expandedScaleOf", () => {
     expect(valueAtX(wide, domain, 290)).toBeCloseTo(42_000);
   });
 });
+
+describe("expandedScaleOf minWidth", () => {
+  it("grows to at least minWidth, the grab still under the pointer", () => {
+    const wide = expandedScaleOf({ trackLeft: 100, trackWidth: 44, domain, grab: 60_000, pointerX: 122, factor: 3, minWidth: 410, bounds: [0, 1000] });
+    expect(wide.width).toBe(410);
+    expect(valueAtX(wide, domain, 122)).toBeCloseTo(60_000);
+  });
+});

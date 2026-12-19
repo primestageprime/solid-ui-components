@@ -24,6 +24,8 @@ export interface ExpandInput {
   readonly pointerX: number;
   /** How many times wider the track grows. */
   readonly factor: number;
+  /** The least width the wide track takes, px (0: none). */
+  readonly minWidth?: number;
   /** The x span the wide track may show in. */
   readonly bounds: readonly [number, number];
 }
@@ -41,7 +43,7 @@ const span = (d: PayRange): number => d[1] - d[0];
 
 /** Lay the wide track so `grab` stands at `pointerX`. */
 export const expandedScaleOf = (input: ExpandInput): ExpandedScale => {
-  const width = input.trackWidth * input.factor;
+  const width = Math.max(input.trackWidth * input.factor, input.minWidth ?? 0);
   const share =
     span(input.domain) === 0
       ? 0.5

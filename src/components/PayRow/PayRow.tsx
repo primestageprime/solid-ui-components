@@ -251,6 +251,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     return (
       <Box
         data-pay-row=""
+        data-slider-room=""
         data-layout={p.stacked ? "stacked" : undefined}
         data-changed={state() === "changed" ? "" : undefined}
         data-struck={state() === "struck" ? "" : undefined}

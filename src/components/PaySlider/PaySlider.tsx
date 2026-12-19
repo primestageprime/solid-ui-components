@@ -33,7 +33,8 @@
 //   start), so it does not read as a slider (stacked PayRow, 2026-12-18).
 // * The handle's hit area is 32px wide; it draws 4px.
 // * `expand` (a factor, e.g. 3): a grab on the handle widens the track that
-//   many times, as an overlay over the row (no reflow), with the held value
+//   many times, and at least to the width of the nearest `data-slider-room`
+//   ancestor, as an overlay over the row (no reflow), with the held value
 //   under the pointer; the drag maps through the wide scale, so each pixel
 //   moves the pay less. On release the track shrinks back. Keyboard and a
 //   click on the track are unchanged. Geometry: `expand.ts`.
@@ -204,6 +205,10 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
   }
   const [wide, setWide] = createSignal<Wide | null>(null);
   let trackEl: HTMLElement | undefined;
+  /** The track's first child; the track is its parent once mounted. A ref
+   *  callback runs before the element joins its parent, so the parent is
+   *  read in onMount, not in the ref (2026-12-19: the expand never armed). */
+  let activeEl: HTMLElement | undefined;
   const scaleOf = (w: Wide): ExpandedScale => (w.open ? w.wide : w.rest);
   const snap = (v: number): number => Math.round(v / local.step) * local.step;
   const onWideMove = (e: PointerEvent) => {
@@ -240,6 +245,9 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
         grab: local.value,
         pointerX: e.clientX,
         factor,
+        // At least as wide as the nearest `data-slider-room` (a PayRow's
+        // frame): 3x a 44px track is too small to notice.
+        minWidth: trackEl.closest("[data-slider-room]")?.getBoundingClientRect().width ?? 0,
         bounds: [8, window.innerWidth - 8],
       }),
       dom,
@@ -247,14 +255,21 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
       height: box.height,
       open: false,
     });
-    requestAnimationFrame(() => setWide((w) => (w === null ? null : { ...w, open: true })));
+    // Solid has written the closed overlay; reading its width makes the
+    // browser apply that style, so the open width below transitions from it.
+    // (requestAnimationFrame did this once, and stalled in a background tab.)
+    void trackEl.closest(".sui-pay-slider")?.querySelector(".sui-pay-slider__wide")?.getBoundingClientRect().width;
+    setWide((w) => (w === null ? null : { ...w, open: true }));
     setDragging(true);
     trackEl.setPointerCapture(e.pointerId);
     trackEl.addEventListener("pointermove", onWideMove);
     trackEl.addEventListener("pointerup", onWideUp);
     trackEl.addEventListener("pointercancel", onWideUp);
   };
-  onMount(() => trackEl?.addEventListener("pointerdown", onGrab, true));
+  onMount(() => {
+    trackEl = activeEl?.parentElement ?? undefined;
+    trackEl?.addEventListener("pointerdown", onGrab, true);
+  });
   onCleanup(() => trackEl?.removeEventListener("pointerdown", onGrab, true));
 
   return (
@@ -300,7 +315,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
           <span
             class="sui-pay-slider__active"
             ref={(el: HTMLElement) => {
-              trackEl = el.parentElement ?? undefined;
+              activeEl = el;
             }}
           />
           <span class="sui-pay-slider__rest" />
