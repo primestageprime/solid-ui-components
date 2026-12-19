@@ -16,6 +16,7 @@ import {
   RolePayRow,
   StackedGroupPayRow,
   StackedRolePayRow,
+  ExpandingRolePayRow,
   type PayRowDataProps,
 } from "../../src/components/PayRow";
 import { RateGauge } from "../../src/components/RateGauge";
@@ -218,8 +219,8 @@ export const ProtoGapsShowcase: Component = () => {
       </Part>
 
       <Part
-        title="4. Payroll rows: one line, or the slider on its own line"
-        note="Left: today's one-line rows (whole group names, a New badge). Right: StackedRolePayRow / StackedGroupPayRow, the slider the row's whole width under the name, amount and heads. Both at the prototype's 410px column."
+        title="4. Payroll rows: one line, the slider on its own line, or one line that expands"
+        note="Left: today's one-line rows (whole group names, a New badge). Middle: StackedRolePayRow / StackedGroupPayRow, the slider the row's whole width under the name, amount and heads. Right: ExpandingRolePayRow, one line, the slider 3x wider while you drag its handle (finer $ per px). All at the prototype's 410px column."
       >
         <div class="proto-gaps-row proto-gaps-top">
           <div class="proto-gaps-rows">
@@ -227,6 +228,9 @@ export const ProtoGapsShowcase: Component = () => {
           </div>
           <div class="proto-gaps-rows">
             <PayRows Group={StackedGroupPayRow} Role={StackedRolePayRow} open={open()} onToggle={() => setOpen(!open())} />
+          </div>
+          <div class="proto-gaps-rows">
+            <PayRows Group={GroupPayRow} Role={ExpandingRolePayRow} open={open()} onToggle={() => setOpen(!open())} />
           </div>
         </div>
       </Part>

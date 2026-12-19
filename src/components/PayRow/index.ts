@@ -3,6 +3,7 @@ export {
   RolePayRow,
   GroupPayRow,
   StackedRolePayRow,
+  ExpandingRolePayRow,
   StackedGroupPayRow,
   PayRowList,
   PayRowIndent,

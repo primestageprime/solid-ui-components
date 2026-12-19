@@ -318,7 +318,59 @@
   pointer-events: none;
 }
 
+/* ---- Expand while dragging (`expand`) ----
+   The wide track is an overlay fixed over the row: a window clamped to the
+   viewport, and inside it the track at its wide width, placed so the held
+   value stays under the pointer. It opens and closes in 150ms. The row's own
+   track hides meanwhile; the parts take the same custom properties. */
+.sui-pay-slider__wide {
+  position: fixed;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 8px;
+  background: var(--sui-surface-container-high, var(--sui-bg-elevated));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition:
+    left 0.15s cubic-bezier(0.2, 0, 0, 1),
+    width 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+.sui-pay-slider__wide-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition:
+    left 0.15s cubic-bezier(0.2, 0, 0, 1),
+    width 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+.sui-pay-slider__wide-handle {
+  position: absolute;
+  left: var(--at);
+  top: 0;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  transform: translateX(-50%);
+  background: var(--sui-pay-slider-fill);
+}
+.sui-pay-slider[data-wide] .sui-pay-slider__track {
+  opacity: 0;
+}
+.sui-pay-slider[data-wide] .sui-pay-slider__value:not(.sui-pay-slider__value--wide) {
+  display: none;
+}
+.sui-pay-slider__value--wide {
+  position: fixed;
+  bottom: auto;
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 6px));
+  z-index: 1001;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sui-pay-slider__wide,
+  .sui-pay-slider__wide-track,
   .sui-pay-slider,
   .sui-pay-slider__handle,
   .sui-pay-slider__value {

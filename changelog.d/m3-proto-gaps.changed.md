@@ -4,5 +4,6 @@
 - **`GroupPayRow`** — the group's name takes its own width (up to 60% of the row) instead of the role rows' 120px column, so it no longer truncates.
 - **`PayRow`** — `badge`: a status badge after the name ("New").
 - **`StackedRolePayRow`**, **`StackedGroupPayRow`** — new: the pay slider on its own line, the row's whole width. The ⋯ menu stands last on the top line in a fixed column (empty on a row with no menu); a group's bar is the range's span with a tick at the mean.
-- **`PaySlider`** — `bar: "span"` for a read-only bar (`createPaySlider`); the handle's hit area is 32px wide, drawn at 4px.
+- **`PaySlider`** — `bar: "span"` for a read-only bar (`createPaySlider`); the handle's hit area is 32px wide, drawn at 4px; `expand` (a factor): a grab on the handle widens the track that many times as an overlay, the held value under the pointer, for finer control.
+- **`ExpandingRolePayRow`** — new: a one-line role row whose slider widens 3x while its handle is dragged.
 - **`Button`** — `hit`: a 32px hit area round a smaller button. `TonalStepButton` takes it.

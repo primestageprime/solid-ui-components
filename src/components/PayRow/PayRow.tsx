@@ -28,6 +28,7 @@
 //   menu.
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import { SmStatusBadge } from "../Badge";
 import { PressableLabelButton, SmallGhostButton, TonalStepButton } from "../Button";
 import { Icon } from "../Icon";
@@ -163,6 +164,8 @@ const AlignedCount: Component<{ heads: number }> = (p) => (
 const MenuColumn = createRow({ align: "center", justify: "center", style: { width: "38px", flex: "none" } });
 
 const RoleSlider = createPaySlider({});
+/** The one-line role slider that widens 3x while dragged (`expand`). */
+const ExpandingRoleSlider = createPaySlider({ expand: 3 });
 const GroupBar = createPaySlider({ readOnly: true });
 /** A stacked group's bar: the range's span and a tick at the mean, no fill,
  *  so a full-width bar does not read as a slider. */
@@ -200,6 +203,9 @@ export interface PayRowProps {
   /** `line` (default): one line, the slider between name and amount.
    *  `stacked`: the slider on a line of its own, the row's whole width. */
   layout?: "line" | "stacked";
+  /** The role's slider widens 3x as an overlay while its handle is dragged,
+   *  for finer control in the one-line layout. */
+  expandOnDrag?: boolean;
   /** A group row is open. */
   expanded?: boolean;
   onToggle?: () => void;
@@ -314,7 +320,8 @@ export const PayRow: Component<PayRowProps> = (raw) => {
           <Show
             when={props.group}
             fallback={
-              <RoleSlider
+              <Dynamic
+                component={props.expandOnDrag ? ExpandingRoleSlider : RoleSlider}
                 label={`Pay of ${props.name}`}
                 value={props.value}
                 range={props.range}
@@ -458,7 +465,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
 };
 
 /** Props that are visual/static overrides — locked at variant-definition time. */
-export type PayRowOverrides = Pick<PayRowProps, "group" | "layout">;
+export type PayRowOverrides = Pick<PayRowProps, "group" | "layout" | "expandOnDrag">;
 
 /** Props that remain available to consumers of a curried PayRow variant. */
 export type PayRowDataProps = Omit<PayRowProps, keyof PayRowOverrides>;
@@ -471,6 +478,9 @@ export function createPayRow(defaults: Partial<PayRowOverrides>): Component<PayR
 export const RolePayRow: Component<PayRowDataProps> = createPayRow({});
 /** A group's row: toggles open, a read-only bar at the mean. */
 export const GroupPayRow: Component<PayRowDataProps> = createPayRow({ group: true });
+
+/** A one-line role's row whose slider widens 3x while dragged. */
+export const ExpandingRolePayRow: Component<PayRowDataProps> = createPayRow({ expandOnDrag: true });
 
 /** A role's row with the slider on its own line, the row's whole width. */
 export const StackedRolePayRow: Component<PayRowDataProps> = createPayRow({ layout: "stacked" });
