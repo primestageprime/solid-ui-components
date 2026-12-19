@@ -12,6 +12,21 @@ by `scripts/veronica-context.sh` (SessionStart and SubagentStart hooks in `.clau
 agent brief in this repo disagree, the persona wins. It is generated in singularity (`personae/veronica`),
 so change it there, not here (Peter, 2026-11-06: "I want every SUI session to use veronica").
 
+## Prototypes are SUI-only clickable Claude pages
+
+Adlai, 2026-12-18: "I'm going to build you a clickable prototype using only SUI
+components so that when we come to an agreement, I can remaster this to code
+using just SUI components without a gap."
+
+- A UI prototype is a claude.ai artifact he clicks through and comments on,
+  composed only from SUI's public components and tokens through the live bundle
+  (`npm run design-system` → `design-system/all/components/bundle.js` and
+  `bundle.css`; switch themes with `data-theme`). Sample data only.
+- Not hand-written HTML/CSS look-alikes, and not a workshop bench.
+- Where SUI lacks a look or a behaviour, fix SUI (a prop, variant or token
+  step), never a one-off style. Show a missing component as a visible gap.
+- Strict on structure, loose on pixels: take the nearest system step.
+
 ## Which skill — one winner per request
 
 Several skills answer the same sentence. Pick from this table, not by name

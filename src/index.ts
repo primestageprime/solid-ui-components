@@ -388,6 +388,16 @@ export * from "./components/TooltipIconButton";
 export * from "./components/TooltipTable";
 export * from "./components/MonthFitGrid";
 export * from "./components/MonthHeatCalendar";
+export * from "./components/BoardGrid";
+export * from "./components/GaugeTilesPanel";
+export * from "./components/GaugeTilesLayout";
+export * from "./components/PaySlider";
+export * from "./components/PayRow";
+export * from "./components/UndoRedoControl";
+export * from "./components/PageShortcuts";
+export * from "./components/ContractTypeCard";
+export * from "./components/AssetCard";
+export * from "./components/DivisionCard";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
@@ -425,3 +435,7 @@ export {
   persistTheme,
 } from "./themes/loader";
 export type { ThemeId, ThemeEntry } from "./themes/manifest";
+// The treatment contract: how a theme draws its surfaces (treatment.ts). A tool
+// that writes a theme file (a consumer's theme tuner) states LEGACY_TREATMENT.
+export { LEGACY_TREATMENT, M3_TREATMENT, TREATMENT_TOKENS } from "./themes/treatment";
+export type { Treatment, TreatmentToken } from "./themes/treatment";

@@ -46,9 +46,21 @@ import {
   createStack,
   createBox,
 } from "../Layout";
+import { IconOnlyButton } from "../Button";
+import { createIcon } from "../Icon";
 import { createSurface } from "../Surface";
-import { TextTitle } from "../Text";
 import { TooltipIconButton } from "../TooltipIconButton";
+import {
+  type ChartYAxisControl,
+  ChartYAxisButton,
+} from "../ChartFrame/yAxisButton";
+import {
+  DangerBody,
+  EmphasisBody,
+  MutedBody,
+  SuccessBody,
+  TextTitle,
+} from "../Text";
 
 /** The upper and lower body shares of the card's height. */
 export type StackedWeights = readonly [number, number];
@@ -60,9 +72,27 @@ export interface StackedLower {
   body: JSX.Element;
   /** Icon buttons at the right of the lower title row. */
   actions?: JSX.Element;
+  /** The lower chart's key, on its own line under the title row. */
+  legend?: JSX.Element;
+  /** The lower chart's y-axis control, after its actions (as `yAxis`). */
+  yAxis?: ChartYAxisControl;
+  /** The lower chart's hover readout, before its actions (as `readout`). */
+  readout?: StackedReadout;
 }
 
-/** Two cards in place of one: each card's border colour (omitted = the surface's own). */
+/**
+ * A chart's readout in its title row: the day the pointer is on, the value
+ * there, and its change against a reference. Words only (the caller formats);
+ * the tone of `change` says which way it goes.
+ */
+export interface StackedReadout {
+  readonly date: string;
+  readonly value: string;
+  readonly change?: { readonly text: string; readonly tone: "up" | "down" };
+}
+
+/** Two cards in place of one: each card's scope colour (omitted = the surface's own): its
+ *  border, and in a theme that tints a scope (`--sui-panel-scope-share`) a share of its fill. */
 export interface StackedSplit {
   readonly upperBorder?: string;
   readonly lowerBorder?: string;
@@ -73,6 +103,20 @@ export interface StackedChartFrameProps {
   title: JSX.Element;
   /** Icon buttons in the upper header, before the fullscreen button. */
   actions?: JSX.Element;
+  /**
+   * The upper chart's y-axis control: SUI's mode split button (as ChartFrame's
+   * `yAxisMode`), after `actions`. The caller holds the axis state
+   * (`createYAxisStrategy`) and draws the lock dialog (`YAxisLockDialog`).
+   */
+  yAxis?: ChartYAxisControl;
+  /** The upper chart's hover readout, at the start of the header's right-hand cluster. */
+  readout?: StackedReadout;
+  /**
+   * The upper chart's key, on its own line under the title row (the title,
+   * readout and buttons keep line 1). Omit it when the chart names its lines
+   * itself, e.g. labels in a right gutter.
+   */
+  legend?: JSX.Element;
   /** The upper chart. */
   children: JSX.Element;
   /** The second chart, under a rule. Omit it for a single chart card. */
@@ -90,7 +134,17 @@ export interface StackedChartFrameProps {
    * without `lower`.
    */
   split?: StackedSplit;
+  /**
+   * With `split`: each card carries its own full-screen and minimize buttons
+   * in place of the one full-screen button for the pair. Full screen shows
+   * one card alone; a minimized card keeps only its header and the other
+   * card takes the room. Ignored without `split`.
+   */
+  panelControls?: boolean;
 }
+
+/** One of the two cards. */
+export type StackedPanel = "upper" | "lower";
 
 /** A rule between the two charts: the subtle border token, 1px. */
 const Rule = createDivider({ spacing: "sm" });
@@ -99,7 +153,7 @@ const Rule = createDivider({ spacing: "sm" });
 const cardFor = (height: NonNullable<StackedChartFrameProps["height"]>) =>
   createSurface({
     padding: "sm",
-    radius: "md",
+    panel: true,
     direction: "column",
     gap: "xs",
     style: {
@@ -121,7 +175,9 @@ const bodyFor = (weight: number, bottomGap: boolean) =>
   });
 
 /** SPLIT: a column of two cards with the layout's gap, and one card of the pair. */
-const splitColumnFor = (height: NonNullable<StackedChartFrameProps["height"]>) =>
+const splitColumnFor = (
+  height: NonNullable<StackedChartFrameProps["height"]>,
+) =>
   createStack({
     gap: "sm",
     style: {
@@ -129,24 +185,33 @@ const splitColumnFor = (height: NonNullable<StackedChartFrameProps["height"]>) =
       "min-height": "0",
     },
   });
-const splitCardFor = (weight: number, borderColor: string | undefined) =>
+const splitCardFor = (weight: number, minimized = false) =>
   createSurface({
-    ...(borderColor === undefined ? {} : { borderColor }),
     padding: "sm",
-    radius: "md",
+    panel: true,
     direction: "column",
     gap: "xs",
-    style: {
-      "flex-grow": `${weight}`,
-      "flex-shrink": "1",
-      "flex-basis": "0%",
-      "min-height": "0",
-    },
+    style: minimized
+      ? { flex: "0 0 auto", "min-height": "0" }
+      : {
+          "flex-grow": `${weight}`,
+          "flex-shrink": "1",
+          "flex-basis": "0%",
+          "min-height": "0",
+        },
   });
+
+/** A header button's icon. */
+const ButtonIcon = createIcon({ variant: "outline", size: "sm" });
 
 /** A split card's body: it fills what its header leaves. */
 const SplitBody = createStack({
-  style: { "flex-grow": "1", "flex-shrink": "1", "flex-basis": "0%", "min-height": "0" },
+  style: {
+    "flex-grow": "1",
+    "flex-shrink": "1",
+    "flex-basis": "0%",
+    "min-height": "0",
+  },
 });
 
 /** A title row that keeps its own height. */
@@ -176,24 +241,125 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const SplitColumn = createMemo(() => splitColumnFor(height()));
   const upperBorder = createMemo(() => props.split?.upperBorder);
   const lowerBorder = createMemo(() => props.split?.lowerBorder);
-  const UpperCard = createMemo(() => splitCardFor(props.weights[0], upperBorder()));
-  const LowerCard = createMemo(() => splitCardFor(lowerWeight(), lowerBorder()));
+  const UpperCard = createMemo(() => splitCardFor(props.weights[0]));
+  const LowerCard = createMemo(() => splitCardFor(lowerWeight()));
+
+  // PANEL CONTROLS: which card is full screen, and which are minimized.
+  const panels = createMemo(() => split() && props.panelControls === true);
+  const [full, setFull] = createSignal<StackedPanel | null>(null);
+  const [minimized, setMinimized] = createSignal<ReadonlySet<StackedPanel>>(
+    new Set(),
+  );
+  const isMin = (p: StackedPanel) => minimized().has(p);
+  const toggleMin = (p: StackedPanel): void => {
+    const next = new Set(minimized());
+    if (next.has(p)) next.delete(p);
+    else next.add(p);
+    setMinimized(next);
+  };
+  const boxFullscreen = () => (panels() ? full() !== null : fullscreen());
+  const onBoxFullscreen = (next: boolean): void => {
+    if (panels()) {
+      if (!next) setFull(null);
+    } else setFullscreen(next);
+  };
+  const upperMin = createMemo(() => isMin("upper"));
+  const lowerMin = createMemo(() => isMin("lower"));
+  const UpperPanelCard = createMemo(() =>
+    splitCardFor(props.weights[0], upperMin() && full() === null),
+  );
+  const LowerPanelCard = createMemo(() =>
+    splitCardFor(lowerWeight(), lowerMin() && full() === null),
+  );
+  const panelButtons = (p: StackedPanel): JSX.Element => {
+    const isFull = () => full() === p;
+    const fullName = () => (isFull() ? "Exit full screen" : "Full screen");
+    const minName = () => (isMin(p) ? "Restore chart" : "Minimize chart");
+    return (
+      <ButtonGroup>
+        <IconOnlyButton
+          onClick={() => setFull(isFull() ? null : p)}
+          aria-label={fullName()}
+          title={fullName()}
+          data-stacked-panel-full={p}
+        >
+          <ButtonIcon name={isFull() ? "fullscreen-exit" : "fullscreen"} />
+        </IconOnlyButton>
+        <Show when={!isFull()}>
+          <IconOnlyButton
+            onClick={() => toggleMin(p)}
+            aria-expanded={!isMin(p)}
+            aria-label={minName()}
+            title={minName()}
+            data-stacked-panel-min={p}
+          >
+            <ButtonIcon name="chevron-up" flipped={isMin(p)} />
+          </IconOnlyButton>
+        </Show>
+      </ButtonGroup>
+    );
+  };
+  /** A card's body is drawn unless the card is minimized (and not full screen). */
+  const bodyShown = (p: StackedPanel) => full() === p || !isMin(p);
+
+  /** The readout's words: day, value, then the change in its direction's tone. */
+  const readoutOf = (r: () => StackedReadout | undefined): JSX.Element => (
+    <Show when={r()}>
+      {(x) => (
+        <ClusterRow data-stacked-readout="">
+          <MutedBody>{x().date}</MutedBody>
+          <EmphasisBody>{x().value}</EmphasisBody>
+          <Show when={x().change}>
+            {(c) => (
+              <Show
+                when={c().tone === "down"}
+                fallback={<SuccessBody>{c().text}</SuccessBody>}
+              >
+                <DangerBody>{c().text}</DangerBody>
+              </Show>
+            )}
+          </Show>
+        </ClusterRow>
+      )}
+    </Show>
+  );
+  const axisButton = (a: () => ChartYAxisControl | undefined): JSX.Element => (
+    <Show when={a()}>
+      {(x) => (
+        <ChartYAxisButton
+          mode={x().mode}
+          onModeChange={x().onModeChange}
+          onPress={x().onPress}
+        />
+      )}
+    </Show>
+  );
 
   const upperHeader = (): JSX.Element => (
     <HeaderRow>
       <ChartTitleRow>
         <TextTitle data-stacked-title="upper">{props.title}</TextTitle>
         <ClusterRow>
+          {readoutOf(() => props.readout)}
           {props.actions}
-          <ButtonGroup>
-            <TooltipIconButton
-              icon={fullscreen() ? "fullscreen-exit" : "fullscreen"}
-              label={name()}
-              onClick={() => setFullscreen(!fullscreen())}
-            />
-          </ButtonGroup>
+          {axisButton(() => props.yAxis)}
+          <Show
+            when={panels()}
+            fallback={
+              <ButtonGroup>
+                <TooltipIconButton
+                  icon={fullscreen() ? "fullscreen-exit" : "fullscreen"}
+                  label={name()}
+                  onClick={() => setFullscreen(!fullscreen())}
+                />
+              </ButtonGroup>
+            }
+          >
+            {panelButtons("upper")}
+          </Show>
         </ClusterRow>
       </ChartTitleRow>
+      {props.legend}
     </HeaderRow>
   );
   /* Every part takes the ACCESSOR and reads it inside JSX. A non-keyed Show
@@ -203,18 +369,36 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
     <HeaderRow>
       <ChartTitleRow>
         <TextTitle data-stacked-title="lower">{lower().title}</TextTitle>
-        <Show when={lower().actions}>
-          <ClusterRow>{lower().actions}</ClusterRow>
+        <Show
+          when={
+            lower().actions !== undefined ||
+            lower().yAxis !== undefined ||
+            lower().readout !== undefined ||
+            panels()
+          }
+        >
+          <ClusterRow>
+            {readoutOf(() => lower().readout)}
+            {lower().actions}
+            {axisButton(() => lower().yAxis)}
+            <Show when={panels()}>{panelButtons("lower")}</Show>
+          </ClusterRow>
         </Show>
       </ChartTitleRow>
+      {lower().legend}
     </HeaderRow>
   );
   /* The two cards. Each body is a plain column filling its card: the card
      carries the weight. */
   const splitCards = (lower: () => StackedLower): JSX.Element => (
-    <Dynamic component={SplitColumn()} data-stacked-chart-frame="" data-stacked-split="">
+    <Dynamic
+      component={SplitColumn()}
+      data-stacked-chart-frame=""
+      data-stacked-split=""
+    >
       <Dynamic
         component={UpperCard()}
+        scope={upperBorder()}
         data-stacked-card="upper"
       >
         {upperHeader()}
@@ -224,6 +408,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       </Dynamic>
       <Dynamic
         component={LowerCard()}
+        scope={lowerBorder()}
         data-stacked-card="lower"
       >
         {lowerHeader(lower)}
@@ -234,11 +419,56 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
     </Dynamic>
   );
 
+  /* PANEL CONTROLS: the two cards, each with its own buttons. A card hidden by
+     the other's full screen, or a minimized card's body, is not rendered. */
+  const splitPanels = (lower: () => StackedLower): JSX.Element => (
+    <Dynamic
+      component={SplitColumn()}
+      data-stacked-chart-frame=""
+      data-stacked-split=""
+    >
+      <Show when={full() !== "lower"}>
+        <Dynamic
+          component={UpperPanelCard()}
+          scope={upperBorder()}
+          data-stacked-card="upper"
+          data-stacked-minimized={
+            upperMin() && full() === null ? "" : undefined
+          }
+        >
+          {upperHeader()}
+          <Show when={bodyShown("upper")}>
+            <SplitBody data-stacked-body="upper">
+              <GrowFillBox>{props.children}</GrowFillBox>
+            </SplitBody>
+          </Show>
+        </Dynamic>
+      </Show>
+      <Show when={full() !== "upper"}>
+        <Dynamic
+          component={LowerPanelCard()}
+          scope={lowerBorder()}
+          data-stacked-card="lower"
+          data-stacked-minimized={
+            lowerMin() && full() === null ? "" : undefined
+          }
+        >
+          {lowerHeader(lower)}
+          <Show when={bodyShown("lower")}>
+            <SplitBody data-stacked-body="lower">
+              <GrowFillBox>{lower().body}</GrowFillBox>
+            </SplitBody>
+          </Show>
+        </Dynamic>
+      </Show>
+    </Dynamic>
+  );
+
   return (
     <Dynamic
       component={Box()}
-      fullscreen={fullscreen()}
-      onFullscreenChange={setFullscreen}
+      fullscreen={boxFullscreen()}
+      onFullscreenChange={onBoxFullscreen}
       renderCorner={() => null}
     >
       <Show
@@ -263,7 +493,11 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
           </Dynamic>
         }
       >
-        {(lower) => splitCards(lower)}
+        {(lower) => (
+          <Show when={panels()} fallback={splitCards(lower)}>
+            {splitPanels(lower)}
+          </Show>
+        )}
       </Show>
     </Dynamic>
   );

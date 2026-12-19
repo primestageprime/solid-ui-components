@@ -213,6 +213,16 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { DivisionCardShowcase } from "./showcases/division-card";
+import { AssetCardShowcase } from "./showcases/asset-card";
+import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
+import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
+import { UndoRedoControlShowcase } from "./showcases/undo-redo-control";
+import { PayRowShowcase } from "./showcases/pay-row";
+import { PaySliderShowcase } from "./showcases/pay-slider";
+import { GaugeTilesLayoutShowcase } from "./showcases/gauge-tiles-layout";
+import { GaugeTilesPanelShowcase } from "./showcases/gauge-tiles-panel";
+import { BoardGridShowcase } from "./showcases/board-grid";
 import { MonthHeatCalendarShowcase } from "./showcases/month-heat-calendar";
 import { MonthFitGridShowcase } from "./showcases/month-fit-grid";
 import { TooltipTableShowcase } from "./showcases/tooltip-table";
@@ -1708,6 +1718,66 @@ const items: Item[] = [
     label: "MonthHeatCalendar",
     component: MonthHeatCalendarShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "board-grid",
+    label: "BoardGrid",
+    component: BoardGridShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "gauge-tiles-panel",
+    label: "GaugeTilesPanel",
+    component: GaugeTilesPanelShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "gauge-tiles-layout",
+    label: "GaugeTilesLayout",
+    component: GaugeTilesLayoutShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "pay-slider",
+    label: "PaySlider",
+    component: PaySliderShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "pay-row",
+    label: "PayRow",
+    component: PayRowShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "undo-redo-control",
+    label: "UndoRedoControl",
+    component: UndoRedoControlShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "page-shortcuts",
+    label: "PageShortcuts",
+    component: PageShortcutsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "contract-type-card",
+    label: "ContractTypeCard",
+    component: ContractTypeCardShowcase,
+    tags: ["depth:4"],
+  },
+  {
+    id: "asset-card",
+    label: "AssetCard",
+    component: AssetCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "division-card",
+    label: "DivisionCard",
+    component: DivisionCardShowcase,
+    tags: ["depth:3"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

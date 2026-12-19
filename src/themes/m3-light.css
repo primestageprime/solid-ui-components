@@ -101,6 +101,78 @@ html {
   --sui-radius-xl: 28px;
   --sui-radius-full: 9999px;
 
+  /* ---- Treatment: how surfaces are drawn ---- */
+  /* src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines. */
+  --sui-page-bg: var(--sui-surface);
+  --sui-header-bg: transparent;
+  --sui-header-rule: 0px;
+  --sui-header-icon-size: 40px;
+  --sui-header-icon-bg: var(--sui-surface-container-high);
+  --sui-header-icon-radius: var(--sui-radius-full);
+  --sui-header-icon-ink: var(--sui-on-surface-variant);
+  --sui-avatar-size: 34px;
+  --sui-avatar-bg: var(--sui-tertiary-container);
+  --sui-avatar-ink: var(--sui-on-tertiary-container);
+  --sui-avatar-radius: 12px;
+  --sui-avatar-border: 0px solid transparent;
+  --sui-brand-size: 17px;
+  --sui-brand-weight: 800;
+  --sui-brand-stretch: 115%;
+  --sui-btn-bg: transparent;
+  --sui-btn-border: var(--sui-outline);
+  --sui-btn-ink: var(--sui-primary);
+  --sui-btn-radius: var(--sui-radius-full);
+  --sui-btn-weight: 600;
+  --sui-nav-radius: var(--sui-radius-full);
+  --sui-nav-line: 0px;
+  --sui-nav-weight: 600;
+  --sui-nav-active-bg: var(--sui-secondary-container);
+  --sui-nav-active-ink: var(--sui-on-secondary-container);
+  --sui-segment-radius: var(--sui-radius-full);
+  --sui-segment-outline: var(--sui-outline);
+  --sui-segment-seam: var(--sui-outline);
+  --sui-segment-ridge: transparent;
+  --sui-segment-selected-bg: var(--sui-secondary-container);
+  --sui-segment-selected-ink: var(--sui-on-secondary-container);
+  --sui-segment-mark: "✓ ";
+  --sui-segment-inset: 0px;
+  --sui-segment-chip-bg: transparent;
+  --sui-segment-chip-outline: var(--sui-outline);
+  --sui-segment-chip-seam: 1px solid var(--sui-outline);
+  --sui-segment-chip-frame-radius: var(--sui-radius-full);
+  --sui-segment-chip-end-radius: var(--sui-radius-full);
+  --sui-segment-chip-radius: 0px;
+  --sui-panel-bg: var(--sui-surface-container);
+  --sui-panel-radius: var(--sui-radius-xl);
+  --sui-panel-border-width: 0px;
+  --sui-panel-scope-share: 7%;
+  --sui-tile-bg: var(--sui-surface-container-lowest);
+  --sui-tile-radius: 20px;
+  --sui-tile-border-width: 0px;
+  --sui-label-transform: uppercase;
+  --sui-label-tracking: 0.06em;
+  --sui-display-weight: 800;
+  --sui-display-stretch: 112%;
+  --sui-tab-radius: var(--sui-radius-full);
+  --sui-tab-foot-radius: var(--sui-radius-full);
+  --sui-tab-height: 32px;
+  --sui-tab-border-width: 0px;
+  --sui-tab-line: 0px;
+  --sui-tab-dot-radius: 50%;
+  --sui-tab-scope-share: 18%;
+  --sui-tab-scope-ground: var(--sui-surface);
+  --sui-tray-radius: var(--sui-radius-xl);
+  --sui-tray-scope-share: 7%;
+  --sui-tray-scope-ground: var(--sui-surface-container);
+  --sui-gauge-lit-alpha: 0.55;
+  --sui-gauge-dim-alpha: 0.28;
+  --sui-gauge-caution-dim-alpha: 0.4;
+  --sui-gauge-band-gap: 6px;
+  --sui-gauge-band-gap-color: var(--sui-panel-bg);
+  --sui-chart-focus-line: 2px;
+  --sui-chart-focus-dash: none;
+  --sui-chart-context-dash: 6 4;
+
   /* ---- Legacy names: surfaces and text, as roles ---- */
   /* Surfaces by M3 use: page, card, menu-on-card, dialog. */
   --sui-bg-deep: var(--sui-surface-dim);

@@ -278,14 +278,17 @@ body {
 }
 
 /* ---- Button ---- */
+/* The rest look is the theme's treatment (src/themes/treatment.ts): a filled
+   chip in the old themes (which declare `initial`, so these fallbacks hold),
+   an outlined pill with primary ink in Material 3. */
 .sui-btn {
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md);
-  color: var(--sui-text-primary);
+  background: var(--sui-btn-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-btn-border, var(--sui-border));
+  border-radius: var(--sui-btn-radius, var(--sui-radius-md));
+  color: var(--sui-btn-ink, var(--sui-text-primary));
   font-family: var(--sui-font-utility, var(--sui-font-family));
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--sui-btn-weight, 500);
   text-transform: none;
   letter-spacing: normal;
 }
@@ -1567,7 +1570,9 @@ span[class*="sui-field-tone--"] :is(.sui-value-longtext, .sui-value-longtext.sui
   flex-direction: column;
   height: 100vh;
   min-height: 0;
-  background: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
+  /* The page ground (treatment token): bg-deep in the old themes, the
+     surface in Material 3. */
+  background: var(--sui-page-bg, var(--sui-bg-deep, var(--sui-bg-primary, transparent)));
   color: var(--sui-text-primary, inherit);
 }
 
@@ -1585,7 +1590,29 @@ span[class*="sui-field-tone--"] :is(.sui-value-longtext, .sui-value-longtext.sui
   justify-content: space-between;
   gap: 12px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--sui-border);
+  background: var(--sui-header-bg, transparent);
+  border-bottom: var(--sui-header-rule, 1px) solid var(--sui-border);
+}
+/* The header's icon buttons take the theme's treatment (src/themes/treatment.ts).
+   A theme that declares the token `initial` keeps each button's own value. */
+.app-header .sui-btn--icon-only {
+  width: var(--sui-header-icon-size, 1.4rem);
+  height: var(--sui-header-icon-size, 1.4rem);
+  min-width: var(--sui-header-icon-size, 1.4rem);
+  border-radius: var(--sui-header-icon-radius, var(--sui-radius-md));
+  color: var(--sui-header-icon-ink, var(--sui-accent-dim));
+}
+.app-header .sui-btn--icon-only:not(:hover) {
+  background: var(--sui-header-icon-bg, transparent);
+}
+.app-header .sui-notification-center__trigger {
+  width: var(--sui-header-icon-size, 32px);
+  height: var(--sui-header-icon-size, 32px);
+  border-radius: var(--sui-header-icon-radius, var(--sui-radius-sm, 4px));
+  color: var(--sui-header-icon-ink, var(--sui-text-secondary));
+}
+.app-header .sui-notification-center__trigger:not(:hover):not(.sui-notification-center__trigger--open) {
+  background: var(--sui-header-icon-bg, transparent);
 }
 .app-header--sm {
   padding: 8px 12px;
@@ -1609,6 +1636,9 @@ span[class*="sui-field-tone--"] :is(.sui-value-longtext, .sui-value-longtext.sui
 }
 .app-main--padded {
   padding: 16px 20px;
+}
+.app-main--flush-top {
+  padding-top: 0;
 }
 
 /* AppNavLink — top-bar router nav button. */
@@ -3431,13 +3461,17 @@ a.status-badge--link:hover {
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  height: 40px;
-  margin: 0 2px 0 0;
+  /* The theme's tab treatment (treatment.ts): a folder tab, or a chip centred
+     on the 40px bar. */
+  height: var(--sui-tab-height);
+  margin: calc((40px - var(--sui-tab-height)) / 2) 2px
+    calc((40px - var(--sui-tab-height)) / 2) 0;
   padding: 0 12px;
-  border: 1px solid transparent;
-  border-top: 0;
-  border-bottom: 0;
-  border-radius: 8px 8px 0 0;
+  border: 0 solid transparent;
+  border-left-width: var(--sui-tab-border-width);
+  border-right-width: var(--sui-tab-border-width);
+  border-radius: var(--sui-tab-radius) var(--sui-tab-radius)
+    var(--sui-tab-foot-radius) var(--sui-tab-foot-radius);
   background: transparent;
   color: var(--sui-text-muted);
   font: inherit;
@@ -3463,14 +3497,13 @@ a.status-badge--link:hover {
    lines END ON that line, the top of the tray (owner, 2026-12-09). */
 .sui-folder-tab--active {
   position: relative;
-  height: 40px;
   border-color: var(--sui-folder-tab-color);
   background: color-mix(
     in srgb,
-    var(--sui-folder-tab-color) 13%,
-    var(--sui-bg-primary)
+    var(--sui-folder-tab-color) var(--sui-tab-scope-share),
+    var(--sui-tab-scope-ground)
   );
-  box-shadow: inset 0 2px 0 var(--sui-folder-tab-color);
+  box-shadow: inset 0 var(--sui-tab-line) 0 var(--sui-folder-tab-color);
   color: var(--sui-text-primary);
   cursor: default;
 }
@@ -3480,13 +3513,14 @@ a.status-badge--link:hover {
    line; the card's ground as its fill. It rises 1px over the card's bottom
    border, so that border breaks where the tab opens (owner, 2026-12-16). */
 .sui-folder-tab--opens-up {
-  border-radius: 0 0 8px 8px;
+  border-radius: var(--sui-tab-foot-radius) var(--sui-tab-foot-radius)
+    var(--sui-tab-radius) var(--sui-tab-radius);
 }
 
 .sui-folder-tab--opens-up.sui-folder-tab--active {
   z-index: 1;
   margin-top: -1px;
-  border-bottom: 1px solid var(--sui-folder-tab-color);
+  border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color);
   background: var(--sui-bg-secondary);
   box-shadow: none;
 }
@@ -3495,8 +3529,239 @@ a.status-badge--link:hover {
   width: 9px;
   height: 9px;
   margin-right: 7px;
-  border-radius: 2px;
+  border-radius: var(--sui-tab-dot-radius);
   background: var(--sui-folder-tab-color);
+}
+/* ============================================
+   PopoverMenu — Atomic Primitive (Depth 1)
+   Self-contained: trigger button + positioned dropdown.
+   Does not depend on classes from other components.
+   ============================================ */
+.sui-popover-menu {
+  position: relative;
+  display: inline-block;
+}
+
+/* ---- Trigger button ---- */
+.sui-popover-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--sui-radius-md, 4px);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-family);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+  white-space: nowrap;
+}
+
+.sui-popover-menu__trigger--sm {
+  padding: 6px 12px;
+  gap: 6px;
+}
+
+.sui-popover-menu__trigger:hover:not(:disabled) {
+  background: rgba(var(--sui-accent-rgb), 0.08);
+  border-color: transparent;
+  color: var(--sui-accent);
+}
+
+/* triggerStyle="outlined": the border and face of a plain SmallButton, so the
+   drop-down matches the bordered buttons beside it. */
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
+  background: var(--sui-bg-elevated);
+  border-color: var(--sui-border);
+  border-radius: var(--sui-radius-sm, 4px);
+}
+
+.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
+  border-color: var(--sui-accent);
+}
+
+.sui-popover-menu__trigger:focus-visible {
+  outline: none;
+  border-color: var(--sui-accent);
+  box-shadow: 0 0 0 2px rgba(var(--sui-accent-rgb), 0.25);
+}
+
+.sui-popover-menu__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* triggerStyle="nav": drawn as a NavLink (NavLink.css), so a drop-down
+   sits in a nav bar beside plain links. */
+.sui-popover-menu__trigger--nav {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--sui-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active {
+  color: var(--sui-accent);
+  font-weight: 600;
+  border-bottom-color: var(--sui-accent);
+}
+
+.sui-popover-menu__trigger-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sui-popover-menu__caret {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.15s ease;
+}
+
+.sui-popover-menu--open .sui-popover-menu__caret {
+  transform: rotate(180deg);
+}
+
+/* A non-chevron caret (a hamburger) does not turn over. */
+.sui-popover-menu--open .sui-popover-menu__caret--still {
+  transform: none;
+}
+
+/* ---- Menu panel ----
+   Portaled to document.body (see PopoverMenu.tsx) so no ancestor's overflow
+   can clip it. Positioned via inline `position: fixed` + measured top/left/right
+   coordinates from the trigger; the component sets those inline. Alignment is
+   likewise handled inline (right vs left edge), so there are no
+   `--align-*` positioning rules here — the panel is no longer a descendant of
+   the `.sui-popover-menu` container once portaled. Colors stay token-driven. */
+.sui-popover-menu__panel {
+  position: fixed;
+  min-width: 140px;
+  /* Above the modal overlay (1000): the panel portals to <body> beside it.
+     The same 1100 as Tooltip, PopoverField and PickCountPopover. */
+  z-index: 1100;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--sui-bg-secondary);
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md, 4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Optional non-interactive header (e.g. account email) ---- */
+.sui-popover-menu__header {
+  padding: 6px 16px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--sui-border);
+  color: var(--sui-text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ---- Optional non-interactive footer (e.g. an app's version line) ---- */
+.sui-popover-menu__footer {
+  padding: 8px 16px 6px;
+  margin-top: 4px;
+  border-top: 1px solid var(--sui-border);
+  color: var(--sui-text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ---- Menu items ---- */
+.sui-popover-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: var(--sui-text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.sui-popover-menu__item:hover,
+.sui-popover-menu__item:focus-visible {
+  background: rgba(var(--sui-accent-rgb), 0.08);
+  color: var(--sui-accent);
+  outline: none;
+}
+
+.sui-popover-menu__item--active {
+  background: rgba(var(--sui-accent-rgb), 0.15);
+  color: var(--sui-accent);
+}
+
+.sui-popover-menu__item-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--sui-accent);
+}
+
+.sui-popover-menu__item-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The muted second line (`PopoverMenuItem.description`). */
+.sui-popover-menu__item-description {
+  display: block;
+  margin-top: 2px;
+  color: var(--sui-text-muted);
+  font-size: 11.5px;
+  white-space: normal;
+  max-width: 280px;
+}
+
+/* A row the reader cannot choose now (`disabled`): the label grays, the row
+   takes no hover tint, and the cursor is not a hand. The description stays
+   legible, because it says why. */
+.sui-popover-menu__item--disabled,
+.sui-popover-menu__item--disabled:hover,
+.sui-popover-menu__item--disabled:focus-visible {
+  background: transparent;
+  color: var(--sui-text-muted);
+  cursor: default;
+}
+
+/* A group heading over a run of items (`PopoverMenuItem.group`). */
+.sui-popover-menu__group {
+  padding: 8px 12px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sui-text-muted);
+  list-style: none;
+}
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   Every control in the page-controls row has ONE height, the small button's
+   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
+   Width stays each control's own. SubHeader owns no CSS, so each component
+   states its own rule here. Outside a sub-header nothing changes. */
+[data-sub-header] .sui-popover-menu__trigger {
+  box-sizing: border-box;
+  height: var(--sui-small-control-height, 28px);
+  padding-block: 0;
+  font-size: 12px;
+  border-radius: var(--sui-radius-md, 8px);
 }
 .surface {
   border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
@@ -3521,6 +3786,25 @@ a.status-badge--link:hover {
 }
 .surface--radius-md {
   border-radius: 8px;
+}
+
+/* A board panel: the theme's treatment (treatment.ts) in place of the radius
+   scale. After the radius rules, so it wins on source order. */
+.surface--panel {
+  border-width: var(--sui-panel-border-width);
+  border-radius: var(--sui-panel-radius);
+  background: var(--surface-bg, var(--sui-panel-bg));
+}
+
+/* A panel of a scope (an open tab): the scope's colour is its outline, and a
+   share of its fill. A theme with a 0% share keeps the plain panel fill. */
+.surface--panel.surface--scoped {
+  border-color: var(--surface-scope);
+  background: color-mix(
+    in srgb,
+    var(--surface-scope) var(--sui-panel-scope-share),
+    var(--sui-panel-bg)
+  );
 }
 
 /* Layout (direction/align/gap) is delegated to a composed Stack/Row in
@@ -3874,9 +4158,12 @@ a.status-badge--link:hover {
   color: var(--sui-text-secondary);
   text-decoration: none;
   font-size: 0.9rem;
-  font-weight: 400;
+  /* Weight, corner, underline and the open page's fill are treatment tokens:
+     an underline in the old themes, a tonal pill in Material 3. */
+  font-weight: var(--sui-nav-weight, 400);
   padding: 0.5rem 1rem;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--sui-nav-radius, 0);
+  border-bottom: var(--sui-nav-line, 2px) solid transparent;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
@@ -3887,7 +4174,8 @@ a.status-badge--link:hover {
 
 /* Active state */
 .nav-link--active {
-  color: var(--sui-accent);
+  color: var(--sui-nav-active-ink, var(--sui-accent));
+  background: var(--sui-nav-active-bg, transparent);
   font-weight: 600;
   border-bottom-color: var(--sui-accent);
 }
@@ -3966,237 +4254,6 @@ a.status-badge--link:hover {
   opacity: 0.5;
   cursor: default;
   border-bottom-color: transparent;
-}
-/* ============================================
-   PopoverMenu — Atomic Primitive (Depth 1)
-   Self-contained: trigger button + positioned dropdown.
-   Does not depend on classes from other components.
-   ============================================ */
-.sui-popover-menu {
-  position: relative;
-  display: inline-block;
-}
-
-/* ---- Trigger button ---- */
-.sui-popover-menu__trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--sui-radius-md, 4px);
-  color: var(--sui-text-primary);
-  font-family: var(--sui-font-family);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-  white-space: nowrap;
-}
-
-.sui-popover-menu__trigger--sm {
-  padding: 6px 12px;
-  gap: 6px;
-}
-
-.sui-popover-menu__trigger:hover:not(:disabled) {
-  background: rgba(var(--sui-accent-rgb), 0.08);
-  border-color: transparent;
-  color: var(--sui-accent);
-}
-
-/* triggerStyle="outlined": the border and face of a plain SmallButton, so the
-   drop-down matches the bordered buttons beside it. */
-.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
-  background: var(--sui-bg-elevated);
-  border-color: var(--sui-border);
-  border-radius: var(--sui-radius-sm, 4px);
-}
-
-.sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
-  border-color: var(--sui-accent);
-}
-
-.sui-popover-menu__trigger:focus-visible {
-  outline: none;
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 0 2px rgba(var(--sui-accent-rgb), 0.25);
-}
-
-.sui-popover-menu__trigger:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-/* triggerStyle="nav": drawn as a NavLink (NavLink.css), so a drop-down
-   sits in a nav bar beside plain links. */
-.sui-popover-menu__trigger--nav {
-  padding: 0.5rem 1rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  color: var(--sui-text-secondary);
-  font-size: 0.9rem;
-  font-weight: 400;
-}
-.sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active {
-  color: var(--sui-accent);
-  font-weight: 600;
-  border-bottom-color: var(--sui-accent);
-}
-
-.sui-popover-menu__trigger-content {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.sui-popover-menu__caret {
-  display: inline-flex;
-  align-items: center;
-  transition: transform 0.15s ease;
-}
-
-.sui-popover-menu--open .sui-popover-menu__caret {
-  transform: rotate(180deg);
-}
-
-/* A non-chevron caret (a hamburger) does not turn over. */
-.sui-popover-menu--open .sui-popover-menu__caret--still {
-  transform: none;
-}
-
-/* ---- Menu panel ----
-   Portaled to document.body (see PopoverMenu.tsx) so no ancestor's overflow
-   can clip it. Positioned via inline `position: fixed` + measured top/left/right
-   coordinates from the trigger; the component sets those inline. Alignment is
-   likewise handled inline (right vs left edge), so there are no
-   `--align-*` positioning rules here — the panel is no longer a descendant of
-   the `.sui-popover-menu` container once portaled. Colors stay token-driven. */
-.sui-popover-menu__panel {
-  position: fixed;
-  min-width: 140px;
-  /* Above the modal overlay (1000): the panel portals to <body> beside it.
-     The same 1100 as Tooltip, PopoverField and PickCountPopover. */
-  z-index: 1100;
-  margin: 0;
-  padding: 4px 0;
-  list-style: none;
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md, 4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* ---- Optional non-interactive header (e.g. account email) ---- */
-.sui-popover-menu__header {
-  padding: 6px 16px 8px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--sui-border);
-  color: var(--sui-text-muted);
-  font-size: 12px;
-  line-height: 1.3;
-  white-space: nowrap;
-  cursor: default;
-}
-
-/* ---- Optional non-interactive footer (e.g. an app's version line) ---- */
-.sui-popover-menu__footer {
-  padding: 8px 16px 6px;
-  margin-top: 4px;
-  border-top: 1px solid var(--sui-border);
-  color: var(--sui-text-muted);
-  font-size: 12px;
-  line-height: 1.3;
-  white-space: nowrap;
-  cursor: default;
-}
-
-/* ---- Menu items ---- */
-.sui-popover-menu__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  color: var(--sui-text-primary);
-  font-size: 13px;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-
-.sui-popover-menu__item:hover,
-.sui-popover-menu__item:focus-visible {
-  background: rgba(var(--sui-accent-rgb), 0.08);
-  color: var(--sui-accent);
-  outline: none;
-}
-
-.sui-popover-menu__item--active {
-  background: rgba(var(--sui-accent-rgb), 0.15);
-  color: var(--sui-accent);
-}
-
-.sui-popover-menu__item-icon {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  color: var(--sui-accent);
-}
-
-.sui-popover-menu__item-label {
-  flex: 1;
-  min-width: 0;
-}
-
-/* The muted second line (`PopoverMenuItem.description`). */
-.sui-popover-menu__item-description {
-  display: block;
-  margin-top: 2px;
-  color: var(--sui-text-muted);
-  font-size: 11.5px;
-  white-space: normal;
-  max-width: 280px;
-}
-
-/* A row the reader cannot choose now (`disabled`): the label grays, the row
-   takes no hover tint, and the cursor is not a hand. The description stays
-   legible, because it says why. */
-.sui-popover-menu__item--disabled,
-.sui-popover-menu__item--disabled:hover,
-.sui-popover-menu__item--disabled:focus-visible {
-  background: transparent;
-  color: var(--sui-text-muted);
-  cursor: default;
-}
-
-/* A group heading over a run of items (`PopoverMenuItem.group`). */
-.sui-popover-menu__group {
-  padding: 8px 12px 4px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--sui-text-muted);
-  list-style: none;
-}
-
-/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
-   Every control in the page-controls row has ONE height, the small button's
-   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
-   Width stays each control's own. SubHeader owns no CSS, so each component
-   states its own rule here. Outside a sub-header nothing changes. */
-[data-sub-header] .sui-popover-menu__trigger {
-  box-sizing: border-box;
-  height: var(--sui-small-control-height, 28px);
-  padding-block: 0;
-  font-size: 12px;
-  border-radius: var(--sui-radius-md, 8px);
 }
 /* ============================================
  * ParticipantAvatar — circular avatar with
@@ -5664,18 +5721,20 @@ polyline.sui-cashflow-scrub-chart__line--floor {
      segment therefore follows a curve one pixel tighter than the container's
      own radius. Both values come from --sui-radius-md, so a theme change moves
      the container and the fills together. */
-  --sui-segmented-radius-outer: calc(var(--sui-radius-md) - 1px);
+  --sui-segmented-radius-outer: calc(var(--sui-segment-radius, var(--sui-radius-md)) - 1px);
   /* A corner that does not touch a container corner takes this small radius.
      Keep it small. A large value cuts a visible notch out of the groove seam
      between two segments. */
   --sui-segmented-radius-inner: calc(var(--sui-radius-md) / 4);
+  /* The corner, outline, seam and the selected segment's fill, ink and mark
+     are treatment tokens (src/themes/treatment.ts). */
   display: inline-flex;
   align-items: stretch;
   /* Always content-width: don't get stretched by an align-items:stretch flex parent. */
   align-self: start;
   width: fit-content;
-  border: 1px solid var(--sui-border-bright);
-  border-radius: var(--sui-radius-md);
+  border: 1px solid var(--sui-segment-outline, var(--sui-border-bright));
+  border-radius: var(--sui-segment-radius, var(--sui-radius-md));
   overflow: hidden;
   user-select: none;
   background: transparent;
@@ -5726,8 +5785,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    boundary between adjacent segments reads as a tactile groove. */
 .sui-segmented > .sui-segmented__seg:not(:first-child),
 .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
-  border-left: 1px solid var(--sui-bg-deep, #001018);
-  box-shadow: inset 1px 0 0 var(--sui-border-bright);
+  border-left: 1px solid var(--sui-segment-seam, var(--sui-bg-deep, #001018));
+  box-shadow: inset 1px 0 0 var(--sui-segment-ridge, var(--sui-border-bright));
 }
 
 .sui-segmented__seg:hover:not(.sui-segmented__seg--disabled):not(
@@ -5744,12 +5803,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 /* Selected — default accent */
 .sui-segmented__seg--selected {
-  background: var(--sui-accent);
+  background: var(--sui-segment-selected-bg, var(--sui-accent));
   /* The label on an accent FILL is the theme's --sui-on-accent (see
      _baseline.css .sui-btn--primary). --sui-bg-deep only works on dark themes:
      on a light theme with a lime accent it put a pale grey label on lime at 1.5:1. Dark
      themes define --sui-on-accent as --sui-bg-deep, so they are unchanged. */
-  color: var(--sui-on-accent, var(--sui-bg-deep));
+  color: var(--sui-segment-selected-ink, var(--sui-on-accent, var(--sui-bg-deep)));
+}
+.sui-segmented__seg--selected::before {
+  content: var(--sui-segment-mark, none);
+  font-weight: 800;
 }
 
 /* Selected — color modifiers (primary maps to accent) */
@@ -5939,11 +6002,11 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   align-self: center;
   box-sizing: border-box;
   height: 28px;
-  padding: 2px;
-  gap: 2px;
-  border-color: var(--sui-border);
+  padding: var(--sui-segment-inset, 2px);
+  gap: var(--sui-segment-inset, 2px);
+  border-color: var(--sui-segment-chip-outline, var(--sui-border));
   border-radius: 6px;
-  background: var(--sui-bg-elevated);
+  background: var(--sui-segment-chip-bg, var(--sui-bg-elevated));
 }
 .sui-segmented--sm .sui-segmented__seg {
   font-size: 12px;
@@ -5953,7 +6016,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 /* Chips, not a grooved strip: no seam between segments. */
 .sui-segmented--sm > .sui-segmented__seg:not(:first-child),
 .sui-segmented--sm .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
-  border-left: none;
+  border-left: var(--sui-segment-chip-seam, none);
   box-shadow: none;
 }
 
@@ -5966,13 +6029,13 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   box-sizing: border-box;
   align-self: center;
   height: var(--sui-small-control-height, 28px);
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-segment-chip-frame-radius, var(--sui-radius-md, 8px));
 }
 /* The sm chips inset 2px, so their corners follow 2px tighter. An md strip
    keeps its own radii: a large inner radius notches its groove seams. */
 [data-sub-header] .sui-segmented--sm {
-  --sui-segmented-radius-outer: calc(var(--sui-radius-md, 8px) - 2px);
-  --sui-segmented-radius-inner: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-segmented-radius-outer: var(--sui-segment-chip-end-radius, calc(var(--sui-radius-md, 8px) - 2px));
+  --sui-segmented-radius-inner: var(--sui-segment-chip-radius, calc(var(--sui-radius-md, 8px) - 2px));
 }
 /* ============================================
    ThemedNumberInput — Structural
@@ -10749,6 +10812,153 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-size: 0.75rem;
   color: var(--sui-warning);
   white-space: nowrap;
+}
+/* GaugeTilesPanel: tall = tiles above and below the gauge; wide = gauge on the
+   left under the title, tiles stacked on the right at even heights. The panel
+   is a size container, so the choice follows its own box, not the window. */
+.sui-gauge-tiles {
+  container-type: size;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: var(--sui-space-2);
+  border: var(--sui-panel-border-width) solid var(--sui-border);
+  border-radius: var(--sui-panel-radius);
+  background: var(--sui-panel-bg);
+}
+
+.sui-gauge-tiles__grid {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  gap: var(--sui-space-2);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "head"
+    "top"
+    "gauge"
+    "reading"
+    "bottom";
+}
+
+/* Tall: the wrappers dissolve and their children take the grid's areas. */
+.sui-gauge-tiles__main,
+.sui-gauge-tiles__dial,
+.sui-gauge-tiles__tiles {
+  display: contents;
+}
+
+/* The reading: a headline figure in the theme's display weight and width,
+   sized to the panel, and a muted note under it. Centred under the dial when
+   tall; beside it, left-aligned, when wide. */
+.sui-gauge-tiles__reading {
+  grid-area: reading;
+  min-width: 0;
+  text-align: center;
+}
+
+.sui-gauge-tiles__figure {
+  font-size: clamp(18px, 11cqi, 34px);
+  font-weight: var(--sui-display-weight);
+  font-stretch: var(--sui-display-stretch);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--sui-text-primary);
+  white-space: nowrap;
+}
+
+.sui-gauge-tiles__note {
+  margin-top: var(--sui-space-1);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--sui-text-secondary);
+}
+
+.sui-gauge-tiles__head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.sui-gauge-tiles__gauge {
+  grid-area: gauge;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sui-gauge-tiles__top {
+  grid-area: top;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sui-gauge-tiles__bottom {
+  grid-area: bottom;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@container (orientation: landscape) {
+  .sui-gauge-tiles__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "main tiles";
+  }
+
+  .sui-gauge-tiles__main,
+  .sui-gauge-tiles__tiles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sui-space-2);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .sui-gauge-tiles__main {
+    grid-area: main;
+  }
+
+  .sui-gauge-tiles__tiles {
+    grid-area: tiles;
+  }
+
+  .sui-gauge-tiles__dial {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--sui-space-2);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* The dial and its words share the row: the words take what they need of
+     their 55%, and the dial, drawn as tall as the row allows, the rest. */
+  .sui-gauge-tiles__gauge {
+    flex: 1 1 45%;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .sui-gauge-tiles__reading {
+    flex: 0 1 55%;
+    text-align: start;
+  }
+
+  .sui-gauge-tiles__figure {
+    font-size: clamp(16px, 5.2cqi, 28px);
+  }
+
+  .sui-gauge-tiles__top,
+  .sui-gauge-tiles__bottom {
+    flex: 1 1 0;
+    min-height: 0;
+  }
 }
 /* ============================================
    GapCell — structural geometry for the count + %/bar stack. Severity color
@@ -15550,6 +15760,314 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   line-height: 1;
   white-space: nowrap;
 }
+/* ============================================
+   PaySlider — the gapped track of one pay (Material 3's slider)
+   ============================================
+   Every part is placed from the custom properties the component writes on
+   its root, each a percentage of the track:
+     --at   the pay (the handle)
+     --w    the pay before the change (equal to --at when nothing changed)
+     --lo   the range's bottom      --hi  the range's top
+     --amb  where the fill turns tertiary (the range's top when the pay is
+            above it, else 100%)
+   The handle is Kobalte's thumb, which places itself at the value.
+   The payroll sliders prototype (owner, 2026-12-18) is the reference. */
+@property --at {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --w {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --lo {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --hi {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+@property --amb {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+.sui-pay-slider {
+  --sui-pay-slider-height: 24px;
+  --sui-pay-slider-track: 16px;
+  /* The gap each side of the handle. 0: the owner dropped Material 3's
+     gapped track (2026-12-18: the light gap round the handle covered the
+     whisker and the caret), a stated departure from M3. */
+  --sui-pay-slider-gap: 0px;
+  --sui-pay-slider-fill: var(--sui-primary, var(--sui-accent));
+  /* A container may set --sui-pay-slider-rest-on when its own fill is the
+     secondary container (a changed PayRow), so the rest stays visible. */
+  --sui-pay-slider-rest: var(
+    --sui-pay-slider-rest-on,
+    var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.18))
+  );
+  /* Outside the role's range the inactive track is lighter. */
+  --sui-pay-slider-out: color-mix(in srgb, var(--sui-pay-slider-rest) 50%, transparent);
+  --sui-pay-slider-raise: color-mix(in srgb, var(--sui-pay-slider-fill) 45%, var(--sui-pay-slider-rest));
+  --sui-pay-slider-off: var(--sui-tertiary, var(--sui-warning));
+  --sui-pay-slider-off-container: var(--sui-tertiary-container, rgba(var(--sui-accent-rgb), 0.3));
+  --sui-pay-slider-mark: var(--sui-on-secondary-container, var(--sui-text-primary));
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 48px;
+  height: var(--sui-pay-slider-height);
+  touch-action: none;
+  user-select: none;
+  /* ZOOM: when the axis changes (a pay typed past the range, back inside it,
+     a range edit, a group opened) every position glides to the new scale. */
+  transition:
+    --at 0.5s cubic-bezier(0.2, 0, 0, 1),
+    --w 0.5s cubic-bezier(0.2, 0, 0, 1),
+    --lo 0.5s cubic-bezier(0.2, 0, 0, 1),
+    --hi 0.5s cubic-bezier(0.2, 0, 0, 1),
+    --amb 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+/* A drag follows the pointer at once. */
+.sui-pay-slider[data-dragging] {
+  transition: none;
+}
+
+.sui-pay-slider__track {
+  position: absolute;
+  inset: 0 2px;
+  cursor: ew-resize;
+}
+
+.sui-pay-slider[data-disabled] .sui-pay-slider__track {
+  cursor: not-allowed;
+}
+
+.sui-pay-slider__active,
+.sui-pay-slider__rest,
+.sui-pay-slider__lost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--sui-pay-slider-track);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* The inactive part, past the handle and its gap: lighter outside the range,
+   the range itself in the track tone. */
+.sui-pay-slider__rest {
+  background: linear-gradient(
+    to right,
+    var(--sui-pay-slider-out) var(--lo),
+    var(--sui-pay-slider-rest) var(--lo) var(--hi),
+    var(--sui-pay-slider-out) var(--hi)
+  );
+  clip-path: inset(0 0 0 min(100%, calc(var(--at) + var(--sui-pay-slider-gap))) round 2px 8px 8px 2px);
+}
+/* Below the range: the stretch up to its bottom reads tertiary. */
+.sui-pay-slider[data-side="below"] .sui-pay-slider__rest {
+  background: linear-gradient(
+    to right,
+    var(--sui-pay-slider-off-container) var(--lo),
+    var(--sui-pay-slider-rest) var(--lo) var(--hi),
+    var(--sui-pay-slider-out) var(--hi)
+  );
+}
+
+/* The active part, up to the handle's gap: the fill to the saved pay, a
+   lighter stretch from there to the handle (a raise), and tertiary past the
+   range's top. */
+.sui-pay-slider__active {
+  background: linear-gradient(
+    to right,
+    var(--sui-pay-slider-fill) min(var(--w), var(--amb)),
+    var(--sui-pay-slider-raise) min(var(--w), var(--amb)) var(--amb),
+    var(--sui-pay-slider-off) var(--amb)
+  );
+  clip-path: inset(0 max(0px, calc(100% - var(--at) + var(--sui-pay-slider-gap))) 0 0 round 8px 2px 2px 8px);
+}
+
+/* A cut: the whole old fill as a dashed outline, fixed in place and only
+   clipped by the handle, so the dashes never crawl. */
+.sui-pay-slider__lost {
+  display: none;
+  clip-path: inset(-2px -2px -2px calc(var(--at) + var(--sui-pay-slider-gap)));
+}
+.sui-pay-slider__lost > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  box-sizing: border-box;
+  border: 1.5px dashed var(--sui-pay-slider-fill);
+  border-radius: 8px 2px 2px 8px;
+}
+.sui-pay-slider[data-direction="down"] .sui-pay-slider__lost {
+  display: block;
+}
+
+/* THE RANGE AS A SIDEWAYS WHISKER (owner, 2026-12-18: "2 vertical lines
+   with a line between them, going horizontally"): a tick at each end and a
+   thin line joining them across the track. It replaced brackets, which
+   replaced Material 3's stop dots (a dot does not say which end it is): a
+   stated departure from M3. On the fill it takes the fill's ink. */
+.sui-pay-slider__stop {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--sui-pay-slider-mark);
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 1;
+}
+.sui-pay-slider__stop--lo {
+  left: var(--lo);
+  transform: translate(0, -50%);
+}
+.sui-pay-slider__stop--hi {
+  left: var(--hi);
+  transform: translate(-100%, -50%);
+}
+.sui-pay-slider__stop[data-in] {
+  background: var(--sui-on-primary, #fff);
+}
+.sui-pay-slider__whisker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to right,
+    var(--sui-on-primary, #fff) var(--at),
+    var(--sui-pay-slider-mark) var(--at)
+  );
+  clip-path: inset(0 calc(100% - var(--hi)) 0 var(--lo));
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 1;
+}
+.sui-pay-slider[data-side="below"] .sui-pay-slider__stop--lo {
+  background: var(--sui-pay-slider-off);
+  opacity: 1;
+}
+/* No range stated: no whisker. */
+.sui-pay-slider[data-free] .sui-pay-slider__stop,
+.sui-pay-slider[data-free] .sui-pay-slider__whisker {
+  display: none;
+}
+
+/* The saved pay: a small caret under the track. */
+.sui-pay-slider__caret {
+  position: absolute;
+  left: var(--w);
+  bottom: calc(50% - var(--sui-pay-slider-track) / 2 - 5px);
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--sui-on-surface-variant, var(--sui-text-secondary));
+  pointer-events: none;
+}
+
+.sui-pay-slider__handle {
+  top: 0;
+  width: 4px;
+  height: var(--sui-pay-slider-height);
+  background: var(--sui-pay-slider-fill);
+  border-radius: 2px;
+  cursor: grab;
+  outline: none;
+  z-index: 2;
+  transition: width 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sui-pay-slider[data-dragging] .sui-pay-slider__handle {
+  cursor: grabbing;
+  width: 2px;
+}
+/* The focus ring is for the keyboard: a drag focuses the handle too, and a
+   ring left after it covered the row (owner, 2026-12-18). */
+.sui-pay-slider:not([data-pointed]) .sui-pay-slider__handle:focus-visible {
+  outline: 2px solid var(--sui-border-focus, var(--sui-accent));
+  outline-offset: 2px;
+}
+.sui-pay-slider[data-disabled] .sui-pay-slider__handle {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Material 3's value indicator: a pill above the handle while dragging. */
+.sui-pay-slider__value {
+  position: absolute;
+  left: var(--at);
+  bottom: calc(50% + 14px);
+  transform: translateX(-50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--sui-inverse-surface, var(--sui-text-primary));
+  color: var(--sui-inverse-on-surface, var(--sui-bg-primary));
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 3;
+  transition:
+    opacity 0.15s,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sui-pay-slider[data-dragging] .sui-pay-slider__value {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+.sui-pay-slider__value[data-edge] {
+  background: var(--sui-pay-slider-off-container);
+  color: var(--sui-on-tertiary-container, var(--sui-text-primary));
+}
+
+/* A group's bar: thinner, no handle, a tick at the value. It is not a control. */
+.sui-pay-slider--bar {
+  --sui-pay-slider-height: 16px;
+  --sui-pay-slider-track: 8px;
+  --sui-pay-slider-gap: 0px;
+}
+.sui-pay-slider--bar .sui-pay-slider__active {
+  background: color-mix(in srgb, var(--sui-pay-slider-fill) 70%, var(--sui-pay-slider-rest));
+  clip-path: inset(0 calc(100% - var(--at)) 0 0 round 4px 1px 1px 4px);
+}
+.sui-pay-slider--bar .sui-pay-slider__rest {
+  clip-path: inset(0 0 0 var(--at) round 1px 4px 4px 1px);
+}
+.sui-pay-slider__tick {
+  position: absolute;
+  left: var(--at);
+  top: 50%;
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--sui-on-surface-variant, var(--sui-text-secondary));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sui-pay-slider,
+  .sui-pay-slider__handle,
+  .sui-pay-slider__value {
+    transition: none;
+  }
+}
 /* GroupedBucketQueue — nested headers over BucketQueue's row classes (see the
    import in GroupedBucketQueue.tsx: .bucket-queue__row, __header, __title,
    __chevron*, __count*, __checkbox*, __content, __body, __empty are all
@@ -17925,6 +18443,27 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke: none;
   font-size: 9px;
 }
+
+/* ---- Rail names and emphasis (shared labels, owner 2026-12-18) ---- */
+
+.sui-levels-timeline__rail-label {
+  fill: var(--sui-text-secondary);
+  stroke: none;
+  font-size: 11px;
+  cursor: default;
+}
+.sui-levels-timeline__rail-label--highlighted {
+  fill: var(--sui-text-primary);
+  font-weight: 600;
+}
+.sui-levels-timeline__rail-group,
+.sui-levels-timeline__rail-label {
+  transition: opacity 120ms ease;
+}
+.sui-levels-timeline__rail-group--muted,
+.sui-levels-timeline__rail-label--muted {
+  opacity: 0.3;
+}
 /* Link — the unpadded accent anchor for inline CTAs.
  *
  * The type scale is deliberate, not incidental. `Link` previously declared only
@@ -18172,23 +18711,25 @@ polyline.sui-cashflow-scrub-chart__line--floor {
      by its `th`'s text-align only because the trigger shrink-wraps). */
   height: 100%;
   padding: 1rem;
-  background: rgba(var(--sui-accent-rgb), 0.05);
-  border: 1px solid var(--sui-border);
-  border-radius: 6px;
+  /* The theme's tile treatment (treatment.ts). */
+  background: var(--sui-tile-bg);
+  border: var(--sui-tile-border-width) solid var(--sui-border);
+  border-radius: var(--sui-tile-radius);
   text-align: center;
 }
 
 .sui-metric-card__label {
   color: var(--sui-text-muted);
   font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  text-transform: var(--sui-label-transform);
+  letter-spacing: var(--sui-label-tracking);
   margin-bottom: 0.25rem;
 }
 
 .sui-metric-card__value {
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: var(--sui-display-weight);
+  font-stretch: var(--sui-display-stretch);
   color: var(--sui-text-primary);
 }
 
@@ -19468,31 +20009,46 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    colour-dependent. A dimmed band stays visible — it is where the value could
    swing to, and hiding it would lose the scale. */
 
+/* Bands drawn apart (treatment `--sui-gauge-band-gap`): a stroke of the
+   panel's fill around each band thins the ring, opens a gap between bands
+   and rounds their corners. 0px in the old themes draws nothing. */
+.sui-rate-gauge__band {
+  stroke: var(--sui-gauge-band-gap-color, transparent);
+  stroke-width: var(--sui-gauge-band-gap, 0px);
+  stroke-linejoin: round;
+}
+
 .sui-rate-gauge__band--success.sui-rate-gauge__band--lit {
-  fill: rgba(var(--sui-success-rgb), 0.85);
+  fill: rgba(var(--sui-success-rgb), var(--sui-gauge-lit-alpha));
 }
 
 .sui-rate-gauge__band--success.sui-rate-gauge__band--dim {
-  fill: rgba(var(--sui-success-rgb), 0.14);
+  fill: rgba(var(--sui-success-rgb), var(--sui-gauge-dim-alpha));
 }
 
 .sui-rate-gauge__band--warning.sui-rate-gauge__band--lit {
-  fill: rgba(var(--sui-warning-rgb), 0.85);
+  fill: rgba(var(--sui-warning-rgb), var(--sui-gauge-lit-alpha));
 }
 
 /* Yellow is the lowest-contrast tone on a light surface: at the 0.14 the other
    dim bands use, a caution band the needle is not in all but vanished (thorcasting
    4389/4398), so it is dimmed less. */
 .sui-rate-gauge__band--warning.sui-rate-gauge__band--dim {
-  fill: rgba(var(--sui-warning-rgb), 0.4);
+  fill: rgba(var(--sui-warning-rgb), var(--sui-gauge-caution-dim-alpha));
 }
 
 .sui-rate-gauge__band--danger.sui-rate-gauge__band--lit {
-  fill: rgba(var(--sui-danger-rgb), 0.85);
+  fill: rgba(var(--sui-danger-rgb), var(--sui-gauge-lit-alpha));
 }
 
 .sui-rate-gauge__band--danger.sui-rate-gauge__band--dim {
-  fill: rgba(var(--sui-danger-rgb), 0.14);
+  fill: rgba(var(--sui-danger-rgb), var(--sui-gauge-dim-alpha));
+}
+
+/* The scale's ends in dial mode: small muted words by the ring's ends. */
+.sui-rate-gauge__scale {
+  font-size: 10px;
+  fill: var(--sui-text-secondary);
 }
 
 /* ---- The reference marks ---- */
@@ -20037,6 +20593,48 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-weight: 500;
   line-height: 16px;
   white-space: nowrap;
+}
+/* BoardGrid: three regions, one page, rearranged at 1600px (see BoardGrid.tsx). */
+.sui-board-grid {
+  display: grid;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  gap: var(--sui-space-2);
+  grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 36fr) minmax(0, 64fr);
+  grid-template-areas:
+    "rail charts"
+    "side charts";
+}
+
+.sui-board-grid__cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sui-board-grid__cell--side {
+  grid-area: side;
+}
+
+.sui-board-grid__cell--charts {
+  grid-area: charts;
+}
+
+.sui-board-grid__cell--rail {
+  grid-area: rail;
+}
+
+@media (min-width: 1600px) {
+  .sui-board-grid {
+    grid-template-columns: minmax(340px, 410px) minmax(0, 1fr) minmax(220px, 250px);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "side charts rail";
+  }
 }
 /* ScenarioDot — a small circular scenario-identity marker. The colour is the
    scenario's accent (set inline by the consumer); this file owns only the
@@ -22420,6 +23018,78 @@ html {
   --sui-radius-lg: 16px;
   --sui-radius-xl: 28px;
   --sui-radius-full: 9999px;
+
+  /* ---- Treatment: how surfaces are drawn ---- */
+  /* src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines. */
+  --sui-page-bg: var(--sui-surface);
+  --sui-header-bg: transparent;
+  --sui-header-rule: 0px;
+  --sui-header-icon-size: 40px;
+  --sui-header-icon-bg: var(--sui-surface-container-high);
+  --sui-header-icon-radius: var(--sui-radius-full);
+  --sui-header-icon-ink: var(--sui-on-surface-variant);
+  --sui-avatar-size: 34px;
+  --sui-avatar-bg: var(--sui-tertiary-container);
+  --sui-avatar-ink: var(--sui-on-tertiary-container);
+  --sui-avatar-radius: 12px;
+  --sui-avatar-border: 0px solid transparent;
+  --sui-brand-size: 17px;
+  --sui-brand-weight: 800;
+  --sui-brand-stretch: 115%;
+  --sui-btn-bg: transparent;
+  --sui-btn-border: var(--sui-outline);
+  --sui-btn-ink: var(--sui-primary);
+  --sui-btn-radius: var(--sui-radius-full);
+  --sui-btn-weight: 600;
+  --sui-nav-radius: var(--sui-radius-full);
+  --sui-nav-line: 0px;
+  --sui-nav-weight: 600;
+  --sui-nav-active-bg: var(--sui-secondary-container);
+  --sui-nav-active-ink: var(--sui-on-secondary-container);
+  --sui-segment-radius: var(--sui-radius-full);
+  --sui-segment-outline: var(--sui-outline);
+  --sui-segment-seam: var(--sui-outline);
+  --sui-segment-ridge: transparent;
+  --sui-segment-selected-bg: var(--sui-secondary-container);
+  --sui-segment-selected-ink: var(--sui-on-secondary-container);
+  --sui-segment-mark: "✓ ";
+  --sui-segment-inset: 0px;
+  --sui-segment-chip-bg: transparent;
+  --sui-segment-chip-outline: var(--sui-outline);
+  --sui-segment-chip-seam: 1px solid var(--sui-outline);
+  --sui-segment-chip-frame-radius: var(--sui-radius-full);
+  --sui-segment-chip-end-radius: var(--sui-radius-full);
+  --sui-segment-chip-radius: 0px;
+  --sui-panel-bg: var(--sui-surface-container);
+  --sui-panel-radius: var(--sui-radius-xl);
+  --sui-panel-border-width: 0px;
+  --sui-panel-scope-share: 7%;
+  --sui-tile-bg: var(--sui-surface-container-lowest);
+  --sui-tile-radius: 20px;
+  --sui-tile-border-width: 0px;
+  --sui-label-transform: uppercase;
+  --sui-label-tracking: 0.06em;
+  --sui-display-weight: 800;
+  --sui-display-stretch: 112%;
+  --sui-tab-radius: var(--sui-radius-full);
+  --sui-tab-foot-radius: var(--sui-radius-full);
+  --sui-tab-height: 32px;
+  --sui-tab-border-width: 0px;
+  --sui-tab-line: 0px;
+  --sui-tab-dot-radius: 50%;
+  --sui-tab-scope-share: 18%;
+  --sui-tab-scope-ground: var(--sui-surface);
+  --sui-tray-radius: var(--sui-radius-xl);
+  --sui-tray-scope-share: 7%;
+  --sui-tray-scope-ground: var(--sui-surface-container);
+  --sui-gauge-lit-alpha: 0.55;
+  --sui-gauge-dim-alpha: 0.28;
+  --sui-gauge-caution-dim-alpha: 0.4;
+  --sui-gauge-band-gap: 6px;
+  --sui-gauge-band-gap-color: var(--sui-panel-bg);
+  --sui-chart-focus-line: 2px;
+  --sui-chart-focus-dash: none;
+  --sui-chart-context-dash: 6 4;
 
   /* ---- Legacy names: surfaces and text, as roles ---- */
   /* Surfaces by M3 use: page, card, menu-on-card, dialog. */

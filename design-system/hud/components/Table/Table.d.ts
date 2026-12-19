@@ -63,7 +63,7 @@ export declare const MinuteDateTimeCell: (props: MinuteDateTimeCellProps) => Rea
 export interface FilterableTableProps {
   filterPlaceholder?: string;
   data: T[];
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   maxHeight?: string;
   fill?: boolean;
   stickyHeader?: boolean;
@@ -99,7 +99,7 @@ export interface SectionTableProps {
   total?: number;
   countNoun?: string;
   data: T[];
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   maxHeight?: string;
   fill?: boolean;
   stickyHeader?: boolean;
@@ -146,7 +146,7 @@ export declare const GapCell: (props: GapCellProps) => ReactElement;
 
 export interface BaseTableProps {
   data: T[];
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   maxHeight?: string;
   fill?: boolean;
   stickyHeader?: boolean;
@@ -182,7 +182,7 @@ export interface SelectableTableProps {
   selectionStore: { selected: () => Set<string>; setSelected: { <U extends Set<string>>(value: Exclude<U, Function> | ((prev: Set<string>) => U)): U; <U extends Set<string>>(value: (prev: Set<string>) => U): U; <U extends Set<string>>(value: Exclude<U, Function>): U; <U extends Set<string>>(value: Exclude<U, Function> | ((prev: Set<string>) => U)): U; } };
   selectionActions?: SelectionAction<T>[];
   resultCount?: { shown: number; total: number; };
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   title?: string;
   className?: string;
   id?: string;
@@ -223,7 +223,7 @@ export interface LongTextCellProps {
   expandable?: boolean;
   clampLines?: number;
   reveal?: "inline" | "tooltip";
-  tooltipPlacement?: "left" | "right" | "top" | "bottom";
+  tooltipPlacement?: "right" | "top" | "bottom" | "left";
   value: null | string;
   row?: unknown;
 }

@@ -1,0 +1,1 @@
+- `Icon`: `light-mode` (sun) and `dark-mode` (moon), after M3's light_mode / dark_mode, for a theme switch.

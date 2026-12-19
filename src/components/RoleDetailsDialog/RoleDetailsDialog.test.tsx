@@ -99,6 +99,32 @@ describe("RoleDetailsDialog", () => {
 		expect(screen.getByRole("button", { name: "Remove role" })).toBeTruthy();
 	});
 
+	it("says Add a role and Add in the add mode, and saves through Add", () => {
+		const onSave = vi.fn();
+		render(() => (
+			<RoleDetailsDialog
+				open
+				role={ROLE}
+				groups={GROUPS}
+				removed={false}
+				onSave={onSave}
+				onClose={vi.fn()}
+			/>
+		));
+		expect(screen.getByText("Add a role")).toBeTruthy();
+		expect(screen.queryByText("Edit the role")).toBeNull();
+		expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Add" }));
+		expect(onSave).toHaveBeenCalledWith(ROLE);
+	});
+
+	it("says Edit the role and Save in the edit mode", () => {
+		mount();
+		expect(screen.getByText("Edit the role")).toBeTruthy();
+		expect(screen.queryByText("Add a role")).toBeNull();
+		expect(screen.getByRole("button", { name: "Save" })).toBeTruthy();
+	});
+
 	it("marks the field named by focus for the open focus", () => {
 		mount({ focus: "max" });
 		const marked = document.querySelectorAll("[data-autofocus]");

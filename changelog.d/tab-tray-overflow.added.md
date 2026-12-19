@@ -1,0 +1,1 @@
+- `TabTray`: `overflow` keeps the bar on one line; tabs that do not fit go into a "+N" menu and the open tab always shows.

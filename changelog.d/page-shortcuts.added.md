@@ -1,0 +1,1 @@
+- **`PageShortcuts`** — new composite (Depth 3): single-key shortcuts for a page or panel (`{ key, label, run, group? }[]`) on the hotkey registry, ignored in text fields, with ⌘/Ctrl/Alt held, and while a dialog is open; the same list feeds ShortcutHelp. Also `usePageShortcuts` (Solid) and the pure `pageShortcutRows`.

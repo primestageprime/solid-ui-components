@@ -110,7 +110,7 @@ Bronze Dark Theme — Dark, Serif, Friendly. The night-mode twin of Bronze. Same
 
 ### Rules this theme overrides
 
-No component rules. The components take this theme from its tokens alone.
+Component rules (the theme restyles these families beyond their tokens): `:root` (1).
 Page-level rules: `*` (7), `body` (1).
 
 Other themes: [Default](../default/README.md), [HUD](../hud/README.md), [Bronze](../bronze/README.md), [Colorblind-safe](../colorblind/README.md), [Material 3](../m3-light/README.md), [Material 3 (dark)](../m3-dark/README.md).
@@ -127,7 +127,7 @@ The generator leaves these out. It never invents a value.
   - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-danger-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
-- **Component families.** 7 of 229 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
+- **Component families.** 7 of 234 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
 - **Live previews.** The previews are static server-rendered markup. They show appearance, not behaviour. The components in `bundle.js` are live; a design built from them is clickable.
 - **Compound parts across plain markup.** A SUI part (`XAxis`, a tab) shares its SUI parent's context only when it sits straight inside that parent. A plain HTML element between them breaks the link.
 - **Rule overrides.** `tokens.json` holds tokens only. The Bronze (dark) rule overrides live in `components/bundle.css` and show in the previews.

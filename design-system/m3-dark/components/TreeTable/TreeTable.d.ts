@@ -4,7 +4,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface TreeTableProps {
   data: T[];
-  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "center" | "left" | "right"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
+  columns: ({ id: string; header: ReactNode; accessor: keyof T | (row: T) => string | Element; width?: string; minWidth?: string; contained?: boolean; align?: "right" | "center" | "left"; ellipsis?: boolean; sortable?: boolean; sortValue?: (row: T) => string | number | null | undefined; group?: string })[];
   childrenOf: (row: T) => readonly T[] | undefined;
   getRowId: (row: T) => string;
   getRowLabel: (row: T) => string;

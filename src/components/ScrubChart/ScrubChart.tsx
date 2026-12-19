@@ -41,6 +41,7 @@ import { insetSpan } from "../../internal/geometry/insetSpan";
 import { clamp } from "../../internal/math/clamp";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
 import { DateAxis, type Cell } from "../DateAxis";
+import { standsApart } from "../Chart/plotLock";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { ScrubChartExpandControl } from "./ScrubChartExpandControl";
 import { ScrubChartMinimizedBar } from "./ScrubChartMinimizedBar";
@@ -273,6 +274,9 @@ export const ScrubChart = <C extends Cell>(
   // Passive hover readout — the nearest cell under the pointer. Null unless
   // `hover` is on and the pointer is over the frame (and not mid-pan).
   const [hoverIndex, setHoverIndex] = createSignal<number | null>(null);
+  // The pointer's y over the frame, in px from its top, while it hovers: what
+  // a consumer reads to tell which LINE the pointer is on (`liveHoverY`).
+  const [hoverY, setHoverY] = createSignal<number | null>(null);
   let frameEl: HTMLDivElement | undefined;
   // The measurement attaches PER MOUNT of the frame, not once per component.
   // `minimized` unmounts the frame, so a component-level `onMount` would read
@@ -547,6 +551,9 @@ export const ScrubChart = <C extends Cell>(
         natural: naturalInsets(),
         origin: frameEl?.getBoundingClientRect().left ?? 0,
         width: chartWidth(),
+        ...(props.labelGutter === undefined ? {} : { gutter: props.labelGutter }),
+        // Opening full screen resizes the chart, so this re-reports then.
+        apart: standsApart(frameEl),
       });
     });
   const plotLeft = () => hSpan().start;
@@ -755,6 +762,7 @@ export const ScrubChart = <C extends Cell>(
     // accessor, so a consumer that calls it inside its own memo subscribes
     // straight to the signal instead of to this (non-reactive) ctx snapshot.
     liveHoverIndex: hoverIndex,
+    liveHoverY: hoverY,
     clip,
   });
 
@@ -869,9 +877,12 @@ export const ScrubChart = <C extends Cell>(
     }
     // Outside the plot there is no cell to read out — see cellUnderClientX.
     setHoverIndex(cellUnderClientX(e.clientX));
+    setHoverY(frameEl ? e.clientY - frameEl.getBoundingClientRect().top : null);
   };
   const handleHoverLeave = () => {
-    if (props.hover) setHoverIndex(null);
+    if (!props.hover) return;
+    setHoverIndex(null);
+    setHoverY(null);
   };
 
   return (

@@ -1,0 +1,308 @@
+/* ============================================
+   PaySlider — the gapped track of one pay (Material 3's slider)
+   ============================================
+   Every part is placed from the custom properties the component writes on
+   its root, each a percentage of the track:
+     --at   the pay (the handle)
+     --w    the pay before the change (equal to --at when nothing changed)
+     --lo   the range's bottom      --hi  the range's top
+     --amb  where the fill turns tertiary (the range's top when the pay is
+            above it, else 100%)
+   The handle is Kobalte's thumb, which places itself at the value.
+   The payroll sliders prototype (owner, 2026-12-18) is the reference. */
+@property --at {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --w {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --lo {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --hi {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+@property --amb {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+.sui-pay-slider {
+  --sui-pay-slider-height: 24px;
+  --sui-pay-slider-track: 16px;
+  /* The gap each side of the handle. 0: the owner dropped Material 3's
+     gapped track (2026-12-18: the light gap round the handle covered the
+     whisker and the caret), a stated departure from M3. */
+  --sui-pay-slider-gap: 0px;
+  --sui-pay-slider-fill: var(--sui-primary, var(--sui-accent));
+  /* A container may set --sui-pay-slider-rest-on when its own fill is the
+     secondary container (a changed PayRow), so the rest stays visible. */
+  --sui-pay-slider-rest: var(
+    --sui-pay-slider-rest-on,
+    var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.18))
+  );
+  /* Outside the role's range the inactive track is lighter. */
+  --sui-pay-slider-out: color-mix(in srgb, var(--sui-pay-slider-rest) 50%, transparent);
+  --sui-pay-slider-raise: color-mix(in srgb, var(--sui-pay-slider-fill) 45%, var(--sui-pay-slider-rest));
+  --sui-pay-slider-off: var(--sui-tertiary, var(--sui-warning));
+  --sui-pay-slider-off-container: var(--sui-tertiary-container, rgba(var(--sui-accent-rgb), 0.3));
+  --sui-pay-slider-mark: var(--sui-on-secondary-container, var(--sui-text-primary));
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 48px;
+  height: var(--sui-pay-slider-height);
+  touch-action: none;
+  user-select: none;
+  /* ZOOM: when the axis changes (a pay typed past the range, back inside it,
+     a range edit, a group opened) every position glides to the new scale. */
+  transition:
+    --at 0.5s cubic-bezier(0.2, 0, 0, 1),
+    --w 0.5s cubic-bezier(0.2, 0, 0, 1),
+    --lo 0.5s cubic-bezier(0.2, 0, 0, 1),
+    --hi 0.5s cubic-bezier(0.2, 0, 0, 1),
+    --amb 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+/* A drag follows the pointer at once. */
+.sui-pay-slider[data-dragging] {
+  transition: none;
+}
+
+.sui-pay-slider__track {
+  position: absolute;
+  inset: 0 2px;
+  cursor: ew-resize;
+}
+
+.sui-pay-slider[data-disabled] .sui-pay-slider__track {
+  cursor: not-allowed;
+}
+
+.sui-pay-slider__active,
+.sui-pay-slider__rest,
+.sui-pay-slider__lost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--sui-pay-slider-track);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* The inactive part, past the handle and its gap: lighter outside the range,
+   the range itself in the track tone. */
+.sui-pay-slider__rest {
+  background: linear-gradient(
+    to right,
+    var(--sui-pay-slider-out) var(--lo),
+    var(--sui-pay-slider-rest) var(--lo) var(--hi),
+    var(--sui-pay-slider-out) var(--hi)
+  );
+  clip-path: inset(0 0 0 min(100%, calc(var(--at) + var(--sui-pay-slider-gap))) round 2px 8px 8px 2px);
+}
+/* Below the range: the stretch up to its bottom reads tertiary. */
+.sui-pay-slider[data-side="below"] .sui-pay-slider__rest {
+  background: linear-gradient(
+    to right,
+    var(--sui-pay-slider-off-container) var(--lo),
+    var(--sui-pay-slider-rest) var(--lo) var(--hi),
+    var(--sui-pay-slider-out) var(--hi)
+  );
+}
+
+/* The active part, up to the handle's gap: the fill to the saved pay, a
+   lighter stretch from there to the handle (a raise), and tertiary past the
+   range's top. */
+.sui-pay-slider__active {
+  background: linear-gradient(
+    to right,
+    var(--sui-pay-slider-fill) min(var(--w), var(--amb)),
+    var(--sui-pay-slider-raise) min(var(--w), var(--amb)) var(--amb),
+    var(--sui-pay-slider-off) var(--amb)
+  );
+  clip-path: inset(0 max(0px, calc(100% - var(--at) + var(--sui-pay-slider-gap))) 0 0 round 8px 2px 2px 8px);
+}
+
+/* A cut: the whole old fill as a dashed outline, fixed in place and only
+   clipped by the handle, so the dashes never crawl. */
+.sui-pay-slider__lost {
+  display: none;
+  clip-path: inset(-2px -2px -2px calc(var(--at) + var(--sui-pay-slider-gap)));
+}
+.sui-pay-slider__lost > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  box-sizing: border-box;
+  border: 1.5px dashed var(--sui-pay-slider-fill);
+  border-radius: 8px 2px 2px 8px;
+}
+.sui-pay-slider[data-direction="down"] .sui-pay-slider__lost {
+  display: block;
+}
+
+/* THE RANGE AS A SIDEWAYS WHISKER (owner, 2026-12-18: "2 vertical lines
+   with a line between them, going horizontally"): a tick at each end and a
+   thin line joining them across the track. It replaced brackets, which
+   replaced Material 3's stop dots (a dot does not say which end it is): a
+   stated departure from M3. On the fill it takes the fill's ink. */
+.sui-pay-slider__stop {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--sui-pay-slider-mark);
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 1;
+}
+.sui-pay-slider__stop--lo {
+  left: var(--lo);
+  transform: translate(0, -50%);
+}
+.sui-pay-slider__stop--hi {
+  left: var(--hi);
+  transform: translate(-100%, -50%);
+}
+.sui-pay-slider__stop[data-in] {
+  background: var(--sui-on-primary, #fff);
+}
+.sui-pay-slider__whisker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to right,
+    var(--sui-on-primary, #fff) var(--at),
+    var(--sui-pay-slider-mark) var(--at)
+  );
+  clip-path: inset(0 calc(100% - var(--hi)) 0 var(--lo));
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 1;
+}
+.sui-pay-slider[data-side="below"] .sui-pay-slider__stop--lo {
+  background: var(--sui-pay-slider-off);
+  opacity: 1;
+}
+/* No range stated: no whisker. */
+.sui-pay-slider[data-free] .sui-pay-slider__stop,
+.sui-pay-slider[data-free] .sui-pay-slider__whisker {
+  display: none;
+}
+
+/* The saved pay: a small caret under the track. */
+.sui-pay-slider__caret {
+  position: absolute;
+  left: var(--w);
+  bottom: calc(50% - var(--sui-pay-slider-track) / 2 - 5px);
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--sui-on-surface-variant, var(--sui-text-secondary));
+  pointer-events: none;
+}
+
+.sui-pay-slider__handle {
+  top: 0;
+  width: 4px;
+  height: var(--sui-pay-slider-height);
+  background: var(--sui-pay-slider-fill);
+  border-radius: 2px;
+  cursor: grab;
+  outline: none;
+  z-index: 2;
+  transition: width 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sui-pay-slider[data-dragging] .sui-pay-slider__handle {
+  cursor: grabbing;
+  width: 2px;
+}
+/* The focus ring is for the keyboard: a drag focuses the handle too, and a
+   ring left after it covered the row (owner, 2026-12-18). */
+.sui-pay-slider:not([data-pointed]) .sui-pay-slider__handle:focus-visible {
+  outline: 2px solid var(--sui-border-focus, var(--sui-accent));
+  outline-offset: 2px;
+}
+.sui-pay-slider[data-disabled] .sui-pay-slider__handle {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Material 3's value indicator: a pill above the handle while dragging. */
+.sui-pay-slider__value {
+  position: absolute;
+  left: var(--at);
+  bottom: calc(50% + 14px);
+  transform: translateX(-50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--sui-inverse-surface, var(--sui-text-primary));
+  color: var(--sui-inverse-on-surface, var(--sui-bg-primary));
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 3;
+  transition:
+    opacity 0.15s,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sui-pay-slider[data-dragging] .sui-pay-slider__value {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+.sui-pay-slider__value[data-edge] {
+  background: var(--sui-pay-slider-off-container);
+  color: var(--sui-on-tertiary-container, var(--sui-text-primary));
+}
+
+/* A group's bar: thinner, no handle, a tick at the value. It is not a control. */
+.sui-pay-slider--bar {
+  --sui-pay-slider-height: 16px;
+  --sui-pay-slider-track: 8px;
+  --sui-pay-slider-gap: 0px;
+}
+.sui-pay-slider--bar .sui-pay-slider__active {
+  background: color-mix(in srgb, var(--sui-pay-slider-fill) 70%, var(--sui-pay-slider-rest));
+  clip-path: inset(0 calc(100% - var(--at)) 0 0 round 4px 1px 1px 4px);
+}
+.sui-pay-slider--bar .sui-pay-slider__rest {
+  clip-path: inset(0 0 0 var(--at) round 1px 4px 4px 1px);
+}
+.sui-pay-slider__tick {
+  position: absolute;
+  left: var(--at);
+  top: 50%;
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--sui-on-surface-variant, var(--sui-text-secondary));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sui-pay-slider,
+  .sui-pay-slider__handle,
+  .sui-pay-slider__value {
+    transition: none;
+  }
+}

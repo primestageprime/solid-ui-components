@@ -7,7 +7,7 @@ export interface BigNumberInputProps {
   onChange: (n: number) => void;
   locale?: string;
   currency?: string;
-  align?: "left" | "right";
+  align?: "right" | "left";
   selectOnFocus?: boolean;
   title?: string;
   children?: ReactNode;

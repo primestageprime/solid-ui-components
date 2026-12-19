@@ -20,3 +20,4 @@ export type {
   CashflowHorizontalMarker,
   CashflowLabelZone,
 } from "./CashflowScrubChart";
+export type { CashflowLineTone } from "./types";

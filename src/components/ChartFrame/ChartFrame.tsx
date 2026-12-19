@@ -87,13 +87,9 @@ import {
   createRow,
   createStack,
 } from "../Layout";
-import { ModeSplitButton } from "../ModeSplitButton";
 import { TextTitle, VerticalAxisTitle } from "../Text";
-import {
-  CHART_Y_AXIS_MODES,
-  type ChartYAxisMode,
-  chartYAxisModeInfo,
-} from "./yAxisModes";
+import { ChartYAxisButton } from "./yAxisButton";
+import { type ChartYAxisMode, chartYAxisModeInfo } from "./yAxisModes";
 
 export interface ChartFrameProps {
   /** The chart's name, top left. */
@@ -164,7 +160,11 @@ const columnHeight = (height: ChartFrameProps["height"]): JSX.CSSProperties =>
  *  ease its own height: it is content-sized while it moves (CONTENT_SIZED),
  *  and its HeightReveal does the easing. */
 const frameColumn = (height: ChartFrameProps["height"]) =>
-  createStack({ gap: "xs", sizeMotion: height !== "fill", style: columnHeight(height) });
+  createStack({
+    gap: "xs",
+    sizeMotion: height !== "fill",
+    style: columnHeight(height),
+  });
 
 /** The frame as tall as its content: the header alone when collapsed, the
  *  header plus the moving HeightReveal while a fill frame opens. Set on the
@@ -227,7 +227,10 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
           setContentSized(shut);
           return;
         }
-        const timer = setTimeout(() => setContentSized(false), HEIGHT_REVEAL_MS);
+        const timer = setTimeout(
+          () => setContentSized(false),
+          HEIGHT_REVEAL_MS,
+        );
         onCleanup(() => clearTimeout(timer));
       },
       { defer: true },
@@ -250,7 +253,8 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
     if (props.fullscreen === undefined) setOwned(next);
     props.onFullscreenChange?.(next);
   };
-  const fullscreenName = () => (fullscreen() ? "Exit full screen" : "Full screen");
+  const fullscreenName = () =>
+    fullscreen() ? "Exit full screen" : "Full screen";
   const collapseName = () => (collapsed() ? "Expand chart" : "Collapse chart");
 
   const buttons = (): JSX.Element => (
@@ -283,13 +287,10 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
       </Show>
       <Show when={props.yAxisStrategy !== "auto-grow-only" && props.yAxisMode}>
         {(mode) => (
-          <ModeSplitButton<ChartYAxisMode>
-            modes={CHART_Y_AXIS_MODES}
+          <ChartYAxisButton
             mode={mode()}
             onPress={() => props.onYAxisPress?.()}
             onModeChange={(next) => props.onYAxisModeChange?.(next)}
-            menuLabel="Y-axis mode"
-            menuIcon="menu"
           />
         )}
       </Show>
@@ -337,7 +338,10 @@ export type ChartFrameOverrides = Pick<
 >;
 
 /** Props that remain available to consumers of a curried ChartFrame variant. */
-export type ChartFrameDataProps = Omit<ChartFrameProps, keyof ChartFrameOverrides>;
+export type ChartFrameDataProps = Omit<
+  ChartFrameProps,
+  keyof ChartFrameOverrides
+>;
 
 export function createChartFrame(
   defaults: ChartFrameOverrides,

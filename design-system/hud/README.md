@@ -110,7 +110,7 @@ HUD Theme — Sci-Fi Interface. The HUD theme uses sharp edges and clip-paths in
 
 ### Rules this theme overrides
 
-Component rules (the theme restyles these families beyond their tokens): `.sui-toggle` (29), `.sui-btn` (26), `.sui-panel` (19), `.sui-section` (15), `.sui-modal` (13), `.sui-dag` (12), `.sui-dropdown` (12), `.sui-tabs` (12), `.sui-list-item` (10), `.sui-tab` (8), `.sui-divider` (6), `.sui-list` (3), `.sui-page` (3), `.sui-btn-group` (1), `.sui-modal-overlay` (1).
+Component rules (the theme restyles these families beyond their tokens): `.sui-toggle` (29), `.sui-btn` (26), `.sui-panel` (19), `.sui-section` (15), `.sui-modal` (13), `.sui-dag` (12), `.sui-dropdown` (12), `.sui-tabs` (12), `.sui-list-item` (10), `.sui-tab` (8), `.sui-divider` (6), `.sui-list` (3), `.sui-page` (3), `:root` (1), `.sui-btn-group` (1), `.sui-modal-overlay` (1).
 Page-level rules: `*` (7), `body` (1).
 
 Other themes: [Default](../default/README.md), [Bronze](../bronze/README.md), [Bronze (dark)](../bronze-dark/README.md), [Colorblind-safe](../colorblind/README.md), [Material 3](../m3-light/README.md), [Material 3 (dark)](../m3-dark/README.md).
@@ -125,7 +125,7 @@ The generator leaves these out. It never invents a value.
   - `--sui-warning-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
-- **Component families.** 7 of 229 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
+- **Component families.** 7 of 234 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
 - **Live previews.** The previews are static server-rendered markup. They show appearance, not behaviour. The components in `bundle.js` are live; a design built from them is clickable.
 - **Compound parts across plain markup.** A SUI part (`XAxis`, a tab) shares its SUI parent's context only when it sits straight inside that parent. A plain HTML element between them breaks the link.
 - **Rule overrides.** `tokens.json` holds tokens only. The HUD rule overrides live in `components/bundle.css` and show in the previews.

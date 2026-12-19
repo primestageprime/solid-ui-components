@@ -244,6 +244,27 @@ export const RoundIconButton: Component<ButtonDataProps> = createButton({
   },
 });
 
+// Tonal step button — a 24px circle in the secondary container holding one
+// Icon: the − and + of a head count in a payroll row (Material 3 tonal icon
+// button, the Scenarios prototype, 2026-12-18). Pinned box. Pass an
+// `aria-label`; it has no text of its own.
+export const TonalStepButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  style: {
+    width: "24px",
+    height: "24px",
+    "min-width": "24px",
+    padding: "0",
+    "border-radius": "50%",
+    "line-height": "1",
+    // A container on the secondary container sets --sui-tonal-step-bg (a
+    // changed PayRow), so the button steps a tone and stays visible.
+    background: "var(--sui-tonal-step-bg, var(--sui-secondary-container, var(--sui-bg-elevated)))",
+    color: "var(--sui-on-secondary-container, var(--sui-text-primary))",
+  },
+});
+
 // Reserved round icon slot — a `RoundIconButton` that HOLDS ITS SPACE AND DOES
 // NOTHING (`visibility: hidden`), for a dial whose consumer supplied no
 // action, so every footer in a card is the same height.

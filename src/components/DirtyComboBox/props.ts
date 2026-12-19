@@ -14,6 +14,11 @@ export interface DirtyComboBoxLabels {
   saving?: string;
   /** The reset button's accessible name and tooltip. */
   reset: string;
+  /** The title size's visible reset text, e.g. "Reset". Default `reset`. */
+  resetButton?: string;
+  /** The title size's badge while the draft is unsaved. Default
+   *  "Unsaved changes". */
+  unsaved?: string;
   /** A row trash's accessible name and tooltip, from the row's label. */
   deleteItem: (label: string) => string;
   /** The "new" half of the [ reset | new ] split's accessible name and

@@ -5,7 +5,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 export interface CheckboxProps {
   size?: "sm" | "md" | "lg";
   label?: string;
-  labelPosition?: "left" | "right";
+  labelPosition?: "right" | "left";
   color?: "default" | "warning" | "success" | "danger" | "primary";
   onCheckedChange?: (checked: boolean) => void;
   indeterminate?: boolean;

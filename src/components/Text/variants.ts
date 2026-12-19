@@ -506,6 +506,14 @@ export const EllipsisLabel = createText({
   style: { ...ELLIPSIS, display: "inline-block", "vertical-align": "bottom" },
 });
 
+/** A row's name in a dense list (PayRow): 13px semibold on one line,
+ *  ellipsised inside whatever width its slot leaves it. */
+export const RowNameLabel = createText({
+  variant: "label",
+  as: "span",
+  style: { ...ELLIPSIS, display: "block", "font-size": "13px", "font-weight": "600", "line-height": "18px" },
+});
+
 export const EllipsisMonoValue = createText({
   variant: "value",
   style: {

@@ -111,6 +111,7 @@ export declare const AppShell: (props: AppShellProps) => ReactElement;
 
 export interface AppMainProps {
   padded?: boolean;
+  flushTop?: boolean;
   title?: string;
   className?: string;
   id?: string;
@@ -134,7 +135,7 @@ export declare const AppNavLink: (props: AppNavLinkProps) => ReactElement;
 
 export interface SidebarPanelProps {
   width?: number;
-  side?: "left" | "right";
+  side?: "right" | "left";
   title?: string;
   className?: string;
   id?: string;
@@ -146,7 +147,7 @@ export declare const SidebarPanel: (props: SidebarPanelProps) => ReactElement;
 
 export interface SidebarProps {
   id: string;
-  handle?: "left" | "right";
+  handle?: "right" | "left";
   gap?: "sm" | "xs";
   children?: ReactNode;
   title?: string;
