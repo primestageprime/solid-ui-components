@@ -3267,3 +3267,11 @@ th:has(.tf-th-center) .hud-table__header-content {
   padding: 2px 8px;
   font-size: 12px;
 }
+.layout-box[data-tall] { flex: 0 0 auto; height: 220px; }
+.layout-box[data-gap] {
+  border-color: var(--sui-error, #b3261e);
+  background: color-mix(in srgb, var(--sui-error, #b3261e) 8%, transparent);
+}
+.layout-frame > .stack { flex: 1 1 auto; justify-content: center; align-items: center; }
+.layout-head { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.layout-frame > .stack .layout-box:not([data-tall]) { flex: 0 0 auto; height: 48px; }
