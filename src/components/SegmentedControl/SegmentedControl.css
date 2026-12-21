@@ -91,7 +91,7 @@
 
 /* Selected — default accent */
 .sui-segmented__seg--selected {
-  background: var(--sui-segment-selected-bg, var(--sui-accent));
+  background: var(--sui-segment-selected-bg, var(--sui-accent-fill, var(--sui-accent)));
   /* The label on an accent FILL is the theme's --sui-on-accent (see
      _baseline.css .sui-btn--primary). --sui-bg-deep only works on dark themes:
      on a light theme with a lime accent it put a pale grey label on lime at 1.5:1. Dark
@@ -112,7 +112,7 @@
 /* Selected — color modifiers (primary maps to accent) */
 /* primary is an explicit alias for the default accent fill */
 .sui-segmented__seg--selected.sui-segmented__seg--primary {
-  background: var(--sui-accent);
+  background: var(--sui-accent-fill, var(--sui-accent));
   color: var(--sui-on-accent, var(--sui-bg-deep));
 }
 .sui-segmented__seg--selected.sui-segmented__seg--danger {
@@ -126,7 +126,7 @@
 }
 .sui-segmented__seg--selected.sui-segmented__seg--success {
   background: var(--sui-success);
-  color: var(--sui-bg-deep, #001018);
+  color: var(--sui-on-success, var(--sui-bg-deep, #001018));
 }
 
 /* Group divider — heavier than the inter-segment border */
@@ -220,8 +220,8 @@
 .sui-segmented__cell:has(.sui-segmented__seg--selected) > .sui-segmented__remove,
 .sui-segmented__cell:has(.sui-segmented__seg--selected.sui-segmented__seg--primary)
   > .sui-segmented__remove {
-  background: var(--sui-accent);
-  color: var(--sui-bg-deep, #001018);
+  background: var(--sui-accent-fill, var(--sui-accent));
+  color: var(--sui-on-accent, var(--sui-bg-deep, #001018));
 }
 .sui-segmented__cell:has(.sui-segmented__seg--selected.sui-segmented__seg--danger)
   > .sui-segmented__remove {
@@ -236,7 +236,7 @@
 .sui-segmented__cell:has(.sui-segmented__seg--selected.sui-segmented__seg--success)
   > .sui-segmented__remove {
   background: var(--sui-success);
-  color: var(--sui-bg-deep, #001018);
+  color: var(--sui-on-success, var(--sui-bg-deep, #001018));
 }
 
 /* An unselected chip's hover wash covers its × too, so the two halves of the

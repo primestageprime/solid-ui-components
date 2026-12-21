@@ -94,6 +94,8 @@ Each color comes paired with an `-rgb` triplet for `rgba()` use.
 | Token | Purpose |
 |---|---|
 | `--sui-accent`, `--sui-accent-rgb`, `--sui-accent-dim` | Brand accent |
+| `--sui-accent-fill`, `--sui-accent-fill-hover` | Optional. The accent as a ground under an `--sui-on-accent` label (a selected chip or segment). Declare it only when that label is under 4.5:1 on `--sui-accent`; components fall back to `--sui-accent` and `--sui-accent-dim`. Do not declare it as `var(--sui-accent)`: at `:root` that would ignore a panel that sets its own accent. |
+| `--sui-on-success` | Optional. The label on a success fill. Falls back to `--sui-bg-deep`. |
 | `--sui-danger`, `--sui-danger-rgb` | Errors, destructive actions |
 | `--sui-warning`, `--sui-warning-rgb` | Caution states |
 | `--sui-success`, `--sui-success-rgb` | Confirmations |

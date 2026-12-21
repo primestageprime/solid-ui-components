@@ -33,13 +33,14 @@
 }
 
 .sui-msf__chip--active {
-  background: var(--sui-accent);
+  background: var(--sui-accent-fill, var(--sui-accent));
   color: var(--sui-on-accent, var(--sui-bg-deep));
-  border-color: var(--sui-accent);
+  border-color: var(--sui-accent-fill, var(--sui-accent));
 }
 
 .sui-msf__chip--active:hover {
-  background: var(--sui-accent-dim);
+  background: var(--sui-accent-fill-hover, var(--sui-accent-dim));
+  border-color: var(--sui-accent-fill-hover, var(--sui-accent-dim));
   color: var(--sui-on-accent, var(--sui-bg-deep));
 }
 
@@ -110,7 +111,7 @@
 }
 
 .sui-msf__menu-item:hover {
-  background: var(--sui-bg-hover, #222);
+  background: rgba(var(--sui-accent-rgb), 0.1);
 }
 
 .sui-msf__menu-item--active {
