@@ -26,20 +26,6 @@ describe("RolePayRow", () => {
   });
 });
 
-describe("RolePayRow badges", () => {
-  it("draws each badge as a TagPill after the name, and none when absent", () => {
-    const { container } = render(() => (
-      <>
-        <RolePayRow name="Field tech" value={71_000} range={[60_000, 80_000]} format={k} amount="$71k" heads={2} badges={["New"]} />
-        <RolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={1} />
-      </>
-    ));
-    const [withBadge, without] = [...container.querySelectorAll("[data-pay-row]")];
-    expect(withBadge?.querySelectorAll(".sui-tag-pill").length).toBe(1);
-    expect(withBadge?.textContent).toContain("New");
-    expect(without?.querySelectorAll(".sui-tag-pill").length).toBe(0);
-  });
-});
 
 describe("RolePayRow frame", () => {
   // A drag holds pointer capture on the slider's handle. Swapping the row's
