@@ -1,0 +1,1 @@
+- `FillCashflowScrubChart`: the cashflow chart that grows to its container's height, with `chartHeight: "fill"` curried in. It takes data and callbacks only. Exported type `FillCashflowScrubChartDataProps`.

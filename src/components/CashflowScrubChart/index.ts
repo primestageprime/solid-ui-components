@@ -1,5 +1,6 @@
 export {
   CashflowScrubChart,
+  FillCashflowScrubChart,
   FramedCashflowScrubChart,
   StillCashflowScrubChart,
   createCashflowScrubChart,
@@ -12,6 +13,7 @@ export type { FixedAxisCashflowScrubChartDataProps } from "./fixedAxis";
 export type {
   CashflowScrubChartOverrides,
   CashflowScrubChartDataProps,
+  FillCashflowScrubChartDataProps,
   CashflowCell,
   CashflowScrubChartProps,
   CashflowBalanceSeries,
