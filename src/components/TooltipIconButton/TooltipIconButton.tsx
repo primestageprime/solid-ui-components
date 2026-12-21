@@ -15,19 +15,19 @@
 // The Tooltip trigger is a span, because a button inside a button is invalid
 // HTML. The span is not focusable, so the button carries the name.
 //
-// Data-only: every prop is call-site data, so there is no factory and no
-// curried variant (the MutableList rule).
+// Data-only: every prop is call-site data. The two looks (`TooltipIconButton`,
+// `BarTooltipIconButton`) are curried here, and the factory stays private.
 //
 // Approved by the owner, 2026-12-10.
 // ============================================
 import type { Component } from "solid-js";
-import { IconOnlyButton } from "../Button";
-import { Icon, type IconName } from "../Icon";
+import { BarIconButton, IconOnlyButton, type ButtonDataProps } from "../Button";
+import { Icon, type IconName, type IconSize } from "../Icon";
 import { Tooltip } from "../Tooltip";
 
 /** Props for {@link TooltipIconButton}. All are data. */
 export interface TooltipIconButtonProps {
-  /** The glyph, drawn at the small (14px) size. */
+  /** The glyph. */
   icon: IconName;
   /** The tooltip text AND the button's accessible name. */
   label: string;
@@ -37,15 +37,31 @@ export interface TooltipIconButtonProps {
   disabled?: boolean;
 }
 
+/** The static look, locked when a variant is defined. */
+interface TooltipIconButtonLook {
+  Button: Component<ButtonDataProps>;
+  iconSize: IconSize;
+}
+
+const createTooltipIconButton =
+  (look: TooltipIconButtonLook): Component<TooltipIconButtonProps> =>
+  (props) => (
+    <Tooltip content={props.label} triggerAs="span">
+      <look.Button
+        aria-label={props.label}
+        disabled={props.disabled ?? false}
+        onClick={() => props.onClick()}
+      >
+        <Icon name={props.icon} size={look.iconSize} />
+      </look.Button>
+    </Tooltip>
+  );
+
 /** An icon-only button that names itself in a SUI Tooltip. */
-export const TooltipIconButton: Component<TooltipIconButtonProps> = (props) => (
-  <Tooltip content={props.label} triggerAs="span">
-    <IconOnlyButton
-      aria-label={props.label}
-      disabled={props.disabled ?? false}
-      onClick={() => props.onClick()}
-    >
-      <Icon name={props.icon} size="sm" />
-    </IconOnlyButton>
-  </Tooltip>
-);
+export const TooltipIconButton: Component<TooltipIconButtonProps> =
+  createTooltipIconButton({ Button: IconOnlyButton, iconSize: "sm" });
+
+/** The same button in the look of an app's top bar: it matches the bell and
+ *  the account menu beside it. Consumer: TopBarActions (owner, 2026-12-21). */
+export const BarTooltipIconButton: Component<TooltipIconButtonProps> =
+  createTooltipIconButton({ Button: BarIconButton, iconSize: "md" });

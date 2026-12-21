@@ -12,6 +12,7 @@
 import { createButton } from "./Button";
 import type { ButtonDataProps } from "./Button";
 import type { Component } from "solid-js";
+import "../../internal/style/barButton.css";
 // The strip card's geometry (MutationSliders/stripRows.ts): a group column's
 // cover reaches the card's border.
 import {
@@ -63,6 +64,15 @@ export const TextButton: Component<ButtonDataProps> = createButton({
 // Icon-only button — square 1.4rem, accent-colored icon
 export const IconOnlyButton: Component<ButtonDataProps> = createButton({
   variant: "icon-only",
+});
+
+// Bar icon button — the icon-only button of an app's top bar: the same box,
+// radius, ink and hover as NotificationCenter's bell, from one shared rule
+// (src/internal/style/barButton.css). Pass a `md` Icon as the child and an
+// `aria-label`; `BarTooltipIconButton` does both. Consumer: TopBarActions
+// (thorcasting's top bar, owner 2026-12-21: "The button should match").
+export const BarIconButton: Component<ButtonDataProps> = createButton({
+  class: "sui-bar-button sui-bar-button--icon",
 });
 
 // Small primary button — compact primary action

@@ -1626,6 +1626,20 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
   gap: "xs",
 });
 
+/** FillEndClusterRow — an `EndClusterRow` that FILLS its slot on both axes
+ *  (`width:100%; height:100%`), with the sm gap. The cluster sits at the slot's
+ *  inline end and at its vertical middle, whatever the slot's size, and adds no
+ *  padding. `justify`/`align` place children and `height:100%` claims the room,
+ *  as `FillStretchRow` does. The root of `TopBarActions` (owner, 2026-12-21:
+ *  "the entire actions bar should be right justified"). */
+export const FillEndClusterRow: Component<RowDataProps> = createRow({
+  justify: "end",
+  align: "center",
+  gap: "sm",
+  fill: true,
+  style: { height: "100%", "min-height": "0" },
+});
+
 /** FlagLineRow — ONE line of a stated 20px height, centred, never wider than
  *  its parent: the slot for a small status badge (Off range) that comes and
  *  goes with the data. Empty, it still holds its line, so a column of dials
