@@ -161,6 +161,11 @@
     color 0.15s ease;
 }
 
+/* A row that is a link (`PopoverMenuItem.href`) reads as any other row. */
+.sui-popover-menu__item--link {
+  text-decoration: none;
+}
+
 .sui-popover-menu__item:hover,
 .sui-popover-menu__item:focus-visible {
   background: rgba(var(--sui-accent-rgb), 0.08);

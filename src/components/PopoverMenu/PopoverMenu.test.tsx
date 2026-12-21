@@ -386,3 +386,64 @@ describe("SubHeaderMenu", () => {
     expect(trigger.getAttribute("aria-label")).toBe("Builder");
   });
 });
+
+describe("PopoverMenu link rows (item.href)", () => {
+  const rows = (): HTMLElement[] => [
+    ...document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+  ];
+  const mount = (onSelect: (id: string) => void) =>
+    render(() => (
+      <PopoverMenu
+        trigger="Pages"
+        items={[
+          { id: "a", label: "Alpha", href: "#alpha" },
+          { id: "b", label: "Beta", href: "#beta", disabled: true },
+          { id: "c", label: "Gamma" },
+        ]}
+        onSelect={onSelect}
+      />
+    ));
+
+  it("draws a real link; a disabled row and a row with no href stay list items", () => {
+    const { container } = mount(() => {});
+    openPanel(container);
+    expect(rows().map((r) => [r.tagName, r.getAttribute("href")])).toEqual([
+      ["A", "#alpha"],
+      ["LI", null],
+      ["LI", null],
+    ]);
+  });
+
+  it("a click reaches the document unprevented (a router's delegation), closes the menu, and skips onSelect", () => {
+    const chosen: string[] = [];
+    const seen: { href: string | null; prevented: boolean }[] = [];
+    const router = (e: MouseEvent) => {
+      const a = e.composedPath().find((n) => n instanceof HTMLAnchorElement);
+      seen.push({
+        href: (a as HTMLAnchorElement | undefined)?.getAttribute("href") ?? null,
+        prevented: e.defaultPrevented,
+      });
+      e.preventDefault();
+    };
+    const { container } = mount((id) => chosen.push(id));
+    openPanel(container);
+    document.addEventListener("click", router);
+    fireEvent.click(rows()[0]);
+    document.removeEventListener("click", router);
+    expect(seen).toEqual([{ href: "#alpha", prevented: false }]);
+    expect(chosen).toEqual([]);
+    expect(rows()).toEqual([]);
+  });
+
+  it("Space follows the link", () => {
+    const { container } = mount(() => {});
+    openPanel(container);
+    let clicked = 0;
+    rows()[0].addEventListener("click", (e) => {
+      e.preventDefault();
+      clicked++;
+    });
+    fireEvent.keyDown(rows()[0], { key: " " });
+    expect(clicked).toBe(1);
+  });
+});

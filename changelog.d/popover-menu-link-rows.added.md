@@ -1,0 +1,1 @@
+- `PopoverMenu`: an item with `href` draws a real link (`<a role="menuitem">`), so a middle-click opens a new tab and a client-side router sees a plain click. Choosing it closes the menu and skips `onSelect`. An item with no `href` is unchanged.
