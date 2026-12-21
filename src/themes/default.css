@@ -190,3 +190,12 @@
   --sui-series-7: #d13d91;
   --sui-series-8: #8c8309;
 }
+
+/* ---- Navigation: how the open page or panel is marked ---- */
+:root {
+  --sui-nav-radius: 0px;
+  --sui-nav-line: 2px;
+  --sui-nav-weight: 400;
+  --sui-nav-active-bg: transparent;
+  --sui-nav-active-ink: var(--sui-accent);
+}

@@ -1205,3 +1205,12 @@ body {
   fill: var(--sui-accent);
   filter: drop-shadow(0 0 4px rgba(var(--sui-accent-rgb), 0.4));
 }
+
+/* ---- Navigation: how the open page or panel is marked ---- */
+:root {
+  --sui-nav-radius: 0px;
+  --sui-nav-line: 2px;
+  --sui-nav-weight: 400;
+  --sui-nav-active-bg: transparent;
+  --sui-nav-active-ink: var(--sui-accent);
+}

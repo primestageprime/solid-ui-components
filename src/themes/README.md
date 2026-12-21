@@ -75,6 +75,15 @@ Each color comes paired with an `-rgb` triplet for `rgba()` use.
 | `--sui-success`, `--sui-success-rgb` | Confirmations |
 | `--sui-highlight`, `--sui-highlight-rgb` | Flag a value as notable (Tone `"highlight"`) — distinct from accent (brand/interactive), not part of the danger/warning/success severity ramp. Not part of the required contract test yet (added 2026-08-26); every shipped theme declares it. |
 
+### Navigation
+How `NavTabs` and `NavLink` mark the open page or panel.
+| Token | Purpose |
+|---|---|
+| `--sui-nav-radius` | Corner of a tab |
+| `--sui-nav-line` | Height of the underline |
+| `--sui-nav-weight` | Font weight, the same for every tab so a selection moves nothing |
+| `--sui-nav-active-bg`, `--sui-nav-active-ink` | Fill and text of the open tab |
+
 ### Radii, clip sizes, spacing
 | Token | Notes |
 |---|---|
