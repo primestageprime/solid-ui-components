@@ -67,8 +67,6 @@ const DELIBERATE: readonly string[] = [
   "components/Table/statusCells.css: .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after { border-width: 0 2px 2px 0 }",
   "components/Table/statusCells.css: .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after { border: solid var(--sui-bg-deep) }",
   // The theme asks for this mark (Material 3's "✓").
-  "components/SegmentedControl/SegmentedControl.css: .sui-segmented__seg--selected::before { content: var(--sui-segment-mark, none) }",
-  "components/SegmentedControl/SegmentedControl.css: .sui-segmented__seg--selected::before { font-weight: 800 }",
   // The tab has a fixed height, so its size holds. The open one rises to join its tray.
   "components/FolderTab/FolderTab.css: .sui-folder-tab--opens-up.sui-folder-tab--active { border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color) }",
   // Equal by arithmetic: a 3px border and 3px less padding.

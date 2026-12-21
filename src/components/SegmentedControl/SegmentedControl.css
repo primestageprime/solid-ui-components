@@ -41,6 +41,8 @@
   font: inherit;
   font-size: var(--sui-control-font-size, 0.875rem);
   line-height: 1;
+  /* One line: the mark must not wrap away from its label. */
+  white-space: nowrap;
   padding: 8px 16px;
   cursor: pointer;
   transition:
@@ -96,9 +98,15 @@
      themes define --sui-on-accent as --sui-bg-deep, so they are unchanged. */
   color: var(--sui-segment-selected-ink, var(--sui-on-accent, var(--sui-bg-deep)));
 }
-.sui-segmented__seg--selected::before {
+/* The theme's mark (Material 3's check) is laid out in EVERY segment and shown
+   in the selected one, so a selection moves nothing. */
+.sui-segmented__seg::before {
   content: var(--sui-segment-mark, none);
   font-weight: 800;
+  visibility: hidden;
+}
+.sui-segmented__seg--selected::before {
+  visibility: visible;
 }
 
 /* Selected — color modifiers (primary maps to accent) */
