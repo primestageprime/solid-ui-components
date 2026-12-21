@@ -30,7 +30,7 @@ import {
   onMount,
   splitProps,
 } from "solid-js";
-import { find, findIndex } from "../../fn";
+import { find, findIndex, findLast } from "../../fn";
 import { type Shape, ShapeGlyph } from "../Chart/shapes";
 import { ICON_PATHS } from "../Icon/Icon";
 import { Tooltip } from "../Tooltip";
@@ -181,7 +181,6 @@ const RowAction = (props: {
   option: AnyOption;
   action: Component<{ option: AnyOption }>;
 }) => (
-  // biome-ignore lint/a11y/noStaticElementInteractions: it only routes keys between the option and its action
   <div
     class="sui-picker__action"
     role="none"
@@ -206,7 +205,6 @@ const Row = (props: {
 }) => {
   const option = () => props.item.rawValue as AnyOption;
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: it only routes keys between the option and its action
     <div
       class="sui-picker__row"
       role="none"
@@ -326,13 +324,10 @@ const step = <Id extends string>(
   by: 1 | -1,
 ): Id | undefined => {
   const at = findIndex((o) => o.id === picked, options);
-  const beyond =
-    at < 0
-      ? options
-      : by === 1
-        ? options.slice(at + 1)
-        : options.slice(0, at).reverse();
-  return find((o) => o.refused === undefined, beyond)?.id;
+  const free = (o: PickerOption<Id>) => o.refused === undefined;
+  return by === 1 || at < 0
+    ? find(free, options.slice(at + 1))?.id
+    : findLast(free, options.slice(0, at))?.id;
 };
 
 /**

@@ -54,6 +54,17 @@
   font-size: 12px;
 }
 
+.sui-picker__face {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sui-picker__label {
+  min-width: 0;
+}
+
 /* ---- The name shown ---- */
 /* Every name shares one cell, so the cell is as wide as the longest. A name's
    share stops at 34ch, about 30 characters (DropdownFitLabel's cap). The shown
@@ -76,17 +87,6 @@
   min-width: 0;
   max-width: 34ch;
   visibility: hidden;
-}
-
-.sui-picker__face {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.sui-picker__label {
-  min-width: 0;
 }
 
 .sui-picker__fit .sui-picker__label {
