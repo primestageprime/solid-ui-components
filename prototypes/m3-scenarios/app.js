@@ -182,8 +182,9 @@
     const roleRow = (r, axis) => {
       const s = savedOf(r);
       const changed = r.pay !== s.pay || r.heads !== s.heads || r.name !== s.name;
-      return h`<${U.RolePayRow} key=${r.id}
-        name=${r.name} value=${r.pay} saved=${s.pay} range=${r.range} axis=${axis}
+      const isNew = !BASELINE.some((b) => b.id === r.id);
+      return h`<${U.StackedRolePayRow} key=${r.id}
+        name=${r.name} badge=${isNew ? "New" : undefined} value=${r.pay} saved=${isNew ? undefined : s.pay} range=${r.range} axis=${axis}
         format=${k} step=${100_000} amount=${k(r.pay)}
         delta=${r.pay !== s.pay ? signedK(r.pay - s.pay) : undefined}
         heads=${r.heads} changed=${changed}
@@ -210,7 +211,7 @@
       const savedMean = Math.round(annualCost(ss) / Math.max(1, sn));
       const open = openGroup === g;
       return h`<${React.Fragment} key=${g}>
-        <${U.GroupPayRow} name=${GROUPS[g]} value=${mean} saved=${savedMean}
+        <${U.StackedGroupPayRow} name=${GROUPS[g]} value=${mean} saved=${savedMean}
           range=${[Math.min(...rs.map((r) => r.range[0])), Math.max(...rs.map((r) => r.range[1]))]}
           axis=${panelAxis} format=${k} amount=${k(mean)}
           delta=${mean !== savedMean ? signedK(mean - savedMean) : undefined}
@@ -240,7 +241,6 @@
           <${U.SectionLabel}>Starts later<//>
           <${U.ChipCluster}>${later.map((l) => h`<${U.SmallOutlinedButton} key=${l.role.id} onClick=${() => pickChange(l.change)}>${`${l.role.name} · ${dayLabel(l.at)}`}<//>`)}<//>
         <//>` : null}
-        ${gap(1, "A \"New\" badge on a role's row (RolePayRow has no badge slot)", "RolePayRow + TagPill")}
       <//>
     <//>`;
   }
@@ -399,34 +399,41 @@
         ]} highlightedLabel=${emphasis} onItemHover=${setEmphasis} />`
       : null;
 
-    // Pay Levels: one rail per pay figure; each change moves people between rails on its day.
+    // Pay Levels: one rail per role, in the role's series colour (SUI railColors "series").
+    // The role's pay at the horizon is its named rail; an earlier pay is an unnamed
+    // rail in the same colour (colorOf) that empties into it on the change's day.
     const levels = useMemo(() => {
-      const lvl = (pay) => `pay-${pay}`;
       const stages = [{ at: TODAY, roles: BASELINE }, ...ordered.map((e) => ({ at: e.at, roles: rosterAt(events, e.at) }))];
-      const countsOf = (roles) => roles.filter((r) => r.heads > 0).reduce((m, r) => m.set(r.pay, {
-        count: (m.get(r.pay)?.count ?? 0) + r.heads, names: [...(m.get(r.pay)?.names ?? []), r.name],
-      }), new Map());
-      const counts = stages.map((st) => countsOf(st.roles));
-      const pays = [...new Set(counts.flatMap((m) => [...m.keys()]))].sort((a, b) => b - a);
+      const ids = [...new Set(stages.flatMap((st) => st.roles.map((r) => r.id)))];
+      const roleAt = (st, id) => st.roles.find((r) => r.id === id);
+      const rail = (id, pay) => `${id}@${pay}`;
+      const levelsOf = (id) => {
+        const held = stages.map((st) => roleAt(st, id)).filter((r) => r && r.heads > 0);
+        if (!held.length) return [];
+        const last = held[held.length - 1];
+        const pays = [last.pay, ...new Set(held.map((r) => r.pay).filter((p) => p !== last.pay))];
+        return pays.map((pay, i) => ({
+          id: rail(id, pay), value: pay, label: i === 0 ? last.name : "",
+          ...(i === 0 ? {} : { colorOf: rail(id, last.pay) }),
+          points: stages.map((st) => {
+            const r = roleAt(st, id);
+            return { at: st.at, count: r && r.pay === pay ? r.heads : 0, names: r ? [r.name] : [] };
+          }),
+        }));
+      };
       const transfers = stages.slice(1).flatMap((st, i) => st.roles.flatMap((r) => {
-        const b = stages[i].roles.find((x) => x.id === r.id) ?? { ...r, heads: 0 };
+        const b = roleAt(stages[i], r.id) ?? { ...r, heads: 0 };
         const kept = Math.min(b.heads, r.heads);
         return [
-          ...(b.pay !== r.pay && kept > 0 ? [{ at: st.at, from: lvl(b.pay), to: lvl(r.pay), count: kept }] : []),
-          ...(r.heads > b.heads ? [{ at: st.at, to: lvl(r.pay), count: r.heads - b.heads }] : []),
-          ...(r.heads < b.heads ? [{ at: st.at, from: lvl(b.pay), count: b.heads - r.heads }] : []),
+          ...(b.pay !== r.pay && kept > 0 ? [{ at: st.at, from: rail(r.id, b.pay), to: rail(r.id, r.pay), count: kept }] : []),
+          ...(r.heads > b.heads ? [{ at: st.at, to: rail(r.id, r.pay), count: r.heads - b.heads }] : []),
+          ...(r.heads < b.heads ? [{ at: st.at, from: rail(r.id, b.pay), count: b.heads - r.heads }] : []),
         ];
       }));
-      return {
-        levels: pays.map((p) => ({
-          id: lvl(p), label: k(p), value: p,
-          points: stages.map((st, i) => ({ at: st.at, count: counts[i].get(p)?.count ?? 0, names: counts[i].get(p)?.names })),
-        })),
-        transfers,
-      };
+      return { levels: ids.flatMap(levelsOf), transfers };
     }, [events]);
     const payLegend = labelMode === "legend"
-      ? h`<${U.Legend} items=${levels.levels.map((l, i) => ({ label: l.label, color: `var(--sui-series-${(i % 8) + 1})` }))}
+      ? h`<${U.Legend} items=${L.levelKeyItems(levels.levels)}
           highlightedLabel=${emphasis} onItemHover=${setEmphasis} />`
       : null;
     const mutations = ordered.map((e, i) => ({
@@ -481,6 +488,8 @@
           pickAt=${(raw) => dayOf(raw)}
           domain=${[new Date(TODAY), new Date(TODAY + (days - 1) * DAY)]} plotLock=${lock}
           formatValue=${k} emphasis=${emphasis} onEmphasis=${setEmphasis}
+          railColors="series" today=${TODAY}
+          formatFlag=${(t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
           valueDomain=${payY.cents ?? undefined} />`
       : tab === "compare"
         ? h`<${U.MutedEmptyState} title="No builder chart on Compare" message="Open a builder tab to see its chart here, on the same time axis as Cash Flow." />`
@@ -557,7 +566,7 @@
         top=${h`<${U.MetricCard} label=${`Runway goal (${goalMonths} mo)`} value=${goalOut < 0 ? "Met" : `Missed ${dayLabel(TODAY + goalOut * DAY)}`}
           color=${goalOut < 0 ? "success" : "danger"} title="Change the runway goal"
           onClick=${() => setNumDlg({ title: "Runway goal", label: "Months", value: goalMonths, min: 1, max: 36, step: 1, save: setGoalMonths })} />`}
-        gauge=${h`<${U.GrowCenterColumn}><${U.RateGauge} callouts="dial" domain=${[-span, span]} baseline=${baseSlope}
+        gauge=${h`<${U.GrowCenterColumn}><${U.RateGauge} callouts="dial" ring="thin" domain=${[-span, span]} baseline=${baseSlope}
           value=${slope} label="Scenario" baselineLabel="Baseline" caution=${0} formatScale=${perMo} /><//>`}
         reading=${{ figure: perMo(slope), note: `${signedK(slope - baseSlope)}/mo vs baseline`, color: slope < 0 ? "var(--sui-error)" : "var(--sui-primary)" }}
         bottom=${h`<${U.MetricCard} label=${`Runway to ${k(floor)} over ${horizon}`} value=${runway} color=${out < 0 ? "success" : "danger"}
