@@ -94,8 +94,6 @@ const TO_FIX: readonly string[] = [
   "components/HeatStreamGrid/HeatStreamGrid.css: .jtf-heatstream-grid__row-label--all-selected { font-weight: 700 }",
   "components/MultiSelectFilter/MultiSelectFilter.css: .sui-msf__chip--active { font-weight: 500 }",
   "components/MultiSelectFilter/MultiSelectFilter.css: .sui-msf__menu-item--active { font-weight: 500 }",
-  "components/SegmentedInput/SegmentedInput.css: .sui-segmented__segment--selected { font-weight: 600 }",
-  "components/SegmentedInput/SegmentedInput.css: .sui-segmented__segment--selected:hover { font-weight: 600 }",
   "components/Tabs/Tabs.css: .sui-tabs--vertical.sui-tabs--underline .sui-tab--active { border-right: 2px solid var(--sui-accent) }",
   "components/ValueMatrix/ValueMatrix.css: .sui-value-matrix__cell--selected { font-weight: 700 }",
   "themes/_baseline.css: .sui-list-item--selected { border-left: 2px solid var(--sui-accent) }",
