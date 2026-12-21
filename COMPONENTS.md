@@ -3233,3 +3233,19 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
     items={[{ id: "report", label: "Report" }, { id: "violations", label: "Violations", hint: "(3)" }]} />
   ```
   Use for: an app's pages, or the sections of a dialog or a page. Not `SegmentedControl`: that picks a value. Not `BottomTabBar`: that is the phone's icon bar. Under review: `Tabs` and `OverflowNav` stay as they are for now.
+
+## Picker
+- **Picker** — Atomic (Depth 1, owns `Picker.css`; wraps Kobalte's `Select` and composes `Tooltip`). Pick one item from a drop-down list. Generic in the id, so `onPick` gets the caller's own union type.
+  - Props: `label` (the accessible name, always required), `options`, `picked` (an id or `null`), `onPick(id)`, `placeholder?`, `footer?`, `rowAction?`.
+  - An option is `{ id, label, mark?, refused? }`. `mark` is `{ color, shape? }`, drawn as a dot or as the shape. `refused` is the reason an option can't be picked: the row stays in the list and shows the reason in a `Tooltip` on hover, focus and tap.
+  - `onPick` always gets an id. Picking the picked option closes the list and reports nothing.
+  - **The theme decides the look, the place decides the size.** There is no size, variant or class prop, and nothing to curry. The `--sui-btn-*` and `--sui-nav-active-*` treatment tokens draw it. It fills a form field or any stretched column at `--sui-control-height`. In a row it hugs its longest label, up to 34ch. In a `SubHeader` or an `AppHeader` it takes the small control height.
+  - **Picking never changes its size**, and the picked row has the size of the others. A check mark and the theme's fill mark it.
+  - `footer` sits under the list. A click on a button or a link in it closes the list. `rowAction` is drawn at the end of each row and never picks it: the right arrow key reaches it and the left one goes back.
+
+  ```tsx
+  import { Picker } from "solid-ui-components";
+  <Picker label="Scenario" options={[{ id: "base", label: "Baseline" }, { id: "sold", label: "Sell the yard", refused: "Set a sale price first." }]}
+    picked={scenario()} onPick={setScenario} />
+  ```
+  Use for: one value from a known list, in a header, a toolbar, a form or a dialog. Not `Combobox`: that finds an option by typing. Not `PopoverMenu`: that runs an action. Not `SegmentedControl`: that shows two to five options at once. Under review: `Dropdown` and `Select` stay as they are for now.
