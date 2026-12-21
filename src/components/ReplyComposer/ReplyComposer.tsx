@@ -69,6 +69,8 @@ export interface ReplyComposerProps
   onSkip?: (text: string) => void;
   /** "Throw away" was confirmed. The caller removes the item and the draft. */
   onDiscard?: () => void;
+  /** The label of the button that opens the throw-away confirm. Default "Cancel". */
+  discardLabel?: string;
   /** A secondary action between the verb and Skip, e.g. the HUD's "Accept recommendation" (diddit #4685). Omit it and
    *  nothing renders: a caller with nothing to offer leaves it out rather than disabling it. */
   extraAction?: ReplyComposerAction;
@@ -87,7 +89,10 @@ export interface ReplyComposerAction {
 }
 
 export const ReplyComposer: Component<ReplyComposerProps> = (rawProps) => {
-  const props = mergeProps({ label: "Reply", rows: 3 }, rawProps);
+  const props = mergeProps(
+    { label: "Reply", rows: 3, discardLabel: CANCEL_LABEL },
+    rawProps,
+  );
   const [local, others] = splitProps(props, [
     "value",
     "onInput",
@@ -99,6 +104,7 @@ export const ReplyComposer: Component<ReplyComposerProps> = (rawProps) => {
     "onSend",
     "onSkip",
     "onDiscard",
+    "discardLabel",
     "extraAction",
     "disabled",
     "rows",
@@ -200,7 +206,7 @@ export const ReplyComposer: Component<ReplyComposerProps> = (rawProps) => {
               disabled={local.disabled}
               onClick={() => dispatch("cancel")}
             >
-              {CANCEL_LABEL}
+              {local.discardLabel}
             </GhostButton>
           </SpreadRow>
         </Collapsible>

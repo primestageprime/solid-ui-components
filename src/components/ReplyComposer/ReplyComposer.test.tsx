@@ -68,6 +68,17 @@ describe("ReplyComposer — at rest", () => {
   });
 });
 
+describe("ReplyComposer — discardLabel", () => {
+  it("renames the button that opens the confirm, which behaves the same", () => {
+    const { button, root, onSkip, onDiscard } = mount({ discardLabel: "Throw away" });
+    expect(button("Cancel")).toBeUndefined();
+    fireEvent.click(button("Throw away"));
+    expect(root().dataset.confirm).toBe("confirming");
+    expect(onSkip).not.toHaveBeenCalled();
+    expect(onDiscard).not.toHaveBeenCalled();
+  });
+});
+
 describe("ReplyComposer — send and skip", () => {
   it("the verb emits send with the draft; Skip emits skip with the draft; neither discards", () => {
     const { textarea, button, onSend, onSkip, onDiscard } = mount();
