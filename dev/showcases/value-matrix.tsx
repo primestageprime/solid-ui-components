@@ -62,7 +62,7 @@ export const ValueMatrixShowcase: Component = () => {
         Cells come from <code>value(row, col)</code>; tone and selection are
         configure-time functions; null renders blank (empty markers distract
         from real data — ruled 2026-07-18); the chosen cell
-        carries weight + a soft halo. Generic over both axis types.
+        carries a tint and a ring + a soft halo. Generic over both axis types.
       </p>
 
       <div class="example-group">
