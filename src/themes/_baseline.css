@@ -902,7 +902,8 @@ body {
 
 .sui-list-item--selected {
   background: rgba(var(--sui-accent-rgb), 0.08);
-  border-left: 2px solid var(--sui-accent);
+  /* A shadow, not a border: a border moves the row's text 2px. */
+  box-shadow: inset 2px 0 0 var(--sui-accent);
 }
 
 .sui-list-item__status {

@@ -1,8 +1,24 @@
-import type { Component } from "solid-js";
+import { type Component, For, createSignal } from "solid-js";
 import { ListItem } from "../../src/components/List";
 import { List } from "../../src/components/List/List";
 
+const SYSTEMS = ["Dashboard", "System Diagnostics", "Navigation", "Settings"];
+
 export const ListShowcase: Component = () => {
+  const [system, setSystem] = createSignal(SYSTEMS[1]);
+  const rows = () => (
+    <For each={SYSTEMS}>
+      {(name) => (
+        <ListItem
+          interactive
+          selected={system() === name}
+          onClick={() => setSystem(name)}
+        >
+          {name}
+        </ListItem>
+      )}
+    </For>
+  );
   return (
     <div class="component-section">
       <h2>List + ListItem — Primitive (Depth 0)</h2>
@@ -30,13 +46,11 @@ export const ListShowcase: Component = () => {
 
           <h3 class="showcase-heading-gap">Composed — Menu List</h3>
           <List variant="menu">
-            <ListItem interactive>Dashboard</ListItem>
-            <ListItem interactive selected>
-              System Diagnostics
-            </ListItem>
-            <ListItem interactive>Navigation</ListItem>
-            <ListItem interactive>Settings</ListItem>
+            {rows()}
           </List>
+
+          <h3 class="showcase-heading-gap">Composed — Selectable rows</h3>
+          <List dividers>{rows()}</List>
 
           <h3 class="showcase-heading-gap">Composed — Compact</h3>
           <List compact dividers>

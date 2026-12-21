@@ -93,9 +93,7 @@ const TO_FIX: readonly string[] = [
   "components/HeatStreamGrid/HeatStreamGrid.css: .jtf-heatstream-grid__header--all-selected { font-weight: 700 }",
   "components/HeatStreamGrid/HeatStreamGrid.css: .jtf-heatstream-grid__row-label--all-selected { font-weight: 700 }",
   "components/Tabs/Tabs.css: .sui-tabs--vertical.sui-tabs--underline .sui-tab--active { border-right: 2px solid var(--sui-accent) }",
-  "themes/_baseline.css: .sui-list-item--selected { border-left: 2px solid var(--sui-accent) }",
   "themes/_baseline.css: .sui-tabs--boxed .sui-tab--active { border: 1px solid var(--sui-accent) }",
-  "themes/hud.css: .sui-list-item--selected { border-left: 2px solid var(--sui-accent) }",
   "themes/hud.css: .sui-tabs--boxed .sui-tab--active { border: 1px solid var(--sui-accent) }",
 ];
 
