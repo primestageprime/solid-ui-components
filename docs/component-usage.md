@@ -166,3 +166,190 @@ Decided 2026-12-21. Nothing has moved yet.
 **BoxedTabs**, 1 place
 
 - jtf-ui, `src/components/fortnight/FortnightReportBody.tsx`: Which asset of the vessel call
+
+## Drop-down pickers
+
+Scanned 2026-12-21 on the same eight main branches. goose-ui has none. Left out:
+demo pages, files nothing imports, and menus that only run actions (PopoverMenu).
+
+| Component | Pick one | Pick one by typing | Pick several | Run an action | All | Apps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Select | 24 | 0 | 4 | 0 | 28 | 4 |
+| Combobox | 0 | 5 | 10 | 1 | 16 | 2 |
+| Native select | 12 | 0 | 0 | 1 | 13 | 3 |
+| Dropdown | 10 | 0 | 0 | 2 | 12 | 2 |
+| CompactDropdown | 6 | 0 | 0 | 0 | 6 | 3 |
+| Hand-made | 3 | 0 | 2 | 0 | 5 | 2 |
+| MultiSelectFilter | 0 | 0 | 4 | 0 | 4 | 2 |
+| EllipsizedSubtleDropdown | 1 | 0 | 0 | 0 | 1 | 1 |
+| ScenarioComboBox | 1 | 0 | 0 | 0 | 1 | 1 |
+| TitleDropdown | 0 | 0 | 0 | 0 | 0 | 0 |
+| InlineSubtleDropdown | 0 | 0 | 0 | 0 | 0 | 0 |
+| **All** | 57 | 5 | 20 | 4 | 86 | 7 |
+
+"Native select" is the browser's `<select>`. "Hand-made" is the app's own markup.
+A Combobox behind an app's own wrapper is counted at each place the wrapper is used.
+
+### What stands out
+
+- EllipsizedSubtleDropdown, CompactDropdown, TitleDropdown and InlineSubtleDropdown
+  are one component (`Dropdown`) with a size and a style setting. No app uses the
+  last two directly. TitleDropdown is used inside ScenarioComboBox.
+- Dropdown and Select are two separate builds of the same job.
+- Every Dropdown variant changes width with the name it shows, so picking resizes
+  it. thorcasting-ui's compare pickers fix their width with their own CSS.
+- An open Dropdown list is as wide as its trigger, so long names wrap.
+- Select reports `null` when the reader picks the item that is already picked.
+- Dropdown has no prop for its accessible name. bookclub-ui passes `aria-label` in
+  two places and it is dropped.
+- Three places use a Dropdown or `<select>` to run an action and never show a value.
+
+### Where this is going
+
+Proposed 2026-12-21, not agreed. Nothing has moved.
+
+- One `Picker` for picking one item from a list. It replaces Dropdown, its four
+  variants, Select (one) and native selects. The theme decides the look, the place it
+  sits decides the size, and the caller passes only data and callbacks.
+- PopoverMenu for the three that run an action.
+- Combobox stays for typing. ScenarioComboBox stays and uses Picker inside.
+- Picking several is a separate review.
+
+### Pick one: places
+
+**Select**, 24 places
+
+- amygdala-ui, `src/components/filters/TimeRangeSelector.tsx`: Production timeframe
+- amygdala-ui, `src/components/nav/GroupSelector.tsx`: Asset group, in the app header
+- amygdala-ui, `src/pages/alarmLabV2/AssetTimeframePicker.tsx`: Asset
+- amygdala-ui, `src/pages/alarms-grid/AlarmsGridShell.tsx`: Sort alarm types
+- amygdala-ui, `src/pages/alarms-grid/AlarmsGridShell.tsx`: Sort assets
+- amygdala-ui, `src/pages/alarms-real/AlarmsRealLeftPane.tsx`: Alarm type
+- amygdala-ui, `src/pages/alarms-real/AlarmsRealLeftPane.tsx`: Asset
+- amygdala-ui, `src/routes/alarm-labs/index.tsx`: Alarm type
+- amygdala-ui, `src/routes/edge-pivot.tsx`: Row dimension
+- amygdala-ui, `src/routes/edge-pivot.tsx`: Column dimension
+- amygdala-ui, `src/routes/edge-pivot.tsx`: Time range
+- amygdala-ui, `src/routes/explorer.tsx`: Asset
+- amygdala-ui, `src/routes/explorer.tsx`: Alarm type
+- bookclub-ui, `src/components/ProfileCard.tsx`: Profile color
+- jtf-ui, `src/components/SettingsPanel.tsx`: Setting: date format
+- jtf-ui, `src/routes/vessel-calls.tsx`: Vessel call
+- jtf-ui, `src/routes/violations/explore.tsx`: Asset
+- jtf-ui, `src/routes/violations/explore.tsx`: Check
+- thorcasting-ui, `src/components/configForm/kindFields.tsx`: A config form's month
+- thorcasting-ui, `src/components/configForm/kindFields.tsx`: A config form choice
+- thorcasting-ui, `src/components/screens/payrollSimulator/roleChangeDialog.tsx`: A person's new role
+- thorcasting-ui, `src/components/screens/simpleContractBuilderScreen/addContractDialog.tsx`: Contract type
+- thorcasting-ui, `src/components/screens/simplefinAccountsControls.tsx`: An account's class
+- thorcasting-ui, `src/components/settings/teamMembersSection.tsx`: A member's role
+
+**Native select**, 12 places
+
+- amygdala-ui, `src/pages/causeReview/CauseReviewPage.tsx`: Filter: state
+- amygdala-ui, `src/pages/explore/lenses/patterns/PatternForm.tsx`: Entry comparison
+- amygdala-ui, `src/pages/explore/lenses/patterns/PatternForm.tsx`: Exit comparison
+- amygdala-ui, `src/pages/explore/lenses/pivot/PivotPicker.tsx`: Unit of a hold time
+- amygdala-ui, `src/pages/v2/FlashbackEdgePanel.tsx`: Filter: type
+- amygdala-ui, `src/pages/v2/FlashbackEdgePanel.tsx`: Filter: source
+- dside-ui, `src/components/design/brainstorm/FilterBar.tsx`: Filter: claimant
+- dside-ui, `src/components/design/brainstorm/FilterBar.tsx`: Sort the todo list
+- dside-ui, `src/components/members/MembersPanel.tsx`: A member's role
+- dside-ui, `src/components/SettingsModal.tsx`: Space to manage
+- dside-ui, `src/components/statementdetail/StatementWorkflowControls.tsx`: Workflow
+- thorcasting-ui, `src/components/settings/qboAdminSection.tsx`: QuickBooks environment
+
+**Dropdown**, 10 places
+
+- roundtuit-ui, `src/sections/hud/CreatePanel.tsx`: Project
+- roundtuit-ui, `src/sections/planning/ObligationModal.tsx`: Project
+- roundtuit-ui, `src/sections/planning/PlanningSection.tsx`: Project
+- roundtuit-ui, `src/sections/skills/SkillsSection.tsx`: Project
+- roundtuit-ui, `src/sections/threads/NewTopicForm.tsx`: Project
+- roundtuit-ui, `src/sections/threads/ReplyForm.tsx`: Kind of reply
+- roundtuit-ui, `src/sections/threads/TopicStatusPanel.tsx`: Project to move the topic to
+- thorcasting-ui, `src/components/screens/explorePane.tsx`: Lever to explore
+- thorcasting-ui, `src/components/settings/displayTab.tsx`: Setting: theme
+- thorcasting-ui, `src/components/settings/displayTab.tsx`: Setting: date format
+
+**CompactDropdown**, 6 places
+
+- bookclub-ui, `src/components/PendingMembers.tsx`: An invited member's role
+- bookclub-ui, `src/components/RosterTable.tsx`: A member's role
+- bookclub-ui, `src/routes/[club]/shelf/index.tsx`: Sort the shelf
+- diddit-ui, `src/components/hud2/ObligationsPane.tsx`: Client
+- thorcasting-ui, `src/components/scenarioStrip/pickCombos.tsx`: Scenarios to compare
+- thorcasting-ui, `src/lib/themeTuner/TunerHeader.tsx`: Saved theme to load
+
+**Hand-made**, 3 places
+
+- amygdala-ui, `src/components/nav/GroupSelector.tsx`: Phone: asset group, in a bottom sheet
+- amygdala-ui, `src/components/nav/MobileTimeSelector.tsx`: Phone: time range, in a bottom sheet
+- dside-ui, `src/components/DesignNav.tsx`: Space, in the app header
+
+**EllipsizedSubtleDropdown**, 1 place
+
+- thorcasting-ui, `src/components/CompanySwitcher.tsx`: Company, in the app header
+
+**ScenarioComboBox**, 1 place
+
+- thorcasting-ui, `src/components/ScenarioChips.tsx`: Scenario to work on; also saves, resets and renames it
+
+### Pick one by typing: places
+
+**Combobox**, 5 places
+
+- amygdala-ui, `src/pages/alarmLabV2/AddToLabControls.tsx`: Test case, or a new one
+- amygdala-ui, `src/pages/explore/lenses/patterns/PatternForm.tsx`: Pattern's metric
+- thorcasting-ui, `src/components/configForm/refFields.tsx`: A config form's payee or account
+- thorcasting-ui, `src/components/roles/rolePicker.tsx`: A person's role, or a new one
+- thorcasting-ui, `src/components/screens/configure/personField.tsx`: A person, or a new one
+
+### Pick several: places
+
+**Select**, 4 places
+
+- amygdala-ui, `src/pages/alarmLabV2/AdditionalMetricsSection.tsx`: Extra metrics
+- amygdala-ui, `src/pages/assets/AssetsPage.tsx`: Assets to show
+- amygdala-ui, `src/pages/v2/Dashboard.tsx`: Assets to show
+- amygdala-ui, `src/pages/v2/Dashboard.tsx`: Alarm types to show
+
+**Combobox**, 10 places
+
+- amygdala-ui, `src/pages/data-quality/DataQualityFilters.tsx`: Filter: assets
+- amygdala-ui, `src/pages/data-quality/DataQualityFilters.tsx`: Filter: alarm types
+- amygdala-ui, `src/pages/explore/lenses/patterns/PatternForm.tsx`: Pattern form list
+- amygdala-ui, `src/pages/explore/lenses/patterns/PatternForm.tsx`: Pattern form list
+- amygdala-ui, `src/pages/explore/lenses/patterns/PatternsPicker.tsx`: Assets
+- amygdala-ui, `src/pages/explore/lenses/pivot/PivotPicker.tsx`: Assets
+- amygdala-ui, `src/pages/explore/lenses/timeframes/TimeframesPicker.tsx`: Assets
+- amygdala-ui, `src/routes/edge-pivot.tsx`: Alarm types
+- amygdala-ui, `src/routes/edge-pivot.tsx`: Assets
+- amygdala-ui, `src/routes/explorer.tsx`: Metrics
+
+**Hand-made**, 2 places
+
+- amygdala-ui, `src/pages/data-quality/FiltersDisclosure.tsx`: Phone: assets
+- amygdala-ui, `src/pages/data-quality/FiltersDisclosure.tsx`: Phone: alarm types
+
+**MultiSelectFilter**, 4 places
+
+- amygdala-ui, `src/pages/alarms-grid/AlarmsGridShell.tsx`: Filter: alarm types
+- amygdala-ui, `src/pages/alarms/AlarmsLeftPane.tsx`: Filter: alarm types
+- amygdala-ui, `src/pages/alarms/AlarmsLeftPane.tsx`: Filter: assets
+- thorcasting-ui, `src/components/builder/capex/assetCard.tsx`: Contract types that use an asset
+
+### Run an action: places
+
+**Combobox**, 1 place
+
+- thorcasting-ui, `src/components/screens/import/TriageTab.tsx`: Put the import row in a group, or a new one
+
+**Native select**, 1 place
+
+- dside-ui, `src/components/design/brainstorm/FilterBar.tsx`: Assign the selected items to someone
+
+**Dropdown**, 2 places
+
+- roundtuit-ui, `src/sections/planning/ObligationModal.tsx`: Add a person to the obligation
+- roundtuit-ui, `src/sections/planning/PinControl.tsx`: Pin the obligation to a time slot
