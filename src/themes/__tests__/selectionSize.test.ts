@@ -95,8 +95,6 @@ const TO_FIX: readonly string[] = [
   "components/Layout/Layout.css: .app-nav-link--active { font-weight: 500 }",
   "components/MultiSelectFilter/MultiSelectFilter.css: .sui-msf__chip--active { font-weight: 500 }",
   "components/MultiSelectFilter/MultiSelectFilter.css: .sui-msf__menu-item--active { font-weight: 500 }",
-  "components/Navigation/NavLink.css: .nav-link--active { font-weight: 600 }",
-  "components/PopoverMenu/PopoverMenu.css: .sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active { font-weight: 600 }",
   "components/SegmentedInput/SegmentedInput.css: .sui-segmented__segment--selected { font-weight: 600 }",
   "components/SegmentedInput/SegmentedInput.css: .sui-segmented__segment--selected:hover { font-weight: 600 }",
   "components/Tabs/Tabs.css: .sui-tabs--vertical.sui-tabs--underline .sui-tab--active { border-right: 2px solid var(--sui-accent) }",
