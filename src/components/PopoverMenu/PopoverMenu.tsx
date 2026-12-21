@@ -46,6 +46,13 @@ export interface PopoverMenuItem<Id extends string = string> {
   disabled?: boolean;
   /** A muted second line under the label, e.g. the reason a row is off. */
   description?: string;
+  /**
+   * The row is a real link to this address (`<a href role="menuitem">`), so a
+   * middle-click or "open in new tab" works, and a client-side router's link
+   * delegation sees a plain click. Following the link IS the choice: the menu
+   * closes and `onSelect` does not run. A disabled row carries no `href`.
+   */
+  href?: string;
 }
 
 export interface PopoverMenuProps<Id extends string = string> {
@@ -116,6 +123,23 @@ const itemClass = (active: boolean | undefined, disabled?: boolean): string =>
     ...(active === true ? ["sui-popover-menu__item--active"] : []),
     ...(disabled === true ? ["sui-popover-menu__item--disabled"] : []),
   ]);
+
+/** What a row shows: its icon, its label, its muted second line. */
+const ItemFace = <Id extends string>(props: { item: PopoverMenuItem<Id> }) => (
+  <>
+    <Show when={props.item.icon}>
+      <span class="sui-popover-menu__item-icon">
+        <InlineIcon name={props.item.icon!} size="sm" />
+      </span>
+    </Show>
+    <span class="sui-popover-menu__item-label">
+      {props.item.label}
+      <Show when={props.item.description}>
+        <span class="sui-popover-menu__item-description">{props.item.description}</span>
+      </Show>
+    </span>
+  </>
+);
 
 /** Pixel size matching the matching Icon size class. */
 const ICON_SIZE_PX: Record<"xs" | "sm" | "md" | "lg" | "xl", number> = {
@@ -352,6 +376,9 @@ export const PopoverMenu = <Id extends string = string>(
                     {heading}
                   </li>
                 </Show>
+                <Show
+                  when={item.disabled !== true && item.href}
+                  fallback={
                 <li
                   class={itemClass(item.active, item.disabled)}
                   aria-current={item.active === true ? "true" : undefined}
@@ -369,18 +396,32 @@ export const PopoverMenu = <Id extends string = string>(
                     } else handleItemNav(e);
                   }}
                 >
-                  <Show when={item.icon}>
-                    <span class="sui-popover-menu__item-icon">
-                      <InlineIcon name={item.icon!} size="sm" />
-                    </span>
-                  </Show>
-                  <span class="sui-popover-menu__item-label">
-                    {item.label}
-                    <Show when={item.description}>
-                      <span class="sui-popover-menu__item-description">{item.description}</span>
-                    </Show>
-                  </span>
+                  <ItemFace item={item} />
                 </li>
+                  }
+                >
+                  {(href) => (
+                    <li role="none">
+                      <a
+                        class={`${itemClass(item.active)} sui-popover-menu__item--link`}
+                        href={href()}
+                        aria-current={item.active === true ? "page" : undefined}
+                        role="menuitem"
+                        tabIndex={0}
+                        onClick={closeToTrigger}
+                        onKeyDown={(e) => {
+                          // Enter follows a link by itself; Space does not.
+                          if (e.key === " ") {
+                            e.preventDefault();
+                            e.currentTarget.click();
+                          } else handleItemNav(e);
+                        }}
+                      >
+                        <ItemFace item={item} />
+                      </a>
+                    </li>
+                  )}
+                </Show>
                 </>
               )}
             </For>
