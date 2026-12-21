@@ -6,10 +6,11 @@
    ============================================ */
 
 /* A flex box fills a block or a stretched column, and hugs in a row. So the
-   place decides, with no prop and no marker. */
+   place decides, with no prop and no marker. In a crowded row it gives up
+   width, but keeps room for the start of a name and the arrow. */
 .sui-picker {
   display: flex;
-  min-width: 0;
+  min-width: 96px;
   max-width: 100%;
 }
 
