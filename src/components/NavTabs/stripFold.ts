@@ -2,10 +2,10 @@
 // NavTabs' measuring — a hook (Depth 0). It reads the DOM, asks `navFold`, and
 // says which keys show in the strip and which are in the menu.
 //
-// Same method as Tabs: put every tab back, measure, fold, all in one frame, so
-// the browser never paints the unfolded strip. One difference: the menu's list
-// changes only when a fold settles, so the menu's trigger stays mounted (and
-// keeps focus) while the strip measures.
+// Same method as Tabs: put every tab back, measure, fold, all before the next
+// paint, so the reader never sees the unfolded strip. One difference: the
+// menu's list changes only when a fold settles, so the menu's trigger stays
+// mounted (and keeps focus) while the strip measures.
 // ============================================
 import {
   type Accessor,
@@ -15,7 +15,6 @@ import {
   onCleanup,
   onMount,
 } from "solid-js";
-import { isServer } from "solid-js/web";
 import { filter, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { navFold } from "./fold";
@@ -106,20 +105,21 @@ export function createStripFold(
     setOverflow(next.overflow);
   };
 
-  let frame: number | undefined;
-  const cancel = () => {
-    if (frame !== undefined) cancelAnimationFrame(frame);
-    frame = undefined;
-  };
+  // A microtask runs after the current update reaches the DOM and before the
+  // browser paints. Unlike an animation frame, it also runs in a hidden tab.
+  let queued = false;
+  let gone = false;
   const schedule = () => {
-    if (isServer) return;
-    cancel();
-    frame = requestAnimationFrame(() => {
-      frame = undefined;
-      measure();
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      if (!gone) measure();
     });
   };
-  onCleanup(cancel);
+  onCleanup(() => {
+    gone = true;
+  });
 
   createEffect(
     on(
@@ -133,7 +133,7 @@ export function createStripFold(
   );
 
   onMount(() => {
-    // Every tab is in the strip at mount, so the first fold needs no frame.
+    // Every tab is in the strip at mount, so the first fold can run now.
     measure();
     // A web font changes every label's width when it loads.
     document.fonts?.ready.then(schedule);
@@ -148,7 +148,7 @@ export function createStripFold(
     }
   });
 
-  /** A key the app has since removed is not drawn while a frame is pending. */
+  /** A key the app has since removed is not drawn while a measure is pending. */
   const known = (keys: string[]): string[] => {
     const live = new Set(state().keys);
     return filter((k: string) => live.has(k), keys);

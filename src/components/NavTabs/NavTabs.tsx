@@ -134,24 +134,27 @@ const PageTabLink = (props: { page: PageTab; current: boolean }) => {
       <Hint text={props.page.hint} />
     </a>
   );
+  // The tab is the tooltip's own trigger, so keyboard focus shows the reason
+  // too. It has no address, so it is not an <a>, and it keeps its tab stop.
+  const disabledTab = (trigger: JSX.HTMLAttributes<HTMLSpanElement>) => (
+    // biome-ignore lint/a11y/useSemanticElements: an <a> with no href has no link role
+    <span
+      {...trigger}
+      class="sui-nav-tab sui-nav-tab--disabled"
+      role="link"
+      aria-disabled="true"
+      aria-current={props.current ? "page" : undefined}
+      aria-label={`${props.page.label}. ${props.page.disabledReason}`}
+      tabIndex={0}
+    />
+  );
   return (
     <>
       <Show when={props.page.disabledReason} fallback={link()}>
         {(reason) => (
-          <Tooltip content={reason} triggerAs="span">
-            {/* No href, so it is no link. It keeps a tab stop, so the
-                keyboard reaches the reason. */}
-            <a
-              class="sui-nav-tab sui-nav-tab--disabled"
-              role="link"
-              aria-disabled="true"
-              aria-current={props.current ? "page" : undefined}
-              aria-label={`${props.page.label}. ${reason()}`}
-              tabIndex={0}
-            >
-              {props.page.label}
-              <Hint text={props.page.hint} />
-            </a>
+          <Tooltip content={reason} triggerAs={disabledTab}>
+            {props.page.label}
+            <Hint text={props.page.hint} />
           </Tooltip>
         )}
       </Show>

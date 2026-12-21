@@ -89,6 +89,14 @@ describe("NavTabs to pages", () => {
     expect([link.getAttribute("href"), link.getAttribute("aria-disabled"), link.tabIndex]).toEqual([null, "true", 0]);
   });
 
+  it("keyboard focus on a disabled page shows the reason", async () => {
+    const items = [PAGES[0], { ...PAGES[1], disabledReason: "Set a balance first" }];
+    render(() => <NavTabs to="pages" label="Pages" items={items} current="/dashboard" />);
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    screen.getByRole("link", { name: /Briefing/ }).focus();
+    expect((await screen.findByRole("tooltip")).textContent).toContain("Set a balance first");
+  });
+
   it("a menu-only page is a link in the menu, and shows in the strip while current", () => {
     const [current, setCurrent] = createSignal("/dashboard");
     const items = PAGES.map((p, i) => (i === 1 ? { ...p, menuOnly: true } : p));
