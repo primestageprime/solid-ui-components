@@ -899,6 +899,9 @@ bundle is ruined anyway. That is what this script is for.
   exports appear on neither side — so removing an export that production still
   imports passes cleanly. See dside `sui` 12565 for the gate that would catch
   it.
+- **`docs/component-usage.md` says what each use is FOR.** One section per job
+  (navigation tabs first): which components our apps use for it, how often and
+  where. Read it before you add a component that does a listed job.
 - **Shared checkout.** Several agents share one working tree and one index, so
   every rule here follows from *HEAD and the index may not be yours*. Stage only
   files you touched; never `git add -A`. Never `--amend` (HEAD may be another
