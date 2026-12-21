@@ -10,5 +10,15 @@
 - **A selected `MultiSelectFilter` chip is readable in every theme.** Its text
   used a colour name that no theme defines, so Material 3 light showed dark
   text on dark purple (2.92:1). It now takes `--sui-on-accent`, and its hover
-  fill takes `--sui-accent-dim`. In bronze the chip takes the primary button's
-  deeper fill.
+  fill takes `--sui-accent-dim`.
+- **Selected text in bronze clears 4.5:1.** Selected `MultiSelectFilter`
+  chips, `SegmentedControl` and `SegmentedInput` segments, `FilterBar`
+  lozenges and the `ScrubChart` y-axis switch fill with the new optional token
+  `--sui-accent-fill`, which bronze sets to its primary button's deeper red.
+  Bronze also sets `--sui-on-success`, so its green segment has a white label.
+- **`FilterBar` is readable in every theme.** Its lozenges, search box and menu
+  hover used names that no theme defines, so light themes showed near-black
+  boxes under dark text. The `MultiSelectFilter` menu hover had the same fault.
+- **A test rejects a new undefined `--sui-*` name in component CSS**
+  (`src/themes/__tests__/undefinedTokens.test.ts`). It lists the wrong names
+  that remain.
