@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { PickerShowcase } from "./showcases/picker";
 import { NavTabsShowcase } from "./showcases/nav-tabs";
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
 import { LayoutStructureShowcase } from "./showcases/layout-structure";
@@ -1798,6 +1799,12 @@ const items: Item[] = [
     id: "nav-tabs",
     label: "NavTabs",
     component: NavTabsShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "picker",
+    label: "Picker",
+    component: PickerShowcase,
     tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

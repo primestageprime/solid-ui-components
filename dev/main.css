@@ -3286,3 +3286,14 @@ th:has(.tf-th-center) .hud-table__header-content {
 }
 .nav-tabs-demo[data-room="520"] { width: 520px; }
 .nav-tabs-demo[data-room="300"] { width: 300px; }
+
+/* Picker showcase — scaffolded by npm run new:component. One frame per place. */
+.picker-demo {
+  box-sizing: border-box;
+  margin-block: 8px 16px;
+  border: 1px dashed var(--sui-border);
+}
+.picker-demo[data-place="form"] { width: 360px; padding: 16px; }
+.picker-demo[data-place="toolbar"] { padding: 8px; }
+/* The modal's body is taller than its room, so it scrolls. */
+.picker-demo-tall { height: 700px; }
