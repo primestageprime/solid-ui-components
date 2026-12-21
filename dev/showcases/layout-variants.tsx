@@ -5,7 +5,7 @@
 // names the arrangement it wants. That only works if the names are legible, and
 // a name is legible once you have seen what it does. This gallery is that
 // reference â one frame per variant, each holding the same neutral children.
-import { type Component, type JSX, For } from "solid-js";
+import { type Component, type JSX, For, createSignal } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
   // rows
@@ -563,6 +563,21 @@ const Group: Component<{ title: string; specs: VariantSpec[] }> = (props) => (
   </ContentStack>
 );
 
+const AppNavLinks: Component = () => {
+  const [page, setPage] = createSignal("Vessel Calls");
+  return (
+    <ClusterRow>
+      <For each={["Vessel Calls", "Reports", "Tools"]}>
+        {(name) => (
+          <AppNavLink active={page() === name} onClick={() => setPage(name)}>
+            {name}
+          </AppNavLink>
+        )}
+      </For>
+    </ClusterRow>
+  );
+};
+
 export const LayoutVariantsShowcase: Component = () => (
   <div class="component-section component-section--full">
     <h2>Layout Variants â Primitive (Depth 0)</h2>
@@ -605,11 +620,7 @@ export const LayoutVariantsShowcase: Component = () => (
       </TextSublabel>
       <div class="layout-demo-frame">
         <CompactAppHeader>
-          <ClusterRow>
-            <AppNavLink active>Vessel Calls</AppNavLink>
-            <AppNavLink>Reports</AppNavLink>
-            <AppNavLink>Tools</AppNavLink>
-          </ClusterRow>
+          <AppNavLinks />
         </CompactAppHeader>
       </div>
       <div class="layout-demo-frame">

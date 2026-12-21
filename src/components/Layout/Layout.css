@@ -361,10 +361,11 @@
   background: var(--sui-bg-secondary);
 }
 
+/* Marked by its outline, fill and ink. The weight stays, so its size does. */
 .app-nav-link--active {
   background: var(--sui-bg-elevated);
+  border-color: var(--sui-accent);
   color: var(--sui-text-primary, inherit);
-  font-weight: 500;
 }
 
 /* SidebarPanel — flexible-width sidebar with edge delineation + internal scroll. */
