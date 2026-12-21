@@ -66,6 +66,12 @@ body {
      the primary button below uses --sui-accent-dim as its fill. */
   --sui-on-accent: #ffffff;
   --sui-on-warning: #ffffff;
+  /* The accent as a GROUND under that white label: selected chips, segments and
+     filter lozenges. It is the primary button's fill (white = 5.90:1). A theme
+     whose accent already carries its label leaves both of these out. */
+  --sui-accent-fill: var(--sui-accent-dim);
+  --sui-accent-fill-hover: #8b442b;
+  --sui-on-success: #ffffff;
 
   /* ---- Semantic ---- */
   /* Deepened from #a8443a so danger stays >= 4.6:1 as text on its own 15% wash. */
@@ -227,17 +233,6 @@ body {
   background: #8b442b;
   border-color: #8b442b;
   color: var(--sui-on-accent, #ffffff);
-}
-
-/* A selected filter chip is an accent fill with a white label too, so it takes
-   the same two fills as the primary button. */
-.sui-msf .sui-msf__chip--active {
-  background: var(--sui-accent-dim);
-  border-color: var(--sui-accent-dim);
-}
-.sui-msf .sui-msf__chip--active:hover {
-  background: #8b442b;
-  border-color: #8b442b;
 }
 
 /* The baseline's 90%-warning hover LIGHTENS the fill against a bone page,
