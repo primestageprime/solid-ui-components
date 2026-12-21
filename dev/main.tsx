@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
 import { LayoutStructureShowcase } from "./showcases/layout-structure";
 import { DivisionCardShowcase } from "./showcases/division-card";
@@ -1792,6 +1793,12 @@ const items: Item[] = [
     label: "DivisionCard",
     component: DivisionCardShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "top-bar-actions",
+    label: "TopBarActions",
+    component: TopBarActionsShowcase,
+    tags: ["depth:4"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
