@@ -1,14 +1,15 @@
 // ============================================
 // TopBarActions — Composite (Depth 4)
 // Tags: shows:button, shows:menu, shows:badge, shows:avatar, shows:icon, does:click, does:toggle, data:events, data:enum, role:header, role:toolbar
-// Owns zero CSS files and zero inline style={}. Composes FillEndClusterRow
+// Owns zero CSS files and zero inline style={}. Composes HugClusterRow
 // (Layout), NotificationCenter, BarTooltipIconButton twice, and BarUserMenu.
 //
 // The actions at the end of an app's top bar: the bell, the light/dark switch,
 // Settings, and the account menu. The call site passes data and callbacks only.
 //
-// SIZE: the component fills its slot on both axes. Its buttons sit at the
-// slot's inline end and vertical middle, and it adds no padding.
+// SIZE: the component's box is exactly its buttons and the gaps between them.
+// It adds no padding or margin, and no parent stretches or shrinks it. The bar
+// places it: at the right end, centred vertically.
 //
 // ONE BUTTON: every button takes its box, radius, ink and open look from the
 // shared bar button (src/internal/style/barButton.css). No state changes a box.
@@ -19,7 +20,7 @@
 // its name says the same. It reports the wanted mode. The app owns the theme.
 // ============================================
 import { type Component, Show } from "solid-js";
-import { FillEndClusterRow } from "../Layout/variants";
+import { HugClusterRow } from "../Layout/variants";
 import {
   NotificationCenter,
   type NotificationCenterProps,
@@ -62,7 +63,7 @@ const MODE_SWITCH: Record<
 export const TopBarActions: Component<TopBarActionsProps> = (props) => {
   const modeSwitch = () => MODE_SWITCH[props.mode];
   return (
-    <FillEndClusterRow>
+    <HugClusterRow>
       <Show when={props.notifications}>
         {(notifications) => <NotificationCenter {...notifications()} />}
       </Show>
@@ -81,6 +82,6 @@ export const TopBarActions: Component<TopBarActionsProps> = (props) => {
         onSignIn={() => props.onSignIn()}
         onSignOut={() => props.onSignOut()}
       />
-    </FillEndClusterRow>
+    </HugClusterRow>
   );
 };

@@ -47,6 +47,20 @@ describe("TopBarActions", () => {
     ]);
   });
 
+  it("shrink-wraps its buttons: no parent stretches or shrinks it", () => {
+    const { container } = setup();
+    const { width, height, flex, margin, padding } = (
+      container.firstElementChild as HTMLElement
+    ).style;
+    expect({ width, height, margin, padding }).toEqual({
+      width: "fit-content",
+      height: "fit-content",
+      margin: "",
+      padding: "",
+    });
+    expect(flex).toMatch(/^(none|0 0 auto)$/);
+  });
+
   it("gives every button the shared bar button class", () => {
     setup({ notifications: { items: [] } });
     const shared = screen

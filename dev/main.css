@@ -3279,21 +3279,19 @@ th:has(.tf-th-center) .hud-table__header-content {
 .layout-head { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .layout-frame > .stack .layout-box:not([data-tall]) { flex: 0 0 auto; height: 48px; }
 
-/* TopBarActions showcase: a 56px bar with the slot at its end. The outline is
-   drawn outside the box, so it takes no room from the component. */
+/* TopBarActions showcase: a 56px bar. The outline marks the component's own
+   box and takes no room from it. */
 .top-bar-actions-demo {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
   height: 56px;
   margin-bottom: 16px;
   background: var(--sui-bg-secondary);
 }
-.top-bar-actions-demo__slot {
-  width: 320px;
-  height: 100%;
+.top-bar-actions-demo [data-slot="end"] > * {
   outline: 1px dashed var(--sui-text-muted);
-  outline-offset: -1px;
 }
-.top-bar-actions-demo__slot--narrow {
+.top-bar-actions-demo--narrow {
   width: 200px;
+  margin-inline-start: auto;
 }

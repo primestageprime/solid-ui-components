@@ -1,13 +1,16 @@
 // TopBarActions — the actions at the end of an app's top bar. Each case is a
-// 56px bar. The dashed outline is the slot that the component fills.
-import { type Component, createSignal, type JSX } from "solid-js";
+// 56px bar. The dashed outline is the component itself.
+import { type Component, createSignal, type JSX, Show } from "solid-js";
 import {
   TopBarActions,
   type ColorMode,
 } from "../../src/components/TopBarActions";
 import type { NotificationItem } from "../../src/components/NotificationCenter";
 import type { UserMenuUser } from "../../src/components/UserMenu";
-import { MutedBody, SectionTitle } from "../../src/components/Text";
+import { GrowBox } from "../../src/components/Layout";
+import { OverflowNav, type OverflowNavItem } from "../../src/components/OverflowNav";
+import { ThreeSlotRow } from "../../src/components/ThreeSlotRow";
+import { MutedBody, PageTitle, SectionTitle } from "../../src/components/Text";
 
 const USER: UserMenuUser = { name: "Sam Rivera", email: "sam@example.com" };
 
@@ -16,17 +19,35 @@ const ITEMS: NotificationItem[] = [
   { id: "rate", title: "Rate needs a review", when: "1d", tone: "warning", read: true },
 ];
 
-/** A 56px bar with the slot at its end. `narrow` gives the slot 200px. */
+const NAV: OverflowNavItem[] = [
+  { id: "briefing", label: "Briefing" },
+  { id: "scenarios", label: "Scenarios" },
+  { id: "timeline", label: "Timeline", active: true },
+];
+
+/** A 56px top bar: brand, nav, then the actions in the end slot, which is as
+ *  wide as the actions. `narrow` is a 200px bar with the actions only. */
 const Bar: Component<{ id: string; narrow?: boolean; children: JSX.Element }> = (
   props,
 ) => (
-  <div class="top-bar-actions-demo" data-case={props.id}>
-    <div
-      class="top-bar-actions-demo__slot"
-      classList={{ "top-bar-actions-demo__slot--narrow": props.narrow }}
-    >
-      {props.children}
-    </div>
+  <div
+    class="top-bar-actions-demo"
+    classList={{ "top-bar-actions-demo--narrow": props.narrow }}
+    data-case={props.id}
+  >
+    <GrowBox>
+      <ThreeSlotRow
+        start={props.narrow ? undefined : <PageTitle>Thorcasting</PageTitle>}
+        center={
+          <Show when={!props.narrow}>
+            <GrowBox>
+              <OverflowNav items={NAV} />
+            </GrowBox>
+          </Show>
+        }
+        end={props.children}
+      />
+    </GrowBox>
   </div>
 );
 
@@ -67,7 +88,8 @@ export const TopBarActionsShowcase: Component = () => {
         <SectionTitle>TopBarActions</SectionTitle>
         <MutedBody>
           The bell, the light/dark switch, Settings and the account menu. The
-          component fills its slot (dashed) and packs its buttons at the end.
+          component (dashed) is exactly as big as its buttons. The bar places it
+          at the end.
         </MutedBody>
         <Bar id="live">
           <TopBarActions
@@ -111,8 +133,8 @@ export const TopBarActionsShowcase: Component = () => {
       </div>
 
       <div class="example-group">
-        <SectionTitle>Narrow slot (200px)</SectionTitle>
-        <MutedBody>The Timeline page's slot. The buttons keep their size.</MutedBody>
+        <SectionTitle>Narrow bar (200px)</SectionTitle>
+        <MutedBody>The width of the Timeline page's old slot. The buttons keep their size.</MutedBody>
         <Bar id="narrow" narrow>
           <TopBarActions
             notifications={notifications()}

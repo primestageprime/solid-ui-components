@@ -1626,18 +1626,16 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
   gap: "xs",
 });
 
-/** FillEndClusterRow — an `EndClusterRow` that FILLS its slot on both axes
- *  (`width:100%; height:100%`), with the sm gap. The cluster sits at the slot's
- *  inline end and at its vertical middle, whatever the slot's size, and adds no
- *  padding. `justify`/`align` place children and `height:100%` claims the room,
- *  as `FillStretchRow` does. The root of `TopBarActions` (owner, 2026-12-21:
- *  "the entire actions bar should be right justified"). */
-export const FillEndClusterRow: Component<RowDataProps> = createRow({
-  justify: "end",
+/** HugClusterRow — a `ClusterRow` whose box is exactly its children and the sm
+ *  gaps between them, on both axes (`fit-content`, `flex:none`). No parent
+ *  stretches or shrinks it, and it adds no margin: placing it is the parent's
+ *  job. `ClusterRow` fills a block parent's width and a flex parent's height.
+ *  The root of `TopBarActions` (owner, 2026-12-21: "The actions bar should
+ *  probably shrink wrap its actions"). */
+export const HugClusterRow: Component<RowDataProps> = createRow({
   align: "center",
   gap: "sm",
-  fill: true,
-  style: { height: "100%", "min-height": "0" },
+  style: { width: "fit-content", height: "fit-content", flex: "none" },
 });
 
 /** FlagLineRow — ONE line of a stated 20px height, centred, never wider than
