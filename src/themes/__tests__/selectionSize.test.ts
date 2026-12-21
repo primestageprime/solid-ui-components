@@ -9,8 +9,8 @@
  * a mark in `content`. A value that a resting rule in the same file also gives
  * that element is not a change.
  *
- * DELIBERATE holds the ones with a reason. TO_FIX holds what was there when the
- * rule was written. A new entry fails: hold the room in both states, or add it
+ * DELIBERATE holds the ones with a reason. RETIRING holds the tab looks that
+ * NavTabs replaces. A new entry fails: hold the room in both states, or add it
  * to DELIBERATE with its reason. A fixed entry fails too, until it leaves.
  *
  * It cannot see a mark that a component adds in its markup, and it does not
@@ -66,7 +66,6 @@ const DELIBERATE: readonly string[] = [
   "components/Table/Table.css: .hud-table__checkbox input:checked + .hud-table__checkbox-indicator::after { border: solid var(--sui-bg-deep) }",
   "components/Table/statusCells.css: .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after { border-width: 0 2px 2px 0 }",
   "components/Table/statusCells.css: .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after { border: solid var(--sui-bg-deep) }",
-  // The theme asks for this mark (Material 3's "✓").
   // The tab has a fixed height, so its size holds. The open one rises to join its tray.
   "components/FolderTab/FolderTab.css: .sui-folder-tab--opens-up.sui-folder-tab--active { border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color) }",
   // Equal by arithmetic: a 3px border and 3px less padding.
@@ -86,7 +85,8 @@ const DELIBERATE: readonly string[] = [
   "components/MonthOfYearPicker/MonthOfYearPicker.css: .sui-moy-picker__cell--selected:hover { font-weight: 600 }",
 ];
 
-const TO_FIX: readonly string[] = [
+const RETIRING: readonly string[] = [
+  // NavTabs replaces UnderlineTabs and BoxedTabs, so their size change stays until they go.
   "components/Tabs/Tabs.css: .sui-tabs--vertical.sui-tabs--underline .sui-tab--active { border-right: 2px solid var(--sui-accent) }",
   "themes/_baseline.css: .sui-tabs--boxed .sui-tab--active { border: 1px solid var(--sui-accent) }",
   "themes/hud.css: .sui-tabs--boxed .sui-tab--active { border: 1px solid var(--sui-accent) }",
@@ -99,7 +99,7 @@ describe("selecting something must not change its size", () => {
         (f) => `${relative(SRC, file)}: ${f}`,
       ),
     );
-    expect([...new Set(found)].sort()).toEqual([...DELIBERATE, ...TO_FIX].sort());
+    expect([...new Set(found)].sort()).toEqual([...DELIBERATE, ...RETIRING].sort());
   });
 
   it("sees a bolder selected label, and not one whose weight is the resting one", () => {
