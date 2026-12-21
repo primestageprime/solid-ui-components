@@ -67,6 +67,10 @@
   color: var(--sui-accent);
 }
 
+/* Selecting a tab must not change its size (STYLE_GUIDE.md § Quality Checks):
+   the weight is the theme's in both states, and the line is there, unseen, at
+   rest. The weight is stated here because PopoverMenu's own active trigger is
+   bolder. */
 .sui-nav-tab[aria-current="page"],
 .sui-nav-tab[aria-selected="true"],
 .sui-nav-tabs .sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active,
@@ -75,7 +79,7 @@
   border-bottom-color: var(--sui-accent);
   background: var(--sui-nav-active-bg, transparent);
   color: var(--sui-nav-active-ink, var(--sui-accent));
-  font-weight: 600;
+  font-weight: var(--sui-nav-weight, 400);
 }
 
 .sui-nav-tab:focus-visible,
