@@ -99,6 +99,8 @@ summarizes.
   `bundle-budget`, and `build` individually, unpiped.
 - Never `npm run build` in the live checkout — it wedges the shared Vite
   cache under a running dev server.
+- Selecting an item must not change its size: measure it in every theme as
+  your final pass (`STYLE_GUIDE.md` § *Selecting something must not change its size*).
 - `execution-coverage` is unmeasurable after a red vitest run.
 - `preview_start({name})` resolves `.claude/launch.json` from your
   **primary working directory**. In a SUI worktree that's SUI's
