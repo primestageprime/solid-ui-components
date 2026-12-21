@@ -43,6 +43,8 @@
      gapped track (2026-12-18: the light gap round the handle covered the
      whisker and the caret), a stated departure from M3. */
   --sui-pay-slider-gap: 0px;
+  /* The width of a whisker end tick. */
+  --sui-pay-slider-tick: 2px;
   --sui-pay-slider-fill: var(--sui-primary, var(--sui-accent));
   /* A container may set --sui-pay-slider-rest-on when its own fill is the
      secondary container (a changed PayRow), so the rest stays visible. */
@@ -159,7 +161,7 @@
 .sui-pay-slider__stop {
   position: absolute;
   top: 50%;
-  width: 2px;
+  width: var(--sui-pay-slider-tick);
   height: 10px;
   border-radius: 1px;
   background: var(--sui-pay-slider-mark);
@@ -190,7 +192,13 @@
     var(--sui-on-primary, #fff) var(--at),
     var(--sui-pay-slider-mark) var(--at)
   );
-  clip-path: inset(0 calc(100% - var(--hi)) 0 var(--lo));
+  /* The line runs only between the ticks' INNER edges (owner, 2026-12-21:
+     it showed through the ticks and a few pixels past the ends). Under a
+     tick, two 0.75-opacity layers stacked into a darker stripe. */
+  clip-path: inset(
+    0 calc(100% - var(--hi) + var(--sui-pay-slider-tick)) 0
+      calc(var(--lo) + var(--sui-pay-slider-tick))
+  );
   opacity: 0.75;
   pointer-events: none;
   z-index: 1;
