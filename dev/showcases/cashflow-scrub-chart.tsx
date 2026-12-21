@@ -2,6 +2,7 @@ import { type Component, createMemo, createSignal } from "solid-js";
 import {
   CashflowScrubChart,
   type CashflowCell,
+  FillCashflowScrubChart,
 } from "../../src/components/CashflowScrubChart";
 import { dailyCells } from "../../src/components/DateAxis";
 import type { ScrubChartYScaleMode } from "../../src/components/ScrubChart";
@@ -149,6 +150,9 @@ export const CashflowScrubChartShowcase: Component = () => {
   const [yScaleMode, setYScaleMode] =
     createSignal<ScrubChartYScaleMode>("visible");
   const [expandSelectedIdx, setExpandSelectedIdx] = createSignal(
+    Math.max(0, todayIndex),
+  );
+  const [fillSelectedIdx, setFillSelectedIdx] = createSignal(
     Math.max(0, todayIndex),
   );
   const [chartExpanded, setChartExpanded] = createSignal(false);
@@ -996,6 +1000,23 @@ export const CashflowScrubChartShowcase: Component = () => {
             ? "minimized — the bar holds the closing balance, and the plus brings the chart back."
             : "open — the frame and the ribbon are up, and the minus folds them to one line."}
         </MutedBody>
+      </div>
+
+      <div class="example-group">
+        <h3>FillCashflowScrubChart &mdash; grows to its container</h3>
+        <p class="text-meta">
+          The height is curried in, so the call site passes data and callbacks
+          only. The container here is 480px tall, and the chart fills it. The
+          container must have a definite height.
+        </p>
+        <div class="cashflow-scrub-chart-demo__fill-box">
+          <FillCashflowScrubChart
+            cells={cells}
+            selected={fillSelectedIdx()}
+            onScrub={(i) => setFillSelectedIdx(i)}
+            today={PINNED_TODAY}
+          />
+        </div>
       </div>
 
       <div class="example-group">
