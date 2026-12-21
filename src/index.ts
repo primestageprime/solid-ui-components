@@ -443,3 +443,4 @@ export type { Treatment, TreatmentToken } from "./themes/treatment";
 export * from "./components/RegionGrid";
 export * from "./components/PageShell";
 export * from "./components/TimeChartStack";
+export * from "./components/HorizonPicker";
