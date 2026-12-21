@@ -302,7 +302,7 @@ html[data-colorblind="true"] {
   --sui-segment-outline: var(--sui-border-bright);
   --sui-segment-seam: var(--sui-bg-deep, #001018);
   --sui-segment-ridge: var(--sui-border-bright);
-  --sui-segment-selected-bg: var(--sui-accent);
+  --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
   --sui-segment-selected-ink: var(--sui-on-accent, var(--sui-bg-deep));
   --sui-segment-mark: none;
   --sui-segment-inset: 2px;

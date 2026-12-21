@@ -3275,3 +3275,14 @@ th:has(.tf-th-center) .hud-table__header-content {
 .layout-frame > .stack { flex: 1 1 auto; justify-content: center; align-items: center; }
 .layout-head { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .layout-frame > .stack .layout-box:not([data-tall]) { flex: 0 0 auto; height: 48px; }
+
+/* NavTabs showcase demo frame — scaffolded by npm run new:component. */
+.nav-tabs-demo {
+  box-sizing: border-box;
+  margin-block: 8px;
+  padding: 8px;
+  border: 1px dashed var(--sui-border);
+  border-radius: 8px;
+}
+.nav-tabs-demo[data-room="520"] { width: 520px; }
+.nav-tabs-demo[data-room="300"] { width: 300px; }

@@ -1,7 +1,11 @@
-import type { Component } from "solid-js";
+import { type Component, For, createSignal } from "solid-js";
+import { TightClusterRow } from "../../src/components/Layout";
 import { NavLink } from "../../src/components/Navigation";
 
+const PAGES = ["Dashboard", "Reports", "Alerts", "Settings"];
+
 export const NavItemShowcase: Component = () => {
+  const [page, setPage] = createSignal(PAGES[0]);
   return (
     <div class="component-section">
       <h2>NavLink — Primitive (Depth 0)</h2>
@@ -9,6 +13,27 @@ export const NavItemShowcase: Component = () => {
         Owns CSS (NavLink.css), no component imports. Anchor link with active
         state, color variants, badge.
       </p>
+
+      <div class="example-group">
+        <h3>Select one — no link changes size</h3>
+        <TightClusterRow>
+          <For each={PAGES}>
+            {(name) => (
+              <NavLink
+                href="#"
+                active={page() === name}
+                color={name === "Alerts" ? "warning" : undefined}
+                onClick={(e: MouseEvent) => {
+                  e.preventDefault();
+                  setPage(name);
+                }}
+              >
+                {name}
+              </NavLink>
+            )}
+          </For>
+        </TightClusterRow>
+      </div>
 
       <div class="example-group">
         <h3>Inactive</h3>

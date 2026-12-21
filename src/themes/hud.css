@@ -1040,7 +1040,8 @@ body {
 
 .sui-list-item--selected {
   background: rgba(var(--sui-accent-rgb), 0.1);
-  border-left: 2px solid var(--sui-accent);
+  /* A shadow, not a border: a border moves the row's text 2px. */
+  box-shadow: inset 2px 0 0 var(--sui-accent);
 }
 
 .sui-list-item__status {
@@ -1236,7 +1237,7 @@ body {
   --sui-segment-outline: var(--sui-border-bright);
   --sui-segment-seam: var(--sui-bg-deep, #001018);
   --sui-segment-ridge: var(--sui-border-bright);
-  --sui-segment-selected-bg: var(--sui-accent);
+  --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
   --sui-segment-selected-ink: var(--sui-on-accent, var(--sui-bg-deep));
   --sui-segment-mark: none;
   --sui-segment-inset: 2px;
