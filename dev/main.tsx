@@ -214,6 +214,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
+import { LayoutStructureShowcase } from "./showcases/layout-structure";
 import { DivisionCardShowcase } from "./showcases/division-card";
 import { AssetCardShowcase } from "./showcases/asset-card";
 import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
@@ -1748,6 +1749,12 @@ const items: Item[] = [
     id: "pay-row",
     label: "PayRow",
     component: PayRowShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "layout-structure",
+    label: "Page structure (boxes)",
+    component: LayoutStructureShowcase,
     tags: ["depth:2"],
   },
   {

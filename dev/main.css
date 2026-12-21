@@ -3225,3 +3225,45 @@ th:has(.tf-th-center) .hud-table__header-content {
   flex-wrap: wrap;
   gap: 12px;
 }
+
+/* Page structure showcase (layout-structure.tsx): a resizable frame and labelled boxes. Dev only. */
+.layout-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.layout-frame {
+  height: 720px;
+  max-width: 100%;
+  min-width: 360px;
+  resize: both;
+  overflow: hidden;
+  border: 1px solid var(--sui-outline, #888);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.layout-frame[data-width="1700"] { width: 1700px; }
+.layout-frame[data-width="1200"] { width: 1200px; }
+.layout-frame[data-width="800"] { width: 800px; }
+.layout-frame > .app-shell { height: 100%; flex: 1 1 auto; min-height: 0; }
+.layout-box {
+  flex: 1 1 0;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px dashed var(--sui-primary, #6750a4);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sui-primary, #6750a4) 8%, transparent);
+  font-size: 13px;
+  text-align: center;
+  padding: 6px;
+}
+.layout-chip {
+  border: 1px dashed var(--sui-primary, #6750a4);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+}

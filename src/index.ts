@@ -439,3 +439,7 @@ export type { ThemeId, ThemeEntry } from "./themes/manifest";
 // that writes a theme file (a consumer's theme tuner) states LEGACY_TREATMENT.
 export { LEGACY_TREATMENT, M3_TREATMENT, TREATMENT_TOKENS } from "./themes/treatment";
 export type { Treatment, TreatmentToken } from "./themes/treatment";
+// Page structure (2026-12-21): a page is PageShell › RegionGrid › side / main / aside.
+export * from "./components/RegionGrid";
+export * from "./components/PageShell";
+export * from "./components/TimeChartStack";
