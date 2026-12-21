@@ -36,7 +36,6 @@
   background: var(--sui-accent);
   color: var(--sui-bg-base, #111);
   border-color: var(--sui-accent);
-  font-weight: 500;
 }
 
 .sui-msf__chip--active:hover {
@@ -116,12 +115,15 @@
 
 .sui-msf__menu-item--active {
   color: var(--sui-accent);
-  font-weight: 500;
 }
 
+/* The check's room is held at rest, both ways: the glyph can come from a taller
+   fallback font, and that made a checked row 1px higher. */
 .sui-msf__check {
   display: inline-block;
   width: 12px;
+  height: 1em;
+  line-height: 1;
   color: var(--sui-accent);
   flex-shrink: 0;
 }
