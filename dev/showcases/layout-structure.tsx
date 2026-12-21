@@ -26,14 +26,14 @@ const Inline: Component<{ label: string }> = (p) => (
 );
 
 const TABS = [
-  { id: "payroll", label: "Payroll", color: "var(--sui-series-1)" },
-  { id: "contracts", label: "Contracts", color: "var(--sui-series-2)" },
-  { id: "hourly", label: "Hourly", color: "var(--sui-series-3)" },
+  { id: "tab-1", label: "Tab 1", color: "var(--sui-series-1)" },
+  { id: "tab-2", label: "Tab 2", color: "var(--sui-series-2)" },
+  { id: "tab-3", label: "Tab 3", color: "var(--sui-series-3)" },
 ];
 const WIDTHS = [1700, 1200, 800] as const;
 
 export const LayoutStructureShowcase: Component = () => {
-  const [tab, setTab] = createSignal("payroll");
+  const [tab, setTab] = createSignal("tab-1");
   const [arrangement, setArrangement] = createSignal<RegionArrangement>("wide");
   const [width, setWidth] = createSignal<string>("full");
   const [charts, setCharts] = createSignal(2);
