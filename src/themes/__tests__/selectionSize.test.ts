@@ -89,7 +89,6 @@ const DELIBERATE: readonly string[] = [
 ];
 
 const TO_FIX: readonly string[] = [
-  "components/Button/Button.css: .sui-btn.sui-btn--plain-label.sui-btn--active { font-weight: 600 }",
   "components/Tabs/Tabs.css: .sui-tabs--vertical.sui-tabs--underline .sui-tab--active { border-right: 2px solid var(--sui-accent) }",
   "themes/_baseline.css: .sui-tabs--boxed .sui-tab--active { border: 1px solid var(--sui-accent) }",
   "themes/hud.css: .sui-tabs--boxed .sui-tab--active { border: 1px solid var(--sui-accent) }",
