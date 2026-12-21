@@ -3121,3 +3121,8 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   />
   ```
   Use for: import or backfill progress by day, activity density over months.
+
+## HorizonPicker
+- **HorizonPicker** — Composite (Depth 2), zero CSS. How far ahead a page projects: the label "Horizon", then 3m, 6m, 1y and 2y. Composes `ClusterRow`, `TextSublabel` and `SmallSegmentedControl`. Props: `value` (`HorizonDays`: 91, 182, 365 or 730), `onChange(days)` and `onHoverChange?(hovered)`, which fires while the pointer is on the buttons; wire it to a chart's `highlightXAxis`. The label and the lengths are curried in. Factory: `createHorizonPicker({ label, options })` for other words or lengths (`HorizonOption[]`, each `{ days, label }`). For a start and end date, use `DateRangePicker`.
+  Use for: the `lens` of a `SubHeader`, on a page whose charts share one projection length.
+  Example: `<HorizonPicker value={days()} onChange={setDays} onHoverChange={setHovered} />`.
