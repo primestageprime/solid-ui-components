@@ -1420,7 +1420,7 @@ Depth-1 SVG marks on the **box contract**: each draws inside a `{ x, y, width, h
     ```
 
 ## RoleDetailsDialog
-- **RoleDetailsDialog** — Composite (Depth 3), zero CSS. One role's details, as the approved payroll prototype draws them (owner, 2026-12-02): Name (`ThemedInput`), Group (`Select`: Ungrouped plus every group), Min and Max side by side (`RangeAmountGroup` with two `CurrencyInput`s); Remove role / Restore role on the left (`SmallDangerButton`), Cancel and Save on the right, in a `Modal` form (Enter saves). Save checks the name first ("Enter a name"), then the range with `checkLock` ("Enter a number", "Max must be greater than min"); the one error shows under the fields (`DangerSublabel`, `role="alert"`) after a Save only. `focus` (`"name" | "min" | "max"`, default `"name"`) marks that field `data-autofocus`, so the dialog opens with the cursor there: the details button opens on the name, a range cap on its end. The draft is derived (edit, else the role) and dropped on close. Props: `open`, `role` (`RoleDetails`: `{ name, min, max, group }`, `group` `""` for Ungrouped), `groups` (`{ id, name }[]`, without Ungrouped), `removed`, `focus?`, `onSave(role)`, `onToggleRemoved?()`, `onClose()`. Without `onToggleRemoved` the dialog draws no Remove/Restore button: the add mode, where the role exists only after Save (curry labels such as title "Add a role" and save "Add"). Factory `createRoleDetailsDialog({ labels })` (`RoleDetailsDialogLabels`); the drop-in `RoleDetailsDialog` carries the prototype's words (`ROLE_DETAILS_LABELS`). Exported types: `RoleDetails`, `RoleDetailsField`, `RoleDetailsDialogProps`, `RoleDetailsDialogOverrides`, `RoleDetailsDialogDataProps`, `RoleDetailsDialogLabels`.
+- **RoleDetailsDialog** — Composite (Depth 3), zero CSS. One role's details, as the approved payroll prototype draws them (owner, 2026-12-02): Name (`ThemedInput`), Group (`Select`: Ungrouped plus every group), Min and Max side by side (`RangeAmountGroup` with two `CurrencyInput`s); Remove role / Restore role on the left (`SmallDangerButton`), Cancel and Save on the right, in a `Modal` form (Enter saves). Save checks the name first ("Enter a name"), then the range with `checkLock` ("Enter a number", "Max must be greater than min"); the one error shows under the fields (`DangerSublabel`, `role="alert"`) after a Save only. `focus` (`"name" | "min" | "max"`, default `"name"`) marks that field `data-autofocus`, so the dialog opens with the cursor there: the details button opens on the name, a range cap on its end. The draft is derived (edit, else the role) and dropped on close. Props: `open`, `role` (`RoleDetails`: `{ name, min, max, group }`, `group` `""` for Ungrouped), `groups` (`{ id, name }[]`, without Ungrouped), `removed`, `focus?`, `onSave(role)`, `onToggleRemoved?()`, `onClose()`. Without `onToggleRemoved` the dialog draws no Remove/Restore button: the add mode, where the role exists only after the submit. The add mode says `labels.addTitle` ("Add a role") and `labels.add` ("Add") in place of `title` ("Edit the role") and `save` ("Save"). Factory `createRoleDetailsDialog({ labels })` (`RoleDetailsDialogLabels`); the drop-in `RoleDetailsDialog` carries the prototype's words (`ROLE_DETAILS_LABELS`). Exported types: `RoleDetails`, `RoleDetailsField`, `RoleDetailsDialogProps`, `RoleDetailsDialogOverrides`, `RoleDetailsDialogDataProps`, `RoleDetailsDialogLabels`.
   - Example:
     ```tsx
     <RoleDetailsDialog
@@ -3144,7 +3144,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   Use for: a pay (or any per-row amount with its own range) in a list of rows. Not for a labelled setting with a readout (`Slider`) or a vertical dial (`MutationDial`).
 
 ## PayRow
-- **RolePayRow** / **GroupPayRow** — Composite (Depth 2). One row of the payroll list, in four columns: the name (120px), a `PaySlider` (the rest), the amount (96px: a 40px slot for the delta badge such as "+4k" when `delta` is given, so badges line up on every row, then the amount in tabular figures) and the heads (64px, with the − / + steppers; a row without `onHeads`, such as a group row, has a bare count, and a row without `onType` a bare amount, each only as wide as its text, so its bar gets the room). **RolePayRow**: the name is one click to rename (`onRename`; `nameEditor` stands in its place while renaming), a ⋯ `PopoverMenu` after it holds the other acts (`menu`, `onMenu`), the slider moves the pay (`onMove`, `onCommit`), the amount is typed in place (`onType`, `SliderField`, warning ink when `offRange`), − and + step the heads (`onHeads`). **GroupPayRow**: the name toggles the group (`onToggle`, `expanded`, a ▸/▾ caret), the bar is read-only at the mean, the heads are a count. `changed` fills the row with the secondary container; `struck` dims it. Factory `createPayRow({ group })`. Its − and + are `TonalStepButton`s (Button: a 24px circle in the secondary container, the Material 3 tonal icon button), and a role's name is a `PressableLabelButton` (one click renames).
+- **RolePayRow** / **GroupPayRow** — Composite (Depth 2). One row of the payroll list, in four columns: the name (120px), a `PaySlider` (the rest), the amount (96px: a 40px slot for the delta badge such as "+4k" when `delta` is given, so badges line up on every row, then the amount in tabular figures) and the heads (64px, with the − / + steppers; a row without `onHeads`, such as a group row, has a bare count, and a row without `onType` a bare amount, each only as wide as its text, so its bar gets the room). **RolePayRow**: the name is one click to rename (`onRename`; `nameEditor` stands in its place while renaming), a ⋯ `PopoverMenu` after it holds the other acts (`menu`, `onMenu`), the slider moves the pay (`onMove`, `onCommit`), the amount is typed in place (`onType`, `SliderField`, warning ink when `offRange`), − and + step the heads (`onHeads`). **GroupPayRow**: the name toggles the group (`onToggle`, `expanded`, a ▸/▾ caret), the bar is read-only at the mean, the heads are a count. `changed` fills the row with the secondary container; `struck` dims it. `badges` (strings) draws short tags such as "New" as `TagPill`s after the name; the name shrinks first. Factory `createPayRow({ group })`. Its − and + are `TonalStepButton`s (Button: a 24px circle in the secondary container, the Material 3 tonal icon button), and a role's name is a `PressableLabelButton` (one click renames).
   ```tsx
   <GroupPayRow name="Field Technicians" value={mean} range={span} format={k} amount={k(mean)}
                heads={8} expanded={open()} onToggle={toggle} />
@@ -3156,3 +3156,57 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   Use for: payroll roles and groups in a narrow column (the Scenarios page's Changes panel).
   **StackedRolePayRow** / **StackedGroupPayRow** (`layout: "stacked"`) put the slider on a line of its own, the row's whole width, under the name, amount and heads: several times the handle's travel in the same column, for finer pay drags (Adlai, 2026-12-18). Rows are taller; `PayRowList` scrolls inside its frame. `badge` sets a status badge ("New") after a role's name. In stacked rows the ⋯ menu stands last on the top line in a fixed column, and a group's bar is its range's span with a tick at the mean.
 
+
+## UndoRedoControl
+- **UndoRedoControl** — Composite (Depth 3). Undo and redo icon buttons (TooltipIconButton, icons `undo` / `redo`) in a ClusterRow. Each is disabled when there is nothing to step to. The keys are ⌘Z / Ctrl+Z (`UNDO_KEYS`) and ⇧⌘Z / Ctrl+Shift+Z (`REDO_KEYS`); a text field keeps them, and an open Modal blocks them. Data-only props: `canUndo`, `canRedo`, `onUndo`, `onRedo`.
+  The control holds no history. The page keeps its state in the pure helper `undoHistory.ts`: `createUndoHistory(present, cap = UNDO_HISTORY_CAP /* 80 */)`, `pushHistory(h, next)`, `undoHistory(h)`, `redoHistory(h)`, `canUndo(h)`, `canRedo(h)`. A push drops the redo future; the past keeps at most `cap` states.
+  ```tsx
+  const [h, setH] = createSignal(createUndoHistory(initial));
+  <UndoRedoControl canUndo={canUndo(h())} canRedo={canRedo(h())}
+    onUndo={() => setH(undoHistory)} onRedo={() => setH(redoHistory)} />
+  ```
+  Use for: an editor's undo in a sub-header or toolbar.
+
+## PageShortcuts
+- **PageShortcuts** — Composite (Depth 3). Single-key shortcuts for a page or a panel, and their `?` help (it renders ShortcutHelp with the same rows). Data-only prop: `shortcuts: { key, label, run, group? }[]`. Each key is a page-layer claim on the hotkey registry with exact match, so a key is ignored while focus is in an input, textarea, select or contentEditable; with ⌘, Ctrl or Alt held (and Shift+N is not `n`); and while a SUI Modal, the help overlay, any `aria-modal="true"` element or an open `<dialog>` is in the document.
+  `usePageShortcuts(() => shortcuts)` is the same claims without the help, for a Solid page. `pageShortcutRows(shortcuts)` maps the list to ShortcutHelp rows (pure).
+  ```tsx
+  <PageShortcuts shortcuts={[
+    { key: "[", label: "Previous change", run: prev, group: "Move" },
+    { key: "]", label: "Next change", run: next, group: "Move" },
+    { key: "n", label: "New change", run: add },
+  ]} />
+  ```
+  Use for: a page's own letter keys. Not for a key a button owns: give that button `hotkeys` (HotkeyButton).
+
+## ContractTypeCard
+- **ContractTypeCard** — Composite (Depth 4). One projected contract type as a card (Thorcasting's Contracts builder): a `ThemedInput` name, an optional `WarningAlert` (`warning`) and `NoteText` (`notes`), then **ContractTypeDials** — three vertical `MutationSliders` dials side by side, Avg amount (whole dollars on screen, integer cents at the edges: `amountCents`, `onAmount`), Avg duration (days) and Cost share (whole percent) — and a footer: reset (`undo` icon, live when `touched`), remove (`trash`) and Details (`onDetails`; absent, no button). Each dial's prior mark is the saved figure (`savedAmountCents`, `savedDays`, `savedCostPct`). The card holds no state; each control calls back with its figure. Data-only, no factory.
+  **NewContractTypeCard** — the "+ New type" card: a title, the name (Enter adds), the same dials `fresh` (no prior, read "New", no cost dial) and a `PrimaryButton` "New contract type" (`onAdd`). The page holds the draft (`name`, `amountCents`, `days`). Helpers: `contractDialPriorOf`, `contractTypeResetHint`, `contractTypeRemoveHint`, `CONTRACT_TYPE_AMOUNT_LABEL` / `_DURATION_LABEL` / `_COST_LABEL`, `NEW_CONTRACT_TYPE_LABEL`.
+  ```tsx
+  <ContractTypeCard id="roof" name="Roofing" amountCents={1_250_000} savedAmountCents={1_000_000}
+    days={12} savedDays={12} costPct={60} savedCostPct={60} touched={false}
+    ranges={{ amountMaxCents: 5_000_000, amountStepCents: 10_000, daysMax: 60 }}
+    onName={…} onAmount={…} onDays={…} onCostPct={…} onReset={…} onRemove={…} onDetails={…} />
+  ```
+  Use for: a builder card of figures on vertical dials with reset and remove. Not for one figure on a slider row: use RolePayRow.
+
+## AssetCard
+- **AssetCard** — Composite (Depth 3). One asset on a CapEx builder (Thorcasting's asset card): a `ShrinkFixedCard` with the title (`title`, `titleHint`) and an in-use `TruthToggle` (`inUse`, `onInUse`), "Quantity, <month>" (`monthLabel`), payroll's vertical `MarkedSlider` on whole units — the left arrow at `prior` (the month before, fixed), the thumb at `quantity`, the change beside it (`assetQuantityDiffOf`: "+2 (67%)") — and "4 · $48k" under it (`priceCents × quantity` through `format`). A drag commits once, on release (`onQuantity`); an off card has no thumb. More opens `details`. Money is integer cents. Data-only, no factory.
+  **AssetDetails** — Composite (Depth 2). What More opens: Asset and Paid to (`ThemedInput`), Enable (`LeftTruthToggle`), remove (`trash`); "From <month>"; Unit cost × Quantity = Total (`SmallThemedNumberInput`s, cents at the edges, `totalCents` null shows "—"); Used by (`MultiSelectFilter`); Acquisition (`SegmentedControl`); the way's terms (`AssetTerm`: `kind` "money" in cents or "count"), or "Paid in full when it lands." Helpers: `assetQuantityTopOf` (the dial's top), `assetQuantityDiffOf`.
+  ```tsx
+  <ShrinkCardRow><AssetCard title="1. Excavator" name="Excavator" inUse monthLabel="Mar 2027"
+    quantity={4} prior={2} priceCents={1_200_000} format={short} onInUse={…} onQuantity={…}
+    details={<AssetDetails … />} /></ShrinkCardRow>
+  ```
+  Use for: one item of a builder whose quantity changes from a picked month. Key a row of them by id, not by a rebuilt object (List Identity).
+
+- **FieldWrapRow** — curried `Row` variant (`gap: "sm"`, `align: "end"`, `wrap: true`): form fields of different heights on one bottom line, wrapping (AssetDetails).
+
+## DivisionCard
+- **DivisionCard** — Composite (Depth 3). One division on a Divisions builder (Thorcasting's "Chart bar" card): a `FixedCard` (`focused` is `active`, a click calls `onFocus`) with the division's mark (`ScenarioGlyph`: `mark`, a Chart `Descriptor` of shape and colour, filled when `enabled`) and name, an Enabled `TruthToggle` (`onEnabled`; it does not focus the card) or "Signed work only" (`signedOnly`), the chart bar, and "Fixed $X · Per unit $Y" (`fixedCents`, `perUnitCents` through `format`). **The bar is a `GapBox`** carrying `divisionBarOf` (revenue, expenses, net, in cents): the app's bar is its own SVG, and no SUI Primitive draws a diverging bar with a Profit or Loss slice on $0 yet. Data-only, no factory.
+  ```tsx
+  <DivisionCard label="Roofing" mark={{ shape: "chevron", color: "var(--sui-series-1)" }} enabled focused={false}
+    signedOnly={false} segmentWords="from Mar 2027" revenueCents={40_000_000} fixedCents={0}
+    perUnitCents={11_200_000} format={k} onFocus={…} onEnabled={…} />
+  ```
+  Use for: one division (or a similar business unit) in a wrapping row of equal cards.

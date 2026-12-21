@@ -27,6 +27,16 @@
         { id: "rep", name: "Repair jobs", per: 9, avg: 180_000 },
         { id: "ins", name: "Installs", per: 2, avg: 1_150_000 },
       ],
+      // Projections: a per-month override of a type's dollars, else per × avg.
+      proj: {},
+      list: [
+        { id: "k1", client: "Northgate Schools", type: "Service agreements", start: "Jan 2027", value: 5_040_000, status: "Signed" },
+        { id: "k2", client: "Harbor Clinic", type: "Installs", start: "Feb 2027", value: 1_150_000, status: "Signed" },
+        { id: "k3", client: "Elm St Lofts", type: "Repair jobs", start: "Mar 2027", value: 360_000, status: "Quoted" },
+        { id: "k4", client: "County Library", type: "Service agreements", start: "Apr 2027", value: 4_200_000, status: "Quoted" },
+        { id: "k5", client: "Riverside Diner", type: "Repair jobs", start: "May 2027", value: 180_000, status: "Lead" },
+      ],
+      strategy: ["even", "front"],
     },
     hourly: {
       cap: 80,
@@ -92,7 +102,35 @@
   };
 
   /** The chart for a builder tab: SUI StackedTimelineChart on its own time axis. */
-  const chart = (U, id, today, days) => {
+  // Each builder's dated changes: a click on its chart adds one (gap 4).
+  const DAY_MS = 86_400_000;
+  const dated = Object.fromEntries(["contracts", "hourly", "licenses", "divisions", "capex"].map((id) => [id, { list: [], sel: null }]));
+  const dayLabel = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const pick = (id, at, rerender) => {
+    const d = dated[id];
+    const day = Math.round(+at / DAY_MS) * DAY_MS;
+    const there = d.list.find((c) => c.at === day);
+    if (there) d.sel = there.id;
+    else {
+      const c = { id: `${id}-${day}`, at: day };
+      d.list = [...d.list, c].sort((a, b) => a.at - b.at);
+      d.sel = c.id;
+    }
+    rerender();
+  };
+
+  /** The builder's change chips: SUI MutationToolbar over its dated changes. */
+  const toolbar = (U, id, hint, rerender) => {
+    const d = dated[id];
+    return h`<${U.MutationToolbar} title="Changes"
+      changes=${d.list.map((c) => ({ id: c.id, label: dayLabel(c.at), removable: true }))}
+      selected=${d.sel} onSelect=${(cid) => { d.sel = cid; rerender(); }}
+      onRemove=${(cid) => { d.list = d.list.filter((c) => c.id !== cid); if (d.sel === cid) d.sel = d.list[0]?.id ?? null; rerender(); }}
+      emptyNote=${hint} />`;
+  };
+
+  const chart = (U, id, today, days, rerender) => {
+    const d = dated[id];
     const c = chartOf(id, today, days);
     const values = c.series.flatMap((s) => s.points.map((p) => p.value));
     const sums = c.series[0] ? c.series[0].points.map((_, i) => c.series.reduce((n, s) => n + Math.max(0, s.points[i].value), 0)) : [0];
@@ -104,6 +142,11 @@
       body: c.series.length
         ? h`<${U.StackedTimelineChart} series=${c.series} xDomain=${[new Date(today), new Date(today + (days - 1) * DAY)]}
             yDomain=${[lo, hi]} yTickFormat=${c.fmt} curve="smoothStep"
+            mutations=${d.list.map((m) => ({ id: m.id, at: m.at, label: "Change", details: [dayLabel(m.at)] }))}
+            selectedMutationId=${d.sel ?? undefined}
+            onSelectMutation=${(mid) => { d.sel = mid; rerender(); }}
+            onMoveMutation=${(mid, at) => { const day = Math.round(+at / DAY_MS) * DAY_MS; if (!d.list.some((m) => m.id !== mid && m.at === day)) { d.list = d.list.map((m) => (m.id === mid ? { ...m, at: day } : m)); rerender(); } }}
+            onPick=${(at) => pick(id, at, rerender)}
             rule=${c.rule ? { value: c.rule, label: `Cap ${c.rule} h` } : undefined} />`
         : h`<${U.MutedEmptyState} title="No spend planned" message="Include an asset to see its spend here." />`,
     };
@@ -122,6 +165,78 @@
   <//>`;
 
   /** The Changes panel for a builder tab. `rerender` redraws after a mock edit; `toast` says what is not built. */
+  [...MODELS.hourly.services, ...MODELS.licenses.products].forEach((q) => { q.base = { ...q }; });
+
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const NOW_MONTH = 0;
+  const projOf = (c, t, m) => c.proj[`${t.id}:${m}`] ?? t.per * t.avg;
+  const STRATEGIES = [
+    { value: "even", label: "Even" },
+    { value: "front", label: "Front-load" },
+    { value: "season", label: "Seasonal" },
+  ];
+  const weightOf = (st, m) => (st === "front" ? 1.3 - m * 0.05 : st === "season" ? 1 + 0.25 * Math.sin(((m - 2) / 12) * 2 * Math.PI) : 1);
+  const ROLE_HOURS = [{ id: "tech", name: "Field tech", per: { svc: 12, rep: 6, ins: 40 }, onHand: 480 }, { id: "disp", name: "Dispatcher", per: { svc: 2, rep: 1, ins: 4 }, onHand: 160 }];
+
+  /** The Contracts builder's other sub-tabs, each from the SUI parts the app uses there. */
+  const contractSub = (U, c, edit) => {
+    if (c.sub === "projections") {
+      const bar = (t, m) => {
+        const projected = projOf(c, t, m);
+        const confirmed = m <= NOW_MONTH + 2 ? Math.round(projected * (m <= NOW_MONTH ? 0.9 : 0.5)) : 0;
+        return { period: m, projected, invoiced: m < NOW_MONTH ? confirmed : 0, confirmed, planned: 0,
+          missing: Math.max(0, projected - confirmed), above: 0 };
+      };
+      return h`<${U.FillColumn}>
+        <${U.TargetBarChart}
+          series=${c.types.map((t) => ({ id: t.id, label: t.name, step: 10_000, bars: MON.map((_, m) => bar(t, m)) }))}
+          periods=${MON.map((_, m) => m)} periodLabel=${(m) => MON[m]} now=${NOW_MONTH} valueFormat=${k}
+          onProjectionChange=${(sid, m, v) => edit(() => { c.proj[`${sid}:${m}`] = Math.max(0, Math.round(v)); })()} />
+      <//>`;
+    }
+    if (c.sub === "contracts") {
+      return h`<${U.StripedTable} data=${c.list} rowId=${(r) => r.id}
+        columns=${[
+          { id: "client", header: "Client", accessor: "client" },
+          { id: "type", header: "Type", accessor: "type" },
+          { id: "start", header: "Starts", accessor: "start" },
+          { id: "value", header: "Value", accessor: (r) => usd(r.value), align: "right" },
+          { id: "status", header: "Status", accessor: "status" },
+        ]} />`;
+    }
+    if (c.sub === "capacity") {
+      const rows = MON.map((mon, m) => ({ id: mon, mon, ...Object.fromEntries(ROLE_HOURS.map((r) => {
+        const need = c.types.reduce((sum, t) => sum + Math.round((projOf(c, t, m) / t.avg) * r.per[t.id]), 0);
+        return [r.id, `${need} of ${r.onHand} h${need > r.onHand ? " — short" : ""}`];
+      })) }));
+      return h`<${U.StripedTable} data=${rows} rowId=${(r) => r.id}
+        columns=${[{ id: "mon", header: "Month", accessor: "mon" }, ...ROLE_HOURS.map((r) => ({ id: r.id, header: `${r.name} hours`, accessor: r.id, align: "right" }))]} />`;
+    }
+    // strategies
+    const [a, b] = c.strategy;
+    const total = (st, m) => c.types.reduce((sum, t) => sum + projOf(c, t, m) * weightOf(st, m), 0);
+    const signed = (v) => `${v < 0 ? "−" : "+"}${k(v)}`;
+    const rows = MON.map((mon, m) => ({ id: mon, mon, a: k(total(a, m)), b: k(total(b, m)), d: signed(total(b, m) - total(a, m)) }));
+    const name = (v) => STRATEGIES.find((x) => x.value === v).label;
+    return h`<${U.TightStack}>
+      <${U.ClusterRow}>
+        <${U.MutedBody}>Compare<//>
+        <${U.SegmentedControl} size="sm" options=${STRATEGIES} value=${a} onValueChange=${edit((v) => { c.strategy = [v, b]; })} />
+      <//>
+      <${U.ClusterRow}>
+        <${U.MutedBody}>with<//>
+        <${U.SegmentedControl} size="sm" options=${STRATEGIES} value=${b} onValueChange=${edit((v) => { c.strategy = [a, v]; })} />
+      <//>
+      <${U.StripedTable} data=${rows} rowId=${(r) => r.id}
+        columns=${[
+          { id: "mon", header: "Month", accessor: "mon" },
+          { id: "a", header: name(a), accessor: "a", align: "right" },
+          { id: "b", header: name(b), accessor: "b", align: "right" },
+          { id: "d", header: "Difference", accessor: "d", align: "right" },
+        ]} />
+    <//>`;
+  };
+
   const changes = (U, id, rerender, toast) => {
     const m = MODELS;
     const edit = (f) => (v) => { f(v); rerender(); };
@@ -141,26 +256,42 @@
           ? h`<${U.CardGrid}>${c.types.map((t) => card(U, t.name,
               count(U, `per-${t.id}`, "Contracts a month", t.per, 1, edit((v) => { t.per = v; })),
               `Average ${usd(t.avg)}, ${k(t.per * t.avg)} a month`))}<//>`
-          : h`<${U.MutedEmptyState} title="Nothing here in the prototype" message="This sub-tab keeps production's place, so the strip reads right." />`}
+          : contractSub(U, c, edit)}
       <//>`;
     }
     if (id === "hourly") {
       const x = m.hourly;
       return h`<${U.FillColumn}>
-        ${head(U, "Changes", "To change a service, click the Work Mix chart to say which week.", notHere("Adding a service"), "Add")}
         ${count(U, "cap", "Weekly hour cap", x.cap, 5, edit((v) => { x.cap = v; }))}
-        <${U.CardGrid}>${x.services.map((s) => card(U, s.name,
-          count(U, `hours-${s.id}`, "Hours a week", s.hours, 2, edit((v) => { s.hours = v; })),
-          `${usd(s.rate)}/h, ${k((s.hours * s.rate * 52) / 12)} a month`))}<//>
+        <${U.PairedMutationSliders}
+          axes=${[
+            { label: "Hrs/wk", format: (v) => `${Math.round(v)}h`, snap: 1, domain: [0, 80] },
+            { label: "$/hr", format: (v) => `$${Math.round(v)}`, snap: 5, domain: [40, 250] },
+          ]}
+          labels=${{ remove: "Drop", restore: "Reinstate", new: "new service" }}
+          onAdd=${notHere("Adding a service")}
+          entities=${x.services.map((sv) => ({ id: sv.id, label: sv.name, measures: [
+            { prior: sv.base.hours, value: sv.hours, range: [0, 80] },
+            { prior: sv.base.rate / 100, value: sv.rate / 100, range: [40, 250] },
+          ] }))}
+          summary=${(e) => { const sv = x.services.find((q) => q.id === e.id); return `${k((sv.hours * sv.rate * 52) / 12)} a month`; }}
+          onChange=${(sid, i, v) => { const sv = x.services.find((q) => q.id === sid); if (i === 0) sv.hours = v; else sv.rate = Math.round(v * 100); rerender(); }} />
       <//>`;
     }
     if (id === "licenses") {
       const l = m.licenses;
       return h`<${U.FillColumn}>
-        ${head(U, "Changes", "To change a product, click the License Mix chart to say which month.", notHere("Launching a product"), "Add")}
-        <${U.CardGrid}>${l.products.map((p) => card(U, p.name,
-          count(U, `seats-${p.id}`, "Seats", p.seats, 10, edit((v) => { p.seats = v; })),
-          `${usd(p.price)}/mo a seat, ${k(p.seats * p.price)} a month today`))}<//>
+        <${U.GroupedMutationSliders} fill=${true} onAdd=${notHere("Launching a product")}
+          axes=${[
+            { label: "Seats", format: (v) => `${Math.round(v)}`, snap: 1, domain: [0, 400] },
+            { label: "$/mo a seat", format: (v) => `$${Math.round(v)}`, snap: 1, domain: [0, 60] },
+          ]}
+          entities=${l.products.map((p) => ({ id: p.id, label: p.name, measures: [
+            { prior: p.base.seats, value: p.seats, range: [0, 400] },
+            { prior: p.base.price / 100, value: p.price / 100, range: [0, 60] },
+          ] }))}
+          summary=${(e) => { const p = l.products.find((q) => q.id === e.id); return `${k(p.seats * p.price)} a month`; }}
+          onChange=${(pid, i, v) => { const p = l.products.find((q) => q.id === pid); if (i === 0) p.seats = v; else p.price = Math.round(v * 100); rerender(); }} />
       <//>`;
     }
     if (id === "divisions") {
@@ -193,5 +324,12 @@
     <//>`;
   };
 
-  window.Builders = { chart, changes };
+  const HINTS = {
+    contracts: "To change a contract type, click the chart to say which month.",
+    hourly: "To change a service, click the Work Mix chart to say which week.",
+    licenses: "To change a product, click the License Mix chart to say which month.",
+    divisions: "To start a segment, click the chart to say which month.",
+    capex: "To plan a purchase, click the Spend chart to say which month.",
+  };
+  window.Builders = { chart, changes, toolbar: (U, id, rerender) => toolbar(U, id, HINTS[id], rerender) };
 })();

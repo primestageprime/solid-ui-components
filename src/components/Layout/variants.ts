@@ -1652,3 +1652,11 @@ export const BreakdownLinesStack: Component<StackDataProps> = createStack({
   gap: "sm",
   style: { padding: "0 14px 12px" },
 });
+
+// FieldWrapRow — a wrapping row of form fields, 8px apart, on one bottom line,
+// so fields with and without labels line up on their inputs (AssetDetails).
+export const FieldWrapRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  align: "end",
+  wrap: true,
+});

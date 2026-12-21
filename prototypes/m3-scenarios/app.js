@@ -166,10 +166,13 @@
     dialog: h`<${U.YAxisLockDialog} open=${snap.open} lock=${snap.lock} onClose=${a.axis.closeDialog} onLock=${a.axis.setLock} />`,
     cents: snap.domain === null ? null : [snap.domain[0] * 100, snap.domain[1] * 100],
   });
+  // A numbered mark for an item on the gap list (Adlai, 2026-12-18): SUI's own placeholder.
+  const gap = (n, title, nearest, kind = "visual") =>
+    h`<${U.GapBox} key=${`gap-${n}`} title=${`${n}. ${title}`} kind=${kind} nearest=${nearest} />`;
   const dollarsFit = (values) => ({ min: Math.floor(Math.min(...values) / 100), max: Math.ceil(Math.max(...values) / 100) });
 
   // ---------- the payroll Changes panel ----------
-  function PayrollChanges({ roles, savedRoles, patch, resetRole, openRole, toolbar, openGroup, setOpenGroup, readAt }) {
+  function PayrollChanges({ roles, savedRoles, patch, resetRole, openRole, toolbar, openGroup, setOpenGroup, readAt, later, pickChange }) {
     const savedOf = (r) => savedRoles.find((s) => s.id === r.id) ?? { ...r, heads: 0 };
     const axisOf = (rs) => [Math.min(...rs.map((r) => Math.min(r.range[0], r.pay))), Math.max(...rs.map((r) => Math.max(r.range[1], r.pay)))];
     const roleMenu = (r) => [
@@ -233,6 +236,11 @@
       <${U.PayRowList}>
         ${groups.map(groupRow)}
         ${solo.map((r) => roleRow(r, panelAxis))}
+        ${later.length ? h`<${U.TightStack} key="later">
+          <${U.SectionLabel}>Starts later<//>
+          <${U.ChipCluster}>${later.map((l) => h`<${U.SmallOutlinedButton} key=${l.role.id} onClick=${() => pickChange(l.change)}>${`${l.role.name} · ${dayLabel(l.at)}`}<//>`)}<//>
+        <//>` : null}
+        ${gap(1, "A \"New\" badge on a role's row (RolePayRow has no badge slot)", "RolePayRow + TagPill")}
       <//>
     <//>`;
   }
@@ -245,7 +253,12 @@
     const [horizon, setHorizon] = useState("1y");
     const [scenarioId, setScenarioId] = useState("hire");
     const [savedById, setSavedById] = useState(() => Object.fromEntries(SCENARIOS.map((s) => [s.id, s.events])));
-    const [events, setEvents] = useState(savedById.hire);
+    // Undo (gap 6, SUI UndoRedoControl + undoHistory): the payroll edits keep a history.
+    const [hist, setHist] = useState(() => L.createUndoHistory(savedById.hire));
+    const events = hist.present;
+    const setEvents = (next) => setHist((h0) => L.pushHistory(h0, next));
+    // One drag is one undo step: its first move pushes, the rest replace the present.
+    const dragging = React.useRef(false);
     const [selId, setSelId] = useState("hire-1");
     const [tab, setTab] = useState("payroll");
     const [openGroup, setOpenGroup] = useState(null);
@@ -256,6 +269,15 @@
     const [roleDlg, setRoleDlg] = useState(null);
     const [numDlg, setNumDlg] = useState(null);
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const [gapPage, setGapPage] = useState(null);
+    const blockedDay = React.useRef(null);
+    // Gap 2: a change dragged onto a day that has one stays put, and says why once the drag ends.
+    const endMove = () => {
+      dragging.current = false;
+      if (blockedDay.current === null) return;
+      notify(`That change cannot move to ${dayLabel(blockedDay.current)}: another change is already on that day.`, "warning");
+      blockedDay.current = null;
+    };
     const [notes, setNotes] = useState([{ id: "n0", title: "Imported 41 payments from QuickBooks.", when: "Today 9:12", read: false, tone: "info" }]);
     const [, setTick] = useState(0);
     const labelMode = useLabelMode();
@@ -272,7 +294,7 @@
     // Feedback from an action is a notification: a toast now, and a row in the bell.
     const notify = (title, variant = "success", keep = true) => {
       L.showToast({ title, variant });
-      if (keep) setNotes((ns) => [{ id: mint("n"), title, when: "Just now", read: false, tone: "info" }, ...ns]);
+      if (keep) setNotes((ns) => [{ id: mint("n"), title, when: "Just now", read: false, tone: variant === "warning" ? "warning" : "info" }, ...ns]);
     };
     const notHere = (what) => notify(`${what} is not part of this prototype.`, "info", false);
 
@@ -301,7 +323,7 @@
     const select = (picked) => {
       const id = picked === NONE ? "baseline" : picked;
       setScenarioId(id);
-      setEvents(savedById[id]);
+      setHist(L.createUndoHistory(savedById[id]));
       setSelId(sorted(savedById[id])[0]?.id ?? null);
     };
     const save = () => {
@@ -324,8 +346,11 @@
     };
     const moveChange = (id, at) => {
       const day = dayOf(at);
-      if (events.some((e) => e.id !== id && e.at === day)) return;
-      setEvents(events.map((e) => (e.id === id ? { ...e, at: day } : e)));
+      if (events.some((e) => e.id !== id && e.at === day)) { blockedDay.current = day; return; }
+      blockedDay.current = null;
+      const next = events.map((e) => (e.id === id ? { ...e, at: day } : e));
+      if (dragging.current) setHist((h0) => ({ ...h0, present: next }));
+      else { dragging.current = true; setEvents(next); }
     };
     const removeChange = (id) => {
       const rest = events.filter((e) => e.id !== id);
@@ -448,11 +473,11 @@
       yMin=${cashY.cents?.[0]} yMax=${cashY.cents?.[1]}
       markers=${ordered.map((e) => ({ index: Math.round((e.at - TODAY) / DAY), label: "Pay changes", variant: "rule" }))} />`;
 
-    const builder = tab !== "payroll" && tab !== "compare" ? B.chart(U, tab, TODAY, days) : null;
+    const builder = tab !== "payroll" && tab !== "compare" ? B.chart(U, tab, TODAY, days, () => setTick((t) => t + 1)) : null;
     const lowerBody = tab === "payroll"
       ? h`<${U.LevelsTimeline} levels=${levels.levels} transfers=${levels.transfers}
           mutations=${mutations} selectedMutationId=${selId ?? undefined}
-          onSelectMutation=${setSelId} onMoveMutation=${moveChange} onPick=${addChange}
+          onSelectMutation=${setSelId} onMoveMutation=${moveChange} onMoveMutationEnd=${endMove} onPick=${addChange}
           pickAt=${(raw) => dayOf(raw)}
           domain=${[new Date(TODAY), new Date(TODAY + (days - 1) * DAY)]} plotLock=${lock}
           formatValue=${k} emphasis=${emphasis} onEmphasis=${setEmphasis}
@@ -506,9 +531,17 @@
           ? h`<${PayrollChanges} roles=${rosterAt(events, readAt)} savedRoles=${rosterAt(saved, readAt)}
               patch=${patch} resetRole=${resetRole} toolbar=${toolbar} readAt=${readAt}
               openRole=${(role, group) => setRoleDlg({ role, group })}
-              openGroup=${openGroup} setOpenGroup=${setOpenGroup} />`
+              openGroup=${openGroup} setOpenGroup=${setOpenGroup}
+              later=${ordered.filter((e) => e.at > readAt).flatMap((e) => e.adds.map((role) => ({ role, at: e.at, change: e.id })))}
+              pickChange=${setSelId} />`
           : tab === "compare" ? compareTiles
-          : B.changes(U, tab, () => setTick((t) => t + 1), (text) => notify(text, "info", false))}<//>
+          : h`<${U.FillColumn}>
+              ${B.toolbar(U, tab, () => setTick((t) => t + 1))}
+              ${{ contracts: "ContractTypeCard", divisions: "DivisionCard", capex: "AssetCard" }[tab]
+                ? gap(3, `The app's ${{ contracts: "ContractTypeCard", divisions: "DivisionCard", capex: "AssetCard" }[tab]} (built in the app, not in SUI)`, "CardSurface + MarkedSlider")
+                : null}
+              ${B.changes(U, tab, () => setTick((t) => t + 1), (text) => notify(text, "info", false))}
+            <//>`}<//>
       <//>
     <//>`;
 
@@ -552,6 +585,9 @@
           min=${numDlg.min} max=${numDlg.max} step=${numDlg.step}
           onChange=${(v) => v !== undefined && setNumDlg({ ...numDlg, value: v })} />
       <//>` : null}
+      <${U.Modal} open=${gapPage !== null} title=${gapPage ?? ""} onClose=${() => setGapPage(null)}>
+        ${gap(8, `The ${gapPage} page (the original prototype has Briefing, Timeline, Compare, Configure, Import)`, "per page, later")}
+      <//>
       <${U.Modal} open=${settingsOpen} title="Settings" onClose=${() => setSettingsOpen(false)}
         footer=${h`<${Slot}><${U.PrimaryButton} onClick=${() => setSettingsOpen(false)}>Done<//><//>`}>
         <${U.TightStack}>
@@ -579,7 +615,7 @@
           <${U.TitleDropdown} items=${COMPANIES} value=${company}
             onChange=${(id) => { setCompany(id); if (id !== "riverbend") notHere("Switching companies"); }} />
           <${U.GrowBox}>
-            <${U.OverflowNav} items=${NAV.map((n) => ({ id: n, label: n, active: n === "Scenarios", onClick: () => n !== "Scenarios" && notHere(`The ${n} page`) }))} overflowLabel="More" />
+            <${U.OverflowNav} items=${NAV.map((n) => ({ id: n, label: n, active: n === "Scenarios", onClick: () => n !== "Scenarios" && setGapPage(n) }))} overflowLabel="More" />
           <//>
         <//>
         <${U.ClusterRow}>
@@ -599,6 +635,8 @@
         start=${h`<${Slot}><${U.ScenarioComboBox} size="title" items=${items} selectedId=${comboId} view=${view}
           onSelect=${select} onSave=${save} onReset=${reset} onDelete=${() => notHere("Deleting a scenario")} hideReference /><//>`}
         end=${h`<${Slot}><${U.ClusterRow}>
+          <${U.UndoRedoControl} canUndo=${L.canUndo(hist)} canRedo=${L.canRedo(hist)}
+            onUndo=${() => setHist(L.undoHistory)} onRedo=${() => setHist(L.redoHistory)} />
           <${U.SegmentedControl} size="sm" value=${horizon} onValueChange=${setHorizon} options=${HORIZONS} />
           <${U.SmallOutlinedButton} disabled=${dirty || scenarioId === "baseline"} onClick=${() => notHere("Promoting a scenario")}>Promote<//>
           <${U.SmallOutlinedButton} onClick=${() => notHere("The Timeline page")}>Open in Timeline<//>
@@ -609,6 +647,19 @@
         <//>
       <//>
       ${dialogs}
+      <${U.PageShortcuts} shortcuts=${(() => {
+        const order = sorted(events);
+        const at = order.findIndex((e) => e.id === selId);
+        const step = (d) => order.length && setSelId(order[Math.min(order.length - 1, Math.max(0, (at < 0 ? 0 : at + d)))].id);
+        const lastDay = order.length ? order[order.length - 1].at : Math.max(CHANGE, TODAY + DAY);
+        return [
+          { key: "[", label: "Previous change", run: () => step(-1), group: "Changes" },
+          { key: "]", label: "Next change", run: () => step(1), group: "Changes" },
+          { key: "n", label: "New change, a month after the last", run: () => addChange(lastDay + 30 * DAY), group: "Changes" },
+          { key: "u", label: "Undo", run: () => setHist(L.undoHistory), group: "Edit" },
+          { key: "s", label: "Save the scenario", run: () => dirty && save(), group: "Edit" },
+        ];
+      })()} />
     <//>
     ${React.createElement(S.ToastRegion, null, React.createElement(S.ToastList))}
     <//>`;

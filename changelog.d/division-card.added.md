@@ -1,0 +1,1 @@
+- **`DivisionCard`** — new composite (Depth 3), ported from the Thorcasting Divisions builder: a fixed card with the division mark and name, an Enabled switch or "Signed work only", the chart bar (a GapBox until SUI has a Primitive for it) and the cost split.

@@ -214,6 +214,11 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
+import { DivisionCardShowcase } from "./showcases/division-card";
+import { AssetCardShowcase } from "./showcases/asset-card";
+import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
+import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
+import { UndoRedoControlShowcase } from "./showcases/undo-redo-control";
 import { PayRowShowcase } from "./showcases/pay-row";
 import { PaySliderShowcase } from "./showcases/pay-slider";
 import { GaugeTilesLayoutShowcase } from "./showcases/gauge-tiles-layout";
@@ -1750,6 +1755,36 @@ const items: Item[] = [
     label: "Scenarios prototype parts (review)",
     component: ProtoGapsShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "undo-redo-control",
+    label: "UndoRedoControl",
+    component: UndoRedoControlShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "page-shortcuts",
+    label: "PageShortcuts",
+    component: PageShortcutsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "contract-type-card",
+    label: "ContractTypeCard",
+    component: ContractTypeCardShowcase,
+    tags: ["depth:4"],
+  },
+  {
+    id: "asset-card",
+    label: "AssetCard",
+    component: AssetCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "division-card",
+    label: "DivisionCard",
+    component: DivisionCardShowcase,
+    tags: ["depth:3"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

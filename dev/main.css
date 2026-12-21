@@ -3183,3 +3183,45 @@ th:has(.tf-th-center) .hud-table__header-content {
 /* The prototype's 410px column. */
 .proto-gaps-rows { width: 410px; flex: none; }
 .proto-gaps-top { align-items: flex-start; }
+/* UndoRedoControl showcase demo frame: the +1 button beside the control. */
+.undo-redo-control-demo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+/* PageShortcuts showcase demo frame. */
+.page-shortcuts-demo {
+  padding: 16px;
+}
+
+/* ContractTypeCard showcase: the cards in a row at the builder's height. */
+.contract-type-card-demo {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-auto-rows: 420px;
+  gap: 12px;
+}
+
+.contract-type-dials-demo {
+  padding: 16px;
+  width: 320px;
+  height: 300px;
+}
+
+/* AssetCard showcase: a row of cards at the builder panel's height. */
+.asset-card-demo {
+  padding: 16px;
+  height: 340px;
+  display: flex;
+}
+
+/* DivisionCard showcase: a wrapping row of fixed cards. */
+.division-card-demo {
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
