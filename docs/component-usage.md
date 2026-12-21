@@ -49,7 +49,15 @@ RightDetailTabbedPanel. "Hand-made" is the app's own markup, not SUI.
 - OverflowNav can fold the current page out of sight. Tabs never does.
 - dside-ui has its own copy of OverflowNav, made when SUI 0.33 removed it.
 
-Whether to merge any of these is undecided.
+### Where this is going
+
+Decided 2026-12-21. Nothing has moved yet.
+
+- One component, `NavTabs`, for going to a page or switching a panel. It replaces
+  OverflowNav, UnderlineTabs, PillTabs and BoxedTabs.
+- `SegmentedControl` for picking a value.
+- The theme decides whether the current tab is underlined or highlighted. The
+  component has no setting for it.
 
 ### Go to a page
 
