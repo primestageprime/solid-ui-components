@@ -34,13 +34,13 @@
 
 .sui-msf__chip--active {
   background: var(--sui-accent);
-  color: var(--sui-bg-base, #111);
+  color: var(--sui-on-accent, var(--sui-bg-deep));
   border-color: var(--sui-accent);
 }
 
 .sui-msf__chip--active:hover {
-  background: var(--sui-accent-hover, #6a9ad0);
-  color: var(--sui-bg-base, #111);
+  background: var(--sui-accent-dim);
+  color: var(--sui-on-accent, var(--sui-bg-deep));
 }
 
 .sui-msf__menu-wrap {

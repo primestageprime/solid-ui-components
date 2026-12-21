@@ -229,6 +229,17 @@ body {
   color: var(--sui-on-accent, #ffffff);
 }
 
+/* A selected filter chip is an accent fill with a white label too, so it takes
+   the same two fills as the primary button. */
+.sui-msf .sui-msf__chip--active {
+  background: var(--sui-accent-dim);
+  border-color: var(--sui-accent-dim);
+}
+.sui-msf .sui-msf__chip--active:hover {
+  background: #8b442b;
+  border-color: #8b442b;
+}
+
 /* The baseline's 90%-warning hover LIGHTENS the fill against a bone page,
    dropping the white label to 4.23:1. Darken on hover instead. */
 .sui-btn--warning:hover:not(:disabled) {
