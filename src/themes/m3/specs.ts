@@ -45,6 +45,11 @@ export interface M3ThemeSpec {
   readonly displayName: string;
   readonly mode: "light" | "dark";
   readonly seed: Hex;
+  /** The M3 scheme variant. `tonalSpot` (default) tints every role toward
+   *  the seed's hue; `monochrome` makes every role a pure grey whatever the
+   *  seed, except the error roles, which stay red. `sources` keep their hues
+   *  in both. */
+  readonly scheme?: "tonalSpot" | "monochrome";
   /** M3 contrast level: -1 (reduced) to 1 (high); 0 is standard. */
   readonly contrast: number;
   readonly sources: M3Sources;

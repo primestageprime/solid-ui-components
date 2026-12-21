@@ -1,0 +1,1 @@
+- M3 theme generator: `M3ThemeSpec.scheme` (`"tonalSpot" | "monochrome"`). `"monochrome"` makes every role a pure grey except the error roles. The default is `"tonalSpot"`, so the shipped themes do not change.

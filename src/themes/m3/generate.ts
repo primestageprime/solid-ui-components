@@ -2,7 +2,8 @@
 // M3 theme generator: one seed record in, one theme stylesheet out
 // ============================================
 // `generateTheme(spec)` is pure. It builds the M3 scheme for the seed
-// (`SchemeTonalSpot`, the scheme Material You uses by default) and writes:
+// (`SchemeTonalSpot`, the scheme Material You uses by default, or
+// `SchemeMonochrome` when the record asks for pure greys) and writes:
 //
 //   1. every M3 colour role as a `--sui-<role>` literal (roles.ts),
 //   2. the M3 shape scale,
@@ -19,7 +20,9 @@
 import {
   Blend,
   Contrast,
+  type DynamicScheme,
   Hct,
+  SchemeMonochrome,
   SchemeTonalSpot,
   TonalPalette,
   argbFromHex,
@@ -91,8 +94,11 @@ const fitTone = (
   surfaces: readonly Argb[],
   min: number,
 ): Argb => {
+  // A start past the ends (monochrome light primary is tone 0, so its hover
+  // step starts at -5) begins at the end it passed.
+  const from = Math.min(100, Math.max(0, start));
   const fit = pipe(
-    Array.from({ length: 101 }, (_, i) => (dark ? start + i : start - i)),
+    Array.from({ length: 101 }, (_, i) => (dark ? from + i : from - i)),
     filter((t: number) => t >= 0 && t <= 100),
     map((t: number) => palette.tone(t)),
     find((c: Argb) => every((s: Argb) => ratio(c, s) >= min, surfaces)),
@@ -107,14 +113,19 @@ const fitTone = (
 // The scheme
 // ---------------------------------------------------------------------------
 
-const schemeOf = (spec: M3ThemeSpec): SchemeTonalSpot =>
-  new SchemeTonalSpot(
+const SCHEMES = {
+  tonalSpot: SchemeTonalSpot,
+  monochrome: SchemeMonochrome,
+} as const;
+
+const schemeOf = (spec: M3ThemeSpec): DynamicScheme =>
+  new SCHEMES[spec.scheme ?? "tonalSpot"](
     Hct.fromInt(argbFromHex(spec.seed)),
     spec.mode === "dark",
     spec.contrast,
   );
 
-const rolesOf = (scheme: SchemeTonalSpot): Roles =>
+const rolesOf = (scheme: DynamicScheme): Roles =>
   Object.fromEntries(
     map((k) => [k, dynamicColorOf(k).getArgb(scheme)], M3_ROLE_KEYS),
   ) as Roles;

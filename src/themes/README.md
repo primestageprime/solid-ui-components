@@ -47,6 +47,11 @@ its record and run:
 M3_WRITE=1 npx vitest run src/themes/__tests__/m3.test.ts
 ```
 
+A record's optional `scheme` picks the M3 scheme: `"tonalSpot"` (the default)
+tints the roles toward the seed's hue, and `"monochrome"` (`SchemeMonochrome`)
+makes every role a pure grey except the error roles. The source colours
+(success, warning, series and the rest) keep their hues in both.
+
 Without `M3_WRITE`, that test fails when a checked-in file differs from its
 record, so a hand edit cannot land.
 
