@@ -1,0 +1,47 @@
+/* The copy button of Markdown and CodeBlock: an icon in the text colour, always visible. */
+.sui-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: 1px solid var(--sui-border);
+  border-radius: 3px;
+  background: var(--sui-bg-deep, #0d0d1a);
+  color: var(--sui-text-secondary, inherit);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.sui-copy:hover,
+.sui-copy:focus-visible,
+.sui-copy[data-copied] {
+  color: var(--sui-text-primary, inherit);
+}
+
+.sui-copy__done,
+.sui-copy[data-copied] .sui-copy__idle {
+  display: none;
+}
+
+.sui-copy[data-copied] .sui-copy__done {
+  display: inline;
+}
+
+/* A block's button sits over its top right corner, outside the scrolling pre. */
+.sui-copy-block {
+  position: relative;
+}
+
+.sui-copy-block > pre {
+  padding-right: 36px;
+}
+
+.sui-copy-block > .sui-copy {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.sui-copy--inline {
+  margin-left: 3px;
+}

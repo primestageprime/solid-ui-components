@@ -8,9 +8,14 @@
 // and paragraph breaks; plus links (http/https/relative), images (relative or
 // an allowed origin), GFM tables, fenced code and ~~strikethrough~~. Source is
 // escaped first, so raw HTML is always text. Extracted from the inline SimpleMarkdown in
-// dside-ui DesignView.
+// dside-ui DesignView. `copyCode` puts a copy button on fenced blocks and inline commands.
 // ============================================
 import { type Component, mergeProps } from "solid-js";
+import {
+  COPY_GLYPHS,
+  copySnippet,
+  isInlineCommand,
+} from "../../internal/copyCode";
 import "./Markdown.css";
 
 export interface MarkdownProps {
@@ -21,11 +26,17 @@ export interface MarkdownProps {
    * an absolute one from any other origin stays as text. Default: none.
    */
   imageOrigins?: readonly string[];
+  /** A copy button on every fenced block and every inline code span that has a space. Default off. */
+  copyCode?: boolean;
 }
 
 export interface MarkdownOptions {
   imageOrigins?: readonly string[];
+  copyCode?: boolean;
 }
+
+const copyButton = (cls = ""): string =>
+  `<button type="button" class="sui-copy${cls}" aria-label="Copy">${COPY_GLYPHS}</button>`;
 
 const escapeHtml = (s: string): string =>
   s
@@ -84,7 +95,11 @@ function renderInline(s: string, opts: MarkdownOptions = {}): string {
   let out = escapeHtml(s.replace(/\uE000/g, ""));
   // Code spans first: nothing inside them is Markdown.
   out = out.replace(/`([^`]+)`/g, (_m, code: string) =>
-    keep(`<code>${code}</code>`),
+    keep(
+      opts.copyCode && isInlineCommand(code)
+        ? `<code>${code}</code>${copyButton(" sui-copy--inline")}`
+        : `<code>${code}</code>`,
+    ),
   );
   // Images, then links: `![alt](src "title")` / `[text](href "title")`. A refused URL leaves the source as text.
   out = out.replace(
@@ -198,7 +213,12 @@ export function renderMarkdownHtml(
         code += `${escapeHtml(next)}\n`;
       }
       const cls = /^[\w+#.-]+$/.test(lang) ? ` class="language-${lang}"` : "";
-      out.push(`<pre><code${cls}>${code}</code></pre>`);
+      const pre = `<pre><code${cls}>${code}</code></pre>`;
+      out.push(
+        opts.copyCode
+          ? `<div class="sui-copy-block">${pre}${copyButton()}</div>`
+          : pre,
+      );
       continue;
     }
     // A GFM table: a pipe row followed by a separator row, then every pipe row after it.
@@ -254,11 +274,21 @@ export const Markdown: Component<MarkdownProps> = (props) => {
     if (props.class) c.push(props.class);
     return c.join(" ");
   };
+  // One delegated handler: the buttons live in innerHTML. The code is the element just before the button.
+  const onClick = (e: MouseEvent) => {
+    const button = (e.target as Element).closest<HTMLElement>("button.sui-copy");
+    if (!button) return;
+    e.preventDefault();
+    e.stopPropagation();
+    copySnippet(button, button.previousElementSibling?.textContent ?? "");
+  };
   return (
     <div
       class={cls()}
+      on:click={onClick}
       innerHTML={renderMarkdownHtml(props.source, {
         imageOrigins: props.imageOrigins,
+        copyCode: props.copyCode,
       })}
     />
   );
