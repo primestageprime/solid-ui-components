@@ -16,11 +16,11 @@
   color: var(--sui-accent);
 }
 
-/* Active state */
+/* Active state. The weight stays the theme's, so the link keeps its size: the
+   line, the fill and the ink mark it. */
 .nav-link--active {
   color: var(--sui-nav-active-ink, var(--sui-accent));
   background: var(--sui-nav-active-bg, transparent);
-  font-weight: 600;
   border-bottom-color: var(--sui-accent);
 }
 
