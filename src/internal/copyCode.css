@@ -32,7 +32,8 @@
   position: relative;
 }
 
-.sui-copy-block > pre {
+.sui-copy-block > pre,
+.sui-markdown .sui-copy-block > pre {
   padding-right: 36px;
 }
 
