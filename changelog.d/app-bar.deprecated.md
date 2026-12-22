@@ -1,0 +1,1 @@
+- `AppBar` and its types and helpers: use `AppTopBar`, the one header of every app. `AppBar` works as before.
