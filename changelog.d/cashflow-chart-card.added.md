@@ -1,0 +1,2 @@
+- `CashflowChartCard`: the cash flow chart in its card, with the y-axis button, full screen and the lock dialog. The card owns the y-axis state. A call site passes data and callbacks only; `datasetId` fits the axis to a new scenario. Factory `createCashflowChartCard`.
+- `createCentsYAxis(fitCents, resetOn?)`: the y-axis strategy for a money chart. It runs in dollars and returns the domain in whole cents. A new `resetOn` value drops the held marks to the current fit.

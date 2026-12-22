@@ -3306,3 +3306,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   width: 200px;
   margin-inline-start: auto;
 }
+
+/* CashflowChartCard showcase demo frame: a definite height for the card to fill. */
+.cashflow-chart-card-demo {
+  height: 480px;
+}

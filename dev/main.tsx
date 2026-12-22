@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { CashflowChartCardShowcase } from "./showcases/cashflow-chart-card";
 import { HorizonPickerShowcase } from "./showcases/horizon-picker";
 import { NavTabsShowcase } from "./showcases/nav-tabs";
 import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
@@ -1813,6 +1814,12 @@ const items: Item[] = [
     label: "TopBarActions",
     component: TopBarActionsShowcase,
     tags: ["depth:4"],
+  },
+  {
+    id: "cashflow-chart-card",
+    label: "CashflowChartCard",
+    component: CashflowChartCardShowcase,
+    tags: ["depth:3"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

@@ -1102,6 +1102,9 @@ Depth-1 SVG marks on the **box contract**: each draws inside a `{ x, y, width, h
     />
     ```
 
+## createCentsYAxis
+- **createCentsYAxis** — hook (`src/hooks`). `createAxisWaterMarks` + `createYAxisStrategy` for a MONEY chart: `createCentsYAxis(fitCents, resetOn?)` → `{ axis, marks, domainCents }`. The strategy and the marks run in dollars, the unit `YAxisLockDialog` edits; `domainCents()` returns whole cents for the chart's `yMin`/`yMax`, or null until something is fitted. When `resetOn` changes, the marks drop to the current fit (nothing resets on mount). `CashflowChartCard` uses it.
+
 ## createYAxisStrategy
 - **createYAxisStrategy** — hook (`src/hooks`). The y-axis STRATEGY behind ChartFrame's split button, over `createAxisWaterMarks`: `createYAxisStrategy(fit, marks)` → `{ mode, info, domain, lock, dialogOpen, closeDialog, press, setMode, setLock }`. `auto` holds the marks (grow at once, shrink on `press`), `autoscale` draws the fit, `fixed` draws the reader's lock — seeded with the domain on screen on entry (no jump), edited in `YAxisLockDialog`. Entering `auto` resets the marks (no stale peak). Wire `yAxisMode={axis.mode()} onYAxisModeChange={axis.setMode} onYAxisPress={axis.press}` on the frame and `axis.domain()` into the chart. Pure core, exported and printed as a table: `stepYAxis(state, event, shown)` → `{ state, intent }`, `displayedDomain`, `checkLock(min, max)` (error codes `notANumber` / `notAboveMin`), and the headless observation `observeYAxis(frames, hold = AXIS_WATER_MARK_HOLD)` + `formatYAxisRows`. Types: `YAxisDomain`, `YAxisMode`, `YAxisState`, `YAxisEvent`, `YAxisIntent`, `YAxisStep`, `YAxisLockCheck`, `YAxisLockError`, `YAxisHoldStep`, `YAxisFrame`, `YAxisRow`, `YAxisStrategy`; `INITIAL_Y_AXIS`. Use for: every chart in a ChartFrame whose y-axis the reader manages.
 
@@ -3253,5 +3256,16 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
       notifications={{ items: feed(), onAction: open, onMarkAllRead: markAll }}
       user={me()} mode={mode()} onModeChange={setMode}
       onOpenSettings={openSettings} onSignIn={login} onSignOut={logout}
+    />
+    ```
+
+## CashflowChartCard
+- **CashflowChartCard** — Composite (Depth 3), zero CSS. Composes `StackedChartFrame` + `FixedAxisFramedCashflowScrubChart` + `YAxisLockDialog`. The cash flow chart in its card, titled "Cash flow", with every header control: the y-axis split button (Auto-grow | manual shrink, Full auto, Locked) and full screen. **The card owns the y-axis state** (`createCentsYAxis`) and fits every drawn line. Props are data and callbacks only: the chart's own (`cells`, `balanceLineCells`, `balanceSeries`, `selected`, `onScrub`, `markers`, `onMarkerClick`, `today`, `centerOn`, `lineLabel`, `renderHoverTooltip`, `plotLock`, …) plus `datasetId`, the scenario on the chart. A new `datasetId` fits the axis again, so change it in the same batch as `cells`; a lock holds across the change. The type has no sizing, axis, chrome, minimize or expand prop. It grows to fill its parent on both axes, so the parent needs a definite height. Factory `createCashflowChartCard({ title, cellWidth, showGridlines, scrub, hover })`.
+  - Use for: a page's cash flow chart with its filmstrip. For a second chart under it in the same card, use `StackedChartFrame`.
+  - Example:
+    ```tsx
+    <CashflowChartCard
+      datasetId={scenario().id} cells={cells()} lineLabel={scenario().name}
+      selected={day()} onScrub={setDay} today={today}
     />
     ```
