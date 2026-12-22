@@ -2544,7 +2544,7 @@ Where the constituents live (design decision — prefer siblings of existing fam
   - **SuccessTag** — a 10px, bold, uppercase, letter-spaced `<span>` in `--sui-success`. Use for: a positive tag beside a label, such as "Recommended" next to an answer inside a button. The tone follows the theme: the colourblind palette paints it blue.
   - **CompactLabel** — `variant="label"` at 12px, weight 500, on a 16px line. Use for: a row name in a dense list, such as `CompactBucketQueue`. `TextLabel` is 16px bold, too big for a narrow pane.
   - **SettingLabelText** — body text in the primary colour on a real `<label>` (takes `for`). Use for: the label of a `SettingRow`, which draws it for you.
-  - **ConfirmPhraseText** — semibold text that breaks inside a word longer than its line. Use for: the phrase of a `TypeToConfirm`, which draws it for you.
+  - **PrimaryEmphasisBody** — `EmphasisBody` in the primary colour, and a word longer than its line breaks. Use for: words that must stand out of the line around them, such as the phrase of a `TypeToConfirm` or the message of a `ConnectionBar`.
   - **MonoValue** — Monospace value text. Use for: numeric readouts alongside units.
   - **CompactMonoValue** — `MonoValue` at 0.85rem, weight 500, tabular figures, one line, in the primary colour. Use for: a value beside a muted label in a dense row, such as a tile's stats or a facts grid. `MonoValue` is a 1.5rem readout; `MonoMeta` is muted.
   - **NowrapBody** — Body text that never wraps. Use for: inline formatted values.
