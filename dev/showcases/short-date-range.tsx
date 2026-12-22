@@ -4,7 +4,11 @@ import { type Component, For } from "solid-js";
 import { DateTimeRange } from "../../src/components/DataDisplay";
 import { NarrowStack } from "../../src/components/Layout";
 import { ShortDateRange } from "../../src/components/ShortDateRange";
-import { MutedBody, SectionTitle, TextSublabel } from "../../src/components/Text";
+import {
+  MutedBody,
+  SectionTitle,
+  TextSublabel,
+} from "../../src/components/Text";
 
 const day = (iso: string): Date => new Date(`${iso}T00:00:00.000Z`);
 
@@ -13,7 +17,11 @@ const RANGES: readonly { label: string; start: string; end: string }[] = [
   { label: "6m (182 days)", start: "2027-01-01", end: "2027-07-01" },
   { label: "1y (365 days)", start: "2027-01-01", end: "2027-12-31" },
   { label: "2y (730 days)", start: "2027-01-01", end: "2028-12-30" },
-  { label: "Whole months across years", start: "2027-07-01", end: "2028-06-30" },
+  {
+    label: "Whole months across years",
+    start: "2027-07-01",
+    end: "2028-06-30",
+  },
   { label: "One whole month", start: "2027-02-01", end: "2027-02-28" },
   { label: "Days in one month", start: "2027-01-01", end: "2027-01-14" },
   { label: "One day", start: "2027-01-01", end: "2027-01-01" },
@@ -36,10 +44,9 @@ export const ShortDateRangeShowcase: Component = () => (
                 <ShortDateRange start={day(range.start)} end={day(range.end)} />
               </div>
               <div>
-                {/* No "Z": DateTimeRange reads local time. */}
                 <DateTimeRange
-                  start={`${range.start}T00:00:00`}
-                  end={`${range.end}T00:00:00`}
+                  start={range.start}
+                  end={range.end}
                   mode="date"
                 />
               </div>

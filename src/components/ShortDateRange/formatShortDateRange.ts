@@ -4,8 +4,9 @@
 //
 // `start` and `end` are calendar days, both inclusive, carried as the cash
 // chart's day cells carry them: a Date at UTC midnight. Every read is in UTC,
-// so the text is the same in every time zone. (`formatDateTimeRange` reads
-// local time: it is for instants.)
+// so the text is the same in every time zone. (`formatDateTimeRange`
+// takes ISO strings: days as written in "date" mode, points in time in local
+// time in "datetime" mode.)
 //
 // Both functions are total:
 //   - an `end` before `start` reads as the same range in calendar order;
