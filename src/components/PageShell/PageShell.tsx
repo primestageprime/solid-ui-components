@@ -47,7 +47,7 @@ export const PageShell: Component<PageShellProps> = (props) => (
     <Show when={props.controls}>
       {(c) => <SubHeader start={c().start} end={c().end} lens={c().lens} />}
     </Show>
-    <AppMain padded flushTop={props.controls !== undefined}>
+    <AppMain padded belowSubHeader={props.controls !== undefined}>
       <ViewportColumn>{props.children}</ViewportColumn>
     </AppMain>
   </AppShell>

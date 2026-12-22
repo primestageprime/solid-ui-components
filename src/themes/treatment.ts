@@ -17,10 +17,11 @@
 
 export const TREATMENT_TOKENS = [
   // The page: the ground under every panel, the app header's and the
-  // sub-header's fill, and the rule under each of them.
+  // sub-header's fill, and the thickness of the rule under each of them.
   "--sui-page-bg",
   "--sui-header-bg",
   "--sui-header-rule",
+  "--sui-subheader-rule",
   // The app header's icon buttons (bell, settings) and its account avatar:
   // size, fill, corner, ink. `initial` leaves each button its own value.
   "--sui-header-icon-size",
@@ -170,6 +171,7 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-page-bg": "var(--sui-bg-deep, var(--sui-bg-primary, transparent))",
   "--sui-header-bg": "var(--sui-bg-primary)",
   "--sui-header-rule": "1px",
+  "--sui-subheader-rule": "1px",
   "--sui-header-icon-size": "initial",
   "--sui-header-icon-bg": "initial",
   "--sui-header-icon-radius": "initial",
@@ -248,7 +250,9 @@ export const LEGACY_TREATMENT: Treatment = {
 
 /**
  * Material 3 Expressive: filled tonal containers on the page surface, no
- * outlines, no rules under the headers, pill nav and segmented buttons with
+ * outlines, a hairline under the app header and under the sub-header (the
+ * headers have no fill, so the rules alone separate them from the page; owner,
+ * 2026-12-22), pill nav and segmented buttons with
  * the selected one tonal and checked, extra-large corners for panels, chips for tabs, heavy wide type
  * for figures, softer gauge bands. The open tab's chip takes 18% of its colour
  * over the page; its tray and its chart card a faint 7% over the container
@@ -257,7 +261,8 @@ export const LEGACY_TREATMENT: Treatment = {
 export const M3_TREATMENT: Treatment = {
   "--sui-page-bg": "var(--sui-surface)",
   "--sui-header-bg": "transparent",
-  "--sui-header-rule": "0px",
+  "--sui-header-rule": "1px",
+  "--sui-subheader-rule": "1px",
   "--sui-header-icon-size": "40px",
   "--sui-header-icon-bg": "var(--sui-surface-container-high)",
   "--sui-header-icon-radius": "var(--sui-radius-full)",

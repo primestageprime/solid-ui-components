@@ -78,17 +78,19 @@ export function createAppHeader(
 export interface AppMainProps extends JSX.HTMLAttributes<HTMLElement> {
   /** Pad the main area. Default false (caller handles padding). */
   padded?: boolean;
-  /** With `padded`, no top padding: the row above (a SubHeader) already
-   *  gives the space (owner, 2026-12-18). Default false. */
-  flushTop?: boolean;
+  /** With `padded`, this body is under a SubHeader: its top padding is the gap
+   *  between cards (8px), so the cards clear the SubHeader's rule. The body owns
+   *  this space; SubHeader and the cards set none (owner, 2026-12-22).
+   *  Default false. */
+  belowSubHeader?: boolean;
 }
 
 export const AppMain: Component<AppMainProps> = (props) => {
-  const [local, others] = splitProps(props, ["padded", "flushTop", "class", "children"]);
+  const [local, others] = splitProps(props, ["padded", "belowSubHeader", "class", "children"]);
   const cls = () => {
     const c = ["app-main"];
     if (local.padded) c.push("app-main--padded");
-    if (local.flushTop) c.push("app-main--flush-top");
+    if (local.belowSubHeader) c.push("app-main--below-sub-header");
     if (local.class) c.push(local.class);
     return c.join(" ");
   };

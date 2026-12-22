@@ -336,8 +336,8 @@
 .app-main--padded {
   padding: 16px 20px;
 }
-.app-main--flush-top {
-  padding-top: 0;
+.app-main--below-sub-header {
+  padding-top: var(--sui-space-2, 8px);
 }
 
 /* AppNavLink — top-bar router nav button. */

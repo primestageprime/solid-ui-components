@@ -41,6 +41,17 @@ describe("SubHeader", () => {
     expect(el.getAttribute("aria-label")).toBe("Page controls");
   });
 
+  it("draws its own bottom rule from the theme's token, on no other side", () => {
+    const { container } = render(() => <SubHeader />);
+    const { style } = bar(container);
+    expect(style.borderBottom).toBe(
+      "var(--sui-subheader-rule, 1px) solid var(--sui-border)",
+    );
+    expect(style.borderTop).toBe("");
+    expect(style.borderLeft).toBe("");
+    expect(style.borderRight).toBe("");
+  });
+
   it("takes an aria-label and a class", () => {
     const { container } = render(() => (
       <SubHeader aria-label="Scenario" class="mine" />

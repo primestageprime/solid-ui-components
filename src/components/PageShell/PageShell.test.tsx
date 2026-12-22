@@ -27,6 +27,23 @@ describe("PageShell", () => {
       "StartEnd",
     );
   });
+
+  it("tells the body it is below a sub-header only when controls are given", () => {
+    const below = (controls?: { start: string }) => {
+      const { container, unmount } = render(() => (
+        <PageShell topBar={<AppTopBar title="T" />} controls={controls}>
+          {"Body"}
+        </PageShell>
+      ));
+      const has = container
+        .querySelector("main")!
+        .classList.contains("app-main--below-sub-header");
+      unmount();
+      return has;
+    };
+    expect(below({ start: "Start" })).toBe(true);
+    expect(below()).toBe(false);
+  });
 });
 
 describe("AppTopBar", () => {

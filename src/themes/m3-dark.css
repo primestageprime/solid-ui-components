@@ -105,7 +105,8 @@ html {
   /* src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines. */
   --sui-page-bg: var(--sui-surface);
   --sui-header-bg: transparent;
-  --sui-header-rule: 0px;
+  --sui-header-rule: 1px;
+  --sui-subheader-rule: 1px;
   --sui-header-icon-size: 40px;
   --sui-header-icon-bg: var(--sui-surface-container-high);
   --sui-header-icon-radius: var(--sui-radius-full);

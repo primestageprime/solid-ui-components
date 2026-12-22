@@ -650,7 +650,7 @@
           <${U.SmallOutlinedButton} disabled=${dirty || scenarioId === "baseline"} onClick=${() => notHere("Promoting a scenario")}>Promote<//>
           <${U.SmallOutlinedButton} onClick=${() => notHere("The Timeline page")}>Open in Timeline<//>
         <//><//>`} />
-      <${U.AppMain} padded flushTop>
+      <${U.AppMain} padded belowSubHeader>
         <${U.ViewportColumn}>
           <${U.ScenarioBoardGrid} side=${side} charts=${charts} rail=${rail} />
         <//>

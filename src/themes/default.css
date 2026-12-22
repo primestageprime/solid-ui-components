@@ -196,6 +196,7 @@
   --sui-page-bg: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
   --sui-header-bg: var(--sui-bg-primary);
   --sui-header-rule: 1px;
+  --sui-subheader-rule: 1px;
   --sui-header-icon-size: initial;
   --sui-header-icon-bg: initial;
   --sui-header-icon-radius: initial;
