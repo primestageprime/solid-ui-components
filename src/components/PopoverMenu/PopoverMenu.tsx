@@ -102,8 +102,9 @@ export interface PopoverMenuProps<Id extends string = string> {
    * draws it, for a drop-down that sits among bordered buttons.
    * `"bar"`: the shared button of an app's top bar, as tall as the bell and
    * the icon buttons beside it (src/internal/style/barButton.css).
+   * `"row"`: a whole row of a list, with a dashed outline and muted text.
    */
-  triggerStyle?: "button" | "nav" | "outlined" | "bar";
+  triggerStyle?: "button" | "nav" | "outlined" | "bar" | "row";
   /** With `triggerStyle="nav"`: draw the trigger as the active link (one of its items is the current page). */
   triggerActive?: boolean;
 }
@@ -334,6 +335,7 @@ export const PopoverMenu = <Id extends string = string>(
   const containerClass = () => {
     const classes = ["sui-popover-menu"];
     classes.push(`sui-popover-menu--align-${merged.align}`);
+    if (merged.triggerStyle === "row") classes.push("sui-popover-menu--row");
     if (open()) classes.push("sui-popover-menu--open");
     return classes.join(" ");
   };
@@ -349,9 +351,11 @@ export const PopoverMenu = <Id extends string = string>(
       ? `sui-popover-menu__trigger sui-popover-menu__trigger--nav${merged.triggerActive ? " sui-popover-menu__trigger--active" : ""}`
       : merged.triggerStyle === "bar"
         ? "sui-popover-menu__trigger sui-bar-button"
-        : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}${
-          merged.triggerStyle === "outlined" ? " sui-popover-menu__trigger--outlined" : ""
-        }`;
+        : merged.triggerStyle === "row"
+          ? "sui-popover-menu__trigger sui-popover-menu__trigger--row"
+          : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}${
+              merged.triggerStyle === "outlined" ? " sui-popover-menu__trigger--outlined" : ""
+            }`;
 
   return (
     <div class={containerClass()} ref={containerRef}>

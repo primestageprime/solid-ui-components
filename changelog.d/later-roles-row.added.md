@@ -1,0 +1,1 @@
+**`LaterRolesRow`** (PayRow family): the last row of a `PayRowList`, "2 roles start later", in a dashed outline. It opens a menu of the roles with their start days; `onPick` gets the role's id. New curried `RowPopoverMenu` (`triggerStyle="row"`) draws it.

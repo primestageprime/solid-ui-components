@@ -16,6 +16,18 @@ export const RightPopoverMenu = <Id extends string = string>(
   return <PopoverMenu {...merged} />;
 };
 
+/** A whole row of a list that opens a menu: as wide as the list, a dashed
+ *  outline, muted text and a chevron after it. First use: `LaterRolesRow`. */
+export const RowPopoverMenu = <Id extends string = string>(
+  props: Omit<PopoverMenuProps<Id>, "align" | "size" | "triggerStyle" | "triggerActive" | "caretIcon">,
+) => {
+  const merged = mergeProps(
+    { align: "left" as const, triggerStyle: "row" as const, caretIcon: "chevron-right" as const },
+    props,
+  );
+  return <PopoverMenu {...merged} />;
+};
+
 /** Props for {@link SubHeaderMenu}: PopoverMenu's data props, with the
  *  trigger's text as a `label` string. */
 export type SubHeaderMenuProps<Id extends string = string> = Omit<
