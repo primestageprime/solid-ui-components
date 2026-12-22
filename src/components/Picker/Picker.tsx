@@ -232,13 +232,13 @@ const Row = (props: {
 const List = (props: {
   options: readonly AnyOption[];
   footer?: JSX.Element;
+  byPointer: boolean;
+  onPointer: (byPointer: boolean) => void;
 }) => {
   const list = useSelectContext();
   let listbox: HTMLElement | undefined;
   let content: HTMLElement | undefined;
   let foot: HTMLElement | undefined;
-  // The pointer focuses the row it is over, so only the keys draw a ring.
-  const [byKeys, setByKeys] = createSignal(false);
 
   // An open reason is a layer above the list. A click elsewhere would close
   // the reason alone, so the list listens for itself.
@@ -250,7 +250,9 @@ const List = (props: {
         content?.contains(at) ||
         list.triggerRef()?.contains(at) ||
         at.closest(".sui-tooltip__content");
-      if (!inside && at.isConnected) list.close();
+      if (inside || !at.isConnected) return;
+      props.onPointer(true);
+      list.close();
     };
     document.addEventListener("click", onClick, true);
     onCleanup(() => document.removeEventListener("click", onClick, true));
@@ -312,7 +314,9 @@ const List = (props: {
         class="sui-picker__list"
         onCloseAutoFocus={(e: Event) => {
           // A click elsewhere, or a dialog the footer opened, keeps the focus.
-          if (document.activeElement !== document.body) e.preventDefault();
+          if (document.activeElement === document.body) return;
+          e.preventDefault();
+          props.onPointer(false);
         }}
       >
         <Show when={props.options.length > 0}>
@@ -322,10 +326,10 @@ const List = (props: {
               listbox = el;
             }}
             class="sui-picker__options"
-            data-keys={byKeys() ? "" : undefined}
-            onPointerMove={() => setByKeys(false)}
+            data-keys={props.byPointer ? undefined : ""}
+            onPointerMove={() => props.onPointer(true)}
             onKeyDown={(e: KeyboardEvent) => {
-              setByKeys(true);
+              props.onPointer(false);
               // The open reason would take the first Escape for itself.
               if (e.key === "Escape") list.close();
             }}
@@ -374,6 +378,10 @@ export const Picker = <Id extends string>(
   props: PickerProps<Id>,
 ): JSX.Element => {
   const [open, setOpen] = createSignal(false);
+  // The pointer focuses the row it is over, and a pick by pointer gives the
+  // focus back to the trigger. A browser may draw both as keyboard focus, so
+  // this holds which one the reader used last.
+  const [byPointer, setByPointer] = createSignal(false);
   let root: HTMLElement | undefined;
 
   const placeholder = () => props.placeholder ?? "Select…";
@@ -442,13 +450,18 @@ export const Picker = <Id extends string>(
       <Select.Trigger
         class="sui-picker__trigger"
         aria-label={props.label}
+        data-pointer={byPointer() ? "" : undefined}
         onPointerDown={(e: PointerEvent) => {
+          setByPointer(true);
           if (e.pointerType !== "touch" && e.button === 0) openOnFooter();
         }}
         onClick={(e: MouseEvent & { currentTarget: HTMLElement }) => {
           if (e.currentTarget.dataset.pointerType === "touch") openOnFooter();
         }}
+        // Tab reaches the trigger before its key comes up.
+        onKeyUp={() => setByPointer(false)}
         onKeyDown={(e: KeyboardEvent) => {
+          setByPointer(false);
           if (OPENING_KEYS.has(e.key)) openOnFooter();
         }}
       >
@@ -475,7 +488,12 @@ export const Picker = <Id extends string>(
           <Glyph name="chevron-down" />
         </Select.Icon>
       </Select.Trigger>
-      <List options={props.options} footer={footer()} />
+      <List
+        options={props.options}
+        footer={footer()}
+        byPointer={byPointer()}
+        onPointer={setByPointer}
+      />
     </Select>
   );
 };

@@ -1,8 +1,9 @@
 /* ============================================
    Picker — Atomic (Depth 1)
    The theme's choices come from treatment tokens it already declares
-   (src/themes/treatment.ts): the frame from --sui-btn-*, the picked row from
-   --sui-nav-active-*. No rule here names a theme.
+   (src/themes/treatment.ts): the frame from --sui-page-control-*, the picked
+   row from --sui-nav-active-*. A header hands its own resting look down as
+   --sui-here-control-*. No rule here names a theme.
    ============================================ */
 
 /* A flex box fills a block or a stretched column, and hugs in a row. So the
@@ -24,8 +25,8 @@
   height: var(--sui-control-height, 43px);
   margin: 0;
   padding: 0 12px;
-  background: var(--sui-btn-bg, var(--sui-bg-elevated));
-  border: 1px solid var(--sui-btn-border, var(--sui-border));
+  background: var(--sui-here-control-bg, var(--sui-page-control-bg));
+  border: 1px solid var(--sui-here-control-border, var(--sui-page-control-border));
   border-radius: var(--sui-radius-sm, 4px);
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
@@ -37,11 +38,17 @@
 }
 
 .sui-picker__trigger:hover,
+.sui-picker__trigger:focus-visible:not([data-pointer]),
 .sui-picker__trigger[data-expanded] {
+  background: var(--sui-page-control-bg);
   border-color: var(--sui-accent);
 }
 
 .sui-picker__trigger:focus-visible {
+  outline: none;
+}
+
+.sui-picker__trigger:focus-visible:not([data-pointer]) {
   outline: 2px solid var(--sui-accent);
   outline-offset: 1px;
 }
@@ -105,11 +112,23 @@
   flex: 0 0 auto;
 }
 
-/* Always visible: a touch screen has no hover to show it on. */
+/* Its room is always there. Where the arrow rests hidden, it shows with the
+   frame, and always on a touch screen, which has no hover. */
 .sui-picker__arrow {
+  opacity: var(--sui-here-control-arrow, var(--sui-page-control-arrow));
   display: flex;
   flex: 0 0 auto;
   color: var(--sui-text-secondary);
+}
+
+@media (hover: none) {
+  .sui-picker__arrow {
+    opacity: 1;
+  }
+}
+
+.sui-picker__trigger:is(:hover, :focus-visible:not([data-pointer]), [data-expanded]) .sui-picker__arrow {
+  opacity: 1;
 }
 
 .sui-picker__trigger[data-expanded] .sui-picker__arrow {

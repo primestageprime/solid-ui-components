@@ -295,6 +295,11 @@
   flex-shrink: 0;
   background: var(--sui-header-bg, transparent);
   border-bottom: var(--sui-header-rule, 1px) solid var(--sui-border);
+  /* The header marks its place: a control in it rests as the theme draws
+     controls in a bar (`ControlPlace` in src/themes/treatment.ts). */
+  --sui-here-control-bg: var(--sui-bar-control-bg);
+  --sui-here-control-border: var(--sui-bar-control-border);
+  --sui-here-control-arrow: var(--sui-bar-control-arrow);
 }
 /* The header's icon buttons take the theme's treatment (src/themes/treatment.ts).
    A theme that declares the token `initial` keeps each button's own value. */

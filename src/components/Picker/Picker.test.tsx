@@ -222,4 +222,15 @@ describe("Picker", () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it("tells a pick by pointer from keyboard focus", async () => {
+    setup("base");
+    fireEvent.pointerDown(trigger(), { pointerType: "mouse", button: 0 });
+    await screen.findByRole("listbox");
+    fireEvent.click(document.body);
+    await listGone();
+    expect(trigger().hasAttribute("data-pointer")).toBe(true);
+    fireEvent.keyUp(trigger(), { key: "Tab" });
+    expect(trigger().hasAttribute("data-pointer")).toBe(false);
+  });
 });
