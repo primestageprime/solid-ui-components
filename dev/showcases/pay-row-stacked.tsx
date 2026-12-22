@@ -149,7 +149,7 @@ export const PayRowStackedShowcase: Component = () => {
           range={stats().range}
           axis={AXIS}
           format={k}
-          amount={k(stats().total)}
+          amount={k(stats().mean)}
           heads={stats().heads}
           savedHeads={stats().savedHeads}
           expanded={isOpen()}
