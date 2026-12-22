@@ -21,6 +21,7 @@ import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
 import "../../internal/style/barButton.css";
+import "../../internal/style/touchTarget.css";
 import "./PopoverMenu.css";
 
 export interface PopoverMenuItem<Id extends string = string> {

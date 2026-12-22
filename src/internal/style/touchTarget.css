@@ -1,0 +1,100 @@
+/* ============================================
+   The tap area of a small button on a touch screen: ONE rule.
+   ============================================
+   A finger needs about 44px. A small icon button, a small primary button, a bar
+   button and the triggers of PopoverMenu and Picker each get an invisible
+   `::before` that brings the tap area to `--sui-touch-target`. It is out of
+   flow, so the drawn size and the layout do not change.
+
+   An area never takes a tap that another control had. So:
+
+   | Case                                 | The area                           |
+   |--------------------------------------|------------------------------------|
+   | Sideways                             | at most 8px past the button        |
+   | Faces a control in a Row or Stack    | half the gap                       |
+   | Faces a control, container unknown   | none on that side                  |
+   | Ghost, outlined, text, full-size     | none: they often touch or overlap a |
+   |                                      | neighbour, and a positioned button |
+   |                                      | wins an overlap it used to lose    |
+
+   A container that knows its pitch states the room itself, with
+   `--sui-touch-height` or one side (`--sui-touch-left`), as PayRow does. */
+:root {
+  --sui-touch-target: 44px;
+}
+
+/* `hit` (Button): a 32px area for a mouse too. */
+.sui-btn--hit {
+  position: relative;
+}
+.sui-btn--hit::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - 32px) / 2));
+}
+
+@media (pointer: coarse) {
+  /* `:where` adds no specificity, so a button that a component or a caller
+     positions itself keeps its own `position`. */
+  :where(.sui-btn--hit, .sui-btn--icon-only, .sui-btn--primary.sui-btn--sm, .sui-bar-button, .sui-popover-menu__trigger, .sui-picker__trigger) {
+    position: relative;
+  }
+  :is(.sui-btn--hit, .sui-btn--icon-only, .sui-btn--primary.sui-btn--sm, .sui-bar-button, .sui-popover-menu__trigger, .sui-picker__trigger)::before {
+    --grow-y: min(0px, calc((100% - var(--sui-touch-height, var(--sui-touch-target))) / 2));
+    --grow-x: min(0px, calc((100% - var(--sui-touch-target)) / 2));
+    content: "";
+    position: absolute;
+    top: max(-1 * var(--sui-touch-top, 100vh), var(--grow-y));
+    bottom: max(-1 * var(--sui-touch-bottom, 100vh), var(--grow-y));
+    left: max(-1 * var(--sui-touch-left, 8px), var(--grow-x));
+    right: max(-1 * var(--sui-touch-right, 8px), var(--grow-x));
+  }
+
+  /* Half the gap of the Row or Stack an element sits in. */
+  :is(.row, .stack) > * {
+    --sui-touch-half-gap: 0px;
+  }
+  :is(.row--gap-xs, .stack--gap-xs) > * {
+    --sui-touch-half-gap: 2px;
+  }
+  :is(.row--gap-sm, .stack--gap-sm) > * {
+    --sui-touch-half-gap: 4px;
+  }
+  :is(.row--gap-md, .stack--gap-md) > * {
+    --sui-touch-half-gap: 6px;
+  }
+  :is(.row--gap-lg, .row--gap-xl, .stack--gap-lg) > * {
+    --sui-touch-half-gap: 8px;
+  }
+
+  /* Side by side in a Row. */
+  .row > :has(+ :is(button, a, input, select, textarea, label), + * :is(button, a, input, select, textarea, label)) {
+    --sui-touch-right: var(--sui-touch-half-gap);
+  }
+  .row > :is(button, a, input, select, textarea, label, :has(button, a, input, select, textarea, label)) + * {
+    --sui-touch-left: var(--sui-touch-half-gap);
+  }
+
+  /* One above the other: buttons in a Stack, Rows in a Stack, lines of a Row
+     that wraps. */
+  .stack > :not(.stack):has(+ :is(button, a, input, select, textarea, label, .row, .sui-popover-menu, .sui-tooltip__trigger)) {
+    --sui-touch-bottom: var(--sui-touch-half-gap);
+  }
+  .stack > :is(button, a, input, select, textarea, label, .row, .sui-popover-menu, .sui-tooltip__trigger) + :not(.stack) {
+    --sui-touch-top: var(--sui-touch-half-gap);
+  }
+  .row--wrap > * {
+    --sui-touch-top: var(--sui-touch-half-gap);
+    --sui-touch-bottom: var(--sui-touch-half-gap);
+  }
+
+  /* In any other container the gap is unknown, as it is between table rows. */
+  :not(.row, .stack) > :has(+ :is(button, a, input, select, textarea, label, tr, li, .sui-popover-menu, .sui-tooltip__trigger)) {
+    --sui-touch-right: 0px;
+    --sui-touch-bottom: 0px;
+  }
+  :not(.row, .stack) > :is(button, a, input, select, textarea, label, tr, li, .sui-popover-menu, .sui-tooltip__trigger) + * {
+    --sui-touch-left: 0px;
+    --sui-touch-top: 0px;
+  }
+}

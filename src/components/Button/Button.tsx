@@ -13,6 +13,7 @@ import {
   type SubmitAction,
   type SubmitWork,
 } from "../../hooks/createSubmitAction";
+import "../../internal/style/touchTarget.css";
 import "./Button.css";
 
 export interface ButtonProps
@@ -94,7 +95,8 @@ export interface ButtonProps
   /**
    * A HIT AREA OF AT LEAST 32px: a small button (a 24px stepper) takes
    * pointer events over a 32px square round its centre, and draws at its own
-   * size. A presentational override.
+   * size. A presentational override. It is for a mouse: on a touch screen
+   * the area grows toward 44px (internal/style/touchTarget.css).
    */
   hit?: boolean;
 }

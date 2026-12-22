@@ -35,6 +35,7 @@ import { find, findIndex, findLast } from "../../fn";
 import { type Shape, ShapeGlyph } from "../Chart/shapes";
 import { ICON_PATHS } from "../Icon/Icon";
 import { Tooltip } from "../Tooltip";
+import "../../internal/style/touchTarget.css";
 import "./Picker.css";
 
 export interface PickerOption<Id extends string> {

@@ -54,7 +54,13 @@ const STEPPED =
  *  rather than three frames swapped in and out: a swap re-parents the slider,
  *  and the browser drops a drag whose element leaves the document (the drag
  *  stuck on the first move off the saved pay). */
-const RowFrame = createRow({ align: "center", gap: "xs", style: FRAME });
+const RowFrame = createRow({
+  align: "center",
+  gap: "xs",
+  // One-line rows stand 34px apart, so a finger's area stops at the next row's
+  // (internal/style/touchTarget.css). The stacked row has room for the whole area.
+  style: { ...FRAME, "--sui-touch-height": "34px", "--sui-touch-top": "34px", "--sui-touch-bottom": "34px" },
+});
 /** The stacked layout's frame: the name, amount and heads on one line, the
  *  slider the row's whole width under them (Adlai 2026-12-18: "more room to
  *  pull on that handlebar"). */
@@ -83,9 +89,10 @@ export const frameStyleOf = (state: PayRowFrameState): JSX.CSSProperties =>
       ? { background: TILE, opacity: "0.55" }
       : { background: TILE };
 
+// Clipped sideways only: the ⋯ keeps its whole tap height.
 const NameColumn = createRow({
   align: "center",
-  style: { width: "120px", "min-width": "0", flex: "none", overflow: "hidden" },
+  style: { width: "120px", "min-width": "0", flex: "none", "overflow-x": "clip" },
 });
 /** A group row's name column takes its name's own width (up to 60% of the
  *  row), so "Field Technicians" reads whole; the read-only bar takes the rest.
@@ -119,7 +126,9 @@ const HeadsColumn = createRow({
   align: "center",
   justify: "end",
   gap: "xs",
-  style: { width: "64px", flex: "none" },
+  // − and + stand 40px apart: 8px each side of the 24px circle meet halfway
+  // (internal/style/touchTarget.css).
+  style: { width: "64px", flex: "none", "--sui-touch-left": "8px", "--sui-touch-right": "8px" },
 });
 /** A row with no stepper (a group) shows its heads as a bare count, and a
  *  row with no typed amount shows a bare figure: each column is only as wide

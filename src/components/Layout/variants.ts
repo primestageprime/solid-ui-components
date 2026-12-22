@@ -636,7 +636,9 @@ export const ChartTitleRow: Component<RowDataProps> = createRow({
   align: "center",
   justify: "between",
   gap: "sm",
-  style: { height: "30px", "flex-shrink": "0" },
+  // The buttons in it stand 8px apart, some of them several wrappers deep, so a
+  // finger's area grows 4px to the left.
+  style: { height: "30px", "flex-shrink": "0", "--sui-touch-left": "4px" },
   ...CHART_TITLE_ROW_MARKER,
 });
 /** Spread row that wraps: when the groups do not fit on one line, the trailing
