@@ -1733,3 +1733,42 @@ export const SettingsStack: Component<StackDataProps> = createStack({
 export const SettingsPageStack: Component<StackDataProps> = createStack({
   style: { gap: "24px" },
 });
+
+// ── PageStatus: a message in the middle of the region it is given ──────────
+// The room above and the room below the message are equal, so the message stays
+// in the middle. Open details take the room below and scroll there, so nothing
+// above them moves.
+export const PageStatusStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "sm",
+  style: {
+    height: "100%",
+    "min-height": "0",
+    padding: "16px",
+    "box-sizing": "border-box",
+    overflow: "auto",
+    "text-align": "center",
+    "overflow-wrap": "anywhere",
+  },
+});
+export const PageStatusRoom: Component<BoxDataProps> = createBox({
+  style: { position: "relative", flex: "1 1 0", "min-height": "0", width: "100%" },
+});
+/** The open details. They lie in the room below without taking part in its
+ *  size. Where that room is too low to read a few lines, the region scrolls. */
+export const PageStatusDetailBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "absolute",
+    inset: "0 0 auto 0",
+    "max-height": "max(100%, 120px)",
+    "max-width": "900px",
+    margin: "0 auto",
+    overflow: "auto",
+    padding: "12px",
+    "box-sizing": "border-box",
+    border: "1px solid var(--sui-border)",
+    "border-radius": "4px",
+    background: "var(--sui-bg-deep)",
+    "text-align": "left",
+  },
+});
