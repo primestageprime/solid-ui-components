@@ -1,8 +1,8 @@
-# Timeline: the page-design kit
+# Timeline: the first page-design run
 
 The first run of the `sui-page-design` workflow (`.claude/skills/sui-page-design/`),
-on Thorcasting's Timeline page (2026-12-21). It is both a worked example and
-the kit a new page starts from: copy this folder to `prototypes/<page>/`.
+on Thorcasting's Timeline page (2026-12-21): a worked example with every
+section picked. A new page starts from `prototypes/page-kit/` instead.
 
 - `blueprint.tsx`, `blueprint.css`: the blueprint box model (BpSplit, BpBox,
   BpRegionGrid), size rules, section letters, option strip, section modal and

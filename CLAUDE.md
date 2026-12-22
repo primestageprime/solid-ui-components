@@ -20,7 +20,7 @@ using just SUI components without a gap."
 
 **Any new page, or any change to a page's layout or components, follows the
 `sui-page-design` skill** (`.claude/skills/sui-page-design/SKILL.md`; Adlai,
-2026-12-21). Its kit and worked example is `prototypes/timeline/`.
+2026-12-21). Its starter kit is `prototypes/page-kit/`; its first worked run is `prototypes/timeline/`.
 
 - A UI prototype is a claude.ai artifact he clicks through and comments on,
   composed only from SUI's public components and tokens, running SUI natively

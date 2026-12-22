@@ -11,7 +11,7 @@ Say this at the start: "I'm going to build you a clickable prototype using only 
 
 Walk the developer (Adlai, Peter or anyone else) through the steps below in order. Show each step's result and get an OK before the next. Never skip ahead to components before the layout is approved; stepping back means showing the previous step's build, not adding a switch.
 
-The first run of this workflow (the Timeline page, 2026-12-21) is `prototypes/timeline/`: its run log (`log.ts`) and friction list (`friction.ts`) show every step and why each rule below exists.
+The starter kit is `prototypes/page-kit/`. The first run of this workflow (the Timeline page, 2026-12-21) is `prototypes/timeline/`: its run log (`log.ts`) and friction list (`friction.ts`) show every step and why each rule below exists. The second run (Scenarios) added the framing questions on scrolling, tabs and states.
 
 ## Vocabulary
 - **Section**: one box of the page, named by a letter (A, B, C...). The user speaks in letters: "put X in A", "split C 1:2:1". New sections take the next free letter; existing letters never change. A letter names a place on the page, not its content.
@@ -23,21 +23,22 @@ The first run of this workflow (the Timeline page, 2026-12-21) is `prototypes/ti
 - **Gap**: nothing in SUI fits, so the part is composed from SUI atomics; name what SUI lacks.
 
 ## Step 0. Start
-Copy `prototypes/timeline/` to `prototypes/<page>/` as the kit. Keep `blueprint.tsx`/`.css` (the box model, rules, option strip, modal, blueprint switch), `greyTheme.ts`, `themeOverrides.ts`, `vite.config.ts` and `notebook/`. Rewrite `main.tsx` (the sections), `demos.tsx` (each section's options), `compositions.tsx`, `model.ts` and the store for the new page; empty `log.ts` and `friction.ts`.
-Two artifacts:
-- The **prototype**: `npx vite build` in the kit folder writes `dist/`; publish it as a claude.ai artifact. It runs SUI natively in Solid from this checkout of SUI `staging` (no React wrappers). It holds only the page design. Sample data only, bound to a prototype store with pure reducers.
-- The **notebook**: `TARGET=notebook npx vite build` writes `dist-notebook/`; it embeds the prototype live (set `PROTOTYPE` in `notebook/notebook.tsx`) and shows the run log (timestamp when each step starts, plus its outcome, so runs get faster) and the friction list. Run meta never goes in the prototype.
-Keep each step's build so stepping back is one re-upload.
+Copy `prototypes/page-kit/` to `prototypes/<page>/`. Keep `blueprint.tsx`/`.css` (the box model, rules, option strip, modal, Blueprint switch; region grid tracks are data and each region is drawn by the page, so it can hold a split), `greyTheme.ts`, `themeOverrides.ts`, `store.ts`, `vite.config.ts` and `notebook/`. `main.tsx` is an example blueprint to replace. `prototypes/timeline/` is a finished run to crib options and compositions from.
+Open the **notebook** now: `TARGET=notebook npx vite build` writes `dist-notebook/`; publish it as a claude.ai artifact. It shows the run log (`log.ts`: timestamp when each step starts, plus its outcome, so runs get faster) and the friction list (`friction.ts`). Run meta never goes in the prototype. The prototype comes at step 2, when there is something to show.
+For a rebuild of an existing page, first list what already exists: the current page in the app, earlier prototypes of it, and decisions already made about it (project notes, CLAUDE.md rules). Bring them into the framing instead of asking again.
+Use sample data only, bound to the prototype store with pure reducers. Keep each step's build so stepping back is one re-upload.
 
 ## Step 1. Frame
 Ask, then confirm:
-- Does the page fill the window (only inner panels scroll), or does it scroll?
+- Does the page fill the window? Does anything scroll at all? If nothing may scroll, each list must say what it does when its rows don't fit (fold, page, summarise, shrink).
 - Desktop-first or mobile-first? Which widths matter now?
 - Read-only or editable?
+- Which sections change with a tab or a state, and which tab or state is built first?
 - Which known pattern fits (bucket queue: list, statuses, detail, form; time-series explorer: series list, linked charts, event detail; or another composed layout SUI has)? For a novel page, list the things it shows and settle each one's role (header, side panel, main, aside, modal).
-Always answer with an ASCII sketch of the proposed layout, wide and narrow: regions, ratios, what scrolls. Get an OK.
+Always answer with an ASCII sketch of the proposed layout, wide and narrow: regions, ratios, what scrolls. Letter the sections in the sketch (A, B, C...); the blueprint keeps those letters. Get an OK.
 
 ## Step 2. Blueprint (layout only)
+Now open the **prototype**: `npx vite build` in the page folder writes `dist/`; publish it as a claude.ai artifact and set its link as `PROTOTYPE` in `notebook/notebook.tsx`, so the notebook embeds it live. It runs SUI natively in Solid from this checkout of SUI `staging` (no React wrappers) and holds only the page design.
 Level 0 is a raw box model, from SUI layout parts where they exist: unstyled boxes tile the whole page, with no rounding, gaps or padding. Every box shows at a glance:
 - its letter, top left;
 - its width rule along the top edge and its height rule along the left edge, edge to edge with arrowheads: fixed px, a grow share ("grow 1.618"), or "shrink wrap";
