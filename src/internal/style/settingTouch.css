@@ -7,8 +7,24 @@
    same room with `data-touch-room`. A mouse changes nothing. */
 @media (pointer: coarse) {
   /* Controls with a frame of their own are 37px to 43px tall: they grow. */
-  :is([data-setting-row], [data-touch-room]) :is(.sui-number-input__group, .sui-dropdown__trigger, .sui-segmented, .themed-input) {
+  :is([data-setting-row], [data-touch-room]) :is(.sui-number-input__group, .sui-dropdown__trigger, .sui-segmented, .sui-date-picker, .themed-input) {
     min-height: var(--sui-touch-target);
+  }
+
+  /* A frame's border is not a part of the control in it: the control reaches
+     over it. */
+  :is([data-setting-row], [data-touch-room]) .sui-date-picker__native {
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+  }
+  :is([data-setting-row], [data-touch-room]) .sui-segmented__seg {
+    position: relative;
+  }
+  :is([data-setting-row], [data-touch-room]) .sui-segmented__seg::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) 0;
   }
 
   /* A small button keeps its drawn size. Two lines of them are 16px apart, so
