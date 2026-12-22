@@ -3348,6 +3348,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   outline: 1px dashed var(--sui-border);
 }
 .horizon-picker-demo[data-place="phone"] { width: 390px; }
+/* The gallery's sidebar takes most of a phone: keep the row a phone wide. */
+.horizon-picker-demo[data-place="lens"] { min-width: 390px; }
 
 /* Fixed-Option Variants showcase: two cells of one height, and two tables side by side. */
 .fixed-option-cells-demo {

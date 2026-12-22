@@ -1,5 +1,6 @@
 // HorizonPicker — how far ahead a page projects. Here it drives one chart:
 // a press changes the days the chart draws, and hover highlights its x-axis.
+// HorizonRangePicker adds the dates, in a SubHeader and on its own.
 // DropdownHorizonPicker shares the same days, in a phone-wide row and in a block.
 import { type Component, createMemo, createSignal } from "solid-js";
 import { type CashflowCell, StillCashflowScrubChart } from "../../src/components/CashflowScrubChart";
@@ -8,12 +9,15 @@ import {
   DropdownHorizonPicker,
   type HorizonDays,
   HorizonPicker,
+  HorizonRangePicker,
 } from "../../src/components/HorizonPicker";
 import { Picker, type PickerOption } from "../../src/components/Picker";
 import { SubHeader } from "../../src/components/SubHeader";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 
 const START = new Date("2026-05-01");
+/** A first of January, so one horizon is a whole year and another crosses it. */
+const RANGE_START = new Date("2027-01-01");
 const DAY_MS = 86_400_000;
 
 type Scenario = "base" | "lean" | "crane";
@@ -46,6 +50,30 @@ export const HorizonPickerShowcase: Component = () => {
         <HorizonPicker value={days()} onChange={setDays} onHoverChange={setHovered} />
         <StillCashflowScrubChart cells={cells()} scrub={false} highlightXAxis={hovered()} />
         <MutedBody>{`horizon = ${days()} days`}</MutedBody>
+      </div>
+      <div class="example-group">
+        <SectionTitle>HorizonRangePicker</SectionTitle>
+        <MutedBody>
+          The same buttons, then the dates they cover. The call site passes the
+          first day, and the last day follows from the horizon. The widest dates
+          keep their room, so a pick moves nothing. On a screen under 600px wide
+          the buttons become a drop-down.
+        </MutedBody>
+        <div class="horizon-picker-demo" data-place="lens">
+          <SubHeader
+            start={
+              <Picker
+                label="Scenario"
+                options={SCENARIOS}
+                picked={scenario()}
+                onPick={setScenario}
+              />
+            }
+            lens={<HorizonRangePicker start={RANGE_START} value={days()} onChange={setDays} />}
+          />
+        </div>
+        <MutedBody>On its own:</MutedBody>
+        <HorizonRangePicker start={RANGE_START} value={days()} onChange={setDays} />
       </div>
       <div class="example-group">
         <SectionTitle>DropdownHorizonPicker</SectionTitle>
