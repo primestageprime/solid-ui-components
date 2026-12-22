@@ -3,7 +3,7 @@
 // A payroll row's name column: the name (rename, or toggle a group), its badge
 // and, on a one-line row, the ⋯ menu.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, type JSX, Show, onMount } from "solid-js";
 import { SmStatusBadge } from "../Badge";
 import {
   PressableLabelButton,
@@ -15,7 +15,8 @@ import { Icon } from "../Icon";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { RowNameLabel, StruckRowNameLabel } from "../Text";
 import type { PayRowProps } from "./PayRow";
-import { fadeOf, GroupNameColumn, NameColumn, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameSlot } from "./columns";
+import { nameStyleOf, GroupNameColumn, NameColumn, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameSlot } from "./columns";
+import { bindGrip } from "./createRoleLift";
 
 type NameProps = Pick<
   PayRowProps,
@@ -28,7 +29,7 @@ type NameProps = Pick<
   | "nameEditor"
   | "struck"
   | "menu"
-  | "onMenu"
+  | "onMenu" | "lift"
 >;
 
 /** The ⋯ menu, when the row has one. */
@@ -84,7 +85,7 @@ export const LineName: Component<NameProps> = (p) => (
               </Show>
             }
           >
-            {p.nameEditor}
+            {(editor) => editor()}
           </Show>
         </NameSlot>
         <NameBadge badge={p.badge} />
@@ -131,8 +132,20 @@ const StackedNameText: Component<NameProps> = (p): JSX.Element => (
 /** The two-line row's name column. A group opens from the round button. With
  *  no `onRename` its name is plain text, and a tap on it is a tap on the row,
  *  which toggles too (`togglesRow`). */
-export const StackedName: Component<NameProps> = (p) => (
-  <StackedNameColumn data-group-name={p.group ? "" : undefined} style={fadeOf(p.struck)}>
+export const StackedName: Component<NameProps> = (p) => {
+  let column: HTMLElement | undefined;
+  // A removed role stays where it is.
+  const lift = () => (p.group || p.struck ? undefined : p.lift);
+  const grip = () => (lift() === undefined ? "none" : lift()?.offset() ? "lifted" : "ready");
+  onMount(() => {
+    if (column) bindGrip(column, lift);
+  });
+  return (
+  <StackedNameColumn
+    ref={(el: HTMLElement) => (column = el)}
+    data-group-name={p.group ? "" : undefined}
+    style={nameStyleOf(p.struck, grip())}
+  >
     <Show when={p.group && p.onToggle !== undefined}>
       <RoundDisclosureButton aria-expanded={p.expanded ?? false} aria-label={openLabel(p)} onClick={() => p.onToggle?.()}>
         <Icon name="chevron-right" variant="solid" size="sm" />
@@ -146,11 +159,12 @@ export const StackedName: Component<NameProps> = (p) => (
         </StackedNameSlot>
       }
     >
-      <NameEditorSlot>{p.nameEditor}</NameEditorSlot>
+      {(editor) => <NameEditorSlot>{editor()}</NameEditorSlot>}
     </Show>
     <NameBadge badge={p.badge} />
   </StackedNameColumn>
-);
+  );
+};
 
 const CONTROLS =
   'button, a, input, select, textarea, label, [role="menu"], [role="slider"]:not([aria-readonly="true"])';
