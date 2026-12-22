@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, fireEvent, cleanup } from "@solidjs/testing-library";
@@ -445,5 +445,41 @@ describe("PopoverMenu link rows (item.href)", () => {
     });
     fireEvent.keyDown(rows()[0], { key: " " });
     expect(clicked).toBe(1);
+  });
+});
+
+describe("PopoverMenu placement", () => {
+  // jsdom has no layout: state the trigger's box and the panel's height.
+  const layOut = (top: number, menuHeight: number) => {
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(200, top, 40, 26));
+    const height = vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(menuHeight);
+    return () => {
+      rect.mockRestore();
+      height.mockRestore();
+    };
+  };
+  const panelAt = (top: number, menuHeight: number): CSSStyleDeclaration => {
+    const restore = layOut(top, menuHeight);
+    const { container } = render(() => <PopoverMenu trigger="Account" items={[...ITEMS]} onSelect={() => {}} />);
+    openPanel(container);
+    restore();
+    return document.body.querySelector<HTMLElement>(".sui-popover-menu__panel")!.style;
+  };
+
+  it("stands 4px under its trigger while it fits there", () => {
+    const style = panelAt(100, 200);
+    expect([style.top, style.bottom, style.maxHeight]).toEqual(["130px", "", ""]);
+  });
+
+  it("opens upward on a trigger near the bottom of the page", () => {
+    const style = panelAt(window.innerHeight - 40, 200);
+    expect([style.top, style.bottom, style.maxHeight]).toEqual(["", "44px", ""]);
+  });
+
+  it("scrolls inside itself when neither side has the room", () => {
+    const style = panelAt(100, 5000);
+    expect(style.top).toBe("130px");
+    expect(style.maxHeight).toBe(`${window.innerHeight - 134}px`);
+    expect(style.overflowY).toBe("auto");
   });
 });

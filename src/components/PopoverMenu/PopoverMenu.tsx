@@ -14,12 +14,12 @@ import {
   createSignal,
   onCleanup,
   mergeProps,
-  splitProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
+import { type MenuPlacement, placeMenu } from "./placement";
 import "../../internal/style/barButton.css";
 import "../../internal/style/touchTarget.css";
 import "./PopoverMenu.css";
@@ -184,13 +184,8 @@ export const PopoverMenu = <Id extends string = string>(
     props,
   );
   const [open, setOpen] = createSignal(false);
-  // Position of the portaled panel, in viewport (fixed) coordinates. Only one
-  // of left/right is set, per the alignment.
-  const [pos, setPos] = createSignal<{
-    top: number;
-    left?: number;
-    right?: number;
-  }>();
+  // Where the portaled panel stands, in viewport (fixed) coordinates.
+  const [pos, setPos] = createSignal<MenuPlacement>();
   let containerRef: HTMLDivElement | undefined;
   let triggerRef: HTMLButtonElement | undefined;
   // The panel is portaled to document.body, so it is NOT inside containerRef;
@@ -201,28 +196,39 @@ export const PopoverMenu = <Id extends string = string>(
   // `overflow: clip/hidden/auto` can never clip it. That means it can't be
   // positioned relative to the trigger via CSS `position: absolute` on a shared
   // ancestor — we measure the trigger and position the panel with
-  // `position: fixed` in viewport coordinates instead. Right alignment anchors
-  // the panel's right edge to the trigger's right (no panel-width measurement
-  // needed); left alignment anchors its left edge to the trigger's left.
-  const computePosition = () => {
+  // `position: fixed` in viewport coordinates instead. `placeMenu` picks the
+  // side and keeps the panel inside the viewport.
+  const placeAs = (menu: { width: number; height: number }) => {
     if (!triggerRef) return;
-    const rect = triggerRef.getBoundingClientRect();
-    const top = rect.bottom + 4;
-    if (merged.align === "right") {
-      setPos({ top, right: window.innerWidth - rect.right });
-    } else {
-      setPos({ top, left: rect.left });
-    }
+    setPos(
+      placeMenu({
+        trigger: triggerRef.getBoundingClientRect(),
+        menu,
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        align: merged.align,
+      }),
+    );
+  };
+  /** The panel's size with nothing cut off: its content and its border. */
+  const computePosition = () => {
+    if (!panelRef) return;
+    const border = panelRef.offsetHeight - panelRef.clientHeight;
+    placeAs({ width: panelRef.offsetWidth, height: panelRef.scrollHeight + border });
   };
 
+  const px = (n: number | undefined) => (n === undefined ? undefined : `${n}px`);
   const panelStyle = (): JSX.CSSProperties => {
     const p = pos();
     if (!p) return { position: "fixed" };
     return {
       position: "fixed",
-      top: `${p.top}px`,
-      left: p.left !== undefined ? `${p.left}px` : undefined,
-      right: p.right !== undefined ? `${p.right}px` : undefined,
+      top: p.side === "below" ? px(p.top) : undefined,
+      bottom: p.side === "above" ? px(p.bottom) : undefined,
+      left: "left" in p ? px(p.left) : undefined,
+      right: "right" in p ? px(p.right) : undefined,
+      ...(p.maxHeight === undefined
+        ? {}
+        : { "max-height": px(p.maxHeight), "box-sizing": "border-box", "overflow-y": "auto", "overscroll-behavior": "contain" }),
     };
   };
 
@@ -270,7 +276,11 @@ export const PopoverMenu = <Id extends string = string>(
 
   // Keep the fixed-positioned panel pinned to the trigger as the page scrolls
   // or resizes (capture phase catches scrolling in any ancestor container).
-  const handleReposition = () => computePosition();
+  // The panel's own scroll moves nothing.
+  const handleReposition = (e: Event) => {
+    if (e.target instanceof Node && panelRef?.contains(e.target)) return;
+    computePosition();
+  };
 
   const setupListeners = () => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -302,8 +312,12 @@ export const PopoverMenu = <Id extends string = string>(
     if (open()) {
       close();
     } else {
-      computePosition();
       setOpen(true);
+      // The panel is in the page now, so its size is known before the first
+      // paint. It stands at its trigger's edge first, because its labels wrap
+      // to the room that is there.
+      placeAs({ width: 0, height: 0 });
+      computePosition();
       setupListeners();
       requestAnimationFrame(() => menuItems()[0]?.focus());
     }
@@ -440,49 +454,5 @@ export const PopoverMenu = <Id extends string = string>(
         </Portal>
       </Show>
     </div>
-  );
-};
-
-/** Right-aligned, small trigger — common header use case. */
-export const RightPopoverMenu = <Id extends string = string>(
-  props: Omit<PopoverMenuProps<Id>, "align" | "size">,
-) => {
-  const merged = mergeProps(
-    { align: "right" as const, size: "sm" as const },
-    props,
-  );
-  return <PopoverMenu {...merged} />;
-};
-
-/** Props for {@link SubHeaderMenu}: PopoverMenu's data props, with the
- *  trigger's text as a `label` string. */
-export type SubHeaderMenuProps<Id extends string = string> = Omit<
-  PopoverMenuProps<Id>,
-  "align" | "size" | "triggerStyle" | "triggerActive" | "trigger"
-> & {
-  /** The trigger's visible text. Also its accessible name unless
-   *  `triggerLabel` names it otherwise. */
-  label: string;
-};
-
-/**
- * A page sub-header's drop-down: the small outlined trigger, left-aligned so
- * the menu grows right, into the page. The trigger's text is the `label`
- * string, so a call site passes no markup.
- *
- * Approved by the owner, 2026-12-10.
- */
-export const SubHeaderMenu = <Id extends string = string>(
-  props: SubHeaderMenuProps<Id>,
-) => {
-  const [local, rest] = splitProps(props, ["label"]);
-  return (
-    <PopoverMenu
-      {...rest}
-      trigger={local.label}
-      triggerStyle="outlined"
-      size="sm"
-      align="left"
-    />
   );
 };
