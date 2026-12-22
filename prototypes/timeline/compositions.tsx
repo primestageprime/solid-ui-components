@@ -2,7 +2,8 @@
 // SUI's public parts as though they were one finished component, on the
 // prototype's sample store. Each names the parts it uses; a part SUI lacks is
 // marked where it would sit.
-import { type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createHeld } from "../page-kit/held";
 import {
   BaseTable,
   ClusterRow,
@@ -50,13 +51,13 @@ const NOTES = [
 
 /** actions: SUI's TopBarActions (PR #385, Adlai OK 16:15 PT): bell, light/dark
  *  switch, settings, user menu. Data and callbacks only; the page owns the mode. */
-const [mode, setMode] = createSignal<Mode>("dark");
+const [mode, setMode] = createHeld<Mode>("mode", "dark");
 export const ActionsSui: Component = () => (
   <TopBarActions
     notifications={{ items: NOTES, badgeCount: 1 }}
     mode={mode()}
     onModeChange={(m) => {
-      setMode(m);
+      setMode(() => m);
       loadGreyTheme(m);
     }}
     onOpenSettings={noop}
@@ -68,7 +69,8 @@ export const ActionsSui: Component = () => (
 
 /** horizon: SUI's HorizonPicker (moved from thorcasting-ui's HorizonControl,
  *  SUI PR #387). Label and lengths are curried in; only value and callback here. */
-const [horizon, setHorizon] = createSignal<HorizonDays>(365);
+const [horizon, held] = createHeld<HorizonDays>("horizon", 365);
+const setHorizon = (d: HorizonDays) => held(() => d);
 export const HorizonComposed: Component = () => <HorizonPicker value={horizon()} onChange={setHorizon} />;
 
 /** horizon on the phone: SUI's DropdownHorizonPicker (Adlai OK, staging ac78add). */

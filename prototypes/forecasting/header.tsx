@@ -2,9 +2,10 @@
 // for every page of the app (Timeline, Scenarios, ...). A page imports it and
 // passes its own address and the letters it gives the holes; it never fills
 // them itself. One file per app, so the header is the same on every page.
-import { type Component, createSignal, onCleanup } from "solid-js";
+import { type Component, createEffect, onCleanup } from "solid-js";
 import { AppTopBar, NavTabs, Picker, TextLabel, TopBarActions } from "../../src/index";
 import { BpHole } from "../page-kit/blueprint";
+import { createHeld } from "../page-kit/held";
 import { type Mode, loadGreyTheme } from "../page-kit/greyTheme";
 
 const PAGES = ["Briefing", "Timeline", "Scenarios", "Fit", "Import", "Accounts", "People", "Reports"].map((label) => ({
@@ -29,11 +30,12 @@ const DEFAULT_IDS: HeaderIds = { brand: "A", company: "B", nav: "C", actions: "D
 /** `page` is the page's own address (e.g. "#timeline"). */
 export const ForecastingHeader: Component<{ page: string; ids?: HeaderIds }> = (props) => {
   const ids = () => props.ids ?? DEFAULT_IDS;
-  const [company, setCompany] = createSignal("c1");
-  const [mode, setMode] = createSignal<Mode>("dark");
+  const [company, setCompany] = createHeld("company", "c1");
+  const [mode, setMode] = createHeld<Mode>("mode", "dark");
+  createEffect(() => loadGreyTheme(mode()));
   // The tabs are real links; the hash stands in for the app's router.
-  const [hash, setHash] = createSignal(location.hash);
-  const onHash = () => setHash(location.hash);
+  const [hash, setHash] = createHeld("nav", location.hash);
+  const onHash = () => setHash(() => location.hash);
   window.addEventListener("hashchange", onHash);
   onCleanup(() => window.removeEventListener("hashchange", onHash));
   return (
@@ -45,7 +47,7 @@ export const ForecastingHeader: Component<{ page: string; ids?: HeaderIds }> = (
       }
       switcher={
         <BpHole id={ids().company} name="company" scope="this app only" w="hugs">
-          <Picker label="Company" options={COMPANIES} picked={company()} onPick={setCompany} />
+          <Picker label="Company" options={COMPANIES} picked={company()} onPick={(id) => setCompany(() => id)} />
         </BpHole>
       }
       nav={
@@ -58,10 +60,7 @@ export const ForecastingHeader: Component<{ page: string; ids?: HeaderIds }> = (
           <TopBarActions
             notifications={{ items: NOTES, badgeCount: 1 }}
             mode={mode()}
-            onModeChange={(m) => {
-              setMode(m);
-              loadGreyTheme(m);
-            }}
+            onModeChange={(m) => setMode(() => m)}
             onOpenSettings={noop}
             user={{ name: "Sam Rivera", email: "sam@example.com" }}
             onSignIn={noop}

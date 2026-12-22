@@ -1,8 +1,9 @@
 // BESPOKE (pending SUI): createPrototypeStore(seed, reducers). Each reducer is
 // pure, (state) => state or (state, payload) => state; the actions are
 // derived from the reducers, so their names and payloads stay in step by
-// construction.
-import { type Accessor, createSignal } from "solid-js";
+// construction. The state holds between screen sizes (held.ts).
+import type { Accessor } from "solid-js";
+import { createHeld } from "./held";
 
 type Reducer<S> = ((s: S) => S) | ((s: S, p: never) => S);
 
@@ -17,8 +18,10 @@ export type Actions<S, R extends Record<string, Reducer<S>>> = {
 export const createPrototypeStore = <S, R extends Record<string, Reducer<S>>>(
   seed: S,
   reducers: R,
+  /** Names the store when a page has more than one. */
+  key = "page",
 ): readonly [Accessor<S>, Actions<S, R>] => {
-  const [state, set] = createSignal<S>(seed);
+  const [state, set] = createHeld<S>(key, seed);
   const entries = Object.entries(reducers).map(
     ([k, r]) => [k, (p?: unknown) => set((s) => (r as (s: S, p?: unknown) => S)(s, p))] as const,
   );

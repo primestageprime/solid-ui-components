@@ -1,7 +1,8 @@
 // Timeline prototype, level 0: the blueprint box model. Raw boxes tile the
 // window; each states its sizing (width on top, height on the left), shows
 // a scrollbar only if it scrolls, and lists what it will hold.
-import { Show, createSignal } from "solid-js";
+import { Show } from "solid-js";
+import { createHeld } from "../page-kit/held";
 import { render } from "solid-js/web";
 import { NavTabs } from "../../src/index";
 import "../../src/styles/global.css";
@@ -128,7 +129,8 @@ const PANELS: readonly { id: PanelId; label: string; spec: Spec }[] = [
   { id: "detail", label: "Detail", spec: DETAIL },
   { id: "day", label: "Day", spec: DAY },
 ];
-const [panel, setPanel] = createSignal<PanelId>("items");
+const [panel, holdPanel] = createHeld<PanelId>("panel", "items");
+const setPanel = (id: PanelId) => holdPanel(() => id);
 const PanelTabs = () => (
   <NavTabs to="panels" label="Panel" items={PANELS.map((p) => ({ id: p.id, label: p.label }))} current={panel()} onOpen={(id) => setPanel(id as PanelId)} />
 );
