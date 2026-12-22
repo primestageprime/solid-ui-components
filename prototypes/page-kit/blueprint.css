@@ -382,3 +382,7 @@ html, body, #root { margin: 0; height: 100%; }
 
 /* Reset and its Undo share one place and one width, so the bar holds still. */
 .bp-viewbar-reset { box-sizing: content-box; width: 5ch; text-align: center; }
+
+/* The section Tab or a click made active: a ring inside it (it never resizes) and its strip. */
+.bp-group[data-active] { box-shadow: inset 0 0 0 2px var(--bp-ink); }
+.bp-group[data-active] > .bp-strip { opacity: 1; }

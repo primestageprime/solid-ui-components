@@ -3,7 +3,7 @@
 // says how it sizes on each axis and whether it scrolls, so a glance tells
 // how the sections move and resize. Mirrors the SUI layout parts the page
 // will use (PageShell, FillColumn/HalfFillColumn, RegionGrid).
-import { type Component, type JSX, Show, createContext, createSignal, mergeProps, onCleanup, onMount, useContext } from "solid-js";
+import { type Component, type JSX, Show, createContext, createEffect, createSignal, mergeProps, onCleanup, onMount, useContext } from "solid-js";
 import { Dynamic, Portal } from "solid-js/web";
 import { type RegionArrangement, arrangementAt } from "../../src/index";
 import { type Search, movedPick, searchedOptions, useSearch } from "./searched";
@@ -340,6 +340,45 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
 
 /** True when the key belongs to what has focus: a text field takes digits and
  *  arrows; a tablist, menu, listbox, slider, radio group or grid takes arrows. */
+/** The section whose options modal is open, if any. One at a time, so Tab
+ *  can carry the modal from section to section. */
+const [modalFor, setModalFor] = createSignal<string | null>(null);
+
+/** Tab and Shift+Tab move through the sections in page order, wrapping
+ *  (Adlai 2026-12-22: "I should be able to tab through the sections"). The
+ *  section Tab lands on takes the arrow and digit keys, as after a click;
+ *  Enter opens its options. With a modal open, Tab moves the modal to the
+ *  next section that has one. One press skips a live component's own tab
+ *  stops. With the blueprint off, or in a text field, Tab is the browser's. */
+const sectionsInOrder = (withModal: boolean): readonly string[] => [
+  ...new Set(
+    [...document.querySelectorAll<HTMLElement>(withModal ? ".bp-box[data-bp-section]" : "[data-bp-section]")].map((el) => el.dataset.bpSection!),
+  ),
+];
+window.addEventListener("keydown", (e) => {
+  if (!marks() || e.metaKey || e.ctrlKey || e.altKey) return;
+  const inModal = modalFor() !== null;
+  if (e.key === "Enter" && !inModal) {
+    const a = active();
+    if (a === null || ownsKeys(e.target, true) || (e.target as HTMLElement | null)?.closest?.("button, a")) return;
+    if (document.querySelector(`.bp-box[data-bp-section="${CSS.escape(a)}"]`) === null) return;
+    setModalFor(a);
+    e.preventDefault();
+    return;
+  }
+  if (e.key !== "Tab") return;
+  if (!inModal && ownsKeys(e.target, false)) return;
+  const order = sectionsInOrder(inModal);
+  if (order.length === 0) return;
+  const at = order.indexOf(modalFor() ?? active() ?? "");
+  const step = e.shiftKey ? -1 : 1;
+  const next = order[at < 0 ? (step > 0 ? 0 : order.length - 1) : (at + step + order.length) % order.length]!;
+  setActive(next);
+  if (inModal) setModalFor(next);
+  (document.activeElement as HTMLElement | null)?.blur?.();
+  e.preventDefault();
+});
+
 const ownsKeys = (t: EventTarget | null, arrow: boolean): boolean => {
   if (!(t instanceof HTMLElement)) return false;
   if (t.isContentEditable || t.closest("input, textarea, select")) return true;
@@ -552,14 +591,24 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
   const picked = () => pickedOf(p);
   const openModal = (e: MouseEvent) => {
     e.stopPropagation();
-    const r = box.getBoundingClientRect();
-    setPx({ w: r.width, h: r.height });
-    setPop(null);
-    setOpen(true);
+    setActive(p.name);
+    setModalFor(p.name);
   };
   const ratio = () => px().w / Math.max(1, px().h);
   let box!: HTMLDivElement;
-  const [open, setOpen] = createSignal(false);
+  const open = () => modalFor() === p.name;
+  const measure = () => {
+    const r = box.getBoundingClientRect();
+    setPx({ w: r.width, h: r.height });
+  };
+  // A modal opened from the keyboard (Tab or Enter) takes this box's shape.
+  createEffect(() => {
+    if (open()) {
+      measure();
+      setPop(null);
+      setPinned(false);
+    }
+  });
   // Pin a hover card so it stays for the annotation tool: press P while it
   // shows, or hold Shift as the pointer leaves. Esc or P again unpins.
   const [pinned, setPinned] = createSignal(false);
@@ -606,6 +655,7 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
   return (
     <div
       class="bp-box"
+      data-bp-section={p.name}
       data-overflow={p.overflow ?? "fits"}
       style={flexOf(p.size)}
       data-shrink-wrap={p.size.kind === "shrinkWrap" ? "" : undefined}
@@ -624,11 +674,7 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
         // Touch: blueprint on picks (a tap opens the options, the component
         // is still); blueprint off uses the page.
         if ((picked() && canHover) || !marks()) return;
-        const r = box.getBoundingClientRect();
-        setPx({ w: r.width, h: r.height });
-        setPinned(false);
-        setPop(null);
-        setOpen(true);
+        setModalFor(p.name);
       }}
     >
       <span class="bp-id" title={`Section ${p.id}`}>{p.id}</span>
@@ -661,7 +707,7 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
       </Show>
       <Show when={open()}>
         <Portal>
-          <BpModal {...p} w={w()} h={h()} ratio={ratio()} px={px()} onClose={() => setOpen(false)} />
+          <BpModal {...p} w={w()} h={h()} ratio={ratio()} px={px()} onClose={() => setModalFor(null)} />
         </Portal>
       </Show>
       <Show when={pop()}>
@@ -987,8 +1033,26 @@ export const BpHole: Component<{ id: string; name: string; scope: HoleScope; w: 
  *  picked (0), which keeps its height and shows the bare box. */
 export const BpGroup: Component<{ id: string; name: string; part: string; children: JSX.Element }> = (p) => {
   const on = () => picks()[p.name] === p.part;
+  // Active (a click or Tab): arrows flip and 0 / 1 pick, as in a box's strip.
+  const onKey = (e: KeyboardEvent) => {
+    if (active() !== p.name || !marks() || modalFor() !== null || e.metaKey || e.ctrlKey || e.altKey) return;
+    const arrow = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key);
+    if (ownsKeys(e.target, arrow)) return;
+    if (arrow) choose(p.name, on() ? null : p.part);
+    else if (e.key === "0" || e.key === "1") choose(p.name, e.key === "1" ? p.part : null);
+    else return;
+    e.preventDefault();
+  };
+  window.addEventListener("keydown", onKey);
+  onCleanup(() => window.removeEventListener("keydown", onKey));
   return (
-    <div class="bp-group" data-empty={on() ? undefined : ""}>
+    <div
+      class="bp-group"
+      data-bp-section={p.name}
+      data-empty={on() ? undefined : ""}
+      data-active={active() === p.name ? "" : undefined}
+      onPointerDown={() => setActive(p.name)}
+    >
       <span class="bp-id" title={`Section ${p.id}`}>{p.id}</span>
       <div class="bp-group-body" inert={!on()}>{p.children}</div>
       <span class="bp-group-tag">{p.name} · {on() ? `SUI ${p.part} · filled once for the app` : "nothing picked"}</span>
