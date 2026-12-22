@@ -56,8 +56,9 @@ export const HorizonPickerShowcase: Component = () => {
         <MutedBody>
           The same buttons, then the dates they cover. The call site passes the
           first day, and the last day follows from the horizon. The widest dates
-          keep their room, so a pick moves nothing. On a screen under 600px wide
-          the buttons become a drop-down.
+          keep their room, so a pick moves nothing. Make the window
+          narrower: under 768px the word "Horizon" goes, under 600px it is one
+          drop-down with the dates in it, and under 380px only the length shows.
         </MutedBody>
         <div class="horizon-picker-demo" data-place="lens">
           <SubHeader
