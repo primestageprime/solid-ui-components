@@ -4,6 +4,7 @@
 // 500 lines). `tone` stays live on each: the sign of the figure is data.
 // ============================================
 import { createText } from "./Text";
+import { withStyle } from "./withStyle";
 
 const TABULAR = { "font-variant-numeric": "tabular-nums" } as const;
 
@@ -36,15 +37,14 @@ export const TabularBody = createText({
   style: { ...TABULAR, color: "var(--sui-text-primary)", "white-space": "nowrap" },
 });
 
-const ROW_FIGURE = {
-  ...TABULAR,
+const ROW_FIGURE = /* @__PURE__ */ withStyle(TABULAR, {
   color: "var(--sui-text-primary)",
   "font-family": "var(--sui-font-mono, ui-monospace, monospace)",
   "font-size": "14px",
   "font-weight": "700",
   "line-height": "18px",
   "white-space": "nowrap",
-} as const;
+} as const);
 
 /** A figure in a two-line payroll row: the head count, and an amount nobody
  *  can type. The same 14px bold figure as `SliderField size="total"`, the
@@ -56,10 +56,9 @@ export const RowFigureText = createText({ variant: "value", as: "span", style: R
 export const ChangedRowFigureText = createText({
   variant: "value",
   as: "span",
-  style: {
-    ...ROW_FIGURE,
+  style: /* @__PURE__ */ withStyle(ROW_FIGURE, {
     "text-decoration": "underline",
     "text-decoration-thickness": "2px",
     "text-underline-offset": "3px",
-  },
+  } as const),
 });
