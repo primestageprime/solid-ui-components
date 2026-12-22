@@ -1,0 +1,41 @@
+name: Staging visual QA
+
+# Selecting something must never change its size. This opens every gallery
+# showcase in every theme, clicks its selectable items, and fails when one of
+# them, or a sibling, changes size or moves. See scripts/visual-qa.mjs.
+#
+# It runs only on `staging`, after the push. The full suite, the build, health
+# and lint are not here: the release pull request (staging into main) runs
+# ci.yml on each push. See docs/staging-flow.md.
+
+on:
+  push:
+    branches: [staging]
+
+# Only the newest commit matters, so a new push cancels the run before it.
+concurrency:
+  group: staging-visual-qa
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  visual-qa:
+    name: visual QA ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      # Each shard reports its own faults, so one red shard hides no other.
+      fail-fast: false
+      matrix:
+        shard: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci --ignore-scripts
+      # Chrome is already on the runner. playwright-core downloads no browser.
+      - run: npm run visual-qa -- --shard ${{ matrix.shard }}
