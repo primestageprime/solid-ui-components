@@ -675,6 +675,7 @@ Depth-1 SVG marks on the **box contract**: each draws inside a `{ x, y, width, h
   - Factory: `createCashflowScrubChart({ yFitTransition, expandTransition, chrome })` — MOTION is the one presentational thing this chart has to freeze; every other prop is data or sizing. Curried variant: **`StillCashflowScrubChart`** — the chart that draws its FINAL FRAME AT ONCE on mount and on every data change (`yFitTransition: false`, `expandTransition: false`). The default chart eases its fitted y-axis toward each new domain over 240ms, which a reader who pans wants and a reader who switches TABS does not: the chart mounts on one series, the page's fold lands a frame later, and the glide hides whether anything changed. Exported types: `CashflowScrubChartOverrides`, `CashflowScrubChartDataProps`.
   - **`FramedCashflowScrubChart`** — the chart inside a `ChartFrame`: `chrome: "frame"` (see ScrubChart) plus Still's motion (`yFitTransition: false`, `expandTransition: false`). It draws no Auto | Fixed | Fit switch, no range editor, no expand chevron and no top action; the frame's split button and `createYAxisStrategy` own the y-axis, and the chart takes the result as controlled props — `yMin` / `yMax` (the strategy's domain, in cents), `yAxisMode` (still marks out-of-range values in `"fixed"`) and `expanded`. Example: `<ChartFrame yAxisMode={axis.mode()} onYAxisModeChange={axis.setMode} onYAxisPress={axis.press} …><FramedCashflowScrubChart cells={cells()} chartHeight="fill" yAxisMode={axis.mode()} yMin={axis.domain()?.[0]} yMax={axis.domain()?.[1]} /></ChartFrame>`.
   - **`FixedAxisFramedCashflowScrubChart`** — `FramedCashflowScrubChart` with `yAxisWidth` baked at `CASHFLOW_FIXED_Y_AXIS_WIDTH` (56px, which holds "−$12.5M" at the 10px label font plus the 8px gap), so the y-axis and the plot never move between pages whatever the data (owner, 2026-12-09: "the y-axis ... should never move"). Its props are the framed chart's data props without `yAxisWidth` (type `FixedAxisCashflowScrubChartDataProps`). Use for: the Cash Flow chart that every builder page draws.
+  - **`FillCashflowScrubChart`** — the cashflow graph that grows to fill its container (`"fill"` curried in). A call site passes data and callbacks only: its props (type `FillCashflowScrubChartDataProps`) omit the sizing and expand props. The container must have a definite size (see `ScrubChart`). Use for: a frame that fills, such as a `TimeChartStack` body, where the default leaves an empty band. Example: `<FillCashflowScrubChart cells={cells()} selected={i()} onScrub={setI} />`.
   - Example:
     ```tsx
     import { CashflowScrubChart, dailyCells, type CashflowCell } from "solid-ui-components";
@@ -3120,6 +3121,11 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   />
   ```
   Use for: import or backfill progress by day, activity density over months.
+
+## HorizonPicker
+- **HorizonPicker** — Composite (Depth 2), zero CSS. How far ahead a page projects: the label "Horizon", then 3m, 6m, 1y and 2y. Composes `ClusterRow`, `TextSublabel` and `SmallSegmentedControl`. Props: `value` (`HorizonDays`: 91, 182, 365 or 730), `onChange(days)` and `onHoverChange?(hovered)`, which fires while the pointer is on the buttons; wire it to a chart's `highlightXAxis`. The label and the lengths are curried in. Factory: `createHorizonPicker({ label, options })` for other words or lengths (`HorizonOption[]`, each `{ days, label }`). For a start and end date, use `DateRangePicker`.
+  Use for: the `lens` of a `SubHeader`, on a page whose charts share one projection length.
+  Example: `<HorizonPicker value={days()} onChange={setDays} onHoverChange={setHovered} />`.
 
 ## NavTabs
 - **NavTabs** — Atomic (Depth 1, owns `NavTabs.css`; composes `PopoverMenu` and `Tooltip`). One strip of tabs for moving around. `to` says what a tab does, and the props follow from it, so a wrong mix does not type-check.

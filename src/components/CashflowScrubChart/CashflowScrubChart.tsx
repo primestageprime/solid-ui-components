@@ -1043,3 +1043,21 @@ export const FramedCashflowScrubChart: Component<CashflowScrubChartDataProps> =
     yFitTransition: false,
     expandTransition: false,
   });
+
+/** Props of a chart whose height is curried: data and callbacks only. */
+export type FillCashflowScrubChartDataProps = Omit<
+  CashflowScrubChartDataProps,
+  "chartHeight" | "chartHeightExpanded" | "expanded" | "onExpandedChange"
+>;
+
+/** FillCashflowScrubChart — the cashflow chart that grows to fill its
+ *  container (`"fill"` curried in), such as a `TimeChartStack` body. The
+ *  default chart hugs at 200px, so inside a filling frame it leaves an empty
+ *  band under it. A component either grows to fill, or hugs and is
+ *  shrink-wrapped, and a slot passes data and callbacks only, never options
+ *  (Adlai, 2026-12-21). The container must have a definite size (see
+ *  `ScrubChart.chartHeight`). Additive: `chartHeight` stays a prop of the
+ *  other variants, which callers pass today. */
+export const FillCashflowScrubChart: Component<FillCashflowScrubChartDataProps> = (
+  props,
+) => <CashflowScrubChart {...props} chartHeight="fill" />;

@@ -2582,6 +2582,9 @@
   background: var(--sui-cashflow-band-negative, rgba(230, 70, 70, 0.18));
   border: 1px solid var(--sui-cashflow-negative, rgba(230, 70, 70, 0.85));
 }
+.cashflow-scrub-chart-demo__fill-box {
+  height: 480px;
+}
 .cashflow-scrub-chart-demo__token-list {
   padding-left: 20px;
 }

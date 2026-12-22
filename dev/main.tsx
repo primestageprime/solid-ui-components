@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { HorizonPickerShowcase } from "./showcases/horizon-picker";
 import { NavTabsShowcase } from "./showcases/nav-tabs";
 import { MonthHeatCalendarShowcase } from "./showcases/month-heat-calendar";
 import { MonthFitGridShowcase } from "./showcases/month-fit-grid";
@@ -1708,6 +1709,12 @@ const items: Item[] = [
     id: "month-heat-calendar",
     label: "MonthHeatCalendar",
     component: MonthHeatCalendarShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "horizon-picker",
+    label: "HorizonPicker",
+    component: HorizonPickerShowcase,
     tags: ["depth:2"],
   },
   {
