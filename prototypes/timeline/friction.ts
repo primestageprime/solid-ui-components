@@ -1,10 +1,5 @@
 // Sharp edges met while running the sui-ui-design workflow on Timeline.
-export interface Friction {
-  readonly at: string;
-  readonly step: string;
-  readonly edge: string;
-  readonly fix: string;
-}
+import type { Friction } from "../page-kit/notebook/notebook";
 
 export const FRICTION: readonly Friction[] = [
   { at: "11:27", step: "Frame", edge: "Questions came without a picture of the layout.",

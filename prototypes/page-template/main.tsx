@@ -4,12 +4,16 @@
 // what it will hold. Nothing on this page scrolls. I and K hold the open
 // builder tab's content: Payroll first, the other tabs later (Adlai 17:05 PT).
 import { render } from "solid-js/web";
-import { BpBox, BpViewport, BpRegionGrid, BpSplit, fixed, grow, shrinkWrap } from "./blueprint";
-import { BpLayouts } from "./sizes";
-import { loadGreyTheme } from "./greyTheme";
+import { BpBox, BpViewport, startPage, BpRegionGrid, BpSplit, fixed, grow, shrinkWrap } from "../page-kit/blueprint";
+import { BpLayouts } from "../page-kit/sizes";
+import type { Search } from "../page-kit/searched";
+import { loadGreyTheme } from "../page-kit/greyTheme";
 import "../../src/styles/global.css";
 
 loadGreyTheme();
+// SUI's search for each section's need (needs.json), rerun on every build.
+const search = Object.values(import.meta.glob<Search>("./search.json", { eager: true, import: "default" }))[0];
+startPage({ search, picks: {} });
 
 const Page = () => (
   <div class="bp-page">

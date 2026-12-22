@@ -34,7 +34,7 @@ import {
 } from "../../src/index";
 import { BUCKETS, CELLS, ITEMS, type Item, SCENARIOS, dateLabel, fireIndices, firesOn, itemsIn, money } from "./model";
 import { act, timeline } from "./timelineStore";
-import { type Mode, loadGreyTheme } from "./greyTheme";
+import { type Mode, loadGreyTheme } from "../page-kit/greyTheme";
 
 const noop = () => undefined;
 const scenarioOf = (id: string) => SCENARIOS.find((s) => s.id === id)!;

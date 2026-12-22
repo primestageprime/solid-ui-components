@@ -5,14 +5,28 @@ import { Show, createSignal } from "solid-js";
 import { render } from "solid-js/web";
 import { NavTabs } from "../../src/index";
 import "../../src/styles/global.css";
-import { type BoxSpec, type Feature, BpViewport, shrinkWrap, BpBox, BpRegionGrid, BpSplit, fixed, grow } from "./blueprint";
+import { type BoxSpec, type Feature, BpViewport, shrinkWrap, BpBox, BpRegionGrid, BpSplit, COMPOSED, EVEN_TRACKS, fixed, grow, startPage } from "../page-kit/blueprint";
+import type { Search } from "../page-kit/searched";
 import { OPTIONS } from "./demos";
-import { BpLayouts } from "./sizes";
+import { BpLayouts } from "../page-kit/sizes";
 import { ActionsSui, HorizonComposed, HorizonDropdown, RangeShort, BrandComposed, DetailComposed, ItemsComposed } from "./compositions";
-import { loadGreyTheme } from "./greyTheme";
+import { loadGreyTheme } from "../page-kit/greyTheme";
 
 // The live options in the modal render on M3 from a grey seed.
 loadGreyTheme();
+// SUI's search for each section's need (needs.json), rerun on every build.
+const search = Object.values(import.meta.glob<Search>("./search.json", { eager: true, import: "default" }))[0];
+startPage({
+  search,
+  // Parts Adlai settled: each starts in its box.
+  picks: { horizon: "HorizonPicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", "time range": "DateTimeRange", actions: "TopBarActions" },
+  // Old picks that became a SUI component.
+  moved: {
+    actions: { [COMPOSED]: "TopBarActions" },
+    chart: { FillCashflowScrubChart: "CashflowChartCard" },
+    "horizon (phone)": { "Picker (pending: horizon dropdown)": "DropdownHorizonPicker" },
+  },
+});
 
 
 type Spec = Omit<BoxSpec, "size">;
@@ -63,7 +77,7 @@ const DAY: Spec = {
 
 const TopBar = () => (
   <>
-    <BpSplit axis="row" size={fixed(56)} label="AppTopBar" corner="top">
+    <BpSplit axis="row" size={fixed(56)} label="AppTopBar" corner="top" place="app-header">
       <BpBox axis="row" id="A" place={{ y: "center" }} inset={{ x: 3 }} name="brand" size={shrinkWrap} cross={fixed(56)} features={[{ kind: "Text", text: "the product name, \"thorcasting\"; no logo yet" }]}
         parts={[{ part: "TextLabel", role: "the product name." }]}
         composed={{ demo: BrandComposed, sizing: { w: "hugs", h: "hugs" } }} />
@@ -81,7 +95,7 @@ const TopBar = () => (
 const WidePage = () => (
   <div class="bp-page">
     <TopBar />
-    <BpSplit axis="row" size={fixed(48)} label="SubHeader" corner="top">
+    <BpSplit axis="row" size={fixed(48)} label="SubHeader" corner="top" place="sub-header">
       <BpBox axis="row" id="D" place={{ y: "center" }} inset={{ x: 3 }} name="scenario picker" size={shrinkWrap} cross={fixed(48)} features={[{ kind: "Dropdown", text: "2–10 scenarios, colour dot each; picks the one scenario shown" }]}
         options={OPTIONS.scenarioPicker} />
       <BpBox axis="row" id="E" place={{ x: "end", y: "center" }} inset={{ x: 3 }} name="horizon" size={grow()} cross={fixed(48)}
@@ -106,9 +120,10 @@ const WidePage = () => (
       />
       <BpRegionGrid
         size={grow(1.618)}
-        side={ITEMS}
-        main={DETAIL}
-        aside={DAY}
+        tracks={EVEN_TRACKS}
+        side={(s) => <BpBox axis="row" {...ITEMS} size={s().w} cross={s().h} />}
+        main={(s) => <BpBox axis="row" {...DETAIL} size={s().w} cross={s().h} />}
+        aside={(s) => <BpBox axis="row" {...DAY} size={s().w} cross={s().h} />}
       />
     </BpSplit>
   </div>
@@ -142,7 +157,7 @@ const phoneSpec = (id: PanelId): Spec => {
 export const PhonePage = () => (
   <div class="bp-page">
     <TopBar />
-    <BpSplit axis="row" size={fixed(48)} label="SubHeader · phone" corner="top">
+    <BpSplit axis="row" size={fixed(48)} label="SubHeader · phone" corner="top" place="sub-header">
       <BpBox axis="row" id="D" place={{ y: "center" }} inset={{ x: 1 }} name="scenario picker" size={shrinkWrap} cross={fixed(48)} features={[{ kind: "Dropdown", text: "2–10 scenarios, colour dot each" }]}
         options={OPTIONS.scenarioPicker} />
       <BpBox axis="row" id="E" place={{ y: "center" }} inset={{ x: 1 }} name="horizon (phone)" size={shrinkWrap} cross={fixed(48)}

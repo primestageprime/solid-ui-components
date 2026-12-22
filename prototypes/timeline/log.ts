@@ -1,11 +1,6 @@
 // The run log (Adlai 2026-12-21): when each step of the workflow started and
 // how it ended, so we can see it get faster. Times are Pacific.
-export interface LogEntry {
-  readonly start: string;
-  readonly end: string;
-  readonly step: string;
-  readonly outcome: string;
-}
+import type { LogEntry } from "../page-kit/notebook/notebook";
 
 export const LOG: readonly LogEntry[] = [
   { start: "11:24", end: "11:27", step: "1. Frame: pick a page, ask the questions",
@@ -134,4 +129,6 @@ export const LOG: readonly LogEntry[] = [
     outcome: "A bar above the page sets its width (Fit, 1440, 1280, 1024, 768, Phone 390, 360) so the phone layout shows on a desktop; the Blueprint switch moved into it. The phone layout follows the page's width, not the window's. On a real phone the bar hides and a small ◧ switch sits bottom left." },
   { start: "10:35", end: "10:50", step: "4g. Phone paused: size notice",
     outcome: "Adlai paused phone layouts. The page now lists the sizes it is defined for (tablet, desktop); a phone width shows \"This page isn't ready for phones yet\" and which sizes work. The phone layout stays in the source, unlisted. Put in the shared kit (sizes.tsx) and the skill first." },
+  { start: "10:54", end: "11:15", step: "4h. Options from SUI's search, every build",
+    outcome: "Adlai saw retired tabs and drop-downs still offered: the option lists were hand-written before NavTabs and Picker landed. Now each section names its need (needs.json); every build fetches SUI staging and reruns SUI's search; a part SUI marks deprecated is never offered (the replaced tabs, drop-downs, OverflowNav and FoldingSegmentedControl are marked, Adlai OK). B = NavTabs, D and K = Picker. The page now imports the shared kit instead of a copy." },
 ];

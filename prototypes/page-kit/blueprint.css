@@ -352,3 +352,7 @@ html, body, #root { margin: 0; height: 100%; }
 
 /* The notice for a size the page has no layout for (sizes.tsx). */
 .bp-unsupported { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+
+/* A bar that stands for SUI's app header (BpSplit place) takes its place
+   tokens and rules, but none of its own layout: the blueprint tiles. */
+.bp-split.app-header { gap: 0; justify-content: normal; border-bottom: 0; background: none; }

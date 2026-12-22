@@ -3,9 +3,10 @@
 // says how it sizes on each axis and whether it scrolls, so a glance tells
 // how the sections move and resize. Mirrors the SUI layout parts the page
 // will use (PageShell, FillColumn/HalfFillColumn, RegionGrid).
-import { type Component, type JSX, Show, createContext, createSignal, onCleanup, onMount, useContext } from "solid-js";
+import { type Component, type JSX, Show, createContext, createSignal, mergeProps, onCleanup, onMount, useContext } from "solid-js";
 import { Dynamic, Portal } from "solid-js/web";
 import { type RegionArrangement, arrangementAt } from "../../src/index";
+import { type Search, movedPick, searchedOptions, useSearch } from "./searched";
 import "./blueprint.css";
 
 /** A finger can't hover: a tap opens the section, and no hover card shows. */
@@ -61,20 +62,32 @@ const flexOf = (s: Size): JSX.CSSProperties => {
  *  where storage is allowed. */
 export const COMPOSED = "(composed)";
 const PICKS_KEY = "bp-picks";
-/** Options that took a new part's name; a stored pick follows it. */
-const RENAMED: Readonly<Record<string, string>> = { FixedAxisFramedCashflowScrubChart: "UpperFixedAxisFramedCashflowScrubChart" };
-const INITIAL_PICKS: Readonly<Record<string, string>> = {};
-const readPicks = (): Readonly<Record<string, string>> => {
+/** A page's own data for the kit, given once before it renders. */
+export interface PageSetup {
+  /** The page's `search.json`, rewritten by `suiSearch()` on every build. */
+  readonly search?: Search;
+  /** Parts already settled, by section name: each starts in its box. */
+  readonly picks?: Readonly<Record<string, string>>;
+  /** A stored pick that moved, per section: old part -> its successor. A pick
+   *  of a part SUI marks deprecated follows the successor SUI names. */
+  readonly moved?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+}
+const readPicks = (setup: PageSetup): Readonly<Record<string, string>> => {
   try {
-    // A section with an agreed component starts filled with it.
     const stored = localStorage.getItem(PICKS_KEY);
     const saved = stored === null ? {} : (JSON.parse(stored) as Record<string, string>);
-    return { ...INITIAL_PICKS, ...Object.fromEntries(Object.entries(saved).map(([k, v]) => [k, RENAMED[v] ?? v])) };
+    const moved = Object.entries(saved).map(([section, part]) => [section, movedPick(section, part, setup.moved)] as const);
+    return { ...setup.picks, ...Object.fromEntries(moved) };
   } catch {
-    return {};
+    return { ...setup.picks };
   }
 };
-const [picks, setPicks] = createSignal(readPicks());
+const [picks, setPicks] = createSignal<Readonly<Record<string, string>>>({});
+/** Call once in a page's main.tsx, before `render`. */
+export const startPage = (setup: PageSetup): void => {
+  if (setup.search) useSearch(setup.search);
+  setPicks(readPicks(setup));
+};
 const choose = (section: string, part: string | null): void => {
   const { [section]: _, ...rest } = picks();
   const next = part === null ? rest : { ...rest, [section]: part };
@@ -418,7 +431,10 @@ export interface BoxSpec {
 /** A leaf region: a raw box with its width rule along the top edge, its
  *  height rule along the left edge, a scrollbar on the right edge only when
  *  it scrolls, and its title and contents a third of the way down. */
-export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (p) => {
+export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
+  // The options SUI's search found for this section (search.json), less any
+  // part SUI marks deprecated; a found part with no demo shows as new.
+  const p = mergeProps(raw, { get options() { return searchedOptions(raw.name, raw.options); } });
   const w = () => (p.axis === "row" ? p.size : p.cross ?? fill);
   const h = () => (p.axis === "column" ? p.size : p.cross ?? fill);
   const [pop, setPop] = createSignal<{ x: number; y: number; w: number; h: number } | null>(null);
@@ -762,9 +778,17 @@ export const BpSplit: Component<{
   size?: Size;
   label?: string;
   corner?: "top" | "bottom";
+  /** The SUI place this bar stands for, so the parts in it size and look as
+   *  they will there: "app-header" (AppTopBar) or "sub-header" (SubHeader). */
+  place?: "app-header" | "sub-header";
   children: JSX.Element;
 }> = (p) => (
-  <div class="bp-split" data-axis={p.axis} style={p.size ? flexOf(p.size) : { flex: "1 1 0" }}>
+  <div
+    class={p.place === "app-header" ? "bp-split app-header" : "bp-split"}
+    data-sub-header={p.place === "sub-header" ? "" : undefined}
+    data-axis={p.axis}
+    style={p.size ? flexOf(p.size) : { flex: "1 1 0" }}
+  >
     {p.label ? <div class="bp-split-label" data-corner={p.corner ?? "bottom"}>{p.label}</div> : null}
     {p.children}
   </div>
@@ -774,8 +798,10 @@ export const BpSplit: Component<{
 export interface RegionSize { readonly w: Size; readonly h: Size }
 type Region = "side" | "main" | "aside";
 
+export interface Tracks { readonly cols: string; readonly rows: string; readonly areas: string; readonly sizes: Record<Region, RegionSize> }
+
 // SUI RegionGrid's own tracks and areas (RegionGrid.css), as data.
-const TEMPLATES: Record<RegionArrangement, { readonly cols: string; readonly rows: string; readonly areas: string; readonly sizes: Record<Region, RegionSize> }> = {
+export const REGION_GRID_TRACKS: Record<RegionArrangement, Tracks> = {
   wide: {
     cols: "minmax(340px, 410px) minmax(0, 1fr) minmax(220px, 250px)", rows: "minmax(0, 1fr)", areas: '"side main aside"',
     sizes: { side: { w: range(340, 410), h: fill }, main: { w: grow(), h: fill }, aside: { w: range(220, 250), h: fill } },
@@ -790,17 +816,24 @@ const TEMPLATES: Record<RegionArrangement, { readonly cols: string; readonly row
   },
 };
 
-/** RegionGrid's rules (same breakpoints and tracks), drawn as a blueprint.
- *  Each region is drawn by the page from its current size, so a region may
- *  hold one box or a split of several. */
-export const BpRegionGrid: Component<{ size: Size } & Record<Region, (size: () => RegionSize) => JSX.Element>> = (p) => {
+/** Three equal columns in one row at every width (Timeline's G, H, I). */
+const EVEN: Tracks = {
+  cols: "repeat(3, minmax(0, 1fr))", rows: "minmax(0, 1fr)", areas: '"side main aside"',
+  sizes: { side: { w: grow(), h: fill }, main: { w: grow(), h: fill }, aside: { w: grow(), h: fill } },
+};
+export const EVEN_TRACKS: Record<RegionArrangement, Tracks> = { wide: EVEN, medium: EVEN, narrow: EVEN };
+
+/** RegionGrid's rules (same breakpoints; its tracks unless the page gives
+ *  others), drawn as a blueprint. Each region is drawn by the page from its
+ *  current size, so a region may hold one box or a split of several. */
+export const BpRegionGrid: Component<{ size: Size; tracks?: Record<RegionArrangement, Tracks> } & Record<Region, (size: () => RegionSize) => JSX.Element>> = (p) => {
   const [arr, setArr] = createSignal<RegionArrangement>("wide");
   const ref = (el: HTMLDivElement) => {
     const ro = new ResizeObserver(([e]) => setArr(arrangementAt(e!.contentRect.width, 900, 1400)));
     ro.observe(el);
     onCleanup(() => ro.disconnect());
   };
-  const t = () => TEMPLATES[arr()];
+  const t = () => (p.tracks ?? REGION_GRID_TRACKS)[arr()];
   const cell = (k: Region) => (
     <div class="bp-cell" style={{ "grid-area": k }}>
       {p[k](() => t().sizes[k])}

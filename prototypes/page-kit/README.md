@@ -1,25 +1,30 @@
-# Page kit: the starter for the page-design workflow
+# Page kit: what every page-design prototype imports
 
-Copy this folder to `prototypes/<page>/` at step 0 of the `sui-page-design`
-skill (`.claude/skills/sui-page-design/`).
+Step 0 of the `sui-page-design` skill (`.claude/skills/sui-page-design/`)
+copies `prototypes/page-template/` to `prototypes/<page>/`. That folder holds
+only the page's own files and imports this kit (`../page-kit/...`). Never copy
+the kit: a change here reaches every page at its next build.
 
-- `blueprint.tsx`, `blueprint.css`: the blueprint box model (BpSplit, BpBox,
-  BpRegionGrid with its tracks as data; each region is drawn by the page, so
-  it can hold a split), size rules, section letters, option strip, section
-  modal, and `BpViewport`: a width bar (a phone size shows on a desktop;
-  layouts switch on `pageWidth()`) with the Blueprint switch. Bespoke until SUI has layout parts
-  that draw themselves as a blueprint.
+- `blueprint.tsx`, `blueprint.css`: the blueprint box model (BpSplit with its
+  SUI `place`, BpBox, BpRegionGrid with RegionGrid's tracks or the page's),
+  size rules, section letters, option strip, section modal, `BpViewport` (a
+  width bar with the Blueprint switch) and `startPage` (the page's search,
+  settled picks and moved picks). Bespoke until SUI has layout parts that draw
+  themselves as a blueprint.
 - `sizes.tsx`: `BpLayouts`, one layout per size class (phone, tablet,
   desktop). A size is listed only when every section is defined for it; any
   other size shows a "This page isn't ready for phones yet" notice.
-- `greyTheme.ts`, `themeOverrides.ts`: the grey M3 theme and the page's theme
-  token overrides (data only).
+- `search.mjs`, `searched.tsx`, `vite.page.ts`: every build fetches SUI
+  `staging`, reruns SUI's own search (`scripts/find.mjs`) for each need in the
+  page's `needs.json` and writes `search.json`. Sections offer what it found;
+  a part SUI marks deprecated is never offered.
+- `greyTheme.ts`, `themeOverrides.ts`: the grey M3 theme and theme token
+  overrides (data only).
 - `store.ts`: the prototype store (pure reducers over sample data).
-- `main.tsx`: an example blueprint (Scenarios, step 2); replace its sections.
-- `notebook/`, `log.ts`, `friction.ts`: the run notebook (run log, friction
-  list, the prototype embedded once it exists).
+- `notebook/`: `renderNotebook` (the prototype embedded live, the run log, the
+  friction list) and its CSS.
 
-Build: `TARGET=notebook npx vite build` (notebook, `dist-notebook/`, step 0),
-`npx vite build` (prototype, `dist/`, from step 2). Both import SUI from
-`../../src`, so they show the SUI of the branch you have checked out (use
-`staging`). `prototypes/timeline/` is a finished run to crib from.
+Build from the page folder: `npx vite build` (prototype, `dist/`),
+`TARGET=notebook npx vite build` (notebook, `dist-notebook/`); `OUT_DIR`
+overrides the folder. Both import SUI from `../../src`, so build on a checkout
+of SUI `staging`.

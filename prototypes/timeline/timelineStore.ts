@@ -1,6 +1,6 @@
 // The Timeline page's state and its pure reducers (sample data only).
 import { type ScenarioId, firstFiringIndex } from "./model";
-import { createPrototypeStore } from "./store";
+import { createPrototypeStore } from "../page-kit/store";
 
 export interface TimelineState {
   readonly scenario: ScenarioId;

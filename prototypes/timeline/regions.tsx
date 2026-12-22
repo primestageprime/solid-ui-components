@@ -7,7 +7,7 @@ import {
   DRow,
   DT,
   DTable,
-  EllipsizedSubtleDropdown,
+  Picker,
   ScrollFillColumn,
 } from "../../src/index";
 import {
@@ -31,12 +31,13 @@ const cells = () => CELLS[timeline().scenario];
 const cell = () => cells()[timeline().day]!;
 const selectedItem = () => ITEMS.find((i) => i.id === timeline().selected) ?? null;
 
-/** Direct candidate: EllipsizedSubtleDropdown (the app's switcher). */
+/** Best pick: SUI's Picker, a colour dot per scenario. */
 export const ScenarioPicker: Component = () => (
-  <EllipsizedSubtleDropdown
-    items={SCENARIOS.map((s) => ({ id: s.id, label: s.label, color: s.color }))}
-    value={timeline().scenario}
-    onChange={(id) => act.pickScenario(id as ScenarioId)}
+  <Picker
+    label="Scenario"
+    options={SCENARIOS.map((s) => ({ id: s.id, label: s.label, mark: { color: s.color } }))}
+    picked={timeline().scenario}
+    onPick={(id) => act.pickScenario(id as ScenarioId)}
   />
 );
 

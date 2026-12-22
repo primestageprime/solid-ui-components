@@ -1,17 +1,33 @@
-// The trial notebook: the prototype embedded live, then the run log and the
-// friction list. Built from the same source folder as the prototype.
+// The run notebook: the prototype embedded live, then the run log and the
+// friction list. A page's notebook/main.tsx calls renderNotebook with its own
+// link, log and friction list.
 import { type Component, Show, onMount } from "solid-js";
 import { render } from "solid-js/web";
 import { BaseTable, ScrollFillColumn, SectionTitle, TextBody, TightStack, loadTheme } from "../../../src/index";
-import { LOG } from "../log";
 import "./notebook.css";
-import { FRICTION } from "../friction";
 
-loadTheme("m3-light");
+/** The run log: when each step started and how it ended. Times are Pacific. */
+export interface LogEntry {
+  readonly start: string;
+  readonly end: string;
+  readonly step: string;
+  readonly outcome: string;
+}
 
-/** The prototype's link. */
-// The prototype artifact's link, once it exists (step 2).
-const PROTOTYPE: string | null = null;
+/** Where the written workflow was unclear or missing a step on this run. */
+export interface Friction {
+  readonly at: string;
+  readonly step: string;
+  readonly edge: string;
+  readonly fix: string;
+}
+
+export interface Notebook {
+  /** The prototype artifact's link, once it exists (step 2). */
+  readonly prototype: string | null;
+  readonly log: readonly LogEntry[];
+  readonly friction: readonly Friction[];
+}
 
 type Embed = { render: (el: HTMLElement, call: unknown) => Promise<unknown> };
 const host = (globalThis as { claude?: { use: (cap: "embed") => Promise<Embed | null> } }).claude;
@@ -29,16 +45,16 @@ const Live: Component<{ slug: string }> = (p) => {
   );
 };
 
-const App: Component = () => (
+const App: Component<Notebook> = (nb) => (
   <ScrollFillColumn>
     <TightStack>
       <SectionTitle>Prototype</SectionTitle>
-      <Show when={PROTOTYPE} fallback={<TextBody>The prototype opens at step 2, once the framing is approved.</TextBody>}>
+      <Show when={nb.prototype} fallback={<TextBody>The prototype opens at step 2, once the framing is approved.</TextBody>}>
         {(slug) => <Live slug={slug()} />}
       </Show>
       <SectionTitle>Run log</SectionTitle>
       <BaseTable
-        data={LOG.map((e, i) => ({ id: String(i), ...e }))}
+        data={nb.log.map((e, i) => ({ id: String(i), ...e }))}
         columns={[
           { id: "start", header: "Start (PT)", accessor: "start", width: "90px" },
           { id: "end", header: "End", accessor: "end", width: "70px" },
@@ -49,7 +65,7 @@ const App: Component = () => (
       />
       <SectionTitle>Gaps in the written workflow</SectionTitle>
       <BaseTable
-        data={FRICTION.map((f, i) => ({ id: String(i), ...f }))}
+        data={nb.friction.map((f, i) => ({ id: String(i), ...f }))}
         columns={[
           { id: "at", header: "At (PT)", accessor: "at", width: "80px" },
           { id: "step", header: "Step", accessor: "step", width: "90px" },
@@ -62,4 +78,7 @@ const App: Component = () => (
   </ScrollFillColumn>
 );
 
-render(() => <App />, document.getElementById("root")!);
+export const renderNotebook = (nb: Notebook): void => {
+  loadTheme("m3-light");
+  render(() => <App {...nb} />, document.getElementById("root")!);
+};
