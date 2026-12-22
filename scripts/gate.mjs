@@ -134,7 +134,7 @@ import {
 import { homedir, tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { acquireGateLock } from "./gate-lock.mjs";
+import { GateLockTimeout, LOCK_LIMIT_MS, acquireGateLock } from "./gate-lock.mjs";
 import { planTests } from "./affected-tests.mjs";
 import { cleanCommit, readReceipt, runStagingStages, writeReceipt } from "./gate-staging.mjs";
 import {
@@ -501,7 +501,23 @@ if (profile) console.log(`gate: ${profile} profile — ${PROFILES[profile]} [${r
 // waits for any other gate already running against the SAME repo (shared
 // across worktrees, keyed off `git rev-parse --git-common-dir`) rather than
 // racing it. `--no-lock` opts out (e.g. CI, where each run is isolated).
-const lock = noLock ? null : await acquireGateLock(root);
+//
+// The wait has a limit. A staging push then goes on without the lock; any other
+// gate stops, because its full suite times out under contention.
+async function takeLock() {
+  try {
+    return await acquireGateLock(root, { limitMs: stagingRun ? LOCK_LIMIT_MS.staging : LOCK_LIMIT_MS.other });
+  } catch (err) {
+    if (!(err instanceof GateLockTimeout)) throw err;
+    if (stagingRun) {
+      console.log(`gate: ${err.message} — going on without the lock, so this run can be slower`);
+      return null;
+    }
+    console.error(`✗ gate: ${err.message}.\n  Nothing ran. Try again when that gate ends, or pass --no-lock to run beside it.`);
+    process.exit(1);
+  }
+}
+const lock = noLock ? null : await takeLock();
 
 // ── run ──────────────────────────────────────────────────────────────────
 

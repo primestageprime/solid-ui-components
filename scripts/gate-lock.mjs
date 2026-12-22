@@ -34,12 +34,35 @@
 // was killed with `-9`, or the machine lost power mid-run. It is reclaimed
 // automatically, with a one-line notice, rather than wedging every future
 // gate on this machine forever.
+//
+// HOW LONG A CALLER WAITS
+//
+// The wait had no limit until 2026-12-21, when a push sat behind another gate
+// for 8 minutes and then failed: GitHub had dropped its idle connection. Each
+// caller now gives a limit, and `acquireGateLock` throws GateLockTimeout, which
+// names the holder. A staging push then runs without the lock, because
+// contention only makes it slower. Every other gate stops. A timeout never
+// removes the lock: its holder is alive.
 // ============================================
 import { spawnSync } from "node:child_process";
 import { mkdirSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
+
+/** How long each caller waits for the lock before it gives up. */
+export const LOCK_LIMIT_MS = { staging: 60_000, other: 600_000 };
+
+export class GateLockTimeout extends Error {
+  constructor({ holder, lockDir, waitedMs }) {
+    const who = holder
+      ? `pid ${holder.pid} (${holder.step}, since ${holder.startedAt})`
+      : `an unknown process (no meta.json in ${lockDir})`;
+    super(`the gate lock is still held by ${who} after ${Math.round(waitedMs / 1000)}s`);
+    this.name = "GateLockTimeout";
+    this.holder = holder;
+  }
+}
 
 const POLL_MS = 500;
 // A holder's `meta.json` write lands microseconds after its `mkdirSync`
@@ -118,13 +141,15 @@ function tryAcquire(lockDir) {
   }
 }
 
-// Acquires the machine-wide gate lock, awaiting (polling) until it is free.
+// Acquires the machine-wide gate lock, awaiting (polling) until it is free, for
+// at most `limitMs`. Then it throws GateLockTimeout and leaves the lock alone.
 // Returns a handle: `{ setStep(name), release() }`. `release()` is
 // idempotent and safe to call more than once (exit-time safety net).
-export async function acquireGateLock(cwd) {
+export async function acquireGateLock(cwd, { limitMs = LOCK_LIMIT_MS.other } = {}) {
   const { lockDir, commonDir } = lockDirFor(cwd);
   let owned = false;
   let lastPrinted = null;
+  const startedWaiting = Date.now();
 
   while (!tryAcquire(lockDir)) {
     const meta = readMeta(lockDir);
@@ -133,13 +158,15 @@ export async function acquireGateLock(cwd) {
       rmSync(lockDir, { recursive: true, force: true });
       continue; // retry acquire immediately, no sleep
     }
+    const waitedMs = Date.now() - startedWaiting;
+    if (waitedMs >= limitMs) throw new GateLockTimeout({ holder: meta, lockDir, waitedMs });
     if (meta) {
       const msg = `gate: waiting for ${meta.pid} (${meta.step}) …`;
       if (msg !== lastPrinted) {
         console.log(msg);
         lastPrinted = msg;
       }
-      await sleep(POLL_MS);
+      await sleep(Math.min(POLL_MS, limitMs - waitedMs));
     } else {
       // Directory exists but meta.json isn't visible yet — either the
       // holder just mkdir'd and hasn't written it, or it released between
