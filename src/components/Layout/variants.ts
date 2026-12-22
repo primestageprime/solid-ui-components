@@ -860,6 +860,14 @@ export const GrowBox: Component<BoxDataProps> = createBox({
   grow: true,
   style: { "flex-basis": "0%", "min-width": "0" },
 });
+/** BarNavBox — the nav's place in an app's top bar: a GrowBox that keeps at
+ *  least 160px, the room of an open tab and the ⋮ menu. The number is fixed, so
+ *  the width that NavTabs folds to never depends on the tabs it shows. The
+ *  switcher beside it gives way instead. Consumer: AppTopBar. */
+export const BarNavBox: Component<BoxDataProps> = createBox({
+  grow: true,
+  style: { "flex-basis": "0%", "min-width": "160px" },
+});
 export const FadedBox: Component<BoxDataProps> = createBox({
   style: { opacity: "0.5" },
 });

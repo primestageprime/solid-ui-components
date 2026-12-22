@@ -313,15 +313,6 @@
 .app-header .sui-btn--icon-only:not(:hover) {
   background: var(--sui-header-icon-bg, transparent);
 }
-.app-header .sui-notification-center__trigger {
-  width: var(--sui-header-icon-size, 32px);
-  height: var(--sui-header-icon-size, 32px);
-  border-radius: var(--sui-header-icon-radius, var(--sui-radius-sm, 4px));
-  color: var(--sui-header-icon-ink, var(--sui-text-secondary));
-}
-.app-header .sui-notification-center__trigger:not(:hover):not(.sui-notification-center__trigger--open) {
-  background: var(--sui-header-icon-bg, transparent);
-}
 .app-header--sm {
   padding: 8px 12px;
 }

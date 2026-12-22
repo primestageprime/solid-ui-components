@@ -18,6 +18,9 @@
 //
 // The mode switch draws the mode that a click gives (a moon in light mode), and
 // its name says the same. It reports the wanted mode. The app owns the theme.
+//
+// In a narrow AppTopBar the mode switch and Settings are rows in the account
+// menu. The bell stays, because its badge must show.
 // ============================================
 import { type Component, Show } from "solid-js";
 import { HugClusterRow } from "../Layout/variants";
@@ -26,6 +29,8 @@ import {
   type NotificationCenterProps,
 } from "../NotificationCenter";
 import { BarTooltipIconButton } from "../TooltipIconButton";
+import { useBarNarrow } from "../PageShell/barRoom";
+import type { PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { BarUserMenu, type UserMenuProps } from "../UserMenu";
 import type { IconName } from "../Icon";
 
@@ -61,24 +66,34 @@ const MODE_SWITCH: Record<
 };
 
 export const TopBarActions: Component<TopBarActionsProps> = (props) => {
+  const narrow = useBarNarrow();
   const modeSwitch = () => MODE_SWITCH[props.mode];
+  const changeMode = () => props.onModeChange(modeSwitch().next);
+  const menuRows = (): PopoverMenuItem[] => [
+    { id: "mode", label: modeSwitch().label, icon: modeSwitch().icon },
+    { id: "settings", label: "Settings", icon: "settings" },
+  ];
   return (
     <HugClusterRow>
       <Show when={props.notifications}>
         {(notifications) => <NotificationCenter {...notifications()} />}
       </Show>
-      <BarTooltipIconButton
-        icon={modeSwitch().icon}
-        label={modeSwitch().label}
-        onClick={() => props.onModeChange(modeSwitch().next)}
-      />
-      <BarTooltipIconButton
-        icon="settings"
-        label="Settings"
-        onClick={() => props.onOpenSettings()}
-      />
+      <Show when={!narrow()}>
+        <BarTooltipIconButton
+          icon={modeSwitch().icon}
+          label={modeSwitch().label}
+          onClick={changeMode}
+        />
+        <BarTooltipIconButton
+          icon="settings"
+          label="Settings"
+          onClick={() => props.onOpenSettings()}
+        />
+      </Show>
       <BarUserMenu
         user={props.user}
+        items={narrow() ? menuRows() : undefined}
+        onSelect={(id) => (id === "mode" ? changeMode() : props.onOpenSettings())}
         onSignIn={() => props.onSignIn()}
         onSignOut={() => props.onSignOut()}
       />

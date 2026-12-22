@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { NavTabs } from "./NavTabs";
@@ -237,6 +237,39 @@ describe("NavTabs folding", () => {
     await frame();
     expect(shown(container)).toEqual(["Report", "Overview"]);
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "More tabs" }));
+  });
+});
+
+// The cut itself is CSS, which jsdom does not lay out. So this gives a label a
+// text wider than its box, and checks that the whole name stays in reach.
+describe("NavTabs with a label that is cut short", () => {
+  const LONG = "Environmental Compliance";
+  const group: PageGroup = { label: LONG, children: [{ href: "/a", label: "A" }] };
+  const kinds: [string, NavTabsProps, string][] = [
+    ["page", { to: "pages", label: "P", items: [{ href: "/a", label: LONG }], current: "/a" }, "link"],
+    ["group", { to: "pages", label: "P", items: [group], current: "/a" }, "button"],
+    ["panel", { to: "panels", label: "P", items: [{ id: "a", label: LONG }], current: "a", onOpen: () => {} }, "tab"],
+  ];
+  beforeEach(() => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it.each(kinds)("a %s tab keeps its whole name, and gives it on hover", async (_, props, role) => {
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(180);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(60);
+    render(() => <NavTabs {...props} />);
+    const tab = screen.getByRole(role, { name: LONG });
+    await vi.waitFor(() => expect(tab.querySelector(`[title="${LONG}"]`)).not.toBeNull());
+  });
+
+  it("a label that fits has no hover text", async () => {
+    render(() => <NavTabs {...kinds[0][1]} />);
+    await Promise.resolve();
+    expect(screen.getByRole("link").querySelector("[title]")).toBeNull();
   });
 });
 

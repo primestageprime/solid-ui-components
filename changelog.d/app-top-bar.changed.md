@@ -1,0 +1,3 @@
+- `AppTopBar`: one header for every app, with one rule for a narrow bar. The nav keeps at least 160px and folds into its own menu, and the switcher ends its name in an ellipsis. In a bar under 600px the switcher stands in for the title, the bar's padding is one step smaller, and `TopBarActions` moves the mode switch and Settings into the account menu.
+- `BarNavBox`: the nav's place in a top bar.
+- In a Material 3 `AppHeader`, `NotificationCenter`'s bell is now 32px, like the bar buttons beside it. It was 40px with a fill.
