@@ -8,7 +8,7 @@ import { type Component, type JSX, Show } from "solid-js";
 import { TonalStepButton } from "../Button";
 import { Icon } from "../Icon";
 import { ChangedRowFigureText, CountText, RowFigureText } from "../Text";
-import { CountColumn, CountSlot, HeadsColumn, StackedHeadsColumn, StepperGhost } from "./columns";
+import { CountColumn, CountSlot, fadeOf, HeadsColumn, StackedHeadsColumn, StepperGhost } from "./columns";
 
 export interface HeadsProps {
   /** The row's name, for the buttons' labels. */
@@ -60,25 +60,39 @@ const Ghost = (): JSX.Element => (
   </StepperGhost>
 );
 
-const Count: Component<Pick<HeadsProps, "heads" | "savedHeads">> = (p) => (
-  <CountSlot data-heads-count="" data-heads-changed={headsChanged(p.heads, p.savedHeads) ? "" : undefined}>
+const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck">> = (p) => (
+  <CountSlot
+    data-heads-count=""
+    data-heads-changed={headsChanged(p.heads, p.savedHeads) ? "" : undefined}
+    style={fadeOf(p.struck)}
+  >
     <Show when={headsChanged(p.heads, p.savedHeads)} fallback={<RowFigureText>{p.heads}</RowFigureText>}>
       <ChangedRowFigureText>{p.heads}</ChangedRowFigureText>
     </Show>
   </CountSlot>
 );
 
-/** The stacked row's heads: one column, with or without the stepper. */
+/** The stacked row's heads: one column, with or without the stepper. A struck
+ *  role keeps the stepper at 0, in the same place: − is off, and + brings the
+ *  role back with one head. */
 export const StackedHeads: Component<HeadsProps> = (p) => {
-  const steps = (): boolean => p.onHeads !== undefined && !p.struck;
+  const steps = (): boolean => p.onHeads !== undefined;
+  const heads = (): number => (steps() && p.struck ? 0 : p.heads);
   return (
     <StackedHeadsColumn data-heads="" data-aligned={steps() ? undefined : ""}>
       <Show when={steps()} fallback={<Ghost />}>
-        <Minus {...p} />
+        <TonalStepButton aria-label={`One less head in ${p.name}`} disabled={p.struck ?? false} onClick={() => p.onHeads?.(heads() - 1)}>
+          <Icon name="minus" size="xs" />
+        </TonalStepButton>
       </Show>
-      <Count heads={p.heads} savedHeads={p.savedHeads} />
+      <Count heads={heads()} savedHeads={p.savedHeads} struck={p.struck} />
       <Show when={steps()} fallback={<Ghost />}>
-        <Plus {...p} />
+        <TonalStepButton
+          aria-label={p.struck ? `Bring ${p.name} back with one head` : `One more head in ${p.name}`}
+          onClick={() => p.onHeads?.(heads() + 1)}
+        >
+          <Icon name="plus" size="xs" />
+        </TonalStepButton>
       </Show>
     </StackedHeadsColumn>
   );

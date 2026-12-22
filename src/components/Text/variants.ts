@@ -508,10 +508,14 @@ export const EllipsisLabel = createText({
 
 /** A row's name in a dense list (PayRow): 13px semibold on one line,
  *  ellipsised inside whatever width its slot leaves it. */
-export const RowNameLabel = createText({
+const ROW_NAME = { ...ELLIPSIS, display: "block", "font-size": "13px", "font-weight": "600", "line-height": "18px" } as const;
+export const RowNameLabel = createText({ variant: "label", as: "span", style: ROW_NAME });
+
+/** `RowNameLabel` with a line through it: a removed row's name. */
+export const StruckRowNameLabel = createText({
   variant: "label",
   as: "span",
-  style: { ...ELLIPSIS, display: "block", "font-size": "13px", "font-weight": "600", "line-height": "18px" },
+  style: { ...ROW_NAME, "text-decoration": "line-through" },
 });
 
 export const EllipsisMonoValue = createText({

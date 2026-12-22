@@ -146,6 +146,17 @@ export const PressableLabelButton: Component<ButtonDataProps> = createButton({
   variant: "plain-label",
 });
 
+// Row name button — the name of a two-line payroll row, pressed to rename it.
+// A `PressableLabelButton` with no line box of its own round the text, so a
+// name that turns into plain text (a removed role) stays on the same pixel,
+// and a long name ends in an ellipsis. The name reads as written in every
+// theme.
+export const RowNameButton: Component<ButtonDataProps> = createButton({
+  variant: "plain-label",
+  fill: true,
+  casing: "normal",
+});
+
 // Glyph-slot ghost button — a compact ghost action whose BOX IS PINNED (24px,
 // line-height 1), so the several glyphs it may hold cannot change its height.
 // Measured in the browser: a text glyph and an `Icon` span gave button heights

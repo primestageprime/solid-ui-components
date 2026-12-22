@@ -29,12 +29,12 @@
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
 import { SmStatusBadge } from "../Badge";
-import { PressableLabelButton, SmallGhostButton } from "../Button";
+import { PressableLabelButton, RowNameButton, SmallGhostButton } from "../Button";
 import { Icon } from "../Icon";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
 import { SliderField } from "../Slider";
-import { CountText, RowFigureText, RowNameLabel } from "../Text";
+import { CountText, RowFigureText, RowNameLabel, StruckRowNameLabel } from "../Text";
 import {
   AmountColumn,
   BadgeSlot,
@@ -50,8 +50,10 @@ import {
   StackedFrame,
   TopLine,
   TrackColumn,
+  fadeOf,
   frameStyleOf,
   payRowFrameStateOf,
+  stackedFrameStyleOf,
   type PayRowFrameState,
 } from "./columns";
 import { type HeadsProps, LineHeads, StackedHeads } from "./heads";
@@ -114,7 +116,8 @@ export interface PayRowProps {
   onCommit?: (value: number) => void;
   /** The typed text of the amount, on Enter or blur. Absent: the amount is plain text. */
   onType?: (text: string) => void;
-  /** A step of the heads. Absent: the heads are plain text. */
+  /** A step of the heads. Absent: the heads are plain text. − at 1 steps to 0,
+   *  which is how a role is removed. On a struck two-line row, + steps to 1. */
   onHeads?: (heads: number) => void;
 }
 
@@ -137,6 +140,10 @@ const RowMenu: Component<Pick<PayRowProps, "menu" | "onMenu" | "name">> = (props
 export const PayRow: Component<PayRowProps> = (raw) => {
   const props = mergeProps({ step: 1 }, raw);
   const state = (): PayRowFrameState => payRowFrameStateOf(props);
+  const stacked = props.layout === "stacked";
+  const NameButton = stacked ? RowNameButton : PressableLabelButton;
+  /** Fades one part of a struck two-line row (`fadeOf`). */
+  const faded = (): JSX.CSSProperties => fadeOf(stacked && props.struck);
   const Frame = (p: { children: JSX.Element; stacked?: boolean }) => {
     const Box = p.stacked ? StackedFrame : RowFrame;
     return (
@@ -145,7 +152,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         data-layout={p.stacked ? "stacked" : undefined}
         data-changed={state() === "changed" ? "" : undefined}
         data-struck={state() === "struck" ? "" : undefined}
-        style={frameStyleOf(state())}
+        style={p.stacked ? stackedFrameStyleOf(state()) : frameStyleOf(state())}
       >
         {p.children}
       </Box>
@@ -157,11 +164,15 @@ export const PayRow: Component<PayRowProps> = (raw) => {
       fallback={
         <Show
           when={props.onRename !== undefined && !props.struck}
-          fallback={<RowNameLabel title={props.name}>{props.name}</RowNameLabel>}
+          fallback={
+            <Show when={stacked && props.struck} fallback={<RowNameLabel title={props.name}>{props.name}</RowNameLabel>}>
+              <StruckRowNameLabel title={props.name}>{props.name}</StruckRowNameLabel>
+            </Show>
+          }
         >
-          <PressableLabelButton aria-label={`Rename ${props.name}`} title={props.name} onClick={() => props.onRename?.()}>
+          <NameButton aria-label={`Rename ${props.name}`} title={props.name} onClick={() => props.onRename?.()}>
             <RowNameLabel>{props.name}</RowNameLabel>
-          </PressableLabelButton>
+          </NameButton>
         </Show>
       }
     >
@@ -182,7 +193,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         <Show
           when={props.group}
           fallback={
-            <NameColumn>
+            <NameColumn style={faded()}>
               <NameSlot>
                 <Show when={props.nameEditor} fallback={name()}>
                   {props.nameEditor}
@@ -195,7 +206,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
             </NameColumn>
           }
         >
-          <GroupNameColumn data-group-name="">
+          <GroupNameColumn data-group-name="" style={faded()}>
             {name()}
             <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
             <Show when={withMenu}>
@@ -207,7 +218,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
   );
   const track = (stacked: boolean) => (
     <>
-        <TrackColumn>
+        <TrackColumn style={faded()}>
           <Show
             when={props.group}
             fallback={
@@ -256,10 +267,6 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     get struck() { return props.struck; },
     get onHeads() { return props.onHeads; },
   };
-  /** Stacked rows have the room to keep every row's amount and heads in the
-   *  same columns: a group's (or a struck row's) count stands where a role's
-   *  stepper count does (Adlai, 2026-12-18). Read once: `layout` is curried. */
-  const stacked = props.layout === "stacked";
   /** A typed amount's plain twin, on a struck row. */
   const plainAmount = (): JSX.Element =>
     stacked ? (
@@ -283,7 +290,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
                 </FigureColumn>
               }
             >
-              <AmountColumn>
+              <AmountColumn style={faded()}>
                 <BadgeSlot>
                   <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
                 </BadgeSlot>
@@ -294,7 +301,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
             </Show>
           }
         >
-          <AmountColumn>
+          <AmountColumn style={faded()}>
             <BadgeSlot>
               <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
             </BadgeSlot>
@@ -320,7 +327,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         <GrowSpacer />
         {amount}
         <StackedHeads {...headsProps} />
-        <MenuColumn data-menu-column="">
+        <MenuColumn data-menu-column="" style={faded()}>
           <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
         </MenuColumn>
       </TopLine>
