@@ -3,7 +3,7 @@
    ============================================
    A `SettingRow` holds any control and a `SettingsSection` any `CheckboxField`,
    so the room is stated here, once, by the container (see touchTarget.css). A
-   part that also stands outside a row (`CopyField`, `TypeToConfirm`) asks for the
+   part that also stands outside a row (a `CopyField`, a dialog's field) asks for the
    same room with `data-touch-room`. A mouse changes nothing. */
 @media (pointer: coarse) {
   /* Controls with a frame of their own are 37px to 43px tall: they grow. */

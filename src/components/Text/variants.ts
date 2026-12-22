@@ -767,3 +767,17 @@ export const PrimaryEmphasisBody = createText({
   color: "var(--sui-text-primary)",
   style: { "font-weight": "600", "overflow-wrap": "anywhere" },
 });
+
+/** Technical details for a developer (`PageStatus`): small monospace that keeps
+ *  its line breaks and wraps, also inside a long word. */
+export const TechnicalDetailText = createText({
+  variant: "body",
+  as: "pre",
+  style: {
+    margin: "0",
+    "font-family": "var(--sui-font-mono)",
+    "font-size": "12px",
+    "white-space": "pre-wrap",
+    "overflow-wrap": "anywhere",
+  },
+});
