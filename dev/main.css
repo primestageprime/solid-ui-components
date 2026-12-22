@@ -3189,6 +3189,12 @@ th:has(.tf-th-center) .hud-table__header-content {
   padding: 16px;
 }
 
+/* The two-line rows at a phone's width. */
+.pay-row-phone {
+  width: 100%;
+  max-width: 390px;
+}
+
 /* Scenarios prototype parts (review page, dev/showcases/proto-gaps.tsx). */
 .proto-gaps-row { display: flex; align-items: center; gap: 24px; }
 .proto-gaps-levels { height: 240px; max-width: 1240px; }

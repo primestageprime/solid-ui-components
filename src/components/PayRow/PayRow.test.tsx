@@ -163,3 +163,45 @@ describe("one-line rows' ⋯ menu", () => {
     expect(getByLabelText("More for Ana")).not.toBeNull();
   });
 });
+
+describe("stacked rows' head count", () => {
+  const base = { value: 63_000, range: [55_000, 70_000] as const, format: k, amount: "$63k" };
+  const count = (c: HTMLElement) => c.querySelector<HTMLElement>("[data-heads-count]")!;
+
+  it("draws the count as the amount's 14px bold figure", () => {
+    const { container } = render(() => <StackedRolePayRow name="Ana" {...base} heads={2} onHeads={() => {}} />);
+    const figure = count(container).firstElementChild as HTMLElement;
+    expect(figure.style.fontSize).toBe("14px");
+    expect(figure.style.fontWeight).toBe("700");
+  });
+
+  it("underlines a count that differs from the saved one, and no other", () => {
+    const [heads, setHeads] = createSignal(2);
+    const { container } = render(() => <StackedRolePayRow name="Ana" {...base} heads={heads()} savedHeads={2} onHeads={() => {}} />);
+    expect(count(container).hasAttribute("data-heads-changed")).toBe(false);
+    setHeads(3);
+    expect(count(container).hasAttribute("data-heads-changed")).toBe(true);
+    expect((count(container).firstElementChild as HTMLElement).style.textDecoration).toContain("underline");
+  });
+
+  it("underlines nothing when no saved count is stated", () => {
+    const { container } = render(() => <StackedGroupPayRow name="Office" {...base} heads={4} />);
+    expect(count(container).hasAttribute("data-heads-changed")).toBe(false);
+  });
+
+  it("gives a group's count the same column and slot as a role's", () => {
+    const { container } = render(() => (
+      <>
+        <StackedGroupPayRow name="Office" {...base} heads={12} />
+        <StackedRolePayRow name="Ana" {...base} heads={1} onHeads={() => {}} />
+      </>
+    ));
+    const widths = [...container.querySelectorAll<HTMLElement>("[data-heads]")].map((el) => [
+      el.style.width,
+      el.children.length,
+      (el.children[1] as HTMLElement).style.width,
+    ]);
+    expect(widths[0]).toEqual(["76px", 3, "20px"]);
+    expect(widths[1]).toEqual(widths[0]);
+  });
+});

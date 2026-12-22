@@ -229,6 +229,7 @@ import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
 import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
 import { UndoRedoControlShowcase } from "./showcases/undo-redo-control";
 import { PayRowShowcase } from "./showcases/pay-row";
+import { PayRowStackedShowcase } from "./showcases/pay-row-stacked";
 import { PaySliderShowcase } from "./showcases/pay-slider";
 import { GaugeTilesLayoutShowcase } from "./showcases/gauge-tiles-layout";
 import { GaugeTilesPanelShowcase } from "./showcases/gauge-tiles-panel";
@@ -1773,6 +1774,12 @@ const items: Item[] = [
     tags: ["depth:2"],
   },
   {
+    id: "pay-row-stacked",
+    label: "PayRow (two lines)",
+    component: PayRowStackedShowcase,
+    tags: ["depth:2"],
+  },
+  {
     id: "layout-structure",
     label: "Page structure (boxes)",
     component: LayoutStructureShowcase,
@@ -1825,8 +1832,8 @@ const items: Item[] = [
     label: "NavTabs",
     component: NavTabsShowcase,
     tags: ["depth:1"],
-    },
-    {
+  },
+  {
     id: "top-bar-actions",
     label: "TopBarActions",
     component: TopBarActionsShowcase,
@@ -1912,7 +1919,10 @@ const TOTAL_ITEMS = items.length;
 
 // scripts/visual-qa.mjs opens each of these showcases in each theme.
 Object.assign(window, {
-  __SUI_GALLERY__: { showcases: items.map((i) => i.id), themes: Object.keys(THEMES) },
+  __SUI_GALLERY__: {
+    showcases: items.map((i) => i.id),
+    themes: Object.keys(THEMES),
+  },
 });
 
 type Route = { id: string | null; tags: Set<string>; query: string };

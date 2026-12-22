@@ -3080,7 +3080,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
     ```tsx
     <For each={funds()}>{(f) => <BreakdownRow title={f.symbol} subtitle={f.description} value={money(f.cents)} share={pct(f.share)} parts={parts(f)} open={open() === f.symbol} onToggle={() => toggle(f.symbol)} />}</For>
     ```
-- **Money figure Text variants** (`Text/figureVariants.ts`): `HeadlineFigure` (40px bold tabular div), `BalanceFigure` (24px bold tabular div; pass `tone="danger"`), `ChangeLine` (14px semibold div; `tone` by sign), `TabularBody` (body-size tabular money in a row).
+- **Money figure Text variants** (`Text/figureVariants.ts`): `HeadlineFigure` (40px bold tabular div), `BalanceFigure` (24px bold tabular div; pass `tone="danger"`), `ChangeLine` (14px semibold div; `tone` by sign), `TabularBody` (body-size tabular money in a row), `RowFigureText` (14px bold mono figure of a two-line payroll row: a head count, a plain amount) and `ChangedRowFigureText` (the same, underlined because it differs from its saved figure).
 
 ## SubHeader
 - **SubHeader** — Composite (Depth 2). The 48px row under the app's top bar: `[start] ·· spacer ·· [end] │ [lens]`. Props: `start` (subject + scenario control), `end` (page actions), `lens` (horizon control; a short vertical rule shows only when it is set), `aria-label` (default "Page controls"), `class`. Factory `createSubHeader`; `SUB_HEADER_HEIGHT` = 48. Use for the page-controls row on every page.

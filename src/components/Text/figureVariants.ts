@@ -35,3 +35,31 @@ export const TabularBody = createText({
   variant: "body",
   style: { ...TABULAR, color: "var(--sui-text-primary)", "white-space": "nowrap" },
 });
+
+const ROW_FIGURE = {
+  ...TABULAR,
+  color: "var(--sui-text-primary)",
+  "font-family": "var(--sui-font-mono, ui-monospace, monospace)",
+  "font-size": "14px",
+  "font-weight": "700",
+  "line-height": "18px",
+  "white-space": "nowrap",
+} as const;
+
+/** A figure in a two-line payroll row: the head count, and an amount nobody
+ *  can type. The same 14px bold figure as `SliderField size="total"`, the
+ *  amount beside it. */
+export const RowFigureText = createText({ variant: "value", as: "span", style: ROW_FIGURE });
+
+/** `RowFigureText` for a figure that differs from its saved one: a 2px line
+ *  under it. The line takes no room, so the row does not move. */
+export const ChangedRowFigureText = createText({
+  variant: "value",
+  as: "span",
+  style: {
+    ...ROW_FIGURE,
+    "text-decoration": "underline",
+    "text-decoration-thickness": "2px",
+    "text-underline-offset": "3px",
+  },
+});

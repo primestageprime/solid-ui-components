@@ -29,50 +29,32 @@
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
 import { SmStatusBadge } from "../Badge";
-import { PressableLabelButton, SmallGhostButton, TonalStepButton } from "../Button";
+import { PressableLabelButton, SmallGhostButton } from "../Button";
 import { Icon } from "../Icon";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
 import { SliderField } from "../Slider";
-import { CountText, RowNameLabel } from "../Text";
+import { CountText, RowFigureText, RowNameLabel } from "../Text";
 import {
   AmountColumn,
   BadgeSlot,
-  CountColumn,
   FigureColumn,
   FigureSlot,
   GroupNameColumn,
   GrowSpacer,
-  HeadsColumn,
   MenuColumn,
   NameColumn,
   NameSlot,
+  PlainFigureSlot,
   RowFrame,
   StackedFrame,
-  StepperGhost,
   TopLine,
   TrackColumn,
   frameStyleOf,
   payRowFrameStateOf,
   type PayRowFrameState,
 } from "./columns";
-
-/** A bare head count in the stepper's column (stacked rows). */
-const AlignedCount: Component<{ heads: number }> = (p) => (
-  <HeadsColumn data-heads="" data-aligned="">
-    <StepperGhost aria-hidden="true">
-      <TonalStepButton tabindex={-1} aria-hidden="true">
-        <Icon name="minus" size="xs" />
-      </TonalStepButton>
-    </StepperGhost>
-    <CountText>{p.heads}</CountText>
-    <StepperGhost aria-hidden="true">
-      <TonalStepButton tabindex={-1} aria-hidden="true">
-        <Icon name="plus" size="xs" />
-      </TonalStepButton>
-    </StepperGhost>
-  </HeadsColumn>
-);
+import { type HeadsProps, LineHeads, StackedHeads } from "./heads";
 
 const RoleSlider = createPaySlider({});
 const GroupBar = createPaySlider({ readOnly: true });
@@ -99,6 +81,9 @@ export interface PayRowProps {
   delta?: string;
   /** Heads. */
   heads: number;
+  /** The heads before this change. On a stacked row, a count that differs
+   *  from it is underlined. Absent, no count is. */
+  savedHeads?: number;
   /** A drag's snap step. */
   step?: number;
   /** The row was changed in this draft. */
@@ -264,10 +249,26 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         </TrackColumn>
     </>
   );
+  const headsProps: HeadsProps = {
+    get name() { return props.name; },
+    get heads() { return props.heads; },
+    get savedHeads() { return props.savedHeads; },
+    get struck() { return props.struck; },
+    get onHeads() { return props.onHeads; },
+  };
   /** Stacked rows have the room to keep every row's amount and heads in the
    *  same columns: a group's (or a struck row's) count stands where a role's
    *  stepper count does (Adlai, 2026-12-18). Read once: `layout` is curried. */
   const stacked = props.layout === "stacked";
+  /** A typed amount's plain twin, on a struck row. */
+  const plainAmount = (): JSX.Element =>
+    stacked ? (
+      <PlainFigureSlot>
+        <RowFigureText>{props.amount}</RowFigureText>
+      </PlainFigureSlot>
+    ) : (
+      <CountText>{props.amount}</CountText>
+    );
   const amount = (
     <>
         <Show
@@ -286,9 +287,9 @@ export const PayRow: Component<PayRowProps> = (raw) => {
                 <BadgeSlot>
                   <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
                 </BadgeSlot>
-                <FigureSlot>
-                  <CountText>{props.amount}</CountText>
-                </FigureSlot>
+                <PlainFigureSlot>
+                  <RowFigureText>{props.amount}</RowFigureText>
+                </PlainFigureSlot>
               </AmountColumn>
             </Show>
           }
@@ -298,7 +299,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
               <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
             </BadgeSlot>
             <FigureSlot>
-              <Show when={!props.struck} fallback={<CountText>{props.amount}</CountText>}>
+              <Show when={!props.struck} fallback={plainAmount()}>
                 <SliderField
                   label={`Pay of ${props.name}`}
                   value={props.amount}
@@ -312,47 +313,13 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         </Show>
     </>
   );
-  const heads = (
-    <>
-        <Show
-          when={props.onHeads !== undefined}
-          fallback={
-            <Show
-              when={stacked}
-              fallback={
-                <CountColumn data-heads="">
-                  <CountText>{props.heads}</CountText>
-                </CountColumn>
-              }
-            >
-              <AlignedCount heads={props.heads} />
-            </Show>
-          }
-        >
-          <HeadsColumn data-heads="">
-            <Show
-              when={!props.struck}
-              fallback={stacked ? <AlignedCount heads={props.heads} /> : <CountText>{props.heads}</CountText>}
-            >
-              <TonalStepButton aria-label={`One less head in ${props.name}`} onClick={() => props.onHeads?.(props.heads - 1)}>
-                <Icon name="minus" size="xs" />
-              </TonalStepButton>
-              <CountText>{props.heads}</CountText>
-              <TonalStepButton aria-label={`One more head in ${props.name}`} onClick={() => props.onHeads?.(props.heads + 1)}>
-                <Icon name="plus" size="xs" />
-              </TonalStepButton>
-            </Show>
-          </HeadsColumn>
-        </Show>
-    </>
-  );
   return props.layout === "stacked" ? (
     <Frame stacked>
       <TopLine>
         {nameColumn(false)}
         <GrowSpacer />
         {amount}
-        {heads}
+        <StackedHeads {...headsProps} />
         <MenuColumn data-menu-column="">
           <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
         </MenuColumn>
@@ -364,7 +331,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
       {nameColumn(true)}
       {track(false)}
       {amount}
-      {heads}
+      <LineHeads {...headsProps} />
     </Frame>
   );
 };
