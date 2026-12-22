@@ -1,0 +1,77 @@
+---
+name: sui-page-design
+description: Use for any new page or any change to an existing page's layout or components, in SUI or an app that uses it ("design a page", "prototype this screen", "change the layout of X"). Walks the developer through frame, blueprint, picks, the three kinds of change, review and port, as a clickable SUI-only prototype.
+---
+
+# Designing or editing a page with SUI
+
+Goal: build UI faster and better with SUI than without it. Every global decision (theming, accessibility, sizing) already lives in SUI. The prototype is a clickable page built only from SUI, so porting it to the app means copying its wiring.
+
+Say this at the start: "I'm going to build you a clickable prototype using only SUI components so that when we come to an agreement, I can remaster this to code using just SUI components without a gap."
+
+Walk the developer (Adlai, Peter or anyone else) through the steps below in order. Show each step's result and get an OK before the next. Never skip ahead to components before the layout is approved; stepping back means showing the previous step's build, not adding a switch.
+
+The first run of this workflow (the Timeline page, 2026-12-21) is `prototypes/timeline/`: its run log (`log.ts`) and friction list (`friction.ts`) show every step and why each rule below exists.
+
+## Vocabulary
+- **Section**: one box of the page, named by a letter (A, B, C...). The user speaks in letters: "put X in A", "split C 1:2:1". New sections take the next free letter; existing letters never change. A letter names a place on the page, not its content.
+- **Grows / shrink wrap**: the sizing contract. On each axis a component either GROWS (at least one part has no max, so it fills) or SHRINK-WRAPS (every part has a max, wrapped to its content). Neither is a SUI bug: it leaves unfilled space.
+- **Curried component**: every static, render-time decision is already applied. The only inputs left are data and event callbacks; a slot never passes options.
+- **Slot<D, A>**: the contract for a section, made of the data it shows and the actions it offers. Every step fills the same slot.
+- **Best pick** (direct candidate): the largest SUI component that meets every requirement without extras.
+- **Close cousin**: meets some requirements, or all of them with extras.
+- **Gap**: nothing in SUI fits, so the part is composed from SUI atomics; name what SUI lacks.
+
+## Step 0. Start
+Copy `prototypes/timeline/` to `prototypes/<page>/` as the kit. Keep `blueprint.tsx`/`.css` (the box model, rules, option strip, modal, blueprint switch), `greyTheme.ts`, `themeOverrides.ts`, `vite.config.ts` and `notebook/`. Rewrite `main.tsx` (the sections), `demos.tsx` (each section's options), `compositions.tsx`, `model.ts` and the store for the new page; empty `log.ts` and `friction.ts`.
+Two artifacts:
+- The **prototype**: `npx vite build` in the kit folder writes `dist/`; publish it as a claude.ai artifact. It runs SUI natively in Solid from this checkout of SUI `staging` (no React wrappers). It holds only the page design. Sample data only, bound to a prototype store with pure reducers.
+- The **notebook**: `TARGET=notebook npx vite build` writes `dist-notebook/`; it embeds the prototype live (set `PROTOTYPE` in `notebook/notebook.tsx`) and shows the run log (timestamp when each step starts, plus its outcome, so runs get faster) and the friction list. Run meta never goes in the prototype.
+Keep each step's build so stepping back is one re-upload.
+
+## Step 1. Frame
+Ask, then confirm:
+- Does the page fill the window (only inner panels scroll), or does it scroll?
+- Desktop-first or mobile-first? Which widths matter now?
+- Read-only or editable?
+- Which known pattern fits (bucket queue: list, statuses, detail, form; time-series explorer: series list, linked charts, event detail; or another composed layout SUI has)? For a novel page, list the things it shows and settle each one's role (header, side panel, main, aside, modal).
+Always answer with an ASCII sketch of the proposed layout, wide and narrow: regions, ratios, what scrolls. Get an OK.
+
+## Step 2. Blueprint (layout only)
+Level 0 is a raw box model, from SUI layout parts where they exist: unstyled boxes tile the whole page, with no rounding, gaps or padding. Every box shows at a glance:
+- its letter, top left;
+- its width rule along the top edge and its height rule along the left edge, edge to edge with arrowheads: fixed px, a grow share ("grow 1.618"), or "shrink wrap";
+- a scroll mark on the right edge, only if it scrolls;
+- its name about a third of the way down, then a list of features, 1 to 2 lines each (chart: x, y and data size; table: columns, predicted rows, pagination, filtering; list: what is on each card).
+Hovering a box whose contents don't fit shows a card that follows the same rules, at the box's proportions.
+Bars: the ends shrink-wrap and the middle grows.
+Iterate by letter (ratios, splits, new sections, order, breakpoints) until the user approves the layout.
+
+## Step 3. Pick components, section by section
+Clicking a section opens a large modal: the section zoomed at its proportions, its rules and features, and every SUI option rendered live on sample data: the best pick, its close cousins, or for a gap a composition from SUI atomics plus what SUI lacks. Each option is labelled grows or shrink wrap per axis. "Use" fills the box on the page. A corner chip in each box shows the picked number and expands on hover; clicking anywhere in a section lets digits and arrows swap its options (keys a live widget needs stay with it).
+Until a gap is filled it renders as a `Stub<D, A>`: the data shown generically, one button per action, so the plumbing already works.
+The slot itself sets only:
+- placement `{x, y}` of a shrink-wrapped component: start, center or end;
+- inset `{x, y}` as a SUI space step.
+Stretch is the grows contract, not a placement.
+
+## Step 4. Sort every requested change into one of three kinds
+1. **Composition** (layout, sizes, placement, picks, data, wiring): do it in the prototype at once.
+2. **Theme token**: write it as data (token = value, no selectors) in `themeOverrides.ts`; it lands in SUI's theme in batches.
+3. **Component change** (a new prop, behaviour, atomic or composed component): ASK the user before starting anything. Once they say yes, it gets its own thread: built in SUI on the user's machine in its own worktree and port, reviewed there, then landed as one commit on SUI `staging`, saved as a named curried component whose description says how to find it ("use for ..."). The prototype rebuilds from staging. No unreviewed SUI part is wired in, and no PR or release per change.
+Approving a process is not approving a build. It should become rare for SUI to lack an atomic.
+
+## Step 5. Review
+- Click through the whole page in the prototype to check its behaviour.
+- The floating "Blueprint" switch (bottom right) hides every blueprint mark so the page shows as its components only.
+- Visual QA in every theme: selecting something must not change its size or its neighbours' (wait about 250 ms after each click); no component leaves unfilled space.
+
+## Step 6. Port
+Slots pass only data and callbacks, so porting means copying the wiring into the app and binding real data and actions; it should take minutes. Anything the app still assembles from SUI parts itself (a page-built control cluster, say) is a missing curried component: it becomes a step-4 kind 3 change, not app code.
+
+## Rules
+- Strict on structure (components, elements, layout), loose on pixels: take the nearest system step. No per-screen style tweaks.
+- Read the user's words literally; when a request could mean moving a section or moving its content, ask or pick the reading that keeps letters in place.
+- UI work on SUI or the app runs on the user's machine with a live localhost view. The only exception is a prototype that lives entirely in a Claude artifact.
+- Each thread cleans up its own dev server and worktree when done (`git worktree remove <path>`, never prune).
+- Always push work branches. Never merge or release without asking.

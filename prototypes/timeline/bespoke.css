@@ -1,0 +1,25 @@
+/* BESPOKE, pending SUI (marked in the Friction tab): RegionBox, the level-1
+   named box that fills its region. SUI's Placeholder only sets a min-height,
+   so it cannot show a region's bounds. Copied from SUI's dev-only .layout-box;
+   SUI tokens only. */
+.proto-region-box {
+  flex: 1 1 0;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sui-space-1);
+  padding: var(--sui-space-2);
+  text-align: center;
+  background: var(--sui-bg-elevated);
+  border: 1px dashed var(--sui-border-bright);
+  border-radius: 6px;
+}
+.proto-region-box[data-gap] {
+  border-color: var(--sui-error);
+  background: color-mix(in srgb, var(--sui-error) 8%, transparent);
+}

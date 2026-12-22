@@ -18,10 +18,13 @@ Adlai, 2026-12-18: "I'm going to build you a clickable prototype using only SUI
 components so that when we come to an agreement, I can remaster this to code
 using just SUI components without a gap."
 
+**Any new page, or any change to a page's layout or components, follows the
+`sui-page-design` skill** (`.claude/skills/sui-page-design/SKILL.md`; Adlai,
+2026-12-21). Its kit and worked example is `prototypes/timeline/`.
+
 - A UI prototype is a claude.ai artifact he clicks through and comments on,
-  composed only from SUI's public components and tokens through the live bundle
-  (`npm run design-system` → `design-system/all/components/bundle.js` and
-  `bundle.css`; switch themes with `data-theme`). Sample data only.
+  composed only from SUI's public components and tokens, running SUI natively
+  in Solid from this repo's `staging` branch. Sample data only.
 - Not hand-written HTML/CSS look-alikes, and not a workshop bench.
 - Where SUI lacks a look or a behaviour, fix SUI (a prop, variant or token
   step), never a one-off style. Show a missing component as a visible gap.
@@ -34,7 +37,8 @@ match, and read no further than the row you need.
 
 | You say | What runs |
 |---|---|
-| prototype this screen; turn this sketch into a bench; mock up X in SUI | the `sui-composer` agent — it makes its own bench |
+| design a page; change a page's layout or components; prototype this screen | the `sui-page-design` skill |
+| turn this sketch into a bench; mock up X in SUI on a bench | the `sui-composer` agent — it makes its own bench |
 | give me a bench; list benches; remove a bench | `/workshop` (`npm run new:bench -- <slug>` is the one-liner for a new one) |
 | which component should this region use? | `/design-options` |
 | break this bench into components | `/sui-build <bench>` |
