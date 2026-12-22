@@ -356,3 +356,10 @@ html, body, #root { margin: 0; height: 100%; }
 /* A bar that stands for SUI's app header (BpSplit place) takes its place
    tokens and rules, but none of its own layout: the blueprint tiles. */
 .bp-split.app-header { gap: 0; justify-content: normal; border-bottom: 0; background: none; }
+
+/* Blueprint off: the page is its components only. No blueprint paper shows
+   between sections, so no seam reads as a border in either mode; a separator
+   is the theme's, drawn by the bar that owns it (Adlai, 2026-12-22). */
+:root[data-bp-marks="off"] .bp-page { background: var(--sui-surface); }
+:root[data-bp-marks="off"] .bp-filled { inset: 0; }
+:root[data-bp-marks="off"] .bp-group { box-shadow: none; }

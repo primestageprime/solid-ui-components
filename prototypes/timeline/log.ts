@@ -133,4 +133,6 @@ export const LOG: readonly LogEntry[] = [
     outcome: "Adlai saw retired tabs and drop-downs still offered: the option lists were hand-written before NavTabs and Picker landed. Now each section names its need (needs.json); every build fetches SUI staging and reruns SUI's search; a part SUI marks deprecated is never offered (the replaced tabs, drop-downs, OverflowNav and FoldingSegmentedControl are marked, Adlai OK). B = NavTabs, D and K = Picker. The page now imports the shared kit instead of a copy." },
   { start: "11:13", end: "11:25", step: "4i. Header = SUI AppTopBar",
     outcome: "Adlai: use AppTopBar. The header is now group M, SUI's AppTopBar filled once for the Forecasting app (prototypes/forecasting/header.tsx, shared with Scenarios); A, K, B, C are its holes. Settled picks start in their boxes; a page can mark its best option." },
+  { start: "11:47", end: "11:55", step: "4j. Seams and separators",
+    outcome: "Adlai saw borders around E in dark mode only: blueprint paper showing through half-pixel seams between sections with the blueprint off. The kit now shows no seams with the blueprint off. The app header's own bottom rule is on (theme token; M3 had it at 0). The sub-header's rule needs SUI: asked." },
 ];
