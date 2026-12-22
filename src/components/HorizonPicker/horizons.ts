@@ -1,5 +1,5 @@
-// The parts HorizonPicker and DropdownHorizonPicker share: their types, their
-// words and lengths, and the step between days and an option's string id.
+// The parts the horizon pickers share: their types, their words and lengths, the
+// step between days and an option's string id, and the last day of a horizon.
 import { find, map } from "../../fn";
 
 /** One horizon: its length in days and its button text. */
@@ -44,3 +44,10 @@ export const horizonDays = <D extends number>(
   options: readonly HorizonOption<D>[],
   id: string,
 ): D | undefined => find((o: HorizonOption<D>) => horizonId(o.days) === id, [...options])?.days;
+
+const DAY_MS = 86_400_000;
+
+/** The last day a horizon covers, inclusive: 365 days from 2027-01-01 end on
+ *  2027-12-31. An invalid `start` gives an invalid Date, and does not throw. */
+export const horizonLastDay = (start: Date, days: number): Date =>
+  new Date(start.getTime() + (days - 1) * DAY_MS);

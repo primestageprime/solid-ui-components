@@ -22,8 +22,8 @@ export interface ShortDateRangeProps {
 const ShownText = createText({ as: "span" });
 const ScreenReaderText = createText({ as: "span", class: "sui-sr-only" });
 
-/** ShortDateRange — a range of calendar days on one short line, for a phone
- *  header: "Jan–Dec 2027", "Jan 1 – Apr 1 ’27". The slot places it. */
+/** ShortDateRange — a range of calendar days on one short line:
+ *  "Jan–Dec 2027", "Jan 1 – Apr 1 ’27". The slot places it. */
 export const ShortDateRange: Component<ShortDateRangeProps> = (props) => (
   <NowrapBody>
     <ShownText aria-hidden="true">
