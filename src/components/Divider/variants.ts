@@ -19,3 +19,9 @@ export const DashedDivider: Component<DividerDataProps> = createDivider({
 export const VerticalDivider: Component<DividerDataProps> = createDivider({
   orientation: "vertical",
 });
+
+/** A rule with no margin of its own, for a stack that already spaces its
+ *  lines: the rule under a `SettingsSection`'s title. */
+export const FlushDivider: Component<DividerDataProps> = createDivider({
+  style: { margin: "0" },
+});

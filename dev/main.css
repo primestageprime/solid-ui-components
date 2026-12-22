@@ -3384,3 +3384,11 @@ th:has(.tf-th-center) .hud-table__header-content {
 .changes-phone-demo {
   max-width: 390px;
 }
+
+/* Settings section and rows showcase: the width of the app's page, and a phone's. */
+.settings-demo {
+  max-width: 920px;
+}
+.settings-demo--phone {
+  max-width: 390px;
+}

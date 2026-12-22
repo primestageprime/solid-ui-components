@@ -1699,3 +1699,37 @@ export const UnseenSizerBox: Component<BoxDataProps> = createBox({
     "pointer-events": "none",
   },
 });
+
+// SettingWrapRow / SettingLabelBox / SettingControlRow — the line of a
+// `SettingRow`. The label asks for 200px and the control for 260px. Where both
+// fit, the control takes the free width (999 to 1), so the controls of
+// successive rows start on one edge, whatever the labels say. Where they do
+// not, the row wraps and the control goes under its label. `min-width: 0` keeps
+// a wide control from making its own row wrap before the others do.
+export const SettingWrapRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  align: "center",
+  wrap: true,
+});
+export const SettingLabelBox: Component<BoxDataProps> = createBox({
+  style: { flex: "1 1 200px", "min-width": "0" },
+});
+export const SettingControlRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  align: "center",
+  wrap: true,
+  style: { flex: "999 1 260px", "min-width": "0" },
+});
+
+// SettingsStack — the lines of a `SettingsSection`, 12px apart. It states the
+// body size, so a `CheckboxField`, which takes the size around it, reads like
+// the `SettingRow`s beside it.
+export const SettingsStack: Component<StackDataProps> = createStack({
+  gap: "md",
+  style: { "font-size": "0.875rem" },
+});
+// SettingsPageStack — `SettingsSection`s one under the other, 24px apart: twice
+// the space between the lines inside one.
+export const SettingsPageStack: Component<StackDataProps> = createStack({
+  style: { gap: "24px" },
+});

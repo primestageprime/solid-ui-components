@@ -44,6 +44,7 @@ export * from "./components/MutationSliders";
 export * from "./components/PairedMutationSliders";
 export * from "./components/GroupedMutationSliders";
 export * from "./components/MutationToolbar";
+export * from "./components/SettingsSection";
 export * from "./components/LiveHeartbeatTrace";
 export * from "./components/ConnectionStatus";
 export * from "./components/ConversationTree";
