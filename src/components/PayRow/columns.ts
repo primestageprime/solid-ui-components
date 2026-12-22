@@ -34,7 +34,12 @@ export const RowFrame = createRow({
  *  slider the row's whole width under them (Adlai 2026-12-18: "more room to
  *  pull on that handlebar"). */
 export const StackedFrame = createStack({ gap: "xs", style: { ...FRAME, "padding-bottom": "6px" } });
-export const TopLine = createRow({ align: "center", gap: "xs", style: { width: "100%", "min-width": "0" } });
+export const TopLine = createRow({
+  align: "center",
+  gap: "xs",
+  // A finger's area stops at the slider, 4px under the line.
+  style: { width: "100%", "min-width": "0", "--sui-touch-bottom": "4px" },
+});
 export const GrowSpacer = createBox({ grow: true });
 
 /** What the frame shows: at rest, changed, or removed. */
@@ -84,6 +89,14 @@ export const GroupNameColumn = createRow({
   align: "center",
   style: { flex: "0 1 auto", "min-width": "0", "max-width": "60%", overflow: "hidden" },
 });
+/** A two-line group's name column: the round open button, then the name, which
+ *  takes the room the amount and the heads leave. Nothing is clipped here, so
+ *  the button keeps its whole tap area and focus ring. */
+export const StackedGroupNameColumn = createRow({
+  align: "center",
+  gap: "xs",
+  style: { flex: "0 1 auto", "min-width": "0", "--sui-touch-right": "4px" },
+});
 /** The name inside its column: it shrinks first, so the ⋯ always shows. */
 export const NameSlot = createBox({ style: { flex: "1 1 auto", "min-width": "0", overflow: "hidden" } });
 export const TrackColumn = createBox({ grow: true, style: { "min-width": "48px" } });
@@ -118,10 +131,13 @@ export const HeadsColumn = createRow({
 export const StackedHeadsColumn = createRow({
   align: "center",
   justify: "between",
-  // 24px each for − and +, 4px each side of the 20px slot. The slot takes no
-  // press, so the full 8px reach of each button is free.
-  style: { width: "76px", flex: "none", "--sui-touch-left": "8px", "--sui-touch-right": "8px" },
+  // 24px each for − and +, 4px each side of the 20px slot.
+  style: { width: "76px", flex: "none" },
 });
+/** − and + reach over the count, which takes no press. On the outer side each
+ *  one stops halfway to the next control (internal/style/touchTarget.css). */
+export const MinusSlot = createRow({ align: "center", style: { "--sui-touch-right": "10px" } });
+export const PlusSlot = createRow({ align: "center", style: { "--sui-touch-left": "10px" } });
 export const CountSlot = createRow({ align: "center", justify: "center", style: { width: "20px", flex: "none" } });
 /** A stacked row's plain amount ends where a typed one does: `SliderField`
  *  keeps 6px after its text. */

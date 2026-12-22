@@ -29,22 +29,17 @@
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
 import { SmStatusBadge } from "../Badge";
-import { PressableLabelButton, RowNameButton, SmallGhostButton } from "../Button";
-import { Icon } from "../Icon";
-import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
+import type { PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
 import { SliderField } from "../Slider";
-import { CountText, RowFigureText, RowNameLabel, StruckRowNameLabel } from "../Text";
+import { CountText, RowFigureText } from "../Text";
 import {
   AmountColumn,
   BadgeSlot,
   FigureColumn,
   FigureSlot,
-  GroupNameColumn,
   GrowSpacer,
   MenuColumn,
-  NameColumn,
-  NameSlot,
   PlainFigureSlot,
   RowFrame,
   StackedFrame,
@@ -57,6 +52,7 @@ import {
   type PayRowFrameState,
 } from "./columns";
 import { type HeadsProps, LineHeads, StackedHeads } from "./heads";
+import { LineName, RowMenu, StackedName, togglesRow } from "./names";
 
 const RoleSlider = createPaySlider({});
 const GroupBar = createPaySlider({ readOnly: true });
@@ -102,7 +98,8 @@ export interface PayRowProps {
   /** A group row is open. */
   expanded?: boolean;
   onToggle?: () => void;
-  /** Rename: the name is a button that calls this. */
+  /** Rename: the name is a button that calls this. On a two-line group row
+   *  too, which then toggles from its round button and its empty parts. */
   onRename?: () => void;
   /** Stands in the name's place while renaming (the caller's field). */
   nameEditor?: JSX.Element;
@@ -121,29 +118,14 @@ export interface PayRowProps {
   onHeads?: (heads: number) => void;
 }
 
-/** The ⋯ menu, when the row has one. */
-const RowMenu: Component<Pick<PayRowProps, "menu" | "onMenu" | "name">> = (props) => (
-  <Show when={props.menu !== undefined && props.menu.length > 0 ? props.menu : undefined}>
-    {(items) => (
-      <PopoverMenu
-        trigger={null}
-        caretIcon="more-vertical"
-        triggerLabel={`More for ${props.name}`}
-        size="sm"
-        items={items() as [PopoverMenuItem, ...PopoverMenuItem[]]}
-        onSelect={(id: string) => props.onMenu?.(id)}
-      />
-    )}
-  </Show>
-);
-
 export const PayRow: Component<PayRowProps> = (raw) => {
   const props = mergeProps({ step: 1 }, raw);
   const state = (): PayRowFrameState => payRowFrameStateOf(props);
   const stacked = props.layout === "stacked";
-  const NameButton = stacked ? RowNameButton : PressableLabelButton;
   /** Fades one part of a struck two-line row (`fadeOf`). */
   const faded = (): JSX.CSSProperties => fadeOf(stacked && props.struck);
+  /** A two-line group row toggles from its bar and its empty parts too. */
+  const toggles = (): boolean => stacked && props.group === true && props.onToggle !== undefined;
   const Frame = (p: { children: JSX.Element; stacked?: boolean }) => {
     const Box = p.stacked ? StackedFrame : RowFrame;
     return (
@@ -152,70 +134,15 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         data-layout={p.stacked ? "stacked" : undefined}
         data-changed={state() === "changed" ? "" : undefined}
         data-struck={state() === "struck" ? "" : undefined}
-        style={p.stacked ? stackedFrameStyleOf(state()) : frameStyleOf(state())}
+        style={p.stacked ? { ...stackedFrameStyleOf(state()), ...(toggles() ? { cursor: "pointer" } : {}) } : frameStyleOf(state())}
+        onClick={(e: MouseEvent & { currentTarget: HTMLElement }) => {
+          if (toggles() && togglesRow(e.currentTarget, e.target)) props.onToggle?.();
+        }}
       >
         {p.children}
       </Box>
     );
   };
-  const name = (): JSX.Element => (
-    <Show
-      when={props.group}
-      fallback={
-        <Show
-          when={props.onRename !== undefined && !props.struck}
-          fallback={
-            <Show when={stacked && props.struck} fallback={<RowNameLabel title={props.name}>{props.name}</RowNameLabel>}>
-              <StruckRowNameLabel title={props.name}>{props.name}</StruckRowNameLabel>
-            </Show>
-          }
-        >
-          <NameButton aria-label={`Rename ${props.name}`} title={props.name} onClick={() => props.onRename?.()}>
-            <RowNameLabel>{props.name}</RowNameLabel>
-          </NameButton>
-        </Show>
-      }
-    >
-      <SmallGhostButton
-        aria-expanded={props.expanded ?? false}
-        aria-label={`${props.expanded ? "Close" : "Open"} ${props.name}`}
-        onClick={() => props.onToggle?.()}
-      >
-        <Icon name={props.expanded ? "chevron-down" : "chevron-right"} size="xs" />
-        <RowNameLabel>{props.name}</RowNameLabel>
-      </SmallGhostButton>
-    </Show>
-  );
-  /** The name column; the one-line layout keeps the ⋯ in it, the stacked
-   *  layout moves it to the top line's trailing column. */
-  const nameColumn = (withMenu: boolean) => (
-    <>
-        <Show
-          when={props.group}
-          fallback={
-            <NameColumn style={faded()}>
-              <NameSlot>
-                <Show when={props.nameEditor} fallback={name()}>
-                  {props.nameEditor}
-                </Show>
-              </NameSlot>
-              <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
-              <Show when={withMenu}>
-                <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
-              </Show>
-            </NameColumn>
-          }
-        >
-          <GroupNameColumn data-group-name="" style={faded()}>
-            {name()}
-            <Show when={props.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
-            <Show when={withMenu}>
-              <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
-            </Show>
-          </GroupNameColumn>
-        </Show>
-    </>
-  );
   const track = (stacked: boolean) => (
     <>
         <TrackColumn style={faded()}>
@@ -323,7 +250,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
   return props.layout === "stacked" ? (
     <Frame stacked>
       <TopLine>
-        {nameColumn(false)}
+        <StackedName {...props} />
         <GrowSpacer />
         {amount}
         <StackedHeads {...headsProps} />
@@ -335,7 +262,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     </Frame>
   ) : (
     <Frame>
-      {nameColumn(true)}
+      <LineName {...props} />
       {track(false)}
       {amount}
       <LineHeads {...headsProps} />

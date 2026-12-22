@@ -110,6 +110,38 @@
   min-width: 0;
 }
 
+/* RoundDisclosureButton: a tinted circle whose chevron turns down when open.
+   Its size depends on the pointer, so it is stated here, not in the variant. */
+.sui-btn.sui-btn--round-disclosure {
+  flex: none;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 1;
+  background: var(--sui-tonal-step-bg, var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.18)));
+  color: var(--sui-on-secondary-container, var(--sui-accent));
+}
+.sui-btn--round-disclosure .jtf-icon {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sui-btn--round-disclosure[aria-expanded="true"] .jtf-icon {
+  transform: rotate(90deg);
+}
+@media (pointer: coarse) {
+  .sui-btn.sui-btn--round-disclosure {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sui-btn--round-disclosure .jtf-icon {
+    transition: none;
+  }
+}
+
 /* Loading state */
 .sui-btn__spinner {
   width: 14px;

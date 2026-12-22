@@ -8,7 +8,16 @@ import { type Component, type JSX, Show } from "solid-js";
 import { TonalStepButton } from "../Button";
 import { Icon } from "../Icon";
 import { ChangedRowFigureText, CountText, RowFigureText } from "../Text";
-import { CountColumn, CountSlot, fadeOf, HeadsColumn, StackedHeadsColumn, StepperGhost } from "./columns";
+import {
+  CountColumn,
+  CountSlot,
+  fadeOf,
+  HeadsColumn,
+  MinusSlot,
+  PlusSlot,
+  StackedHeadsColumn,
+  StepperGhost,
+} from "./columns";
 
 export interface HeadsProps {
   /** The row's name, for the buttons' labels. */
@@ -20,15 +29,24 @@ export interface HeadsProps {
 }
 
 /** The count differs from the saved one. With no saved count, it never does. */
-export const headsChanged = (heads: number, saved: number | undefined): boolean => saved !== undefined && heads !== saved;
+export const headsChanged = (
+  heads: number,
+  saved: number | undefined,
+): boolean => saved !== undefined && heads !== saved;
 
 const Minus: Component<HeadsProps> = (p) => (
-  <TonalStepButton aria-label={`One less head in ${p.name}`} onClick={() => p.onHeads?.(p.heads - 1)}>
+  <TonalStepButton
+    aria-label={`One less head in ${p.name}`}
+    onClick={() => p.onHeads?.(p.heads - 1)}
+  >
     <Icon name="minus" size="xs" />
   </TonalStepButton>
 );
 const Plus: Component<HeadsProps> = (p) => (
-  <TonalStepButton aria-label={`One more head in ${p.name}`} onClick={() => p.onHeads?.(p.heads + 1)}>
+  <TonalStepButton
+    aria-label={`One more head in ${p.name}`}
+    onClick={() => p.onHeads?.(p.heads + 1)}
+  >
     <Icon name="plus" size="xs" />
   </TonalStepButton>
 );
@@ -60,13 +78,18 @@ const Ghost = (): JSX.Element => (
   </StepperGhost>
 );
 
-const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck">> = (p) => (
+const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck">> = (
+  p,
+) => (
   <CountSlot
     data-heads-count=""
     data-heads-changed={headsChanged(p.heads, p.savedHeads) ? "" : undefined}
     style={fadeOf(p.struck)}
   >
-    <Show when={headsChanged(p.heads, p.savedHeads)} fallback={<RowFigureText>{p.heads}</RowFigureText>}>
+    <Show
+      when={headsChanged(p.heads, p.savedHeads)}
+      fallback={<RowFigureText>{p.heads}</RowFigureText>}
+    >
       <ChangedRowFigureText>{p.heads}</ChangedRowFigureText>
     </Show>
   </CountSlot>
@@ -81,18 +104,30 @@ export const StackedHeads: Component<HeadsProps> = (p) => {
   return (
     <StackedHeadsColumn data-heads="" data-aligned={steps() ? undefined : ""}>
       <Show when={steps()} fallback={<Ghost />}>
-        <TonalStepButton aria-label={`One less head in ${p.name}`} disabled={p.struck ?? false} onClick={() => p.onHeads?.(heads() - 1)}>
-          <Icon name="minus" size="xs" />
-        </TonalStepButton>
+        <MinusSlot>
+          <TonalStepButton
+            aria-label={`One less head in ${p.name}`}
+            disabled={p.struck ?? false}
+            onClick={() => p.onHeads?.(heads() - 1)}
+          >
+            <Icon name="minus" size="xs" />
+          </TonalStepButton>
+        </MinusSlot>
       </Show>
       <Count heads={heads()} savedHeads={p.savedHeads} struck={p.struck} />
       <Show when={steps()} fallback={<Ghost />}>
-        <TonalStepButton
-          aria-label={p.struck ? `Bring ${p.name} back with one head` : `One more head in ${p.name}`}
-          onClick={() => p.onHeads?.(heads() + 1)}
-        >
-          <Icon name="plus" size="xs" />
-        </TonalStepButton>
+        <PlusSlot>
+          <TonalStepButton
+            aria-label={
+              p.struck
+                ? `Bring ${p.name} back with one head`
+                : `One more head in ${p.name}`
+            }
+            onClick={() => p.onHeads?.(heads() + 1)}
+          >
+            <Icon name="plus" size="xs" />
+          </TonalStepButton>
+        </PlusSlot>
       </Show>
     </StackedHeadsColumn>
   );
