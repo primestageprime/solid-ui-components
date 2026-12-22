@@ -1,12 +1,13 @@
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { type ConfirmOutcome, TypeToConfirm } from "./TypeToConfirm";
+import type { SubmitOutcome } from "../../internal/submission";
+import { TypeToConfirm } from "./TypeToConfirm";
 
-const DONE: ConfirmOutcome = { kind: "done" };
-const BUSY: ConfirmOutcome = { kind: "refused", reason: "A QuickBooks sync is running." };
+const DONE: SubmitOutcome = { kind: "done" };
+const BUSY: SubmitOutcome = { kind: "refused", reason: "A QuickBooks sync is running." };
 
-const card = (onConfirm: () => Promise<ConfirmOutcome>, phrase: () => string = () => "Acme") =>
+const card = (onConfirm: () => Promise<SubmitOutcome>, phrase: () => string = () => "Acme") =>
   render(() => (
     <TypeToConfirm
       title="Delete company"
@@ -62,8 +63,8 @@ describe("TypeToConfirm", () => {
   });
 
   it("runs once for a double Enter and a click, then clears", async () => {
-    let finish = (_: ConfirmOutcome) => {};
-    const act = vi.fn(() => new Promise<ConfirmOutcome>((resolve) => { finish = resolve; }));
+    let finish = (_: SubmitOutcome) => {};
+    const act = vi.fn(() => new Promise<SubmitOutcome>((resolve) => { finish = resolve; }));
     card(act);
     type("Acme");
     enter();
@@ -78,7 +79,7 @@ describe("TypeToConfirm", () => {
   });
 
   it("says a refusal, keeps the text, and can try again", async () => {
-    const act = vi.fn(async (): Promise<ConfirmOutcome> => BUSY);
+    const act = vi.fn(async (): Promise<SubmitOutcome> => BUSY);
     card(act);
     type("Acme");
     enter();
