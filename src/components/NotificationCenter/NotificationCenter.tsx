@@ -7,7 +7,7 @@
 // of the trigger + its corner overlays (the same carve-out PopoverMenu/Dropdown
 // take), plus the trigger's open/hover skin and the row's intrinsic decoration
 // (glyph well, unread dot, hover wash). All content arrangement composes Icon,
-// CountBadge, TagPill, PopoverSurface, Layout/Text/Button variants + Link;
+// BarCountBadge, TagPill, PopoverSurface, Layout/Text/Button variants + Link;
 // no hand-rolled geometry. The dynamic panel position rides inline via the
 // computed panelStyle() (overlay anchor).
 //
@@ -35,7 +35,7 @@ import {
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { Icon } from "../Icon/Icon";
-import { CountBadge } from "../Badge/CountBadge";
+import { BarCountBadge } from "../Badge/CountBadge";
 import { TagPill } from "../Badge/TagPill";
 import { InboxPopoverSurface } from "../Surface/variants";
 import { Divider } from "../Divider/Divider";
@@ -231,9 +231,7 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
           </span>
         </Show>
         <Show when={badge() > 0}>
-          <span class="sui-notification-center__corner sui-notification-center__corner--badge">
-            <CountBadge count={badge()} aria-hidden="true" />
-          </span>
+          <BarCountBadge count={badge()} />
         </Show>
       </button>
 

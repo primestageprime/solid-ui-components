@@ -23,9 +23,8 @@
   position: relative;
 }
 
-/* Badge / spinner overlays anchored to the trigger's top-right corner. The
- * badge carries a background-coloured ring so it punches out of the trigger's
- * own tint when open. */
+/* The spinner, on the trigger's top-right corner. The badge is the shared
+ * BarCountBadge (src/internal/style/barButton.css). */
 .sui-notification-center__corner {
   position: absolute;
 }
@@ -33,13 +32,6 @@
 .sui-notification-center__corner--busy {
   top: 0;
   right: 0;
-}
-
-.sui-notification-center__corner--badge {
-  top: -3px;
-  right: -5px;
-  border-radius: 999px;
-  box-shadow: 0 0 0 2px var(--sui-bg-primary);
 }
 
 /* ============================================
