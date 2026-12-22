@@ -3127,3 +3127,14 @@ th:has(.tf-th-center) .hud-table__header-content {
 .month-heat-calendar-demo {
   padding: 16px;
 }
+
+/* NavTabs showcase demo frame — scaffolded by npm run new:component. */
+.nav-tabs-demo {
+  box-sizing: border-box;
+  margin-block: 8px;
+  padding: 8px;
+  border: 1px dashed var(--sui-border);
+  border-radius: 8px;
+}
+.nav-tabs-demo[data-room="520"] { width: 520px; }
+.nav-tabs-demo[data-room="300"] { width: 300px; }

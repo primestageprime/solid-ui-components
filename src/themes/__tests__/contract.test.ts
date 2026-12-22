@@ -65,6 +65,12 @@ const REQUIRED_TOKENS: readonly string[] = [
   "--status-missing",
   // Chart chrome (in-plot axis/tick/label colour, distinct from --sui-text-muted)
   "--sui-chart-tick-color",
+  // How the open page or panel is marked
+  "--sui-nav-radius",
+  "--sui-nav-line",
+  "--sui-nav-weight",
+  "--sui-nav-active-bg",
+  "--sui-nav-active-ink",
 ];
 
 // Themes to validate — derived from the manifest so a newly registered theme

@@ -66,6 +66,12 @@ body {
      the primary button below uses --sui-accent-dim as its fill. */
   --sui-on-accent: #ffffff;
   --sui-on-warning: #ffffff;
+  /* The accent as a GROUND under that white label: selected chips, segments and
+     filter lozenges. It is the primary button's fill (white = 5.90:1). A theme
+     whose accent already carries its label leaves both of these out. */
+  --sui-accent-fill: var(--sui-accent-dim);
+  --sui-accent-fill-hover: #8b442b;
+  --sui-on-success: #ffffff;
 
   /* ---- Semantic ---- */
   /* Deepened from #a8443a so danger stays >= 4.6:1 as text on its own 15% wash. */
@@ -272,4 +278,13 @@ body {
 }
 .sui-dag__arrow {
   fill: var(--sui-text-secondary);
+}
+
+/* ---- Navigation: how the open page or panel is marked ---- */
+:root {
+  --sui-nav-radius: 0px;
+  --sui-nav-line: 2px;
+  --sui-nav-weight: 400;
+  --sui-nav-active-bg: transparent;
+  --sui-nav-active-ink: var(--sui-accent);
 }

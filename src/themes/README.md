@@ -68,10 +68,21 @@ Each color comes paired with an `-rgb` triplet for `rgba()` use.
 | Token | Purpose |
 |---|---|
 | `--sui-accent`, `--sui-accent-rgb`, `--sui-accent-dim` | Brand accent |
+| `--sui-accent-fill`, `--sui-accent-fill-hover` | Optional. The accent as a ground under an `--sui-on-accent` label (a selected chip or segment). Declare it only when that label is under 4.5:1 on `--sui-accent`; components fall back to `--sui-accent` and `--sui-accent-dim`. Do not declare it as `var(--sui-accent)`: at `:root` that would ignore a panel that sets its own accent. |
+| `--sui-on-success` | Optional. The label on a success fill. Falls back to `--sui-bg-deep`. |
 | `--sui-danger`, `--sui-danger-rgb` | Errors, destructive actions |
 | `--sui-warning`, `--sui-warning-rgb` | Caution states |
 | `--sui-success`, `--sui-success-rgb` | Confirmations |
 | `--sui-highlight`, `--sui-highlight-rgb` | Flag a value as notable (Tone `"highlight"`) — distinct from accent (brand/interactive), not part of the danger/warning/success severity ramp. Not part of the required contract test yet (added 2026-08-26); every shipped theme declares it. |
+
+### Navigation
+How `NavTabs` and `NavLink` mark the open page or panel.
+| Token | Purpose |
+|---|---|
+| `--sui-nav-radius` | Corner of a tab |
+| `--sui-nav-line` | Height of the underline |
+| `--sui-nav-weight` | Font weight, the same for every tab so a selection moves nothing |
+| `--sui-nav-active-bg`, `--sui-nav-active-ink` | Fill and text of the open tab |
 
 ### Radii, clip sizes, spacing
 | Token | Notes |

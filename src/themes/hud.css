@@ -1040,7 +1040,8 @@ body {
 
 .sui-list-item--selected {
   background: rgba(var(--sui-accent-rgb), 0.1);
-  border-left: 2px solid var(--sui-accent);
+  /* A shadow, not a border: a border moves the row's text 2px. */
+  box-shadow: inset 2px 0 0 var(--sui-accent);
 }
 
 .sui-list-item__status {
@@ -1203,4 +1204,13 @@ body {
 .sui-dag__node-border--pending {
   fill: var(--sui-accent);
   filter: drop-shadow(0 0 4px rgba(var(--sui-accent-rgb), 0.4));
+}
+
+/* ---- Navigation: how the open page or panel is marked ---- */
+:root {
+  --sui-nav-radius: 0px;
+  --sui-nav-line: 2px;
+  --sui-nav-weight: 400;
+  --sui-nav-active-bg: transparent;
+  --sui-nav-active-ink: var(--sui-accent);
 }

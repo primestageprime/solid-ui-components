@@ -72,11 +72,10 @@
   border-radius: 0;
   color: var(--sui-text-secondary);
   font-size: 0.9rem;
-  font-weight: 400;
+  font-weight: var(--sui-nav-weight, 400);
 }
 .sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active {
   color: var(--sui-accent);
-  font-weight: 600;
   border-bottom-color: var(--sui-accent);
 }
 
@@ -159,6 +158,11 @@
   transition:
     background 0.15s ease,
     color 0.15s ease;
+}
+
+/* A row that is a link (`PopoverMenuItem.href`) reads as any other row. */
+.sui-popover-menu__item--link {
+  text-decoration: none;
 }
 
 .sui-popover-menu__item:hover,

@@ -1,0 +1,185 @@
+/* ============================================
+   NavTabs — Atomic (Depth 1)
+   How the current tab is marked is the theme's choice. It comes from the
+   --sui-nav-* treatment tokens (src/themes/treatment.ts): a line under it
+   (--sui-nav-line) or a filled shape (--sui-nav-radius, --sui-nav-active-bg).
+   No rule here names a theme.
+   ============================================ */
+
+/* The strip takes the full width it is given: that width decides what folds. */
+.sui-nav-tabs {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.sui-nav-tabs--center {
+  justify-content: center;
+}
+
+/* `wrap` never shows, because the fold keeps one line. It makes the list's
+   minimum width one tab, so a parent sized by its content can still shrink. */
+.sui-nav-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sui-nav-tabs__item,
+.sui-nav-tabs__more {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+/* ---- A tab ---- */
+/* A group's drop-down trigger is PopoverMenu's button, drawn here as a tab. */
+.sui-nav-tab,
+.sui-nav-tabs .sui-popover-menu__trigger--nav {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: var(--sui-nav-line, 2px) solid transparent;
+  border-radius: var(--sui-nav-radius, 0);
+  background: transparent;
+  color: var(--sui-text-secondary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: var(--sui-nav-weight, 400);
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.sui-nav-tab:hover,
+.sui-nav-tabs .sui-popover-menu__trigger--nav:hover:not(:disabled) {
+  background: transparent;
+  color: var(--sui-accent);
+}
+
+/* Selecting a tab must not change its size (STYLE_GUIDE.md § Quality Checks):
+   the weight is the theme's in both states, and the line is there, unseen, at
+   rest. The weight is stated here because PopoverMenu's own active trigger is
+   bolder. */
+.sui-nav-tab[aria-current="page"],
+.sui-nav-tab[aria-selected="true"],
+.sui-nav-tabs .sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active,
+.sui-nav-tabs
+  .sui-popover-menu__trigger--nav.sui-popover-menu__trigger--active:hover:not(:disabled) {
+  border-bottom-color: var(--sui-accent);
+  background: var(--sui-nav-active-bg, transparent);
+  color: var(--sui-nav-active-ink, var(--sui-accent));
+  font-weight: var(--sui-nav-weight, 400);
+}
+
+.sui-nav-tab:focus-visible,
+.sui-nav-tabs .sui-popover-menu__trigger--nav:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.sui-nav-tabs--compact .sui-nav-tab,
+.sui-nav-tabs--compact .sui-popover-menu__trigger--nav {
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+.sui-nav-tab--muted {
+  color: var(--sui-text-muted);
+}
+
+.sui-nav-tab--disabled,
+.sui-nav-tab--disabled:hover {
+  color: var(--sui-text-muted);
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- What follows the label ---- */
+.sui-nav-tab__hint {
+  margin-left: 6px;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.sui-nav-tab__icon-end {
+  display: inline-flex;
+  margin-left: 6px;
+}
+
+.sui-nav-tab__status {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sui-nav-tab__status--warning {
+  color: var(--sui-warning);
+}
+
+.sui-nav-tab__status--error {
+  color: var(--sui-danger);
+}
+
+/* ---- The × of a closable page ----
+   It sits over the tab's own right padding, so it takes no room and nothing
+   moves when it shows. A device with no hover always shows it. */
+.sui-nav-tab--closable {
+  padding-right: 20px;
+}
+
+.sui-nav-tab__close {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sui-text-secondary);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.sui-nav-tab__close:hover {
+  color: var(--sui-accent);
+}
+
+.sui-nav-tab__close:focus-visible {
+  outline: 2px solid var(--sui-accent);
+}
+
+@media (hover: hover) {
+  .sui-nav-tab__close {
+    opacity: 0;
+  }
+
+  .sui-nav-tabs__item:hover > .sui-nav-tab__close,
+  .sui-nav-tabs__item:focus-within > .sui-nav-tab__close {
+    opacity: 1;
+  }
+}

@@ -426,3 +426,4 @@ export {
 } from "./themes/loader";
 export type { ThemeId, ThemeEntry } from "./themes/manifest";
 export * from "./components/HorizonPicker";
+export * from "./components/NavTabs";
