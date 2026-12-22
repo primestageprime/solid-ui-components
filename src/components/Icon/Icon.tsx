@@ -650,3 +650,8 @@ export function createIcon(
 /** Inline icon beside sublabel/meta text (outline, xs) — the glyph that
  *  rides in a row like `⏱ 2d4h` or `👤 Ryan`. */
 export const InlineMetaIcon = createIcon({ variant: "outline", size: "xs" });
+
+/** Small icon (`sm`), outline or solid: the size that sits inside a small button or beside body text. */
+export const SmallIcon: Component<Omit<IconProps, "size">> = (props) => (
+  <Icon {...mergeProps(props, { size: "sm" as const })} />
+);

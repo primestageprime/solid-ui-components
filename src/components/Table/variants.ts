@@ -11,6 +11,10 @@ export const CompactTable = createBaseTable({
   maxHeight: "300px",
 });
 
+// Dense table — compact rows at the table's full height. CompactTable caps the
+// height at 300px and scrolls, which cuts a printed report.
+export const DenseTable = createBaseTable({ compact: true });
+
 // Compact table whose first column is a NAME (a member, a product): same as
 // CompactTable, but the first column keeps the body font instead of the
 // monospace row-index look.

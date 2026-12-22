@@ -1,0 +1,1 @@
+- **`FillSimplePanel`** — `SimplePanel` that fills the height of its cell.

@@ -1,0 +1,1 @@
+- **`SmallIcon`** — `Icon` with `size: "sm"` baked.

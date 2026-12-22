@@ -1,0 +1,1 @@
+- **`SmallModal`** — `Modal` with `size: "sm"` baked, for a dialog with one field or one short list.
