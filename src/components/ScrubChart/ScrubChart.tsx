@@ -74,8 +74,10 @@ import {
   defaultFormatX,
   defaultFormatY,
   matchesCadence,
+  measureLabelWidth,
   minimizedSummary,
 } from "./helpers";
+import { LABEL_STRIDES, calendarPosition, fitTickLabels } from "./tickLabels";
 import { createYAxisScales } from "./yAxis";
 import {
   DEFAULT_EXPAND_TRANSITION_MS,
@@ -608,14 +610,24 @@ export const ScrubChart = <C extends Cell>(
       const stride = Math.ceil(indices.length / maxTicks);
       indices = filter((_, i) => i % stride === 0, indices);
     }
-    return map(
-      (i) => ({
-        x: indexToX(i),
-        label: fmt(props.cells[i], chosen),
-        at: utcDay(props.cells[i].start),
-      }),
-      indices,
-    );
+    // (3) every tick stays; the labels that would collide drop (tickLabels.ts).
+    // `highlightXAxis` draws them at weight 700, about a tenth wider.
+    const widen = props.highlightXAxis === true ? 1.1 : 1;
+    return [
+      ...fitTickLabels(
+        map(
+          (i) => ({
+            x: indexToX(i),
+            label: fmt(props.cells[i], chosen),
+            at: utcDay(props.cells[i].start),
+            position: calendarPosition(props.cells[i].start, chosen),
+          }),
+          indices,
+        ),
+        LABEL_STRIDES[chosen],
+        (label) => measureLabelWidth(label) * widen,
+      ),
+    ];
   });
   // The lock's first publisher owns the ticks the other members draw.
   if (lockMember)

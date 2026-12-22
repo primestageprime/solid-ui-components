@@ -2307,7 +2307,8 @@ export const lockedAxisTicks = (
       at,
       x,
       label: label ?? "",
-      showLabel: label !== undefined,
+      // An empty label is a tick whose label the lead dropped for room.
+      showLabel: label !== undefined && label !== "",
       event,
       tickLength: event ? EVENT_TICK_LENGTH : AXIS_TICK_LENGTH,
       labelX: x,
