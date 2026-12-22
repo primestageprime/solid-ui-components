@@ -10,7 +10,7 @@ import { BpGroup, type BoxSpec, type Feature, BpViewport, shrinkWrap, BpBox, BpR
 import type { Search } from "../page-kit/searched";
 import { OPTIONS } from "./demos";
 import { BpLayouts } from "../page-kit/sizes";
-import { HorizonComposed, HorizonDropdown, RangeShort, DetailComposed, ItemsComposed } from "./compositions";
+import { HorizonRange, HorizonDropdown, RangeShort, DetailComposed, ItemsComposed } from "./compositions";
 import { loadGreyTheme } from "../page-kit/greyTheme";
 
 // The live options in the modal render on M3 from a grey seed.
@@ -20,12 +20,13 @@ const search = Object.values(import.meta.glob<Search>("./search.json", { eager: 
 startPage({
   search,
   // Parts Adlai settled: each starts in its box.
-  picks: { "scenario picker": "Picker", chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonPicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", "time range": "DateTimeRange", actions: "TopBarActions" },
+  picks: { "scenario picker": "Picker", chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonRangePicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", actions: "TopBarActions" },
   // Old picks that became a SUI component.
   moved: {
     actions: { [COMPOSED]: "TopBarActions" },
     chart: { FillCashflowScrubChart: "CashflowChartCard" },
     "horizon (phone)": { "Picker (pending: horizon dropdown)": "DropdownHorizonPicker" },
+    horizon: { HorizonPicker: "HorizonRangePicker" },
   },
 });
 
@@ -91,11 +92,8 @@ const WidePage = () => (
       <BpBox axis="row" id="D" place={{ y: "center" }} inset={{ x: 3 }} name="scenario picker" size={shrinkWrap} cross={fixed(48)} features={[{ kind: "Dropdown", text: "2–10 scenarios, colour dot each; picks the one scenario shown" }]}
         options={OPTIONS.scenarioPicker} />
       <BpBox axis="row" id="E" place={{ x: "end", y: "center" }} inset={{ x: 3 }} name="horizon" size={grow()} cross={fixed(48)}
-        features={[{ kind: "Segmented", text: "label Horizon, then 3m / 6m / 1y / 2y; sets the chart's projection length" }]}
-        options={[{ part: "HorizonPicker", why: "Best pick, the only one: SUI's horizon picker (PR #387, moved from thorcasting-ui). Label and lengths curried in; value + onChange only.", demo: HorizonComposed, sizing: { w: "hugs", h: "hugs" } }]} />
-      <BpBox axis="row" id="J" place={{ x: "center", y: "center" }} inset={{ x: 3 }} name="time range" size={shrinkWrap} cross={fixed(48)}
-        features={[{ kind: "Text", text: "the dates the horizon covers; follows J" }]}
-        options={OPTIONS.timeRange} />
+        features={[{ kind: "Horizon and dates", text: "label Horizon, 3m / 6m / 1y / 2y, then the dates they cover; sets the chart's projection length. Was E + J." }]}
+        options={[{ part: "HorizonRangePicker", best: true, why: "Best pick, the only one: SUI's horizon with its dates in one control (Adlai OK). Gives up parts one at a time as the window narrows; a pick never moves anything.", demo: HorizonRange, sizing: { w: "hugs", h: "hugs" } }]} />
     </BpSplit>
     <BpSplit axis="column" size={grow()} label="FillColumn" corner="top">
       <BpBox

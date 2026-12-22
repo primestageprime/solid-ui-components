@@ -23,6 +23,7 @@ import {
   HorizonPicker,
   DropdownHorizonPicker,
   ShortDateRange,
+  HorizonRangePicker,
   type HorizonDays,
   TextBody,
   TextLabel,
@@ -174,3 +175,7 @@ export const DetailComposed: Component = () => {
     </ScrollFillColumn>
   );
 };
+
+/** E (wide): SUI's HorizonRangePicker, the horizon and its dates in one
+ *  control (Adlai OK, staging d748e12); replaces the old E + J pair. */
+export const HorizonRange: Component = () => <HorizonRangePicker start={RANGE_START} value={horizon()} onChange={setHorizon} />;
