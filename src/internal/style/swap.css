@@ -8,9 +8,6 @@
   grid-area: 1 / 1;
   min-width: 0;
 }
-.sui-swap--end > * {
-  justify-self: end;
-}
 /* Not `visibility`: a button inherits it and has a transition, so it would show
    a moment too long and could not take the focus at once. */
 .sui-swap > [inert] {

@@ -9,12 +9,10 @@ export interface SwapProps {
   showing: "first" | "second";
   first: JSX.Element;
   second: JSX.Element;
-  /** Both states stand at the end of the place. */
-  atEnd?: boolean;
 }
 
 export const Swap: Component<SwapProps> = (props) => (
-  <div class="sui-swap" classList={{ "sui-swap--end": props.atEnd }}>
+  <div class="sui-swap">
     <div inert={props.showing !== "first"}>{props.first}</div>
     <div inert={props.showing !== "second"}>{props.second}</div>
   </div>

@@ -23,14 +23,6 @@ export const BalanceFigure = createText({
   style: { ...TABULAR, "font-size": "1.5rem", "font-weight": "700" },
 });
 
-/** The figure at the end of a row: 14px semibold tabular on one line
- *  (`AccountRow`). Pass `tone="danger"` when it is below zero. */
-export const RowFigure = createText({
-  variant: "label",
-  as: "span",
-  style: { ...TABULAR, "font-size": "0.875rem", "white-space": "nowrap" },
-});
-
 /** A change line under a figure: 14px semibold, coloured by `tone`
  *  ("▲ $1,234.00 (+2.1%) in the last 90 days"). */
 export const ChangeLine = createText({

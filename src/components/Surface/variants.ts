@@ -55,18 +55,6 @@ export const InteractiveCard = createSurface({
   borderColor: "rgba(var(--sui-accent-rgb), 0.3)",
 });
 
-/** SelectableRowSurface — an `InteractiveCard` that a `CardSelectButton` covers,
- *  for a row with its own buttons on top (`AccountRow`). Pass `active` while it
- *  is selected and `data-pass-through`, and put the button first inside it. */
-export const SelectableRowSurface = createSurface({
-  padding: "sm",
-  radius: "sm",
-  interactive: true,
-  bg: "rgba(var(--sui-accent-rgb), 0.05)",
-  borderColor: "rgba(var(--sui-accent-rgb), 0.3)",
-  style: { position: "relative" },
-});
-
 // Status-colored surfaces (card shape + status colors)
 export const InfoSurface = createSurface({
   padding: "md",

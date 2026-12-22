@@ -1,1 +1,0 @@
-- **`AccountRow`** — one account in a list, with an edit press on the whole card and a delete that asks first in the same room. `SelectableRowSurface`, `RowFigure` and `CardSublabel` come with it.
