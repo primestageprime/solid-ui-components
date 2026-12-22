@@ -377,3 +377,6 @@ html, body, #root { margin: 0; height: 100%; }
 .bp-iframe { border: 0; display: block; background: var(--bp-paper); }
 /* Inside the frame the page fills it; the bar's window draws the edge. */
 :root:has(.bp-viewbar[hidden]) .bp-frame:not(.bp-iframe) { box-shadow: none; }
+
+/* Reset and its Undo share one place and one width, so the bar holds still. */
+.bp-viewbar-reset { box-sizing: content-box; width: 5ch; text-align: center; }

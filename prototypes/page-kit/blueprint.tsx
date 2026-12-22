@@ -98,18 +98,51 @@ export const startPage = (setup: PageSetup): void => {
 /** Back to the bare blueprint: every section, the app header too, has
  *  nothing picked (Adlai 2026-12-22). The width and the Blueprint switch are
  *  viewing settings and stay. Reloading also restarts the sample data. */
+/** The picks a Reset cleared, kept until Undo or the next pick (Adlai
+ *  2026-12-22: "reset should have an undo once it's been clicked"). */
+const UNDO_KEY = "bp-picks-before-reset";
+const readUndo = (): string | null => {
+  try {
+    return localStorage.getItem(UNDO_KEY);
+  } catch {
+    return null;
+  }
+};
+const [undoable, setUndoable] = createSignal(readUndo() !== null);
+const dropUndo = (): void => {
+  setUndoable(false);
+  try {
+    localStorage.removeItem(UNDO_KEY);
+  } catch {
+    // Storage is best-effort in a sandboxed frame.
+  }
+};
 const resetPage = (): void => {
   try {
+    localStorage.setItem(UNDO_KEY, JSON.stringify(picks()));
     localStorage.setItem(PICKS_KEY, "{}");
   } catch {
     // Storage is best-effort in a sandboxed frame.
   }
   location.reload();
 };
+/** Puts back the picks Reset cleared. The sample data stays as it is now. */
+const undoReset = (): void => {
+  const before = readUndo();
+  dropUndo();
+  if (before === null) return;
+  try {
+    localStorage.setItem(PICKS_KEY, before);
+  } catch {
+    // Storage is best-effort in a sandboxed frame.
+  }
+  setPicks(JSON.parse(before) as Record<string, string>);
+};
 const choose = (section: string, part: string | null): void => {
   const { [section]: _, ...rest } = picks();
   const next = part === null ? rest : { ...rest, [section]: part };
   setPicks(next);
+  dropUndo();
   try {
     localStorage.setItem(PICKS_KEY, JSON.stringify(next));
   } catch {
@@ -262,9 +295,18 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
         ))}
         <span class="bp-viewbar-now">{framed() ? chosenWidth() : frameW()}px</span>
         <span class="bp-viewbar-gap" />
-        <button class="bp-viewbar-btn" title="Put every pick back to the page's start and restart its sample data" onClick={resetPage}>
-          Reset
-        </button>
+        <Show
+          when={undoable()}
+          fallback={
+            <button class="bp-viewbar-btn bp-viewbar-reset" title="Set every section to nothing picked and restart the sample data" onClick={resetPage}>
+              Reset
+            </button>
+          }
+        >
+          <button class="bp-viewbar-btn bp-viewbar-reset" title="Put back the picks Reset cleared (the sample data stays as it is)" onClick={undoReset}>
+            Undo
+          </button>
+        </Show>
         <button
           class="bp-viewbar-btn"
           aria-pressed={marks()}
