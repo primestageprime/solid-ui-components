@@ -3293,3 +3293,8 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
     picked={scenario()} onPick={setScenario} />
   ```
   Use for: one value from a known list, in a header, a toolbar, a form or a dialog. Not `Combobox`: that finds an option by typing. Not `PopoverMenu`: that runs an action. Not `SegmentedControl`: that shows two to five options at once. Under review: `Dropdown` and `Select` stay as they are for now.
+
+## ShortDateRange
+- **ShortDateRange** — Composite (Depth 2), zero CSS. A range of calendar days on one short line. Composes `NowrapBody`. Props: `start` and `end`, both a `Date` at UTC midnight and both INCLUSIVE, as `dailyCells` gives them; it has no other prop. Whole months drop the day numbers ("Jan–Dec 2027", "Jan 2027", "Jul ’27 – Jun ’28"). Other ranges show exact days, and a shared year or month shows once ("Jan 1 – Apr 1 ’27", "Jan 1–14 ’27", "Jan 1 ’27 – Dec 30 ’28"). It reads UTC, so the text is the same in every time zone. An `end` before `start` shows the same range in calendar order; an invalid Date shows "—". A screen reader gets the full dates, because "Jul ’27" read aloud is also the day "Jul 27". It adds no space of its own: the slot places it.
+  Example: `<ShortDateRange start={cells()[0].start} end={cells()[cells().length - 1].start} />` (a cell's own `end` is the next midnight, so pass its `start`).
+  Use for: the dates a page or a chart covers, where a phone has no room for ISO dates. Not `DateTimeRange`: that shows instants, in local time, with clock times or an open end.

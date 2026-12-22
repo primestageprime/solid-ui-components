@@ -3355,3 +3355,10 @@ th:has(.tf-th-center) .hud-table__header-content {
   gap: 16px;
   align-items: start;
 }
+
+/* ShortDateRange showcase: one block per range. */
+.short-date-range-demo {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
