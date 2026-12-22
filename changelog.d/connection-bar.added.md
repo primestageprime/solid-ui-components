@@ -1,0 +1,1 @@
+- **`ConnectionBar`** — the state of the connection, pinned to the bottom of the window with a solid fill while it is not healthy.

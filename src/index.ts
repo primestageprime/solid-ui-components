@@ -48,6 +48,7 @@ export * from "./components/SettingsSection";
 export * from "./components/CopyField";
 export * from "./components/TypeToConfirm";
 export * from "./components/PageStatus";
+export * from "./components/ConnectionBar";
 export * from "./components/LiveHeartbeatTrace";
 export * from "./components/ConnectionStatus";
 export * from "./components/ConversationTree";

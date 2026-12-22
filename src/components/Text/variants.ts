@@ -781,3 +781,9 @@ export const TechnicalDetailText = createText({
     "overflow-wrap": "anywhere",
   },
 });
+
+/** The words of a `ConnectionBar`: body text in the primary colour. */
+export const ConnectionMessageText = createText({
+  variant: "body",
+  color: "var(--sui-text-primary)",
+});
