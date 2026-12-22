@@ -310,6 +310,14 @@ export const DangerSublabel = createText({
   as: "span",
 });
 
+/** A sublabel on a tinted card (`AccountRow`). The secondary colour stays
+ *  readable where the muted one does not. */
+export const CardSublabel = createText({
+  variant: "sublabel",
+  color: "var(--sui-text-secondary)",
+  style: { "overflow-wrap": "anywhere" },
+});
+
 // Uppercase section caption (secondary tone) above a table / card group.
 export const CaptionLabel = createText({
   variant: "label",
