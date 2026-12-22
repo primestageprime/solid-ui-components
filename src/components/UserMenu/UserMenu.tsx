@@ -24,11 +24,8 @@
 // ============================================
 import type { Component, JSX } from "solid-js";
 import { Show } from "solid-js";
-import {
-  RightPopoverMenu,
-  type PopoverMenuItem,
-  type PopoverMenuProps,
-} from "../PopoverMenu/PopoverMenu";
+import type { PopoverMenuItem, PopoverMenuProps } from "../PopoverMenu/PopoverMenu";
+import { RightPopoverMenu } from "../PopoverMenu/variants";
 import { SmAvatar } from "../ParticipantAvatar/variants";
 import { TightClusterRow, TightStack } from "../Layout/variants";
 import { TextBody, TextSublabel } from "../Text/variants";
