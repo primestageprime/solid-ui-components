@@ -3223,6 +3223,11 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   ```
   Use for: one division (or a similar business unit) in a wrapping row of equal cards.
 
+## HorizonPicker
+- **HorizonPicker** — Composite (Depth 2), zero CSS. How far ahead a page projects: the label "Horizon", then 3m, 6m, 1y and 2y. Composes `ClusterRow`, `TextSublabel` and `SmallSegmentedControl`. Props: `value` (`HorizonDays`: 91, 182, 365 or 730), `onChange(days)` and `onHoverChange?(hovered)`, which fires while the pointer is on the buttons; wire it to a chart's `highlightXAxis`. The label and the lengths are curried in. Factory: `createHorizonPicker({ label, options })` for other words or lengths (`HorizonOption[]`, each `{ days, label }`). For a start and end date, use `DateRangePicker`.
+  Use for: the `lens` of a `SubHeader`, on a page whose charts share one projection length.
+  Example: `<HorizonPicker value={days()} onChange={setDays} onHoverChange={setHovered} />`.
+
 ## NavTabs
 - **NavTabs** — Atomic (Depth 1, owns `NavTabs.css`; composes `PopoverMenu` and `Tooltip`). One strip of tabs for moving around. `to` says what a tab does, and the props follow from it, so a wrong mix does not type-check.
   - `to="pages"` goes to an address: a `<nav>` of real `<a href>` links, `current` = the open page's `href`. NavTabs never handles the click, so a router's link delegation routes it and middle-click opens a new tab, in the strip and in the menu. A `PageTab` takes `hint?`, `onClose?` (shows a × on hover or focus), `menuOnly?` (listed in the menu until it is current) and `disabledReason?` (the page is off, and this says why). A `PageGroup` (`label`, `children`) is a drop-down. `overflowLabel?` puts text on the menu's trigger.

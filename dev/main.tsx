@@ -213,6 +213,7 @@ import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { HorizonPickerShowcase } from "./showcases/horizon-picker";
 import { NavTabsShowcase } from "./showcases/nav-tabs";
 import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
@@ -1794,6 +1795,12 @@ const items: Item[] = [
     label: "DivisionCard",
     component: DivisionCardShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "horizon-picker",
+    label: "HorizonPicker",
+    component: HorizonPickerShowcase,
+    tags: ["depth:2"],
   },
   {
     id: "nav-tabs",

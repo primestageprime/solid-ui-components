@@ -445,3 +445,4 @@ export * from "./components/PageShell";
 export * from "./components/TimeChartStack";
 export * from "./components/NavTabs";
 export * from "./components/TopBarActions";
+export * from "./components/HorizonPicker";
