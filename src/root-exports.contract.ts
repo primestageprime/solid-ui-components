@@ -117,6 +117,7 @@ const _rootFunctions = [
   sui.StackedTimelineChart,
   sui.createStackedTimelineChart,
   sui.MutationToolbar,
+  sui.ChangesToolbar,
   sui.createMutationToolbar,
   sui.createHighWaterMark,
   sui.nextHighWater,

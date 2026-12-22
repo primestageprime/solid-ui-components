@@ -35,6 +35,7 @@ import {
   IconOnlyButton,
   PrimaryButton,
 } from "../Button";
+import { HotkeyButton } from "../HotkeyButton/HotkeyButton";
 import { Icon } from "../Icon";
 import { ChartTitleRow, ClusterRow } from "../Layout";
 import { SmallSegmentedControl } from "../SegmentedControl";
@@ -74,12 +75,20 @@ export interface MutationToolbarProps {
   selected: string | null;
   /** Fires with the id of the chip picked. */
   onSelect: (id: string) => void;
-  /** What stands in the chips' slot while there are no changes. */
-  emptyNote: JSX.Element;
+  /** What stands in the chips' slot while there are no changes. Omit for a list that has no dates to pick. */
+  emptyNote?: JSX.Element;
   /** Add. Omit and no Add button renders. */
   onAdd?: () => void;
+  /** Grays Add, and its key does nothing. */
+  addDisabled?: boolean;
+  /** The word on Add when it is not `labels.add` ("Hire", "Add segment"). */
+  addLabel?: string;
   /** Reset. Omit and no Reset button renders. */
   onReset?: () => void;
+  /** Grays Reset — typically "nothing has changed yet". The button keeps its place. */
+  resetDisabled?: boolean;
+  /** Reset's tooltip and accessible name when it is not `labels.reset` ("Reset Hourly changes"). */
+  resetLabel?: string;
   /** Save. Omit and no Save button renders. */
   onSave?: () => void;
   /** Disables Save — typically "nothing has changed since the last save". */
@@ -103,6 +112,11 @@ export interface MutationToolbarProps {
    * screens that have not moved; prefer `onRemove` in new code.
    */
   onDelete?: (id: string) => void;
+  /**
+   * The key that presses Add from anywhere on the page, underlined in its
+   * label. An open Modal blocks it. Curried, so every screen has the same key.
+   */
+  addHotkey?: string;
   /** The words. See `MutationToolbarLabels`. */
   labels?: Partial<MutationToolbarLabels>;
 }
@@ -121,10 +135,12 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
     ...DEFAULT_MUTATION_TOOLBAR_LABELS,
     ...props.labels,
   });
+  const addText = () => props.addLabel ?? labels().add;
+  const resetText = () => props.resetLabel ?? labels().reset;
   return (
     <ChartTitleRow>
       <TextTitle>{props.title}</TextTitle>
-      <Show when={props.changes.length > 0} fallback={<NoteText>{props.emptyNote}</NoteText>}>
+      <Show when={props.changes.length > 0} fallback={<Show when={props.emptyNote}><NoteText>{props.emptyNote}</NoteText></Show>}>
         <SmallSegmentedControl
           options={map(
             (change: MutationToolbarChange) => ({
@@ -143,9 +159,26 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
       <ClusterRow>
         <Show when={props.onAdd}>
           {(add) => (
-            <GhostButton onClick={() => add()()}>
-              <Icon name="plus" size="sm" /> {labels().add}
-            </GhostButton>
+            <Show
+              when={props.addHotkey}
+              fallback={
+                <GhostButton disabled={props.addDisabled ?? false} onClick={() => add()()}>
+                  <Icon name="plus" size="sm" /> {addText()}
+                </GhostButton>
+              }
+            >
+              {(key) => (
+                <HotkeyButton
+                  size="sm"
+                  hotkey={key()}
+                  once
+                  disabled={props.addDisabled ?? false}
+                  onTrigger={() => add()()}
+                >
+                  {addText()}
+                </HotkeyButton>
+              )}
+            </Show>
           )}
         </Show>
         {/* RESET IS A GLYPH, NOT A WORD. It is the row's least-used control
@@ -158,9 +191,10 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
             inside a button is invalid HTML; the button carries the name. */}
         <Show when={props.onReset}>
           {(reset) => (
-            <Tooltip content={labels().reset} triggerAs="span">
+            <Tooltip content={resetText()} triggerAs="span">
               <IconOnlyButton
-                aria-label={labels().reset}
+                aria-label={resetText()}
+                disabled={props.resetDisabled ?? false}
                 onClick={() => reset()()}
               >
                 <Icon name="undo" size="sm" />
@@ -191,7 +225,7 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
 };
 
 /** Props that are presentational — locked at curry time. */
-export type MutationToolbarOverrides = Pick<MutationToolbarProps, "labels">;
+export type MutationToolbarOverrides = Pick<MutationToolbarProps, "labels" | "addHotkey">;
 
 /** Props left to the call site: data and callbacks only. */
 export type MutationToolbarDataProps = Omit<
@@ -209,3 +243,10 @@ export function createMutationToolbar(
 ): Component<MutationToolbarDataProps> {
   return (props) => <MutationToolbar {...mergeProps(defaults, props)} />;
 }
+
+/**
+ * The header of a builder's Changes panel. `A` presses Add on every builder,
+ * so the key lives here and no page states it.
+ */
+export const ChangesToolbar: Component<MutationToolbarDataProps> =
+  createMutationToolbar({ addHotkey: "a" });
