@@ -1,0 +1,1 @@
+- `ShortDateRange`: a range of calendar days on one short line, for a phone header: "Jan–Dec 2027", "Jan 1 – Apr 1 ’27". It takes `start` and `end`, both inclusive, and reads them in UTC, so the days are the same in every time zone. A screen reader gets the full dates.

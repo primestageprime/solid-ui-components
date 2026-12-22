@@ -215,6 +215,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { ShortDateRangeShowcase } from "./showcases/short-date-range";
 import { CashflowChartCardShowcase } from "./showcases/cashflow-chart-card";
 import { HorizonPickerShowcase } from "./showcases/horizon-picker";
 import { PickerShowcase } from "./showcases/picker";
@@ -1842,6 +1843,12 @@ const items: Item[] = [
     label: "Picker",
     component: PickerShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "short-date-range",
+    label: "ShortDateRange",
+    component: ShortDateRangeShowcase,
+    tags: ["depth:2", "time"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
