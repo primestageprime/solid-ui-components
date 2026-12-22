@@ -28,19 +28,11 @@
 //   menu.
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
-import { SmStatusBadge } from "../Badge";
 import type { PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
-import { SliderField } from "../Slider";
-import { CountText, RowFigureText } from "../Text";
+import { type AmountProps, LineAmount, StackedAmount } from "./amounts";
 import {
-  AmountColumn,
-  BadgeSlot,
-  FigureColumn,
-  FigureSlot,
-  GrowSpacer,
   MenuColumn,
-  PlainFigureSlot,
   RowFrame,
   StackedFrame,
   TopLine,
@@ -194,65 +186,19 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     get struck() { return props.struck; },
     get onHeads() { return props.onHeads; },
   };
-  /** A typed amount's plain twin, on a struck row. */
-  const plainAmount = (): JSX.Element =>
-    stacked ? (
-      <PlainFigureSlot>
-        <RowFigureText>{props.amount}</RowFigureText>
-      </PlainFigureSlot>
-    ) : (
-      <CountText>{props.amount}</CountText>
-    );
-  const amount = (
-    <>
-        <Show
-          when={props.onType !== undefined}
-          fallback={
-            <Show
-              when={stacked}
-              fallback={
-                <FigureColumn>
-                  <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
-                  <CountText>{props.amount}</CountText>
-                </FigureColumn>
-              }
-            >
-              <AmountColumn style={faded()}>
-                <BadgeSlot>
-                  <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
-                </BadgeSlot>
-                <PlainFigureSlot>
-                  <RowFigureText>{props.amount}</RowFigureText>
-                </PlainFigureSlot>
-              </AmountColumn>
-            </Show>
-          }
-        >
-          <AmountColumn style={faded()}>
-            <BadgeSlot>
-              <Show when={props.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>
-            </BadgeSlot>
-            <FigureSlot>
-              <Show when={!props.struck} fallback={plainAmount()}>
-                <SliderField
-                  label={`Pay of ${props.name}`}
-                  value={props.amount}
-                  size="total"
-                  {...(props.offRange ? { tone: "warning" as const } : {})}
-                  onCommit={(text: string) => props.onType?.(text)}
-                />
-              </Show>
-            </FigureSlot>
-          </AmountColumn>
-        </Show>
-    </>
-  );
+  const amountProps: AmountProps = {
+    get name() { return props.name; },
+    get amount() { return props.amount; },
+    get delta() { return props.delta; },
+    get struck() { return props.struck; },
+    get offRange() { return props.offRange; },
+    get onType() { return props.onType; },
+  };
   return props.layout === "stacked" ? (
     <Frame stacked>
       <TopLine>
         <StackedName {...props} />
-        <GrowSpacer />
-        {amount}
+        <StackedAmount {...amountProps} />
         <StackedHeads {...headsProps} />
         <MenuColumn data-menu-column="" style={faded()}>
           <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
@@ -264,7 +210,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     <Frame>
       <LineName {...props} />
       {track(false)}
-      {amount}
+      <LineAmount {...amountProps} />
       <LineHeads {...headsProps} />
     </Frame>
   );

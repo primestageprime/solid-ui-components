@@ -40,7 +40,6 @@ export const TopLine = createRow({
   // A finger's area stops at the slider, 4px under the line.
   style: { width: "100%", "min-width": "0", "--sui-touch-bottom": "4px" },
 });
-export const GrowSpacer = createBox({ grow: true });
 
 /** What the frame shows: at rest, changed, or removed. */
 export type PayRowFrameState = "rest" | "changed" | "struck";
@@ -89,14 +88,19 @@ export const GroupNameColumn = createRow({
   align: "center",
   style: { flex: "0 1 auto", "min-width": "0", "max-width": "60%", overflow: "hidden" },
 });
-/** A two-line group's name column: the round open button, then the name, which
- *  takes the room the amount and the heads leave. Nothing is clipped here, so
- *  the button keeps its whole tap area and focus ring. */
-export const StackedGroupNameColumn = createRow({
+/** The two-line row's name column: the part that flexes, so the amount, the
+ *  heads and the ⋯ end at the row's padding at every width, and line up
+ *  between a group and its roles. A group has its round open button first.
+ *  Nothing is clipped here, so the button keeps its tap area and focus ring. */
+export const StackedNameColumn = createRow({
   align: "center",
   gap: "xs",
-  style: { flex: "0 1 auto", "min-width": "0", "--sui-touch-right": "4px" },
+  style: { flex: "1 1 0", "min-width": "0", "--sui-touch-right": "4px" },
 });
+/** The name inside it: its own width, ellipsised when there is less room. */
+export const StackedNameSlot = createBox({ style: { flex: "0 1 auto", "min-width": "0", overflow: "hidden" } });
+/** The name's editor inside it: all the room there is. */
+export const NameEditorSlot = createBox({ style: { flex: "1 1 0", "min-width": "0" } });
 /** The name inside its column: it shrinks first, so the ⋯ always shows. */
 export const NameSlot = createBox({ style: { flex: "1 1 auto", "min-width": "0", overflow: "hidden" } });
 export const TrackColumn = createBox({ grow: true, style: { "min-width": "48px" } });
@@ -116,6 +120,16 @@ export const AmountColumn = createRow({
   },
 });
 export const BadgeSlot = createRow({ align: "center", justify: "end", style: { width: "40px", flex: "none" } });
+/** A two-line row's amount: at the right of its column, so a change badge that
+ *  comes or goes before it does not move it. With no badge the name has the
+ *  badge's room (Adlai: group names read whole). */
+export const StackedAmountColumn = createRow({
+  align: "center",
+  justify: "end",
+  style: { flex: "none", "white-space": "nowrap", "padding-left": "var(--sui-space-1)", "font-variant-numeric": "tabular-nums" },
+});
+/** The amount's own slot there: as wide as "$542k", so a digit moves nothing. */
+export const StackedFigureSlot = createRow({ align: "center", justify: "end", style: { "min-width": "48px" } });
 export const FigureSlot = createRow({ align: "center", justify: "end", style: { flex: "1 1 auto", "min-width": "0" } });
 export const HeadsColumn = createRow({
   align: "center",
@@ -144,7 +158,7 @@ export const CountSlot = createRow({ align: "center", justify: "center", style: 
 export const PlainFigureSlot = createRow({
   align: "center",
   justify: "end",
-  style: { flex: "1 1 auto", "min-width": "0", "padding-right": "6px" },
+  style: { "min-width": "48px", "box-sizing": "border-box", "padding-right": "6px" },
 });
 /** A row with no stepper (a group) shows its heads as a bare count, and a
  *  row with no typed amount shows a bare figure: each column is only as wide

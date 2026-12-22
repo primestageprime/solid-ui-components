@@ -291,3 +291,26 @@ describe("a two-line group's open button", () => {
     expect(queryByText("Office")).toBeNull();
   });
 });
+
+describe("a two-line row's widths", () => {
+  const base = { value: 63_000, range: [55_000, 70_000] as const, format: k, amount: "$63k", heads: 1 };
+  const nameColumn = (c: HTMLElement) => c.querySelector("[data-layout='stacked']")!.firstElementChild!.firstElementChild as HTMLElement;
+
+  it("lets the name flex on a role and on a group, so the other columns line up", () => {
+    const { container: role } = render(() => <StackedRolePayRow name="Ana" {...base} />);
+    const { container: group } = render(() => <StackedGroupPayRow name="Office" {...base} />);
+    expect(nameColumn(role).style.width).toBe("");
+    expect(nameColumn(role).style.minWidth).toBe("0px");
+    expect(nameColumn(group).style.cssText).toBe(nameColumn(role).style.cssText);
+  });
+
+  it("keeps the badge's slot only while there is a badge", () => {
+    const [delta, setDelta] = createSignal("");
+    const { container } = render(() => <StackedRolePayRow name="Ana" {...base} delta={delta()} onType={() => {}} />);
+    const amount = container.querySelector("[data-row-amount]")!;
+    expect(amount.childElementCount).toBe(1);
+    setDelta("+4k");
+    expect(amount.childElementCount).toBe(2);
+    expect(amount.firstElementChild?.textContent).toBe("+4k");
+  });
+});

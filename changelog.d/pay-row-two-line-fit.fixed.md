@@ -1,0 +1,1 @@
+`StackedRolePayRow` / `StackedGroupPayRow`: the name takes the room that is left, so the amount, heads and ⋯ no longer run past a narrow row, and they line up between a group and its roles. The change badge takes room only while there is one, so a group's name reads whole.

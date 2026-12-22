@@ -15,13 +15,7 @@ import { Icon } from "../Icon";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { RowNameLabel, StruckRowNameLabel } from "../Text";
 import type { PayRowProps } from "./PayRow";
-import {
-  fadeOf,
-  GroupNameColumn,
-  NameColumn,
-  NameSlot,
-  StackedGroupNameColumn,
-} from "./columns";
+import { fadeOf, GroupNameColumn, NameColumn, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameSlot } from "./columns";
 
 type NameProps = Pick<
   PayRowProps,
@@ -134,41 +128,28 @@ const StackedNameText: Component<NameProps> = (p): JSX.Element => (
   </Show>
 );
 
-const StackedNameSlot: Component<NameProps> = (p) => (
-  <NameSlot>
-    <Show when={p.nameEditor} fallback={<StackedNameText {...p} />}>
-      {p.nameEditor}
-    </Show>
-  </NameSlot>
-);
-
 /** The two-line row's name column. A group opens from the round button. With
  *  no `onRename` its name is plain text, and a tap on it is a tap on the row,
  *  which toggles too (`togglesRow`). */
 export const StackedName: Component<NameProps> = (p) => (
-  <Show
-    when={p.group}
-    fallback={
-      <NameColumn style={fadeOf(p.struck)}>
-        <StackedNameSlot {...p} />
-        <NameBadge badge={p.badge} />
-      </NameColumn>
-    }
-  >
-    <StackedGroupNameColumn data-group-name="" style={fadeOf(p.struck)}>
-      <Show when={p.onToggle !== undefined}>
-        <RoundDisclosureButton
-          aria-expanded={p.expanded ?? false}
-          aria-label={openLabel(p)}
-          onClick={() => p.onToggle?.()}
-        >
-          <Icon name="chevron-right" variant="solid" size="sm" />
-        </RoundDisclosureButton>
-      </Show>
-      <StackedNameSlot {...p} />
-      <NameBadge badge={p.badge} />
-    </StackedGroupNameColumn>
-  </Show>
+  <StackedNameColumn data-group-name={p.group ? "" : undefined} style={fadeOf(p.struck)}>
+    <Show when={p.group && p.onToggle !== undefined}>
+      <RoundDisclosureButton aria-expanded={p.expanded ?? false} aria-label={openLabel(p)} onClick={() => p.onToggle?.()}>
+        <Icon name="chevron-right" variant="solid" size="sm" />
+      </RoundDisclosureButton>
+    </Show>
+    <Show
+      when={p.nameEditor}
+      fallback={
+        <StackedNameSlot>
+          <StackedNameText {...p} />
+        </StackedNameSlot>
+      }
+    >
+      <NameEditorSlot>{p.nameEditor}</NameEditorSlot>
+    </Show>
+    <NameBadge badge={p.badge} />
+  </StackedNameColumn>
 );
 
 const CONTROLS =
