@@ -1687,8 +1687,8 @@ export const FieldWrapRow: Component<RowDataProps> = createRow({
  *  a folding control can read how wide its full form would be. It is out of the
  *  row, so it takes no room. It lies up and left of its corner, where nothing
  *  scrolls: inside a transformed parent `fixed` counts in that parent's scroll
- *  size. Internal: not in the Layout barrel. Give it
- *  `aria-hidden="true"`. */
+ *  size. Give it `aria-hidden="true"`. Only `MutationToolbar` needs it: a page
+ *  has no use for it. */
 export const UnseenSizerBox: Component<BoxDataProps> = createBox({
   style: {
     position: "fixed",
