@@ -216,6 +216,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 // Generated components (npm run new:component) — appended below, do not reorder.
 import { CashflowChartCardShowcase } from "./showcases/cashflow-chart-card";
 import { HorizonPickerShowcase } from "./showcases/horizon-picker";
+import { PickerShowcase } from "./showcases/picker";
 import { NavTabsShowcase } from "./showcases/nav-tabs";
 import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
@@ -1821,6 +1822,12 @@ const items: Item[] = [
     label: "CashflowChartCard",
     component: CashflowChartCardShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "picker",
+    label: "Picker",
+    component: PickerShowcase,
+    tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

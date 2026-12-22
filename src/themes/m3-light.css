@@ -110,6 +110,12 @@ html {
   --sui-header-icon-bg: var(--sui-surface-container-high);
   --sui-header-icon-radius: var(--sui-radius-full);
   --sui-header-icon-ink: var(--sui-on-surface-variant);
+  --sui-page-control-bg: transparent;
+  --sui-page-control-border: var(--sui-outline);
+  --sui-page-control-arrow: 1;
+  --sui-bar-control-bg: transparent;
+  --sui-bar-control-border: transparent;
+  --sui-bar-control-arrow: 0;
   --sui-avatar-size: 34px;
   --sui-avatar-bg: var(--sui-tertiary-container);
   --sui-avatar-ink: var(--sui-on-tertiary-container);

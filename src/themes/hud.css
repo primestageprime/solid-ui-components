@@ -1215,6 +1215,12 @@ body {
   --sui-header-icon-bg: initial;
   --sui-header-icon-radius: initial;
   --sui-header-icon-ink: initial;
+  --sui-page-control-bg: var(--sui-bg-elevated);
+  --sui-page-control-border: var(--sui-border);
+  --sui-page-control-arrow: 1;
+  --sui-bar-control-bg: transparent;
+  --sui-bar-control-border: transparent;
+  --sui-bar-control-arrow: 0;
   --sui-avatar-size: 24px;
   --sui-avatar-bg: var(--sui-bg-elevated);
   --sui-avatar-ink: var(--sui-text-primary);

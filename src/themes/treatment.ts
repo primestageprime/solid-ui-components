@@ -27,6 +27,16 @@ export const TREATMENT_TOKENS = [
   "--sui-header-icon-bg",
   "--sui-header-icon-radius",
   "--sui-header-icon-ink",
+  // A control that opens a list (Picker), at rest, in each place it sits: fill,
+  // outline colour, and how strongly its arrow shows (0 to 1). On hover, on
+  // keyboard focus and while open, a control in any place takes the page's fill
+  // and shows its arrow. `bar` is the app header.
+  "--sui-page-control-bg",
+  "--sui-page-control-border",
+  "--sui-page-control-arrow",
+  "--sui-bar-control-bg",
+  "--sui-bar-control-border",
+  "--sui-bar-control-arrow",
   "--sui-avatar-size",
   "--sui-avatar-bg",
   "--sui-avatar-ink",
@@ -127,6 +137,34 @@ export const TREATMENT_TOKENS = [
 export type TreatmentToken = (typeof TREATMENT_TOKENS)[number];
 export type Treatment = Readonly<Record<TreatmentToken, string>>;
 
+/** Where a control sits. A header marks its own place; the page is the rest. */
+export type ControlPlace = "page" | "bar";
+
+/** How a control looks at rest. */
+export interface ControlLook {
+  bg: string;
+  border: string;
+  arrow: string;
+}
+
+/** A theme's controls, one look for each place. A place left out does not
+ *  compile. */
+const controls = (looks: Readonly<Record<ControlPlace, ControlLook>>) => ({
+  "--sui-page-control-bg": looks.page.bg,
+  "--sui-page-control-border": looks.page.border,
+  "--sui-page-control-arrow": looks.page.arrow,
+  "--sui-bar-control-bg": looks.bar.bg,
+  "--sui-bar-control-border": looks.bar.border,
+  "--sui-bar-control-arrow": looks.bar.arrow,
+});
+
+/** Plain text at rest. The outline keeps its width, so nothing moves. */
+const PLAIN_TEXT: ControlLook = {
+  bg: "transparent",
+  border: "transparent",
+  arrow: "0",
+};
+
 /** Today's look: outlined cards, small corners, uppercase labels, folder tabs. */
 export const LEGACY_TREATMENT: Treatment = {
   "--sui-page-bg": "var(--sui-bg-deep, var(--sui-bg-primary, transparent))",
@@ -136,6 +174,14 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-header-icon-bg": "initial",
   "--sui-header-icon-radius": "initial",
   "--sui-header-icon-ink": "initial",
+  ...controls({
+    page: {
+      bg: "var(--sui-bg-elevated)",
+      border: "var(--sui-border)",
+      arrow: "1",
+    },
+    bar: PLAIN_TEXT,
+  }),
   "--sui-avatar-size": "24px",
   "--sui-avatar-bg": "var(--sui-bg-elevated)",
   "--sui-avatar-ink": "var(--sui-text-primary)",
@@ -216,6 +262,10 @@ export const M3_TREATMENT: Treatment = {
   "--sui-header-icon-bg": "var(--sui-surface-container-high)",
   "--sui-header-icon-radius": "var(--sui-radius-full)",
   "--sui-header-icon-ink": "var(--sui-on-surface-variant)",
+  ...controls({
+    page: { bg: "transparent", border: "var(--sui-outline)", arrow: "1" },
+    bar: PLAIN_TEXT,
+  }),
   "--sui-avatar-size": "34px",
   "--sui-avatar-bg": "var(--sui-tertiary-container)",
   "--sui-avatar-ink": "var(--sui-on-tertiary-container)",
