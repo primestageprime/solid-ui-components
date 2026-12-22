@@ -1772,3 +1772,21 @@ export const PageStatusDetailBox: Component<BoxDataProps> = createBox({
     "text-align": "left",
   },
 });
+
+// ── ConnectionBar: pinned to the bottom of the window, over everything ─────
+// Above a toast's "Dismiss all" button (10000). It takes no room while empty.
+export const WindowFootBox: Component<BoxDataProps> = createBox({
+  style: { position: "fixed", inset: "auto 0 0 0", "z-index": "10001" },
+});
+/** The line inside a bar at the window's foot, clear of a phone's home
+ *  indicator and of its rounded sides. */
+export const WindowFootRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "md",
+  wrap: true,
+  style: {
+    padding:
+      "8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))",
+  },
+});
