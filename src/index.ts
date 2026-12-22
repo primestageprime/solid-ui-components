@@ -52,6 +52,7 @@ export * from "./components/ConnectionBar";
 export * from "./components/NameDialog";
 export * from "./components/AccountRow";
 export * from "./components/AccountForm";
+export * from "./components/BalanceEditRow";
 export * from "./components/LiveHeartbeatTrace";
 export * from "./components/ConnectionStatus";
 export * from "./components/ConversationTree";
