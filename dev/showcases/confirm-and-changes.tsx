@@ -27,6 +27,12 @@ const SEED: readonly MutationToolbarChange[] = [
   { id: "september", label: "2027-09-01" },
 ];
 
+/** One change more, and it can't be removed. */
+const PHONE_SEED: readonly MutationToolbarChange[] = [
+  ...SEED,
+  { id: "hire", label: "Hire · 2027-10-06", removable: false },
+];
+
 /** A server that takes a second and a half to answer. */
 const slow = (): Promise<void> => new Promise((done) => setTimeout(done, 1500));
 
@@ -54,6 +60,8 @@ export const ConfirmAndChangesShowcase: Component = () => {
     setChanges(rest);
     if (selected() === id) setSelected(rest[0]?.id ?? null);
   };
+  const [phoneChanges, setPhoneChanges] = createSignal(PHONE_SEED);
+  const [phoneSelected, setPhoneSelected] = createSignal<string | null>("june");
   const reset = () => {
     setChanges(SEED);
     setSelected("june");
@@ -138,6 +146,35 @@ export const ConfirmAndChangesShowcase: Component = () => {
               resetLabel="Reset Hourly changes"
             />
           </CardSurface>
+        </div>
+
+        <div class="example-group">
+          <SubsectionTitle>The same header at a phone's width</SubsectionTitle>
+          <CaptionLabel>
+            The chips do not fit, so they are one list. Each row keeps its ×. The
+            hire can't be removed here, so it has none.
+          </CaptionLabel>
+          <div class="changes-phone-demo">
+            <CardSurface>
+              <ChangesToolbar
+                title="Changes"
+                changes={phoneChanges()}
+                selected={phoneSelected()}
+                onSelect={setPhoneSelected}
+                emptyNote="Click the chart to say when"
+                onRemove={(id) => {
+                  const rest = phoneChanges().filter((change) => change.id !== id);
+                  setPhoneChanges(rest);
+                  if (phoneSelected() === id) setPhoneSelected(rest[0]?.id ?? null);
+                }}
+                onReset={() => {
+                  setPhoneChanges(PHONE_SEED);
+                  setPhoneSelected("june");
+                }}
+                resetDisabled={phoneChanges() === PHONE_SEED}
+              />
+            </CardSurface>
+          </div>
         </div>
 
         <div class="example-group">

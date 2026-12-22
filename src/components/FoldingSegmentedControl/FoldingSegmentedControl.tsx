@@ -8,12 +8,12 @@
 // room for the whole bar, and a drop-down (the selected name and a caret, a
 // PopoverMenu with the same options) when it does not.
 //
-// ROOM IS READ FROM THE PARENT ROW, NOT FROM THE CONTROL'S OWN BOX (./room.ts).
+// ROOM IS READ FROM THE PARENT ROW, NOT FROM THE CONTROL'S OWN BOX (internal/rowFold/room.ts).
 // The box keeps its natural size, so its siblings stay right beside it. The
 // room is the row's content width less every fixed sibling and gap; a growing
 // sibling (SubHeader's spacer) is free space. The bar's natural width is
 // cached while the bar is on the page (first read synchronously in onMount),
-// and the pure `foldingForm` (./fold.ts) compares that cached width with the
+// and the pure `foldingForm` (internal/rowFold/fold.ts) compares that cached width with the
 // room. The room never includes the control itself, so the fold cannot
 // oscillate at the boundary.
 //
@@ -25,21 +25,16 @@
 import {
   type Component,
   Show,
-  createSignal,
   createEffect,
   mergeProps,
   on,
-  onCleanup,
-  onMount,
 } from "solid-js";
 import { isServer } from "solid-js/web";
 import { TightNoShrinkClusterRow } from "../Layout/variants";
 import { SegmentedControl } from "../SegmentedControl";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
-import { observeSize } from "../../internal/dom/observeSize";
 import { find, join, map } from "../../fn";
-import { type FoldingForm, foldingForm } from "./fold";
-import { measureRowRoom, rowSiblings } from "./room";
+import { createRowFold } from "../../internal/rowFold/createRowFold";
 
 export interface FoldingSegmentedOption {
   /** Stable id: the value `onValueChange` reports. */
@@ -68,61 +63,30 @@ const FoldingSegmentedControlBase: Component<FoldingSegmentedControlProps> = (
   rawProps,
 ) => {
   const props = mergeProps({ align: "left" as const }, rawProps);
-  const [form, setForm] = createSignal<FoldingForm>("bar");
   let box: HTMLDivElement | undefined;
   // The bar's natural width, read only while the bar is on the page.
   let barWidth = 0;
 
-  const decide = () => {
-    if (!box) return;
-    if (form() === "bar") {
-      const width = box.getBoundingClientRect().width;
-      if (width > 0) barWidth = width;
-    }
-    const next = foldingForm({ barWidth, room: measureRowRoom(box) });
-    if (next !== null) setForm(next);
-  };
-
   // Put the bar back, read its width before the next paint, then decide.
   const remeasure = () => {
-    setForm("bar");
-    if (!isServer) queueMicrotask(decide);
+    fold.setForm("bar");
+    if (!isServer) queueMicrotask(fold.decide);
   };
+
+  const fold = createRowFold({
+    box: () => box,
+    barWidth: (shown) => {
+      const width = shown === "bar" ? (box?.getBoundingClientRect().width ?? 0) : 0;
+      if (width > 0) barWidth = width;
+      return barWidth;
+    },
+    onFonts: remeasure,
+  });
+  const form = fold.form;
 
   const pick = (value: string) => {
     if (value !== props.value) props.onValueChange(value);
   };
-
-  onMount(() => {
-    if (isServer || !box) return;
-    // The first read is synchronous: a ref-time read is 0, and the
-    // observer's first delivery comes a frame late.
-    decide();
-    document.fonts?.ready.then(remeasure);
-
-    const row = box.parentElement;
-    if (!row) return;
-    // A resize of the row, or of any sibling, changes the room. A sibling
-    // that comes or goes changes what to watch.
-    let unwatch: Array<() => void> = [];
-    const watch = () => {
-      for (const undo of unwatch) undo();
-      unwatch = map(
-        (el: Element) => observeSize(el, decide),
-        [row, ...(box ? rowSiblings(box) : [])],
-      );
-    };
-    watch();
-    const children = new MutationObserver(() => {
-      watch();
-      decide();
-    });
-    children.observe(row, { childList: true });
-    onCleanup(() => {
-      children.disconnect();
-      for (const undo of unwatch) undo();
-    });
-  });
 
   // New options or labels change the bar's width.
   createEffect(

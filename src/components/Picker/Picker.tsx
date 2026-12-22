@@ -10,7 +10,7 @@
 //
 //   a form field, any block or stretched column → fills it, --sui-control-height
 //   a row (a toolbar)                           → hugs its longest label
-//   a SubHeader                                 → the same, --sui-small-control-height
+//   a SubHeader, a chart's title row            → the same, --sui-small-control-height
 //   an AppHeader                                → hugs the label shown, --sui-small-control-height
 //
 // Picking never changes its size (STYLE_GUIDE.md § Quality Checks). Every

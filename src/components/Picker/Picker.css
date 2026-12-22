@@ -54,9 +54,10 @@
   outline-offset: 1px;
 }
 
-/* ── In a SubHeader or an AppHeader ─────────────────────────────────
+/* ── In a SubHeader, an AppHeader or a chart's title row ────────────
    The small button's height and corner, as every control there has. */
 [data-sub-header] .sui-picker__trigger,
+[data-chart-title-row] .sui-picker__trigger,
 .app-header .sui-picker__trigger {
   height: var(--sui-small-control-height, 28px);
   border-radius: var(--sui-btn-radius, var(--sui-radius-md, 8px));
@@ -255,6 +256,24 @@
 .sui-picker__action {
   display: flex;
   flex: 0 0 auto;
+}
+
+/* Two actions one above the other each need a finger's height, or a tap at the
+   edge of one lands on its neighbour. */
+@media (pointer: coarse) {
+  .sui-picker__row:has(.sui-picker__action) {
+    min-height: var(--sui-touch-target);
+  }
+  .sui-picker__row:has(.sui-picker__action) .sui-picker__option {
+    align-self: stretch;
+  }
+  /* The action's own 44px column, so its tap area stops at the option. */
+  .sui-picker__action {
+    --sui-touch-left: 11px;
+    --sui-touch-right: 11px;
+    justify-content: center;
+    min-width: var(--sui-touch-target);
+  }
 }
 
 .sui-picker__footer {

@@ -1682,3 +1682,20 @@ export const FieldWrapRow: Component<RowDataProps> = createRow({
   align: "end",
   wrap: true,
 });
+
+/** UnseenSizerBox — an unseen copy of a control, laid out at its natural width so
+ *  a folding control can read how wide its full form would be. It is out of the
+ *  row, so it takes no room. It lies up and left of its corner, where nothing
+ *  scrolls: inside a transformed parent `fixed` counts in that parent's scroll
+ *  size. Internal: not in the Layout barrel. Give it
+ *  `aria-hidden="true"`. */
+export const UnseenSizerBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "fixed",
+    bottom: "100%",
+    right: "100%",
+    width: "max-content",
+    visibility: "hidden",
+    "pointer-events": "none",
+  },
+});
