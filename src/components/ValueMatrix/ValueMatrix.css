@@ -36,9 +36,15 @@
   color: var(--sui-highlight);
 }
 
-/* The chosen cell: weight plus a soft single halo (the double full-strength
-   currentColor glow smeared into a blob on light surfaces — ruled in jtf). */
+/* The chosen cell: a tint and a ring in its own ink, plus a soft single halo
+   (the double full-strength currentColor glow smeared into a blob on light
+   surfaces — ruled in jtf). None of them takes room, so the columns stay
+   where they are. */
 .sui-value-matrix__cell--selected {
-  font-weight: 700;
+  border-radius: 1px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 14%, transparent);
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
   text-shadow: 0 0 6px color-mix(in srgb, currentColor 30%, transparent);
 }

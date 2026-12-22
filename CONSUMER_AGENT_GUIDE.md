@@ -111,6 +111,9 @@ The app imports one SUI theme CSS file at its root. That import is the only
 SUI CSS the app touches. To change a colour, a font or a spacing value,
 change the theme in SUI.
 
+Selecting an item must not change its size, in any theme. Check this as your
+final pass (SUI's `STYLE_GUIDE.md` § *Selecting something must not change its size*).
+
 ## 6. Report
 
 When you finish UI work in an app, report:

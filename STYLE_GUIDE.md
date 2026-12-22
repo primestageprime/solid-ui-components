@@ -386,6 +386,28 @@ After every commit, verify:
 2. **Build** — `npx vite build` succeeds
 3. If either check fails, fix the issue and create a new commit
 
+### Selecting something must not change its size
+
+Adlai, 2026-12-21: "unless there's a specific reason why it should, selecting
+something should not change its dimensions." Selected, current, checked and
+pressed states mark an item with colour, fill, or a line whose room is already
+there. If a state must change the size, say why in the component's header.
+
+**Make this the final pass on every visual component**, in a real browser and in
+every theme:
+
+1. Read each item's `getBoundingClientRect()`, with transitions off.
+2. Select each other item in turn, and read again.
+3. Width, height and position must agree within 0.1px. When items fold into a
+   menu, a selection can change which items show. Each item's own size must
+   still hold.
+
+The usual causes are a bolder selected label, a border that only the selected
+item has, and a mark drawn beside the label. jsdom has no layout, so no unit
+test can measure this. `src/themes/__tests__/selectionSize.test.ts` reads the
+stylesheets and refuses a new size property on a selected state. It does not
+replace the pass: it cannot see a mark that a component adds in its markup.
+
 ## Showcase Conventions
 
 Each component gets a showcase file in `dev/showcases/` following the depth layout:

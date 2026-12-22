@@ -160,11 +160,19 @@
   outline-offset: 2px;
 }
 
+/* The line under the name is a shadow: it takes no room, and it stays when the
+   name is also struck. */
 .sui-btn.sui-btn--plain-label.sui-btn--active {
   background: none;
   border-color: transparent;
   color: var(--sui-accent);
-  font-weight: 600;
+  border-radius: 0;
+  box-shadow: 0 2px 0 var(--sui-accent);
+}
+/* A dial's name (a Text label inside the button) needs no line: the dial marks
+   its own column with a box, and the line would touch it. */
+.sui-btn.sui-btn--plain-label.sui-btn--active:has(.text) {
+  box-shadow: none;
 }
 
 /* A STRUCK label is the caller's notation for "this one is out". It stays the

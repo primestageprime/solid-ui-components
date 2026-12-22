@@ -71,8 +71,8 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: var(--sui-accent);
-  color: var(--sui-bg-base, #111);
+  background: var(--sui-accent-fill, var(--sui-accent));
+  color: var(--sui-on-accent, var(--sui-bg-deep));
   border-radius: 12px;
   padding: 1px 4px 1px 9px;
   font-size: 12px;
@@ -87,7 +87,7 @@
   padding: 0 3px;
   font-size: 10px;
   font-family: inherit;
-  color: var(--sui-bg-base, #111);
+  color: inherit;
   cursor: pointer;
   opacity: 0.65;
 }
@@ -98,8 +98,8 @@
 
 .sui-filter-bar__count,
 .sui-filter-bar__add-term {
-  background: var(--sui-accent);
-  color: var(--sui-bg-base, #111);
+  background: var(--sui-accent-fill, var(--sui-accent));
+  color: var(--sui-on-accent, var(--sui-bg-deep));
   border: none;
   border-radius: 12px;
   padding: 1px 9px;
@@ -198,7 +198,7 @@
 }
 
 .sui-filter-bar__input {
-  background: var(--sui-bg-base, #111);
+  background: var(--sui-bg-deep);
   border: 1px solid var(--sui-border);
   border-radius: 3px;
   color: var(--sui-text-primary);
@@ -238,7 +238,7 @@
 }
 
 .sui-filter-bar__option:hover {
-  background: var(--sui-bg-hover, #222);
+  background: rgba(var(--sui-accent-rgb), 0.1);
 }
 
 .sui-filter-bar__option-label {
@@ -251,6 +251,11 @@
   flex: 0 0 auto;
   color: var(--sui-text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Muted text is under 4.5:1 on the hover wash in the dark themes. */
+.sui-filter-bar__option:hover .sui-filter-bar__option-count {
+  color: inherit;
 }
 
 .sui-filter-bar__empty {
