@@ -1,0 +1,1 @@
+**`RowNameField`**: the rename field for a two-line pay row's `nameEditor`. It lies on the name in the same place and type, so a rename moves nothing in the row. `onSave` gets a new, trimmed name on Enter or blur; `onCancel` is called for Escape, an empty name or the same name.
