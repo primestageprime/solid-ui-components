@@ -338,8 +338,6 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
   );
 };
 
-/** True when the key belongs to what has focus: a text field takes digits and
- *  arrows; a tablist, menu, listbox, slider, radio group or grid takes arrows. */
 /** The section whose options modal is open, if any. One at a time, so Tab
  *  can carry the modal from section to section. */
 const [modalFor, setModalFor] = createSignal<string | null>(null);
@@ -379,6 +377,8 @@ window.addEventListener("keydown", (e) => {
   e.preventDefault();
 });
 
+/** True when the key belongs to what has focus: a text field takes digits and
+ *  arrows; a tablist, menu, listbox, slider, radio group or grid takes arrows. */
 const ownsKeys = (t: EventTarget | null, arrow: boolean): boolean => {
   if (!(t instanceof HTMLElement)) return false;
   if (t.isContentEditable || t.closest("input, textarea, select")) return true;
