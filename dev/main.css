@@ -3194,10 +3194,6 @@ th:has(.tf-th-center) .hud-table__header-content {
   width: 100%;
   max-width: 390px;
 }
-/* A row's name starts at the left; the dial's rename field is centred. */
-.pay-row-phone .themed-input--dial-name {
-  text-align: left;
-}
 
 /* Scenarios prototype parts (review page, dev/showcases/proto-gaps.tsx). */
 .proto-gaps-row { display: flex; align-items: center; gap: 24px; }

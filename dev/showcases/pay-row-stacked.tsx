@@ -1,12 +1,12 @@
 // Stacked pay rows — the payroll list on a phone: groups that open, and roles
 // with a pay slider on a line of its own. Sample data; every control works.
 import { type Component, createMemo, createSignal, For, Show } from "solid-js";
-import { DialNameInput } from "../../src/components/Inputs";
 import {
   createRoleLift,
   LaterRolesRow,
   PayRowIndent,
   PayRowList,
+  RowNameField,
   StackedGroupPayRow,
   StackedRolePayRow,
 } from "../../src/components/PayRow";
@@ -38,27 +38,6 @@ const TRY = [
   "Tap the last row to see the roles that start later. Pick one to add it.",
 ] as const;
 
-/** The name's field while it is renamed: Enter or blur saves, Escape cancels. */
-const RenameField: Component<{ name: string; onDone: (name: string) => void }> = (p) => {
-  let done = false;
-  const finish = (name: string) => {
-    if (done) return; // the field also loses focus when it leaves the page
-    done = true;
-    p.onDone(name.trim() || p.name);
-  };
-  return (
-    <DialNameInput
-      aria-label={`New name for ${p.name}`}
-      value={p.name}
-      onBlur={(e) => finish(e.currentTarget.value)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") finish(e.currentTarget.value);
-        if (e.key === "Escape") finish(p.name);
-      }}
-    />
-  );
-};
-
 export const PayRowStackedShowcase: Component = () => {
   const [roles, setRoles] = createSignal<readonly DemoRole[]>(SAMPLE_ROLES);
   const [open, setOpen] = createSignal<readonly string[]>(["field"]);
@@ -67,12 +46,13 @@ export const PayRowStackedShowcase: Component = () => {
   /** The name's field for the row being renamed; none for the others. */
   const editorOf = (id: string, name: () => string, save: (name: string) => void) =>
     renaming() === id ? (
-      <RenameField
+      <RowNameField
         name={name()}
-        onDone={(next) => {
+        onSave={(next) => {
           setRenaming(null);
           save(next);
         }}
+        onCancel={() => setRenaming(null)}
       />
     ) : undefined;
   const patch = (id: string, change: Partial<DemoRole>) =>

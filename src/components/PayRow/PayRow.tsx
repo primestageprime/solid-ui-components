@@ -98,7 +98,8 @@ export interface PayRowProps {
   /** Rename: the name is a button that calls this. On a two-line group row
    *  too, which then toggles from its round button and its empty parts. */
   onRename?: () => void;
-  /** Stands in the name's place while renaming (the caller's field). */
+  /** Stands in the name's place while renaming: a `RowNameField` on a
+   *  two-line row. */
   nameEditor?: JSX.Element;
   /** A status badge after the name, already worded ("New" for a role this
    *  change adds). Absent or empty draws none. */

@@ -19,7 +19,7 @@ import { NameInput, type NameInputProps } from "./NameInput";
 export type DialNameInputProps = Omit<NameInputProps, "look" | "autoSelect">;
 
 const curry =
-  (look: NonNullable<NameInputProps["look"]>): Component<DialNameInputProps> =>
+  (look: "dial-name" | "dial-name-strong"): Component<DialNameInputProps> =>
   (props): JSX.Element =>
     NameInput(mergeProps({ look, autoSelect: true }, props));
 

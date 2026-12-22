@@ -4,6 +4,7 @@
 // and, on a one-line row, the ⋯ menu.
 // ============================================
 import { type Component, type JSX, Show, onMount } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import { SmStatusBadge } from "../Badge";
 import {
   PressableLabelButton,
@@ -15,7 +16,7 @@ import { Icon } from "../Icon";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { RowNameLabel, StruckRowNameLabel } from "../Text";
 import type { PayRowProps } from "./PayRow";
-import { nameStyleOf, GroupNameColumn, NameColumn, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameSlot } from "./columns";
+import { nameStyleOf, GroupNameColumn, NameColumn, BadgedNameEditorSlot, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameSlot } from "./columns";
 import { bindGrip } from "./createRoleLift";
 
 type NameProps = Pick<
@@ -159,7 +160,9 @@ export const StackedName: Component<NameProps> = (p) => {
         </StackedNameSlot>
       }
     >
-      {(editor) => <NameEditorSlot>{editor()}</NameEditorSlot>}
+      {(editor) => (
+        <Dynamic component={p.badge ? BadgedNameEditorSlot : NameEditorSlot}>{editor()}</Dynamic>
+      )}
     </Show>
     <NameBadge badge={p.badge} />
   </StackedNameColumn>

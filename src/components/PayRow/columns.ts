@@ -148,6 +148,14 @@ export const StackedNameColumn = createRow({
 export const StackedNameSlot = createBox({ style: { flex: "0 1 auto", "min-width": "0", overflow: "hidden" } });
 /** The name's editor inside it: all the room there is. */
 export const NameEditorSlot = createBox({ style: { flex: "1 1 0", "min-width": "0" } });
+/** The same when a badge follows: only the editor's own width, so the badge
+ *  stays after the name. */
+export const BadgedNameEditorSlot = createBox({ style: { flex: "0 1 auto", "min-width": "0" } });
+/** `RowNameField`: the unseen text gives the width, and the field lies on it,
+ *  4px longer (the column's gap) so the caret has room after the last letter. */
+export const FieldBox = createBox({ style: { position: "relative", "min-width": "0" } });
+export const FieldGhost = createBox({ style: { visibility: "hidden" } });
+export const FieldOverlay = createBox({ style: { position: "absolute", inset: "0 -4px 0 0" } });
 /** The name inside its column: it shrinks first, so the ⋯ always shows. */
 export const NameSlot = createBox({ style: { flex: "1 1 auto", "min-width": "0", overflow: "hidden" } });
 export const TrackColumn = createBox({ grow: true, style: { "min-width": "48px" } });

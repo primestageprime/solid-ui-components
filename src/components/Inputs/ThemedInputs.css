@@ -62,6 +62,42 @@
   font-weight: 700;
 }
 
+/* The row-name look (NameInput `look`, used by RowNameField): the field lies
+   on a payroll row's name (`RowNameLabel`: 13px, weight 600, on an 18px line),
+   so the letters stay on the same pixel. Only the outline shows the field, and
+   it takes no room. */
+.themed-input.themed-input--row-name {
+  display: block;
+  height: 18px;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: none;
+  /* A row that can be held lets no text be selected; its field does. */
+  -webkit-user-select: text;
+  user-select: text;
+}
+.themed-input.themed-input--row-name:focus {
+  outline: 2px solid var(--sui-border-focus, var(--sui-accent));
+  outline-offset: 1px;
+}
+/* The field takes focus with the name selected, so the name must read well on
+   the selection: the browser's own is black on dark blue in HUD. */
+.themed-input.themed-input--row-name::selection {
+  background: color-mix(in srgb, var(--sui-accent) 35%, transparent);
+  color: var(--sui-text-primary);
+}
+
 .themed-textarea {
   /* Height is driven by the `rows` attribute / content so a textarea starts
      terse (single line when rows={1}) and grows only as needed, rather than
