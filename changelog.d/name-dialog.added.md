@@ -1,0 +1,1 @@
+- **`NameDialog`** — a small dialog that asks for one name. `onSubmit` answers done or refused with a reason. `FieldMessageBox` comes with it, and `NameInput` now takes `readOnly`.

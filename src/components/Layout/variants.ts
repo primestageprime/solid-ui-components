@@ -1790,3 +1790,9 @@ export const WindowFootRow: Component<RowDataProps> = createRow({
       "8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))",
   },
 });
+
+/** One line of small text held open under a field, so a short message that comes
+ *  or goes moves nothing (`NameDialog`). */
+export const FieldMessageBox: Component<BoxDataProps> = createBox({
+  style: { "min-height": "1.25rem" },
+});

@@ -180,6 +180,7 @@ import { HeatStreamGridShowcase } from "./showcases/heatstream-grid";
 import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
 import { SettingsRowsShowcase } from "./showcases/settings-rows";
 import { CopyAndConfirmShowcase } from "./showcases/copy-and-confirm";
+import { PageStatusShowcase } from "./showcases/page-status";
 import { ConfirmationModalShowcase } from "./showcases/hud-confirmation-modal";
 import { NavBarShowcase } from "./showcases/nav-bar";
 import { NumberWithUnitsShowcase } from "./showcases/number-with-units";
@@ -1207,6 +1208,12 @@ const items: Item[] = [
     label: "Copy field and type-to-confirm",
     component: CopyAndConfirmShowcase,
     tags: ["depth:2", "form", "feedback"],
+  },
+  {
+    id: "page-status",
+    label: "Page status, connection bar and name dialog",
+    component: PageStatusShowcase,
+    tags: ["depth:2", "feedback", "form"],
   },
   {
     id: "hud-confirmation-modal",
