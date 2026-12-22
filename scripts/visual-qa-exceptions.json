@@ -21,16 +21,6 @@
       "showcase": "selectable-table",
       "match": "selecting label.hud-table__checkbox",
       "reason": "SelectableTable: a checked row is 3px shorter and the header 2px shorter, so the rows below move up. To fix: hold the row height in both states."
-    },
-    {
-      "showcase": "grouped-chip-picker",
-      "match": "selecting button.sui-btn \"FTIR.I\"",
-      "reason": "GroupedChipPicker adds the count, such as (1/3), to a group's label only when the group is picked, so the chip is about 32px wider. To fix: show the count, or hold its room, at rest."
-    },
-    {
-      "showcase": "grouped-chip-picker",
-      "match": "selecting button.sui-btn \"DPF\"",
-      "reason": "The same count that GroupedChipPicker adds to a picked group's label, on the last group."
     }
   ]
 }

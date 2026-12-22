@@ -8,8 +8,9 @@
 // wrapping row of the MEMBER chips of every selected group, in group order.
 // The groups only FILTER which member chips show; the picked members are
 // their own state, so dropping a group hides its chips but keeps its picks. A
-// group chip shows how many of its members are picked (`label (n/total)`)
-// while it is selected or has any picked. A member whose label also names a
+// group chip always shows how many of its members are picked
+// (`label (n/total)`, tabular figures), so selecting it, or picking one of its
+// members, does not change its width. A member whose label also names a
 // member of another group carries its group's label (`THC · FID`), so the one
 // row never shows two chips that read the same. A picked chip is filled with
 // the accent; an unpicked one is a bordered chip. Fully controlled: the
@@ -44,6 +45,7 @@
 import { For, type JSX, Show, createMemo } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import type { Component } from "solid-js";
+import { createButton } from "../Button/Button";
 import { SmallButton } from "../Button/variants";
 import { SmallCheckbox } from "../Checkbox/variants";
 import { Icon } from "../Icon/Icon";
@@ -98,6 +100,9 @@ export interface GroupedChipPickerProps {
 	/** With `sections`: the label of the first row, the one over every member. Default "All". */
 	allLabel?: string;
 }
+
+/** A group chip. Its count changes in place, so every figure takes the same width. */
+const GroupButton = createButton({ size: "sm", style: { "font-variant-numeric": "tabular-nums" } });
 
 const has = (xs: readonly string[], x: string): boolean => some((y: string) => y === x, xs);
 const memberLabel = (m: GroupedChipMember): string => m.label ?? m.value;
@@ -219,7 +224,6 @@ const RowsPicker: Component<GroupedChipPickerProps> = (props) => {
 		length(filter((m: GroupedChipMember) => has(props.selectedMembers, m.value), g.members));
 	const isSelected = (key: string): boolean => has(props.selectedGroups, key);
 	const chips = createMemo(() => memberChips(props.groups, props.selectedGroups, props.single ?? false));
-	const counted = (g: GroupedChipGroup): boolean => props.single || isSelected(g.key) || picked(g) > 0;
 	const allValues = createMemo(() => flatMap((g: GroupedChipGroup) => map((m: GroupedChipMember) => m.value, g.members), props.groups));
 	const openGroup = (): GroupedChipGroup | undefined => find((g: GroupedChipGroup) => isSelected(g.key), props.groups);
 	return (
@@ -241,13 +245,13 @@ const RowsPicker: Component<GroupedChipPickerProps> = (props) => {
 						<WrapRow role="group" aria-label={props.groupsLabel ?? "Groups"}>
 							<For each={props.groups}>
 								{(g) => (
-									<SmallButton
+									<GroupButton
 										tone={isSelected(g.key) ? "accent" : undefined}
 										aria-pressed={isSelected(g.key)}
 										onClick={() => props.onGroupToggle(g.key)}
 									>
-										{counted(g) ? `${g.label} (${picked(g)}/${g.members.length})` : g.label}
-									</SmallButton>
+										{`${g.label} (${picked(g)}/${g.members.length})`}
+									</GroupButton>
 								)}
 							</For>
 						</WrapRow>

@@ -33,6 +33,29 @@ describe("GroupedChipPicker", () => {
 		expect(Array.from(row.querySelectorAll("button"), (b) => b.textContent)).toEqual(["one · Alpha", "a2", "b1"]);
 	});
 
+	it("a group chip reads the same selected or not, so selecting it does not change its width", () => {
+		const [groups, setGroups] = createSignal<string[]>([]);
+		const { getByRole } = render(() => (
+			<GroupedChipPicker
+				groups={GROUPS}
+				selectedGroups={groups()}
+				selectedMembers={["a1"]}
+				onGroupToggle={(k) => setGroups([k])}
+				onMemberToggle={() => {}}
+			/>
+		));
+		const chips = (): (string | null)[] =>
+			Array.from(getByRole("group", { name: "Groups" }).querySelectorAll("button"), (b) => b.textContent);
+		const atRest = chips();
+		expect(atRest).toEqual(["Alpha (1/2)", "Beta (0/1)", "Gamma (0/1)", "Delta (0/2)"]);
+		const beta = getByRole("button", { name: "Beta (0/1)" });
+		beta.click();
+		expect(beta.getAttribute("aria-pressed")).toBe("true");
+		expect(chips()).toEqual(atRest);
+		// jsdom has no layout: the figures keep one width as the count changes.
+		expect(beta.style.getPropertyValue("font-variant-numeric")).toBe("tabular-nums");
+	});
+
 	it("reports group and member presses, and shows the hint with nothing selected", () => {
 		const hits: string[] = [];
 		const { getByText } = render(() => (
@@ -46,7 +69,7 @@ describe("GroupedChipPicker", () => {
 			/>
 		));
 		expect(getByText("Pick a group")).toBeTruthy();
-		getByText("Gamma").click();
+		getByText("Gamma (0/1)").click();
 		expect(hits).toEqual(["g:C"]);
 	});
 
