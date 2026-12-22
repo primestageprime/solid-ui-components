@@ -5,11 +5,12 @@ import { Show, createSignal } from "solid-js";
 import { render } from "solid-js/web";
 import { NavTabs } from "../../src/index";
 import "../../src/styles/global.css";
-import { type BoxSpec, type Feature, BpViewport, shrinkWrap, BpBox, BpRegionGrid, BpSplit, COMPOSED, EVEN_TRACKS, fixed, grow, startPage } from "../page-kit/blueprint";
+import { ForecastingHeader } from "../forecasting/header";
+import { BpGroup, type BoxSpec, type Feature, BpViewport, shrinkWrap, BpBox, BpRegionGrid, BpSplit, COMPOSED, EVEN_TRACKS, fixed, grow, startPage } from "../page-kit/blueprint";
 import type { Search } from "../page-kit/searched";
 import { OPTIONS } from "./demos";
 import { BpLayouts } from "../page-kit/sizes";
-import { ActionsSui, HorizonComposed, HorizonDropdown, RangeShort, BrandComposed, DetailComposed, ItemsComposed } from "./compositions";
+import { HorizonComposed, HorizonDropdown, RangeShort, DetailComposed, ItemsComposed } from "./compositions";
 import { loadGreyTheme } from "../page-kit/greyTheme";
 
 // The live options in the modal render on M3 from a grey seed.
@@ -19,7 +20,7 @@ const search = Object.values(import.meta.glob<Search>("./search.json", { eager: 
 startPage({
   search,
   // Parts Adlai settled: each starts in its box.
-  picks: { horizon: "HorizonPicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", "time range": "DateTimeRange", actions: "TopBarActions" },
+  picks: { "scenario picker": "Picker", chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonPicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", "time range": "DateTimeRange", actions: "TopBarActions" },
   // Old picks that became a SUI component.
   moved: {
     actions: { [COMPOSED]: "TopBarActions" },
@@ -75,21 +76,12 @@ const DAY: Spec = {
   options: OPTIONS.dayContext,
 };
 
+/** M: the app header, SUI's AppTopBar filled once for Forecasting
+ *  (prototypes/forecasting/header.tsx). Its holes keep this page's letters. */
 const TopBar = () => (
-  <>
-    <BpSplit axis="row" size={fixed(56)} label="AppTopBar" corner="top" place="app-header">
-      <BpBox axis="row" id="A" place={{ y: "center" }} inset={{ x: 3 }} name="brand" size={shrinkWrap} cross={fixed(56)} features={[{ kind: "Text", text: "the product name, \"thorcasting\"; no logo yet" }]}
-        parts={[{ part: "TextLabel", role: "the product name." }]}
-        composed={{ demo: BrandComposed, sizing: { w: "hugs", h: "hugs" } }} />
-      <BpBox axis="row" id="K" place={{ y: "center" }} inset={{ x: 3 }} name="company switcher" size={shrinkWrap} cross={fixed(56)}
-        features={[{ kind: "Picker", text: "the companies you belong to; the open one shown, long names ellipsize" }]}
-        options={OPTIONS.companySwitcher} />
-      <BpBox axis="row" id="B" place={{ y: "center" }} name="page nav" size={grow()} cross={fixed(56)} features={[{ kind: "Tabs", text: "the app's pages (~8); extras fold into a ⋯ menu" }]}
-        options={OPTIONS.pageNav} />
-      <BpBox axis="row" id="C" place={{ y: "center" }} name="actions" size={shrinkWrap} cross={fixed(56)} features={[{ kind: "Icon buttons", text: "bell, light/dark switch, settings, account menu" }]}
-        options={[{ part: "TopBarActions", why: "Best pick, the only one: SUI's top bar actions (PR #385, Adlai OK 16:15 PT). Bell, light/dark switch, settings gear, user menu; data and callbacks only; shrink-wraps its buttons.", demo: ActionsSui, sizing: { w: "hugs", h: "hugs" } }]} />
-    </BpSplit>
-  </>
+  <BpGroup id="M" name="app header" part="AppTopBar">
+    <ForecastingHeader page="#timeline" ids={{ brand: "A", company: "K", nav: "B", actions: "C" }} />
+  </BpGroup>
 );
 
 const WidePage = () => (

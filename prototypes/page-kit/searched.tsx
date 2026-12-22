@@ -36,7 +36,8 @@ const newPart = (part: string, summary: string): Option => {
 
 /** The options a section offers: in the search's order, the page's demo for
  *  each part it found (or a "new" stand-in), then the page's other demos.
- *  A part SUI marks deprecated is never offered. A section with no need in
+ *  An option the page marks `best` comes first. A part SUI marks deprecated
+ *  is never offered. A section with no need in
  *  needs.json offers the page's demos as they are, less deprecated parts. */
 export const searchedOptions = (section: string, demos: readonly Option[] | undefined): readonly Option[] | undefined => {
   const current = demos?.filter((o) => !isDeprecated(o.part));
@@ -45,7 +46,8 @@ export const searchedOptions = (section: string, demos: readonly Option[] | unde
   const byPart = new Map((current ?? []).map((o) => [o.part, o]));
   const fromSearch = found.parts.map((f) => byPart.get(f.part) ?? newPart(f.part, f.summary));
   const rest = (current ?? []).filter((o) => !found.parts.some((f) => f.part === o.part));
-  return [...fromSearch, ...rest];
+  const all = [...fromSearch, ...rest];
+  return [...all.filter((o) => o.best), ...all.filter((o) => !o.best)];
 };
 
 /** Where a stored pick goes now: a move the page names, else the successor of

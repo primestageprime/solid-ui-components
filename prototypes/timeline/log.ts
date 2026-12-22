@@ -131,4 +131,6 @@ export const LOG: readonly LogEntry[] = [
     outcome: "Adlai paused phone layouts. The page now lists the sizes it is defined for (tablet, desktop); a phone width shows \"This page isn't ready for phones yet\" and which sizes work. The phone layout stays in the source, unlisted. Put in the shared kit (sizes.tsx) and the skill first." },
   { start: "10:54", end: "11:15", step: "4h. Options from SUI's search, every build",
     outcome: "Adlai saw retired tabs and drop-downs still offered: the option lists were hand-written before NavTabs and Picker landed. Now each section names its need (needs.json); every build fetches SUI staging and reruns SUI's search; a part SUI marks deprecated is never offered (the replaced tabs, drop-downs, OverflowNav and FoldingSegmentedControl are marked, Adlai OK). B = NavTabs, D and K = Picker. The page now imports the shared kit instead of a copy." },
+  { start: "11:13", end: "11:25", step: "4i. Header = SUI AppTopBar",
+    outcome: "Adlai: use AppTopBar. The header is now group M, SUI's AppTopBar filled once for the Forecasting app (prototypes/forecasting/header.tsx, shared with Scenarios); A, K, B, C are its holes. Settled picks start in their boxes; a page can mark its best option." },
 ];

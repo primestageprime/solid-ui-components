@@ -344,6 +344,8 @@ export interface Option {
   readonly why: string;
   readonly demo: Component;
   readonly sizing: Sizing;
+  /** The page's recommended option: offered first, whatever the search's order. */
+  readonly best?: boolean;
   /** The size it takes on the page, when it isn't the section's own: one
    *  component that fills two sections, say. */
   readonly px?: (section: Px) => Px;
