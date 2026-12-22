@@ -99,14 +99,15 @@
   color: var(--sui-segment-selected-ink, var(--sui-on-accent, var(--sui-bg-deep)));
 }
 /* The theme's mark (Material 3's check) is laid out in EVERY segment and shown
-   in the selected one, so a selection moves nothing. */
+   in the selected one, so a selection moves nothing. `inherit`, not `visible`:
+   `visible` shows the mark of a bar whose parent is hidden. */
 .sui-segmented__seg::before {
   content: var(--sui-segment-mark, none);
   font-weight: 800;
   visibility: hidden;
 }
 .sui-segmented__seg--selected::before {
-  visibility: visible;
+  visibility: inherit;
 }
 
 /* Selected — color modifiers (primary maps to accent) */
