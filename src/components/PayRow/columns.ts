@@ -99,6 +99,24 @@ export const HeadsColumn = createRow({
   // (internal/style/touchTarget.css).
   style: { width: "64px", flex: "none", "--sui-touch-left": "8px", "--sui-touch-right": "8px" },
 });
+/** The stacked row's stepper column. The count has a slot of its own, wide
+ *  enough for two 14px digits, so a second digit moves neither − nor +. A
+ *  longer count runs over both sides of the slot and stays centred. */
+export const StackedHeadsColumn = createRow({
+  align: "center",
+  justify: "between",
+  // 24px each for − and +, 4px each side of the 20px slot. The slot takes no
+  // press, so the full 8px reach of each button is free.
+  style: { width: "76px", flex: "none", "--sui-touch-left": "8px", "--sui-touch-right": "8px" },
+});
+export const CountSlot = createRow({ align: "center", justify: "center", style: { width: "20px", flex: "none" } });
+/** A stacked row's plain amount ends where a typed one does: `SliderField`
+ *  keeps 6px after its text. */
+export const PlainFigureSlot = createRow({
+  align: "center",
+  justify: "end",
+  style: { flex: "1 1 auto", "min-width": "0", "padding-right": "6px" },
+});
 /** A row with no stepper (a group) shows its heads as a bare count, and a
  *  row with no typed amount shows a bare figure: each column is only as wide
  *  as its text, so the bar takes the rest (owner, 2026-12-18: "still space to
