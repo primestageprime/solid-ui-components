@@ -58,15 +58,23 @@ const flexOf = (s: Size): JSX.CSSProperties => {
  *  where storage is allowed. */
 export const COMPOSED = "(composed)";
 const PICKS_KEY = "bp-picks";
-const INITIAL_PICKS: Readonly<Record<string, string>> = { horizon: "HorizonPicker", "time range": "DateTimeRange", actions: "TopBarActions" };
+const INITIAL_PICKS: Readonly<Record<string, string>> = { horizon: "HorizonPicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", "time range": "DateTimeRange", actions: "TopBarActions" };
+/** Old pick -> its SUI successor, per section. */
+const MOVED: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  actions: { [COMPOSED]: "TopBarActions" },
+  chart: { FillCashflowScrubChart: "CashflowChartCard" },
+  "horizon (phone)": { "Picker (pending: horizon dropdown)": "DropdownHorizonPicker" },
+};
 const readPicks = (): Readonly<Record<string, string>> => {
   try {
     // A section Adlai has named a component for starts filled with it.
     const stored = localStorage.getItem(PICKS_KEY);
     const saved = stored === null ? {} : (JSON.parse(stored) as Record<string, string>);
-    // A section whose composition became a SUI component moves to it.
-    const { actions: _old, ...rest } = saved;
-    return { ...INITIAL_PICKS, ...(saved.actions === COMPOSED ? rest : saved) };
+    // A pick whose part became (or was renamed to) a SUI component moves to it.
+    const moved = Object.fromEntries(
+      Object.entries(saved).map(([section, part]) => [section, MOVED[section]?.[part] ?? part]),
+    );
+    return { ...INITIAL_PICKS, ...moved };
   } catch {
     return {};
   }
@@ -113,17 +121,86 @@ const showMarks = (on: boolean) => {
 };
 showMarks(marks());
 
-/** The floating switch, bottom right of the page. */
-export const BpMarksToggle: Component = () => (
-  <button
-    class="bp-marks-toggle"
-    aria-pressed={marks()}
-    title={marks() ? "Hide the blueprint and show the components only" : "Show the blueprint"}
-    onClick={() => showMarks(!marks())}
-  >
-    {marks() ? "Blueprint on" : "Blueprint off"}
-  </button>
-);
+/** The viewport wrapper (Adlai 2026-12-22 10:24 PT): a bar above the page
+ *  sets the page's width (so a phone size shows on a desktop) and holds the
+ *  Blueprint switch, out of the page's way. Kept across reloads. */
+const WIDTHS: readonly { label: string; px: number | null }[] = [
+  { label: "Fit", px: null },
+  { label: "1440", px: 1440 },
+  { label: "1280", px: 1280 },
+  { label: "1024", px: 1024 },
+  { label: "768", px: 768 },
+  { label: "Phone 390", px: 390 },
+  { label: "360", px: 360 },
+];
+const readWidth = (): number | null => {
+  const v = Number(localStorage.getItem("bp-width"));
+  return WIDTHS.some((w) => w.px === v) ? v : null;
+};
+const [chosen, setChosen] = createSignal<number | null>(readWidth());
+const chooseWidth = (px: number | null) => {
+  setChosen(px);
+  localStorage.setItem("bp-width", px === null ? "" : String(px));
+};
+const [frameW, setFrameW] = createSignal(window.innerWidth);
+/** The page's width: the chosen width, or the window's on Fit. */
+export const pageWidth = frameW;
+
+/** On a real phone the bar would cost the page its height: it shrinks to one
+ *  small Blueprint switch in the bottom-left corner instead. */
+const [winW, setWinW] = createSignal(window.innerWidth);
+window.addEventListener("resize", () => setWinW(window.innerWidth));
+const onPhone = () => winW() < 600;
+
+export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
+  const ref = (el: HTMLDivElement) => {
+    const ro = new ResizeObserver(([e]) => setFrameW(Math.round(e!.contentRect.width)));
+    ro.observe(el);
+    onCleanup(() => ro.disconnect());
+  };
+  return (
+    <div class="bp-viewport">
+      <Show when={onPhone()}>
+        <button
+          class="bp-marks-chip"
+          aria-pressed={marks()}
+          aria-label={marks() ? "Hide the blueprint" : "Show the blueprint"}
+          onClick={() => showMarks(!marks())}
+        >
+          ◧
+        </button>
+      </Show>
+      <div class="bp-viewbar" role="toolbar" aria-label="Prototype viewport" hidden={onPhone()}>
+        <span class="bp-viewbar-label">Width</span>
+        {WIDTHS.map((w) => (
+          <button class="bp-viewbar-btn" aria-pressed={chosen() === w.px} onClick={() => chooseWidth(w.px)}>
+            {w.label}
+          </button>
+        ))}
+        <span class="bp-viewbar-now">{frameW()}px</span>
+        <span class="bp-viewbar-gap" />
+        <button
+          class="bp-viewbar-btn"
+          aria-pressed={marks()}
+          title={marks() ? "Hide the blueprint and show the components only" : "Show the blueprint"}
+          onClick={() => showMarks(!marks())}
+        >
+          Blueprint {marks() ? "on" : "off"}
+        </button>
+      </div>
+      <div class="bp-stage">
+        <div
+          ref={ref}
+          class="bp-frame"
+          data-phone={frameW() < 600 ? "" : undefined}
+          style={{ width: chosen() === null || onPhone() ? "100%" : `${chosen()}px` }}
+        >
+          {p.children}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 /** True when the key belongs to what has focus: a text field takes digits and
  *  arrows; a tablist, menu, listbox, slider, radio group or grid takes arrows. */

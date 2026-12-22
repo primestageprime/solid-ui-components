@@ -9,7 +9,6 @@ import { FRICTION } from "../friction";
 
 loadTheme("m3-light");
 
-// The published prototype this notebook embeds: set it to your own artifact link.
 const PROTOTYPE = "https://claude.ai/artifact/NPQHzj2X6MjSJVVnhJ6PkS";
 
 type Embed = { render: (el: HTMLElement, call: unknown) => Promise<unknown> };

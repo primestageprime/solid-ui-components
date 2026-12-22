@@ -4,7 +4,7 @@
 /* BESPOKE (pending SUI): blueprint box model. No theme styling on purpose:
    1px lines, square corners, no gaps or padding between boxes. */
 html, body, #root { margin: 0; height: 100%; }
-.bp-page { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bp-paper); color: var(--bp-ink);
+.bp-page { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bp-paper); color: var(--bp-ink);
   font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .bp-split, .bp-grid { position: relative; display: flex; min-width: 0; min-height: 0; }
 .bp-split[data-axis="column"] { flex-direction: column; }
@@ -284,3 +284,68 @@ html, body, #root { margin: 0; height: 100%; }
 .bp-box[data-shrink-wrap] > .bp-content .bp-list { visibility: hidden; }
 .bp-box[data-shrink-wrap] { min-width: 170px; }
 .bp-box[data-shrink-wrap] .bp-name { white-space: nowrap; }
+/* A group: one live component whose former sections are its holes. Marks are
+   absolute, so they never move the component. */
+.bp-group { position: relative; flex: none; z-index: 9; background: var(--sui-surface); color: var(--sui-on-surface); font-family: var(--sui-font-family, system-ui, sans-serif);
+  box-shadow: inset 0 0 0 0.5px var(--bp-ink), 0 0 0 0.5px var(--bp-ink); }
+.bp-hole { position: relative; display: flex; align-items: center; min-width: 0; }
+.bp-hole[data-w="hugs"] { flex: none; }
+.bp-hole[data-w="grows"] { width: 100%; }
+.bp-hole[data-w="grows"] > :first-child { flex: 1 1 0; min-width: 0; }
+.bp-hole { outline: 1px solid color-mix(in srgb, var(--bp-ink) 60%, transparent); outline-offset: 2px; }
+.bp-hole[data-scope="this app only"] { outline-style: dashed; }
+.bp-hole-tag, .bp-group-tag { position: absolute; font: 9px/11px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bp-ink); white-space: nowrap; pointer-events: none; }
+.bp-hole-tag { top: 100%; left: -2px; margin-top: 3px; }
+.bp-group-tag { top: 1px; right: 6px; }
+.bp-hole-tag b { color: var(--bp-paper); background: var(--bp-ink); padding: 0 3px; }
+:root[data-bp-marks="off"] .bp-hole { outline: none; }
+:root[data-bp-marks="off"] :is(.bp-hole-tag, .bp-group-tag) { display: none; }
+:root[data-bp-marks="off"] .bp-group { box-shadow: none; }
+/* Phone: boxes start their text higher (the page's width, from BpViewport). */
+.bp-frame[data-phone] .bp-box > .bp-content { top: 16px; }
+.bp-frame[data-phone] .bp-box > .bp-content .bp-list { margin-top: 3px; }
+.bp-frame[data-phone] .bp-box[data-shrink-wrap] { min-width: 110px; }
+/* On a real phone the section view takes the window. */
+@media (max-width: 600px) {
+  .bp-modal { width: 100vw; height: 100%; padding: 10px; }
+  .bp-modal .bp-close2 { min-width: 44px; min-height: 44px; }
+}
+/* On a phone a short bar shows its name only; a tap shows the rest. */
+@container (max-height: 90px) {
+  .bp-frame[data-phone] .bp-box > .bp-content .bp-list { display: none; }
+  .bp-frame[data-phone] .bp-box > .bp-content .bp-name { white-space: nowrap; }
+}
+/* A box too narrow for sentences keeps its width rule and list readable. */
+@container (max-width: 120px) {
+  .bp-content { left: 18px; right: 4px; }
+  .bp-list { padding-left: 0; list-style: none; font-size: 10px; }
+}
+/* Touch: which option is in a box, or how many it has. */
+.bp-count { position: absolute; top: 0; right: 0; z-index: 5; padding: 0 4px; font: 700 10px/16px ui-monospace, monospace; color: var(--bp-paper); background: var(--bp-ink); pointer-events: none; }
+:root[data-bp-marks="off"] .bp-count { display: none; }
+/* Phone: the chip carries the option count; names of the header's holes don't fit. */
+.bp-frame[data-phone] .bp-box > .bp-fit-tag, .bp-frame[data-phone] .bp-group-tag { display: none; }
+.bp-frame[data-phone] .bp-hole-tag { font-size: 0; }
+.bp-frame[data-phone] .bp-hole-tag b { font-size: 9px; }
+@media (max-width: 600px) {
+  .bp-mhead .bp-fit-tag { display: none; }
+  .bp-mhead .bp-use { white-space: nowrap; min-height: 44px; padding: 0 14px; }
+  .bp-mtitle { white-space: nowrap; }
+  .bp-thumb { min-width: 72px; }
+}
+/* The viewport wrapper: a width bar above a frame that holds the page. */
+.bp-viewport { position: fixed; inset: 0; display: flex; flex-direction: column; background: color-mix(in srgb, var(--bp-paper) 70%, #000); }
+.bp-viewbar { flex: none; display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; box-sizing: border-box;
+  background: var(--bp-paper); color: var(--bp-ink); border-bottom: 1px solid var(--bp-ink); font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.bp-viewbar[hidden] { display: none; }
+.bp-viewbar-label { opacity: .7; margin-right: 4px; }
+.bp-viewbar-now { opacity: .7; margin-left: 8px; }
+.bp-viewbar-gap { flex: 1 1 auto; }
+.bp-viewbar-btn { padding: 4px 8px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.bp-viewbar-btn:hover { background: var(--bp-tint); }
+.bp-viewbar-btn[aria-pressed="true"] { background: var(--bp-ink); color: var(--bp-paper); }
+.bp-stage { flex: 1 1 0; min-height: 0; overflow-x: auto; display: flex; justify-content: center; }
+.bp-frame { position: relative; flex: none; height: 100%; overflow: hidden; box-shadow: 0 0 0 1px var(--bp-ink); }
+.bp-marks-chip { position: fixed; left: 6px; bottom: 6px; z-index: 40; width: 24px; height: 24px; padding: 0; border: 0; font-size: 14px; line-height: 24px;
+  color: var(--bp-paper); background: var(--bp-ink); opacity: .7; cursor: pointer; }
+.bp-marks-chip[aria-pressed="false"] { color: var(--bp-ink); background: var(--bp-paper); box-shadow: inset 0 0 0 1px var(--bp-ink); }

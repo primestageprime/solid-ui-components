@@ -1,17 +1,67 @@
 // Timeline prototype, level 0: the blueprint box model. Raw boxes tile the
 // window; each states its sizing (width on top, height on the left), shows
 // a scrollbar only if it scrolls, and lists what it will hold.
+import { Show, createSignal } from "solid-js";
 import { render } from "solid-js/web";
-import { shrinkWrap, BpMarksToggle, BpBox, BpRegionGrid, BpSplit, fixed, grow } from "./blueprint";
+import { NavTabs } from "../../src/index";
+import "../../src/styles/global.css";
+import { type BoxSpec, type Feature, BpViewport, pageWidth, shrinkWrap, BpBox, BpRegionGrid, BpSplit, fixed, grow } from "./blueprint";
 import { OPTIONS } from "./demos";
-import { ActionsSui, HorizonComposed, BrandComposed, DetailComposed, ItemsComposed } from "./compositions";
+import { ActionsSui, HorizonComposed, HorizonDropdown, RangeShort, BrandComposed, DetailComposed, ItemsComposed } from "./compositions";
 import { loadGreyTheme } from "./greyTheme";
 
 // The live options in the modal render on M3 from a grey seed.
 loadGreyTheme();
 
-const Page = () => (
-  <div class="bp-page">
+
+type Spec = Omit<BoxSpec, "size">;
+
+// G, H, I: shared by the wide grid and the phone's tabbed bottom panel.
+const ITEMS: Spec = {
+  id: "G", name: "items",
+  composed: { demo: ItemsComposed, sizing: { w: "grows", h: "grows" } },
+  overflow: "scrolls",
+  features: [
+    { kind: "Header", text: "fired/total count for the focused day, Show all toggle, filter box (shown when the list overflows)." },
+    { kind: "Grouped list", text: "items by bucket (Revenue, Payroll, Overhead…), ~5–60 items, no pagination." },
+    { kind: "Card", text: "item name, scenario dots it belongs to, fired-today mark; click selects it." },
+  ],
+  parts: [
+    { part: "GroupedBucketQueue", role: "the grouped, collapsible, selectable list with per-group counts (closest cousin on its own)." },
+    { part: "CountChip", role: "the fired/total count in the header." },
+    { part: "Toggle", role: "Show all." },
+    { part: "QuickFilter", role: "the filter box over the list." },
+    { part: "ScenarioGlyph", role: "the scenario dots on each card." },
+  ],
+};
+const DETAIL: Spec = {
+  id: "H", name: "item detail",
+  composed: { demo: DetailComposed, sizing: { w: "grows", h: "grows" } },
+  overflow: "scrolls",
+  features: [
+    { kind: "Rule", text: "when it fires, in plain words; each clause lights its fact in day context on hover." },
+    { kind: "Effect", text: "amount and party, e.g. “−$18,500 → Staff”; which scenarios include it." },
+    { kind: "Table", text: "fire dates. Columns: date, amount. ~12–60 rows a year, no pagination or filter; click a row to jump." },
+  ],
+  parts: [
+    { part: "HighlightBody + Tooltip", role: "the rule sentence with hoverable clauses." },
+    { part: "DTable", role: "effect and party, scenario membership." },
+    { part: "ScenarioBadge", role: "names the scenarios that include the item." },
+    { part: "SelectableTable", role: "the fire dates; the focused one selected, a row click jumps." },
+  ],
+  missing: "a two-way hover link between a rule clause and a fact in another panel",
+};
+const DAY: Spec = {
+  id: "I", name: "day context",
+  overflow: "scrolls",
+  features: [
+    { kind: "Key/value list", text: "~8 facts: date, day of month and week, week parity, money in and out, balance, band range." },
+  ],
+  options: OPTIONS.dayContext,
+};
+
+const TopBar = () => (
+  <>
     <BpSplit axis="row" size={fixed(56)} label="AppTopBar" corner="top">
       <BpBox axis="row" id="A" place={{ y: "center" }} inset={{ x: 3 }} name="brand" size={shrinkWrap} cross={fixed(56)} features={[{ kind: "Text", text: "the product name, \"thorcasting\"; no logo yet" }]}
         parts={[{ part: "TextLabel", role: "the product name." }]}
@@ -24,6 +74,12 @@ const Page = () => (
       <BpBox axis="row" id="C" place={{ y: "center" }} name="actions" size={shrinkWrap} cross={fixed(56)} features={[{ kind: "Icon buttons", text: "bell, light/dark switch, settings, account menu" }]}
         options={[{ part: "TopBarActions", why: "Best pick, the only one: SUI's top bar actions (PR #385, Adlai OK 16:15 PT). Bell, light/dark switch, settings gear, user menu; data and callbacks only; shrink-wraps its buttons.", demo: ActionsSui, sizing: { w: "hugs", h: "hugs" } }]} />
     </BpSplit>
+  </>
+);
+
+const WidePage = () => (
+  <div class="bp-page">
+    <TopBar />
     <BpSplit axis="row" size={fixed(48)} label="SubHeader" corner="top">
       <BpBox axis="row" id="D" place={{ y: "center" }} inset={{ x: 3 }} name="scenario picker" size={shrinkWrap} cross={fixed(48)} features={[{ kind: "Dropdown", text: "2–10 scenarios, colour dot each; picks the one scenario shown" }]}
         options={OPTIONS.scenarioPicker} />
@@ -49,52 +105,74 @@ const Page = () => (
       />
       <BpRegionGrid
         size={grow(1.618)}
-        side={{
-          id: "G", name: "items",
-          composed: { demo: ItemsComposed, sizing: { w: "grows", h: "grows" } },
-          overflow: "scrolls",
-          features: [
-            { kind: "Header", text: "fired/total count for the focused day, Show all toggle, filter box (shown when the list overflows)." },
-            { kind: "Grouped list", text: "items by bucket (Revenue, Payroll, Overhead…), ~5–60 items, no pagination." },
-            { kind: "Card", text: "item name, scenario dots it belongs to, fired-today mark; click selects it." },
-          ],
-          parts: [
-            { part: "GroupedBucketQueue", role: "the grouped, collapsible, selectable list with per-group counts (closest cousin on its own)." },
-            { part: "CountChip", role: "the fired/total count in the header." },
-            { part: "Toggle", role: "Show all." },
-            { part: "QuickFilter", role: "the filter box over the list." },
-            { part: "ScenarioGlyph", role: "the scenario dots on each card." },
-          ],
-        }}
-        main={{
-          id: "H", name: "item detail",
-          composed: { demo: DetailComposed, sizing: { w: "grows", h: "grows" } },
-          overflow: "scrolls",
-          features: [
-            { kind: "Rule", text: "when it fires, in plain words; each clause lights its fact in day context on hover." },
-            { kind: "Effect", text: "amount and party, e.g. “−$18,500 → Staff”; which scenarios include it." },
-            { kind: "Table", text: "fire dates. Columns: date, amount. ~12–60 rows a year, no pagination or filter; click a row to jump." },
-          ],
-          parts: [
-            { part: "HighlightBody + Tooltip", role: "the rule sentence with hoverable clauses." },
-            { part: "DTable", role: "effect and party, scenario membership." },
-            { part: "ScenarioBadge", role: "names the scenarios that include the item." },
-            { part: "SelectableTable", role: "the fire dates; the focused one selected, a row click jumps." },
-          ],
-          missing: "a two-way hover link between a rule clause and a fact in another panel",
-        }}
-        aside={{
-          id: "I", name: "day context",
-          overflow: "scrolls",
-          features: [
-            { kind: "Key/value list", text: "~8 facts: date, day of month and week, week parity, money in and out, balance, band range." },
-          ],
-          options: OPTIONS.dayContext,
-        }}
+        side={ITEMS}
+        main={DETAIL}
+        aside={DAY}
       />
     </BpSplit>
-    <BpMarksToggle />
   </div>
+);
+
+// The phone (Adlai 2026-12-21 18:35 PT): same sections and letters, nothing
+// scrolls. Row 1 is the shared top bar at phone width; D, E (a dropdown) and J
+// share row 2; F over L (tabs) over the open one of G, H, I.
+type PanelId = "items" | "detail" | "day";
+const PANELS: readonly { id: PanelId; label: string; spec: Spec }[] = [
+  { id: "items", label: "Items", spec: ITEMS },
+  { id: "detail", label: "Detail", spec: DETAIL },
+  { id: "day", label: "Day", spec: DAY },
+];
+const [panel, setPanel] = createSignal<PanelId>("items");
+const PanelTabs = () => (
+  <NavTabs to="panels" label="Panel" items={PANELS.map((p) => ({ id: p.id, label: p.label }))} current={panel()} onOpen={(id) => setPanel(id as PanelId)} />
+);
+
+/** On the phone nothing scrolls: each list says what it does with rows that don't fit. */
+const PHONE_FIT: Readonly<Record<PanelId, Feature>> = {
+  items: { kind: "No scroll", text: "groups stay folded; the open one shows the rows that fit, then a \"+N more\" row." },
+  detail: { kind: "No scroll", text: "the fire dates table pages: as many rows as fit, with a \"1–8 of 26\" pager." },
+  day: { kind: "No scroll", text: "~7 facts, they fit." },
+};
+const phoneSpec = (id: PanelId): Spec => {
+  const spec = PANELS.find((p) => p.id === id)!.spec;
+  return { ...spec, overflow: "fits", features: [PHONE_FIT[id], ...(spec.features ?? [])] };
+};
+
+const PhonePage = () => (
+  <div class="bp-page">
+    <TopBar />
+    <BpSplit axis="row" size={fixed(48)} label="SubHeader · phone" corner="top">
+      <BpBox axis="row" id="D" place={{ y: "center" }} inset={{ x: 1 }} name="scenario picker" size={shrinkWrap} cross={fixed(48)} features={[{ kind: "Dropdown", text: "2–10 scenarios, colour dot each" }]}
+        options={OPTIONS.scenarioPicker} />
+      <BpBox axis="row" id="E" place={{ y: "center" }} inset={{ x: 1 }} name="horizon (phone)" size={shrinkWrap} cross={fixed(48)}
+        features={[{ kind: "Dropdown (phone)", text: "3m / 6m / 1y / 2y" }]}
+        options={[{ part: "DropdownHorizonPicker", why: "Best pick, the only one: SUI's horizon dropdown (Adlai OK). Lengths curried in; value + onChange only; never changes width.", demo: HorizonDropdown, sizing: { w: "hugs", h: "hugs" } }]} />
+      <BpBox axis="row" id="J" place={{ x: "center", y: "center" }} name="time range (phone)" size={grow()} cross={fixed(48)}
+        features={[{ kind: "Text", text: "the dates the horizon covers, short, in the room left beside D and E" }]}
+        options={[{ part: "ShortDateRange", why: "Best pick: SUI's short date range (Adlai OK), one line, 89–144px; reads the full dates to a screen reader.", demo: RangeShort, sizing: { w: "hugs", h: "hugs" } }, ...OPTIONS.timeRange]} />
+    </BpSplit>
+    <BpSplit axis="column" size={grow()} label="FillColumn" corner="top">
+      <BpBox axis="column" id="F" name="chart" size={grow(1)}
+        features={[{ kind: "Chart card", text: "cash balance over the horizon, scrub window, markers and day strip; same as wide" }]}
+        options={OPTIONS.chart} />
+      <BpBox axis="column" id="L" name="panel tabs" size={fixed(40)}
+        features={[{ kind: "Tabs", text: "Items | Detail | Day; switch the panel below. Tapping an item opens Detail." }]}
+        options={[{ part: "NavTabs", why: "Best pick: SUI's NavTabs in panels mode; the theme sets its look.", demo: PanelTabs, sizing: { w: "grows", h: "hugs" } }]} />
+      <Show when={panel()} keyed>
+        {(id) => <BpBox axis="column" {...phoneSpec(id)} size={grow(1.618)} />}
+      </Show>
+    </BpSplit>
+  </div>
+);
+
+/** Below 600px wide the page takes its phone layout. */
+const PHONE_MAX = 600;
+const Page = () => (
+  <BpViewport>
+    <Show when={pageWidth() < PHONE_MAX} fallback={<WidePage />}>
+      <PhonePage />
+    </Show>
+  </BpViewport>
 );
 
 render(() => <Page />, document.getElementById("root")!);

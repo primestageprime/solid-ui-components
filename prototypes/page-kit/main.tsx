@@ -4,8 +4,9 @@
 // what it will hold. Nothing on this page scrolls. I and K hold the open
 // builder tab's content: Payroll first, the other tabs later (Adlai 17:05 PT).
 import { render } from "solid-js/web";
-import { BpBox, BpMarksToggle, BpRegionGrid, BpSplit, fixed, grow, shrinkWrap } from "./blueprint";
+import { BpBox, BpViewport, BpRegionGrid, BpSplit, fixed, grow, shrinkWrap } from "./blueprint";
 import { loadGreyTheme } from "./greyTheme";
+import "../../src/styles/global.css";
 
 loadGreyTheme();
 
@@ -69,8 +70,9 @@ const Page = () => (
           ]} />
       )}
     />
-    <BpMarksToggle />
   </div>
 );
 
-render(() => <Page />, document.getElementById("root")!);
+// The width bar and Blueprint switch wrap the page; a page with a phone
+// layout switches on `pageWidth() < PHONE_MAX` (see prototypes/timeline).
+render(() => <BpViewport><Page /></BpViewport>, document.getElementById("root")!);

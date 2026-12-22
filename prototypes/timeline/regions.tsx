@@ -9,7 +9,6 @@ import {
   DTable,
   EllipsizedSubtleDropdown,
   ScrollFillColumn,
-  TimeChartStack,
 } from "../../src/index";
 import {
   BUCKETS,
@@ -26,7 +25,7 @@ import {
 } from "./model";
 import { act, timeline } from "./timelineStore";
 import { Stub } from "./stub";
-import { FillCashflowScrubChart } from "../../src/index";
+import { CashflowChartCard } from "../../src/index";
 
 const cells = () => CELLS[timeline().scenario];
 const cell = () => cells()[timeline().day]!;
@@ -48,23 +47,13 @@ export const TimelineChart: Component = () => {
     return it ? fireIndices(it).map((index) => ({ index, variant: "rule", selected: index === timeline().day })) : [];
   });
   return (
-    <TimeChartStack
-      charts={[
-        {
-          id: "cash",
-          title: "Cash flow",
-          body: (lock) => (
-            <FillCashflowScrubChart
-              cells={cells()}
-              selected={timeline().day}
-              onScrub={(i) => act.focusDay(i)}
-              markers={markers()}
-              onMarkerClick={(i) => act.focusDay(i)}
-              plotLock={lock}
-            />
-          ),
-        },
-      ]}
+    <CashflowChartCard
+      cells={cells()}
+      datasetId={timeline().scenario}
+      selected={timeline().day}
+      onScrub={(i) => act.focusDay(i)}
+      markers={markers()}
+      onMarkerClick={(i) => act.focusDay(i)}
     />
   );
 };

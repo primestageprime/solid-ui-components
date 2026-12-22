@@ -23,7 +23,7 @@ The starter kit is `prototypes/page-kit/`. The first run of this workflow (the T
 - **Gap**: nothing in SUI fits, so the part is composed from SUI atomics; name what SUI lacks.
 
 ## Step 0. Start
-Copy `prototypes/page-kit/` to `prototypes/<page>/`. Keep `blueprint.tsx`/`.css` (the box model, rules, option strip, modal, Blueprint switch; region grid tracks are data and each region is drawn by the page, so it can hold a split), `greyTheme.ts`, `themeOverrides.ts`, `store.ts`, `vite.config.ts` and `notebook/`. `main.tsx` is an example blueprint to replace. `prototypes/timeline/` is a finished run to crib options and compositions from.
+Copy `prototypes/page-kit/` to `prototypes/<page>/`. Keep `blueprint.tsx`/`.css` (the box model, rules, option strip, modal, the `BpViewport` wrapper with its width bar and Blueprint switch; region grid tracks are data and each region is drawn by the page, so it can hold a split), `greyTheme.ts`, `themeOverrides.ts`, `store.ts`, `vite.config.ts` and `notebook/`. `main.tsx` is an example blueprint to replace. `prototypes/timeline/` is a finished run to crib options and compositions from.
 Open the **notebook** now: `TARGET=notebook npx vite build` writes `dist-notebook/`; publish it as a claude.ai artifact. It shows the run log (`log.ts`: timestamp when each step starts, plus its outcome, so runs get faster) and the friction list (`friction.ts`). Run meta never goes in the prototype. The prototype comes at step 2, when there is something to show.
 For a rebuild of an existing page, first list what already exists: the current page in the app, earlier prototypes of it, and decisions already made about it (project notes, CLAUDE.md rules). Bring them into the framing instead of asking again.
 Use sample data only, bound to the prototype store with pure reducers. Keep each step's build so stepping back is one re-upload.
@@ -64,13 +64,14 @@ Approving a process is not approving a build. It should become rare for SUI to l
 
 ## Step 5. Review
 - Click through the whole page in the prototype to check its behaviour.
-- The floating "Blueprint" switch (bottom right) hides every blueprint mark so the page shows as its components only.
+- Wrap the page in `BpViewport`. Its bar sets the page width (Fit, 1440 ... Phone 390, 360), so every layout can be checked on a desktop; a page switches layouts on `pageWidth()`, never the window. Its Blueprint switch hides every blueprint mark so the page shows as its components only. On a real phone the bar hides and a small ◧ switch stays in the bottom-left corner.
 - Visual QA in every theme: selecting something must not change its size or its neighbours' (wait about 250 ms after each click); no component leaves unfilled space.
 
 ## Step 6. Port
 Slots pass only data and callbacks, so porting means copying the wiring into the app and binding real data and actions; it should take minutes. Anything the app still assembles from SUI parts itself (a page-built control cluster, say) is a missing curried component: it becomes a step-4 kind 3 change, not app code.
 
 ## Rules
+- A change the user asks for to how the blueprint, its tooling or this workflow works (not to one page's design) goes into the shared kit (`prototypes/page-kit/`) and this skill, as well as the page it was asked on (Adlai, 2026-12-22).
 - Strict on structure (components, elements, layout), loose on pixels: take the nearest system step. No per-screen style tweaks.
 - Read the user's words literally; when a request could mean moving a section or moving its content, ask or pick the reading that keeps letters in place.
 - UI work on SUI or the app runs on the user's machine with a live localhost view. The only exception is a prototype that lives entirely in a Claude artifact.

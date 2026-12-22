@@ -6,7 +6,8 @@ skill (`.claude/skills/sui-page-design/`).
 - `blueprint.tsx`, `blueprint.css`: the blueprint box model (BpSplit, BpBox,
   BpRegionGrid with its tracks as data; each region is drawn by the page, so
   it can hold a split), size rules, section letters, option strip, section
-  modal and the floating Blueprint switch. Bespoke until SUI has layout parts
+  modal, and `BpViewport`: a width bar (a phone size shows on a desktop;
+  layouts switch on `pageWidth()`) with the Blueprint switch. Bespoke until SUI has layout parts
   that draw themselves as a blueprint.
 - `greyTheme.ts`, `themeOverrides.ts`: the grey M3 theme and the page's theme
   token overrides (data only).

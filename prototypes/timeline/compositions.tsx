@@ -21,6 +21,8 @@ import {
   ScrollFillColumn,
   DateTimeRange,
   HorizonPicker,
+  DropdownHorizonPicker,
+  ShortDateRange,
   type HorizonDays,
   TextBody,
   TextLabel,
@@ -68,11 +70,17 @@ export const ActionsSui: Component = () => (
 const [horizon, setHorizon] = createSignal<HorizonDays>(365);
 export const HorizonComposed: Component = () => <HorizonPicker value={horizon()} onChange={setHorizon} />;
 
+/** horizon on the phone: SUI's DropdownHorizonPicker (Adlai OK, staging ac78add). */
+export const HorizonDropdown: Component = () => <DropdownHorizonPicker value={horizon()} onChange={setHorizon} />;
+
 /** range: the dates the horizon covers, from the forecast's first day. */
 const RANGE_START = new Date("2027-01-01T00:00:00Z");
 const DAY_MS = 86_400_000;
 const rangeEnd = (): Date => new Date(RANGE_START.getTime() + (horizon() - 1) * DAY_MS);
 /** time range: SUI's DateTimeRange in date mode, the horizon's span. */
+/** time range on the phone: SUI's ShortDateRange (Adlai OK, staging 441891f). */
+export const RangeShort: Component = () => <ShortDateRange start={RANGE_START} end={rangeEnd()} />;
+
 export const RangeIso: Component = () => (
   <DateTimeRange start={RANGE_START.toISOString()} end={rangeEnd().toISOString()} mode="date" />
 );

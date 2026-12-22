@@ -106,7 +106,7 @@ export const OPTIONS = {
     { part: "CompactDropdown", sizing: { w: "hugs", h: "hugs" }, why: "Close cousin: always framed and small; no ellipsis for long names.", demo: companyDropdown(CompactDropdown) },
   ],
   chart: [
-    { part: "FillCashflowScrubChart", sizing: { w: "grows", h: "grows" }, why: "Best pick, the only one: balance line, scrub window, rule markers and day filmstrip, in a TimeChartStack. Drag it, click a marker.", demo: TimelineChart },
+    { part: "CashflowChartCard", sizing: { w: "grows", h: "grows" }, why: "Best pick, the only one: the cash flow card with its own title, y-axis split button, lock dialog and full screen; balance line, scrub window, rule markers and day filmstrip. Drag it, click a marker.", demo: TimelineChart },
   ],
   dayContext: [
     { part: "DTable", sizing: { w: "grows", h: "hugs" }, why: "Best pick: the key/value DataList, one row a fact.", demo: DayRegion },

@@ -3,10 +3,13 @@
 // says how it sizes on each axis and whether it scrolls, so a glance tells
 // how the sections move and resize. Mirrors the SUI layout parts the page
 // will use (PageShell, FillColumn/HalfFillColumn, RegionGrid).
-import { type Component, type JSX, Show, createSignal, onCleanup, onMount } from "solid-js";
+import { type Component, type JSX, Show, createContext, createSignal, onCleanup, onMount, useContext } from "solid-js";
 import { Dynamic, Portal } from "solid-js/web";
 import { type RegionArrangement, arrangementAt } from "../../src/index";
 import "./blueprint.css";
+
+/** A finger can't hover: a tap opens the section, and no hover card shows. */
+const canHover = window.matchMedia("(hover: hover)").matches;
 
 /** How a box sizes along one axis. */
 export type Size =
@@ -58,13 +61,15 @@ const flexOf = (s: Size): JSX.CSSProperties => {
  *  where storage is allowed. */
 export const COMPOSED = "(composed)";
 const PICKS_KEY = "bp-picks";
+/** Options that took a new part's name; a stored pick follows it. */
+const RENAMED: Readonly<Record<string, string>> = { FixedAxisFramedCashflowScrubChart: "UpperFixedAxisFramedCashflowScrubChart" };
 const INITIAL_PICKS: Readonly<Record<string, string>> = {};
 const readPicks = (): Readonly<Record<string, string>> => {
   try {
     // A section with an agreed component starts filled with it.
     const stored = localStorage.getItem(PICKS_KEY);
     const saved = stored === null ? {} : (JSON.parse(stored) as Record<string, string>);
-    return { ...INITIAL_PICKS, ...saved };
+    return { ...INITIAL_PICKS, ...Object.fromEntries(Object.entries(saved).map(([k, v]) => [k, RENAMED[v] ?? v])) };
   } catch {
     return {};
   }
@@ -81,6 +86,9 @@ const choose = (section: string, part: string | null): void => {
   }
 };
 
+/** The option picked for a section, by the section's name. */
+export const pickOf = (section: string): string | undefined => picks()[section];
+
 /** The component a section's pick names, if it still exists. */
 const pickedOf = (b: BoxSpec): { part: string; render: Component; sizing: Sizing } | null => {
   const part = picks()[b.name];
@@ -90,10 +98,11 @@ const pickedOf = (b: BoxSpec): { part: string; render: Component; sizing: Sizing
   return o ? { part: o.part, render: o.demo, sizing: o.sizing } : null;
 };
 
-/** A section's candidates in order: its options, then its composition. */
+/** A section's candidates, best first: its composition when it has one (no
+ *  single component fits, so the rest are close cousins), then its options. */
 const candidatesOf = (b: BoxSpec): readonly string[] => [
-  ...(b.options ?? []).map((o) => o.part),
   ...(b.composed ? [COMPOSED] : []),
+  ...(b.options ?? []).map((o) => o.part),
 ];
 
 /** The strip in a box's top-right corner: the section's name (opens it),
@@ -111,17 +120,102 @@ const showMarks = (on: boolean) => {
 };
 showMarks(marks());
 
-/** The floating switch, bottom right of the page. */
+/** The floating switch, bottom right of the page. Prefer BpViewport, which
+ *  holds this switch in its bar; keep this only for a page without one. */
 export const BpMarksToggle: Component = () => (
   <button
     class="bp-marks-toggle"
     aria-pressed={marks()}
+    aria-label="Blueprint"
     title={marks() ? "Hide the blueprint and show the components only" : "Show the blueprint"}
     onClick={() => showMarks(!marks())}
   >
-    {marks() ? "Blueprint on" : "Blueprint off"}
+    {canHover ? (marks() ? "Blueprint on" : "Blueprint off") : "◧"}
   </button>
 );
+
+/** The viewport wrapper (Adlai 2026-12-22): a bar above the page sets the
+ *  page's width, so a phone size shows on a desktop, and holds the Blueprint
+ *  switch out of the page's way. On a real phone the bar would cost the page
+ *  its height, so it shrinks to one small switch in the bottom-left corner.
+ *  Both settings are kept across reloads. A page reads its width from
+ *  `pageWidth()`, never from the window. */
+const WIDTHS: readonly { label: string; px: number | null }[] = [
+  { label: "Fit", px: null },
+  { label: "1440", px: 1440 },
+  { label: "1280", px: 1280 },
+  { label: "1024", px: 1024 },
+  { label: "768", px: 768 },
+  { label: "Phone 390", px: 390 },
+  { label: "360", px: 360 },
+];
+const readWidth = (): number | null => {
+  const v = Number(localStorage.getItem("bp-width"));
+  return WIDTHS.some((w) => w.px === v) ? v : null;
+};
+const [chosenWidth, setChosenWidth] = createSignal<number | null>(readWidth());
+const chooseWidth = (px: number | null) => {
+  setChosenWidth(px);
+  localStorage.setItem("bp-width", px === null ? "" : String(px));
+};
+const [frameW, setFrameW] = createSignal(window.innerWidth);
+/** The page's width: the chosen width, or the window's on Fit. */
+export const pageWidth = frameW;
+/** The width below which a page takes its phone layout. */
+export const PHONE_MAX = 600;
+const [winW, setWinW] = createSignal(window.innerWidth);
+window.addEventListener("resize", () => setWinW(window.innerWidth));
+const onPhone = () => winW() < PHONE_MAX;
+
+export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
+  const ref = (el: HTMLDivElement) => {
+    const ro = new ResizeObserver(([e]) => setFrameW(Math.round(e!.contentRect.width)));
+    ro.observe(el);
+    onCleanup(() => ro.disconnect());
+  };
+  return (
+    <div class="bp-viewport">
+      <Show when={onPhone()}>
+        <button
+          class="bp-marks-chip"
+          aria-pressed={marks()}
+          aria-label={marks() ? "Hide the blueprint" : "Show the blueprint"}
+          onClick={() => showMarks(!marks())}
+        >
+          ◧
+        </button>
+      </Show>
+      <div class="bp-viewbar" role="toolbar" aria-label="Prototype viewport" hidden={onPhone()}>
+        <span class="bp-viewbar-label">Width</span>
+        {WIDTHS.map((w) => (
+          <button class="bp-viewbar-btn" aria-pressed={chosenWidth() === w.px} onClick={() => chooseWidth(w.px)}>
+            {w.label}
+          </button>
+        ))}
+        <span class="bp-viewbar-now">{frameW()}px</span>
+        <span class="bp-viewbar-gap" />
+        <button
+          class="bp-viewbar-btn"
+          aria-pressed={marks()}
+          title={marks() ? "Hide the blueprint and show the components only" : "Show the blueprint"}
+          onClick={() => showMarks(!marks())}
+        >
+          Blueprint {marks() ? "on" : "off"}
+        </button>
+      </div>
+      <div class="bp-stage">
+        <div
+          ref={ref}
+          class="bp-frame"
+          data-phone={frameW() < PHONE_MAX ? "" : undefined}
+          style={{ width: chosenWidth() === null || onPhone() ? "100%" : `${chosenWidth()}px` }}
+        >
+          {p.children}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 /** True when the key belongs to what has focus: a text field takes digits and
  *  arrows; a tablist, menu, listbox, slider, radio group or grid takes arrows. */
@@ -159,6 +253,9 @@ const PickStrip: Component<{ spec: BoxSpec; onOpen: (e: MouseEvent) => void }> =
   };
   window.addEventListener("keydown", onKey);
   onCleanup(() => window.removeEventListener("keydown", onKey));
+  // A finger gets a mark that says which option is in, or how many there are.
+  // It takes no tap: with the blueprint on, the whole box opens its options.
+  if (!canHover) return <span class="bp-count">{at() === 0 ? `${frames().length - 1} ▸` : `${at()} ▸`}</span>;
   return (
     <div
       class="bp-strip"
@@ -214,6 +311,11 @@ export const PLACE_DEFAULT: Place = { x: "start", y: "start" };
 const flexPos: Record<Pos, string> = { start: "flex-start", center: "center", end: "flex-end" };
 const placeWords = (pl: Place): string => `placed x: ${pl.x}, y: ${pl.y}`;
 
+/** Whether a render is the one on the page, or a sample in a section's modal.
+ *  What the page's components share (one time axis) a sample must not join. */
+const OnPage = createContext(false);
+export const useOnPage = (): boolean => useContext(OnPage);
+
 const Live: Component<{ render: Component; sizing: Sizing; place: Place }> = (p) => (
   <div class="bp-slot" style={{ "align-items": flexPos[p.place.x], "justify-content": flexPos[p.place.y] }}>
     <div class="bp-wrap" data-w={p.sizing.w} data-h={p.sizing.h} title={`${sizingWords(p.sizing)} · ${placeWords(p.place)}`}>
@@ -229,7 +331,11 @@ export interface Option {
   readonly why: string;
   readonly demo: Component;
   readonly sizing: Sizing;
+  /** The size it takes on the page, when it isn't the section's own: one
+   *  component that fills two sections, say. */
+  readonly px?: (section: Px) => Px;
 }
+interface Px { readonly w: number; readonly h: number }
 
 /** What SUI has for a section: a complete component, parts to compose one
  *  from (maybe plus an atomic to build), or nothing. */
@@ -239,7 +345,7 @@ export type Fit =
   | { readonly kind: "build" };
 
 export const fitOf = (b: BoxSpec): Fit | null =>
-  b.options?.length
+  b.options?.length && !b.composed
     ? { kind: "component", options: b.options.length }
     : b.parts?.length
       ? { kind: "compose", parts: b.parts.length, build: b.missing !== undefined }
@@ -281,6 +387,7 @@ export type SpaceStep = 1 | 2 | 3 | 4 | 5 | 6;
 const space = (n?: SpaceStep): string => (n === undefined ? "0" : `var(--sui-space-${n})`);
 
 export const placeOf = (b: { place?: Partial<Place> }): Place => ({ ...PLACE_DEFAULT, ...b.place });
+
 
 export interface BoxSpec {
   /** The section's letter, so it can be named in conversation ("split C 1:2"). */
@@ -373,7 +480,7 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (p) => {
       data-active={active() === p.name ? "" : undefined}
       onPointerDown={() => setActive(p.name)}
       onMouseEnter={(e) => {
-        if (marks() && !pinned() && !picked()) enter(e);
+        if (canHover && marks() && !pinned() && !picked()) enter(e);
       }}
       onMouseLeave={(e) => {
         if (e.shiftKey) setPinned(true);
@@ -382,7 +489,9 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (p) => {
       ref={box}
       data-picked={picked() ? "" : undefined}
       onClick={() => {
-        if (picked() || !marks()) return;
+        // Touch: blueprint on picks (a tap opens the options, the component
+        // is still); blueprint off uses the page.
+        if ((picked() && canHover) || !marks()) return;
         const r = box.getBoundingClientRect();
         setPx({ w: r.width, h: r.height });
         setPinned(false);
@@ -407,8 +516,10 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (p) => {
       >
         {(k) => (
           <>
-            <div class="bp-filled" style={{ padding: `${space(p.inset?.y)} ${space(p.inset?.x)}`, "box-sizing": "border-box" }}>
-              <Live render={k().render} sizing={k().sizing} place={placeOf(p)} />
+            <div class="bp-filled" inert={!canHover && marks()} style={{ padding: `${space(p.inset?.y)} ${space(p.inset?.x)}`, "box-sizing": "border-box" }}>
+              <OnPage.Provider value={true}>
+                <Live render={k().render} sizing={k().sizing} place={placeOf(p)} />
+              </OnPage.Provider>
             </div>
           </>
         )}
@@ -496,28 +607,30 @@ interface Frame {
   readonly why: string;
   readonly sizing?: Sizing;
   readonly render?: Component;
+  readonly px?: (section: Px) => Px;
 }
 
 const framesOf = (b: BoxSpec): readonly Frame[] => [
   { key: null, label: "Blueprint box", why: "The section as a layout box: its size rules and what it holds." },
-  ...(b.options ?? []).map((o, i) => ({
-    key: o.part,
-    label: o.part,
-    why: `${i === 0 ? "" : ""}${o.why}`,
-    sizing: o.sizing,
-    render: o.demo,
-  })),
   ...(b.composed
     ? [
         {
           key: COMPOSED,
           label: `${b.name} (composed)`,
-          why: `Built from ${(b.parts ?? []).length} SUI parts: ${(b.parts ?? []).map((x) => x.part).join(", ")}.`,
+          why: `Best pick, built from ${(b.parts ?? []).length} SUI parts: ${(b.parts ?? []).map((x) => x.part).join(", ")}.`,
           sizing: b.composed.sizing,
           render: b.composed.demo,
         },
       ]
     : []),
+  ...(b.options ?? []).map((o) => ({
+    key: o.part,
+    label: o.part,
+    why: o.why,
+    sizing: o.sizing,
+    render: o.demo,
+    ...("px" in o && o.px ? { px: o.px } : {}),
+  })),
 ];
 
 /** A live render at the section's page size, scaled by k (transform), so it
@@ -550,13 +663,16 @@ const BpModal: Component<BoxSpec & { w: Size; h: Size; ratio: number; px: { w: n
   onCleanup(() => watch.disconnect());
   // The live frame fills the stage at the section's proportions; the
   // blueprint face does too, but grows on its short side if its text needs it.
-  const k = () => Math.min(room().w / p.px.w, room().h / p.px.h) || 1;
+  // On a phone it shows at its real size, the size to judge it by.
+  const pxOf = (f: Frame): Px => f.px?.(p.px) ?? p.px;
+  const px = () => pxOf(staged());
+  const k = () => Math.min(room().w / px().w, room().h / px().h, canHover ? Infinity : 1) || 1;
   const face = () => {
     const fit = scaledTo(p.ratio, 1, 0, 0, room().w, room().h);
-    return { w: Math.max(fit.w, Math.min(320, room().w)), h: Math.max(fit.h, Math.min(150, room().h)) };
+    return { w: Math.max(fit.w, Math.min(320, room().w)), h: Math.max(fit.h, Math.min(room().w < 600 ? 340 : 150, room().h)) };
   };
   const THUMB_H = 84;
-  const thumbK = Math.min(THUMB_H / p.px.h, 320 / p.px.w);
+  const thumbK = (f: Frame) => Math.min(THUMB_H / pxOf(f).h, 320 / pxOf(f).w);
   const inUse = () => (picks()[p.name] ?? null) === staged().key;
   // Keys, unless focus is inside the live stage (an open menu uses them):
   // arrows step the staged frame (wrapping), a digit jumps to that frame,
@@ -583,6 +699,7 @@ const BpModal: Component<BoxSpec & { w: Size; h: Size; ratio: number; px: { w: n
           <span class="bp-mtitle">{p.name}</span>
           <FitTag spec={p} long />
           <span class="bp-mspace" />
+          <Show when={frames.length > 1}>
           <button
             class="bp-use"
             data-on={inUse() ? "" : undefined}
@@ -591,8 +708,9 @@ const BpModal: Component<BoxSpec & { w: Size; h: Size; ratio: number; px: { w: n
               p.onClose();
             }}
           >
-            {inUse() ? "✓ In use" : staged().key === null ? "Use the blueprint box" : `Use ${staged().label}`}
+            {inUse() ? "✓ In use" : !canHover ? "Use this" : staged().key === null ? "Use the blueprint box" : `Use ${staged().label}`}
           </button>
+          </Show>
           <button class="bp-close2" onClick={p.onClose} aria-label="Close">×</button>
         </div>
         <div class="bp-stage" ref={stage}>
@@ -604,15 +722,16 @@ const BpModal: Component<BoxSpec & { w: Size; h: Size; ratio: number; px: { w: n
               </div>
             }
           >
-            <Scaled frame={staged()} px={p.px} k={k()} place={placeOf(p)} />
+            <Scaled frame={staged()} px={px()} k={k()} place={placeOf(p)} />
           </Show>
         </div>
         <div class="bp-caption">
           <b>{staged().label}</b> {staged().why}
           <Show when={staged().sizing}>{(z) => <span class="bp-sizing"> · Sizing: {sizingWords(z())}</span>}</Show>
           <Show when={staged().key === COMPOSED && p.missing}>{(_) => <span class="bp-missing-inline"> · Missing in SUI: {p.missing}</span>}</Show>
-          <span class="bp-live-size"> · page size {Math.round(p.px.w)} × {Math.round(p.px.h)}px{staged().render ? `, shown at ${Math.round(k() * 100)}%` : ""}</span>
+          <span class="bp-live-size"> · page size {Math.round(px().w)} × {Math.round(px().h)}px{staged().render ? `, shown at ${Math.round(k() * 100)}%` : ""}</span>
         </div>
+        <Show when={frames.length > 1}>
         <div class="bp-thumbs">
           {frames.map((f, i) => (
             <button class="bp-thumb" data-on={at() === i ? "" : undefined} title={f.label} onClick={() => setAt(i)}>
@@ -620,17 +739,18 @@ const BpModal: Component<BoxSpec & { w: Size; h: Size; ratio: number; px: { w: n
               <Show
                 when={f.render}
                 fallback={
-                  <div class="bp-thumb-face" style={{ width: `${Math.round(p.px.w * thumbK)}px`, height: `${Math.round(p.px.h * thumbK)}px` }}>
+                  <div class="bp-thumb-face" style={{ width: `${Math.round(p.px.w * thumbK(f))}px`, height: `${Math.round(p.px.h * thumbK(f))}px` }}>
                     {p.name}
                   </div>
                 }
               >
-                <Scaled frame={f} px={p.px} k={thumbK} place={placeOf(p)} still />
+                <Scaled frame={f} px={pxOf(f)} k={thumbK(f)} place={placeOf(p)} still />
               </Show>
               <span class="bp-thumb-label">{f.label}</span>
             </button>
           ))}
         </div>
+        </Show>
       </div>
     </div>
   );
@@ -699,3 +819,26 @@ export const BpRegionGrid: Component<{ size: Size } & Record<Region, (size: () =
     </div>
   );
 };
+
+/** Who fills a hole: every app fills it, this app alone adds it, or every
+ *  app fills it with a set of its own. */
+export type HoleScope = "every app" | "this app only" | "own set";
+
+/** One hole of a grouped component. It keeps the letter its section had
+ *  before the group was found, and is drawn over the live component. */
+export const BpHole: Component<{ id: string; name: string; scope: HoleScope; w: Axis; children: JSX.Element }> = (p) => (
+  <div class="bp-hole" data-w={p.w} data-scope={p.scope}>
+    {p.children}
+    <span class="bp-hole-tag"><b>{p.id}</b> {p.name}{p.scope === "every app" ? "" : ` · ${p.scope}`}</span>
+  </div>
+);
+
+/** Sections that turned out to be one component with holes. Its holes are
+ *  filled once per app, so the group has no options to pick on a page. */
+export const BpGroup: Component<{ id: string; name: string; part: string; children: JSX.Element }> = (p) => (
+  <div class="bp-group">
+    <span class="bp-id" title={`Section ${p.id}`}>{p.id}</span>
+    {p.children}
+    <span class="bp-group-tag">{p.name} · SUI {p.part} · filled once for the app</span>
+  </div>
+);
