@@ -1,1 +1,1 @@
-- **`Tooltip`, `PopoverTooltip`** — the arrow keeps its border when the theme changes while the tooltip is open. It now takes the same theme tokens as the tooltip's box.
+- **`Tooltip`, `PopoverTooltip`** — the arrow always has the border of the tooltip's box. It lost the border on screens with a fractional pixel density, such as many phones, and when the theme changed while the tooltip was open.

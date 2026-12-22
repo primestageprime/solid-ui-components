@@ -16,10 +16,11 @@ const expectTokens = (selector: string) => {
   const style = document.body.querySelector(selector)?.getAttribute("style");
   expect(style).toContain(`fill: ${fill}`);
   expect(style).toContain(`stroke: ${stroke}`);
+  expect(style).toContain("stroke-width: 2px");
 };
 
-describe("the tooltip arrow follows the theme", () => {
-  it("Tooltip's arrow takes theme tokens, not colours copied on open", () => {
+describe("the tooltip arrow has the border of its box", () => {
+  it("Tooltip's arrow takes theme tokens and its own width, not values copied on open", () => {
     render(() => (
       <Tooltip open content="Tip">
         Word
