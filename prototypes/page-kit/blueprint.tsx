@@ -74,10 +74,13 @@ export interface PageSetup {
 }
 const readPicks = (setup: PageSetup): Readonly<Record<string, string>> => {
   try {
+    // The stored map is the whole state once the reviewer has picked or reset:
+    // a section missing from it has nothing picked. The page's settled picks
+    // are only where a first visit starts.
     const stored = localStorage.getItem(PICKS_KEY);
-    const saved = stored === null ? {} : (JSON.parse(stored) as Record<string, string>);
-    const moved = Object.entries(saved).map(([section, part]) => [section, movedPick(section, part, setup.moved)] as const);
-    return { ...setup.picks, ...Object.fromEntries(moved) };
+    if (stored === null) return { ...setup.picks };
+    const saved = JSON.parse(stored) as Record<string, string>;
+    return Object.fromEntries(Object.entries(saved).map(([section, part]) => [section, movedPick(section, part, setup.moved)] as const));
   } catch {
     return { ...setup.picks };
   }
@@ -92,12 +95,12 @@ export const startPage = (setup: PageSetup): void => {
     if (e.key === PICKS_KEY) setPicks(readPicks(setup));
   });
 };
-/** Back to the page's start: every pick as the page settles it, nothing the
- *  reviewer chose. The width and the Blueprint switch are viewing settings and
- *  stay. Reloading also restarts the page's sample data (2026-12-22). */
+/** Back to the bare blueprint: every section, the app header too, has
+ *  nothing picked (Adlai 2026-12-22). The width and the Blueprint switch are
+ *  viewing settings and stay. Reloading also restarts the sample data. */
 const resetPage = (): void => {
   try {
-    localStorage.removeItem(PICKS_KEY);
+    localStorage.setItem(PICKS_KEY, "{}");
   } catch {
     // Storage is best-effort in a sandboxed frame.
   }
@@ -932,11 +935,22 @@ export const BpHole: Component<{ id: string; name: string; scope: HoleScope; w: 
 );
 
 /** Sections that turned out to be one component with holes. Its holes are
- *  filled once per app, so the group has no options to pick on a page. */
-export const BpGroup: Component<{ id: string; name: string; part: string; children: JSX.Element }> = (p) => (
-  <div class="bp-group">
-    <span class="bp-id" title={`Section ${p.id}`}>{p.id}</span>
-    {p.children}
-    <span class="bp-group-tag">{p.name} · SUI {p.part} · filled once for the app</span>
-  </div>
-);
+ *  filled once per app, so it has one option: that component, or nothing
+ *  picked (0), which keeps its height and shows the bare box. */
+export const BpGroup: Component<{ id: string; name: string; part: string; children: JSX.Element }> = (p) => {
+  const on = () => picks()[p.name] === p.part;
+  return (
+    <div class="bp-group" data-empty={on() ? undefined : ""}>
+      <span class="bp-id" title={`Section ${p.id}`}>{p.id}</span>
+      <div class="bp-group-body" inert={!on()}>{p.children}</div>
+      <span class="bp-group-tag">{p.name} · {on() ? `SUI ${p.part} · filled once for the app` : "nothing picked"}</span>
+      <div class="bp-strip" data-picked={on() ? "" : undefined}>
+        {([null, p.part] as const).map((part, i) => (
+          <button title={part === null ? "Blueprint box" : part} data-on={(part === null) !== on() ? "" : undefined} onClick={() => choose(p.name, part)}>
+            {i}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};

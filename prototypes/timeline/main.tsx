@@ -20,7 +20,7 @@ const search = Object.values(import.meta.glob<Search>("./search.json", { eager: 
 startPage({
   search,
   // Parts Adlai settled: each starts in its box.
-  picks: { "scenario picker": "Picker", chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonRangePicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", actions: "TopBarActions" },
+  picks: { "app header": "AppTopBar", "scenario picker": "Picker", chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonRangePicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", actions: "TopBarActions" },
   // Old picks that became a SUI component.
   moved: {
     actions: { [COMPOSED]: "TopBarActions" },

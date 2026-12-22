@@ -161,7 +161,7 @@ html, body, #root { margin: 0; height: 100%; }
    on a blueprint box until hovered; always shown on a filled box. */
 .bp-strip { position: absolute; top: 0; right: 0; z-index: 4; display: flex; border-left: 1px solid var(--bp-ink); border-bottom: 1px solid var(--bp-ink);
   background: var(--bp-paper); font: 10px/15px ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .35; }
-.bp-strip[data-picked], .bp-box:hover > .bp-strip { opacity: 1; }
+.bp-strip[data-picked], .bp-box:hover > .bp-strip, .bp-group:hover > .bp-strip { opacity: 1; }
 .bp-strip button { min-width: 16px; padding: 0 4px; border: 0; border-left: 1px solid var(--bp-ink); background: var(--bp-paper); color: var(--bp-ink); font: inherit; cursor: pointer; }
 .bp-strip button:first-child { border-left: 0; }
 .bp-strip button[data-on] { background: var(--bp-ink); color: var(--bp-paper); }
@@ -252,7 +252,7 @@ html, body, #root { margin: 0; height: 100%; }
 .bp-strip { font-size: 9px; line-height: 12px; }
 .bp-strip button { min-width: 12px; padding: 0 3px; }
 .bp-strip button:not(.bp-strip-name):not([data-on]) { display: none; }
-.bp-strip:hover button { display: inline-block; }
+.bp-strip:hover button:not(.bp-strip-name) { display: inline-block; }
 
 /* Blueprint marks off (Adlai 16:41 PT): the page as its components only. */
 .bp-marks-toggle { position: fixed; right: 12px; bottom: 12px; z-index: 40; padding: 6px 10px; font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -296,7 +296,12 @@ html, body, #root { margin: 0; height: 100%; }
 .bp-hole[data-scope="this app only"] { outline-style: dashed; }
 .bp-hole-tag, .bp-group-tag { position: absolute; font: 9px/11px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bp-ink); white-space: nowrap; pointer-events: none; }
 .bp-hole-tag { top: 100%; left: -2px; margin-top: 3px; }
-.bp-group-tag { top: 1px; right: 6px; }
+.bp-group-tag { top: 1px; right: 56px; }
+.bp-group-body { display: contents; }
+/* Nothing picked: the component keeps the room it takes, unseen. */
+.bp-group[data-empty] { background: none; }
+.bp-group[data-empty] > .bp-group-body > * { visibility: hidden; }
+:root[data-bp-marks="off"] .bp-group > .bp-strip { display: none; }
 .bp-hole-tag b { color: var(--bp-paper); background: var(--bp-ink); padding: 0 3px; }
 :root[data-bp-marks="off"] .bp-hole { outline: none; }
 :root[data-bp-marks="off"] :is(.bp-hole-tag, .bp-group-tag) { display: none; }
@@ -356,6 +361,10 @@ html, body, #root { margin: 0; height: 100%; }
 /* A bar that stands for SUI's app header (BpSplit place) takes its place
    tokens and rules, but none of its own layout: the blueprint tiles. */
 .bp-split.app-header { gap: 0; justify-content: normal; border-bottom: 0; background: none; }
+/* A bar in SubHeader's place draws SubHeader's rule, as SubHeader does
+   (--sui-subheader-rule; Adlai 2026-12-22). With the blueprint on, the
+   blueprint's own lines stand in for it. */
+:root[data-bp-marks="off"] .bp-split[data-sub-header] { box-sizing: border-box; border-bottom: var(--sui-subheader-rule, 1px) solid var(--sui-border); }
 
 /* Blueprint off: the page is its components only. No blueprint paper shows
    between sections, so no seam reads as a border in either mode; a separator
