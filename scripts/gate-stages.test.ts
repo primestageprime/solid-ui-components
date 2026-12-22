@@ -23,6 +23,9 @@ import {
   ledgerCalls,
   mainPushCommits,
   planStages,
+  pushTierFor,
+  pushedRefs,
+  receiptCovers,
   receiptStages,
   resolveProfile,
 } from "./gate-stages.mjs";
@@ -299,5 +302,53 @@ describe("a push to main needs a quality receipt", () => {
     expect(mainPushCommits(`(delete) ${zero} refs/heads/main ${sha}`)).toEqual([]);
     expect(mainPushCommits("")).toEqual([]);
     expect(mainPushCommits(null as never)).toEqual([]);
+  });
+});
+
+describe("the staging push tier", () => {
+  const sha = "1b6e6666aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+  const base = "2c7f7777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+  const zero = "0".repeat(40);
+  const toStaging = `HEAD ${sha} refs/heads/staging ${base}`;
+  const names = (action: string) =>
+    planStages({ prePush: true, pushTier: "staging" })
+      .filter((p) => p.action === action)
+      .map((p) => p.stage.name);
+
+  it("is picked only when every updated ref is staging", () => {
+    expect(pushTierFor(toStaging)).toBe("staging");
+    expect(pushTierFor(`${toStaging}\n(delete) ${zero} refs/heads/old ${sha}`)).toBe("staging");
+    expect(pushTierFor(`${toStaging}\nHEAD ${sha} refs/heads/main ${base}`)).toBe("push");
+    expect(pushTierFor(`HEAD ${sha} refs/heads/staging-2 ${base}`)).toBe("push");
+    expect(pushTierFor(`refs/heads/staging ${sha} refs/heads/feat/x ${zero}`)).toBe("push");
+    expect(pushTierFor(`refs/tags/staging ${sha} refs/tags/staging ${zero}`)).toBe("push");
+    expect(pushTierFor(`(delete) ${zero} refs/heads/staging ${sha}`)).toBe("push");
+    expect(pushTierFor("")).toBe("push");
+  });
+
+  it("gives the remote commit, and null for a new ref", () => {
+    expect(pushedRefs(toStaging)[0].remoteSha).toBe(base);
+    expect(pushedRefs(`HEAD ${sha} refs/heads/staging ${zero}`)[0].remoteSha).toBeNull();
+  });
+
+  it("runs the typechecks and the affected tests, and gives a reason for the rest", () => {
+    expect(names("run")).toEqual(["test", "typecheck"]);
+    const plan = planStages({ prePush: true, pushTier: "staging" });
+    expect(plan.map((p) => p.stage.name)).toEqual(STAGES.map((s) => s.name));
+    expect(plan.find((p) => p.stage.name === "test")?.mode).toBe("affected");
+    for (const p of plan.filter((x) => x.action === "skip")) expect(p.why).toMatch(/^staging push: /);
+  });
+
+  it("does not change the normal push tier", () => {
+    expect(planStages({ prePush: true, pushTier: "push" })).toEqual(planStages({ prePush: true }));
+  });
+
+  it("accepts a receipt only for the same commit on the same staging commit", () => {
+    expect(receiptCovers({ commit: sha, base }, toStaging)).toBe(true);
+    expect(receiptCovers({ commit: base, base }, toStaging)).toBe(false);
+    expect(receiptCovers({ commit: sha, base: sha }, toStaging)).toBe(false);
+    expect(receiptCovers(null, toStaging)).toBe(false);
+    expect(receiptCovers({}, `HEAD ${sha} refs/heads/staging ${zero}`)).toBe(false);
+    expect(receiptCovers({ commit: sha, base }, `HEAD ${sha} refs/heads/main ${base}`)).toBe(false);
   });
 });

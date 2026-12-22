@@ -13,6 +13,8 @@
 //                                         # freshness + usage-manifest (warn-only)
 //                                         # with --push-refs-stdin (the hook passes it): a push that updates
 //                                         # main is BLOCKED unless workmode holds a quality receipt for the commit
+//   node scripts/gate.mjs --staging-check --base <sha>   # used by scripts/push-staging.mjs: the staging push
+//                                         # tier for HEAD, before the push; a pass writes a receipt the hook accepts
 //   node scripts/gate.mjs --no-lock       # skip the machine-wide lock (see below)
 //
 // WHY THIS EXISTS
@@ -134,11 +136,15 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { acquireGateLock } from "./gate-lock.mjs";
 import { planTests } from "./affected-tests.mjs";
+import { cleanCommit, readReceipt, runStagingStages, writeReceipt } from "./gate-staging.mjs";
 import {
   PROFILES,
   ledgerCalls,
   mainPushCommits,
   planStages,
+  pushTierFor,
+  pushedRefs,
+  receiptCovers,
   receiptStages,
   resolveProfile,
 } from "./gate-stages.mjs";
@@ -426,7 +432,9 @@ const flagValue = (name) => {
   return i !== -1 ? (argv[i + 1] ?? "") : null;
 };
 const fast = argv.includes("--fast");
-const prePush = argv.includes("--pre-push");
+// `--staging-check` is the staging push tier, run by hand before the push.
+const stagingCheck = argv.includes("--staging-check");
+const prePush = argv.includes("--pre-push") || stagingCheck;
 const noLock = argv.includes("--no-lock");
 // `--stage` and `--only` are the same flag: run just the named stages.
 const named = [flagValue("--stage"), flagValue("--only")].filter((v) => v !== null);
@@ -456,9 +464,28 @@ function runnerFor(stage, mode) {
   return (cwd) => runCommands(stage, cwd);
 }
 
+// git's list of pushed refs, read ONCE: the tier and the main guard both use it.
+const readsPushRefs = argv.includes("--push-refs-stdin");
+function readPushRefs() {
+  if (!readsPushRefs || process.stdin.isTTY) return "";
+  try {
+    return readFileSync(0, "utf8");
+  } catch {
+    return ""; // no stdin at all: nothing is being pushed through this run
+  }
+}
+const pushRefs = readPushRefs();
+const pushTier = stagingCheck ? "staging" : pushTierFor(pushRefs);
+const stagingRun = prePush && pushTier === "staging" && !onlyNames;
+
+if (stagingRun && !stagingCheck && receiptCovers(readReceipt(root), pushRefs)) {
+  console.log("✓ gate passed — staging push: `npm run push:staging` already checked this exact commit against this exact staging commit");
+  process.exit(0);
+}
+
 let plan;
 try {
-  plan = planStages({ fast, prePush, only: onlyNames, profile });
+  plan = planStages({ fast, prePush, only: onlyNames, profile, pushTier });
 } catch (err) {
   console.error(`✗ ${err.message}`);
   if (err.known) console.error(`  Known stages: ${err.known.join(", ")}`);
@@ -494,13 +521,7 @@ const printRemedy = (stage) => {
 // Runs first: it is instant, and nothing else matters if it refuses.
 function mainPushGuard() {
   if (process.stdin.isTTY) return { state: "skipped", note: "no pushed refs on stdin (run by hand)" };
-  let stdinText = "";
-  try {
-    stdinText = readFileSync(0, "utf8");
-  } catch {
-    /* no stdin at all: nothing is being pushed through this run */
-  }
-  const commits = mainPushCommits(stdinText);
+  const commits = mainPushCommits(pushRefs);
   if (commits.length === 0) return { state: "skipped", note: "this push does not update main" };
   const stages = receiptStages().join(",");
   for (const { sha, remoteRef } of commits) {
@@ -525,13 +546,22 @@ function mainPushGuard() {
 // everything "gate passed" does and does not cover.
 const results = [];
 let overall = 0;
-if (prePush && argv.includes("--push-refs-stdin")) {
+if (prePush && readsPushRefs) {
   const guard = mainPushGuard();
   // mode "guard": listed in the summary, never settled or deferred.
   results.push({ stage: { name: "main-receipt" }, mode: "guard", ...guard });
   if (guard.state === "FAILED") overall = 1;
 }
-for (const { stage, action, mode, why, deferred } of plan) {
+if (stagingRun) {
+  lock?.setStep("staging push checks");
+  const base = stagingCheck ? flagValue("--base") : (pushedRefs(pushRefs)[0]?.remoteSha ?? null);
+  const checked = cleanCommit(root);
+  const staged = await runStagingStages({ root, plan, base });
+  results.push(...staged.results);
+  overall = staged.status;
+  if (stagingCheck && overall === 0) console.log(`  ${writeReceipt(root, checked, base)}`);
+}
+for (const { stage, action, mode, why, deferred } of stagingRun ? [] : plan) {
   if (action === "skip") {
     results.push({ stage, mode, state: deferred ? "deferred" : "skipped", note: why });
     continue;
@@ -600,11 +630,13 @@ let deferFailed = false;
 const MARK = { passed: "✓", warned: "⚠", FAILED: "✗", skipped: "–", deferred: "…", "not run": "–" };
 const tierLabel = onlyNames
   ? `--stage ${onlyNames.join(",")}${prePush ? " (--pre-push)" : ""}`
-  : prePush
-    ? "--pre-push (push tier)"
-    : fast
-      ? "--fast"
-      : `${profile} profile [${resolved.source}]`;
+  : stagingRun
+    ? "staging push tier"
+    : prePush
+      ? "--pre-push (push tier)"
+      : fast
+        ? "--fast"
+        : `${profile} profile [${resolved.source}]`;
 const count = (state) => results.filter((r) => r.state === state).length;
 const ran = count("passed") + count("warned") + count("FAILED");
 const narrowed = results.filter((r) => r.mode === "affected" && r.state === "passed").length;
