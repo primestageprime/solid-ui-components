@@ -20,6 +20,7 @@ import {
 } from "solid-js";
 import "./Tooltip.css";
 import { pipe, filter, join } from "../../fn";
+import { TOOLTIP_ARROW_STYLE } from "./arrowStyle";
 
 /** Content accepted by `Tooltip.content` — a primitive, JSX, or an accessor of either. */
 export type TooltipContent = string | JSX.Element;
@@ -82,7 +83,7 @@ export const Tooltip: Component<TooltipProps> = (props) => {
       </KobalteTooltip.Trigger>
       <KobalteTooltip.Portal>
         <KobalteTooltip.Content class="sui-tooltip__content">
-          <KobalteTooltip.Arrow class="sui-tooltip__arrow" />
+          <KobalteTooltip.Arrow class="sui-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
           {resolveContent(local.content)}
         </KobalteTooltip.Content>
       </KobalteTooltip.Portal>

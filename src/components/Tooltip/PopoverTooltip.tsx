@@ -45,6 +45,7 @@ import {
 } from "solid-js";
 import "./PopoverTooltip.css";
 import { pipe, filter, join } from "../../fn";
+import { TOOLTIP_ARROW_STYLE } from "./arrowStyle";
 
 /** Content accepted by `PopoverTooltip.content` — a primitive, JSX, or an accessor of either. */
 export type PopoverTooltipContent = string | JSX.Element;
@@ -193,7 +194,7 @@ export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
           onPointerEnter={onContentPointerEnter}
           onPointerLeave={onContentPointerLeave}
         >
-          <KobaltePopover.Arrow class="sui-popover-tooltip__arrow" />
+          <KobaltePopover.Arrow class="sui-popover-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
           {resolveContent(local.content)}
         </KobaltePopover.Content>
       </KobaltePopover.Portal>
