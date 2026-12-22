@@ -58,7 +58,7 @@ If the rebase brings in a new `package-lock.json`, run `npm ci --ignore-scripts`
 | Check | Where |
 |---|---|
 | Full suite, typechecks, lint, health, build, bundle budget | `ci.yml`, on the release pull request |
-| Selecting an item never changes its size, in every theme | `staging-visual-qa.yml`, on each push to `staging` |
+| Selecting an item never changes its size, in HUD and Material 3 light and dark | `staging-visual-qa.yml`, on each push to `staging` |
 
 The background pass fixes what these find, with follow-up commits on `staging`.
 It does not rewrite the commit that caused the fault.
@@ -71,8 +71,11 @@ Run the visual check on what you changed before you push a component or a theme:
 
 ```bash
 npm run visual-qa -- --only <showcase-id>
-npm run visual-qa -- --theme hud,m3-dark --only <showcase-id>
+npm run visual-qa -- --theme all --only <showcase-id>
 ```
+
+Without `--theme` it checks HUD and Material 3 light and dark: the themes SUI
+expects to keep. The other themes still exist, and `--theme all` checks them too.
 
 A known fault goes in `scripts/visual-qa-exceptions.json` with its reason. Fix a
 new fault. Do not add it there. The check does not see an item inside a closed

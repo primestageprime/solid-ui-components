@@ -393,8 +393,8 @@ something should not change its dimensions." Selected, current, checked and
 pressed states mark an item with colour, fill, or a line whose room is already
 there. If a state must change the size, say why in the component's header.
 
-**Make this the final pass on every visual component**, in a real browser and in
-every theme:
+**Make this the final pass on every visual component**, in a real browser, in
+HUD and in Material 3 light and dark (`npm run visual-qa` does this):
 
 1. Read each item's `getBoundingClientRect()`, with transitions off.
 2. Select each other item in turn, and read again.

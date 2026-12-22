@@ -2,8 +2,9 @@
 // ============================================
 // visual-qa — selecting something must never change its size.
 //
-//   npm run visual-qa                              # every showcase, every theme
-//   npm run visual-qa -- --theme hud,m3-dark       # these themes
+//   npm run visual-qa                              # every showcase, in CHECKED_THEMES
+//   npm run visual-qa -- --theme bronze,m3-dark    # these themes
+//   npm run visual-qa -- --theme all               # every theme in the manifest
 //   npm run visual-qa -- --only nav-tabs,toggle    # these showcases
 //   npm run visual-qa -- --shard 2/7               # one part of the work (CI)
 //   npm run visual-qa -- --workers 3               # pages open at once
@@ -29,7 +30,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { build, preview } from "vite";
-import { changeText, chosen, exceptionFor, judgeClick, pickItems, shardOf } from "./visual-qa-rules.mjs";
+import { changeText, chosen, exceptionFor, judgeClick, pickItems, shardOf, themesFor } from "./visual-qa-rules.mjs";
 import { installProbe } from "./visual-qa-page.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -173,7 +174,7 @@ try {
   server = await serveGallery(outDir);
   browser = await chromium.launch({ channel: "chrome" });
   const index = await galleryIndex(browser, server.url);
-  const themes = chosen(index.themes, flag("--theme"), "--theme");
+  const themes = themesFor(index.themes, flag("--theme"));
   const showcases = chosen(index.showcases, flag("--only"), "--only");
   const jobs = shardOf(themes.flatMap((theme) => showcases.map((showcase) => ({ theme, showcase }))), flag("--shard"));
   const workers = Number(flag("--workers") ?? Math.max(2, availableParallelism() - 2));

@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { boxChanges, changeText, chosen, exceptionFor, judgeClick, pickItems, shardOf, spread } from "./visual-qa-rules.mjs";
+import { THEMES } from "../src/themes/manifest";
+import { CHECKED_THEMES, boxChanges, changeText, chosen, exceptionFor, judgeClick, pickItems, shardOf, spread, themesFor } from "./visual-qa-rules.mjs";
 
 const box = (name: string, width: number, x = 0, item = true) => ({ name, item, x, y: 0, width, height: 20 });
 const shot = (state: string, boxes: unknown[], expanded: string | null = null) => ({ state, expanded, boxes });
@@ -75,6 +76,20 @@ describe("filters", () => {
     expect(chosen(["hud", "bronze"], "hud", "--theme")).toEqual(["hud"]);
     expect(chosen(["hud", "bronze"], null, "--theme")).toEqual(["hud", "bronze"]);
     expect(() => chosen(["hud"], "hudd", "--theme")).toThrow(/hudd/);
+  });
+});
+
+describe("themesFor", () => {
+  const all = Object.keys(THEMES);
+
+  it("checks the themes SUI keeps, unless --theme names others", () => {
+    expect([...themesFor(all, null)].sort()).toEqual([...CHECKED_THEMES].sort());
+    expect(themesFor(all, "bronze")).toEqual(["bronze"]);
+    expect(themesFor(all, "all")).toEqual(all);
+  });
+
+  it("fails when a checked theme leaves the manifest", () => {
+    expect(() => themesFor(["hud"], null)).toThrow(/m3-light/);
   });
 });
 

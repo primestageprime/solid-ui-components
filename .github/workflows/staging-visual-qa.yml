@@ -1,8 +1,9 @@
 name: Staging visual QA
 
 # Selecting something must never change its size. This opens every gallery
-# showcase in every theme, clicks its selectable items, and fails when one of
-# them, or a sibling, changes size or moves. See scripts/visual-qa.mjs.
+# showcase in HUD and Material 3 light and dark (CHECKED_THEMES in
+# scripts/visual-qa-rules.mjs), clicks its selectable items, and fails when one
+# of them, or a sibling, changes size or moves. See scripts/visual-qa.mjs.
 #
 # It runs only on `staging`, after the push. The full suite, the build, health
 # and lint are not here: the release pull request (staging into main) runs

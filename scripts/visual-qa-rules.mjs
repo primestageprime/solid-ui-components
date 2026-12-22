@@ -12,6 +12,12 @@ export const TOLERANCE_PX = 0.5;
 export const MAX_PER_GROUP = 12;
 export const MAX_PER_SHOWCASE = 60;
 
+/**
+ * The themes a run checks when no `--theme` names others: the ones SUI expects
+ * to keep (Adlai, 2026-12-21). `--theme all` checks every theme in the manifest.
+ */
+export const CHECKED_THEMES = ["hud", "m3-light", "m3-dark"];
+
 const SIDES = ["width", "height", "x", "y"];
 
 /**
@@ -79,6 +85,10 @@ export const chosen = (all, filter, flag) => {
   }
   return all.filter((n) => names.includes(n));
 };
+
+/** The themes to check, from `--theme`: CHECKED_THEMES without it, every theme for `all`. Pure. */
+export const themesFor = (all, filter) =>
+  filter === "all" ? all : chosen(all, filter ?? CHECKED_THEMES.join(","), "--theme");
 
 /**
  * The exception that covers a fault, or undefined. An exception names one
