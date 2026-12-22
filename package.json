@@ -139,6 +139,7 @@
     "format:write": "biome format --write",
     "check": "node scripts/lint-ci.mjs lint src && tsc --noEmit",
     "gate": "node scripts/gate.mjs",
+    "push:staging": "node scripts/push-staging.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --pool=forks",
     "test:watch": "vitest"
