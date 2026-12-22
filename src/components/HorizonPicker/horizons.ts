@@ -1,6 +1,7 @@
 // The parts the horizon pickers share: their types, their words and lengths, the
 // step between days and an option's string id, and the last day of a horizon.
 import { find, map } from "../../fn";
+import { formatShortDateRange } from "../ShortDateRange/formatShortDateRange";
 
 /** One horizon: its length in days and its button text. */
 export interface HorizonOption<D extends number = number> {
@@ -33,11 +34,21 @@ export const HORIZONS: HorizonPickerOverrides<HorizonDays> = {
 /** A horizon's id, for a control whose values are strings. */
 export const horizonId = (days: number): string => String(days);
 
-/** Each horizon as an id and its text. */
+/** Each horizon as an id and its text: "1y". With `start`, the text also names
+ *  the dates it covers: "1y · Jan–Dec 2027". */
 export const horizonChoices = <D extends number>(
   options: readonly HorizonOption<D>[],
+  start?: Date,
 ): { id: string; label: string }[] =>
-  map((o: HorizonOption<D>) => ({ id: horizonId(o.days), label: o.label }), [...options]);
+  map(
+    (o: HorizonOption<D>) => ({
+      id: horizonId(o.days),
+      label: start
+        ? `${o.label} · ${formatShortDateRange(start, horizonLastDay(start, o.days))}`
+        : o.label,
+    }),
+    [...options],
+  );
 
 /** The days of the horizon with this id, if it is on offer. */
 export const horizonDays = <D extends number>(

@@ -2,7 +2,6 @@ import { afterEach, describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { type HorizonDays, HorizonRangePicker, createHorizonRangePicker } from "./index";
-import { HORIZON_DROPDOWN_QUERY } from "./HorizonRangePicker";
 
 const day = (iso: string): Date => new Date(`${iso}T00:00:00.000Z`);
 const START = day("2027-01-01");
@@ -26,22 +25,22 @@ const spokenDates = (root: Element) =>
     .filter((n) => !n.closest("[inert]"))
     .map((n) => n.textContent);
 
-/** jsdom's matchMedia never matches. This one answers the small-screen query,
- *  and the returned function changes the answer. */
+/** jsdom's matchMedia never matches. This one answers a `max-width` query for a
+ *  screen of this width, and the returned function changes the width. */
 const originalMatchMedia = window.matchMedia;
-const mockScreen = (startsSmall: boolean): ((small: boolean) => void) => {
-  const listeners = new Set<(e: MediaQueryListEvent) => void>();
+const mockScreen = (firstWidth: number): ((width: number) => void) => {
+  const listeners = new Map<(e: MediaQueryListEvent) => void, string>();
+  const matches = (query: string, width: number) =>
+    width <= Number(/max-width: ([\d.]+)px/.exec(query)?.[1] ?? -1);
   window.matchMedia = ((query: string) =>
     ({
-      matches: startsSmall && query === HORIZON_DROPDOWN_QUERY,
+      matches: matches(query, firstWidth),
       media: query,
-      addEventListener: (_: string, l: (e: MediaQueryListEvent) => void) => {
-        if (query === HORIZON_DROPDOWN_QUERY) listeners.add(l);
-      },
+      addEventListener: (_: string, l: (e: MediaQueryListEvent) => void) => listeners.set(l, query),
       removeEventListener: (_: string, l: (e: MediaQueryListEvent) => void) => listeners.delete(l),
     }) as unknown as MediaQueryList) as typeof window.matchMedia;
-  return (small) => {
-    for (const l of listeners) l({ matches: small } as MediaQueryListEvent);
+  return (width) => {
+    for (const [l, query] of [...listeners]) l({ matches: matches(query, width) } as MediaQueryListEvent);
   };
 };
 afterEach(() => {
@@ -111,34 +110,89 @@ describe("HorizonRangePicker", () => {
   });
 });
 
-describe("HorizonRangePicker on a small screen", () => {
-  it("is a drop-down named Horizon, with no drawn label and the dates beside it", async () => {
-    mockScreen(true);
+describe("HorizonRangePicker's four forms", () => {
+  const trigger = () => screen.getByRole("button", { name: /Horizon/ });
+  const shown = () => trigger().querySelector("[id$=value]")?.textContent;
+  const open = async () => {
+    fireEvent.keyDown(trigger(), { key: "Enter" });
+    await screen.findByRole("listbox");
+  };
+  const rows = () => screen.getAllByRole("option").map((o) => o.textContent);
+  const LENGTHS = ["3m", "6m", "1y", "2y"];
+  const DATED = LENGTHS.map((length, i) => `${length} · ${CASES[i][1]}`);
+
+  it.each([
+    [1280, true],
+    [768, true],
+    [767, false],
+    [600, false],
+  ])("at %ipx is the buttons and the dates, with the caption: %s", (width, caption) => {
+    mockScreen(width);
+    const { container } = render(() => (
+      <HorizonRangePicker start={START} value={365} onChange={() => {}} />
+    ));
+    expect(screen.queryByText("Horizon") !== null).toBe(caption);
+    screen.getByRole("radiogroup", { name: "Horizon" });
+    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(LENGTHS);
+    expect(shownDates(container)).toEqual(["Jan–Dec 2027"]);
+  });
+
+  it.each([
+    [599, "small", "1y · Jan–Dec 2027", DATED],
+    [380, "small", "1y · Jan–Dec 2027", DATED],
+    [379, "extra small", "1y", LENGTHS],
+    [320, "extra small", "1y", LENGTHS],
+  ] as const)("at %ipx is %s: one drop-down that shows %s", async (width, _, text, options) => {
+    mockScreen(width);
     const onChange = vi.fn();
     const { container } = render(() => (
       <HorizonRangePicker start={START} value={365} onChange={onChange} />
     ));
     expect(screen.queryByRole("radiogroup")).toBeNull();
+    expect(container.querySelector(".sui-reserved-width")).toBeNull();
     expect(document.body.textContent).not.toContain("Horizon");
-    expect(shownDates(container)).toEqual(["Jan–Dec 2027"]);
-
-    fireEvent.keyDown(screen.getByRole("button", { name: /Horizon/ }), { key: "Enter" });
-    await screen.findByRole("listbox");
-    fireEvent.keyDown(screen.getByRole("option", { name: "2y" }), { key: "Enter" });
+    if (text === "1y") expect(document.body.textContent).not.toMatch(/Jan|’2/);
+    expect(shown()).toBe(text);
+    await open();
+    expect(rows()).toEqual(options);
+    fireEvent.keyDown(screen.getByRole("option", { name: /^2y/ }), { key: "Enter" });
     expect(onChange.mock.calls).toEqual([[730]]);
   });
 
-  it("ends the hover when the buttons become the drop-down", () => {
-    const setSmall = mockScreen(false);
+  it("follows the start in the small form, and reads — for an invalid one", async () => {
+    mockScreen(390);
+    const [start, setStart] = createSignal(day("2027-05-12"));
+    render(() => <HorizonRangePicker start={start()} value={365} onChange={() => {}} />);
+    expect(shown()).toBe("1y · May 12 ’27 – May 10 ’28");
+    await open();
+    expect(rows()[0]).toBe("3m · May 12 – Aug 10 ’27");
+    setStart(new Date("not a date"));
+    expect(shown()).toBe("1y · —");
+    expect(rows()).toEqual(LENGTHS.map((length) => `${length} · —`));
+  });
+
+  it("changes form with the screen, and ends the hover when the buttons go", () => {
+    const setWidth = mockScreen(1280);
     const onHoverChange = vi.fn();
-    const { getByRole, queryByRole } = render(() => (
+    render(() => (
       <HorizonRangePicker start={START} value={365} onChange={() => {}} onHoverChange={onHoverChange} />
     ));
-    fireEvent.pointerEnter(getByRole("radiogroup"));
-    setSmall(true);
-    expect(queryByRole("radiogroup")).toBeNull();
+    const buttons = screen.getByRole("radiogroup");
+    const picked = screen.getByRole("radio", { name: "1y" });
+    picked.focus();
+    fireEvent.pointerEnter(buttons);
+    // The caption goes, and the buttons stay the same ones.
+    setWidth(700);
+    expect(screen.queryByText("Horizon")).toBeNull();
+    expect(screen.getByRole("radiogroup")).toBe(buttons);
+    expect(document.activeElement).toBe(picked);
+    expect(onHoverChange.mock.calls).toEqual([[true]]);
+    setWidth(390);
+    expect(shown()).toBe("1y · Jan–Dec 2027");
     expect(onHoverChange.mock.calls).toEqual([[true], [false]]);
-    setSmall(false);
-    expect(getByRole("radio", { name: "1y" }).getAttribute("aria-checked")).toBe("true");
+    setWidth(360);
+    expect(shown()).toBe("1y");
+    setWidth(1280);
+    expect(screen.getByRole("radio", { name: "1y" }).getAttribute("aria-checked")).toBe("true");
   });
 });
