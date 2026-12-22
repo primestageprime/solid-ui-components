@@ -57,5 +57,8 @@ export const DecoratedPanel = createPanel({
 // Simple panel — small size (was CompactJTFPanel)
 export const SimplePanel = createPanel({ size: "sm" });
 
+// Simple panel that fills the height of its cell and can shrink below its content
+export const FillSimplePanel = createPanel({ size: "sm", fill: true });
+
 // Spacious panel — large padding
 export const SpaciousPanel = createPanel({ size: "lg" });

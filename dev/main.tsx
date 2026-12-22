@@ -212,6 +212,7 @@ import { RouterDemoShowcase } from "./showcases/router-demo";
 import { SwimlaneNodeCardShowcase } from "./showcases/swimlane-node-card";
 import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
+import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
 import { CashflowChartCardShowcase } from "./showcases/cashflow-chart-card";
@@ -319,6 +320,12 @@ const items: Item[] = [
     label: "Generated Variants",
     component: GeneratedVariantsShowcase,
     tags: ["workshop"],
+  },
+  {
+    id: "fixed-option-variants",
+    label: "Fixed-Option Variants",
+    component: FixedOptionVariantsShowcase,
+    tags: ["depth:1", "layout"],
   },
   // Workshop: standalone entry, surfaced via the dedicated sidebar link.
   // Tagged "workshop" so the depth-grouped list filters it out.

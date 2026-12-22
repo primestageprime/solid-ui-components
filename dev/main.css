@@ -3322,3 +3322,24 @@ th:has(.tf-th-center) .hud-table__header-content {
 .picker-demo[data-place="toolbar"] { padding: 8px; }
 /* The modal's body is taller than its room, so it scrolls. */
 .picker-demo-tall { height: 700px; }
+
+/* Fixed-Option Variants showcase: two cells of one height, and two tables side by side. */
+.fixed-option-cells-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  height: 120px;
+}
+.fixed-option-cells-demo > * {
+  height: 120px;
+  outline: 1px dashed var(--sui-border);
+}
+.fixed-option-cells-demo--overflow {
+  margin-bottom: 120px;
+}
+.fixed-option-tables-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}

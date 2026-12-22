@@ -12,6 +12,10 @@ import type { Component } from "solid-js";
 
 /** Default modal. */
 export const Modal: Component<ModalDataProps> = createModal({});
+/** Small modal (360px): one field or one short list. */
+export const SmallModal: Component<ModalDataProps> = createModal({
+  size: "sm",
+});
 /** Large modal. */
 export const LargeModal: Component<ModalDataProps> = createModal({
   size: "lg",

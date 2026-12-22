@@ -1,0 +1,1 @@
+- **`DenseTable`** — `BaseTable` with `compact` baked and no height cap.
