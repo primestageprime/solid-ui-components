@@ -7,7 +7,7 @@ import { CopyField } from "../../src/components/CopyField";
 import { SettingRow, SettingsSection } from "../../src/components/SettingsSection";
 import { CardSurface } from "../../src/components/Surface";
 import { SectionTitle, TextSublabel } from "../../src/components/Text";
-import { type ConfirmOutcome, TypeToConfirm } from "../../src/components/TypeToConfirm";
+import { type SubmitOutcome, TypeToConfirm } from "../../src/components/TypeToConfirm";
 
 const INVITE = "https://thorcasting.example/join/fake-invite-7Hq2-not-real";
 const TOKEN = "fake_agent_token_0O1lI_not_a_real_secret_9f41c2e07a";
@@ -16,13 +16,13 @@ const COMPANY = "Fernhollow Landscaping";
 const LONG_COMPANY =
   "Whitfield, Lindqvist-Oyelaran & Daughters Commercial Refrigeration and Cold-Chain Logistics (Northwest) LLC";
 
-const later = (outcome: ConfirmOutcome): Promise<ConfirmOutcome> =>
+const later = (outcome: SubmitOutcome): Promise<SubmitOutcome> =>
   new Promise((resolve) => setTimeout(() => resolve(outcome), 900));
 
 /** The two parts on one settings page. The review page draws this too. */
 export const CopyAndConfirmDemo: Component = () => {
   const [last, setLast] = createSignal("Nothing has run.");
-  const done = (words: string) => async (): Promise<ConfirmOutcome> => {
+  const done = (words: string) => async (): Promise<SubmitOutcome> => {
     const outcome = await later({ kind: "done" });
     setLast(words);
     return outcome;

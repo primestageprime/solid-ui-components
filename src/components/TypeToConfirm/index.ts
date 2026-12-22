@@ -1,5 +1,2 @@
-export {
-  type ConfirmOutcome,
-  TypeToConfirm,
-  type TypeToConfirmProps,
-} from "./TypeToConfirm";
+export type { SubmitOutcome } from "../../internal/submission";
+export { TypeToConfirm, type TypeToConfirmProps } from "./TypeToConfirm";

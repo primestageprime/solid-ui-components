@@ -10,7 +10,7 @@
 // that the action failed, and it can be tried again.
 //
 // The button changes its word while the action runs, in a width that is held
-// for both. `Button`'s own spinner would make it wider.
+// for both (`BusyWord`).
 // ============================================
 import {
   type Component,
@@ -24,7 +24,6 @@ import {
 import { SmallDangerButton } from "../Button";
 import { LineInput } from "../Inputs/lineInputs";
 import { SettingControlRow, SettingWrapRow, SpacedStack, TightStack } from "../Layout";
-import { ReservedWidth } from "../ReservedWidth";
 import { DangerSurface } from "../Surface";
 import {
   ConfirmPhraseText,
@@ -33,19 +32,10 @@ import {
   SubsectionTitle,
   TextBody,
 } from "../Text";
+import { BusyWord } from "../../internal/BusyWord";
 import "../../internal/style/settingTouch.css";
+import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 
-/** What became of the action. */
-export type ConfirmOutcome =
-  | { readonly kind: "done" }
-  | { readonly kind: "refused"; readonly reason: string };
-
-type ConfirmState =
-  | { readonly kind: "idle" }
-  | { readonly kind: "running" }
-  | { readonly kind: "refused"; readonly reason: string };
-
-const WORKING = "Working…";
 const FAILED =
   "Something went wrong, and the action may not have finished. Check before you try again.";
 
@@ -61,23 +51,8 @@ export interface TypeToConfirmProps {
   /** The button's words, e.g. "Delete company". */
   action: string;
   /** Run the action, and answer with what happened. */
-  onConfirm: () => Promise<ConfirmOutcome>;
+  onConfirm: () => Promise<SubmitOutcome>;
 }
-
-/** Run the action. A rejection becomes a refusal, so the card stays usable. */
-const outcomeOf = async (
-  act: () => Promise<ConfirmOutcome>,
-): Promise<ConfirmOutcome> => {
-  try {
-    const outcome = await act();
-    return outcome.kind === "refused" && outcome.reason.trim() === ""
-      ? { kind: "refused", reason: FAILED }
-      : outcome;
-  } catch (error) {
-    console.error("TypeToConfirm: the action rejected", error);
-    return { kind: "refused", reason: FAILED };
-  }
-};
 
 /**
  * Type a phrase to run an action that nobody can undo.
@@ -96,33 +71,21 @@ const outcomeOf = async (
 export const TypeToConfirm: Component<TypeToConfirmProps> = (props) => {
   const id = `confirm-${createUniqueId()}`;
   const [typed, setTyped] = createSignal("");
-  const [state, setState] = createSignal<ConfirmState>({ kind: "idle" });
-  let button: HTMLButtonElement | undefined;
+  const submission = createSubmission("TypeToConfirm", FAILED);
 
-  const running = () => state().kind === "running";
+  const running = submission.running;
   const armed = () =>
     !running() && props.phrase.trim() !== "" && typed() === props.phrase;
-  const reason = () => {
-    const now = state();
-    return now.kind === "refused" ? now.reason : undefined;
-  };
 
   // Another phrase is another thing to delete: what was typed does not count.
   createEffect(on(() => props.phrase, () => setTyped(""), { defer: true }));
 
   const run = async (): Promise<void> => {
     if (!armed()) return;
-    // A disabled button loses the keyboard focus, so it gets it back after.
-    const fromButton = document.activeElement === button;
-    setState({ kind: "running" });
-    const outcome = await outcomeOf(props.onConfirm);
-    if (outcome.kind === "done") {
-      setTyped("");
-      setState({ kind: "idle" });
-      return;
-    }
-    setState(outcome);
-    if (fromButton) button?.focus();
+    await submission.send(props.onConfirm);
+    if (!submission.done()) return;
+    setTyped("");
+    submission.rearm();
   };
 
   return (
@@ -155,23 +118,14 @@ export const TypeToConfirm: Component<TypeToConfirmProps> = (props) => {
               />
             </SettingControlRow>
             <SmallDangerButton
-              ref={(el: HTMLButtonElement) => {
-                button = el;
-              }}
               disabled={!armed()}
               aria-busy={running() || undefined}
               onClick={() => void run()}
             >
-              <ReservedWidth
-                widest={
-                  <ReservedWidth widest={WORKING}>{props.action}</ReservedWidth>
-                }
-              >
-                {running() ? WORKING : props.action}
-              </ReservedWidth>
+              <BusyWord word={props.action} busy={running()} />
             </SmallDangerButton>
           </SettingWrapRow>
-          <Show when={reason()}>
+          <Show when={submission.reason()}>
             {(words) => <DangerSublabel role="alert">{words()}</DangerSublabel>}
           </Show>
         </TightStack>
