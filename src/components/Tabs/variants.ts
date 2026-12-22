@@ -11,17 +11,20 @@ import type { Component } from "solid-js";
 /** Default tab bar. */
 export const Tabs: Component<TabsDataProps> = createTabs({});
 
-/** Underline-style tab bar. */
+/** Underline-style tab bar.
+ *  @deprecated Use NavTabs. */
 export const UnderlineTabs: Component<TabsDataProps> = createTabs({
   variant: "underline",
 });
 
-/** Boxed tab bar. */
+/** Boxed tab bar.
+ *  @deprecated Use NavTabs. */
 export const BoxedTabs: Component<TabsDataProps> = createTabs({
   variant: "boxed",
 });
 
-/** Pill-style tab bar. */
+/** Pill-style tab bar.
+ *  @deprecated Use NavTabs. */
 export const PillTabs: Component<TabsDataProps> = createTabs({
   variant: "pill",
 });

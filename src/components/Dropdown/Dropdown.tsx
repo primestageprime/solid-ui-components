@@ -207,7 +207,8 @@ export interface DropdownItemActionProps {
  *  characters, ellipsised past that) — so a slot trigger does not change width as the
  *  selection changes. Every candidate is laid into the same grid cell,
  *  invisible, and the cell takes the widest one's width; the visible label
- *  sits in that cell too. Compose it into a `trigger` slot. */
+ *  sits in that cell too. Compose it into a `trigger` slot.
+ *  @deprecated Use Picker. */
 export const DropdownFitLabel: Component<{
   /** The text shown. */
   label: string;
@@ -228,6 +229,7 @@ export const DropdownFitLabel: Component<{
   </span>
 );
 
+/** @deprecated Use Picker. */
 export const Dropdown: Component<DropdownProps> = (props) => {
   const merged = mergeProps(
     { size: "md" as const, placeholder: "Select..." },
@@ -644,14 +646,16 @@ export function createDropdown(
 
 /** Compact inline picker: small trigger that reads as plain text until
  *  hovered. The form used beside values in dense editors/panes
- *  (option editors, explore panes). */
+ *  (option editors, explore panes).
+ *  @deprecated Use Picker. */
 export const InlineSubtleDropdown = createDropdown({
   size: "sm",
   subtle: true,
 });
 
 /** Compact framed picker: the small size with the full trigger frame. The
- *  form a combo takes inside a dense strip (DirtyComboBox). */
+ *  form a combo takes inside a dense strip (DirtyComboBox).
+ *  @deprecated Use Picker. */
 export const CompactDropdown = createDropdown({
   size: "sm",
   subtle: false,
@@ -660,7 +664,8 @@ export const CompactDropdown = createDropdown({
 /** Title-size picker: a plain page title that shows its 44px frame (8px
  *  corners) and the accent tint only on hover, from the `--subtle` modifier.
  *  For a combo whose name is the page title (DirtyComboBox `size="title"`).
- *  The slot draws the title type itself (DisplayTitleText). */
+ *  The slot draws the title type itself (DisplayTitleText).
+ *  @deprecated Use Picker. */
 export const TitleDropdown = createDropdown({
   size: "title",
   subtle: true,
@@ -672,7 +677,8 @@ export const TitleDropdown = createDropdown({
  *  other items their room. The `--ellipsized` modifier in Dropdown.css holds
  *  the rules, so a call site never reaches into `.sui-dropdown__trigger`.
  *
- *  Approved by the owner, 2026-12-10. */
+ *  Approved by the owner, 2026-12-10.
+ *  @deprecated Use Picker. */
 export const EllipsizedSubtleDropdown: Component<DropdownDataProps> = (
   props,
 ) => {
