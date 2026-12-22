@@ -2,7 +2,8 @@
 // Text Curried Variants — Depth 1 (zero CSS)
 // Pre-configured Text via createText() factory.
 // ============================================
-import { createText } from "./Text";
+import type { Component } from "solid-js";
+import { type TextDataProps, createText } from "./Text";
 import { withStyle } from "./withStyle";
 
 // Base text variants
@@ -748,3 +749,12 @@ export const DialScaleText = createText({
     "white-space": "nowrap",
   },
 });
+
+/** A setting's label (`SettingRow`): body text in the primary colour, on a real
+ *  `<label>`, so a press on it reaches the control that `for` names. */
+export const SettingLabelText: Component<TextDataProps & { for?: string }> =
+  createText({
+    variant: "body",
+    as: "label",
+    color: "var(--sui-text-primary)",
+  });

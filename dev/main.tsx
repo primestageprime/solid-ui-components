@@ -178,6 +178,7 @@ import { OperatingWeekShowcase } from "./showcases/operating-week";
 import { EntityCardShowcase } from "./showcases/entity-card";
 import { HeatStreamGridShowcase } from "./showcases/heatstream-grid";
 import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
+import { SettingsRowsShowcase } from "./showcases/settings-rows";
 import { ConfirmationModalShowcase } from "./showcases/hud-confirmation-modal";
 import { NavBarShowcase } from "./showcases/nav-bar";
 import { NumberWithUnitsShowcase } from "./showcases/number-with-units";
@@ -1193,6 +1194,12 @@ const items: Item[] = [
     label: "Confirm dialogs and Changes header",
     component: ConfirmAndChangesShowcase,
     tags: ["depth:2", "feedback"],
+  },
+  {
+    id: "settings-rows",
+    label: "Settings section and rows",
+    component: SettingsRowsShowcase,
+    tags: ["depth:2", "form"],
   },
   {
     id: "hud-confirmation-modal",
