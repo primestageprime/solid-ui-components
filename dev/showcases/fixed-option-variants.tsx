@@ -55,7 +55,7 @@ export const FixedOptionVariantsShowcase: Component = () => {
       <SpacedStack>
         <NarrowStack>
           <SectionTitle>SmallModal</SectionTitle>
-          <MutedBody>360px wide. The default Modal is 520px.</MutedBody>
+          <MutedBody>Always 360px wide. The default Modal is as wide as its content.</MutedBody>
           <ClusterRow>
             <SmallButton onClick={() => setOpen("small")}>Open SmallModal</SmallButton>
             <SmallButton onClick={() => setOpen("default")}>Open Modal</SmallButton>
