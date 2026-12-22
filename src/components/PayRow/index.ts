@@ -4,8 +4,7 @@ export {
   GroupPayRow,
   StackedRolePayRow,
   StackedGroupPayRow,
-  PayRowList,
-  PayRowIndent,
   createPayRow,
 } from "./PayRow";
+export { PayRowList, PayRowIndent } from "./columns";
 export type { PayRowDataProps } from "./PayRow";

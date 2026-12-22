@@ -1,0 +1,132 @@
+// ============================================
+// PayRow/columns — Composite (Depth 2)
+// The frames and columns of a payroll row: module-level curried Layout
+// variants, and the frame's fill for each state. No behaviour here.
+// ============================================
+import type { JSX } from "solid-js";
+import { createBox, createRow, createStack } from "../Layout";
+
+const FRAME = {
+  width: "100%",
+  "min-height": "30px",
+  padding: "2px 6px 2px 10px",
+  "box-sizing": "border-box",
+  "border-radius": "12px",
+  "min-width": "0",
+} as const;
+
+/** One tone off the secondary container, for what sits on a changed row. */
+const STEPPED =
+  "color-mix(in srgb, var(--sui-on-secondary-container, var(--sui-text-primary)) 14%, var(--sui-secondary-container, var(--sui-bg-elevated)))";
+
+/** The row's one frame. Its fill follows the row's state through `frameStyleOf`
+ *  rather than three frames swapped in and out: a swap re-parents the slider,
+ *  and the browser drops a drag whose element leaves the document (the drag
+ *  stuck on the first move off the saved pay). */
+export const RowFrame = createRow({
+  align: "center",
+  gap: "xs",
+  // One-line rows stand 34px apart, so a finger's area stops at the next row's
+  // (internal/style/touchTarget.css). The stacked row has room for the whole area.
+  style: { ...FRAME, "--sui-touch-height": "34px", "--sui-touch-top": "34px", "--sui-touch-bottom": "34px" },
+});
+/** The stacked layout's frame: the name, amount and heads on one line, the
+ *  slider the row's whole width under them (Adlai 2026-12-18: "more room to
+ *  pull on that handlebar"). */
+export const StackedFrame = createStack({ gap: "xs", style: { ...FRAME, "padding-bottom": "6px" } });
+export const TopLine = createRow({ align: "center", gap: "xs", style: { width: "100%", "min-width": "0" } });
+export const GrowSpacer = createBox({ grow: true });
+
+/** What the frame shows: at rest, changed, or removed. */
+export type PayRowFrameState = "rest" | "changed" | "struck";
+
+export const payRowFrameStateOf = (p: { readonly struck?: boolean; readonly changed?: boolean }): PayRowFrameState =>
+  p.struck ? "struck" : p.changed ? "changed" : "rest";
+
+const TILE = "var(--sui-tile-bg, var(--sui-bg-secondary))";
+
+/** The frame's fill (and, when changed, the tone the track and steppers take). */
+export const frameStyleOf = (state: PayRowFrameState): JSX.CSSProperties =>
+  state === "changed"
+    ? {
+        background: "var(--sui-secondary-container, rgba(var(--sui-accent-rgb), 0.12))",
+        // The track's rest and the − + step a tone off the row's own fill.
+        "--sui-pay-slider-rest-on": STEPPED,
+        "--sui-tonal-step-bg": STEPPED,
+      }
+    : state === "struck"
+      ? { background: TILE, opacity: "0.55" }
+      : { background: TILE };
+
+// Clipped sideways only: the ⋯ keeps its whole tap height.
+export const NameColumn = createRow({
+  align: "center",
+  style: { width: "120px", "min-width": "0", flex: "none", "overflow-x": "clip" },
+});
+/** A group row's name column takes its name's own width (up to 60% of the
+ *  row), so "Field Technicians" reads whole; the read-only bar takes the rest.
+ *  A group row has no rename and no stepper to line up with, so it need not
+ *  share the role rows' 120px (prototype gap list, 2026-12-18). */
+export const GroupNameColumn = createRow({
+  align: "center",
+  style: { flex: "0 1 auto", "min-width": "0", "max-width": "60%", overflow: "hidden" },
+});
+/** The name inside its column: it shrinks first, so the ⋯ always shows. */
+export const NameSlot = createBox({ style: { flex: "1 1 auto", "min-width": "0", overflow: "hidden" } });
+export const TrackColumn = createBox({ grow: true, style: { "min-width": "48px" } });
+/** The change badge and the amount, each in a fixed slot, so a badge stands
+ *  at the same x on every row whatever the amount's digits, and never
+ *  touches the track (owner, 2026-12-18). Figures are tabular. */
+export const AmountColumn = createRow({
+  align: "center",
+  gap: "xs",
+  style: {
+    width: "96px",
+    flex: "none",
+    "white-space": "nowrap",
+    "padding-left": "var(--sui-space-1)",
+    "box-sizing": "border-box",
+    "font-variant-numeric": "tabular-nums",
+  },
+});
+export const BadgeSlot = createRow({ align: "center", justify: "end", style: { width: "40px", flex: "none" } });
+export const FigureSlot = createRow({ align: "center", justify: "end", style: { flex: "1 1 auto", "min-width": "0" } });
+export const HeadsColumn = createRow({
+  align: "center",
+  justify: "end",
+  gap: "xs",
+  // − and + stand 40px apart: 8px each side of the 24px circle meet halfway
+  // (internal/style/touchTarget.css).
+  style: { width: "64px", flex: "none", "--sui-touch-left": "8px", "--sui-touch-right": "8px" },
+});
+/** A row with no stepper (a group) shows its heads as a bare count, and a
+ *  row with no typed amount shows a bare figure: each column is only as wide
+ *  as its text, so the bar takes the rest (owner, 2026-12-18: "still space to
+ *  the left of the headcount"). */
+export const CountColumn = createRow({
+  align: "center",
+  justify: "end",
+  style: { flex: "none" },
+});
+export const FigureColumn = createRow({
+  align: "center",
+  justify: "end",
+  gap: "xs",
+  style: { flex: "none", "white-space": "nowrap" },
+});
+
+/** A stepper's footprint with nothing in it: keeps a bare count in the
+ *  stepper's column, centred where a role's count stands. */
+export const StepperGhost = createBox({ style: { visibility: "hidden" } });
+
+/** The stacked layout's trailing ⋯ column: the sm trigger's 38px, so the menu stands
+ *  at the same x on every row, and a row with no menu keeps the space. */
+export const MenuColumn = createRow({ align: "center", justify: "center", style: { width: "38px", flex: "none" } });
+
+/** The list of rows: 4px apart, scrolling inside its own frame when it must. */
+export const PayRowList = createStack({
+  gap: "xs",
+  style: { "min-height": "0", "overflow-y": "auto", flex: "1 1 auto" },
+});
+/** An open group's roles: the same 4px apart, set in 14px under the group row. */
+export const PayRowIndent = createStack({ gap: "xs", style: { "padding-left": "14px" } });
