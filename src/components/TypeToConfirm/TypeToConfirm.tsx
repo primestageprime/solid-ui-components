@@ -26,7 +26,7 @@ import { LineInput } from "../Inputs/lineInputs";
 import { SettingControlRow, SettingWrapRow, SpacedStack, TightStack } from "../Layout";
 import { DangerSurface } from "../Surface";
 import {
-  ConfirmPhraseText,
+  PrimaryEmphasisBody,
   DangerSublabel,
   SettingLabelText,
   SubsectionTitle,
@@ -98,7 +98,7 @@ export const TypeToConfirm: Component<TypeToConfirmProps> = (props) => {
         <TightStack>
           <SettingLabelText for={`${id}-field`}>
             Type the {props.phraseKind}{" "}
-            <ConfirmPhraseText>{props.phrase}</ConfirmPhraseText> to confirm
+            <PrimaryEmphasisBody>{props.phrase}</PrimaryEmphasisBody> to confirm
           </SettingLabelText>
           <SettingWrapRow data-touch-room="">
             <SettingControlRow>

@@ -759,9 +759,9 @@ export const SettingLabelText: Component<TextDataProps & { for?: string }> =
     color: "var(--sui-text-primary)",
   });
 
-/** The exact words a person must type (`TypeToConfirm`): semibold, and a word
- *  longer than its line breaks. */
-export const ConfirmPhraseText = createText({
+/** `EmphasisBody` in the primary colour, for words that must stand out of the
+ *  line around them. A word longer than its line breaks. */
+export const PrimaryEmphasisBody = createText({
   variant: "body",
   as: "span",
   color: "var(--sui-text-primary)",
