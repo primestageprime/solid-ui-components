@@ -8,10 +8,11 @@
 
 /* A flex box fills a block or a stretched column, and hugs in a row. So the
    place decides, with no prop and no marker. In a crowded row it gives up
-   width, but keeps room for the start of a name and the arrow. */
+   width, but keeps room for the start of a name and the arrow: 96px, or its
+   whole width when that is less (.sui-picker__floor). */
 .sui-picker {
   display: flex;
-  min-width: 96px;
+  min-width: min-content;
   max-width: 100%;
 }
 
@@ -74,14 +75,29 @@
 }
 
 /* ---- The name shown ---- */
+.sui-picker__name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The least width of the name: 48px, or the longest name when that is less. The
+   padding, border, gap and arrow add the other 48px of the 96px. The cell below
+   can shrink to nothing, so this holds the names a second time, unseen. */
+.sui-picker__floor {
+  display: block;
+  width: max-content;
+  max-width: 48px;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 /* Every name shares one cell, so the cell is as wide as the longest. A name's
    share stops at 34ch, about 30 characters (DropdownFitLabel's cap). The shown
    name adds no width of its own: it takes the cell's. */
 .sui-picker__fit {
   display: grid;
-  flex: 1 1 auto;
   grid-template-columns: minmax(0, 1fr);
-  min-width: 0;
 }
 
 .sui-picker__fit > .sui-picker__face {
@@ -97,7 +113,7 @@
   visibility: hidden;
 }
 
-.sui-picker__fit .sui-picker__label {
+.sui-picker__name .sui-picker__label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

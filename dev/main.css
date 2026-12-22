@@ -3335,6 +3335,14 @@ th:has(.tf-th-center) .hud-table__header-content {
 /* The modal's body is taller than its room, so it scrolls. */
 .picker-demo-tall { height: 700px; }
 
+/* HorizonPicker showcase: a phone's width, and a plain block. */
+.horizon-picker-demo {
+  box-sizing: border-box;
+  margin-block: 8px 16px;
+  outline: 1px dashed var(--sui-border);
+}
+.horizon-picker-demo[data-place="phone"] { width: 390px; }
+
 /* Fixed-Option Variants showcase: two cells of one height, and two tables side by side. */
 .fixed-option-cells-demo {
   display: grid;

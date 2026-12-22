@@ -90,8 +90,10 @@ describe("Picker", () => {
 
   it("holds the room of every name in the trigger, out of the accessible name", () => {
     setup("lean");
+    const names = [...OPTIONS.map((o) => o.label), "Select…"];
     const sizers = [...trigger().querySelectorAll("[data-sizer]")];
-    expect(sizers.map((s) => s.textContent)).toEqual([...OPTIONS.map((o) => o.label), "Select…"]);
+    // Once for the natural width, and once for the least width.
+    expect(sizers.map((s) => s.textContent)).toEqual([...names, ...names]);
     expect(sizers.every((s) => s.getAttribute("aria-hidden") === "true")).toBe(true);
   });
 
