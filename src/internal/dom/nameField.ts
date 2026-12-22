@@ -51,6 +51,8 @@ const describe = (field: Element, id: string, on: boolean): void => {
 };
 
 export interface FieldNames {
+  /** The row's label, as text. */
+  readonly label: string;
   readonly labelId: string;
   readonly hintId: string;
   /** Whether the row draws its hint now. */
@@ -67,14 +69,24 @@ export interface NamedField {
 /** Name the first unnamed field in `slot`, or answer undefined when it has none. */
 export const nameField = (
   slot: Element,
-  { labelId, hintId, hasHint }: FieldNames,
+  { label, labelId, hintId, hasHint }: FieldNames,
 ): NamedField | undefined => {
   const fields = filter(
     (el: Element) => el.closest("[aria-hidden=true]") === null,
     [...slot.querySelectorAll(FIELD)],
   );
   const field = find((el: Element) => !isNamed(el, labelId), fields);
-  if (field === undefined) return undefined;
+  if (field === undefined) {
+    // A `Picker` takes the same words as its own `label`. It needs no name from
+    // the row, only the hint, and a group around it would say the words twice.
+    const same = find(
+      (el: Element) => el.getAttribute("aria-label")?.trim() === label.trim(),
+      fields,
+    );
+    if (same === undefined) return undefined;
+    describe(same, hintId, hasHint);
+    return {};
+  }
   if (field.id === "") field.id = `${labelId}-field`;
   // A pop-up trigger's words are its VALUE, so its name is the label and then
   // itself: "Date format, 2027-01-31".

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { SmallGhostButton } from "../Button";
 import { CheckboxField } from "../Checkbox";
 import { Dropdown } from "../Dropdown";
+import { Picker } from "../Picker";
 import { ThemedInput } from "../Inputs";
 import { SegmentedControl } from "../SegmentedControl";
 import { TextBody } from "../Text";
@@ -66,6 +67,24 @@ describe("SettingRow names its control from its label", () => {
   it("a drop-down, whose name also says the value", () => {
     row(() => <Dropdown items={[{ id: "a", label: "Six months" }]} value="a" onChange={() => {}} />);
     expect(screen.getByRole("button", { name: /^Runway floor Six months/ })).toBeTruthy();
+  });
+
+  it("a Picker, once, with its value and the hint", () => {
+    row(
+      () => (
+        <Picker
+          label="Runway floor"
+          options={[{ id: "a", label: "Six months" }]}
+          picked="a"
+          onPick={() => {}}
+        />
+      ),
+      "In months.",
+    );
+    expect(
+      screen.getByRole("button", { name: "Runway floor Six months", description: "In months." }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("group", { name: "Runway floor" })).toBeNull();
   });
 
   it("a control that replaces the first one", async () => {

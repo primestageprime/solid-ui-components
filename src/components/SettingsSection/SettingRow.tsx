@@ -49,7 +49,7 @@ export interface SettingRowProps {
  *
  * @example
  *   <SettingRow label="Date format" hint="Every date on screen uses it.">
- *     <Dropdown items={formats} value={format()} onChange={setFormat} />
+ *     <Picker label="Date format" options={formats} picked={format()} onPick={setFormat} />
  *   </SettingRow>
  */
 export const SettingRow: Component<SettingRowProps> = (props) => {
@@ -61,7 +61,7 @@ export const SettingRow: Component<SettingRowProps> = (props) => {
   const name = (): void => {
     const el = slot();
     if (el === undefined) return;
-    setField(nameField(el, { labelId, hintId, hasHint: Boolean(props.hint) }));
+    setField(nameField(el, { label: props.label, labelId, hintId, hasHint: Boolean(props.hint) }));
   };
 
   onMount(() => {

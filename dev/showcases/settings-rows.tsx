@@ -3,13 +3,13 @@
 import { type Component, For, Show, createSignal } from "solid-js";
 import {
   SmallDangerButton,
-  SmallGhostButton,
+  SmallOutlinedButton,
   SmallPrimaryButton,
 } from "../../src/components/Button";
 import { CheckboxField } from "../../src/components/Checkbox";
-import { Dropdown } from "../../src/components/Dropdown";
 import { ThemedInput } from "../../src/components/Inputs";
 import { SettingsPageStack } from "../../src/components/Layout";
+import { Picker } from "../../src/components/Picker";
 import { SegmentedControl } from "../../src/components/SegmentedControl";
 import { SettingRow, SettingsSection } from "../../src/components/SettingsSection";
 import { CardSurface } from "../../src/components/Surface";
@@ -81,8 +81,8 @@ const Settings: Component = () => {
       </SettingsSection>
 
       <SettingsSection title="Display">
-        <SettingRow label="Date format">
-          <Dropdown items={DATE_FORMATS} value={format()} onChange={setFormat} />
+        <SettingRow label="Date format" hint="Every date on screen uses it.">
+          <Picker label="Date format" options={DATE_FORMATS} picked={format()} onPick={setFormat} />
         </SettingRow>
         <SettingRow label="Today reads">
           <TextBody>2027-01-31 · Jan 31 without the year</TextBody>
@@ -124,8 +124,8 @@ const Settings: Component = () => {
       <SettingsSection title="QuickBooks">
         <SettingRow label="Connection" hint="Last sync that worked: 2027-01-31 06:00">
           <TextBody>Connected · realm 4620816365</TextBody>
-          <SmallGhostButton>Test connection</SmallGhostButton>
-          <SmallGhostButton>Disconnect</SmallGhostButton>
+          <SmallOutlinedButton>Test connection</SmallOutlinedButton>
+          <SmallOutlinedButton>Disconnect</SmallOutlinedButton>
         </SettingRow>
         <CheckboxField label="Sync every day" checked={sync()} onCheckedChange={setSync} />
       </SettingsSection>
@@ -134,10 +134,11 @@ const Settings: Component = () => {
         <For each={MEMBERS}>
           {(member) => (
             <SettingRow label={member.name}>
-              <Dropdown
-                items={ROLES}
-                value={roles()[member.id]}
-                onChange={(role) => setRoles({ ...roles(), [member.id]: role })}
+              <Picker
+                label={member.name}
+                options={ROLES}
+                picked={roles()[member.id] ?? null}
+                onPick={(role) => setRoles({ ...roles(), [member.id]: role })}
               />
               <TextSublabel>{member.joined}</TextSublabel>
               <SmallDangerButton>Remove</SmallDangerButton>
@@ -166,7 +167,7 @@ const Settings: Component = () => {
         note="A fresh deploy refuses invites until each secret is rotated once."
       >
         <SettingRow label="invite">
-          <SmallGhostButton onClick={() => setRotated(true)}>Rotate</SmallGhostButton>
+          <SmallOutlinedButton onClick={() => setRotated(true)}>Rotate</SmallOutlinedButton>
           <Show when={rotated()}>
             <TextBody>Rotated.</TextBody>
           </Show>
