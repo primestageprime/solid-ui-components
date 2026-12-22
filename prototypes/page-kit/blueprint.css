@@ -44,6 +44,8 @@ html, body, #root { margin: 0; height: 100%; }
 .bp-pop { position: fixed; z-index: 10; width: 420px; height: 240px; background: var(--bp-paper); pointer-events: none;
   font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bp-ink); }
 .bp-pop-face { height: 100%; }
+/* Nothing of the card is drawn outside it: the page never shows through. */
+.bp-pop { overflow: hidden; box-shadow: 0 0 0 1px var(--bp-ink), 0 6px 18px rgb(0 0 0 / .45); }
 .bp-box { cursor: zoom-in; }
 /* The zoomed section, centred over a dimmed page. */
 .bp-backdrop { position: fixed; inset: 0; z-index: 20; background: color-mix(in srgb, var(--bp-paper) 75%, transparent); display: flex; align-items: center; justify-content: center;

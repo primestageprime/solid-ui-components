@@ -75,7 +75,7 @@ Slots pass only data and callbacks, so porting means copying the wiring into the
 
 ## Rules
 - When a consolidation lands in SUI (one part replaces several), the old parts are marked deprecated in SUI in the same change (`@deprecated Use X.` on the export, "**Deprecated: use `X`.**" in COMPONENTS.md), so SUI's search and every page drop them.
-- A change the user asks for to how the blueprint, its tooling or this workflow works (not to one page's design) goes into the shared kit (`prototypes/page-kit/`) and this skill, as well as the page it was asked on (Adlai, 2026-12-22).
+- A change the user asks for to how the blueprint, its tooling or this workflow works (not to one page's design) goes into the shared kit (`prototypes/page-kit/`) and this skill, as well as the page it was asked on (Adlai, 2026-12-22). In a project with a coordinator, the page thread that gets such a request tells the coordinator at once, which passes it to whoever owns the kit and skill and to the other page threads, so every run picks it up (Adlai, 2026-12-22).
 - Strict on structure (components, elements, layout), loose on pixels: take the nearest system step. No per-screen style tweaks.
 - Read the user's words literally; when a request could mean moving a section or moving its content, ask or pick the reading that keeps letters in place.
 - UI work on SUI or the app runs on the user's machine with a live localhost view. The only exception is a prototype that lives entirely in a Claude artifact.

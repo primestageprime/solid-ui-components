@@ -583,7 +583,13 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
   const enter = (e: MouseEvent) => {
     if (!clipped()) return;
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const { w, h } = scaledTo(r.width, r.height, 360, 160, window.innerWidth * 0.9, window.innerHeight * 0.6);
+    // Keep the box's proportions where they leave room for its text; a long,
+    // thin bar would give a card too short for its own list, which then spilled
+    // over the page (Adlai 2026-12-22: the card must be opaque). So the card is
+    // never under 200px tall, and its face clips and scrolls inside it.
+    const scaled = scaledTo(r.width, r.height, 360, 160, window.innerWidth * 0.9, window.innerHeight * 0.6);
+    const w = Math.max(scaled.w, Math.min(360, window.innerWidth - 8));
+    const h = Math.min(Math.max(scaled.h, 200), window.innerHeight - 8);
     const x = Math.min(r.left, window.innerWidth - w - 4);
     const y = r.bottom + 4 + h > window.innerHeight ? Math.max(4, r.top - h - 4) : r.bottom + 4;
     setPop({ x: Math.max(4, x), y, w, h });
