@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { render, fireEvent } from "@solidjs/testing-library";
+import { render, fireEvent, screen } from "@solidjs/testing-library";
 import { RolePayRow, GroupPayRow, StackedRolePayRow, StackedGroupPayRow } from "./index";
 
 const k = (v: number) => `$${Math.round(v / 1000)}k`;
@@ -243,5 +243,51 @@ describe("a removed role on two lines", () => {
     expect(faded(getByText("Ana"))).toBe(true);
     expect(faded(container.querySelector(".sui-pay-slider"))).toBe(true);
     expect(getByText("Ana").style.textDecoration).toBe("line-through");
+  });
+});
+
+describe("a two-line group's open button", () => {
+  const base = { value: 65_000, range: [55_000, 75_000] as const, format: k, amount: "$65k", heads: 3 };
+
+  it("toggles once from the button, the name, the bar and the empty part of the row", () => {
+    const onToggle = vi.fn();
+    const { getByLabelText, getByText, container } = render(() => <StackedGroupPayRow name="Office" {...base} onToggle={onToggle} />);
+    const button = getByLabelText("Open Office");
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    const parts = [button, getByText("Office"), container.querySelector(".sui-pay-slider")!, container.querySelector("[data-pay-row]")!];
+    parts.forEach((el, i) => {
+      fireEvent.click(el);
+      expect(onToggle).toHaveBeenCalledTimes(i + 1);
+    });
+  });
+
+  it("renames from the name, and does not toggle, when the group renames", () => {
+    const onToggle = vi.fn();
+    const onRename = vi.fn();
+    const { getByLabelText } = render(() => <StackedGroupPayRow name="Office" {...base} expanded onToggle={onToggle} onRename={onRename} />);
+    fireEvent.click(getByLabelText("Rename Office"));
+    expect(onRename).toHaveBeenCalledTimes(1);
+    expect(onToggle).not.toHaveBeenCalled();
+    expect(getByLabelText("Close Office").getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("does not toggle from its menu, or from an item in the menu's panel", () => {
+    const onToggle = vi.fn();
+    const onMenu = vi.fn();
+    const { getByLabelText } = render(() => (
+      <StackedGroupPayRow name="Office" {...base} onToggle={onToggle} menu={[{ id: "remove", label: "Remove" }]} onMenu={onMenu} />
+    ));
+    fireEvent.click(getByLabelText("More for Office"));
+    fireEvent.click(screen.getByRole("menuitem"));
+    expect(onMenu).toHaveBeenCalledWith("remove");
+    expect(onToggle).not.toHaveBeenCalled();
+  });
+
+  it("draws the caller's editor in the name's place", () => {
+    const { getByTestId, queryByText } = render(() => (
+      <StackedGroupPayRow name="Office" {...base} onToggle={() => {}} nameEditor={<input data-testid="edit" />} />
+    ));
+    expect(getByTestId("edit")).not.toBeNull();
+    expect(queryByText("Office")).toBeNull();
   });
 });

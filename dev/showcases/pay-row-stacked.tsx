@@ -25,6 +25,7 @@ import {
 export const PayRowStackedShowcase: Component = () => {
   const [roles, setRoles] = createSignal<readonly DemoRole[]>(SAMPLE_ROLES);
   const [open, setOpen] = createSignal<readonly string[]>(["field"]);
+  const [officeName, setOfficeName] = createSignal("Office");
   const patch = (id: string, change: Partial<DemoRole>) =>
     setRoles(patchRole(roles(), id, change));
   const toggle = (id: string) =>
@@ -87,7 +88,7 @@ export const PayRowStackedShowcase: Component = () => {
     return (
       <>
         <StackedGroupPayRow
-          name={p.group.name}
+          name={p.group.id === "office" ? officeName() : p.group.name}
           value={stats().mean}
           range={stats().range}
           axis={AXIS}
@@ -97,6 +98,7 @@ export const PayRowStackedShowcase: Component = () => {
           savedHeads={stats().savedHeads}
           expanded={isOpen()}
           onToggle={() => toggle(p.group.id)}
+          {...(p.group.id === "office" ? { onRename: () => setOfficeName(officeName() === "Office" ? "Office staff" : "Office") } : {})}
         />
         <Show when={isOpen()}>
           <PayRowIndent>
@@ -116,6 +118,7 @@ export const PayRowStackedShowcase: Component = () => {
         <MutedBody>
           The payroll list at a phone's width. Step the heads: a count that
           differs from the saved one is underlined. − at 1 removes a role, and + brings it back.
+          A group opens from its round button, its bar or an empty part of its row. The Office name renames; the other group names toggle.
         </MutedBody>
         <PayRowList class="pay-row-phone">
           <For each={SAMPLE_GROUPS}>{(g) => <Group group={g} />}</For>

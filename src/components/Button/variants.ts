@@ -157,6 +157,18 @@ export const RowNameButton: Component<ButtonDataProps> = createButton({
   casing: "normal",
 });
 
+// Round disclosure button — a tinted circle that opens a row: 24px, and 32px on
+// a touch screen (Button.css). Give it one `chevron-right` Icon
+// (`variant="solid"`, the bold one), an "Open X" / "Close X" `aria-label` and
+// `aria-expanded`; the chevron turns down while the row is open. First use: a
+// group's two-line payroll row (StackedGroupPayRow).
+export const RoundDisclosureButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  hit: true,
+  class: "sui-btn--round-disclosure",
+});
+
 // Glyph-slot ghost button — a compact ghost action whose BOX IS PINNED (24px,
 // line-height 1), so the several glyphs it may hold cannot change its height.
 // Measured in the browser: a text glyph and an `Icon` span gave button heights
