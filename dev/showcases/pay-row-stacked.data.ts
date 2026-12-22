@@ -94,12 +94,10 @@ export const groupStats = (roles: readonly DemoRole[]) => {
   const sum = (of: (r: DemoRole) => number) =>
     roles.reduce((total, r) => total + of(r), 0);
   const heads = sum((r) => r.heads);
-  const total = sum((r) => r.pay * r.heads);
   return {
     heads,
     savedHeads: sum((r) => r.savedHeads),
-    total,
-    mean: heads === 0 ? AXIS[0] : total / heads,
+    mean: heads === 0 ? AXIS[0] : sum((r) => r.pay * r.heads) / heads,
     range:
       roles.length === 0
         ? null
