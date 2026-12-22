@@ -63,6 +63,7 @@ export const CashflowChartCardShowcase: Component = () => {
   const lowCase: CashflowBalanceSeries = {
     id: "low",
     label: "Low case",
+    labelPlacement: "right",
     tone: "edge",
     balanceCents: (cell) => Math.round(cell.balanceCents * 0.8),
   };
@@ -100,6 +101,7 @@ export const CashflowChartCardShowcase: Component = () => {
             cells={cells()}
             balanceSeries={[lowCase]}
             lineLabel={SCENARIOS[shown().id].name}
+            lineLabelPlacement="right"
             today={TODAY}
             selected={selected()}
             onScrub={setSelected}
