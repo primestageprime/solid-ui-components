@@ -10,3 +10,6 @@ export { PayRowList, PayRowIndent } from "./columns";
 export type { PayRowDataProps } from "./PayRow";
 export { LaterRolesRow } from "./LaterRolesRow";
 export type { LaterRole, LaterRolesRowProps } from "./LaterRolesRow";
+export { createRoleLift } from "./createRoleLift";
+export type { GroupDropHandle, RoleLift, RoleLiftHandle, RoleLiftOptions } from "./createRoleLift";
+export type { DropState, LiftedRole } from "./liftState";

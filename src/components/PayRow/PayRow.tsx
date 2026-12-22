@@ -37,13 +37,18 @@ import {
   StackedFrame,
   TopLine,
   TrackColumn,
+  LIFTED_ROW,
+  dropStyleOf,
   fadeOf,
   frameStyleOf,
   payRowFrameStateOf,
   stackedFrameStyleOf,
   type PayRowFrameState,
 } from "./columns";
+import type { GroupDropHandle, RoleLiftHandle } from "./createRoleLift";
 import { type HeadsProps, LineHeads, StackedHeads } from "./heads";
+import { LiftCopy } from "./liftCopy";
+import type { Point } from "./liftState";
 import { LineName, RowMenu, StackedName, togglesRow } from "./names";
 
 const RoleSlider = createPaySlider({});
@@ -108,6 +113,12 @@ export interface PayRowProps {
   /** A step of the heads. Absent: the heads are plain text. − at 1 steps to 0,
    *  which is how a role is removed. On a struck two-line row, + steps to 1. */
   onHeads?: (heads: number) => void;
+  /** Two-line role row: hold the name to lift the row onto another group
+   *  (`createRoleLift().role(…)`). A short tap still renames. The ⋯ menu stays
+   *  the keyboard's way to move a role. */
+  lift?: RoleLiftHandle;
+  /** Two-line group row: takes a lifted role (`createRoleLift().group(…)`). */
+  drop?: GroupDropHandle;
 }
 
 export const PayRow: Component<PayRowProps> = (raw) => {
@@ -118,15 +129,27 @@ export const PayRow: Component<PayRowProps> = (raw) => {
   const faded = (): JSX.CSSProperties => fadeOf(stacked && props.struck);
   /** A two-line group row toggles from its bar and its empty parts too. */
   const toggles = (): boolean => stacked && props.group === true && props.onToggle !== undefined;
-  const Frame = (p: { children: JSX.Element; stacked?: boolean }) => {
-    const Box = p.stacked ? StackedFrame : RowFrame;
+  let row: HTMLElement | undefined;
+  const lifted = (): Point | null => (stacked && !props.struck ? (props.lift?.offset() ?? null) : null);
+  const stackedStyle = (): JSX.CSSProperties => ({
+    ...stackedFrameStyleOf(state()),
+    ...(toggles() ? { cursor: "pointer" } : {}),
+    ...dropStyleOf(props.drop?.state() ?? "none"),
+    ...(lifted() === null ? {} : LIFTED_ROW),
+  });
+  const Frame = (p: { children: JSX.Element }) => {
+    const Box = stacked ? StackedFrame : RowFrame;
     return (
       <Box
+        ref={(el: HTMLElement) => (row = el)}
         data-pay-row=""
-        data-layout={p.stacked ? "stacked" : undefined}
+        data-layout={stacked ? "stacked" : undefined}
         data-changed={state() === "changed" ? "" : undefined}
         data-struck={state() === "struck" ? "" : undefined}
-        style={p.stacked ? { ...stackedFrameStyleOf(state()), ...(toggles() ? { cursor: "pointer" } : {}) } : frameStyleOf(state())}
+        data-lifted={lifted() === null ? undefined : ""}
+        data-drop={props.drop && props.drop.state() !== "none" ? props.drop.state() : undefined}
+        {...(stacked ? props.drop?.target : {})}
+        style={stacked ? stackedStyle() : frameStyleOf(state())}
         onClick={(e: MouseEvent & { currentTarget: HTMLElement }) => {
           if (toggles() && togglesRow(e.currentTarget, e.target)) props.onToggle?.();
         }}
@@ -195,7 +218,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     get onType() { return props.onType; },
   };
   return props.layout === "stacked" ? (
-    <Frame stacked>
+    <Frame>
       <TopLine>
         <StackedName {...props} />
         <StackedAmount {...amountProps} />
@@ -205,6 +228,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         </MenuColumn>
       </TopLine>
       {track(true)}
+      <LiftCopy row={() => row} offset={lifted} />
     </Frame>
   ) : (
     <Frame>

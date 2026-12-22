@@ -5,6 +5,7 @@
 // ============================================
 import type { JSX } from "solid-js";
 import { createBox, createRow, createStack } from "../Layout";
+import type { DropState, Point } from "./liftState";
 
 const FRAME = {
   width: "100%",
@@ -74,6 +75,52 @@ export const frameStyleOf = (state: PayRowFrameState): JSX.CSSProperties =>
     : state === "struck"
       ? { background: TILE, opacity: STRUCK_OPACITY }
       : { background: TILE };
+
+/** A lifted role's row, left in its place. */
+export const LIFTED_ROW: JSX.CSSProperties = { opacity: "0.4" };
+
+/** A group's row while a role is lifted. The outline takes no room, so no row
+ *  moves: dashed on each group that can take the role, solid and tinted on the
+ *  one under the pointer. */
+export const dropStyleOf = (drop: DropState): JSX.CSSProperties =>
+  drop === "none"
+    ? {}
+    : drop === "open"
+      ? { outline: "2px dashed var(--sui-accent)", "outline-offset": "-2px" }
+      : {
+          outline: "2px solid var(--sui-accent)",
+          "outline-offset": "-2px",
+          background: `color-mix(in srgb, var(--sui-accent) 22%, ${TILE})`,
+        };
+
+/** Holds the copy of a lifted row, over everything (as the menus, 1100). The
+ *  pointer goes through it to the group under it. */
+export const LiftCopyBox = createBox({
+  style: {
+    position: "fixed",
+    "z-index": "1100",
+    "pointer-events": "none",
+    "border-radius": "12px",
+    background: "var(--sui-bg-primary)",
+    "box-shadow": "0 8px 24px rgba(0, 0, 0, 0.35)",
+  },
+});
+export const liftCopyStyleOf = (box: DOMRect, offset: Point): JSX.CSSProperties => ({
+  left: `${box.left}px`,
+  top: `${box.top}px`,
+  width: `${box.width}px`,
+  transform: `translate(${offset.x}px, ${offset.y}px)`,
+});
+
+const GRIP: JSX.CSSProperties = { "user-select": "none", "-webkit-user-select": "none", "-webkit-touch-callout": "none" };
+
+/** A two-line row's name column. One that can be held (`grip`) selects no text
+ *  and opens no callout on a long press. */
+export const nameStyleOf = (struck: boolean | undefined, grip: "none" | "ready" | "lifted"): JSX.CSSProperties => ({
+  ...fadeOf(struck),
+  ...(grip === "none" ? {} : GRIP),
+  ...(grip === "lifted" ? { cursor: "grabbing" } : {}),
+});
 
 // Clipped sideways only: the ⋯ keeps its whole tap height.
 export const NameColumn = createRow({
