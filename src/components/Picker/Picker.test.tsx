@@ -145,4 +145,81 @@ describe("Picker", () => {
     fireEvent.click(document.body);
     await listGone();
   });
+
+  const addOne = (onClick = () => {}) => (
+    <button type="button" onClick={onClick}>
+      Add one
+    </button>
+  );
+  const addButton = () => screen.queryByRole("button", { name: "Add one" });
+
+  it("opens on the footer alone when there are no options, by key, mouse and touch", async () => {
+    const add = vi.fn();
+    setup(null, { options: [], footer: addOne(add) });
+    fireEvent.keyDown(trigger(), { key: "Enter" });
+    await waitFor(() => expect(document.activeElement).toBe(addButton()));
+    expect(screen.queryByRole("listbox")).toBeNull();
+    fireEvent.click(addButton() as HTMLElement);
+    expect(add).toHaveBeenCalledOnce();
+    await waitFor(() => expect(addButton()).toBeNull());
+
+    fireEvent.pointerDown(trigger(), { pointerType: "mouse", button: 0 });
+    await waitFor(() => expect(addButton()).not.toBeNull());
+    fireEvent.pointerDown(trigger(), { pointerType: "mouse", button: 0 });
+    await waitFor(() => expect(addButton()).toBeNull());
+
+    fireEvent.pointerDown(trigger(), { pointerType: "touch", button: 0 });
+    expect(addButton()).toBeNull();
+    fireEvent.click(trigger());
+    await waitFor(() => expect(addButton()).not.toBeNull());
+  });
+
+  it("stays closed when there are no options and no footer", async () => {
+    setup(null, { options: [] });
+    fireEvent.keyDown(trigger(), { key: "Enter" });
+    await Promise.resolve();
+    expect(trigger().getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("moves to the footer when the last option leaves the open list", async () => {
+    const [options, setOptions] = createSignal(OPTIONS);
+    render(() => (
+      <Picker
+        label="Scenario"
+        options={options()}
+        picked={null}
+        onPick={() => {}}
+        footer={addOne()}
+      />
+    ));
+    await open();
+    setOptions([]);
+    await waitFor(() => expect(document.activeElement).toBe(addButton()));
+  });
+
+  it("closes when its trigger scrolls out of view, and not before", async () => {
+    const seen: IntersectionObserverCallback[] = [];
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(report: IntersectionObserverCallback) {
+          seen.push(report);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const report = (isIntersecting: boolean) =>
+      seen[0]([{ isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver);
+    try {
+      setup("base");
+      await open();
+      report(true);
+      expect(trigger().getAttribute("aria-expanded")).toBe("true");
+      report(false);
+      await listGone();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

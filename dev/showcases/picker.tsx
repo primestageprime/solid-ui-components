@@ -223,6 +223,49 @@ const WithActions: Component = () => {
   );
 };
 
+/** The first visit: no options yet, so the footer is all there is to open. */
+const NothingYet: Component = () => {
+  const [companies, setCompanies] = createSignal<readonly PickerOption<string>[]>([]);
+  const [company, setCompany] = createSignal<string | null>(null);
+  const add = () => {
+    const id = `company-${companies().length + 1}`;
+    setCompanies([...companies(), { id, label: `Company ${companies().length + 1}` }]);
+    setCompany(id);
+  };
+  const reset = () => {
+    setCompanies([]);
+    setCompany(null);
+  };
+  return (
+    <div class="example-group">
+      <SectionTitle>No options yet</SectionTitle>
+      <MutedBody>
+        With a footer, the list opens on the footer alone. Without one, there is nothing to open.
+      </MutedBody>
+      <div class="picker-demo" data-place="toolbar">
+        <ClusterRow>
+          <Picker
+            label="Company"
+            options={companies()}
+            picked={company()}
+            onPick={setCompany}
+            placeholder="No companies yet"
+            footer={<GhostButton onClick={add}>+ Add company</GhostButton>}
+          />
+          <Picker
+            label="Company, no footer"
+            options={[]}
+            picked={null}
+            onPick={() => {}}
+            placeholder="Nothing to open"
+          />
+          <SecondaryButton onClick={reset}>Remove all companies</SecondaryButton>
+        </ClusterRow>
+      </div>
+    </div>
+  );
+};
+
 export const PickerShowcase: Component = () => (
   <div class="component-section component-section--full">
     <div class="example-group">
@@ -314,5 +357,6 @@ export const PickerShowcase: Component = () => (
     />
     <InModal />
     <WithActions />
+    <NothingYet />
   </div>
 );

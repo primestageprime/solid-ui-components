@@ -3241,7 +3241,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   - `onPick` always gets an id. Picking the picked option closes the list and reports nothing.
   - **The theme decides the look, the place decides the size.** There is no size, variant or class prop, and nothing to curry. The `--sui-btn-*` and `--sui-nav-active-*` treatment tokens draw it. It fills a form field or any stretched column at `--sui-control-height`. In a row it hugs its longest label, up to 34ch. In a `SubHeader` or an `AppHeader` it takes the small control height.
   - **Picking never changes its size**, and the picked row has the size of the others. A check mark and the theme's fill mark it.
-  - `footer` sits under the list. A click on a button or a link in it closes the list. `rowAction` is drawn at the end of each row and never picks it: the right arrow key reaches it and the left one goes back.
+  - `footer` sits under the list. A click on a button or a link in it closes the list. With no options, the list opens on the footer alone; with no footer too, it does not open. `rowAction` is drawn at the end of each row and never picks it: the right arrow key reaches it and the left one goes back.
 
   ```tsx
   import { Picker } from "solid-ui-components";

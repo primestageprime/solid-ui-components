@@ -23,6 +23,7 @@ import {
   For,
   type JSX,
   Show,
+  children,
   createEffect,
   createSignal,
   on,
@@ -58,7 +59,8 @@ export interface PickerProps<Id extends string> {
   /** Shown while nothing is picked. */
   placeholder?: string;
   /** Under the list, e.g. an "Add new" button. A click on a button or a link
-   *  in it closes the list. */
+   *  in it closes the list. With no options, the list opens on the footer
+   *  alone. */
   footer?: JSX.Element;
   /** Drawn at the end of each row, e.g. a delete button. It never picks the
    *  row. The right arrow key reaches it, and the left one goes back. */
@@ -70,6 +72,7 @@ type ItemNode = Parameters<typeof Select.Item>[0]["item"];
 
 const MARK_SIZE = 8;
 const FOCUSABLE = "button, a[href]";
+const OPENING_KEYS = new Set(["Enter", " ", "ArrowDown", "ArrowUp"]);
 
 const Glyph = (props: { name: "check" | "chevron-down" }) => (
   <svg
@@ -233,6 +236,7 @@ const List = (props: {
   const list = useSelectContext();
   let listbox: HTMLElement | undefined;
   let content: HTMLElement | undefined;
+  let foot: HTMLElement | undefined;
   // The pointer focuses the row it is over, so only the keys draw a ring.
   const [byKeys, setByKeys] = createSignal(false);
 
@@ -252,6 +256,19 @@ const List = (props: {
     onCleanup(() => document.removeEventListener("click", onClick, true));
   });
 
+  // The list follows its trigger while the page or a modal scrolls. It closes
+  // when the trigger scrolls out of view, so no unseen list keeps the keys.
+  createEffect(() => {
+    const trigger = list.triggerRef();
+    if (!list.isOpen() || !trigger) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries[entries.length - 1].isIntersecting) list.close();
+    });
+    seen.observe(trigger);
+    onCleanup(() => seen.disconnect());
+  });
+
   // A pick closes the list through `open`, which leaves Kobalte's own focus
   // state behind. With that state, the next opening would focus no option.
   createEffect(() => {
@@ -259,6 +276,18 @@ const List = (props: {
     const manager = list.listState().selectionManager();
     manager.setFocused(false);
     manager.setFocusedKey(undefined);
+  });
+
+  // With no options there is no row to focus. The footer's action takes the
+  // focus, and a list with no footer has nothing left to show.
+  createEffect(() => {
+    if (!list.isOpen() || props.options.length > 0) return;
+    if (!props.footer) return list.close();
+    queueMicrotask(() =>
+      foot
+        ?.querySelector<HTMLElement>(FOCUSABLE)
+        ?.focus({ preventScroll: true }),
+    );
   });
 
   // A row's action can remove the row that has the focus. The list takes it.
@@ -286,24 +315,29 @@ const List = (props: {
           if (document.activeElement !== document.body) e.preventDefault();
         }}
       >
-        <Select.Listbox
-          as="div"
-          ref={(el: HTMLElement) => {
-            listbox = el;
-          }}
-          class="sui-picker__options"
-          data-keys={byKeys() ? "" : undefined}
-          onPointerMove={() => setByKeys(false)}
-          onKeyDown={(e: KeyboardEvent) => {
-            setByKeys(true);
-            // The open reason would take the first Escape for itself.
-            if (e.key === "Escape") list.close();
-          }}
-        />
+        <Show when={props.options.length > 0}>
+          <Select.Listbox
+            as="div"
+            ref={(el: HTMLElement) => {
+              listbox = el;
+            }}
+            class="sui-picker__options"
+            data-keys={byKeys() ? "" : undefined}
+            onPointerMove={() => setByKeys(false)}
+            onKeyDown={(e: KeyboardEvent) => {
+              setByKeys(true);
+              // The open reason would take the first Escape for itself.
+              if (e.key === "Escape") list.close();
+            }}
+          />
+        </Show>
         <Show when={props.footer}>
           {/* biome-ignore lint/a11y/noStaticElementInteractions: the caller's own button takes the click and the keys */}
           {/* biome-ignore lint/a11y/useKeyWithClickEvents: a button's Enter and Space arrive here as a click */}
           <div
+            ref={(el) => {
+              foot = el;
+            }}
             class="sui-picker__footer"
             onClick={(e) => {
               if (e.target.closest(FOCUSABLE)) list.close();
@@ -344,6 +378,14 @@ export const Picker = <Id extends string>(
 
   const placeholder = () => props.placeholder ?? "Select…";
   const pickedOption = () => find((o) => o.id === props.picked, props.options);
+  const footer = children(() => props.footer);
+
+  // Kobalte does not open a list with no options, but a footer is worth
+  // opening. It handles the same event after this, so this waits for it.
+  const openOnFooter = () => {
+    if (open() || props.options.length > 0 || !footer()) return;
+    queueMicrotask(() => setOpen(true));
+  };
 
   // On a closed picker, left and right step to the next option. Kobalte would
   // stop at a refused one, so this takes the key before it.
@@ -385,7 +427,6 @@ export const Picker = <Id extends string>(
       placement="bottom-start"
       gutter={4}
       sameWidth={false}
-      hideWhenDetached
       placeholder={
         <span class="sui-picker__label" data-placeholder="">
           {placeholder()}
@@ -398,7 +439,19 @@ export const Picker = <Id extends string>(
         />
       )}
     >
-      <Select.Trigger class="sui-picker__trigger" aria-label={props.label}>
+      <Select.Trigger
+        class="sui-picker__trigger"
+        aria-label={props.label}
+        onPointerDown={(e: PointerEvent) => {
+          if (e.pointerType !== "touch" && e.button === 0) openOnFooter();
+        }}
+        onClick={(e: MouseEvent & { currentTarget: HTMLElement }) => {
+          if (e.currentTarget.dataset.pointerType === "touch") openOnFooter();
+        }}
+        onKeyDown={(e: KeyboardEvent) => {
+          if (OPENING_KEYS.has(e.key)) openOnFooter();
+        }}
+      >
         <span class="sui-picker__fit">
           <For each={props.options}>
             {(option) => (
@@ -422,7 +475,7 @@ export const Picker = <Id extends string>(
           <Glyph name="chevron-down" />
         </Select.Icon>
       </Select.Trigger>
-      <List options={props.options} footer={props.footer} />
+      <List options={props.options} footer={footer()} />
     </Select>
   );
 };

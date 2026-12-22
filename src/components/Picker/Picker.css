@@ -219,5 +219,8 @@
 .sui-picker__footer {
   flex: 0 0 auto;
   padding: 4px;
+}
+
+.sui-picker__options + .sui-picker__footer {
   border-top: 1px solid var(--sui-border);
 }
