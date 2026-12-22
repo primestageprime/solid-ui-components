@@ -115,7 +115,7 @@ export const PayRowStackedShowcase: Component = () => {
         <SectionTitle>StackedGroupPayRow · StackedRolePayRow</SectionTitle>
         <MutedBody>
           The payroll list at a phone's width. Step the heads: a count that
-          differs from the saved one is underlined.
+          differs from the saved one is underlined. − at 1 removes a role, and + brings it back.
         </MutedBody>
         <PayRowList class="pay-row-phone">
           <For each={SAMPLE_GROUPS}>{(g) => <Group group={g} />}</For>

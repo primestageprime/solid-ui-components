@@ -3178,7 +3178,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   ```
   The names are **RowNameLabel** (13px semibold, one line, ellipsised). **PayRowList** stacks the rows 4px apart and scrolls inside its own frame; **PayRowIndent** sets an open group's role rows in 14px under it.
   Use for: payroll roles and groups in a narrow column (the Scenarios page's Changes panel).
-  **StackedRolePayRow** / **StackedGroupPayRow** (`layout: "stacked"`) put the slider on a line of its own, the row's whole width, under the name, amount and heads: several times the handle's travel in the same column, for finer pay drags (Adlai, 2026-12-18). Rows are taller; `PayRowList` scrolls inside its frame. `badge` sets a status badge ("New") after a role's name. In stacked rows the ⋯ menu stands last on the top line in a fixed column, and a group's bar is its range's span with a tick at the mean.
+  **StackedRolePayRow** / **StackedGroupPayRow** (`layout: "stacked"`) put the slider on a line of its own, the row's whole width, under the name, amount and heads: several times the handle's travel in the same column, for finer pay drags (Adlai, 2026-12-18). Rows are taller; `PayRowList` scrolls inside its frame. `badge` sets a status badge ("New") after a role's name. In stacked rows the ⋯ menu stands last on the top line in a fixed column, and a group's bar is its range's span with a tick at the mean. The head count is as large as the amount; `savedHeads` underlines a count that differs from it. A struck role with `onHeads` keeps its stepper at 0: − is off and + calls `onHeads(1)`; its name is a `StruckRowNameLabel`. A name that renames is a `RowNameButton`.
 
 
 ## UndoRedoControl

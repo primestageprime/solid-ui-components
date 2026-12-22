@@ -205,3 +205,43 @@ describe("stacked rows' head count", () => {
     expect(widths[1]).toEqual(widths[0]);
   });
 });
+
+describe("a removed role on two lines", () => {
+  const base = { value: 63_000, range: [55_000, 70_000] as const, format: k, amount: "$63k" };
+
+  it("removes the role with − at 1, and brings it back with +", () => {
+    const onHeads = vi.fn();
+    const [heads, setHeads] = createSignal(1);
+    const { getByLabelText, container } = render(() => (
+      <StackedRolePayRow name="Ana" {...base} heads={heads()} savedHeads={1} struck={heads() === 0} onHeads={(n) => { onHeads(n); setHeads(n); }} />
+    ));
+    const plus = getByLabelText("One more head in Ana");
+    fireEvent.click(getByLabelText("One less head in Ana"));
+    expect(onHeads).toHaveBeenLastCalledWith(0);
+    expect(container.querySelector("[data-heads-count]")?.textContent).toBe("0");
+    expect((getByLabelText("One less head in Ana") as HTMLButtonElement).disabled).toBe(true);
+    // The same button, so the stepper cannot move when the row is struck.
+    expect(getByLabelText("Bring Ana back with one head")).toBe(plus);
+    fireEvent.click(plus);
+    expect(onHeads).toHaveBeenLastCalledWith(1);
+    expect(container.querySelector("[data-struck]")).toBeNull();
+  });
+
+  it("shows 0 and steps to 1 when the caller keeps the old count on a struck row", () => {
+    const onHeads = vi.fn();
+    const { getByLabelText, container } = render(() => <StackedRolePayRow name="Ana" {...base} heads={3} struck onHeads={onHeads} />);
+    expect(container.querySelector("[data-heads-count]")?.textContent).toBe("0");
+    fireEvent.click(getByLabelText("Bring Ana back with one head"));
+    expect(onHeads).toHaveBeenCalledWith(1);
+  });
+
+  it("keeps + at full strength while the other parts fade, and strikes the name", () => {
+    const { getByLabelText, getByText, container } = render(() => <StackedRolePayRow name="Ana" {...base} heads={0} struck onHeads={() => {}} />);
+    const faded = (el: Element | null): boolean =>
+      el !== null && el !== container && ((el as HTMLElement).style.opacity !== "" || faded(el.parentElement));
+    expect(faded(getByLabelText("Bring Ana back with one head"))).toBe(false);
+    expect(faded(getByText("Ana"))).toBe(true);
+    expect(faded(container.querySelector(".sui-pay-slider"))).toBe(true);
+    expect(getByText("Ana").style.textDecoration).toBe("line-through");
+  });
+});

@@ -45,6 +45,19 @@ export const payRowFrameStateOf = (p: { readonly struck?: boolean; readonly chan
 
 const TILE = "var(--sui-tile-bg, var(--sui-bg-secondary))";
 
+const STRUCK_OPACITY = "0.55";
+
+/** A part of a struck two-line row. The parts fade one by one, not the frame:
+ *  a frame's opacity would fade the + that brings the role back. */
+export const fadeOf = (faded: boolean | undefined): JSX.CSSProperties => (faded ? { opacity: STRUCK_OPACITY } : {});
+
+/** The two-line frame's fill: as `frameStyleOf`, but a struck one fades only
+ *  its own background. */
+export const stackedFrameStyleOf = (state: PayRowFrameState): JSX.CSSProperties =>
+  state === "struck"
+    ? { background: `color-mix(in srgb, ${TILE} ${Number(STRUCK_OPACITY) * 100}%, transparent)` }
+    : frameStyleOf(state);
+
 /** The frame's fill (and, when changed, the tone the track and steppers take). */
 export const frameStyleOf = (state: PayRowFrameState): JSX.CSSProperties =>
   state === "changed"
@@ -55,7 +68,7 @@ export const frameStyleOf = (state: PayRowFrameState): JSX.CSSProperties =>
         "--sui-tonal-step-bg": STEPPED,
       }
     : state === "struck"
-      ? { background: TILE, opacity: "0.55" }
+      ? { background: TILE, opacity: STRUCK_OPACITY }
       : { background: TILE };
 
 // Clipped sideways only: the ⋯ keeps its whole tap height.
