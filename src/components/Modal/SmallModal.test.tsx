@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { cleanup, render } from "@solidjs/testing-library";
+import { cleanup, render, within } from "@solidjs/testing-library";
 import { SmallModal } from "./variants";
 
 afterEach(cleanup);
@@ -17,5 +17,12 @@ describe("SmallModal", () => {
     cleanup();
     render(() => <SmallModal open={false} onClose={() => {}}>content</SmallModal>);
     expect(document.body.querySelector(".sui-modal")).toBeNull();
+  });
+});
+
+describe("Modal's accessible name", () => {
+  it("is its title", () => {
+    render(() => <SmallModal open onClose={() => {}} title="Add company" />);
+    expect(within(document.body).getByRole("dialog", { name: "Add company" })).toBeTruthy();
   });
 });

@@ -1,0 +1,1 @@
+- **`Modal`** — a dialog with a `title` now has it as its accessible name, so a screen reader says which dialog opened.
