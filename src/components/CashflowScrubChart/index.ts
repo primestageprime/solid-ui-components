@@ -8,6 +8,7 @@ export {
 export {
   CASHFLOW_FIXED_Y_AXIS_WIDTH,
   FixedAxisFramedCashflowScrubChart,
+  UpperFixedAxisFramedCashflowScrubChart,
 } from "./fixedAxis";
 export type { FixedAxisCashflowScrubChartDataProps } from "./fixedAxis";
 export type {

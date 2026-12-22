@@ -277,6 +277,11 @@ export interface CashflowScrubChartProps {
    *  that a control (its horizon buttons) drives this axis. The y axis never
    *  changes. No motion. Default false. */
   highlightXAxis?: boolean;
+  /** Draw no x-axis labels, and give the height of their row to the plot. The
+   *  tick marks stay, and the ticks still reach `plotLock`, so a chart below
+   *  names the months for both. Curried: `UpperFixedAxisFramedCashflowScrubChart`
+   *  bakes it. Default false. */
+  hideXLabels?: boolean;
   /**
    * Shaded bands over day ranges, forwarded to the inner ScrubChart. Drawn
    * beneath the balance line and every overlay series — "this stretch of the

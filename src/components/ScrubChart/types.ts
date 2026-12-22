@@ -566,6 +566,11 @@ export interface ScrubChartProps<C extends Cell> {
    *  that a control (its horizon buttons) drives this axis. The y axis never
    *  changes. No motion. Default false. */
   highlightXAxis?: boolean;
+  /** Draw no x-axis labels, and give the height of their row to the plot. The
+   *  tick marks stay, and the chart still publishes its labelled ticks to
+   *  `plotLock`, so the chart below on the same lock names the days for both.
+   *  Default false. */
+  hideXLabels?: boolean;
   /** Fires with the frame's measured width in px whenever it changes (after
    *  the first real measurement). For a caller whose `rightGutter` depends on
    *  the room there is — `CashflowScrubChart` caps its right-zone labels at a
@@ -617,6 +622,7 @@ export type ScrubChartOverrides<C extends Cell> = Pick<
   | "cellWidth"
   | "yAxisWidth"
   | "xAxisHeight"
+  | "hideXLabels"
   | "rightGutter"
   | "labelGutter"
   | "xAxisExtraHeight"

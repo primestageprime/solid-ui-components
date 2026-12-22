@@ -11,7 +11,10 @@ import type {
   CashflowCell,
   FixedAxisCashflowScrubChartDataProps,
 } from "../../../src/components/CashflowScrubChart";
-import { FixedAxisFramedCashflowScrubChart } from "../../../src/components/CashflowScrubChart";
+import {
+  FixedAxisFramedCashflowScrubChart,
+  UpperFixedAxisFramedCashflowScrubChart,
+} from "../../../src/components/CashflowScrubChart";
 import { createPlotLock } from "../../../src/components/Chart/plotLock";
 import { dailyCells } from "../../../src/components/DateAxis";
 import {
@@ -129,5 +132,9 @@ export const MonthLabels: Component = () => (
       Month labels on a phone: every tick stays, the labels never collide
     </TextTitle>
     <PairRow id="both" upper={FixedAxisFramedCashflowScrubChart} />
+    <TextTitle>
+      The upper chart leaves its month labels to the chart below
+    </TextTitle>
+    <PairRow id="upper" upper={UpperFixedAxisFramedCashflowScrubChart} />
   </TightStack>
 );
