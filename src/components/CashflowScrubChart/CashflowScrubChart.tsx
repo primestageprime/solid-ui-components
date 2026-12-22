@@ -1038,6 +1038,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
       {...(sharedLabels() ? { labelGutter: wantedGutter() } : {})}
       plotLock={props.plotLock}
       highlightXAxis={props.highlightXAxis}
+      hideXLabels={props.hideXLabels}
       onChartWidthChange={setFrameWidth}
       xAxisExtraHeight={belowExtraHeight(reservedSpace().belowRows)}
       // `yDomain` stays the FALLBACK. ScrubChart takes the fitted domain
@@ -1071,12 +1072,14 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
 // other prop is data or sizing, which is why no factory shipped before
 // (COMPONENTS.md said so); the two transitions are neither.
 
-/** The knobs a curried variant locks: how the chart MOVES. `yFitTransition`
- *  is the fitted y-domain's ease toward a new target and `expandTransition`
- *  the frame's ease between its two heights; `false` snaps either. */
+/** The knobs a curried variant locks: how the chart MOVES, and whether it
+ *  names its months. `yFitTransition` is the fitted y-domain's ease toward a
+ *  new target and `expandTransition` the frame's ease between its two heights;
+ *  `false` snaps either. `hideXLabels` leaves the month labels to the chart
+ *  below on the same plot lock. */
 export type CashflowScrubChartOverrides = Pick<
   CashflowScrubChartProps,
-  "yFitTransition" | "expandTransition" | "chrome"
+  "yFitTransition" | "expandTransition" | "chrome" | "hideXLabels"
 >;
 
 /** Props available to consumers of a curried CashflowScrubChart variant. */

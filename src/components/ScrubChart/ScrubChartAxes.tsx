@@ -27,6 +27,7 @@
 import { For, type JSX, Show } from "solid-js";
 import {
   X_LABEL_BASELINE_GAP,
+  X_TICK_LENGTH,
   clampLabelBaseline,
   yLabelFloor,
 } from "./helpers";
@@ -65,6 +66,8 @@ export interface ScrubChartAxesProps {
   /** Draw the x labels in the accent at weight 700 (`highlightXAxis`). The
    *  y labels never take it. */
   highlightX: () => boolean;
+  /** Draw the x tick marks without their labels (`hideXLabels`). */
+  hideXLabels: () => boolean;
 }
 
 /**
@@ -236,19 +239,21 @@ export const ScrubChartAxes = (props: ScrubChartAxesProps): JSX.Element => (
               x1={tick.x}
               x2={tick.x}
               y1={props.plotBottom()}
-              y2={props.plotBottom() + 4}
+              y2={props.plotBottom() + X_TICK_LENGTH}
             />
-            <text
-              class="sui-scrub-chart__label sui-scrub-chart__label--x"
-              classList={{ "sui-scrub-chart__label--highlight": props.highlightX() }}
-              data-highlight={props.highlightX() ? "" : undefined}
-              x={tick.x}
-              y={props.plotBottom() + X_LABEL_BASELINE_GAP}
-              text-anchor="middle"
-              dominant-baseline="hanging"
-            >
-              {tick.label}
-            </text>
+            <Show when={!props.hideXLabels()}>
+              <text
+                class="sui-scrub-chart__label sui-scrub-chart__label--x"
+                classList={{ "sui-scrub-chart__label--highlight": props.highlightX() }}
+                data-highlight={props.highlightX() ? "" : undefined}
+                x={tick.x}
+                y={props.plotBottom() + X_LABEL_BASELINE_GAP}
+                text-anchor="middle"
+                dominant-baseline="hanging"
+              >
+                {tick.label}
+              </text>
+            </Show>
           </>
         )}
       </For>

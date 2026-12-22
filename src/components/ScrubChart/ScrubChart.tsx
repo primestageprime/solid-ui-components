@@ -65,6 +65,7 @@ import {
   DEFAULT_CHART_HEIGHT,
   DEFAULT_CHART_WIDTH,
   DEFAULT_X_AXIS_HEIGHT,
+  X_TICK_LENGTH,
   DEFAULT_X_MAX_TICKS,
   defaultYTickCount,
   CORNER_FOOTPRINT,
@@ -235,6 +236,7 @@ export const ScrubChart = <C extends Cell>(
   // xAxisExtraHeight ADDS to it unconditionally — the extra row is for a
   // caller-owned layer below the axis (e.g. CashflowScrubChart's below-zone
   // labels), which needs its space whether or not ticks are drawn.
+  // `hideXLabels` leaves the row its tick marks only.
   // The x-axis row also HOSTS the y-fit control, in the corner where the two
   // axes meet. The 26px button is taller than the 22px label row, so the row
   // grows to the control's footprint — 6px, against the whole row this
@@ -246,7 +248,9 @@ export const ScrubChart = <C extends Cell>(
   const xAxisHeight = () =>
     Math.max(
       ((props.xTickCadence ?? "none") !== "none"
-        ? (props.xAxisHeight ?? DEFAULT_X_AXIS_HEIGHT)
+        ? props.hideXLabels === true
+          ? X_TICK_LENGTH
+          : (props.xAxisHeight ?? DEFAULT_X_AXIS_HEIGHT)
         : 0) + (props.xAxisExtraHeight ?? 0),
       yFitFootprint(),
     );
@@ -1025,6 +1029,7 @@ export const ScrubChart = <C extends Cell>(
               xTicks={xTicks}
               formatY={fmtY}
               highlightX={() => props.highlightXAxis === true}
+              hideXLabels={() => props.hideXLabels === true}
             />
           </Show>
           {/* Window-band overlay — owned by ScrubChart so consumers don't
