@@ -72,6 +72,7 @@ export const NameInput: Component<NameInputProps> = (props) => {
     "look",
     "autoSelect",
     "ref",
+    "readOnly",
   ]);
   const [readOnly, setReadOnly] = createSignal(true);
   const fieldName = `nm-${createUniqueId()}`;
@@ -123,7 +124,7 @@ export const NameInput: Component<NameInputProps> = (props) => {
         autocorrect="off"
         autocapitalize="off"
         spellcheck={false}
-        readonly={readOnly()}
+        readonly={readOnly() || local.readOnly === true}
         onFocus={() => setReadOnly(false)}
       />
     </GrowColumn>
