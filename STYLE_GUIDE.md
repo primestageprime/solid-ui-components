@@ -404,6 +404,12 @@ something should not change its dimensions." Selected, current, checked and
 pressed states mark an item with colour, fill, or a line whose room is already
 there. If a state must change the size, say why in the component's header.
 
+One exception: a `Picker` in an `AppHeader` is as wide as the name it shows, so a
+pick can move the items after it. Adlai, 2026-12-22: "it's ok if it moves the
+later items in the header when it switches between long and short options. but
+most instances of the picker should maintain the size of the largest option".
+Everywhere else a `Picker` holds the width of its longest option.
+
 **Make this the final pass on every visual component**, in a real browser, in
 HUD and in Material 3 light and dark (`npm run visual-qa` does this):
 

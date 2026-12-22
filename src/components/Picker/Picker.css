@@ -113,6 +113,12 @@
   visibility: hidden;
 }
 
+/* An app header keeps only the shown name, so the picker is as wide as that name
+   and a pick can move what follows. The one such place: see Picker.tsx. */
+.app-header .sui-picker [data-sizer]:not([data-picked]) {
+  display: none;
+}
+
 .sui-picker__name .sui-picker__label {
   overflow: hidden;
   text-overflow: ellipsis;

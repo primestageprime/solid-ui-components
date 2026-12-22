@@ -97,6 +97,16 @@ describe("Picker", () => {
     expect(sizers.every((s) => s.getAttribute("aria-hidden") === "true")).toBe(true);
   });
 
+  it("marks the name that is shown, which alone sizes the trigger in an app header", async () => {
+    setup(null);
+    const marked = () =>
+      [...trigger().querySelectorAll("[data-sizer][data-picked]")].map((s) => s.textContent);
+    expect(marked()).toEqual(["Select…", "Select…"]);
+    await open();
+    fireEvent.keyDown(option("Growth"), { key: "Enter" });
+    expect(marked()).toEqual(["Growth", "Growth"]);
+  });
+
   it("draws the check in every row, so a picked row is no wider", async () => {
     setup("lean");
     await open();

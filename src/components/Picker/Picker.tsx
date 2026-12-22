@@ -9,13 +9,19 @@
 // in sizes it. There is no size, look or class prop, and no curried variant.
 //
 //   a form field, any block or stretched column → fills it, --sui-control-height
-//   a row (a toolbar, a header)                 → hugs its longest label
-//   a SubHeader or an AppHeader                 → hugs, --sui-small-control-height
+//   a row (a toolbar)                           → hugs its longest label
+//   a SubHeader                                 → the same, --sui-small-control-height
+//   an AppHeader                                → hugs the label shown, --sui-small-control-height
 //
 // Picking never changes its size (STYLE_GUIDE.md § Quality Checks). Every
 // label is laid out, unseen, in the cell that holds the shown one, so that
 // cell is as wide as the longest, up to a cap. Each row of the list holds the
 // room of its check mark, picked or not.
+//
+// The AppHeader is the one exception: there a pick can change the width and move
+// what follows. Adlai, 2026-12-22: "it's ok if it moves the later items in the
+// header when it switches between long and short options. but most instances of
+// the picker should maintain the size of the largest option".
 // ============================================
 import { Select, useSelectContext } from "@kobalte/core/select";
 import {
@@ -114,20 +120,32 @@ const Face = (props: { option: AnyOption }) => (
   </>
 );
 
-/** Every name the trigger can show, unseen, to size it. */
+/** Every name the trigger can show, unseen, to size it. `data-picked` marks the
+ *  shown one: an AppHeader keeps only that one (Picker.css). */
 const Names = (props: {
   options: readonly AnyOption[];
+  picked: AnyOption | undefined;
   placeholder: string;
 }) => (
   <>
     <For each={props.options}>
       {(option) => (
-        <span class="sui-picker__face" data-sizer="" aria-hidden="true">
+        <span
+          class="sui-picker__face"
+          data-sizer=""
+          data-picked={option.id === props.picked?.id ? "" : undefined}
+          aria-hidden="true"
+        >
           <Face option={option} />
         </span>
       )}
     </For>
-    <span class="sui-picker__face" data-sizer="" aria-hidden="true">
+    <span
+      class="sui-picker__face"
+      data-sizer=""
+      data-picked={props.picked ? undefined : ""}
+      aria-hidden="true"
+    >
       <span class="sui-picker__label">{props.placeholder}</span>
     </span>
   </>
@@ -487,7 +505,7 @@ export const Picker = <Id extends string>(
       >
         <span class="sui-picker__name">
           <span class="sui-picker__fit">
-            <Names options={props.options} placeholder={placeholder()} />
+            <Names options={props.options} picked={pickedOption()} placeholder={placeholder()} />
             <Select.Value<PickerOption<Id>> class="sui-picker__face">
               {(state) => (
                 <Show when={state.selectedOption()}>
@@ -497,7 +515,7 @@ export const Picker = <Id extends string>(
             </Select.Value>
           </span>
           <span class="sui-picker__floor">
-            <Names options={props.options} placeholder={placeholder()} />
+            <Names options={props.options} picked={pickedOption()} placeholder={placeholder()} />
           </span>
         </span>
         <Select.Icon class="sui-picker__arrow">
