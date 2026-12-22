@@ -12,6 +12,7 @@ import {
 } from "solid-js";
 import "../src/styles/global.css";
 import "./main.css";
+import { THEMES } from "./load-theme";
 import { ThemeSwitcher } from "./theme-switcher";
 import { Sandbox } from "./sandbox";
 import { LayoutsGallery } from "./layouts-gallery";
@@ -1873,6 +1874,11 @@ const TAG_CATEGORIES: { label: string; tags: string[] }[] = [
 const itemById = new Map(items.map((i) => [i.id, i]));
 
 const TOTAL_ITEMS = items.length;
+
+// scripts/visual-qa.mjs opens each of these showcases in each theme.
+Object.assign(window, {
+  __SUI_GALLERY__: { showcases: items.map((i) => i.id), themes: Object.keys(THEMES) },
+});
 
 type Route = { id: string | null; tags: Set<string>; query: string };
 

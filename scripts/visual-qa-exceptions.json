@@ -1,0 +1,36 @@
+{
+  "about": "Known faults for scripts/visual-qa.mjs. Each one was on main when the check was added (2026-12-21). Fix a new fault; do not add it here. `match` is part of the fault's text. Optional: `themes`, a list of theme ids.",
+  "exceptions": [
+    {
+      "showcase": "hud-tabs",
+      "match": "selecting button.sui-tab ",
+      "reason": "BoxedTabs: the open tab gains a 1px border on each side, so it is 2px wider. NavTabs replaces it (RETIRING in src/themes/__tests__/selectionSize.test.ts)."
+    },
+    {
+      "showcase": "tabbed-side-panel",
+      "match": "selecting button.sui-tab ",
+      "reason": "The same border on the open tab of BoxedTabs, used inside TabbedSidePanel. It goes when the panel moves to NavTabs."
+    },
+    {
+      "showcase": "date-axis",
+      "match": "selecting div.sui-date-axis__cell ",
+      "themes": ["default", "hud", "colorblind"],
+      "reason": "DateAxis makes the selected day's label bolder (600), so the cell is about 0.6px wider and the days after it move. To fix: hold the bold width at rest."
+    },
+    {
+      "showcase": "selectable-table",
+      "match": "selecting label.hud-table__checkbox",
+      "reason": "SelectableTable: a checked row is 3px shorter and the header 2px shorter, so the rows below move up. To fix: hold the row height in both states."
+    },
+    {
+      "showcase": "grouped-chip-picker",
+      "match": "selecting button.sui-btn \"FTIR.I\"",
+      "reason": "GroupedChipPicker adds the count, such as (1/3), to a group's label only when the group is picked, so the chip is about 32px wider. To fix: show the count, or hold its room, at rest."
+    },
+    {
+      "showcase": "grouped-chip-picker",
+      "match": "selecting button.sui-btn \"DPF\"",
+      "reason": "The same count that GroupedChipPicker adds to a picked group's label, on the last group."
+    }
+  ]
+}

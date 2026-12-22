@@ -140,6 +140,7 @@
     "check": "node scripts/lint-ci.mjs lint src && tsc --noEmit",
     "gate": "node scripts/gate.mjs",
     "push:staging": "node scripts/push-staging.mjs",
+    "visual-qa": "node scripts/visual-qa.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --pool=forks",
     "test:watch": "vitest"
@@ -169,6 +170,7 @@
     "@vitest/coverage-v8": "^4.1.10",
     "d3-scale": "^4.0.2",
     "jsdom": "^30.0.1",
+    "playwright-core": "^1.66.1",
     "solid-devtools": "^0.34.5",
     "solid-js": "^1.9.14",
     "typescript": "^6.0.3",
