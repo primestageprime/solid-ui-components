@@ -1,0 +1,87 @@
+# The staging flow
+
+`staging` is one shared branch that holds unreleased SUI work. Each thread pushes
+its changes straight to it, with no pull request per change. Prototypes build from
+it, so a change shows in a prototype soon after the push. Checks still run: a
+short set before the push, and the full set after it.
+
+## Make a change
+
+1. Make your own worktree, on a branch from `staging`. Use your own dev server port.
+
+   ```bash
+   git fetch origin
+   git worktree add ../sui-<topic> -b claude/<topic> origin/staging
+   ```
+
+2. Make **one commit per change**. The message says why the change exists.
+3. Push it.
+
+   ```bash
+   npm run push:staging
+   ```
+
+4. Show the change to Adlai before the push or right after it.
+5. When the work is done, remove the worktree with `git worktree remove <path>`.
+   Never run `git worktree prune`: other threads have worktrees here.
+
+To undo a change, run `git revert <sha>` and push the revert. Never force-push
+`staging`, and never rebase it.
+
+## What `npm run push:staging` does
+
+It fetches, rebases your commits onto `origin/staging`, runs the checks, then
+pushes. A rebase drops merge commits, so work in single commits.
+
+- **It refuses** a tree with uncommitted changes, and the `main` branch.
+- **On a conflict** it undoes the rebase and names the files. Fix them in your
+  branch, then push again.
+- **When `staging` moves during the checks** it starts again, up to 3 more times.
+
+The checks are the two typechecks and the tests that reach your diff, all at the
+same time. The first run in a new worktree takes about 17 seconds, because `tsc`
+has no saved state yet. Later runs are shorter. A change to `package.json`, the
+lockfile, or a vite, vitest or tsconfig file runs every test.
+
+The checks run before the connection to GitHub opens. They write a receipt for
+the exact commit and the exact `staging` commit under it, and the pre-push hook
+accepts only that. A plain `git push origin HEAD:staging` also works. The hook
+then runs the same checks itself.
+
+If another gate holds the machine-wide lock, a staging push waits 60 seconds and
+then runs without it.
+
+If the rebase brings in a new `package-lock.json`, run `npm ci --ignore-scripts`.
+
+## What runs after the push
+
+| Check | Where |
+|---|---|
+| Full suite, typechecks, lint, health, build, bundle budget | `ci.yml`, on the release pull request |
+| Selecting an item never changes its size, in every theme | `staging-visual-qa.yml`, on each push to `staging` |
+
+The background pass fixes what these find, with follow-up commits on `staging`.
+It does not rewrite the commit that caused the fault.
+
+Run the visual check on what you changed before you push a component or a theme:
+
+```bash
+npm run visual-qa -- --only <showcase-id>
+npm run visual-qa -- --theme hud,m3-dark --only <showcase-id>
+```
+
+A known fault goes in `scripts/visual-qa-exceptions.json` with its reason. Fix a
+new fault. Do not add it there. The check does not see an item inside a closed
+menu or dialog, or a selected state that has no ARIA attribute or native input.
+
+## Release
+
+One standing **draft** pull request goes from `staging` to `main`. It is the
+release pull request. Merge it only when Adlai asks. Merge it with a merge commit,
+not a squash, so that `staging` and `main` keep one history.
+
+A merge to `main` does not publish. `release.yml` runs only when someone
+dispatches it on `main`, and `publish.yml` runs only after a green CI run on
+`main`. A push to `staging` starts neither.
+
+A bigger change can still use its own branch and pull request into `main`.

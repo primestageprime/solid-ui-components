@@ -62,6 +62,14 @@ Four things the table cannot fit:
 - **Spawning any UI subagent**, here or in a consumer repo: splice
   `sui-agent-brief` into its prompt before the task-specific brief.
 
+## Unreleased work goes to `staging`
+
+Several threads work on SUI at once. Each one pushes one commit per change to the
+shared `staging` branch with `npm run push:staging`, with no pull request per
+change. Prototypes build from `staging`. One draft pull request from `staging` to
+`main` is the release, and it is merged only when Adlai asks. Read
+`docs/staging-flow.md` before your first push.
+
 ## Agent skills
 
 ### UI subagent brief
