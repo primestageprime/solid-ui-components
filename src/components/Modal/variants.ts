@@ -28,11 +28,26 @@ export const FullscreenModal: Component<ModalDataProps> = createModal({
 /** Standard confirm dialog (primary confirm). */
 export const ConfirmationModal: Component<ConfirmationModalDataProps> =
   createConfirmationModal({});
-/** Destructive confirm dialog — danger-toned confirm button + accent. */
+/** Destructive confirm dialog — danger-toned confirm button + accent. Opens with focus on Cancel. */
 export const DangerConfirmationModal: Component<ConfirmationModalDataProps> =
   createConfirmationModal({
     confirmVariant: "danger",
     variant: "danger",
+    initialFocus: "cancel",
+  });
+/** Small destructive confirm dialog (360px): one question and one sentence. Opens with focus on Cancel. */
+export const SmallDangerConfirmationModal: Component<ConfirmationModalDataProps> =
+  createConfirmationModal({
+    size: "sm",
+    confirmVariant: "danger",
+    variant: "danger",
+    initialFocus: "cancel",
+  });
+/** Small confirm dialog (360px) for a step that is hard to take back. Opens with focus on Cancel. */
+export const SmallConfirmationModal: Component<ConfirmationModalDataProps> =
+  createConfirmationModal({
+    size: "sm",
+    initialFocus: "cancel",
   });
 
 /** Compact primary confirm dialog — md size, clipped corners, primary accent. */

@@ -1,0 +1,1 @@
+- **`ConfirmationModal`** and its variants — `alternatives` adds more answers between Cancel and Confirm, as data. `onConfirm` can return a promise: the pressed button spins, the others are off, and the dialog stays open until it settles. New: **`SmallDangerConfirmationModal`** and **`SmallConfirmationModal`** (360px).
