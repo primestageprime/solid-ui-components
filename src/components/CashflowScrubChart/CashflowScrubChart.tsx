@@ -68,6 +68,7 @@ import {
   barFraction,
   buildLineSegments,
   chartYDomain,
+  drawnBalances,
   extentOf,
   fmtAxisDollars,
   fmtDollars,
@@ -85,7 +86,7 @@ import type {
   CashflowSeriesFill,
 } from "./types";
 import "./CashflowScrubChart.css";
-import { filter, flatMap, join, map, pipe, some } from "../../fn";
+import { filter, join, map, pipe, some } from "../../fn";
 import { type LineAtDay, nearestLineAt } from "./lineAt";
 
 import { FOCUS_BAND_FILL, lineStrokeOf, type LineStroke } from "./lineTone";
@@ -256,19 +257,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     // Empty chart: a [0, 0] domain has no height, so the auto row's floor and
     // one unit above it stand in until data arrives.
     if (props.cells.length === 0) return [props.yMin ?? 0, props.yMax ?? 1];
-    const series = props.balanceSeries ?? [];
-    const line = lineCells();
-    const values = flatMap(
-      (c, i) => [
-        ...(line[i] ? [line[i].balanceCents] : []),
-        ...filter(
-          (v): v is number => v != null,
-          map((s) => s.balanceCents(c, i), series),
-        ),
-      ],
-      props.cells,
-    );
-    return chartYDomain(values, {
+    return chartYDomain(drawnBalances(props), {
       yMax: props.yMax,
       yMin: props.yMin,
       yPadFraction: props.yPadFraction,

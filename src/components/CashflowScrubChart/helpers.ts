@@ -17,7 +17,13 @@ import {
   formatCompactNumber,
   formatGroupedNumber,
 } from "../../internal/format/number";
-import type { CashflowCell, CashflowChartMarker } from "./types";
+import { filter, flatMap, map } from "../../fn";
+import type { FitDomain } from "../../hooks/createAxisWaterMarks";
+import type {
+  CashflowBalanceSeries,
+  CashflowCell,
+  CashflowChartMarker,
+} from "./types";
 
 /**
  * The marker's y value in cents, from whichever field the caller filled.
@@ -203,6 +209,42 @@ export const chartYDomain = (
   }
   const [autoLo, autoHi] = extentOf([0, ...values]);
   return [bounds.yMin ?? autoLo, bounds.yMax ?? autoHi];
+};
+
+/** What the chart draws as lines: the props that decide the y extent. */
+export interface DrawnLines {
+  readonly cells: CashflowCell[];
+  readonly balanceLineCells?: CashflowCell[];
+  readonly balanceSeries?: CashflowBalanceSeries[];
+}
+
+/**
+ * Every balance the chart draws as a line, in cents: the primary line
+ * (`balanceLineCells`, else `cells`) and each balance series. The chart's own
+ * y-domain and `cashflowFitCents` read this one function, so a held axis and
+ * the chart never disagree about what is on the plot.
+ */
+export const drawnBalances = (lines: DrawnLines): number[] => {
+  const line = lines.balanceLineCells ?? lines.cells;
+  const series = lines.balanceSeries ?? [];
+  return flatMap(
+    (c, i) => [
+      ...(line[i] ? [line[i].balanceCents] : []),
+      ...filter(
+        (v): v is number => v != null,
+        map((s) => s.balanceCents(c, i), series),
+      ),
+    ],
+    lines.cells,
+  );
+};
+
+/** The y extent that fits every drawn line, zero included, in cents. Null
+ *  when there are no cells: nothing is drawn, so nothing is fitted. */
+export const cashflowFitCents = (lines: DrawnLines): FitDomain | null => {
+  if (lines.cells.length === 0) return null;
+  const [min, max] = chartYDomain(drawnBalances(lines), {});
+  return { min, max };
 };
 
 /**

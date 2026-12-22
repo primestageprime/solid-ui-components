@@ -77,6 +77,9 @@ export type {
   YAxisStep,
   YAxisStrategy,
 } from "./createYAxisStrategy";
+// The same axis for a MONEY chart: the data in cents, the axis in dollars.
+export { createCentsYAxis } from "./createCentsYAxis";
+export type { CentsYAxis } from "./createCentsYAxis";
 // Keyboard shortcuts from a table of { action, keys, scope }: one capture-phase
 // window listener (`useHotkeys` / `createHotkeyScope`) around a pure dispatcher
 // (`dispatchHotkey`) that ignores editable targets, lets a modal scope block the
