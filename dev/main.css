@@ -3376,3 +3376,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   gap: 16px;
   padding: 16px;
 }
+
+/* Confirm dialogs and Changes header showcase: a phone's width. */
+.changes-phone-demo {
+  max-width: 390px;
+}
