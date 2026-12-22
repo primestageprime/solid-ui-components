@@ -63,6 +63,10 @@ If the rebase brings in a new `package-lock.json`, run `npm ci --ignore-scripts`
 The background pass fixes what these find, with follow-up commits on `staging`.
 It does not rewrite the commit that caused the fault.
 
+The visual check runs one push at a time. A new push waits for the run in
+progress, and only the newest push waits. A red run can therefore cover more than
+one push.
+
 Run the visual check on what you changed before you push a component or a theme:
 
 ```bash

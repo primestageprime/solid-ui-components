@@ -12,10 +12,13 @@ on:
   push:
     branches: [staging]
 
-# Only the newest commit matters, so a new push cancels the run before it.
+# Pushes arrive faster than this run takes. If a new push cancelled the run, no
+# run would finish on a busy day. So the run in progress finishes, with all six
+# shards, and only the newest push waits: GitHub drops an older waiting run. A
+# red run can therefore cover the commits of more than one push.
 concurrency:
   group: staging-visual-qa
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
