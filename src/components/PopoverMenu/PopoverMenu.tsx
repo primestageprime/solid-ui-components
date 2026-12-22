@@ -20,6 +20,7 @@ import { Portal } from "solid-js/web";
 import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
+import "../../internal/style/barButton.css";
 import "./PopoverMenu.css";
 
 export interface PopoverMenuItem<Id extends string = string> {
@@ -98,8 +99,10 @@ export interface PopoverMenuProps<Id extends string = string> {
    * `"nav"`: a nav link, as `NavLink` draws it, for a drop-down in a nav bar.
    * `"outlined"`: the small button with a border, as a plain `SmallButton`
    * draws it, for a drop-down that sits among bordered buttons.
+   * `"bar"`: the shared button of an app's top bar, as tall as the bell and
+   * the icon buttons beside it (src/internal/style/barButton.css).
    */
-  triggerStyle?: "button" | "nav" | "outlined";
+  triggerStyle?: "button" | "nav" | "outlined" | "bar";
   /** With `triggerStyle="nav"`: draw the trigger as the active link (one of its items is the current page). */
   triggerActive?: boolean;
 }
@@ -329,7 +332,9 @@ export const PopoverMenu = <Id extends string = string>(
   const triggerClass = () =>
     merged.triggerStyle === "nav"
       ? `sui-popover-menu__trigger sui-popover-menu__trigger--nav${merged.triggerActive ? " sui-popover-menu__trigger--active" : ""}`
-      : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}${
+      : merged.triggerStyle === "bar"
+        ? "sui-popover-menu__trigger sui-bar-button"
+        : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}${
           merged.triggerStyle === "outlined" ? " sui-popover-menu__trigger--outlined" : ""
         }`;
 

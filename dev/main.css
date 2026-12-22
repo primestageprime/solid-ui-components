@@ -2582,6 +2582,9 @@
   background: var(--sui-cashflow-band-negative, rgba(230, 70, 70, 0.18));
   border: 1px solid var(--sui-cashflow-negative, rgba(230, 70, 70, 0.85));
 }
+.cashflow-scrub-chart-demo__fill-box {
+  height: 480px;
+}
 .cashflow-scrub-chart-demo__token-list {
   padding-left: 20px;
 }
@@ -3286,3 +3289,20 @@ th:has(.tf-th-center) .hud-table__header-content {
 }
 .nav-tabs-demo[data-room="520"] { width: 520px; }
 .nav-tabs-demo[data-room="300"] { width: 300px; }
+
+/* TopBarActions showcase: a 56px bar. The outline marks the component's own
+   box and takes no room from it. */
+.top-bar-actions-demo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  margin-bottom: 16px;
+  background: var(--sui-bg-secondary);
+}
+.top-bar-actions-demo [data-slot="end"] > * {
+  outline: 1px dashed var(--sui-text-muted);
+}
+.top-bar-actions-demo--narrow {
+  width: 200px;
+  margin-inline-start: auto;
+}

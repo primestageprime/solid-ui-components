@@ -214,6 +214,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
 import { NavTabsShowcase } from "./showcases/nav-tabs";
+import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
 import { LayoutStructureShowcase } from "./showcases/layout-structure";
 import { DivisionCardShowcase } from "./showcases/division-card";
@@ -1799,6 +1800,12 @@ const items: Item[] = [
     label: "NavTabs",
     component: NavTabsShowcase,
     tags: ["depth:1"],
+    },
+    {
+    id: "top-bar-actions",
+    label: "TopBarActions",
+    component: TopBarActionsShowcase,
+    tags: ["depth:4"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

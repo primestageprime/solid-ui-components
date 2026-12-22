@@ -44,3 +44,19 @@ describe.each(M3_THEMES)("M3 theme $id", (spec) => {
     expect(generateTheme(spec)).toBe(css);
   });
 });
+
+describe.each(M3_THEMES)("monochrome scheme over $id", (spec) => {
+  // Generating is itself the check on the tone clamp: light primary is tone 0,
+  // so its hover step starts below 0.
+  const css = generateTheme({ ...spec, scheme: "monochrome" });
+
+  it.each(
+    M3_ROLE_TOKENS.filter((token) => !token.includes("error")),
+  )("declares the role %s as a pure grey", (token) => {
+    expect(css).toMatch(new RegExp(`\\n  ${token}: #([0-9a-f]{2})\\1\\1;`));
+  });
+
+  it("keeps the error role coloured", () => {
+    expect(css).not.toMatch(/\n {2}--sui-error: #([0-9a-f]{2})\1\1;/);
+  });
+});
