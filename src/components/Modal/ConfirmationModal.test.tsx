@@ -89,4 +89,59 @@ describe("ConfirmationModal: one answer at a time", () => {
     expect(button("Discard all").className).toContain("danger");
     expect(button("Not now").disabled).toBe(true);
   });
+
+  const spins = (name: string) => button(name).querySelector(".sui-btn__spinner") !== null;
+
+  it("only the pressed button spins", async () => {
+    const work = deferred();
+    mount(SmallConfirmationModal, {
+      confirmLabel: "Ignore",
+      loadingLabel: "Ignoring",
+      alternatives: [
+        { label: "Keep them", onSelect: () => work.promise },
+        { label: "Later", onSelect: () => {} },
+      ],
+    });
+    fireEvent.click(button("Keep them"));
+    expect(["Keep them", "Later", "Ignore"].map(spins)).toEqual([true, false, false]);
+    expect(button("Ignore").disabled).toBe(true);
+    expect(button("Later").disabled).toBe(true);
+    work.settle();
+    await waitFor(() => expect(button("Ignore").disabled).toBe(false));
+    expect(spins("Keep them")).toBe(false);
+  });
+
+  it("Escape, the overlay and × do not close it under a running answer", async () => {
+    const work = deferred();
+    const { onClose } = mount(SmallDangerConfirmationModal, { onConfirm: () => work.promise });
+    const closeAll = () => {
+      fireEvent.keyDown(document.body, { key: "Escape" });
+      fireEvent.click(document.querySelector(".sui-modal-overlay") as HTMLElement);
+      fireEvent.click(button("Close modal"));
+    };
+    fireEvent.click(button("Confirm"));
+    closeAll();
+    expect(onClose).not.toHaveBeenCalled();
+    work.settle();
+    await waitFor(() => expect(button("Cancel").disabled).toBe(false));
+    closeAll();
+    expect(onClose).toHaveBeenCalledTimes(3);
+  });
+
+  it("a rejected answer turns the buttons back on, and its error reports once", async () => {
+    const reported: unknown[] = [];
+    const runners = process.listeners("unhandledRejection");
+    process.removeAllListeners("unhandledRejection");
+    process.on("unhandledRejection", (error) => reported.push(error));
+    try {
+      const refused = new Error("the server refused");
+      mount(SmallDangerConfirmationModal, { onConfirm: () => Promise.reject(refused) });
+      fireEvent.click(button("Confirm"));
+      await waitFor(() => expect(button("Confirm").disabled).toBe(false));
+      await waitFor(() => expect(reported).toEqual([refused]));
+    } finally {
+      process.removeAllListeners("unhandledRejection");
+      for (const listener of runners) process.on("unhandledRejection", listener);
+    }
+  });
 });

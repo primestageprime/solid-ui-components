@@ -6,7 +6,8 @@
 // Composes Modal (Atomic) + Button (Atomic).
 // Confirmation dialog with Cancel/Confirm footer, plus any `alternatives`.
 // One answer runs at a time: while a promise from it is pending, every button
-// is disabled and the confirm button spins, so a second press sends nothing.
+// is disabled and the pressed one spins, so a second press sends nothing. The
+// dialog also stays open: Escape, the overlay and × do nothing until it settles.
 // ============================================
 import {
   type Component,
@@ -38,7 +39,7 @@ export interface ConfirmationModalProps {
   onClose: () => void;
   /**
    * Called when the confirm button is clicked, or on Enter in a body field.
-   * Return a promise and the button spins until it settles.
+   * Return a promise and the button spins, and the dialog stays open, until it settles.
    */
   onConfirm: () => unknown;
   /** More answers than Cancel and Confirm ("Keep draft and leave"). Enter never runs one from a field. */
@@ -99,51 +100,62 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
     "children",
   ]);
 
-  const [pending, setPending] = createSignal(false);
-  const busy = () => (local.loading ?? false) || pending();
-  /** Run one answer. A press while an answer is pending does nothing. */
-  const answer = (work: () => unknown): void => {
+  /** The answer that is pending: the confirm, or the index of an alternative. */
+  const [pending, setPending] = createSignal<"confirm" | number | null>(null);
+  const confirming = () => (local.loading ?? false) || pending() === "confirm";
+  const busy = () => confirming() || pending() !== null;
+  /**
+   * Run one answer. A press while an answer is pending does nothing.
+   * `finally`, not a handler for the rejection: a handler here would mark the
+   * caller's error as handled, and a failed delete would report nothing.
+   */
+  const answer = (which: "confirm" | number, work: () => unknown): void => {
     if (busy()) return;
     const result = work();
     if (!(result instanceof Promise)) return;
-    setPending(true);
-    void result.finally(() => setPending(false));
+    setPending(which);
+    void result.finally(() => setPending(null));
+  };
+  /** Cancel, Escape, the overlay and ×. A running answer keeps its dialog. */
+  const close = (): void => {
+    if (!busy()) local.onClose();
   };
 
   const confirmText = () => {
-    if (busy() && local.loadingLabel) return local.loadingLabel;
+    if (confirming() && local.loadingLabel) return local.loadingLabel;
     return local.confirmLabel ?? "Confirm";
   };
 
   return (
     <Modal
       open={local.open}
-      onClose={local.onClose}
+      onClose={close}
       title={local.title}
       subtitle={local.subtitle}
       size={local.size ?? "lg"}
       corners={local.corners ?? "clip"}
       variant={local.variant ?? "primary"}
-      onSubmit={() => answer(local.onConfirm)}
+      onSubmit={() => answer("confirm", () => local.onConfirm())}
       footer={
         <>
           {/* Modal's own .sui-modal__footer already lays out a right-aligned
               12px-gap button row — no wrapper needed. */}
           <Button
             size="sm"
-            onClick={local.onClose}
+            onClick={close}
             disabled={busy()}
             data-autofocus-fallback={local.initialFocus === "cancel" ? "" : undefined}
           >
             {local.cancelLabel ?? "Cancel"}
           </Button>
           <For each={local.alternatives}>
-            {(option) => (
+            {(option, index) => (
               <Button
                 size="sm"
                 variant={option.destructive ? "danger" : undefined}
                 disabled={busy() || option.disabled}
-                onClick={() => answer(option.onSelect)}
+                loading={pending() === index()}
+                onClick={() => answer(index(), () => option.onSelect())}
               >
                 {option.label}
               </Button>
@@ -153,8 +165,8 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
             variant={local.confirmVariant ?? "primary"}
             size="sm"
             type="submit"
-            disabled={local.confirmDisabled}
-            loading={busy()}
+            disabled={busy() || local.confirmDisabled}
+            loading={confirming()}
           >
             {confirmText()}
           </Button>
