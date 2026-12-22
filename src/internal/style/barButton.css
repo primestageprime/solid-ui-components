@@ -11,6 +11,7 @@
    The class is doubled because each theme injects its `.sui-btn` rules after
    the component CSS (the same lift as `.sui-btn.sui-btn--pill`). */
 .sui-bar-button.sui-bar-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -57,4 +58,48 @@
   background: rgba(var(--sui-accent-rgb), 0.14);
   border-color: var(--sui-accent);
   color: var(--sui-accent);
+}
+
+/* The ONE badge of a bar button (BarCountBadge): the bell's and a counting
+   button's. It sits on the button's corner and takes no room. The ring in the
+   page's colour cuts it out of the button's own tint when that is open. */
+.sui-count-badge.sui-bar-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  isolation: isolate;
+  box-shadow: 0 0 0 2px var(--sui-bg-primary);
+}
+
+/* Work is running: a halo grows out of the badge, under its digits. */
+.sui-bar-badge--running::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--sui-accent);
+  opacity: 0.4;
+  pointer-events: none;
+  animation: sui-bar-badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes sui-bar-badge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* No motion: the halo stands still, so "running" still shows. */
+@media (prefers-reduced-motion: reduce) {
+  .sui-bar-badge--running::after {
+    animation: none;
+    transform: scale(1.35);
+  }
 }

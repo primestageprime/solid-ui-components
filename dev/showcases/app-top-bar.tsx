@@ -7,6 +7,7 @@
 // for a plain click on a link and routes it. Sample data only.
 import { type Component, createSignal, For, onCleanup, onMount } from "solid-js";
 import { EllipsizedSubtleDropdown } from "../../src/components/Dropdown";
+import { SmallButton } from "../../src/components/Button";
 import { HugClusterRow } from "../../src/components/Layout";
 import {
   NavTabs,
@@ -16,13 +17,13 @@ import {
 import type { NotificationItem } from "../../src/components/NotificationCenter";
 import { AppTopBar } from "../../src/components/PageShell";
 import {
-  EllipsisLabel,
+  DisplayTitleText,
   MutedBody,
   NoWrapSublabel,
   SectionTitle,
   TextLabel,
 } from "../../src/components/Text";
-import { BarTooltipIconButton } from "../../src/components/TooltipIconButton";
+import { BarCountButton } from "../../src/components/TooltipIconButton";
 import { type ColorMode, TopBarActions } from "../../src/components/TopBarActions";
 import { BarUserMenu, type UserMenuUser } from "../../src/components/UserMenu";
 
@@ -83,11 +84,20 @@ const JTF_PAGES: readonly (PageLink | PageGroup)[] = [
   },
 ];
 
-const JtfHeader: Component<{ current: string; onEvent: (e: string) => void }> = (
-  props,
-) => (
+const JtfHeader: Component<{
+  current: string;
+  jobs: number;
+  onEvent: (e: string) => void;
+}> = (props) => (
   <AppTopBar
-    title={<EllipsisLabel>JTF</EllipsisLabel>}
+    title={
+      // jtf's own link to its first page (`TitleLink` in its ui/nav.tsx). Its
+      // text is 32px today, which makes the bar taller in some themes.
+      // 26px is the nearest SUI step that keeps the height.
+      <a class="app-top-bar-demo__brand" href={address("jtf", "calls")}>
+        <DisplayTitleText>JTF</DisplayTitleText>
+      </a>
+    }
     nav={
       <NavTabs
         to="pages"
@@ -98,9 +108,11 @@ const JtfHeader: Component<{ current: string; onEvent: (e: string) => void }> = 
     }
     actions={
       <HugClusterRow>
-        <BarTooltipIconButton
+        <BarCountButton
           icon="hourglass"
-          label="Job Queue (2)"
+          label="Job Queue"
+          count={props.jobs}
+          running={props.jobs > 0}
           onClick={() => props.onEvent("open the job queue")}
         />
         <BarUserMenu
@@ -185,6 +197,7 @@ export const AppTopBarShowcase: Component = () => {
   const forecastingPage = useDemoRouter("forecasting", "scenarios");
   const [company, setCompany] = createSignal("long");
   const [mode, setMode] = createSignal<ColorMode>("light");
+  const [jobs, setJobs] = createSignal(2);
   const [last, setLast] = createSignal("nothing yet");
   return (
     <div class="component-section component-section--full">
@@ -194,12 +207,21 @@ export const AppTopBarShowcase: Component = () => {
         part grows. Each app fills the brand, the switcher, the nav and the
         actions. Top: jtf. Bottom: Forecasting. Last event: {last()}.
       </MutedBody>
+      <HugClusterRow>
+        <SmallButton onClick={() => setJobs(0)}>Job queue idle</SmallButton>
+        <SmallButton onClick={() => setJobs((n) => n + 1)}>Run a job</SmallButton>
+        <MutedBody>jtf's jobs running: {jobs()}</MutedBody>
+      </HugClusterRow>
       <For each={ROOMS}>
         {(room) => (
           <div class="example-group">
             <MutedBody>{room.label}</MutedBody>
             <div class="app-top-bar-demo" data-room={room.id}>
-              <JtfHeader current={jtfPage()} onEvent={setLast} />
+              <JtfHeader
+                current={jtfPage()}
+                jobs={jobs()}
+                onEvent={setLast}
+              />
               <ForecastingHeader
                 current={forecastingPage()}
                 company={company()}

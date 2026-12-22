@@ -1,3 +1,10 @@
-// Data-only composite: both looks are curried, so there is no exported factory.
-export { BarTooltipIconButton, TooltipIconButton } from "./TooltipIconButton";
-export type { TooltipIconButtonProps } from "./TooltipIconButton";
+// Data-only composite: each look is curried, so there is no exported factory.
+export {
+  BarCountButton,
+  BarTooltipIconButton,
+  TooltipIconButton,
+} from "./TooltipIconButton";
+export type {
+  BarCountButtonProps,
+  TooltipIconButtonProps,
+} from "./TooltipIconButton";

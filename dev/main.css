@@ -2900,6 +2900,11 @@ th:has(.tf-th-center) .hud-table__header-content {
 }
 .app-top-bar-demo[data-room="820"] { width: 820px; }
 .app-top-bar-demo[data-room="390"] { width: 390px; }
+/* jtf's own link around its brand, copied from its nav.css. */
+.app-top-bar-demo__brand {
+  color: inherit;
+  text-decoration: none;
+}
 
 /* StepTimeline showcase demo frame — a column as wide as the canon's centre pane. */
 .step-timeline-demo {
