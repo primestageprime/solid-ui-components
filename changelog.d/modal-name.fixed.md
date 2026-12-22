@@ -1,1 +1,1 @@
-- **`Modal`** — a dialog with a `title` now has it as its accessible name, so a screen reader says which dialog opened.
+- **`Modal`** — a dialog with a `title` now has it as its accessible name, so a screen reader says which dialog opened. On a touch screen its × has a 44px tap area, except in HUD, which clips it to 32px.
