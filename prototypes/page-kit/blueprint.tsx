@@ -92,6 +92,17 @@ export const startPage = (setup: PageSetup): void => {
     if (e.key === PICKS_KEY) setPicks(readPicks(setup));
   });
 };
+/** Back to the page's start: every pick as the page settles it, nothing the
+ *  reviewer chose. The width and the Blueprint switch are viewing settings and
+ *  stay. Reloading also restarts the page's sample data (2026-12-22). */
+const resetPage = (): void => {
+  try {
+    localStorage.removeItem(PICKS_KEY);
+  } catch {
+    // Storage is best-effort in a sandboxed frame.
+  }
+  location.reload();
+};
 const choose = (section: string, part: string | null): void => {
   const { [section]: _, ...rest } = picks();
   const next = part === null ? rest : { ...rest, [section]: part };
@@ -248,6 +259,9 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
         ))}
         <span class="bp-viewbar-now">{framed() ? chosenWidth() : frameW()}px</span>
         <span class="bp-viewbar-gap" />
+        <button class="bp-viewbar-btn" title="Put every pick back to the page's start and restart its sample data" onClick={resetPage}>
+          Reset
+        </button>
         <button
           class="bp-viewbar-btn"
           aria-pressed={marks()}
