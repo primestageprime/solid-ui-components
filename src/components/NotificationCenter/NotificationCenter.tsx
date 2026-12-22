@@ -51,6 +51,7 @@ import type {
 } from "./types";
 import { pipe, filter, map, join } from "../../fn";
 import "../../internal/style/barButton.css";
+import "../../internal/style/touchTarget.css";
 import "./NotificationCenter.css";
 
 // Re-exported so `from "./NotificationCenter"` keeps resolving the types it

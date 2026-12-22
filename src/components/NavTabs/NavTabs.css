@@ -29,6 +29,8 @@
 
 .sui-nav-tabs__item,
 .sui-nav-tabs__more {
+  /* The tabs end at its left edge: a finger's area stops there. */
+  --sui-touch-left: 0px;
   position: relative;
   display: inline-flex;
   flex: 0 0 auto;

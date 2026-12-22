@@ -386,6 +386,17 @@ After every commit, verify:
 2. **Build** — `npx vite build` succeeds
 3. If either check fails, fix the issue and create a new commit
 
+### A small button takes a 44px tap on a touch screen
+
+`src/internal/style/touchTarget.css` gives a small icon button, a small primary
+button, a bar button, and the triggers of PopoverMenu and Picker an invisible tap
+area of up to `--sui-touch-target` (44px) on `pointer: coarse`. The drawn size and
+the layout do not change. An area never takes a tap that another control had: it
+grows at most 8px sideways and stops at the next control. Ghost, outlined, text
+and full-size buttons get no area. In a tight composite, state the room there is
+with `--sui-touch-height` or one side (`--sui-touch-left`), in the curried variant.
+Do not write a second `::before` for a tap area.
+
 ### Selecting something must not change its size
 
 Adlai, 2026-12-21: "unless there's a specific reason why it should, selecting
