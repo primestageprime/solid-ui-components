@@ -1,0 +1,1 @@
+- **`DangerConfirmationModal`** — opens with focus on Cancel when its body has no field. Before, it opened on the confirm button, so a second Enter deleted.
