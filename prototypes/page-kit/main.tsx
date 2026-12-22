@@ -5,6 +5,7 @@
 // builder tab's content: Payroll first, the other tabs later (Adlai 17:05 PT).
 import { render } from "solid-js/web";
 import { BpBox, BpViewport, BpRegionGrid, BpSplit, fixed, grow, shrinkWrap } from "./blueprint";
+import { BpLayouts } from "./sizes";
 import { loadGreyTheme } from "./greyTheme";
 import "../../src/styles/global.css";
 
@@ -73,6 +74,14 @@ const Page = () => (
   </div>
 );
 
-// The width bar and Blueprint switch wrap the page; a page with a phone
-// layout switches on `pageWidth() < PHONE_MAX` (see prototypes/timeline).
-render(() => <BpViewport><Page /></BpViewport>, document.getElementById("root")!);
+// The width bar and Blueprint switch wrap the page. List a size class only
+// once every section is defined for it; other sizes show a notice
+// (sizes.tsx). Timeline lists tablet and desktop.
+render(
+  () => (
+    <BpViewport>
+      <BpLayouts layouts={{ desktop: Page }} />
+    </BpViewport>
+  ),
+  document.getElementById("root")!,
+);

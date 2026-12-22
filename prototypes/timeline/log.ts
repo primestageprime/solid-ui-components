@@ -132,4 +132,6 @@ export const LOG: readonly LogEntry[] = [
     outcome: "Rebuilt from SUI staging (9656bf7): the desktop J now prints 2027-01-01 — 2027-12-31 in every time zone. No page code changed." },
   { start: "10:24", end: "10:35", step: "4f. Viewport bar",
     outcome: "A bar above the page sets its width (Fit, 1440, 1280, 1024, 768, Phone 390, 360) so the phone layout shows on a desktop; the Blueprint switch moved into it. The phone layout follows the page's width, not the window's. On a real phone the bar hides and a small ◧ switch sits bottom left." },
+  { start: "10:35", end: "10:50", step: "4g. Phone paused: size notice",
+    outcome: "Adlai paused phone layouts. The page now lists the sizes it is defined for (tablet, desktop); a phone width shows \"This page isn't ready for phones yet\" and which sizes work. The phone layout stays in the source, unlisted. Put in the shared kit (sizes.tsx) and the skill first." },
 ];

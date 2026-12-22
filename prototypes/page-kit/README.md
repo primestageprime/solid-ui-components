@@ -9,6 +9,9 @@ skill (`.claude/skills/sui-page-design/`).
   modal, and `BpViewport`: a width bar (a phone size shows on a desktop;
   layouts switch on `pageWidth()`) with the Blueprint switch. Bespoke until SUI has layout parts
   that draw themselves as a blueprint.
+- `sizes.tsx`: `BpLayouts`, one layout per size class (phone, tablet,
+  desktop). A size is listed only when every section is defined for it; any
+  other size shows a "This page isn't ready for phones yet" notice.
 - `greyTheme.ts`, `themeOverrides.ts`: the grey M3 theme and the page's theme
   token overrides (data only).
 - `store.ts`: the prototype store (pure reducers over sample data).

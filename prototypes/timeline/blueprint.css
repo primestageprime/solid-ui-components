@@ -289,3 +289,6 @@ html, body, #root { margin: 0; height: 100%; }
 :root[data-bp-marks="off"] .bp-gap { outline: none; }
 /* Phone: an unpicked shrink-wrapped box keeps room for its letter and name only. */
 .bp-frame[data-phone] .bp-box[data-shrink-wrap]:not([data-picked]) { min-width: 64px; }
+
+/* The notice for a size the page has no layout for (sizes.tsx). */
+.bp-unsupported { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }

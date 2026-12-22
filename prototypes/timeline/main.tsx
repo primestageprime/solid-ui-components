@@ -5,8 +5,9 @@ import { Show, createSignal } from "solid-js";
 import { render } from "solid-js/web";
 import { NavTabs } from "../../src/index";
 import "../../src/styles/global.css";
-import { type BoxSpec, type Feature, BpViewport, pageWidth, shrinkWrap, BpBox, BpRegionGrid, BpSplit, fixed, grow } from "./blueprint";
+import { type BoxSpec, type Feature, BpViewport, shrinkWrap, BpBox, BpRegionGrid, BpSplit, fixed, grow } from "./blueprint";
 import { OPTIONS } from "./demos";
+import { BpLayouts } from "./sizes";
 import { ActionsSui, HorizonComposed, HorizonDropdown, RangeShort, BrandComposed, DetailComposed, ItemsComposed } from "./compositions";
 import { loadGreyTheme } from "./greyTheme";
 
@@ -138,7 +139,7 @@ const phoneSpec = (id: PanelId): Spec => {
   return { ...spec, overflow: "fits", features: [PHONE_FIT[id], ...(spec.features ?? [])] };
 };
 
-const PhonePage = () => (
+export const PhonePage = () => (
   <div class="bp-page">
     <TopBar />
     <BpSplit axis="row" size={fixed(48)} label="SubHeader · phone" corner="top">
@@ -165,13 +166,11 @@ const PhonePage = () => (
   </div>
 );
 
-/** Below 600px wide the page takes its phone layout. */
-const PHONE_MAX = 600;
+/** The sizes this page is defined for. The phone layout (PhonePage) is paused
+ *  (Adlai, 2026-12-22): kept here, unlisted, so a phone shows the notice. */
 const Page = () => (
   <BpViewport>
-    <Show when={pageWidth() < PHONE_MAX} fallback={<WidePage />}>
-      <PhonePage />
-    </Show>
+    <BpLayouts layouts={{ tablet: WidePage, desktop: WidePage }} />
   </BpViewport>
 );
 

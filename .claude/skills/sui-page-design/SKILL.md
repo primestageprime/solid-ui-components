@@ -23,7 +23,7 @@ The starter kit is `prototypes/page-kit/`. The first run of this workflow (the T
 - **Gap**: nothing in SUI fits, so the part is composed from SUI atomics; name what SUI lacks.
 
 ## Step 0. Start
-Copy `prototypes/page-kit/` to `prototypes/<page>/`. Keep `blueprint.tsx`/`.css` (the box model, rules, option strip, modal, the `BpViewport` wrapper with its width bar and Blueprint switch; region grid tracks are data and each region is drawn by the page, so it can hold a split), `greyTheme.ts`, `themeOverrides.ts`, `store.ts`, `vite.config.ts` and `notebook/`. `main.tsx` is an example blueprint to replace. `prototypes/timeline/` is a finished run to crib options and compositions from.
+Copy `prototypes/page-kit/` to `prototypes/<page>/`. Keep `blueprint.tsx`/`.css` (the box model, rules, option strip, modal, the `BpViewport` wrapper with its width bar and Blueprint switch; region grid tracks are data and each region is drawn by the page, so it can hold a split), `sizes.tsx` (which sizes the page supports, with the notice for the rest), `greyTheme.ts`, `themeOverrides.ts`, `store.ts`, `vite.config.ts` and `notebook/`. `main.tsx` is an example blueprint to replace. `prototypes/timeline/` is a finished run to crib options and compositions from.
 Open the **notebook** now: `TARGET=notebook npx vite build` writes `dist-notebook/`; publish it as a claude.ai artifact. It shows the run log (`log.ts`: timestamp when each step starts, plus its outcome, so runs get faster) and the friction list (`friction.ts`). Run meta never goes in the prototype. The prototype comes at step 2, when there is something to show.
 For a rebuild of an existing page, first list what already exists: the current page in the app, earlier prototypes of it, and decisions already made about it (project notes, CLAUDE.md rules). Bring them into the framing instead of asking again.
 Use sample data only, bound to the prototype store with pure reducers. Keep each step's build so stepping back is one re-upload.
@@ -31,7 +31,7 @@ Use sample data only, bound to the prototype store with pure reducers. Keep each
 ## Step 1. Frame
 Ask, then confirm:
 - Does the page fill the window? Does anything scroll at all? If nothing may scroll, each list must say what it does when its rows don't fit (fold, page, summarise, shrink).
-- Desktop-first or mobile-first? Which widths matter now?
+- Desktop-first or mobile-first? Which size classes (phone under 600px, tablet, desktop from 1024px) does this run define? A size is supported only when every section is defined for it; the others show a "not ready for phones yet" notice, not a half-built layout.
 - Read-only or editable?
 - Which sections change with a tab or a state, and which tab or state is built first?
 - Which known pattern fits (bucket queue: list, statuses, detail, form; time-series explorer: series list, linked charts, event detail; or another composed layout SUI has)? For a novel page, list the things it shows and settle each one's role (header, side panel, main, aside, modal).
@@ -64,7 +64,7 @@ Approving a process is not approving a build. It should become rare for SUI to l
 
 ## Step 5. Review
 - Click through the whole page in the prototype to check its behaviour.
-- Wrap the page in `BpViewport`. Its bar sets the page width (Fit, 1440 ... Phone 390, 360), so every layout can be checked on a desktop; a page switches layouts on `pageWidth()`, never the window. Its Blueprint switch hides every blueprint mark so the page shows as its components only. On a real phone the bar hides and a small ◧ switch stays in the bottom-left corner.
+- Wrap the page in `BpViewport`. Its bar sets the page width (Fit, 1440 ... Phone 390, 360), so every layout can be checked on a desktop; a page names one layout per size class in `BpLayouts` (`sizes.tsx`), which reads `pageWidth()`, never the window. A size it doesn't list shows the notice; a paused size's layout stays in the source, unlisted. Its Blueprint switch hides every blueprint mark so the page shows as its components only. On a real phone the bar hides and a small ◧ switch stays in the bottom-left corner.
 - Visual QA in every theme: selecting something must not change its size or its neighbours' (wait about 250 ms after each click); no component leaves unfilled space.
 
 ## Step 6. Port
