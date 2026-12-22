@@ -1,7 +1,8 @@
-import { render } from "@solidjs/testing-library";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppTopBar, PageShell } from "./index";
 import { TimeChartStack } from "../TimeChartStack";
+import { TopBarActions } from "../TopBarActions";
 
 describe("PageShell", () => {
   it("draws the top bar, the controls bar only when given, and the body", () => {
@@ -25,6 +26,88 @@ describe("PageShell", () => {
     expect(withControls.getByLabelText("Page controls").textContent).toBe(
       "StartEnd",
     );
+  });
+});
+
+describe("AppTopBar", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** Every observed element reports this width: jsdom has no layout. */
+  const setBarWidth = (width: number) =>
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(private readonly report: ResizeObserverCallback) {}
+        observe(target: Element) {
+          const box = [{ inlineSize: width, blockSize: 56 }];
+          this.report(
+            [{ target, borderBoxSize: box } as unknown as ResizeObserverEntry],
+            this as unknown as ResizeObserver,
+          );
+        }
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+
+  const setup = (width: number, switcher?: string) => {
+    setBarWidth(width);
+    const onModeChange = vi.fn();
+    const onOpenSettings = vi.fn();
+    render(() => (
+      <AppTopBar
+        title="Brand"
+        switcher={switcher}
+        actions={
+          <TopBarActions
+            notifications={{ items: [] }}
+            mode="light"
+            onModeChange={onModeChange}
+            onOpenSettings={onOpenSettings}
+            onSignIn={() => {}}
+            onSignOut={() => {}}
+          />
+        }
+      />
+    ));
+    return { onModeChange, onOpenSettings };
+  };
+  const buttons = () =>
+    screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
+
+  it("moves the mode switch and Settings into the account menu when narrow", async () => {
+    const { onModeChange, onOpenSettings } = setup(390);
+    await waitFor(() =>
+      expect(buttons()).toEqual(["Notifications", "Account menu"]),
+    );
+    const choose = (name: string) => {
+      fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+      fireEvent.click(screen.getByText(name));
+    };
+    choose("Switch to dark mode");
+    expect(onModeChange).toHaveBeenCalledExactlyOnceWith("dark");
+    expect(onOpenSettings).not.toHaveBeenCalled();
+    choose("Settings");
+    expect(onOpenSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets the switcher stand in for the title when narrow", async () => {
+    setup(390, "Acme");
+    await waitFor(() => expect(screen.queryByText(/Brand/)).toBeNull());
+    expect(screen.getByText(/Acme/)).toBeTruthy();
+  });
+
+  it("keeps the title when narrow with no switcher", async () => {
+    setup(390);
+    await waitFor(() => expect(buttons()).toHaveLength(2));
+    expect(screen.getByText(/Brand/)).toBeTruthy();
+  });
+
+  it("keeps every part in a bar that is not narrow", async () => {
+    setup(820, "Acme");
+    await new Promise((done) => requestAnimationFrame(done));
+    expect(screen.getByText(/Brand/)).toBeTruthy();
+    expect(buttons()).toHaveLength(4);
   });
 });
 

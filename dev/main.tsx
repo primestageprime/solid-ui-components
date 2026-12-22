@@ -267,6 +267,7 @@ import { PinnedFillColumnShowcase } from "./showcases/pinned-fill-column";
 import { GapBoxShowcase } from "./showcases/gap-box";
 import { StepTimelineShowcase } from "./showcases/step-timeline";
 import { AppBarShowcase } from "./showcases/app-bar";
+import { AppTopBarShowcase } from "./showcases/app-top-bar";
 import { UserMenuShowcase } from "./showcases/user-menu";
 import { ThreeSlotRowShowcase } from "./showcases/three-slot-row";
 import { VarianceStripChartShowcase } from "./showcases/variance-strip-chart";
@@ -1467,6 +1468,12 @@ const items: Item[] = [
     label: "AppBar",
     component: AppBarShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "app-top-bar",
+    label: "AppTopBar",
+    component: AppTopBarShowcase,
+    tags: ["depth:2"],
   },
   {
     id: "step-timeline",

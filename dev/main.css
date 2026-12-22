@@ -2894,6 +2894,13 @@ th:has(.tf-th-center) .hud-table__header-content {
   max-width: 390px;
 }
 
+/* AppTopBar showcase: two apps' headers in a container of a stated width. */
+.app-top-bar-demo {
+  width: 1280px;
+}
+.app-top-bar-demo[data-room="820"] { width: 820px; }
+.app-top-bar-demo[data-room="390"] { width: 390px; }
+
 /* StepTimeline showcase demo frame — a column as wide as the canon's centre pane. */
 .step-timeline-demo {
   max-width: 760px;
