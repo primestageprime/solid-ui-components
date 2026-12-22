@@ -1,0 +1,1 @@
+- **`Tooltip`, `PopoverTooltip`** — the arrow keeps its border when the theme changes while the tooltip is open. It now takes the same theme tokens as the tooltip's box.
