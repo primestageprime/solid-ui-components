@@ -363,3 +363,8 @@ html, body, #root { margin: 0; height: 100%; }
 :root[data-bp-marks="off"] .bp-page { background: var(--sui-surface); }
 :root[data-bp-marks="off"] .bp-filled { inset: 0; }
 :root[data-bp-marks="off"] .bp-group { box-shadow: none; }
+
+/* The width frame: the page at a chosen width, as its own document. */
+.bp-iframe { border: 0; display: block; background: var(--bp-paper); }
+/* Inside the frame the page fills it; the bar's window draws the edge. */
+:root:has(.bp-viewbar[hidden]) .bp-frame:not(.bp-iframe) { box-shadow: none; }

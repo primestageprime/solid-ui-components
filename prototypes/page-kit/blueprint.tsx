@@ -87,6 +87,10 @@ const [picks, setPicks] = createSignal<Readonly<Record<string, string>>>({});
 export const startPage = (setup: PageSetup): void => {
   if (setup.search) useSearch(setup.search);
   setPicks(readPicks(setup));
+  // A pick made in the width frame (another document) reaches this one.
+  window.addEventListener("storage", (e) => {
+    if (e.key === PICKS_KEY) setPicks(readPicks(setup));
+  });
 };
 const choose = (section: string, part: string | null): void => {
   const { [section]: _, ...rest } = picks();
@@ -125,13 +129,37 @@ const [active, setActive] = createSignal<string | null>(null);
 
 /** Blueprint marks on or off. Off shows the page as its components only:
  *  no lines, rules, letters, strips, hover cards or modals. Kept across reloads. */
-const [marks, setMarks] = createSignal(localStorage.getItem("bp-marks") !== "off");
-const showMarks = (on: boolean) => {
+const readMarks = (): boolean => {
+  try {
+    return localStorage.getItem("bp-marks") !== "off";
+  } catch {
+    return true;
+  }
+};
+const [marks, setMarks] = createSignal(readMarks());
+/** The page drawn at a chosen width inside the width bar's frame (see BpViewport). */
+const FRAME_PARAM = "bp-frame";
+const inFrame = new URLSearchParams(location.search).has(FRAME_PARAM);
+const applyMarks = (on: boolean) => {
   setMarks(on);
-  localStorage.setItem("bp-marks", on ? "on" : "off");
   document.documentElement.dataset.bpMarks = on ? "on" : "off";
 };
-showMarks(marks());
+const showMarks = (on: boolean) => {
+  applyMarks(on);
+  try {
+    localStorage.setItem("bp-marks", on ? "on" : "off");
+  } catch {
+    // Storage is best-effort in a sandboxed frame.
+  }
+  // The page in the width frame follows the bar's switch.
+  for (const f of document.querySelectorAll<HTMLIFrameElement>("iframe.bp-iframe")) f.contentWindow?.postMessage({ bpMarks: on }, "*");
+};
+applyMarks(marks());
+if (inFrame) {
+  window.addEventListener("message", (e: MessageEvent<{ bpMarks?: boolean }>) => {
+    if (e.source === window.parent && typeof e.data?.bpMarks === "boolean") applyMarks(e.data.bpMarks);
+  });
+}
 
 /** The floating switch, bottom right of the page. Prefer BpViewport, which
  *  holds this switch in its bar; keep this only for a page without one. */
@@ -180,7 +208,20 @@ const [winW, setWinW] = createSignal(window.innerWidth);
 window.addEventListener("resize", () => setWinW(window.innerWidth));
 const onPhone = () => winW() < PHONE_MAX;
 
+/** The address of this page drawn at `px` wide, for the width frame. */
+const frameSrc = (px: number): string => {
+  const u = new URL(location.href);
+  u.searchParams.set(FRAME_PARAM, String(px));
+  return u.href;
+};
+
+/** The width bar and the page. Fit draws the page in this window. A chosen
+ *  width draws it in a frame of that width, a document of its own, so every
+ *  part that reads the window's width (a media query, matchMedia) sees the
+ *  chosen width, as on that device (2026-12-22). Inside that frame, and on a
+ *  real phone, there is no bar. */
 export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
+  const framed = () => !inFrame && !onPhone() && chosenWidth() !== null;
   const ref = (el: HTMLDivElement) => {
     const ro = new ResizeObserver(([e]) => setFrameW(Math.round(e!.contentRect.width)));
     ro.observe(el);
@@ -188,7 +229,7 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
   };
   return (
     <div class="bp-viewport">
-      <Show when={onPhone()}>
+      <Show when={onPhone() && !inFrame}>
         <button
           class="bp-marks-chip"
           aria-pressed={marks()}
@@ -198,14 +239,14 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
           ◧
         </button>
       </Show>
-      <div class="bp-viewbar" role="toolbar" aria-label="Prototype viewport" hidden={onPhone()}>
+      <div class="bp-viewbar" role="toolbar" aria-label="Prototype viewport" hidden={onPhone() || inFrame}>
         <span class="bp-viewbar-label">Width</span>
         {WIDTHS.map((w) => (
           <button class="bp-viewbar-btn" aria-pressed={chosenWidth() === w.px} onClick={() => chooseWidth(w.px)}>
             {w.label}
           </button>
         ))}
-        <span class="bp-viewbar-now">{frameW()}px</span>
+        <span class="bp-viewbar-now">{framed() ? chosenWidth() : frameW()}px</span>
         <span class="bp-viewbar-gap" />
         <button
           class="bp-viewbar-btn"
@@ -217,14 +258,22 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
         </button>
       </div>
       <div class="bp-stage">
-        <div
-          ref={ref}
-          class="bp-frame"
-          data-phone={frameW() < PHONE_MAX ? "" : undefined}
-          style={{ width: chosenWidth() === null || onPhone() ? "100%" : `${chosenWidth()}px` }}
+        <Show
+          when={framed()}
+          fallback={
+            <div ref={ref} class="bp-frame" data-phone={frameW() < PHONE_MAX ? "" : undefined} style={{ width: "100%" }}>
+              {p.children}
+            </div>
+          }
         >
-          {p.children}
-        </div>
+          <iframe
+            class="bp-frame bp-iframe"
+            title={`The page at ${chosenWidth()}px`}
+            src={frameSrc(chosenWidth()!)}
+            style={{ width: `${chosenWidth()}px` }}
+            onLoad={(e) => e.currentTarget.contentWindow?.postMessage({ bpMarks: marks() }, "*")}
+          />
+        </Show>
       </div>
     </div>
   );

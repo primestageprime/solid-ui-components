@@ -67,7 +67,7 @@ Approving a process is not approving a build. It should become rare for SUI to l
 
 ## Step 5. Review
 - Click through the whole page in the prototype to check its behaviour.
-- Wrap the page in `BpViewport`. Its bar sets the page width (Fit, 1440 ... Phone 390, 360), so every layout can be checked on a desktop; a page names one layout per size class in `BpLayouts` (`sizes.tsx`), which reads `pageWidth()`, never the window. A size it doesn't list shows the notice; a paused size's layout stays in the source, unlisted. Its Blueprint switch hides every blueprint mark so the page shows as its components only. On a real phone the bar hides and a small ◧ switch stays in the bottom-left corner.
+- Wrap the page in `BpViewport`. Its bar sets the page width (Fit, 1440 ... Phone 390, 360), so every layout can be checked on a desktop. A chosen width draws the page in a frame of that width (its own document), so a SUI part that reads the window's width (a media query) shows the form it would on that device; a page names one layout per size class in `BpLayouts` (`sizes.tsx`), which reads `pageWidth()`, never the window. A size it doesn't list shows the notice; a paused size's layout stays in the source, unlisted. Its Blueprint switch hides every blueprint mark so the page shows as its components only. On a real phone the bar hides and a small ◧ switch stays in the bottom-left corner.
 - Visual QA in every theme: selecting something must not change its size or its neighbours' (wait about 250 ms after each click); no component leaves unfilled space.
 
 ## Step 6. Port
