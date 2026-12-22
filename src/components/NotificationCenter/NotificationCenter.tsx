@@ -50,6 +50,7 @@ import type {
   NotificationItem,
 } from "./types";
 import { pipe, filter, map, join } from "../../fn";
+import "../../internal/style/barButton.css";
 import "./NotificationCenter.css";
 
 // Re-exported so `from "./NotificationCenter"` keeps resolving the types it
@@ -61,6 +62,10 @@ export type {
   NotificationItem,
   NotificationTone,
 } from "./types";
+
+/** The bell is a bar button: the shared look of an app's top bar. */
+const TRIGGER_CLASS =
+  "sui-notification-center__trigger sui-bar-button sui-bar-button--icon";
 
 export const NotificationCenter: Component<NotificationCenterProps> = (
   props,
@@ -201,8 +206,8 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
 
   const triggerClass = () =>
     isOpen()
-      ? "sui-notification-center__trigger sui-notification-center__trigger--open"
-      : "sui-notification-center__trigger";
+      ? `${TRIGGER_CLASS} sui-notification-center__trigger--open`
+      : TRIGGER_CLASS;
 
   return (
     <span ref={containerRef} class="sui-notification-center">

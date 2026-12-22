@@ -125,10 +125,7 @@ describe("Icon refresh glyph keeps its drawing", () => {
   });
 });
 
-// `settings` draws eight rays from a hub, which reads as a sun. `gear` draws
-// teeth on a rim, which is how a reader finds a gear. The two glyphs stay
-// separate: `gear` is a new name, so every existing `settings` call site keeps
-// the drawing it already has.
+// A reader finds a gear by the teeth on its rim. Rays from a hub read as a sun.
 describe("Icon gear glyph", () => {
   it("is registered in ICON_PATHS with outline + solid", () => {
     expect(ICON_PATHS.gear).toBeDefined();
@@ -161,22 +158,12 @@ describe("Icon gear glyph", () => {
   });
 });
 
-// `gear` must not redraw `settings`. This locks the ray path both variants
-// carried before `gear` was added.
-describe("Icon settings glyph keeps its drawing", () => {
-  const RAYS =
-    "M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5l1.5 1.5M3 13l1.5-1.5M11.5 4.5l1.5-1.5";
-
-  it("still draws a 2.5-radius hub with eight rays in outline", () => {
-    expect(ICON_PATHS.settings.outline).toContain(
-      `<circle cx="8" cy="8" r="2.5"`,
-    );
-    expect(ICON_PATHS.settings.outline).toContain(RAYS);
-  });
-
-  it("still draws a 3-radius hub with eight rays in solid", () => {
-    expect(ICON_PATHS.settings.solid).toContain(`<circle cx="8" cy="8" r="3"`);
-    expect(ICON_PATHS.settings.solid).toContain(RAYS);
+// A Settings control draws a gear (owner, 2026-12-21: "The settings icon should
+// look like a gear instead of a sun"). The sun has its own name, `light-mode`.
+describe("Icon settings glyph", () => {
+  it("draws the gear, and never the sun", () => {
+    expect(ICON_PATHS.settings).toEqual(ICON_PATHS.gear);
+    expect(ICON_PATHS.settings).not.toEqual(ICON_PATHS["light-mode"]);
   });
 });
 

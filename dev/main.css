@@ -3278,3 +3278,20 @@ th:has(.tf-th-center) .hud-table__header-content {
 .layout-frame > .stack { flex: 1 1 auto; justify-content: center; align-items: center; }
 .layout-head { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .layout-frame > .stack .layout-box:not([data-tall]) { flex: 0 0 auto; height: 48px; }
+
+/* TopBarActions showcase: a 56px bar. The outline marks the component's own
+   box and takes no room from it. */
+.top-bar-actions-demo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  margin-bottom: 16px;
+  background: var(--sui-bg-secondary);
+}
+.top-bar-actions-demo [data-slot="end"] > * {
+  outline: 1px dashed var(--sui-text-muted);
+}
+.top-bar-actions-demo--narrow {
+  width: 200px;
+  margin-inline-start: auto;
+}

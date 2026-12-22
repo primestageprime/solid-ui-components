@@ -1626,6 +1626,18 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
   gap: "xs",
 });
 
+/** HugClusterRow — a `ClusterRow` whose box is exactly its children and the sm
+ *  gaps between them, on both axes (`fit-content`, `flex:none`). No parent
+ *  stretches or shrinks it, and it adds no margin: placing it is the parent's
+ *  job. `ClusterRow` fills a block parent's width and a flex parent's height.
+ *  The root of `TopBarActions` (owner, 2026-12-21: "The actions bar should
+ *  probably shrink wrap its actions"). */
+export const HugClusterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  gap: "sm",
+  style: { width: "fit-content", height: "fit-content", flex: "none" },
+});
+
 /** FlagLineRow — ONE line of a stated 20px height, centred, never wider than
  *  its parent: the slot for a small status badge (Off range) that comes and
  *  goes with the data. Empty, it still holds its line, so a column of dials
