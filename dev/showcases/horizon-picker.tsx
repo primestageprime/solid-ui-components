@@ -1,13 +1,27 @@
 // HorizonPicker — how far ahead a page projects. Here it drives one chart:
 // a press changes the days the chart draws, and hover highlights its x-axis.
+// DropdownHorizonPicker shares the same days, in a phone-wide row and in a block.
 import { type Component, createMemo, createSignal } from "solid-js";
 import { type CashflowCell, StillCashflowScrubChart } from "../../src/components/CashflowScrubChart";
 import { dailyCells } from "../../src/components/DateAxis";
-import { type HorizonDays, HorizonPicker } from "../../src/components/HorizonPicker";
+import {
+  DropdownHorizonPicker,
+  type HorizonDays,
+  HorizonPicker,
+} from "../../src/components/HorizonPicker";
+import { Picker, type PickerOption } from "../../src/components/Picker";
+import { SubHeader } from "../../src/components/SubHeader";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 
 const START = new Date("2026-05-01");
 const DAY_MS = 86_400_000;
+
+type Scenario = "base" | "lean" | "crane";
+const SCENARIOS: readonly PickerOption<Scenario>[] = [
+  { id: "base", label: "Baseline", mark: { color: "#a855f7" } },
+  { id: "lean", label: "Lean", mark: { color: "#22d3ee", shape: "diamond" } },
+  { id: "crane", label: "Second harbour crane from March", mark: { color: "#f97316" } },
+];
 
 const cellsFor = (days: number): CashflowCell[] =>
   dailyCells(START, new Date(START.getTime() + days * DAY_MS)).map((cell, i) => ({
@@ -19,6 +33,7 @@ const cellsFor = (days: number): CashflowCell[] =>
 export const HorizonPickerShowcase: Component = () => {
   const [days, setDays] = createSignal<HorizonDays>(365);
   const [hovered, setHovered] = createSignal(false);
+  const [scenario, setScenario] = createSignal<Scenario>("base");
   const cells = createMemo(() => cellsFor(days()));
   return (
     <div class="component-section component-section--full">
@@ -31,6 +46,30 @@ export const HorizonPickerShowcase: Component = () => {
         <HorizonPicker value={days()} onChange={setDays} onHoverChange={setHovered} />
         <StillCashflowScrubChart cells={cells()} scrub={false} highlightXAxis={hovered()} />
         <MutedBody>{`horizon = ${days()} days`}</MutedBody>
+      </div>
+      <div class="example-group">
+        <SectionTitle>DropdownHorizonPicker</SectionTitle>
+        <MutedBody>
+          The same lengths as a drop-down, for touch widths. "Horizon" is its
+          accessible name. Here it is in a 390px row beside a scenario Picker.
+        </MutedBody>
+        <div class="horizon-picker-demo" data-place="phone">
+          <SubHeader
+            start={
+              <Picker
+                label="Scenario"
+                options={SCENARIOS}
+                picked={scenario()}
+                onPick={setScenario}
+              />
+            }
+            end={<DropdownHorizonPicker value={days()} onChange={setDays} />}
+          />
+        </div>
+        <MutedBody>Alone in a block, it keeps the width of its longest option.</MutedBody>
+        <div class="horizon-picker-demo" data-place="block">
+          <DropdownHorizonPicker value={days()} onChange={setDays} />
+        </div>
       </div>
     </div>
   );

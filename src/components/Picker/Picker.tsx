@@ -113,6 +113,25 @@ const Face = (props: { option: AnyOption }) => (
   </>
 );
 
+/** Every name the trigger can show, unseen, to size it. */
+const Names = (props: {
+  options: readonly AnyOption[];
+  placeholder: string;
+}) => (
+  <>
+    <For each={props.options}>
+      {(option) => (
+        <span class="sui-picker__face" data-sizer="" aria-hidden="true">
+          <Face option={option} />
+        </span>
+      )}
+    </For>
+    <span class="sui-picker__face" data-sizer="" aria-hidden="true">
+      <span class="sui-picker__label">{props.placeholder}</span>
+    </span>
+  </>
+);
+
 /** One option. It fills the row, less the room of the row's action. */
 const Option = (props: { item: ItemNode; option: AnyOption }) => {
   const list = useSelectContext();
@@ -465,24 +484,20 @@ export const Picker = <Id extends string>(
           if (OPENING_KEYS.has(e.key)) openOnFooter();
         }}
       >
-        <span class="sui-picker__fit">
-          <For each={props.options}>
-            {(option) => (
-              <span class="sui-picker__face" data-sizer="" aria-hidden="true">
-                <Face option={option} />
-              </span>
-            )}
-          </For>
-          <span class="sui-picker__face" data-sizer="" aria-hidden="true">
-            <span class="sui-picker__label">{placeholder()}</span>
+        <span class="sui-picker__name">
+          <span class="sui-picker__fit">
+            <Names options={props.options} placeholder={placeholder()} />
+            <Select.Value<PickerOption<Id>> class="sui-picker__face">
+              {(state) => (
+                <Show when={state.selectedOption()}>
+                  {(option) => <Face option={option()} />}
+                </Show>
+              )}
+            </Select.Value>
           </span>
-          <Select.Value<PickerOption<Id>> class="sui-picker__face">
-            {(state) => (
-              <Show when={state.selectedOption()}>
-                {(option) => <Face option={option()} />}
-              </Show>
-            )}
-          </Select.Value>
+          <span class="sui-picker__floor">
+            <Names options={props.options} placeholder={placeholder()} />
+          </span>
         </span>
         <Select.Icon class="sui-picker__arrow">
           <Glyph name="chevron-down" />

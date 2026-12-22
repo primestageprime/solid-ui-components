@@ -1,0 +1,1 @@
+- `Picker` with short names is no wider than its longest name needs. Before, it was never less than 96px. With longer names, 96px is still the least width in a crowded row.
