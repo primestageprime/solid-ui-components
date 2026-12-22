@@ -758,3 +758,12 @@ export const SettingLabelText: Component<TextDataProps & { for?: string }> =
     as: "label",
     color: "var(--sui-text-primary)",
   });
+
+/** The exact words a person must type (`TypeToConfirm`): semibold, and a word
+ *  longer than its line breaks. */
+export const ConfirmPhraseText = createText({
+  variant: "body",
+  as: "span",
+  color: "var(--sui-text-primary)",
+  style: { "font-weight": "600", "overflow-wrap": "anywhere" },
+});

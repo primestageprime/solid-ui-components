@@ -179,6 +179,7 @@ import { EntityCardShowcase } from "./showcases/entity-card";
 import { HeatStreamGridShowcase } from "./showcases/heatstream-grid";
 import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
 import { SettingsRowsShowcase } from "./showcases/settings-rows";
+import { CopyAndConfirmShowcase } from "./showcases/copy-and-confirm";
 import { ConfirmationModalShowcase } from "./showcases/hud-confirmation-modal";
 import { NavBarShowcase } from "./showcases/nav-bar";
 import { NumberWithUnitsShowcase } from "./showcases/number-with-units";
@@ -1200,6 +1201,12 @@ const items: Item[] = [
     label: "Settings section and rows",
     component: SettingsRowsShowcase,
     tags: ["depth:2", "form"],
+  },
+  {
+    id: "copy-and-confirm",
+    label: "Copy field and type-to-confirm",
+    component: CopyAndConfirmShowcase,
+    tags: ["depth:2", "form", "feedback"],
   },
   {
     id: "hud-confirmation-modal",
