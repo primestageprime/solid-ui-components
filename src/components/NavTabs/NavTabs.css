@@ -34,6 +34,23 @@
   flex: 0 0 auto;
 }
 
+/* The list wraps, so a tab shrinks only when it is wider than the whole list.
+   That is the current tab, alone beside the menu, in a very narrow strip. Every
+   box from the list down to the label may shrink, and the label takes the cut. */
+.sui-nav-tabs__item,
+.sui-nav-tabs__item > .sui-popover-menu,
+.sui-nav-tabs__item .sui-popover-menu__trigger-content {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.sui-nav-tab__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ---- A tab ---- */
 /* A group's drop-down trigger is PopoverMenu's button, drawn here as a tab. */
 .sui-nav-tab,
@@ -41,7 +58,9 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   padding: 8px 16px;
   border: 0;
@@ -108,6 +127,7 @@
 
 /* ---- What follows the label ---- */
 .sui-nav-tab__hint {
+  flex: none;
   margin-left: 6px;
   font-size: 0.8em;
   opacity: 0.7;
@@ -115,12 +135,14 @@
 
 .sui-nav-tab__icon-end {
   display: inline-flex;
+  flex: none;
   margin-left: 6px;
 }
 
 .sui-nav-tab__status {
   box-sizing: border-box;
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 14px;

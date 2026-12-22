@@ -3237,7 +3237,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   - `to="pages"` goes to an address: a `<nav>` of real `<a href>` links, `current` = the open page's `href`. NavTabs never handles the click, so a router's link delegation routes it and middle-click opens a new tab, in the strip and in the menu. A `PageTab` takes `hint?`, `onClose?` (shows a × on hover or focus), `menuOnly?` (listed in the menu until it is current) and `disabledReason?` (the page is off, and this says why). A `PageGroup` (`label`, `children`) is a drop-down. `overflowLabel?` puts text on the menu's trigger.
   - `to="panels"` switches a panel in place: a `role="tablist"` with one tab stop, `current` = the open panel's `id`, `onOpen(id)`. The arrow keys, Home and End open the tab they move to. A `PanelTab` takes `hint?`, `status?` (`"warning"` | `"error"`), `muted?` and `iconEnd?`.
   - **The theme decides the look.** There is no variant or colour prop: the `--sui-nav-*` treatment tokens draw an underline in the hand-written themes and a filled pill in Material 3.
-  - **Folding:** tabs that do not fit go into a menu. The current tab always shows, and the order never changes.
+  - **Folding:** tabs that do not fit go into a menu. The current tab always shows, and the order never changes. In a strip too narrow for the current tab and the menu, that tab's label ends in an ellipsis, and the whole name shows on hover.
   - Curried: **CompactNavTabs** (small text and padding, above dense content), **CenteredNavTabs** (centred in its own full width, for an app header). Factory: `createNavTabs`.
 
   ```tsx
