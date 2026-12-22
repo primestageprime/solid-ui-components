@@ -10,11 +10,6 @@
       "showcase": "tabbed-side-panel",
       "match": "selecting button.sui-tab ",
       "reason": "The same border on the open tab of BoxedTabs, used inside TabbedSidePanel. It goes when the panel moves to NavTabs."
-    },
-    {
-      "showcase": "selectable-table",
-      "match": "selecting label.hud-table__checkbox",
-      "reason": "SelectableTable: a checked row is 3px shorter and the header 2px shorter, so the rows below move up. To fix: hold the row height in both states."
     }
   ]
 }

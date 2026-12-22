@@ -419,6 +419,9 @@
   );
 }
 
+/* Both marks are `position: absolute`. In flow, a mark gives the checkbox a
+   text baseline of its own, and a checked row becomes 2-3px shorter. The
+   indicator's flex centring still places them. */
 .hud-table__checkbox input:checked + .hud-table__checkbox-indicator {
   background-color: var(--sui-accent);
   border-color: var(--sui-accent);
@@ -427,6 +430,7 @@
 
 .hud-table__checkbox input:checked + .hud-table__checkbox-indicator::after {
   content: "";
+  position: absolute;
   width: 4px;
   height: 8px;
   border: solid var(--sui-bg-deep);
@@ -444,6 +448,7 @@
   input:indeterminate
   + .hud-table__checkbox-indicator::after {
   content: "";
+  position: absolute;
   width: 8px;
   height: 2px;
   background-color: var(--sui-bg-deep);
