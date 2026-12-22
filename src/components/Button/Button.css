@@ -61,7 +61,7 @@
   border: 1px solid var(--sui-accent);
   background: var(--sui-accent);
   color: var(--sui-bg-deep, #001018);
-  font-weight: 500;
+  font-weight: var(--sui-btn-weight, 500);
 }
 .sui-btn.sui-btn--tone-accent:hover:not(:disabled) {
   border-color: var(--sui-accent-dim);
@@ -86,7 +86,7 @@
   border: 1px solid var(--sui-danger);
   background: var(--sui-danger);
   color: var(--sui-bg-deep, #001018);
-  font-weight: 500;
+  font-weight: var(--sui-btn-weight, 500);
 }
 
 /* Content wrapper — inherits the button's flex layout so multi-element
