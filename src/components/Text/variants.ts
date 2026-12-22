@@ -318,6 +318,13 @@ export const CardSublabel = createText({
   style: { "overflow-wrap": "anywhere" },
 });
 
+/** Warning-tinted small caption: a caution under a field (`AccountForm`). */
+export const WarningSublabel = createText({
+  variant: "sublabel",
+  color: "var(--sui-warning)",
+  as: "span",
+});
+
 // Uppercase section caption (secondary tone) above a table / card group.
 export const CaptionLabel = createText({
   variant: "label",

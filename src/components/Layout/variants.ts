@@ -1734,6 +1734,15 @@ export const SettingsPageStack: Component<StackDataProps> = createStack({
   style: { gap: "24px" },
 });
 
+/** SettingsPairGrid — two `SettingsSection`s side by side, such as a list and its
+ *  form, 24px apart like the sections of a `SettingsPageStack`. The columns are
+ *  equal whatever they hold, so a warning in one never moves the other. Where two
+ *  do not fit at 280px, the second goes under the first. */
+export const SettingsPairGrid: Component<GridDataProps> = createGrid({
+  columns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+  style: { gap: "24px" },
+});
+
 // ── PageStatus: a message in the middle of the region it is given ──────────
 // The room above and the room below the message are equal, so the message stays
 // in the middle. Open details take the room below and scroll there, so nothing

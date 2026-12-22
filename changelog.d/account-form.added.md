@@ -1,0 +1,1 @@
+- **`AccountForm`** — the name and the kind of one account. `onSave` answers done or refused with a reason. `WarningSublabel` and `SettingsPairGrid`, for a list beside its form, come with it.
