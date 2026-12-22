@@ -79,6 +79,29 @@
   border-bottom-color: var(--sui-accent);
 }
 
+/* triggerStyle="row": a row of a list, as wide as the list (RowPopoverMenu). */
+.sui-popover-menu--row {
+  display: block;
+}
+.sui-popover-menu__trigger.sui-popover-menu__trigger--row {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px dashed var(--sui-border-strong, var(--sui-text-muted));
+  border-radius: 12px;
+  color: var(--sui-text-muted);
+  white-space: normal;
+}
+.sui-popover-menu__trigger.sui-popover-menu__trigger--row:hover:not(:disabled) {
+  border-color: var(--sui-accent);
+  color: var(--sui-text-primary);
+}
+@media (pointer: coarse) {
+  .sui-popover-menu__trigger.sui-popover-menu__trigger--row {
+    min-height: 44px;
+  }
+}
+
 .sui-popover-menu__trigger-content {
   display: inline-flex;
   align-items: center;

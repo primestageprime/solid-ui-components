@@ -117,3 +117,9 @@ export const roleMenu = (r: DemoRole): readonly PopoverMenuItem[] => [
     label: `Move to ${g.name}`,
   })),
 ];
+
+/** Roles that start after the day in view. */
+export const LATER_ROLES: readonly { id: string; name: string; start: string; role: DemoRole }[] = [
+  { id: "lead", name: "Crew lead", start: "Starts 1 March", role: role("lead", "field", "Crew lead", 84_000, [76_000, 92_000], 1) },
+  { id: "buyer", name: "Buyer", start: "Starts 15 April", role: role("buyer", "office", "Buyer", 58_000, [50_000, 64_000], 1) },
+];

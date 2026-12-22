@@ -2,6 +2,7 @@
 // with a pay slider on a line of its own. Sample data; every control works.
 import { type Component, createMemo, createSignal, For, Show } from "solid-js";
 import {
+  LaterRolesRow,
   PayRowIndent,
   PayRowList,
   StackedGroupPayRow,
@@ -15,6 +16,7 @@ import {
   deltaOf,
   groupStats,
   k,
+  LATER_ROLES,
   parsePay,
   patchRole,
   roleMenu,
@@ -28,6 +30,15 @@ export const PayRowStackedShowcase: Component = () => {
   const [officeName, setOfficeName] = createSignal("Office");
   const patch = (id: string, change: Partial<DemoRole>) =>
     setRoles(patchRole(roles(), id, change));
+  const [later, setLater] = createSignal(LATER_ROLES);
+  /** The demo's answer to a pick: the role joins its group and the group opens. */
+  const startNow = (id: string) => {
+    const picked = later().find((r) => r.id === id);
+    if (!picked) return;
+    setLater(later().filter((r) => r.id !== id));
+    setRoles([...roles(), picked.role]);
+    if (!open().includes(picked.role.group)) toggle(picked.role.group);
+  };
   const toggle = (id: string) =>
     setOpen(
       open().includes(id) ? open().filter((x) => x !== id) : [...open(), id],
@@ -122,6 +133,7 @@ export const PayRowStackedShowcase: Component = () => {
         </MutedBody>
         <PayRowList class="pay-row-phone">
           <For each={SAMPLE_GROUPS}>{(g) => <Group group={g} />}</For>
+          <LaterRolesRow roles={later()} onPick={startNow} />
         </PayRowList>
       </div>
     </div>
