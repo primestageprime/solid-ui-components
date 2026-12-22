@@ -109,8 +109,8 @@
 }
 /* JSON syntax colors mapped to semantic tokens so they track the active
    theme. Each theme's accent/success/warning/danger naturally lands in
-   that theme's palette (cyan/green/amber/coral for HUD, rust/moss/amber/
-   brick for Bronze, blue/green/amber/red for Default). */
+   that theme's palette (cyan/green/amber/coral for HUD,
+   blue/green/amber/red for Default). */
 .json-panel .json-key {
   color: var(--sui-accent);
 }
@@ -229,7 +229,7 @@
 }
 
 /* Stages — theme-aware: nodes paint as elevated surfaces on the canvas
-   (bg-secondary), so they read as light cards on Bronze and dark cards on
+   (bg-secondary), so they read as light cards on Material 3 and dark cards on
    HUD without any extra work. */
 .dts-stage-rect {
   fill: var(--sui-bg-elevated);
@@ -299,7 +299,7 @@
 }
 /* Current stage paints a subtle accent tint (StatusBadge pattern) — labels
    take the accent color directly so contrast tracks the theme in both
-   light Bronze and dark Bronze without flipping to a fixed surface color. */
+   light and dark themes without flipping to a fixed surface color. */
 .dts-stage-group--current .dts-stage-label {
   fill: var(--sui-accent);
 }
@@ -632,7 +632,7 @@
 }
 
 /* Card — stacked: label / owner / count, shrink-wrapped. Theme-aware so
-   Bronze renders bone cards on parchment, HUD renders dark cards on void. */
+   each theme paints the card from its own surface colours. */
 .dtb-card {
   display: flex;
   flex-direction: column;

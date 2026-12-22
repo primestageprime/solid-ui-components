@@ -394,7 +394,7 @@ body {
   padding: 0;
 }
 
-/* Global scrollbar default: thin, themed, quiet (as in bronze.css). */
+/* Global scrollbar default: thin, themed, quiet. */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--sui-border) transparent;

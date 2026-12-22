@@ -73,8 +73,8 @@ describe("filters", () => {
   });
 
   it("a wrong name is an error, not an empty run", () => {
-    expect(chosen(["hud", "bronze"], "hud", "--theme")).toEqual(["hud"]);
-    expect(chosen(["hud", "bronze"], null, "--theme")).toEqual(["hud", "bronze"]);
+    expect(chosen(["hud", "default"], "hud", "--theme")).toEqual(["hud"]);
+    expect(chosen(["hud", "default"], null, "--theme")).toEqual(["hud", "default"]);
     expect(() => chosen(["hud"], "hudd", "--theme")).toThrow(/hudd/);
   });
 });
@@ -84,7 +84,7 @@ describe("themesFor", () => {
 
   it("checks the themes SUI keeps, unless --theme names others", () => {
     expect([...themesFor(all, null)].sort()).toEqual([...CHECKED_THEMES].sort());
-    expect(themesFor(all, "bronze")).toEqual(["bronze"]);
+    expect(themesFor(all, "default")).toEqual(["default"]);
     expect(themesFor(all, "all")).toEqual(all);
   });
 
@@ -99,7 +99,7 @@ describe("exceptions", () => {
   it("match by showcase, text and theme", () => {
     expect(exceptionFor(fault, [{ showcase: "tabs", match: "button.t", reason: "r" }])).toBeDefined();
     expect(exceptionFor(fault, [{ showcase: "other", match: "button.t", reason: "r" }])).toBeUndefined();
-    expect(exceptionFor(fault, [{ showcase: "tabs", match: "button.t", themes: ["bronze"], reason: "r" }])).toBeUndefined();
+    expect(exceptionFor(fault, [{ showcase: "tabs", match: "button.t", themes: ["default"], reason: "r" }])).toBeUndefined();
   });
 
   it("each exception in the file has a showcase, a match and a real reason", () => {

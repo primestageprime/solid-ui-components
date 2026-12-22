@@ -43,6 +43,8 @@ const unknown = [
 ].sort();
 
 const OPTIONAL: readonly string[] = [
+  "--sui-accent-fill",
+  "--sui-accent-fill-hover",
   "--sui-cashflow-cell-negative-bg",
   "--sui-cashflow-cell-neutral-bg",
   "--sui-cashflow-cell-positive-bg",
@@ -53,6 +55,7 @@ const OPTIONAL: readonly string[] = [
   "--sui-chart-title-color",
   "--sui-grouped-indent",
   "--sui-hatched-bar-h",
+  "--sui-on-success",
   "--sui-row-indent",
   "--sui-small-control-height",
   "--sui-trend-down",

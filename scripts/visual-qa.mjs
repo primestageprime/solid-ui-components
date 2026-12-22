@@ -3,7 +3,7 @@
 // visual-qa — selecting something must never change its size.
 //
 //   npm run visual-qa                              # every showcase, in CHECKED_THEMES
-//   npm run visual-qa -- --theme bronze,m3-dark    # these themes
+//   npm run visual-qa -- --theme default,m3-dark   # these themes
 //   npm run visual-qa -- --theme all               # every theme in the manifest
 //   npm run visual-qa -- --only nav-tabs,toggle    # these showcases
 //   npm run visual-qa -- --shard 2/7               # one part of the work (CI)

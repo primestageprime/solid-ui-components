@@ -12,12 +12,12 @@ const settle = (): Promise<void> =>
 
 describe("theme loader order", () => {
   it("puts the baseline and then the theme last in <head>", () => {
-    loadTheme("bronze");
+    loadTheme("m3-light");
     expect(lastTwoIds()).toEqual(["sui-baseline", "sui-theme"]);
   });
 
   it("moves them back to the end when another sheet lands after them", async () => {
-    loadTheme("bronze");
+    loadTheme("m3-light");
     const late = document.createElement("style");
     late.textContent = ":root { --sui-bg-primary: #1a1a2e; }";
     document.head.appendChild(late);
@@ -29,7 +29,7 @@ describe("theme loader order", () => {
   });
 
   it("leaves the theme tags in place when a <script> or <meta> lands after them", async () => {
-    loadTheme("bronze");
+    loadTheme("m3-light");
     await settle();
     const baseline = document.getElementById("sui-baseline");
     const theme = document.getElementById("sui-theme");
@@ -46,8 +46,8 @@ describe("theme loader order", () => {
   });
 
   it("keeps the theme last after a theme swap", async () => {
-    loadTheme("bronze");
-    loadTheme("bronze-dark");
+    loadTheme("m3-light");
+    loadTheme("m3-dark");
     await settle();
     expect(lastTwoIds()).toEqual(["sui-baseline", "sui-theme"]);
   });

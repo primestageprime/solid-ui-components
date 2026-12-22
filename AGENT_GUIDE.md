@@ -180,7 +180,7 @@ Record the approval where the rule lands: **the name, the date and the words**.
 A gate cleared by an owner nobody can name later is not cleared.
 
 **A new colour token also changes a consumer.** thorcasting-ui's theme tuner
-(`src/lib/themeTuner/derive.ts`) must derive every colour token `bronze.css`
+(`src/lib/themeTuner/derive.ts`) must derive every colour token `default.css`
 defines, and two of its tests fail on the first UI bump that lacks one. Say so
 in the token's changelog fragment, and name the token in the consumer's bump
 PR. The tuner derives from its seeds: the UI's styling ratchet refuses a new

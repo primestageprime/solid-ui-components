@@ -127,8 +127,8 @@ Component density (list and bucket spacing, header heights, cell and panel
 padding) is a theme choice since 0.223.0. Every consuming rule is written
 `var(--sui-dense-<x>, <legacy px>)`, so a theme that declares **none** of these
 renders exactly as it did before the group existed. `default.css` and `hud.css`
-declare the dense values below; `bronze*` and `colorblind` declare
-nothing and keep the legacy spacing. Declare a subset to move only part of the
+declare the dense values below; `colorblind` declares
+nothing and keeps the legacy spacing. Declare a subset to move only part of the
 UI. `BucketQueue`'s water-fill reads the gap, the bucket overlap and the bucket
 borders back out of the live DOM, so these three can change per theme without
 a JS change.
@@ -198,8 +198,6 @@ weakest pair and record it in the theme's comment. Always declare the
 | Theme | Declares | Weakest pair |
 |---|---|---|
 | default | success `#38bdf8` | ΔE 11.3 (success vs highlight) |
-| bronze | danger `#640061`, success `#2945e5`, warning `#5b3602` | ΔE 12.0 (warning vs accent-dim, text ink) |
-| bronze-dark | danger `#fea2f5`, success `#9095fd` | ΔE 8.9 (danger vs success); a joint search found no better set |
 | hud, colorblind | nothing | — |
 
 ### Chart status colors
@@ -215,11 +213,6 @@ weakest pair and record it in the theme's comment. Always declare the
 Beyond tokens, a theme may need to override specific component rules when
 pure-token theming is insufficient. Examples:
 
-- `bronze.css` overrides `.sui-btn--secondary` because `_baseline.css`
-  inherits a Bootstrap-grey background from default that clashes with the
-  warm palette.
-- `bronze.css` softens `.sui-panel--glow-*` shadows because the baseline
-  uses `rgba(0,0,0,...)` opacities that read too heavy on bone bg.
 - `hud.css` overrides corner treatment everywhere because HUD uses
   `clip-path` instead of `border-radius`.
 
@@ -230,8 +223,7 @@ drift from baseline as components evolve.
 
 Themes that depend on a specific font face may either:
 
-- `@import` the font at the top of the theme CSS (Bronze does this with
-  Google Fonts), OR
+- `@import` the font at the top of the theme CSS, OR
 - Document the font load as a consumer responsibility in this README.
 
 There is no bundled font-self-hosting today.

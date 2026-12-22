@@ -14,11 +14,11 @@ describe("theme loader (public API)", () => {
   });
 
   it("getPersistedTheme returns the caller's fallback when nothing valid is stored", () => {
-    expect(getPersistedTheme("bronze")).toBe("bronze");
+    expect(getPersistedTheme("m3-light")).toBe("m3-light");
   });
 
   it("persistTheme is a no-op without localStorage", () => {
-    expect(() => persistTheme("bronze")).not.toThrow();
+    expect(() => persistTheme("m3-light")).not.toThrow();
   });
 
   it("every manifest theme is loadable by id", () => {
