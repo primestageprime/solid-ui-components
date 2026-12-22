@@ -3,10 +3,11 @@
    ============================================
    A `SettingRow` holds any control and a `SettingsSection` any `CheckboxField`,
    so the room is stated here, once, by the container (see touchTarget.css). A
-   mouse changes nothing. */
+   part that also stands outside a row (`CopyField`, `TypeToConfirm`) asks for the
+   same room with `data-touch-room`. A mouse changes nothing. */
 @media (pointer: coarse) {
   /* Controls with a frame of their own are 37px to 43px tall: they grow. */
-  [data-setting-row] :is(.sui-number-input__group, .sui-dropdown__trigger, .sui-segmented, .themed-input) {
+  :is([data-setting-row], [data-touch-room]) :is(.sui-number-input__group, .sui-dropdown__trigger, .sui-segmented, .themed-input) {
     min-height: var(--sui-touch-target);
   }
 
@@ -15,10 +16,10 @@
   [data-setting-row] .row--wrap .row--wrap {
     row-gap: 16px;
   }
-  [data-setting-row] .sui-btn {
+  :is([data-setting-row], [data-touch-room]) .sui-btn {
     position: relative;
   }
-  [data-setting-row] .sui-btn::before {
+  :is([data-setting-row], [data-touch-room]) .sui-btn::before {
     content: "";
     position: absolute;
     inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) -4px;

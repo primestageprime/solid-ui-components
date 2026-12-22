@@ -119,3 +119,13 @@
   min-height: 0;
   resize: none;
 }
+
+/* The line inputs (lineInputs.tsx): as wide as their line, and monospace for an
+   exact string. */
+.themed-input.themed-input--line {
+  max-width: none;
+}
+
+.themed-input.themed-input--code {
+  font-family: var(--sui-font-mono);
+}
