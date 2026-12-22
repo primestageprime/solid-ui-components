@@ -102,6 +102,17 @@ describe("selecting something must not change its size", () => {
     expect([...new Set(found)].sort()).toEqual([...DELIBERATE, ...RETIRING].sort());
   });
 
+  // Adlai, 2026-12-22: the switcher in an app header may move the later items.
+  // "most instances of the picker should maintain the size of the largest option".
+  it("a pick can change Picker's width in an app header only", () => {
+    const css = readFileSync(path(SRC, "components/Picker/Picker.css"), "utf8");
+    expect(
+      parseRules(css)
+        .map((r) => r.selector)
+        .filter((s) => /data-sizer.*data-picked/.test(s)),
+    ).toEqual([".app-header .sui-picker [data-sizer]:not([data-picked])"]);
+  });
+
   it("sees a bolder selected label, and not one whose weight is the resting one", () => {
     const rest = ".t { font-weight: var(--w, 400); }";
     expect(findings(`${rest} .t[aria-selected="true"] { font-weight: 600; }`)).toHaveLength(1);

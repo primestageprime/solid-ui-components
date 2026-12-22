@@ -280,7 +280,7 @@ export const PickerShowcase: Component = () => (
     </div>
     <Place
       title="In an app header"
-      note="Plain text at rest. The frame and the arrow show on hover, on keyboard focus and while open. A touch screen always shows the arrow."
+      note="As wide as the picked name, so a pick can move what follows. Plain text at rest. The frame and the arrow show on hover, on keyboard focus and while open. A touch screen always shows the arrow."
       place="header"
       picker={
         <Header>
