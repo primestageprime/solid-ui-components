@@ -78,3 +78,4 @@ body { margin: 0; background: var(--sui-surface-container-lowest, var(--sui-bg))
 .nd-building { margin: 12px 0; padding: 10px 16px; border: 1px dashed var(--sui-accent, currentColor); border-radius: 8px; font-size: 13px; }
 .nd-building ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .nd-law { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 0 4px; border: 1px solid var(--sui-danger); color: var(--sui-danger); border-radius: 3px; }
+.nd-else { margin: 0.5rem 0 1rem; }
