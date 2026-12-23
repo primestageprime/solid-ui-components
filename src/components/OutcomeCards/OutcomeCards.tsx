@@ -7,10 +7,10 @@
 // A card for each forecast, side by side, in a row that fills the width and
 // wraps when it is full. Each card shows where its cash goes:
 //
-//   ┌──────────────────────────────┐
-//   │ ● Busy summer      [Primary] │
-//   │ [Solvent]   ╱╲╱‾      $1.2M  │
-//   └──────────────────────────────┘
+//   ┌────────────────────────────────────────┐
+//   │ ● Busy summer      [Primary] [Solvent] │
+//   │ +$23.2k/mo        ╱╲╱‾           $708k │
+//   └────────────────────────────────────────┘
 //
 // A forecast that didn't come out says "No result" and lists its reasons. One
 // that is on its way says "Loading". Neither shows a figure. A card keeps its
@@ -21,26 +21,27 @@
 // keyboard, reports the card so that the page can try it on its chart: the page
 // gives that card a `place` with `held: false`.
 //
-// The place badge has a line of fixed height, so a card keeps its size when it
-// gets a place.
+// The state badge is always on the line where the place badge comes, so a card
+// keeps its size when it gets a place.
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
 import { type Component, For, Match, Show, Switch } from "solid-js";
 import { some } from "../../fn";
 import type { DropTarget } from "../../hooks/createDragTransfer";
-import { formatCompactCurrency } from "../../internal/format/number";
 import { ScenarioGlyph, SmStatusBadge } from "../Badge";
 import { EntityCard } from "../EntityCard";
 import {
   ClusterRow,
   FlagLineRow,
   GrowBox,
+  HugClusterRow,
   LooseCardGrid,
   NarrowStack,
 } from "../Layout";
-import { WrapSublabel } from "../Text";
+import { TextLabel, WrapSublabel } from "../Text";
 import { TrendSparkline, trendOf } from "../TrendSparkline";
+import { cardMoney, cardMonthly } from "./cardMoney";
 import { type PairPlace, PairPlaceBadge } from "./pairPlace";
 
 interface OutcomeBase {
@@ -59,6 +60,8 @@ export interface OutcomeFigures extends OutcomeBase {
   readonly kind: "figures";
   /** Its balance on each day, in cents, oldest first. The last is shown. */
   readonly balancesCents: readonly number[];
+  /** Its net change a month, in cents. */
+  readonly monthlyCents: number;
   /** The day its cash runs out ("2027-03-04"), or `null` when it stays
    *  solvent. A day as text, so a time zone can't move it. */
   readonly runsOut: string | null;
@@ -94,22 +97,22 @@ const figuresOf = (outcome: Outcome): OutcomeFigures | undefined =>
   outcome.kind === "figures" ? outcome : undefined;
 
 const State: Component<{ outcome: Outcome }> = (props) => (
-  // The sparkline's height, so a card keeps its size when its figures arrive.
-  <FlagLineRow>
-    <Switch>
-      <Match when={props.outcome.kind === "loading"}>
-        <SmStatusBadge variant="pending">Loading</SmStatusBadge>
-      </Match>
-      <Match when={figuresOf(props.outcome)?.runsOut}>
-        {(day) => (
-          <SmStatusBadge variant="warning">{`Out ${day()}`}</SmStatusBadge>
-        )}
-      </Match>
-      <Match when={figuresOf(props.outcome)}>
-        <SmStatusBadge variant="compliant">Solvent</SmStatusBadge>
-      </Match>
-    </Switch>
-  </FlagLineRow>
+  <Switch>
+    <Match when={props.outcome.kind === "failed"}>
+      <SmStatusBadge variant="violation">No result</SmStatusBadge>
+    </Match>
+    <Match when={props.outcome.kind === "loading"}>
+      <SmStatusBadge variant="pending">Loading</SmStatusBadge>
+    </Match>
+    <Match when={figuresOf(props.outcome)?.runsOut}>
+      {(day) => (
+        <SmStatusBadge variant="warning">{`Out ${day()}`}</SmStatusBadge>
+      )}
+    </Match>
+    <Match when={figuresOf(props.outcome)}>
+      <SmStatusBadge variant="compliant">Solvent</SmStatusBadge>
+    </Match>
+  </Switch>
 );
 
 const Trend: Component<{ cents: readonly number[] }> = (props) => (
@@ -121,12 +124,8 @@ const Trend: Component<{ cents: readonly number[] }> = (props) => (
   />
 );
 
-/** The badge first, on the line where every card has it, then the reasons. */
-const Failure: Component<{ outcome: OutcomeFailed }> = (props) => (
+const Reasons: Component<{ outcome: OutcomeFailed }> = (props) => (
   <NarrowStack>
-    <ClusterRow>
-      <SmStatusBadge variant="violation">No result</SmStatusBadge>
-    </ClusterRow>
     <For each={props.outcome.reasons}>
       {(reason) => <WrapSublabel>{reason}</WrapSublabel>}
     </For>
@@ -150,26 +149,31 @@ const OutcomeCard: Component<{
             shape="circle"
             filled={props.outcome.place !== undefined}
           />
-          {props.outcome.name}
+          <TextLabel>{props.outcome.name}</TextLabel>
         </ClusterRow>
       }
       status={
-        <FlagLineRow>
+        <HugClusterRow>
           <Show when={props.outcome.place}>
             {(place) => (
               <PairPlaceBadge place={place().side} held={place().held} />
             )}
           </Show>
-        </FlagLineRow>
+          <State outcome={props.outcome} />
+        </HugClusterRow>
       }
       detail={
         <Show when={failed()}>
-          {(outcome) => <Failure outcome={outcome()} />}
+          {(outcome) => <Reasons outcome={outcome()} />}
         </Show>
       }
       timing={
         <Show when={!failed()}>
-          <State outcome={props.outcome} />
+          {/* The sparkline's height, so a card keeps its size when its
+              figures arrive. */}
+          <FlagLineRow>
+            <Show when={figures()}>{(f) => cardMonthly(f().monthlyCents)}</Show>
+          </FlagLineRow>
         </Show>
       }
       progress={
@@ -179,7 +183,7 @@ const OutcomeCard: Component<{
       }
       counts={
         <Show when={figures()}>
-          {(f) => formatCompactCurrency((f().balancesCents.at(-1) ?? 0) / 100)}
+          {(f) => cardMoney(f().balancesCents.at(-1) ?? 0)}
         </Show>
       }
       selected={props.outcome.place?.held === true}

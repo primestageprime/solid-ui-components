@@ -21,6 +21,7 @@ const balances = (openingCents: number, driftCents: number): number[] =>
 
 export interface SampleForecast extends ForecastLine {
   readonly color: string;
+  readonly monthlyCents: number;
   readonly runsOut: string | null;
 }
 
@@ -38,6 +39,7 @@ const forecast = (
     name,
     color: `var(--sui-series-${series})`,
     balancesCents,
+    monthlyCents: Math.round((driftCents * 365) / 12),
     runsOut: out < 0 ? null : DAYS[out].start.toISOString().slice(0, 10),
   };
 };

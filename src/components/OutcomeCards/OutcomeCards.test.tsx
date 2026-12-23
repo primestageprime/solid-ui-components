@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
+import { cardMoney, cardMonthly } from "./cardMoney";
 import { type Outcome, OutcomeCards, type OutcomeFigures } from "./index";
 
 const outcome = (id: string, more: Partial<OutcomeFigures> = {}): Outcome => ({
@@ -9,13 +10,29 @@ const outcome = (id: string, more: Partial<OutcomeFigures> = {}): Outcome => ({
   name: `Plan ${id}`,
   color: "red",
   balancesCents: [100_000, 1_250_000],
+  monthlyCents: 2_320_000,
   runsOut: null,
   ...more,
 });
 const card = (name: RegExp) => screen.getByRole("button", { name });
 
+describe("cardMoney", () => {
+  it("writes short figures, with a sign on every change", () => {
+    expect(
+      [0, 1_250_000, -350_000, 70_760_000, 99_996_000, 123_000_000].map(
+        cardMoney,
+      ),
+    ).toEqual(["$0k", "$12.5k", "−$3.5k", "$708k", "$1M", "$1.23M"]);
+    expect([400_000, 0, -350_000].map(cardMonthly)).toEqual([
+      "+$4k/mo",
+      "$0k/mo",
+      "−$3.5k/mo",
+    ]);
+  });
+});
+
 describe("OutcomeCards", () => {
-  it("shows the last balance, and whether the cash lasts", () => {
+  it("shows the last balance, the change a month, and whether the cash lasts", () => {
     render(() => (
       <OutcomeCards
         outcomes={[outcome("a"), outcome("b", { runsOut: "2027-03-04" })]}
@@ -23,7 +40,8 @@ describe("OutcomeCards", () => {
       />
     ));
     expect(card(/Plan a/).textContent).toContain("Solvent");
-    expect(card(/Plan a/).textContent).toContain("$12.5K");
+    expect(card(/Plan a/).textContent).toContain("$12.5k");
+    expect(card(/Plan a/).textContent).toContain("+$23.2k/mo");
     expect(card(/Plan b/).textContent).toContain("2027-03-04");
     expect(card(/Plan b/).textContent).not.toContain("Solvent");
   });
