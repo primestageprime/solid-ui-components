@@ -110,6 +110,19 @@ describe("FormDialog", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it("holds the reason's line under the fields, and fills the main button only when it can be pressed", () => {
+    open();
+    const dialog = screen.getByRole("dialog");
+    const reason = screen.getByText("Name: fill this in.");
+    expect(dialog.classList.contains("sui-modal--md")).toBe(true);
+    expect(dialog.querySelector(".sui-modal__body")?.contains(reason)).toBe(true);
+    expect(button("Add").classList.contains("sui-btn--primary")).toBe(false);
+    type(name(), "Harbor");
+    expect(button("Add").classList.contains("sui-btn--primary")).toBe(true);
+    expect(reason.isConnected).toBe(true);
+    expect(reason.textContent).toBe("");
+  });
+
   it("runs the check only on a full answer, and sends when it passes", () => {
     const check = vi.fn(({ hours }: Answer) => (hours < 10 ? "Bill ten hours or more." : undefined));
     const { onSubmit } = open({ check });
