@@ -42,9 +42,23 @@
   border-color: var(--sui-accent);
 }
 
-.sui-choice-stacks__stack:focus-visible {
+/* Inside the edge, so the scroller, the lines that stay and the card's own clip
+   do not cut it. */
+.sui-choice-stacks__stack:focus-visible,
+.sui-choice-stacks__card > [role="button"]:focus-visible {
   outline: 2px solid var(--sui-accent);
-  outline-offset: 2px;
+  outline-offset: -2px;
+}
+
+/* The ring of a choice follows the corners of its card. */
+.sui-choice-stacks__card > [role="button"]:focus-visible:first-child {
+  border-top-left-radius: calc(var(--sui-radius-md, 8px) - 1px);
+  border-top-right-radius: calc(var(--sui-radius-md, 8px) - 1px);
+}
+
+.sui-choice-stacks__card > [role="button"]:focus-visible:last-child {
+  border-bottom-left-radius: calc(var(--sui-radius-md, 8px) - 1px);
+  border-bottom-right-radius: calc(var(--sui-radius-md, 8px) - 1px);
 }
 
 .sui-choice-stacks__head {
