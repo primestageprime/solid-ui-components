@@ -26,6 +26,13 @@ const FIELD = [
 const hasText = (text: string | null | undefined): boolean =>
   (text ?? "").trim() !== "";
 
+/** The fields that a person can reach in `slot`, in order. */
+export const fieldsIn = (slot: Element): readonly HTMLElement[] =>
+  filter(
+    (el: HTMLElement) => el.closest("[aria-hidden=true]") === null,
+    [...slot.querySelectorAll<HTMLElement>(FIELD)],
+  );
+
 /** Whether the field has a name that this row did not give it. */
 const isNamed = (field: Element, labelId: string): boolean => {
   if (hasText(field.getAttribute("aria-label"))) return true;
@@ -71,10 +78,7 @@ export const nameField = (
   slot: Element,
   { label, labelId, hintId, hasHint }: FieldNames,
 ): NamedField | undefined => {
-  const fields = filter(
-    (el: Element) => el.closest("[aria-hidden=true]") === null,
-    [...slot.querySelectorAll(FIELD)],
-  );
+  const fields = fieldsIn(slot);
   const field = find((el: Element) => !isNamed(el, labelId), fields);
   if (field === undefined) {
     // A `Picker` takes the same words as its own `label`. It needs no name from
