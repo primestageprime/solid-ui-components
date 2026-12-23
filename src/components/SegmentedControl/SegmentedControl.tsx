@@ -12,6 +12,7 @@ import {
   type JSX,
   For,
   Show,
+  createComputed,
   createEffect,
   on,
   splitProps,
@@ -190,27 +191,22 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
     group.querySelector<HTMLElement>('[role="radio"][tabindex="0"]')?.focus();
 
   // The focus follows the selection, also when the owner changes the value some
-  // time after the key. A click already put the focus on its own segment.
-  createEffect(
-    on(
-      () => local.value,
-      () => {
-        if (hasFocus()) focusTabStop();
-      },
-      { defer: true },
-    ),
-  );
+  // time after the key. A click already put the focus on its own segment. An
+  // owner that redraws its options removes the focused segment, so the focus is
+  // read first (a computed runs before the page changes, an effect after).
+  let focused = false;
+  const value = () => local.value;
+  createComputed(on(value, () => (focused = hasFocus()), { defer: true }));
+  createEffect(on(value, () => focused && focusTabStop(), { defer: true }));
 
   const move = (dir: 1 | -1 | "home" | "end") => {
     if (local.disabled) return; // a fully-disabled control ignores keyboard nav
     const vals = enabledValues();
     if (vals.length === 0) return;
     const next = resolveNext(dir, vals);
-    const focused = hasFocus();
     if (next !== local.value) local.onValueChange?.(next);
-    // Here too: an owner that refuses the key leaves the focus on the selected
-    // segment, and one that redraws its options has just removed the old one.
-    if (focused) focusTabStop();
+    // An owner that refuses the key keeps the focus on the selected segment.
+    if (hasFocus()) focusTabStop();
   };
 
   const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {

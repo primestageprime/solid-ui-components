@@ -98,6 +98,12 @@
      themes define --sui-on-accent as --sui-bg-deep, so they are unchanged. */
   color: var(--sui-segment-selected-ink, var(--sui-on-accent, var(--sui-bg-deep)));
 }
+/* The ring is drawn inside the fill, and an accent ring on an accent fill cannot
+   be seen. The label's colour can, with the fill on both sides of the line. */
+.sui-segmented__seg--selected:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
 /* The theme's mark (Material 3's check) is laid out in EVERY segment and shown
    in the selected one, so a selection moves nothing. `inherit`, not `visible`:
    `visible` shows the mark of a bar whose parent is hidden. */
