@@ -10,5 +10,7 @@ export type {
   FormOption,
   FormValues,
   PickFormField,
+  SeveralFormField,
   TextFormField,
+  TickOption,
 } from "./fields";

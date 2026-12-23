@@ -3,7 +3,7 @@
 //
 // `raw` is what a field holds while a person types: text for words, a day and a
 // choice; a number, or nothing, for a figure. Money is integer cents throughout.
-import { some } from "../../fn";
+import { filter, map, some } from "../../fn";
 import { formatCents } from "../../internal/format/cents";
 
 interface FieldWords {
@@ -43,11 +43,12 @@ export interface FormOption<Id extends string = string> {
   readonly label: string;
 }
 
-/** Two to four short answers, all in view. */
+/** One of a few answers, all in view: in a row, or stacked when the row does not
+ *  fit. With no `start` nothing is picked, and the form waits for a pick. */
 export interface ChoiceFormField<Id extends string = string> extends FieldWords {
   readonly kind: "choice";
   readonly options: readonly FormOption<Id>[];
-  readonly start: Id;
+  readonly start?: Id;
 }
 
 /** One item of a list that comes from data. It opens as a menu. */
@@ -57,11 +58,26 @@ export interface PickFormField<Id extends string = string> extends FieldWords {
   readonly start?: Id;
 }
 
+export interface TickOption<Id extends string = string> extends FormOption<Id> {
+  /** One line under the option. */
+  readonly hint?: string;
+}
+
+/** Any number of a few answers, each with its own tick. */
+export interface SeveralFormField<Id extends string = string> extends FieldWords {
+  readonly kind: "several";
+  readonly options: readonly TickOption<Id>[];
+  readonly start?: readonly Id[];
+  /** How many must be ticked. 1 when absent; 0 lets the person tick none. */
+  readonly atLeast?: number;
+}
+
 export type FormField =
   | TextFormField
   | FigureFormField
   | DateFormField
   | ChoiceFormField
+  | SeveralFormField
   | PickFormField;
 
 /** The questions, in order. The key names the value in the answer. */
@@ -70,15 +86,17 @@ export type FormFields = Readonly<Record<string, FormField>>;
 /** `R` again, and each `start` of a choice must be one of its own ids. */
 export type StartsOnOwnOption<R extends FormFields> = {
   readonly [K in keyof R]: R[K] extends { readonly options: readonly FormOption<infer Id>[] }
-    ? { readonly start?: Id }
+    ? { readonly start?: R[K] extends { readonly kind: "several" } ? readonly Id[] : Id }
     : unknown;
 };
 
-/** What one field gives: its option's id, text, or a number. */
+/** What one field gives: its option's id, the ticked ids, text, or a number. */
 export type FormFieldValue<F extends FormField> = F extends {
   readonly options: readonly FormOption<infer Id>[];
 }
-  ? Id
+  ? F extends { readonly kind: "several" }
+    ? readonly Id[]
+    : Id
   : F extends FigureFormField
     ? number
     : string;
@@ -93,14 +111,20 @@ export type FormDraft<R extends FormFields> = {
   readonly [K in keyof R]: FormFieldValue<R[K]> | undefined;
 };
 
-export type RawValue = string | number | undefined;
-
-const isFigure = (field: FormField): field is FigureFormField =>
-  field.kind === "whole" || field.kind === "money" || field.kind === "percent";
+export type RawValue = string | number | readonly string[] | undefined;
 
 /** What the field holds when the dialog opens. */
 export const startOf = (field: FormField): RawValue =>
-  field.start ?? (isFigure(field) || field.kind === "pick" ? undefined : "");
+  field.start ?? (field.kind === "text" || field.kind === "date" ? "" : undefined);
+
+/** The ticked ids, in the order of the options. */
+export const tickedOf = (field: SeveralFormField, raw: RawValue): readonly string[] => {
+  const ids = Array.isArray(raw) ? (raw as readonly string[]) : [];
+  return filter(
+    (id: string) => ids.includes(id),
+    map((option: TickOption) => option.id, [...field.options]),
+  );
+};
 
 const figureWords = (field: FigureFormField, value: number): string => {
   if (field.kind === "money") return formatCents(value);
@@ -133,6 +157,11 @@ export const problemOf = (field: FormField, raw: RawValue): string | undefined =
       return some((option: FormOption) => option.id === raw, [...field.options])
         ? undefined
         : "Pick one.";
+    case "several": {
+      const least = field.atLeast ?? 1;
+      if (tickedOf(field, raw).length >= least) return undefined;
+      return `Tick at least ${least === 1 ? "one" : least}.`;
+    }
     default:
       return figureProblem(field, raw);
   }
@@ -145,5 +174,8 @@ export const problemWithLabel = (field: FormField, raw: RawValue): string | unde
 };
 
 /** The value to send, or undefined when it cannot be used. */
-export const usableOf = (field: FormField, raw: RawValue): RawValue =>
-  problemOf(field, raw) !== undefined ? undefined : field.kind === "text" ? String(raw).trim() : raw;
+export const usableOf = (field: FormField, raw: RawValue): RawValue => {
+  if (problemOf(field, raw) !== undefined) return undefined;
+  if (field.kind === "several") return tickedOf(field, raw);
+  return field.kind === "text" ? String(raw).trim() : raw;
+};

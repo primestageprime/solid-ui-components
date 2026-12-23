@@ -315,6 +315,42 @@
   box-shadow: none;
 }
 
+/* `stacked` — one segment under the other, at the full width. The seam runs
+   between the rows. A pill frame cannot hold a tall stack, so the corner is
+   the plain one in every theme. A label wraps beside its mark, not under it. */
+.sui-segmented.sui-segmented--stacked {
+  --sui-segmented-radius-outer: calc(var(--sui-radius-md) - 1px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border-radius: var(--sui-radius-md);
+}
+.sui-segmented--stacked > .sui-segmented__seg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--sui-control-height, 43px);
+  line-height: 1.3;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sui-segmented--stacked > .sui-segmented__seg:not(:first-child) {
+  border-left: none;
+  border-top: 1px solid var(--sui-segment-seam, var(--sui-bg-deep, #001018));
+  box-shadow: inset 0 1px 0 var(--sui-segment-ridge, var(--sui-border-bright));
+}
+.sui-segmented--stacked > .sui-segmented__seg:first-child {
+  border-radius: var(--sui-segmented-radius-outer) var(--sui-segmented-radius-outer)
+    var(--sui-segmented-radius-inner) var(--sui-segmented-radius-inner);
+}
+.sui-segmented--stacked > .sui-segmented__seg:last-child {
+  border-radius: var(--sui-segmented-radius-inner) var(--sui-segmented-radius-inner)
+    var(--sui-segmented-radius-outer) var(--sui-segmented-radius-outer);
+}
+
 /* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
    Every control in the page-controls row has ONE height, the small button's
    (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
