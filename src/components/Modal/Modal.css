@@ -64,6 +64,8 @@
    the page margin there that a 360px dialog has. */
 .sui-modal:has([data-page-margin]) {
   max-width: calc(100vw - 30px);
+  /* The same margin above and below: seven fields fit a window 844px high. */
+  max-height: calc(100dvh - 30px);
 }
 
 /* Modal header */

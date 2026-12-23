@@ -1,7 +1,7 @@
 // FormFieldRow — one question of a `FormDialog`: its label, its control and its
 // hint. What is wrong takes the place of the hint, so it moves nothing. A field
 // with no hint holds no empty line for it: its frame turns red, a screen reader
-// gets the words, and the line above the dialog's buttons shows them.
+// gets the words, and the line under the fields shows them.
 // (Not exported from the package.)
 import {
   type Component,
@@ -14,6 +14,7 @@ import {
   For,
 } from "solid-js";
 import { filter, some } from "../../fn";
+import { DangerUnits, FieldLabelText } from "../../internal/dialogText";
 import { Swap } from "../../internal/Swap";
 import { fieldsIn, nameField } from "../../internal/dom/nameField";
 import { centsOf } from "../../internal/format/cents";
@@ -23,9 +24,9 @@ import { CheckboxField } from "../Checkbox";
 import { CurrencyInputByScale } from "../CurrencyInput";
 import { DatePicker } from "../DatePicker";
 import { NameInput } from "../Inputs";
-import { Column, SettingsStack, TightStack } from "../Layout";
+import { Column, NarrowStack, SettingsStack, TightStack } from "../Layout";
 import { Picker } from "../Picker";
-import { DangerSublabel, SettingLabelText, TextSublabel } from "../Text";
+import { TextUnits } from "../Text";
 import { ThemedNumberInput } from "../ThemedNumberInput";
 import { FittingChoice } from "./fittingChoice";
 import {
@@ -99,7 +100,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
   });
 
   return (
-    <TightStack
+    <NarrowStack
       data-form-field=""
       data-touch-room=""
       onFocusOut={(e: FocusEvent & { currentTarget: HTMLElement }) => {
@@ -109,131 +110,133 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
         props.onLeave();
       }}
     >
-      <SettingLabelText id={labelId} for={labelFor()}>
+      <FieldLabelText id={labelId} for={labelFor()}>
         {props.field.label}
-      </SettingLabelText>
-      <Column
-        ref={(el: HTMLElement) => {
-          setSlot(el);
-          props.ref(el);
-        }}
-      >
-        <Switch>
-          <Match when={as<TextFormField>(props.field, "text")}>
-            {(field) => (
-              <NameInput
-                autoSelect={props.first}
-                placeholder={field().placeholder}
-                readOnly={props.readOnly}
-                value={text()}
-                onInput={(e) => props.onEdit(e.currentTarget.value)}
-              />
-            )}
-          </Match>
-          <Match when={as<FigureFormField>(props.field, "money")}>
-            {(field) => (
-              <CurrencyInputByScale
-                name={labelId}
-                min={floor(field())}
-                readOnly={props.readOnly}
-                value={() => {
-                  const cents = figure();
-                  return cents === undefined ? undefined : cents / 100;
-                }}
-                onChange={(dollars) =>
-                  props.onEdit(dollars === undefined ? undefined : centsOf(dollars))
-                }
-              />
-            )}
-          </Match>
-          <Match when={as<FigureFormField>(props.field, "whole", "percent")}>
-            {(field) => (
-              <ThemedNumberInput
-                name={labelId}
-                min={floor(field())}
-                readOnly={props.readOnly}
-                formatOptions={field().kind === "percent" ? PERCENT : undefined}
-                value={figure}
-                onChange={props.onEdit}
-              />
-            )}
-          </Match>
-          <Match when={as<DateFormField>(props.field, "date")}>
-            <DatePicker readOnly={props.readOnly} value={text()} onChange={props.onEdit} />
-          </Match>
-          <Match when={as<ChoiceFormField>(props.field, "choice")}>
-            {(field) => (
-              <FittingChoice
-                options={field().options}
-                picked={picked()}
-                first={props.first}
-                disabled={props.readOnly}
-                onPick={props.onEdit}
-              />
-            )}
-          </Match>
-          <Match when={as<SeveralFormField>(props.field, "several")}>
-            {(field) => {
-              const ticked = () => tickedOf(field(), props.raw);
-              return (
-                <SettingsStack
-                  role="group"
-                  aria-labelledby={labelId}
-                  aria-describedby={props.problem === undefined ? hintId : problemId}
-                >
-                  <For each={field().options}>
-                    {(option) => (
-                      <CheckboxField
-                        label={option.label}
-                        hint={option.hint}
-                        checked={ticked().includes(option.id)}
-                        disabled={props.readOnly}
-                        onCheckedChange={(on) =>
-                          props.onEdit(
-                            on
-                              ? [...ticked(), option.id]
-                              : filter((id: string) => id !== option.id, [...ticked()]),
-                          )
-                        }
-                      />
-                    )}
-                  </For>
-                </SettingsStack>
-              );
-            }}
-          </Match>
-          <Match when={as<PickFormField>(props.field, "pick")}>
-            {(field) => (
-              <Picker
-                label={field().label}
-                options={field().options}
-                picked={picked() ?? null}
-                onPick={props.onEdit}
-              />
-            )}
-          </Match>
-        </Switch>
-      </Column>
-      <Show
-        when={props.field.hint}
-        fallback={
-          <DangerSublabel class="sui-sr-only" id={problemId} aria-live="polite">
-            {props.problem}
-          </DangerSublabel>
-        }
-      >
-        {(hint) => (
-          <Swap
-            showing={props.problem === undefined ? "first" : "second"}
-            first={<TextSublabel id={hintId}>{hint()}</TextSublabel>}
-            second={
-              <DangerSublabel id={problemId} aria-live="polite">
-                {props.problem}
-              </DangerSublabel>
-            }
-          />
-        )}
-      </Show>
-    </TightStack>
+      </FieldLabelText>
+      <TightStack>
+        <Column
+          ref={(el: HTMLElement) => {
+            setSlot(el);
+            props.ref(el);
+          }}
+        >
+          <Switch>
+            <Match when={as<TextFormField>(props.field, "text")}>
+              {(field) => (
+                <NameInput
+                  autoSelect={props.first}
+                  placeholder={field().placeholder}
+                  readOnly={props.readOnly}
+                  value={text()}
+                  onInput={(e) => props.onEdit(e.currentTarget.value)}
+                />
+              )}
+            </Match>
+            <Match when={as<FigureFormField>(props.field, "money")}>
+              {(field) => (
+                <CurrencyInputByScale
+                  name={labelId}
+                  min={floor(field())}
+                  readOnly={props.readOnly}
+                  value={() => {
+                    const cents = figure();
+                    return cents === undefined ? undefined : cents / 100;
+                  }}
+                  onChange={(dollars) =>
+                    props.onEdit(dollars === undefined ? undefined : centsOf(dollars))
+                  }
+                />
+              )}
+            </Match>
+            <Match when={as<FigureFormField>(props.field, "whole", "percent")}>
+              {(field) => (
+                <ThemedNumberInput
+                  name={labelId}
+                  min={floor(field())}
+                  readOnly={props.readOnly}
+                  formatOptions={field().kind === "percent" ? PERCENT : undefined}
+                  value={figure}
+                  onChange={props.onEdit}
+                />
+              )}
+            </Match>
+            <Match when={as<DateFormField>(props.field, "date")}>
+              <DatePicker readOnly={props.readOnly} value={text()} onChange={props.onEdit} />
+            </Match>
+            <Match when={as<ChoiceFormField>(props.field, "choice")}>
+              {(field) => (
+                <FittingChoice
+                  options={field().options}
+                  picked={picked()}
+                  first={props.first}
+                  disabled={props.readOnly}
+                  onPick={props.onEdit}
+                />
+              )}
+            </Match>
+            <Match when={as<SeveralFormField>(props.field, "several")}>
+              {(field) => {
+                const ticked = () => tickedOf(field(), props.raw);
+                return (
+                  <SettingsStack
+                    role="group"
+                    aria-labelledby={labelId}
+                    aria-describedby={props.problem === undefined ? hintId : problemId}
+                  >
+                    <For each={field().options}>
+                      {(option) => (
+                        <CheckboxField
+                          label={option.label}
+                          hint={option.hint}
+                          checked={ticked().includes(option.id)}
+                          disabled={props.readOnly}
+                          onCheckedChange={(on) =>
+                            props.onEdit(
+                              on
+                                ? [...ticked(), option.id]
+                                : filter((id: string) => id !== option.id, [...ticked()]),
+                            )
+                          }
+                        />
+                      )}
+                    </For>
+                  </SettingsStack>
+                );
+              }}
+            </Match>
+            <Match when={as<PickFormField>(props.field, "pick")}>
+              {(field) => (
+                <Picker
+                  label={field().label}
+                  options={field().options}
+                  picked={picked() ?? null}
+                  onPick={props.onEdit}
+                />
+              )}
+            </Match>
+          </Switch>
+        </Column>
+        <Show
+          when={props.field.hint}
+          fallback={
+            <DangerUnits class="sui-sr-only" id={problemId} aria-live="polite">
+              {props.problem}
+            </DangerUnits>
+          }
+        >
+          {(hint) => (
+            <Swap
+              showing={props.problem === undefined ? "first" : "second"}
+              first={<TextUnits id={hintId}>{hint()}</TextUnits>}
+              second={
+                <DangerUnits id={problemId} aria-live="polite">
+                  {props.problem}
+                </DangerUnits>
+              }
+            />
+          )}
+        </Show>
+      </TightStack>
+    </NarrowStack>
   );
 };
