@@ -70,6 +70,10 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
   const [labelFor, setLabelFor] = createSignal<string>();
 
   const text = () => String(props.raw ?? "");
+  /** The picked option's id. A function, not a condition in the JSX: Solid makes
+   *  a memo of that on each read, and a control reads it in its click handler,
+   *  where nothing disposes the memo. */
+  const picked = () => (props.raw === undefined ? undefined : text());
   const figure = () => (typeof props.raw === "number" ? props.raw : undefined);
   /** A field that starts at zero or above takes no minus sign. Every other limit
    *  is an error in words: a figure that changes by itself is not what was typed. */
@@ -158,7 +162,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
             {(field) => (
               <FittingChoice
                 options={field().options}
-                picked={props.raw === undefined ? undefined : text()}
+                picked={picked()}
                 first={props.first}
                 disabled={props.readOnly}
                 onPick={props.onEdit}
@@ -200,7 +204,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
               <Picker
                 label={field().label}
                 options={field().options}
-                picked={props.raw === undefined ? null : text()}
+                picked={picked() ?? null}
                 onPick={props.onEdit}
               />
             )}

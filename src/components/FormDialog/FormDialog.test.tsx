@@ -252,6 +252,39 @@ describe("FormDialog", () => {
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ keep: "new", why: "Later" });
   });
 
+  it("leaves no computation behind when an answer is picked", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const options = [
+      { id: "won", label: "Won" },
+      { id: "open", label: "Open" },
+    ];
+    render(() => (
+      <FormDialog
+        open
+        title="Add a service"
+        fields={{
+          status: { kind: "choice", label: "Status", options },
+          stage: { kind: "pick", label: "Stage", options, start: "won" },
+        }}
+        action="Add"
+        onClose={() => {}}
+        onSubmit={async () => DONE}
+      />
+    ));
+    fireEvent.click(screen.getByRole("radio", { name: "Won" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Open" }));
+    const stage = screen.getByRole("button", { name: /Stage/ });
+    fireEvent.keyDown(stage, { key: "ArrowRight" });
+    fireEvent.keyDown(stage, { key: "ArrowDown" });
+    fireEvent.click(stage);
+    // Solid says this when a click or a key makes a computation that no
+    // component owns: it is never disposed.
+    const leaks = warn.mock.calls.filter(([text]) =>
+      String(text).includes("will never be disposed"),
+    );
+    expect(leaks).toEqual([]);
+  });
+
   it("ticks several, with its own word for Cancel and a button that leads elsewhere", () => {
     const [onClose, onPress] = [vi.fn(), vi.fn()];
     const onSubmit = vi.fn(async (_: { readonly others: readonly ("a" | "b")[] }) => DONE);
