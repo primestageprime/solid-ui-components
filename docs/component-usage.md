@@ -206,8 +206,8 @@ A Combobox behind an app's own wrapper is counted at each place the wrapper is u
 
 ### Where this is going
 
-Decided 2026-12-21. `Picker` is built and on the `staging` branch (89fbf250). No app
-has moved yet.
+Decided 2026-12-21. `Picker` is in SUI since 0.294.0, and Thorcasting has moved to it
+(2026-12-22). The counts below are from before that move.
 
 - One `Picker` for picking one item from a list. It replaces Dropdown, its four
   variants, Select (one) and native selects. The theme decides the look, the place it
