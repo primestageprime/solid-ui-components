@@ -90,6 +90,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       balanceLineCells={mainCells()}
       balanceSeries={series()}
       lineTone={drawn().main.tone}
+      lineColor={drawn().main.line.color}
       lineLabel={drawn().main.line.name}
       lineLabelPlacement="right"
       renderHoverTooltip={(day, i) => (

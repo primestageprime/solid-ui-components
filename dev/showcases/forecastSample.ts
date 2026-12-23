@@ -51,4 +51,18 @@ export const FORECASTS = [
   forecast("shop", "Second shop", 4, 9_000_000, -48_000),
 ] as const;
 
+/** The same forecasts with no colour of their own, for a chart that draws them
+ *  in the theme's colour. */
+const lineOf = ({ id, name, balancesCents }: SampleForecast): ForecastLine => ({
+  id,
+  name,
+  balancesCents,
+});
+export const [BUSY, QUIET, LEAN, SHOP] = [
+  lineOf(FORECASTS[0]),
+  lineOf(FORECASTS[1]),
+  lineOf(FORECASTS[2]),
+  lineOf(FORECASTS[3]),
+];
+
 export const FLOOR_CENTS = 3_000_000;

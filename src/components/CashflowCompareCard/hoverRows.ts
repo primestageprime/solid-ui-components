@@ -23,7 +23,7 @@ const lineRow =
       : {
           id: line.id,
           name: line.name,
-          stroke: toneStrokeOf(tone),
+          stroke: toneStrokeOf(tone, line.color),
           balanceCents,
         };
   };

@@ -143,6 +143,10 @@ export interface CashflowBalanceSeries {
   class?: string;
   /** The line's tone (`CashflowLineTone`): colour, width and dash from the theme. */
   tone?: CashflowLineTone;
+  /** The line's own colour (any CSS colour), such as its scenario's. It takes
+   *  the place of the tone's colour, and of its `"focus"` band's. The width and
+   *  the dash stay the tone's. */
+  color?: string;
   /** Balance in cents for the cell at `index`, or `null` to break the line
    *  (e.g. to draw a forecast only for cells after `today`). */
   balanceCents: (cell: CashflowCell, index: number) => number | null;
@@ -548,6 +552,8 @@ export interface CashflowScrubChartProps {
   lineClass?: string;
   /** The primary line's tone (`CashflowLineTone`), as a series' `tone`. */
   lineTone?: CashflowLineTone;
+  /** The primary line's own colour, as a series' `color`. */
+  lineColor?: string;
   /**
    * Label DRAWN on the chart for the PRIMARY running-balance line — the
    * counterpart of `CashflowBalanceSeries.label` for the line the chart draws

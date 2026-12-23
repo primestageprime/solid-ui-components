@@ -10,6 +10,8 @@ export interface ForecastLine {
   /** Its balance on each day of the chart, in whole cents. A line with fewer
    *  balances than days stops at its last one. */
   readonly balancesCents: readonly number[];
+  /** Its own colour (any CSS colour). Without one the theme's colour is used. */
+  readonly color?: string;
 }
 
 /** What the chart shows.
@@ -65,6 +67,7 @@ const seriesOf = ({ line, tone }: DrawnLine): CashflowBalanceSeries => ({
   label: line.name,
   labelPlacement: "right",
   tone,
+  color: line.color,
   balanceCents: (_, i) => balanceOn(line, i),
 });
 

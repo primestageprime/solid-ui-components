@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lineStrokeOf } from "./lineTone";
+import { bandFillsOf, lineStrokeOf } from "./lineTone";
 
 const FALLBACK = { stroke: "var(--x)", "stroke-width": "2" } as const;
 
@@ -18,6 +18,24 @@ describe("lineStrokeOf", () => {
     expect(lineStrokeOf("context", FALLBACK)["stroke-dasharray"]).toContain(
       "--sui-chart-context-dash",
     );
+  });
+
+  it("gives a line its own colour, and keeps the tone's width and dash", () => {
+    const plain = lineStrokeOf("context", FALLBACK);
+    expect(lineStrokeOf("context", FALLBACK, "teal")).toEqual({
+      ...plain,
+      stroke: "teal",
+    });
+    expect(lineStrokeOf("edge", FALLBACK, "teal").stroke).toBe(
+      "color-mix(in srgb, teal 45%, transparent)",
+    );
+    expect(lineStrokeOf(undefined, FALLBACK, "teal").stroke).toBe("teal");
+  });
+
+  it("washes a focus band in its line's colour", () => {
+    expect(bandFillsOf("focus", "h", "teal").positive).toContain("teal");
+    expect(bandFillsOf("focus", "h").positive).toContain("--sui-primary");
+    expect(bandFillsOf("gap", "h", "teal").positive).not.toContain("teal");
   });
 
   it("gives each tone its own look", () => {

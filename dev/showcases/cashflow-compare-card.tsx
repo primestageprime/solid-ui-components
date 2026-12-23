@@ -7,11 +7,10 @@ import {
 import { OutcomeCards } from "../../src/components/OutcomeCards";
 import { SmallSegmentedControl } from "../../src/components/SegmentedControl";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
-import { DAYS, FLOOR_CENTS, FORECASTS } from "./forecastSample";
+import { BUSY, DAYS, FLOOR_CENTS, FORECASTS, LEAN, QUIET, SHOP } from "./forecastSample";
 
-const [BUSY, QUIET, LEAN, SHOP] = FORECASTS;
 const SHOWN: Record<ComparedLines["kind"], ComparedLines> = {
-  all: { kind: "all", lines: FORECASTS },
+  all: { kind: "all", lines: [BUSY, QUIET, LEAN, SHOP] },
   one: { kind: "one", line: QUIET, others: [BUSY, LEAN, SHOP] },
   pair: { kind: "pair", primary: QUIET, secondary: BUSY },
 };
