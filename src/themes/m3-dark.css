@@ -181,6 +181,20 @@ html {
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
   --sui-chart-context-dash: 6 4;
+  --sui-table-radius: var(--sui-radius-lg);
+  --sui-table-clip: inset(0 round var(--sui-radius-lg));
+  --sui-table-clip-top: inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-radius-lg) var(--sui-radius-lg));
+  --sui-table-ring: "";
+  --sui-table-toolbar-foot: 1px;
+  --sui-table-control-radius: var(--sui-radius-sm);
+  --sui-table-check-radius: var(--sui-radius-xs);
+  --sui-table-check-clip: none;
+  --sui-table-head-bg: var(--sui-surface-container-high);
+  --sui-table-head-ink: var(--sui-on-surface-variant);
+  --sui-table-rule: var(--sui-outline-variant);
+  --sui-table-bar-ink: var(--sui-on-primary);
+  --sui-table-glow: none;
 
   /* ---- Legacy names: surfaces and text, as roles ---- */
   /* Surfaces by M3 use: page, card, menu-on-card, dialog. */
