@@ -243,10 +243,20 @@ export const drawnBalances = (lines: DrawnLines): number[] => {
   );
 };
 
+/** How far the fitted axis goes past the highest line, as a share of what the
+ *  axis spans. The highest line then stands clear of the plot's top edge, which
+ *  would cut half its width. */
+const HEADROOM = 0.04;
+
+/** `max` and the headroom, in whole dollars, which the axis lock dialog shows. */
+const withHeadroom = (min: number, max: number): number =>
+  Math.ceil((max + (max - min) * HEADROOM) / 100) * 100;
+
 /** The y extent that fits every drawn line, in cents, with zero in it unless
  *  `withZero` is false. Lines that are all one flat level keep zero, so the
- *  extent has a height. Null when there are no cells: nothing is drawn, so
- *  nothing is fitted. */
+ *  extent has a height. There is headroom above the highest line, and none above
+ *  a zero that no line reaches. Null when there are no cells: nothing is drawn,
+ *  so nothing is fitted. */
 export const cashflowFitCents = (
   lines: DrawnLines,
   withZero = true,
@@ -256,7 +266,7 @@ export const cashflowFitCents = (
   const [low, high] = extentOf(drawn);
   const [min, max] =
     withZero || low === high ? chartYDomain(drawn, {}) : [low, high];
-  return { min, max };
+  return { min, max: max > high ? max : withHeadroom(min, max) };
 };
 
 /**

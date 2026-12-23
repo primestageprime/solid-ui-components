@@ -106,7 +106,8 @@ describe("CashflowChartCard", () => {
     const max = document.querySelectorAll<HTMLInputElement>(
       ".sui-number-input__input",
     )[0];
-    expect(max.value).toMatch(/1,000/);
+    // The highest line and its headroom.
+    expect(max.value).toMatch(/1,040/);
     fireEvent.input(max, { target: { value: "4000" } });
     fireEvent.blur(max);
     fireEvent.click(lock);
