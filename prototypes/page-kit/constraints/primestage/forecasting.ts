@@ -47,6 +47,13 @@ export const compose = within(scenarios, "Compose", {
   },
 });
 
+export const payroll = within(scenarios, "Payroll", {
+  adds: {
+    "no scroll": says("Adlai", "Nothing on the page scrolls, not even the list of changes. A list says what it does when its rows don't fit."),
+    "charts together": says("Adlai", "Cash flow and the builder's chart that shares its x-axis are always in view together."),
+  },
+});
+
 export const licenses = within(scenarios, "Licenses", {
   overrides: {
     "time scale": replaced({

@@ -1,11 +1,12 @@
 // Every view of every app, and every component with constraints of its own. Pages import from here and nowhere else, so the list
 // of overrides can't miss one.
 import { type Scope, idle, overriding } from "../model";
-import { compose, licenses, timeline } from "./forecasting";
+import { appTopBar } from "./company";
+import { compose, licenses, payroll, timeline } from "./forecasting";
 
-export const VIEWS = { compose, licenses, timeline } as const;
-/** None yet. A component that isn't here has exactly what `sui` holds. */
-export const COMPONENTS: Readonly<Record<string, Scope<"component", string>>> = {};
+export const VIEWS = { compose, licenses, payroll, timeline } as const;
+/** A component that isn't here has exactly what `sui` holds. */
+export const COMPONENTS: Readonly<Record<string, Scope<"component", string>>> = { appTopBar };
 
 /** Every override as text: where, what held, what holds now, why, who says so. */
 export const overridesAsText = (): string => overriding([...Object.values(VIEWS), ...Object.values(COMPONENTS)]).map((o) => [

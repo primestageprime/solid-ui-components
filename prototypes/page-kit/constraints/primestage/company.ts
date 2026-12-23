@@ -2,7 +2,7 @@
 // This repo is public. Write design rules here, never a client's name, anyone's
 // pay, a real figure, an internal address or how something is secured.
 // "Claude" as the author marks a proposal nobody has agreed to yet.
-import { appType, company, library, says } from "../model";
+import { appType, company, library, says, within } from "../model";
 
 declare module "../model" {
   interface People { readonly Adlai: true; readonly Peter: true }
@@ -42,5 +42,17 @@ export const anonymous = appType(primestage, "Anonymous");
  *  A component is `within(sui, "Name", ...)`, and only needs an entry in
  *  COMPONENTS (index.ts) once it says or overrides something of its own. */
 export const sui = library(primestage, "SUI", {
-  adds: { sizing: says("Adlai", "In each direction a component either fills the space it's given or wraps its content.") },
+  adds: {
+    sizing: says("Adlai", "In each direction a component either fills the space it's given or wraps its content."),
+    "selection size": says("Adlai", "Selecting something never changes its size or moves its neighbours, unless there is a reason it should."),
+    curried: says("Adlai", "A composed component takes only data and callbacks. Every option is already applied, so a page never passes one."),
+    "one meaning": says("Adlai", "One meaning, one component. The theme and the place it sits set its look, never a variant prop."),
+    "light and dark": says("Adlai", "Light and dark show the same structure: the same borders and separators."),
+  },
+});
+
+/** The one app header (Adlai: "I don't care which we pick as long as it's
+ *  consistent. Pick the better one."). Claude picked folding in place. */
+export const appTopBar = within(sui, "AppTopBar", {
+  adds: { "narrow header": says("Claude", "On a narrow window the page nav folds in place into its own menu. No hamburger, in every app.") },
 });
