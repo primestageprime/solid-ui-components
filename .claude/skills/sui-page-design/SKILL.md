@@ -77,6 +77,7 @@ Stretch is the grows contract, not a placement.
 1. **Composition** (layout, sizes, placement, picks, data, wiring): do it in the prototype at once.
 2. **Theme token**: write it as data (token = value, no selectors) in `themeOverrides.ts`; it lands in SUI's theme in batches.
 3. **Component change** (a new prop, behaviour, atomic or composed component): ASK the user before starting anything. Once they say yes, it gets its own thread: built in SUI on the user's machine in its own worktree and port, reviewed there, then landed as one commit on SUI `staging`, saved as a named curried component whose description says how to find it ("use for ..."). The prototype rebuilds from staging. No unreviewed SUI part is wired in, and no PR or release per change.
+**A fast change stays on the way back to SUI** (Adlai, 2026-12-23): any change on the page that SUI doesn't have yet (a part composed or styled on the page, a behaviour, a prop the page fakes) gets an entry in the page's typed list `gaps.ts` (`Gap` in `page-kit/gaps.tsx`: what it does, the SUI component it belongs in, and its state: `only here`, `building in SUI`, `on staging` with the sha). The page changes first and the entry goes in with it, in the same edit, so the list never slows a change down. The page shows the list (`SuiGaps`) and says whether it is ready to port.
 Approving a process is not approving a build. It should become rare for SUI to lack an atomic.
 
 ## Step 6. Review
@@ -85,7 +86,7 @@ Approving a process is not approving a build. It should become rare for SUI to l
 - Visual QA in every theme: selecting something must not change its size or its neighbours' (wait about 250 ms after each click); no component leaves unfilled space.
 
 ## Step 7. Port
-Slots pass only data and callbacks, so porting means copying the wiring into the app and binding real data and actions; it should take minutes. Anything the app still assembles from SUI parts itself (a page-built control cluster, say) is a missing curried component: it becomes a step-5 kind 3 change, not app code.
+A page is not ready to port while its `gaps.ts` has an entry still `only here` (`readyToPort`). Slots pass only data and callbacks, so porting means copying the wiring into the app and binding real data and actions; it should take minutes. Anything the app still assembles from SUI parts itself (a page-built control cluster, say) is a missing curried component: it becomes a step-5 kind 3 change, not app code.
 
 ## Rules
 - When a consolidation lands in SUI (one part replaces several), the old parts are marked deprecated in SUI in the same change (`@deprecated Use X.` on the export, "**Deprecated: use `X`.**" in COMPONENTS.md), so SUI's search and every page drop them.

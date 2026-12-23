@@ -30,6 +30,9 @@ the kit: a change here reaches every page at its next build.
   `primestage/` holds every PrimeStage constraint; pages import `VIEWS` from
   `primestage/index.ts`. `node constraints/overrides.mjs` prints every
   override. Both model files are drafts still under design.
+- `gaps.tsx`: `Gap` (what the page does that SUI doesn't yet, where it
+  belongs in SUI, and its state), `SuiGaps` to show a page's `gaps.ts`, and
+  `readyToPort`: false while any entry is still `only here`.
 - `notebook/`: `renderNotebook` (the prototype embedded live, the run log, the
   friction list) and its CSS.
 

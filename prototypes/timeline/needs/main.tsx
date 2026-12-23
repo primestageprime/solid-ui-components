@@ -11,6 +11,9 @@ import type { Never } from "../../page-kit/constraints/narrow";
 import { Rounds, createAnswers, saidOf } from "../../page-kit/constraints/rounds";
 import { SendRound } from "../../page-kit/constraints/send";
 import { BeingBuilt, createSaid } from "../../page-kit/constraints/said";
+import { SuiGaps } from "../../page-kit/gaps";
+import "../../page-kit/blueprint.css";
+import { GAPS } from "./gaps";
 import { CANDIDATES } from "./candidates";
 import { type Id, view } from "./constraints";
 import { partRules } from "../../page-kit/constraints/primestage/company";
@@ -74,5 +77,6 @@ render(() => (
     <h2>The page so far</h2>
     <page.Layouts />
     <page.StillMissing />
+    <SuiGaps gaps={GAPS} />
   </main>
 ), document.getElementById("root")!);
