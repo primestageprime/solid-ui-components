@@ -28,11 +28,11 @@ const OUTLINE = "sui-cashflow-scrub-chart__outline";
 const mount = (shown: ComparedLines) =>
   render(() => <CashflowCompareCard days={DAYS} shown={shown} />).container;
 
+// `outline.test.tsx` has the pair.
 describe("the edge around a selected line", () => {
   it.each([
     ["none", 0],
     ["one", 1],
-    ["pair", 2],
     ["many", 3],
   ] as const)("with %s: %i edges, each directly under its own line", (kind, n) => {
     const edges = [...mount(SHOWN[kind]).querySelectorAll(`.${OUTLINE}`)];
