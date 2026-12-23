@@ -50,6 +50,27 @@ describe("CashflowCompareCard", () => {
       />
     )).container;
 
+  it("holds a panel under the chart, built once", () => {
+    let built = 0;
+    const Cards = () => {
+      built += 1;
+      return <p>cards</p>;
+    };
+    const { container } = render(() => (
+      <CashflowCompareCard
+        days={DAYS}
+        shown={{ kind: "all", lines: [A, B] }}
+        lower={{ title: "Pinned", body: <Cards /> }}
+      />
+    ));
+    const at = (name: string) =>
+      container.querySelector(`[data-stacked-${name}]`)?.textContent;
+    expect(at('title="upper"')).toBe("Cash Flow");
+    expect(at('title="lower"')).toBe("Pinned");
+    expect(at('body="lower"')).toBe("cards");
+    expect(built).toBe(1);
+  });
+
   it("stripes the gap only where the secondary has less cash", () => {
     const striped = (root: HTMLElement) =>
       root.querySelectorAll('.sui-cashflow-scrub-chart__band--negative[fill^="url(#"]').length;

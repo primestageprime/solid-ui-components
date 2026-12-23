@@ -4,6 +4,7 @@ import {
   CashflowCompareCard,
   type ComparedLines,
 } from "../../src/components/CashflowCompareCard";
+import { OutcomeCards } from "../../src/components/OutcomeCards";
 import { SmallSegmentedControl } from "../../src/components/SegmentedControl";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 import { DAYS, FLOOR_CENTS, FORECASTS } from "./forecastSample";
@@ -40,6 +41,26 @@ export const CashflowCompareCardShowcase: Component = () => {
             days={DAYS}
             shown={SHOWN[kind()]}
             floorCents={FLOOR_CENTS}
+          />
+        </div>
+        <MutedBody>
+          With a panel under the chart, in the same card. The panel takes the
+          height it needs.
+        </MutedBody>
+        <div class="cashflow-compare-card-demo">
+          <CashflowCompareCard
+            days={DAYS}
+            shown={SHOWN[kind()]}
+            floorCents={FLOOR_CENTS}
+            lower={{
+              title: "Pinned",
+              body: (
+                <OutcomeCards
+                  outcomes={FORECASTS.map((f) => ({ ...f, kind: "figures" }))}
+                  onPress={() => {}}
+                />
+              ),
+            }}
           />
         </div>
       </div>
