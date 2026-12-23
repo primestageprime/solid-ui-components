@@ -668,6 +668,15 @@ export const LooseClusterRow: Component<RowDataProps> = createRow({
   align: "center",
   gap: "lg",
 });
+// CenteredClusterRow — a cluster in the middle of its line, also after it wraps.
+// For the actions under a centred message (EmptyState). At the lg (16px) gap the
+// 44px tap areas of two small buttons meet and do not overlap.
+export const CenteredClusterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "lg",
+  wrap: true,
+});
 // SpacedClusterRow — a centred cluster at the md (12px) gap, between
 // ClusterRow (sm) and LooseClusterRow (lg). "Spaced" names the md step, as
 // SpacedStack does for a column. For a settings row whose label and control
