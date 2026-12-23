@@ -56,6 +56,10 @@ export interface NotificationCenterProps {
   badgeCount?: number;
   busy?: boolean;
   open?: boolean;
+  /** The panel is open because a notification ARRIVED, and `items` holds that one.
+   *  Over an open dialog it then shows in the dialog's layer, so a person can
+   *  read and dismiss it. Without this, an open panel stays behind a dialog. */
+  arriving?: boolean;
   onOpenChange?: (open: boolean) => void;
   /** Row-level activation: fires when the row body is clicked (supplying it is
    *  also what MAKES the row clickable — omit it and the row is inert), and as
