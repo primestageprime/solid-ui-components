@@ -61,7 +61,7 @@ describe("CashflowChartCard", () => {
     const { container } = mount(1_000);
     expect(
       container.querySelector('[data-stacked-title="upper"]')?.textContent,
-    ).toBe("Cash flow");
+    ).toBe("Cash Flow");
     expect(
       screen.getByRole("button", {
         name: "Shrink y-axis to fit current values",
