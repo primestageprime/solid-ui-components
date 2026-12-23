@@ -1,1 +1,0 @@
-- `OutcomeCards`: each outcome takes a `kind`: `"figures"`, `"failed"` with its `reasons`, or `"loading"`. `runsOut` is a day as text ("2027-03-04"), not a `Date`. Add `kind: "figures"` to the outcomes you have.

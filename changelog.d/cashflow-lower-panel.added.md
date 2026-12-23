@@ -1,1 +1,0 @@
-- `CashflowCompareCard` and `CashflowChartCard` take `lower`, a panel under the chart in the same card, also in full screen. `StackedChartFrame`'s `lower` takes `height: "content"`, for a row of cards.

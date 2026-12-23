@@ -1,1 +1,0 @@
-- `WrapSublabel`: a sublabel that wraps, also inside a parent that cuts text to one line.

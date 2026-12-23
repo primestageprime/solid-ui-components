@@ -1,1 +1,0 @@
-- `ChoiceCards`: a choice takes a `remove` button (a trash can, or a minus with `deletes: false`), and `effect` is optional.

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.295.0 — 2026-12-23
+
+### Added
+
+- `CashflowCompareCard` and `CashflowChartCard` take `lower`, a panel under the chart in the same card, also in full screen. `StackedChartFrame`'s `lower` takes `height: "content"`, for a row of cards.
+- `ChoiceCards`: a choice takes a `remove` button (a trash can, or a minus with `deletes: false`), and `effect` is optional.
+- `WrapSublabel`: a sublabel that wraps, also inside a parent that cuts text to one line.
+
+### Changed
+
+- `CashflowChartCard` and `CashflowCompareCard`: the title is "Cash Flow".
+- `OutcomeCards`: each outcome takes a `kind`: `"figures"`, `"failed"` with its `reasons`, or `"loading"`. `runsOut` is a day as text ("2027-03-04"), not a `Date`. Add `kind: "figures"` to the outcomes you have.
+
 ## 0.294.0 — 2026-12-23
 
 ### Added
