@@ -11,6 +11,7 @@ import {
 import { OutcomeCards, placeAmong } from "../../src/components/OutcomeCards";
 import { SmallSegmentedControl } from "../../src/components/SegmentedControl";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
+import { PAST_AND_FORECAST, WHERE_WE_ARE } from "./briefingSample";
 import {
   BASELINE,
   BUSY,
@@ -24,7 +25,11 @@ import {
   withRange,
 } from "./forecastSample";
 
-interface Demo extends Omit<CashflowCompareCardProps, "days"> {
+interface Demo
+  extends Pick<
+    CashflowCompareCardProps,
+    "shown" | "goalCents" | "startingBalanceCents" | "floorCents"
+  > {
   readonly id: string;
   readonly title: string;
   readonly note: string;
@@ -59,6 +64,21 @@ const DEMOS: readonly Demo[] = [
     goalCents: GOAL_CENTS,
     startingBalanceCents: STARTING_CENTS,
     floorCents: FLOOR_CENTS,
+  },
+];
+
+const LOOKING_BACK = [
+  {
+    id: "where-we-are",
+    title: "What happened, against an older forecast",
+    note: "The forecast starts on the day it was made. Before that day there is nothing to compare, so no gap is shaded. The strip has a bar for each day that differs. Point at a bar or at the chart: both read that day, and the card gives the reason.",
+    card: WHERE_WE_ARE,
+  },
+  {
+    id: "past-and-forecast",
+    title: "The past, and the forecast after today",
+    note: "One line. Its range starts today. The cash floor is the bottom of the chart, and its line is on top of the axis.",
+    card: PAST_AND_FORECAST,
   },
 ];
 
@@ -163,6 +183,17 @@ export const CashflowCompareCardShowcase: Component = () => (
               startingBalanceCents={demo.startingBalanceCents}
               floorCents={demo.floorCents}
             />
+          </div>
+        </div>
+      )}
+    </For>
+    <For each={LOOKING_BACK}>
+      {(demo) => (
+        <div class="example-group">
+          <SectionTitle>{demo.title}</SectionTitle>
+          <MutedBody>{demo.note}</MutedBody>
+          <div class="cashflow-compare-card-demo" data-demo={demo.id}>
+            <CashflowCompareCard {...demo.card} />
           </div>
         </div>
       )}

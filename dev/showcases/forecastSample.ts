@@ -20,6 +20,8 @@ const balances = (openingCents: number, driftCents: number): number[] =>
   );
 
 export interface SampleForecast extends ForecastLine {
+  /** A made-up forecast has a balance on every day. */
+  readonly balancesCents: readonly number[];
   readonly color: string;
   readonly monthlyCents: number;
   readonly runsOut: string | null;
@@ -75,10 +77,11 @@ export const BASELINE: ForecastLine = {
 /** A forecast with a P10–P90 range that starts closed and opens with time. */
 export const withRange = (line: ForecastLine): ForecastLine => ({
   ...line,
-  rangeCents: line.balancesCents.map((cents, i) => ({
-    low: cents - i * 11_000,
-    high: cents + i * 14_000,
-  })),
+  rangeCents: line.balancesCents.map((cents, i) =>
+    cents === null
+      ? null
+      : { low: cents - i * 11_000, high: cents + i * 14_000 },
+  ),
 });
 
 export const GOAL_CENTS = 16_000_000;
