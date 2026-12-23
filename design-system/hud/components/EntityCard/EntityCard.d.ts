@@ -10,8 +10,12 @@ export interface EntityCardProps {
   progress?: ReactNode;
   counts?: ReactNode;
   selected?: boolean;
+  muted?: boolean;
+  lit?: boolean;
   onClick?: (event: MouseEvent) => void;
   onRemove?: () => void;
+  drag?: DragSource;
+  drop?: DropTarget;
   className?: string;
 }
 export declare const EntityCard: (props: EntityCardProps) => ReactElement;

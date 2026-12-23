@@ -11,6 +11,7 @@ export interface SmallSegmentedControlProps {
   style?: CSSProperties;
   onClick?: (event: MouseEvent) => void;
   value: string;
+  stacked?: boolean;
   onRemove?: (value: string) => void;
   disabled?: boolean;
   options: ({ value: string; label?: ReactNode; group?: string; color?: "default" | "warning" | "success" | "danger" | "primary"; disabled?: boolean; removable?: boolean })[];
@@ -25,6 +26,7 @@ export interface SegmentedControlProps {
   color?: "default" | "warning" | "success" | "danger" | "primary";
   disabled?: boolean;
   size?: "sm" | "md" | "xs";
+  stacked?: boolean;
   onRemove?: (value: string) => void;
   title?: string;
   children?: ReactNode;

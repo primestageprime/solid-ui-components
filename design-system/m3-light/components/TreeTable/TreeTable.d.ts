@@ -10,6 +10,9 @@ export interface TreeTableProps {
   getRowLabel: (row: T) => string;
   expanded: ReadonlySet<string>;
   onToggle: (id: string) => void;
+  add?: ListAdd;
+  rowDrag?: (row: T) => DragSource | undefined;
+  rowDrop?: (row: T) => DropTarget | undefined;
   selection?: TreeTableSelection;
   onRowHover?: (row: T | null) => void;
   highlighted?: (row: T) => boolean;

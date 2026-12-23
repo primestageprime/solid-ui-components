@@ -7,6 +7,7 @@ export interface NotificationCenterProps {
   badgeCount?: number;
   busy?: boolean;
   open?: boolean;
+  arriving?: boolean;
   onOpenChange?: (open: boolean) => void;
   onAction?: (item: NotificationItem) => void;
   emptyLabel?: string;

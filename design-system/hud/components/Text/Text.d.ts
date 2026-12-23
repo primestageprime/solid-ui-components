@@ -28,6 +28,9 @@ export declare const TextUnits: (props: TextUnitsProps) => ReactElement;
 export type TextSublabelProps = TextValueProps;
 export declare const TextSublabel: (props: TextSublabelProps) => ReactElement;
 
+export type WrapSublabelProps = TextValueProps;
+export declare const WrapSublabel: (props: WrapSublabelProps) => ReactElement;
+
 export type CompactLabelProps = TextValueProps;
 export declare const CompactLabel: (props: CompactLabelProps) => ReactElement;
 
@@ -36,6 +39,9 @@ export declare const EndSublabel: (props: EndSublabelProps) => ReactElement;
 
 export type NoWrapSublabelProps = TextValueProps;
 export declare const NoWrapSublabel: (props: NoWrapSublabelProps) => ReactElement;
+
+export type NoWrapFigureSublabelProps = TextValueProps;
+export declare const NoWrapFigureSublabel: (props: NoWrapFigureSublabelProps) => ReactElement;
 
 export type FlexLabelProps = TextValueProps;
 export declare const FlexLabel: (props: FlexLabelProps) => ReactElement;
@@ -190,6 +196,9 @@ export declare const EllipsisLabel: (props: EllipsisLabelProps) => ReactElement;
 export type RowNameLabelProps = TextValueProps;
 export declare const RowNameLabel: (props: RowNameLabelProps) => ReactElement;
 
+export type StruckRowNameLabelProps = TextValueProps;
+export declare const StruckRowNameLabel: (props: StruckRowNameLabelProps) => ReactElement;
+
 export type EllipsisMonoValueProps = TextValueProps;
 export declare const EllipsisMonoValue: (props: EllipsisMonoValueProps) => ReactElement;
 
@@ -232,6 +241,27 @@ export declare const DialTotalText: (props: DialTotalTextProps) => ReactElement;
 export type DialScaleTextProps = TextValueProps;
 export declare const DialScaleText: (props: DialScaleTextProps) => ReactElement;
 
+export interface SettingLabelTextProps {
+  title?: string;
+  children?: ReactNode;
+  tone?: "default" | "warning" | "highlight" | "success" | "danger" | "accent" | "muted";
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  onClick?: (event: MouseEvent) => void;
+  for?: string;
+}
+export declare const SettingLabelText: (props: SettingLabelTextProps) => ReactElement;
+
+export type PrimaryEmphasisBodyProps = TextValueProps;
+export declare const PrimaryEmphasisBody: (props: PrimaryEmphasisBodyProps) => ReactElement;
+
+export type TechnicalDetailTextProps = TextValueProps;
+export declare const TechnicalDetailText: (props: TechnicalDetailTextProps) => ReactElement;
+
+export type ConnectionMessageTextProps = TextValueProps;
+export declare const ConnectionMessageText: (props: ConnectionMessageTextProps) => ReactElement;
+
 export type HeadlineFigureProps = TextValueProps;
 export declare const HeadlineFigure: (props: HeadlineFigureProps) => ReactElement;
 
@@ -243,6 +273,12 @@ export declare const ChangeLine: (props: ChangeLineProps) => ReactElement;
 
 export type TabularBodyProps = TextValueProps;
 export declare const TabularBody: (props: TabularBodyProps) => ReactElement;
+
+export type RowFigureTextProps = TextValueProps;
+export declare const RowFigureText: (props: RowFigureTextProps) => ReactElement;
+
+export type ChangedRowFigureTextProps = TextValueProps;
+export declare const ChangedRowFigureText: (props: ChangedRowFigureTextProps) => ReactElement;
 
 export type ChangeTabTextProps = TextValueProps;
 export declare const ChangeTabText: (props: ChangeTabTextProps) => ReactElement;

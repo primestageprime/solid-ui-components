@@ -12,6 +12,7 @@ export interface ThemedNumberInputProps {
   min?: number;
   max?: number;
   maxValue?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   step?: number;
   stepFor?: (value: number, direction: 1 | -1) => number;
   size?: "sm" | "md";
@@ -33,6 +34,7 @@ export interface SmallThemedNumberInputProps {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   maxValue?: number;
   errorMessage?: string;

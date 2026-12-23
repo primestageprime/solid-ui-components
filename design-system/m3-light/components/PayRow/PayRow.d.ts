@@ -19,18 +19,28 @@ export interface RolePayRowProps {
   amount: string;
   delta?: string;
   heads: number;
+  savedHeads?: number;
   struck?: boolean;
   offRange?: boolean;
   nameEditor?: ReactNode;
+  badge?: string;
   onMenu?: (id: string) => void;
   onMove?: (value: number) => void;
   onCommit?: (value: number) => void;
   onHeads?: (heads: number) => void;
+  lift?: RoleLiftHandle;
+  drop?: GroupDropHandle;
 }
 export declare const RolePayRow: (props: RolePayRowProps) => ReactElement;
 
 export type GroupPayRowProps = RolePayRowProps;
 export declare const GroupPayRow: (props: GroupPayRowProps) => ReactElement;
+
+export type StackedRolePayRowProps = RolePayRowProps;
+export declare const StackedRolePayRow: (props: StackedRolePayRowProps) => ReactElement;
+
+export type StackedGroupPayRowProps = RolePayRowProps;
+export declare const StackedGroupPayRow: (props: StackedGroupPayRowProps) => ReactElement;
 
 export interface PayRowListProps {
   title?: string;
@@ -44,3 +54,16 @@ export declare const PayRowList: (props: PayRowListProps) => ReactElement;
 
 export type PayRowIndentProps = PayRowListProps;
 export declare const PayRowIndent: (props: PayRowIndentProps) => ReactElement;
+
+export interface LaterRolesRowProps {
+  roles: { id: string; name: string; start: string }[];
+  onPick: (id: string) => void;
+}
+export declare const LaterRolesRow: (props: LaterRolesRowProps) => ReactElement;
+
+export interface RowNameFieldProps {
+  name: string;
+  onSave: (name: string) => void;
+  onCancel: () => void;
+}
+export declare const RowNameField: (props: RowNameFieldProps) => ReactElement;

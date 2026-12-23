@@ -2,7 +2,7 @@
 // each component is a React component that mounts the SUI (Solid) one.
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
-export interface UserMenuProps {
+export interface BarUserMenuProps {
   user?: UserMenuUser;
   items?: readonly PopoverMenuItem<string>[];
   onSelect?: (id: string) => void;
@@ -12,4 +12,7 @@ export interface UserMenuProps {
   footer?: ReactNode;
   showName?: boolean;
 }
+export declare const BarUserMenu: (props: BarUserMenuProps) => ReactElement;
+
+export type UserMenuProps = BarUserMenuProps;
 export declare const UserMenu: (props: UserMenuProps) => ReactElement;

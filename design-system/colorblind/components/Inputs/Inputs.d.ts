@@ -17,7 +17,7 @@ export declare const ThemedInput: (props: ThemedInputProps) => ReactElement;
 
 export interface NameInputProps {
   label?: string;
-  look?: "dial-name" | "dial-name-strong";
+  look?: "dial-name" | "dial-name-strong" | "row-name";
   autoSelect?: boolean;
   title?: string;
   children?: ReactNode;

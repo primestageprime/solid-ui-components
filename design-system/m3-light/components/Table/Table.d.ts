@@ -82,6 +82,9 @@ export interface FilterableTableProps {
   onRowClick?: (row: T, index: number) => void;
   onRowHover?: (row: T | null, index: number) => void;
   emptyMessage?: string;
+  rowDrag?: (row: T) => DragSource | undefined;
+  rowDrop?: (row: T) => DropTarget | undefined;
+  headerAction?: ReactNode;
   rowActions?: (row: T, rowIndex: number) => Element;
   spanRow?: (row: T, rowIndex: number) => TableRowSpan | null;
   sort?: null | TableSort;
@@ -118,6 +121,9 @@ export interface SectionTableProps {
   onRowClick?: (row: T, index: number) => void;
   onRowHover?: (row: T | null, index: number) => void;
   emptyMessage?: string;
+  rowDrag?: (row: T) => DragSource | undefined;
+  rowDrop?: (row: T) => DropTarget | undefined;
+  headerAction?: ReactNode;
   rowActions?: (row: T, rowIndex: number) => Element;
   spanRow?: (row: T, rowIndex: number) => TableRowSpan | null;
   sort?: null | TableSort;
@@ -165,6 +171,9 @@ export interface BaseTableProps {
   onRowClick?: (row: T, index: number) => void;
   onRowHover?: (row: T | null, index: number) => void;
   emptyMessage?: string;
+  rowDrag?: (row: T) => DragSource | undefined;
+  rowDrop?: (row: T) => DropTarget | undefined;
+  headerAction?: ReactNode;
   rowActions?: (row: T, rowIndex: number) => Element;
   spanRow?: (row: T, rowIndex: number) => TableRowSpan | null;
   sort?: null | TableSort;
@@ -307,6 +316,9 @@ export declare const DataTableContainer: (props: DataTableContainerProps) => Rea
 
 export type CompactTableProps = BaseTableProps;
 export declare const CompactTable: (props: CompactTableProps) => ReactElement;
+
+export type DenseTableProps = BaseTableProps;
+export declare const DenseTable: (props: DenseTableProps) => ReactElement;
 
 export type CompactLabelTableProps = BaseTableProps;
 export declare const CompactLabelTable: (props: CompactLabelTableProps) => ReactElement;

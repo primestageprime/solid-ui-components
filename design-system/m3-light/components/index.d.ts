@@ -136,7 +136,8 @@ export interface HUDConfirmationModalProps {
   title: string;
   subtitle?: string;
   children?: ReactNode;
-  onConfirm: () => void;
+  onConfirm: () => unknown;
+  alternatives?: readonly ConfirmationAlternative[];
   description?: string;
   confirmLabel?: string;
   loadingLabel?: string;
@@ -217,6 +218,17 @@ export interface ProportionalItemProps {
   onClick?: (event: MouseEvent) => void;
 }
 export declare const ProportionalItem: (props: ProportionalItemProps) => ReactElement;
+
+export interface UnclippedProportionalItemProps {
+  title?: string;
+  children?: ReactNode;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  onClick?: (event: MouseEvent) => void;
+  weight?: number;
+}
+export declare const UnclippedProportionalItem: (props: UnclippedProportionalItemProps) => ReactElement;
 
 export interface MatchedWidthItemProps {
   width: number;
@@ -303,7 +315,7 @@ export declare const AppShell: (props: AppShellProps) => ReactElement;
 
 export interface AppMainProps {
   padded?: boolean;
-  flushTop?: boolean;
+  belowSubHeader?: boolean;
   title?: string;
   className?: string;
   id?: string;
@@ -507,6 +519,27 @@ export declare const MdRegion: (props: MdRegionProps) => ReactElement;
 export type LgRegionProps = HUDButtonGroupProps;
 export declare const LgRegion: (props: LgRegionProps) => ReactElement;
 
+export type SmEmptyFrameProps = HUDButtonGroupProps;
+export declare const SmEmptyFrame: (props: SmEmptyFrameProps) => ReactElement;
+
+export type MdEmptyFrameProps = HUDButtonGroupProps;
+export declare const MdEmptyFrame: (props: MdEmptyFrameProps) => ReactElement;
+
+export type LgEmptyFrameProps = HUDButtonGroupProps;
+export declare const LgEmptyFrame: (props: LgEmptyFrameProps) => ReactElement;
+
+export type SmEmptyRoomProps = HUDButtonGroupProps;
+export declare const SmEmptyRoom: (props: SmEmptyRoomProps) => ReactElement;
+
+export type MdEmptyRoomProps = HUDButtonGroupProps;
+export declare const MdEmptyRoom: (props: MdEmptyRoomProps) => ReactElement;
+
+export type LgEmptyRoomProps = HUDButtonGroupProps;
+export declare const LgEmptyRoom: (props: LgEmptyRoomProps) => ReactElement;
+
+export type CenteredTightStackProps = HUDButtonGroupProps;
+export declare const CenteredTightStack: (props: CenteredTightStackProps) => ReactElement;
+
 export type SpreadRowProps = StripNameRowProps;
 export declare const SpreadRow: (props: SpreadRowProps) => ReactElement;
 
@@ -524,6 +557,9 @@ export declare const ClusterRow: (props: ClusterRowProps) => ReactElement;
 
 export type LooseClusterRowProps = StripNameRowProps;
 export declare const LooseClusterRow: (props: LooseClusterRowProps) => ReactElement;
+
+export type CenteredClusterRowProps = StripNameRowProps;
+export declare const CenteredClusterRow: (props: CenteredClusterRowProps) => ReactElement;
 
 export type SpacedClusterRowProps = StripNameRowProps;
 export declare const SpacedClusterRow: (props: SpacedClusterRowProps) => ReactElement;
@@ -599,6 +635,9 @@ export declare const ActionSlot: (props: ActionSlotProps) => ReactElement;
 
 export type GrowBoxProps = HUDButtonGroupProps;
 export declare const GrowBox: (props: GrowBoxProps) => ReactElement;
+
+export type BarNavBoxProps = HUDButtonGroupProps;
+export declare const BarNavBox: (props: BarNavBoxProps) => ReactElement;
 
 export type FadedBoxProps = HUDButtonGroupProps;
 export declare const FadedBox: (props: FadedBoxProps) => ReactElement;
@@ -789,6 +828,21 @@ export declare const FullRowCell: (props: FullRowCellProps) => ReactElement;
 export type EndClusterRowProps = StripNameRowProps;
 export declare const EndClusterRow: (props: EndClusterRowProps) => ReactElement;
 
+export type DialogReasonBoxProps = HUDButtonGroupProps;
+export declare const DialogReasonBox: (props: DialogReasonBoxProps) => ReactElement;
+
+export type DialogNoteBoxProps = HUDButtonGroupProps;
+export declare const DialogNoteBox: (props: DialogNoteBoxProps) => ReactElement;
+
+export type DialogFixRowProps = StripNameRowProps;
+export declare const DialogFixRow: (props: DialogFixRowProps) => ReactElement;
+
+export type EndSpacedClusterRowProps = StripNameRowProps;
+export declare const EndSpacedClusterRow: (props: EndSpacedClusterRowProps) => ReactElement;
+
+export type HugClusterRowProps = StripNameRowProps;
+export declare const HugClusterRow: (props: HugClusterRowProps) => ReactElement;
+
 export type FlagLineRowProps = StripNameRowProps;
 export declare const FlagLineRow: (props: FlagLineRowProps) => ReactElement;
 
@@ -797,6 +851,54 @@ export declare const BreakdownRowGrid: (props: BreakdownRowGridProps) => ReactEl
 
 export type BreakdownLinesStackProps = HUDButtonGroupProps;
 export declare const BreakdownLinesStack: (props: BreakdownLinesStackProps) => ReactElement;
+
+export type FieldWrapRowProps = StripNameRowProps;
+export declare const FieldWrapRow: (props: FieldWrapRowProps) => ReactElement;
+
+export type WidthKeeperBoxProps = HUDButtonGroupProps;
+export declare const WidthKeeperBox: (props: WidthKeeperBoxProps) => ReactElement;
+
+export type UnseenSizerBoxProps = HUDButtonGroupProps;
+export declare const UnseenSizerBox: (props: UnseenSizerBoxProps) => ReactElement;
+
+export type SettingWrapRowProps = StripNameRowProps;
+export declare const SettingWrapRow: (props: SettingWrapRowProps) => ReactElement;
+
+export type SettingLabelBoxProps = HUDButtonGroupProps;
+export declare const SettingLabelBox: (props: SettingLabelBoxProps) => ReactElement;
+
+export type SettingControlRowProps = StripNameRowProps;
+export declare const SettingControlRow: (props: SettingControlRowProps) => ReactElement;
+
+export type SettingFieldBoxProps = HUDButtonGroupProps;
+export declare const SettingFieldBox: (props: SettingFieldBoxProps) => ReactElement;
+
+export type SettingsStackProps = HUDButtonGroupProps;
+export declare const SettingsStack: (props: SettingsStackProps) => ReactElement;
+
+export type SettingsPageStackProps = HUDButtonGroupProps;
+export declare const SettingsPageStack: (props: SettingsPageStackProps) => ReactElement;
+
+export type PageStatusStackProps = HUDButtonGroupProps;
+export declare const PageStatusStack: (props: PageStatusStackProps) => ReactElement;
+
+export type PageStatusRoomProps = HUDButtonGroupProps;
+export declare const PageStatusRoom: (props: PageStatusRoomProps) => ReactElement;
+
+export type PageStatusDetailBoxProps = HUDButtonGroupProps;
+export declare const PageStatusDetailBox: (props: PageStatusDetailBoxProps) => ReactElement;
+
+export type WindowFootBoxProps = HUDButtonGroupProps;
+export declare const WindowFootBox: (props: WindowFootBoxProps) => ReactElement;
+
+export type WindowFootRowProps = StripNameRowProps;
+export declare const WindowFootRow: (props: WindowFootRowProps) => ReactElement;
+
+export type DialogFootStackProps = HUDButtonGroupProps;
+export declare const DialogFootStack: (props: DialogFootStackProps) => ReactElement;
+
+export type FieldMessageBoxProps = HUDButtonGroupProps;
+export declare const FieldMessageBox: (props: FieldMessageBoxProps) => ReactElement;
 
 export interface PlaceholderProps {
   label: string;
@@ -852,6 +954,9 @@ export declare const TextUnits: (props: TextUnitsProps) => ReactElement;
 export type TextSublabelProps = TextValueProps;
 export declare const TextSublabel: (props: TextSublabelProps) => ReactElement;
 
+export type WrapSublabelProps = TextValueProps;
+export declare const WrapSublabel: (props: WrapSublabelProps) => ReactElement;
+
 export type CompactLabelProps = TextValueProps;
 export declare const CompactLabel: (props: CompactLabelProps) => ReactElement;
 
@@ -860,6 +965,9 @@ export declare const EndSublabel: (props: EndSublabelProps) => ReactElement;
 
 export type NoWrapSublabelProps = TextValueProps;
 export declare const NoWrapSublabel: (props: NoWrapSublabelProps) => ReactElement;
+
+export type NoWrapFigureSublabelProps = TextValueProps;
+export declare const NoWrapFigureSublabel: (props: NoWrapFigureSublabelProps) => ReactElement;
 
 export type FlexLabelProps = TextValueProps;
 export declare const FlexLabel: (props: FlexLabelProps) => ReactElement;
@@ -1014,6 +1122,9 @@ export declare const EllipsisLabel: (props: EllipsisLabelProps) => ReactElement;
 export type RowNameLabelProps = TextValueProps;
 export declare const RowNameLabel: (props: RowNameLabelProps) => ReactElement;
 
+export type StruckRowNameLabelProps = TextValueProps;
+export declare const StruckRowNameLabel: (props: StruckRowNameLabelProps) => ReactElement;
+
 export type EllipsisMonoValueProps = TextValueProps;
 export declare const EllipsisMonoValue: (props: EllipsisMonoValueProps) => ReactElement;
 
@@ -1056,6 +1167,27 @@ export declare const DialTotalText: (props: DialTotalTextProps) => ReactElement;
 export type DialScaleTextProps = TextValueProps;
 export declare const DialScaleText: (props: DialScaleTextProps) => ReactElement;
 
+export interface SettingLabelTextProps {
+  title?: string;
+  children?: ReactNode;
+  tone?: "default" | "warning" | "highlight" | "success" | "danger" | "accent" | "muted";
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  onClick?: (event: MouseEvent) => void;
+  for?: string;
+}
+export declare const SettingLabelText: (props: SettingLabelTextProps) => ReactElement;
+
+export type PrimaryEmphasisBodyProps = TextValueProps;
+export declare const PrimaryEmphasisBody: (props: PrimaryEmphasisBodyProps) => ReactElement;
+
+export type TechnicalDetailTextProps = TextValueProps;
+export declare const TechnicalDetailText: (props: TechnicalDetailTextProps) => ReactElement;
+
+export type ConnectionMessageTextProps = TextValueProps;
+export declare const ConnectionMessageText: (props: ConnectionMessageTextProps) => ReactElement;
+
 export type HeadlineFigureProps = TextValueProps;
 export declare const HeadlineFigure: (props: HeadlineFigureProps) => ReactElement;
 
@@ -1067,6 +1199,12 @@ export declare const ChangeLine: (props: ChangeLineProps) => ReactElement;
 
 export type TabularBodyProps = TextValueProps;
 export declare const TabularBody: (props: TabularBodyProps) => ReactElement;
+
+export type RowFigureTextProps = TextValueProps;
+export declare const RowFigureText: (props: RowFigureTextProps) => ReactElement;
+
+export type ChangedRowFigureTextProps = TextValueProps;
+export declare const ChangedRowFigureText: (props: ChangedRowFigureTextProps) => ReactElement;
 
 export type ChangeTabTextProps = TextValueProps;
 export declare const ChangeTabText: (props: ChangeTabTextProps) => ReactElement;
@@ -1198,7 +1336,7 @@ export interface CountChipProps {
   active?: boolean;
   grouped?: boolean;
   locale?: string;
-  icon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  icon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   title?: string;
   className?: string;
   id?: string;
@@ -1237,7 +1375,7 @@ export declare const ScenarioDot: (props: ScenarioDotProps) => ReactElement;
 
 export interface ScenarioGlyphProps {
   color: string;
-  shape: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
+  shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
   filled?: boolean;
   size?: number;
   title?: string;
@@ -1251,7 +1389,7 @@ export declare const ScenarioGlyph: (props: ScenarioGlyphProps) => ReactElement;
 
 export interface ScenarioBadgeProps {
   color: string;
-  shape: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
+  shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
   label: string;
 }
 export declare const ScenarioBadge: (props: ScenarioBadgeProps) => ReactElement;
@@ -1383,7 +1521,7 @@ export interface ExtractionBoardProps {
 export declare const ExtractionBoard: (props: ExtractionBoardProps) => ReactElement;
 
 export interface LegendProps {
-  items: ({ color?: string; swatch?: ReactNode; line?: boolean | { readonly dash?: string | undefined; }; label: string; tone?: "danger" })[];
+  items: ({ color?: string; swatch?: ReactNode; line?: boolean | { readonly dash?: string | undefined; }; marker?: "circle" | "triangle" | "square" | "diamond" | "triangle-down" | "star" | "plus" | "pentagon"; label: string; tone?: "danger" })[];
   orientation?: "horizontal" | "vertical";
   swatchSize?: string | number;
   className?: string;
@@ -1531,12 +1669,12 @@ export interface ProgressFlagsProps {
 export declare const ProgressFlags: (props: ProgressFlagsProps) => ReactElement;
 
 export interface ModeSplitButtonProps {
-  modes: ({ mode: M; label: string; icon: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc"; action: string; disabled: boolean })[];
+  modes: ({ mode: M; label: string; icon: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc"; action: string; disabled: boolean })[];
   mode: M;
   onModeChange?: (mode: M) => void;
   onPress?: () => void;
   menuLabel: string;
-  menuIcon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  menuIcon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
 }
 export declare const ModeSplitButton: (props: ModeSplitButtonProps) => ReactElement;
 
@@ -1626,7 +1764,7 @@ export interface P95SparklineProps {
 export declare const P95Sparkline: (props: P95SparklineProps) => ReactElement;
 
 export interface RateGaugeProps {
-  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@903: () => ArrayIterator<number>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@905: () => ArrayIterator<number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   baseline: number;
   formatScale?: (value: number) => string;
   value: number;
@@ -1636,6 +1774,7 @@ export interface RateGaugeProps {
   baselineLabel?: string;
   caution?: number;
   callouts?: "corners" | "leaders" | "dial";
+  ring?: "band" | "thin";
   formatCornerDelta?: (delta: number, baseline: number) => string;
   align?: "start" | "center";
   textScale?: number;
@@ -1645,7 +1784,7 @@ export declare const RateGauge: (props: RateGaugeProps) => ReactElement;
 export interface RateDialProps {
   label: string;
   value: number;
-  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@903: () => ArrayIterator<number>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@905: () => ArrayIterator<number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   baseline: number;
   caution?: number;
   textScale?: number;
@@ -1671,8 +1810,8 @@ export interface BuilderBoardBelowChartProps {
 export declare const BuilderBoardBelowChart: (props: BuilderBoardBelowChartProps) => ReactElement;
 
 export interface MarkedSliderProps {
-  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@903: () => ArrayIterator<number>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
-  range: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@903: () => ArrayIterator<number>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@905: () => ArrayIterator<number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  range: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@905: () => ArrayIterator<number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   value: null | number;
   prior: null | number;
   priorText?: string;
@@ -1706,8 +1845,8 @@ export interface ContinuousMarkedSliderProps {
   fill?: boolean;
   active?: boolean;
   value: null | number;
-  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@903: () => ArrayIterator<number>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
-  range: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@903: () => ArrayIterator<number>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@905: () => ArrayIterator<number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  range: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@905: () => ArrayIterator<number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   prior: null | number;
   priorText?: string;
   dragStep?: number;
@@ -1770,7 +1909,7 @@ export declare const NumberMutationSliders: (props: NumberMutationSlidersProps) 
 
 export interface MutationDialProps {
   entity: { id: string; label: string; old: null | number; value: null | number; range: readonly [number, number]; item?: string };
-  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@903: () => ArrayIterator<number>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@905: () => ArrayIterator<number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   height: number;
   format: (value: number) => string;
   labels: { readonly remove: string; readonly restore: string; readonly new: string; readonly started: string; };
@@ -1833,7 +1972,7 @@ export declare const DialScale: (props: DialScaleProps) => ReactElement;
 
 export interface PairedMutationSlidersProps {
   entities: { id: string; label: string; measures: readonly [PairedMeasure, PairedMeasure] }[];
-  axes: { 0: PairedMeasureAxis; 1: PairedMeasureAxis; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<PairedMeasureAxis>[]): PairedMeasureAxis[]; (...items: (PairedMeasureAxis | ConcatArray<PairedMeasureAxis>)[]): PairedMeasureAxis[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => PairedMeasureAxis[]; indexOf: (searchElement: PairedMeasureAxis, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: PairedMeasureAxis, fromIndex?: number | undefined) => number; every: { <S extends PairedMeasureAxis>(predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => U, thisArg?: any) => U[]; filter: { <S extends PairedMeasureAxis>(predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => value is S, thisArg?: any): S[]; (predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => unknown, thisArg?: any): PairedMeasureAxis[]; }; reduce: { (callbackfn: (previousValue: PairedMeasureAxis, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => PairedMeasureAxis): PairedMeasureAxis; (callbackfn: (previousValue: PairedMeasureAxis, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => PairedMeasureAxis, initialValue: PairedMeasureAxis): PairedMeasureAxis; <U>(callbackfn: (previousValue: U, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: PairedMeasureAxis, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => PairedMeasureAxis): PairedMeasureAxis; (callbackfn: (previousValue: PairedMeasureAxis, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => PairedMeasureAxis, initialValue: PairedMeasureAxis): PairedMeasureAxis; <U>(callbackfn: (previousValue: U, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => U, initialValue: U): U; }; find: { <S extends PairedMeasureAxis>(predicate: (value: PairedMeasureAxis, index: number, obj: readonly PairedMeasureAxis[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: PairedMeasureAxis, index: number, obj: readonly PairedMeasureAxis[]) => unknown, thisArg?: any): PairedMeasureAxis | undefined; }; findIndex: (predicate: (value: PairedMeasureAxis, index: number, obj: readonly PairedMeasureAxis[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, PairedMeasureAxis]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<PairedMeasureAxis>; includes: (searchElement: PairedMeasureAxis, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: PairedMeasureAxis, index: number, array: PairedMeasureAxis[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => PairedMeasureAxis | undefined; __@iterator@903: () => ArrayIterator<PairedMeasureAxis>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  axes: { 0: PairedMeasureAxis; 1: PairedMeasureAxis; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<PairedMeasureAxis>[]): PairedMeasureAxis[]; (...items: (PairedMeasureAxis | ConcatArray<PairedMeasureAxis>)[]): PairedMeasureAxis[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => PairedMeasureAxis[]; indexOf: (searchElement: PairedMeasureAxis, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: PairedMeasureAxis, fromIndex?: number | undefined) => number; every: { <S extends PairedMeasureAxis>(predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => U, thisArg?: any) => U[]; filter: { <S extends PairedMeasureAxis>(predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => value is S, thisArg?: any): S[]; (predicate: (value: PairedMeasureAxis, index: number, array: readonly PairedMeasureAxis[]) => unknown, thisArg?: any): PairedMeasureAxis[]; }; reduce: { (callbackfn: (previousValue: PairedMeasureAxis, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => PairedMeasureAxis): PairedMeasureAxis; (callbackfn: (previousValue: PairedMeasureAxis, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => PairedMeasureAxis, initialValue: PairedMeasureAxis): PairedMeasureAxis; <U>(callbackfn: (previousValue: U, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: PairedMeasureAxis, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => PairedMeasureAxis): PairedMeasureAxis; (callbackfn: (previousValue: PairedMeasureAxis, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => PairedMeasureAxis, initialValue: PairedMeasureAxis): PairedMeasureAxis; <U>(callbackfn: (previousValue: U, currentValue: PairedMeasureAxis, currentIndex: number, array: readonly PairedMeasureAxis[]) => U, initialValue: U): U; }; find: { <S extends PairedMeasureAxis>(predicate: (value: PairedMeasureAxis, index: number, obj: readonly PairedMeasureAxis[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: PairedMeasureAxis, index: number, obj: readonly PairedMeasureAxis[]) => unknown, thisArg?: any): PairedMeasureAxis | undefined; }; findIndex: (predicate: (value: PairedMeasureAxis, index: number, obj: readonly PairedMeasureAxis[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, PairedMeasureAxis]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<PairedMeasureAxis>; includes: (searchElement: PairedMeasureAxis, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: PairedMeasureAxis, index: number, array: PairedMeasureAxis[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => PairedMeasureAxis | undefined; __@iterator@905: () => ArrayIterator<PairedMeasureAxis>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   onChange: (id: string, measure: MeasureIndex, value: number) => void;
   onChangeEnd?: (id: string, measure: MeasureIndex, value: number) => void;
   summary?: (entity: PairedMutationEntity) => string;
@@ -1864,21 +2003,170 @@ export interface GroupedMutationSlidersProps {
 }
 export declare const GroupedMutationSliders: (props: GroupedMutationSlidersProps) => ReactElement;
 
+export interface ChangesToolbarProps {
+  title: string;
+  onReset?: () => void;
+  onSelect: (id: string) => void;
+  onRemove?: (id: string) => void;
+  selected: null | string;
+  onAdd?: () => void;
+  changes: { id: string; label: string; removable?: boolean }[];
+  emptyNote?: ReactNode;
+  addDisabled?: boolean;
+  addLabel?: string;
+  resetDisabled?: boolean;
+  resetLabel?: string;
+  onSave?: () => void;
+  saveDisabled?: boolean;
+  onDelete?: (id: string) => void;
+}
+export declare const ChangesToolbar: (props: ChangesToolbarProps) => ReactElement;
+
 export interface MutationToolbarProps {
   title: string;
   changes: { id: string; label: string; removable?: boolean }[];
   selected: null | string;
   onSelect: (id: string) => void;
-  emptyNote: ReactNode;
+  emptyNote?: ReactNode;
   onAdd?: () => void;
+  addDisabled?: boolean;
+  addLabel?: string;
   onReset?: () => void;
+  resetDisabled?: boolean;
+  resetLabel?: string;
   onSave?: () => void;
   saveDisabled?: boolean;
   onRemove?: (id: string) => void;
   onDelete?: (id: string) => void;
+  addHotkey?: string;
   labels?: { add?: string | undefined; reset?: string | undefined; save?: string | undefined; delete?: string | undefined; chips?: string | undefined; };
 }
 export declare const MutationToolbar: (props: MutationToolbarProps) => ReactElement;
+
+export interface SettingsSectionProps {
+  title: string;
+  note?: string;
+  children: ReactNode;
+}
+export declare const SettingsSection: (props: SettingsSectionProps) => ReactElement;
+
+export interface SettingRowProps {
+  label: string;
+  hint?: string;
+  children: ReactNode;
+}
+export declare const SettingRow: (props: SettingRowProps) => ReactElement;
+
+export interface NumberSettingRowProps {
+  label: string;
+  hint?: string;
+  value: number;
+  unit?: string;
+  min?: number;
+  max?: number;
+  blank?: number;
+  onSave: (value: number) => Promise<SubmitOutcome>;
+}
+export declare const NumberSettingRow: (props: NumberSettingRowProps) => ReactElement;
+
+export interface SubmitFieldRowProps {
+  label: string;
+  hint?: string;
+  placeholder?: string;
+  action: string;
+  check?: (text: string) => string | undefined;
+  onSubmit: (text: string) => Promise<SubmitOutcome>;
+}
+export declare const SubmitFieldRow: (props: SubmitFieldRowProps) => ReactElement;
+
+export interface CopyFieldProps {
+  label: string;
+  value: string;
+}
+export declare const CopyField: (props: CopyFieldProps) => ReactElement;
+
+export interface TypeToConfirmProps {
+  title: string;
+  children: ReactNode;
+  phrase: string;
+  phraseKind: string;
+  action: string;
+  onConfirm: () => Promise<SubmitOutcome>;
+}
+export declare const TypeToConfirm: (props: TypeToConfirmProps) => ReactElement;
+
+export interface PageStatusProps {
+  status: { readonly kind: "loading"; readonly what: string; } | { readonly kind: "slow"; readonly what: string; readonly advice: string; readonly details?: string | undefined; } | { readonly kind: "failed"; readonly what: string; readonly advice: string; readonly details?: string | undefined; readonly onRetry?: (() => void) | undefined; };
+}
+export declare const PageStatus: (props: PageStatusProps) => ReactElement;
+
+export interface ConnectionBarProps {
+  notice: null | ConnectionNotice;
+}
+export declare const ConnectionBar: (props: ConnectionBarProps) => ReactElement;
+
+export interface ConfirmListDialogProps {
+  open: boolean;
+  title: string;
+  note?: string;
+  groups: { title: string; lines: string[] }[];
+  action: string;
+  cancel?: string;
+  onClose: () => void;
+  onConfirm: () => Promise<SubmitOutcome>;
+}
+export declare const ConfirmListDialog: (props: ConfirmListDialogProps) => ReactElement;
+
+export interface FormDialogProps {
+  open: boolean;
+  title: string;
+  subtitle?: string;
+  fields: R & StartsOnOwnOption<R>;
+  note?: string | (draft: FormDraft<R>) => string;
+  check?: (values: FormValues<R>) => string | undefined;
+  action: string;
+  waitingFor?: string;
+  fixes?: readonly FormFix[];
+  elsewhere?: FormFix;
+  cancel?: string;
+  onClose: () => void;
+  onSubmit: (values: FormValues<R>) => Promise<SubmitOutcome>;
+}
+export declare const FormDialog: (props: FormDialogProps) => ReactElement;
+
+export interface NameDialogProps {
+  open: boolean;
+  title: string;
+  note?: string;
+  fieldLabel: string;
+  proposed?: string;
+  placeholder?: string;
+  action: string;
+  waitingFor?: string;
+  onClose: () => void;
+  onSubmit: (name: string) => Promise<SubmitOutcome>;
+}
+export declare const NameDialog: (props: NameDialogProps) => ReactElement;
+
+export interface AccountSectionProps {
+  title?: string;
+  account: null | HeldAccount;
+  kinds: { id: string; label: string }[];
+  balanceNote?: string;
+  onSave: (draft: AccountDraft) => Promise<SubmitOutcome>;
+  onDelete: () => Promise<SubmitOutcome>;
+}
+export declare const AccountSection: (props: AccountSectionProps) => ReactElement;
+
+export interface BalanceEditRowProps {
+  label: string;
+  onFile: null | DatedBalance;
+  today: string;
+  statement: string;
+  offer?: BalanceOffer;
+  onSave: (balance: DatedBalance) => Promise<SubmitOutcome>;
+}
+export declare const BalanceEditRow: (props: BalanceEditRowProps) => ReactElement;
 
 export interface LiveHeartbeatTraceProps {
   lastHeartbeatAt: null | number | Date;
@@ -2268,7 +2556,7 @@ export interface ChartTooltipProps {
 export declare const ChartTooltip: (props: ChartTooltipProps) => ReactElement;
 
 export interface ShapeGlyphProps {
-  descriptor: { color: string; shape: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; size?: number };
+  descriptor: { color: string; shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; size?: number };
   cx: number;
   cy: number;
   size?: number;
@@ -2432,12 +2720,12 @@ export declare const SparseTimelineBar: (props: SparseTimelineBarProps) => React
 
 export interface WarningPinMarkersProps {
   onClick?: (event: MouseEvent) => void;
+  onDelete?: (item: Pin, event: MouseEvent) => void;
   data: { id: string & { readonly __brand: "SlotId"; }; x: number; y?: number; descriptor: Descriptor }[];
   emphasizedIds?: ReadonlySet<Id>;
   onHover?: (item: Pin | null, event: PointerEvent) => void;
   selectedId?: null | string & { readonly __brand: "SlotId"; };
   lane?: "plot-data" | "annotation";
-  onDelete?: (item: Pin, event: MouseEvent) => void;
   renderPin?: (pin: Pin, renderCtx: PinMarkersRenderContext) => Element;
   emphasizeNearestX?: boolean;
   emphasisScale?: number;
@@ -2650,7 +2938,7 @@ export declare const RecentStarredSidebar: (props: RecentStarredSidebarProps) =>
 export interface CellProps {
   align?: "right" | "center" | "left";
   color?: string;
-  weight?: "normal" | "medium" | "semibold";
+  weight?: "medium" | "normal" | "semibold";
   as?: "td" | "th";
   title?: string;
   className?: string;
@@ -2736,6 +3024,7 @@ export interface DefaultButtonProps {
   once?: boolean;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  hit?: boolean;
   disabled?: boolean;
 }
 export declare const DefaultButton: (props: DefaultButtonProps) => ReactElement;
@@ -2763,6 +3052,9 @@ export declare const TextButton: (props: TextButtonProps) => ReactElement;
 
 export type IconOnlyButtonProps = DefaultButtonProps;
 export declare const IconOnlyButton: (props: IconOnlyButtonProps) => ReactElement;
+
+export type BarIconButtonProps = DefaultButtonProps;
+export declare const BarIconButton: (props: BarIconButtonProps) => ReactElement;
 
 export type SmallPrimaryButtonProps = DefaultButtonProps;
 export declare const SmallPrimaryButton: (props: SmallPrimaryButtonProps) => ReactElement;
@@ -2796,6 +3088,15 @@ export declare const LargePrimaryButton: (props: LargePrimaryButtonProps) => Rea
 
 export type PressableLabelButtonProps = DefaultButtonProps;
 export declare const PressableLabelButton: (props: PressableLabelButtonProps) => ReactElement;
+
+export type RowNameButtonProps = DefaultButtonProps;
+export declare const RowNameButton: (props: RowNameButtonProps) => ReactElement;
+
+export type NameButtonProps = DefaultButtonProps;
+export declare const NameButton: (props: NameButtonProps) => ReactElement;
+
+export type RoundDisclosureButtonProps = DefaultButtonProps;
+export declare const RoundDisclosureButton: (props: RoundDisclosureButtonProps) => ReactElement;
 
 export type GlyphSlotGhostButtonProps = DefaultButtonProps;
 export declare const GlyphSlotGhostButton: (props: GlyphSlotGhostButtonProps) => ReactElement;
@@ -2853,7 +3154,7 @@ export interface HotkeyButtonProps {
   hotkeyRank?: "step" | "modal" | "page";
   disabledReason?: string;
   hotkey?: string;
-  icon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  icon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   onTrigger?: (e: MouseEvent | KeyboardEvent) => void;
   armed?: boolean;
   once?: boolean;
@@ -2873,6 +3174,7 @@ export interface HotkeyButtonProps {
   onAction?: () => unknown;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  hit?: boolean;
   disabled?: boolean;
 }
 export declare const HotkeyButton: (props: HotkeyButtonProps) => ReactElement;
@@ -2893,12 +3195,13 @@ export interface HotkeyDefaultButtonProps {
   once?: boolean;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  hit?: boolean;
   disabled?: boolean;
   hotkeys?: readonly string[];
   hotkeyRank?: "step" | "modal" | "page";
   disabledReason?: string;
   hotkey?: string;
-  icon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  icon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   onTrigger?: (e: MouseEvent | KeyboardEvent) => void;
   armed?: boolean;
 }
@@ -2926,7 +3229,7 @@ export type HotkeySmallButtonProps = HotkeyDefaultButtonProps;
 export declare const HotkeySmallButton: (props: HotkeySmallButtonProps) => ReactElement;
 
 export interface FabProps {
-  icon: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  icon: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   label: string;
   disabled?: boolean;
   title?: string;
@@ -3004,8 +3307,12 @@ export interface EntityCardProps {
   progress?: ReactNode;
   counts?: ReactNode;
   selected?: boolean;
+  muted?: boolean;
+  lit?: boolean;
   onClick?: (event: MouseEvent) => void;
   onRemove?: () => void;
+  drag?: DragSource;
+  drop?: DropTarget;
   className?: string;
 }
 export declare const EntityCard: (props: EntityCardProps) => ReactElement;
@@ -3210,6 +3517,7 @@ export interface EmptyStateProps {
   id?: string;
   style?: CSSProperties;
   onClick?: (event: MouseEvent) => void;
+  actions?: readonly [EmptyStateAction, (EmptyStateAction | undefined)?];
   icon?: ReactNode;
   message?: string;
 }
@@ -3267,7 +3575,7 @@ export type DoneCheckboxProps = SmallCheckboxProps;
 export declare const DoneCheckbox: (props: DoneCheckboxProps) => ReactElement;
 
 export interface IconProps {
-  name: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  name: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   variant?: "outline" | "solid";
   size?: "sm" | "md" | "xs" | "lg" | "xl";
   flipped?: boolean;
@@ -3287,10 +3595,23 @@ export interface InlineMetaIconProps {
   id?: string;
   style?: CSSProperties;
   onClick?: (event: MouseEvent) => void;
-  name: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  name: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   flipped?: boolean;
 }
 export declare const InlineMetaIcon: (props: InlineMetaIconProps) => ReactElement;
+
+export interface SmallIconProps {
+  variant?: "outline" | "solid";
+  title?: string;
+  children?: ReactNode;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  onClick?: (event: MouseEvent) => void;
+  name: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  flipped?: boolean;
+}
+export declare const SmallIcon: (props: SmallIconProps) => ReactElement;
 
 export interface ThemedInputProps {
   label?: string;
@@ -3307,7 +3628,7 @@ export declare const ThemedInput: (props: ThemedInputProps) => ReactElement;
 
 export interface NameInputProps {
   label?: string;
-  look?: "dial-name" | "dial-name-strong";
+  look?: "dial-name" | "dial-name-strong" | "row-name";
   autoSelect?: boolean;
   title?: string;
   children?: ReactNode;
@@ -3448,6 +3769,7 @@ export interface SmallSegmentedControlProps {
   style?: CSSProperties;
   onClick?: (event: MouseEvent) => void;
   value: string;
+  stacked?: boolean;
   onRemove?: (value: string) => void;
   disabled?: boolean;
   options: ({ value: string; label?: ReactNode; group?: string; color?: "default" | "warning" | "success" | "danger" | "primary"; disabled?: boolean; removable?: boolean })[];
@@ -3462,6 +3784,7 @@ export interface SegmentedControlProps {
   color?: "default" | "warning" | "success" | "danger" | "primary";
   disabled?: boolean;
   size?: "sm" | "md" | "xs";
+  stacked?: boolean;
   onRemove?: (value: string) => void;
   title?: string;
   children?: ReactNode;
@@ -3782,6 +4105,9 @@ export interface FilterableTableProps {
   onRowClick?: (row: T, index: number) => void;
   onRowHover?: (row: T | null, index: number) => void;
   emptyMessage?: string;
+  rowDrag?: (row: T) => DragSource | undefined;
+  rowDrop?: (row: T) => DropTarget | undefined;
+  headerAction?: ReactNode;
   rowActions?: (row: T, rowIndex: number) => Element;
   spanRow?: (row: T, rowIndex: number) => TableRowSpan | null;
   sort?: null | TableSort;
@@ -3818,6 +4144,9 @@ export interface SectionTableProps {
   onRowClick?: (row: T, index: number) => void;
   onRowHover?: (row: T | null, index: number) => void;
   emptyMessage?: string;
+  rowDrag?: (row: T) => DragSource | undefined;
+  rowDrop?: (row: T) => DropTarget | undefined;
+  headerAction?: ReactNode;
   rowActions?: (row: T, rowIndex: number) => Element;
   spanRow?: (row: T, rowIndex: number) => TableRowSpan | null;
   sort?: null | TableSort;
@@ -3865,6 +4194,9 @@ export interface BaseTableProps {
   onRowClick?: (row: T, index: number) => void;
   onRowHover?: (row: T | null, index: number) => void;
   emptyMessage?: string;
+  rowDrag?: (row: T) => DragSource | undefined;
+  rowDrop?: (row: T) => DropTarget | undefined;
+  headerAction?: ReactNode;
   rowActions?: (row: T, rowIndex: number) => Element;
   spanRow?: (row: T, rowIndex: number) => TableRowSpan | null;
   sort?: null | TableSort;
@@ -4008,6 +4340,9 @@ export declare const DataTableContainer: (props: DataTableContainerProps) => Rea
 export type CompactTableProps = BaseTableProps;
 export declare const CompactTable: (props: CompactTableProps) => ReactElement;
 
+export type DenseTableProps = BaseTableProps;
+export declare const DenseTable: (props: DenseTableProps) => ReactElement;
+
 export type CompactLabelTableProps = BaseTableProps;
 export declare const CompactLabelTable: (props: CompactLabelTableProps) => ReactElement;
 
@@ -4028,6 +4363,9 @@ export interface TreeTableProps {
   getRowLabel: (row: T) => string;
   expanded: ReadonlySet<string>;
   onToggle: (id: string) => void;
+  add?: ListAdd;
+  rowDrag?: (row: T) => DragSource | undefined;
+  rowDrop?: (row: T) => DropTarget | undefined;
   selection?: TreeTableSelection;
   onRowHover?: (row: T | null) => void;
   highlighted?: (row: T) => boolean;
@@ -4177,6 +4515,9 @@ export declare const DecoratedPanel: (props: DecoratedPanelProps) => ReactElemen
 export type SimplePanelProps = InfoPanelProps;
 export declare const SimplePanel: (props: SimplePanelProps) => ReactElement;
 
+export type FillSimplePanelProps = InfoPanelProps;
+export declare const FillSimplePanel: (props: FillSimplePanelProps) => ReactElement;
+
 export type SpaciousPanelProps = InfoPanelProps;
 export declare const SpaciousPanel: (props: SpaciousPanelProps) => ReactElement;
 
@@ -4207,11 +4548,17 @@ export declare const DashedDivider: (props: DashedDividerProps) => ReactElement;
 export type VerticalDividerProps = HUDButtonGroupProps;
 export declare const VerticalDivider: (props: VerticalDividerProps) => ReactElement;
 
+export type FlushDividerProps = HUDButtonGroupProps;
+export declare const FlushDivider: (props: FlushDividerProps) => ReactElement;
+
 export type PageProps = HUDPageProps;
 export declare const Page: (props: PageProps) => ReactElement;
 
 export type ModalProps = HUDModalProps;
 export declare const Modal: (props: ModalProps) => ReactElement;
+
+export type SmallModalProps = HUDModalProps;
+export declare const SmallModal: (props: SmallModalProps) => ReactElement;
 
 export type LargeModalProps = HUDModalProps;
 export declare const LargeModal: (props: LargeModalProps) => ReactElement;
@@ -4224,6 +4571,12 @@ export declare const ConfirmationModal: (props: ConfirmationModalProps) => React
 
 export type DangerConfirmationModalProps = HUDConfirmationModalProps;
 export declare const DangerConfirmationModal: (props: DangerConfirmationModalProps) => ReactElement;
+
+export type SmallDangerConfirmationModalProps = HUDConfirmationModalProps;
+export declare const SmallDangerConfirmationModal: (props: SmallDangerConfirmationModalProps) => ReactElement;
+
+export type SmallConfirmationModalProps = HUDConfirmationModalProps;
+export declare const SmallConfirmationModal: (props: SmallConfirmationModalProps) => ReactElement;
 
 export type PrimaryConfirmationModalProps = HUDConfirmationModalProps;
 export declare const PrimaryConfirmationModal: (props: PrimaryConfirmationModalProps) => ReactElement;
@@ -4305,9 +4658,9 @@ export interface PopoverMenuProps {
   onSelect: (id: Id) => void;
   align?: "right" | "left";
   size?: "sm" | "md";
-  caretIcon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  caretIcon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   triggerLabel?: string;
-  triggerStyle?: "button" | "outlined" | "nav";
+  triggerStyle?: "row" | "button" | "outlined" | "nav" | "bar";
   triggerActive?: boolean;
 }
 export declare const PopoverMenu: (props: PopoverMenuProps) => ReactElement;
@@ -4318,19 +4671,29 @@ export interface RightPopoverMenuProps {
   onSelect: (id: Id) => void;
   items: [PopoverMenuItem<Id>, ...PopoverMenuItem<Id>[]];
   trigger: ReactNode;
-  caretIcon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  caretIcon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   triggerLabel?: string;
-  triggerStyle?: "button" | "outlined" | "nav";
+  triggerStyle?: "row" | "button" | "outlined" | "nav" | "bar";
   triggerActive?: boolean;
 }
 export declare const RightPopoverMenu: (props: RightPopoverMenuProps) => ReactElement;
+
+export interface RowPopoverMenuProps {
+  header?: ReactNode;
+  footer?: ReactNode;
+  onSelect: (id: Id) => void;
+  items: [PopoverMenuItem<Id>, ...PopoverMenuItem<Id>[]];
+  trigger: ReactNode;
+  triggerLabel?: string;
+}
+export declare const RowPopoverMenu: (props: RowPopoverMenuProps) => ReactElement;
 
 export interface SubHeaderMenuProps {
   header?: ReactNode;
   footer?: ReactNode;
   onSelect: (id: Id) => void;
   items: [PopoverMenuItem<Id>, ...PopoverMenuItem<Id>[]];
-  caretIcon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  caretIcon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   triggerLabel?: string;
   label: string;
 }
@@ -4341,6 +4704,7 @@ export interface NotificationCenterProps {
   badgeCount?: number;
   busy?: boolean;
   open?: boolean;
+  arriving?: boolean;
   onOpenChange?: (open: boolean) => void;
   onAction?: (item: NotificationItem) => void;
   emptyLabel?: string;
@@ -4600,7 +4964,7 @@ export interface DropdownFitLabelProps {
 export declare const DropdownFitLabel: (props: DropdownFitLabelProps) => ReactElement;
 
 export interface DropdownProps {
-  items: ({ id: string; label: string; color?: string; shape?: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
+  items: ({ id: string; label: string; color?: string; shape?: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
   value?: string;
   onChange: (id: string) => void;
   placeholder?: string;
@@ -4621,7 +4985,7 @@ export interface InlineSubtleDropdownProps {
   onChange: (id: string) => void;
   value?: string;
   placeholder?: string;
-  items: ({ id: string; label: string; color?: string; shape?: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
+  items: ({ id: string; label: string; color?: string; shape?: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
   trigger?: (state: DropdownTriggerState) => Element;
   onDisabledSelect?: (item: DropdownItem) => void;
   itemAction?: (props: DropdownItemActionProps) => Element;
@@ -4642,11 +5006,11 @@ export interface ScenarioComboBoxProps {
   size?: "title" | "md";
   onReset: () => void;
   onSelect: (id: string) => void;
-  selectedId: string;
-  onDelete: (id: string) => void;
-  items: ({ id: string; label: string; color?: string; shape?: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
-  view: { dirty: boolean; canSave: boolean; canReset: boolean; canCreate: boolean; deletableIds: string[]; widthCh: number; selectedLabel: string; none: boolean; canRename: boolean };
   onSave: () => unknown;
+  onDelete: (id: string) => void;
+  selectedId: string;
+  items: ({ id: string; label: string; color?: string; shape?: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
+  view: { dirty: boolean; canSave: boolean; canReset: boolean; canCreate: boolean; deletableIds: string[]; widthCh: number; selectedLabel: string; none: boolean; canRename: boolean };
   onCreate?: () => void;
   onRename?: (name: string) => void;
   hideReference?: boolean;
@@ -4690,11 +5054,20 @@ export interface ResizableContainerProps {
 }
 export declare const ResizableContainer: (props: ResizableContainerProps) => ReactElement;
 
+export interface SpanTooltipProps {
+  children: ReactNode;
+  className?: string;
+  id?: string;
+  disabled?: boolean;
+  content: ReactNode;
+}
+export declare const SpanTooltip: (props: SpanTooltipProps) => ReactElement;
+
 export interface TooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   id?: string;
   disabled?: boolean;
 }
@@ -4704,7 +5077,7 @@ export interface PopoverTooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "map" | "input" | "body" | "circle" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "aside" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "main" | "mark" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   contentClass?: string;
   closeDelay?: number;
   id?: string;
@@ -4759,6 +5132,7 @@ export interface ThemedNumberInputProps {
   min?: number;
   max?: number;
   maxValue?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   step?: number;
   stepFor?: (value: number, direction: 1 | -1) => number;
   size?: "sm" | "md";
@@ -4780,6 +5154,7 @@ export interface SmallThemedNumberInputProps {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   maxValue?: number;
   errorMessage?: string;
@@ -4831,6 +5206,7 @@ export interface CurrencyInputProps {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
@@ -4850,6 +5226,7 @@ export interface CountInput100Props {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
@@ -4875,6 +5252,7 @@ export interface CurrencyInput10KProps {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
@@ -4919,6 +5297,7 @@ export interface CurrencyInputByScaleProps {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
@@ -5260,8 +5639,8 @@ export interface RoleDetailsDialogProps {
   onClose: () => void;
   role: { name: string; min: number; max: number; group: string };
   groups: { id: string; name: string }[];
-  removed: boolean;
   onSave: (role: RoleDetails) => void;
+  removed: boolean;
   focus?: "name" | "max" | "min";
   onToggleRemoved?: () => void;
 }
@@ -5437,6 +5816,7 @@ export interface ScrubChartProps {
   labelGutter?: number;
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
+  hideXLabels?: boolean;
   onChartWidthChange?: (width: number) => void;
   xTickCadence?: "auto" | "none" | "year" | "week" | "month" | "quarter";
   xMaxTicks?: number;
@@ -5480,6 +5860,7 @@ export interface ScrubChartLabelsProps {
   highlightedId?: null | string;
   onHoverLabel?: (id: string | null) => void;
   colorOf?: (id: string) => string | undefined;
+  leaderRoom?: number;
 }
 export declare const ScrubChartLabels: (props: ScrubChartLabelsProps) => ReactElement;
 
@@ -5517,6 +5898,7 @@ export interface CashflowScrubChartProps {
   scrub?: boolean;
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
+  hideXLabels?: boolean;
   highlights?: ScrubChartHighlight[];
   markers?: CashflowChartMarker[];
   onMarkerClick?: (index: number, cell: CashflowCell) => void;
@@ -5551,9 +5933,14 @@ export interface CashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
-  lineTone?: "floor" | "focus" | "context" | "edge";
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
   onEmphasis?: (id: string | null) => void;
   lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
@@ -5561,8 +5948,66 @@ export interface CashflowScrubChartProps {
   showGridlines?: boolean;
   hover?: boolean;
   renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
 }
 export declare const CashflowScrubChart: (props: CashflowScrubChartProps) => ReactElement;
+
+export interface FillCashflowScrubChartProps {
+  yAxisMode?: "auto" | "fixed" | "autoscale";
+  onYAxisModeChange?: (mode: ScrubChartYAxisMode) => void;
+  selected?: number;
+  cells: Cell & { cashflowCents: number; balanceCents: number; }[];
+  onScrub?: (index: number, cell: CashflowCell) => void;
+  scrub?: boolean;
+  plotLock?: PlotLock;
+  highlightXAxis?: boolean;
+  highlights?: ScrubChartHighlight[];
+  markers?: CashflowChartMarker[];
+  onMarkerClick?: (index: number, cell: CashflowCell) => void;
+  horizontalMarkers?: CashflowHorizontalMarker[];
+  centerOn?: null | { index: number; };
+  today?: Date;
+  topAction?: boolean | ScrubChartTopAction;
+  minimized?: boolean;
+  onMinimizedChange?: (minimized: boolean) => void;
+  renderMinimized?: (ctx: ScrubChartMinimizedContext<CashflowCell>) => Element;
+  cellWidth?: number;
+  balanceSeries?: CashflowBalanceSeries[];
+  yMax?: null | number;
+  yMin?: null | number;
+  yPadFraction?: number;
+  yFitDomain?: (from: number, to: number) => [number, number] | null;
+  yFitMargin?: number;
+  yTickCount?: number;
+  yFitBounds?: { series?: ScrubChartYFitBound | undefined; visible?: ScrubChartYFitBound | undefined; };
+  yScaleMode?: "series" | "visible";
+  onYScaleModeChange?: (mode: ScrubChartYScaleMode) => void;
+  onYRangeChange?: (range: ScrubChartYRange) => void;
+  yAxisWidth?: number;
+  balanceLineCells?: CashflowCell[];
+  lineClass?: string;
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
+  lineLabel?: string;
+  emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
+  onEmphasis?: (id: string | null) => void;
+  lineLabelPlacement?: "auto" | "right" | "below" | "body";
+  stripAccent?: string;
+  stripAccentDashed?: boolean;
+  showGridlines?: boolean;
+  hover?: boolean;
+  renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
+}
+export declare const FillCashflowScrubChart: (props: FillCashflowScrubChartProps) => ReactElement;
 
 export interface FramedCashflowScrubChartProps {
   yAxisMode?: "auto" | "fixed" | "autoscale";
@@ -5602,9 +6047,14 @@ export interface FramedCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
-  lineTone?: "floor" | "focus" | "context" | "edge";
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
   onEmphasis?: (id: string | null) => void;
   lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
@@ -5612,6 +6062,9 @@ export interface FramedCashflowScrubChartProps {
   showGridlines?: boolean;
   hover?: boolean;
   renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
 }
 export declare const FramedCashflowScrubChart: (props: FramedCashflowScrubChartProps) => ReactElement;
 
@@ -5655,9 +6108,14 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   onYRangeChange?: (range: ScrubChartYRange) => void;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
-  lineTone?: "floor" | "focus" | "context" | "edge";
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
   onEmphasis?: (id: string | null) => void;
   lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
@@ -5665,8 +6123,14 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   showGridlines?: boolean;
   hover?: boolean;
   renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
 }
 export declare const FixedAxisFramedCashflowScrubChart: (props: FixedAxisFramedCashflowScrubChartProps) => ReactElement;
+
+export type UpperFixedAxisFramedCashflowScrubChartProps = FixedAxisFramedCashflowScrubChartProps;
+export declare const UpperFixedAxisFramedCashflowScrubChart: (props: UpperFixedAxisFramedCashflowScrubChartProps) => ReactElement;
 
 export interface ActualForecastChartProps {
   cells: Cell & { cashflowCents: number; balanceCents: number; }[];
@@ -5905,8 +6369,6 @@ export declare const DismissibleNoticeBanner: (props: DismissibleNoticeBannerPro
 export interface ManagedListSectionProps {
   auth: { getAuth0User: () => Promise<{ sub: string; name: string; email: string; } | null>; logout: () => Promise<void>; getMyIdentities: (allowPopup: boolean) => Promise<AuthIdentity[] | null>; linkAnotherMethod: (targetConnection: string, mergeBeforeLink: (secondaryAccessToken: string) => Promise<void>) => Promise<{ provider: string; connection: string; isSocial: boolean; }[]>; unlinkMethod: (provider: string, secondaryUserId: string) => Promise<AuthIdentity[]>; getUnlinkedSiblingHint: () => Promise<string | null>; connections: () => ConnectionEntry[]; connectionLabel: (connection: string) => string };
   mergeBeforeLink: (secondaryAccessToken: string) => Promise<void>;
-  className?: string;
-  style?: CSSProperties;
 }
 export declare const ManagedListSection: (props: ManagedListSectionProps) => ReactElement;
 
@@ -5944,10 +6406,10 @@ export interface CompletionTimelineProps {
 export declare const CompletionTimeline: (props: CompletionTimelineProps) => ReactElement;
 
 export interface LevelsTimelineProps {
-  levels: { id: string; label: string; value: number; points: CountPoint[] }[];
+  levels: { id: string; label: string; value: number; points: CountPoint[]; colorOf?: string }[];
   transfers?: readonly Transfer[];
   mutations: ({ id: string; at: number | Date; label: string; details?: readonly string[]; dragRange?: readonly [TimeValue | undefined, TimeValue | undefined] })[];
-  domain: { 0: number | Date; 1: number | Date; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<TimeValue>[]): TimeValue[]; (...items: (TimeValue | ConcatArray<TimeValue>)[]): TimeValue[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => TimeValue[]; indexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; every: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => U, thisArg?: any) => U[]; filter: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue[]; }; reduce: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; find: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue | undefined; }; findIndex: (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, TimeValue]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<TimeValue>; includes: (searchElement: TimeValue, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: TimeValue, index: number, array: TimeValue[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => TimeValue | undefined; __@iterator@903: () => ArrayIterator<TimeValue>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  domain: { 0: number | Date; 1: number | Date; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<TimeValue>[]): TimeValue[]; (...items: (TimeValue | ConcatArray<TimeValue>)[]): TimeValue[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => TimeValue[]; indexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; every: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => U, thisArg?: any) => U[]; filter: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue[]; }; reduce: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; find: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue | undefined; }; findIndex: (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, TimeValue]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<TimeValue>; includes: (searchElement: TimeValue, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: TimeValue, index: number, array: TimeValue[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => TimeValue | undefined; __@iterator@905: () => ArrayIterator<TimeValue>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   valueDomain?: readonly [number, number];
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
@@ -5961,16 +6423,21 @@ export interface LevelsTimelineProps {
   formatValue?: (value: number) => string;
   onPick?: (at: TimeValue) => void;
   pickAt?: (raw: number, domain: TimeDomain) => number;
+  railColors?: "series" | "accent";
+  formatFlag?: (at: number) => string;
+  today?: number | Date;
+  todayLabel?: string;
 }
 export declare const LevelsTimeline: (props: LevelsTimelineProps) => ReactElement;
 
 export interface LevelsRailChartProps {
-  domain: { 0: number | Date; 1: number | Date; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<TimeValue>[]): TimeValue[]; (...items: (TimeValue | ConcatArray<TimeValue>)[]): TimeValue[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => TimeValue[]; indexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; every: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => U, thisArg?: any) => U[]; filter: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue[]; }; reduce: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; find: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue | undefined; }; findIndex: (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, TimeValue]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<TimeValue>; includes: (searchElement: TimeValue, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: TimeValue, index: number, array: TimeValue[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => TimeValue | undefined; __@iterator@903: () => ArrayIterator<TimeValue>; __@unscopables@905: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
+  domain: { 0: number | Date; 1: number | Date; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<TimeValue>[]): TimeValue[]; (...items: (TimeValue | ConcatArray<TimeValue>)[]): TimeValue[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => TimeValue[]; indexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: TimeValue, fromIndex?: number | undefined) => number; every: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: TimeValue, index: number, array: readonly TimeValue[]) => U, thisArg?: any) => U[]; filter: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => value is S, thisArg?: any): S[]; (predicate: (value: TimeValue, index: number, array: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue[]; }; reduce: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue): TimeValue; (callbackfn: (previousValue: TimeValue, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => TimeValue, initialValue: TimeValue): TimeValue; <U>(callbackfn: (previousValue: U, currentValue: TimeValue, currentIndex: number, array: readonly TimeValue[]) => U, initialValue: U): U; }; find: { <S extends TimeValue>(predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any): TimeValue | undefined; }; findIndex: (predicate: (value: TimeValue, index: number, obj: readonly TimeValue[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, TimeValue]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<TimeValue>; includes: (searchElement: TimeValue, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: TimeValue, index: number, array: TimeValue[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => TimeValue | undefined; __@iterator@905: () => ArrayIterator<TimeValue>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
+  today?: number | Date;
   emphasis?: null | string;
   onEmphasis?: (id: string | null) => void;
-  levels: { id: string; label: string; value: number; points: CountPoint[] }[];
+  levels: { id: string; label: string; value: number; points: CountPoint[]; colorOf?: string }[];
   transfers?: readonly Transfer[];
   mutations: ({ id: string; at: number | Date; label: string; details?: readonly string[]; dragRange?: readonly [TimeValue | undefined, TimeValue | undefined] })[];
   valueDomain?: readonly [number, number];
@@ -6277,7 +6744,7 @@ export declare const PinnedFillColumn: (props: PinnedFillColumnProps) => ReactEl
 
 export interface StampedRowProps {
   label: string;
-  icon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  icon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   kind?: "active" | "done" | "note" | "started" | "completed";
   t: string | Date;
   timeZone?: string;
@@ -6323,7 +6790,7 @@ export interface ThreeSlotRowProps {
 }
 export declare const ThreeSlotRow: (props: ThreeSlotRowProps) => ReactElement;
 
-export interface UserMenuProps {
+export interface BarUserMenuProps {
   user?: UserMenuUser;
   items?: readonly PopoverMenuItem<string>[];
   onSelect?: (id: string) => void;
@@ -6333,6 +6800,9 @@ export interface UserMenuProps {
   footer?: ReactNode;
   showName?: boolean;
 }
+export declare const BarUserMenu: (props: BarUserMenuProps) => ReactElement;
+
+export type UserMenuProps = BarUserMenuProps;
 export declare const UserMenu: (props: UserMenuProps) => ReactElement;
 
 export interface AppBarProps {
@@ -6473,7 +6943,7 @@ export interface DayOfMonthFieldProps {
 export declare const DayOfMonthField: (props: DayOfMonthFieldProps) => ReactElement;
 
 export interface PickCountPopoverProps {
-  icon: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  icon: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   label: string;
   title?: string;
   total: number;
@@ -6665,6 +7135,9 @@ export interface TabTrayProps {
 }
 export declare const TabTray: (props: TabTrayProps) => ReactElement;
 
+export type SidePanelProps = TabTrayProps;
+export declare const SidePanel: (props: SidePanelProps) => ReactElement;
+
 export interface TrayPinnedBoxProps {
   title?: string;
   children?: ReactNode;
@@ -6675,12 +7148,32 @@ export interface TrayPinnedBoxProps {
 }
 export declare const TrayPinnedBox: (props: TrayPinnedBoxProps) => ReactElement;
 
-export interface TooltipIconButtonProps {
-  icon: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+export interface BarCountButtonProps {
+  icon: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  label: string;
+  count: number;
+  running?: boolean;
+  onClick: (event: MouseEvent) => void;
+}
+export declare const BarCountButton: (props: BarCountButtonProps) => ReactElement;
+
+export interface BarTooltipIconButtonProps {
+  icon: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   label: string;
   onClick: (event: MouseEvent) => void;
   disabled?: boolean;
 }
+export declare const BarTooltipIconButton: (props: BarTooltipIconButtonProps) => ReactElement;
+
+export interface RowDeleteButtonProps {
+  icon?: "minus" | "trash";
+  label: string;
+  onClick: (event: MouseEvent) => void;
+  disabled?: boolean;
+}
+export declare const RowDeleteButton: (props: RowDeleteButtonProps) => ReactElement;
+
+export type TooltipIconButtonProps = BarTooltipIconButtonProps;
 export declare const TooltipIconButton: (props: TooltipIconButtonProps) => ReactElement;
 
 export interface TooltipTableProps {
@@ -6719,6 +7212,9 @@ export interface SlopeTilesPanelProps {
 }
 export declare const SlopeTilesPanel: (props: SlopeTilesPanelProps) => ReactElement;
 
+export type GaugePanelProps = SlopeTilesPanelProps;
+export declare const GaugePanel: (props: GaugePanelProps) => ReactElement;
+
 export interface CardGaugeTilesLayoutProps {
   gauge: ReactNode;
   top: ReactNode;
@@ -6745,21 +7241,409 @@ export interface RolePayRowProps {
   amount: string;
   delta?: string;
   heads: number;
+  savedHeads?: number;
   struck?: boolean;
   offRange?: boolean;
   nameEditor?: ReactNode;
+  badge?: string;
   onMenu?: (id: string) => void;
   onMove?: (value: number) => void;
   onCommit?: (value: number) => void;
   onHeads?: (heads: number) => void;
+  lift?: RoleLiftHandle;
+  drop?: GroupDropHandle;
 }
 export declare const RolePayRow: (props: RolePayRowProps) => ReactElement;
 
 export type GroupPayRowProps = RolePayRowProps;
 export declare const GroupPayRow: (props: GroupPayRowProps) => ReactElement;
 
+export type StackedRolePayRowProps = RolePayRowProps;
+export declare const StackedRolePayRow: (props: StackedRolePayRowProps) => ReactElement;
+
+export type StackedGroupPayRowProps = RolePayRowProps;
+export declare const StackedGroupPayRow: (props: StackedGroupPayRowProps) => ReactElement;
+
 export type PayRowListProps = HUDButtonGroupProps;
 export declare const PayRowList: (props: PayRowListProps) => ReactElement;
 
 export type PayRowIndentProps = HUDButtonGroupProps;
 export declare const PayRowIndent: (props: PayRowIndentProps) => ReactElement;
+
+export interface LaterRolesRowProps {
+  roles: { id: string; name: string; start: string }[];
+  onPick: (id: string) => void;
+}
+export declare const LaterRolesRow: (props: LaterRolesRowProps) => ReactElement;
+
+export interface RowNameFieldProps {
+  name: string;
+  onSave: (name: string) => void;
+  onCancel: () => void;
+}
+export declare const RowNameField: (props: RowNameFieldProps) => ReactElement;
+
+export interface UndoRedoControlProps {
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
+}
+export declare const UndoRedoControl: (props: UndoRedoControlProps) => ReactElement;
+
+export interface PageShortcutsProps {
+  shortcuts: { key: string; label: string; run: () => void; group?: string }[];
+}
+export declare const PageShortcuts: (props: PageShortcutsProps) => ReactElement;
+
+export interface ContractTypeCardProps {
+  id: string;
+  name: string;
+  amountCents: number;
+  savedAmountCents: null | number;
+  days: number;
+  savedDays: null | number;
+  ranges: { amountMaxCents: number; amountStepCents: number; daysMax: number };
+  costPct: number;
+  savedCostPct: number;
+  touched: boolean;
+  warning?: null | ContractTypeWarning;
+  notes?: readonly string[];
+  onName: (name: string) => void;
+  onAmount: (cents: number) => void;
+  onDays: (days: number) => void;
+  onCostPct: (pct: number) => void;
+  onSettled?: () => void;
+  onReset: () => void;
+  onRemove: () => void;
+  onDetails?: () => void;
+}
+export declare const ContractTypeCard: (props: ContractTypeCardProps) => ReactElement;
+
+export interface ContractTypeDialsProps {
+  id: string;
+  fresh?: boolean;
+  amountCents: number;
+  savedAmountCents: null | number;
+  onAmount: (cents: number) => void;
+  days: number;
+  savedDays: null | number;
+  onDays: (days: number) => void;
+  ranges: { amountMaxCents: number; amountStepCents: number; daysMax: number };
+  onSettled?: () => void;
+  costPct?: number;
+  savedCostPct?: number;
+  onCostPct?: (pct: number) => void;
+}
+export declare const ContractTypeDials: (props: ContractTypeDialsProps) => ReactElement;
+
+export type ContractTypeCardRowProps = ExactPlotClipProps;
+export declare const ContractTypeCardRow: (props: ContractTypeCardRowProps) => ReactElement;
+
+export interface NewContractTypeCardProps {
+  name: string;
+  amountCents: number;
+  days: number;
+  ranges: { amountMaxCents: number; amountStepCents: number; daysMax: number };
+  onName: (name: string) => void;
+  onAmount: (cents: number) => void;
+  onDays: (days: number) => void;
+  onSettled?: () => void;
+  onAdd: () => void;
+}
+export declare const NewContractTypeCard: (props: NewContractTypeCardProps) => ReactElement;
+
+export interface RemovedContractTypesCardProps {
+  types: { id: string; name: string }[];
+  onPutBack: (id: string) => void;
+}
+export declare const RemovedContractTypesCard: (props: RemovedContractTypesCardProps) => ReactElement;
+
+export interface AssetCardProps {
+  title: string;
+  titleHint?: string;
+  name: string;
+  inUse: boolean;
+  monthLabel: string;
+  quantity: number;
+  prior: number;
+  priceCents: number;
+  totalOf: (quantity: number) => number | null;
+  format: (cents: number) => string;
+  formatExact?: (cents: number) => string;
+  quantityHint?: string;
+  onInUse: (on: boolean) => void;
+  onQuantity: (quantity: number) => void;
+  details?: ReactNode;
+}
+export declare const AssetCard: (props: AssetCardProps) => ReactElement;
+
+export interface AssetDetailsProps {
+  id: string;
+  name: string;
+  vendor: string;
+  inUse: boolean;
+  monthLabel: string;
+  priceCents: number;
+  quantity: number;
+  totalCents: null | number;
+  format: (cents: number) => string;
+  usedByOptions: { value: string; label?: string }[];
+  usedBy: string[];
+  acquisitions: { value: string; label: string }[];
+  acquisition: string;
+  terms: null | readonly AssetTerm[];
+  monthHint?: string;
+  usedByHint?: string;
+  acquisitionHint?: string;
+  onName: (name: string) => void;
+  onVendor: (vendor: string) => void;
+  onInUse: (on: boolean) => void;
+  onPrice: (cents: number) => void;
+  onQuantity: (quantity: number) => void;
+  onUsedBy: (next: string[]) => void;
+  onAcquisition: (value: string) => void;
+  onTerm: (id: string, value: number) => void;
+  onRemove: () => void;
+}
+export declare const AssetDetails: (props: AssetDetailsProps) => ReactElement;
+
+export interface DivisionCardProps {
+  label: string;
+  mark: { color: string; shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; size?: number };
+  enabled: boolean;
+  focused: boolean;
+  signedOnly: boolean;
+  segmentWords: string;
+  revenueCents: number;
+  expenseCents: number;
+  netCents: number;
+  fixedCents: number;
+  perUnitCents: number;
+  splitHint?: string;
+  format: (cents: number) => string;
+  onFocus: () => void;
+  onEnabled: (on: boolean) => void;
+}
+export declare const DivisionCard: (props: DivisionCardProps) => ReactElement;
+
+export interface ProfitLossBarBaseProps {
+  name: string;
+  mark: { color: string; shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; size?: number };
+  format: (cents: number) => string;
+  enabled: boolean;
+  netHint?: string;
+  revenueHint?: string;
+  expenseHint?: string;
+  width?: number;
+  height?: number;
+  revenueCents: number;
+  expenseCents: number;
+  netCents: number;
+}
+export declare const ProfitLossBarBase: (props: ProfitLossBarBaseProps) => ReactElement;
+
+export interface ProfitLossBarProps {
+  format: (cents: number) => string;
+  name: string;
+  mark: { color: string; shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; size?: number };
+  enabled: boolean;
+  netHint?: string;
+  revenueHint?: string;
+  expenseHint?: string;
+  revenueCents: number;
+  expenseCents: number;
+  netCents: number;
+}
+export declare const ProfitLossBar: (props: ProfitLossBarProps) => ReactElement;
+
+export interface RegionGridProps {
+  side: ReactNode;
+  main: ReactNode;
+  aside?: ReactNode;
+  onArrangement?: (arrangement: RegionArrangement) => void;
+}
+export declare const RegionGrid: (props: RegionGridProps) => ReactElement;
+
+export interface PageShellProps {
+  topBar: ReactNode;
+  controls?: PageControls;
+  children: ReactNode;
+  fixed?: boolean;
+}
+export declare const PageShell: (props: PageShellProps) => ReactElement;
+
+export interface AppTopBarProps {
+  title: ReactNode;
+  switcher?: ReactNode;
+  nav?: ReactNode;
+  beforeActions?: ReactNode;
+  actions?: ReactNode;
+}
+export declare const AppTopBar: (props: AppTopBarProps) => ReactElement;
+
+export interface TimeChartStackProps {
+  charts: { id: string; title: string; body: (lock: PlotLock) => Element; actions?: ReactNode; legend?: ReactNode }[];
+  lock?: PlotLockOptions;
+}
+export declare const TimeChartStack: (props: TimeChartStackProps) => ReactElement;
+
+export interface NavTabsProps {
+  to: "pages" | "panels";
+  items: readonly (PageTab | PageGroup)[] | readonly PanelTab[];
+  current: string;
+  label: string;
+}
+export declare const NavTabs: (props: NavTabsProps) => ReactElement;
+
+export type CompactNavTabsProps = NavTabsProps;
+export declare const CompactNavTabs: (props: CompactNavTabsProps) => ReactElement;
+
+export type CenteredNavTabsProps = NavTabsProps;
+export declare const CenteredNavTabs: (props: CenteredNavTabsProps) => ReactElement;
+
+export interface TopBarActionsProps {
+  notifications?: { onAction?: ((item: NotificationItem) => void) | undefined; items: NotificationItem[]; onOpenChange?: ((open: boolean) => void) | undefined; badgeCount?: number | undefined; onMarkAllRead?: (() => void) | undefined; };
+  mode: "dark" | "light";
+  onModeChange: (mode: ColorMode) => void;
+  onOpenSettings: () => void;
+  user?: UserMenuUser;
+  onSignIn: () => void;
+  onSignOut: () => void;
+}
+export declare const TopBarActions: (props: TopBarActionsProps) => ReactElement;
+
+export interface HorizonPickerProps {
+  value: 91 | 182 | 365 | 730;
+  onChange: (days: HorizonDays) => void;
+  onHoverChange?: (hovered: boolean) => void;
+}
+export declare const HorizonPicker: (props: HorizonPickerProps) => ReactElement;
+
+export interface DropdownHorizonPickerProps {
+  onChange: (days: HorizonDays) => void;
+  value: 91 | 182 | 365 | 730;
+}
+export declare const DropdownHorizonPicker: (props: DropdownHorizonPickerProps) => ReactElement;
+
+export interface HorizonRangePickerProps {
+  start: Date;
+  onHoverChange?: (hovered: boolean) => void;
+  value: 91 | 182 | 365 | 730;
+  onChange: (days: HorizonDays) => void;
+}
+export declare const HorizonRangePicker: (props: HorizonRangePickerProps) => ReactElement;
+
+export interface CashflowChartCardProps {
+  selected?: number;
+  cells: Cell & { cashflowCents: number; balanceCents: number; }[];
+  onScrub?: (index: number, cell: CashflowCell) => void;
+  plotLock?: PlotLock;
+  highlightXAxis?: boolean;
+  highlights?: ScrubChartHighlight[];
+  markers?: CashflowChartMarker[];
+  onMarkerClick?: (index: number, cell: CashflowCell) => void;
+  horizontalMarkers?: CashflowHorizontalMarker[];
+  centerOn?: null | { index: number; };
+  today?: Date;
+  balanceSeries?: CashflowBalanceSeries[];
+  balanceLineCells?: CashflowCell[];
+  lineClass?: string;
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
+  lineLabel?: string;
+  emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
+  onEmphasis?: (id: string | null) => void;
+  lineLabelPlacement?: "auto" | "right" | "below" | "body";
+  stripAccent?: string;
+  stripAccentDashed?: boolean;
+  renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
+  subject?: string;
+  datasetId?: string;
+  lower?: StackedLower;
+}
+export declare const CashflowChartCard: (props: CashflowChartCardProps) => ReactElement;
+
+export interface PickerProps {
+  label: string;
+  options: ({ id: Id; label: string; mark?: { color: string; shape?: Shape | undefined; }; refused?: string })[];
+  picked: null | Id;
+  onPick: (id: Id) => void;
+  placeholder?: string;
+  footer?: ReactNode;
+  rowAction?: (props: { option: PickerOption<Id>; }) => Element;
+}
+export declare const Picker: (props: PickerProps) => ReactElement;
+
+export interface IsoDateRangeProps {
+  start: Date;
+  end: Date;
+}
+export declare const IsoDateRange: (props: IsoDateRangeProps) => ReactElement;
+
+export type ShortDateRangeProps = IsoDateRangeProps;
+export declare const ShortDateRange: (props: ShortDateRangeProps) => ReactElement;
+
+export interface ListHeaderProps {
+  label: string;
+  add?: ListAdd;
+}
+export declare const ListHeader: (props: ListHeaderProps) => ReactElement;
+
+export interface AlsoHereProps {
+  others: { id: string; name: string }[];
+}
+export declare const AlsoHere: (props: AlsoHereProps) => ReactElement;
+
+export interface AssemblyTreeProps {
+  label: string;
+  rows: { id: string; name: string; color?: string; selected?: boolean; note?: string; actions: AssemblyActions; onPress?: () => void; drag?: DragSource; drop?: DropTarget; parts?: readonly AssemblyRow[] }[];
+  add?: ListAdd;
+  expanded: ReadonlySet<string>;
+  onToggle: (id: string) => void;
+  emptyMessage?: string;
+}
+export declare const AssemblyTree: (props: AssemblyTreeProps) => ReactElement;
+
+export interface NamedPairProps {
+  chosen: readonly [] | readonly [primary: NamedItem] | readonly [primary: NamedItem, secondary: NamedItem];
+  emptyLabel: string;
+  onRename: (id: string, name: string) => void;
+  status?: string;
+  save?: { readonly waiting: boolean; readonly onSave: () => void; };
+  undo: { canUndo: boolean; onUndo: () => void };
+}
+export declare const NamedPair: (props: NamedPairProps) => ReactElement;
+
+export interface OutcomeCardsProps {
+  outcomes: (OutcomeFigures | OutcomeFailed | OutcomeLoading)[];
+  onPress: (id: string) => void;
+  onHover?: (id: string | null) => void;
+  litId?: null | string;
+}
+export declare const OutcomeCards: (props: OutcomeCardsProps) => ReactElement;
+
+export interface ChoiceCardsProps {
+  groups: { id: string; label: string; choices: Choice[] }[];
+  onPress: (id: string) => void;
+}
+export declare const ChoiceCards: (props: ChoiceCardsProps) => ReactElement;
+
+export interface CashflowCompareCardProps {
+  days: { start: Date; end: Date; label?: string }[];
+  shown: { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
+  litId?: null | string;
+  onLit?: (id: string | null) => void;
+  lower?: { title: Element; actions?: Element; readout?: StackedReadout | undefined; legend?: Element; yAxis?: ChartYAxisControl | undefined; body: Element; };
+  goalCents?: number;
+  startingBalanceCents?: number;
+  floorCents?: number;
+}
+export declare const CashflowCompareCard: (props: CashflowCompareCardProps) => ReactElement;

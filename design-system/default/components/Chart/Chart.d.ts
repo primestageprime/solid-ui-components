@@ -257,7 +257,7 @@ export interface ChartTooltipProps {
 export declare const ChartTooltip: (props: ChartTooltipProps) => ReactElement;
 
 export interface ShapeGlyphProps {
-  descriptor: { color: string; shape: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; size?: number };
+  descriptor: { color: string; shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; size?: number };
   cx: number;
   cy: number;
   size?: number;
@@ -421,12 +421,12 @@ export declare const SparseTimelineBar: (props: SparseTimelineBarProps) => React
 
 export interface WarningPinMarkersProps {
   onClick?: (event: MouseEvent) => void;
+  onDelete?: (item: Pin, event: MouseEvent) => void;
   data: { id: string & { readonly __brand: "SlotId"; }; x: number; y?: number; descriptor: Descriptor }[];
   emphasizedIds?: ReadonlySet<Id>;
   onHover?: (item: Pin | null, event: PointerEvent) => void;
   selectedId?: null | string & { readonly __brand: "SlotId"; };
   lane?: "plot-data" | "annotation";
-  onDelete?: (item: Pin, event: MouseEvent) => void;
   renderPin?: (pin: Pin, renderCtx: PinMarkersRenderContext) => Element;
   emphasizeNearestX?: boolean;
   emphasisScale?: number;

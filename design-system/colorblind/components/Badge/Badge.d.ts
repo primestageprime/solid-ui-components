@@ -8,7 +8,7 @@ export interface CountChipProps {
   active?: boolean;
   grouped?: boolean;
   locale?: string;
-  icon?: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  icon?: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   title?: string;
   className?: string;
   id?: string;
@@ -54,7 +54,7 @@ export declare const ScenarioDot: (props: ScenarioDotProps) => ReactElement;
 
 export interface ScenarioGlyphProps {
   color: string;
-  shape: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
+  shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
   filled?: boolean;
   size?: number;
   title?: string;
@@ -68,7 +68,7 @@ export declare const ScenarioGlyph: (props: ScenarioGlyphProps) => ReactElement;
 
 export interface ScenarioBadgeProps {
   color: string;
-  shape: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
+  shape: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
   label: string;
 }
 export declare const ScenarioBadge: (props: ScenarioBadgeProps) => ReactElement;

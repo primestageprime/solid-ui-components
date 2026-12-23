@@ -26,6 +26,17 @@ export interface ProportionalItemProps {
 }
 export declare const ProportionalItem: (props: ProportionalItemProps) => ReactElement;
 
+export interface UnclippedProportionalItemProps {
+  title?: string;
+  children?: ReactNode;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  onClick?: (event: MouseEvent) => void;
+  weight?: number;
+}
+export declare const UnclippedProportionalItem: (props: UnclippedProportionalItemProps) => ReactElement;
+
 export interface MatchedWidthItemProps {
   width: number;
   weight?: number;
@@ -111,7 +122,7 @@ export declare const AppShell: (props: AppShellProps) => ReactElement;
 
 export interface AppMainProps {
   padded?: boolean;
-  flushTop?: boolean;
+  belowSubHeader?: boolean;
   title?: string;
   className?: string;
   id?: string;
@@ -322,6 +333,27 @@ export declare const MdRegion: (props: MdRegionProps) => ReactElement;
 export type LgRegionProps = ColumnProps;
 export declare const LgRegion: (props: LgRegionProps) => ReactElement;
 
+export type SmEmptyFrameProps = ColumnProps;
+export declare const SmEmptyFrame: (props: SmEmptyFrameProps) => ReactElement;
+
+export type MdEmptyFrameProps = ColumnProps;
+export declare const MdEmptyFrame: (props: MdEmptyFrameProps) => ReactElement;
+
+export type LgEmptyFrameProps = ColumnProps;
+export declare const LgEmptyFrame: (props: LgEmptyFrameProps) => ReactElement;
+
+export type SmEmptyRoomProps = ColumnProps;
+export declare const SmEmptyRoom: (props: SmEmptyRoomProps) => ReactElement;
+
+export type MdEmptyRoomProps = ColumnProps;
+export declare const MdEmptyRoom: (props: MdEmptyRoomProps) => ReactElement;
+
+export type LgEmptyRoomProps = ColumnProps;
+export declare const LgEmptyRoom: (props: LgEmptyRoomProps) => ReactElement;
+
+export type CenteredTightStackProps = ColumnProps;
+export declare const CenteredTightStack: (props: CenteredTightStackProps) => ReactElement;
+
 export type SpreadRowProps = StripNameRowProps;
 export declare const SpreadRow: (props: SpreadRowProps) => ReactElement;
 
@@ -339,6 +371,9 @@ export declare const ClusterRow: (props: ClusterRowProps) => ReactElement;
 
 export type LooseClusterRowProps = StripNameRowProps;
 export declare const LooseClusterRow: (props: LooseClusterRowProps) => ReactElement;
+
+export type CenteredClusterRowProps = StripNameRowProps;
+export declare const CenteredClusterRow: (props: CenteredClusterRowProps) => ReactElement;
 
 export type SpacedClusterRowProps = StripNameRowProps;
 export declare const SpacedClusterRow: (props: SpacedClusterRowProps) => ReactElement;
@@ -414,6 +449,9 @@ export declare const ActionSlot: (props: ActionSlotProps) => ReactElement;
 
 export type GrowBoxProps = ColumnProps;
 export declare const GrowBox: (props: GrowBoxProps) => ReactElement;
+
+export type BarNavBoxProps = ColumnProps;
+export declare const BarNavBox: (props: BarNavBoxProps) => ReactElement;
 
 export type FadedBoxProps = ColumnProps;
 export declare const FadedBox: (props: FadedBoxProps) => ReactElement;
@@ -604,6 +642,21 @@ export declare const FullRowCell: (props: FullRowCellProps) => ReactElement;
 export type EndClusterRowProps = StripNameRowProps;
 export declare const EndClusterRow: (props: EndClusterRowProps) => ReactElement;
 
+export type DialogReasonBoxProps = ColumnProps;
+export declare const DialogReasonBox: (props: DialogReasonBoxProps) => ReactElement;
+
+export type DialogNoteBoxProps = ColumnProps;
+export declare const DialogNoteBox: (props: DialogNoteBoxProps) => ReactElement;
+
+export type DialogFixRowProps = StripNameRowProps;
+export declare const DialogFixRow: (props: DialogFixRowProps) => ReactElement;
+
+export type EndSpacedClusterRowProps = StripNameRowProps;
+export declare const EndSpacedClusterRow: (props: EndSpacedClusterRowProps) => ReactElement;
+
+export type HugClusterRowProps = StripNameRowProps;
+export declare const HugClusterRow: (props: HugClusterRowProps) => ReactElement;
+
 export type FlagLineRowProps = StripNameRowProps;
 export declare const FlagLineRow: (props: FlagLineRowProps) => ReactElement;
 
@@ -612,3 +665,51 @@ export declare const BreakdownRowGrid: (props: BreakdownRowGridProps) => ReactEl
 
 export type BreakdownLinesStackProps = ColumnProps;
 export declare const BreakdownLinesStack: (props: BreakdownLinesStackProps) => ReactElement;
+
+export type FieldWrapRowProps = StripNameRowProps;
+export declare const FieldWrapRow: (props: FieldWrapRowProps) => ReactElement;
+
+export type WidthKeeperBoxProps = ColumnProps;
+export declare const WidthKeeperBox: (props: WidthKeeperBoxProps) => ReactElement;
+
+export type UnseenSizerBoxProps = ColumnProps;
+export declare const UnseenSizerBox: (props: UnseenSizerBoxProps) => ReactElement;
+
+export type SettingWrapRowProps = StripNameRowProps;
+export declare const SettingWrapRow: (props: SettingWrapRowProps) => ReactElement;
+
+export type SettingLabelBoxProps = ColumnProps;
+export declare const SettingLabelBox: (props: SettingLabelBoxProps) => ReactElement;
+
+export type SettingControlRowProps = StripNameRowProps;
+export declare const SettingControlRow: (props: SettingControlRowProps) => ReactElement;
+
+export type SettingFieldBoxProps = ColumnProps;
+export declare const SettingFieldBox: (props: SettingFieldBoxProps) => ReactElement;
+
+export type SettingsStackProps = ColumnProps;
+export declare const SettingsStack: (props: SettingsStackProps) => ReactElement;
+
+export type SettingsPageStackProps = ColumnProps;
+export declare const SettingsPageStack: (props: SettingsPageStackProps) => ReactElement;
+
+export type PageStatusStackProps = ColumnProps;
+export declare const PageStatusStack: (props: PageStatusStackProps) => ReactElement;
+
+export type PageStatusRoomProps = ColumnProps;
+export declare const PageStatusRoom: (props: PageStatusRoomProps) => ReactElement;
+
+export type PageStatusDetailBoxProps = ColumnProps;
+export declare const PageStatusDetailBox: (props: PageStatusDetailBoxProps) => ReactElement;
+
+export type WindowFootBoxProps = ColumnProps;
+export declare const WindowFootBox: (props: WindowFootBoxProps) => ReactElement;
+
+export type WindowFootRowProps = StripNameRowProps;
+export declare const WindowFootRow: (props: WindowFootRowProps) => ReactElement;
+
+export type DialogFootStackProps = ColumnProps;
+export declare const DialogFootStack: (props: DialogFootStackProps) => ReactElement;
+
+export type FieldMessageBoxProps = ColumnProps;
+export declare const FieldMessageBox: (props: FieldMessageBoxProps) => ReactElement;

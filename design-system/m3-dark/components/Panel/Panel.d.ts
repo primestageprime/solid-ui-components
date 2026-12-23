@@ -35,5 +35,8 @@ export declare const DecoratedPanel: (props: DecoratedPanelProps) => ReactElemen
 export type SimplePanelProps = InfoPanelProps;
 export declare const SimplePanel: (props: SimplePanelProps) => ReactElement;
 
+export type FillSimplePanelProps = InfoPanelProps;
+export declare const FillSimplePanel: (props: FillSimplePanelProps) => ReactElement;
+
 export type SpaciousPanelProps = InfoPanelProps;
 export declare const SpaciousPanel: (props: SpaciousPanelProps) => ReactElement;

@@ -7,8 +7,8 @@ export interface RoleDetailsDialogProps {
   onClose: () => void;
   role: { name: string; min: number; max: number; group: string };
   groups: { id: string; name: string }[];
-  removed: boolean;
   onSave: (role: RoleDetails) => void;
+  removed: boolean;
   focus?: "name" | "max" | "min";
   onToggleRemoved?: () => void;
 }

@@ -22,7 +22,8 @@ export interface HUDConfirmationModalProps {
   title: string;
   subtitle?: string;
   children?: ReactNode;
-  onConfirm: () => void;
+  onConfirm: () => unknown;
+  alternatives?: readonly ConfirmationAlternative[];
   description?: string;
   confirmLabel?: string;
   loadingLabel?: string;
@@ -35,6 +36,9 @@ export declare const HUDConfirmationModal: (props: HUDConfirmationModalProps) =>
 export type ModalProps = HUDModalProps;
 export declare const Modal: (props: ModalProps) => ReactElement;
 
+export type SmallModalProps = HUDModalProps;
+export declare const SmallModal: (props: SmallModalProps) => ReactElement;
+
 export type LargeModalProps = HUDModalProps;
 export declare const LargeModal: (props: LargeModalProps) => ReactElement;
 
@@ -46,6 +50,12 @@ export declare const ConfirmationModal: (props: ConfirmationModalProps) => React
 
 export type DangerConfirmationModalProps = HUDConfirmationModalProps;
 export declare const DangerConfirmationModal: (props: DangerConfirmationModalProps) => ReactElement;
+
+export type SmallDangerConfirmationModalProps = HUDConfirmationModalProps;
+export declare const SmallDangerConfirmationModal: (props: SmallDangerConfirmationModalProps) => ReactElement;
+
+export type SmallConfirmationModalProps = HUDConfirmationModalProps;
+export declare const SmallConfirmationModal: (props: SmallConfirmationModalProps) => ReactElement;
 
 export type PrimaryConfirmationModalProps = HUDConfirmationModalProps;
 export declare const PrimaryConfirmationModal: (props: PrimaryConfirmationModalProps) => ReactElement;

@@ -48,6 +48,7 @@ export interface ScrubChartProps {
   labelGutter?: number;
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
+  hideXLabels?: boolean;
   onChartWidthChange?: (width: number) => void;
   xTickCadence?: "auto" | "none" | "year" | "week" | "month" | "quarter";
   xMaxTicks?: number;
@@ -91,6 +92,7 @@ export interface ScrubChartLabelsProps {
   highlightedId?: null | string;
   onHoverLabel?: (id: string | null) => void;
   colorOf?: (id: string) => string | undefined;
+  leaderRoom?: number;
 }
 export declare const ScrubChartLabels: (props: ScrubChartLabelsProps) => ReactElement;
 
