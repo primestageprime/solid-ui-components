@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## 0.299.0 — 2026-12-23
+
+### Added
+
+- `npm run visual-qa` also measures a showcase that marks a page with `data-phone-page`, at 390px and 600px in real Chrome: the stack, the tab bar, the sideways slide and the note of the changes bar.
+
+### Changed
+
+- **`FillPaneRailGrid` in a `ProportionalStack`, below 600px:** the rail goes under the pane, both at the full width, and the page scrolls. The pane is 320px high, or 640px for a split `StackedChartFrame`. The layout switches by itself, with no prop. At 600px and wider nothing changes, and `BuilderBoard` keeps its own single column.
+- **`TabTray` `placement="bottom"` under a `FillPaneRailGrid`, below 600px:** the tab bar stays at the bottom of the screen while the page scrolls. The last card can scroll clear of it, and the bar keeps the phone's safe area.
+- **Tables in Material 3:** a table is a filled block with round corners and a thin line around it, under its header and between its rows. HUD's cut corners and glow are gone from the two Material 3 themes, for `BaseTable`, `TreeTable`, `AssemblyTree`, `SelectableTable`, `FilterableTable` and `TableQuickFilter`. The look is new theme values, `--sui-table-*`. A plain action button on `SelectableTable`'s selection bar is now readable there; it had the bar's own colour. The other themes look the same.
+
+### Fixed
+
+- **`ChangesToolbar` and `MutationToolbar`, below 600px:** `emptyNote` has its own line under the title and the buttons, and the bar grows to show all of it. A long note was cut at the top and the bottom.
+- **A bar of `FolderTab` `opens="up"` (`TabTray` `placement="bottom"`), below 600px:** a bar that is wider than the phone scrolls sideways inside itself, so the page no longer slides. The open tab scrolls into view.
+- **`SelectableTable`:** in Material 3, a danger action on the selection bar has a light ground (near-black in the dark theme), so its red label is readable on the accent bar. In the other themes the label stays readable on hover too. In every theme, a row's checkbox shows a ring while the keyboard is on it.
+- **`SelectableTable`:** a click on a row's checkbox left the box showing the opposite of the selection. It now shows what is selected.
+- `SelectableTable`: Space on a row's checkbox selects the row. Before, only a
+  press with the pointer did.
+
 ## 0.298.0 — 2026-12-23
 
 ### Changed

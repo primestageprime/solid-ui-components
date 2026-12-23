@@ -1,1 +1,0 @@
-- **`TabTray` `placement="bottom"` under a `FillPaneRailGrid`, below 600px:** the tab bar stays at the bottom of the screen while the page scrolls. The last card can scroll clear of it, and the bar keeps the phone's safe area.

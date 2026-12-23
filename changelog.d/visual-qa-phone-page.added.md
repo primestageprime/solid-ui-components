@@ -1,1 +1,0 @@
-- `npm run visual-qa` also measures a showcase that marks a page with `data-phone-page`, at 390px and 600px in real Chrome: the stack, the tab bar, the sideways slide and the note of the changes bar.
