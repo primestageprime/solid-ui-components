@@ -195,8 +195,11 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
   claimEscape(() => asking() && inQuestion() && !busy(), stepBack);
   const run = async (): Promise<void> => {
     if (busy()) return;
+    const id = props.account?.id;
     await deleting.send(() => props.onDelete());
-    if (deleting.reason() !== undefined) stepBack();
+    if (deleting.reason() !== undefined) return stepBack();
+    // The row can go before the answer comes. Nothing is left to wait for then.
+    if (props.account?.id !== id) deleting.rearm();
   };
 
   return (
