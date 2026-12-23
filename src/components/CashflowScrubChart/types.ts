@@ -80,9 +80,11 @@ export type CashflowLabelZone = LabelZone;
  * - `"faint"`: one of many lines behind the ones that matter: the outline
  *   colour, solid, thin and at half strength (`--sui-chart-faint-line`).
  * - `"edge"`: a range edge (P10, P90): primary, thin and faint.
- * - `"floor"`: a level not to cross (a cash floor): the error colour, dotted.
- * - `"opening"`: the cash at the start: a quiet green, long dashes.
- * - `"goal"`: a level to reach (a cash goal): green, dotted.
+ * - `"floor"`: a level not to cross (a cash floor): the error colour.
+ * - `"opening"`: the cash at the start: a quiet green.
+ * - `"goal"`: a level to reach (a cash goal): green.
+ *   These three are LEVELS: flat, 1px, with one fine dash. A level that lies on a
+ *   gridline or on the x-axis shows on top of it.
  * A consumer class still wins over a tone (presentation attributes).
  */
 export type CashflowLineTone =

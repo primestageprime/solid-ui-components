@@ -97,6 +97,7 @@ import { HatchPattern } from "../SvgMarks/HatchPattern";
 import {
   bandFillsOf,
   GAP_BELOW_COLOR,
+  isLevelTone,
   lineStrokeOf,
   type LineStroke,
   SPREAD_FILL,
@@ -133,6 +134,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   // only the numeric path needs the local default.
   const chartHeight = () => props.chartHeight ?? 200;
   const hatchId = `sui-cashflow-gap-${createUniqueId()}`;
+  const levelClipId = `sui-cashflow-level-clip-${createUniqueId()}`;
   const cellWidth = () => props.cellWidth ?? 60;
   // Source for the PRIMARY balance line + its dots/markers. Defaults to the
   // ribbon `cells`; when `balanceLineCells` is supplied the line is DECOUPLED
@@ -453,18 +455,22 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         color: s.color,
         litColor: s.litColor,
         outlined: s.outlined,
+        level: isLevelTone(s.tone),
         over: s.layer === "over",
         segments: buildLineSegments(
           ctx.cells,
           ctx.cellToX,
           yToPlot,
           s.balanceCents,
+          // Exact, so that a level and the gridline under it take one row.
+          isLevelTone(s.tone) ? 4 : 1,
         ),
       }),
       props.balanceSeries ?? [],
     );
-    const seriesUnder = filter((s) => !s.over, extraSeries);
-    const seriesOver = filter((s) => s.over, extraSeries);
+    const levels = filter((s) => s.level, extraSeries);
+    const seriesUnder = filter((s) => !s.over && !s.level, extraSeries);
+    const seriesOver = filter((s) => s.over && !s.level, extraSeries);
     // The edge goes directly under its own line, so that where two outlined
     // lines cross, one reads as over the other.
     const outlineOf = (
@@ -518,6 +524,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // rules keep their double-class selectors and still win, which
                 // is what keeps a highlighted line at full strength.
                 fill="none"
+                // As a gridline is, so that a level covers the one it lies on.
+                shape-rendering={series.level ? "crispEdges" : undefined}
                 {...lineStrokeOf(
                   series.tone,
                   SERIES_STROKE,
@@ -670,6 +678,21 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             value={0}
             class="sui-cashflow-scrub-chart__zero-line"
           />
+        </g>
+        {/* The plot's clip cuts at the middle of a level on the plot's edge, so
+            the levels have a clip with room for their thickness. */}
+        <defs>
+          <clipPath id={levelClipId} clipPathUnits="userSpaceOnUse">
+            <rect
+              x={ctx.plotLeft}
+              y={ctx.plotTop - 1}
+              width={Math.max(0, ctx.plotRight - ctx.plotLeft)}
+              height={Math.max(0, ctx.plotBottom - ctx.plotTop) + 2}
+            />
+          </clipPath>
+        </defs>
+        <g clip-path={`url(#${levelClipId})`}>{seriesLines(levels)}</g>
+        <g clip-path={ctx.clip.plotPathUrl}>
           {seriesLines(seriesUnder)}
           <Show when={props.lineOutlined}>
             {outlineOf(PRIMARY_LABEL_ID, props.lineTone, points)}
