@@ -27,6 +27,7 @@ import { type DayMark, type LineY, placeMarks } from "./dayMarks";
 import { type DayRow, rowsOn } from "./dayRows";
 import { hoverRows, panelRows } from "./hoverRows";
 import type { CashLevel } from "./levels";
+import { type PointMark, pointsOn } from "./pointMarks";
 import { type LaidLine, laidAs, linesUnder } from "./linesUnder";
 import { wholeRange } from "./readings";
 import { hoverReadout, isTerse, restReadout, terseReadout } from "./readout";
@@ -91,6 +92,8 @@ export interface CompareReadoutProps {
   unselected: readonly DrawnLine[];
   levels: readonly CashLevel[];
   marks: readonly DayMark[];
+  /** The days of a line that have a caption. */
+  points: readonly PointMark[];
   /** What the page adds to the hover card on some days. */
   rows: readonly DayRow[];
   /** What the panel of a narrow chart goes under. */
@@ -156,6 +159,12 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
             { plot: plot(), ...scale() },
           ),
         );
+        const points = createMemo(() =>
+          pointsOn(props.points, props.days, props.selected, {
+            xOf: props.ctx.cellToX,
+            yOf: yOf(),
+          }),
+        );
         return (
           <>
             <Show when={props.names === "panel" && hovered() !== null}>
@@ -180,6 +189,7 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
               readout={readout()}
               plot={plot()}
               marks={marks()}
+              points={points()}
               lines={linesUnder(lines(), scale())}
               card={
                 <Show

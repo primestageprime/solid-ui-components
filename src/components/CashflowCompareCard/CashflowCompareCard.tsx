@@ -41,6 +41,7 @@ import {
 } from "./comparedLines";
 import type { DayMark } from "./dayMarks";
 import type { DayRow } from "./dayRows";
+import type { PointMark } from "./pointMarks";
 import type { DayDifferences } from "./differences";
 import { type EqualRun, equalRuns } from "./sharedRuns";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
@@ -71,6 +72,11 @@ interface ChartedForecasts extends CashLevels {
   /** Days with a name, such as today or the day a forecast was made: a thin
    *  upright line with its name at the top. */
   dayMarks?: readonly DayMark[];
+  /** Days of a selected line with a caption beside a dot, such as "Truck repair
+   *  −$12,500". Give the most important first: where the chart is small, the last
+   *  captions are left out. The card shows them with no pointer on the chart, so
+   *  give each reason in `dayRows` too. */
+  pointMarks?: readonly PointMark[];
   /** Rows for the hover card on some days, under the lines, such as a difference
    *  and its reason: "Truck repair  −$12,500". */
   dayRows?: readonly DayRow[];
@@ -83,6 +89,7 @@ interface ChartedForecasts extends CashLevels {
 }
 
 const NO_MARKS: readonly DayMark[] = [];
+const NO_POINTS: readonly PointMark[] = [];
 const NO_ROWS: readonly DayRow[] = [];
 
 const ChartWithoutFilmstrip = createCashflowChartCard({
@@ -198,6 +205,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
           unselected={drawn().unselected}
           levels={levelsOf(props)}
           marks={props.dayMarks ?? NO_MARKS}
+          points={props.pointMarks ?? NO_POINTS}
           rows={props.dayRows ?? NO_ROWS}
           under={hasDifferences() ? "card" : "chart"}
           names={names}

@@ -6,7 +6,8 @@
 //
 // Draws a reading (`readout.ts`) over the chart: the vertical lines, the dots,
 // the dotted levels, the labels and the axis chips. Under them it draws the days
-// that have a name (`dayMarks.ts`). It measures its labels and
+// that have a name (`dayMarks.ts`) and the days that have a caption
+// (`pointMarks.ts`). It measures its labels and
 // the hover card, and `placeReadout.ts` places them, so none covers another.
 // ============================================
 import {
@@ -24,6 +25,12 @@ import { observeSize } from "../../internal/dom/observeSize";
 import { MARK_GAP, type PlacedMark, boxesMeet } from "./dayMarks";
 import type { LinesUnder } from "./linesUnder";
 import {
+  type DrawnPoint,
+  type PlacedCaption,
+  captionBoxes,
+  placeCaptions,
+} from "./pointMarks";
+import {
   type Box,
   type PlacedLabel,
   type PlotBox,
@@ -31,6 +38,7 @@ import {
   placeLabels,
 } from "./placeReadout";
 import { Placed } from "./Placed";
+import { PointCaptions } from "./PointCaptions";
 import { crispMiddle } from "./crispLine";
 import type { Readout, ReadoutLabel, Span } from "./readout";
 import "./ReadoutMarks.css";
@@ -40,6 +48,8 @@ export interface ReadoutMarksProps {
   plot: PlotBox;
   /** The days that have a name, such as today. */
   marks?: readonly PlacedMark[];
+  /** The days of a line that have a caption, the most important first. */
+  points?: readonly DrawnPoint[];
   /** The lines of the chart, which the labels keep off. */
   lines?: LinesUnder;
   /** The hover card, or undefined for none. */
@@ -57,6 +67,14 @@ const crispSpan = (x: number): number =>
 /** The line down to the day chip starts at the same edge as the span above. */
 const crispDrop = (x: number): number =>
   crispSpan(x) - (SPAN_WIDTH - RULE_WIDTH) / 2;
+/** An upright line, as a box that a caption keeps off. */
+const upright = (x: number, top: number, bottom: number): Box => ({
+  left: x - 1,
+  top,
+  width: 2,
+  height: bottom - top,
+});
+const NO_LINES: LinesUnder = () => [];
 const crispRule = (at: number): number =>
   crispMiddle(at, RULE_WIDTH, window.devicePixelRatio);
 
@@ -117,6 +135,26 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       ? { ...cardSize(), left: card().left, top: props.plot.top }
       : null,
   );
+  // The captions choose their places before the reading's label, which can go
+  // higher or lower. They are placed for the chart at rest, and stay there while
+  // they are faded.
+  const [captionWidths, setCaptionWidths] = createSignal<readonly number[]>([]);
+  const captions = createMemo(
+    (last: readonly (PlacedCaption | null)[] | undefined) =>
+      props.readout.day !== null && last
+        ? last
+        : placeCaptions(props.points ?? [], captionWidths(), props.plot, {
+            taken: [
+              ...map((mark: PlacedMark) => mark.box, props.marks ?? []),
+              ...map(
+                ({ x, top, bottom }: Span) => upright(x, top, bottom),
+                props.readout.spans,
+              ),
+            ],
+            lines: props.lines ?? NO_LINES,
+            uprights: map(({ x }: PlacedMark) => x, props.marks ?? []),
+          }),
+  );
   const placing = createMemo((last: Placing | undefined): Placing => {
     const hovered = props.readout.day !== null;
     // On a hovered day the labels keep clear of the card. With no card they go
@@ -129,7 +167,11 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
     }, props.readout.spans);
     const labels = placeLabels(sided, widthsBySpan(), props.plot, {
       card: cardBox(),
-      taken: map((mark: PlacedMark) => mark.box, props.marks ?? []),
+      taken: [
+        ...map((mark: PlacedMark) => mark.box, props.marks ?? []),
+        // On a hovered day the captions are away.
+        ...(hovered ? [] : captionBoxes(props.points ?? [], captions())),
+      ],
       lines: props.lines,
       // The reading at rest is the same whatever was hovered before it.
       before: hovered && last?.hovered ? last.labels : [],
@@ -237,6 +279,14 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
           </Placed>
         )}
       </For>
+      <Show when={(props.points ?? []).length > 0}>
+        <PointCaptions
+          points={props.points ?? []}
+          placed={captions()}
+          onMeasure={setCaptionWidths}
+          hovered={props.readout.day !== null}
+        />
+      </Show>
       <div ref={labelsEl}>
         <For each={labels()}>
           {(label, i) => (
