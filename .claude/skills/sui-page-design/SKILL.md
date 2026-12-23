@@ -93,6 +93,12 @@ When the developer calls the page a usable draft, take it to the app's staging i
 4. **Engine and server check** (the coordinator's proposal, 2026-12-23, not yet confirmed by the developer): list what the page needs from the engine and server (a rule op in the wasm, a reducer, a view, a column) that the app's staging doesn't have yet, and land those first through the app's own route.
 5. **Compose and push.** The page in the app is the prototype's composition: the same curried parts, bound to real data and actions instead of the sample store. Slots pass only data and callbacks, so this should take minutes. Push it to the app's staging through the app's normal route (branch, PR, CI), never straight to production.
 
+Pace and check-ins (Adlai, 2026-12-23):
+- **Estimate after the gap analysis.** Each step and each miss gets an estimate with its reason, from whoever does it (ask each thread or subagent how long and why; not a guess on their behalf). Post the estimates to the developer.
+- **Working first, tests after.** Early work gets the part working, then tests it; no heavy test runs before it works.
+- **Check 10 minutes after each estimated finish** (a scheduled check-in on yourself). If it is blocked on something you can clear, clear it and carry on; if not, tell the developer what is blocked and why.
+- **Say when it's ready.** When the page is on the app's staging, tell the developer it is ready to review.
+
 The first run is the Compose tab (2026-12-23); corrections from it go here.
 
 ## Rules
