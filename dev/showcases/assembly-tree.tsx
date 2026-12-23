@@ -16,6 +16,7 @@ export const AssemblyTreeShowcase: Component = () => {
   const [open, setOpen] = createSignal<ReadonlySet<string>>(new Set(["busy"]));
   const [selected, setSelected] = createSignal("busy");
   const [pinned, setPinned] = createSignal<ReadonlySet<string>>(new Set(["busy"]));
+  const [only, setOnly] = createSignal<string | null>(null);
   const [last, setLast] = createSignal("nothing yet");
   const flip = (ids: ReadonlySet<string>, id: string): ReadonlySet<string> => {
     const next = new Set(ids);
@@ -36,6 +37,11 @@ export const AssemblyTreeShowcase: Component = () => {
         onDrop: (id) => setLast(`put ${id} into ${plan.id}`),
       }),
       actions: {
+        only: {
+          label: only() === plan.id ? "Show everything" : `Show only what is in ${plan.name}`,
+          pressed: only() === plan.id,
+          onClick: () => setOnly((id) => (id === plan.id ? null : plan.id)),
+        },
         putIn: {
           ...say(selected() === plan.id ? "This is the selected plan" : `Put all of ${plan.name} in`),
           disabled: selected() === plan.id,

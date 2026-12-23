@@ -40,6 +40,10 @@ export interface TooltipIconButtonProps {
   onClick: () => void;
   /** Refuse the click. The tooltip still shows on hover. Default false. */
   disabled?: boolean;
+  /** For a button that stays on or off: whether it is on. It sets
+   *  `aria-pressed`, and the theme draws an "on" button in its own colour.
+   *  Leave it out for a button that only does something. */
+  pressed?: boolean;
 }
 
 /** The static look, locked when a variant is defined. */
@@ -56,6 +60,7 @@ const createTooltipIconButton =
       <look.Button
         class={look.class}
         aria-label={props.label}
+        aria-pressed={props.pressed}
         disabled={props.disabled ?? false}
         onClick={() => props.onClick()}
       >
@@ -70,7 +75,7 @@ export const TooltipIconButton: Component<TooltipIconButtonProps> =
 
 /** Props for {@link RowDeleteButton}. All are data. */
 export interface RowDeleteButtonProps
-  extends Omit<TooltipIconButtonProps, "icon"> {
+  extends Omit<TooltipIconButtonProps, "icon" | "pressed"> {
   /** `trash` (default) deletes the row's item. `minus` takes it out of its
    *  parent and the item stays elsewhere. */
   icon?: "trash" | "minus";

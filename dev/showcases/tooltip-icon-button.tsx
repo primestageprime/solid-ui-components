@@ -9,6 +9,7 @@ import { SectionTitle, MutedBody } from "../../src/components/Text";
 
 export const TooltipIconButtonShowcase: Component = () => {
   const [clicks, setClicks] = createSignal(0);
+  const [on, setOn] = createSignal(true);
   const bump = () => setClicks((n) => n + 1);
   return (
     <div class="component-section component-section--full">
@@ -27,6 +28,12 @@ export const TooltipIconButtonShowcase: Component = () => {
               label="Delete (disabled)"
               onClick={bump}
               disabled
+            />
+            <TooltipIconButton
+              icon="filter"
+              label={on() ? "Show everything" : "Show only this"}
+              pressed={on()}
+              onClick={() => setOn(!on())}
             />
           </ClusterRow>
         </div>
