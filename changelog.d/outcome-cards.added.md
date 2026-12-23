@@ -1,0 +1,1 @@
+- `OutcomeCards`: a card for each forecast in a row that fills the width, with its sparkline, last balance, a "Solvent" or "Out" badge, and its side of a comparison.
