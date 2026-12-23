@@ -29,6 +29,7 @@ import type { Cell } from "../DateAxis";
 import type { LabelZone } from "../Chart/labelPlacement";
 import type { PlotLock } from "../Chart/plotLock";
 import type {
+  ScrubChartContext,
   ScrubChartHighlight,
   ScrubChartMarker,
   ScrubChartProps,
@@ -643,6 +644,16 @@ export interface CashflowScrubChartProps {
     index: number,
     room: HoverTooltipRoom,
   ) => JSX.Element;
+  /**
+   * Draws the chart's reading in place of the hover rule, the hover dots and
+   * the tooltip. It is drawn over the lines at all times, so it can also say
+   * something when no day is hovered: read `ctx.liveHoverIndex()` for the day.
+   * The layer takes no pointer. Set `hover` too, or no day is ever hovered.
+   */
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>) => JSX.Element;
+  /** Names that the right gutter keeps room for, whether or not their lines are
+   *  drawn. A chart that shows and hides lines keeps its plot at one width. */
+  gutterNames?: readonly string[];
 }
 
 /** The room a hover tooltip has, and the pointer beside it. All y values are px
