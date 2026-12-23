@@ -130,9 +130,13 @@ body {
   border-color: var(--sui-accent);
 }
 
-/* Baseline: corners-clip → rounded. Themes may override (e.g. HUD uses clip-path). */
+/* Baseline: corners-clip → rounded. HUD cuts the corner with a clip-path.
+   Every rule here that HUD cuts also says `clip-path: none`. An app can import
+   hud.css and load another theme over it: that theme's rounding wins, but a cut
+   that nothing takes back stays, and slices the round corner and its border. */
 .sui-section--corners-clip {
   border-radius: var(--sui-radius-lg);
+  clip-path: none;
 }
 
 .sui-section--corners-round {
@@ -182,10 +186,12 @@ body {
 /* Baseline: corners-clip / corners-notch → border-radius. Themes may override. */
 .sui-panel--corners-clip {
   border-radius: var(--sui-radius-lg);
+  clip-path: none;
 }
 
 .sui-panel--corners-notch {
   border-radius: var(--sui-radius-lg);
+  clip-path: none;
 }
 
 .sui-panel--corners-round {
@@ -669,6 +675,14 @@ body {
   background: var(--sui-success);
 }
 
+/* HUD draws a line along each cut. A round corner has none. */
+.sui-panel--corners-clip::after,
+.sui-panel--corners-notch::after,
+.sui-modal--corners-clip::after,
+.sui-modal--corners-notch::after {
+  content: none;
+}
+
 /* ---- Modal ---- */
 .sui-modal-overlay {
   background: rgba(0, 0, 0, 0.6);
@@ -687,10 +701,12 @@ body {
 /* Baseline: clip / notch corners → rounded. Themes may override. */
 .sui-modal--corners-clip {
   border-radius: var(--sui-radius-lg);
+  clip-path: none;
 }
 
 .sui-modal--corners-notch {
   border-radius: var(--sui-radius-lg);
+  clip-path: none;
 }
 
 .sui-modal--corners-round {
@@ -721,6 +737,7 @@ body {
 
 .sui-modal__close {
   background: none;
+  clip-path: none;
   border: 1px solid var(--sui-border);
   border-radius: var(--sui-radius-sm);
   color: var(--sui-text-secondary);
@@ -813,6 +830,7 @@ body {
 }
 
 .sui-tabs--boxed .sui-tab {
+  clip-path: none;
   border-radius: var(--sui-radius-sm);
 }
 
