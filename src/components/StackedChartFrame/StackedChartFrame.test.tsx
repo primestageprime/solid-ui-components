@@ -46,6 +46,17 @@ describe("StackedChartFrame", () => {
     }
   });
 
+  it("gives a `content` body only the height it needs", () => {
+    const { container } = render(() => (
+      <StackedChartFrame title="t" lower={{ ...lower, height: "content" }}>
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    const body = el(container, '[data-stacked-body="lower"]');
+    expect(body.style.flex).toBe("0 0 auto");
+    expect(body.textContent).toBe("low");
+  });
+
   it("draws the rule and lower body only with `lower`", () => {
     const one = render(() => (
       <StackedChartFrame title="Cash Flow">

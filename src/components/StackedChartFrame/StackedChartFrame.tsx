@@ -70,6 +70,12 @@ export const DEFAULT_STACKED_WEIGHTS: StackedWeights = [3, 2];
 export interface StackedLower {
   title: JSX.Element;
   body: JSX.Element;
+  /**
+   * `"share"` (default) gives the body its weight, for a chart. `"content"`
+   * gives it only the height it needs, for a row of cards, and the upper chart
+   * takes the rest. Past 2/5 of the card it scrolls. Ignored with `split`.
+   */
+  height?: "share" | "content";
   /** Icon buttons at the right of the lower title row. */
   actions?: JSX.Element;
   /** The lower chart's key, on its own line under the title row. */
@@ -173,6 +179,17 @@ const bodyFor = (weight: number, bottomGap: boolean) =>
       ...(bottomGap ? { "padding-bottom": "var(--sui-space-2-5)" } : {}),
     },
   });
+
+/** A lower body as tall as its content, until it scrolls. */
+const ContentBody = createStack({
+  style: {
+    flex: "0 0 auto",
+    "max-height": "40%",
+    "overflow-y": "auto",
+    // Keeps a card clear of the frame's round corner.
+    "padding-bottom": "var(--sui-space-2-5)",
+  },
+});
 
 /** SPLIT: a column of two cards with the layout's gap, and one card of the pair. */
 const splitColumnFor = (
@@ -484,9 +501,21 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
                 <>
                   <Rule data-stacked-rule="" />
                   {lowerHeader(lower)}
-                  <Dynamic component={LowerBody()} data-stacked-body="lower">
-                    <GrowFillBox>{lower().body}</GrowFillBox>
-                  </Dynamic>
+                  <Show
+                    when={lower().height === "content"}
+                    fallback={
+                      <Dynamic
+                        component={LowerBody()}
+                        data-stacked-body="lower"
+                      >
+                        <GrowFillBox>{lower().body}</GrowFillBox>
+                      </Dynamic>
+                    }
+                  >
+                    <ContentBody data-stacked-body="lower">
+                      {lower().body}
+                    </ContentBody>
+                  </Show>
                 </>
               )}
             </Show>
