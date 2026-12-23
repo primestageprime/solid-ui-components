@@ -17,10 +17,16 @@ export const restFocus = (box: HTMLElement | null | undefined, name?: string): v
     tabindex: "-1",
     ...(name === undefined ? {} : { role: "group", "aria-label": name }),
   };
-  Object.entries(lent).forEach(([key, value]) => box.setAttribute(key, value));
+  Object.entries(lent).forEach(([key, value]) => {
+    box.setAttribute(key, value);
+  });
   box.addEventListener(
     "blur",
-    () => Object.keys(lent).forEach((key) => box.removeAttribute(key)),
+    () => {
+      Object.keys(lent).forEach((key) => {
+        box.removeAttribute(key);
+      });
+    },
     { once: true },
   );
   box.focus({ preventScroll: true });
