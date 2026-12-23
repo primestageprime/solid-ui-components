@@ -220,6 +220,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
 import { AlsoHereShowcase } from "./showcases/also-here";
 import { ListHeaderShowcase } from "./showcases/list-header";
 import { ShortDateRangeShowcase } from "./showcases/short-date-range";
@@ -1905,6 +1906,12 @@ const items: Item[] = [
     label: "AlsoHere",
     component: AlsoHereShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "cashflow-compare-card",
+    label: "CashflowCompareCard",
+    component: CashflowCompareCardShowcase,
+    tags: ["depth:4"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
