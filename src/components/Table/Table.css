@@ -13,21 +13,41 @@
   position: relative;
   background: var(--sui-bg-secondary);
   border: 1px solid var(--sui-border);
-  /* Clip corners — top-left and bottom-right */
-  clip-path: polygon(
+  border-radius: var(--sui-table-radius, 0);
+  /* The corner is a treatment (themes/treatment.ts): cut at the top left and
+     bottom right, or round. A round one is a clip-path too: `overflow` would
+     trap the sticky header. */
+  clip-path: var(--sui-table-clip, polygon(
     12px 0,
     100% 0,
     100% calc(100% - 12px),
     calc(100% - 12px) 100%,
     0 100%,
     0 12px
-  );
+  ));
+}
+
+/* A round outline, over the cells: their square fills would cover its curve. A
+   theme that cuts the corner draws none. */
+.hud-table::after {
+  content: var(--sui-table-ring, none);
+  position: absolute;
+  inset: -1px;
+  z-index: 11;
+  border: 1px solid var(--sui-border);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.hud-table.hud-table--flush::after {
+  content: none;
 }
 
 /* `flush`: no corner cutouts and no side borders, so the lines run to the
    edges of the panel the table fills. */
 .hud-table.hud-table--flush {
   clip-path: none;
+  border-radius: 0;
   border-left: none;
   border-right: none;
 }
@@ -82,11 +102,11 @@
 
 /* Header */
 .hud-table__head {
-  background: linear-gradient(
+  background: var(--sui-table-head-bg, linear-gradient(
     180deg,
     var(--sui-bg-elevated),
     var(--sui-bg-secondary)
-  );
+  ));
 }
 
 /* Sticky header requires the frame not to clip — `overflow: hidden` on an
@@ -103,12 +123,12 @@
   padding: var(--sui-dense-head-cell-pad, 12px 16px);
   font-size: 11px;
   font-weight: 600;
-  color: var(--sui-accent);
+  color: var(--sui-table-head-ink, var(--sui-accent));
   text-transform: uppercase;
   letter-spacing: 0.1em;
   border-bottom: 1px solid var(--sui-border);
   white-space: nowrap;
-  text-shadow: 0 0 10px rgba(var(--sui-accent-rgb), 0.3);
+  text-shadow: var(--sui-table-glow, 0 0 10px rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* Ensure the head paints opaquely so rows don't bleed through underneath. */
@@ -186,7 +206,7 @@
   padding: var(--sui-dense-cell-pad, 10px 16px);
   font-size: 13px;
   color: var(--sui-text-primary);
-  border-bottom: 1px solid rgba(var(--sui-accent-rgb), 0.1);
+  border-bottom: 1px solid var(--sui-table-rule, rgba(var(--sui-accent-rgb), 0.1));
 }
 
 .hud-table__body .hud-table__row:last-child .hud-table__cell {
@@ -316,8 +336,9 @@
   padding: 8px 12px;
   background: var(--sui-bg-secondary);
   border: 1px solid var(--sui-border);
-  border-bottom: none;
-  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px);
+  border-bottom-width: var(--sui-table-toolbar-foot, 0);
+  border-radius: var(--sui-table-radius, 0);
+  clip-path: var(--sui-table-clip, polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px));
 }
 
 .hud-table-quickfilter__input {
@@ -328,6 +349,7 @@
   color: var(--sui-text-primary);
   background-color: var(--sui-bg-primary);
   border: 1px solid var(--sui-border);
+  border-radius: var(--sui-table-control-radius, 0);
   outline: none;
   transition:
     border-color 0.15s ease,
@@ -355,13 +377,13 @@
 }
 
 .hud-table-quickfilter .hud-table {
-  clip-path: polygon(
+  clip-path: var(--sui-table-clip, polygon(
     0 0,
     100% 0,
     100% calc(100% - 12px),
     calc(100% - 12px) 100%,
     0 100%
-  );
+  ));
 }
 
 /* ============================================
@@ -414,14 +436,15 @@
   align-items: center;
   justify-content: center;
   /* Small clip on corners */
-  clip-path: polygon(
+  border-radius: var(--sui-table-check-radius, 0);
+  clip-path: var(--sui-table-check-clip, polygon(
     3px 0,
     100% 0,
     100% calc(100% - 3px),
     calc(100% - 3px) 100%,
     0 100%,
     0 3px
-  );
+  ));
 }
 
 /* Both marks are `position: absolute`. In flow, a mark gives the checkbox a
@@ -430,7 +453,7 @@
 .hud-table__checkbox input:checked + .hud-table__checkbox-indicator {
   background-color: var(--sui-accent);
   border-color: var(--sui-accent);
-  box-shadow: 0 0 8px var(--sui-accent);
+  box-shadow: var(--sui-table-glow, 0 0 8px var(--sui-accent));
 }
 
 .hud-table__checkbox input:checked + .hud-table__checkbox-indicator::after {
@@ -446,7 +469,7 @@
 .hud-table__checkbox input:indeterminate + .hud-table__checkbox-indicator {
   background-color: var(--sui-accent);
   border-color: var(--sui-accent);
-  box-shadow: 0 0 8px var(--sui-accent);
+  box-shadow: var(--sui-table-glow, 0 0 8px var(--sui-accent));
 }
 
 .hud-table__checkbox
@@ -463,7 +486,7 @@
 
 .hud-table__checkbox:hover .hud-table__checkbox-indicator {
   border-color: var(--sui-accent);
-  box-shadow: 0 0 6px rgba(var(--sui-accent-rgb), 0.3);
+  box-shadow: var(--sui-table-glow, 0 0 6px rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* Selected row */
@@ -486,15 +509,16 @@
   padding: 10px 16px;
   background: linear-gradient(90deg, var(--sui-accent), var(--sui-accent-dim));
   color: var(--sui-bg-deep);
+  border-radius: var(--sui-table-radius, 0) var(--sui-table-radius, 0) 0 0;
   /* Clip top corners */
-  clip-path: polygon(
+  clip-path: var(--sui-table-clip-top, polygon(
     12px 0,
     calc(100% - 12px) 0,
     100% 12px,
     100% 100%,
     0 100%,
     0 12px
-  );
+  ));
   position: relative;
 }
 
@@ -509,13 +533,14 @@
 }
 
 .hud-selection-action-bar + .hud-table {
-  clip-path: polygon(
+  border-radius: 0 0 var(--sui-table-radius, 0) var(--sui-table-radius, 0);
+  clip-path: var(--sui-table-clip-bottom, polygon(
     0 0,
     100% 0,
     100% calc(100% - 12px),
     calc(100% - 12px) 100%,
     0 100%
-  );
+  ));
 }
 
 .hud-selection-action-bar__count {
@@ -527,6 +552,12 @@
 }
 
 /* geometry composed via GrowClusterRow (align:center, gap sm=8, flex:1) */
+/* A plain button on the bar takes the bar's ink where the theme names one. With
+   none, the pair is `initial` and the button keeps its own look. */
+.hud-selection-action-bar__actions {
+  --sui-btn-ink: var(--sui-table-bar-ink);
+  --sui-btn-border: var(--sui-table-bar-ink);
+}
 
 .hud-selection-action-bar__actions .hud-button {
   background-color: rgba(0, 0, 0, 0.2);
@@ -564,9 +595,10 @@
   font-size: 11px;
   font-family: var(--sui-font-family);
   font-weight: 500;
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--sui-table-bar-ink, rgba(0, 0, 0, 0.6));
   background: none;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--sui-table-bar-ink, rgba(0, 0, 0, 0.2));
+  border-radius: var(--sui-table-control-radius, 0);
   cursor: pointer;
   transition: all 0.15s ease;
   text-transform: uppercase;
@@ -574,8 +606,8 @@
 }
 
 .hud-selection-action-bar__clear:hover {
-  color: rgba(0, 0, 0, 0.8);
-  border-color: rgba(0, 0, 0, 0.4);
+  color: var(--sui-table-bar-ink, rgba(0, 0, 0, 0.8));
+  border-color: var(--sui-table-bar-ink, rgba(0, 0, 0, 0.4));
   background: rgba(0, 0, 0, 0.1);
 }
 
@@ -583,9 +615,9 @@
    Glow Effect for Table
    ============================================ */
 .hud-table {
-  box-shadow:
+  box-shadow: var(--sui-table-glow,
     0 0 20px rgba(var(--sui-accent-rgb), 0.1),
-    inset 0 1px 0 rgba(var(--sui-accent-rgb), 0.1);
+    inset 0 1px 0 rgba(var(--sui-accent-rgb), 0.1));
 }
 
 /* ============================================

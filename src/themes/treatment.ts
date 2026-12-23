@@ -135,6 +135,27 @@ export const TREATMENT_TOKENS = [
   // `initial` keeps the consumer's own dashes.
   "--sui-chart-focus-dash",
   "--sui-chart-context-dash",
+  // A table: its corner (the radius of its outline, and the shape that clips
+  // the whole frame, the bar on top of it and the table under that bar), a round
+  // outline over the cells ("" draws it), and the foot of the filter bar
+  // above it. Then the corner of its small controls and of its checkboxes, the
+  // header's fill and ink, the line between rows, the ink of what sits on the
+  // selection bar, and the glow of its frame, header, checkboxes and money.
+  // `initial` keeps the table's own value: HUD's cut corners and glow.
+  "--sui-table-radius",
+  "--sui-table-clip",
+  "--sui-table-clip-top",
+  "--sui-table-clip-bottom",
+  "--sui-table-ring",
+  "--sui-table-toolbar-foot",
+  "--sui-table-control-radius",
+  "--sui-table-check-radius",
+  "--sui-table-check-clip",
+  "--sui-table-head-bg",
+  "--sui-table-head-ink",
+  "--sui-table-rule",
+  "--sui-table-bar-ink",
+  "--sui-table-glow",
 ] as const;
 
 export type TreatmentToken = (typeof TREATMENT_TOKENS)[number];
@@ -250,6 +271,20 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-chart-focus-line": "initial",
   "--sui-chart-focus-dash": "initial",
   "--sui-chart-context-dash": "initial",
+  "--sui-table-radius": "initial",
+  "--sui-table-clip": "initial",
+  "--sui-table-clip-top": "initial",
+  "--sui-table-clip-bottom": "initial",
+  "--sui-table-ring": "initial",
+  "--sui-table-toolbar-foot": "initial",
+  "--sui-table-control-radius": "initial",
+  "--sui-table-check-radius": "initial",
+  "--sui-table-check-clip": "initial",
+  "--sui-table-head-bg": "initial",
+  "--sui-table-head-ink": "initial",
+  "--sui-table-rule": "initial",
+  "--sui-table-bar-ink": "initial",
+  "--sui-table-glow": "initial",
 };
 
 /**
@@ -341,4 +376,20 @@ export const M3_TREATMENT: Treatment = {
   "--sui-chart-focus-line": "2px",
   "--sui-chart-focus-dash": "none",
   "--sui-chart-context-dash": "6 4",
+  // Adlai, 2026-12-23: a filled block, round, with a thin line around it, under
+  // its header and between its rows. The outline and the header line are --sui-border.
+  "--sui-table-radius": "var(--sui-radius-lg)",
+  "--sui-table-clip": "inset(0 round var(--sui-radius-lg))",
+  "--sui-table-clip-top": "inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0)",
+  "--sui-table-clip-bottom": "inset(0 round 0 0 var(--sui-radius-lg) var(--sui-radius-lg))",
+  "--sui-table-ring": '""',
+  "--sui-table-toolbar-foot": "1px",
+  "--sui-table-control-radius": "var(--sui-radius-sm)",
+  "--sui-table-check-radius": "var(--sui-radius-xs)",
+  "--sui-table-check-clip": "none",
+  "--sui-table-head-bg": "var(--sui-surface-container-high)",
+  "--sui-table-head-ink": "var(--sui-on-surface-variant)",
+  "--sui-table-rule": "var(--sui-outline-variant)",
+  "--sui-table-bar-ink": "var(--sui-on-primary)",
+  "--sui-table-glow": "none",
 };

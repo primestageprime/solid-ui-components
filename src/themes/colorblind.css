@@ -351,4 +351,18 @@ html[data-colorblind="true"] {
   --sui-chart-focus-line: initial;
   --sui-chart-focus-dash: initial;
   --sui-chart-context-dash: initial;
+  --sui-table-radius: initial;
+  --sui-table-clip: initial;
+  --sui-table-clip-top: initial;
+  --sui-table-clip-bottom: initial;
+  --sui-table-ring: initial;
+  --sui-table-toolbar-foot: initial;
+  --sui-table-control-radius: initial;
+  --sui-table-check-radius: initial;
+  --sui-table-check-clip: initial;
+  --sui-table-head-bg: initial;
+  --sui-table-head-ink: initial;
+  --sui-table-rule: initial;
+  --sui-table-bar-ink: initial;
+  --sui-table-glow: initial;
 }
