@@ -34,6 +34,7 @@ import { EditableTitle, type EditTrigger } from "../EditableTitle/EditableTitle"
 import { AssigneeIcon, type AssigneeIconProps } from "../ParticipantAvatar/AssigneeIcon";
 import { TagPill, type TagPillData } from "../Badge/TagPill";
 import "./ActionListItem.css";
+import "../../internal/style/rowDelete.css";
 
 export type ActionListItemTone = "dim" | "neutral" | "highlight";
 
@@ -150,7 +151,7 @@ export const ActionListItem: Component<ActionListItemProps> = (props) => {
   // moved to Layout classes; hover still changes colour/opacity only).
   return (
     <ClusterRow
-      class="sui-action-list-item"
+      class="sui-action-list-item sui-delete-row"
       classList={{
         "sui-action-list-item--dim": tone() === "dim",
         "sui-action-list-item--highlight": tone() === "highlight",
@@ -241,7 +242,7 @@ export const ActionListItem: Component<ActionListItemProps> = (props) => {
         <Show when={props.onDismiss}>
           <button
             type="button"
-            class="sui-action-list-item__dismiss"
+            class="sui-action-list-item__dismiss sui-delete-mark"
             classList={{ "sui-action-list-item__dismiss--armed": armed() }}
             aria-label={armed() ? `Confirm delete ${props.title}` : `Dismiss ${props.title}`}
             title={armed() ? "Confirm delete" : undefined}

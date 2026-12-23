@@ -1,0 +1,1 @@
+- `RowDeleteButton`: the delete button of a table row or a list card. It is faint until its row is hovered or the keyboard is in it, and shows in full on a touch screen.

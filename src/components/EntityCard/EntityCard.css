@@ -1,5 +1,5 @@
 /* EntityCard — the unified sidebar/list card (see EntityCard.tsx). Pure layout:
-   grid, region placement, selection affordance, and the hover-remove control.
+   grid, region placement, selection affordance, and the remove control.
    The content of each region is the client's; this file styles only the frame. */
 
 .sui-entity-card {
@@ -85,24 +85,24 @@
   white-space: nowrap;
 }
 
-/* Hover-revealed remove control — overlays the top-right, above the status. */
+/* The remove control, in its own column right of the status. Its strength is
+   internal/style/rowDelete.css. */
+.sui-entity-card--removable {
+  grid-template-columns: 1fr auto auto;
+}
+
 .sui-entity-card__remove {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  display: none;
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
   border: none;
-  background: var(--sui-bg-elevated, #142535);
+  background: none;
   color: var(--sui-text-muted);
   border-radius: 3px;
   cursor: pointer;
   line-height: 1;
   padding: 2px 5px;
   font-size: 0.8em;
-}
-
-.sui-entity-card:hover .sui-entity-card__remove {
-  display: block;
 }
 
 .sui-entity-card__remove:hover {

@@ -107,8 +107,8 @@ export interface BaseTableProps<T>
    * rendered at the right end of every body row containing `rowActions(row, i)`,
    * plus a matching empty trailing header cell to keep columns aligned.
    *
-   * The action cell is hover-revealed (hidden by default, fades in on row hover
-   * or keyboard focus-within — see `.hud-table__actions-cell` in Table.css) and
+   * The action cell is faint until the row is hovered or the keyboard is in it
+   * (internal/style/rowDelete.css), shows in full on a touch screen, and
    * stops click propagation so action clicks never trigger `onRowClick`.
    */
   rowActions?: (row: T, rowIndex: number) => JSX.Element;

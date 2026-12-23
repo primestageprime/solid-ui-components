@@ -48,6 +48,7 @@ import {
 import { type MutationEntity, MutationSliders } from "../MutationSliders";
 import { AccentPanel } from "../Panel";
 import { NoteText, TextTitle } from "../Text";
+import "../../internal/style/rowDelete.css";
 
 /** The dials' names. */
 export const CONTRACT_TYPE_AMOUNT_LABEL = "Avg amount";
@@ -233,7 +234,7 @@ const notesLine = (notes: readonly string[] | undefined): string =>
 
 /** One contract type: name, dials, reset, remove, details. */
 export const ContractTypeCard: Component<ContractTypeCardProps> = (props) => (
-	<AccentPanel fill data-contract-type-card={props.id}>
+	<AccentPanel fill class="sui-delete-row" data-contract-type-card={props.id}>
 		<ActionSlot>
 			<ThemedInput
 				label="Name"
@@ -276,6 +277,7 @@ export const ContractTypeCard: Component<ContractTypeCardProps> = (props) => (
 					<Icon name="undo" />
 				</IconOnlyButton>
 				<IconOnlyButton
+					class="sui-delete-mark"
 					aria-label={`Remove ${props.name}`}
 					title={contractTypeRemoveHint(props.name)}
 					onClick={() => props.onRemove()}

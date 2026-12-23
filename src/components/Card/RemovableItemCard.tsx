@@ -12,6 +12,7 @@ import { InteractiveCard } from "../Surface";
 import { SpreadRow } from "../Layout/variants";
 import { FlexLabel } from "../Text/variants";
 import { Button } from "../Button/Button";
+import "../../internal/style/rowDelete.css";
 
 export interface RemovableItemCardProps
   extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -32,11 +33,12 @@ export const RemovableItemCard: Component<RemovableItemCardProps> = (props) => {
   ]);
 
   return (
-    <InteractiveCard active={local.active} class={local.class} {...others}>
+    <InteractiveCard active={local.active} class={`sui-delete-row${local.class ? ` ${local.class}` : ""}`} {...others}>
       <SpreadRow>
         <FlexLabel>{local.title}</FlexLabel>
         <Show when={local.onRemove}>
           <Button
+            class="sui-delete-mark"
             variant="ghost"
             size="sm"
             onClick={(e) => {

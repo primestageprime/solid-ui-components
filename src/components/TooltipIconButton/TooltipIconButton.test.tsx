@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
-import { BarCountButton, TooltipIconButton } from "./TooltipIconButton";
+import { BarCountButton, RowDeleteButton, TooltipIconButton } from "./TooltipIconButton";
 
 describe("TooltipIconButton", () => {
   it("names the button with its label and draws no native title", () => {
@@ -28,6 +28,19 @@ describe("TooltipIconButton", () => {
     ));
     const button = getByRole("button", { name: "New" }) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
+  });
+});
+
+describe("RowDeleteButton", () => {
+  it("carries the shared delete mark, and deletes on a click", () => {
+    const onClick = vi.fn();
+    const { getByRole } = render(() => (
+      <RowDeleteButton label="Delete Rotor" onClick={onClick} />
+    ));
+    const button = getByRole("button", { name: "Delete Rotor" });
+    expect(button.classList.contains("sui-delete-mark")).toBe(true);
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 });
 

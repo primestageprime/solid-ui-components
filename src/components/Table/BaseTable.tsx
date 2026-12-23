@@ -32,6 +32,7 @@ import {
 } from "./types";
 import { warnBareDateAccessor } from "./bareAccessorWarning";
 import "./Table.css";
+import "../../internal/style/rowDelete.css";
 
 export type SortDirection = "asc" | "desc" | null;
 
@@ -437,7 +438,7 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                                   class="hud-table__cell hud-table__actions-cell"
                                   onClick={(e) => e.stopPropagation()}
                                 >
-                                  <div class="hud-table__actions-content">
+                                  <div class="hud-table__actions-content sui-delete-mark">
                                     {rowActions()(row, rowIndex())}
                                   </div>
                                 </td>

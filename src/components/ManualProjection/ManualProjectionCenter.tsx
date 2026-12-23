@@ -41,6 +41,7 @@ import {
 	TextTitle,
 } from "../Text";
 import type { ManualConfig, ManualDoneNotice, ManualSuggestion } from "./types";
+import "../../internal/style/rowDelete.css";
 
 export interface ManualProjectionHeaderProps {
 	readonly title: string;
@@ -216,6 +217,7 @@ const ConfigCard: Component<{
 	onPreview?: (configKey: string | null) => void;
 }> = (props) => (
 	<CompactSurface
+		class="sui-delete-row"
 		onPointerEnter={() => props.onPreview?.(props.cfg.key)}
 		onPointerLeave={() => props.onPreview?.(null)}
 		onFocusIn={() => props.onPreview?.(props.cfg.key)}
@@ -238,6 +240,7 @@ const ConfigCard: Component<{
 						<Icon name="edit" size="sm" />
 					</IconOnlyButton>
 					<IconOnlyButton
+						class="sui-delete-mark"
 						aria-label={props.cfg.deleteLabel}
 						title={props.cfg.deleteLabel}
 						onClick={() => props.onDelete(props.cfg.key)}
