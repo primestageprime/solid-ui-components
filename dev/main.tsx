@@ -220,6 +220,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { AlsoHereShowcase } from "./showcases/also-here";
 import { ListHeaderShowcase } from "./showcases/list-header";
 import { ShortDateRangeShowcase } from "./showcases/short-date-range";
 import { CashflowChartCardShowcase } from "./showcases/cashflow-chart-card";
@@ -1897,6 +1898,12 @@ const items: Item[] = [
     id: "list-header",
     label: "ListHeader",
     component: ListHeaderShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "also-here",
+    label: "AlsoHere",
+    component: AlsoHereShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

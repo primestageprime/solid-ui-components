@@ -1,0 +1,2 @@
+- `AlsoHere`: who else has the page open, as up to three circles with initials and a "+2" for the rest. A hover or the keyboard shows the full names.
+- `AppTopBar` takes `beforeActions`, a place left of the bell.

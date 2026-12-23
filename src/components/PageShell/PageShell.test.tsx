@@ -47,6 +47,11 @@ describe("PageShell", () => {
 });
 
 describe("AppTopBar", () => {
+  it("puts beforeActions first in the actions group", () => {
+    render(() => <AppTopBar title="T" beforeActions={<i>who</i>} actions={<b>bell</b>} />);
+    expect(screen.getByText("who").nextElementSibling).toBe(screen.getByText("bell"));
+  });
+
   afterEach(() => vi.unstubAllGlobals());
 
   /** Every observed element reports this width: jsdom has no layout. */
