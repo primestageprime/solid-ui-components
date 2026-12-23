@@ -3365,7 +3365,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   Use for: choosing which forecasts a chart compares.
 
 ## ChoiceCards
-- **ChoiceCards** — Composite (Depth 3), zero CSS. Everything a reader can put into the thing they build: draggable `EntityCard`s under a `LabeledDivider` for each group. Props: `groups` (`ChoiceGroup[]`: `id`, `label`, `choices`) and `onPress(id)`. A `Choice` has `id`, `name`, `source`, `effect`, `selected`, and optional `edit`, `open` (`ItemAction`: `label`, `onClick`, `disabled?`) and `drag` (`createDragTransfer().source`). The buttons don't press the card.
+- **ChoiceCards** — Composite (Depth 3), zero CSS. Everything a reader can put into the thing they build: draggable `EntityCard`s under a `LabeledDivider` for each group. Props: `groups` (`ChoiceGroup[]`: `id`, `label`, `choices`) and `onPress(id)`. A `Choice` has `id`, `name`, `source`, `selected`, and optional `effect` (leave it out when there is no figure), `edit`, `open` (`ItemAction`: `label`, `onClick`, `disabled?`), `remove` (`ItemRemove`: an `ItemAction` with `deletes`; true shows a trash can, false a minus) and `drag` (`createDragTransfer().source`). The buttons don't press the card.
   Use for: a list of options, one group for each thing they set. Pair it with `AssemblyTree`, which takes the drop.
 
 ## CashflowCompareCard
