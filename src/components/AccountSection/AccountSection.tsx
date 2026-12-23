@@ -27,6 +27,7 @@ import {
 } from "solid-js";
 import { map } from "../../fn";
 import { BusyWord } from "../../internal/BusyWord";
+import { claimEscape } from "../../internal/claimEscape";
 import { SubmitForm } from "../../internal/SubmitForm";
 import { Swap } from "../../internal/Swap";
 import { formatCents } from "../../internal/format/cents";
@@ -114,6 +115,7 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
   /** What the last save sent, until the account on file moves. */
   const [sent, setSent] = createSignal<AccountDraft>();
   const [asking, setAsking] = createSignal(false);
+  const [inQuestion, setInQuestion] = createSignal(false);
   const [news, setNews] = createSignal("");
   const saving = createSubmission("AccountSection", NOT_SAVED);
   const deleting = createSubmission("AccountSection", NOT_DELETED);
@@ -197,6 +199,7 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
     setAsking(false);
     remove?.focus();
   };
+  claimEscape(() => asking() && inQuestion() && !busy(), stepBack);
   const run = async (): Promise<void> => {
     if (busy()) return;
     await deleting.send(() => props.onDelete());
@@ -292,11 +295,8 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
                   }
                   second={
                     <SpacedClusterRow
-                      onKeyDown={(e: KeyboardEvent) => {
-                        if (e.key !== "Escape" || busy()) return;
-                        e.stopPropagation();
-                        stepBack();
-                      }}
+                      onFocusIn={() => setInQuestion(true)}
+                      onFocusOut={() => setInQuestion(false)}
                     >
                       <SmallOutlinedButton
                         ref={(el: HTMLButtonElement) => {

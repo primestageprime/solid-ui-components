@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SubmitOutcome } from "../../internal/submission";
+import { Modal } from "../Modal";
 import { AccountSection, type AccountSectionProps, type HeldAccount } from "./AccountSection";
 
 const KINDS = [
@@ -186,6 +187,27 @@ describe("AccountSection", () => {
     fireEvent.click(button("Delete Harbor now"));
     await settle();
     expect(screen.getByRole("alert").textContent).toBe("Scenario 14 uses it.");
+    expect(document.activeElement).toBe(button("Delete Harbor"));
+  });
+
+  it("takes its own heading", () => {
+    render(() => (
+      <AccountSection title="Harbor" account={HARBOR} kinds={KINDS} onSave={vi.fn()} onDelete={vi.fn()} />
+    ));
+    expect(screen.getByRole("group", { name: "Harbor" })).toBeTruthy();
+  });
+
+  it("keeps the account on Escape, and the dialog around it stays open", () => {
+    const onClose = vi.fn();
+    render(() => (
+      <Modal open onClose={onClose} title="Settings">
+        <AccountSection account={HARBOR} kinds={KINDS} onSave={vi.fn()} onDelete={vi.fn()} />
+      </Modal>
+    ));
+    fireEvent.click(button("Delete Harbor"));
+    expect(document.activeElement).toBe(button("Keep Harbor"));
+    fireEvent.keyDown(button("Keep Harbor"), { key: "Escape" });
+    expect(onClose).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(button("Delete Harbor"));
   });
 });
