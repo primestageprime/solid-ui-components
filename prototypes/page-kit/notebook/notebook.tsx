@@ -60,7 +60,7 @@ const App: Component<Notebook> = (nb) => (
       <BaseTable
         data={nb.log.map((e, i) => ({ id: String(i), ...e }))}
         columns={[
-          { id: "start", header: "Start (PT)", accessor: "start", width: "90px" },
+          { id: "start", header: "Start (PT)", accessor: "start", width: "150px" },
           { id: "end", header: "End", accessor: "end", width: "70px" },
           { id: "step", header: "Step", accessor: "step", width: "280px" },
           { id: "outcome", header: "Outcome", accessor: "outcome" },
