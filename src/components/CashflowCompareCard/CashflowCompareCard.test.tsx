@@ -109,6 +109,21 @@ describe("CashflowCompareCard", () => {
     );
   });
 
+  it("writes the name of each line and each level that was given", () => {
+    const { container } = render(() => (
+      <CashflowCompareCard
+        days={DAYS}
+        shown={{ kind: "one", line: A, others: [B] }}
+        goalCents={90_000}
+        floorCents={-40_000}
+      />
+    ));
+    const names = [
+      ...container.querySelectorAll(".sui-cashflow-scrub-chart__label-group"),
+    ].map((el) => el.textContent);
+    expect(names.sort()).toEqual(["Cash floor", "Cash goal", "Plan a", "Plan b"]);
+  });
+
   it("fits the y-axis to the lines and the floor, not to zero", () => {
     const high = (l: ForecastLine): ForecastLine => ({
       ...l,

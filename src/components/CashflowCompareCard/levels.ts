@@ -44,6 +44,8 @@ export const levelSeries = (
     (level: CashLevel) => ({
       id: `level:${level.tone}`,
       tone: level.tone,
+      label: level.name,
+      labelPlacement: "right",
       balanceCents: () => level.cents,
     }),
     levels,
