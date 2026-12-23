@@ -780,6 +780,7 @@ export const ScrubChart = <C extends Cell>(
     // straight to the signal instead of to this (non-reactive) ctx snapshot.
     liveHoverIndex: hoverIndex,
     liveHoverY: hoverY,
+    liveReadoutIndex: readoutIndex,
     clip,
   });
 

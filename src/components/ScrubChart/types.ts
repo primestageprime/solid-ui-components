@@ -163,6 +163,10 @@ export interface ScrubChartContext<C extends Cell> {
    *  null: with `yToPlot`, which line the pointer is on. Same accessor in
    *  every slot, like `liveHoverIndex`. */
   liveHoverY: () => number | null;
+  /** The cell to read out: the one under this chart's pointer, else the day that
+   *  another chart on the plot lock hovers, else null. Same accessor in every
+   *  slot, like `liveHoverIndex`. */
+  liveReadoutIndex: () => number | null;
   /**
    * Clip references ScrubChart owns, so a consumer never hand-rolls one.
    *

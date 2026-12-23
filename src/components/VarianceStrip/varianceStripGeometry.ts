@@ -23,6 +23,8 @@ export interface VarianceBand {
 }
 
 export interface VarianceBar {
+  /** The bar's x in the chart's x-domain unit, as it was given. */
+  readonly at: number;
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -67,6 +69,7 @@ export const varianceStripGeometry = (a: {
     const y0 = yOf(0);
     const y1 = yOf(d.value);
     return {
+      at: d.x,
       x: a.xScale(d.x) - width / 2,
       y: Math.min(y0, y1),
       width,

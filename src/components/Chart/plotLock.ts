@@ -253,10 +253,17 @@ export interface PlotLockOptions {
    * in each chart's head, so the plots keep one width either way.
    */
   readonly labels?: "shared";
+  /**
+   * "together": the members share one full-screen box, such as the two panels of
+   * one card, so none stands `apart` when it opens and their plots stay in line.
+   */
+  readonly fullScreen?: "together";
 }
 
 export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
   const sharesLabels = options.labels === "shared";
+  const isApart = (report: PlotLockReport): boolean =>
+    report.apart === true && options.fullScreen !== "together";
   const [reports, setReports] = createSignal<
     ReadonlyMap<number, PlotLockReport | undefined>
   >(new Map());
@@ -293,7 +300,7 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
 
   const given = (): readonly PlotLockReport[] => {
     const out: PlotLockReport[] = [];
-    for (const report of reports().values()) if (report !== undefined && !report.apart) out.push(report);
+    for (const report of reports().values()) if (report !== undefined && !isApart(report)) out.push(report);
     return out;
   };
   const labelMode = (): PlotLabelMode => (sharesLabels ? lockLabelMode(given()) : "right");
@@ -303,7 +310,7 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     const counted: PlotLockReport[] = [];
     const mode = labelMode();
     for (const [id, report] of reports()) {
-      if (report === undefined || report.apart) continue;
+      if (report === undefined || isApart(report)) continue;
       ids.push(id);
       counted.push(sharesLabels ? withGutter(report, mode) : report);
     }
@@ -313,7 +320,7 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     // An apart member draws with its own insets (and its label gutter in the
     // lock's mode), so it keeps its labels and the lock's ticks.
     for (const [id, report] of reports())
-      if (report?.apart) out.set(id, (sharesLabels ? withGutter(report, mode) : report).natural);
+      if (report && isApart(report)) out.set(id, (sharesLabels ? withGutter(report, mode) : report).natural);
     return out;
   };
 
