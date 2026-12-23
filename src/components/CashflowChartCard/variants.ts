@@ -9,7 +9,7 @@ import {
  *  amounts, gridlines, and the hover crosshair (Thorcasting's Timeline). */
 export const CashflowChartCard: Component<CashflowChartCardDataProps> =
   createCashflowChartCard({
-    title: "Cash flow",
+    title: "Cash Flow",
     cellWidth: 56,
     showGridlines: true,
     scrub: true,

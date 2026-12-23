@@ -9,7 +9,7 @@
 // callbacks only: no axis, size, chrome, minimize or expand prop exists here.
 //
 //   ┌──────────────────────────── [y-axis ▾][⤢] ┐
-//   │ Cash flow                                  │
+//   │ Cash Flow                                  │
 //   │  balance lines, markers                    │
 //   │  filmstrip                                 │
 //   └────────────────────────────────────────────┘
