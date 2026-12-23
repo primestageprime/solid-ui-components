@@ -8,14 +8,14 @@
 // columns: the name, and the row's buttons at the right.
 //
 //   Scenarios                                      [+]
-//   ▾ ● Busy summer                    [+] 🗑 [Pin] ↗
+//   ▾ ● Busy summer                  ▽ [+] 🗑 [Pin] ↗
 //       Hire two people                    ✎  −   ↗
-//     ▸ Lean plan                                 ↗
-//   ▸ ○ Quiet winter                   [+] 🗑 [Pin] ↗
+//     ▸ Lean plan                    ▽            ↗
+//   ▸ ○ Quiet winter                 ▽ [+] 🗑 [Pin] ↗
 //
 // The page gives each row its data, and only the actions that it has. The
-// buttons are always in the same order: put in, edit, delete, pin, open. A
-// delete follows the rule for every list: faint until its row is hovered or has
+// buttons are always in the same order: show only this, put in, edit, delete, pin,
+// open. A delete follows the rule for every list: faint until its row is hovered or has
 // the keyboard. Rows drag and take a drop with `createDragTransfer`.
 //
 // A press on the row opens or closes it. A press on a name that has `onPress`
@@ -38,6 +38,9 @@ import { TreeTable } from "../TreeTable";
 
 /** A row's buttons. Give only the ones the row has. */
 export interface AssemblyActions {
+  /** Shows only what is in this row, in another part of the page. It stays on
+   *  until the next press. */
+  readonly only?: ItemAction & { readonly pressed: boolean };
   /** Puts all of this row into the thing being built. */
   readonly putIn?: ItemAction;
   readonly edit?: ItemAction;
@@ -79,8 +82,8 @@ export interface AssemblyTreeProps {
   emptyMessage?: string;
 }
 
-/** Room for the widest set of buttons: put in, delete, pin and open. */
-const ACTIONS_WIDTH = "190px";
+/** Room for the widest set of buttons: only, put in, delete, pin and open. */
+const ACTIONS_WIDTH = "218px";
 
 /** Clicks inside don't open or close the row. */
 const Apart: Component<{ children: JSX.Element }> = (props) => (
@@ -125,6 +128,9 @@ const Name: Component<{ row: AssemblyRow }> = (props) => (
 
 const Actions: Component<{ actions: AssemblyActions }> = (props) => (
   <Apart>
+    <Show when={props.actions.only}>
+      {(only) => <TooltipIconButton icon="filter" {...only()} />}
+    </Show>
     <Show when={props.actions.putIn}>
       {(putIn) => <TooltipIconButton icon="plus" {...putIn()} />}
     </Show>

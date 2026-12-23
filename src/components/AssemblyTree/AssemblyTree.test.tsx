@@ -58,6 +58,41 @@ describe("AssemblyTree", () => {
     ).toHaveLength(1);
   });
 
+  it("puts the only button first, on a row and on a nested one, and says when it is on", () => {
+    const only = vi.fn();
+    const [pressed, setPressed] = createSignal(false);
+    const row = (id: string, parts?: readonly AssemblyRow[]): AssemblyRow => ({
+      id,
+      name: id,
+      parts,
+      actions: {
+        putIn: act(`Put ${id} in`),
+        only: { ...act(`Only ${id}`, () => only(id)), pressed: pressed() },
+      },
+    });
+    const toggle = vi.fn();
+    render(() => (
+      <AssemblyTree
+        label="Plans"
+        rows={[row("a", [row("b")])]}
+        expanded={new Set(["a"])}
+        onToggle={toggle}
+      />
+    ));
+    for (const id of ["a", "b"]) {
+      const it = button(`Only ${id}`);
+      expect(it.closest("td")!.querySelector("button")).toBe(it);
+      fireEvent.click(it);
+    }
+    expect(only.mock.calls).toEqual([["a"], ["b"]]);
+    expect(toggle).not.toHaveBeenCalled();
+    const held = button("Only b");
+    expect(held.getAttribute("aria-pressed")).toBe("false");
+    setPressed(true);
+    expect(held.getAttribute("aria-pressed")).toBe("true");
+    expect(button("Put a in").hasAttribute("aria-pressed")).toBe(false);
+  });
+
   it("a name and a row button don't open or close the row; the row does", () => {
     const { toggle, press, remove } = mount();
     fireEvent.click(button("Busy summer"));
