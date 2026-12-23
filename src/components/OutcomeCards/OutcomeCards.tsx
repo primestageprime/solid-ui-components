@@ -62,6 +62,9 @@ export interface OutcomeFigures extends OutcomeBase {
   /** The day its cash runs out ("2027-03-04"), or `null` when it stays
    *  solvent. A day as text, so a time zone can't move it. */
   readonly runsOut: string | null;
+  /** The id of the calculation its figures came from. The card carries it as
+   *  `data-fold-id`, so a test can prove that a page reads one calculation. */
+  readonly foldId?: string;
 }
 
 /** A forecast that didn't come out. */
@@ -195,6 +198,7 @@ export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
       <For each={props.outcomes}>
         {(outcome) => (
           <GrowBox
+            data-fold-id={figuresOf(outcome)?.foldId}
             onMouseEnter={() => props.onHover?.(outcome.id)}
             onMouseLeave={() => props.onHover?.(null)}
             onFocusIn={() => props.onHover?.(outcome.id)}

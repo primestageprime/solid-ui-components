@@ -44,6 +44,20 @@ describe("OutcomeCards", () => {
     expect(container.querySelector(".sui-trend-sparkline__line")).toBeNull();
   });
 
+  it("carries the id of the calculation, on the cards that have one", () => {
+    const { container } = render(() => (
+      <OutcomeCards
+        outcomes={[outcome("a", { foldId: "f1:abc" }), outcome("b")]}
+        onPress={() => {}}
+      />
+    ));
+    const marked = [...container.querySelectorAll("[data-fold-id]")];
+    expect(marked.map((el) => el.getAttribute("data-fold-id"))).toEqual([
+      "f1:abc",
+    ]);
+    expect(marked[0]?.contains(card(/Plan a/))).toBe(true);
+  });
+
   it("fades the cards without a place only while one is held", () => {
     const [held, setHeld] = createSignal(false);
     render(() => (
