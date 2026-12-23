@@ -3356,6 +3356,10 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   Its "Primary" and "Secondary" badges are the ones `NamedPair` shows.
   Use for: choosing which forecasts a chart compares.
 
+## ChoiceCards
+- **ChoiceCards** — Composite (Depth 3), zero CSS. Everything a reader can put into the thing they build: draggable `EntityCard`s under a `LabeledDivider` for each group. Props: `groups` (`ChoiceGroup[]`: `id`, `label`, `choices`) and `onPress(id)`. A `Choice` has `id`, `name`, `source`, `effect`, `selected`, and optional `edit`, `open` (`ItemAction`: `label`, `onClick`, `disabled?`) and `drag` (`createDragTransfer().source`). The buttons don't press the card.
+  Use for: a list of options, one group for each thing they set. Pair it with `AssemblyTree`, which takes the drop.
+
 ## CashflowCompareCard
 - **CashflowCompareCard** — Composite (Depth 4), zero CSS. `CashflowChartCard` for comparing forecasts, without the filmstrip. The page says what is compared, and the card decides each line's tone and shades the gap. Props: `days` (from `dailyCells`), `floorCents?` and `shown` (`ComparedLines`): `{ kind: "all", lines }` draws every line alike, `{ kind: "one", line, others }` puts one in front of muted others, and `{ kind: "pair", primary, secondary }` shades the gap, solid green where the secondary has more cash and striped red where it has less. A `ForecastLine` is `id`, `name` and `balancesCents`, one for each day. The y-axis fits again when other lines come onto the chart.
   Use for: a chart that compares forecasts. For one forecast with its days, use `CashflowChartCard`.

@@ -3415,6 +3415,14 @@ th:has(.tf-th-center) .hud-table__header-content {
   width: 390px;
 }
 
+/* ChoiceCards showcase demo frame — scaffolded by npm run new:component. */
+.choice-cards-demo {
+  padding: 16px;
+}
+.choice-cards-demo[data-room="phone"] {
+  width: 390px;
+}
+
 /* CashflowCompareCard showcase demo frame — scaffolded by npm run new:component. */
 .cashflow-compare-card-demo {
   height: 460px;
