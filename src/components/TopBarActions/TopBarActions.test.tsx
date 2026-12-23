@@ -89,6 +89,13 @@ describe("TopBarActions", () => {
     expect(screen.getByText("Dev")).toBeTruthy();
   });
 
+  it("puts no heading over a lone Sign out, as in a production build", () => {
+    setup({ menuPages: undefined });
+    fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
+    expect(screen.getAllByRole("menuitem")).toHaveLength(1);
+    expect(screen.queryByText("Account")).toBeNull();
+  });
+
   it("shrink-wraps its buttons: no parent stretches or shrinks it", () => {
     const { container } = setup();
     const { width, height, flex, margin, padding } = (

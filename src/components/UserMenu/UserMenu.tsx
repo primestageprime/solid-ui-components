@@ -14,7 +14,8 @@
 // `status` is an optional second header line. An app bar folds its status
 // chip into this menu at phone width (AppBar does) rather than letting it
 // crowd the avatar; the slot is here so that fold needs no change to this
-// component's shape.
+// component's shape. In a narrow AppTopBar the line is the bar's
+// `beforeActions` (who else is here), unless the caller gives a status.
 //
 // `footer` is an optional line below Sign in / Sign out, for low-priority
 // facts such as the app's version.
@@ -23,12 +24,13 @@
 // the email's first letter when the name is empty; signed out shows "?".
 // ============================================
 import type { Component, JSX } from "solid-js";
-import { Show } from "solid-js";
+import { children, Show } from "solid-js";
 import type { PopoverMenuItem, PopoverMenuProps } from "../PopoverMenu/PopoverMenu";
 import { RightPopoverMenu } from "../PopoverMenu/variants";
 import { SmAvatar } from "../ParticipantAvatar/variants";
 import { TightClusterRow, TightStack } from "../Layout/variants";
 import { TextBody, TextSublabel } from "../Text/variants";
+import { useBarFolded } from "../PageShell/barRoom";
 
 export interface UserMenuUser {
   /** Display name — the avatar's initials come from it. */
@@ -108,6 +110,8 @@ export const userMenuItems = (
 type UserMenuLook = Pick<PopoverMenuProps, "triggerStyle">;
 
 const createUserMenu = (look: UserMenuLook): Component<UserMenuProps> => (props) => {
+  const folded = useBarFolded();
+  const status = children(() => props.status ?? folded());
   const select = (id: string): void => {
     if (id === USER_MENU_SIGN_IN) props.onSignIn();
     else if (id === USER_MENU_SIGN_OUT) props.onSignOut();
@@ -132,7 +136,7 @@ const createUserMenu = (look: UserMenuLook): Component<UserMenuProps> => (props)
       header={
         <TightStack>
           <TextSublabel>{userMenuHeader(props.user)}</TextSublabel>
-          <Show when={props.status}>{props.status}</Show>
+          {status()}
         </TightStack>
       }
       footer={props.footer}
