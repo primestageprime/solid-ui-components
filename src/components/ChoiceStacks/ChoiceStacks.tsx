@@ -8,7 +8,7 @@
 // group. A group with few choices shows them all. One with many is a stack:
 //
 //   Options                         Press one to put it in
-//   [▽ Filter                    ]  Sort by [Start day ▾]
+//   [▽ Filter    ]  Sort by [Start day ▾]  Per card [2 ▾]
 //   ┌──────────────────┐ ┌──────────────────┐
 //   │ Truck rental     │ │ Acme      2 of 7 │┐
 //   │ Rent a truck   + │ │ Price up 5%      ││
@@ -19,6 +19,9 @@
 // A press on a stack opens it in place, with a card for each choice. Back or
 // Escape closes it, and the keyboard returns to the stack. The first two lines
 // stay while the cards scroll, and keep their height at every level.
+//
+// With `onCardSize`, the reader picks how many choices a card shows. Another
+// number leaves an open stack open.
 //
 // The page filters and sorts. It passes the choices to show, and `total` says
 // how many there are. The same cards in a new order slide to their places, and
@@ -78,10 +81,11 @@ import {
   spotsOf,
 } from "./expand";
 import { faceOf, matchWords, selectedIn, stackWords } from "./stackWords";
-import type {
-  ChoiceStackGroup,
-  ChoiceStacksProps,
-  StackedChoice,
+import {
+  type ChoiceStackGroup,
+  type ChoiceStacksProps,
+  STACK_CARD_SIZES,
+  type StackedChoice,
 } from "./types";
 
 /** SUI's other card grids start at 280px, which gives this panel two columns.
@@ -90,6 +94,11 @@ const OptionGrid = createGrid({
   columns: "repeat(auto-fill, minmax(min(100%, 236px), 1fr))",
   gap: "sm",
 });
+
+const CARD_SIZES = map(
+  (size) => ({ id: String(size), label: String(size), size }),
+  STACK_CARD_SIZES,
+);
 
 /** A stack shows this many of its choices, or fewer when a card does. */
 const FACE_SIZE = 2;
@@ -354,6 +363,24 @@ export const ChoiceStacks = <SortId extends string = string>(
               onPick={props.sort.onPick}
             />
           </HugClusterRow>
+          <Show when={props.onCardSize}>
+            {(onCardSize) => (
+              <HugClusterRow>
+                <StacksWords>
+                  <TextSublabel>Per card</TextSublabel>
+                </StacksWords>
+                <Picker
+                  label="Options per card"
+                  options={CARD_SIZES}
+                  picked={String(props.cardSize)}
+                  onPick={(id) => {
+                    const picked = find((each) => each.id === id, CARD_SIZES);
+                    if (picked) onCardSize()(picked.size);
+                  }}
+                />
+              </HugClusterRow>
+            )}
+          </Show>
         </ClusterRow>
       </StacksTop>
       <StacksRoom

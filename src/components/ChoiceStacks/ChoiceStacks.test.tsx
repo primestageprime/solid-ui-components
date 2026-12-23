@@ -6,6 +6,7 @@ import { ChoiceCardHead } from "./ChoiceStacksParts";
 import {
   type ChoiceStackGroup,
   ChoiceStacks,
+  type StackCardSize,
   type StackedChoice,
 } from "./index";
 import { faceOf, matchWords, stackWords } from "./stackWords";
@@ -46,7 +47,11 @@ const big = (ids = ["b1", "b2", "b3"], total = 3) =>
   );
 const small = () => group("small", [choice("s1")]);
 
-const mount = (start: readonly ChoiceStackGroup[] = [small(), big()]) => {
+const mount = (
+  start: readonly ChoiceStackGroup[] = [small(), big()],
+  canSize = true,
+) => {
+  const [size, setSize] = createSignal<StackCardSize>(2);
   const [groups, setGroups] = createSignal(start);
   const [topKey, setTopKey] = createSignal("a");
   const clear = vi.fn();
@@ -57,7 +62,8 @@ const mount = (start: readonly ChoiceStackGroup[] = [small(), big()]) => {
         label="Options"
         hint="Press one"
         groups={groups()}
-        cardSize={2}
+        cardSize={size()}
+        onCardSize={canSize ? setSize : undefined}
         filter={{
           label: "Filter options",
           placeholder: "Filter",
@@ -141,6 +147,38 @@ describe("ChoiceStacks", () => {
       },
     );
     expect(back()).toBeTruthy();
+  });
+
+  const pickSize = async (size: string) => {
+    fireEvent.keyDown(button(/^Options per card/), { key: "Enter" });
+    fireEvent.keyDown(await screen.findByRole("option", { name: size }), {
+      key: "Enter",
+    });
+  };
+
+  it("the reader picks how many choices a card shows", async () => {
+    mount();
+    await pickSize("3");
+    expect(screen.queryByRole("button", { name: /^Open Group big/ })).toBeNull();
+    expect(button("Put in b3")).toBeTruthy();
+    await pickSize("1");
+    expect(stack().textContent).not.toContain("Plan b2");
+  });
+
+  it("another number of choices leaves the open stack open", async () => {
+    mount();
+    fireEvent.click(stack());
+    await pickSize("4");
+    expect(back()).toBeTruthy();
+    fireEvent.click(back()!);
+    expect(button("Put in b3")).toBeTruthy();
+  });
+
+  it("has no control for the number without onCardSize", () => {
+    mount(undefined, false);
+    expect(
+      screen.queryByRole("button", { name: /^Options per card/ }),
+    ).toBeNull();
   });
 
   it("an open group stays open when a filter leaves nothing of it", () => {

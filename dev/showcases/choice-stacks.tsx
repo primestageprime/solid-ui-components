@@ -4,12 +4,11 @@
 // sort is picked.
 import { type Component, createSignal } from "solid-js";
 import { type AssemblyRow, AssemblyTree } from "../../src/components/AssemblyTree";
-import { type ChoiceStackGroup, ChoiceStacks, type StackedChoice } from "../../src/components/ChoiceStacks";
+import { type ChoiceStackGroup, type StackCardSize, ChoiceStacks, type StackedChoice } from "../../src/components/ChoiceStacks";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 import { createDragTransfer } from "../../src/hooks/createDragTransfer";
 import { type Ask, GROUPS, NOTHING_ASKED, type Option, PLANS, SORTS, type SortId, kindsOf, refine } from "./choice-stacks-rules";
 
-const CARD_SIZE = 2;
 const DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const effectOf = (thousands: number) => (thousands === 0 ? undefined : `${thousands > 0 ? "+" : "-"}$${Math.abs(thousands)}K/mo`);
 const nameOf = (id: string) => GROUPS.flatMap((g) => g.options).find((o) => o.id === id)?.name ?? id;
@@ -17,6 +16,7 @@ const flip = (ids: ReadonlySet<string>, id: string): ReadonlySet<string> => new 
 
 const Panel: Component<{ room?: string }> = (props) => {
   const drag = createDragTransfer<string>();
+  const [cardSize, setCardSize] = createSignal<StackCardSize>(2);
   const [plans, setPlans] = createSignal(PLANS);
   const [planId, setPlanId] = createSignal("busy");
   const [lead, setLead] = createSignal<ReadonlySet<string>>(new Set(PLANS[0].options));
@@ -93,7 +93,8 @@ const Panel: Component<{ room?: string }> = (props) => {
             label="Options"
             hint="Press an option to put it in"
             groups={groups()}
-            cardSize={CARD_SIZE}
+            cardSize={cardSize()}
+            onCardSize={setCardSize}
             filter={{
               label: "Filter options",
               placeholder: "Filter",
