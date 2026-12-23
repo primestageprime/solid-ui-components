@@ -1917,7 +1917,7 @@ const items: Item[] = [
     id: "profit-loss-bar",
     label: "ProfitLossBar",
     component: ProfitLossBarShowcase,
-    tags: ["depth:3"],
+    tags: ["depth:1"],
   },
   {
     id: "horizon-picker",

@@ -1,6 +1,6 @@
 // DivisionCard — one division on the Divisions builder: its chart mark and
-// name, the Enabled switch (or "Signed work only"), the chart bar (a GapBox
-// until SUI has a Primitive for it) and the cost split.
+// name, the Enabled switch (or "Signed work only"), the profit bar and the cost
+// split.
 import { type Component, createSignal, For } from "solid-js";
 import type { Descriptor } from "../../src/components/Chart";
 import { DivisionCard } from "../../src/components/DivisionCard";
@@ -74,6 +74,8 @@ export const DivisionCardShowcase: Component = () => {
 								signedOnly={d.signedOnly}
 								segmentWords="from Mar 2027"
 								revenueCents={d.revenue}
+								expenseCents={d.fixed + d.perUnit}
+								netCents={d.revenue - d.fixed - d.perUnit}
 								fixedCents={d.fixed}
 								perUnitCents={d.perUnit}
 								format={k}
