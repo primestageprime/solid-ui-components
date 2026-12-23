@@ -39,7 +39,7 @@ describe("EntityCard", () => {
     expect(
       container.querySelector(".sui-entity-card__timing")?.textContent,
     ).toBe(text);
-    const dates = container.querySelectorAll(".sui-entity-card__date");
+    const dates = container.querySelectorAll(".sui-whole-date");
     expect([...dates].map((el) => el.textContent)).toEqual([
       "2027-02-01",
       "2027-11-30",

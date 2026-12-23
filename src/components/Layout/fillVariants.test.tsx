@@ -10,6 +10,7 @@ import {
 	ChartTitleRow,
 	FillCenteredColumn,
 	FillMinHeightBox,
+	FloorStretchRow,
 	GrowStretchRow,
 	ShrinkCardRow,
 } from "./variants";
@@ -30,6 +31,12 @@ describe("fill-chain Layout variants", () => {
 		const column = mount(() => <FillCenteredColumn>dial</FillCenteredColumn>);
 		expect(column.style.height).toBe("100%");
 		expect(column.style.minHeight).toBe("0px");
+	});
+
+	it("FloorStretchRow fills its parent but never goes below its content", () => {
+		const row = mount(() => <FloorStretchRow>dials</FloorStretchRow>);
+		expect(row.style.height).toBe("100%");
+		expect(row.style.minHeight).toBe("min-content");
 	});
 
 	it("GrowStretchRow grows into what its column leaves", () => {

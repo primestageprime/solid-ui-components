@@ -47,14 +47,35 @@ const mount = () => {
 const button = (name: string) => screen.getByRole("button", { name });
 
 describe("AssemblyTree", () => {
+  it("keeps room only for the buttons a row has, and never breaks a date", () => {
+    render(() => (
+      <AssemblyTree
+        label="Plans"
+        rows={[
+          {
+            id: "a",
+            name: "Hire a cook from 2027-03-01",
+            actions: { edit: act("Change it") },
+          },
+        ]}
+        expanded={new Set()}
+        onToggle={() => {}}
+      />
+    ));
+    const cell = button("Change it").closest("td")!;
+    expect(cell.style.width).toBe("");
+    expect(cell.textContent).toContain("Hire a cook from 2027-03-01");
+    expect(screen.getByText("2027-03-01").className).toBe("sui-whole-date");
+  });
+
   it("draws only the buttons a row has, always in the same order", () => {
     mount();
-    const names = [...button("Open it").closest("td")!.querySelectorAll("button")].map(
+    const names = [...button("Open it").closest(".row")!.querySelectorAll("button")].map(
       (b) => b.getAttribute("aria-label") ?? b.textContent?.trim(),
     );
     expect(names).toEqual(["It is selected", "Delete it", "Pin", "Open it"]);
     expect(
-      button("Take it out").closest("td")!.querySelectorAll("button"),
+      button("Take it out").closest(".row")!.querySelectorAll("button"),
     ).toHaveLength(1);
   });
 
@@ -81,7 +102,7 @@ describe("AssemblyTree", () => {
     ));
     for (const id of ["a", "b"]) {
       const it = button(`Only ${id}`);
-      expect(it.closest("td")!.querySelector("button")).toBe(it);
+      expect(it.closest(".row")!.querySelector("button")).toBe(it);
       fireEvent.click(it);
     }
     expect(only.mock.calls).toEqual([["a"], ["b"]]);
