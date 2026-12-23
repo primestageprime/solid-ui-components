@@ -34,6 +34,9 @@ export interface AppTopBarProps {
   switcher?: JSX.Element;
   /** The page navigation, a `NavTabs` with `to="pages"`. */
   nav?: JSX.Element;
+  /** Something the actions start with, left of the bell: who else is here (an
+   *  `AlsoHere`). When it draws nothing, it leaves no gap. */
+  beforeActions?: JSX.Element;
   /** The actions at the right: a `TopBarActions`, or bar buttons and a
    *  `BarUserMenu` in a `HugClusterRow`. */
   actions?: JSX.Element;
@@ -52,7 +55,10 @@ export const AppTopBar: Component<AppTopBarProps> = (props) => {
           {switcher()}
           <BarNavBox>{props.nav}</BarNavBox>
         </GrowClusterRow>
-        <ClusterRow>{props.actions}</ClusterRow>
+        <ClusterRow>
+          {props.beforeActions}
+          {props.actions}
+        </ClusterRow>
       </AppHeader>
     </BarNarrowContext.Provider>
   );

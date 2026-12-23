@@ -3397,3 +3397,12 @@ th:has(.tf-th-center) .hud-table__header-content {
 .list-header-demo {
   padding: 16px;
 }
+
+/* AlsoHere showcase: the bar at full width, then in a phone's 390px. */
+.also-here-demo {
+  padding: 16px;
+}
+.also-here-demo[data-room="phone"] {
+  width: 390px;
+  padding: 16px 0;
+}
