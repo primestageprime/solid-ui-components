@@ -7,7 +7,7 @@ import { UnderChartPanel } from "./UnderChartPanel";
 describe("UnderChartPanel", () => {
   it("draws its content outside the chart, and takes it away with the chart", () => {
     const { container, unmount } = render(() => (
-      <UnderChartPanel>{() => <span>the lines</span>}</UnderChartPanel>
+      <UnderChartPanel under="chart">{() => <span>the lines</span>}</UnderChartPanel>
     ));
     expect(container.textContent).toBe("");
     expect(document.querySelector(".sui-under-chart-panel")?.textContent).toBe("the lines");

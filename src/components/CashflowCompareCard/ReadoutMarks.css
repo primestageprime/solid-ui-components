@@ -43,6 +43,8 @@
 .sui-readout__day-mark {
   stroke: var(--sui-text-secondary);
   stroke-width: 1;
+  /* Fainter than the line of the hovered day, which can be right beside it. */
+  opacity: 0.6;
 }
 .sui-readout__day-name {
   position: absolute;

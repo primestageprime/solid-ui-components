@@ -25,9 +25,11 @@ import { type Component, createMemo } from "solid-js";
 import { map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
+import { createPlotLock } from "../Chart/plotLock";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
+import { DifferenceLegend, DifferenceStrip } from "./DifferenceStrip";
 import {
   type ComparedLines,
   balanceOn,
@@ -37,10 +39,29 @@ import {
   scenarioOf,
 } from "./comparedLines";
 import type { DayMark } from "./dayMarks";
+import type { DayDifferences } from "./differences";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 import { spreadOf } from "./spread";
 
-export interface CashflowCompareCardProps extends CashLevels {
+/** The one panel under the chart. */
+type LowerPanel =
+  | {
+      /** A panel under the chart in the same card, such as the `OutcomeCards` that
+       *  choose the lines. It takes the height it needs, and the chart takes the
+       *  rest. Full screen shows both. */
+      lower?: Omit<StackedLower, "height">;
+      differences?: undefined;
+    }
+  | {
+      lower?: undefined;
+      /** A bar under the chart for each day's difference, on the chart's days. The
+       *  pointer on either one reads the day on both. */
+      differences?: DayDifferences;
+    };
+
+export type CashflowCompareCardProps = ChartedForecasts & LowerPanel;
+
+interface ChartedForecasts extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
   days: readonly Cell[];
   shown: ComparedLines;
@@ -53,10 +74,6 @@ export interface CashflowCompareCardProps extends CashLevels {
   /** The scenario whose name the reader points at, and null on leaving it. Pass
    *  it to `OutcomeCards`' `litId`, to light that scenario's card. */
   onLit?: (id: string | null) => void;
-  /** A panel under the chart in the same card, such as the `OutcomeCards` that
-   *  choose the lines. It takes the height it needs, and the chart takes the
-   *  rest. Full screen shows both. */
-  lower?: Omit<StackedLower, "height">;
 }
 
 const NO_MARKS: readonly DayMark[] = [];
@@ -100,7 +117,26 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
     ...drawn().beside,
     ...levelSeries(levelsOf(props)),
   ]);
+  // Both panels are in one card, so they open full screen together.
+  const lock = createPlotLock({ fullScreen: "together" });
+  const hasDifferences = createMemo(() => props.differences !== undefined);
+  const differences = () => props.differences?.days ?? [];
   const lower = createMemo((): StackedLower | undefined => {
+    const [first, ...rest] = props.days;
+    // The strip is built once, and new differences only move its bars.
+    if (hasDifferences() && first !== undefined)
+      return {
+        title: <>{props.differences?.title}</>,
+        legend: <DifferenceLegend days={differences()} />,
+        body: (
+          <DifferenceStrip
+            days={[first, ...rest]}
+            differences={differences()}
+            lock={lock}
+          />
+        ),
+        height: "content",
+      };
     // Read once: each read of the prop builds the panel again.
     const panel = props.lower;
     return panel && { ...panel, height: "content" };
@@ -108,6 +144,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   return (
     <ChartWithoutFilmstrip
       lower={lower()}
+      plotLock={lock}
       subject={drawn().subject}
       datasetId={drawn().key}
       cells={cells()}
@@ -136,6 +173,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
           unselected={drawn().unselected}
           levels={levelsOf(props)}
           marks={props.dayMarks ?? NO_MARKS}
+          under={hasDifferences() ? "card" : "chart"}
           names={names}
         />
       )}

@@ -16,7 +16,7 @@ import { measureLabelWidth } from "../ScrubChart/helpers";
 import { isoDay } from "../ShortDateRange/formatShortDateRange";
 import { CashHoverCard } from "./CashHoverCard";
 import { ReadoutMarks } from "./ReadoutMarks";
-import { UnderChartPanel } from "./UnderChartPanel";
+import { type PanelUnder, UnderChartPanel } from "./UnderChartPanel";
 import {
   type ComparedLines,
   type DrawnLine,
@@ -31,7 +31,11 @@ import { hoverReadout, isTerse, restReadout, terseReadout } from "./readout";
 import { type WidestRow, widestRow } from "./widestRow";
 
 /** The panel is as wide as the chart, so no row holds its width. */
-const NO_WIDTH: WidestRow = { names: [], amount: "", range: null };
+const NO_WIDTH: WidestRow = {
+  names: [],
+  amount: "",
+  range: null,
+};
 
 /** The chart's names are measured at 10px, and a day's name is 11px and heavier. */
 const markNameWidth = (name: string): number =>
@@ -73,6 +77,8 @@ export interface CompareReadoutProps {
   unselected: readonly DrawnLine[];
   levels: readonly CashLevel[];
   marks: readonly DayMark[];
+  /** What the panel of a narrow chart goes under. */
+  under: PanelUnder;
   /** How the chart names its lines. With `panel`, a panel under the chart lists
    *  every line, in place of the hover card. */
   names: LineNames;
@@ -85,7 +91,8 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
     const day = props.days[i];
     return day ? isoDay(day.start) : "";
   };
-  const hovered = createMemo(() => props.ctx.liveHoverIndex());
+  // The day under the pointer, on this chart or on the strip under it.
+  const hovered = createMemo(() => props.ctx.liveReadoutIndex());
   return (
     <Show when={props.days.length > 0 && props.ctx.yToPlot}>
       {(yOf) => {
@@ -126,7 +133,7 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
         return (
           <>
             <Show when={props.names === "panel" && hovered() !== null}>
-              <UnderChartPanel>
+              <UnderChartPanel under={props.under}>
                 {(heightPx) => (
                   <CashHoverCard
                     day={dayText(hovered() ?? 0)}
