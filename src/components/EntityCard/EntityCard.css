@@ -29,6 +29,13 @@
   opacity: 0.5;
 }
 
+/* The page points at this card from another place, such as its name on a chart.
+   Doubled class: it wins over the hover wash and the fade. */
+.sui-entity-card.sui-entity-card--lit {
+  background: rgba(var(--sui-accent-rgb), 0.14);
+  opacity: 1;
+}
+
 /* Top-left identifier */
 .sui-entity-card__id {
   grid-column: 1;

@@ -94,6 +94,9 @@ export interface OutcomeCardsProps {
   onPress: (id: string) => void;
   /** The card under the pointer or with the keyboard, and `null` on leaving. */
   onHover?: (id: string | null) => void;
+  /** The card to light, such as the one whose name is under the pointer on a
+   *  chart (`CashflowCompareCard`'s `onLit`). A faded one comes to full strength. */
+  litId?: string | null;
 }
 
 const figuresOf = (outcome: Outcome): OutcomeFigures | undefined =>
@@ -138,6 +141,7 @@ const Reasons: Component<{ outcome: OutcomeFailed }> = (props) => (
 const OutcomeCard: Component<{
   outcome: Outcome;
   muted: boolean;
+  lit: boolean;
   onPress: () => void;
 }> = (props) => {
   const figures = () => figuresOf(props.outcome);
@@ -194,6 +198,7 @@ const OutcomeCard: Component<{
       }
       selected={isHeld(props.outcome.place)}
       muted={props.muted}
+      lit={props.lit}
       drop={props.outcome.drop}
       onClick={props.onPress}
     />
@@ -222,6 +227,7 @@ export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
                 // Its reasons must stay easy to read.
                 outcome().kind !== "failed"
               }
+              lit={props.litId === outcome().id}
               onPress={() => props.onPress(outcome().id)}
             />
           </GrowBox>

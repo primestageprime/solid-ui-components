@@ -182,4 +182,22 @@ describe("OutcomeCards", () => {
     fireEvent.focusOut(card(/Plan a/));
     expect(onHover).toHaveBeenLastCalledWith(null);
   });
+
+  it("lights the card of litId, also a faded one, and keeps the same element", () => {
+    const [lit, setLit] = createSignal<string | null>(null);
+    render(() => (
+      <OutcomeCards
+        outcomes={[{ ...outcome("a"), place: "selected" }, outcome("b")]}
+        onPress={() => {}}
+        litId={lit()}
+      />
+    ));
+    const b = card(/Plan b/);
+    expect(document.querySelector(".sui-entity-card--lit")).toBeNull();
+    setLit("b");
+    expect(card(/Plan b/)).toBe(b);
+    expect([...document.querySelectorAll(".sui-entity-card--lit")]).toEqual([b]);
+    setLit("not on the page");
+    expect(document.querySelector(".sui-entity-card--lit")).toBeNull();
+  });
 });

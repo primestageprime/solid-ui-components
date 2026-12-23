@@ -1,6 +1,6 @@
 // comparedLines — which line leads, which lines are beside it, and where the
 // gap is shaded, from what the reader has chosen. Pure: the card draws it.
-import { join, map, some } from "../../fn";
+import { find, join, map, some } from "../../fn";
 import type { CashflowBalanceSeries } from "../CashflowScrubChart";
 
 /** The low (P10) and the high (P90) of one day, in whole cents. */
@@ -166,6 +166,16 @@ export const chartLineId = (
     ? `series:${id}`
     : null;
 };
+
+/** The scenario whose line the chart calls `chartId`, or null for a level. */
+export const scenarioOf = (
+  { main, beside }: Pick<DrawnComparison, "main" | "beside">,
+  chartId: string | null,
+): string | null =>
+  chartId === "primary"
+    ? main.line.id
+    : (find((s: CashflowBalanceSeries) => `series:${s.id}` === chartId, beside)
+        ?.id ?? null);
 
 export const drawComparison = (shown: ComparedLines): DrawnComparison => {
   switch (shown.kind) {
