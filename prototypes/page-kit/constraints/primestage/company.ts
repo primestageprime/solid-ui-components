@@ -1,7 +1,8 @@
 // PrimeStage's constraints: the company, the types of app it builds, and SUI.
 // This repo is public. Write design rules here, never a client's name, anyone's
 // pay, a real figure, an internal address or how something is secured.
-// "Claude" as the author marks a proposal nobody has agreed to yet.
+// "Claude" as the author marks a proposal nobody has agreed to yet, and
+// `guessed` a problem Claude filled in: correct it when you know better.
 import { appType, company, law, library, says, within } from "../model";
 
 declare module "../model" {
@@ -9,15 +10,53 @@ declare module "../model" {
 }
 
 export const primestage = company("PrimeStage", {
-  dates: says("Adlai", "Show dates as YYYY-MM-DD by default."),
-  "date setting": says("Adlai", "Each person can choose another date format in a settings menu."),
+  dates: says("Adlai", {
+    problem: "When I read a date, I need to know which day it means without guessing the order of day and month.",
+    today: "Show dates as YYYY-MM-DD by default.",
+    breaks: "A list shows 03/04/2027.",
+    guessed: true,
+  }),
+  "date setting": says("Adlai", {
+    problem: "When I'm used to another date format, I'd like to read dates my way.",
+    today: "Each person can choose another date format in a settings menu.",
+    breaks: "I pick another format and one page still shows the default.",
+    guessed: true,
+  }),
   // Lists of things people can add to, change or delete from.
-  "list label": says("Peter", "An editable list has its label at the top left."),
-  "list add": says("Peter", "The button that adds an item is on the label's line."),
-  "list add place": says("Claude", "The add button is at the far right of that line."),
-  "list delete": says("Peter", "Each item that can be deleted has its own delete button, muted until its row is hovered."),
-  "list edit": says("Peter", "Edit an item in place where a control allows it. Otherwise its edit button opens the full detail in a modal."),
-  "list without hover": says("Claude", "Muted still means visible. Row buttons show in full on a touch screen, and when the keyboard is in the row."),
+  "list label": says("Peter", {
+    problem: "When I look at a page, I need to see what each list holds.",
+    today: "An editable list has its label at the top left.",
+    breaks: "A list of scenarios has no label.",
+    guessed: true,
+  }),
+  "list add": says("Peter", {
+    problem: "When I want to add to a list, I need to find the button without searching.",
+    today: "The button that adds an item is on the label's line.",
+    breaks: "The add button is under the last row, so it moves as the list grows.",
+    guessed: true,
+  }),
+  "list add place": says("Claude", {
+    problem: "When I go from one list to another, I'd like the add button to be in the same place.",
+    today: "The add button is at the far right of the label's line.",
+    breaks: "One list has it beside the label and another at the far right.",
+  }),
+  "list delete": says("Peter", {
+    problem: "When I want to remove one item, I need to see which one I'm removing, and the buttons shouldn't distract me the rest of the time.",
+    today: "Each item that can be deleted has its own delete button, muted until its row is hovered.",
+    breaks: "One delete button above the list acts on a selected row.",
+    guessed: true,
+  }),
+  "list edit": says("Peter", {
+    problem: "When I want to change an item, I'd like to do it where I'm looking, with as few steps as possible.",
+    today: "Edit an item in place where a control allows it. Otherwise its edit button opens the full detail in a modal.",
+    breaks: "Changing a name opens a modal although the name could be typed in the row.",
+    guessed: true,
+  }),
+  "list without hover": says("Claude", {
+    problem: "When I'm on a touch screen or using the keyboard, I need the same row buttons as someone with a mouse.",
+    today: "Muted buttons stay visible. They show in full on a touch screen, and when the keyboard is in the row.",
+    breaks: "On a tablet there's no sign that a row can be deleted.",
+  }),
 });
 /** Company rules that any part of a page can break, for `needsOf`. A part that
  *  has nothing to do with one can't break it, so it holds there by itself. */
@@ -27,12 +66,29 @@ export const partRules = {
 } as const satisfies Partial<Record<keyof typeof primestage.holds, "parts">>;
 
 export const authenticated = appType(primestage, "Authenticated", {
-  adds: { profile: says("Adlai", "The top right corner holds the signed-in person's profile, with their settings.") },
+  adds: {
+    profile: says("Adlai", {
+      problem: "When I want my settings or to sign out, I need to find them in the same place in every app.",
+      today: "The top right corner holds the signed-in person's profile, with their settings.",
+      breaks: "One app keeps settings in a side menu.",
+      guessed: true,
+    }),
+  },
 });
 export const multiUser = appType(primestage, "Multi-user on SpacetimeDB", {
   adds: {
-    presence: says("Adlai", "Show who else has this company open."),
-    "presence privacy": law("Adlai", "Never show anyone from another company."),
+    presence: says("Adlai", {
+      problem: "When I'm working in a company, I need to know who else could be changing the same things.",
+      today: "Show who else has this company open.",
+      breaks: "A second person opens the company and nothing on my screen says so.",
+      guessed: true,
+    }),
+    "presence privacy": law("Adlai", {
+      problem: "When I'm shown as present, only people in my company should see me.",
+      today: "Never show anyone from another company.",
+      breaks: "A name from another company appears in the list.",
+      guessed: true,
+    }),
   },
 });
 /** No sign-in, so none of `authenticated`. */
@@ -43,16 +99,47 @@ export const anonymous = appType(primestage, "Anonymous");
  *  COMPONENTS (index.ts) once it says or overrides something of its own. */
 export const sui = library(primestage, "SUI", {
   adds: {
-    sizing: says("Adlai", "In each direction a component either fills the space it's given or wraps its content."),
-    "selection size": says("Adlai", "Selecting something never changes its size or moves its neighbours, unless there is a reason it should."),
-    curried: says("Adlai", "A composed component takes only data and callbacks. Every option is already applied, so a page never passes one."),
-    "one meaning": says("Adlai", "One meaning, one component. The theme and the place it sits set its look, never a variant prop."),
-    "light and dark": says("Adlai", "Light and dark show the same structure: the same borders and separators."),
+    sizing: says("Adlai", {
+      problem: "When I place a component, I need to know how much room it will take.",
+      today: "In each direction a component either fills the space it's given or wraps its content.",
+      breaks: "A chart keeps a fixed height inside a taller frame and leaves a gap.",
+      guessed: true,
+    }),
+    "selection size": says("Adlai", {
+      problem: "When I select something, the page shouldn't move under my pointer.",
+      today: "Selecting something never changes its size or moves its neighbours, unless there is a reason it should.",
+      breaks: "A selected tab turns bold and pushes the next tab along.",
+      guessed: true,
+    }),
+    curried: says("Adlai", {
+      problem: "When a component is agreed, no page should be able to make it look or work differently by accident.",
+      today: "A composed component takes only data and callbacks. Every option is already applied, so a page never passes one.",
+      breaks: "A page passes a chart height.",
+      guessed: true,
+    }),
+    "one meaning": says("Adlai", {
+      problem: "When two things mean the same, they should look and work the same everywhere.",
+      today: "One meaning, one component. The theme and the place it sits set its look, never a variant prop.",
+      breaks: "Two pages use two different tab components for the same job.",
+      guessed: true,
+    }),
+    "light and dark": says("Adlai", {
+      problem: "When I switch theme, I need to find everything where it was.",
+      today: "Light and dark show the same structure: the same borders and separators.",
+      breaks: "A divider in dark mode is missing in light mode.",
+      guessed: true,
+    }),
   },
 });
 
 /** The one app header (Adlai: "I don't care which we pick as long as it's
  *  consistent. Pick the better one."). Claude picked folding in place. */
 export const appTopBar = within(sui, "AppTopBar", {
-  adds: { "narrow header": says("Claude", "On a narrow window the page nav folds in place into its own menu. No hamburger, in every app.") },
+  adds: {
+    "narrow header": says("Claude", {
+      problem: "When I use any of our apps in a narrow window, I'd like to find the page links the same way.",
+      today: "The page nav folds in place into its own menu. No hamburger, in every app.",
+      breaks: "One app shows a hamburger menu at the right.",
+    }),
+  },
 });
