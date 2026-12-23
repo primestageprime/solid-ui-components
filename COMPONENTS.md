@@ -3365,7 +3365,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## OutcomeCards
 - **OutcomeCards** — Composite (Depth 3), zero CSS. A card for each forecast, side by side in a row that fills the width and wraps (`LooseCardGrid`). Each `EntityCard` shows the colour dot and name, a "Solvent" or "Out 2027-03-04" badge, a `TrendSparkline` and the last balance. Props: `outcomes` (`Outcome[]`: `id`, `name`, `color`, `kind`, `place?: { side: "primary" | "secondary"; held }`, `drop?`), `onPress(id)` and `onHover?(id | null)`, which follows the pointer and the keyboard. While a card holds a place, the cards without one fade. For a place that a hover only tries, pass `held: false`: its badge is grey and the card isn't selected. A card keeps its size when it gets a place.
-  `kind` says what else an outcome has: `"figures"` has `balancesCents` and `runsOut` (`"2027-03-04"` or `null`); `"failed"` has `reasons`, and the card says "No result", lists them all, and never fades; `"loading"` has nothing more. Only `"figures"` shows a sparkline and a balance.
+  `kind` says what else an outcome has: `"figures"` has `balancesCents` and `runsOut` (`"2027-03-04"` or `null`); `"failed"` has `reasons`, and the card says "No result", lists them all, and never fades; `"loading"` has nothing more. Only `"figures"` shows a sparkline and a balance. It can also have `foldId`, the id of the calculation it came from: the card carries it as `data-fold-id`, and nothing looks different.
   Its "Primary" and "Secondary" badges are the ones `NamedPair` shows.
   Use for: choosing which forecasts a chart compares.
 
