@@ -383,7 +383,7 @@ export const M3_TREATMENT: Treatment = {
   "--sui-gauge-band-gap-color": "var(--sui-panel-bg)",
   "--sui-chart-focus-line": "2px",
   "--sui-chart-focus-dash": "none",
-  "--sui-chart-context-dash": "6 4",
+  "--sui-chart-context-dash": "3 2",
   // Adlai, 2026-12-23: a filled block, round, with a thin line around it, under
   // its header and between its rows. The outline and the header line are --sui-border.
   "--sui-table-radius": "var(--sui-radius-lg)",

@@ -38,7 +38,7 @@ describe("hoverRows", () => {
     ]);
     const [lead, other] = rowsOf(pair, 0);
     expect(lead?.stroke["stroke-dasharray"]).toContain("none");
-    expect(other?.stroke["stroke-dasharray"]).toContain("5 4");
+    expect(other?.stroke["stroke-dasharray"]).toContain("3 2");
   });
 
   it("puts the most cash first with three or more, and leaves out a line that has ended", () => {

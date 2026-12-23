@@ -180,7 +180,7 @@ html {
   --sui-gauge-band-gap-color: var(--sui-panel-bg);
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
-  --sui-chart-context-dash: 6 4;
+  --sui-chart-context-dash: 3 2;
   --sui-table-radius: var(--sui-radius-lg);
   --sui-table-clip: inset(0 round var(--sui-radius-lg));
   --sui-table-clip-top: inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0);

@@ -69,43 +69,6 @@ const WIDTHS = [
   { value: "narrow", label: "Narrow" },
 ];
 
-// Choices for the grey dashed lines, each a class in dev/main.css that sets a
-// SUI token. "Now" sets none, so the theme's own value shows. Both charts follow one choice.
-const NOW = "now";
-const THICKNESSES = [
-  { value: NOW, label: "1.6 now" },
-  { value: "medium", label: "1.25" },
-  { value: "thin", label: "1" },
-  { value: "hairline", label: "0.75" },
-];
-const DASHES = [
-  { value: NOW, label: "Now" },
-  { value: "shorter", label: "Shorter" },
-  { value: "short", label: "Short" },
-  { value: "tiny", label: "Tiny" },
-];
-const [thickness, setThickness] = createSignal("thin");
-const [dash, setDash] = createSignal("short");
-
-const DashChoices: Component<{ of: number }> = (props) => (
-  <div class="cashflow-compare-card-choices">
-    <MutedBody>Line thickness</MutedBody>
-    <SmallSegmentedControl
-      aria-label={`Line thickness of ${props.of}`}
-      value={thickness()}
-      options={THICKNESSES}
-      onValueChange={setThickness}
-    />
-    <MutedBody>Dashes</MutedBody>
-    <SmallSegmentedControl
-      aria-label={`Dashes of ${props.of}`}
-      value={dash()}
-      options={DASHES}
-      onValueChange={setDash}
-    />
-  </div>
-);
-
 /** A chart over the cards that select its lines. */
 const Selecting: Component<{
   id: string;
@@ -138,9 +101,8 @@ const Selecting: Component<{
         options={WIDTHS}
         onValueChange={setWidth}
       />
-      <DashChoices of={props.forecasts.length} />
       <div
-        class={`cashflow-compare-card-demo cashflow-compare-card-demo--${width()} context-line--${thickness()} context-dash--${dash()}`}
+        class={`cashflow-compare-card-demo cashflow-compare-card-demo--${width()}`}
       >
         <Show when={shown()}>
           {(lines) => (
