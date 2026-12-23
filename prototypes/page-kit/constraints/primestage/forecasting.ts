@@ -17,6 +17,13 @@ export const forecasting = app([authenticated, multiUser], "Forecasting", {
       breaks: "I pick two years on Timeline, open Scenarios, and it shows one year.",
       guessed: true,
     }),
+    // Adlai, 2026-12-23: app-wide; "We have a Horizon component that already
+    // contains the start and end dates."
+    "horizon dates": says("Adlai", {
+      problem: "When I pick a horizon, I need to know which days it covers.",
+      today: "Every horizon choice shows its start and end dates: SUI's HorizonRangePicker.",
+      breaks: "It says \"1y\" and nothing else.",
+    }),
     saving: says("Adlai", {
       problem: "When I work alone, I'd like to try things before they count, and not pay for a database write on every change. When someone else is there, we need to see each other's changes.",
       today: "Alone, changes wait for Save. With someone else there, each change saves by itself.",
@@ -193,11 +200,6 @@ export const timeline = within(within(forecasting, "Timeline"), "Timeline", {
       problem: "When a scenario behaves in a way I don't expect, I need to switch to it right on this page, to see what fires on given days and why.",
       today: "Choose the scenario on the page.",
       breaks: "The page shows one scenario, and switching means going to another page.",
-    }),
-    "horizon dates": says("Claude", {
-      problem: "When I pick a horizon, I need to know which days it covers.",
-      today: "Show the dates it covers.",
-      breaks: "It says \"1y\" and nothing else.",
     }),
     "move day": says("Claude", {
       problem: "When something on one day raises a question, I need to get to the day that answers it.",
