@@ -11,7 +11,8 @@
 //
 // A hover shows the day, each line's balance and each level (`hoverRows.ts`).
 // The rows come from the records that the lines are drawn from, so the page
-// passes no tooltip.
+// passes no tooltip. With more rows than fit, the card keeps the line nearest
+// the pointer (`fitRows.ts`).
 //
 // It has no filmstrip: a day's own flow is not what is compared. The y-axis
 // fits the lines and the floor, not zero, so the gap between two lines shows.
@@ -29,6 +30,7 @@ import { CashHoverCard } from "./CashHoverCard";
 import { type ComparedLines, drawComparison } from "./comparedLines";
 import { hoverRows } from "./hoverRows";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
+import { widestRow } from "./widestRow";
 
 export interface CashflowCompareCardProps extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
@@ -72,6 +74,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
     return all.slice(0, drawn().main.line.balancesCents.length);
   });
   const levels = createMemo(() => levelsOf(props));
+  const widest = createMemo(() => widestRow(drawn().lines, levels()));
   const series = createMemo(() => [
     ...drawn().beside,
     ...levelSeries(levels()),
@@ -93,10 +96,12 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       lineColor={drawn().main.line.color}
       lineLabel={drawn().main.line.name}
       lineLabelPlacement="right"
-      renderHoverTooltip={(day, i) => (
+      renderHoverTooltip={(day, i, room) => (
         <CashHoverCard
           day={day.start}
           rows={hoverRows(drawn().lines, levels(), i)}
+          room={room}
+          widest={widest()}
         />
       )}
     />

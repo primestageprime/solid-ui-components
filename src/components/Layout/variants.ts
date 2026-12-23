@@ -1790,6 +1790,15 @@ export const FieldWrapRow: Component<RowDataProps> = createRow({
   wrap: true,
 });
 
+/** WidthKeeperBox — holds its parent as wide as its content, and takes no
+ *  height. Put the widest text that the parent can show in it, so a figure
+ *  that gains a digit does not change the parent's width. The content is
+ *  unseen: give it `aria-hidden="true"`. Unlike `UnseenSizerBox`, it stays in
+ *  the flow, which is what holds the width. */
+export const WidthKeeperBox: Component<BoxDataProps> = createBox({
+  style: { height: "0", overflow: "hidden", visibility: "hidden" },
+});
+
 /** UnseenSizerBox — an unseen copy of a control, laid out at its natural width so
  *  a folding control can read how wide its full form would be. It is out of the
  *  row, so it takes no room. It lies up and left of its corner, where nothing

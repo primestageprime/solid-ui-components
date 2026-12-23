@@ -1,6 +1,7 @@
 // hoverRows — what the hover card says about one day. Pure: it reads the lines
 // and the levels that the chart draws, and nothing else.
 import { filter, map } from "../../fn";
+import { sortBy } from "../../fn/sortBy";
 import { type LineStroke, toneStrokeOf } from "../CashflowScrubChart/lineTone";
 import {
   type CentsRange,
@@ -13,6 +14,7 @@ import type { CashLevel } from "./levels";
 /** One line or level on the hovered day. */
 export interface HoverRow {
   readonly id: string;
+  readonly kind: "line" | "level";
   readonly name: string;
   /** The stroke that the chart draws it with. */
   readonly stroke: LineStroke;
@@ -30,6 +32,7 @@ const lineRow =
       ? null
       : {
           id: line.id,
+          kind: "line",
           name: line.name,
           stroke: toneStrokeOf(tone, line.color),
           balanceCents,
@@ -39,21 +42,27 @@ const lineRow =
 
 const levelRow = (level: CashLevel): HoverRow => ({
   id: `level:${level.tone}`,
+  kind: "level",
   name: level.name,
   stroke: toneStrokeOf(level.tone),
   balanceCents: level.cents,
   rangeCents: null,
 });
 
-/** A row for each line that has a balance on `day`, then one for each level. */
+/** A row for each line that has a balance on `day` and for each level, the
+ *  highest balance first, as they stand on the chart. */
 export const hoverRows = (
   lines: readonly DrawnLine[],
   levels: readonly CashLevel[],
   day: number,
-): readonly HoverRow[] => [
-  ...filter(
-    (row): row is HoverRow => row !== null,
-    map(lineRow(day), lines),
-  ),
-  ...map(levelRow, levels),
-];
+): readonly HoverRow[] =>
+  sortBy(
+    (row: HoverRow) => -row.balanceCents,
+    [
+      ...filter(
+        (row): row is HoverRow => row !== null,
+        map(lineRow(day), lines),
+      ),
+      ...map(levelRow, levels),
+    ],
+  );

@@ -23,4 +23,4 @@ export type {
   CashflowHorizontalMarker,
   CashflowLabelZone,
 } from "./CashflowScrubChart";
-export type { CashflowLineTone } from "./types";
+export type { CashflowLineTone, HoverTooltipRoom } from "./types";

@@ -42,6 +42,13 @@ export const NoWrapSublabel = createText({
   style: { "white-space": "nowrap" },
 });
 
+/** `NoWrapSublabel` for figures: every digit has one width, so a figure that
+ *  changes keeps its size (the hover card's range). */
+export const NoWrapFigureSublabel = createText({
+  variant: "sublabel",
+  style: { "white-space": "nowrap", "font-variant-numeric": "tabular-nums" },
+});
+
 // Flex-filling label — title text that grows to fill available space
 export const FlexLabel = createText({ variant: "label", style: { flex: "1" } });
 
