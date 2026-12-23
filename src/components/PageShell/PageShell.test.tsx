@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AppTopBar, PageShell } from "./index";
+import { AppTopBar, PageShell, ScrollingPageShell } from "./index";
+import { PageBodyBox, PageFillChartBox } from "../Layout";
 import { TimeChartStack } from "../TimeChartStack";
 import { TopBarActions } from "../TopBarActions";
 
@@ -58,6 +59,34 @@ describe("PageShell", () => {
     };
     expect(below({ start: "Start" })).toBe(true);
     expect(below()).toBe(false);
+  });
+});
+
+describe("ScrollingPageShell", () => {
+  it("scrolls its body only: the bars stay, and PageShell's body never scrolls", () => {
+    const scrolls = (Shell: typeof PageShell) => {
+      const { container, unmount } = render(() => (
+        <Shell topBar={<AppTopBar title="T" />} controls={{ start: "S" }}>
+          <PageBodyBox>Body</PageBodyBox>
+        </Shell>
+      ));
+      const has = [...container.querySelectorAll(".app-main--scrolls")].map((e) => e.tagName);
+      unmount();
+      return has;
+    };
+    expect(scrolls(ScrollingPageShell)).toEqual(["MAIN"]);
+    expect(scrolls(PageShell)).toEqual([]);
+  });
+
+  it("keeps a least height for the body and for a filling chart", () => {
+    render(() => (
+      <>
+        <PageBodyBox>Body</PageBodyBox>
+        <PageFillChartBox>Chart</PageFillChartBox>
+      </>
+    ));
+    expect(screen.getByText("Body").style.minHeight).toBe("360px");
+    expect(screen.getByText("Chart").style.minHeight).toBe("320px");
   });
 });
 
