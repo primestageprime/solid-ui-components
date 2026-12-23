@@ -129,6 +129,18 @@ describe("SelectableTable — single toggle", () => {
     }
   });
 
+  it("toggles a row with Space on its box, once for a held key", () => {
+    const t = mount();
+    const box = () => t.bodyRows()[1].querySelector("input") as HTMLInputElement;
+    for (const on of [true, false]) {
+      fireEvent.keyDown(box(), { key: " " });
+      fireEvent.keyDown(box(), { key: " ", repeat: true });
+      fireEvent.click(box());
+      expect(t.ids()).toEqual(on ? ["b"] : []);
+      expect(box().checked).toBe(on);
+    }
+  });
+
   it("deselects a row already selected", () => {
     const t = mount({ initial: ["b"] });
     t.toggle(1);
