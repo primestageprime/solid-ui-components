@@ -145,6 +145,40 @@ const DragCards: Component = () => {
   );
 };
 
+/** Choose some cards; the rest fade. */
+const ChosenCards: Component = () => {
+  const [chosen, setChosen] = createSignal<readonly string[]>([SCENARIOS[0]]);
+  const toggle = (name: string) =>
+    setChosen((now) =>
+      now.includes(name) ? now.filter((n) => n !== name) : [...now, name],
+    );
+  return (
+    <ContentStack>
+      <SubsectionTitle>Cards that aren't chosen fade</SubsectionTitle>
+      <TextSublabel>
+        Click cards to choose them. While at least one is chosen, the others are{" "}
+        <code>muted</code>: faint, still readable, and the same size.
+      </TextSublabel>
+      <div class="entity-card-demo__list">
+        <NarrowStack>
+          <For each={SCENARIOS.slice(0, 4)}>
+            {(name) => (
+              <EntityCard
+                identifier={name}
+                status={<CompliantBadge label="passed" />}
+                timing="2 h"
+                selected={chosen().includes(name)}
+                muted={chosen().length > 0 && !chosen().includes(name)}
+                onClick={() => toggle(name)}
+              />
+            )}
+          </For>
+        </NarrowStack>
+      </div>
+    </ContentStack>
+  );
+};
+
 export const EntityCardShowcase: Component = () => {
   const [selected, setSelected] = createSignal("run-3");
   const [removed, setRemoved] = createSignal<string[]>([]);
@@ -290,6 +324,7 @@ export const EntityCardShowcase: Component = () => {
       </ContentStack>
 
       <DragCards />
+      <ChosenCards />
     </div>
   );
 };
