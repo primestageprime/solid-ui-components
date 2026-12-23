@@ -4,7 +4,7 @@
 // data (needs.ts); every status here is derived from the picks.
 import { type Accessor, type Component, type JSX, For, Match, Show, Switch, createMemo, createSignal } from "solid-js";
 import { NavTabs, OutlinedButton, PrimaryButton, SmStatusBadge } from "../../../src/index";
-import type { Level } from "./model";
+import { type Level, inShort } from "./model";
 import {
   type Candidate, type Layout, type Need, type Picks, type Placed, type Relation, type Status,
   candidatesFor, chosenOf, claimed, none, distinctLayouts, judge, largestFits, picked, placeAll, regionsOf, statusWords,
@@ -69,6 +69,16 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
     <For each={p.n.overrides}>{(o) => <p class="nd-override">{`Overridden at ${o.level} by ${o.by}, because ${o.because}`}</p>}</For>
   );
 
+  const Problem: Component<{ n: Need<Id> }> = (p) => (
+    <>{p.n.says.problem}<Show when={p.n.guessed}><span class="nd-muted"> (Claude's guess at the problem)</span></Show></>
+  );
+  const Answer: Component<{ n: Need<Id> }> = (p) => (
+    <>
+      <Show when={p.n.says.today}>{(today) => <span class="nd-answer"><b>Today:</b> {today()}</span>}</Show>
+      <span class="nd-answer"><b>Breaks it:</b> {p.n.says.breaks}</span>
+    </>
+  );
+
   /** Step 1: the needs, grouped by level, widest first. */
   const NeedsList: Component = () => {
     const levels = () => [...new Set(spec.needs.map((n) => n.level))];
@@ -78,7 +88,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
           <h3>{level}{spec.places?.[level] ? ` · ${spec.places[level]}` : ""}</h3>
           <ol class="nd-needs">
             <For each={spec.needs.filter((n) => n.level === level)}>{(n) => (
-              <li><NeedChip id={n.id} /> <Show when={n.law}><span class="nd-law" title="A law: breaking it misleads people about money or shows something private. Only a person who is absolutely sure overrides it.">Law</span> </Show>{n.says} <By by={n.by} /><Show when={n.judged !== "part"}><span class="nd-muted">{` (${n.judged === "parts" ? "every part keeps to it" : n.judged === "layout" ? "the layout decides" : "a question, not a part"})`}</span></Show><Overrides n={n} /></li>
+              <li><NeedChip id={n.id} /> <Show when={n.law}><span class="nd-law" title="A law: breaking it misleads people about money or shows something private. Only a person who is absolutely sure overrides it.">Law</span> </Show><Problem n={n} /> <By by={n.by} /><Show when={n.judged !== "part"}><span class="nd-muted">{` (${n.judged === "parts" ? "every part keeps to it" : n.judged === "layout" ? "the layout decides" : "a question, not a part"})`}</span></Show><Answer n={n} /><Overrides n={n} /></li>
             )}</For>
           </ol>
         </section>
@@ -119,7 +129,8 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
     const found = () => spec.search?.sections[p.need]?.parts.filter((f) => !spec.candidates.some((c) => c.part.includes(f.part))) ?? [];
     return (
       <section class="nd-need">
-        <h3><NeedChip id={p.need} /> {n().says} <span class="nd-muted">{n().level}</span></h3>
+        <h3><NeedChip id={p.need} /> <Problem n={n()} /> <span class="nd-muted">{n().level}</span></h3>
+        <p class="nd-why"><Answer n={n()} /></p>
         <p class="nd-status"><StatusBadge id={p.need} /> {words(p.need)}</p>
         <Overrides n={n()} />
         <Switch>
@@ -157,7 +168,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
             <For each={spec.needs}>{(n) => (
               <li><button type="button" aria-current={need() === n.id} data-state={statusOf(n.id).kind} onClick={() => goTo(n.id)}>
                 <span class="nd-index-head"><NeedChip id={n.id} /><span class="nd-index-by">{words(n.id)}</span><StatusBadge id={n.id} /></span>
-                <span class="nd-index-text">{n.says}</span>
+                <span class="nd-index-text">{n.says.problem}</span>
               </button></li>
             )}</For>
           </ol>
@@ -208,7 +219,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
         <>
           <NavTabs to="panels" label="Layout" items={offered().map((x) => ({ id: x.name, label: x.name }))} current={l().name} onOpen={(id) => setLayoutName(id)} />
           <p class="nd-trade">{l().trade}</p>
-          <For each={l().against}>{(x) => <p class="nd-gap" data-warn="">{`Goes against ${x.need} (${needOf(x.need).level}): ${needOf(x.need).says} Instead: ${x.instead} Choosing it is an override, with a reason.`}</p>}</For>
+          <For each={l().against}>{(x) => <p class="nd-gap" data-warn="">{`Goes against ${x.need} (${needOf(x.need).level}): ${inShort(needOf(x.need).says)} Instead: ${x.instead} Choosing it is an override, with a reason.`}</p>}</For>
           <Show when={offered().length < spec.layouts.length}><p class="nd-muted">{`${spec.layouts.length - offered().length} more came out the same with these parts, so they aren't shown.`}</p></Show>
           <Show when={unpicked().length}><p class="nd-gap">Nothing is picked for {unpicked().join(", ")}. <OutlinedButton onClick={pickAll}>Pick the largest fit for every need</OutlinedButton></p></Show>
           <div class="nd-frame">

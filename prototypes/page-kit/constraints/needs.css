@@ -27,6 +27,7 @@ body { margin: 0; background: var(--sui-surface-container-lowest, var(--sui-bg))
 .nd-live { height: 340px; overflow: auto; padding: 8px; border: 1px dashed var(--sui-border); border-radius: 6px; display: flex; flex-direction: column; }
 .nd-live > * { flex: 1 1 auto; min-height: 0; }
 .nd-muted { opacity: .65; font-size: 12px; }
+.nd-answer { display: block; font-size: 12px; opacity: .85; }
 .nd-gap { font-size: 12px; padding: 6px 8px; border: 1px dashed var(--sui-border); border-radius: 6px; opacity: .8; margin: 4px; }
 .nd-gap[data-warn] { border-color: var(--sui-warning); opacity: 1; }
 .nd-found { font-size: 12px; opacity: .7; margin: 4px 0 0; }

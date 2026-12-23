@@ -12,6 +12,10 @@
 //   │ [Solvent]   ╱╲╱‾      $1.2M  │
 //   └──────────────────────────────┘
 //
+// A forecast that didn't come out says "No result" and lists its reasons. One
+// that is on its way says "Loading". Neither shows a figure. A card keeps its
+// size when its figures arrive; the reasons make a card taller.
+//
 // A reader picks up to two cards to compare. `place` says which side a card is
 // on. While a card holds a place, the cards without one fade. A hover, or the
 // keyboard, reports the card so that the page can try it on its chart: the page
@@ -22,32 +26,58 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import { type Component, For, Show } from "solid-js";
+import { type Component, For, Match, Show, Switch } from "solid-js";
 import { some } from "../../fn";
 import type { DropTarget } from "../../hooks/createDragTransfer";
 import { formatCompactCurrency } from "../../internal/format/number";
 import { ScenarioGlyph, SmStatusBadge } from "../Badge";
 import { EntityCard } from "../EntityCard";
-import { ClusterRow, FlagLineRow, GrowBox, LooseCardGrid } from "../Layout";
-import { formatIsoDateRange } from "../ShortDateRange/formatShortDateRange";
+import {
+  ClusterRow,
+  FlagLineRow,
+  GrowBox,
+  LooseCardGrid,
+  NarrowStack,
+} from "../Layout";
+import { WrapSublabel } from "../Text";
 import { TrendSparkline, trendOf } from "../TrendSparkline";
 import { type PairPlace, PairPlaceBadge } from "./pairPlace";
 
-/** One forecast. */
-export interface Outcome {
+interface OutcomeBase {
   readonly id: string;
   readonly name: string;
   /** The colour that identifies it on the page (any CSS colour). */
   readonly color: string;
-  /** Its balance on each day, in cents, oldest first. The last is shown. */
-  readonly balancesCents: readonly number[];
-  /** The day its cash runs out, or `null` when it stays solvent. */
-  readonly runsOut: Date | null;
   /** Its side of the comparison. `held` is false while it is only tried. */
   readonly place?: { readonly side: PairPlace; readonly held: boolean };
   /** Lets the card take a drop: `drag.target({ takes, onDrop })`. */
   readonly drop?: DropTarget;
 }
+
+/** A forecast with its figures. */
+export interface OutcomeFigures extends OutcomeBase {
+  readonly kind: "figures";
+  /** Its balance on each day, in cents, oldest first. The last is shown. */
+  readonly balancesCents: readonly number[];
+  /** The day its cash runs out ("2027-03-04"), or `null` when it stays
+   *  solvent. A day as text, so a time zone can't move it. */
+  readonly runsOut: string | null;
+}
+
+/** A forecast that didn't come out. */
+export interface OutcomeFailed extends OutcomeBase {
+  readonly kind: "failed";
+  /** Why, one sentence for each reason. The card shows them all. */
+  readonly reasons: readonly string[];
+}
+
+/** A forecast that is on its way. */
+export interface OutcomeLoading extends OutcomeBase {
+  readonly kind: "loading";
+}
+
+/** One forecast: its figures, why it has none, or on its way. */
+export type Outcome = OutcomeFigures | OutcomeFailed | OutcomeLoading;
 
 export interface OutcomeCardsProps {
   outcomes: readonly Outcome[];
@@ -57,17 +87,47 @@ export interface OutcomeCardsProps {
   onHover?: (id: string | null) => void;
 }
 
-const Health: Component<{ runsOut: Date | null }> = (props) => (
-  <Show
-    when={props.runsOut}
-    fallback={<SmStatusBadge variant="compliant">Solvent</SmStatusBadge>}
-  >
-    {(day) => (
-      <SmStatusBadge variant="warning">
-        {`Out ${formatIsoDateRange(day(), day())}`}
-      </SmStatusBadge>
-    )}
-  </Show>
+const figuresOf = (outcome: Outcome): OutcomeFigures | undefined =>
+  outcome.kind === "figures" ? outcome : undefined;
+
+const State: Component<{ outcome: Outcome }> = (props) => (
+  // The sparkline's height, so a card keeps its size when its figures arrive.
+  <FlagLineRow>
+    <Switch>
+      <Match when={props.outcome.kind === "loading"}>
+        <SmStatusBadge variant="pending">Loading</SmStatusBadge>
+      </Match>
+      <Match when={figuresOf(props.outcome)?.runsOut}>
+        {(day) => (
+          <SmStatusBadge variant="warning">{`Out ${day()}`}</SmStatusBadge>
+        )}
+      </Match>
+      <Match when={figuresOf(props.outcome)}>
+        <SmStatusBadge variant="compliant">Solvent</SmStatusBadge>
+      </Match>
+    </Switch>
+  </FlagLineRow>
+);
+
+const Trend: Component<{ cents: readonly number[] }> = (props) => (
+  <TrendSparkline
+    values={[...props.cents]}
+    trend={trendOf(props.cents[0] ?? 0, props.cents.at(-1) ?? 0)}
+    width={90}
+    height={20}
+  />
+);
+
+/** The badge first, on the line where every card has it, then the reasons. */
+const Failure: Component<{ outcome: OutcomeFailed }> = (props) => (
+  <NarrowStack>
+    <ClusterRow>
+      <SmStatusBadge variant="violation">No result</SmStatusBadge>
+    </ClusterRow>
+    <For each={props.outcome.reasons}>
+      {(reason) => <WrapSublabel>{reason}</WrapSublabel>}
+    </For>
+  </NarrowStack>
 );
 
 const OutcomeCard: Component<{
@@ -75,8 +135,9 @@ const OutcomeCard: Component<{
   muted: boolean;
   onPress: () => void;
 }> = (props) => {
-  const first = () => props.outcome.balancesCents[0] ?? 0;
-  const last = () => props.outcome.balancesCents.at(-1) ?? 0;
+  const figures = () => figuresOf(props.outcome);
+  const failed = () =>
+    props.outcome.kind === "failed" ? props.outcome : undefined;
   return (
     <EntityCard
       identifier={
@@ -98,16 +159,26 @@ const OutcomeCard: Component<{
           </Show>
         </FlagLineRow>
       }
-      timing={<Health runsOut={props.outcome.runsOut} />}
-      progress={
-        <TrendSparkline
-          values={[...props.outcome.balancesCents]}
-          trend={trendOf(first(), last())}
-          width={90}
-          height={20}
-        />
+      detail={
+        <Show when={failed()}>
+          {(outcome) => <Failure outcome={outcome()} />}
+        </Show>
       }
-      counts={formatCompactCurrency(last() / 100)}
+      timing={
+        <Show when={!failed()}>
+          <State outcome={props.outcome} />
+        </Show>
+      }
+      progress={
+        <Show when={figures()}>
+          {(f) => <Trend cents={f().balancesCents} />}
+        </Show>
+      }
+      counts={
+        <Show when={figures()}>
+          {(f) => formatCompactCurrency((f().balancesCents.at(-1) ?? 0) / 100)}
+        </Show>
+      }
       selected={props.outcome.place?.held === true}
       muted={props.muted}
       drop={props.outcome.drop}
@@ -131,7 +202,12 @@ export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
           >
             <OutcomeCard
               outcome={outcome}
-              muted={comparing() && outcome.place === undefined}
+              muted={
+                comparing() &&
+                outcome.place === undefined &&
+                // Its reasons must stay easy to read.
+                outcome.kind !== "failed"
+              }
               onPress={() => props.onPress(outcome.id)}
             />
           </GrowBox>

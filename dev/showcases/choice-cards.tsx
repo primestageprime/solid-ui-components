@@ -20,7 +20,7 @@ const GROUPS = [
     choices: [
       { id: "h1", name: "Hire a cook", source: "Payroll · from Jun 1", effect: "-$5K/mo" },
       { id: "h2", name: "Hire two waiters for the summer season", source: "Payroll · from Jun 15", effect: "-$7K/mo" },
-      { id: "h3", name: "Hire a manager", source: "Payroll · from Sep 1", effect: "-$8K/mo" },
+      { id: "h3", name: "Hire a manager", source: "Payroll · from Sep 1", effect: undefined },
     ],
   },
 ] as const;
@@ -43,6 +43,7 @@ export const ChoiceCardsShowcase: Component = () => {
           ...c,
           selected: picked().has(c.id),
           edit: { label: `Change ${c.name}`, onClick: () => setLast(`change ${c.name}`) },
+          remove: { label: group.id === "price" ? `Take out ${c.name}` : `Delete ${c.name}`, deletes: group.id !== "price", onClick: () => setLast(`remove ${c.name}`) },
           open: { label: `Open ${c.name}`, onClick: () => setLast(`open ${c.name}`) },
           drag: drag.source(c.id, c.name),
         }),
@@ -53,8 +54,9 @@ export const ChoiceCardsShowcase: Component = () => {
       <div class="example-group">
         <SectionTitle>ChoiceCards</SectionTitle>
         <MutedBody>
-          Press a card to put it in or take it out. The two buttons don't press
-          the card. Last button: {last()}.
+          Press a card to put it in or take it out. The buttons don't press
+          the card. A trash can deletes the option, and a minus takes the line
+          out. Last button: {last()}.
         </MutedBody>
         <div class="choice-cards-demo">
           <ChoiceCards groups={groups()} onPress={press} />

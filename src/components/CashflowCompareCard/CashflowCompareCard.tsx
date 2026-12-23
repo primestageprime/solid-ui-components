@@ -19,6 +19,7 @@ import { map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowBalanceSeries, CashflowCell } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
+import type { StackedLower } from "../StackedChartFrame";
 import { type ComparedLines, drawComparison } from "./comparedLines";
 
 export interface CashflowCompareCardProps {
@@ -27,10 +28,14 @@ export interface CashflowCompareCardProps {
   shown: ComparedLines;
   /** A level that cash must not cross, in cents. */
   floorCents?: number;
+  /** A panel under the chart in the same card, such as the `OutcomeCards` that
+   *  choose the lines. It takes the height it needs, and the chart takes the
+   *  rest. Full screen shows both. */
+  lower?: Omit<StackedLower, "height">;
 }
 
 const ChartWithoutFilmstrip = createCashflowChartCard({
-  title: "Cash flow",
+  title: "Cash Flow",
   cellWidth: 56,
   showGridlines: true,
   scrub: false,
@@ -64,8 +69,14 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       ? drawn().beside
       : [...drawn().beside, floorSeries(props.floorCents)],
   );
+  const lower = createMemo((): StackedLower | undefined => {
+    // Read once: each read of the prop builds the panel again.
+    const panel = props.lower;
+    return panel && { ...panel, height: "content" };
+  });
   return (
     <ChartWithoutFilmstrip
+      lower={lower()}
       datasetId={drawn().key}
       cells={cells()}
       balanceSeries={series()}

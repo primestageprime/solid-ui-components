@@ -9,7 +9,7 @@
 // callbacks only: no axis, size, chrome, minimize or expand prop exists here.
 //
 //   ┌──────────────────────────── [y-axis ▾][⤢] ┐
-//   │ Cash flow                                  │
+//   │ Cash Flow                                  │
 //   │  balance lines, markers                    │
 //   │  filmstrip                                 │
 //   └────────────────────────────────────────────┘
@@ -25,7 +25,7 @@ import {
 } from "../CashflowScrubChart";
 import { cashflowFitCents } from "../CashflowScrubChart/helpers";
 import { YAxisLockDialog } from "../ChartFrame";
-import { StackedChartFrame } from "../StackedChartFrame";
+import { StackedChartFrame, type StackedLower } from "../StackedChartFrame";
 
 /** The chart props the card decides itself: the y-axis, the size, and the
  *  chart's own controls, which the card's header replaces. */
@@ -73,19 +73,25 @@ export type CashflowChartCardDataProps = Omit<
   /** The dataset on the chart (the scenario's id). A new id fits the y-axis to
    *  the new data; change it in the same batch as `cells`. */
   datasetId?: string;
+  /** A second panel in the same card, under a rule: a chart, or a row of cards
+   *  with `height: "content"`. Full screen shows both. */
+  lower?: StackedLower;
 };
 
 export type CashflowChartCardProps = CashflowChartCardOverrides &
   CashflowChartCardDataProps;
 
 const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
-  const [card, chart] = splitProps(props, ["title", "datasetId"]);
+  const [card, chart] = splitProps(props, ["title", "datasetId", "lower"]);
+  // Held once: each read of the prop would build its panel again.
+  const lower = createMemo(() => card.lower);
   const fitCents = createMemo(() => cashflowFitCents(chart));
   const y = createCentsYAxis(fitCents, () => card.datasetId);
   return (
     <>
       <StackedChartFrame
         title={card.title}
+        lower={lower()}
         yAxis={{
           mode: y.axis.mode(),
           onModeChange: y.axis.setMode,

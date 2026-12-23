@@ -28,10 +28,11 @@ import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import { ScenarioGlyph } from "../Badge";
 import { NameButton, SmallButton } from "../Button";
 import type { ItemAction } from "../ChoiceCards";
+import { type ItemRemove, RemoveButton } from "../ChoiceCards/itemRemove";
 import { ClusterRow, EndClusterRow, WrappedClusterRow } from "../Layout";
 import type { ListAdd } from "../ListHeader";
 import { TextSublabel } from "../Text";
-import { RowDeleteButton, TooltipIconButton } from "../TooltipIconButton";
+import { TooltipIconButton } from "../TooltipIconButton";
 import { TreeTable } from "../TreeTable";
 
 /** A row's buttons. Give only the ones the row has. */
@@ -39,9 +40,7 @@ export interface AssemblyActions {
   /** Puts all of this row into the thing being built. */
   readonly putIn?: ItemAction;
   readonly edit?: ItemAction;
-  /** `deletes: false` takes the row out of its parent (a minus) and the item
-   *  stays elsewhere. */
-  readonly remove?: ItemAction & { readonly deletes: boolean };
+  readonly remove?: ItemRemove;
   readonly pin?: ItemAction & { readonly pinned: boolean };
   /** Opens the page the row comes from. */
   readonly open?: ItemAction;
@@ -132,14 +131,7 @@ const Actions: Component<{ actions: AssemblyActions }> = (props) => (
       {(edit) => <TooltipIconButton icon="edit" {...edit()} />}
     </Show>
     <Show when={props.actions.remove}>
-      {(remove) => (
-        <RowDeleteButton
-          icon={remove().deletes ? "trash" : "minus"}
-          label={remove().label}
-          disabled={remove().disabled}
-          onClick={remove().onClick}
-        />
-      )}
+      {(remove) => <RemoveButton remove={remove()} />}
     </Show>
     <Show when={props.actions.pin}>
       {(pin) => (

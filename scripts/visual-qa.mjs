@@ -14,7 +14,8 @@
 // download), clicks its selectable items (tabs, radios, options, switches, and
 // anything pressed, checked, selected or current), waits 250 ms, and fails when
 // the item or a sibling changed size or moved. An error thrown in the page fails
-// it too. A showcase with a fault runs again in a new page, and only a fault that
+// it too. It also looks at the delete buttons of rows: muted at rest, never
+// hidden, and in full under the pointer, with the keyboard, and on touch. A showcase with a fault runs again in a new page, and only a fault that
 // both runs show is reported.
 //
 // A long group gets a spread of 12 clicks and a showcase 60; the last lines say
@@ -30,7 +31,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { build, preview } from "vite";
-import { changeText, chosen, exceptionFor, judgeClick, pickItems, shardOf, themesFor } from "./visual-qa-rules.mjs";
+import { MAX_DELETE_MARKS, changeText, chosen, exceptionFor, judgeClick, judgeDeleteMark, pickItems, shardOf, spread, themesFor } from "./visual-qa-rules.mjs";
 import { installProbe } from "./visual-qa-page.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -65,6 +66,37 @@ async function clickItem(page, item) {
   return before && { changes: judgeClick({ before, after }), selected: after !== null && before.state !== after.state };
 }
 
+/** How strong one row's delete button looks in each state the rule names. */
+async function deleteMarkStrengths(page, cdp, mark) {
+  const look = async () => {
+    await page.waitForTimeout(SETTLE_MS);
+    return probe(page, "strength", mark.path);
+  };
+  const touch = (on) => cdp.send("Emulation.setTouchEmulationEnabled", { enabled: on }); // makes (hover: none) match
+  await page.mouse.move(0, 0);
+  const rest = await look();
+  await probe(page, "focus", mark.path);
+  const keyboard = await look();
+  await probe(page, "focus", null);
+  await touch(true);
+  const onTouch = await look();
+  await touch(false);
+  await page.locator(mark.row).hover({ timeout: 2000 });
+  const hover = await look();
+  await page.mouse.move(0, 0);
+  return { rest, hover, keyboard, touch: onTouch };
+}
+
+/** Before any click: a click can delete the row, or tell the browser that a mouse is in use. */
+async function checkDeleteMarks(page, fault) {
+  const marks = spread(await probe(page, "deleteMarks"), MAX_DELETE_MARKS);
+  if (marks.length === 0) return;
+  const cdp = await page.context().newCDPSession(page);
+  for (const mark of marks) {
+    for (const wrong of judgeDeleteMark(await deleteMarkStrengths(page, cdp, mark))) fault(`delete button ${mark.name}: ${wrong}`);
+  }
+}
+
 let visit = 0;
 /** Opens one showcase in one theme and returns { faults, clicked, selected, found }. */
 async function checkShowcase(context, url, { theme, showcase }) {
@@ -79,6 +111,7 @@ async function checkShowcase(context, url, { theme, showcase }) {
     await page.waitForFunction(() => window.__SUI_GALLERY__ && document.querySelector(".showcase__content")?.childElementCount > 0);
     await page.evaluate(() => document.fonts.ready.then(() => {}));
     await page.waitForTimeout(SETTLE_MS);
+    await checkDeleteMarks(page, fault);
     const items = await probe(page, "list");
     count.found = items.length;
     for (const item of pickItems(items)) {

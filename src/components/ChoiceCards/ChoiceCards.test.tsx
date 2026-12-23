@@ -33,6 +33,38 @@ const mount = () => {
 };
 
 describe("ChoiceCards", () => {
+  it("removes with a trash can or a minus, and needs no figure", () => {
+    const press = vi.fn();
+    const onClick = vi.fn();
+    const choice = (id: string, deletes: boolean) => ({
+      id,
+      name: id,
+      source: "License",
+      selected: false,
+      remove: { label: `Remove ${id}`, deletes, onClick },
+    });
+    const { container } = render(() => (
+      <ChoiceCards
+        groups={[
+          {
+            id: "g",
+            label: "G",
+            choices: [choice("a", true), choice("b", false)],
+          },
+        ]}
+        onPress={press}
+      />
+    ));
+    const button = (name: string) => screen.getByRole("button", { name });
+    fireEvent.click(button("Remove a"));
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(press).not.toHaveBeenCalled();
+    expect(button("Remove a").innerHTML).not.toBe(button("Remove b").innerHTML);
+    expect(
+      container.querySelector(".sui-entity-card__counts")?.textContent,
+    ).toBe("");
+  });
+
   it("presses and drags the card, under its group's name", () => {
     const { card, press } = mount();
     expect(screen.getByText("Price")).toBeTruthy();

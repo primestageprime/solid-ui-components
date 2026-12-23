@@ -33,27 +33,37 @@ export const nonBlank = (s: string): NonBlank | null => (s.trim() === "" ? null 
 /** Text that isn't blank: written out in the source, or checked by `nonBlank`. */
 type Written<S extends string> = S extends NonBlank ? S : string extends S ? never : S extends "" | " " | `${" "}${" "}${string}` ? never : S;
 
+/** What is wanted, and how it's met for now. The `problem` should rarely change:
+ *  "when I..., I need...". `today` is today's answer, replaced whenever there's a
+ *  better one; leave it out while nothing fixes how the problem is solved.
+ *  `breaks` is an example that breaks it: if nobody can write one, it says nothing. */
+export interface Statement { readonly problem: string; readonly today?: string; readonly breaks: string }
 /** A law misleads people about money, or shows them something private, when
- *  broken. Everything else is a default. */
-export interface Said { readonly by: Who; readonly says: string; readonly law?: true }
+ *  broken. Everything else is a default. `guessed` marks a problem that Claude
+ *  filled in, because the person gave the answer without the reason. */
+export interface Said extends Statement { readonly by: Who; readonly law?: true; readonly guessed?: true }
+/** An override changes the answer, never the problem. Another problem is another constraint. */
 export type Change =
-  | { readonly kind: "replaced"; readonly by: Who; readonly says: string; readonly because: string; readonly wrong?: string; readonly [checked]: true }
+  | { readonly kind: "replaced"; readonly by: Who; readonly today: string; readonly breaks: string; readonly because: string; readonly wrong?: string; readonly [checked]: true }
   | { readonly kind: "dropped"; readonly by: Who; readonly because: string; readonly wrong?: string; readonly [checked]: true };
 
-export const says = <const S extends string>(by: Who, text: S & Written<S>): Said => ({ by, says: text });
-export const replaced = <const S extends string, const R extends string>(
-  o: { readonly by: Who; readonly says: S & Written<S>; readonly because: R & Written<R> },
+interface Stated<P extends string, T extends string, B extends string> { readonly problem: P & Written<P>; readonly today?: T & Written<T>; readonly breaks: B & Written<B>; readonly guessed?: true }
+interface Instead<T extends string, B extends string> { readonly today: T & Written<T>; readonly breaks: B & Written<B> }
+
+export const says = <const P extends string, const B extends string, const T extends string = never>(by: Who, stated: Stated<P, T, B>): Said => ({ by, ...stated });
+export const replaced = <const T extends string, const B extends string, const R extends string>(
+  o: Instead<T, B> & { readonly by: Who; readonly because: R & Written<R> },
 ): Change => ({ kind: "replaced", ...o }) as unknown as Change;
 export const dropped = <const R extends string>(o: { readonly by: Who; readonly because: R & Written<R> }): Change =>
   ({ kind: "dropped", ...o }) as unknown as Change;
 
 /** Only a person makes a law. */
-export const law = <const S extends string>(by: Person, text: S & Written<S>): Said => ({ by, says: text, law: true });
+export const law = <const P extends string, const B extends string, const T extends string = never>(by: Person, stated: Stated<P, T, B>): Said => ({ by, ...stated, law: true });
 /** Overriding a law takes a person who was asked "are you absolutely sure?", and
- *  told what goes `wrong`. Never write one that nobody answered. No `says` drops it. */
-export const sure = <const R extends string, const W extends string, const S extends string = never>(
-  o: { readonly by: Person; readonly because: R & Written<R>; readonly wrong: W & Written<W>; readonly says?: S & Written<S> },
-): Change => ({ kind: o.says === undefined ? "dropped" : "replaced", ...o }) as unknown as Change;
+ *  told what goes `wrong`. Never write one that nobody answered. No `instead` drops it. */
+export const sure = <const R extends string, const W extends string, const T extends string = never, const B extends string = never>(
+  { instead, ...o }: { readonly by: Person; readonly because: R & Written<R>; readonly wrong: W & Written<W>; readonly instead?: Instead<T, B> },
+): Change => ({ kind: instead === undefined ? "dropped" : "replaced", ...o, ...instead }) as unknown as Change;
 
 /** Where something was said: the names from the company down. */
 export interface Place { readonly level: Level; readonly path: readonly string[] }
@@ -160,9 +170,19 @@ export const within = <L extends keyof Below, T extends string, const A extends 
 
 // ---- Reading it -------------------------------------------------------------
 
+/** The problems behind a topic: one, unless app types said it for different reasons. */
+const problemsOf = (s: Standing): readonly string[] => (s.kind === "said" ? [s.said.problem] : [...new Set(s.over.flatMap(problemsOf))]);
+/** Whether Claude filled in any of those problems. */
+const guessedIn = (s: Standing): boolean => (s.kind === "said" ? s.said.guessed === true : s.over.some(guessedIn));
+/** What holds now for one topic. */
+export type Current = Placed<Statement & { readonly by: Who; readonly guessed: boolean }>;
 /** What holds now, or null once dropped. */
-export const current = (s: Standing): Placed<Said> | null =>
-  s.kind === "said" ? s.said : s.change.kind === "dropped" ? null : s.change;
+export const current = (s: Standing): Current | null => {
+  const now = s.kind === "said" ? s.said : s.change.kind === "dropped" ? null : s.change;
+  return now && { by: now.by, at: now.at, problem: problemsOf(s).join(" "), breaks: now.breaks, guessed: guessedIn(s), ...(now.today === undefined ? {} : { today: now.today }) };
+};
+/** In one sentence: today's answer, or the problem while there is none. */
+export const inShort = (s: Statement): string => s.today ?? s.problem;
 /** Every change in its history, the newest first. */
 export const changesIn = (s: Standing): readonly Extract<Standing, { kind: "changed" }>[] =>
   s.kind === "said" ? [] : [s, ...s.over.flatMap(changesIn)];
@@ -172,7 +192,7 @@ export const changesIn = (s: Standing): readonly Extract<Standing, { kind: "chan
 export interface Overriding {
   readonly topic: string;
   readonly change: Placed<Change>;
-  readonly over: readonly (Placed<Said> | null)[];
+  readonly over: readonly (Current | null)[];
   readonly reaches: readonly Place[];
 }
 /** Every override in these views and components, once each. This is "where have we overridden it, and why". */
@@ -188,7 +208,7 @@ export const overriding = (ends: readonly Scope<"view" | "component", string>[])
 };
 /** An override that says what already held, or drops what was dropped: it changes nothing. */
 export const idle = (o: Overriding): boolean =>
-  o.over.every((was) => (o.change.kind === "dropped" ? was === null : was?.says === o.change.says));
+  o.over.every((was) => (o.change.kind === "dropped" ? was === null : was?.today === o.change.today));
 
 /** Every scope of one level that a module exports, by its name there. */
 export type AtLevel<L extends Level, M> = { readonly [K in keyof M as M[K] extends Scope<L, string> ? K : never]: M[K] };
