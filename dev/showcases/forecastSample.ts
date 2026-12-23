@@ -65,4 +65,22 @@ export const [BUSY, QUIET, LEAN, SHOP] = [
   lineOf(FORECASTS[3]),
 ];
 
+/** What the others are compared with. */
+export const BASELINE: ForecastLine = {
+  id: "baseline",
+  name: "Baseline",
+  balancesCents: balances(9_000_000, 4_000),
+};
+
+/** A forecast with a P10–P90 range that starts closed and opens with time. */
+export const withRange = (line: ForecastLine): ForecastLine => ({
+  ...line,
+  rangeCents: line.balancesCents.map((cents, i) => ({
+    low: cents - i * 11_000,
+    high: cents + i * 14_000,
+  })),
+});
+
+export const GOAL_CENTS = 16_000_000;
+export const STARTING_CENTS = 9_000_000;
 export const FLOOR_CENTS = 3_000_000;
