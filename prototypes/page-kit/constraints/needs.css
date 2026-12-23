@@ -72,3 +72,6 @@ body { margin: 0; background: var(--sui-surface-container-lowest, var(--sui-bg))
 .nd-roll > summary { cursor: pointer; font-size: 15px; }
 .nd-more { margin-top: 10px; border-top: 1px solid var(--sui-border); padding-top: 10px; }
 .nd-more > summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+/* Answers given in the thread, shown before they are built. */
+.nd-building { margin: 12px 0; padding: 10px 16px; border: 1px dashed var(--sui-accent, currentColor); border-radius: 8px; font-size: 13px; }
+.nd-building ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }

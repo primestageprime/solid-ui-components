@@ -8,6 +8,7 @@ import { type Layout, type Relation, needsOf } from "../../page-kit/constraints/
 import { createNeedsPage } from "../../page-kit/constraints/needsPage";
 import type { Never } from "../../page-kit/constraints/narrow";
 import { Rounds, createAnswers } from "../../page-kit/constraints/rounds";
+import { BeingBuilt, createSaid } from "../../page-kit/constraints/said";
 import { CANDIDATES, type Id } from "./candidates";
 import { view } from "./constraints";
 
@@ -32,6 +33,7 @@ const QUESTIONS = {
 } as const;
 const RULES: readonly Never<typeof QUESTIONS>[] = [{ together: { many: "many", find: "no" }, because: "Hundreds of rows can't be scanned by eye." }];
 const [given, setGiven] = createAnswers("template-rounds", QUESTIONS);
+const [said] = createSaid("template");
 
 const page = createNeedsPage<Id>({ key: "template", needs: NEEDS, candidates: CANDIDATES, relations: RELATIONS, layouts: LAYOUTS, search,
   places: { company: "Example Co", app: "Directory", view: "Team" } });
@@ -43,6 +45,7 @@ render(() => (
   <main class="nd-page">
     <h1>Team, constraints first</h1>
     <p class="nd-lead">Answer in any order; each answer settles what follows from it, so only what is still open is asked.</p>
+    <BeingBuilt said={said()} />
     <Rounds questions={QUESTIONS} rules={RULES} given={given()} onChange={setGiven} />
     <page.Settled />
     <h2>The page so far</h2>
