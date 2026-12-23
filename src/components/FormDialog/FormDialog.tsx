@@ -24,7 +24,7 @@ import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { fieldsIn } from "../../internal/dom/nameField";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 import { SmallGhostButton, SmallOutlinedButton } from "../Button";
-import { ClusterRow, DialogFixRow, DialogReasonBox, SpacedStack } from "../Layout";
+import { ClusterRow, DialogFixRow, DialogNoteBox, DialogReasonBox, SpacedStack } from "../Layout";
 import { TextSublabel } from "../Text";
 import { FormFieldRow } from "./fieldRow";
 import {
@@ -173,7 +173,18 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
             />
           )}
         </For>
-        <Show when={note()}>{(words) => <TextSublabel>{words()}</TextSublabel>}</Show>
+        <Show when={note()}>
+          {(words) => (
+            <Show
+              when={typeof props.note === "function"}
+              fallback={<TextSublabel>{words()}</TextSublabel>}
+            >
+              <DialogNoteBox>
+                <TextSublabel>{words()}</TextSublabel>
+              </DialogNoteBox>
+            </Show>
+          )}
+        </Show>
         <Show when={props.elsewhere}>
           {(place) => (
             <ClusterRow data-touch-room="">

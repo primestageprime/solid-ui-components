@@ -53,6 +53,39 @@ describe("problemOf", () => {
   });
 });
 
+describe("several and an open choice", () => {
+  const several: FormField = {
+    kind: "several",
+    label: "Scenarios",
+    options: [{ id: "a", label: "A" }, { id: "b", label: "B" }, { id: "c", label: "C" }],
+  };
+
+  it("counts the ticks that are still options, and gives them in option order", () => {
+    expect(problemOf(several, startOf(several))).toBe("Tick at least one.");
+    expect(problemOf(several, ["gone"])).toBe("Tick at least one.");
+    expect(problemOf({ ...several, atLeast: 2 }, ["a"])).toBe("Tick at least 2.");
+    expect(usableOf({ ...several, atLeast: 0 }, undefined)).toEqual([]);
+    expect(usableOf(several, ["c", "gone", "a"])).toEqual(["a", "c"]);
+  });
+
+  it("waits for a pick when a choice has no start", () => {
+    const choice: FormField = { kind: "choice", label: "Keep", options: [{ id: "a", label: "A" }] };
+    expect(problemOf(choice, startOf(choice))).toBe("Pick one.");
+  });
+
+  it("types the ticks as a list of the option ids", () => {
+    const FIELDS = {
+      others: { kind: "several", label: "", options: [{ id: "growth", label: "" }, { id: "hiring", label: "" }] },
+      keep: { kind: "choice", label: "", options: [{ id: "old", label: "" }, { id: "new", label: "" }] },
+    } as const satisfies FormFields;
+    expectTypeOf<FormValues<typeof FIELDS>>().toEqualTypeOf<{
+      readonly others: readonly ("growth" | "hiring")[];
+      readonly keep: "old" | "new";
+    }>();
+    expectTypeOf<FormDraft<typeof FIELDS>["keep"]>().toEqualTypeOf<"old" | "new" | undefined>();
+  });
+});
+
 describe("the inferred answer", () => {
   const FIELDS = {
     name: { kind: "text", label: "Name" },

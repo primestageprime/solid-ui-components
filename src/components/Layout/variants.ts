@@ -1653,6 +1653,12 @@ export const DialogReasonBox: Component<StackDataProps> = createStack({
   style: { "min-height": "2.5rem" },
 });
 
+/** DialogNoteBox — two lines of small text held open for a note that follows the
+ *  answer, so the note moves nothing when it wraps (`FormDialog`). */
+export const DialogNoteBox: Component<BoxDataProps> = createBox({
+  style: { "min-height": "2.5rem" },
+});
+
 /** DialogFixRow — the buttons that end a wait, in a `DialogFootStack` over the
  *  main buttons. It keeps 16px to them and between its own lines, so the 44px
  *  tap areas of two small buttons do not overlap. */
