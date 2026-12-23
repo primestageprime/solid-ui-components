@@ -1,0 +1,1 @@
+- **`SegmentedControl`** — an arrow key, Home or End now moves the focus with the selection. Before, the focus ring stayed on the segment where the person entered.
