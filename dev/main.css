@@ -3457,3 +3457,16 @@ th:has(.tf-th-center) .hud-table__header-content {
 .cashflow-compare-card-demo--narrow {
   width: 422px;
 }
+
+/* FilterBox showcase demo frame — scaffolded by npm run new:component. */
+.filter-box-demo {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  align-items: start;
+  gap: 8px;
+  padding: 16px;
+}
+.filter-box-demo[data-room="phone"] {
+  width: 390px;
+}

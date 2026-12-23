@@ -1,7 +1,7 @@
 // ============================================
 // Picker — Atomic (Depth 1)
 // Tags: shows:field, shows:menu, does:select, does:pick, data:enum, data:list, role:control
-// Owns Picker.css; wraps Kobalte's Select and composes Tooltip (why an option
+// Owns Picker.css, and shares internal/style/optionList.css; wraps Kobalte's Select and composes Tooltip (why an option
 // is refused).
 //
 // Pick one item from a drop-down list. The caller passes data and callbacks
@@ -41,6 +41,7 @@ import { find, findIndex, findLast } from "../../fn";
 import { type Shape, ShapeGlyph } from "../Chart/shapes";
 import { ICON_PATHS } from "../Icon/Icon";
 import { Tooltip } from "../Tooltip";
+import "../../internal/style/optionList.css";
 import "../../internal/style/touchTarget.css";
 import "./Picker.css";
 
@@ -170,7 +171,7 @@ const Option = (props: { item: ItemNode; option: AnyOption }) => {
         {...(hover as object)}
         as="div"
         item={props.item}
-        class="sui-picker__option"
+        class="sui-picker__option sui-option-list__row"
         data-refused={props.option.refused === undefined ? undefined : ""}
         aria-disabled={props.option.refused === undefined ? undefined : true}
         onPointerUp={(e: PointerEvent) => {
@@ -193,7 +194,7 @@ const Option = (props: { item: ItemNode; option: AnyOption }) => {
             </Select.ItemDescription>
           )}
         </Show>
-        <span class="sui-picker__check">
+        <span class="sui-picker__check sui-option-list__check">
           <Glyph name="check" />
         </span>
       </Select.Item>
@@ -349,7 +350,7 @@ const List = (props: {
         ref={(el: HTMLElement) => {
           content = el;
         }}
-        class="sui-picker__list"
+        class="sui-picker__list sui-option-list"
         onCloseAutoFocus={(e: Event) => {
           // A click elsewhere, or a dialog the footer opened, keeps the focus.
           if (document.activeElement === document.body) return;
@@ -363,7 +364,7 @@ const List = (props: {
             ref={(el: HTMLElement) => {
               listbox = el;
             }}
-            class="sui-picker__options"
+            class="sui-picker__options sui-option-list__rows"
             data-keys={props.byPointer ? undefined : ""}
             onPointerMove={() => props.onPointer(true)}
             onKeyDown={(e: KeyboardEvent) => {
