@@ -1,6 +1,6 @@
 // What the compiler refuses. Each marked line must be an error, so type-checking
 // this file is the test. Nothing imports it.
-import { app, appType, dropped, nonBlank, replaced, says, within } from "../model";
+import { app, appType, dropped, law, nonBlank, replaced, says, sure, within } from "../model";
 import { anonymous, authenticated, multiUser, primestage, sui } from "./company";
 import { VIEWS } from "./index";
 
@@ -46,3 +46,11 @@ const sharedScreen = appType(primestage, "Shared screen", { adds: { profile: say
 // @ts-expect-error two types disagree on profile, and the app doesn't settle it
 app([authenticated, sharedScreen], "X", {});
 app([authenticated, sharedScreen], "X", { overrides: { profile: dropped({ by: "Claude", because }) } });
+
+// @ts-expect-error only a person makes a law
+law("Claude", "A law.");
+// @ts-expect-error only a person overrides a law
+sure({ by: "Claude", because, wrong: "Two figures disagree." });
+// @ts-expect-error overriding a law without saying what goes wrong
+sure({ by: "Adlai", because });
+sure({ by: "Adlai", because, wrong: "Two figures disagree." });

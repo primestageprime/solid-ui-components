@@ -24,7 +24,8 @@ export type Level = "company" | "app type" | "app" | "section" | "view" | "libra
  *  constraints adds their names to it, so a misspelt name doesn't compile. */
 export interface People {}
 /** Whose words these are. "Claude" marks a proposal nobody has agreed to yet. */
-export type Who = Extract<keyof People, string> | "Claude";
+export type Person = Extract<keyof People, string>;
+export type Who = Person | "Claude";
 
 /** Text a person typed, once checked. */
 export type NonBlank = string & { readonly [checked]: true };
@@ -32,10 +33,12 @@ export const nonBlank = (s: string): NonBlank | null => (s.trim() === "" ? null 
 /** Text that isn't blank: written out in the source, or checked by `nonBlank`. */
 type Written<S extends string> = S extends NonBlank ? S : string extends S ? never : S extends "" | " " | `${" "}${" "}${string}` ? never : S;
 
-export interface Said { readonly by: Who; readonly says: string }
+/** A law misleads people about money, or shows them something private, when
+ *  broken. Everything else is a default. */
+export interface Said { readonly by: Who; readonly says: string; readonly law?: true }
 export type Change =
-  | { readonly kind: "replaced"; readonly by: Who; readonly says: string; readonly because: string; readonly [checked]: true }
-  | { readonly kind: "dropped"; readonly by: Who; readonly because: string; readonly [checked]: true };
+  | { readonly kind: "replaced"; readonly by: Who; readonly says: string; readonly because: string; readonly wrong?: string; readonly [checked]: true }
+  | { readonly kind: "dropped"; readonly by: Who; readonly because: string; readonly wrong?: string; readonly [checked]: true };
 
 export const says = <const S extends string>(by: Who, text: S & Written<S>): Said => ({ by, says: text });
 export const replaced = <const S extends string, const R extends string>(
@@ -43,6 +46,14 @@ export const replaced = <const S extends string, const R extends string>(
 ): Change => ({ kind: "replaced", ...o }) as unknown as Change;
 export const dropped = <const R extends string>(o: { readonly by: Who; readonly because: R & Written<R> }): Change =>
   ({ kind: "dropped", ...o }) as unknown as Change;
+
+/** Only a person makes a law. */
+export const law = <const S extends string>(by: Person, text: S & Written<S>): Said => ({ by, says: text, law: true });
+/** Overriding a law takes a person who was asked "are you absolutely sure?", and
+ *  told what goes `wrong`. Never write one that nobody answered. No `says` drops it. */
+export const sure = <const R extends string, const W extends string, const S extends string = never>(
+  o: { readonly by: Person; readonly because: R & Written<R>; readonly wrong: W & Written<W>; readonly says?: S & Written<S> },
+): Change => ({ kind: o.says === undefined ? "dropped" : "replaced", ...o }) as unknown as Change;
 
 /** Where something was said: the names from the company down. */
 export interface Place { readonly level: Level; readonly path: readonly string[] }
@@ -69,9 +80,19 @@ interface Layer<T extends string, A, O> { readonly adds?: A & New<A, T>; readonl
 
 const mapValues = <A, B>(r: object, f: (a: A, k: string) => B): Readonly<Record<string, B>> =>
   Object.fromEntries(Object.entries(r).map(([k, a]) => [k, f(a as A, k)]));
+/** A law stays one however often it's overridden. Defaults and laws take different overrides. */
+export const isLaw = (s: Standing): boolean => (s.kind === "said" ? s.said.law === true : s.over.some(isLaw));
 /** The one step everything is built from: a layer over what held, per topic. */
 const applied = (place: Place, above: Readonly<Record<string, readonly [Standing, ...Standing[]]>>, layer: { readonly adds?: object; readonly overrides?: object }) => {
+  // The types refuse both of these too, unless a layer's type was widened on the way here.
+  const where = place.path.join(" > ");
+  const restated = Object.keys(layer.adds ?? {}).filter((t) => Object.hasOwn(above, t));
+  if (restated.length > 0) throw new Error(`${where} restates what it inherits: ${restated.join(", ")}. Use overrides, with a reason.`);
+  const unknown = Object.keys(layer.overrides ?? {}).filter((t) => !Object.hasOwn(above, t));
+  if (unknown.length > 0) throw new Error(`${where} overrides what it doesn't inherit: ${unknown.join(", ")}.`);
   const changes = (layer.overrides ?? {}) as Readonly<Record<string, Change>>;
+  const misplaced = Object.entries(changes).filter(([t, c]) => above[t]!.some(isLaw) !== (c.wrong !== undefined)).map(([t]) => t);
+  if (misplaced.length > 0) throw new Error(`${where}: ${misplaced.join(", ")}. A law is overridden with sure(), a default with replaced() or dropped().`);
   return {
     ...mapValues<readonly [Standing, ...Standing[]], Standing>(above, (over, topic) => {
       const change = changes[topic];
@@ -168,3 +189,8 @@ export const overriding = (ends: readonly Scope<"view" | "component", string>[])
 /** An override that says what already held, or drops what was dropped: it changes nothing. */
 export const idle = (o: Overriding): boolean =>
   o.over.every((was) => (o.change.kind === "dropped" ? was === null : was?.says === o.change.says));
+
+/** Every scope of one level that a module exports, by its name there. */
+export type AtLevel<L extends Level, M> = { readonly [K in keyof M as M[K] extends Scope<L, string> ? K : never]: M[K] };
+export const atLevel = <const L extends Level, M extends object>(level: L, module: M): AtLevel<L, M> =>
+  Object.fromEntries(Object.entries(module).filter(([, x]) => (x as Partial<Scope<Level, string>> | null)?.place?.level === level)) as AtLevel<L, M>;

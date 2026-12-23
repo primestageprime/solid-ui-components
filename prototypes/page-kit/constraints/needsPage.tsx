@@ -78,7 +78,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
           <h3>{level}{spec.places?.[level] ? ` · ${spec.places[level]}` : ""}</h3>
           <ol class="nd-needs">
             <For each={spec.needs.filter((n) => n.level === level)}>{(n) => (
-              <li><NeedChip id={n.id} /> {n.says} <By by={n.by} /><Show when={n.judged !== "part"}><span class="nd-muted">{` (${n.judged === "parts" ? "every part keeps to it" : n.judged === "layout" ? "the layout decides" : "a question, not a part"})`}</span></Show><Overrides n={n} /></li>
+              <li><NeedChip id={n.id} /> <Show when={n.law}><span class="nd-law" title="A law: breaking it misleads people about money or shows something private. Only a person who is absolutely sure overrides it.">Law</span> </Show>{n.says} <By by={n.by} /><Show when={n.judged !== "part"}><span class="nd-muted">{` (${n.judged === "parts" ? "every part keeps to it" : n.judged === "layout" ? "the layout decides" : "a question, not a part"})`}</span></Show><Overrides n={n} /></li>
             )}</For>
           </ol>
         </section>

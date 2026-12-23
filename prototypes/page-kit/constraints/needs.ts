@@ -3,7 +3,7 @@
 // Pure: a page gives data, and every status is worked out from the picks again,
 // never stored, so a pick, a changed rule or a changed part re-judges at once.
 import type { Component } from "solid-js";
-import { type Level, type People, type Scope, type Standing, type Who, changesIn, current } from "./model";
+import { type Level, type People, type Scope, type Standing, type Who, changesIn, current, isLaw } from "./model";
 
 /** Why a claim that a need is met can be trusted. A pick alone is not
  *  evidence, nor is an empty `breaks` or `against` (Adlai, 2026-12-23).
@@ -29,6 +29,8 @@ export interface Need<Id extends string> {
   readonly by: Who;
   /** Its home: the widest level where it was said. */
   readonly level: Level;
+  /** A law: breaking it misleads people about money or shows something private. Only a person, asked "are you absolutely sure?", overrides it. */
+  readonly law: boolean;
   readonly judged: Judged;
   /** Overridden on the way down: by whom, where and why, newest first. */
   readonly overrides: readonly { readonly level: Level; readonly by: Who; readonly because: string }[];
@@ -44,7 +46,7 @@ export const needsOf = <Id extends string>(view: Scope<"view", Id>, judged: Part
     .flatMap(([id, standing]) => {
       const now = current(standing);
       return now === null ? [] : [{
-        id, says: now.says, by: now.by, level: homeOf(standing), judged: (judged as Partial<Record<string, Judged>>)[id] ?? "part",
+        id, says: now.says, by: now.by, level: homeOf(standing), law: isLaw(standing), judged: (judged as Partial<Record<string, Judged>>)[id] ?? "part",
         overrides: changesIn(standing).map(({ change }) => ({ level: change.at.level, by: change.by, because: change.because })),
       }];
     })

@@ -1,6 +1,6 @@
 // Forecasting: the app, its sections and their views. A constraint goes at the
 // widest level where it's true. See company.ts for what may not be written here.
-import { app, replaced, says, within } from "../model";
+import { app, law, replaced, says, within } from "../model";
 import { authenticated, multiUser } from "./company";
 
 export const forecasting = app([authenticated, multiUser], "Forecasting", {
@@ -8,8 +8,8 @@ export const forecasting = app([authenticated, multiUser], "Forecasting", {
     header: says("Adlai", "Every page shows the same Forecasting header."),
     horizon: says("Adlai", "The time horizon is sticky: a choice made on one page still holds on the next."),
     saving: says("Adlai", "Alone, changes wait for Save. With someone else there, each change saves by itself."),
-    "one fold": says("Peter", "Everything on a screen about one scenario and draft reads one fold result."),
-    "time scale": says("Peter", "Time charts that share a screen share one time scale and plot area."),
+    "one fold": law("Peter", "Everything on a screen about one scenario and draft reads one fold result."),
+    "time scale": law("Peter", "Time charts that share a screen share one time scale and plot area."),
   },
   overrides: {
     dates: replaced({
@@ -24,7 +24,7 @@ const scenarios = within(forecasting, "Scenarios", {
   adds: {
     "cash flow place": says("Adlai", "Cash flow is at the top of the page. The panels under it can change."),
     "builder tabs": says("Adlai", "Every page shares the section's structure: get to each builder and back."),
-    "builder chart": says("Adlai", "Put a date on each option using a chart that shows the forecast's own time scale. So every builder has one chart on exactly the Cash Flow x-axis, and any other chart may use its own."),
+    "builder chart": law("Adlai", "Put a date on each option using a chart that shows the forecast's own time scale. So every builder has one chart on exactly the Cash Flow x-axis, and any other chart may use its own."),
   },
 });
 
@@ -37,7 +37,7 @@ export const compose = within(scenarios, "Compose", {
     "take options": says("Adlai", "Put options into any number of scenarios, and take them out."),
     "nest scenarios": says("Adlai", "Put a scenario into another. The outer one then holds all of its options."),
     drag: says("Adlai", "Drag options into a scenario, and drag a scenario into another."),
-    exclusion: says("Peter", "Never hold two options that exclude each other. The page asks which to keep."),
+    exclusion: law("Peter", "Never hold two options that exclude each other. The page asks which to keep."),
     "change in scenario": says("Adlai", "Changing an option in a scenario replaces it there, and the page asks which other scenarios should change too."),
     "change from list": says("Claude", "Changing an option from the list asks about each scenario, and none changes by itself."),
     "empty scenario": says("Adlai", "An empty scenario can't be saved."),

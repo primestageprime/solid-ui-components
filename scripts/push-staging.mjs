@@ -82,8 +82,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // A failed command's reason can be on either stream.
     return { status: r.status ?? 1, out: (r.status === 0 ? r.stdout : `${r.stdout}${r.stderr}`).trim() };
   };
+  // The constraints check runs only when the push touches the constraints, so
+  // every other push gains no time (Adlai, 2026-12-23).
+  const touchesConstraints = (base) =>
+    git(["diff", "--name-only", `${base}...HEAD`, "--", "prototypes/page-kit/constraints/"]).out !== "";
+  const constraints = (base) =>
+    touchesConstraints(base)
+      ? (spawnSync(process.execPath, ["prototypes/page-kit/constraints/check.mjs"], { cwd: root, stdio: "inherit" }).status ?? 1)
+      : 0;
   const check = (base) =>
-    spawnSync(process.execPath, ["scripts/gate.mjs", "--staging-check", "--base", base], { cwd: root, stdio: "inherit" }).status ?? 1;
+    constraints(base) ||
+    (spawnSync(process.execPath, ["scripts/gate.mjs", "--staging-check", "--base", base], { cwd: root, stdio: "inherit" }).status ?? 1);
   const result = pushStaging({ git, check, log: (line) => console.log(`push:staging: ${line}`) });
   (result.ok ? console.log : console.error)(`${result.ok ? "✓" : "✗"} push:staging: ${result.message}`);
   process.exit(result.ok ? 0 : 1);

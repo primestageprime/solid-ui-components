@@ -2,7 +2,7 @@
 // This repo is public. Write design rules here, never a client's name, anyone's
 // pay, a real figure, an internal address or how something is secured.
 // "Claude" as the author marks a proposal nobody has agreed to yet.
-import { appType, company, library, says, within } from "../model";
+import { appType, company, law, library, says, within } from "../model";
 
 declare module "../model" {
   interface People { readonly Adlai: true; readonly Peter: true }
@@ -32,7 +32,7 @@ export const authenticated = appType(primestage, "Authenticated", {
 export const multiUser = appType(primestage, "Multi-user on SpacetimeDB", {
   adds: {
     presence: says("Adlai", "Show who else has this company open."),
-    "presence privacy": says("Claude", "Never show anyone from another company."),
+    "presence privacy": law("Adlai", "Never show anyone from another company."),
   },
 });
 /** No sign-in, so none of `authenticated`. */
