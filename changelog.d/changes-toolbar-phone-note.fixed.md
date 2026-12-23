@@ -1,0 +1,1 @@
+- **`ChangesToolbar` and `MutationToolbar`, below 600px:** `emptyNote` has its own line under the title and the buttons, and the bar grows to show all of it. A long note was cut at the top and the bottom.
