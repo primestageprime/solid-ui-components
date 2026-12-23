@@ -113,6 +113,19 @@
   background: var(--sui-bg-primary);
 }
 
+/* Back and "Sort by" touch the sides of the panel, so their ring is inside too. */
+.sui-choice-stacks__bar button:focus-visible,
+.sui-choice-stacks__top button[aria-haspopup]:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}
+
+/* What takes the keyboard stops under the lines that stay, not behind them:
+   the bar, the filter and the space below it. */
+.sui-choice-stacks__room :is([data-choice-card], button, [role="button"]) {
+  scroll-margin-top: calc(36px + 43px + 8px);
+}
+
 .sui-choice-stacks__bar {
   display: grid;
   align-items: center;
