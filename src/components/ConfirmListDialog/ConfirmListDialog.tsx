@@ -61,7 +61,7 @@ const OpenConfirmListDialog: Component<ConfirmListDialogProps> = (props) => {
       title={props.title}
       action={props.action}
       cancel={props.cancel}
-      opensOnCancel
+      decision
       held={undefined}
       reasonId={reasonId}
       submission={submission}

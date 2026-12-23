@@ -63,7 +63,8 @@ export const TREATMENT_TOKENS = [
   "--sui-nav-active-ink",
   // A segmented control: its corner, its outline, the seam between two
   // segments (a line and a ridge beside it), the selected segment's fill and
-  // ink, and the mark before the selected label (`none`, or a string).
+  // ink, and the mark before the selected label (`none`, or a string). Then the
+  // corners of a segment: an end segment's outer side, and every other corner.
   "--sui-segment-radius",
   "--sui-segment-outline",
   "--sui-segment-seam",
@@ -71,8 +72,9 @@ export const TREATMENT_TOKENS = [
   "--sui-segment-selected-bg",
   "--sui-segment-selected-ink",
   "--sui-segment-mark",
-  // The small (toolbar) segmented control: chips inset in a frame in the old
-  // themes, plain outlined segments in Material 3. The inset, the frame's fill
+  "--sui-segment-end-corner",
+  "--sui-segment-corner",
+  // The small (toolbar) segmented control: chips inset in a frame. The inset, the frame's fill
   // and outline, the seam between chips, the frame's corner, the corner of an
   // end chip's outer side and of every other chip corner.
   "--sui-segment-inset",
@@ -209,6 +211,8 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-segment-selected-bg": "var(--sui-accent-fill, var(--sui-accent))",
   "--sui-segment-selected-ink": "var(--sui-on-accent, var(--sui-bg-deep))",
   "--sui-segment-mark": "none",
+  "--sui-segment-end-corner": "calc(var(--sui-radius-md) - 1px)",
+  "--sui-segment-corner": "calc(var(--sui-radius-md) / 4)",
   "--sui-segment-inset": "2px",
   "--sui-segment-chip-bg": "var(--sui-bg-elevated)",
   "--sui-segment-chip-outline": "var(--sui-border)",
@@ -289,20 +293,24 @@ export const M3_TREATMENT: Treatment = {
   "--sui-nav-weight": "600",
   "--sui-nav-active-bg": "var(--sui-secondary-container)",
   "--sui-nav-active-ink": "var(--sui-on-secondary-container)",
-  "--sui-segment-radius": "var(--sui-radius-full)",
-  "--sui-segment-outline": "var(--sui-outline)",
-  "--sui-segment-seam": "var(--sui-outline)",
+  // ONE LOOK (Adlai, 2026-12-23): a frame with a solid accent chip in it, at
+  // every size. No check, so no segment keeps a space for one.
+  "--sui-segment-radius": "var(--sui-radius-md)",
+  "--sui-segment-outline": "var(--sui-border)",
+  "--sui-segment-seam": "transparent",
   "--sui-segment-ridge": "transparent",
-  "--sui-segment-selected-bg": "var(--sui-secondary-container)",
-  "--sui-segment-selected-ink": "var(--sui-on-secondary-container)",
-  "--sui-segment-mark": "\"✓ \"",
-  "--sui-segment-inset": "0px",
-  "--sui-segment-chip-bg": "transparent",
-  "--sui-segment-chip-outline": "var(--sui-outline)",
-  "--sui-segment-chip-seam": "1px solid var(--sui-outline)",
-  "--sui-segment-chip-frame-radius": "var(--sui-radius-full)",
-  "--sui-segment-chip-end-radius": "var(--sui-radius-full)",
-  "--sui-segment-chip-radius": "0px",
+  "--sui-segment-selected-bg": "var(--sui-accent-fill, var(--sui-accent))",
+  "--sui-segment-selected-ink": "var(--sui-on-accent)",
+  "--sui-segment-mark": "none",
+  "--sui-segment-end-corner": "var(--sui-radius-sm)",
+  "--sui-segment-corner": "var(--sui-radius-sm)",
+  "--sui-segment-inset": "2px",
+  "--sui-segment-chip-bg": "var(--sui-bg-deep)",
+  "--sui-segment-chip-outline": "var(--sui-border)",
+  "--sui-segment-chip-seam": "none",
+  "--sui-segment-chip-frame-radius": "var(--sui-radius-md)",
+  "--sui-segment-chip-end-radius": "var(--sui-radius-sm)",
+  "--sui-segment-chip-radius": "var(--sui-radius-sm)",
   "--sui-panel-bg": "var(--sui-surface-container)",
   "--sui-panel-radius": "var(--sui-radius-xl)",
   "--sui-panel-border-width": "0px",

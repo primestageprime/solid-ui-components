@@ -5,19 +5,30 @@
 // Tags: shows:empty, shows:icon, shows:text, shows:button, does:view, does:click, data:text, role:container
 // Composes Layout (curried) + Text (curried) + Button (curried).
 // Centered placeholder with icon, title, message, up to two actions, and size
-// variants.
+// variants. In a short container the room around the message gives way first.
 //
 // EMPTY IS AN ANSWER: the data came, and there is nothing in it. A page that
 // loads or failed has no answer yet, and that is `PageStatus`.
 // ============================================
-import { type Component, type JSX, Show, splitProps, mergeProps } from "solid-js";
+import {
+  type Component,
+  type JSX,
+  Show,
+  splitProps,
+  mergeProps,
+} from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import {
   CenteredClusterRow,
-  SmRegion,
-  MdRegion,
-  LgRegion,
+  CenteredStack,
+  CenteredTightStack,
+  SmEmptyRoom,
+  MdEmptyRoom,
+  LgEmptyRoom,
+  SmEmptyFrame,
+  MdEmptyFrame,
+  LgEmptyFrame,
   FadedBox,
   ConstrainedBox,
 } from "../Layout";
@@ -45,7 +56,8 @@ export interface EmptyStateProps extends JSX.HTMLAttributes<HTMLDivElement> {
   actions?: readonly [EmptyStateAction, EmptyStateAction?];
 }
 
-const regions = { sm: SmRegion, md: MdRegion, lg: LgRegion };
+const frames = { sm: SmEmptyFrame, md: MdEmptyFrame, lg: LgEmptyFrame };
+const rooms = { sm: SmEmptyRoom, md: MdEmptyRoom, lg: LgEmptyRoom };
 const messages = { default: TextBody, muted: MutedBody, accent: AccentBody };
 
 export const EmptyState: Component<EmptyStateProps> = (props) => {
@@ -63,30 +75,38 @@ export const EmptyState: Component<EmptyStateProps> = (props) => {
   const v = () => local.variant || "default";
 
   return (
-    <Dynamic component={regions[s()]} {...others}>
-      {local.icon && <FadedBox>{local.icon}</FadedBox>}
-      <Show when={local.title}>{(words) => <TextTitle>{words()}</TextTitle>}</Show>
-      {local.children ?? (
-        <ConstrainedBox>
-          <Dynamic component={messages[v()]}>{local.message}</Dynamic>
-        </ConstrainedBox>
-      )}
-      <Show when={local.actions}>
-        {(actions) => (
-          <CenteredClusterRow data-touch-room="">
-            <SmallPrimaryButton onClick={() => actions()[0].onPress()}>
-              {actions()[0].label}
-            </SmallPrimaryButton>
-            <Show when={actions()[1]}>
-              {(second) => (
-                <SmallGhostButton onClick={() => second().onPress()}>
-                  {second().label}
-                </SmallGhostButton>
-              )}
-            </Show>
-          </CenteredClusterRow>
-        )}
-      </Show>
+    <Dynamic component={frames[s()]} {...others}>
+      <Dynamic component={rooms[s()]} />
+      <CenteredStack>
+        {local.icon && <FadedBox>{local.icon}</FadedBox>}
+        <CenteredTightStack>
+          <Show when={local.title}>
+            {(words) => <TextTitle>{words()}</TextTitle>}
+          </Show>
+          {local.children ?? (
+            <ConstrainedBox>
+              <Dynamic component={messages[v()]}>{local.message}</Dynamic>
+            </ConstrainedBox>
+          )}
+        </CenteredTightStack>
+        <Show when={local.actions}>
+          {(actions) => (
+            <CenteredClusterRow data-touch-room="">
+              <SmallPrimaryButton onClick={() => actions()[0].onPress()}>
+                {actions()[0].label}
+              </SmallPrimaryButton>
+              <Show when={actions()[1]}>
+                {(second) => (
+                  <SmallGhostButton onClick={() => second().onPress()}>
+                    {second().label}
+                  </SmallGhostButton>
+                )}
+              </Show>
+            </CenteredClusterRow>
+          )}
+        </Show>
+      </CenteredStack>
+      <Dynamic component={rooms[s()]} />
     </Dynamic>
   );
 };

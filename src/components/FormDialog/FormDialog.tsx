@@ -7,11 +7,12 @@
 // integer cents, a choice is one of its ids. TypeScript infers that type from
 // `fields`, so no caller reads a blank or a dollar float.
 //
-// THE MAIN BUTTON IS OFF WHILE A SEND WOULD FAIL, and one line above it says why:
+// THE MAIN BUTTON IS OFF WHILE A SEND WOULD FAIL, and one line under the fields says why:
 // what the caller waits for, else the first field that is wrong, else `check`,
 // the rule between fields. Enter then puts the cursor in that field.
 //
-// AN ERROR ALSO STANDS AT ITS FIELD, once the person has left the field.
+// AN ERROR ALSO MARKS ITS FIELD, once the person has left the field: a red frame,
+// and the words in place of the field's hint if it has one.
 //
 // `onSubmit` ANSWERS: done, or refused with a reason. The reason stands on the
 // same line until the next edit, and what was typed stays.
@@ -24,7 +25,7 @@ import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { fieldsIn } from "../../internal/dom/nameField";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 import { SmallGhostButton, SmallOutlinedButton } from "../Button";
-import { ClusterRow, DialogFixRow, DialogNoteBox, DialogReasonBox, SpacedStack } from "../Layout";
+import { ClusterRow, DialogFixRow, DialogNoteBox, FieldMessageBox, SpacedStack } from "../Layout";
 import { TextSublabel } from "../Text";
 import { FormFieldRow } from "./fieldRow";
 import {
@@ -129,6 +130,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
 
   return (
     <SubmitDialog
+      wide
       title={props.title}
       subtitle={props.subtitle}
       action={props.action}
@@ -139,24 +141,6 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
       onClose={props.onClose}
       onSubmit={submit}
       onHeldEnter={goToFault}
-      foot={
-        <>
-          <DialogReasonBox>
-            <SubmitReason id={reasonId} held={busy() ? undefined : held()} submission={submission} />
-          </DialogReasonBox>
-          <Show when={props.waitingFor !== undefined && props.fixes}>
-            {(fixes) => (
-              <DialogFixRow data-touch-room="">
-                <For each={fixes()}>
-                  {(fix) => (
-                    <SmallGhostButton onClick={() => fix.onPress()}>{fix.label}</SmallGhostButton>
-                  )}
-                </For>
-              </DialogFixRow>
-            )}
-          </Show>
-        </>
-      }
     >
       <SpacedStack>
         <For each={keys}>
@@ -192,6 +176,25 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
                 {place().label}
               </SmallOutlinedButton>
             </ClusterRow>
+          )}
+        </Show>
+        <FieldMessageBox>
+          <SubmitReason
+            asHint
+            id={reasonId}
+            held={busy() ? undefined : held()}
+            submission={submission}
+          />
+        </FieldMessageBox>
+        <Show when={props.waitingFor !== undefined && props.fixes}>
+          {(fixes) => (
+            <DialogFixRow data-touch-room="">
+              <For each={fixes()}>
+                {(fix) => (
+                  <SmallGhostButton onClick={() => fix.onPress()}>{fix.label}</SmallGhostButton>
+                )}
+              </For>
+            </DialogFixRow>
           )}
         </Show>
       </SpacedStack>

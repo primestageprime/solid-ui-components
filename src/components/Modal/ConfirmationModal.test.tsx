@@ -43,6 +43,11 @@ describe("ConfirmationModal: where focus opens", () => {
     await waitFor(() => expect(document.activeElement).toBe(button("Cancel")));
   });
 
+  it("draws no ×: Cancel says it in a word", () => {
+    mount(ConfirmationModal);
+    expect(screen.queryByRole("button", { name: "Close modal" })).toBeNull();
+  });
+
   it("the default one still opens on Confirm", async () => {
     mount(ConfirmationModal);
     await waitFor(() => expect(document.activeElement).toBe(button("Confirm")));
@@ -51,6 +56,22 @@ describe("ConfirmationModal: where focus opens", () => {
   it("a field in the body wins over Cancel", async () => {
     mount(DangerConfirmationModal, { children: <ThemedInput label="Name" /> });
     await waitFor(() => expect(document.activeElement?.tagName).toBe("INPUT"));
+  });
+});
+
+describe("ConfirmationModal: wide enough for its buttons on one line", () => {
+  const more = (count: number) =>
+    Array.from({ length: count }, (_, i) => ({ label: `Answer ${i}`, onSelect: () => {} }));
+  const size = () => /sui-modal--(sm|md|lg|xl)/.exec(screen.getByRole("dialog").className)?.[1];
+
+  it.each([
+    [0, SmallConfirmationModal, "sm"],
+    [1, SmallConfirmationModal, "md"],
+    [2, SmallConfirmationModal, "lg"],
+    [1, ConfirmationModal, "lg"],
+  ] as const)("%i more answers", (count, Dialog, wanted) => {
+    mount(Dialog, { alternatives: more(count) });
+    expect(size()).toBe(wanted);
   });
 });
 
@@ -111,13 +132,13 @@ describe("ConfirmationModal: one answer at a time", () => {
     expect(spins("Keep them")).toBe(false);
   });
 
-  it("Escape, the overlay and × do not close it under a running answer", async () => {
+  it("Escape, the overlay and Cancel do not close it under a running answer", async () => {
     const work = deferred();
     const { onClose } = mount(SmallDangerConfirmationModal, { onConfirm: () => work.promise });
     const closeAll = () => {
       fireEvent.keyDown(document.body, { key: "Escape" });
       fireEvent.click(document.querySelector(".sui-modal-overlay") as HTMLElement);
-      fireEvent.click(button("Close modal"));
+      fireEvent.click(button("Cancel"));
     };
     fireEvent.click(button("Confirm"));
     closeAll();

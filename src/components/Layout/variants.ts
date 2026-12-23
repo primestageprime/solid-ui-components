@@ -615,6 +615,65 @@ export const LgRegion: Component<StackDataProps> = createStack({
   },
 });
 
+// EmptyState's frames — a centered message in the space it is given. The room above
+// and below the message (`…EmptyRoom`) is equal, and in a short container it is
+// what gives way, so the message and its buttons stay in view. `max-height`
+// counts only where the container's own height is stated.
+/** SmEmptyFrame — the small centered frame of an `EmptyState`. In a short container
+ *  its `SmEmptyRoom`s give way first. */
+export const SmEmptyFrame: Component<StackDataProps> = createStack({
+  align: "center",
+  style: {
+    "min-height": "60px",
+    "max-height": "100%",
+    padding: "0 12px",
+    "text-align": "center",
+  },
+});
+/** MdEmptyFrame — the medium centered frame of an `EmptyState`. In a short container
+ *  its `MdEmptyRoom`s give way first. */
+export const MdEmptyFrame: Component<StackDataProps> = createStack({
+  align: "center",
+  style: {
+    "min-height": "120px",
+    "max-height": "100%",
+    padding: "0 16px",
+    "text-align": "center",
+  },
+});
+/** LgEmptyFrame — the large centered frame of an `EmptyState`. In a short container
+ *  its `LgEmptyRoom`s give way first. */
+export const LgEmptyFrame: Component<StackDataProps> = createStack({
+  align: "center",
+  style: {
+    "min-height": "200px",
+    "max-height": "100%",
+    padding: "0 24px",
+    "text-align": "center",
+  },
+});
+/** SmEmptyRoom — the room above or below the message of a `SmEmptyFrame`: 16px,
+ *  more in a tall container, and down to 4px in a short one. */
+export const SmEmptyRoom: Component<BoxDataProps> = createBox({
+  style: { flex: "1 1 16px", "min-height": "4px" },
+});
+/** MdEmptyRoom — the room above or below the message of a `MdEmptyFrame`: 32px,
+ *  more in a tall container, and down to 4px in a short one. */
+export const MdEmptyRoom: Component<BoxDataProps> = createBox({
+  style: { flex: "1 1 32px", "min-height": "4px" },
+});
+/** LgEmptyRoom — the room above or below the message of a `LgEmptyFrame`: 48px,
+ *  more in a tall container, and down to 4px in a short one. */
+export const LgEmptyRoom: Component<BoxDataProps> = createBox({
+  style: { flex: "1 1 48px", "min-height": "4px" },
+});
+/** CenteredTightStack — a centered column at the xs (4px) gap: a title over its
+ *  message (`EmptyState`). */
+export const CenteredTightStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "xs",
+});
+
 // Row variants — named by layout behavior
 export const SpreadRow: Component<RowDataProps> = createRow({
   align: "center",
@@ -1650,13 +1709,13 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
  *  stands next to the buttons. */
 export const DialogReasonBox: Component<StackDataProps> = createStack({
   justify: "end",
-  style: { "min-height": "2.5rem" },
+  style: { "min-height": "2.125rem" },
 });
 
 /** DialogNoteBox — two lines of small text held open for a note that follows the
  *  answer, so the note moves nothing when it wraps (`FormDialog`). */
 export const DialogNoteBox: Component<BoxDataProps> = createBox({
-  style: { "min-height": "2.5rem" },
+  style: { "min-height": "2.125rem" },
 });
 
 /** DialogFixRow — the buttons that end a wait, in a `DialogFootStack` over the

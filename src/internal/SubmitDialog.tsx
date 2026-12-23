@@ -17,14 +17,18 @@
 // AFTER "DONE" the button stays busy until the caller closes the dialog or the
 // page loads again, so one thing is never sent twice.
 import { type Component, type JSX, Show, createSignal } from "solid-js";
-import { SmallGhostButton, SmallPrimaryButton } from "../components/Button";
+import { SmallGhostButton } from "../components/Button";
+import { Button } from "../components/Button/Button";
 import { DialogFootStack, EndSpacedClusterRow, TightStack } from "../components/Layout";
-import { SmallModal } from "../components/Modal";
-import { DangerSublabel, TextSublabel } from "../components/Text";
+import { SmallModal, createModal } from "../components/Modal";
+import { DangerSublabel, TextSublabel, TextUnits } from "../components/Text";
 import { isSubmitEnter } from "../hooks/submitOnEnter";
-import { BusyWord } from "./BusyWord";
+import { BusyDots } from "./BusyDots";
+import { DangerUnits } from "./dialogText";
 import "./style/settingTouch.css";
 import type { Submission } from "./submission";
+
+const MediumModal = createModal({ size: "md" });
 
 export interface SubmitReasonProps {
   /** Names the words for `aria-describedby`. */
@@ -32,35 +36,44 @@ export interface SubmitReasonProps {
   /** Why nothing can be sent yet. It is guidance, so it reads calm. */
   held: string | undefined;
   submission: Submission;
+  /** At the size of a field's hint, for a line that stands under the fields. */
+  asHint?: boolean;
 }
 
 /** Why the main button is off, or else why the last send was refused. */
-export const SubmitReason: Component<SubmitReasonProps> = (props) => (
-  <Show
-    when={props.held === undefined && props.submission.reason()}
-    fallback={
-      <TextSublabel id={props.id} role="status">
-        {props.held}
-      </TextSublabel>
-    }
-  >
-    {(words) => (
-      <DangerSublabel id={props.id} role="alert">
-        {words()}
-      </DangerSublabel>
-    )}
-  </Show>
-);
+export const SubmitReason: Component<SubmitReasonProps> = (props) => {
+  const Calm = props.asHint ? TextUnits : TextSublabel;
+  const Wrong = props.asHint ? DangerUnits : DangerSublabel;
+  return (
+    <Show
+      when={props.held === undefined && props.submission.reason()}
+      fallback={
+        <Calm id={props.id} role="status">
+          {props.held}
+        </Calm>
+      }
+    >
+      {(words) => (
+        <Wrong id={props.id} role="alert">
+          {words()}
+        </Wrong>
+      )}
+    </Show>
+  );
+};
 
 export interface SubmitDialogProps {
   title: string;
   subtitle?: string;
+  /** 520px, for several fields. Without it the dialog is 360px. */
+  wide?: boolean;
   /** The main button's word. */
   action: string;
   /** The word of the button that gives up. "Cancel" when absent. */
   cancel?: string;
-  /** Opens on that button, so an Enter too many sends nothing. */
-  opensOnCancel?: boolean;
+  /** A decision, not a form: it opens on that button, so an Enter too many sends
+   *  nothing, and it draws no ×, which says the same as the button. */
+  decision?: boolean;
   /** Why nothing can be sent yet. While it is there, the main button is off. */
   held: string | undefined;
   /** The id of the `SubmitReason`. */
@@ -96,10 +109,12 @@ export const SubmitDialog: Component<SubmitDialogProps> = (props) => {
     props.onHeldEnter?.();
     say(props.held);
   };
+  const Frame = props.wide ? MediumModal : SmallModal;
   return (
-    <SmallModal
+    <Frame
       open
       onClose={close}
+      showClose={!props.decision}
       onSubmit={() => props.onSubmit()}
       title={props.title}
       subtitle={props.subtitle}
@@ -108,29 +123,32 @@ export const SubmitDialog: Component<SubmitDialogProps> = (props) => {
           {props.foot}
           <EndSpacedClusterRow data-touch-room="">
             <SmallGhostButton
-              data-autofocus-fallback={props.opensOnCancel ? "" : undefined}
+              data-autofocus-fallback={props.decision ? "" : undefined}
               disabled={props.submission.running()}
               onClick={close}
             >
               {props.cancel ?? "Cancel"}
             </SmallGhostButton>
-            <SmallPrimaryButton
+            {/* Filled when it can be pressed, and only an outline while it is held. */}
+            <Button
+              size="sm"
+              variant={props.held === undefined ? "primary" : undefined}
               type="submit"
               disabled={busy() || props.held !== undefined}
               aria-busy={busy() || undefined}
               aria-describedby={props.held === undefined ? undefined : props.reasonId}
             >
-              <BusyWord word={props.action} busy={busy()} />
-            </SmallPrimaryButton>
+              <BusyDots word={props.action} busy={busy()} />
+            </Button>
           </EndSpacedClusterRow>
         </DialogFootStack>
       }
     >
-      <TightStack onKeyDown={takeHeldEnter}>{props.children}</TightStack>
+      <TightStack onKeyDown={takeHeldEnter} data-page-margin={props.wide ? "" : undefined}>{props.children}</TightStack>
       <span class="sui-sr-only" aria-live="assertive">
         {/* Never an old reason. */}
         {aloud() === props.held ? aloud() : ""}
       </span>
-    </SmallModal>
+    </Frame>
   );
 };
