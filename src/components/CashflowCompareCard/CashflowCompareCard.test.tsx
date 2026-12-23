@@ -113,4 +113,23 @@ describe("CashflowCompareCard", () => {
     expect(striped(mount(A, B))).toBe(0);
     expect(striped(mount(B, A))).toBeGreaterThan(0);
   });
+
+  it("stops the chart's own line, and the gap, on its last day", () => {
+    const short: ForecastLine = {
+      ...A,
+      balancesCents: A.balancesCents.slice(0, 4),
+    };
+    const root = mount(short, B);
+    const points = root
+      .querySelector("[data-primary-line]")
+      ?.getAttribute("points");
+    expect(points?.split(" ")).toHaveLength(4);
+    const lastX = Number(points?.split(" ")[3]?.split(",")[0]);
+    const band = root.querySelector(".sui-cashflow-scrub-chart__band");
+    const xs = [...(band?.outerHTML.matchAll(/(-?[\d.]+),(-?[\d.]+)/g) ?? [])].map(
+      (m) => Number(m[1]),
+    );
+    expect(xs.length).toBeGreaterThan(0);
+    expect(Math.max(...xs)).toBeCloseTo(lastX, 0);
+  });
 });

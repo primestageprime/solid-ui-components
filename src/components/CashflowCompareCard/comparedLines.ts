@@ -10,7 +10,8 @@ import type {
 export interface ForecastLine {
   readonly id: string;
   readonly name: string;
-  /** Its balance on each day of the chart, in cents. */
+  /** Its balance on each day of the chart, in whole cents. A line with fewer
+   *  balances than days stops at its last one. */
   readonly balancesCents: readonly number[];
 }
 
@@ -46,6 +47,10 @@ export interface DrawnComparison {
   readonly key: string;
 }
 
+/** Its balance on day `i`, or null when it has none. */
+export const balanceOn = (line: ForecastLine, i: number): number | null =>
+  line.balancesCents[i] ?? null;
+
 const seriesOf =
   (tone: CashflowLineTone) =>
   (line: ForecastLine): CashflowBalanceSeries => ({
@@ -53,7 +58,7 @@ const seriesOf =
     label: line.name,
     labelPlacement: "right",
     tone,
-    balanceCents: (_, i) => line.balancesCents[i] ?? null,
+    balanceCents: (_, i) => balanceOn(line, i),
   });
 
 const keyOf = (kind: string, lines: readonly ForecastLine[]): string =>
@@ -87,7 +92,13 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
         main: shown.primary,
         mainTone: "context",
         beside: [
-          { ...seriesOf("focus")(shown.secondary), fill: { tone: "gap" } },
+          {
+            ...seriesOf("focus")(shown.secondary),
+            fill: {
+              tone: "gap",
+              baseline: (_, i) => balanceOn(shown.primary, i),
+            },
+          },
         ],
         key: keyOf("pair", [shown.primary, shown.secondary]),
       };
