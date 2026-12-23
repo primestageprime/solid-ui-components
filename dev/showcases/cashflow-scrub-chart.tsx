@@ -755,6 +755,32 @@ export const CashflowScrubChartShowcase: Component = () => {
       </div>
 
       <div class="example-group">
+        <h3>The gap between two lines</h3>
+        <p class="text-meta">
+          <code>{'fill: { tone: "gap" }'}</code> on a series compares it with
+          the running balance, or with another <code>baseline</code>. The gap is
+          solid green where the series is above, and striped red where it is
+          below.
+        </p>
+        <CashflowScrubChart
+          cells={cells}
+          selected={bandSelectedIdx()}
+          onScrub={(i) => setBandSelectedIdx(i)}
+          today={PINNED_TODAY}
+          lineTone="focus"
+          balanceSeries={[
+            {
+              id: "other",
+              label: "Other plan",
+              tone: "context",
+              balanceCents: targetBalance,
+              fill: { tone: "gap" },
+            },
+          ]}
+        />
+      </div>
+
+      <div class="example-group">
         <h3>Paint order (coincident lines)</h3>
         <p class="text-meta">
           Overlay series paint in array order <em>beneath</em> the primary

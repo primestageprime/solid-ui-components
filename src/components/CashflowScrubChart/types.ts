@@ -92,9 +92,13 @@ export interface CashflowSeriesFill {
   /** CSS class for the region where the series is below the reference
    *  (negative deviation). Falls back to the default red band style. */
   negativeClass?: string;
-  /** `"focus"`: one primary wash whatever the sign (a range band around the
-   *  focused line), in place of the green/red default. */
-  tone?: "focus";
+  /** What the band is, so the theme can draw it, in place of the default.
+   *  - `"focus"`: one primary wash whatever the sign (a range band around the
+   *    focused line).
+   *  - `"gap"`: two lines compared. Solid green where this series is above the
+   *    reference, striped red where it is below, so that the two differ without
+   *    their colours too. */
+  tone?: "focus" | "gap";
 }
 
 /**
