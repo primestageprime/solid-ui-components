@@ -26,7 +26,8 @@
 // Not role="treegrid" — nothing here provides its arrow-key contract (the
 // same reasoning as NestedList's list-not-tree note in COMPONENTS.md).
 // ============================================
-import { type JSX, Show, createMemo, createSignal } from "solid-js";
+import { type Accessor, type JSX, Show, createMemo, createSignal } from "solid-js";
+import { liveById } from "../../internal/liveById";
 import { DisclosureButton, ReservedDisclosureButton } from "../Button";
 import { SmallCheckbox } from "../Checkbox";
 import { Icon } from "../Icon";
@@ -153,6 +154,30 @@ const sortValueOf = <T,>(column: TableColumn<T>, row: T): unknown =>
       ? undefined
       : row[column.accessor];
 
+/** One row object for each id. A field tells its readers only when its own value
+ *  changes, so an opened row draws its chevron again and not its cells. */
+const liveFlatRow = <T,>(flat: Accessor<FlatTreeRow<T>>): FlatTreeRow<T> => {
+  const row = createMemo(() => flat().row);
+  const depth = createMemo(() => flat().depth);
+  const hasChildren = createMemo(() => flat().hasChildren);
+  const expanded = createMemo(() => flat().expanded);
+  return {
+    id: flat().id,
+    get row() {
+      return row();
+    },
+    get depth() {
+      return depth();
+    },
+    get hasChildren() {
+      return hasChildren();
+    },
+    get expanded() {
+      return expanded();
+    },
+  };
+};
+
 export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
   const shape: TreeShape<T> = {
     childrenOf: (row) => props.childrenOf(row),
@@ -177,19 +202,24 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
     };
   });
 
-  const rows = createMemo(() =>
-    flattenTree(props.data, {
-      ...shape,
-      expanded: props.expanded,
-      compare: compare(),
-    }),
+  // By id: a row that opens, or gets new data, keeps its <tr>, so the button
+  // with the keyboard keeps it.
+  const rows = liveById(
+    () =>
+      flattenTree(props.data, {
+        ...shape,
+        expanded: props.expanded,
+        compare: compare(),
+      }),
+    (flat) => flat.id,
+    liveFlatRow,
   );
 
   // Reads `props.selection` inside the reactive state, never a captured copy:
   // the caller hands a new selection object each time the set changes.
   const box = (
     leaves: () => readonly string[],
-    label: string,
+    label: () => string,
     leafId?: string,
   ): JSX.Element => {
     const selected = (): ReadonlySet<string> =>
@@ -204,7 +234,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
         : undefined;
     const checkbox = (
       <SmallCheckbox
-        aria-label={label}
+        aria-label={label()}
         checked={state() === "checked"}
         indeterminate={state() === "indeterminate"}
         disabled={allLocked(leaves(), locked())}
@@ -235,14 +265,14 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
     flat: FlatTreeRow<T>,
     content: JSX.Element,
   ): JSX.Element => {
-    const label = props.getRowLabel(flat.row);
+    const label = () => props.getRowLabel(flat.row);
     return (
       <IndentRail level={flat.depth + 1}>
         <ClusterRow>
           {flat.hasChildren ? (
             <DisclosureButton
               aria-expanded={flat.expanded}
-              aria-label={`${flat.expanded ? "Collapse" : "Expand"} ${label}`}
+              aria-label={`${flat.expanded ? "Collapse" : "Expand"} ${label()}`}
               onClick={(e) => {
                 // The row click toggles too; one click is one toggle.
                 e.stopPropagation();
@@ -263,7 +293,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
           {props.selection
             ? box(
                 () => leafIds(flat.row, shape),
-                `Select ${label}`,
+                () => `Select ${label()}`,
                 flat.hasChildren ? undefined : flat.id,
               )
             : null}
@@ -284,7 +314,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
           header:
             isTree && props.selection ? (
               <ClusterRow>
-                {box(() => leafIdsOf(props.data, shape), "Select all")}
+                {box(() => leafIdsOf(props.data, shape), () => "Select all")}
                 {column.header}
               </ClusterRow>
             ) : (

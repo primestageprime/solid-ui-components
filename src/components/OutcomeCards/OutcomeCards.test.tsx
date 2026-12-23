@@ -108,6 +108,24 @@ describe("OutcomeCards", () => {
     ).toBe(false);
   });
 
+  it("keeps the card with the keyboard when the page passes a new list", () => {
+    const list = (cents: number) => [
+      outcome("a"),
+      outcome("b", { balancesCents: [0, cents], monthlyCents: cents }),
+    ];
+    const [outcomes, setOutcomes] = createSignal(list(100_000));
+    render(() => <OutcomeCards outcomes={outcomes()} onPress={() => {}} />);
+    const b = card(/Plan b/);
+    b.focus();
+    setOutcomes(list(70_800_000));
+    expect(document.activeElement).toBe(b);
+    expect(b.textContent).toContain("+$708k/mo$708k");
+    // Another order, and one card less.
+    setOutcomes(list(100_000).slice(1));
+    expect(card(/Plan b/)).toBe(b);
+    expect(screen.queryByRole("button", { name: /Plan a/ })).toBeNull();
+  });
+
   it("reports a press, and the card under the pointer or with the keyboard", () => {
     const onPress = vi.fn();
     const onHover = vi.fn();
