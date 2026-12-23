@@ -1,0 +1,1 @@
+- **`FillPaneRailGrid` in a `ProportionalStack`, below 600px:** the rail goes under the pane, both at the full width, and the page scrolls. The pane is 320px high, or 640px for a split `StackedChartFrame`. The layout switches by itself, with no prop. At 600px and wider nothing changes, and `BuilderBoard` keeps its own single column.
