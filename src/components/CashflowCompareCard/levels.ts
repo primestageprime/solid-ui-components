@@ -1,5 +1,5 @@
-// levels — the flat lines that cash is read against. Pure. The chart draws a
-// level from the same record that the hover card names it from.
+// levels — the flat lines that cash is read against. Pure. Each has
+// its name at the right edge of the chart.
 import { filter, map } from "../../fn";
 import type { CashflowBalanceSeries } from "../CashflowScrubChart";
 
@@ -9,6 +9,9 @@ export interface CashLevels {
   readonly goalCents?: number;
   /** The cash at the start. */
   readonly startingBalanceCents?: number;
+  /** Its name on the chart, such as "Current balance" where the start is today.
+   *  Default "Starting balance". */
+  readonly startingBalanceName?: string;
   /** A level that cash must not cross. */
   readonly floorCents?: number;
 }
@@ -20,13 +23,13 @@ export interface CashLevel {
   readonly cents: number;
 }
 
-/** The levels that were given, in the order the hover card lists them. */
+/** The levels that were given. */
 export const levelsOf = (given: CashLevels): readonly CashLevel[] => {
   const all: readonly (Omit<CashLevel, "cents"> & { cents?: number })[] = [
     { tone: "goal", name: "Cash goal", cents: given.goalCents },
     {
       tone: "opening",
-      name: "Starting balance",
+      name: given.startingBalanceName ?? "Starting balance",
       cents: given.startingBalanceCents,
     },
     { tone: "floor", name: "Cash floor", cents: given.floorCents },
