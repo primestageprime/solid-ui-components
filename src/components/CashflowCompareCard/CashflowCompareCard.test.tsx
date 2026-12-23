@@ -2,7 +2,11 @@ import { render } from "@solidjs/testing-library";
 import { describe, expect, it } from "vitest";
 import { dailyCells } from "../DateAxis";
 import { drawComparison } from "./comparedLines";
-import { CashflowCompareCard, type ForecastLine } from "./index";
+import {
+  CashflowCompareCard,
+  type ComparedLines,
+  type ForecastLine,
+} from "./index";
 
 const DAYS = dailyCells(
   new Date("2026-05-01T00:00:00Z"),
@@ -65,10 +69,42 @@ describe("CashflowCompareCard", () => {
     ));
     const at = (name: string) =>
       container.querySelector(`[data-stacked-${name}]`)?.textContent;
-    expect(at('title="upper"')).toBe("Cash Flow");
+    expect(at('title="upper"')).toBe("Cash Flow · All pinned");
     expect(at('title="lower"')).toBe("Pinned");
     expect(at('body="lower"')).toBe("cards");
     expect(built).toBe(1);
+  });
+
+  it("names what is compared in its title", () => {
+    const titleOf = (shown: ComparedLines) =>
+      render(() => (
+        <CashflowCompareCard days={DAYS} shown={shown} />
+      )).container.querySelector('[data-stacked-title="upper"]')?.textContent;
+    expect(titleOf({ kind: "one", line: B, others: [A] })).toBe(
+      "Cash Flow · Plan b",
+    );
+    expect(titleOf({ kind: "pair", primary: A, secondary: B })).toBe(
+      "Cash Flow · Plan b against Plan a",
+    );
+  });
+
+  it("fits the y-axis to the lines and the floor, not to zero", () => {
+    const high = (l: ForecastLine): ForecastLine => ({
+      ...l,
+      balancesCents: l.balancesCents.map((cents) => cents + 50_000),
+    });
+    const { container } = render(() => (
+      <CashflowCompareCard
+        days={DAYS}
+        shown={{ kind: "pair", primary: high(A), secondary: high(B) }}
+        floorCents={40_000}
+      />
+    ));
+    const labels = [...container.querySelectorAll("svg text")].map(
+      (el) => el.textContent,
+    );
+    expect(labels).toContain("$400");
+    expect(labels).not.toContain("$0");
   });
 
   it("stripes the gap only where the secondary has less cash", () => {
