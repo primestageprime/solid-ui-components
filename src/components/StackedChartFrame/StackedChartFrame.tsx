@@ -19,7 +19,7 @@
 // The upper body keeps 10px of bottom padding so the y-axis labels at the
 // bottom of the upper chart never touch the rule.
 //
-// Both titles are ChartFrame's own title type, TextTitle (18px / 600), so
+// Both titles are ChartFrame's own title, ChartTitle (18px / 600, one line), so
 // every chart card title is one size (owner, 2026-12-09). Without `lower` it
 // is a single fill chart card.
 //
@@ -54,12 +54,12 @@ import {
   type ChartYAxisControl,
   ChartYAxisButton,
 } from "../ChartFrame/yAxisButton";
+import { ChartTitle } from "../ChartFrame/ChartTitle";
 import {
   DangerBody,
   EmphasisBody,
   MutedBody,
   SuccessBody,
-  TextTitle,
 } from "../Text";
 
 /** The upper and lower body shares of the card's height. */
@@ -355,7 +355,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const upperHeader = (): JSX.Element => (
     <HeaderRow>
       <ChartTitleRow>
-        <TextTitle data-stacked-title="upper">{props.title}</TextTitle>
+        <ChartTitle data-stacked-title="upper">{props.title}</ChartTitle>
         <ClusterRow>
           {readoutOf(() => props.readout)}
           {props.actions}
@@ -385,7 +385,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const lowerHeader = (lower: () => StackedLower): JSX.Element => (
     <HeaderRow>
       <ChartTitleRow>
-        <TextTitle data-stacked-title="lower">{lower().title}</TextTitle>
+        <ChartTitle data-stacked-title="lower">{lower().title}</ChartTitle>
         <Show
           when={
             lower().actions !== undefined ||
