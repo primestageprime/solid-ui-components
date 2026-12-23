@@ -1,0 +1,34 @@
+/* ProfitLossBar: a figure's profit or loss as one bar on $0. */
+.sui-profit-loss-bar {
+  display: block;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Off: the bar fades and keeps its numbers. */
+.sui-profit-loss-bar__bar[data-off] {
+  opacity: 0.4;
+}
+
+.sui-profit-loss-bar__total {
+  font-size: 12.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.sui-profit-loss-bar__words {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sui-profit-loss-bar__words--slice {
+  text-anchor: middle;
+}
+
+.sui-profit-loss-bar__words--amount {
+  font-size: 15px;
+}
+
+.sui-profit-loss-bar__zero {
+  font-size: 10px;
+}

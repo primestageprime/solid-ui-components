@@ -19,16 +19,17 @@
 // run in whole dollars and round once here. The total is the caller's
 // (`totalCents`; null shows "—").
 // ============================================
-import { type Component, For, Show } from "solid-js";
+import { type Component, createMemo, For, Show } from "solid-js";
 import { IconOnlyButton } from "../Button";
 import { Icon } from "../Icon";
 import { ThemedInput } from "../Inputs";
-import { FieldWrapRow, SpacedStack, TightStack } from "../Layout";
+import { ClusterRow, FieldWrapRow, SpacedStack, TightStack } from "../Layout";
 import {
 	MultiSelectFilter,
 	type MultiSelectOption,
 } from "../MultiSelectFilter";
 import { SegmentedControl } from "../SegmentedControl";
+import { find, pluck } from "../../fn";
 import { TextBody, TextLabel, TextSublabel } from "../Text";
 import { SmallThemedNumberInput } from "../ThemedNumberInput";
 import { LeftTruthToggle } from "../Toggle";
@@ -66,8 +67,13 @@ export interface AssetDetailsProps {
 		readonly label: string;
 	}[];
 	readonly acquisition: string;
-	/** The shown way's terms; empty with a way shown: paid in full. */
-	readonly terms: readonly AssetTerm[];
+	/** The terms of the way in use at the month. Empty: paid in full. Null:
+	 *  nothing is in use then, so the panel says nothing of payment. */
+	readonly terms: readonly AssetTerm[] | null;
+	/** What the pointer reveals on "From <month>", Used by and Acquisition. */
+	readonly monthHint?: string;
+	readonly usedByHint?: string;
+	readonly acquisitionHint?: string;
 	readonly onName: (name: string) => void;
 	readonly onVendor: (vendor: string) => void;
 	readonly onInUse: (on: boolean) => void;
@@ -95,6 +101,39 @@ const termStated = (t: AssetTerm, n: number | undefined): number =>
  *  (the AssetCard showcase hung the tab, 2026-12-18). */
 const whenMoved = <T,>(shown: T, next: T, state: (next: T) => void): void => {
 	if (next !== shown) state(next);
+};
+
+/** The term fields, KEYED BY ID: a page rebuilds its terms on every edit, and
+ *  a row over the objects would remount the field that is being typed in. */
+const TermFields: Component<Pick<AssetDetailsProps, "id" | "onTerm"> & { terms: readonly AssetTerm[] }> = (props) => {
+	const ids = createMemo(() => pluck("id", props.terms), [], {
+		equals: (a: readonly string[], b: readonly string[]) => a.join("\n") === b.join("\n"),
+	});
+	const termOf = (id: string): AssetTerm | undefined => find((t) => t.id === id, props.terms);
+	return (
+		<FieldWrapRow>
+			<For each={ids()}>
+				{(id) => (
+					<Show when={termOf(id)}>
+						{(t) => (
+							<Tooltip content={t().hint ?? t().label} triggerAs="span">
+								<SmallThemedNumberInput
+									name={`${props.id}-${id}`}
+									label={t().label}
+									min={t().kind === "count" ? 1 : 0}
+									step={t().kind === "count" ? 1 : 100}
+									value={() => termShown(t())}
+									onChange={(n) =>
+										whenMoved(t().value, termStated(t(), n), (v) => props.onTerm(id, v))
+									}
+								/>
+							</Tooltip>
+						)}
+					</Show>
+				)}
+			</For>
+		</FieldWrapRow>
+	);
 };
 
 /** The asset's full editor: name, payee, switch, cost × quantity, uses, acquisition, terms. */
@@ -127,7 +166,7 @@ export const AssetDetails: Component<AssetDetailsProps> = (props) => (
 				<Icon name="trash" size="sm" />
 			</IconOnlyButton>
 		</FieldWrapRow>
-		<TextSublabel title="Pick another month on the page to edit it">
+		<TextSublabel title={props.monthHint ?? "Pick another month on the page to edit it"}>
 			From {props.monthLabel}
 		</TextSublabel>
 		<FieldWrapRow>
@@ -158,44 +197,31 @@ export const AssetDetails: Component<AssetDetailsProps> = (props) => (
 				</TextLabel>
 			</TightStack>
 		</FieldWrapRow>
-		<MultiSelectFilter
-			label="Used by"
-			options={props.usedByOptions}
-			selected={props.usedBy}
-			onChange={(next: string[]) => props.onUsedBy(next)}
-		/>
+		<ClusterRow title={props.usedByHint}>
+			<MultiSelectFilter
+				label="Used by"
+				options={props.usedByOptions}
+				selected={props.usedBy}
+				onChange={(next: string[]) => props.onUsedBy(next)}
+			/>
+		</ClusterRow>
 		<TightStack>
-			<TextSublabel>Acquisition</TextSublabel>
+			<TextSublabel title={props.acquisitionHint}>Acquisition</TextSublabel>
 			<SegmentedControl
 				options={[...props.acquisitions]}
 				value={props.acquisition}
 				onValueChange={(v: string) => whenMoved(props.acquisition, v, props.onAcquisition)}
 			/>
 		</TightStack>
-		<Show when={props.acquisition !== ""}>
-			<Show
-				when={props.terms.length > 0}
-				fallback={<TextSublabel>Paid in full when it lands.</TextSublabel>}
-			>
-				<FieldWrapRow>
-					<For each={props.terms}>
-						{(t) => (
-							<Tooltip content={t.hint ?? t.label} triggerAs="span">
-								<SmallThemedNumberInput
-									name={`${props.id}-${t.id}`}
-									label={t.label}
-									min={t.kind === "count" ? 1 : 0}
-									step={t.kind === "count" ? 1 : 100}
-									value={() => termShown(t)}
-									onChange={(n) =>
-										whenMoved(t.value, termStated(t, n), (v) => props.onTerm(t.id, v))
-									}
-								/>
-							</Tooltip>
-						)}
-					</For>
-				</FieldWrapRow>
-			</Show>
+		<Show when={props.terms}>
+			{(terms) => (
+				<Show
+					when={terms().length > 0}
+					fallback={<TextSublabel>Paid in full when it lands.</TextSublabel>}
+				>
+					<TermFields id={props.id} terms={terms()} onTerm={props.onTerm} />
+				</Show>
+			)}
 		</Show>
 	</SpacedStack>
 );

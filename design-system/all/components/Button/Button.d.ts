@@ -18,6 +18,7 @@ export interface DefaultButtonProps {
   once?: boolean;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  hit?: boolean;
   disabled?: boolean;
 }
 export declare const DefaultButton: (props: DefaultButtonProps) => ReactElement;
@@ -45,6 +46,9 @@ export declare const TextButton: (props: TextButtonProps) => ReactElement;
 
 export type IconOnlyButtonProps = DefaultButtonProps;
 export declare const IconOnlyButton: (props: IconOnlyButtonProps) => ReactElement;
+
+export type BarIconButtonProps = DefaultButtonProps;
+export declare const BarIconButton: (props: BarIconButtonProps) => ReactElement;
 
 export type SmallPrimaryButtonProps = DefaultButtonProps;
 export declare const SmallPrimaryButton: (props: SmallPrimaryButtonProps) => ReactElement;
@@ -78,6 +82,15 @@ export declare const LargePrimaryButton: (props: LargePrimaryButtonProps) => Rea
 
 export type PressableLabelButtonProps = DefaultButtonProps;
 export declare const PressableLabelButton: (props: PressableLabelButtonProps) => ReactElement;
+
+export type RowNameButtonProps = DefaultButtonProps;
+export declare const RowNameButton: (props: RowNameButtonProps) => ReactElement;
+
+export type NameButtonProps = DefaultButtonProps;
+export declare const NameButton: (props: NameButtonProps) => ReactElement;
+
+export type RoundDisclosureButtonProps = DefaultButtonProps;
+export declare const RoundDisclosureButton: (props: RoundDisclosureButtonProps) => ReactElement;
 
 export type GlyphSlotGhostButtonProps = DefaultButtonProps;
 export declare const GlyphSlotGhostButton: (props: GlyphSlotGhostButtonProps) => ReactElement;

@@ -66,7 +66,9 @@ export const AssetCardShowcase: Component = () => {
                   quantity={a.qty}
                   prior={a.prior}
                   priceCents={a.price}
+                  totalOf={(qty) => a.price * qty}
                   format={short}
+                  formatExact={full}
                   onInUse={(on) => set(a.id, { on })}
                   onQuantity={(qty) => set(a.id, { qty })}
                   details={

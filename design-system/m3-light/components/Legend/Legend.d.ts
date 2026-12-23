@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface LegendProps {
-  items: ({ color?: string; swatch?: ReactNode; line?: boolean | { readonly dash?: string | undefined; }; label: string; tone?: "danger" })[];
+  items: ({ color?: string; swatch?: ReactNode; line?: boolean | { readonly dash?: string | undefined; }; marker?: "circle" | "triangle" | "square" | "diamond" | "triangle-down" | "star" | "plus" | "pentagon"; label: string; tone?: "danger" })[];
   orientation?: "horizontal" | "vertical";
   swatchSize?: string | number;
   className?: string;

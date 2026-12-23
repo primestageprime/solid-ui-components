@@ -221,6 +221,24 @@ const decl = (name: string, value: string): Decl => ({ name, value });
 const alias = (name: string, role: M3RoleKey): Decl =>
   decl(name, `var(${roleToken(role)})`);
 
+/** The profit and loss bar's colours by mode: the design's on dark, roles on light. */
+const PNL: Readonly<Record<"dark" | "light", Readonly<Record<string, string>>>> = {
+  dark: {
+    "--sui-pnl-bar": "#3a4456",
+    "--sui-pnl-profit": "#2f8f55",
+    "--sui-pnl-on-profit": "#ffffff",
+    "--sui-pnl-loss": "#ff8b7b",
+    "--sui-pnl-on-loss": "#0b111b",
+  },
+  light: {
+    "--sui-pnl-bar": "var(--sui-text-muted)",
+    "--sui-pnl-profit": "var(--sui-success)",
+    "--sui-pnl-on-profit": "var(--sui-on-accent)",
+    "--sui-pnl-loss": "var(--sui-danger)",
+    "--sui-pnl-on-loss": "var(--sui-on-accent)",
+  },
+};
+
 const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
   const p = paletteOf(spec);
   const r = p.roles;
@@ -283,6 +301,11 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
         decl("--sui-change", hex(p.change.color)),
         decl("--sui-on-change", hex(p.change.on)),
       ],
+    },
+    {
+      title: "Profit and loss bar",
+      note: "ProfitLossBar. Dark keeps the owner's design; light takes the theme's own success and danger.",
+      decls: map(([n, v]) => decl(n, v), Object.entries(PNL[spec.mode])),
     },
     {
       title: "Colorblind modifier hooks",

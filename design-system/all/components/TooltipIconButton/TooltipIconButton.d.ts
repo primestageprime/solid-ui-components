@@ -2,10 +2,30 @@
 // each component is a React component that mounts the SUI (Solid) one.
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
-export interface TooltipIconButtonProps {
-  icon: "shrink" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "plus" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+export interface BarCountButtonProps {
+  icon: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
+  label: string;
+  count: number;
+  running?: boolean;
+  onClick: (event: MouseEvent) => void;
+}
+export declare const BarCountButton: (props: BarCountButtonProps) => ReactElement;
+
+export interface BarTooltipIconButtonProps {
+  icon: "shrink" | "plus" | "fullscreen" | "lock" | "split" | "data" | "check" | "error" | "warning" | "info" | "stethoscope" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-up-right" | "arrows-up-down" | "arrows-left-right" | "table" | "chart-bar" | "chart-line" | "chart-area" | "dependency" | "clock" | "hourglass" | "minus" | "close" | "search" | "zoom-in" | "zoom-out" | "expand" | "fit" | "fullscreen-exit" | "filter" | "refresh" | "undo" | "redo" | "download" | "pause" | "edit" | "trash" | "spinner" | "menu" | "more-vertical" | "settings" | "gear" | "external-link" | "bell" | "light-mode" | "dark-mode" | "lock-open" | "link" | "log-out" | "log-in" | "user" | "agent" | "cache-minutes" | "cache-hours" | "cache-stats" | "cache-coverage" | "cache-calc";
   label: string;
   onClick: (event: MouseEvent) => void;
   disabled?: boolean;
 }
+export declare const BarTooltipIconButton: (props: BarTooltipIconButtonProps) => ReactElement;
+
+export interface RowDeleteButtonProps {
+  icon?: "minus" | "trash";
+  label: string;
+  onClick: (event: MouseEvent) => void;
+  disabled?: boolean;
+}
+export declare const RowDeleteButton: (props: RowDeleteButtonProps) => ReactElement;
+
+export type TooltipIconButtonProps = BarTooltipIconButtonProps;
 export declare const TooltipIconButton: (props: TooltipIconButtonProps) => ReactElement;

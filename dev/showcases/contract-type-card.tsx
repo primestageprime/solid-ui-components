@@ -1,11 +1,14 @@
 // ContractTypeCard — one projected contract type: the name, three vertical
 // dials (Avg amount, Avg duration, Cost share), reset, remove and Details.
-// NewContractTypeCard — the "+ New type" card beside them.
-import { type Component, For, createSignal } from "solid-js";
+// NewContractTypeCard — the "+ New type" card beside them. Remove a type and
+// RemovedContractTypesCard offers it back.
+import { type Component, For, Show, createSignal } from "solid-js";
 import {
   ContractTypeCard,
+  ContractTypeCardRow,
   ContractTypeDials,
   NewContractTypeCard,
+  RemovedContractTypesCard,
   type ContractTypeRanges,
 } from "../../src/components/ContractTypeCard";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
@@ -33,6 +36,7 @@ const reset = (t: Type): Type => ({ ...t, cents: t.savedCents, days: t.savedDays
 
 export const ContractTypeCardShowcase: Component = () => {
   const [types, setTypes] = createSignal<readonly Type[]>(SEED);
+  const [removed, setRemoved] = createSignal<readonly Type[]>([]);
   const [dials, setDials] = createSignal({ cents: 900_000, days: 10 });
   const [draft, setDraft] = createSignal({ name: "", cents: 0, days: 0 });
   const set = (id: string, patch: Partial<Type>) =>
@@ -53,6 +57,7 @@ export const ContractTypeCardShowcase: Component = () => {
           Name a new type, set its amount, then press New contract type.
         </MutedBody>
         <div class="contract-type-card-demo">
+          <ContractTypeCardRow>
           <For each={types()}>
             {(t) => (
               <ContractTypeCard
@@ -77,11 +82,23 @@ export const ContractTypeCardShowcase: Component = () => {
                 onDays={(days) => set(t.id, { days })}
                 onCostPct={(cost) => set(t.id, { cost })}
                 onReset={() => setTypes(types().map((x) => (x.id === t.id ? reset(x) : x)))}
-                onRemove={() => setTypes(types().filter((x) => x.id !== t.id))}
+                onRemove={() => {
+                  setRemoved([...removed(), t]);
+                  setTypes(types().filter((x) => x.id !== t.id));
+                }}
                 onDetails={() => {}}
               />
             )}
           </For>
+          <Show when={removed().length > 0}>
+            <RemovedContractTypesCard
+              types={removed()}
+              onPutBack={(id) => {
+                setTypes([...types(), ...removed().filter((x) => x.id === id)]);
+                setRemoved(removed().filter((x) => x.id !== id));
+              }}
+            />
+          </Show>
           <NewContractTypeCard
             name={draft().name}
             amountCents={draft().cents}
@@ -92,6 +109,7 @@ export const ContractTypeCardShowcase: Component = () => {
             onDays={(days) => setDraft({ ...draft(), days })}
             onAdd={add}
           />
+          </ContractTypeCardRow>
         </div>
       </div>
       <div class="example-group">

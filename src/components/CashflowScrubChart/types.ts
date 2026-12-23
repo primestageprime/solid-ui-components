@@ -26,9 +26,10 @@
 
 import type { JSX } from "solid-js";
 import type { Cell } from "../DateAxis";
-import type { LabelZone } from "../Chart/labelPlacement";
+import type { LabelZone, LineNames } from "../Chart/labelPlacement";
 import type { PlotLock } from "../Chart/plotLock";
 import type {
+  ScrubChartContext,
   ScrubChartHighlight,
   ScrubChartMarker,
   ScrubChartProps,
@@ -74,12 +75,24 @@ export type CashflowLabelZone = LabelZone;
  * - `"focus"`: the line the reader works on: primary, the theme's focus width
  *   and dash (`--sui-chart-focus-line`, `--sui-chart-focus-dash`).
  * - `"context"`: the line it is read against (a baseline): the outline colour,
- *   the theme's context dash (`--sui-chart-context-dash`).
+ *   thin and finely dashed (`--sui-chart-context-line`,
+ *   `--sui-chart-context-dash`). A dash always means "compared with".
+ * - `"faint"`: one of many lines behind the ones that matter: the outline
+ *   colour, solid, thin and at half strength (`--sui-chart-faint-line`).
  * - `"edge"`: a range edge (P10, P90): primary, thin and faint.
  * - `"floor"`: a level not to cross (a cash floor): the error colour, dotted.
+ * - `"opening"`: the cash at the start: a quiet green, long dashes.
+ * - `"goal"`: a level to reach (a cash goal): green, dotted.
  * A consumer class still wins over a tone (presentation attributes).
  */
-export type CashflowLineTone = "focus" | "context" | "edge" | "floor";
+export type CashflowLineTone =
+  | "focus"
+  | "context"
+  | "faint"
+  | "edge"
+  | "floor"
+  | "opening"
+  | "goal";
 
 export interface CashflowSeriesFill {
   /** Reference line the deviation is measured against. Defaults to the primary
@@ -135,6 +148,10 @@ export interface CashflowBalanceSeries {
   class?: string;
   /** The line's tone (`CashflowLineTone`): colour, width and dash from the theme. */
   tone?: CashflowLineTone;
+  /** The line's own colour (any CSS colour), such as its scenario's. It takes
+   *  the place of the tone's colour, and of its `"focus"` band's. The width and
+   *  the dash stay the tone's. */
+  color?: string;
   /** Balance in cents for the cell at `index`, or `null` to break the line
    *  (e.g. to draw a forecast only for cells after `today`). */
   balanceCents: (cell: CashflowCell, index: number) => number | null;
@@ -154,6 +171,16 @@ export interface CashflowBalanceSeries {
    * picks which layer they sort into.
    */
   layer?: "under" | "over";
+  /** The line this one belongs to, such as a range edge to its centre line, in
+   *  the emphasis vocabulary: `primary` or `series:<id>`. While that line is
+   *  emphasised, this one and its band do not step back. */
+  partOf?: string;
+  /** The line's colour while it is emphasised, such as a grey line's own
+   *  colour. Absent, it keeps the colour it has. */
+  litColor?: string;
+  /** Draws an edge in the card's background colour around the line, so that it
+   *  stays separate from the lines it crosses. */
+  outlined?: boolean;
   /** When set, shade the variance between this series and a baseline line,
    *  green where this series is higher and red where lower. */
   fill?: CashflowSeriesFill;
@@ -540,6 +567,18 @@ export interface CashflowScrubChartProps {
   lineClass?: string;
   /** The primary line's tone (`CashflowLineTone`), as a series' `tone`. */
   lineTone?: CashflowLineTone;
+  /** The primary line's own colour, as a series' `color`. */
+  lineColor?: string;
+  /** The running-balance line's colour while it is emphasised, such as a grey
+   *  line's own colour. Absent, it keeps the colour it has. */
+  lineLitColor?: string;
+  /** The running-balance line's edge, as a series' `outlined`. */
+  lineOutlined?: boolean;
+  /** A light neutral shade behind every line, from the lowest to the highest
+   *  value of each day, such as the span of all the lines. `null` breaks it. */
+  spreadCents?: (
+    index: number,
+  ) => { readonly low: number; readonly high: number } | null;
   /**
    * Label DRAWN on the chart for the PRIMARY running-balance line — the
    * counterpart of `CashflowBalanceSeries.label` for the line the chart draws
@@ -562,6 +601,9 @@ export interface CashflowScrubChartProps {
    * null or absent: the chart's own hover decides.
    */
   emphasis?: string | null;
+  /** Only a pointer on a line's NAME emphasises it. A pointer near a line in the
+   *  plot then changes no line. For a chart whose reading compares every line. */
+  emphasizeByNameOnly?: boolean;
   /**
    * The line the reader points at on THIS chart (its label, or the line
    * itself within a few px at the hovered day), or null when none: what a
@@ -619,4 +661,23 @@ export interface CashflowScrubChartProps {
    * owned by the chart. When absent, the crosshair + dots draw with no card.
    */
   renderHoverTooltip?: (cell: CashflowCell, index: number) => JSX.Element;
+  /**
+   * Draws the chart's reading in place of the hover rule, the hover dots and
+   * the tooltip. It is drawn over the lines at all times, so it can also say
+   * something when no day is hovered: read `ctx.liveHoverIndex()` for the day.
+   * The layer takes no pointer. Set `hover` too, or no day is ever hovered.
+   */
+  renderReadout?: (
+    ctx: ScrubChartContext<CashflowCell>,
+    names: LineNames,
+  ) => JSX.Element;
+  /** Names the lines by the chart's width (`LineNames`): with leaders, alone, or
+   *  not at all. It takes the place of the fallback that moves names below the
+   *  plot. In the `panel` case `renderReadout` must name the lines. On a
+   *  `plotLock` with shared labels the lock decides for every chart: `names`
+   *  while it names the lines at the right, else `panel`. */
+  namesByWidth?: boolean;
+  /** Names that the right gutter keeps room for, whether or not their lines are
+   *  drawn. A chart that shows and hides lines keeps its plot at one width. */
+  gutterNames?: readonly string[];
 }

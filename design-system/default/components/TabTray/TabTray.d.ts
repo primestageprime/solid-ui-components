@@ -17,6 +17,9 @@ export interface TabTrayProps {
 }
 export declare const TabTray: (props: TabTrayProps) => ReactElement;
 
+export type SidePanelProps = TabTrayProps;
+export declare const SidePanel: (props: SidePanelProps) => ReactElement;
+
 export interface TrayPinnedBoxProps {
   title?: string;
   children?: ReactNode;

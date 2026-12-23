@@ -30,10 +30,14 @@
 // title, the name, the same dials (fresh), and one primary button. The page
 // holds the draft figures (controlled props).
 //
+// RemovedContractTypesCard stands where the removed types stood: one "Put
+// back" button each. ContractTypeCardRow is the row all of these stand in: one
+// row at the panel's height, the cards sharing its width.
+//
 // Data-only: every prop is call-site data, so there is no factory and no
 // curried variant (the TooltipIconButton rule).
 // ============================================
-import { type Component, createMemo, type JSX, Show } from "solid-js";
+import { type Component, createMemo, For, Index, type JSX, Show } from "solid-js";
 import { GhostButton, IconOnlyButton, PrimaryButton } from "../Button";
 import { WarningAlert } from "../Feedback";
 import { Icon } from "../Icon";
@@ -208,7 +212,7 @@ export interface ContractTypeCardProps {
 	readonly touched: boolean;
 	/** Drawn under the name when given. */
 	readonly warning?: ContractTypeWarning | null;
-	/** Short notes under the name ("Forecast defaults: 30/70 split"). */
+	/** Short notes under the name, one line each ("Forecast defaults: 30/70 split"). */
 	readonly notes?: readonly string[];
 	/** The name, on change (Enter or blur). */
 	readonly onName: (name: string) => void;
@@ -228,10 +232,6 @@ export const contractTypeResetHint = (name: string): string =>
 export const contractTypeRemoveHint = (name: string): string =>
 	`Remove ${name} from the draft. Its signed contracts stay; the tab offers to put it back.`;
 
-/** The notes as one line; empty when there are none. */
-const notesLine = (notes: readonly string[] | undefined): string =>
-	notes === undefined ? "" : notes.join(" · ");
-
 /** One contract type: name, dials, reset, remove, details. */
 export const ContractTypeCard: Component<ContractTypeCardProps> = (props) => (
 	<AccentPanel fill class="sui-delete-row" data-contract-type-card={props.id}>
@@ -245,9 +245,7 @@ export const ContractTypeCard: Component<ContractTypeCardProps> = (props) => (
 		<Show when={props.warning}>
 			{(w) => <WarningAlert title={w().title} description={w().description} />}
 		</Show>
-		<Show when={notesLine(props.notes)}>
-			{(line) => <NoteText>{line()}</NoteText>}
-		</Show>
+		<For each={props.notes}>{(note) => <NoteText>{note}</NoteText>}</For>
 		<GrowFillBox>
 			<ContractTypeDials
 				id={props.id}
@@ -352,3 +350,34 @@ export const NewContractTypeCard: Component<NewContractTypeCardProps> = (
 		</PrimaryButton>
 	</AccentPanel>
 );
+
+/** What the way back for a removed type is called. */
+export const contractTypePutBackLabel = (name: string): string =>
+	`Put back ${name}`;
+
+export interface RemovedContractTypesCardProps {
+	/** The types the draft removes. */
+	readonly types: readonly { readonly id: string; readonly name: string }[];
+	readonly onPutBack: (id: string) => void;
+}
+
+/** The types the draft removes, each with its way back. */
+export const RemovedContractTypesCard: Component<
+	RemovedContractTypesCardProps
+> = (props) => (
+	<AccentPanel fill data-removed-contract-types="">
+		<TextTitle>Removed</TextTitle>
+		<Index each={props.types}>
+			{(type) => (
+				<GhostButton onClick={() => props.onPutBack(type().id)}>
+					{contractTypePutBackLabel(type().name)}
+				</GhostButton>
+			)}
+		</Index>
+	</AccentPanel>
+);
+
+/** The row the contract type cards stand in: the panel's height, equal widths. */
+export const ContractTypeCardRow: Component<{ readonly children: JSX.Element }> = (
+	props,
+) => <FillStretchRow equal>{props.children}</FillStretchRow>;

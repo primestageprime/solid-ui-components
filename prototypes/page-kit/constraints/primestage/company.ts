@@ -22,6 +22,12 @@ export const primestage = company("PrimeStage", {
     breaks: "I pick another format and one page still shows the default.",
     guessed: true,
   }),
+  "one chart per kind": says("Adlai", {
+    problem: "When I move between pages, I need the same kind of data, such as cash over time, to look and work the same everywhere.",
+    today: "Each kind of data has one SUI chart, within reason. The one SUI Cash Flow chart shows a balance over time; a chart that does something completely different stays.",
+    breaks: "A new page draws the balance over time with a second chart of its own.",
+    guessed: true,
+  }),
   // Lists of things people can add to, change or delete from.
   "list label": says("Peter", {
     problem: "When I look at a page, I need to see what each list holds.",
@@ -61,7 +67,7 @@ export const primestage = company("PrimeStage", {
 /** Company rules that any part of a page can break, for `needsOf`. A part that
  *  has nothing to do with one can't break it, so it holds there by itself. */
 export const partRules = {
-  dates: "parts", "list label": "parts", "list add": "parts", "list add place": "parts",
+  dates: "parts", "one chart per kind": "parts", "list label": "parts", "list add": "parts", "list add place": "parts",
   "list delete": "parts", "list edit": "parts", "list without hover": "parts",
 } as const satisfies Partial<Record<keyof typeof primestage.holds, "parts">>;
 

@@ -180,7 +180,7 @@ html {
   --sui-gauge-band-gap-color: var(--sui-panel-bg);
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
-  --sui-chart-context-dash: 6 4;
+  --sui-chart-context-dash: 3 2;
   --sui-table-radius: var(--sui-radius-lg);
   --sui-table-clip: inset(0 round var(--sui-radius-lg));
   --sui-table-clip-top: inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0);
@@ -233,6 +233,14 @@ html {
   --sui-highlight-rgb: 0, 105, 108;
   --sui-change: #6b44c5;
   --sui-on-change: #ffffff;
+
+  /* ---- Profit and loss bar ---- */
+  /* ProfitLossBar. Dark keeps the owner's design; light takes the theme's own success and danger. */
+  --sui-pnl-bar: var(--sui-text-muted);
+  --sui-pnl-profit: var(--sui-success);
+  --sui-pnl-on-profit: var(--sui-on-accent);
+  --sui-pnl-loss: var(--sui-danger);
+  --sui-pnl-on-loss: var(--sui-on-accent);
 
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */

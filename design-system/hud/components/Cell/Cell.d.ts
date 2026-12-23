@@ -5,7 +5,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 export interface CellProps {
   align?: "right" | "center" | "left";
   color?: string;
-  weight?: "normal" | "medium" | "semibold";
+  weight?: "medium" | "normal" | "semibold";
   as?: "td" | "th";
   title?: string;
   className?: string;

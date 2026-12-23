@@ -43,15 +43,17 @@ import {
 import { TextLabel, WrapSublabel } from "../Text";
 import { TrendSparkline, trendOf } from "../TrendSparkline";
 import { cardMoney, cardMonthly } from "./cardMoney";
-import { type PairPlace, PairPlaceBadge } from "./pairPlace";
+import { PairPlaceBadge } from "./pairPlace";
+import { type OutcomePlace, isHeld, sideOf } from "./place";
 
 interface OutcomeBase {
   readonly id: string;
   readonly name: string;
   /** The colour that identifies it on the page (any CSS colour). */
   readonly color: string;
-  /** Its side of the comparison. `held` is false while it is only tried. */
-  readonly place?: { readonly side: PairPlace; readonly held: boolean };
+  /** Whether it is selected. `"selected"` is one of any number. A side is one of
+   *  a pair, and shows its badge; `held` is false while it is only tried. */
+  readonly place?: OutcomePlace;
   /** Lets the card take a drop: `drag.target({ takes, onDrop })`. */
   readonly drop?: DropTarget;
 }
@@ -92,6 +94,9 @@ export interface OutcomeCardsProps {
   onPress: (id: string) => void;
   /** The card under the pointer or with the keyboard, and `null` on leaving. */
   onHover?: (id: string | null) => void;
+  /** The card to light, such as the one whose name is under the pointer on a
+   *  chart (`CashflowCompareCard`'s `onLit`). A faded one comes to full strength. */
+  litId?: string | null;
 }
 
 const figuresOf = (outcome: Outcome): OutcomeFigures | undefined =>
@@ -136,6 +141,7 @@ const Reasons: Component<{ outcome: OutcomeFailed }> = (props) => (
 const OutcomeCard: Component<{
   outcome: Outcome;
   muted: boolean;
+  lit: boolean;
   onPress: () => void;
 }> = (props) => {
   const figures = () => figuresOf(props.outcome);
@@ -155,7 +161,7 @@ const OutcomeCard: Component<{
       }
       status={
         <HugClusterRow>
-          <Show when={props.outcome.place}>
+          <Show when={sideOf(props.outcome.place)}>
             {(place) => (
               <PairPlaceBadge place={place().side} held={place().held} />
             )}
@@ -190,8 +196,9 @@ const OutcomeCard: Component<{
           {(f) => <>{cardMoney(f().balancesCents.at(-1) ?? 0)}</>}
         </Show>
       }
-      selected={props.outcome.place?.held === true}
+      selected={isHeld(props.outcome.place)}
       muted={props.muted}
+      lit={props.lit}
       drop={props.outcome.drop}
       onClick={props.onPress}
     />
@@ -199,8 +206,7 @@ const OutcomeCard: Component<{
 };
 
 export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
-  const comparing = () =>
-    some((o: Outcome) => o.place?.held === true, props.outcomes);
+  const comparing = () => some((o: Outcome) => isHeld(o.place), props.outcomes);
   return (
     <LooseCardGrid>
       {/* By id, so a card keeps the keyboard when the page passes a new list. */}
@@ -221,6 +227,7 @@ export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
                 // Its reasons must stay easy to read.
                 outcome().kind !== "failed"
               }
+              lit={props.litId === outcome().id}
               onPress={() => props.onPress(outcome().id)}
             />
           </GrowBox>

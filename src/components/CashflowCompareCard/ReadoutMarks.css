@@ -1,0 +1,82 @@
+/* The reading over a cash flow chart: vertical lines, dots, labels and axis
+   chips. Px from the chart's top left corner. It takes no pointer. */
+.sui-readout {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  font-family: var(--sui-font-family, inherit);
+  font-size: 11px;
+  /* LABEL_HEIGHT in placeReadout.ts. */
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sui-readout__marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sui-readout__span {
+  stroke: var(--sui-text-primary);
+  stroke-width: 1.5;
+}
+.sui-readout__rule {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+}
+.sui-readout__rule--level {
+  stroke-dasharray: 1 2;
+}
+/* Down to the day chip: fainter, so the reading itself stays the main line. */
+.sui-readout__rule--drop {
+  opacity: 0.45;
+}
+.sui-readout__dot {
+  fill: var(--sui-text-primary);
+}
+
+.sui-readout__label,
+.sui-readout__chip {
+  position: absolute;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+.sui-readout__label {
+  padding: 0 5px;
+  transform: translateY(-50%);
+  /* Material 3 has these roles. HUD does not, and takes the second value. */
+  background: var(
+    --sui-secondary-container,
+    color-mix(in srgb, var(--sui-bg-elevated) 88%, transparent)
+  );
+  color: var(--sui-on-secondary-container, var(--sui-text-primary));
+}
+.sui-readout__label b {
+  font-weight: 700;
+}
+.sui-readout__chip {
+  padding: 1px 6px;
+  background: var(--sui-primary, var(--sui-text-primary));
+  color: var(--sui-on-primary, var(--sui-bg-elevated));
+  font-weight: 600;
+}
+.sui-readout__chip--amount {
+  transform: translateY(-50%);
+}
+.sui-readout__chip--day {
+  transform: translateX(-50%);
+}
+
+/* An axis that carries a chip steps back, so the chip stands out (Adlai,
+   2026-12-23). Opacity only: nothing moves. */
+.sui-scrub-chart__frame:has(.sui-readout) .sui-scrub-chart__label {
+  transition: opacity 150ms ease;
+}
+.sui-scrub-chart__frame:has(.sui-readout__chip--day) .sui-scrub-chart__label--x,
+.sui-scrub-chart__frame:has(.sui-readout__chip--amount)
+  .sui-scrub-chart__label--y {
+  opacity: 0.4;
+}

@@ -1,0 +1,1 @@
+- **`ContractTypeCard`** gives each of its `notes` a line of its own.

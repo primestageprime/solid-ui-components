@@ -48,6 +48,9 @@ export interface EntityCardProps {
   /** Fades the card while others are chosen and this one isn't. It stays
    *  readable, it still takes a click, and it keeps its size. */
   muted?: boolean;
+  /** The page points at this card, such as from its name on a chart. It gets a
+   *  stronger wash and full strength, also while `muted`, and keeps its size. */
+  lit?: boolean;
   onClick?: () => void;
   /** Adds a remove control (✕), faint until the card is hovered. */
   onRemove?: () => void;
@@ -106,6 +109,7 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
       classList={{
         "sui-entity-card--selected": !!props.selected,
         "sui-entity-card--muted": !!props.muted,
+        "sui-entity-card--lit": !!props.lit,
         "sui-entity-card--removable": !!props.onRemove,
       }}
       role={props.onClick ? "button" : undefined}

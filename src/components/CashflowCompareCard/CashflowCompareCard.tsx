@@ -9,6 +9,12 @@
 // primary. The card decides each line's tone, shades the gap and names what is
 // compared in its title, so a page sets no fill, no tone, no title and no class. `comparedLines.ts` holds that rule.
 //
+// It reads the chart for the reader (`readings.ts`): with nothing selected, how
+// far apart the lines are; with one, where it is among the others; with two, how
+// far apart they are. The reading is of the last day, or of the hovered one. The
+// hover card lists the selected lines. Both come from the records that the lines
+// are drawn from, so the page passes no tooltip.
+//
 // It has no filmstrip: a day's own flow is not what is compared. The y-axis
 // fits the lines and the floor, not zero, so the gap between two lines shows.
 // It fits again when other lines come onto the chart.
@@ -18,17 +24,30 @@
 import { type Component, createMemo } from "solid-js";
 import { map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
-import type { CashflowBalanceSeries, CashflowCell } from "../CashflowScrubChart";
+import type { CashflowCell } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
-import { type ComparedLines, drawComparison } from "./comparedLines";
+import { CompareReadout } from "./CompareReadout";
+import {
+  type ComparedLines,
+  chartLineId,
+  drawComparison,
+  isOutlined,
+  scenarioOf,
+} from "./comparedLines";
+import { type CashLevels, levelSeries, levelsOf } from "./levels";
+import { spreadOf } from "./spread";
 
-export interface CashflowCompareCardProps {
+export interface CashflowCompareCardProps extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
   days: readonly Cell[];
   shown: ComparedLines;
-  /** A level that cash must not cross, in cents. */
-  floorCents?: number;
+  /** The scenario to light, such as the one whose card is under the pointer
+   *  (`OutcomeCards`' `onHover`). One that is not drawn changes nothing. */
+  litId?: string | null;
+  /** The scenario whose name the reader points at, and null on leaving it. Pass
+   *  it to `OutcomeCards`' `litId`, to light that scenario's card. */
+  onLit?: (id: string | null) => void;
   /** A panel under the chart in the same card, such as the `OutcomeCards` that
    *  choose the lines. It takes the height it needs, and the chart takes the
    *  rest. Full screen shows both. */
@@ -44,18 +63,12 @@ const ChartWithoutFilmstrip = createCashflowChartCard({
   hover: true,
 });
 
-const floorSeries = (cents: number): CashflowBalanceSeries => ({
-  id: "floor",
-  tone: "floor",
-  balanceCents: () => cents,
-});
-
 export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   props,
 ) => {
   const drawn = createMemo(() => drawComparison(props.shown));
   const cells = createMemo((): CashflowCell[] => {
-    const line = drawn().main.balancesCents;
+    const line = drawn().main.line.balancesCents;
     const on = (i: number) => line[i] ?? 0;
     return map(
       (day: Cell, i: number) => ({
@@ -66,11 +79,16 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       props.days,
     );
   });
-  const series = createMemo(() =>
-    props.floorCents === undefined
-      ? drawn().beside
-      : [...drawn().beside, floorSeries(props.floorCents)],
-  );
+  // A line can stop before the last day. The chart draws its own line from
+  // these, so it stops there too, and does not fall to $0.
+  const mainCells = createMemo(() => {
+    const all = cells();
+    return all.slice(0, drawn().main.line.balancesCents.length);
+  });
+  const series = createMemo(() => [
+    ...drawn().beside,
+    ...levelSeries(levelsOf(props)),
+  ]);
   const lower = createMemo((): StackedLower | undefined => {
     // Read once: each read of the prop builds the panel again.
     const panel = props.lower;
@@ -82,10 +100,32 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       subject={drawn().subject}
       datasetId={drawn().key}
       cells={cells()}
+      balanceLineCells={mainCells()}
       balanceSeries={series()}
-      lineTone={drawn().mainTone}
-      lineLabel={drawn().main.name}
+      lineTone={drawn().main.tone}
+      lineColor={drawn().main.line.color}
+      lineLabel={drawn().main.line.name}
       lineLabelPlacement="right"
+      gutterNames={drawn().hiddenNames}
+      lineLitColor={drawn().main.litColor}
+      lineOutlined={isOutlined(drawn().main)}
+      spreadCents={spreadOf(drawn().unselected)}
+      // A reading compares every line, so a pointer near one fades no other. A
+      // pointer on a name asks which line it is, and lights that line.
+      emphasizeByNameOnly
+      emphasis={chartLineId(drawn(), props.litId)}
+      onEmphasis={(id) => props.onLit?.(scenarioOf(drawn(), id))}
+      namesByWidth
+      renderReadout={(ctx, names) => (
+        <CompareReadout
+          ctx={ctx}
+          days={props.days}
+          shown={props.shown}
+          selected={drawn().selected}
+          unselected={drawn().unselected}
+          names={names}
+        />
+      )}
     />
   );
 };

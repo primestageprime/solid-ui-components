@@ -8,3 +8,5 @@ export type {
   OutcomeLoading,
 } from "./OutcomeCards";
 export type { PairPlace } from "./pairPlace";
+export { placeAmong } from "./place";
+export type { OutcomePlace, PairSide } from "./place";

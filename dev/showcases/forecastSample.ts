@@ -51,4 +51,90 @@ export const FORECASTS = [
   forecast("shop", "Second shop", 4, 9_000_000, -48_000),
 ] as const;
 
+/** The same forecasts with no colour of their own, for a chart that draws them
+ *  in the theme's colour. */
+const lineOf = ({ id, name, balancesCents }: SampleForecast): ForecastLine => ({
+  id,
+  name,
+  balancesCents,
+});
+export const [BUSY, QUIET, LEAN, SHOP] = [
+  lineOf(FORECASTS[0]),
+  lineOf(FORECASTS[1]),
+  lineOf(FORECASTS[2]),
+  lineOf(FORECASTS[3]),
+];
+
+/** What the others are compared with. */
+export const BASELINE: ForecastLine = {
+  id: "baseline",
+  name: "Baseline",
+  balancesCents: balances(9_000_000, 4_000),
+};
+
+/** A forecast with a P10–P90 range that starts closed and opens with time. */
+export const withRange = (line: ForecastLine): ForecastLine => ({
+  ...line,
+  rangeCents: line.balancesCents.map((cents, i) => ({
+    low: cents - i * 11_000,
+    high: cents + i * 14_000,
+  })),
+});
+
+export const GOAL_CENTS = 16_000_000;
+export const STARTING_CENTS = 9_000_000;
 export const FLOOR_CENTS = 3_000_000;
+
+const MANY_NAMES = [
+  "Hire in spring",
+  "Hire in autumn",
+  "Raise prices",
+  "Hold prices",
+  "New van",
+  "Lease the van",
+  "Two shifts",
+  "One shift",
+  "Bigger kitchen",
+  "Online orders",
+  "Pay the loan early",
+  "Longer loan",
+  "Fewer suppliers",
+  "Bulk buying",
+  "Winter closing",
+  "Open on Sundays",
+  "Market stall",
+  "Gift cards",
+  "Solar roof",
+  "Move the office",
+] as const;
+
+/** Up to 20 forecasts whose lines cross: each has its own drift, its own two
+ *  waves, and one payment in or out. */
+export const manyForecasts = (count: number): readonly SampleForecast[] =>
+  MANY_NAMES.slice(0, count).map((name, k) => {
+    const driftCents = ((k * 7) % 20) * 2_500 - 14_000;
+    const paidOn = 40 + ((k * 53) % 280);
+    const paidCents = (((k * 11) % 9) - 4) * 500_000;
+    const made = forecast(
+      `many-${k}`,
+      name,
+      (k % 8) + 1,
+      9_000_000,
+      driftCents,
+    );
+    const balancesCents = made.balancesCents.map(
+      (cents, i) =>
+        cents +
+        Math.round(
+          (Math.sin(i / 25 + k) - Math.sin(k)) * 1_200_000 +
+            (Math.sin(i / 9 + k * 2) - Math.sin(k * 2)) * 400_000,
+        ) +
+        (i < paidOn ? 0 : paidCents),
+    );
+    const out = balancesCents.findIndex((cents) => cents < 0);
+    return {
+      ...made,
+      balancesCents,
+      runsOut: out < 0 ? null : DAYS[out].start.toISOString().slice(0, 10),
+    };
+  });

@@ -20,24 +20,82 @@ const line = (id: string, cents: number): ForecastLine => ({
 const [A, B, C] = [line("a", 1000), line("b", 2000), line("c", 3000)];
 
 describe("drawComparison", () => {
-  it("draws every line alike when nothing is chosen", () => {
-    const drawn = drawComparison({ kind: "all", lines: [A, B, C] });
-    expect([drawn.mainTone, ...drawn.beside.map((s) => s.tone)]).toEqual([
-      "focus",
-      "focus",
-      "focus",
-    ]);
+  const colorsOf = (drawn: ReturnType<typeof drawComparison>) => [
+    drawn.main.line.color,
+    ...drawn.beside.map((s) => s.color),
+  ];
+  const tonesOf = (drawn: ReturnType<typeof drawComparison>) => [
+    drawn.main.tone,
+    ...drawn.beside.map((s) => s.tone),
+  ];
+  const [RED, BLUE, TAN] = [
+    { ...A, color: "red" },
+    { ...B, color: "blue" },
+    { ...C, color: "tan" },
+  ];
+
+  it.each(["none", "all"] as const)("draws every line grey for %s", (kind) => {
+    const drawn = drawComparison({ kind, lines: [RED, BLUE, TAN] });
+    expect(tonesOf(drawn)).toEqual(["faint", "faint", "faint"]);
+    expect(colorsOf(drawn)).toEqual([undefined, undefined, undefined]);
+    expect(drawn.selected).toEqual([]);
+  });
+
+  it("colours only the selected line, and both of a pair", () => {
+    const one = drawComparison({ kind: "one", line: BLUE, others: [RED, TAN] });
+    expect(colorsOf(one)).toEqual(["blue", undefined, undefined]);
+    const pair = drawComparison({ kind: "pair", primary: RED, secondary: TAN });
+    expect(colorsOf(pair)).toEqual(["red", "tan"]);
+  });
+
+  it("draws three or more alike, and keeps room for the names of the others", () => {
+    const drawn = drawComparison({
+      kind: "many",
+      lines: [RED, BLUE, TAN],
+      others: [line("d", 1)],
+    });
+    expect(tonesOf(drawn)).toEqual(["focus", "focus", "focus"]);
+    expect(colorsOf(drawn)).toEqual(["red", "blue", "tan"]);
+    expect(drawn.hiddenNames).toEqual(["Plan d"]);
+    expect(drawn.subject).toBe("3 of 4 scenarios");
   });
 
   it("puts one line in front of the others", () => {
     const drawn = drawComparison({ kind: "one", line: B, others: [A, C] });
-    expect(drawn.main.id).toBe("b");
-    expect(drawn.beside.map((s) => s.tone)).toEqual(["context", "context"]);
+    expect(drawn.main.line.id).toBe("b");
+    expect(drawn.beside.map((s) => s.tone)).toEqual(["faint", "faint"]);
+  });
+
+  const ranged: ForecastLine = {
+    ...B,
+    rangeCents: B.balancesCents.map((c) => ({ low: c - 500, high: c + 500 })),
+  };
+
+  it("draws the range of the one line that leads, and shades no gap", () => {
+    const drawn = drawComparison({ kind: "one", line: ranged, others: [A] });
+    expect(drawn.beside.map((s) => [s.id, s.tone, s.fill?.tone])).toEqual([
+      ["b:low", "edge", undefined],
+      ["b:high", "edge", "focus"],
+      ["a", "faint", undefined],
+    ]);
+  });
+
+  it("draws no range for none or for a pair", () => {
+    const all = drawComparison({ kind: "all", lines: [ranged, A] });
+    const pair = drawComparison({
+      kind: "pair",
+      primary: A,
+      secondary: ranged,
+    });
+    expect(all.beside.map((s) => s.id)).toEqual(["a"]);
+    expect(pair.beside.map((s) => [s.id, s.fill?.tone])).toEqual([
+      ["b", "gap"],
+    ]);
   });
 
   it("measures the secondary against the primary", () => {
     const drawn = drawComparison({ kind: "pair", primary: A, secondary: B });
-    expect(drawn.main.id).toBe("a");
+    expect(drawn.main.line.id).toBe("a");
     expect(drawn.beside).toMatchObject([
       { id: "b", tone: "focus", fill: { tone: "gap" } },
     ]);
@@ -69,7 +127,7 @@ describe("CashflowCompareCard", () => {
     ));
     const at = (name: string) =>
       container.querySelector(`[data-stacked-${name}]`)?.textContent;
-    expect(at('title="upper"')).toBe("Cash Flow · All pinned");
+    expect(at('title="upper"')).toBe("Cash Flow · All 2 scenarios");
     expect(at('title="lower"')).toBe("Pinned");
     expect(at('body="lower"')).toBe("cards");
     expect(built).toBe(1);
@@ -86,6 +144,26 @@ describe("CashflowCompareCard", () => {
     expect(titleOf({ kind: "pair", primary: A, secondary: B })).toBe(
       "Cash Flow · Plan b against Plan a",
     );
+  });
+
+  it("writes the name of each line and each level that was given", () => {
+    const { container } = render(() => (
+      <CashflowCompareCard
+        days={DAYS}
+        shown={{ kind: "one", line: A, others: [B] }}
+        goalCents={90_000}
+        floorCents={-40_000}
+      />
+    ));
+    const names = [
+      ...container.querySelectorAll(".sui-cashflow-scrub-chart__label-group"),
+    ].map((el) => el.textContent);
+    expect(names.sort()).toEqual([
+      "Cash floor",
+      "Cash goal",
+      "Plan a",
+      "Plan b",
+    ]);
   });
 
   it("fits the y-axis to the lines and the floor, not to zero", () => {
@@ -109,8 +187,30 @@ describe("CashflowCompareCard", () => {
 
   it("stripes the gap only where the secondary has less cash", () => {
     const striped = (root: HTMLElement) =>
-      root.querySelectorAll('.sui-cashflow-scrub-chart__band--negative[fill^="url(#"]').length;
+      root.querySelectorAll(
+        '.sui-cashflow-scrub-chart__band--negative[fill^="url(#"]',
+      ).length;
     expect(striped(mount(A, B))).toBe(0);
     expect(striped(mount(B, A))).toBeGreaterThan(0);
+  });
+
+  it("stops the chart's own line, and the gap, on its last day", () => {
+    const short: ForecastLine = {
+      ...A,
+      balancesCents: A.balancesCents.slice(0, 4),
+    };
+    const root = mount(short, B);
+    const points = root
+      .querySelector("[data-primary-line]")
+      ?.getAttribute("points");
+    expect(points?.split(" ")).toHaveLength(4);
+    // The line is drawn from its end.
+    const lastX = Number(points?.split(" ")[0]?.split(",")[0]);
+    const band = root.querySelector(".sui-cashflow-scrub-chart__band");
+    const xs = [
+      ...(band?.outerHTML.matchAll(/(-?[\d.]+),(-?[\d.]+)/g) ?? []),
+    ].map((m) => Number(m[1]));
+    expect(xs.length).toBeGreaterThan(0);
+    expect(Math.max(...xs)).toBeCloseTo(lastX, 0);
   });
 });

@@ -13,7 +13,5 @@ export declare const DismissibleNoticeBanner: (props: DismissibleNoticeBannerPro
 export interface ManagedListSectionProps {
   auth: { getAuth0User: () => Promise<{ sub: string; name: string; email: string; } | null>; logout: () => Promise<void>; getMyIdentities: (allowPopup: boolean) => Promise<AuthIdentity[] | null>; linkAnotherMethod: (targetConnection: string, mergeBeforeLink: (secondaryAccessToken: string) => Promise<void>) => Promise<{ provider: string; connection: string; isSocial: boolean; }[]>; unlinkMethod: (provider: string, secondaryUserId: string) => Promise<AuthIdentity[]>; getUnlinkedSiblingHint: () => Promise<string | null>; connections: () => ConnectionEntry[]; connectionLabel: (connection: string) => string };
   mergeBeforeLink: (secondaryAccessToken: string) => Promise<void>;
-  className?: string;
-  style?: CSSProperties;
 }
 export declare const ManagedListSection: (props: ManagedListSectionProps) => ReactElement;

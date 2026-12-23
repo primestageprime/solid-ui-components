@@ -6,11 +6,11 @@ export interface ScenarioComboBoxProps {
   size?: "title" | "md";
   onReset: () => void;
   onSelect: (id: string) => void;
-  selectedId: string;
-  onDelete: (id: string) => void;
-  items: ({ id: string; label: string; color?: string; shape?: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
-  view: { dirty: boolean; canSave: boolean; canReset: boolean; canCreate: boolean; deletableIds: string[]; widthCh: number; selectedLabel: string; none: boolean; canRename: boolean };
   onSave: () => unknown;
+  onDelete: (id: string) => void;
+  selectedId: string;
+  items: ({ id: string; label: string; color?: string; shape?: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
+  view: { dirty: boolean; canSave: boolean; canReset: boolean; canCreate: boolean; deletableIds: string[]; widthCh: number; selectedLabel: string; none: boolean; canRename: boolean };
   onCreate?: () => void;
   onRename?: (name: string) => void;
   hideReference?: boolean;

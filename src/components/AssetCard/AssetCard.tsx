@@ -19,8 +19,9 @@
 // thumb. More (the card's own button) opens `details`, when given: the page
 // passes an <AssetDetails> wired to its card.
 //
-// MONEY IS INTEGER CENTS: the total is `priceCents × quantity`, read through
-// the caller's `format`. The page owns every figure; the card holds only the
+// THE TOTAL IS THE PAGE'S. `totalOf` gives it for the quantity on the dial, so
+// it follows a drag; null while the page waits for one, and the card shows "—".
+// Money is integer cents through the caller's `format`. The page owns every figure; the card holds only the
 // figure mid-drag and the slider's measured height.
 // ============================================
 import { type Component, createSignal, type JSX } from "solid-js";
@@ -50,6 +51,11 @@ export const assetQuantityDiffOf = (
 	return `${raw}\n(${percent === 0 ? "<1" : percent}%)`;
 };
 
+/** What stands for a total the page does not have yet. */
+const NO_TOTAL = "—";
+const QUANTITY_HINT =
+	"The left arrow is what was in use before the month; drag the right one to set the units from that month on";
+
 /** Payroll's dial, on whole units. */
 const WholeUnitSlider = createMarkedSlider({ snap: 1 });
 
@@ -69,8 +75,14 @@ export interface AssetCardProps {
 	readonly prior: number;
 	/** The unit cost, in cents. */
 	readonly priceCents: number;
-	/** How a total reads ("$48k"). */
+	/** The total for a quantity, in cents; null while the page has none. */
+	readonly totalOf: (quantity: number) => number | null;
+	/** How a total reads on the card ("$48k"). */
 	readonly format: (cents: number) => string;
+	/** How the figures read on the pointer ("$48,000.00"); `format` when absent. */
+	readonly formatExact?: (cents: number) => string;
+	/** What the pointer reveals on "Quantity, <month>": how the dial reads. */
+	readonly quantityHint?: string;
 	readonly onInUse: (on: boolean) => void;
 	/** A committed quantity: once per released drag or key step. */
 	readonly onQuantity: (quantity: number) => void;
@@ -88,7 +100,18 @@ export const AssetCard: Component<AssetCardProps> = (props) => {
 	/** The scale reads committed figures only, so it holds still under a drag. */
 	const top = (): number =>
 		assetQuantityTopOf(Math.max(props.prior, props.quantity));
-	const total = (): number => props.priceCents * quantity();
+	const total = (): number | null => props.totalOf(quantity());
+	const totalText = (): string => {
+		const cents = total();
+		return cents === null ? NO_TOTAL : props.format(cents);
+	};
+	const totalHint = (): string => {
+		const cents = total();
+		const exact = props.formatExact ?? props.format;
+		return cents === null
+			? "Waiting on the engine"
+			: `${exact(props.priceCents)} × ${quantity()} = ${exact(cents)}`;
+	};
 	const commit = (q: number): void => {
 		setDragging(null);
 		if (q !== props.quantity) props.onQuantity(q);
@@ -112,7 +135,7 @@ export const AssetCard: Component<AssetCardProps> = (props) => {
 						onCheckedChange={(on: boolean) => props.onInUse(on)}
 					/>
 				</SpreadRow>
-				<TextSublabel title="The left arrow is what was in use before the month; drag the right one to set the units from that month on">
+				<TextSublabel title={props.quantityHint ?? QUANTITY_HINT}>
 					Quantity, {props.monthLabel}
 				</TextSublabel>
 				<WholeUnitSlider
@@ -131,10 +154,8 @@ export const AssetCard: Component<AssetCardProps> = (props) => {
 					onChange={setDragging}
 					onChangeEnd={commit}
 				/>
-				<TextSublabel
-					title={`${props.format(props.priceCents)} × ${quantity()} = ${props.format(total())}`}
-				>
-					{quantity()} · {props.format(total())}
+				<TextSublabel title={totalHint()}>
+					{quantity()} · {totalText()}
 				</TextSublabel>
 			</ViewportColumn>
 		</ShrinkFixedCard>

@@ -41,6 +41,7 @@ export interface EmptyStateProps {
   id?: string;
   style?: CSSProperties;
   onClick?: (event: MouseEvent) => void;
+  actions?: readonly [EmptyStateAction, (EmptyStateAction | undefined)?];
   icon?: ReactNode;
   message?: string;
 }

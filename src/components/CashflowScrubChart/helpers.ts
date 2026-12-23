@@ -263,7 +263,7 @@ export const cashflowFitCents = (
  * either: the bar holds one number and has the room to state it in full,
  * while an axis label has 40px.
  */
-const fmtBalanceDollars = (cents: number): string => {
+export const fmtBalanceDollars = (cents: number): string => {
   const grouped = formatGroupedNumber(Math.abs(cents) / 100);
   return cents < 0 ? `−$${grouped}` : `$${grouped}`;
 };

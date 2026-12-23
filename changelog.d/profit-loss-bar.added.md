@@ -1,0 +1,1 @@
+- **`ProfitLossBar`** — one figure's profit or loss as a bar on $0: revenue above, expenses below, a named Profit or Loss slice, and the caller's mark at the net. Every theme states its colours (`--sui-pnl-*`).

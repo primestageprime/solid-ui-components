@@ -1,9 +1,9 @@
 // ============================================
 // DivisionCard — Composite (Depth 3)
-// Tags: shows:card, shows:money, shows:placeholder, does:toggle, does:select, data:scalar, role:container
+// Tags: shows:card, shows:money, shows:bar, does:toggle, does:select, data:scalar, role:container
 // Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
-// composes curried Primitives only). Composes FixedCard and GapBox (Depth 2),
-// ScenarioGlyph, TruthToggle and Tooltip (Depth 1).
+// composes curried Primitives only). Composes FixedCard (Depth 2),
+// ProfitLossBar, ScenarioGlyph, TruthToggle and Tooltip (Depth 1).
 //
 // ONE DIVISION ON THE DIVISIONS BUILDER, ported from Thorcasting's
 // `divisionCard.tsx` (the "Chart bar" card). A FixedCard, top to bottom:
@@ -12,14 +12,14 @@
 //   ┌ the division's chart bar ┐               revenue up, expenses down
 //   Fixed $0 · Per unit $112k
 //
-// The swatch is the division's chart mark (`mark`: shape and colour): filled when
-// enabled, hollow when not; a disabled division's name turns secondary.
+// The swatch is the division's chart mark (`mark`: shape and colour).
 // A click on the card focuses it (`onFocus`); the switch does not.
 //
-// THE BAR IS A GAP. The app draws it as its own SVG (a diverging bar with a
-// Profit or Loss slice on $0, the marker at the net and callout labels). No
-// SUI Primitive draws that, and a Composite may draw no SVG, so the card
-// shows a GapBox with the bar's figures until a Primitive lands.
+// The mark stays filled when the division is off: on a Divisions page a hollow
+// mark means a loss. The name keeps its size and turns muted.
+//
+// THE PAGE STATES EVERY FIGURE: revenue, expenses, net and the cost split. The
+// bar (`ProfitLossBar`) draws them; the card works out none.
 //
 // Money is integer cents through the caller's `format`.
 // Data-only: every prop is call-site data, so there is no factory.
@@ -28,8 +28,8 @@ import { type Component, Show } from "solid-js";
 import { ScenarioGlyph } from "../Badge";
 import type { Descriptor } from "../Chart";
 import { FixedCard } from "../FixedCard";
-import { GapBox } from "../GapBox";
 import { ClusterRow, SpreadRow, TightStack } from "../Layout";
+import { ProfitLossBar } from "../ProfitLossBar";
 import { TextLabel, TextSublabel } from "../Text";
 import { TruthToggle } from "../Toggle";
 import { Tooltip } from "../Tooltip";
@@ -49,8 +49,13 @@ export interface DivisionCardProps {
 	readonly segmentWords: string;
 	/** The window's totals, in cents. */
 	readonly revenueCents: number;
+	readonly expenseCents: number;
+	readonly netCents: number;
+	/** The expenses split: what the footer names. */
 	readonly fixedCents: number;
 	readonly perUnitCents: number;
+	/** What the pointer reveals on the split; a default says what each part is. */
+	readonly splitHint?: string;
 	readonly format: (cents: number) => string;
 	readonly onFocus: () => void;
 	readonly onEnabled: (on: boolean) => void;
@@ -63,15 +68,12 @@ const FOOTER_TIP =
 const switchTip = (segmentWords: string): string =>
 	`Switches this division ${segmentWords}. Its projected jobs and their costs go; signed contracts finish out; shared costs stay.`;
 
-/** The bar's figures: what the gap stands for. */
-export const divisionBarOf = (p: {
-	readonly revenueCents: number;
-	readonly fixedCents: number;
-	readonly perUnitCents: number;
-}): { revenueCents: number; expenseCents: number; netCents: number } => {
-	const expenseCents = p.fixedCents + p.perUnitCents;
-	return { revenueCents: p.revenueCents, expenseCents, netCents: p.revenueCents - expenseCents };
-};
+const REVENUE_TIP =
+	"Everything this division brings in over the window: signed contracts and projected jobs.";
+const EXPENSES_TIP =
+	"What this division costs over the window: its fixed costs plus the costs that scale with its jobs.";
+const netTip = (netCents: number): string =>
+	netCents < 0 ? "Expenses less revenue over the window." : "Revenue less expenses over the window.";
 
 /** One division: its mark and name, the switch, the chart bar and the cost split. */
 export const DivisionCard: Component<DivisionCardProps> = (props) => (
@@ -79,10 +81,10 @@ export const DivisionCard: Component<DivisionCardProps> = (props) => (
 		<TightStack>
 			<SpreadRow>
 				<ClusterRow>
-					<ScenarioGlyph color={props.mark.color} shape={props.mark.shape} filled={props.enabled} />
-					<Show when={props.enabled} fallback={<TextSublabel>{props.label}</TextSublabel>}>
-						<TextLabel>{props.label}</TextLabel>
-					</Show>
+					<ScenarioGlyph color={props.mark.color} shape={props.mark.shape} filled />
+					<TextLabel data-name tone={props.enabled ? "default" : "muted"}>
+						{props.label}
+					</TextLabel>
 				</ClusterRow>
 				<Show
 					when={!props.signedOnly}
@@ -102,13 +104,19 @@ export const DivisionCard: Component<DivisionCardProps> = (props) => (
 					</Tooltip>
 				</Show>
 			</SpreadRow>
-			<GapBox
-				title="Division chart bar"
-				kind="visual"
-				nearest="SlotStackChart"
-				props={{ ...divisionBarOf(props), enabled: props.enabled }}
+			<ProfitLossBar
+				name={props.label}
+				mark={props.mark}
+				revenueCents={props.revenueCents}
+				expenseCents={props.expenseCents}
+				netCents={props.netCents}
+				format={props.format}
+				enabled={props.enabled}
+				netHint={netTip(props.netCents)}
+				revenueHint={REVENUE_TIP}
+				expenseHint={EXPENSES_TIP}
 			/>
-			<Tooltip content={FOOTER_TIP} triggerAs="span">
+			<Tooltip content={props.splitHint ?? FOOTER_TIP} triggerAs="span">
 				<TextSublabel>{`Fixed ${props.format(props.fixedCents)} · Per unit ${props.format(props.perUnitCents)}`}</TextSublabel>
 			</Tooltip>
 		</TightStack>

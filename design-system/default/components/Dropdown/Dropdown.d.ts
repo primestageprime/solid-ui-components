@@ -9,7 +9,7 @@ export interface DropdownFitLabelProps {
 export declare const DropdownFitLabel: (props: DropdownFitLabelProps) => ReactElement;
 
 export interface DropdownProps {
-  items: ({ id: string; label: string; color?: string; shape?: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
+  items: ({ id: string; label: string; color?: string; shape?: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
   value?: string;
   onChange: (id: string) => void;
   placeholder?: string;
@@ -30,7 +30,7 @@ export interface InlineSubtleDropdownProps {
   onChange: (id: string) => void;
   value?: string;
   placeholder?: string;
-  items: ({ id: string; label: string; color?: string; shape?: "chevron-down" | "circle" | "chevron" | "diamond" | "square" | "pentagon" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
+  items: ({ id: string; label: string; color?: string; shape?: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; }; disabled?: boolean; reason?: string })[];
   trigger?: (state: DropdownTriggerState) => Element;
   onDisabledSelect?: (item: DropdownItem) => void;
   itemAction?: (props: DropdownItemActionProps) => Element;

@@ -16,6 +16,7 @@ export interface CurrencyInputProps {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
@@ -35,6 +36,7 @@ export interface CountInput100Props {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
@@ -60,6 +62,7 @@ export interface CurrencyInput10KProps {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
@@ -104,6 +107,7 @@ export interface CurrencyInputByScaleProps {
   max?: number;
   min?: number;
   step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;

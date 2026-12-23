@@ -9,6 +9,7 @@ export interface CashflowScrubChartProps {
   scrub?: boolean;
   plotLock?: PlotLock;
   highlightXAxis?: boolean;
+  hideXLabels?: boolean;
   highlights?: ScrubChartHighlight[];
   markers?: CashflowChartMarker[];
   onMarkerClick?: (index: number, cell: CashflowCell) => void;
@@ -43,9 +44,14 @@ export interface CashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
-  lineTone?: "floor" | "focus" | "context" | "edge";
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
   onEmphasis?: (id: string | null) => void;
   lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
@@ -53,8 +59,66 @@ export interface CashflowScrubChartProps {
   showGridlines?: boolean;
   hover?: boolean;
   renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
 }
 export declare const CashflowScrubChart: (props: CashflowScrubChartProps) => ReactElement;
+
+export interface FillCashflowScrubChartProps {
+  yAxisMode?: "auto" | "fixed" | "autoscale";
+  onYAxisModeChange?: (mode: ScrubChartYAxisMode) => void;
+  selected?: number;
+  cells: Cell & { cashflowCents: number; balanceCents: number; }[];
+  onScrub?: (index: number, cell: CashflowCell) => void;
+  scrub?: boolean;
+  plotLock?: PlotLock;
+  highlightXAxis?: boolean;
+  highlights?: ScrubChartHighlight[];
+  markers?: CashflowChartMarker[];
+  onMarkerClick?: (index: number, cell: CashflowCell) => void;
+  horizontalMarkers?: CashflowHorizontalMarker[];
+  centerOn?: null | { index: number; };
+  today?: Date;
+  topAction?: boolean | ScrubChartTopAction;
+  minimized?: boolean;
+  onMinimizedChange?: (minimized: boolean) => void;
+  renderMinimized?: (ctx: ScrubChartMinimizedContext<CashflowCell>) => Element;
+  cellWidth?: number;
+  balanceSeries?: CashflowBalanceSeries[];
+  yMax?: null | number;
+  yMin?: null | number;
+  yPadFraction?: number;
+  yFitDomain?: (from: number, to: number) => [number, number] | null;
+  yFitMargin?: number;
+  yTickCount?: number;
+  yFitBounds?: { series?: ScrubChartYFitBound | undefined; visible?: ScrubChartYFitBound | undefined; };
+  yScaleMode?: "series" | "visible";
+  onYScaleModeChange?: (mode: ScrubChartYScaleMode) => void;
+  onYRangeChange?: (range: ScrubChartYRange) => void;
+  yAxisWidth?: number;
+  balanceLineCells?: CashflowCell[];
+  lineClass?: string;
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
+  lineLabel?: string;
+  emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
+  onEmphasis?: (id: string | null) => void;
+  lineLabelPlacement?: "auto" | "right" | "below" | "body";
+  stripAccent?: string;
+  stripAccentDashed?: boolean;
+  showGridlines?: boolean;
+  hover?: boolean;
+  renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
+}
+export declare const FillCashflowScrubChart: (props: FillCashflowScrubChartProps) => ReactElement;
 
 export interface FramedCashflowScrubChartProps {
   yAxisMode?: "auto" | "fixed" | "autoscale";
@@ -94,9 +158,14 @@ export interface FramedCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
-  lineTone?: "floor" | "focus" | "context" | "edge";
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
   onEmphasis?: (id: string | null) => void;
   lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
@@ -104,6 +173,9 @@ export interface FramedCashflowScrubChartProps {
   showGridlines?: boolean;
   hover?: boolean;
   renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
 }
 export declare const FramedCashflowScrubChart: (props: FramedCashflowScrubChartProps) => ReactElement;
 
@@ -147,9 +219,14 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   onYRangeChange?: (range: ScrubChartYRange) => void;
   balanceLineCells?: CashflowCell[];
   lineClass?: string;
-  lineTone?: "floor" | "focus" | "context" | "edge";
+  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineColor?: string;
+  lineLitColor?: string;
+  lineOutlined?: boolean;
+  spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
+  emphasizeByNameOnly?: boolean;
   onEmphasis?: (id: string | null) => void;
   lineLabelPlacement?: "auto" | "right" | "below" | "body";
   stripAccent?: string;
@@ -157,5 +234,11 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   showGridlines?: boolean;
   hover?: boolean;
   renderHoverTooltip?: (cell: CashflowCell, index: number) => Element;
+  renderReadout?: (ctx: ScrubChartContext<CashflowCell>, names: LineNames) => Element;
+  namesByWidth?: boolean;
+  gutterNames?: readonly string[];
 }
 export declare const FixedAxisFramedCashflowScrubChart: (props: FixedAxisFramedCashflowScrubChartProps) => ReactElement;
+
+export type UpperFixedAxisFramedCashflowScrubChartProps = FixedAxisFramedCashflowScrubChartProps;
+export declare const UpperFixedAxisFramedCashflowScrubChart: (props: UpperFixedAxisFramedCashflowScrubChartProps) => ReactElement;

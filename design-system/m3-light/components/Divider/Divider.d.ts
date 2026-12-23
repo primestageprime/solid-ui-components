@@ -17,3 +17,6 @@ export declare const DashedDivider: (props: DashedDividerProps) => ReactElement;
 
 export type VerticalDividerProps = DividerProps;
 export declare const VerticalDivider: (props: VerticalDividerProps) => ReactElement;
+
+export type FlushDividerProps = DividerProps;
+export declare const FlushDivider: (props: FlushDividerProps) => ReactElement;
