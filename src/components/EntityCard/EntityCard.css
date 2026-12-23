@@ -6,6 +6,8 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
+  /* In a row with a taller card, the lines stay together at the top. */
+  align-content: start;
   gap: 2px 8px;
   padding: 6px 10px;
   border-left: 3px solid transparent;
@@ -75,8 +77,14 @@
   color: var(--sui-text-muted);
 }
 
+/* It wraps when it is too long for the card. The counts keep one line. */
 .sui-entity-card__timing {
   justify-self: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sui-entity-card__date {
   white-space: nowrap;
 }
 

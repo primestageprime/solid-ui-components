@@ -5,7 +5,7 @@
 // Each is one self-contained page to publish as an artifact. Every build
 // first reruns the page's SUI searches (search.mjs).
 import { existsSync } from "node:fs";
-import { defineConfig, type Plugin, type UserConfig } from "vite";
+import { defineConfig, mergeConfig, type Plugin, type UserConfig } from "vite";
 import solidPlugin from "vite-plugin-solid";
 
 /** search.mjs, loaded by Node at build time (not bundled into this config). */
@@ -27,14 +27,15 @@ const suiSearch = (pageDir: string): Plugin => ({
 /** portCheck.mjs step 1, on the page's page/ folder: a composition that reads
  *  its store or the kit directly fails the build, from the first draft. */
 const PORT = new URL("./portCheck.mjs", import.meta.url).href;
-const portable = (pageDir: string): Plugin => ({
+const portableAt = (dir: string): Plugin => ({
   name: "portable-composition",
   async buildStart() {
     const { importFaults } = (await import(/* @vite-ignore */ PORT)) as { importFaults: (dir: string) => string[] };
-    const faults = importFaults(`${pageDir}/page`);
-    if (faults.length) this.error(`the page/ folder can't be carried into the app as it is:\n${faults.join("\n")}`);
+    const faults = importFaults(dir);
+    if (faults.length) this.error(`the page's composition (${dir}) imports more than SUI, solid-js and its own files:\n${faults.join("\n")}`);
   },
 });
+const portable = (pageDir: string): Plugin => portableAt(`${pageDir}/page`);
 
 /** TARGET names a folder of the page to build instead of the prototype:
  *  "notebook" (the run notebook), or a step's own view such as "needs".
@@ -49,5 +50,27 @@ export const pageConfig = (pageDir: string): UserConfig => {
     plugins: [solidPlugin(), ...(existsSync(`${root}/needs.json`) ? [suiSearch(root)] : []), ...(existsSync(`${pageDir}/page`) ? [portable(pageDir)] : [])],
     build: { outDir: out, emptyOutDir: true, assetsInlineLimit: 100000000, cssCodeSplit: false,
       rollupOptions: { output: { inlineDynamicImports: true } } },
+  });
+};
+
+/** A page of an app: its composition lives once, in the app's repo, and this
+ *  mock-up draws that folder with sample data (skill, step 0). `name` is the
+ *  import prefix the harness uses (`<name>/Page`), `appPage` the app checkout's
+ *  page folder (an env var such as UI_PAGE lets each machine point at its own).
+ *  Three aliases, all needed: the page folder; SUI's package name to this
+ *  repo's src, so the page draws with SUI staging; and solid-js to this repo's
+ *  copy, since an app checkout may have no node_modules and a second Solid
+ *  breaks the page. The harness's tsconfig needs the same three in `paths`.
+ *  Every build also refuses an app page folder that imports anything but SUI,
+ *  solid-js and its own files. */
+export const appPageConfig = (pageDir: string, o: { readonly name: string; readonly appPage: string }): UserConfig => {
+  const sui = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
+  return mergeConfig(pageConfig(pageDir), {
+    plugins: [portableAt(o.appPage)],
+    resolve: { alias: [
+      { find: new RegExp(`^${o.name}/`), replacement: `${o.appPage}/` },
+      { find: "@primestageprime/solid-ui-components", replacement: `${sui}/src/index.ts` },
+      { find: /^solid-js(\/.*)?$/, replacement: `${sui}/node_modules/solid-js$1` },
+    ] },
   });
 };

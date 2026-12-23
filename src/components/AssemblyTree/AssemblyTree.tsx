@@ -23,8 +23,9 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Accessor, type Component, type JSX, Show } from "solid-js";
 import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
+import { liveById } from "../../internal/liveById";
 import { ScenarioGlyph } from "../Badge";
 import { NameButton, SmallButton } from "../Button";
 import type { ItemAction } from "../ChoiceCards";
@@ -152,34 +153,78 @@ const Actions: Component<{ actions: AssemblyActions }> = (props) => (
   </Apart>
 );
 
-export const AssemblyTree: Component<AssemblyTreeProps> = (props) => (
-  <TreeTable<AssemblyRow>
-    data={props.rows}
-    childrenOf={(row) => row.parts}
-    getRowId={(row) => row.id}
-    getRowLabel={(row) => row.name}
-    expanded={props.expanded}
-    onToggle={props.onToggle}
-    add={props.add}
-    rowDrag={(row) => row.drag}
-    rowDrop={(row) => row.drop}
-    emptyMessage={props.emptyMessage}
-    fill
-    compact
-    hoverable
-    columns={[
-      {
-        id: "name",
-        header: props.label,
-        accessor: (row) => <Name row={row} />,
-      },
-      {
-        id: "actions",
-        header: "",
-        align: "right",
-        width: ACTIONS_WIDTH,
-        accessor: (row) => <Actions actions={row.actions} />,
-      },
-    ]}
-  />
-);
+const idOf = (row: AssemblyRow): string => row.id;
+
+/** One row object for each id, whose fields read the newest row. The table then
+ *  keeps the row's cells, and the keyboard's place, when the page passes a new
+ *  list. */
+const liveRow = (row: Accessor<AssemblyRow>): AssemblyRow => {
+  const parts = liveById(() => row().parts ?? [], idOf, liveRow);
+  return {
+    get id() {
+      return row().id;
+    },
+    get name() {
+      return row().name;
+    },
+    get color() {
+      return row().color;
+    },
+    get selected() {
+      return row().selected;
+    },
+    get note() {
+      return row().note;
+    },
+    get actions() {
+      return row().actions;
+    },
+    get onPress() {
+      return row().onPress;
+    },
+    get drag() {
+      return row().drag;
+    },
+    get drop() {
+      return row().drop;
+    },
+    get parts() {
+      return parts();
+    },
+  };
+};
+
+export const AssemblyTree: Component<AssemblyTreeProps> = (props) => {
+  const rows = liveById(() => props.rows, idOf, liveRow);
+  return (
+    <TreeTable<AssemblyRow>
+      data={rows()}
+      childrenOf={(row) => row.parts}
+      getRowId={(row) => row.id}
+      getRowLabel={(row) => row.name}
+      expanded={props.expanded}
+      onToggle={props.onToggle}
+      add={props.add}
+      rowDrag={(row) => row.drag}
+      rowDrop={(row) => row.drop}
+      emptyMessage={props.emptyMessage}
+      fill
+      compact
+      hoverable
+      columns={[
+        {
+          id: "name",
+          header: props.label,
+          accessor: (row) => <Name row={row} />,
+        },
+        {
+          id: "actions",
+          header: "",
+          align: "right",
+          width: ACTIONS_WIDTH,
+          accessor: (row) => <Actions actions={row.actions} />,
+        },
+      ]}
+    />
+  );
+};

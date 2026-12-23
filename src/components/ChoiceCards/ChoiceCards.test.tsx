@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { createDragTransfer } from "../../hooks/createDragTransfer";
 import { ChoiceCards } from "./index";
@@ -73,6 +74,35 @@ describe("ChoiceCards", () => {
     fireEvent.click(card);
     fireEvent.keyDown(card, { key: "Enter" });
     expect(press.mock.calls).toEqual([["p"], ["p"]]);
+  });
+
+  it("keeps the card with the keyboard when the page passes a new list", () => {
+    const groups = (effect: string) => [
+      {
+        id: "g",
+        label: "G",
+        choices: ["a", "b"].map((id) => ({
+          id,
+          name: `Plan ${id}`,
+          source: "License",
+          effect,
+          selected: false,
+          edit: { label: `Change ${id}`, onClick: () => {} },
+        })),
+      },
+    ];
+    const [list, setList] = createSignal(groups("+$1k/mo"));
+    render(() => <ChoiceCards groups={list()} onPress={() => {}} />);
+    const card = screen.getByRole("button", { name: /Plan b/ });
+    card.focus();
+    setList(groups("+$2k/mo"));
+    expect(document.activeElement).toBe(card);
+    expect(card.textContent).toContain("+$2k/mo");
+    const pencil = screen.getByRole("button", { name: "Change b" });
+    pencil.focus();
+    setList(groups("+$3k/mo"));
+    expect(document.activeElement).toBe(pencil);
+    expect(pencil.isConnected).toBe(true);
   });
 
   it("a button on the card doesn't press the card, by pointer or by key", () => {

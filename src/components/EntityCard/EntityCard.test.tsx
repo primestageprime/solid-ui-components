@@ -31,6 +31,21 @@ describe("EntityCard", () => {
     expect(getByText("3 ⚠")).toBeTruthy();
   });
 
+  it("keeps each ISO date of a text timing in one piece", () => {
+    const text = "Payroll · from 2027-02-01 to 2027-11-30, monthly";
+    const { container } = render(() => (
+      <EntityCard identifier="X" timing={text} />
+    ));
+    expect(
+      container.querySelector(".sui-entity-card__timing")?.textContent,
+    ).toBe(text);
+    const dates = container.querySelectorAll(".sui-entity-card__date");
+    expect([...dates].map((el) => el.textContent)).toEqual([
+      "2027-02-01",
+      "2027-11-30",
+    ]);
+  });
+
   it("exposes button semantics and pressed state only when clickable", () => {
     const { container } = render(() => (
       <EntityCard identifier="x" selected onClick={() => {}} />

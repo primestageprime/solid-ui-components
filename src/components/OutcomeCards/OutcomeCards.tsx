@@ -29,6 +29,7 @@
 import { type Component, For, Match, Show, Switch } from "solid-js";
 import { some } from "../../fn";
 import type { DropTarget } from "../../hooks/createDragTransfer";
+import { EachById } from "../../internal/liveById";
 import { ScenarioGlyph, SmStatusBadge } from "../Badge";
 import { EntityCard } from "../EntityCard";
 import {
@@ -172,7 +173,10 @@ const OutcomeCard: Component<{
           {/* The sparkline's height, so a card keeps its size when its
               figures arrive. */}
           <FlagLineRow>
-            <Show when={figures()}>{(f) => cardMonthly(f().monthlyCents)}</Show>
+            {/* A fragment: a bare string from a Show never changes. */}
+            <Show when={figures()}>
+              {(f) => <>{cardMonthly(f().monthlyCents)}</>}
+            </Show>
           </FlagLineRow>
         </Show>
       }
@@ -183,7 +187,7 @@ const OutcomeCard: Component<{
       }
       counts={
         <Show when={figures()}>
-          {(f) => cardMoney(f().balancesCents.at(-1) ?? 0)}
+          {(f) => <>{cardMoney(f().balancesCents.at(-1) ?? 0)}</>}
         </Show>
       }
       selected={props.outcome.place?.held === true}
@@ -199,28 +203,29 @@ export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
     some((o: Outcome) => o.place?.held === true, props.outcomes);
   return (
     <LooseCardGrid>
-      <For each={props.outcomes}>
+      {/* By id, so a card keeps the keyboard when the page passes a new list. */}
+      <EachById each={props.outcomes}>
         {(outcome) => (
           <GrowBox
-            data-fold-id={figuresOf(outcome)?.foldId}
-            onMouseEnter={() => props.onHover?.(outcome.id)}
+            data-fold-id={figuresOf(outcome())?.foldId}
+            onMouseEnter={() => props.onHover?.(outcome().id)}
             onMouseLeave={() => props.onHover?.(null)}
-            onFocusIn={() => props.onHover?.(outcome.id)}
+            onFocusIn={() => props.onHover?.(outcome().id)}
             onFocusOut={() => props.onHover?.(null)}
           >
             <OutcomeCard
-              outcome={outcome}
+              outcome={outcome()}
               muted={
                 comparing() &&
-                outcome.place === undefined &&
+                outcome().place === undefined &&
                 // Its reasons must stay easy to read.
-                outcome.kind !== "failed"
+                outcome().kind !== "failed"
               }
-              onPress={() => props.onPress(outcome.id)}
+              onPress={() => props.onPress(outcome().id)}
             />
           </GrowBox>
         )}
-      </For>
+      </EachById>
     </LooseCardGrid>
   );
 };
