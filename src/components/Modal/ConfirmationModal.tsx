@@ -21,6 +21,7 @@ import {
 import { Modal } from "./Modal";
 import { Button } from "../Button/Button";
 import type { ColorVariant, CornerStyle } from "../../types";
+import "../../internal/style/settingTouch.css";
 
 /** One more answer to the question, drawn between Cancel and the confirm button. */
 export interface ConfirmationAlternative {
@@ -50,7 +51,8 @@ export interface ConfirmationModalProps {
   subtitle?: string;
   /** Description text shown above the body content */
   description?: string;
-  /** Modal size (default: "lg") */
+  /** Modal size (default: "lg"). With `alternatives` the dialog is at least as wide
+   *  as its buttons need on one line: "md" for three, "lg" for more. */
   size?: "sm" | "md" | "lg" | "xl";
   /** Corner decoration style (default: "clip") */
   corners?: CornerStyle;
@@ -77,6 +79,16 @@ export interface ConfirmationModalProps {
   /** Body content (e.g. a table of records to review) */
   children?: JSX.Element;
 }
+
+type ConfirmationSize = NonNullable<ConfirmationModalProps["size"]>;
+const SIZES: readonly ConfirmationSize[] = ["sm", "md", "lg", "xl"];
+
+/** The width that holds the buttons on one line, or the caller's if that is wider.
+ *  HUD draws the words in capitals, so four of them need "lg". */
+const sizeFor = (asked: ConfirmationSize, alternatives: number): ConfirmationSize => {
+  const needed = alternatives === 0 ? 0 : alternatives === 1 ? 1 : 2;
+  return SIZES[Math.max(SIZES.indexOf(asked), needed)];
+};
 
 export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
   const [local, _others] = splitProps(props, [
@@ -126,54 +138,64 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
     return local.confirmLabel ?? "Confirm";
   };
 
+  const manyAnswers = () => (local.alternatives?.length ?? 0) > 0;
+
+  const buttons = () => (
+    <>
+      {/* Modal's own .sui-modal__footer already lays out a right-aligned
+          12px-gap button row — no wrapper needed. */}
+      <Button
+        size="sm"
+        onClick={close}
+        disabled={busy()}
+        data-autofocus-fallback={local.initialFocus === "cancel" ? "" : undefined}
+      >
+        {local.cancelLabel ?? "Cancel"}
+      </Button>
+      <For each={local.alternatives}>
+        {(option, index) => (
+          <Button
+            size="sm"
+            variant={option.destructive ? "danger" : undefined}
+            disabled={busy() || option.disabled}
+            loading={pending() === index()}
+            onClick={() => answer(index(), () => option.onSelect())}
+          >
+            {option.label}
+          </Button>
+        )}
+      </For>
+      <Button
+        variant={local.confirmVariant ?? "primary"}
+        size="sm"
+        type="submit"
+        disabled={busy() || local.confirmDisabled}
+        loading={confirming()}
+      >
+        {confirmText()}
+      </Button>
+    </>
+  );
+
   return (
     <Modal
       open={local.open}
       onClose={close}
       title={local.title}
       subtitle={local.subtitle}
-      size={local.size ?? "lg"}
+      size={sizeFor(local.size ?? "lg", local.alternatives?.length ?? 0)}
       corners={local.corners ?? "clip"}
       variant={local.variant ?? "primary"}
       onSubmit={() => answer("confirm", () => local.onConfirm())}
       footer={
-        <>
-          {/* Modal's own .sui-modal__footer already lays out a right-aligned
-              12px-gap button row — no wrapper needed. */}
-          <Button
-            size="sm"
-            onClick={close}
-            disabled={busy()}
-            data-autofocus-fallback={local.initialFocus === "cancel" ? "" : undefined}
-          >
-            {local.cancelLabel ?? "Cancel"}
-          </Button>
-          <For each={local.alternatives}>
-            {(option, index) => (
-              <Button
-                size="sm"
-                variant={option.destructive ? "danger" : undefined}
-                disabled={busy() || option.disabled}
-                loading={pending() === index()}
-                onClick={() => answer(index(), () => option.onSelect())}
-              >
-                {option.label}
-              </Button>
-            )}
-          </For>
-          <Button
-            variant={local.confirmVariant ?? "primary"}
-            size="sm"
-            type="submit"
-            disabled={busy() || local.confirmDisabled}
-            loading={confirming()}
-          >
-            {confirmText()}
-          </Button>
-        </>
+        <Show when={manyAnswers()} fallback={buttons()}>
+          <div class="sui-confirmation-modal__answers" data-touch-room="">
+            {buttons()}
+          </div>
+        </Show>
       }
     >
-      <div class="sui-confirmation-modal__body">
+      <div class="sui-confirmation-modal__body" data-page-margin={manyAnswers() ? "" : undefined}>
         <Show when={local.description}>
           <p class="sui-confirmation-modal__description">{local.description}</p>
         </Show>

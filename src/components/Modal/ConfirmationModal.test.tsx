@@ -54,6 +54,22 @@ describe("ConfirmationModal: where focus opens", () => {
   });
 });
 
+describe("ConfirmationModal: wide enough for its buttons on one line", () => {
+  const more = (count: number) =>
+    Array.from({ length: count }, (_, i) => ({ label: `Answer ${i}`, onSelect: () => {} }));
+  const size = () => /sui-modal--(sm|md|lg|xl)/.exec(screen.getByRole("dialog").className)?.[1];
+
+  it.each([
+    [0, SmallConfirmationModal, "sm"],
+    [1, SmallConfirmationModal, "md"],
+    [2, SmallConfirmationModal, "lg"],
+    [1, ConfirmationModal, "lg"],
+  ] as const)("%i more answers", (count, Dialog, wanted) => {
+    mount(Dialog, { alternatives: more(count) });
+    expect(size()).toBe(wanted);
+  });
+});
+
 describe("ConfirmationModal: one answer at a time", () => {
   it("two presses send one confirm, and every button is off until it settles", async () => {
     const work = deferred();
