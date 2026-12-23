@@ -1,0 +1,77 @@
+// ============================================
+// CashflowCompareCard — Composite (Depth 4)
+// Tags: shows:chart, shows:money, does:hover, data:time-series, data:multi-series, role:panel
+// Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
+// composes curried Primitives only).
+//
+// CashflowChartCard for comparing forecasts. The page says WHAT is compared,
+// as data: every line alike, one line over the others, or a secondary against a
+// primary. The card decides each line's tone and shades the gap, so a page sets
+// no fill, no tone and no class. `comparedLines.ts` holds that rule.
+//
+// It has no filmstrip: a day's own flow is not what is compared. The y-axis
+// fits again when other lines come onto the chart.
+//
+// Data-only: every prop is call-site data, so there is no factory.
+// ============================================
+import { type Component, createMemo } from "solid-js";
+import { map } from "../../fn";
+import { createCashflowChartCard } from "../CashflowChartCard";
+import type { CashflowBalanceSeries, CashflowCell } from "../CashflowScrubChart";
+import type { Cell } from "../DateAxis";
+import { type ComparedLines, drawComparison } from "./comparedLines";
+
+export interface CashflowCompareCardProps {
+  /** The days on the chart, from `dailyCells(start, end)`. */
+  days: readonly Cell[];
+  shown: ComparedLines;
+  /** A level that cash must not cross, in cents. */
+  floorCents?: number;
+}
+
+const ChartWithoutFilmstrip = createCashflowChartCard({
+  title: "Cash flow",
+  cellWidth: 56,
+  showGridlines: true,
+  scrub: false,
+  hover: true,
+});
+
+const floorSeries = (cents: number): CashflowBalanceSeries => ({
+  id: "floor",
+  tone: "floor",
+  balanceCents: () => cents,
+});
+
+export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
+  props,
+) => {
+  const drawn = createMemo(() => drawComparison(props.shown));
+  const cells = createMemo((): CashflowCell[] => {
+    const line = drawn().main.balancesCents;
+    const on = (i: number) => line[i] ?? 0;
+    return map(
+      (day: Cell, i: number) => ({
+        ...day,
+        balanceCents: on(i),
+        cashflowCents: i === 0 ? 0 : on(i) - on(i - 1),
+      }),
+      props.days,
+    );
+  });
+  const series = createMemo(() =>
+    props.floorCents === undefined
+      ? drawn().beside
+      : [...drawn().beside, floorSeries(props.floorCents)],
+  );
+  return (
+    <ChartWithoutFilmstrip
+      datasetId={drawn().key}
+      cells={cells()}
+      balanceSeries={series()}
+      lineTone={drawn().mainTone}
+      lineLabel={drawn().main.name}
+      lineLabelPlacement="right"
+    />
+  );
+};

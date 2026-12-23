@@ -3406,3 +3406,9 @@ th:has(.tf-th-center) .hud-table__header-content {
   width: 390px;
   padding: 16px 0;
 }
+
+/* CashflowCompareCard showcase demo frame — scaffolded by npm run new:component. */
+.cashflow-compare-card-demo {
+  height: 460px;
+  padding: 16px;
+}
