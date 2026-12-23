@@ -28,6 +28,21 @@ describe("PageShell", () => {
     );
   });
 
+  it("draws the alerts between the controls bar and the body", () => {
+    render(() => (
+      <PageShell
+        topBar={<AppTopBar title="T" />}
+        controls={{ start: "Start" }}
+        alerts={<p>Watch out</p>}
+      >
+        {"Body"}
+      </PageShell>
+    ));
+    const alert = screen.getByText("Watch out");
+    expect(alert.previousElementSibling).toBe(screen.getByLabelText("Page controls"));
+    expect(alert.nextElementSibling?.tagName).toBe("MAIN");
+  });
+
   it("tells the body it is below a sub-header only when controls are given", () => {
     const below = (controls?: { start: string }) => {
       const { container, unmount } = render(() => (
