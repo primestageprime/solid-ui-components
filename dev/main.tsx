@@ -179,6 +179,7 @@ import { EntityCardShowcase } from "./showcases/entity-card";
 import { HeatStreamGridShowcase } from "./showcases/heatstream-grid";
 import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
 import { SettingsRowsShowcase } from "./showcases/settings-rows";
+import { SettingsFitShowcase } from "./showcases/settings-fit";
 import { CopyAndConfirmShowcase } from "./showcases/copy-and-confirm";
 import { ComposeDialogsShowcase } from "./showcases/compose-dialogs";
 import { SegmentFocusShowcase } from "./showcases/segment-focus";
@@ -1214,6 +1215,12 @@ const items: Item[] = [
     label: "Settings section and rows",
     component: SettingsRowsShowcase,
     tags: ["depth:2", "form"],
+  },
+  {
+    id: "settings-fit",
+    label: "Settings page: numbers, a field with its button",
+    component: SettingsFitShowcase,
+    tags: ["depth:3", "form"],
   },
   {
     id: "copy-and-confirm",
