@@ -1,0 +1,2 @@
+- `CashflowCompareCard`: the days on which two or more selected lines have the same cash are one line in blocks of their colors. Pointing at a name shows that line whole.
+- `CashflowScrubChart`: `sharedRuns` (`CashflowSharedRun[]`) draws such a stretch.

@@ -116,6 +116,14 @@ export interface CashflowSeriesFill {
   tone?: "focus" | "gap";
 }
 
+/** Days, by index from `from` to `to`, on which lines lie on each other. */
+export interface CashflowSharedRun {
+  readonly from: number;
+  readonly to: number;
+  /** The lines' label ids: `primary`, or `series:` and the series' id. */
+  readonly lineIds: readonly string[];
+}
+
 /**
  * An extra balance line overlaid on the running-balance chart, in addition to
  * the primary line drawn from `cell.balanceCents`. Useful for scenario
@@ -578,6 +586,9 @@ export interface CashflowScrubChartProps {
   lineLitColor?: string;
   /** The running-balance line's edge, as a series' `outlined`. */
   lineOutlined?: boolean;
+  /** The stretches of days on which two or more lines lie on each other. Each is
+   *  drawn as one line in blocks of their colours. */
+  sharedRuns?: readonly CashflowSharedRun[];
   /** A light neutral shade behind every line, from the lowest to the highest
    *  value of each day, such as the span of all the lines. `null` breaks it. */
   spreadCents?: (

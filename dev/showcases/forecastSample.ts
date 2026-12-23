@@ -111,33 +111,54 @@ const MANY_NAMES = [
   "Move the office",
 ] as const;
 
+/** Two answers to one question have the same cash until the day they part: the
+ *  second one, by its place, with that day. The first is just before it. */
+const PARTS_ON: ReadonlyMap<number, number> = new Map([
+  [3, 170],
+  [7, 240],
+]);
+
 /** Up to 20 forecasts whose lines cross: each has its own drift, its own two
- *  waves, and one payment in or out. */
+ *  waves, and one payment in or out. Some are the same as another at first. */
 export const manyForecasts = (count: number): readonly SampleForecast[] =>
-  MANY_NAMES.slice(0, count).map((name, k) => {
-    const driftCents = ((k * 7) % 20) * 2_500 - 14_000;
-    const paidOn = 40 + ((k * 53) % 280);
-    const paidCents = (((k * 11) % 9) - 4) * 500_000;
-    const made = forecast(
-      `many-${k}`,
-      name,
-      (k % 8) + 1,
-      9_000_000,
-      driftCents,
-    );
-    const balancesCents = made.balancesCents.map(
-      (cents, i) =>
-        cents +
-        Math.round(
-          (Math.sin(i / 25 + k) - Math.sin(k)) * 1_200_000 +
-            (Math.sin(i / 9 + k * 2) - Math.sin(k * 2)) * 400_000,
-        ) +
-        (i < paidOn ? 0 : paidCents),
-    );
-    const out = balancesCents.findIndex((cents) => cents < 0);
-    return {
-      ...made,
-      balancesCents,
-      runsOut: out < 0 ? null : DAYS[out].start.toISOString().slice(0, 10),
-    };
-  });
+  MANY_NAMES.slice(0, count)
+    .map(crossing)
+    .map((own, k, all) => {
+      const partsOn = PARTS_ON.get(k);
+      if (partsOn === undefined) return own;
+      const first = all[k - 1].balancesCents;
+      const step = first[partsOn] - own.balancesCents[partsOn];
+      return outcomeOf(own, (cents, i) =>
+        i < partsOn ? first[i] : cents + step,
+      );
+    });
+
+const outcomeOf = (
+  forecast: SampleForecast,
+  centsOn: (cents: number, day: number) => number,
+): SampleForecast => {
+  const balancesCents = forecast.balancesCents.map(centsOn);
+  const out = balancesCents.findIndex((cents) => cents < 0);
+  return {
+    ...forecast,
+    balancesCents,
+    runsOut: out < 0 ? null : DAYS[out].start.toISOString().slice(0, 10),
+  };
+};
+
+const crossing = (name: string, k: number): SampleForecast => {
+  const driftCents = ((k * 7) % 20) * 2_500 - 14_000;
+  const paidOn = 40 + ((k * 53) % 280);
+  const paidCents = (((k * 11) % 9) - 4) * 500_000;
+  const made = forecast(`many-${k}`, name, (k % 8) + 1, 9_000_000, driftCents);
+  return outcomeOf(
+    made,
+    (cents, i) =>
+      cents +
+      Math.round(
+        (Math.sin(i / 25 + k) - Math.sin(k)) * 1_200_000 +
+          (Math.sin(i / 9 + k * 2) - Math.sin(k * 2)) * 400_000,
+      ) +
+      (i < paidOn ? 0 : paidCents),
+  );
+};

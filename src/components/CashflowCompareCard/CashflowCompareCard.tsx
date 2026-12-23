@@ -22,7 +22,7 @@
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
 import { type Component, createMemo } from "solid-js";
-import { map } from "../../fn";
+import { flatMap, map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
 import { createPlotLock } from "../Chart/plotLock";
@@ -32,6 +32,7 @@ import { CompareReadout } from "./CompareReadout";
 import { DifferenceLegend, DifferenceStrip } from "./DifferenceStrip";
 import {
   type ComparedLines,
+  type DrawnLine,
   balanceOn,
   chartLineId,
   drawComparison,
@@ -41,6 +42,7 @@ import {
 import type { DayMark } from "./dayMarks";
 import type { DayRow } from "./dayRows";
 import type { DayDifferences } from "./differences";
+import { type EqualRun, equalRuns } from "./sharedRuns";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 import { spreadOf } from "./spread";
 
@@ -122,6 +124,23 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
     ...drawn().beside,
     ...levelSeries(levelsOf(props)),
   ]);
+  // Only selected lines: the others are all grey.
+  const sharedRuns = createMemo(() =>
+    map(
+      ({ from, to, ids }: EqualRun) => ({
+        from,
+        to,
+        lineIds: flatMap((id: string) => {
+          const lineId = chartLineId(drawn(), id);
+          return lineId === null ? [] : [lineId];
+        }, ids),
+      }),
+      equalRuns(
+        map(({ line }: DrawnLine) => line, drawn().selected),
+        props.days.length,
+      ),
+    ),
+  );
   // Both panels are in one card, so they open full screen together.
   const lock = createPlotLock({ fullScreen: "together" });
   const hasDifferences = createMemo(() => props.differences !== undefined);
@@ -155,6 +174,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       cells={cells()}
       balanceLineCells={mainCells()}
       balanceSeries={series()}
+      sharedRuns={sharedRuns()}
       lineTone={drawn().main.tone}
       lineColor={drawn().main.line.color}
       lineLabel={drawn().main.line.name}
