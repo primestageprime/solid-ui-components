@@ -234,6 +234,14 @@ html {
   --sui-change: #d0bcff;
   --sui-on-change: #3b0091;
 
+  /* ---- Profit and loss bar ---- */
+  /* ProfitLossBar. Dark keeps the owner's design; light takes the theme's own success and danger. */
+  --sui-pnl-bar: #3a4456;
+  --sui-pnl-profit: #2f8f55;
+  --sui-pnl-on-profit: #ffffff;
+  --sui-pnl-loss: #ff8b7b;
+  --sui-pnl-on-loss: #0b111b;
+
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */
   --sui-cb-danger: #ffb690;
