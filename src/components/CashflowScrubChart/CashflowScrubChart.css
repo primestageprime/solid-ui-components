@@ -391,6 +391,12 @@
   opacity: 1;
 }
 
+/* A context line follows its own thickness: a thin line stays thin when lit. At
+   the default thickness this is the same 3px. */
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--highlighted[data-tone="context"] {
+  stroke-width: calc(var(--sui-chart-context-line, 1.6) * 1px + 1.4px);
+}
+
 /* A highlighted BAND takes no rule at all, and that is the difference between
    a band and a line. The line is the SUBJECT of the highlight: the reader
    points at a label to ask which line it names, so the line must come forward

@@ -28,7 +28,7 @@ const looksIn = (tone: CashflowLineTone, primary: string): LineStroke => {
       return {
         stroke:
           "var(--sui-outline, var(--sui-text-muted, rgba(255, 255, 255, 0.45)))",
-        "stroke-width": "1.6",
+        "stroke-width": "var(--sui-chart-context-line, 1.6)",
         "stroke-dasharray": "var(--sui-chart-context-dash, 5 4)",
       };
     case "edge":
