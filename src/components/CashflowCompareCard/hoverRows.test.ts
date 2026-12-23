@@ -15,7 +15,7 @@ const pair = drawComparison({ kind: "pair", primary: A, secondary: B }).lines;
 const idsOf = (day: number) => hoverRows(pair, [], day).map((row) => row.id);
 
 describe("hoverRows", () => {
-  it("lists the line that leads first, with its balance on the day", () => {
+  it("lists the highest balance first", () => {
     const rows = hoverRows(pair, [], 1);
     expect(rows.map((r) => [r.name, r.balanceCents])).toEqual([
       ["Plan b", 400_00],
@@ -29,12 +29,12 @@ describe("hoverRows", () => {
     expect(idsOf(3)).toEqual([]);
   });
 
-  it("puts the levels last, and only those that were given", () => {
+  it("puts each level that was given at its place among the balances", () => {
     const levels = levelsOf({ floorCents: 0, goalCents: 900_00 });
     expect(hoverRows(pair, levels, 0).map((r) => [r.name, r.balanceCents])).toEqual([
+      ["Cash goal", 900_00],
       ["Plan b", 500_00],
       ["Plan a", 100_00],
-      ["Cash goal", 900_00],
       ["Cash floor", 0],
     ]);
   });
@@ -48,7 +48,8 @@ describe("hoverRows", () => {
     const rangesOf = (shown: Parameters<typeof drawComparison>[0], day: number) =>
       hoverRows(drawComparison(shown).lines, [], day).map((r) => r.rangeCents);
     const one = { kind: "one", line: ranged, others: [B] } as const;
-    expect(rangesOf(one, 0)).toEqual([range, null]);
+    // Plan b has the higher balance, so its row is first.
+    expect(rangesOf(one, 0)).toEqual([null, range]);
     expect(rangesOf(one, 1)).toEqual([null, null]);
     // The line has no balance on day 3, so its range is not drawn either.
     expect(rangesOf(one, 3)).toEqual([]);

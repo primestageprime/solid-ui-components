@@ -1003,7 +1003,11 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             anchorY={ctx.plotTop}
             class="sui-cashflow-scrub-chart__hover-tooltip"
           >
-            {props.renderHoverTooltip!(ctx.cells[idx], idx)}
+            {props.renderHoverTooltip!(ctx.cells[idx], idx, {
+              heightPx: ctx.height - ctx.plotTop,
+              pointerY: ctx.liveHoverY,
+              yOf: ctx.yToPlot,
+            })}
           </ScrubChartTooltip>
         </Show>
       </>

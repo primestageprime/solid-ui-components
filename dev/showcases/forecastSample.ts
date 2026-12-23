@@ -84,3 +84,42 @@ export const withRange = (line: ForecastLine): ForecastLine => ({
 export const GOAL_CENTS = 16_000_000;
 export const STARTING_CENTS = 9_000_000;
 export const FLOOR_CENTS = 3_000_000;
+
+const MANY_NAMES = [
+  "Hire in spring",
+  "Hire in autumn",
+  "Raise prices",
+  "Hold prices",
+  "New van",
+  "Lease the van",
+  "Two shifts",
+  "One shift",
+  "Bigger kitchen",
+  "Online orders",
+  "Pay the loan early",
+  "Longer loan",
+  "Fewer suppliers",
+  "Bulk buying",
+  "Winter closing",
+  "Open on Sundays",
+  "Market stall",
+  "Gift cards",
+  "Solar roof",
+  "Move the office",
+] as const;
+
+/** Up to 20 lines that cross: each has its own drift and its own wave. */
+export const manyLines = (
+  count: number,
+): readonly [ForecastLine, ...ForecastLine[]] => {
+  const [first, ...rest] = MANY_NAMES.slice(0, count).map(
+    (name, k): ForecastLine => ({
+      id: `many-${k}`,
+      name,
+      balancesCents: balances(8_000_000 + k * 300_000, ((k * 7) % 20) * 2_500 - 20_000).map(
+        (cents, i) => cents + Math.round(Math.sin(i / 25 + k) * 1_500_000),
+      ),
+    }),
+  );
+  return [first, ...rest];
+};

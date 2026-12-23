@@ -20,6 +20,7 @@ import {
   QUIET,
   SHOP,
   STARTING_CENTS,
+  manyLines,
   withRange,
 } from "./forecastSample";
 
@@ -34,6 +35,7 @@ const ONE: ComparedLines = {
   line: withRange(BUSY),
   others: [BASELINE],
 };
+const [TEN_FIRST, ...TEN_REST] = manyLines(10);
 const [BUSY_COLOR, QUIET_COLOR] = FORECASTS;
 
 const DEMOS: readonly Demo[] = [
@@ -61,7 +63,7 @@ const DEMOS: readonly Demo[] = [
   {
     id: "levels",
     title: "Every level on",
-    note: "A cash goal, the starting balance and the cash floor. The hover card lists them last.",
+    note: "A cash goal, the starting balance and the cash floor. Each has its name at the right edge, and its place in the hover card.",
     shown: ONE,
     goalCents: GOAL_CENTS,
     startingBalanceCents: STARTING_CENTS,
@@ -76,6 +78,24 @@ const DEMOS: readonly Demo[] = [
       line: withRange(BUSY_COLOR),
       others: [QUIET_COLOR, BASELINE],
     },
+    floorCents: FLOOR_CENTS,
+  },
+  {
+    id: "ten",
+    title: "Ten lines that cross",
+    note: "The hover card puts the highest balance first. When the rows don't fit, it keeps the line nearest the pointer, the levels and the lines next to it.",
+    shown: { kind: "one", line: withRange(TEN_FIRST), others: TEN_REST },
+    goalCents: GOAL_CENTS,
+    startingBalanceCents: STARTING_CENTS,
+    floorCents: FLOOR_CENTS,
+  },
+  {
+    id: "twenty",
+    title: "Twenty lines that cross",
+    note: "The hover card ends with how many it leaves out. Move the pointer up and down to read the others.",
+    shown: { kind: "all", lines: manyLines(20) },
+    goalCents: GOAL_CENTS,
+    startingBalanceCents: STARTING_CENTS,
     floorCents: FLOOR_CENTS,
   },
 ];

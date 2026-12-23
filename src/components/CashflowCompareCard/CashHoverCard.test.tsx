@@ -50,6 +50,8 @@ describe("CashHoverCard", () => {
       <CashHoverCard
         day={DAYS[2].start}
         rows={hoverRows([], levelsOf({ floorCents: 3_000_000 }), 2)}
+        room={{ heightPx: 300, pointerY: () => null, yOf: () => 0 }}
+        widest={{ names: [], amount: "", range: null }}
       />
     ));
     expect(container.textContent).toBe("2026-05-03Cash floor$30,000");
@@ -132,10 +134,25 @@ describe("the hover card on CashflowCompareCard", () => {
     }
   });
 
-  it("puts the levels last", () => {
-    const text = cardOf(hovered({ kind: "one", line: A, others: [B] }))?.textContent;
-    expect(text).toMatch(
-      /^2026-05-\d\dPlan a\$[\d,]+Plan b−\$[\d,]+Cash goal\$90,000Starting balance\$10,000Cash floor\$5,000$/,
+  it("puts the highest balance first, the levels among the lines", () => {
+    const rows = cardOf(
+      hovered({ kind: "one", line: A, others: [B] }),
+    )?.querySelectorAll("[data-hover-row]");
+    const cents = [...(rows ?? [])].map((row) =>
+      Number(row.textContent?.replace("−", "-").replace(/[^\d-]/g, "")),
     );
+    expect(cents).toHaveLength(5);
+    expect(cents).toEqual([...cents].sort((a, b) => b - a));
+  });
+
+  it("leaves out the rows that do not fit, and says how many", () => {
+    const lines = Array.from({ length: 30 }, (_, i) => line(`${i}`, i * 1000));
+    const [first, ...rest] = lines;
+    const card = cardOf(hovered({ kind: "all", lines: [first, ...rest] }));
+    const shown = card?.querySelectorAll("[data-hover-row]").length ?? 0;
+    expect(shown).toBeGreaterThan(3);
+    expect(card?.textContent).toContain(`and ${33 - shown} more`);
+    for (const level of ["goal", "opening", "floor"])
+      expect(card?.querySelector(`[data-hover-row="level:${level}"]`)).not.toBeNull();
   });
 });

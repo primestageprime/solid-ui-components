@@ -635,6 +635,24 @@ export interface CashflowScrubChartProps {
    * Tooltip body for the hovered day. Receives the hovered `cell` and its
    * `index`; return the rows to display. The card chrome + positioning are
    * owned by the chart. When absent, the crosshair + dots draw with no card.
+   * `room` says how tall the card can be and which line the pointer is near,
+   * for a body that must choose its rows.
    */
-  renderHoverTooltip?: (cell: CashflowCell, index: number) => JSX.Element;
+  renderHoverTooltip?: (
+    cell: CashflowCell,
+    index: number,
+    room: HoverTooltipRoom,
+  ) => JSX.Element;
+}
+
+/** The room a hover tooltip has, and the pointer beside it. All y values are px
+ *  from the chart's top. */
+export interface HoverTooltipRoom {
+  /** The tallest the card can be, its border and padding included, before it
+   *  runs past the chart's bottom. */
+  readonly heightPx: number;
+  /** The pointer's y. Reactive: it follows the pointer within one day. */
+  readonly pointerY: () => number | null;
+  /** The y at which the chart draws a balance. */
+  readonly yOf: (cents: number) => number;
 }
