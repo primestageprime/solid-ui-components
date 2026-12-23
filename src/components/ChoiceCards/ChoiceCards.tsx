@@ -9,14 +9,15 @@
 //
 //   ─────────── Price · pick one ───────────
 //   ┌──────────────────────┐ ┌──────────────────────┐
-//   │ $24 a seat      ✎ ↗ │ │ $29 a seat      ✎ ↗ │
+//   │ $24 a seat    ✎ 🗑 ↗ │ │ $29 a seat    ✎ 🗑 ↗ │
 //   │ License · from May 1 │ │ License · from May 1 │
 //   │              +$4k/mo │ │              +$9k/mo │
 //   └──────────────────────┘ └──────────────────────┘
 //
 // A press puts a card in or takes it out. A drag carries it to a place that
-// takes it (`createDragTransfer`). The pencil edits it and the arrow opens the
-// page it comes from. Neither button presses the card.
+// takes it (`createDragTransfer`). The pencil edits it, the trash can deletes it
+// (or a minus takes it out), and the arrow opens the page it comes from. No
+// button presses the card.
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
@@ -26,26 +27,21 @@ import { EntityCard } from "../EntityCard";
 import { LabeledDivider } from "../LabeledDivider";
 import { HugClusterRow, LooseFillCardGrid, NarrowStack } from "../Layout";
 import { TooltipIconButton } from "../TooltipIconButton";
-
-/** One icon button on a card or a row. */
-export interface ItemAction {
-  /** What it does, as its hover text and its name. When the action is
-   *  `disabled`, say why. */
-  readonly label: string;
-  readonly onClick: () => void;
-  readonly disabled?: boolean;
-}
+import type { ItemAction } from "./itemAction";
+import { type ItemRemove, RemoveButton } from "./itemRemove";
 
 export interface Choice {
   readonly id: string;
   readonly name: string;
   /** Where it comes from and when it starts: "License · from May 1". */
   readonly source: string;
-  /** What it changes: "+$4k/mo". */
-  readonly effect: string;
+  /** What it changes: "+$4k/mo". Leave it out when there is no figure for the
+   *  choice on its own. */
+  readonly effect?: string;
   /** It is in the thing the reader builds. */
   readonly selected: boolean;
   readonly edit?: ItemAction;
+  readonly remove?: ItemRemove;
   /** Opens the page the choice comes from. */
   readonly open?: ItemAction;
   /** `drag.source(choice, choice.name)`, with `drag` from
@@ -71,6 +67,9 @@ const Buttons: Component<{ choice: Choice }> = (props) => (
   <HugClusterRow onClick={(e: MouseEvent) => e.stopPropagation()}>
     <Show when={props.choice.edit}>
       {(edit) => <TooltipIconButton icon="edit" {...edit()} />}
+    </Show>
+    <Show when={props.choice.remove}>
+      {(remove) => <RemoveButton remove={remove()} />}
     </Show>
     <Show when={props.choice.open}>
       {(open) => <TooltipIconButton icon="arrow-up-right" {...open()} />}

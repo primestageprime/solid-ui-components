@@ -4,5 +4,6 @@ export type {
   Choice,
   ChoiceCardsProps,
   ChoiceGroup,
-  ItemAction,
 } from "./ChoiceCards";
+export type { ItemAction } from "./itemAction";
+export type { ItemRemove } from "./itemRemove";
