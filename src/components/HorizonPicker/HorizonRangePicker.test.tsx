@@ -6,15 +6,15 @@ import { type HorizonDays, HorizonRangePicker, createHorizonRangePicker } from "
 const day = (iso: string): Date => new Date(`${iso}T00:00:00.000Z`);
 const START = day("2027-01-01");
 const CASES: readonly (readonly [HorizonDays, string])[] = [
-  [91, "Jan 1 – Apr 1 ’27"],
-  [182, "Jan 1 – Jul 1 ’27"],
-  [365, "Jan–Dec 2027"],
-  [730, "Jan 1 ’27 – Dec 30 ’28"],
+  [91, "2027-01-01 – 2027-04-01"],
+  [182, "2027-01-01 – 2027-07-01"],
+  [365, "2027-01-01 – 2027-12-31"],
+  [730, "2027-01-01 – 2028-12-30"],
 ];
 
 const texts = (root: Element, selector: string): (string | null)[] =>
   [...root.querySelectorAll(selector)].map((n) => n.textContent);
-/** The dates a reader sees: the short text outside every reserved copy. */
+/** The dates a reader sees: the text outside every reserved copy. */
 const shownDates = (root: Element) =>
   [...root.querySelectorAll(".sui-reserved-width span[aria-hidden]:not([inert])")]
     .filter((n) => !n.closest("[inert]"))
@@ -64,7 +64,7 @@ describe("HorizonRangePicker", () => {
     const reserved = () => texts(container, "[inert] span[aria-hidden]");
     expect(new Set(reserved())).toEqual(new Set(CASES.map(([, text]) => text)));
     setStart(day("2027-02-01"));
-    expect(reserved()).toContain("Feb 1 ’27 – Jan 30 ’29");
+    expect(reserved()).toContain("2027-02-01 – 2029-01-30");
   });
 
   it("emits the chosen horizon in days", () => {
@@ -83,7 +83,7 @@ describe("HorizonRangePicker", () => {
     ));
     expect(spokenDates(container)).toEqual(["January 1, 2027 to December 31, 2027"]);
     fireEvent.click(getByRole("radio", { name: "3m" }));
-    expect(shownDates(container)).toEqual(["Jan 1 – Apr 1 ’27"]);
+    expect(shownDates(container)).toEqual(["2027-01-01 – 2027-04-01"]);
     expect(spokenDates(container)).toEqual(["January 1, 2027 to April 1, 2027"]);
   });
 
@@ -106,7 +106,7 @@ describe("HorizonRangePicker", () => {
       <WeekPicker start={day("2027-01-05")} value={7} onChange={() => {}} />
     ));
     expect(getAllByRole("radio").map((r) => r.textContent)).toEqual(["1w", "2w"]);
-    expect(shownDates(container)).toEqual(["Jan 5–11 ’27"]);
+    expect(shownDates(container)).toEqual(["2027-01-05 – 2027-01-11"]);
   });
 });
 
@@ -134,12 +134,12 @@ describe("HorizonRangePicker's four forms", () => {
     expect(screen.queryByText("Horizon") !== null).toBe(caption);
     screen.getByRole("radiogroup", { name: "Horizon" });
     expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(LENGTHS);
-    expect(shownDates(container)).toEqual(["Jan–Dec 2027"]);
+    expect(shownDates(container)).toEqual(["2027-01-01 – 2027-12-31"]);
   });
 
   it.each([
-    [599, "small", "1y · Jan–Dec 2027", DATED],
-    [380, "small", "1y · Jan–Dec 2027", DATED],
+    [599, "small", "1y · 2027-01-01 – 2027-12-31", DATED],
+    [380, "small", "1y · 2027-01-01 – 2027-12-31", DATED],
     [379, "extra small", "1y", LENGTHS],
     [320, "extra small", "1y", LENGTHS],
   ] as const)("at %ipx is %s: one drop-down that shows %s", async (width, _, text, options) => {
@@ -151,7 +151,7 @@ describe("HorizonRangePicker's four forms", () => {
     expect(screen.queryByRole("radiogroup")).toBeNull();
     expect(container.querySelector(".sui-reserved-width")).toBeNull();
     expect(document.body.textContent).not.toContain("Horizon");
-    if (text === "1y") expect(document.body.textContent).not.toMatch(/Jan|’2/);
+    if (text === "1y") expect(document.body.textContent).not.toMatch(/202\d-/);
     expect(shown()).toBe(text);
     await open();
     expect(rows()).toEqual(options);
@@ -163,9 +163,9 @@ describe("HorizonRangePicker's four forms", () => {
     mockScreen(390);
     const [start, setStart] = createSignal(day("2027-05-12"));
     render(() => <HorizonRangePicker start={start()} value={365} onChange={() => {}} />);
-    expect(shown()).toBe("1y · May 12 ’27 – May 10 ’28");
+    expect(shown()).toBe("1y · 2027-05-12 – 2028-05-10");
     await open();
-    expect(rows()[0]).toBe("3m · May 12 – Aug 10 ’27");
+    expect(rows()[0]).toBe("3m · 2027-05-12 – 2027-08-10");
     setStart(new Date("not a date"));
     expect(shown()).toBe("1y · —");
     expect(rows()).toEqual(LENGTHS.map((length) => `${length} · —`));
@@ -188,7 +188,7 @@ describe("HorizonRangePicker's four forms", () => {
     expect(document.activeElement).toBe(picked);
     expect(onHoverChange.mock.calls).toEqual([[true]]);
     setWidth(390);
-    expect(shown()).toBe("1y · Jan–Dec 2027");
+    expect(shown()).toBe("1y · 2027-01-01 – 2027-12-31");
     expect(onHoverChange.mock.calls).toEqual([[true], [false]]);
     setWidth(360);
     expect(shown()).toBe("1y");

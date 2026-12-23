@@ -1,1 +1,2 @@
 - `ShortDateRange`: a range of calendar days on one short line: "Jan–Dec 2027", "Jan 1 – Apr 1 ’27". It takes `start` and `end`, both inclusive, and reads them in UTC, so the days are the same in every time zone. A screen reader gets the full dates.
+- `IsoDateRange`: the same range as two full dates, "2026-12-22 – 2027-12-21".
