@@ -18,6 +18,10 @@ const line = (id: string, cents: number): ForecastLine => ({
   balancesCents: DAYS.map((_, i) => cents * (i + 1)),
 });
 const [A, B] = [line("a", 1_234_500), line("b", -2_000_000)];
+const [TEAL, PLUM] = [
+  { ...A, color: "teal" },
+  { ...B, color: "plum" },
+];
 
 /** The chart with the pointer over the middle of it. */
 const hovered = (shown: ComparedLines): HTMLElement => {
@@ -64,6 +68,7 @@ describe("the hover card on CashflowCompareCard", () => {
     { kind: "all", lines: [A, B] },
     { kind: "one", line: A, others: [B] },
     { kind: "pair", primary: A, secondary: B },
+    { kind: "pair", primary: TEAL, secondary: PLUM },
   ])("draws each swatch as its line is drawn ($kind)", (shown) => {
     const root = hovered(shown);
     const rows = [...(cardOf(root)?.querySelectorAll("[data-hover-row]") ?? [])];

@@ -398,6 +398,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         id: s.id,
         class: s.class,
         tone: s.tone,
+        color: s.color,
         over: s.layer === "over",
         segments: buildLineSegments(
           ctx.cells,
@@ -442,7 +443,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // rules keep their double-class selectors and still win, which
                 // is what keeps a highlighted line at full strength.
                 fill="none"
-                {...lineStrokeOf(series.tone, SERIES_STROKE)}
+                {...lineStrokeOf(series.tone, SERIES_STROKE, series.color)}
               />
             )}
           </For>
@@ -562,8 +563,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                     "sui-cashflow-scrub-chart__band",
                     `series:${s.id}`,
                   )}`}
-                  positiveFill={bandFillsOf(fill.tone, hatchId).positive}
-                  negativeFill={bandFillsOf(fill.tone, hatchId).negative}
+                  positiveFill={bandFillsOf(fill.tone, hatchId, s.color).positive}
+                  negativeFill={bandFillsOf(fill.tone, hatchId, s.color).negative}
                 />
               );
             }}
@@ -588,7 +589,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             // Presentation attributes, so `lineClass` wins on a plain single
             // class whatever the stylesheet order — see the series line above.
             fill="none"
-            {...lineStrokeOf(props.lineTone, PRIMARY_STROKE)}
+            {...lineStrokeOf(props.lineTone, PRIMARY_STROKE, props.lineColor)}
           />
           {/* `layer: "over"` series paint last so a dashed line laid exactly
               over the solid primary stays visible instead of being buried. */}

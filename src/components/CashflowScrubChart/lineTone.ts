@@ -15,12 +15,11 @@ const PRIMARY = "var(--sui-primary, var(--sui-accent, rgba(0, 168, 204, 1)))";
 
 const POSITIVE = "var(--sui-cashflow-positive, var(--sui-success, rgba(0, 200, 120, 1)))";
 
-/** The stroke of a line in `tone`. */
-export const toneStrokeOf = (tone: CashflowLineTone): LineStroke => {
+const looksIn = (tone: CashflowLineTone, primary: string): LineStroke => {
   switch (tone) {
     case "focus":
       return {
-        stroke: PRIMARY,
+        stroke: primary,
         "stroke-width": "var(--sui-chart-focus-line, 2.6)",
         "stroke-dasharray": "var(--sui-chart-focus-dash, none)",
         "stroke-linecap": "round",
@@ -34,7 +33,7 @@ export const toneStrokeOf = (tone: CashflowLineTone): LineStroke => {
       };
     case "edge":
       return {
-        stroke: `color-mix(in srgb, ${PRIMARY} 45%, transparent)`,
+        stroke: `color-mix(in srgb, ${primary} 45%, transparent)`,
         "stroke-width": "1",
       };
     case "floor":
@@ -59,14 +58,32 @@ export const toneStrokeOf = (tone: CashflowLineTone): LineStroke => {
   }
 };
 
+/** The stroke of a line in `tone`. A line with its own `color` takes that in
+ *  place of the tone's, and keeps the tone's width and dash. */
+export const toneStrokeOf = (
+  tone: CashflowLineTone,
+  color?: string,
+): LineStroke => {
+  const look = looksIn(tone, color ?? PRIMARY);
+  // An edge is a fainter mix of its line's colour, which `looksIn` makes.
+  return color === undefined || tone === "edge"
+    ? look
+    : { ...look, stroke: color };
+};
+
 /** The stroke of a line in `tone`, or `fallback` (the chart's own default) with none. */
 export const lineStrokeOf = (
   tone: CashflowLineTone | undefined,
   fallback: LineStroke,
-): LineStroke => (tone === undefined ? fallback : toneStrokeOf(tone));
+  color?: string,
+): LineStroke =>
+  tone === undefined
+    ? { ...fallback, stroke: color ?? fallback.stroke }
+    : toneStrokeOf(tone, color);
 
-/** A focus band's wash: the primary at a sixth. */
-export const FOCUS_BAND_FILL = `color-mix(in srgb, ${PRIMARY} 16%, transparent)`;
+/** A focus band's wash: its line's colour, else the primary, at a sixth. */
+const focusBandFill = (color: string = PRIMARY): string =>
+  `color-mix(in srgb, ${color} 16%, transparent)`;
 
 /** A gap's two fills: solid where the series is above, and stripes in the given
  *  colour (`HatchPattern`) where it is below. */
@@ -79,10 +96,11 @@ export const GAP_BELOW_COLOR =
 export const bandFillsOf = (
   tone: CashflowSeriesFill["tone"],
   hatchId: string,
+  color?: string,
 ): { readonly positive: string; readonly negative: string } => {
   switch (tone) {
     case "focus":
-      return { positive: FOCUS_BAND_FILL, negative: FOCUS_BAND_FILL };
+      return { positive: focusBandFill(color), negative: focusBandFill(color) };
     case "gap":
       return { positive: GAP_ABOVE_FILL, negative: `url(#${hatchId})` };
     default:
