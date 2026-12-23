@@ -66,6 +66,12 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       props.days,
     );
   });
+  // A line can stop before the last day. The chart draws its own line from
+  // these, so it stops there too, and does not fall to $0.
+  const mainCells = createMemo(() => {
+    const all = cells();
+    return all.slice(0, drawn().main.balancesCents.length);
+  });
   const series = createMemo(() =>
     props.floorCents === undefined
       ? drawn().beside
@@ -82,6 +88,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       subject={drawn().subject}
       datasetId={drawn().key}
       cells={cells()}
+      balanceLineCells={mainCells()}
       balanceSeries={series()}
       lineTone={drawn().mainTone}
       lineLabel={drawn().main.name}
