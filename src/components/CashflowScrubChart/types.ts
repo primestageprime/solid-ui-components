@@ -77,9 +77,17 @@ export type CashflowLabelZone = LabelZone;
  *   the theme's context dash (`--sui-chart-context-dash`).
  * - `"edge"`: a range edge (P10, P90): primary, thin and faint.
  * - `"floor"`: a level not to cross (a cash floor): the error colour, dotted.
+ * - `"opening"`: the cash at the start: a quiet green, long dashes.
+ * - `"goal"`: a level to reach (a cash goal): green, dotted.
  * A consumer class still wins over a tone (presentation attributes).
  */
-export type CashflowLineTone = "focus" | "context" | "edge" | "floor";
+export type CashflowLineTone =
+  | "focus"
+  | "context"
+  | "edge"
+  | "floor"
+  | "opening"
+  | "goal";
 
 export interface CashflowSeriesFill {
   /** Reference line the deviation is measured against. Defaults to the primary

@@ -13,11 +13,10 @@ export interface LineStroke {
 
 const PRIMARY = "var(--sui-primary, var(--sui-accent, rgba(0, 168, 204, 1)))";
 
-/** The stroke of a line in `tone`, or `fallback` (the chart's own default) with none. */
-export const lineStrokeOf = (
-  tone: CashflowLineTone | undefined,
-  fallback: LineStroke,
-): LineStroke => {
+const POSITIVE = "var(--sui-cashflow-positive, var(--sui-success, rgba(0, 200, 120, 1)))";
+
+/** The stroke of a line in `tone`. */
+export const toneStrokeOf = (tone: CashflowLineTone): LineStroke => {
   switch (tone) {
     case "focus":
       return {
@@ -45,10 +44,26 @@ export const lineStrokeOf = (
         "stroke-dasharray": "1.5 3.5",
         "stroke-linecap": "round",
       };
-    default:
-      return fallback;
+    case "opening":
+      return {
+        stroke: `color-mix(in srgb, ${POSITIVE} 55%, var(--sui-text-muted, rgba(255, 255, 255, 0.45)))`,
+        "stroke-width": "1.2",
+        "stroke-dasharray": "10 4",
+      };
+    case "goal":
+      return {
+        stroke: POSITIVE,
+        "stroke-width": "1.5",
+        "stroke-dasharray": "2 4",
+      };
   }
 };
+
+/** The stroke of a line in `tone`, or `fallback` (the chart's own default) with none. */
+export const lineStrokeOf = (
+  tone: CashflowLineTone | undefined,
+  fallback: LineStroke,
+): LineStroke => (tone === undefined ? fallback : toneStrokeOf(tone));
 
 /** A focus band's wash: the primary at a sixth. */
 export const FOCUS_BAND_FILL = `color-mix(in srgb, ${PRIMARY} 16%, transparent)`;
