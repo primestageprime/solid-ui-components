@@ -1,0 +1,49 @@
+/* ============================================
+   A pane and its rail on a phone: FillPaneRailGrid in a ProportionalStack.
+   ============================================
+   Wide:   [ pane (charts) | rail 292px ]     Below 600px:   [ pane ]
+           [ the stack's other items    ]                    [ rail ]
+                                                             [ the other items ]
+
+   A 292px rail leaves a chart about 50px of a phone. So below 600px the rail
+   goes under the pane. Three stacked cards do not fit one screen, so the stack
+   no longer shares out the height: each item states its own and the page
+   scrolls. The two charts of a split StackedChartFrame are both as wide as the
+   pane, so they keep one time scale.
+
+   `!important` stands only where the wide layout is an inline style (tracks and
+   weights are data). At 600px and wider this file has no rule. */
+@media (max-width: 599.98px) {
+  .proportional-item:has(> .sui-pane-rail) {
+    --sui-phone-pane-height: 320px;
+    /* The rail: a gauge card with a metric above it and one below. */
+    --sui-phone-rail-height: 420px;
+    min-height: calc(var(--sui-phone-pane-height) + 8px + var(--sui-phone-rail-height));
+  }
+  /* Two charts, one above the other: 336px and 296px. */
+  .proportional-item:has(> .sui-pane-rail [data-stacked-split]) {
+    --sui-phone-pane-height: 640px;
+  }
+  .proportional-item > .sui-pane-rail {
+    /* biome-ignore lint/complexity/noImportantStyles: the wide tracks are an inline style. */
+    grid-template-columns: minmax(0, 1fr) !important;
+    /* biome-ignore lint/complexity/noImportantStyles: the wide tracks are an inline style. */
+    grid-template-rows: var(--sui-phone-pane-height) var(--sui-phone-rail-height) !important;
+  }
+  .sui-pane-rail [data-stacked-split] > [data-stacked-card]:not([data-stacked-minimized]) {
+    /* biome-ignore lint/complexity/noImportantStyles: a card's weight is an inline style. */
+    min-height: 296px !important;
+  }
+
+  /* The stack is as tall as its items. */
+  .proportional-stack--column:has(> .proportional-item > .sui-pane-rail) {
+    height: auto;
+    flex: none;
+  }
+  /* What is under the rail fills its item and scrolls in it, so the item needs a
+     height: most of a screen, so that a scroll shows it whole. */
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item {
+    height: max(420px, 100dvh - 260px);
+    min-height: max(420px, 100dvh - 260px);
+  }
+}

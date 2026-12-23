@@ -234,7 +234,7 @@ describe("Layout curried variants", () => {
       </FillPaneRailGrid>
     ));
     const el = container.firstElementChild as HTMLElement;
-    expect(el.className).toBe("grid grid--gap-sm");
+    expect(el.className).toBe("grid grid--gap-sm sui-pane-rail");
     expect(el.style.gridTemplateColumns).toBe(
       `minmax(0, 1fr) ${NATURAL_GAUGE_WIDTH}px`,
     );
