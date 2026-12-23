@@ -1,6 +1,7 @@
 // placeReadout — where a reading's labels and the hover card go, so that none
 // covers another. Pure: the caller measures the widths.
 import { find, map, some } from "../../fn";
+import type { LineExtent, LinesUnder } from "./linesUnder";
 import type { ReadoutLabel, Span } from "./readout";
 import { placeTooltipX } from "../Chart/tooltipPlacement";
 
@@ -159,24 +160,64 @@ export const placeCard = (
   return { left: pinned, side: pinned >= x ? "left" : "right" };
 };
 
+/** The least distance from a label to a line of the chart. */
+const OFF_LINE = 2;
+/** A label that moves further than this from one day to the next jumps. */
+const JUMP = 2 * STEP;
+/** To save a jump, a label can be this much further from where it wants to be
+ *  than the nearest free place is, and half as far again. */
+const HOLD = 6 * STEP;
+
+export interface LabelSurroundings {
+  readonly card?: Box | null;
+  /** The boxes that are there already, such as the names of the marked days. */
+  readonly taken?: readonly Box[];
+  /** The lines that a label keeps off. */
+  readonly lines?: LinesUnder;
+  /** Where the labels were for the day before, so that they stay near there. */
+  readonly before?: readonly PlacedLabel[];
+}
+
+/** The nearest free move from where a label wants to be. Where that is a jump from
+ *  `last`, the place of the day before, the label goes back by a short step a day.
+ *  With no free place that near, or none that is near enough to where it wants to
+ *  be, it jumps. */
+const steadyMove = (
+  isFree: (by: number) => boolean,
+  moves: readonly number[],
+  last: number | null,
+): number | undefined => {
+  const nearest = find(isFree, moves);
+  if (nearest === undefined || last === null) return nearest;
+  if (Math.abs(nearest - last) <= JUMP) return nearest;
+  const limit = Math.abs(nearest) * 1.5 + HOLD;
+  const near = find(
+    (by) =>
+      Math.abs(by - last) <= JUMP && Math.abs(by) <= limit && isFree(by),
+    moves,
+  );
+  return near ?? nearest;
+};
+
 /**
  * A place for each label. `widths` has one array for each line, with the width
  * of each of its labels. The first line's labels get the best places. A label
- * that would cover another, or that `card` would cover, moves up or down by the
- * least it can. `taken` has the boxes that are there already, such as the names of
- * the marked days. With no free place it can be under the card, but two labels
- * still keep clear of each other.
+ * moves up or down by the least it can to keep off the lines of the chart, the
+ * other labels, the boxes that are taken and the card. The nearest such place can
+ * be above the highest line or below the lowest. It does not jump from where it was
+ * the day before while a place there is free. With no free place it covers a
+ * line that is not selected, then a selected one, then it goes under the card.
+ * Two labels always keep clear of each other while the plot has room.
  */
 export const placeLabels = (
   spans: readonly Span[],
   widths: readonly (readonly number[])[],
   plot: PlotBox,
-  card: Box | null = null,
-  taken: readonly Box[] = [],
+  { card = null, taken = [], lines = () => [], before = [] }: LabelSurroundings = {},
 ): readonly PlacedLabel[] => {
   const placed: PlacedLabel[] = [];
   const boxes: Box[] = [...taken];
-  const shifts = map(
+  const moves = map(
     (_, k: number) => (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 2,
     Array.from({ length: Math.ceil(plot.bottom - plot.top) }),
   );
@@ -192,19 +233,46 @@ export const placeLabels = (
         width,
         height: LABEL_HEIGHT,
       });
-      const clearOf = (others: readonly Box[]) => (by: number) => {
-        const box = boxAt(rows[label.at] + by);
-        return (
-          box.top >= plot.top &&
-          box.top + box.height <= plot.bottom &&
-          !some((other: Box) => overlaps(box, other), others)
-        );
+      // A label has two places across, beside its line and past its end.
+      const seen = new Map<number, readonly LineExtent[]>();
+      const extentsAt = (left: number) => {
+        const known = seen.get(left);
+        if (known) return known;
+        const found = lines(left - OFF_LINE, left + width + OFF_LINE);
+        seen.set(left, found);
+        return found;
       };
-      const shift =
-        (card === null ? undefined : find(clearOf([...boxes, card]), shifts)) ??
-        find(clearOf(boxes), shifts) ??
-        0;
-      const y = rows[label.at] + shift;
+      const isOff =
+        (others: readonly Box[], keepsOff: (line: LineExtent) => boolean) =>
+        (by: number) => {
+          const box = boxAt(rows[label.at] + by);
+          const bottom = box.top + box.height;
+          return (
+            box.top >= plot.top &&
+            bottom <= plot.bottom &&
+            !some((other: Box) => overlaps(box, other), others) &&
+            !some(
+              (line: LineExtent) =>
+                keepsOff(line) &&
+                line.top < bottom + OFF_LINE &&
+                line.bottom > box.top - OFF_LINE,
+              extentsAt(box.left),
+            )
+          );
+        };
+      const withCard = card === null ? boxes : [...boxes, card];
+      const choices = [
+        isOff(withCard, () => true),
+        isOff(withCard, (line) => line.selected),
+        isOff(withCard, () => false),
+        isOff(boxes, () => false),
+      ];
+      const was = before[placed.length];
+      const last =
+        was?.label.at === label.at ? was.y - rows[label.at] : null;
+      let moved: number | undefined;
+      for (const isFree of choices) moved ??= steadyMove(isFree, moves, last);
+      const y = rows[label.at] + (moved ?? 0);
       const box = boxAt(y);
       boxes.push(box);
       placed.push({ label, left: box.left, y });

@@ -22,7 +22,14 @@ import {
 import { flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { MARK_GAP, type PlacedMark, boxesMeet } from "./dayMarks";
-import { type Box, type PlotBox, placeCard, placeLabels } from "./placeReadout";
+import type { LinesUnder } from "./linesUnder";
+import {
+  type Box,
+  type PlacedLabel,
+  type PlotBox,
+  placeCard,
+  placeLabels,
+} from "./placeReadout";
 import { Placed } from "./Placed";
 import { crispMiddle } from "./crispLine";
 import type { Readout, ReadoutLabel, Span } from "./readout";
@@ -33,6 +40,8 @@ export interface ReadoutMarksProps {
   plot: PlotBox;
   /** The days that have a name, such as today. */
   marks?: readonly PlacedMark[];
+  /** The lines of the chart, which the labels keep off. */
+  lines?: LinesUnder;
   /** The hover card, or undefined for none. */
   card?: JSX.Element;
 }
@@ -50,6 +59,11 @@ const crispDrop = (x: number): number =>
   crispSpan(x) - (SPAN_WIDTH - RULE_WIDTH) / 2;
 const crispRule = (at: number): number =>
   crispMiddle(at, RULE_WIDTH, window.devicePixelRatio);
+
+interface Placing {
+  readonly hovered: boolean;
+  readonly labels: readonly PlacedLabel[];
+}
 
 export function ReadoutMarks(props: ReadoutMarksProps) {
   let labelsEl: HTMLDivElement | undefined;
@@ -103,7 +117,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       ? { ...cardSize(), left: card().left, top: props.plot.top }
       : null,
   );
-  const placed = createMemo(() => {
+  const placing = createMemo((last: Placing | undefined): Placing => {
     const hovered = props.readout.day !== null;
     // On a hovered day the labels keep clear of the card. With no card they go
     // to the wider side.
@@ -113,14 +127,16 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       if (cardSize().width > 0) return { ...span, side: card().side };
       return { ...span, side: span.x > middle ? "left" : "right" };
     }, props.readout.spans);
-    return placeLabels(
-      sided,
-      widthsBySpan(),
-      props.plot,
-      cardBox(),
-      map((mark: PlacedMark) => mark.box, props.marks ?? []),
-    );
+    const labels = placeLabels(sided, widthsBySpan(), props.plot, {
+      card: cardBox(),
+      taken: map((mark: PlacedMark) => mark.box, props.marks ?? []),
+      lines: props.lines,
+      // The reading at rest is the same whatever was hovered before it.
+      before: hovered && last?.hovered ? last.labels : [],
+    });
+    return { hovered, labels };
   });
+  const placed = () => placing().labels;
   /** Whether the hover card is over a day's name. The name then fades, so that no
    *  part of it stands out past the card. */
   const isCovered = (mark: PlacedMark): boolean => {
