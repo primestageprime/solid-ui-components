@@ -19,6 +19,9 @@
 // TreeTable sorts SIBLINGS inside each parent, so a child never leaves its
 // parent. Parents sort by their own `sortValue`, i.e. their aggregates.
 //
+// The tree column holds names, so it reads in the body font, not in BaseTable's
+// row-index style (`firstColumn="label"`).
+//
 // A11y: a plain table, with the disclosure on a real <button aria-expanded>.
 // Not role="treegrid" — nothing here provides its arrow-key contract (the
 // same reasoning as NestedList's list-not-tree note in COMPONENTS.md).
@@ -292,6 +295,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
     <BaseTable
       data={rows()}
       columns={columns()}
+      firstColumn="label"
       maxHeight={props.maxHeight}
       fill={props.fill}
       stickyHeader={props.stickyHeader}

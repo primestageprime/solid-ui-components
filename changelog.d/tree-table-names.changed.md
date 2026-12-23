@@ -1,0 +1,1 @@
+- `TreeTable`: names show in the body font and colour. They were small, muted and monospace, the style of a row index.

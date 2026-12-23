@@ -394,3 +394,15 @@ describe("TreeTable — add", () => {
     expect(getByText("No parts yet")).toBeTruthy();
   });
 });
+
+it("TreeTable sets its names in the body font, not as row indexes", () => {
+  const { container } = render(() => (
+    <TreeTable
+      {...base}
+      data={DATA}
+      expanded={new Set<string>()}
+      onToggle={() => {}}
+    />
+  ));
+  expect(container.querySelector(".hud-table--label-first")).not.toBeNull();
+});
