@@ -291,7 +291,7 @@
 }
 
 .sui-cashflow-scrub-chart__hover-rule {
-  stroke: var(--sui-text, #fff);
+  stroke: var(--sui-text-primary, #fff);
   stroke-width: 1;
   opacity: 0.45;
 }
