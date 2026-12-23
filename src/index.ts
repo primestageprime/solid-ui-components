@@ -459,6 +459,7 @@ export * from "./components/Picker";
 export * from "./components/ShortDateRange";
 export * from "./components/ListHeader";
 export * from "./components/AlsoHere";
+export * from "./components/AssemblyTree";
 export * from "./components/OutcomeCards";
 export * from "./components/ChoiceCards";
 export * from "./components/CashflowCompareCard";

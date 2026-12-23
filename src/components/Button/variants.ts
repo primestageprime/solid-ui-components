@@ -157,6 +157,14 @@ export const RowNameButton: Component<ButtonDataProps> = createButton({
   casing: "normal",
 });
 
+// Name button — a name in a row or a tree that selects what it names. As
+// `RowNameButton`, but only as wide as its text, so that the rest of the row
+// keeps its own click. First use: AssemblyTree.
+export const NameButton: Component<ButtonDataProps> = createButton({
+  variant: "plain-label",
+  casing: "normal",
+});
+
 // Round disclosure button — a tinted circle that opens a row: 24px, and 32px on
 // a touch screen (Button.css). Give it one `chevron-right` Icon
 // (`variant="solid"`, the bold one), an "Open X" / "Close X" `aria-label` and
