@@ -76,5 +76,3 @@ export const money = (cents: number): string =>
   `${cents < 0 ? "−" : "+"}$${Math.abs(cents / 100).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 export const balance = (cents: number): string =>
   `$${(cents / 100).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-export const dateLabel = (d: Date): string =>
-  d.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

@@ -1,5 +1,6 @@
 // The Timeline regions at level 2-3: direct candidates where SUI has one,
 // Stubs where it does not. Each reads the one prototype store.
+import { dayText } from "../page-kit/dayText";
 import { type Component, createMemo } from "solid-js";
 import {
   type CashflowChartMarker,
@@ -17,7 +18,6 @@ import {
   SCENARIOS,
   type ScenarioId,
   balance,
-  dateLabel,
   fireIndices,
   firesOn,
   itemsIn,
@@ -111,7 +111,7 @@ export const DetailRegion: Component = () => {
       }
       actions={it() ? [{ kind: "click", label: "Clear", run: () => act.selectItem(null) }] : []}
       rows={(it() ? fireIndices(it()!) : []).map((k) => ({
-        label: dateLabel(cells()[k]!.start),
+        label: dayText(cells()[k]!.start),
         current: k === timeline().day,
         actions: [{ kind: "click" as const, label: "Go", run: () => act.focusDay(k) }],
       }))}
@@ -128,7 +128,7 @@ export const DayRegion: Component = () => {
     const inflow = fired.filter((i) => i.amountCents > 0).reduce((t, i) => t + i.amountCents, 0);
     const outflow = fired.filter((i) => i.amountCents < 0).reduce((t, i) => t + i.amountCents, 0);
     return [
-      ["Date", dateLabel(d)],
+      ["Date", dayText(d)],
       ["Day of month", String(d.getUTCDate())],
       ["Weekday", d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" })],
       ["In", money(inflow)],

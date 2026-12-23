@@ -6,6 +6,7 @@ import { ForecastingHeader } from "../../forecasting/header";
 import { DetailComposed, HorizonComposed, HorizonRange, ItemsComposed } from "../compositions";
 import { DayRegion, ScenarioPicker, TimelineChart } from "../regions";
 import type { Candidate } from "../../page-kit/constraints/needs";
+import { DATES_CHECKED } from "../../page-kit/dayText";
 import type { Id } from "./constraints";
 
 const Header: Component = () => <ForecastingHeader page="#timeline" />;
@@ -25,7 +26,8 @@ export const CANDIDATES: readonly Candidate<Id>[] = [
     covers: ["one day"],
     over: [],
     short: [],
-    breaks: [{ need: "dates", how: "writes the day as \"Fri, Jan 1, 2027\" (model.ts dateLabel), not YYYY-MM-DD" }],
+    breaks: [],
+    evidence: { dates: DATES_CHECKED },
     why: "One row per fact of the focused day: date, in, out, net, balance. The facts a rule clause read light up here.",
     demo: DayRegion,
   },
@@ -43,7 +45,8 @@ export const CANDIDATES: readonly Candidate<Id>[] = [
     covers: ["other days", "why"],
     over: [],
     short: [],
-    breaks: [{ need: "dates", how: "lists fire days as \"Fri, Jan 1, 2027\" (model.ts dateLabel), not YYYY-MM-DD" }],
+    breaks: [],
+    evidence: { dates: DATES_CHECKED },
     why: "The picked item's rule in plain words, its effect, and a table of every day it fires; click a date to jump there. Composed from SUI parts.",
     demo: DetailComposed,
   },

@@ -34,7 +34,8 @@ import {
   Tooltip,
   WrapRow,
 } from "../../src/index";
-import { BUCKETS, CELLS, ITEMS, type Item, SCENARIOS, dateLabel, fireIndices, firesOn, itemsIn, money } from "./model";
+import { dayText } from "../page-kit/dayText";
+import { BUCKETS, CELLS, ITEMS, type Item, SCENARIOS, fireIndices, firesOn, itemsIn, money } from "./model";
 import { act, timeline } from "./timelineStore";
 import { type Mode, loadGreyTheme } from "../page-kit/greyTheme";
 
@@ -135,7 +136,7 @@ export const ItemsComposed: Component = () => {
 export const DetailComposed: Component = () => {
   const item = () => ITEMS.find((i) => i.id === timeline().selected) ?? ITEMS[3]!;
   const rows = createMemo(() =>
-    fireIndices(item()).map((k) => ({ id: String(k), date: dateLabel(CELLS[timeline().scenario][k]!.start), amount: money(item().amountCents) })),
+    fireIndices(item()).map((k) => ({ id: String(k), date: dayText(CELLS[timeline().scenario][k]!.start), amount: money(item().amountCents) })),
   );
   return (
     <ScrollFillColumn style={{ padding: "8px" }}>

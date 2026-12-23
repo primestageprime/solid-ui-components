@@ -82,10 +82,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // A failed command's reason can be on either stream.
     return { status: r.status ?? 1, out: (r.status === 0 ? r.stdout : `${r.stdout}${r.stderr}`).trim() };
   };
-  // The constraints check runs only when the push touches the constraints, so
+  // The constraints check runs only when the push touches prototypes/, so
   // every other push gains no time (Adlai, 2026-12-23).
   const touchesConstraints = (base) =>
-    git(["diff", "--name-only", `${base}...HEAD`, "--", "prototypes/page-kit/constraints/"]).out !== "";
+    git(["diff", "--name-only", `${base}...HEAD`, "--", "prototypes/"]).out !== "";
   const constraints = (base) =>
     touchesConstraints(base)
       ? (spawnSync(process.execPath, ["prototypes/page-kit/constraints/check.mjs"], { cwd: root, stdio: "inherit" }).status ?? 1)
