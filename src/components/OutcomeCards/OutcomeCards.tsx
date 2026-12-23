@@ -43,15 +43,17 @@ import {
 import { TextLabel, WrapSublabel } from "../Text";
 import { TrendSparkline, trendOf } from "../TrendSparkline";
 import { cardMoney, cardMonthly } from "./cardMoney";
-import { type PairPlace, PairPlaceBadge } from "./pairPlace";
+import { PairPlaceBadge } from "./pairPlace";
+import { type OutcomePlace, isHeld, sideOf } from "./place";
 
 interface OutcomeBase {
   readonly id: string;
   readonly name: string;
   /** The colour that identifies it on the page (any CSS colour). */
   readonly color: string;
-  /** Its side of the comparison. `held` is false while it is only tried. */
-  readonly place?: { readonly side: PairPlace; readonly held: boolean };
+  /** Whether it is selected. `"selected"` is one of any number. A side is one of
+   *  a pair, and shows its badge; `held` is false while it is only tried. */
+  readonly place?: OutcomePlace;
   /** Lets the card take a drop: `drag.target({ takes, onDrop })`. */
   readonly drop?: DropTarget;
 }
@@ -155,7 +157,7 @@ const OutcomeCard: Component<{
       }
       status={
         <HugClusterRow>
-          <Show when={props.outcome.place}>
+          <Show when={sideOf(props.outcome.place)}>
             {(place) => (
               <PairPlaceBadge place={place().side} held={place().held} />
             )}
@@ -190,7 +192,7 @@ const OutcomeCard: Component<{
           {(f) => <>{cardMoney(f().balancesCents.at(-1) ?? 0)}</>}
         </Show>
       }
-      selected={props.outcome.place?.held === true}
+      selected={isHeld(props.outcome.place)}
       muted={props.muted}
       drop={props.outcome.drop}
       onClick={props.onPress}
@@ -199,8 +201,7 @@ const OutcomeCard: Component<{
 };
 
 export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
-  const comparing = () =>
-    some((o: Outcome) => o.place?.held === true, props.outcomes);
+  const comparing = () => some((o: Outcome) => isHeld(o.place), props.outcomes);
   return (
     <LooseCardGrid>
       {/* By id, so a card keeps the keyboard when the page passes a new list. */}
