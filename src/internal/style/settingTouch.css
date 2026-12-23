@@ -45,6 +45,16 @@
     inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) -4px;
   }
 
+  /* A link that is the row's control. A link in running text is as it was. */
+  [data-setting-row] .row > .link {
+    position: relative;
+  }
+  [data-setting-row] .row > .link::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) -4px;
+  }
+
   /* The switch and its word are two labels of one input. */
   [data-setting-row] .sui-toggle__label {
     padding-block: 12px;
