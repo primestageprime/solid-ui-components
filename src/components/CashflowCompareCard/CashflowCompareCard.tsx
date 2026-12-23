@@ -28,8 +28,15 @@ import type { CashflowCell } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
-import { type ComparedLines, chartLineId, drawComparison, scenarioOf } from "./comparedLines";
+import {
+  type ComparedLines,
+  chartLineId,
+  drawComparison,
+  isOutlined,
+  scenarioOf,
+} from "./comparedLines";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
+import { spreadOf } from "./spread";
 
 export interface CashflowCompareCardProps extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
@@ -101,6 +108,8 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       lineLabelPlacement="right"
       gutterNames={drawn().hiddenNames}
       lineLitColor={drawn().main.litColor}
+      lineOutlined={isOutlined(drawn().main)}
+      spreadCents={spreadOf(drawn().unselected)}
       // A reading compares every line, so a pointer near one fades no other. A
       // pointer on a name asks which line it is, and lights that line.
       emphasizeByNameOnly

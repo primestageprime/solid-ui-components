@@ -42,6 +42,7 @@ describe("lineStrokeOf", () => {
     const tones = [
       "focus",
       "context",
+      "faint",
       "edge",
       "floor",
       "opening",
@@ -57,8 +58,17 @@ describe("lineStrokeOf", () => {
 describe("a context line's thickness and dash", () => {
   it("come from tokens, with today's values as the fallback", () => {
     expect(lineStrokeOf("context", FALLBACK)).toMatchObject({
-      "stroke-width": "var(--sui-chart-context-line, 1.25)",
+      "stroke-width": "var(--sui-chart-context-line, 1.25px)",
       "stroke-dasharray": "var(--sui-chart-context-dash, 3 2)",
     });
+  });
+});
+
+describe("a faint line", () => {
+  it("is solid and at half strength, so that it is never read as a dashed one", () => {
+    const s = lineStrokeOf("faint", FALLBACK);
+    expect(s["stroke-dasharray"]).toBeUndefined();
+    expect(s["stroke-opacity"]).toBe("0.5");
+    expect(s["stroke-width"]).toBe("var(--sui-chart-faint-line, 1px)");
   });
 });

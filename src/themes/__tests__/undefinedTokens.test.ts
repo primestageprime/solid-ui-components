@@ -51,6 +51,7 @@ const OPTIONAL: readonly string[] = [
   "--sui-cashflow-marker",
   "--sui-cashflow-negative",
   "--sui-cashflow-positive",
+  "--sui-chart-faint-line",
   "--sui-chart-surface",
   "--sui-chart-title-color",
   "--sui-grouped-indent",

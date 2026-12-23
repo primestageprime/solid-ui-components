@@ -76,7 +76,9 @@ export type CashflowLabelZone = LabelZone;
  *   and dash (`--sui-chart-focus-line`, `--sui-chart-focus-dash`).
  * - `"context"`: the line it is read against (a baseline): the outline colour,
  *   thin and finely dashed (`--sui-chart-context-line`,
- *   `--sui-chart-context-dash`).
+ *   `--sui-chart-context-dash`). A dash always means "compared with".
+ * - `"faint"`: one of many lines behind the ones that matter: the outline
+ *   colour, solid, thin and at half strength (`--sui-chart-faint-line`).
  * - `"edge"`: a range edge (P10, P90): primary, thin and faint.
  * - `"floor"`: a level not to cross (a cash floor): the error colour, dotted.
  * - `"opening"`: the cash at the start: a quiet green, long dashes.
@@ -86,6 +88,7 @@ export type CashflowLabelZone = LabelZone;
 export type CashflowLineTone =
   | "focus"
   | "context"
+  | "faint"
   | "edge"
   | "floor"
   | "opening"
@@ -175,6 +178,9 @@ export interface CashflowBalanceSeries {
   /** The line's colour while it is emphasised, such as a grey line's own
    *  colour. Absent, it keeps the colour it has. */
   litColor?: string;
+  /** Draws an edge in the card's background colour around the line, so that it
+   *  stays separate from the lines it crosses. */
+  outlined?: boolean;
   /** When set, shade the variance between this series and a baseline line,
    *  green where this series is higher and red where lower. */
   fill?: CashflowSeriesFill;
@@ -566,6 +572,13 @@ export interface CashflowScrubChartProps {
   /** The running-balance line's colour while it is emphasised, such as a grey
    *  line's own colour. Absent, it keeps the colour it has. */
   lineLitColor?: string;
+  /** The running-balance line's edge, as a series' `outlined`. */
+  lineOutlined?: boolean;
+  /** A light neutral shade behind every line, from the lowest to the highest
+   *  value of each day, such as the span of all the lines. `null` breaks it. */
+  spreadCents?: (
+    index: number,
+  ) => { readonly low: number; readonly high: number } | null;
   /**
    * Label DRAWN on the chart for the PRIMARY running-balance line — the
    * counterpart of `CashflowBalanceSeries.label` for the line the chart draws

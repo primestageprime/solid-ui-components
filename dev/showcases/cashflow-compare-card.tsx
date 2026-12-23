@@ -38,9 +38,16 @@ const ONE: ComparedLines = {
 
 const DEMOS: readonly Demo[] = [
   {
+    id: "range",
+    title: "One line with its range, among many",
+    note: "Two shades: the selected line's own P10–P90 range takes its color, and the neutral one behind it runs from the lowest to the highest of the others.",
+    shown: { kind: "one", line: withRange(BUSY), others: manyForecasts(10) },
+    floorCents: FLOOR_CENTS,
+  },
+  {
     id: "one",
     title: "One line with its range, against the Baseline",
-    note: "The selected line is solid and bold, with its P10–P90 range. The Baseline is dashed and grey.",
+    note: "The selected line is solid and bold, with its P10–P90 range. The Baseline is faint and grey behind it.",
     shown: ONE,
     floorCents: FLOOR_CENTS,
   },

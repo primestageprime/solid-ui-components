@@ -36,7 +36,7 @@ describe("drawComparison", () => {
 
   it.each(["none", "all"] as const)("draws every line grey for %s", (kind) => {
     const drawn = drawComparison({ kind, lines: [RED, BLUE, TAN] });
-    expect(tonesOf(drawn)).toEqual(["context", "context", "context"]);
+    expect(tonesOf(drawn)).toEqual(["faint", "faint", "faint"]);
     expect(colorsOf(drawn)).toEqual([undefined, undefined, undefined]);
     expect(drawn.selected).toEqual([]);
   });
@@ -63,7 +63,7 @@ describe("drawComparison", () => {
   it("puts one line in front of the others", () => {
     const drawn = drawComparison({ kind: "one", line: B, others: [A, C] });
     expect(drawn.main.line.id).toBe("b");
-    expect(drawn.beside.map((s) => s.tone)).toEqual(["context", "context"]);
+    expect(drawn.beside.map((s) => s.tone)).toEqual(["faint", "faint"]);
   });
 
   const ranged: ForecastLine = {
@@ -76,7 +76,7 @@ describe("drawComparison", () => {
     expect(drawn.beside.map((s) => [s.id, s.tone, s.fill?.tone])).toEqual([
       ["b:low", "edge", undefined],
       ["b:high", "edge", "focus"],
-      ["a", "context", undefined],
+      ["a", "faint", undefined],
     ]);
   });
 

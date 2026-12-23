@@ -94,7 +94,13 @@ import { filter, join, map, pipe, some } from "../../fn";
 import { type LineAtDay, nearestLineAt } from "./lineAt";
 
 import { HatchPattern } from "../SvgMarks/HatchPattern";
-import { bandFillsOf, GAP_BELOW_COLOR, lineStrokeOf, type LineStroke } from "./lineTone";
+import {
+  bandFillsOf,
+  GAP_BELOW_COLOR,
+  lineStrokeOf,
+  type LineStroke,
+  SPREAD_FILL,
+} from "./lineTone";
 
 /** A series line's own default stroke (no tone). */
 const SERIES_STROKE: LineStroke = {
@@ -446,6 +452,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         tone: s.tone,
         color: s.color,
         litColor: s.litColor,
+        outlined: s.outlined,
         over: s.layer === "over",
         segments: buildLineSegments(
           ctx.cells,
@@ -458,12 +465,32 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     );
     const seriesUnder = filter((s) => !s.over, extraSeries);
     const seriesOver = filter((s) => s.over, extraSeries);
+    // The edge goes directly under its own line, so that where two outlined
+    // lines cross, one reads as over the other.
+    const outlineOf = (
+      id: string,
+      tone: CashflowBalanceSeries["tone"],
+      points: string,
+    ) => (
+      <polyline
+        class={`sui-cashflow-scrub-chart__outline${emphasisClass(
+          "sui-cashflow-scrub-chart__outline",
+          id,
+        )}`}
+        data-tone={tone}
+        points={points}
+      />
+    );
     // One polyline set per series, shared by both layers.
     const seriesLines = (list: typeof extraSeries) => (
       <For each={list}>
         {(series) => (
           <For each={series.segments}>
             {(seg) => (
+              <>
+              <Show when={series.outlined}>
+                {outlineOf(`series:${series.id}`, series.tone, seg)}
+              </Show>
               <polyline
                 class={`sui-cashflow-scrub-chart__line sui-cashflow-scrub-chart__line--series${
                   series.class ? ` ${series.class}` : ""
@@ -501,6 +528,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                   ),
                 )}
               />
+              </>
             )}
           </For>
         )}
@@ -593,6 +621,18 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             rather than spilling over the axis labels. ScrubChart owns the rect
             and the id now — see `ScrubChartClip`. */}
         <g clip-path={ctx.clip.plotPathUrl}>
+          <Show when={props.spreadCents}>
+            {(spread) => (
+              <ScrubChartBand
+                ctx={ctx}
+                items={ctx.cells}
+                series={(_, i) => spread()(i)?.high ?? null}
+                reference={(_, i) => spread()(i)?.low ?? null}
+                positiveClass="sui-cashflow-scrub-chart__spread"
+                positiveFill={SPREAD_FILL}
+              />
+            )}
+          </Show>
           <For each={fillSeries}>
             {(s) => {
               const fill = s.fill!;
@@ -631,6 +671,9 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             class="sui-cashflow-scrub-chart__zero-line"
           />
           {seriesLines(seriesUnder)}
+          <Show when={props.lineOutlined}>
+            {outlineOf(PRIMARY_LABEL_ID, props.lineTone, points)}
+          </Show>
           <polyline
             class={`sui-cashflow-scrub-chart__line${
               props.lineClass ? ` ${props.lineClass}` : ""
