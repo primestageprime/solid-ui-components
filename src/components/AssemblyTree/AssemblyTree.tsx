@@ -4,8 +4,8 @@
 // Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
 // composes curried Primitives only).
 //
-// The things a reader builds from other things, as a tree with two fixed
-// columns: the name, and the row's buttons at the right.
+// The things a reader builds from other things, as a tree. Each row
+// has a name, and its buttons at the right.
 //
 //   Scenarios                                      [+]
 //   ▾ ● Busy summer                    [+] 🗑 [Pin] ↗
@@ -26,11 +26,16 @@
 import { type Accessor, type Component, type JSX, Show } from "solid-js";
 import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import { liveById } from "../../internal/liveById";
+import { WholeDates } from "../../internal/WholeDates";
 import { ScenarioGlyph } from "../Badge";
 import { NameButton, SmallButton } from "../Button";
 import type { ItemAction } from "../ChoiceCards";
 import { type ItemRemove, RemoveButton } from "../ChoiceCards/itemRemove";
-import { ClusterRow, EndClusterRow, WrappedClusterRow } from "../Layout";
+import {
+  GrowClusterRow,
+  TightNoShrinkClusterRow,
+  WrappedClusterRow,
+} from "../Layout";
 import type { ListAdd } from "../ListHeader";
 import { TextSublabel } from "../Text";
 import { TooltipIconButton } from "../TooltipIconButton";
@@ -79,18 +84,15 @@ export interface AssemblyTreeProps {
   emptyMessage?: string;
 }
 
-/** Room for the widest set of buttons: put in, delete, pin and open. */
-const ACTIONS_WIDTH = "190px";
-
 /** Clicks inside don't open or close the row. */
 const Apart: Component<{ children: JSX.Element }> = (props) => (
-  <EndClusterRow onClick={(e: MouseEvent) => e.stopPropagation()}>
+  <TightNoShrinkClusterRow onClick={(e: MouseEvent) => e.stopPropagation()}>
     {props.children}
-  </EndClusterRow>
+  </TightNoShrinkClusterRow>
 );
 
 const Name: Component<{ row: AssemblyRow }> = (props) => (
-  <ClusterRow>
+  <GrowClusterRow>
     <Show when={props.row.color}>
       {(color) => (
         <ScenarioGlyph
@@ -102,7 +104,7 @@ const Name: Component<{ row: AssemblyRow }> = (props) => (
     </Show>
     {/* On a narrow screen the note goes under the name. */}
     <WrappedClusterRow>
-      <Show when={props.row.onPress} fallback={props.row.name}>
+      <Show when={props.row.onPress} fallback={<WholeDates text={props.row.name} />}>
         {(press) => (
           <NameButton
             active={props.row.selected === true}
@@ -112,7 +114,7 @@ const Name: Component<{ row: AssemblyRow }> = (props) => (
               press()();
             }}
           >
-            {props.row.name}
+            <WholeDates text={props.row.name} />
           </NameButton>
         )}
       </Show>
@@ -120,7 +122,7 @@ const Name: Component<{ row: AssemblyRow }> = (props) => (
         {(note) => <TextSublabel>{note()}</TextSublabel>}
       </Show>
     </WrappedClusterRow>
-  </ClusterRow>
+  </GrowClusterRow>
 );
 
 const Actions: Component<{ actions: AssemblyActions }> = (props) => (
@@ -215,14 +217,13 @@ export const AssemblyTree: Component<AssemblyTreeProps> = (props) => {
         {
           id: "name",
           header: props.label,
-          accessor: (row) => <Name row={row} />,
-        },
-        {
-          id: "actions",
-          header: "",
-          align: "right",
-          width: ACTIONS_WIDTH,
-          accessor: (row) => <Actions actions={row.actions} />,
+          // One cell for both, so a row keeps room only for its own buttons.
+          accessor: (row) => (
+            <GrowClusterRow>
+              <Name row={row} />
+              <Actions actions={row.actions} />
+            </GrowClusterRow>
+          ),
         },
       ]}
     />

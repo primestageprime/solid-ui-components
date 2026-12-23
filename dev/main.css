@@ -2709,6 +2709,13 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 420px;
 }
 
+/* PairedMutationSliders — a frame lower than the pair's least height. */
+.mutation-sliders-demo__short-frame {
+  display: flex;
+  flex-direction: column;
+  height: 214px;
+}
+
 /* GroupedMutationSliders — the same sized frame, sized ABOVE the ~325px a
    grouped column needs (name + caption + the MarkedSlider's 180px floor + two
    readouts + the summary + the footer). A frame SHORTER than that hands the

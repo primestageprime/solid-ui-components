@@ -7,13 +7,13 @@ import { createDragTransfer } from "../../src/hooks/createDragTransfer";
 
 const PLANS = [
   { id: "busy", name: "Busy summer", color: "var(--sui-series-1)", items: ["Hire a cook", "$24 a seat"] },
-  { id: "quiet", name: "Quiet winter", color: "var(--sui-series-2)", items: ["Close on Mondays"] },
+  { id: "quiet", name: "Quiet winter", color: "var(--sui-series-2)", items: ["Close on Mondays", "Site visits: 20 hours a week from 2027-03-01"] },
   { id: "empty", name: "New plan", color: "var(--sui-series-3)", items: [] },
 ] as const;
 
 export const AssemblyTreeShowcase: Component = () => {
   const drag = createDragTransfer<string>();
-  const [open, setOpen] = createSignal<ReadonlySet<string>>(new Set(["busy"]));
+  const [open, setOpen] = createSignal<ReadonlySet<string>>(new Set(["busy", "quiet"]));
   const [selected, setSelected] = createSignal("busy");
   const [pinned, setPinned] = createSignal<ReadonlySet<string>>(new Set(["busy"]));
   const [last, setLast] = createSignal("nothing yet");

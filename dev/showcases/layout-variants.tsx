@@ -26,6 +26,7 @@ import {
   ChipCluster,
   PaneRow,
   ChartTitleRow,
+  FloorStretchRow,
   GrowStretchRow,
   ShrinkCardRow,
   // columns
@@ -124,6 +125,13 @@ const ROWS: VariantSpec[] = [
     name: "ChartTitleRow",
     note: "a chart card's title bar: title left, actions right, always 30px tall; stamps data-chart-title-row",
     Variant: ChartTitleRow,
+  },
+  {
+    name: "FloorStretchRow",
+    note: "a full-height stretch row that never goes below its content (min-height:min-content): a pair of filling dials with a line under it",
+    Variant: FloorStretchRow,
+    kind: "tall",
+    bounded: true,
   },
   {
     name: "GrowStretchRow",
