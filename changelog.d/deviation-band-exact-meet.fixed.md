@@ -1,0 +1,1 @@
+- `CashflowScrubChart` and `Chart` bands: two lines that meet exactly on a day and then change sides now change colour there. The band kept the first colour before.

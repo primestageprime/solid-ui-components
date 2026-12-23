@@ -88,3 +88,18 @@ describe("buildDeviationBand", () => {
     expect(runs).toHaveLength(0);
   });
 });
+
+describe("buildDeviationBand where the lines meet exactly on a sample", () => {
+  const signs = (diffs: readonly number[]) =>
+    buildDeviationBand(diffs, (i) => i * 10, (v) => 100 - v, (d) => d, () => 0).map((r) => r.sign);
+
+  it("changes sign there, in both directions and after a flat stretch", () => {
+    expect(signs([10, 0, -10])).toEqual(["positive", "negative"]);
+    expect(signs([-10, 0, 10])).toEqual(["negative", "positive"]);
+    expect(signs([10, 0, 0, -10])).toEqual(["positive", "negative"]);
+  });
+
+  it("stays one run when they touch and part on the same side", () => {
+    expect(signs([10, 0, 10])).toEqual(["positive"]);
+  });
+});

@@ -108,6 +108,12 @@ const runsForSpan = (span: Sample[]): BandRun[] => {
       flush();
       current = [cross, s];
       runSign = cs;
+    } else if (ps === "zero" && cs !== "zero" && runSign !== "zero" && cs !== runSign) {
+      // The lines met ON a sample and came out on the other side. The run ends
+      // at the sample where they met, and the next one starts there.
+      flush();
+      current = [prev, s];
+      runSign = cs;
     } else {
       current.push(s);
       if (runSign === "zero" && cs !== "zero") runSign = cs;
