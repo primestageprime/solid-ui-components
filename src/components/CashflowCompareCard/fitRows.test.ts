@@ -9,14 +9,12 @@ const row = (
   more: Partial<HoverRow> = {},
 ): HoverRow => ({
   id,
-  kind: "line",
   name: id,
   stroke: { stroke: "red", "stroke-width": "1", "stroke-dasharray": "none" },
   balanceCents,
   rangeCents: null,
   ...more,
 });
-const level = (id: string, cents: number) => row(id, cents, { kind: "level" });
 
 // The day takes 10 and the frame 10. A row takes 20, "and N more" takes 10.
 const SIZES: CardSizes = { framePx: 10, textPx: 10, rowPx: 20, gapPx: 0 };
@@ -45,12 +43,6 @@ describe("fitRows", () => {
     expect(fit(LINES, 0, 90)).toEqual(["l3", "l2", "l1", 6]);
   });
 
-  it("keeps the levels before the neighbours, each at its place", () => {
-    const rows = [level("goal", 1000), ...LINES, level("floor", 50)];
-    expect(fit(rows, 500, 110)).toEqual(["goal", "l6", "l5", "floor", 7]);
-    expect(fit(rows, 500, 70)).toEqual(["goal", "l5", 9]);
-  });
-
   it("keeps the nearest line even when nothing fits", () => {
     expect(fit(LINES, 700, 0)).toEqual(["l7", 8]);
   });
@@ -63,23 +55,21 @@ describe("fitRows", () => {
   });
 
   it("never takes more height than it has, from one row of room up", () => {
-    const rows = [level("goal", 1000), ...LINES, level("floor", 50)];
     for (let heightPx = 50; heightPx < 300; heightPx += 7)
       for (const cents of [0, 340, 900]) {
         const { rows: shown, more } = fitRows(
-          rows,
+          LINES,
           (r) => Math.abs(r.balanceCents - cents),
           heightPx,
           SIZES,
         );
         const used = 20 + shown.length * 20 + (more > 0 ? 10 : 0);
         expect(used).toBeLessThanOrEqual(heightPx);
-        expect(shown.length + more).toBe(rows.length);
+        expect(shown.length + more).toBe(LINES.length);
       }
   });
 
-  it("has nothing to show for no rows, and only levels when no line has a balance", () => {
+  it("has nothing to show for no rows", () => {
     expect(fit([], 0, 100)).toEqual([0]);
-    expect(fit([level("goal", 1), level("floor", 0)], 0, 50)).toEqual(["goal", 1]);
   });
 });

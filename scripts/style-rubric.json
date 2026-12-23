@@ -79,6 +79,9 @@
     "src/components/CashflowChart/CashflowPopover.tsx": [
       "anchored"
     ],
+    "src/components/CashflowCompareCard/ReadoutMarks.tsx": [
+      "anchored"
+    ],
     "src/components/CashflowScrubChart/CashflowScrubChart.tsx": [
       "proportion"
     ],

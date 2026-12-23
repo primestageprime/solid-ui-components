@@ -1,5 +1,5 @@
-// hoverRows — what the hover card says about one day. Pure: it reads the lines
-// and the levels that the chart draws, and nothing else.
+// hoverRows — what the hover card says about one day. Pure: it reads the
+// selected lines that the chart draws, and nothing else.
 import { filter, map } from "../../fn";
 import { sortBy } from "../../fn/sortBy";
 import { type LineStroke, toneStrokeOf } from "../CashflowScrubChart/lineTone";
@@ -9,12 +9,10 @@ import {
   balanceOn,
   rangeOn,
 } from "./comparedLines";
-import type { CashLevel } from "./levels";
 
-/** One line or level on the hovered day. */
+/** One selected line on the hovered day. */
 export interface HoverRow {
   readonly id: string;
-  readonly kind: "line" | "level";
   readonly name: string;
   /** The stroke that the chart draws it with. */
   readonly stroke: LineStroke;
@@ -32,7 +30,6 @@ const lineRow =
       ? null
       : {
           id: line.id,
-          kind: "line",
           name: line.name,
           stroke: toneStrokeOf(tone, line.color),
           balanceCents,
@@ -40,29 +37,18 @@ const lineRow =
         };
   };
 
-const levelRow = (level: CashLevel): HoverRow => ({
-  id: `level:${level.tone}`,
-  kind: "level",
-  name: level.name,
-  stroke: toneStrokeOf(level.tone),
-  balanceCents: level.cents,
-  rangeCents: null,
-});
-
-/** A row for each line that has a balance on `day` and for each level, the
- *  highest balance first, as they stand on the chart. */
+/** A row for each selected line that has a balance on `day`. Three or more are
+ *  in order of balance, the highest first. A pair keeps the order it has: the
+ *  solid line, then the dashed one. */
 export const hoverRows = (
-  lines: readonly DrawnLine[],
-  levels: readonly CashLevel[],
+  selected: readonly DrawnLine[],
   day: number,
-): readonly HoverRow[] =>
-  sortBy(
-    (row: HoverRow) => -row.balanceCents,
-    [
-      ...filter(
-        (row): row is HoverRow => row !== null,
-        map(lineRow(day), lines),
-      ),
-      ...map(levelRow, levels),
-    ],
+): readonly HoverRow[] => {
+  const rows = filter(
+    (row): row is HoverRow => row !== null,
+    map(lineRow(day), selected),
   );
+  return selected.length > 2
+    ? sortBy((row: HoverRow) => -row.balanceCents, rows)
+    : rows;
+};

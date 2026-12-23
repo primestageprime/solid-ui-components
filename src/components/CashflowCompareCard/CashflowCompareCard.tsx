@@ -9,10 +9,11 @@
 // primary. The card decides each line's tone, shades the gap and names what is
 // compared in its title, so a page sets no fill, no tone, no title and no class. `comparedLines.ts` holds that rule.
 //
-// A hover shows the day, each line's balance and each level (`hoverRows.ts`).
-// The rows come from the records that the lines are drawn from, so the page
-// passes no tooltip. With more rows than fit, the card keeps the line nearest
-// the pointer (`fitRows.ts`).
+// It reads the chart for the reader (`readings.ts`): with nothing selected, how
+// far apart the lines are; with one, where it is among the others; with two, how
+// far apart they are. The reading is of the last day, or of the hovered one. The
+// hover card lists the selected lines. Both come from the records that the lines
+// are drawn from, so the page passes no tooltip.
 //
 // It has no filmstrip: a day's own flow is not what is compared. The y-axis
 // fits the lines and the floor, not zero, so the gap between two lines shows.
@@ -26,11 +27,9 @@ import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
-import { CashHoverCard } from "./CashHoverCard";
+import { CompareReadout } from "./CompareReadout";
 import { type ComparedLines, drawComparison } from "./comparedLines";
-import { hoverRows } from "./hoverRows";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
-import { widestRow } from "./widestRow";
 
 export interface CashflowCompareCardProps extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
@@ -73,11 +72,9 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
     const all = cells();
     return all.slice(0, drawn().main.line.balancesCents.length);
   });
-  const levels = createMemo(() => levelsOf(props));
-  const widest = createMemo(() => widestRow(drawn().lines, levels()));
   const series = createMemo(() => [
     ...drawn().beside,
-    ...levelSeries(levels()),
+    ...levelSeries(levelsOf(props)),
   ]);
   const lower = createMemo((): StackedLower | undefined => {
     // Read once: each read of the prop builds the panel again.
@@ -96,12 +93,15 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       lineColor={drawn().main.line.color}
       lineLabel={drawn().main.line.name}
       lineLabelPlacement="right"
-      renderHoverTooltip={(day, i, room) => (
-        <CashHoverCard
-          day={day.start}
-          rows={hoverRows(drawn().lines, levels(), i)}
-          room={room}
-          widest={widest()}
+      gutterNames={drawn().hiddenNames}
+      // A reading compares every line, so a pointer near one fades no other.
+      emphasis="none"
+      renderReadout={(ctx) => (
+        <CompareReadout
+          ctx={ctx}
+          days={props.days}
+          shown={props.shown}
+          selected={drawn().selected}
         />
       )}
     />

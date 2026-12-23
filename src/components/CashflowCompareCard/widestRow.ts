@@ -4,7 +4,6 @@
 import { filter, flatMap, map } from "../../fn";
 import { fmtBalanceDollars } from "../CashflowScrubChart/helpers";
 import type { CentsRange, DrawnLine } from "./comparedLines";
-import type { CashLevel } from "./levels";
 
 export interface WidestRow {
   /** Every name. A name's width is not known from its length. */
@@ -30,10 +29,8 @@ const longestAmount = (cents: readonly number[]): string => {
   return low.length > high.length ? low : high;
 };
 
-export const widestRow = (
-  lines: readonly DrawnLine[],
-  levels: readonly CashLevel[],
-): WidestRow => {
+/** For the lines that are selected. */
+export const widestRow = (lines: readonly DrawnLine[]): WidestRow => {
   const ranges = filter(
     (range): range is CentsRange => range !== null,
     flatMap(
@@ -43,14 +40,10 @@ export const widestRow = (
     ),
   );
   return {
-    names: [
-      ...map(({ line }: DrawnLine) => line.name, lines),
-      ...map(({ name }: CashLevel) => name, levels),
-    ],
-    amount: longestAmount([
-      ...flatMap(({ line }: DrawnLine) => line.balancesCents, lines),
-      ...map(({ cents }: CashLevel) => cents, levels),
-    ]),
+    names: map(({ line }: DrawnLine) => line.name, lines),
+    amount: longestAmount(
+      flatMap(({ line }: DrawnLine) => line.balancesCents, lines),
+    ),
     range:
       ranges.length === 0
         ? null

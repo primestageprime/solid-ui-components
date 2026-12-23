@@ -3,13 +3,12 @@
 // Tags: shows:tooltip, shows:money, does:hover, data:list, role:overlay
 // Owns zero CSS files and zero inline style={}.
 //
-// What the hover card says about one day, the highest balance first:
+// What the hover card says about the selected lines on one day:
 //
 //   2026-06-14
 //   ── Busy summer      $148,204
 //        range $121,000 – $171,500
 //   ╌╌ Baseline         $131,900
-//   ·· Cash floor        $30,000
 //   and 4 more
 //
 // The chart owns the card's surface and its place. The card never runs past the
@@ -25,7 +24,6 @@ import {
   createSignal,
   onMount,
 } from "solid-js";
-import type { HoverTooltipRoom } from "../CashflowScrubChart";
 import { fmtBalanceDollars } from "../CashflowScrubChart/helpers";
 import {
   Column,
@@ -35,18 +33,29 @@ import {
   WidthKeeperBox,
 } from "../Layout";
 import { Legend } from "../Legend";
-import { isoDay } from "../ShortDateRange/formatShortDateRange";
 import { CompactMonoValue, NoWrapFigureSublabel } from "../Text";
 import { type CardSizes, fitRows } from "./fitRows";
 import type { HoverRow } from "./hoverRows";
 import { type WidestRow, rangeText } from "./widestRow";
 
+/** The room the card has, and the pointer beside it. All y values are px from
+ *  the chart's top. */
+export interface CardRoom {
+  /** The tallest the card can be, its border and padding included, before it
+   *  runs past the chart's bottom. */
+  readonly heightPx: number;
+  /** The pointer's y. */
+  readonly pointerY: () => number | null;
+  /** The y at which the chart draws a balance. */
+  readonly yOf: (cents: number) => number;
+}
+
 export interface CashHoverCardProps {
-  /** The hovered day. */
-  day: Date;
-  /** Every row, the highest balance first. */
+  /** The hovered day, "2026-06-14". */
+  day: string;
+  /** A row for each selected line. */
   rows: readonly HoverRow[];
-  room: HoverTooltipRoom;
+  room: CardRoom;
   widest: WidestRow;
 }
 
@@ -109,7 +118,7 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => {
     <Column ref={body}>
       <TightStack>
         <Column data-hover-day>
-          <NoWrapFigureSublabel>{isoDay(props.day)}</NoWrapFigureSublabel>
+          <NoWrapFigureSublabel>{props.day}</NoWrapFigureSublabel>
         </Column>
         <For each={fitted().rows}>
           {(row) => (
@@ -138,9 +147,7 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => {
       </TightStack>
       <WidthKeeperBox aria-hidden="true">
         <For each={props.widest.names}>
-          {(name) => (
-            <NameAndAmount name={name} amount={props.widest.amount} />
-          )}
+          {(name) => <NameAndAmount name={name} amount={props.widest.amount} />}
         </For>
         <Show when={props.widest.range}>
           {(text) => <RangeLine text={text()} />}

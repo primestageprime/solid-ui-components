@@ -28,12 +28,6 @@ const heightOf =
   (row: HoverRow): number =>
     gapPx + rowPx + (row.rangeCents === null ? 0 : textPx);
 
-/** The line at the least distance, the first of two alike. Null when no line has a row. */
-const nearestLine = (
-  lines: readonly HoverRow[],
-  distanceOf: (row: HoverRow) => number,
-): HoverRow | null => sortBy(distanceOf, lines)[0] ?? null;
-
 /** Each row that still fits, taken in order. It stops at the first that does
  *  not, so no line is left out between two that are shown. */
 const takeWhileFits = (
@@ -48,10 +42,8 @@ const takeWhileFits = (
 
 /**
  * All the rows when they fit in `heightPx`. When they do not, one line of text
- * says how many are left out, and the room goes to:
- *  1. the line nearest the pointer, always;
- *  2. the levels;
- *  3. the lines next to the nearest one by balance, the closest first.
+ * says how many are left out. The row nearest the pointer always stays, and the
+ * room that is left goes to the rows next to it, the closest first.
  */
 export const fitRows = (
   rows: readonly HoverRow[],
@@ -61,29 +53,23 @@ export const fitRows = (
 ): FittedRows => {
   const height = heightOf(sizes);
   const roomPx = heightPx - sizes.framePx - sizes.textPx;
-  if (takeWhileFits(rows, roomPx, height).length === rows.length)
+  const [nearest] = sortBy(distanceOf, rows);
+  if (
+    nearest === undefined ||
+    takeWhileFits(rows, roomPx, height).length === rows.length
+  )
     return { rows, more: 0 };
 
-  const lines = filter((row: HoverRow) => row.kind === "line", rows);
-  const levels = filter((row: HoverRow) => row.kind === "level", rows);
-  const nearest = nearestLine(lines, distanceOf);
-  const at = nearest === null ? 0 : lines.indexOf(nearest);
-  const neighbours = sortBy(
-    (row: HoverRow) => Math.abs(lines.indexOf(row) - at),
-    lines,
+  const at = rows.indexOf(nearest);
+  const [, ...neighbours] = sortBy(
+    (row: HoverRow) => Math.abs(rows.indexOf(row) - at),
+    rows,
   );
-  const first = nearest === null ? [] : [nearest];
-  const wanted = [
-    ...levels,
-    ...filter((row: HoverRow) => row !== nearest, neighbours),
-  ];
-  const left =
-    roomPx -
-    sizes.gapPx -
-    sizes.textPx -
-    (nearest === null ? 0 : height(nearest));
-  const taken = takeWhileFits(wanted, left, height);
-  const shown = new Set<HoverRow>([...first, ...taken]);
+  const left = roomPx - sizes.gapPx - sizes.textPx - height(nearest);
+  const shown = new Set<HoverRow>([
+    nearest,
+    ...takeWhileFits(neighbours, left, height),
+  ]);
   return {
     rows: filter((row: HoverRow) => shown.has(row), rows),
     more: rows.length - shown.size,

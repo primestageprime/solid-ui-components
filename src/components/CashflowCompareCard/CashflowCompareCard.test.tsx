@@ -20,13 +20,44 @@ const line = (id: string, cents: number): ForecastLine => ({
 const [A, B, C] = [line("a", 1000), line("b", 2000), line("c", 3000)];
 
 describe("drawComparison", () => {
-  it("draws every line alike when nothing is chosen", () => {
-    const drawn = drawComparison({ kind: "all", lines: [A, B, C] });
-    expect([drawn.main.tone, ...drawn.beside.map((s) => s.tone)]).toEqual([
-      "focus",
-      "focus",
-      "focus",
-    ]);
+  const colorsOf = (drawn: ReturnType<typeof drawComparison>) => [
+    drawn.main.line.color,
+    ...drawn.beside.map((s) => s.color),
+  ];
+  const tonesOf = (drawn: ReturnType<typeof drawComparison>) => [
+    drawn.main.tone,
+    ...drawn.beside.map((s) => s.tone),
+  ];
+  const [RED, BLUE, TAN] = [
+    { ...A, color: "red" },
+    { ...B, color: "blue" },
+    { ...C, color: "tan" },
+  ];
+
+  it.each(["none", "all"] as const)("draws every line grey for %s", (kind) => {
+    const drawn = drawComparison({ kind, lines: [RED, BLUE, TAN] });
+    expect(tonesOf(drawn)).toEqual(["context", "context", "context"]);
+    expect(colorsOf(drawn)).toEqual([undefined, undefined, undefined]);
+    expect(drawn.selected).toEqual([]);
+  });
+
+  it("colours only the selected line, and both of a pair", () => {
+    const one = drawComparison({ kind: "one", line: BLUE, others: [RED, TAN] });
+    expect(colorsOf(one)).toEqual(["blue", undefined, undefined]);
+    const pair = drawComparison({ kind: "pair", primary: RED, secondary: TAN });
+    expect(colorsOf(pair)).toEqual(["red", "tan"]);
+  });
+
+  it("draws three or more alike, and keeps room for the names of the others", () => {
+    const drawn = drawComparison({
+      kind: "many",
+      lines: [RED, BLUE, TAN],
+      others: [line("d", 1)],
+    });
+    expect(tonesOf(drawn)).toEqual(["focus", "focus", "focus"]);
+    expect(colorsOf(drawn)).toEqual(["red", "blue", "tan"]);
+    expect(drawn.hiddenNames).toEqual(["Plan d"]);
+    expect(drawn.subject).toBe("3 of 4 scenarios");
   });
 
   it("puts one line in front of the others", () => {
@@ -49,11 +80,17 @@ describe("drawComparison", () => {
     ]);
   });
 
-  it("draws no range for all alike or for a pair", () => {
+  it("draws no range for none or for a pair", () => {
     const all = drawComparison({ kind: "all", lines: [ranged, A] });
-    const pair = drawComparison({ kind: "pair", primary: A, secondary: ranged });
+    const pair = drawComparison({
+      kind: "pair",
+      primary: A,
+      secondary: ranged,
+    });
     expect(all.beside.map((s) => s.id)).toEqual(["a"]);
-    expect(pair.beside.map((s) => [s.id, s.fill?.tone])).toEqual([["b", "gap"]]);
+    expect(pair.beside.map((s) => [s.id, s.fill?.tone])).toEqual([
+      ["b", "gap"],
+    ]);
   });
 
   it("measures the secondary against the primary", () => {
@@ -90,7 +127,7 @@ describe("CashflowCompareCard", () => {
     ));
     const at = (name: string) =>
       container.querySelector(`[data-stacked-${name}]`)?.textContent;
-    expect(at('title="upper"')).toBe("Cash Flow · All pinned");
+    expect(at('title="upper"')).toBe("Cash Flow · All 2 scenarios");
     expect(at('title="lower"')).toBe("Pinned");
     expect(at('body="lower"')).toBe("cards");
     expect(built).toBe(1);
@@ -121,7 +158,12 @@ describe("CashflowCompareCard", () => {
     const names = [
       ...container.querySelectorAll(".sui-cashflow-scrub-chart__label-group"),
     ].map((el) => el.textContent);
-    expect(names.sort()).toEqual(["Cash floor", "Cash goal", "Plan a", "Plan b"]);
+    expect(names.sort()).toEqual([
+      "Cash floor",
+      "Cash goal",
+      "Plan a",
+      "Plan b",
+    ]);
   });
 
   it("fits the y-axis to the lines and the floor, not to zero", () => {
@@ -145,7 +187,9 @@ describe("CashflowCompareCard", () => {
 
   it("stripes the gap only where the secondary has less cash", () => {
     const striped = (root: HTMLElement) =>
-      root.querySelectorAll('.sui-cashflow-scrub-chart__band--negative[fill^="url(#"]').length;
+      root.querySelectorAll(
+        '.sui-cashflow-scrub-chart__band--negative[fill^="url(#"]',
+      ).length;
     expect(striped(mount(A, B))).toBe(0);
     expect(striped(mount(B, A))).toBeGreaterThan(0);
   });
@@ -162,9 +206,9 @@ describe("CashflowCompareCard", () => {
     expect(points?.split(" ")).toHaveLength(4);
     const lastX = Number(points?.split(" ")[3]?.split(",")[0]);
     const band = root.querySelector(".sui-cashflow-scrub-chart__band");
-    const xs = [...(band?.outerHTML.matchAll(/(-?[\d.]+),(-?[\d.]+)/g) ?? [])].map(
-      (m) => Number(m[1]),
-    );
+    const xs = [
+      ...(band?.outerHTML.matchAll(/(-?[\d.]+),(-?[\d.]+)/g) ?? []),
+    ].map((m) => Number(m[1]));
     expect(xs.length).toBeGreaterThan(0);
     expect(Math.max(...xs)).toBeCloseTo(lastX, 0);
   });
