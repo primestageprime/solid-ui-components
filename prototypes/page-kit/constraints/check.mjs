@@ -1,11 +1,10 @@
 // The constraints check, run by `npm run push:staging` only when a push touches
-// prototypes/ (so every other push gains no time):
+// prototypes/page-kit/constraints/ (so every other push gains no time):
 // 1. every file in primestage/ is imported by index.ts, so no view or override is missed;
 // 2. the files type-check strictly, with noUnusedLocals (a view not exported
 //    fails), and refused.ts's lines are still refused;
 // 3. the files load: a misplaced add or override, or the wrong override of a
-//    law, throws there (overrides.mjs loads them and lists every override);
-// 4. no prototype page formats a full date itself (datesCheck.mjs).
+//    law, throws there (overrides.mjs loads them and lists every override).
 // `node prototypes/page-kit/constraints/check.mjs`; exit 0 when all pass.
 import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
@@ -31,6 +30,4 @@ if (tsc.status !== 0) fail("the type check failed (above).");
 
 const load = spawnSync(process.execPath, [join(here, "overrides.mjs")], { encoding: "utf8" });
 if (load.status !== 0) fail(`the files don't load:\n${load.stderr.trim()}`);
-const dates = spawnSync(process.execPath, [join(here, "..", "datesCheck.mjs")], { stdio: "inherit" });
-if (dates.status !== 0) fail("a page formats a full date itself (above).");
 console.log("✓ constraints: imported, type-checked and loaded");

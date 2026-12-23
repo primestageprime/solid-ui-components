@@ -82,14 +82,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // A failed command's reason can be on either stream.
     return { status: r.status ?? 1, out: (r.status === 0 ? r.stdout : `${r.stdout}${r.stderr}`).trim() };
   };
-  // The constraints check runs only when the push touches prototypes/, so
-  // every other push gains no time (Adlai, 2026-12-23).
-  const touchesConstraints = (base) =>
-    git(["diff", "--name-only", `${base}...HEAD`, "--", "prototypes/"]).out !== "";
+  // The constraints check (4 s) runs only when the push touches the
+  // constraints; a push touching any other prototype file runs only the dates
+  // scan (well under a second). Every other push gains no time (Adlai,
+  // 2026-12-23).
+  const touches = (base, path) => git(["diff", "--name-only", `${base}...HEAD`, "--", path]).out !== "";
+  const run = (script) => spawnSync(process.execPath, [script], { cwd: root, stdio: "inherit" }).status ?? 1;
   const constraints = (base) =>
-    touchesConstraints(base)
-      ? (spawnSync(process.execPath, ["prototypes/page-kit/constraints/check.mjs"], { cwd: root, stdio: "inherit" }).status ?? 1)
-      : 0;
+    (touches(base, "prototypes/page-kit/constraints/") ? run("prototypes/page-kit/constraints/check.mjs") : 0) ||
+    (touches(base, "prototypes/") ? run("prototypes/page-kit/datesCheck.mjs") : 0);
   const check = (base) =>
     constraints(base) ||
     (spawnSync(process.execPath, ["scripts/gate.mjs", "--staging-check", "--base", base], { cwd: root, stdio: "inherit" }).status ?? 1);
