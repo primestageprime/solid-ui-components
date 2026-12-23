@@ -50,6 +50,8 @@ const SCENARIOS = [
   { id: "slow", label: "Slow winter with the second crew on half days until April" },
 ] as const;
 const NAMES: Readonly<Record<string, string>> = { growth: "Growth", hiring: "Hiring", slow: "Slow winter" };
+const longDay = (iso: string): string =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const listed = (names: readonly string[]): string =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 
@@ -176,11 +178,11 @@ export const ComposeDialogsDemo: Component = () => {
         open={open() === "start-day"}
         title="Change Bob's start day"
         fields={{ day: { kind: "date", label: "Start day", start: "2027-02-01" } }}
-        note={({ day }) => (day === undefined ? "Payroll says Feb 1, 2027." : `Payroll says Feb 1, 2027. This scenario says ${day}.`)}
+        note={({ day }) => (day === undefined ? "Payroll says Feb 1, 2027." : `Payroll says Feb 1, 2027. This scenario says ${longDay(day)}.`)}
         elsewhere={{ label: "Change the value in Payroll", onPress: () => land("Went to Payroll.") }}
         action="Change"
         onClose={close}
-        onSubmit={async ({ day }) => land(`Bob starts on ${day}.`)}
+        onSubmit={async ({ day }) => land(`Bob starts on ${longDay(day)}.`)}
       />
     </SettingsPageStack>
   );

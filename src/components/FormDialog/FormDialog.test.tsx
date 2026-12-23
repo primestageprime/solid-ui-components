@@ -224,4 +224,74 @@ describe("FormDialog", () => {
       />
     ));
   });
+
+  it("opens in a choice with nothing picked, and Enter elsewhere leads back to it", async () => {
+    const onSubmit = vi.fn(async (_: { readonly keep: "old" | "new"; readonly why: string }) => DONE);
+    render(() => (
+      <FormDialog
+        open
+        title="Pick one to keep"
+        fields={{
+          keep: { kind: "choice", label: "Raise", options: [{ id: "old", label: "3%" }, { id: "new", label: "5%" }] },
+          why: { kind: "text", label: "Why", start: "Later" },
+        }}
+        action="Keep it"
+        onClose={() => {}}
+        onSubmit={onSubmit}
+      />
+    ));
+    const first = screen.getByRole("radio", { name: "3%" });
+    await vi.waitFor(() => expect(document.activeElement).toBe(first));
+    expect(says(button("Keep it"))).toBe("Raise: pick one.");
+    const why = screen.getByRole<HTMLInputElement>("textbox", { name: "Why" });
+    why.focus();
+    fireEvent.keyDown(why, { key: "Enter" });
+    expect(document.activeElement).toBe(first);
+    fireEvent.click(screen.getByRole("radio", { name: "5%" }));
+    fireEvent.click(button("Keep it"));
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ keep: "new", why: "Later" });
+  });
+
+  it("ticks several, with its own word for Cancel and a button that leads elsewhere", () => {
+    const [onClose, onPress] = [vi.fn(), vi.fn()];
+    const onSubmit = vi.fn(async (_: { readonly others: readonly ("a" | "b")[] }) => DONE);
+    render(() => (
+      <FormDialog
+        open
+        title="Change it there too?"
+        fields={{ others: { kind: "several", label: "Scenarios", options: [{ id: "a", label: "Growth", hint: "Now Feb 1." }, { id: "b", label: "Hiring" }] } }}
+        note={({ others }) => `${others?.length ?? "No"} ticked`}
+        action="Change these"
+        cancel="Change no others"
+        elsewhere={{ label: "Open Payroll", onPress }}
+        onClose={onClose}
+        onSubmit={onSubmit}
+      />
+    ));
+    expect(screen.getByRole("group", { name: "Scenarios" })).toBeTruthy();
+    expect(button("Change these").disabled).toBe(true);
+    expect(screen.getByText("No ticked")).toBeTruthy();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Hiring" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Growth" }));
+    expect(screen.getByText("2 ticked")).toBeTruthy();
+    fireEvent.click(button("Open Payroll"));
+    fireEvent.click(button("Change no others"));
+    expect([onPress.mock.calls.length, onClose.mock.calls.length]).toEqual([1, 1]);
+    fireEvent.click(button("Change these"));
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ others: ["a", "b"] });
+  });
+
+  it("types what starts ticked, and what is answered", () => {
+    void (() => (
+      <FormDialog
+        open
+        title=""
+        action=""
+        onClose={() => {}}
+        // @ts-expect-error Only an option of its own can start ticked.
+        fields={{ others: { kind: "several", label: "", options: [{ id: "a", label: "" }], start: ["z"] } }}
+        onSubmit={async () => DONE}
+      />
+    ));
+  });
 });

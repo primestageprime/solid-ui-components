@@ -1816,7 +1816,7 @@ New fixed-width fields (fixed codes, capped numerics) should derive their cap fr
 - **SettingWrapRow** / **SettingLabelBox** / **SettingControlRow** — the line of a `SettingRow`: a 200px label and a control that takes the rest, or the control under its label. Use `SettingRow`, not these.
 - **SettingsStack** — the 12px column inside a `SettingsSection`, at the body text size. Use `SettingsSection`, not this.
 - **SettingsPageStack** — `SettingsSection`s one under the other, 24px apart. Use for: a settings page or tab.
-- **DialogFootStack** / **DialogReasonBox** / **DialogFixRow** / **EndSpacedClusterRow** — the foot of a dialog that says something above its buttons; two lines held open for the reason; the buttons that end a wait; and the main buttons at the right, 12px apart. Use `FormDialog`, not these.
+- **DialogFootStack** / **DialogReasonBox** / **DialogNoteBox** / **DialogFixRow** / **EndSpacedClusterRow** — the foot of a dialog that says something above its buttons; two lines held open for the reason, and for a note that follows the answer; the buttons that end a wait; and the main buttons at the right, 12px apart. Use `FormDialog`, not these.
 - **PageStatusStack** / **PageStatusRoom** / **PageStatusDetailBox** — the column of a `PageStatus`: its words in the middle, equal room above and below, and the open details in the room below. Use `PageStatus`, not these.
 - **WindowFootBox** / **WindowFootRow** — a layer pinned to the bottom of the window over everything, and a centred line in it that stays clear of a phone's safe area. Use `ConnectionBar`, not these.
 - **FieldMessageBox** — one line of small text held open under a field, so a short message that comes or goes moves nothing. Use for: a refusal or a hint under a field.

@@ -35,6 +35,7 @@ import {
   SpacedStack,
   DialogFootStack,
   DialogReasonBox,
+  DialogNoteBox,
   ConversationStack,
   PaddedStack,
   DividedHeaderStack,
@@ -239,6 +240,11 @@ const COLUMNS: VariantSpec[] = [
     name: "SmallTightStack",
     note: "dense start-aligned column for indicator rows",
     Variant: SmallTightStack,
+  },
+  {
+    name: "DialogNoteBox",
+    note: "two lines of small text held open for a note that follows the answer",
+    Variant: DialogNoteBox,
   },
   {
     name: "DialogReasonBox",
