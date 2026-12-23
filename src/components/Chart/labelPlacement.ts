@@ -258,7 +258,7 @@ export const rightGutterFits = (
 export type LineNames = "leaders" | "names" | "panel";
 
 /** The width that a leader adds to the right gutter, in px. */
-export const LEADER_ROOM = 20;
+export const LEADER_ROOM = 16;
 
 /** The widest share of the plot that names with leaders may take. */
 export const MAX_LEADER_GUTTER_SHARE = 0.2;

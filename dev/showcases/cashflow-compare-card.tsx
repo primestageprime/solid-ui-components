@@ -76,6 +76,7 @@ const Selecting: Component<{
 }> = (props) => {
   const [selected, setSelected] = createSignal<readonly string[]>([]);
   const [width, setWidth] = createSignal("full");
+  const [lit, setLit] = createSignal<string | null>(null);
   const shown = createMemo(() => compareSelected(props.forecasts, selected()));
   return (
     <div class="example-group" data-demo={props.id}>
@@ -108,6 +109,7 @@ const Selecting: Component<{
             <CashflowCompareCard
               days={DAYS}
               shown={lines()}
+              litId={lit()}
               floorCents={FLOOR_CENTS}
             />
           )}
@@ -120,6 +122,7 @@ const Selecting: Component<{
           place: placeAmong(selected(), f.id),
         }))}
         onPress={(id) => setSelected((ids) => toggleSelected(ids, id))}
+        onHover={setLit}
       />
     </div>
   );

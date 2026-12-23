@@ -177,7 +177,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   // pointer on a legend item emphasises its line (`emphasis`).
   const [lineHover, setLineHover] = createSignal<string | null>(null);
   /** What the reader points at on this chart: a label first, else a line. */
-  const pointedAt = (): string | null => emphasis.hoveredId() ?? lineHover();
+  const pointedAt = (): string | null =>
+    emphasis.hoveredId() ?? (props.emphasizeByNameOnly ? null : lineHover());
   createEffect(on(pointedAt, (id) => props.onEmphasis?.(id), { defer: true }));
   const emphasisId = (): string | null => {
     const active = props.emphasis ?? pointedAt();
@@ -196,6 +197,22 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
    */
   const emphasisClass = (block: string, id: string | null): string =>
     emphasisClassName(block, emphasisId(), id);
+
+  /** A line's points, from its end when a leader can follow it. Its dashes then
+   *  start at that end, so no gap is between the line and its leader. */
+  const drawnPoints = (points: string): string => {
+    if (!props.namesByWidth) return points;
+    const fromEnd = points.split(" ");
+    fromEnd.reverse();
+    return join(" ", fromEnd);
+  };
+
+  /** A line's colour now: its `lit` colour while it is emphasised. */
+  const colorNow = (
+    id: string,
+    color: string | undefined,
+    lit: string | undefined,
+  ): string | undefined => (emphasisId() === id ? (lit ?? color) : color);
 
   /** The same for a series, which keeps its strength with the line it is part of. */
   const seriesEmphasisClass = (
@@ -227,6 +244,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     void props.balanceSeries;
     void props.markers;
     void props.cells;
+    // An emphasised line can take another colour, and its name follows it.
+    void emphasisId();
     emphasis.refreshColors([
       // The primary line carries its own attribute, not a `data-series-id`:
       // it is not a series, and its label id takes no `series:` prefix.
@@ -426,6 +445,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         class: s.class,
         tone: s.tone,
         color: s.color,
+        litColor: s.litColor,
         over: s.layer === "over",
         segments: buildLineSegments(
           ctx.cells,
@@ -457,7 +477,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // attribute feeds like any rule, so the defaults below stay
                 // visible to it.
                 data-series-id={series.id}
-                points={seg}
+                points={drawnPoints(seg)}
                 // Defaults as PRESENTATION ATTRIBUTES rather than a rule in
                 // CashflowScrubChart.css — the same move already made for the
                 // hover dot and the highlight band, for the same reason: a
@@ -470,7 +490,15 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // rules keep their double-class selectors and still win, which
                 // is what keeps a highlighted line at full strength.
                 fill="none"
-                {...lineStrokeOf(series.tone, SERIES_STROKE, series.color)}
+                {...lineStrokeOf(
+                  series.tone,
+                  SERIES_STROKE,
+                  colorNow(
+                    `series:${series.id}`,
+                    series.color,
+                    series.litColor,
+                  ),
+                )}
               />
             )}
           </For>
@@ -612,11 +640,15 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             // The colour effect reads this line's stroke back through this
             // attribute, and gives it to the `lineLabel` caption.
             data-primary-line={PRIMARY_LABEL_ID}
-            points={points}
+            points={drawnPoints(points)}
             // Presentation attributes, so `lineClass` wins on a plain single
             // class whatever the stylesheet order — see the series line above.
             fill="none"
-            {...lineStrokeOf(props.lineTone, PRIMARY_STROKE, props.lineColor)}
+            {...lineStrokeOf(
+              props.lineTone,
+              PRIMARY_STROKE,
+              colorNow(PRIMARY_LABEL_ID, props.lineColor, props.lineLitColor),
+            )}
           />
           {/* `layer: "over"` series paint last so a dashed line laid exactly
               over the solid primary stays visible instead of being buried. */}

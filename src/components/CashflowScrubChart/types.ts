@@ -171,6 +171,9 @@ export interface CashflowBalanceSeries {
    *  the emphasis vocabulary: `primary` or `series:<id>`. While that line is
    *  emphasised, this one and its band do not step back. */
   partOf?: string;
+  /** The line's colour while it is emphasised, such as a grey line's own
+   *  colour. Absent, it keeps the colour it has. */
+  litColor?: string;
   /** When set, shade the variance between this series and a baseline line,
    *  green where this series is higher and red where lower. */
   fill?: CashflowSeriesFill;
@@ -559,6 +562,9 @@ export interface CashflowScrubChartProps {
   lineTone?: CashflowLineTone;
   /** The primary line's own colour, as a series' `color`. */
   lineColor?: string;
+  /** The running-balance line's colour while it is emphasised, such as a grey
+   *  line's own colour. Absent, it keeps the colour it has. */
+  lineLitColor?: string;
   /**
    * Label DRAWN on the chart for the PRIMARY running-balance line — the
    * counterpart of `CashflowBalanceSeries.label` for the line the chart draws
@@ -581,6 +587,9 @@ export interface CashflowScrubChartProps {
    * null or absent: the chart's own hover decides.
    */
   emphasis?: string | null;
+  /** Only a pointer on a line's NAME emphasises it. A pointer near a line in the
+   *  plot then changes no line. For a chart whose reading compares every line. */
+  emphasizeByNameOnly?: boolean;
   /**
    * The line the reader points at on THIS chart (its label, or the line
    * itself within a few px at the hovered day), or null when none: what a

@@ -340,7 +340,16 @@
 .sui-cashflow-scrub-chart__leader {
   fill: none;
   stroke-width: 1;
-  opacity: 0.8;
+  transition:
+    opacity 120ms ease,
+    stroke-width 120ms ease;
+}
+.sui-cashflow-scrub-chart__leader--muted {
+  opacity: 0.18;
+}
+.sui-cashflow-scrub-chart__leader--highlighted {
+  stroke-width: 1.5;
+  opacity: 1;
 }
 
 .sui-cashflow-scrub-chart__label-hit {

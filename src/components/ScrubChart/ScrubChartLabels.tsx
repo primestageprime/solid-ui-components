@@ -79,16 +79,18 @@ export interface ScrubChartLabelsProps<C extends Cell> {
 /** Clear space added around a label's text box to make it easy to point at. */
 const LABEL_HIT_PAD = 3;
 
-/** A leader's gaps from the plot and from the name, and its two flat ends. */
-const LEADER = { fromPlot: 3, toName: 4, flatStart: 3, flatEnd: 4 } as const;
+/** A leader's flat part past the plot, its gap from the name, and its flat part
+ *  before the name. */
+const LEADER = { pastPlot: 3, toName: 4, flatEnd: 4 } as const;
 
-/** Flat, a slant, flat: from a line's end at `endY` to its name at `name`. */
+/** Flat, a slant, flat: from the line's last point to its name, so that the two
+ *  read as one stroke. */
 const leaderPath = (
   plotRight: number,
-  endY: number,
+  end: { readonly x: number; readonly endY: number },
   name: { readonly x: number; readonly y: number },
 ): string =>
-  `M${plotRight + LEADER.fromPlot} ${endY}h${LEADER.flatStart}L${
+  `M${end.x} ${end.endY}H${plotRight + LEADER.pastPlot}L${
     name.x - LEADER.toName - LEADER.flatEnd
   } ${name.y}h${LEADER.flatEnd}`;
 
@@ -152,16 +154,16 @@ export function ScrubChartLabels<C extends Cell>(
   const leaderOf = ({ placed: name }: DrawnLabel): string | undefined => {
     if (!props.leaderRoom || name.zone !== "right") return undefined;
     const source = find((l: ChartLabel) => l.id === name.id, props.labels);
-    return source && leaderPath(props.ctx.plotRight, source.endY, name);
+    return source && leaderPath(props.ctx.plotRight, source, name);
   };
 
   // Delegates to the shared pure core (`./emphasis.ts`) rather than
   // classifying highlighted/muted by hand — the same core
   // `createScrubChartEmphasis`'s `classFor` calls, so a label and the line it
   // names always agree on which state wins.
-  const emphasis = (id: string): string =>
+  const emphasis = (part: "label" | "leader", id: string): string =>
     emphasisClassName(
-      `${props.classPrefix}__label`,
+      `${props.classPrefix}__${part}`,
       props.highlightedId ?? null,
       id,
     );
@@ -182,7 +184,7 @@ export function ScrubChartLabels<C extends Cell>(
             <Show when={leaderOf(label)}>
               {(path) => (
                 <path
-                  class={`${props.classPrefix}__leader`}
+                  class={`${props.classPrefix}__leader${emphasis("leader", label.placed.id)}`}
                   d={path()}
                   stroke={
                     props.colorOf?.(label.placed.id) ??
@@ -201,7 +203,7 @@ export function ScrubChartLabels<C extends Cell>(
               />
             </Show>
             <text
-              class={`${props.classPrefix}__label ${props.classPrefix}__label--${label.placed.zone}${emphasis(label.placed.id)}`}
+              class={`${props.classPrefix}__label ${props.classPrefix}__label--${label.placed.zone}${emphasis("label", label.placed.id)}`}
               x={label.placed.x}
               y={label.placed.y}
               text-anchor={label.placed.anchor}
