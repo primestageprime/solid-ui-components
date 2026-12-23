@@ -227,6 +227,7 @@ import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
 import { ChoiceCardsShowcase } from "./showcases/choice-cards";
 import { OutcomeCardsShowcase } from "./showcases/outcome-cards";
+import { NamedPairShowcase } from "./showcases/named-pair";
 import { AssemblyTreeShowcase } from "./showcases/assembly-tree";
 import { AlsoHereShowcase } from "./showcases/also-here";
 import { ListHeaderShowcase } from "./showcases/list-header";
@@ -1942,6 +1943,12 @@ const items: Item[] = [
     id: "assembly-tree",
     label: "AssemblyTree",
     component: AssemblyTreeShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "named-pair",
+    label: "NamedPair",
+    component: NamedPairShowcase,
     tags: ["depth:3"],
   },
   {
