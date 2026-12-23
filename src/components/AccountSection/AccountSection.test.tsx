@@ -184,6 +184,20 @@ describe("AccountSection", () => {
     expect(out(button("Delete Harbor"))).toBe(false);
   });
 
+  it("takes a new account when the row was gone before the answer", async () => {
+    const { setAccount } = draw(HARBOR, {
+      onDelete: async () => {
+        setAccount(null);
+        return DONE;
+      },
+    });
+    fireEvent.click(button("Delete Harbor"));
+    fireEvent.click(button("Delete Harbor now"));
+    await settle();
+    type("Till");
+    expect(button("Add").disabled).toBe(false);
+  });
+
   it("says why a delete was refused, and goes back to the first step", async () => {
     draw(HARBOR, { onDelete: async () => ({ kind: "refused", reason: "Scenario 14 uses it." }) });
     fireEvent.click(button("Delete Harbor"));
