@@ -2,7 +2,12 @@
 // and the levels that the chart draws, and nothing else.
 import { filter, map } from "../../fn";
 import { type LineStroke, toneStrokeOf } from "../CashflowScrubChart/lineTone";
-import { type DrawnLine, balanceOn } from "./comparedLines";
+import {
+  type CentsRange,
+  type DrawnLine,
+  balanceOn,
+  rangeOn,
+} from "./comparedLines";
 import type { CashLevel } from "./levels";
 
 /** One line or level on the hovered day. */
@@ -12,11 +17,14 @@ export interface HoverRow {
   /** The stroke that the chart draws it with. */
   readonly stroke: LineStroke;
   readonly balanceCents: number;
+  /** Its range, or null when the chart draws none on this day. */
+  readonly rangeCents: CentsRange | null;
 }
 
 const lineRow =
   (day: number) =>
-  ({ line, tone }: DrawnLine): HoverRow | null => {
+  (drawn: DrawnLine): HoverRow | null => {
+    const { line, tone } = drawn;
     const balanceCents = balanceOn(line, day);
     return balanceCents === null
       ? null
@@ -25,6 +33,7 @@ const lineRow =
           name: line.name,
           stroke: toneStrokeOf(tone, line.color),
           balanceCents,
+          rangeCents: rangeOn(drawn, day),
         };
   };
 
@@ -33,6 +42,7 @@ const levelRow = (level: CashLevel): HoverRow => ({
   name: level.name,
   stroke: toneStrokeOf(level.tone),
   balanceCents: level.cents,
+  rangeCents: null,
 });
 
 /** A row for each line that has a balance on `day`, then one for each level. */
