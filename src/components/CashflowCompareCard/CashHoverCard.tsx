@@ -16,7 +16,7 @@
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import { fmtBalanceDollars } from "../CashflowScrubChart/helpers";
-import { BaselineSpreadRow, Column, EndClusterRow, TightStack } from "../Layout";
+import { Column, EndClusterRow, SpreadRow, TightStack } from "../Layout";
 import { Legend } from "../Legend";
 import { isoDay } from "../ShortDateRange/formatShortDateRange";
 import { CompactMonoValue, NoWrapSublabel } from "../Text";
@@ -38,7 +38,7 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => (
     <For each={props.rows}>
       {(row) => (
         <Column data-hover-row={row.id}>
-          <BaselineSpreadRow>
+          <SpreadRow>
             <Legend
               items={[
                 {
@@ -51,7 +51,7 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => (
             <CompactMonoValue>
               {fmtBalanceDollars(row.balanceCents)}
             </CompactMonoValue>
-          </BaselineSpreadRow>
+          </SpreadRow>
           <Show when={row.rangeCents}>
             {(range) => (
               <EndClusterRow>
