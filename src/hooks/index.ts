@@ -20,6 +20,15 @@ export type {
   AxisRect,
   DragSize,
 } from "./createDnDReorder";
+// One thing dragged onto another: a card onto a table row, a row onto a row.
+export { createDragTransfer } from "./createDragTransfer";
+export type {
+  DragSource,
+  DragTransfer,
+  DropTargetState,
+  DropTarget,
+  DropTargetOptions,
+} from "./createDragTransfer";
 // An axis ceiling that rises with the data and falls only on reset — the fix
 // for a y-axis that jitters as values are edited.
 export {

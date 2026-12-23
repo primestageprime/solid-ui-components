@@ -1,0 +1,12 @@
+/* A place that takes a drop (hooks/createDragTransfer.ts). While something is
+   in the air, a place that refuses it fades, and the place under the pointer
+   gets a line around it. The line is an outline, so nothing changes size. */
+[data-drop="refuses"] {
+  opacity: 0.5;
+}
+
+[data-drop="over"] {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
