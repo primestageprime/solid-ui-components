@@ -44,6 +44,20 @@ describe("PageShell", () => {
     expect(alert.nextElementSibling?.tagName).toBe("MAIN");
   });
 
+  it("builds each control once", () => {
+    const made = vi.fn();
+    const Start = () => {
+      made();
+      return <i>Start</i>;
+    };
+    render(() => (
+      <PageShell topBar={<AppTopBar title="T" />} controls={{ start: <Start /> }}>
+        {"Body"}
+      </PageShell>
+    ));
+    expect(made).toHaveBeenCalledTimes(1);
+  });
+
   it("tells the body it is below a sub-header only when controls are given", () => {
     const below = (controls?: { start: string }) => {
       const { container, unmount } = render(() => (

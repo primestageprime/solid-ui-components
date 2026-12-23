@@ -22,7 +22,7 @@
 // Notices about the app itself (a new version, a lost sign-in method) go in
 // `topBar`, after the AppTopBar. `alerts` are about the page.
 // ============================================
-import { type Component, type JSX, mergeProps, Show } from "solid-js";
+import { type Component, createMemo, type JSX, mergeProps, Show } from "solid-js";
 import { AppMain, AppShell } from "../Layout/AppShell";
 import { ViewportColumn } from "../Layout/variants";
 import { SubHeader } from "../SubHeader/variants";
@@ -55,18 +55,23 @@ interface PageShellOverrides {
   scrolls?: boolean;
 }
 
-const PageShellBase: Component<PageShellProps & PageShellOverrides> = (props) => (
-  <AppShell fixed={props.fixed ?? true}>
-    {props.topBar}
-    <Show when={props.controls}>
-      {(c) => <SubHeader start={c().start} end={c().end} lens={c().lens} />}
-    </Show>
-    {props.alerts}
-    <AppMain padded belowSubHeader={props.controls !== undefined} scrolls={props.scrolls}>
-      <ViewportColumn>{props.children}</ViewportColumn>
-    </AppMain>
-  </AppShell>
-);
+const PageShellBase: Component<PageShellProps & PageShellOverrides> = (props) => {
+  // Read once: a call site writes `controls={{ start: <X /> }}`, and each read
+  // of that prop would build X again.
+  const controls = createMemo(() => props.controls);
+  return (
+    <AppShell fixed={props.fixed ?? true}>
+      {props.topBar}
+      <Show when={controls()}>
+        {(c) => <SubHeader start={c().start} end={c().end} lens={c().lens} />}
+      </Show>
+      {props.alerts}
+      <AppMain padded belowSubHeader={controls() !== undefined} scrolls={props.scrolls}>
+        <ViewportColumn>{props.children}</ViewportColumn>
+      </AppMain>
+    </AppShell>
+  );
+};
 
 const createPageShell =
   (overrides: PageShellOverrides): Component<PageShellProps> =>
