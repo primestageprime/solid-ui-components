@@ -21,7 +21,15 @@
 // `--sui-folder-tab-color` (the data-driven paint bridge). No motion: no
 // transition, no hover preview. Hover brightens the text only.
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import {
+	type Component,
+	createEffect,
+	type JSX,
+	mergeProps,
+	onCleanup,
+	onMount,
+	splitProps,
+} from "solid-js";
 import { join } from "../../fn";
 import "./FolderTab.css";
 
@@ -43,13 +51,38 @@ export interface FolderTabProps
 	opens?: "down" | "up";
 }
 
+/** Scroll the tab's own bar until the tab is in its middle. It moves the bar
+ *  only, never the page, and it does nothing to a bar that does not scroll. */
+const centerInBar = (tab: HTMLElement): void => {
+	const bar = tab.closest<HTMLElement>('[role="tablist"]');
+	if (bar === null || bar.scrollWidth <= bar.clientWidth) return;
+	const barBox = bar.getBoundingClientRect();
+	const tabBox = tab.getBoundingClientRect();
+	bar.scrollLeft +=
+		tabBox.left + tabBox.width / 2 - (barBox.left + barBox.width / 2);
+};
+
 const FolderTabBase: Component<FolderTabProps> = (props) => {
+	let tab: HTMLButtonElement | undefined;
+	// The open tab comes into view when it opens, when the font arrives, and when
+	// the screen changes size (a phone that turns).
+	const show = (): void => {
+		if (tab !== undefined && props.active) centerInBar(tab);
+	};
+	createEffect(show);
+	onMount(() => {
+		requestAnimationFrame(show);
+		document.fonts?.ready.then(show);
+		window.addEventListener("resize", show);
+		onCleanup(() => window.removeEventListener("resize", show));
+	});
 	const [local, others] = splitProps(props, [
 		"label",
 		"color",
 		"active",
 		"opens",
 		"class",
+		"ref",
 	]);
 	const classes = () =>
 		join(" ", [
@@ -60,6 +93,10 @@ const FolderTabBase: Component<FolderTabProps> = (props) => {
 		]);
 	return (
 		<button
+			ref={(el) => {
+				tab = el;
+				if (typeof local.ref === "function") local.ref(el);
+			}}
 			type="button"
 			role="tab"
 			aria-selected={local.active ? "true" : "false"}
