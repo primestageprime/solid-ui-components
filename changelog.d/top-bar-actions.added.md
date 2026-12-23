@@ -1,3 +1,0 @@
-- `TopBarActions`: the actions at the end of an app's top bar (bell, light/dark switch, Settings, account menu), from data and callbacks only. It shrink-wraps its buttons, the bar places it, and every button has the same box, radius and ink.
-- `BarIconButton`, `BarTooltipIconButton`, `BarUserMenu` and `PopoverMenu` `triggerStyle="bar"`: the shared 32px top-bar button. `NotificationCenter`'s bell takes the same rule and looks as before.
-- `HugClusterRow`: a row whose box is exactly its children, on both axes.

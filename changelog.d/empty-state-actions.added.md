@@ -1,1 +1,0 @@
-- **`EmptyState`** — an optional `title` and up to two `actions` (`{ label, onPress }`), the first one primary. Without them it draws as before. `CenteredClusterRow` comes with it.

@@ -1,1 +1,0 @@
-PaySlider (Depth 1): one pay on a horizontal Material 3 gapped track over the role's own range, with the change from a saved pay drawn on the track (a lighter stretch for a raise, a dashed outline for a cut, a caret at the saved pay) and a read-only bar for a group. `createPaySlider`, `payDomainOf`, `payPercentOf`.

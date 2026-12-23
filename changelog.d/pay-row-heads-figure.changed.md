@@ -1,1 +1,0 @@
-`StackedRolePayRow` / `StackedGroupPayRow`: the head count is the same 14px bold figure as the pay amount, and so is an amount nobody can type. New `savedHeads` prop: a count that differs from it is underlined. The stepper column is 76px, so two digits fit without a move.

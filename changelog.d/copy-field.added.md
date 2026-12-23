@@ -1,1 +1,0 @@
-- **`CopyField`** — a read-only value with a Copy button. It says "Copied" only after the browser confirms the write, and otherwise selects the value and says to copy it by hand.

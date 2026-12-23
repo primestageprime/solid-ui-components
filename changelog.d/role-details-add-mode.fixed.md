@@ -1,1 +1,0 @@
-- **`RoleDetailsDialog`** — the add mode (no `onToggleRemoved`) now says "Add a role" and its submit button says "Add". It said "Edit the role" and "Save". `RoleDetailsDialogLabels` gains `addTitle` and `add`; `ROLE_DETAILS_LABELS` carries both, so a caller that spreads it needs no change.

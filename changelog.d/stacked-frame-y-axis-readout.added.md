@@ -1,2 +1,0 @@
-- `StackedChartFrame`: `yAxis` / `lower.yAxis` (SUI's y-axis mode split button, shared with `ChartFrame`; type `ChartYAxisControl`) and `readout` / `lower.readout` (the hover readout: date, value, change; type `StackedReadout`), so a stacked chart's header needs no consumer-built controls.
-- Design-system live bundle: `SUI.solid` (`createRoot`, `createSignal`, `createEffect`, `createMemo`, `batch`, `untrack`) — the same Solid the components run on, for state SUI's hooks keep (e.g. `createYAxisStrategy`).

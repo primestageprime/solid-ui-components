@@ -1,1 +1,0 @@
-**`createRoleLift`**: hold a role's name for 500ms on a two-line row to lift the row and drop it on another group. `StackedRolePayRow` takes `lift`, `StackedGroupPayRow` takes `drop`; a row without them behaves as before. It works with touch, Escape cancels, and the row and its slider stay in place while a copy follows the pointer.

@@ -1,1 +1,0 @@
-- `InboxPopoverSurface`: `NotificationCenter`'s panel fits a window under 416px. Its 400px minimum width put the left edge outside a phone's screen.

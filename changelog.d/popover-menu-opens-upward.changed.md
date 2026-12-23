@@ -1,1 +1,0 @@
-`PopoverMenu` (and every menu built on it) opens upward when it does not fit below its trigger and there is more room above. It stays inside the viewport, and scrolls inside itself when neither side has the room. A menu that fits below stands where it did.

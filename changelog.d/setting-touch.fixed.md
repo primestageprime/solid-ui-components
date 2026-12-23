@@ -1,1 +1,0 @@
-- **`SettingRow`** — on a touch screen a `DatePicker` in the row now has a 44px tap area, and each segment of a `SegmentedControl` one of 42px.

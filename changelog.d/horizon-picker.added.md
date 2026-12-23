@@ -1,1 +1,0 @@
-- `HorizonPicker`: how far ahead a page projects. It shows the label "Horizon", then 3m, 6m, 1y and 2y. `createHorizonPicker({ label, options })` locks other words or lengths. Moved from thorcasting-ui.

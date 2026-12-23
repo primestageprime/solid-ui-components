@@ -1,3 +1,0 @@
-- `createPlotLock({ labels: "shared" })`: the stacked charts name their lines one way together, in one right gutter (same plot width) or, without room, in a key in each head (`labelMode`, `lockLabelMode`).
-- `CashflowScrubChart` and `LevelsTimeline`: `emphasis` and `onEmphasis` link a head legend and the lines both ways; `LevelsTimeline` labels its rails in the shared gutter.
-- `StackedChartFrame`: `legend` and `lower.legend` put a chart's key under its title row.

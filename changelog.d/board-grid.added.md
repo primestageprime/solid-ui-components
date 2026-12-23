@@ -1,1 +1,0 @@
-- `BoardGrid` (`ScenarioBoardGrid`): side, charts and rail regions on one page; the rail moves from top-left to the right edge at 1600px.

@@ -1,1 +1,0 @@
-- `NavTabs`: a strip too narrow for the current tab and the menu keeps in its box. The current tab's label ends in an ellipsis, and the whole name shows on hover. This covers a page, a group and a panel tab.

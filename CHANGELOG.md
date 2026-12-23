@@ -2,6 +2,223 @@
 
 ## Unreleased
 
+## 0.294.0 — 2026-12-23
+
+### Added
+
+- **`AccountSection`** — the one account of a company on its settings page: name and kind to edit, source and balances to read, and a delete that asks first. `onSave` and `onDelete` answer done or refused with a reason.
+- `AlsoHere`: who else has the page open, as up to three circles with initials and a "+2" for the rest. A hover or the keyboard shows the full names.
+- `AppTopBar` takes `beforeActions`, a place left of the bell.
+AppMain: `belowSubHeader` sets the top padding of a padded body under a SubHeader to 8px, the gap between cards. `PageShell` sets it.
+- `AssemblyTree`: a tree of things built from other things, with put-in, edit, delete, pin and open buttons on its rows, an add button on the label line, and drag and drop.
+- **`AssetCard`** / **`AssetDetails`** — new composites, ported from the Thorcasting CapEx builder: an asset card with an in-use switch, a whole-unit quantity dial against the month before and the total (cents), and the full editor its More opens.
+- **`BalanceEditRow`** — a balance and the day it is true for, saved as one fact, with an optional offer from a bank.
+- `BarCountButton`: a top-bar button with a count on its corner, for background work such as a job queue. It draws the same badge as `NotificationCenter`'s bell, and the badge pulses while work is running.
+- `BoardGrid` (`ScenarioBoardGrid`): side, charts and rail regions on one page; the rail moves from top-left to the right edge at 1600px.
+- `CashflowChartCard`: the cash flow chart in its card, with the y-axis button, full screen and the lock dialog. The card owns the y-axis state. A call site passes data and callbacks only; `datasetId` fits the axis to a new scenario. Factory `createCashflowChartCard`.
+- `createCentsYAxis(fitCents, resetOn?)`: the y-axis strategy for a money chart. It runs in dollars and returns the domain in whole cents. A new `resetOn` value drops the held marks to the current fit.
+- `CashflowCompareCard`: the cash flow card for comparing forecasts. The page passes the lines and what is compared, and sets no tone or fill.
+- `CashflowSeriesFill.tone: "gap"`: the space between two lines on `CashflowScrubChart`, solid green where the series is above and striped red where it is below.
+- `CashflowScrubChart`: line tones. `lineTone` and `CashflowBalanceSeries.tone` (`"focus" | "context" | "edge" | "floor"`) take colour, width and dash from the theme; `CashflowSeriesFill.tone: "focus"` washes a range band in the primary colour. Exported type `CashflowLineTone`.
+- Design-system live bundle: `SUI.lib` (the package's functions, e.g. `createPlotLock`, `dirtyComboModel`, `dailyCells`) and `SUI.wrap(component)`; React elements inside a plain-object prop (`lower={{ body: <X/> }}`) now render, and each keeps one React root across renders, so the parts inside keep their state.
+- **`ChangesToolbar`** — `MutationToolbar` with `A` on Add. `MutationToolbar` also takes `addLabel`, `addDisabled`, `resetLabel` and `resetDisabled`, and `emptyNote` is optional.
+- `ChoiceCards`: draggable cards under a labelled divider for each group, with an edit button and an open button.
+- **`ConfirmationModal`** and its variants — `alternatives` adds more answers between Cancel and Confirm, as data. `onConfirm` can return a promise: the pressed button spins, the others are off, and the dialog stays open until it settles. New: **`SmallDangerConfirmationModal`** and **`SmallConfirmationModal`** (360px).
+- **`ConfirmListDialog`** — a small dialog for one step that takes other things with it: what goes, in groups, then yes or no.
+- **`ConnectionBar`** — the state of the connection, pinned to the bottom of the window with a solid fill while it is not healthy.
+- **`ContractTypeCard`** / **`NewContractTypeCard`** / **`ContractTypeDials`** — new composites (Depth 4), ported from the Thorcasting Contracts builder: a contract type as a card of vertical dials (Avg amount in cents, Avg duration, Cost share) with reset, remove and Details, and the "+ New type" card.
+- **`CopyField`** — a read-only value with a Copy button. It says "Copied" only after the browser confirms the write, and otherwise selects the value and says to copy it by hand.
+- **`DenseTable`** — `BaseTable` with `compact` baked and no height cap.
+- **`DivisionCard`** — new composite (Depth 3), ported from the Thorcasting Divisions builder: a fixed card with the division mark and name, an Enabled switch or "Signed work only", the chart bar (a GapBox until SUI has a Primitive for it) and the cost split.
+- `createDragTransfer`: drag one thing onto another. It gives a source its handlers, and a target its handlers and its state (ready, over, refuses).
+- `TreeTable` and `BaseTable` take `rowDrag` and `rowDrop`: rows that can be picked up, and rows that take a drop. A row that refuses the load fades.
+- `DropdownHorizonPicker`: `HorizonPicker` as a drop-down, for touch widths. It is a curried `Picker` with the same lengths, and it is as wide as its longest option wherever it is put. `createDropdownHorizonPicker({ label, options })` locks other words or lengths.
+- **`EmptyState`** — an optional `title` and up to two `actions` (`{ label, onPress }`), the first one primary. Without them it draws as before. `CenteredClusterRow` comes with it.
+- `EntityCard` takes `drag`, a source from `createDragTransfer`: the card can be dragged onto a table row or any other target.
+- `EntityCard` takes `drop`, a target from `createDragTransfer`. A line marks the card while a load it takes is over it, and the card keeps its size.
+- `EntityCard` takes `muted`: the card fades while others are chosen and this one is not. It keeps its size and still takes a click.
+- **`FieldWrapRow`** — new curried `Row` variant: form fields 8px apart on one bottom line, wrapping.
+- `FillCashflowScrubChart`: the cashflow chart that grows to its container's height, with `chartHeight: "fill"` curried in. It takes data and callbacks only. Exported type `FillCashflowScrubChartDataProps`.
+- **`FillSimplePanel`** — `SimplePanel` that fills the height of its cell.
+- **`FormDialog`** — a `choice` stacks its answers where a row does not fit, and can start with nothing picked. The new field kind `several` ticks any of a few options and gives their ids. `cancel` names the button that gives up, and `elsewhere` adds a button that leads to another place. `SegmentedControl` takes `stacked`.
+- **`FormDialog`** — a few questions in a small dialog and one typed answer: `fields` says what to ask, and `onSubmit` gets a value for each key (money as integer cents) and answers done or refused. While a send would fail the main button is off, and a line above it says why. `NameDialog` says why too.
+- `GaugeTilesLayout` (`CardGaugeTilesLayout`): the head, gauge and two tile regions of a gauge card, laid out by the card's own shape.
+- `GaugeTilesPanel` (`SlopeTilesPanel`): a gauge card with two tiles, above and below the gauge when tall, stacked beside it when wide.
+- `HorizonPicker`: how far ahead a page projects. It shows the label "Horizon", then 3m, 6m, 1y and 2y. `createHorizonPicker({ label, options })` locks other words or lengths. Moved from thorcasting-ui.
+- `HorizonRangePicker`: `HorizonPicker` and the dates it covers, in one control: 3m, 6m, 1y and 2y, then "2027-01-01 – 2027-12-31". It takes `start` and derives the last day from the horizon, so the two cannot disagree. It keeps room for its widest dates, so a pick moves nothing. On a screen under 768px wide, the word "Horizon" goes. Under 600px, it is one drop-down, "1y · 2027-01-01 – 2027-12-31". Under 380px, the drop-down shows "1y" and no dates. `createHorizonRangePicker({ label, options })` locks other words or lengths.
+- `Icon`: `light-mode` (sun) and `dark-mode` (moon), after M3's light_mode / dark_mode, for a theme switch.
+**`LaterRolesRow`** (PayRow family): the last row of a `PayRowList`, "2 roles start later", in a dashed outline. It opens a menu of the roles with their start days; `onPick` gets the role's id. New curried `RowPopoverMenu` (`triggerStyle="row"`) draws it.
+- `ListHeader`: the line above a list of cards, with its label at the left and an add button at the far right.
+- `TreeTable` takes `add`, and `BaseTable` takes `headerAction`: a button at the far right of the header row. The header row then stays when the table is empty.
+- Treatment tokens `--sui-chart-focus-dash` and `--sui-chart-context-dash`: Material 3 draws the focused scenario line solid and the baseline dashed; other themes keep the consumer's dashes.
+- `RolePayRow` / `GroupPayRow`: the prototype's column widths (name 120px, amount 84px, heads 64px), so the slider gets more of the row.
+- M3 theme generator: `M3ThemeSpec.scheme` (`"tonalSpot" | "monochrome"`). `"monochrome"` makes every role a pure grey except the error roles. The default is `"tonalSpot"`, so the shipped themes do not change.
+- **`NameDialog`** — a small dialog that asks for one name. `onSubmit` answers done or refused with a reason. `FieldMessageBox` comes with it, and `NameInput` now takes `readOnly`.
+- `NamedPair`: the names being edited or compared, with their badges, the state of the work, Save and Undo, for `SubHeader`.
+- `NavTabs`: one strip of tabs for moving around. `to="pages"` is a nav of real links; `to="panels"` is a keyboard tablist. The theme decides the look through the `--sui-nav-*` tokens: an underline in the hand-written themes, a filled pill in Material 3. Tabs that do not fit fold into a menu, the current tab always shows, and the order never changes. Curried `CompactNavTabs` and `CenteredNavTabs`. `Tabs` and `OverflowNav` are unchanged.
+- `OutcomeCards`: a card for each forecast in a row that fills the width, with its sparkline, last balance, a "Solvent" or "Out" badge, and its side of a comparison.
+- **`PageShortcuts`** — new composite (Depth 3): single-key shortcuts for a page or panel (`{ key, label, run, group? }[]`) on the hotkey registry, ignored in text fields, with ⌘/Ctrl/Alt held, and while a dialog is open; the same list feeds ShortcutHelp. Also `usePageShortcuts` (Solid) and the pure `pageShortcutRows`.
+- **`PageStatus`** — what stands in for a page that loads, is slow or failed, as one `status` value. `TechnicalDetailText` and its layout parts come with it.
+- **`RolePayRow` / `GroupPayRow`** — new `badges` prop (strings): short tags such as "New" drawn as `TagPill`s after the name; the name shrinks first.
+`StackedRolePayRow`: a struck row with `onHeads` keeps its stepper, at 0. − is off, and + ("Bring Ana back with one head") calls `onHeads(1)`. The rest of the row fades, and the name has a line through it. New text variant `StruckRowNameLabel`.
+**`createRoleLift`**: hold a role's name for 500ms on a two-line row to lift the row and drop it on another group. `StackedRolePayRow` takes `lift`, `StackedGroupPayRow` takes `drop`; a row without them behaves as before. It works with touch, Escape cancels, and the row and its slider stay in place while a copy follows the pointer.
+**`RowNameField`**: the rename field for a two-line pay row's `nameEditor`. It lies on the name in the same place and type, so a rename moves nothing in the row. `onSave` gets a new, trimmed name on Enter or blur; `onCancel` is called for Escape, an empty name or the same name.
+RolePayRow and GroupPayRow (PayRow, Depth 2): one row of the payroll list, name · PaySlider · amount · heads. A role row renames, drags, types and steps heads, with a ⋯ menu; a group row toggles open over a read-only bar at its mean.
+PaySlider (Depth 1): one pay on a horizontal Material 3 gapped track over the role's own range, with the change from a saved pay drawn on the track (a lighter stretch for a raise, a dashed outline for a cut, a caret at the saved pay) and a read-only bar for a group. `createPaySlider`, `payDomainOf`, `payPercentOf`.
+- `Picker`: pick one item from a drop-down list. The theme decides the look through the `--sui-page-control-*`, `--sui-bar-control-*` and `--sui-nav-active-*` tokens, and the place decides the size: it fills a form field, hugs its longest label in a row, and takes the small control height in a `SubHeader` or an `AppHeader`. Picking never changes its size. An option that can't be picked carries its reason. In an `AppHeader` it is plain text until hover, keyboard focus or open. Every theme declares the six new control tokens, one look for each place (`ControlPlace`: `page`, `bar`). `Dropdown` and `Select` are unchanged.
+- `createPlotLock({ labels: "shared" })`: the stacked charts name their lines one way together, in one right gutter (same plot width) or, without room, in a key in each head (`labelMode`, `lockLabelMode`).
+- `CashflowScrubChart` and `LevelsTimeline`: `emphasis` and `onEmphasis` link a head legend and the lines both ways; `LevelsTimeline` labels its rails in the shared gutter.
+- `StackedChartFrame`: `legend` and `lower.legend` put a chart's key under its title row.
+- `PopoverMenu`: an item with `href` draws a real link (`<a role="menuitem">`), so a middle-click opens a new tab and a client-side router sees a plain click. Choosing it closes the menu and skips `onSelect`. An item with no `href` is unchanged.
+`RateGauge`: `callouts: "dial"` draws the dial alone (no words, no brace), centred and as tall as its box allows. `GaugeTilesPanel` and `GaugeTilesLayout` gain `reading` (`GaugeReading`: a headline figure and a note), set beside the dial when the card is wide and under it when tall.
+
+RateGauge's dial mode words the scale's ends when the curry gives `formatScale`. Its bands take the treatment's `--sui-gauge-band-gap`: in Material 3 a stroke of the panel's fill thins the ring, opens a gap between bands and rounds their corners.
+- `RowDeleteButton`: the delete button of a table row or a list card. It is faint until its row is hovered or the keyboard is in it, and shows in full on a touch screen.
+- **`SettingsSection`**, **`SettingRow`** — a titled group of settings, and one setting with its label, its hint and any control. The row names and describes its control from the label and the hint. Controls start on one edge, and go under their labels where the row is narrow.
+- **`SettingsPageStack`** — the column that holds the sections of a settings page. `FlushDivider` and `SettingLabelText` come with them.
+- `ShortDateRange`: a range of calendar days on one short line: "Jan–Dec 2027", "Jan 1 – Apr 1 ’27". It takes `start` and `end`, both inclusive, and reads them in UTC, so the days are the same in every time zone. A screen reader gets the full dates.
+- `IsoDateRange`: the same range as two full dates, "2026-12-22 – 2027-12-21".
+- **`SmallIcon`** — `Icon` with `size: "sm"` baked.
+- **`SmallModal`** — `Modal` with `size: "sm"` baked, for a dialog with one field or one short list.
+- **`SpanTooltip`** — `Tooltip` with `triggerAs: "span"` baked, for a tooltip around a button or a link.
+- `StackedChartFrame`: `panelControls` gives each split card its own full-screen and minimize buttons.
+- `StackedChartFrame`: `yAxis` / `lower.yAxis` (SUI's y-axis mode split button, shared with `ChartFrame`; type `ChartYAxisControl`) and `readout` / `lower.readout` (the hover readout: date, value, change; type `StackedReadout`), so a stacked chart's header needs no consumer-built controls.
+- Design-system live bundle: `SUI.solid` (`createRoot`, `createSignal`, `createEffect`, `createMemo`, `batch`, `untrack`) — the same Solid the components run on, for state SUI's hooks keep (e.g. `createYAxisStrategy`).
+- `TabTray`: `overflow` keeps the bar on one line; tabs that do not fit go into a "+N" menu and the open tab always shows.
+The treatment contract covers the app shell: the page ground and the headers (`--sui-page-bg`, `--sui-header-bg`, `--sui-header-rule`), the header's icon buttons and avatar (`--sui-header-icon-*`, `--sui-avatar-*`), the brand (`--sui-brand-*`), primary nav links (`--sui-nav-*`: underline or tonal pill), segmented controls (`--sui-segment-*`: the selected segment's fill, ink and check mark; the small control's chips or outlined segments) and the plain button at rest (`--sui-btn-*`). A hand-written theme may declare a token `initial`, which keeps the component's own value. In Material 3 the page is one surface, the nav and the horizon are pills, and a plain button is outlined with primary ink. DirtyComboBox at the title size draws an "Unsaved changes" badge, then Reset and Save as labelled buttons; "New" moves to the name menu's footer (labels `resetButton`, `unsaved`).
+Themes gain a treatment contract (`src/themes/treatment.ts`, exported as `TREATMENT_TOKENS`, `LEGACY_TREATMENT`, `M3_TREATMENT`): tokens for how surfaces are drawn, beside the colour roles. Panels (`--sui-panel-*`), figure tiles (`--sui-tile-*`), labels and headline figures, TabTray tabs and tray (`--sui-tab-*`, `--sui-tray-*`) and RateGauge bands (`--sui-gauge-*`). Every hand-written theme declares today's look (`LEGACY_TREATMENT`, unchanged); m3-light and m3-dark declare Material 3's filled tonal containers, chip tabs and extra-large corners. Surface gains `panel` and `scope`; StackedChartFrame's split cards use them, so `split` colours become each card's scope.
+- `TopBarActions`: the actions at the end of an app's top bar (bell, light/dark switch, Settings, account menu), from data and callbacks only. It shrink-wraps its buttons, the bar places it, and every button has the same box, radius and ink.
+- `BarIconButton`, `BarTooltipIconButton`, `BarUserMenu` and `PopoverMenu` `triggerStyle="bar"`: the shared 32px top-bar button. `NotificationCenter`'s bell takes the same rule and looks as before.
+- `HugClusterRow`: a row whose box is exactly its children, on both axes.
+- **`TypeToConfirm`** — a danger card that runs an action after the person types an exact phrase. `onConfirm` answers done or refused with a reason, and the card shows the reason. `PrimaryEmphasisBody` comes with it.
+- **`UnclippedProportionalItem`** — `ProportionalItem` with `scrollWhenSmall: false` baked.
+- **`UndoRedoControl`** — new composite (Depth 3): undo and redo icon buttons, disabled when there is nothing to step to, with ⌘Z / Ctrl+Z and ⇧⌘Z / Ctrl+Shift+Z. Ships the pure history helper `createUndoHistory` / `pushHistory` / `undoHistory` / `redoHistory` / `canUndo` / `canRedo` (cap `UNDO_HISTORY_CAP` = 80), and the `redo` icon.
+- **`UpperFixedAxisFramedCashflowScrubChart`**, the fixed-axis cash flow chart for
+  the upper place of two charts on one `plotLock`. It draws its tick marks and no
+  month labels, and the plot takes the 18px that frees. The chart below draws the
+  month labels for both. It bakes the new `hideXLabels` of `createCashflowScrubChart`
+  and `createScrubChart`.
+
+### Changed
+
+- `AppTopBar`: one header for every app, with one rule for a narrow bar. The nav keeps at least 160px and folds into its own menu, and the switcher ends its name in an ellipsis. In a bar under 600px the switcher stands in for the title, the bar's padding is one step smaller, and `TopBarActions` moves the mode switch and Settings into the account menu.
+- `BarNavBox`: the nav's place in a top bar.
+- In a Material 3 `AppHeader`, `NotificationCenter`'s bell is now 32px, like the bar buttons beside it. It was 40px with a fill.
+- **`MutationToolbar`**, **`ChangesToolbar`** — when the row has no room for every change chip, the chips become a `Picker` with the same changes and a × on each row. Before, the chips that did not fit were cut off. `Picker` takes its 28px height in a chart's title row, and its rows with an action are 44px tall on a touch screen.
+- **`ConfirmationModal`** and its variants — Escape, the overlay and × do nothing while `loading` is true or an answer is pending. Before, they closed the dialog under the running work.
+- **`DangerConfirmationModal`** — opens with focus on Cancel when its body has no field. Before, it opened on the confirm button, so a second Enter deleted.
+- **`GroupedChipPicker` always shows a group's count.** A group chip reads
+  `label (n/total)` before you select it too, as the `single` and `sections`
+  layouts already do. Its figures all have one width. Selecting a group, or
+  picking one of its members, no longer changes the chip's width.
+- `Icon`: `settings` now draws the gear, the same drawing as `gear`. It drew a hub with eight rays, which reads as a sun. For a sun, use `light-mode`.
+- M3 themes: the focused chart line (`--sui-chart-focus-line`) is 2px, down from 3.5px.
+- **`LevelsTimeline`** — `railColors: "series"` paints each level in its series colour (`levelColorAt`), keyed by `levelKeyItems(levels)` for a `Legend`; `formatFlag` names flags by day on a pill; `today` draws a dotted "Today" rule (`todayLabel`). Defaults unchanged.
+- **`Legend`** — `marker` on an item draws a point marker (circle, triangle, square, diamond, triangle-down, star, plus, pentagon; `legendMarkerAt`).
+- **`RateGauge`** — `ring: "thin"`: a hairline ring drawn as one pill, its zones meeting at straight seams, round only at the two outer ends; needles keep their clearance from the ring's inner edge.
+- **`GroupPayRow`** — the group's name takes its own width (up to 60% of the row) instead of the role rows' 120px column, so it no longer truncates.
+- **`PayRow`** — `badge`: a status badge after the name ("New").
+- **`StackedRolePayRow`**, **`StackedGroupPayRow`** — new: the pay slider on its own line, the row's whole width. The ⋯ menu stands last on the top line in a fixed column (empty on a row with no menu); a group's bar is the range's span with a tick at the mean.
+- **`PaySlider`** — `bar: "span"` for a read-only bar (`createPaySlider`); the handle's hit area is 32px wide, drawn at 4px.
+- **`PaySlider`** — fixed: a pointer press or drag on the track moved nothing (the track's `ref` replaced Kobalte's own); keys still worked.
+- **`Button`** — `hit`: a 32px hit area round a smaller button. `TonalStepButton` takes it.
+PayRow: the change badge has a fixed 40px slot and the amount its own, in tabular figures, so badges line up on every row and keep clear of the track.
+PayRow: a row without `onHeads` or `onType` (a group row) shows its bare count and amount in columns only as wide as their text, so its bar gets the room.
+`StackedGroupPayRow`: a round tinted button before the name opens the group (new `RoundDisclosureButton`: 24px, 32px on touch, its chevron turns down when open). A tap on the bar or an empty part of the row toggles too. With `onRename`, a tap on the group's name renames it; `nameEditor` works on a group.
+`StackedRolePayRow` / `StackedGroupPayRow`: the head count is the same 14px bold figure as the pay amount, and so is an amount nobody can type. New `savedHeads` prop: a count that differs from it is underlined. The stepper column is 76px, so two digits fit without a move.
+`PaySlider` follows the payroll sliders prototype of 2026-12-18: rows share an `axis`; the range ends are brackets ("[" and "]") and `range: null` draws none; the track is 16px and lighter outside the range; a drag clamps to the range while the pay is inside it and runs the whole axis once a typed pay sits outside; off the range the fill turns tertiary; a cut is a dashed outline of the whole old fill; a value pill floats over the handle while dragging and names a range end (`edgeLabels`); positions glide when the axis changes. New pure rules `paySideOf` and `payDragRangeOf`. `PayRow` passes `axis` through and takes `range: null`.
+PaySlider: no gap round the handle (`--sui-pay-slider-gap` 0); the light gap hid the whisker and caret. A stated departure from Material 3.
+PaySlider: the range is drawn as a sideways whisker (a tick at each end joined by a thin line) instead of brackets.
+- `Picker` in an `AppHeader` is as wide as the picked name, so a pick can move the items after it. Everywhere else it still holds the width of its longest option.
+`PopoverMenu` (and every menu built on it) opens upward when it does not fit below its trigger and there is more room above. It stays inside the viewport, and scrolls inside itself when neither side has the room. A menu that fits below stands where it did.
+- **BREAKING: the Bronze and Bronze (dark) themes are gone.** `themes/bronze.css`,
+  `themes/bronze-dark.css` and the theme ids `bronze` and `bronze-dark` no longer
+  exist. Use `m3-light` or `m3-dark`. A browser that saved one of the old ids
+  falls back to the app's own default. Before an app takes this version it must
+  drop its own references: bookclub-ui imports `bronze.css`, thorcasting-ui and
+  dside-ui offer both in their theme pickers, and thorcasting-ui's theme tuner
+  checks itself against `bronze.css`.
+- Every list with a delete button follows one rule: the button is faint at rest, full on row hover or keyboard focus, and full on a touch screen. `MutableList`, `ActionListItem`, `EntityCard`, `SlotCard` and table `rowActions` hid it before. `RemovableItemCard`, `ManualConfigCards`, `ContractTypeCard` and the `delete` / `remove` table actions showed it in full.
+- `EntityCard`: the remove button has its own place at the end of the top row. It no longer covers the status.
+- `ScenarioComboBox`: the none row reads "Baseline" (was "None"). The baseline is no scenario, so picking it is the none choice; the menu no longer shows both.
+- **Selecting something no longer changes its size.** `NavLink`, `AppNavLink`,
+  `SegmentedInput`, `ValueMatrix`, `MultiSelectFilter`, `HeatStreamGrid`
+  labels, `PressableLabelButton` and the nav drop-down keep one weight in both
+  states. A selected `ValueMatrix` cell takes a tint and a ring, a full
+  `HeatStreamGrid` row or column takes a line, an active `AppNavLink` takes an
+  accent outline, and a selected `ListItem` draws its accent edge without
+  moving its text. In Material 3, every `SegmentedControl` segment holds the
+  room for the check mark (about 16px wider), and `ScrubChart`'s y-axis switch
+  drops the mark for a full accent fill.
+- **A selected `MultiSelectFilter` chip is readable in every theme.** Its text
+  used a colour name that no theme defines, so Material 3 light showed dark
+  text on dark purple (2.92:1). It now takes `--sui-on-accent`, and its hover
+  fill takes `--sui-accent-dim`.
+- **A theme can set the fill behind selected text.** Selected `MultiSelectFilter`
+  chips, `SegmentedControl` and `SegmentedInput` segments, `FilterBar`
+  lozenges and the `ScrubChart` y-axis switch fill with the new optional token
+  `--sui-accent-fill`.
+- **`FilterBar` is readable in every theme.** Its lozenges, search box and menu
+  hover used names that no theme defines, so light themes showed near-black
+  boxes under dark text. The `MultiSelectFilter` menu hover had the same fault.
+- **A test rejects a new undefined `--sui-*` name in component CSS**
+  (`src/themes/__tests__/undefinedTokens.test.ts`). It lists the wrong names
+  that remain.
+- `SubHeader` takes the thickness of its bottom rule from its own token, `--sui-subheader-rule`. It used `--sui-header-rule`, the app header's token. A custom theme that sets `--sui-header-rule` to `0px` must also set `--sui-subheader-rule` to `0px` to hide both rules.
+- Material 3 light and dark now draw a 1px rule under the app header and under the sub-header (both tokens are `1px`). They drew neither.
+TabTray: the bar is as tall as one tab (`--sui-tab-height`, 32px in Material 3) and the tray top padding is 8px, so the strip sits tighter.
+- On a touch screen, a small icon button, a small primary button, a bar button, and
+  the triggers of PopoverMenu and Picker take a tap over up to 44x44px. The drawn
+  size and the layout do not change, and a mouse sees no change. An area never
+  takes a tap that another control had: it grows at most 8px sideways and stops at
+  the next control. A container that knows its room states it with
+  `--sui-touch-height` or `--sui-touch-left/right/top/bottom`.
+- `TreeTable`: names show in the body font and colour. They were small, muted and monospace, the style of a row index.
+
+### Deprecated
+
+- `AppBar` and its types and helpers: use `AppTopBar`, the one header of every app. `AppBar` works as before.
+- **OverflowNav, UnderlineTabs, PillTabs, BoxedTabs, FoldingSegmentedControl** are deprecated: use `NavTabs` (for values, `SegmentedControl`). `Tabs` stays for the vertical strip. **Dropdown and its variants** (`InlineSubtleDropdown`, `CompactDropdown`, `TitleDropdown`, `EllipsizedSubtleDropdown`, `DropdownFitLabel`) are deprecated: use `Picker`. Nothing is removed; `npm run find` now ranks them last.
+
+### Fixed
+
+- `InboxPopoverSurface`: `NotificationCenter`'s panel fits a window under 416px. Its 400px minimum width put the left edge outside a phone's screen.
+- **A picked accent button keeps its width in Material 3.** `Button`'s accent and
+  danger tones had a fixed weight of 500, but a Material 3 button at rest has 600,
+  so a picked chip in `GroupedChipPicker` got narrower and its row moved about
+  1px. Both tones now take the theme's `--sui-btn-weight`. The other themes do not
+  change.
+- **Selecting a day in `DateAxis` no longer moves the days after it.** The
+  selected label keeps its resting weight, because the bolder label made the
+  cell about 0.6px wider. The wash, the accent colour and the line under the
+  day still mark it.
+- `DateTimeRange` and `formatDateTimeRange`: `mode="date"` shows each calendar day as written, the leading YYYY-MM-DD of the ISO string, in every time zone. Before, a UTC-midnight day showed one day early in the US: the year 2027 read "2026-12-31 — 2027-12-30". A point in time in `date` mode now shows its written day, not its local day. A value without a leading ISO day shows "—". `datetime` mode is unchanged.
+- `CashflowScrubChart` and `Chart` bands: two lines that meet exactly on a day and then change sides now change colour there. The band kept the first colour before.
+- `EntityCard`: Enter or Space on a button inside the card presses that button, and no longer the card.
+- **`Modal`** — a dialog with a `title` now has it as its accessible name, so a screen reader says which dialog opened. On a touch screen its × has a 44px tap area, except in HUD, which clips it to 32px.
+- **The month labels of `ScrubChart` never run into each other.** Every tick mark
+  stays. When the labels do not fit, the chart keeps the labels of the smallest
+  calendar stride that clears (every 2nd, 3rd, 6th or 12th month, counted from
+  January), so January and its year always keep their label and a pan does not
+  reshuffle them. Weeks, quarters and years follow the same rule. Every chart on
+  the same plot lock draws the same labels. Where all labels fit, nothing changes.
+- `NavTabs`: a strip too narrow for the current tab and the menu keeps in its box. The current tab's label ends in an ellipsis, and the whole name shows on hover. This covers a page, a group and a panel tab.
+- `RolePayRow` / `GroupPayRow`: one frame whose fill follows the row's state, in place of three frames swapped in and out. The swap re-parented the slider, which dropped a drag on its first move off the saved pay.
+`StackedRolePayRow` / `StackedGroupPayRow`: the name takes the room that is left, so the amount, heads and ⋯ no longer run past a narrow row, and they line up between a group and its roles. The change badge takes room only while there is one, so a group's name reads whole.
+PaySlider: the focus ring shows only after keyboard input, not after a drag, so it no longer covers the row.
+- `Picker` with short names is no wider than its longest name needs. Before, it was never less than 96px. With longer names, 96px is still the least width in a crowded row.
+Plot lock: a member opened full screen (inside `data-fullscreen="true"`) stands apart: it draws with its own insets and no longer holds the other members to its width, nor they it (`PlotLockReport.apart`).
+- **`RoleDetailsDialog`** — the add mode (no `onToggleRemoved`) now says "Add a role" and its submit button says "Add". It said "Edit the role" and "Save". `RoleDetailsDialogLabels` gains `addTitle` and `add`; `ROLE_DETAILS_LABELS` carries both, so a caller that spreads it needs no change.
+- **`MutationToolbar`**, **`ChangesToolbar`**, **`FoldingSegmentedControl`** — the page no longer freezes in a row that takes its width from its content. The row's width was read as a whole number, so a bar that fits exactly read as too wide. It folded, the menu made the row wider, and it unfolded, without end. The width now keeps its fraction, and a folded control tries the bar again only when it has more room or a narrower bar.
+- **`SegmentedControl`** — an arrow key, Home or End now moves the focus with the selection. Before, the focus ring stayed on the segment where the person entered. On the selected segment the ring takes the colour of the label, so it shows on an accent fill.
+- **`SegmentedControl`** — the selected segment's check mark (Material 3) stays hidden when the control's parent is hidden.
+- **`SegmentedControl`** — Tab now reaches the control while nothing is selected: it lands on the first segment.
+- **A checked `SelectableTable` row keeps its height.** The tick gave the
+  checkbox a text baseline of its own, so a checked row was 2 to 3px shorter
+  and the rows below it moved up. The partly checked header had the same fault.
+- **`SettingRow`** — on a touch screen a `DatePicker` in the row now has a 44px tap area, and each segment of a `SegmentedControl` one of 42px.
+- **`Tooltip`, `PopoverTooltip`** — the arrow always has the border of the tooltip's box. It lost the border on screens with a fractional pixel density, such as many phones, and when the theme changed while the tooltip was open.
+
 ## 0.293.0 — 2026-12-17
 
 ### Added

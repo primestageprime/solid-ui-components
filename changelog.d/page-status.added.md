@@ -1,1 +1,0 @@
-- **`PageStatus`** — what stands in for a page that loads, is slow or failed, as one `status` value. `TechnicalDetailText` and its layout parts come with it.

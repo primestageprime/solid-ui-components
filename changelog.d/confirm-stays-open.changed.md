@@ -1,1 +1,0 @@
-- **`ConfirmationModal`** and its variants — Escape, the overlay and × do nothing while `loading` is true or an answer is pending. Before, they closed the dialog under the running work.

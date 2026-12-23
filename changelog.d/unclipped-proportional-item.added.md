@@ -1,1 +1,0 @@
-- **`UnclippedProportionalItem`** — `ProportionalItem` with `scrollWhenSmall: false` baked.

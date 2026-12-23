@@ -1,1 +1,0 @@
-- `RolePayRow` / `GroupPayRow`: one frame whose fill follows the row's state, in place of three frames swapped in and out. The swap re-parented the slider, which dropped a drag on its first move off the saved pay.

@@ -1,2 +1,0 @@
-- Treatment tokens `--sui-chart-focus-dash` and `--sui-chart-context-dash`: Material 3 draws the focused scenario line solid and the baseline dashed; other themes keep the consumer's dashes.
-- `RolePayRow` / `GroupPayRow`: the prototype's column widths (name 120px, amount 84px, heads 64px), so the slider gets more of the row.

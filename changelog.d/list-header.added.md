@@ -1,2 +1,0 @@
-- `ListHeader`: the line above a list of cards, with its label at the left and an add button at the far right.
-- `TreeTable` takes `add`, and `BaseTable` takes `headerAction`: a button at the far right of the header row. The header row then stays when the table is empty.

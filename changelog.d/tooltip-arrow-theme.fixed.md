@@ -1,1 +1,0 @@
-- **`Tooltip`, `PopoverTooltip`** — the arrow always has the border of the tooltip's box. It lost the border on screens with a fractional pixel density, such as many phones, and when the theme changed while the tooltip was open.

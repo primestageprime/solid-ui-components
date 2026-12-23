@@ -1,1 +1,0 @@
-- `EntityCard` takes `drop`, a target from `createDragTransfer`. A line marks the card while a load it takes is over it, and the card keeps its size.

@@ -1,1 +1,0 @@
-- **`RolePayRow` / `GroupPayRow`** — new `badges` prop (strings): short tags such as "New" drawn as `TagPill`s after the name; the name shrinks first.

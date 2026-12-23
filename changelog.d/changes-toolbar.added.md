@@ -1,1 +1,0 @@
-- **`ChangesToolbar`** — `MutationToolbar` with `A` on Add. `MutationToolbar` also takes `addLabel`, `addDisabled`, `resetLabel` and `resetDisabled`, and `emptyNote` is optional.

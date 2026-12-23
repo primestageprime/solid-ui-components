@@ -1,1 +1,0 @@
-- `ScenarioComboBox`: the none row reads "Baseline" (was "None"). The baseline is no scenario, so picking it is the none choice; the menu no longer shows both.

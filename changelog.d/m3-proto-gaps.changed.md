@@ -1,9 +1,0 @@
-- **`LevelsTimeline`** — `railColors: "series"` paints each level in its series colour (`levelColorAt`), keyed by `levelKeyItems(levels)` for a `Legend`; `formatFlag` names flags by day on a pill; `today` draws a dotted "Today" rule (`todayLabel`). Defaults unchanged.
-- **`Legend`** — `marker` on an item draws a point marker (circle, triangle, square, diamond, triangle-down, star, plus, pentagon; `legendMarkerAt`).
-- **`RateGauge`** — `ring: "thin"`: a hairline ring drawn as one pill, its zones meeting at straight seams, round only at the two outer ends; needles keep their clearance from the ring's inner edge.
-- **`GroupPayRow`** — the group's name takes its own width (up to 60% of the row) instead of the role rows' 120px column, so it no longer truncates.
-- **`PayRow`** — `badge`: a status badge after the name ("New").
-- **`StackedRolePayRow`**, **`StackedGroupPayRow`** — new: the pay slider on its own line, the row's whole width. The ⋯ menu stands last on the top line in a fixed column (empty on a row with no menu); a group's bar is the range's span with a tick at the mean.
-- **`PaySlider`** — `bar: "span"` for a read-only bar (`createPaySlider`); the handle's hit area is 32px wide, drawn at 4px.
-- **`PaySlider`** — fixed: a pointer press or drag on the track moved nothing (the track's `ref` replaced Kobalte's own); keys still worked.
-- **`Button`** — `hit`: a 32px hit area round a smaller button. `TonalStepButton` takes it.

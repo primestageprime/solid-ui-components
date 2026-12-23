@@ -1,1 +1,0 @@
-- `AssemblyTree`: a tree of things built from other things, with put-in, edit, delete, pin and open buttons on its rows, an add button on the label line, and drag and drop.

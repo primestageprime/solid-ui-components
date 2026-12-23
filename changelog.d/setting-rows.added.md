@@ -1,2 +1,0 @@
-- **`SettingsSection`**, **`SettingRow`** — a titled group of settings, and one setting with its label, its hint and any control. The row names and describes its control from the label and the hint. Controls start on one edge, and go under their labels where the row is narrow.
-- **`SettingsPageStack`** — the column that holds the sections of a settings page. `FlushDivider` and `SettingLabelText` come with them.
