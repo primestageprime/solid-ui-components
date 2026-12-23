@@ -33,7 +33,7 @@ import { TextBody, TextSublabel } from "../Text/variants";
 export interface UserMenuUser {
   /** Display name — the avatar's initials come from it. */
   name: string;
-  /** Shown as the menu's header line. */
+  /** Shown as the menu's header line. Empty when it is not known: "Signed in". */
   email: string;
   /** Avatar image; initials are drawn when omitted. */
   imageSrc?: string;
@@ -81,6 +81,11 @@ export const userMenuLabel = (user: UserMenuUser | undefined): string => {
   return who === "" ? "Account menu" : `Account menu for ${who}`;
 };
 
+/** The menu's first line. A signed-in user whose address is not known yet
+ *  still gets a line, and still gets Sign out. */
+export const userMenuHeader = (user: UserMenuUser | undefined): string =>
+  user === undefined ? "Not signed in" : user.email.trim() || "Signed in";
+
 /** The heading over Sign in / Sign out when the caller's last items have one of
  *  their own. Without it, the pair would read as a part of that group. */
 const ACCOUNT_GROUP = "Account";
@@ -126,7 +131,7 @@ const createUserMenu = (look: UserMenuLook): Component<UserMenuProps> => (props)
       }
       header={
         <TightStack>
-          <TextSublabel>{props.user?.email ?? "Not signed in"}</TextSublabel>
+          <TextSublabel>{userMenuHeader(props.user)}</TextSublabel>
           <Show when={props.status}>{props.status}</Show>
         </TightStack>
       }

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
-import { UserMenu, userInitials, userMenuItems, userMenuLabel } from "./UserMenu";
+import { UserMenu, userInitials, userMenuHeader, userMenuItems, userMenuLabel } from "./UserMenu";
 
 // The panel portals to document.body, so panel queries go to the body.
 afterEach(cleanup);
@@ -30,6 +30,14 @@ describe("userInitials", () => {
     expect(userInitials({ name: "", email: "zed@x.io" })).toBe("Z");
     expect(userInitials({ name: "", email: "" })).toBe("?");
     expect(userInitials(undefined)).toBe("?");
+  });
+});
+
+describe("userMenuHeader", () => {
+  it("names the address, a user with none, and no user", () => {
+    expect(userMenuHeader(ADA)).toBe("ada@example.com");
+    expect(userMenuHeader({ name: "", email: " " })).toBe("Signed in");
+    expect(userMenuHeader(undefined)).toBe("Not signed in");
   });
 });
 
