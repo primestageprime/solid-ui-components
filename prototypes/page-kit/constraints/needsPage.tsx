@@ -7,7 +7,7 @@ import { NavTabs, OutlinedButton, PrimaryButton, SmStatusBadge } from "../../../
 import type { Level } from "./model";
 import {
   type Candidate, type Layout, type Need, type Picks, type Placed, type Relation, type Status,
-  candidatesFor, chosenOf, none, distinctLayouts, judge, largestFits, picked, placeAll, regionsOf, statusWords,
+  candidatesFor, chosenOf, claimed, none, distinctLayouts, judge, largestFits, picked, placeAll, regionsOf, statusWords,
 } from "./needs";
 import type { Search } from "../searched";
 import { createKept } from "./kept";
@@ -47,19 +47,22 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
   const count = (kind: Status["kind"]): number => [...statuses().values()].filter((s) => s.kind === kind).length;
   const pickAll = (): void => setPicks({ ...largestFits(spec.needs, spec.candidates), ...picks() });
 
-  /** A need's id, ticked once met; the same mark wherever a need is named. */
+  /** A need's id, ticked once checked or judged; the same mark wherever a need is named. */
+  const sure = (id: Id): boolean => statusOf(id).kind === "checked" || statusOf(id).kind === "judged";
   const NeedChip: Component<{ id: Id }> = (p) => (
-    <span class="nd-chip" data-state={statusOf(p.id).kind} title={words(p.id)}>{statusOf(p.id).kind === "met" ? "✓ " : ""}{p.id}</span>
+    <span class="nd-chip" data-state={statusOf(p.id).kind} title={words(p.id)}>{sure(p.id) ? "✓ " : ""}{p.id}</span>
   );
   const StatusBadge: Component<{ id: Id }> = (p) => (
     <Switch>
-      <Match when={statusOf(p.id).kind === "met"}><SmStatusBadge variant="compliant">Met</SmStatusBadge></Match>
+      <Match when={statusOf(p.id).kind === "checked"}><SmStatusBadge variant="compliant">Checked</SmStatusBadge></Match>
+      <Match when={statusOf(p.id).kind === "judged"}><SmStatusBadge variant="info">Judged</SmStatusBadge></Match>
+      <Match when={statusOf(p.id).kind === "unchecked"}><SmStatusBadge variant="pending">Not checked</SmStatusBadge></Match>
       <Match when={statusOf(p.id).kind === "partly"}><SmStatusBadge variant="warning">Partly</SmStatusBadge></Match>
       <Match when={statusOf(p.id).kind === "open"}><SmStatusBadge variant="neutral">Open</SmStatusBadge></Match>
     </Switch>
   );
   const Tally: Component = () => (
-    <b>{[`${count("met")} of ${spec.needs.length} needs met`, ...(count("partly") ? [`${count("partly")} partly`] : []), ...(count("open") ? [`${count("open")} open`] : [])].join(", ")}</b>
+    <b>{[`Of ${spec.needs.length} needs: ${count("checked")} checked`, `${count("judged")} judged`, `${count("unchecked")} not checked`, ...(count("partly") ? [`${count("partly")} partly`] : []), ...(count("open") ? [`${count("open")} open`] : [])].join(", ")}</b>
   );
   const By: Component<{ by: string }> = (p) => <span class="nd-by" data-by={p.by}>{p.by === "Claude" ? "proposal, keep or cut" : p.by}</span>;
   const Overrides: Component<{ n: Need<Id> }> = (p) => (
@@ -85,7 +88,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
 
   const CandidateCard: Component<{ c: Candidate<Id>; need: Id; best: boolean }> = (p) => {
     const isChosen = () => picks()[p.need] === p.c.part;
-    const adds = () => p.c.covers.filter((n) => statusOf(n).kind !== "met");
+    const adds = () => p.c.covers.filter((n) => !claimed(statusOf(n)));
     const meets = () => p.c.covers.includes(p.need);
     return (
       <div class="nd-card" data-chosen={isChosen() ? "" : undefined}>
@@ -139,7 +142,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
     const goTo = (n: Id): void => { setNeed(() => n); panel?.scrollIntoView({ block: "start" }); };
     const nextOpen = (): Id | undefined => {
       const i = spec.needs.findIndex((n) => n.id === need());
-      return [...spec.needs.slice(i + 1), ...spec.needs.slice(0, i + 1)].find((n) => statusOf(n.id).kind !== "met")?.id;
+      return [...spec.needs.slice(i + 1), ...spec.needs.slice(0, i + 1)].find((n) => !claimed(statusOf(n.id)))?.id;
     };
     return (
       <div>
@@ -224,10 +227,10 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
    *  the way (Adlai 2026-12-23): the needs by level, every need with its parts,
    *  and the relations. `decided` is the rounds' own roll-up, if any. */
   const Settled: Component<{ decided?: JSX.Element }> = (p) => {
-    const due = () => spec.needs.length - count("met");
+    const due = () => count("partly") + count("open");
     return (
       <details class="nd-roll">
-        <summary><Tally /><Show when={due()}><span class="nd-muted">{` · ${due()} not met in full, listed under the page`}</span></Show></summary>
+        <summary><Tally /><Show when={due()}><span class="nd-muted">{` · ${due()} with no full pick, listed under the page`}</span></Show></summary>
         <Show when={p.decided}><details class="nd-more"><summary>What's decided, and why</summary>{p.decided}</details></Show>
         <details class="nd-more"><summary>{`Needs by level (${spec.needs.length})`}</summary><NeedsList /></details>
         <details class="nd-more"><summary>Every need with every part that could meet it</summary><PartsStep /></details>
@@ -237,9 +240,9 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
   };
   /** The needs not met in full, each with its parts to pick from, under the page. */
   const StillMissing: Component = () => (
-    <Show when={spec.needs.some((n) => statusOf(n.id).kind !== "met")}>
+    <Show when={spec.needs.some((n) => !claimed(statusOf(n.id)))}>
       <h2>Still to pick</h2>
-      <For each={spec.needs.filter((n) => statusOf(n.id).kind !== "met")}>{(n) => <PartsFor need={n.id} />}</For>
+      <For each={spec.needs.filter((n) => !claimed(statusOf(n.id)))}>{(n) => <PartsFor need={n.id} />}</For>
     </Show>
   );
 

@@ -10,7 +10,8 @@ body { margin: 0; background: var(--sui-surface-container-lowest, var(--sui-bg))
 .nd-chip { display: inline-block; min-width: 2.2em; padding: 0 5px; border-radius: 4px; text-align: center; font: 600 11px/18px ui-monospace, SFMono-Regular, Menlo, monospace;
   background: var(--sui-surface-container-high, var(--sui-bg-elevated)); border: 1px solid var(--sui-border); margin-right: 2px; }
 /* How far the picks meet each need, the same mark wherever a need is named. */
-.nd-chip[data-state="met"] { background: var(--sui-success); border-color: var(--sui-success); color: var(--sui-surface-container-lowest, var(--sui-bg)); }
+.nd-chip[data-state="judged"] { border-color: var(--sui-success); color: var(--sui-success); }
+.nd-chip[data-state="checked"] { background: var(--sui-success); border-color: var(--sui-success); color: var(--sui-surface-container-lowest, var(--sui-bg)); }
 .nd-chip[data-state="partly"] { border-color: var(--sui-warning); color: var(--sui-warning); }
 .nd-chip[data-state="open"] { border-style: dashed; }
 .nd-by { font-size: 11px; opacity: .65; margin-left: 6px; }
@@ -38,7 +39,7 @@ body { margin: 0; background: var(--sui-surface-container-lowest, var(--sui-bg))
 .nd-index-head { display: flex; align-items: center; gap: 6px; }
 .nd-index-by { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; }
 .nd-index-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; }
-.nd-index button[data-state="met"] .nd-index-text { opacity: .6; }
+.nd-index button:is([data-state="checked"], [data-state="judged"], [data-state="unchecked"]) .nd-index-text { opacity: .6; }
 .nd-status { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; }
 .nd-main { scroll-margin-top: 60px; }
 .nd-main .nd-need h3 { margin-top: 0; }

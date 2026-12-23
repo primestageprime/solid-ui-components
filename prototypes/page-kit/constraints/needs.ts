@@ -3,7 +3,18 @@
 // Pure: a page gives data, and every status is worked out from the picks again,
 // never stored, so a pick, a changed rule or a changed part re-judges at once.
 import type { Component } from "solid-js";
-import { type Level, type Scope, type Standing, type Who, changesIn, current } from "./model";
+import { type Level, type People, type Scope, type Standing, type Who, changesIn, current } from "./model";
+
+/** Why a claim that a need is met can be trusted. A pick alone is not
+ *  evidence, nor is an empty `breaks` or `against` (Adlai, 2026-12-23).
+ *  `checked`: a type or a test proves it, named. `judged`: a person looked,
+ *  named, on a day. Anything without one of these is "not checked". */
+export type Day = `${number}-${number}-${number}`;
+export type Evidence =
+  | { readonly kind: "checked"; readonly check: string }
+  | { readonly kind: "judged"; readonly who: Extract<keyof People, string>; readonly on: Day };
+export const checkedBy = (check: string): Evidence => ({ kind: "checked", check });
+export const judgedBy = (who: Extract<keyof People, string>, on: Day): Evidence => ({ kind: "judged", who, on });
 
 /** How a need is met. `part`: one picked part meets it. `parts`: every picked
  *  part must keep to it (a company rule such as a date format). `layout`: the
@@ -50,6 +61,8 @@ export interface Candidate<Id extends string> {
   readonly short: readonly { readonly need: Id; readonly lacks: string }[];
   /** Rules for every part (`judged: "parts"`) that it breaks, and how. */
   readonly breaks: readonly { readonly need: Id; readonly how: string }[];
+  /** For each need it claims (`covers`, or a rule it keeps), what proves it. */
+  readonly evidence?: Readonly<Partial<Record<Id, Evidence>>>;
   readonly why: string;
   /** A live render on the page's sample data. */
   readonly demo: Component;
@@ -109,6 +122,8 @@ export interface Layout<Id extends string> {
   readonly trade: string;
   /** Needs it goes against, with what it does instead. */
   readonly against: readonly { readonly need: Id; readonly instead: string }[];
+  /** For each need it claims to keep, what proves it. */
+  readonly evidence?: Readonly<Partial<Record<Id, Evidence>>>;
   /** Bands from top to bottom, each a row of columns. */
   readonly rows: readonly { readonly grow: number; readonly columns: readonly Column<Id>[] }[];
 }
@@ -130,11 +145,25 @@ export const distinctLayouts = <Id extends string>(all: readonly Layout<Id>[], p
   return all.filter((_, i) => shapes.indexOf(shapes[i]!) === i);
 };
 
-// ── Status: how far the picks meet a need. Always derived.
+// ── Status: how far the picks meet a need, and how sure we are. Always derived.
+/** A claim that a need is met: who claims it, and its evidence, if any. */
+export type Claim = { readonly by: string };
 export type Status =
-  | { readonly kind: "met"; readonly by: string }
+  | (Claim & { readonly kind: "checked"; readonly check: string })
+  | (Claim & { readonly kind: "judged"; readonly who: string; readonly on: string })
+  | (Claim & { readonly kind: "unchecked" })
   | { readonly kind: "partly"; readonly by: string; readonly lacks: string }
   | { readonly kind: "open" };
+/** A pick or layout says it meets the need, checked or not. */
+export const claimed = (s: Status): boolean => s.kind === "checked" || s.kind === "judged" || s.kind === "unchecked";
+const claimOf = (by: string, e: Evidence | undefined): Status =>
+  e === undefined ? { kind: "unchecked", by } :
+  e.kind === "checked" ? { kind: "checked", by, check: e.check } : { kind: "judged", by, who: e.who, on: e.on };
+/** Every part must keep a rule: the claim is only as sure as its least sure part. */
+const weakest = (by: string, es: readonly (Evidence | undefined)[]): Status =>
+  es.some((e) => e === undefined) ? { kind: "unchecked", by } :
+  es.every((e) => e!.kind === "checked") ? { kind: "checked", by, check: es.map((e) => (e as { check: string }).check).join("; ") } :
+  { kind: "judged", by, who: [...new Set(es.flatMap((e) => e!.kind === "judged" ? [e!.who] : []))].join(", "), on: es.flatMap((e) => e!.kind === "judged" ? [e!.on] : []).sort()[0]! };
 
 export interface Judging<Id extends string> {
   readonly picks: Picks<Id>;
@@ -149,28 +178,30 @@ export const judge = <Id extends string>(n: Need<Id>, j: Judging<Id>): Status =>
   switch (n.judged) {
     case "part": {
       const by = first(j.chosen.filter((c) => c.covers.includes(n.id)), mine);
-      if (by) return { kind: "met", by: by.part };
+      if (by) return claimOf(by.part, by.evidence?.[n.id]);
       const short = first(j.chosen.filter((c) => c.short.some((s) => s.need === n.id)), mine);
       return short ? { kind: "partly", by: short.part, lacks: short.short.find((s) => s.need === n.id)!.lacks } : { kind: "open" };
     }
     case "parts": {
       const breaker = j.chosen.find((c) => c.breaks.some((b) => b.need === n.id));
       if (breaker) return { kind: "partly", by: breaker.part, lacks: breaker.breaks.find((b) => b.need === n.id)!.how };
-      return j.chosen.length ? { kind: "met", by: "every picked part" } : { kind: "open" };
+      return j.chosen.length ? weakest("every picked part", j.chosen.map((c) => c.evidence?.[n.id])) : { kind: "open" };
     }
     case "layout": {
       if (!j.layout) return { kind: "open" };
       const against = j.layout.against.find((x) => x.need === n.id);
       const overriddenHere = n.overrides.some((o) => o.level === "view");
-      return against && !overriddenHere ? { kind: "partly", by: `the layout "${j.layout.name}"`, lacks: against.instead } : { kind: "met", by: `the layout "${j.layout.name}"` };
+      return against && !overriddenHere ? { kind: "partly", by: `the layout "${j.layout.name}"`, lacks: against.instead } : claimOf(`the layout "${j.layout.name}"`, j.layout.evidence?.[n.id]);
     }
     case "behaviour": {
       const a = j.answered[n.id];
-      return a === undefined ? { kind: "open" } : { kind: "met", by: `your answer: ${a}` };
+      return a === undefined ? { kind: "open" } : { kind: "unchecked", by: `the answer "${a}"` };
     }
   }
 };
 export const statusWords = (n: Need<string>, s: Status): string =>
-  s.kind === "met" ? `Met by ${s.by}` :
+  s.kind === "checked" ? `Checked by ${s.check}: ${s.by}` :
+  s.kind === "judged" ? `Judged by ${s.who} on ${s.on}: ${s.by}` :
+  s.kind === "unchecked" ? `Claimed by ${s.by}, not checked` :
   s.kind === "partly" ? `${n.judged === "part" ? "Partly met by" : "Not kept by"} ${s.by}: ${s.lacks}` :
   n.judged === "behaviour" ? "Not answered yet" : n.judged === "layout" ? "Pick a layout" : "Nothing picked meets this yet";

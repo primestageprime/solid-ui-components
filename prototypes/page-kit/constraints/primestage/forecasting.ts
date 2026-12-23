@@ -24,6 +24,7 @@ const scenarios = within(forecasting, "Scenarios", {
   adds: {
     "cash flow place": says("Adlai", "Cash flow is at the top of the page. The panels under it can change."),
     "builder tabs": says("Adlai", "Every page shares the section's structure: get to each builder and back."),
+    "builder chart": says("Adlai", "Put a date on each option using a chart that shows the forecast's own time scale. So every builder has one chart on exactly the Cash Flow x-axis, and any other chart may use its own."),
   },
 });
 
@@ -54,15 +55,7 @@ export const payroll = within(scenarios, "Payroll", {
   },
 });
 
-export const licenses = within(scenarios, "Licenses", {
-  overrides: {
-    "time scale": replaced({
-      by: "Claude",
-      says: "License Mix keeps its own time axis, in its own card apart from Cash Flow.",
-      because: "It counts whole months with quarter ticks, not the days Cash Flow draws.",
-    }),
-  },
-});
+export const licenses = within(scenarios, "Licenses");
 
 export const timeline = within(within(forecasting, "Timeline"), "Timeline", {
   adds: {
