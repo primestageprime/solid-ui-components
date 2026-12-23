@@ -3270,11 +3270,11 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 - **FieldWrapRow** — curried `Row` variant (`gap: "sm"`, `align: "end"`, `wrap: true`): form fields of different heights on one bottom line, wrapping (AssetDetails).
 
 ## DivisionCard
-- **DivisionCard** — Composite (Depth 3). One division on a Divisions builder (Thorcasting's "Chart bar" card): a `FixedCard` (`focused` is `active`, a click calls `onFocus`) with the division's mark (`ScenarioGlyph`: `mark`, a Chart `Descriptor` of shape and colour, filled when `enabled`) and name, an Enabled `TruthToggle` (`onEnabled`; it does not focus the card) or "Signed work only" (`signedOnly`), the chart bar, and "Fixed $X · Per unit $Y" (`fixedCents`, `perUnitCents` through `format`). **The bar is a `GapBox`** carrying `divisionBarOf` (revenue, expenses, net, in cents): the app's bar is its own SVG, and no SUI Primitive draws a diverging bar with a Profit or Loss slice on $0 yet. Data-only, no factory.
+- **DivisionCard** — Composite (Depth 3). One division on a Divisions builder (Thorcasting's "Chart bar" card): a `FixedCard` (`focused` is `active`, a click calls `onFocus`) with the division's mark (`ScenarioGlyph`: `mark`, a Chart `Descriptor` of shape and colour, always filled) and name (muted when off, the same size), an Enabled `TruthToggle` (`onEnabled`; it does not focus the card) or "Signed work only" (`signedOnly`), a `ProfitLossBar`, and "Fixed $X · Per unit $Y" (`fixedCents`, `perUnitCents`; `splitHint` replaces its hover words). The page states every figure in integer cents (`revenueCents`, `expenseCents`, `netCents` too) and `format`; the card works out none. Data-only, no factory.
   ```tsx
   <DivisionCard label="Roofing" mark={{ shape: "chevron", color: "var(--sui-series-1)" }} enabled focused={false}
-    signedOnly={false} segmentWords="from Mar 2027" revenueCents={40_000_000} fixedCents={0}
-    perUnitCents={11_200_000} format={k} onFocus={…} onEnabled={…} />
+    signedOnly={false} segmentWords="from Mar 2027" revenueCents={40_000_000} expenseCents={11_200_000}
+    netCents={28_800_000} fixedCents={0} perUnitCents={11_200_000} format={k} onFocus={…} onEnabled={…} />
   ```
   Use for: one division (or a similar business unit) in a wrapping row of equal cards.
 
