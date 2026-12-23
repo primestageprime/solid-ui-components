@@ -10,20 +10,22 @@
   min-width: 0;
   overflow: hidden;
   background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-choice-card-outline, var(--sui-border));
   border-radius: var(--sui-radius-md, 8px);
   color: inherit;
 }
 
-/* The second edge is a shadow, so the stack can't clip. Its last row is rounded
-   itself. */
+/* The card behind is a shadow, so the stack can't clip. Its last row is rounded
+   itself. A theme can draw the card behind in its own way (themes/treatment.ts). */
 .sui-choice-stacks__stack {
   overflow: visible;
-  margin: 0 5px 5px 0;
+  margin: var(--sui-choice-stack-room, 0 5px 5px 0);
   padding: 0;
-  box-shadow:
+  box-shadow: var(
+    --sui-choice-stack-behind,
     5px 5px 0 -1px var(--sui-bg-elevated),
-    5px 5px 0 0 var(--sui-border);
+    5px 5px 0 0 var(--sui-border)
+  );
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -168,6 +170,6 @@
 .sui-choice-stacks__edge {
   position: absolute;
   box-sizing: border-box;
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-choice-card-outline, var(--sui-border));
   border-radius: var(--sui-radius-md, 8px);
 }

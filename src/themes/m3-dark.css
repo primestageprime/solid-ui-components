@@ -197,6 +197,9 @@ html {
   --sui-table-bar-danger-fill: linear-gradient(var(--sui-surface-container-lowest) 0 0);
   --sui-table-bar-danger-fill-hover: linear-gradient(color-mix(in srgb, var(--sui-error) 12%, var(--sui-surface-container-lowest)) 0 0);
   --sui-table-glow: none;
+  --sui-choice-card-outline: transparent;
+  --sui-choice-stack-behind: 0 11px 0 -5px color-mix(in srgb, var(--sui-text-primary) 16%, var(--sui-bg-elevated));
+  --sui-choice-stack-room: 0 0 6px;
 
   /* ---- Legacy names: surfaces and text, as roles ---- */
   /* Surfaces by M3 use: page, card, menu-on-card, dialog. */
