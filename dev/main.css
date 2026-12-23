@@ -3108,6 +3108,16 @@ th:has(.tf-th-center) .hud-table__header-content {
 }
 
 /* TabTray showcase demo frame: a stated height, so the tray has room to fill. */
+.phone-builder-page-demo {
+  display: flex;
+  flex-direction: column;
+  height: 844px;
+  background: var(--sui-bg-primary);
+}
+.phone-builder-page-demo > main {
+  overflow-y: auto;
+}
+
 .tab-tray-demo {
   display: flex;
   flex-direction: column;

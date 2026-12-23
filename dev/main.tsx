@@ -257,6 +257,7 @@ import { MonthFitGridShowcase } from "./showcases/month-fit-grid";
 import { TooltipTableShowcase } from "./showcases/tooltip-table";
 import { TooltipIconButtonShowcase } from "./showcases/tooltip-icon-button";
 import { TabTrayShowcase } from "./showcases/tab-tray";
+import { PhoneBuilderPageShowcase } from "./showcases/phone-builder-page";
 import { FolderTabShowcase } from "./showcases/folder-tab";
 import { FoldingSegmentedControlShowcase } from "./showcases/folding-segmented-control";
 import { StackedChartFrameShowcase } from "./showcases/stacked-chart-frame";
@@ -1801,6 +1802,12 @@ const items: Item[] = [
     id: "tab-tray",
     label: "TabTray",
     component: TabTrayShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "phone-builder-page",
+    label: "Phone builder page",
+    component: PhoneBuilderPageShowcase,
     tags: ["depth:2"],
   },
   {

@@ -18,6 +18,9 @@
 // hidden, and in full under the pointer, with the keyboard, and on touch. A showcase with a fault runs again in a new page, and only a fault that
 // both runs show is reported.
 //
+// A showcase that marks a page with `data-phone-page` is also measured at 390px
+// and 600px (visual-qa-phone.mjs).
+//
 // A long group gets a spread of 12 clicks and a showcase 60; the last lines say
 // how many items that left out. NOT covered: an item inside a closed menu or
 // dialog, and a selected state with no ARIA attribute or native input.
@@ -33,6 +36,7 @@ import { chromium } from "playwright-core";
 import { build, preview } from "vite";
 import { MAX_DELETE_MARKS, changeText, chosen, exceptionFor, judgeClick, judgeDeleteMark, pickItems, shardOf, spread, themesFor } from "./visual-qa-rules.mjs";
 import { installProbe } from "./visual-qa-page.mjs";
+import { checkPhonePage } from "./visual-qa-phone.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SETTLE_MS = 250;
@@ -127,6 +131,7 @@ async function checkShowcase(context, url, { theme, showcase }) {
         );
       }
     }
+    for (const wrong of await checkPhonePage(page, SETTLE_MS)) fault(wrong);
   } catch (err) {
     fault(`could not check: ${err.message.split("\n")[0]}`);
   } finally {
