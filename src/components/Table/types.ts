@@ -103,6 +103,11 @@ export interface BaseTableProps<T>
   onRowHover?: (row: T | null, index: number) => void;
   emptyMessage?: string;
   /**
+   * An action at the far right of the header row, such as a list's add button.
+   * The header row then stays when there are no rows. A click on it never sorts.
+   */
+  headerAction?: JSX.Element;
+  /**
    * Optional per-row trailing action slot. When provided, an extra cell is
    * rendered at the right end of every body row containing `rowActions(row, i)`,
    * plus a matching empty trailing header cell to keep columns aligned.
@@ -206,6 +211,7 @@ type SelectableTableOmitted =
   | "fit"
   | "spanRow"
   | "rowActions"
+  | "headerAction"
   | "onRowHover"
   | "sort"
   | "onSortChange";

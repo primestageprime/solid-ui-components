@@ -3392,3 +3392,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .settings-demo--phone {
   max-width: 390px;
 }
+
+/* ListHeader showcase demo frame — scaffolded by npm run new:component. */
+.list-header-demo {
+  padding: 16px;
+}
