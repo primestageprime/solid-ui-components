@@ -1038,10 +1038,17 @@ export const LabelValueGrid: Component<GridDataProps> = createGrid({
  * held to a constant size. Use `PaneRow` when both sides are fluid,
  * `FillWrapRow` when the cells SHOULD wrap at narrow widths, and
  * `HalfFillColumn` for a proportional split rather than a stated one.
+ *
+ * ON A PHONE (below 600px) a frame that is an item of a `ProportionalStack`
+ * puts the rail UNDER the pane, both at the full width. The stack then stops
+ * sharing out one screen: each item takes a height of its own and the page
+ * scrolls. No prop: the rule is `phoneRail.css`. `BuilderBoard` draws its own
+ * single column, so the rule does not reach a frame inside it.
  */
 export const FillPaneRailGrid: Component<GridDataProps> = createGrid({
   columns: `minmax(0, 1fr) ${NATURAL_GAUGE_WIDTH}px`,
   gap: "sm",
+  class: "sui-pane-rail",
   style: {
     flex: "1",
     "min-height": "0",

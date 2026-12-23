@@ -9,6 +9,7 @@
 import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./Layout.css";
+import "./phoneRail.css";
 
 export interface GridProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** `grid-template-columns` track list, e.g. "minmax(80px, max-content) 1fr". */

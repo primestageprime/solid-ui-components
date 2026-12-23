@@ -1,0 +1,1 @@
+- **`SelectableTable`:** in Material 3, a danger action on the selection bar has a light ground (near-black in the dark theme), so its red label is readable on the accent bar. In the other themes the label stays readable on hover too. In every theme, a row's checkbox shows a ring while the keyboard is on it.

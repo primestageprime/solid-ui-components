@@ -11,7 +11,7 @@
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 13px;
   color: var(--sui-success);
-  text-shadow: 0 0 10px rgba(var(--sui-success-rgb), 0.3);
+  text-shadow: var(--sui-table-glow, 0 0 10px rgba(var(--sui-success-rgb), 0.3));
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;

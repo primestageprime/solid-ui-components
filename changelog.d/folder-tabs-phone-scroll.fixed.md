@@ -1,0 +1,1 @@
+- **A bar of `FolderTab` `opens="up"` (`TabTray` `placement="bottom"`), below 600px:** a bar that is wider than the phone scrolls sideways inside itself, so the page no longer slides. The open tab scrolls into view.

@@ -70,9 +70,11 @@ export function installProbe() {
       if (el) (el.matches(FOCUSABLE) ? el : el.querySelector(FOCUSABLE))?.focus();
       else document.activeElement?.blur();
     },
+    // A `data-phone-page` is there to be measured, not clicked: its tabs have their own
+    // showcase. NOT covered by the click rule: an open tab under a card rises 1px.
     list: () =>
       selectables(root())
-        .filter(enabled)
+        .filter((el) => enabled(el) && !el.closest("[data-phone-page]"))
         .map((el) => ({ path: pathOf(el), group: pathOf(groupOf(el)), name: nameOf(face(el)), selected: isSelected(el) })),
 
     /** Brings the item into view. Returns the point to click, or null when it is gone. */

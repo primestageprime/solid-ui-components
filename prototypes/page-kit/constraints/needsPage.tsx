@@ -20,6 +20,8 @@ export interface NeedsPageSpec<Id extends string> {
   readonly candidates: readonly Candidate<Id>[];
   readonly relations: readonly Relation<Id>[];
   readonly layouts: readonly Layout<Id>[];
+  /** Which layouts the answers so far leave possible (reactive); all by default. */
+  readonly allows?: (l: Layout<Id>) => boolean;
   /** What each level is for this page, e.g. { app: "Shop", view: "Orders" }. */
   readonly places?: Partial<Record<Level, string>>;
   /** SUI's search, rerun on every build (the folder's needs.json). */
@@ -35,7 +37,8 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
   const [layoutName, setLayoutName] = createKept<string>(`${spec.key}-layout`, (raw) => (typeof raw === "string" ? raw : spec.layouts[0]?.name ?? ""));
   const chosen = createMemo(() => chosenOf(picks(), spec.candidates));
   const partFor = (n: Id): Candidate<Id> | undefined => chosen().find((c) => c.part === picks()[n]) ?? chosen().find((c) => c.covers.includes(n));
-  const offered = createMemo(() => distinctLayouts(spec.layouts, partFor));
+  const possible = (): readonly Layout<Id>[] => spec.layouts.filter((l) => spec.allows?.(l) ?? true);
+  const offered = createMemo(() => distinctLayouts(possible(), partFor));
   const layout = (): Layout<Id> | undefined => offered().find((l) => l.name === layoutName()) ?? offered()[0];
   const statuses = createMemo((): ReadonlyMap<Id, Status> => {
     const j = { picks: picks(), chosen: chosen(), layout: layout(), answered: spec.answered?.() ?? none<Id>() };
@@ -93,6 +96,18 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
           </ol>
         </section>
       )}</For>
+    );
+  };
+
+  /** What the page is for: its own needs (the narrowest level), first on the
+   *  page. Constraints first means purpose first; the layout comes last and
+   *  follows from these (Adlai, 2026-12-23). */
+  const Purpose: Component = () => {
+    const own = () => { const levels = [...new Set(spec.needs.map((n) => n.level))]; const last = levels[levels.length - 1]; return spec.needs.filter((n) => n.level === last); };
+    return (
+      <ol class="nd-needs nd-purpose">
+        <For each={own()}>{(n) => <li><NeedChip id={n.id} /> <Problem n={n} /> <By by={n.by} /><Answer n={n} /><Overrides n={n} /></li>}</For>
+      </ol>
     );
   };
 
@@ -206,7 +221,8 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
       </div>
     );
   };
-  /** Step 4: the layouts that differ with these parts, drawn live. */
+  /** Last: the layouts that differ with these parts, drawn live, once every
+   *  need that a part meets has one. Before that it says why it waits. */
   const Layouts: Component = () => {
     const placed = createMemo(() => { const l = layout(); return l ? placeAll(regionsOf(l), partFor) : new Map<never, never>(); });
     const rows = () => (layout()?.rows ?? []).map((r) => ({
@@ -215,13 +231,13 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
     })).filter((r) => r.columns.length > 0);
     const unpicked = () => spec.needs.filter((n) => n.judged === "part" && !partFor(n.id)).map((n) => n.id);
     return (
+      <Show when={!unpicked().length} fallback={<p class="nd-muted">{`The layout comes last: it follows from what the page is for, its parts and how they relate. ${unpicked().length} need${unpicked().length === 1 ? " has" : "s have"} no part yet.`}</p>}>
       <Show when={layout()} fallback={<p class="nd-gap">No layouts yet.</p>}>{(l) => (
         <>
           <NavTabs to="panels" label="Layout" items={offered().map((x) => ({ id: x.name, label: x.name }))} current={l().name} onOpen={(id) => setLayoutName(id)} />
           <p class="nd-trade">{l().trade}</p>
           <For each={l().against}>{(x) => <p class="nd-gap" data-warn="">{`Goes against ${x.need} (${needOf(x.need).level}): ${inShort(needOf(x.need).says)} Instead: ${x.instead} Choosing it is an override, with a reason.`}</p>}</For>
-          <Show when={offered().length < spec.layouts.length}><p class="nd-muted">{`${spec.layouts.length - offered().length} more came out the same with these parts, so they aren't shown.`}</p></Show>
-          <Show when={unpicked().length}><p class="nd-gap">Nothing is picked for {unpicked().join(", ")}. <OutlinedButton onClick={pickAll}>Pick the largest fit for every need</OutlinedButton></p></Show>
+          <Show when={offered().length < possible().length}><p class="nd-muted">{`${possible().length - offered().length} more came out the same with these parts, so they aren't shown.`}</p></Show>
           <div class="nd-frame">
             <For each={rows()}>{(row) => (
               <div class="nd-row" data-hug={row.grow === 0 ? "" : undefined} style={{ flex: `${row.grow} 1 0` }}>
@@ -231,12 +247,13 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
           </div>
         </>
       )}</Show>
+      </Show>
     );
   };
 
   /** Everything settled, rolled into one line that expands, so it is out of
    *  the way (Adlai 2026-12-23): the needs by level, every need with its parts,
-   *  and the relations. `decided` is the rounds' own roll-up, if any. */
+   *  `decided` is the rounds' own roll-up, if any. */
   const Settled: Component<{ decided?: JSX.Element }> = (p) => {
     const due = () => count("partly") + count("open");
     return (
@@ -245,7 +262,6 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
         <Show when={p.decided}><details class="nd-more"><summary>What's decided, and why</summary>{p.decided}</details></Show>
         <details class="nd-more"><summary>{`Needs by level (${spec.needs.length})`}</summary><NeedsList /></details>
         <details class="nd-more"><summary>Every need with every part that could meet it</summary><PartsStep /></details>
-        <details class="nd-more"><summary>How the needs relate</summary><Relations /></details>
       </details>
     );
   };
@@ -260,8 +276,8 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
   /** What the person picked on the page, for SendRound. */
   const said = (): Readonly<Record<string, string>> => ({
     ...Object.fromEntries(Object.entries(picks()).map(([n, part]) => [`Part for ${n}`, String(part)])),
-    ...(layout() ? { Layout: layout()!.name } : {}),
+    ...(layout() && spec.needs.every((n) => n.judged !== "part" || partFor(n.id)) ? { Layout: layout()!.name } : {}),
   });
 
-  return { picks, said, statusOf, NeedChip, StatusBadge, Tally, NeedsList, PartsStep, Relations, Layouts, Settled, StillMissing };
+  return { picks, said, statusOf, NeedChip, StatusBadge, Tally, Purpose, NeedsList, PartsStep, Relations, Layouts, Settled, StillMissing };
 };

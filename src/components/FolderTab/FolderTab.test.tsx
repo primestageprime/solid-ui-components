@@ -35,3 +35,33 @@ describe("FolderTab opens", () => {
 		expect(up.classList.contains("sui-folder-tab--opens-up")).toBe(true);
 	});
 });
+
+// jsdom lays nothing out, so the bar and the tab state their own boxes here.
+// scripts/visual-qa-phone.mjs measures the real ones in Chrome.
+describe("FolderTab in a bar that scrolls sideways", () => {
+	const bar = (scrollWidth: number) => {
+		const { container } = render(() => (
+			<div role="tablist">
+				<FolderTab label="CapEx" color="#7dd3fc" active />
+			</div>
+		));
+		const list = container.querySelector<HTMLElement>("[role=tablist]")!;
+		const tab = container.querySelector<HTMLElement>("[role=tab]")!;
+		const at = (left: number, width: number) => () =>
+			({ left, width }) as DOMRect;
+		Object.defineProperty(list, "scrollWidth", { value: scrollWidth });
+		Object.defineProperty(list, "clientWidth", { value: 390 });
+		list.getBoundingClientRect = at(0, 390);
+		tab.getBoundingClientRect = at(700, 80);
+		window.dispatchEvent(new Event("resize"));
+		return list.scrollLeft;
+	};
+
+	it("brings the open tab to the middle of the bar", () => {
+		expect(bar(793)).toBe(545);
+	});
+
+	it("leaves a bar that fits alone", () => {
+		expect(bar(390)).toBe(0);
+	});
+});
