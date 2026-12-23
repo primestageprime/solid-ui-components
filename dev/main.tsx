@@ -221,6 +221,7 @@ import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
 import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
+import { ChoiceCardsShowcase } from "./showcases/choice-cards";
 import { OutcomeCardsShowcase } from "./showcases/outcome-cards";
 import { AlsoHereShowcase } from "./showcases/also-here";
 import { ListHeaderShowcase } from "./showcases/list-header";
@@ -1912,6 +1913,12 @@ const items: Item[] = [
     id: "outcome-cards",
     label: "OutcomeCards",
     component: OutcomeCardsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "choice-cards",
+    label: "ChoiceCards",
+    component: ChoiceCardsShowcase,
     tags: ["depth:3"],
   },
   {
