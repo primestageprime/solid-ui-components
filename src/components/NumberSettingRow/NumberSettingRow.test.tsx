@@ -54,13 +54,14 @@ afterEach(() => {
 });
 
 describe("NumberSettingRow", () => {
-  it("saves on Enter, says so, and does not send the same number again", async () => {
+  it("saves on Enter, says no result, and does not send the same number again", async () => {
     const { onSave } = draw();
     type("12");
     enter();
     await settle();
     expect(onSave.mock.calls).toEqual([[12]]);
-    expect(status()).toBe("Saved.");
+    expect(status()).toBe("");
+    expect(document.activeElement).toBe(field());
     enter();
     field().blur();
     await settle();
@@ -93,6 +94,19 @@ describe("NumberSettingRow", () => {
     expect(line()).toBe(words);
     expect(field().getAttribute("aria-invalid")).toBe("true");
     expect(field().value).toBe(text);
+  });
+
+  it("says that a slow save runs, in room that it holds", async () => {
+    const answers: ((outcome: SubmitOutcome) => void)[] = [];
+    draw({ onSave: () => new Promise((resolve) => answers.push(resolve)) });
+    expect(document.querySelector(".sui-reserved-width__widest")?.textContent).toBe("Saving…");
+    type("12");
+    enter();
+    expect(status()).toBe("Saving…");
+    answers[0]({ kind: "done" });
+    await settle();
+    expect(status()).toBe("");
+    expect(field().value).toBe("12");
   });
 
   it("saves `blank` for a blank field", async () => {

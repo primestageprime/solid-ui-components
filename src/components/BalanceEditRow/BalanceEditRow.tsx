@@ -19,16 +19,17 @@
 // bring the old draft back.
 //
 // `onSave` ANSWERS: done, or refused with a reason that stands under the fields.
+// A success shows nothing here: the caller says it in a notification.
 // ============================================
 import {
   type Component,
   Show,
   createEffect,
   createSignal,
-  createUniqueId,
   on,
 } from "solid-js";
 import { BusyWord } from "../../internal/BusyWord";
+import { restFocus } from "../../internal/dom/restFocus";
 import { SubmitForm } from "../../internal/SubmitForm";
 import { centsOf, formatCents } from "../../internal/format/cents";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
@@ -90,14 +91,13 @@ const same = (a: DatedBalance, b: DatedBalance | null | undefined): boolean =>
  *   />
  */
 export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
-  const messageId = `balance-${createUniqueId()}`;
   const [cents, setCents] = createSignal<number | undefined>(props.onFile?.cents ?? 0);
   const [day, setDay] = createSignal(props.onFile?.day || props.today);
   /** What the last save sent, until the data on file moves. */
   const [sent, setSent] = createSignal<DatedBalance>();
   const [from, setFrom] = createSignal<"fields" | "offer">("fields");
   const submission = createSubmission("BalanceEditRow", FAILED);
-  let message: HTMLDivElement | undefined;
+  let row: HTMLElement | undefined;
 
   createEffect(
     on(
@@ -141,7 +141,7 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
     setCents(pair.cents);
     setDay(pair.day);
     // The button that sent it is off or gone now, so the focus had no place.
-    if (document.activeElement === document.body) message?.focus();
+    restFocus(row, props.label);
   };
   const save = (): void => {
     const pair = draft();
@@ -150,7 +150,11 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
 
   return (
     <SubmitForm onSubmit={save}>
-      <TightStack>
+      <TightStack
+        ref={(el: HTMLElement) => {
+          row = el;
+        }}
+      >
         <SettingRow label={props.label} hint={props.statement}>
           <CurrencyInputByScale
             name="balance"
@@ -180,14 +184,7 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
             <BusyWord word="Save" busy={busy() && from() === "fields"} />
           </SmallPrimaryButton>
         </SettingRow>
-        <FieldMessageBox
-          id={messageId}
-          tabIndex={-1}
-          ref={(el: HTMLDivElement) => {
-            message = el;
-          }}
-        >
-          <TextSublabel role="status">{submission.done() ? "Saved." : ""}</TextSublabel>
+        <FieldMessageBox>
           <Show when={submission.reason()}>
             {(words) => <DangerSublabel role="alert">{words()}</DangerSublabel>}
           </Show>

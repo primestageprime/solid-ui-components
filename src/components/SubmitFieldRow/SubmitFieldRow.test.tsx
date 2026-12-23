@@ -50,16 +50,16 @@ describe("SubmitFieldRow", () => {
     await settle();
     expect(onSubmit.mock.calls).toEqual([["Ana"]]);
     expect(field().value).toBe("");
-    expect(screen.getByRole("status").textContent).toBe("Done.");
+    expect(screen.queryByText(/done/i)).toBeNull();
   });
 
-  it("moves the focus to the news when the button that had it goes off", async () => {
+  it("holds the focus on the row when the button that had it goes off", async () => {
     draw();
     type("Ana");
     button().focus();
     fireEvent.click(button());
     await settle();
-    expect(document.activeElement).toBe(screen.getByRole("status"));
+    expect(document.activeElement).toBe(screen.getByRole("group", { name: "Who is it for?" }));
   });
 
   it("keeps the text and gives the reason when it is refused, until the next edit", async () => {

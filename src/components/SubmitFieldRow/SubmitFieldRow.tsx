@@ -9,7 +9,7 @@
 // any other text, `check` gives the reason, and it stands in the hint's place.
 //
 // `onSubmit` gets the trimmed text and ANSWERS. Done: the field is empty again,
-// ready for the next one. Refused: the reason stands until the next edit, and
+// ready for the next one, and the caller says what happened. Refused: the reason stands until the next edit, and
 // what was typed stays.
 //
 // For a name in a dialog, use `NameDialog`. To type an exact word before
@@ -18,12 +18,12 @@
 import { type Component, batch, createSignal } from "solid-js";
 import { AnsweredRow } from "../../internal/AnsweredRow";
 import { BusyWord } from "../../internal/BusyWord";
+import { restFocus } from "../../internal/dom/restFocus";
 import { SubmitForm } from "../../internal/SubmitForm";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 import { SmallPrimaryButton } from "../Button";
 import { NameInput } from "../Inputs";
 import { SettingFieldBox } from "../Layout";
-import { TextSublabel } from "../Text";
 
 const FAILED = "Something went wrong, and this may not be done. Check before you try again.";
 
@@ -57,7 +57,7 @@ export interface SubmitFieldRowProps {
 export const SubmitFieldRow: Component<SubmitFieldRowProps> = (props) => {
   const [typed, setTyped] = createSignal("");
   const submission = createSubmission("SubmitFieldRow", FAILED);
-  let news: HTMLElement | undefined;
+  let row: HTMLElement | undefined;
 
   const text = () => typed().trim();
   const wrong = () => (text() === "" ? undefined : props.check?.(text()));
@@ -71,8 +71,7 @@ export const SubmitFieldRow: Component<SubmitFieldRowProps> = (props) => {
     if (!submission.done()) return;
     setTyped("");
     // The button is off now, so the focus has no place there.
-    const at = document.activeElement;
-    if (at === document.body || at?.matches(":disabled")) news?.focus();
+    restFocus(row, props.label);
   };
 
   return (
@@ -81,6 +80,9 @@ export const SubmitFieldRow: Component<SubmitFieldRowProps> = (props) => {
         label={props.label}
         hint={props.hint}
         problem={submission.reason() ?? wrong()}
+        ref={(el) => {
+          row = el;
+        }}
       >
         <SettingFieldBox>
           <NameInput
@@ -103,15 +105,6 @@ export const SubmitFieldRow: Component<SubmitFieldRowProps> = (props) => {
         >
           <BusyWord word={props.action} busy={submission.running()} />
         </SmallPrimaryButton>
-        <TextSublabel
-          role="status"
-          tabIndex={-1}
-          ref={(el: HTMLElement) => {
-            news = el;
-          }}
-        >
-          {submission.done() ? "Done." : ""}
-        </TextSublabel>
       </AnsweredRow>
     </SubmitForm>
   );

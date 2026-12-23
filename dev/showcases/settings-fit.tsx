@@ -35,10 +35,13 @@ const Numbers: Component = () => {
   const [goal, setGoal] = createSignal(400_000);
   const [gain, setGain] = createSignal(5);
   const [days, setDays] = createSignal(30);
+  /** An app says this in a notification. */
+  const [last, setLast] = createSignal("Nothing yet");
   /** Save a number in this page, and answer. */
-  const keep = (set: (value: number) => void) => async (value: number) => {
+  const keep = (name: string, set: (value: number) => void) => async (value: number) => {
     const outcome = await answer(DONE);
     set(value);
+    setLast(`${name}: ${value}`);
     return outcome;
   };
   return (
@@ -51,13 +54,13 @@ const Numbers: Component = () => {
           unit="months"
           min={1}
           max={60}
-          onSave={keep(setMonths)}
+          onSave={keep("Runway floor", setMonths)}
         />
         <NumberSettingRow
           label="Cash floor ($)"
           hint="Cash runs out the day the balance crosses this floor. Negative if a credit line lets you spend below zero."
           value={floor()}
-          onSave={keep(setFloor)}
+          onSave={keep("Cash floor", setFloor)}
         />
         <NumberSettingRow
           label="Cash goal ($)"
@@ -65,7 +68,7 @@ const Numbers: Component = () => {
           value={goal()}
           min={0}
           blank={0}
-          onSave={keep(setGoal)}
+          onSave={keep("Cash goal", setGoal)}
         />
         <NumberSettingRow
           label="Minimum monthly gain, as a percentage of average monthly revenue"
@@ -73,7 +76,7 @@ const Numbers: Component = () => {
           unit="%"
           min={0}
           max={100}
-          onSave={keep(setGain)}
+          onSave={keep("Minimum monthly gain", setGain)}
         />
         <NumberSettingRow
           label="Refuses every save"
@@ -88,6 +91,9 @@ const Numbers: Component = () => {
         />
       </SettingsSection>
       <SettingsSection title="Reset">
+        <SettingRow label="Last saved">
+          <TextBody>{last()}</TextBody>
+        </SettingRow>
         <SettingRow label="Put the first numbers back">
           <SmallOutlinedButton
             onClick={() => {

@@ -14,7 +14,8 @@
 // ESCAPE PUTS THE SAVED NUMBER BACK. In a dialog, that Escape does not close it.
 //
 // `onSave` ANSWERS: done, or refused with a reason. The reason stands on the
-// same line until the next edit, and Enter tries again.
+// same line until the next edit, and Enter tries again. A success shows nothing
+// here: the caller says it in a notification.
 // ============================================
 import { type Component, Show, batch, createEffect, createSignal, on } from "solid-js";
 import { AnsweredRow } from "../../internal/AnsweredRow";
@@ -24,11 +25,14 @@ import { SubmitForm } from "../../internal/SubmitForm";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 import { moneyStepFor } from "../CurrencyInput/moneyStep";
 import { type FigureFormField, problemOf } from "../FormDialog/fields";
+import { ReservedWidth } from "../ReservedWidth";
 import { TextBody, TextSublabel } from "../Text";
 import { ThemedNumberInput } from "../ThemedNumberInput";
 
 const FAILED =
   "Something went wrong, and the number may not be saved. Check before you try again.";
+
+const SAVING = "Saving…";
 
 /** The field is sized for this when nothing states a larger number. */
 const EXPECTED_MAX = 9_999_999;
@@ -165,7 +169,9 @@ export const NumberSettingRow: Component<NumberSettingRowProps> = (props) => {
           onChange={edit}
         />
         <Show when={props.unit}>{(unit) => <TextBody>{unit()}</TextBody>}</Show>
-        <TextSublabel role="status">{submission.done() ? "Saved." : ""}</TextSublabel>
+        <ReservedWidth widest={<TextSublabel>{SAVING}</TextSublabel>}>
+          <TextSublabel role="status">{submission.running() ? SAVING : ""}</TextSublabel>
+        </ReservedWidth>
       </AnsweredRow>
     </SubmitForm>
   );

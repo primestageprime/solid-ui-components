@@ -14,7 +14,8 @@
 // "Delete" was, and as wide, so a double press keeps the account.
 //
 // `onSave` and `onDelete` ANSWER: done, or refused with a reason that stands
-// under the button. A refused save keeps what was typed.
+// under the button. A refused save keeps what was typed. A success shows no words
+// here: the caller says it in a notification.
 // ============================================
 import {
   type Component,
@@ -28,6 +29,7 @@ import {
 import { map } from "../../fn";
 import { BusyWord } from "../../internal/BusyWord";
 import { claimEscape } from "../../internal/claimEscape";
+import { restFocus } from "../../internal/dom/restFocus";
 import { SubmitForm } from "../../internal/SubmitForm";
 import { Swap } from "../../internal/Swap";
 import { formatCents } from "../../internal/format/cents";
@@ -116,7 +118,6 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
   const [sent, setSent] = createSignal<AccountDraft>();
   const [asking, setAsking] = createSignal(false);
   const [inQuestion, setInQuestion] = createSignal(false);
-  const [news, setNews] = createSignal("");
   const saving = createSubmission("AccountSection", NOT_SAVED);
   const deleting = createSubmission("AccountSection", NOT_DELETED);
   let message: HTMLDivElement | undefined;
@@ -140,10 +141,9 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
     setTypedName(undefined);
     setPickedKind(undefined);
   };
-  /** The control that had the focus is off or gone: the news takes it. */
-  const focusNews = (): void => {
-    if (document.activeElement === document.body) message?.focus();
-  };
+  /** The button that had the focus is off or gone: the section takes it. */
+  const holdFocus = (): void =>
+    restFocus(message?.closest<HTMLElement>("[data-settings-section]"));
 
   createEffect(
     on(
@@ -156,11 +156,10 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
           if (gone || same(draft(), props.account)) followFile();
           if (!gone) return;
           saving.rearm();
-          setNews(deletingNow() ? `Deleted ${before?.[1]}.` : "");
           deleting.rearm();
           setAsking(false);
         });
-        if (was !== undefined && now === undefined) queueMicrotask(focusNews);
+        if (was !== undefined && now === undefined) queueMicrotask(holdFocus);
       },
     ),
   );
@@ -168,7 +167,6 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
   /** A person changed a field: the last answer is about another draft. */
   const edit = (change: () => void): void => {
     change();
-    setNews("");
     if (!saving.running()) saving.rearm();
   };
 
@@ -177,22 +175,17 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
       setTypedName(sent()?.name);
       setPickedKind(sent()?.kind);
     });
-    setNews("Changes dropped.");
-    // Cancel goes off now, so it cannot keep the focus.
-    message?.focus();
+    holdFocus();
   };
 
   const save = async (): Promise<void> => {
     if (!ready()) return;
     const sending = draft();
-    const words = props.account === null ? "Added." : "Saved.";
     saving.rearm();
-    setNews("");
     await saving.send(() => props.onSave(sending));
     if (!saving.done()) return;
     if (!same(sending, props.account)) setSent(sending);
-    setNews(words);
-    focusNews();
+    holdFocus();
   };
 
   const stepBack = (): void => {
@@ -261,12 +254,10 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
             </SmallGhostButton>
           </SpacedClusterRow>
           <FieldMessageBox
-            tabIndex={-1}
             ref={(el: HTMLDivElement) => {
               message = el;
             }}
           >
-            <TextSublabel role="status">{news()}</TextSublabel>
             <Show when={saving.reason()}>
               {(words) => <DangerSublabel role="alert">{words()}</DangerSublabel>}
             </Show>
