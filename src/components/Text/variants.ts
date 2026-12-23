@@ -14,6 +14,13 @@ export const TextBody = createText({ variant: "body" });
 export const TextUnits = createText({ variant: "units" });
 export const TextSublabel = createText({ variant: "sublabel" });
 
+/** A sublabel that keeps all its words: it wraps, also inside a parent that
+ *  cuts its text to one line (an `EntityCard` detail). */
+export const WrapSublabel = createText({
+  variant: "sublabel",
+  style: { "white-space": "normal", "overflow-wrap": "anywhere" },
+});
+
 /** A row name in a dense list (CompactBucketQueue): the label colour at
  *  12px, weight 500, on a 16px line. TextLabel is 16px bold, too big for a
  *  narrow pane. For a muted row, use TextSublabel (12px, muted). */

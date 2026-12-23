@@ -2551,6 +2551,7 @@ Where the constituents live (design decision — prefer siblings of existing fam
   - **CompactLabel** — `variant="label"` at 12px, weight 500, on a 16px line. Use for: a row name in a dense list, such as `CompactBucketQueue`. `TextLabel` is 16px bold, too big for a narrow pane.
   - **SettingLabelText** — body text in the primary colour on a real `<label>` (takes `for`). Use for: the label of a `SettingRow`, which draws it for you.
   - **PrimaryEmphasisBody** — `EmphasisBody` in the primary colour, and a word longer than its line breaks. Use for: words that must stand out of the line around them, such as the phrase of a `TypeToConfirm` or the message of a `ConnectionBar`.
+  - **WrapSublabel** — a sublabel that keeps all its words and wraps, also inside a parent that cuts text to one line. Use for: the reasons on an `OutcomeCards` card.
   - **TechnicalDetailText** — small wrapping monospace on a `<pre>`. Use for: the details of a `PageStatus`, which draws it for you.
   - **ConnectionMessageText** — body text in the primary colour. Use for: the words of a `ConnectionBar`, which draws it for you.
   - **MonoValue** — Monospace value text. Use for: numeric readouts alongside units.
@@ -3360,7 +3361,8 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   Use for: the line above a comparison that is also an editor. For undo and redo with their keys, use `UndoRedoControl`.
 
 ## OutcomeCards
-- **OutcomeCards** — Composite (Depth 3), zero CSS. A card for each forecast, side by side in a row that fills the width and wraps (`LooseCardGrid`). Each `EntityCard` shows the colour dot and name, a "Solvent" or "Out 2027-03-04" badge, a `TrendSparkline` and the last balance. Props: `outcomes` (`Outcome[]`: `id`, `name`, `color`, `balancesCents`, `runsOut: Date | null`, `place?: { side: "primary" | "secondary"; held }`, `drop?`), `onPress(id)` and `onHover?(id | null)`, which follows the pointer and the keyboard. While a card holds a place, the cards without one fade. For a place that a hover only tries, pass `held: false`: its badge is grey and the card isn't selected. A card keeps its size when it gets a place.
+- **OutcomeCards** — Composite (Depth 3), zero CSS. A card for each forecast, side by side in a row that fills the width and wraps (`LooseCardGrid`). Each `EntityCard` shows the colour dot and name, a "Solvent" or "Out 2027-03-04" badge, a `TrendSparkline` and the last balance. Props: `outcomes` (`Outcome[]`: `id`, `name`, `color`, `kind`, `place?: { side: "primary" | "secondary"; held }`, `drop?`), `onPress(id)` and `onHover?(id | null)`, which follows the pointer and the keyboard. While a card holds a place, the cards without one fade. For a place that a hover only tries, pass `held: false`: its badge is grey and the card isn't selected. A card keeps its size when it gets a place.
+  `kind` says what else an outcome has: `"figures"` has `balancesCents` and `runsOut` (`"2027-03-04"` or `null`); `"failed"` has `reasons`, and the card says "No result", lists them all, and never fades; `"loading"` has nothing more. Only `"figures"` shows a sparkline and a balance.
   Its "Primary" and "Secondary" badges are the ones `NamedPair` shows.
   Use for: choosing which forecasts a chart compares.
 

@@ -23,7 +23,18 @@ export const OutcomeCardsShowcase: Component = () => {
       : undefined;
   };
   const outcomes = () =>
-    FORECASTS.map((f): Outcome => ({ ...f, place: placeOf(f.id) }));
+    FORECASTS.map((f): Outcome => ({ ...f, kind: "figures", place: placeOf(f.id) }));
+  const unfinished = (): Outcome[] => [
+    { kind: "loading", id: "next", name: "Next summer", color: "var(--sui-series-1)", place: placeOf("next") },
+    {
+      kind: "failed",
+      id: "both",
+      name: "Both prices",
+      color: "var(--sui-series-2)",
+      reasons: ["Two options set the seat price from May 1.", "The new shop has no opening day."],
+      place: placeOf("both"),
+    },
+  ];
   return (
     <div class="component-section component-section--full">
       <div class="example-group">
@@ -39,6 +50,13 @@ export const OutcomeCardsShowcase: Component = () => {
             onPress={press}
             onHover={setHovered}
           />
+        </div>
+        <MutedBody>
+          A forecast that is on its way, and one that didn't come out. Neither
+          shows a figure.
+        </MutedBody>
+        <div class="outcome-cards-demo">
+          <OutcomeCards outcomes={unfinished()} onPress={press} />
         </div>
         <div class="outcome-cards-demo" data-room="phone">
           <OutcomeCards outcomes={outcomes()} onPress={press} />
