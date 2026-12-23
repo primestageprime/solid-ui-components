@@ -180,6 +180,7 @@ import { HeatStreamGridShowcase } from "./showcases/heatstream-grid";
 import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
 import { SettingsRowsShowcase } from "./showcases/settings-rows";
 import { CopyAndConfirmShowcase } from "./showcases/copy-and-confirm";
+import { ComposeDialogsShowcase } from "./showcases/compose-dialogs";
 import { FormDialogShowcase } from "./showcases/form-dialog";
 import { EmptyBoardShowcase } from "./showcases/empty-board";
 import { PageStatusShowcase } from "./showcases/page-status";
@@ -1217,6 +1218,12 @@ const items: Item[] = [
     label: "Accounts and starting balance",
     component: AccountPartsShowcase,
     tags: ["depth:3", "form", "list"],
+  },
+  {
+    id: "compose-dialogs",
+    label: "Compose dialogs",
+    component: ComposeDialogsShowcase,
+    tags: ["depth:3", "form", "overlay"],
   },
   {
     id: "form-dialog",

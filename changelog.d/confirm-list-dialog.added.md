@@ -1,0 +1,1 @@
+- **`ConfirmListDialog`** — a small dialog for one step that takes other things with it: what goes, in groups, then yes or no.
