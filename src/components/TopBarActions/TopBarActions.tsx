@@ -19,8 +19,11 @@
 // The mode switch draws the mode that a click gives (a moon in light mode), and
 // its name says the same. It reports the wanted mode. The app owns the theme.
 //
+// `menuPages` is one group of extra pages in the account menu, under its own
+// heading. Each row is a real link, so a new-tab click works.
+//
 // In a narrow AppTopBar the mode switch and Settings are rows in the account
-// menu. The bell stays, because its badge must show.
+// menu, above those pages. The bell stays, because its badge must show.
 // ============================================
 import { type Component, Show } from "solid-js";
 import { HugClusterRow } from "../Layout/variants";
@@ -33,6 +36,8 @@ import { useBarNarrow } from "../PageShell/barRoom";
 import type { PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { BarUserMenu, type UserMenuProps } from "../UserMenu";
 import type { IconName } from "../Icon";
+import type { PageGroup, PageLink } from "../NavTabs";
+import { map } from "../../fn";
 
 /** The app's light/dark setting. */
 export type ColorMode = "light" | "dark";
@@ -60,6 +65,11 @@ export interface TopBarActionsProps
   mode: ColorMode;
   /** Fires with the mode the reader wants. */
   onModeChange: (mode: ColorMode) => void;
+  /** Extra pages in the account menu, under a heading, e.g. an app's
+   *  development pages. The account menu's own rows stay. */
+  menuPages?: PageGroup;
+  /** The `href` of the open page: its row in `menuPages` is marked. */
+  currentPage?: string;
   /** Fires on a click on Settings. */
   onOpenSettings: () => void;
 }
@@ -81,6 +91,17 @@ export const TopBarActions: Component<TopBarActionsProps> = (props) => {
     { id: "mode", label: modeSwitch().label, icon: modeSwitch().icon },
     { id: "settings", label: "Settings", icon: "settings" },
   ];
+  const pageRows = (): PopoverMenuItem[] =>
+    map(
+      (page: PageLink) => ({
+        id: page.href,
+        href: page.href,
+        label: page.label,
+        active: page.href === props.currentPage,
+        group: props.menuPages?.label,
+      }),
+      [...(props.menuPages?.children ?? [])],
+    );
   return (
     <HugClusterRow>
       <Show when={props.notifications}>
@@ -100,7 +121,7 @@ export const TopBarActions: Component<TopBarActionsProps> = (props) => {
       </Show>
       <BarUserMenu
         user={props.user}
-        items={narrow() ? menuRows() : undefined}
+        items={[...(narrow() ? menuRows() : []), ...pageRows()]}
         onSelect={(id) => (id === "mode" ? changeMode() : props.onOpenSettings())}
         onSignIn={() => props.onSignIn()}
         onSignOut={() => props.onSignOut()}

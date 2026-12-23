@@ -81,14 +81,19 @@ export const userMenuLabel = (user: UserMenuUser | undefined): string => {
   return who === "" ? "Account menu" : `Account menu for ${who}`;
 };
 
+/** The heading over Sign in / Sign out when the caller's last items have one of
+ *  their own. Without it, the pair would read as a part of that group. */
+const ACCOUNT_GROUP = "Account";
+
 /** The menu's items: the caller's, then exactly one of Sign in / Sign out. */
 export const userMenuItems = (
   items: readonly PopoverMenuItem[],
   signedIn: boolean,
 ): [PopoverMenuItem, ...PopoverMenuItem[]] => {
+  const group = items[items.length - 1]?.group && ACCOUNT_GROUP;
   const signItem: PopoverMenuItem = signedIn
-    ? { id: USER_MENU_SIGN_OUT, label: "Sign out", icon: "log-out" }
-    : { id: USER_MENU_SIGN_IN, label: "Sign in", icon: "log-in" };
+    ? { id: USER_MENU_SIGN_OUT, label: "Sign out", icon: "log-out", group }
+    : { id: USER_MENU_SIGN_IN, label: "Sign in", icon: "log-in", group };
   // Leading the tuple with the caller's first item (when there is one) is what
   // proves "at least one" to the type without a cast.
   return items.length === 0 ? [signItem] : [items[0], ...items.slice(1), signItem];

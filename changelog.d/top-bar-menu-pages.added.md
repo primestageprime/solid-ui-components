@@ -1,0 +1,2 @@
+- **`TopBarActions`** — `menuPages` lists extra pages in the account menu under a heading, as real links. `currentPage` marks the open one.
+- **`UserMenu`** — after a group of the caller's items, Sign in / Sign out gets the heading "Account".
