@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { render, fireEvent } from "@solidjs/testing-library";
 import type { TableColumn } from "../Table/types";
+import { createDragTransfer } from "../../hooks/createDragTransfer";
 import { TreeTable } from "./TreeTable";
 
 interface Part {
@@ -405,4 +406,51 @@ it("TreeTable sets its names in the body font, not as row indexes", () => {
     />
   ));
   expect(container.querySelector(".hud-table--label-first")).not.toBeNull();
+});
+
+describe("TreeTable rows that drag and take a drop", () => {
+  const mount = () => {
+    const drag = createDragTransfer<Part>();
+    const dropped = vi.fn();
+    const view = render(() => (
+      <TreeTable
+        {...base}
+        data={DATA}
+        expanded={new Set(["pump"])}
+        onToggle={() => {}}
+        rowDrag={(p) => (p.parts ? undefined : drag.source(p, p.name))}
+        rowDrop={(p) =>
+          p.id === "impeller"
+            ? undefined
+            : drag.target({
+                takes: (load) => p.parts !== undefined && load.id !== p.id,
+                onDrop: (load) => dropped(load.id, p.id),
+              })
+        }
+      />
+    ));
+    return { ...view, dropped };
+  };
+  const states = (c: HTMLElement) => bodyRows(c).map((r) => r.getAttribute("data-drop"));
+
+  it("lets only the rows with a source be picked up", () => {
+    const { container } = mount();
+    expect(rowOf(container, "Hose").getAttribute("draggable")).toBe("true");
+    expect(rowOf(container, "Pump").hasAttribute("draggable")).toBe(false);
+  });
+
+  it("fades the rows that refuse, marks the row under the pointer, and drops once", async () => {
+    const { container, dropped } = mount();
+    // Pump, Motor, Seal, Impeller, Hose
+    expect(states(container)).toEqual(["idle", "idle", "idle", null, "idle"]);
+    fireEvent.dragStart(rowOf(container, "Hose"));
+    await vi.waitFor(() =>
+      expect(states(container)).toEqual(["ready", "ready", "refuses", null, "refuses"]),
+    );
+    fireEvent.dragOver(rowOf(container, "Motor"));
+    expect(states(container)[1]).toBe("over");
+    fireEvent.drop(rowOf(container, "Motor"));
+    expect(dropped.mock.calls).toEqual([["hose", "motor"]]);
+    expect(states(container)[1]).toBe("idle");
+  });
 });

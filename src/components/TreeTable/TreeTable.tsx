@@ -42,6 +42,7 @@ import {
   getCellValue,
 } from "../Table/types";
 import { find, map } from "../../fn";
+import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import { type FlatTreeRow, flattenTree } from "./flattenTree";
 import {
   type CheckState,
@@ -111,6 +112,18 @@ export interface TreeTableProps<T extends TableRow>
    * stays when the list is empty. For a list of cards, use `ListHeader`.
    */
   add?: ListAdd;
+  /**
+   * Rows that can be picked up: `(row) => drag.source(row, row.name)`, with
+   * `drag` from `createDragTransfer`. Return `undefined` for a row that can't.
+   */
+  rowDrag?: (row: T) => DragSource | undefined;
+  /**
+   * Rows that take a drop: `(row) => drag.target({ takes, onDrop })`. While
+   * something is in the air, a row that refuses it fades, and the row under
+   * the pointer gets a line around it. Give the drop a button too, for the
+   * keyboard and a touch screen.
+   */
+  rowDrop?: (row: T) => DropTarget | undefined;
   /** Turns on the checkbox column. Omit for a table with no checkboxes. */
   selection?: TreeTableSelection;
   /**
@@ -309,6 +322,8 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
       headerAction={
         props.add ? <ListAddButton add={props.add} /> : undefined
       }
+      rowDrag={(flat) => props.rowDrag?.(flat.row)}
+      rowDrop={(flat) => props.rowDrop?.(flat.row)}
       class={props.class}
       sort={sort()}
       onSortChange={setSort}

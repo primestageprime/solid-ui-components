@@ -33,6 +33,7 @@ import {
 } from "./types";
 import { warnBareDateAccessor } from "./bareAccessorWarning";
 import "./Table.css";
+import "../../internal/style/dropTarget.css";
 import "../../internal/style/rowDelete.css";
 
 export type SortDirection = "asc" | "desc" | null;
@@ -124,6 +125,8 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
     "emptyMessage",
     "rowActions",
     "headerAction",
+    "rowDrag",
+    "rowDrop",
     "spanRow",
     "sort",
     "onSortChange",
@@ -427,6 +430,8 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                       (c) => c.id === span.fromColumnId,
                     );
                   };
+                  const drag = local.rowDrag?.(row);
+                  const drop = local.rowDrop?.(row);
                   const id = (): string | undefined =>
                     local.rowId?.(row) ?? (row as { id?: string }).id;
                   const selected = (): boolean =>
@@ -447,6 +452,13 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                         local.onRowClick?.(row, rowIndex());
                       }}
                       onMouseEnter={() => local.onRowHover?.(row, rowIndex())}
+                      draggable={drag ? true : undefined}
+                      onDragStart={drag?.onDragStart}
+                      onDragEnd={drag?.onDragEnd}
+                      data-drop={drop?.state()}
+                      onDragOver={drop?.onDragOver}
+                      onDragLeave={drop?.onDragLeave}
+                      onDrop={drop?.onDrop}
                       style={clickableCursor(!!local.onRowClick || !!local.onSelect)}
                     >
                       <Show
