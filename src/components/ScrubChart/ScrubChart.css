@@ -229,11 +229,8 @@
    test reads this block) — and the segments share it equally, so the column
    ScrubChart reserves is a constant rather than a measurement. */
 .sui-scrub-chart__y-axis-mode {
-  /* 28px a segment has no room for a theme's mark (Material 3's check), so the
-     selected segment takes the full accent instead: it reads without one. */
+  /* 28px a segment has no room for a theme's mark. */
   --sui-segment-mark: none;
-  --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
-  --sui-segment-selected-ink: var(--sui-on-accent, var(--sui-bg-deep));
   left: 2px;
   width: 84px;
   height: 26px;
