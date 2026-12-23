@@ -514,4 +514,16 @@ describe("SegmentedControl size", () => {
     expect(sm.container.querySelector(".sui-segmented.sui-segmented--sm")).toBeTruthy();
     expect(sm.container.querySelectorAll('[role="radio"]').length).toBe(OPTS.length);
   });
+
+  it("gives Tab one way in: the selected segment, or the first when none is", () => {
+    const [value, setValue] = createSignal("");
+    const { container } = render(() => (
+      <SegmentedControl options={OPTS} value={value()} onValueChange={setValue} />
+    ));
+    const stops = () =>
+      [...container.querySelectorAll<HTMLElement>('[role="radio"][tabindex="0"]')].map((s) => s.textContent);
+    expect(stops()).toEqual(["Auto"]);
+    setValue("off");
+    expect(stops()).toEqual(["Off"]);
+  });
 });
