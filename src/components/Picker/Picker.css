@@ -159,72 +159,16 @@
 }
 
 /* ---- The list ---- */
-/* Above the modal (1000) that opened it and below Toast (9999): see the note
-   on .sui-select__content in Select.css. */
+/* Its look and its rows' are internal/style/optionList.css. */
 .sui-picker__list {
-  z-index: 1100;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  width: max-content;
   min-width: var(--kb-popper-anchor-width);
-  max-width: min(calc(100vw - 32px), 480px);
   max-height: min(320px, var(--kb-popper-content-available-height, 320px));
-  overflow: hidden;
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
-  border-radius: var(--sui-radius-md, 4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  color: var(--sui-text-primary);
-  font-family: var(--sui-font-family, inherit);
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-/* The gutter keeps a scroll bar's room, so it can't push a name onto a second
-   line. */
-.sui-picker__options {
-  flex: 0 1 auto;
-  min-height: 0;
-  padding: 4px;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
-  outline: none;
 }
 
 .sui-picker__row {
   display: flex;
   align-items: center;
   gap: 4px;
-}
-
-/* A name longer than the widest list wraps here, so it can be read whole. */
-.sui-picker__option {
-  box-sizing: border-box;
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
-  padding: 8px 10px;
-  border-radius: var(--sui-radius-sm, 4px);
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  outline: none;
-}
-
-.sui-picker__option[data-selected] {
-  background-color: var(--sui-nav-active-bg, transparent);
-  color: var(--sui-nav-active-ink, var(--sui-accent));
-}
-
-/* A wash over the row's own fill, so a picked row shows both. */
-.sui-picker__option[data-highlighted] {
-  background-image: linear-gradient(
-    rgba(var(--sui-accent-rgb), 0.12),
-    rgba(var(--sui-accent-rgb), 0.12)
-  );
 }
 
 .sui-picker__options[data-keys] .sui-picker__option:focus-visible {
@@ -239,18 +183,6 @@
 
 .sui-picker__option[data-refused] .sui-picker__mark {
   opacity: 0.5;
-}
-
-/* The check marks the picked row by more than its hue. Its room is there in
-   every row. */
-.sui-picker__check {
-  display: flex;
-  flex: 0 0 auto;
-  visibility: hidden;
-}
-
-.sui-picker__option[data-selected] .sui-picker__check {
-  visibility: visible;
 }
 
 .sui-picker__action {

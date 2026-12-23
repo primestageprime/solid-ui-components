@@ -469,3 +469,4 @@ export * from "./components/NamedPair";
 export * from "./components/OutcomeCards";
 export * from "./components/ChoiceCards";
 export * from "./components/CashflowCompareCard";
+export * from "./components/FilterBox";
