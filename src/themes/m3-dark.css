@@ -194,6 +194,8 @@ html {
   --sui-table-head-ink: var(--sui-on-surface-variant);
   --sui-table-rule: var(--sui-outline-variant);
   --sui-table-bar-ink: var(--sui-on-primary);
+  --sui-table-bar-danger-fill: linear-gradient(var(--sui-surface-container-lowest) 0 0);
+  --sui-table-bar-danger-fill-hover: linear-gradient(color-mix(in srgb, var(--sui-error) 12%, var(--sui-surface-container-lowest)) 0 0);
   --sui-table-glow: none;
 
   /* ---- Legacy names: surfaces and text, as roles ---- */

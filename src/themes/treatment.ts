@@ -140,7 +140,8 @@ export const TREATMENT_TOKENS = [
   // outline over the cells ("" draws it), and the foot of the filter bar
   // above it. Then the corner of its small controls and of its checkboxes, the
   // header's fill and ink, the line between rows, the ink of what sits on the
-  // selection bar, and the glow of its frame, header, checkboxes and money.
+  // selection bar, the ground of a danger button there (an image, at rest and
+  // on hover), and the glow of its frame, header, checkboxes and money.
   // `initial` keeps the table's own value: HUD's cut corners and glow.
   "--sui-table-radius",
   "--sui-table-clip",
@@ -155,6 +156,8 @@ export const TREATMENT_TOKENS = [
   "--sui-table-head-ink",
   "--sui-table-rule",
   "--sui-table-bar-ink",
+  "--sui-table-bar-danger-fill",
+  "--sui-table-bar-danger-fill-hover",
   "--sui-table-glow",
 ] as const;
 
@@ -284,6 +287,11 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-table-head-ink": "initial",
   "--sui-table-rule": "initial",
   "--sui-table-bar-ink": "initial",
+  "--sui-table-bar-danger-fill": "initial",
+  // The button has its own ground at rest. Its hover tint is see-through, so
+  // the bar would show under the red label.
+  "--sui-table-bar-danger-fill-hover":
+    "linear-gradient(color-mix(in srgb, var(--sui-danger) 20%, var(--sui-bg-elevated)) 0 0)",
   "--sui-table-glow": "initial",
 };
 
@@ -391,5 +399,8 @@ export const M3_TREATMENT: Treatment = {
   "--sui-table-head-ink": "var(--sui-on-surface-variant)",
   "--sui-table-rule": "var(--sui-outline-variant)",
   "--sui-table-bar-ink": "var(--sui-on-primary)",
+  "--sui-table-bar-danger-fill": "linear-gradient(var(--sui-surface-container-lowest) 0 0)",
+  "--sui-table-bar-danger-fill-hover":
+    "linear-gradient(color-mix(in srgb, var(--sui-error) 12%, var(--sui-surface-container-lowest)) 0 0)",
   "--sui-table-glow": "none",
 };

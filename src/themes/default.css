@@ -284,5 +284,7 @@
   --sui-table-head-ink: initial;
   --sui-table-rule: initial;
   --sui-table-bar-ink: initial;
+  --sui-table-bar-danger-fill: initial;
+  --sui-table-bar-danger-fill-hover: linear-gradient(color-mix(in srgb, var(--sui-danger) 20%, var(--sui-bg-elevated)) 0 0);
   --sui-table-glow: initial;
 }

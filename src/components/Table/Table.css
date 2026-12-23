@@ -447,6 +447,13 @@
   ));
 }
 
+/* On the label: the indicator's own clip would cut the ring off. */
+.hud-table__checkbox:has(input:focus-visible) {
+  border-radius: var(--sui-table-check-radius, 0);
+  outline: 2px solid var(--sui-accent);
+  outline-offset: 2px;
+}
+
 /* Both marks are `position: absolute`. In flow, a mark gives the checkbox a
    text baseline of its own, and a checked row becomes 2-3px shorter. The
    indicator's flex centring still places them. */
@@ -557,6 +564,17 @@
 .hud-selection-action-bar__actions {
   --sui-btn-ink: var(--sui-table-bar-ink);
   --sui-btn-border: var(--sui-table-bar-ink);
+}
+
+/* A danger button keeps its own ink, which needs a ground of its own on the
+   accent bar. An image, so a theme that names none (`initial`) keeps the
+   button's own fill. */
+.hud-selection-action-bar__actions .sui-btn--danger:not(:hover) {
+  background-image: var(--sui-table-bar-danger-fill);
+}
+
+.hud-selection-action-bar__actions .sui-btn--danger:hover:not(:disabled) {
+  background-image: var(--sui-table-bar-danger-fill-hover);
 }
 
 .hud-selection-action-bar__actions .hud-button {
