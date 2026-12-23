@@ -1,1 +1,0 @@
-- `NotificationCenter` takes `arriving`. A notification that arrives while a `Modal` is open then shows over the dialog, where a person can read and dismiss it. It takes no focus, stays clear of the dialog's header, its action buttons and the field in use, and takes the first Escape. The bell's own list stays behind a dialog.

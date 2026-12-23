@@ -1,2 +1,0 @@
-- `AccountSection`: Escape in its question keeps the account and leaves the dialog around it open.
-- Tabs, the more button, HUD's dialog close button and the link in a settings row have 44px tap areas on a touch screen. Nothing drawn changes.

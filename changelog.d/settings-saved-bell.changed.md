@@ -1,1 +1,0 @@
-- `NumberSettingRow`, `BalanceEditRow`, `AccountSection` and `SubmitFieldRow` no longer show "Saved.", "Added.", "Deleted …", "Changes dropped." or "Done.". Tell the person in a notification when `onSave`, `onDelete` or `onSubmit` succeeds. Problems and refusals still show at the field. `NumberSettingRow` says "Saving…" while a save runs, in room that it holds from the start.

@@ -1,1 +1,0 @@
-- `AccountSection`: the form for a new account works after a delete whose row was gone before the answer came. It stayed locked before.

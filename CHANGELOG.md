@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+## 0.296.0 — 2026-12-23
+
+### Added
+
+- `CashflowChartCard`: `subject` names what is on the chart, after the title.
+  `createCashflowChartCard` takes `zeroOnAxis: false` for a y-axis that fits the
+  drawn lines alone.
+- `NotificationCenter` takes `arriving`. A notification that arrives while a `Modal` is open then shows over the dialog, where a person can read and dismiss it. It takes no focus, stays clear of the dialog's header, its action buttons and the field in use, and takes the first Escape. The bell's own list stays behind a dialog.
+- `OutcomeCards`: an outcome with figures takes an optional `foldId`, the id of
+  the calculation the figures came from. The card carries it as `data-fold-id`,
+  so a test can prove that a page reads one calculation.
+- `NumberSettingRow`: a settings row with a number that saves on Enter or on leaving the field. A number that cannot be saved is never sent, and the line under it says why. Escape puts the saved number back. `ThemedNumberInput` takes `fit`, a range that sizes the field and limits nothing.
+- `SubmitFieldRow`: a text field with its button directly after it. The button is off while a send would fail, and the field keeps its text after a refusal.
+- `AccountSection` takes `title`, so several accounts can have their own names.
+
+### Changed
+
+- `CashflowCompareCard`: its title names what is compared: "Cash Flow · All
+  pinned", "Cash Flow · Busy summer", or "Cash Flow · Busy summer against Quiet
+  winter". Its y-axis fits the lines and the floor instead of zero.
+- **Breaking:** `OutcomeCards`: an outcome with figures needs `monthlyCents`, its
+  net change a month. The card shows it at the bottom left ("+$23.2k/mo"). The
+  "Solvent", "Out", "Loading" and "No result" badges move to the top right,
+  beside "Primary" or "Secondary". Money reads "$708k", with a small k.
+- **Breaking:** `ManagedListSection` no longer takes `class` and `style`. It draws as a `SettingsSection`, with the same heading as the rest of a settings page.
+- `SettingsPageStack` stops at 900px in a wide window. A narrow window is filled as before.
+- `NumberSettingRow`, `BalanceEditRow`, `AccountSection` and `SubmitFieldRow` no longer show "Saved.", "Added.", "Deleted …", "Changes dropped." or "Done.". Tell the person in a notification when `onSave`, `onDelete` or `onSubmit` succeeds. Problems and refusals still show at the field. `NumberSettingRow` says "Saving…" while a save runs, in room that it holds from the start.
+
+### Fixed
+
+- `AccountSection`: the form for a new account works after a delete whose row was gone before the answer came. It stayed locked before.
+- `AccountSection`: Escape in its question keeps the account and leaves the dialog around it open.
+- Tabs, the more button, HUD's dialog close button and the link in a settings row have 44px tap areas on a touch screen. Nothing drawn changes.
+
 ## 0.295.0 — 2026-12-23
 
 ### Added
