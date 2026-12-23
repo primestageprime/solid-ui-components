@@ -25,7 +25,7 @@ export interface Need<Id extends string> {
 
 /** Where a topic was first said: its home level, whatever overrode it since. */
 const homeOf = (s: Standing): Level => (s.kind === "said" ? s.said.at.level : homeOf(s.over[0]));
-const WIDE_FIRST: readonly Level[] = ["company", "app type", "app", "section", "view"];
+const WIDE_FIRST: readonly Level[] = ["company", "library", "component", "app type", "app", "section", "view"];
 /** The view's needs, widest level first. A dropped topic is no need. A topic
  *  not named in `judged` is met by a part. */
 export const needsOf = <Id extends string>(view: Scope<"view", Id>, judged: Partial<Record<Id, Judged>> = {}): readonly Need<Id>[] =>

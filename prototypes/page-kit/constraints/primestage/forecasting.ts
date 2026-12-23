@@ -32,6 +32,7 @@ export const compose = within(scenarios, "Compose", {
     options: says("Adlai", "See the options I have: what each changes, to what, and from which day."),
     "option to builder": says("Adlai", "Go from an option to the builder that sets its value."),
     scenarios: says("Adlai", "See the scenarios I have, and each one's options in time order."),
+    "scenario list": says("Adlai", "The scenarios list is the only place to create or delete a scenario. Its add button is at the far right of its label's line."),
     "take options": says("Adlai", "Put options into any number of scenarios, and take them out."),
     "nest scenarios": says("Adlai", "Put a scenario into another. The outer one then holds all of its options."),
     drag: says("Adlai", "Drag options into a scenario, and drag a scenario into another."),

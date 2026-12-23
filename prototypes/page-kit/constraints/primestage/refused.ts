@@ -1,7 +1,7 @@
 // What the compiler refuses. Each marked line must be an error, so type-checking
 // this file is the test. Nothing imports it.
 import { app, appType, dropped, nonBlank, replaced, says, within } from "../model";
-import { anonymous, authenticated, multiUser, primestage } from "./company";
+import { anonymous, authenticated, multiUser, primestage, sui } from "./company";
 import { VIEWS } from "./index";
 
 const one = app([authenticated, multiUser], "One", { adds: { header: says("Claude", "A header.") } });
@@ -31,6 +31,16 @@ within(view, "X");
 VIEWS.timeline.holds.pins;
 // @ts-expect-error an anonymous app has no profile to override
 app([anonymous], "X", { overrides: { profile: dropped({ by: "Claude", because }) } });
+
+const list = within(sui, "Some list", { overrides: { "list add": dropped({ by: "Claude", because }) } });
+// @ts-expect-error a component can't speak of what only an app holds
+within(sui, "X", { overrides: { saving: dropped({ by: "Claude", because }) } });
+// @ts-expect-error a component override with no reason
+within(sui, "X", { overrides: { sizing: replaced({ by: "Claude", says: "None." }) } });
+// @ts-expect-error what holds for every component doesn't hold on a view
+VIEWS.timeline.holds.sizing;
+// @ts-expect-error nothing nests inside a component
+within(list, "X");
 
 const sharedScreen = appType(primestage, "Shared screen", { adds: { profile: says("Claude", "No profile shows.") } });
 // @ts-expect-error two types disagree on profile, and the app doesn't settle it

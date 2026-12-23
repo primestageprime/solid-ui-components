@@ -8,12 +8,17 @@
 // They have no order: if two of them speak on one topic, the app must settle it
 // with an override. So there is no precedence rule, and nothing stored that
 // could go stale.
+//
+// Components are the other branch under the company: company, library, component.
+// A component inherits the company's constraints like an app does, and can't
+// name an app or anything said in one. What holds only in some context is said
+// by that context: the app, section or view.
 
 /** Only `replaced` and `dropped` can make a Change, so none skips the reason check. */
 declare const checked: unique symbol;
 
-/** From widest to narrowest. */
-export type Level = "company" | "app type" | "app" | "section" | "view";
+/** Two branches under the company, each from widest to narrowest. */
+export type Level = "company" | "app type" | "app" | "section" | "view" | "library" | "component";
 
 /** The people whose words can be constraints. Empty here: whoever writes the
  *  constraints adds their names to it, so a misspelt name doesn't compile. */
@@ -93,6 +98,14 @@ export const appType = <T extends string, const A extends object = {}, const O e
   };
 };
 
+/** A component library. What it says holds for each of its components, and for no app. */
+export const library = <T extends string, const A extends object = {}, const O extends object = {}>(
+  of: Scope<"company", T>, name: string, layer: Layer<T, A, O> = {},
+): Scope<"library", T | Names<A>> => {
+  const place = under("library", of, name);
+  return { place, holds: applied(place, alone(of.holds), layer) as Holding<T | Names<A>> };
+};
+
 type AnyType = AppType<string, string>;
 type Held<Ts extends readonly AnyType[]> = { [I in keyof Ts]: Names<Ts[I]["holds"]> }[number];
 /** Topics that two or more of these types speak on. */
@@ -114,9 +127,9 @@ export const app = <const Ts extends readonly [AnyType, ...AnyType[]], const A e
   return { place, holds: applied(place, above, layer) as Holding<Held<Ts> | Names<A>> };
 };
 
-interface Below { readonly app: "section"; readonly section: "view" }
-const BELOW: Below = { app: "section", section: "view" };
-/** A section of an app, or a view of a section. */
+interface Below { readonly app: "section"; readonly section: "view"; readonly library: "component" }
+const BELOW: Below = { app: "section", section: "view", library: "component" };
+/** A section of an app, a view of a section, or a component of a library. */
 export const within = <L extends keyof Below, T extends string, const A extends object = {}, const O extends object = {}>(
   parent: Scope<L, T>, name: string, layer: Layer<T, A, O> = {},
 ): Scope<Below[L], T | Names<A>> => {
@@ -134,22 +147,22 @@ export const changesIn = (s: Standing): readonly Extract<Standing, { kind: "chan
   s.kind === "said" ? [] : [s, ...s.over.flatMap(changesIn)];
 
 /** One override, what held before it (more than one if app types disagreed),
- *  and every view it reaches. */
+ *  and every view or component it reaches. */
 export interface Overriding {
   readonly topic: string;
   readonly change: Placed<Change>;
   readonly over: readonly (Placed<Said> | null)[];
-  readonly views: readonly Place[];
+  readonly reaches: readonly Place[];
 }
-/** Every override in these views, once each. This is "where have we overridden it, and why". */
-export const overriding = (views: readonly Scope<"view", string>[]): readonly Overriding[] => {
-  const all = views.flatMap((v) => Object.entries(v.holds).flatMap(([topic, s]) => changesIn(s).map(({ change, over }) => ({
-    key: JSON.stringify([topic, change.at.level, change.at.path]), topic, change, over: over.map(current), view: v.place,
+/** Every override in these views and components, once each. This is "where have we overridden it, and why". */
+export const overriding = (ends: readonly Scope<"view" | "component", string>[]): readonly Overriding[] => {
+  const all = ends.flatMap((end) => Object.entries(end.holds).flatMap(([topic, s]) => changesIn(s).map(({ change, over }) => ({
+    key: JSON.stringify([topic, change.at.level, change.at.path]), topic, change, over: over.map(current), end: end.place,
   }))));
   const groups = all.reduce<ReadonlyMap<string, readonly (typeof all)[number][]>>((g, o) => new Map([...g, [o.key, [...(g.get(o.key) ?? []), o]]]), new Map());
   return [...groups.values()].map((os) => {
     const { topic, change, over } = os[0]!;
-    return { topic, change, over, views: os.map((o) => o.view) };
+    return { topic, change, over, reaches: os.map((o) => o.end) };
   });
 };
 /** An override that says what already held, or drops what was dropped: it changes nothing. */

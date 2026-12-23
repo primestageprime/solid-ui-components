@@ -13,13 +13,14 @@ import { SendRound } from "../../page-kit/constraints/send";
 import { BeingBuilt, createSaid } from "../../page-kit/constraints/said";
 import { CANDIDATES } from "./candidates";
 import { type Id, view } from "./constraints";
+import { partRules } from "../../page-kit/constraints/primestage/company";
 
 loadGreyTheme();
 // Parts here are shown as components only: no blueprint marks on the header's holes.
 document.documentElement.dataset.bpMarks = "off";
 const search = Object.values(import.meta.glob<Search>("./search.json", { eager: true, import: "default" }))[0];
 
-const NEEDS = needsOf(view, { dates: "parts", "presence privacy": "parts", "one fold": "parts", "time scale": "parts", saving: "behaviour" });
+const NEEDS = needsOf(view, { ...partRules, "presence privacy": "parts", "one fold": "parts", "time scale": "parts", saving: "behaviour" });
 
 const RELATIONS: readonly Relation<Id>[] = [
   { a: "pick scenario", kind: "controls", b: ["cash flow overview", "one day", "what fires", "other days", "why"], why: "Every figure on the page is of the chosen scenario.", by: "Claude" },

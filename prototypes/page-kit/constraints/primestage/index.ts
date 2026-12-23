@@ -1,15 +1,17 @@
-// Every view of every app. Pages import from here and nowhere else, so the list
+// Every view of every app, and every component with constraints of its own. Pages import from here and nowhere else, so the list
 // of overrides can't miss one.
-import { idle, overriding } from "../model";
+import { type Scope, idle, overriding } from "../model";
 import { compose, licenses, timeline } from "./forecasting";
 
 export const VIEWS = { compose, licenses, timeline } as const;
+/** None yet. A component that isn't here has exactly what `sui` holds. */
+export const COMPONENTS: Readonly<Record<string, Scope<"component", string>>> = {};
 
 /** Every override as text: where, what held, what holds now, why, who says so. */
-export const overridesAsText = (): string => overriding(Object.values(VIEWS)).map((o) => [
+export const overridesAsText = (): string => overriding([...Object.values(VIEWS), ...Object.values(COMPONENTS)]).map((o) => [
   `${o.topic}, at ${o.change.at.path.join(" > ")} (${o.change.at.level}, ${o.change.by})${idle(o) ? " CHANGES NOTHING" : ""}`,
   ...o.over.map((was) => `  held:    ${was?.says ?? "dropped"}`),
   `  now:     ${o.change.kind === "dropped" ? "dropped" : o.change.says}`,
   `  because: ${o.change.because}`,
-  `  reaches: ${o.views.map((v) => v.path.at(-1)).join(", ")}`,
+  `  reaches: ${o.reaches.map((p) => p.path.at(-1)).join(", ")}`,
 ].join("\n")).join("\n\n");
