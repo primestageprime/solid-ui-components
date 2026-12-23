@@ -50,7 +50,7 @@ const withoutId = (ids: string | null, id: string): readonly string[] =>
   filter((other: string) => other !== "" && other !== id, (ids ?? "").split(" "));
 
 /** Add or remove `id` in the field's description, and keep the field's own. */
-const describe = (field: Element, id: string, on: boolean): void => {
+export const describeField = (field: Element, id: string, on: boolean): void => {
   const others = withoutId(field.getAttribute("aria-describedby"), id);
   const ids = on ? [...others, id] : others;
   if (ids.length === 0) field.removeAttribute("aria-describedby");
@@ -88,7 +88,7 @@ export const nameField = (
       fields,
     );
     if (same === undefined) return undefined;
-    describe(same, hintId, hasHint);
+    describeField(same, hintId, hasHint);
     return {};
   }
   if (field.id === "") field.id = `${labelId}-field`;
@@ -99,6 +99,6 @@ export const nameField = (
     "aria-labelledby",
     isTrigger ? `${labelId} ${field.id}` : labelId,
   );
-  describe(field, hintId, hasHint);
+  describeField(field, hintId, hasHint);
   return isTrigger ? {} : { labelFor: field.id };
 };
