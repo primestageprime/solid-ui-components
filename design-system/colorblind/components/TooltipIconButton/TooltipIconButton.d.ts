@@ -16,6 +16,7 @@ export interface BarTooltipIconButtonProps {
   label: string;
   onClick: (event: MouseEvent) => void;
   disabled?: boolean;
+  pressed?: boolean;
 }
 export declare const BarTooltipIconButton: (props: BarTooltipIconButtonProps) => ReactElement;
 

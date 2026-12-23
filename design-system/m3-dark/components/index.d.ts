@@ -768,6 +768,9 @@ export declare const FillWrapRow: (props: FillWrapRowProps) => ReactElement;
 export type FillStretchRowProps = StripNameRowProps;
 export declare const FillStretchRow: (props: FillStretchRowProps) => ReactElement;
 
+export type FloorStretchRowProps = StripNameRowProps;
+export declare const FloorStretchRow: (props: FloorStretchRowProps) => ReactElement;
+
 export type GrowStretchRowProps = StripNameRowProps;
 export declare const GrowStretchRow: (props: GrowStretchRowProps) => ReactElement;
 
@@ -7162,6 +7165,7 @@ export interface BarTooltipIconButtonProps {
   label: string;
   onClick: (event: MouseEvent) => void;
   disabled?: boolean;
+  pressed?: boolean;
 }
 export declare const BarTooltipIconButton: (props: BarTooltipIconButtonProps) => ReactElement;
 
@@ -7647,3 +7651,25 @@ export interface CashflowCompareCardProps {
   floorCents?: number;
 }
 export declare const CashflowCompareCard: (props: CashflowCompareCardProps) => ReactElement;
+
+export interface FilterBoxProps {
+  label: string;
+  placeholder: string;
+  words: string;
+  kinds: { id: string; label: string; several: (n: number) => string; choices: FilterChoice[]; picked: string[] }[];
+  onWords: (words: string) => void;
+  onPick: (kind: string, picked: readonly string[]) => void;
+}
+export declare const FilterBox: (props: FilterBoxProps) => ReactElement;
+
+export interface ChoiceStacksProps {
+  label: string;
+  hint: string;
+  groups: { id: string; name: string; note: string; total: number; choices: StackedChoice[] }[];
+  cardSize: number;
+  filter: { label: string; placeholder: string; words: string; kinds: FilterKind[]; onWords: (words: string) => void; onPick: (kind: string, picked: readonly string[]) => void };
+  sort: { options: { readonly id: SortId; readonly label: string; }[]; picked: SortId; onPick: (id: SortId) => void };
+  empty: { message: string; action?: { readonly label: string; readonly onClick: () => void; } };
+  topKey: string;
+}
+export declare const ChoiceStacks: (props: ChoiceStacksProps) => ReactElement;
