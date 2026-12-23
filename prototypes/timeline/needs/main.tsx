@@ -48,34 +48,35 @@ const LAYOUTS: readonly Layout<Id>[] = [
       { grow: 1, columns: [{ grow: 1, regions: [{ needs: ["what fires", "other days", "why", "one day"], grow: 1, oneAtATime: true }] }] }] },
 ];
 
-// Layout questions as a round (the design run's asks.ts; rules are Claude's).
+// Questions about what the page is for, never about its layout: the layout
+// comes last and follows from the answers (Adlai, 2026-12-23).
 const QUESTIONS = {
-  together: { ask: "Must an item's rule and the day it read be on screen together?", answers: { yes: "Yes, together", no: "No, one at a time is fine" } },
-  chart: { ask: "Does the chart need the full height?", answers: { full: "Full height", half: "Half is enough" } },
-  layout: { ask: "Which layout?", answers: { panels: "Chart over three panels", rail: "Chart beside a rail", single: "Chart over one panel at a time" } },
+  together: { ask: "When you read why an item fired, do you need the day it read in view at the same time?", answers: { yes: "Yes, both at once", no: "No, one after the other is fine" } },
 } as const;
-const RULES: readonly Never<typeof QUESTIONS>[] = [
-  { together: { together: "yes", layout: "single" }, because: "It shows one panel at a time." },
-  { together: { chart: "full", layout: "panels" }, because: "The panels take the lower half." },
-  { together: { chart: "full", layout: "single" }, because: "The panel takes the lower half." },
-];
+const RULES: readonly Never<typeof QUESTIONS>[] = [];
 const [given, setGiven] = createAnswers("timeline-rounds", QUESTIONS);
 const [said] = createSaid("timeline");
 
-const page = createNeedsPage<Id>({ key: "timeline", needs: NEEDS, candidates: CANDIDATES, relations: RELATIONS, layouts: LAYOUTS, search,
+// The answers decide which layouts can follow: needing both at once rules out one panel at a time.
+const oneAtATime = (l: Layout<Id>): boolean => l.rows.some((r) => r.columns.some((c) => c.regions.some((x) => x.oneAtATime)));
+const page = createNeedsPage<Id>({ key: "timeline", needs: NEEDS, candidates: CANDIDATES, relations: RELATIONS, layouts: LAYOUTS, allows: (l) => !(given().together === "yes" && oneAtATime(l)), search,
   places: { company: "PrimeStage", app: "Forecasting", section: "Timeline", view: "Timeline" } });
 
 render(() => (
   <main class="nd-page">
     <h1>Timeline, constraints first</h1>
-    <p class="nd-lead">Answer in any order; each answer settles what follows from it, so only what is still open is asked. You can also tell me a constraint in the thread.</p>
+    <p class="nd-lead">First, what this page is for. Its parts and how they relate follow, and the layout comes last, from those. Answer in any order, here or in the thread.</p>
     <SendRound key="timeline" said={() => ({ ...saidOf(QUESTIONS, given()), ...page.said() })} />
     <BeingBuilt said={said()} />
+    <h2>What this page is for</h2>
+    <page.Purpose />
     <Rounds questions={QUESTIONS} rules={RULES} given={given()} onChange={setGiven} />
     <page.Settled />
-    <h2>The page so far</h2>
-    <page.Layouts />
     <page.StillMissing />
+    <h2>How the needs relate</h2>
+    <page.Relations />
+    <h2>The layout that follows</h2>
+    <page.Layouts />
     <SuiGaps gaps={GAPS} />
   </main>
 ), document.getElementById("root")!);

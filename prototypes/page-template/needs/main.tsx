@@ -47,14 +47,18 @@ const page = createNeedsPage<Id>({ key: "template", needs: NEEDS, candidates: CA
 render(() => (
   <main class="nd-page">
     <h1>Team, constraints first</h1>
-    <p class="nd-lead">Answer in any order; each answer settles what follows from it, so only what is still open is asked.</p>
+    <p class="nd-lead">First, what this page is for. Its parts and how they relate follow, and the layout comes last, from those. Answer in any order.</p>
     <SendRound key="template" said={() => ({ ...saidOf(QUESTIONS, given()), ...page.said() })} />
     <BeingBuilt said={said()} />
+    <h2>What this page is for</h2>
+    <page.Purpose />
     <Rounds questions={QUESTIONS} rules={RULES} given={given()} onChange={setGiven} />
     <page.Settled />
-    <h2>The page so far</h2>
-    <page.Layouts />
     <page.StillMissing />
+    <h2>How the needs relate</h2>
+    <page.Relations />
+    <h2>The layout that follows</h2>
+    <page.Layouts />
     <SuiGaps gaps={GAPS} />
   </main>
 ), document.getElementById("root")!);
