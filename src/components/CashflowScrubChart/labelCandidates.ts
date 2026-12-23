@@ -124,13 +124,15 @@ const ladderMarkers = (
  * @param primary The primary line's own label, or `undefined` for none.
  * @param series  The chart's overlay balance series.
  * @param markers The chart's plotline markers.
+ * @param names   Names the right gutter keeps room for (`gutterNames`).
  * @returns One reservation per label — the primary line first, then the
- *          series, then the markers.
+ *          series, then the markers, then the names.
  */
 export const labelReservations = (
   primary: PrimaryLineLabel | undefined,
   series: readonly CashflowBalanceSeries[],
   markers: readonly CashflowChartMarker[],
+  names: readonly string[] = [],
 ): readonly LabelReservation[] => [
   ...(primary === undefined
     ? []
@@ -153,6 +155,13 @@ export const labelReservations = (
       placement: m.labelPlacement ?? ("auto" as const),
     }),
     ladderMarkers(markers),
+  ),
+  ...map(
+    (name: string) => ({
+      width: measureLabelWidth(name),
+      placement: "right" as const,
+    }),
+    names,
   ),
 ];
 

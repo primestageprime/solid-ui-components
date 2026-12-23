@@ -297,6 +297,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
       primaryLabel(),
       props.balanceSeries ?? [],
       props.markers ?? [],
+      props.gutterNames,
     ),
   );
   // SHARED LABELS (owner, 2026-12-18): on a lock made with
@@ -928,6 +929,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     <>
       {renderMarkers(ctx)}
       <Show when={hasChartLabels()}>{renderLabels(ctx)}</Show>
+      {props.renderReadout?.(ctx)}
     </>
   );
 
@@ -1025,12 +1027,17 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
       renderChartOverlay={
         (props.markers?.length ?? 0) > 0 ||
         (props.horizontalMarkers?.length ?? 0) > 0 ||
-        hasChartLabels()
+        hasChartLabels() ||
+        props.renderReadout !== undefined
           ? renderOverlay
           : undefined
       }
       hover={props.hover}
-      renderHoverOverlay={props.hover ? renderHover : undefined}
+      renderHoverOverlay={
+        props.hover && props.renderReadout === undefined
+          ? renderHover
+          : undefined
+      }
       ribbonAccent={props.stripAccent}
       ribbonAccentDashed={props.stripAccentDashed}
       today={props.today}
