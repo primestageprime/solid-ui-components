@@ -7,7 +7,8 @@
 // Confirmation dialog with Cancel/Confirm footer, plus any `alternatives`.
 // One answer runs at a time: while a promise from it is pending, every button
 // is disabled and the pressed one spins, so a second press sends nothing. The
-// dialog also stays open: Escape, the overlay and × do nothing until it settles.
+// dialog also stays open: Escape and the overlay do nothing until it settles.
+// It draws no ×: Cancel says the same in a word.
 // ============================================
 import {
   type Component,
@@ -128,7 +129,7 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
     setPending(which);
     void result.finally(() => setPending(null));
   };
-  /** Cancel, Escape, the overlay and ×. A running answer keeps its dialog. */
+  /** Cancel, Escape and the overlay. A running answer keeps its dialog. */
   const close = (): void => {
     if (!busy()) local.onClose();
   };
@@ -181,6 +182,7 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
     <Modal
       open={local.open}
       onClose={close}
+      showClose={false}
       title={local.title}
       subtitle={local.subtitle}
       size={sizeFor(local.size ?? "lg", local.alternatives?.length ?? 0)}
