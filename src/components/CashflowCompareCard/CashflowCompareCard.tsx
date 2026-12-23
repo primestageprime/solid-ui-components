@@ -18,17 +18,16 @@
 import { type Component, createMemo } from "solid-js";
 import { map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
-import type { CashflowBalanceSeries, CashflowCell } from "../CashflowScrubChart";
+import type { CashflowCell } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
 import { type ComparedLines, drawComparison } from "./comparedLines";
+import { type CashLevels, levelSeries, levelsOf } from "./levels";
 
-export interface CashflowCompareCardProps {
+export interface CashflowCompareCardProps extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
   days: readonly Cell[];
   shown: ComparedLines;
-  /** A level that cash must not cross, in cents. */
-  floorCents?: number;
   /** A panel under the chart in the same card, such as the `OutcomeCards` that
    *  choose the lines. It takes the height it needs, and the chart takes the
    *  rest. Full screen shows both. */
@@ -42,12 +41,6 @@ const ChartWithoutFilmstrip = createCashflowChartCard({
   scrub: false,
   zeroOnAxis: false,
   hover: true,
-});
-
-const floorSeries = (cents: number): CashflowBalanceSeries => ({
-  id: "floor",
-  tone: "floor",
-  balanceCents: () => cents,
 });
 
 export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
@@ -72,11 +65,11 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
     const all = cells();
     return all.slice(0, drawn().main.balancesCents.length);
   });
-  const series = createMemo(() =>
-    props.floorCents === undefined
-      ? drawn().beside
-      : [...drawn().beside, floorSeries(props.floorCents)],
-  );
+  const levels = createMemo(() => levelsOf(props));
+  const series = createMemo(() => [
+    ...drawn().beside,
+    ...levelSeries(levels()),
+  ]);
   const lower = createMemo((): StackedLower | undefined => {
     // Read once: each read of the prop builds the panel again.
     const panel = props.lower;

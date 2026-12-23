@@ -21,7 +21,14 @@ describe("lineStrokeOf", () => {
   });
 
   it("gives each tone its own look", () => {
-    const tones = ["focus", "context", "edge", "floor"] as const;
+    const tones = [
+      "focus",
+      "context",
+      "edge",
+      "floor",
+      "opening",
+      "goal",
+    ] as const;
     const looks = new Set(
       tones.map((t) => JSON.stringify(lineStrokeOf(t, FALLBACK))),
     );
