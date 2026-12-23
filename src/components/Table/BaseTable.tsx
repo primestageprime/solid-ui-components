@@ -8,6 +8,7 @@
 // Supports optional column groups (colspan headers).
 // ============================================
 import {
+  children,
   splitProps,
   For,
   Show,
@@ -122,6 +123,7 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
     "onRowHover",
     "emptyMessage",
     "rowActions",
+    "headerAction",
     "spanRow",
     "sort",
     "onSortChange",
@@ -242,6 +244,27 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
     );
   };
 
+  // Resolved once: each read of a JSX prop makes a new element.
+  const action = children(() => local.headerAction);
+  /** The header row's action, at the far right of the last header cell. */
+  const headerAction = () => (
+    <Show when={action()}>
+      {(node) => (
+        // biome-ignore lint/a11y/useKeyWithClickEvents: onClick only stops a click from sorting the column; the button inside takes the keyboard itself
+        // biome-ignore lint/a11y/noStaticElementInteractions: see above
+        <span
+          class="hud-table__header-action"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {node()}
+        </span>
+      )}
+    </Show>
+  );
+  /** The last column's cell holds it, unless an actions column comes after. */
+  const holdsAction = (column: TableColumn<T>): boolean =>
+    !local.rowActions && column === local.columns[local.columns.length - 1];
+
   /** Render a sortable <th> for a single column */
   const renderColumnTh = (
     column: TableColumn<T>,
@@ -271,8 +294,15 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
         <Show when={column.sortable}>
           {sortIndicator(column.id, sortColumn(), sortDirection())}
         </Show>
+        <Show when={holdsAction(column)}>{headerAction()}</Show>
       </span>
     </th>
+  );
+
+  const emptyMessage = () => (
+    <div class="hud-table__empty">
+      {local.emptyMessage || "No data available"}
+    </div>
   );
 
   // The table FRAME's fill/clip geometry is composed from Layout variants
@@ -296,13 +326,11 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
 
   return (
     <Dynamic component={rootComponent()} class={classes()} {...others}>
-      <Show when={local.data.length === 0}>
-        <div class="hud-table__empty">
-          {local.emptyMessage || "No data available"}
-        </div>
+      <Show when={local.data.length === 0 && !action()}>
+        {emptyMessage()}
       </Show>
 
-      <Show when={local.data.length > 0}>
+      <Show when={local.data.length > 0 || action()}>
         {/* Inner scroll region. Owns the scroll container so the sticky <thead>
             sticks relative to it: maxHeight caps + scrolls inline, while `fill`
             flex-grows it to fill the clipping outer wrapper (see Table.css). */}
@@ -322,7 +350,9 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                       {(column) => renderColumnTh(column)}
                     </For>
                     <Show when={local.rowActions}>
-                      <th class="hud-table__header-cell hud-table__actions-header" />
+                      <th class="hud-table__header-cell hud-table__actions-header">
+                        {headerAction()}
+                      </th>
                     </Show>
                   </tr>
                 </thead>
@@ -360,7 +390,9 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                       <th
                         class="hud-table__header-cell hud-table__actions-header hud-table__header-cell--rowspan"
                         rowspan={2}
-                      />
+                      >
+                        {headerAction()}
+                      </th>
                     </Show>
                   </tr>
                   {/* Row 2: sub-column headers for grouped columns only */}
@@ -476,6 +508,7 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
               </For>
             </tbody>
           </table>
+          <Show when={local.data.length === 0}>{emptyMessage()}</Show>
         </Dynamic>
       </Show>
     </Dynamic>

@@ -142,6 +142,18 @@
   justify-content: center;
 }
 
+/* The header row's action, at the far right. It is taller than the label, so
+   the negative margin keeps the header row at its own height. */
+.hud-table__header-action {
+  display: inline-flex;
+  margin-block: -6px;
+  margin-inline-start: auto;
+}
+
+.hud-table__header-cell--align-right .hud-table__header-action {
+  margin-inline-start: 0;
+}
+
 .hud-table__sort-indicator {
   font-size: 10px;
   opacity: 0.8;

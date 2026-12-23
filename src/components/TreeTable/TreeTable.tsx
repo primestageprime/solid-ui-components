@@ -2,7 +2,7 @@
 // TreeTable — Composite (Depth 2)
 // Tags: shows:table, shows:tree, does:expand, does:collapse, does:sort, data:tree, data:table, role:panel
 // No CSS. Composes BaseTable, IndentRail, ClusterRow, DisclosureButton,
-// ReservedDisclosureButton, Icon, SmallCheckbox and Tooltip.
+// ReservedDisclosureButton, Icon, ListAddButton, SmallCheckbox and Tooltip.
 //
 // A table whose parent rows expand to show the smaller rows they are made of.
 // The caller passes a tree (`data` + `childrenOf`); TreeTable flattens the
@@ -27,6 +27,7 @@ import { type JSX, Show, createMemo, createSignal } from "solid-js";
 import { DisclosureButton, ReservedDisclosureButton } from "../Button";
 import { SmallCheckbox } from "../Checkbox";
 import { Icon } from "../Icon";
+import { type ListAdd, ListAddButton } from "../ListHeader/ListHeader";
 import { Tooltip } from "../Tooltip";
 import { ClusterRow, IndentRail } from "../Layout";
 import { BaseTable } from "../Table/BaseTable";
@@ -101,6 +102,12 @@ export interface TreeTableProps<T extends TableRow>
   expanded: ReadonlySet<string>;
   /** Called with a parent's id when its chevron or its row is clicked. */
   onToggle: (id: string) => void;
+  /**
+   * Adds an add button at the far right of the header row. The first column's
+   * header is then the list's label ("Scenarios"), on the same line. The row
+   * stays when the list is empty. For a list of cards, use `ListHeader`.
+   */
+  add?: ListAdd;
   /** Turns on the checkbox column. Omit for a table with no checkboxes. */
   selection?: TreeTableSelection;
   /**
@@ -295,6 +302,9 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
       fit={props.fit}
       flush={props.flush}
       emptyMessage={props.emptyMessage}
+      headerAction={
+        props.add ? <ListAddButton add={props.add} /> : undefined
+      }
       class={props.class}
       sort={sort()}
       onSortChange={setSort}

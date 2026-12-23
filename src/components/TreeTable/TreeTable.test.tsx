@@ -356,3 +356,41 @@ describe("TreeTable disabledReason", () => {
     expect(document.querySelector(".sui-tooltip__content")?.textContent).toContain("Seal is on back order");
   });
 });
+
+describe("TreeTable — add", () => {
+  const add = (onAdd: () => void) => ({ label: "New part", onAdd });
+
+  it("puts a named button in the last header cell, and a click never sorts", () => {
+    const onAdd = vi.fn();
+    const { container, getByRole } = render(() => (
+      <TreeTable
+        {...base}
+        data={DATA}
+        add={add(onAdd)}
+        expanded={new Set<string>()}
+        onToggle={() => {}}
+      />
+    ));
+    const button = getByRole("button", { name: "New part" });
+    expect(header(container, "Cost").contains(button)).toBe(true);
+    fireEvent.click(button);
+    expect(onAdd).toHaveBeenCalledTimes(1);
+    expect(header(container, "Cost").hasAttribute("aria-sort")).toBe(false);
+  });
+
+  it("keeps the label line of an empty table, with the message under it", () => {
+    const { container, getByRole, getByText } = render(() => (
+      <TreeTable
+        {...base}
+        data={[]}
+        add={add(() => {})}
+        emptyMessage="No parts yet"
+        expanded={new Set<string>()}
+        onToggle={() => {}}
+      />
+    ));
+    expect(header(container, "Name")).toBeTruthy();
+    expect(getByRole("button", { name: "New part" })).toBeTruthy();
+    expect(getByText("No parts yet")).toBeTruthy();
+  });
+});
