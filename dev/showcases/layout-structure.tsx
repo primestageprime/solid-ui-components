@@ -4,7 +4,7 @@
 // RegionGrid switch arrangement by its own width.
 import { type Component, type JSX, createSignal } from "solid-js";
 import { GaugePanel } from "../../src/components/GaugeTilesPanel";
-import { AppTopBar, PageShell } from "../../src/components/PageShell";
+import { AppTopBar, PageShell, ScrollingPageShell } from "../../src/components/PageShell";
 import {
   type RegionArrangement,
   RegionGrid,
@@ -14,11 +14,14 @@ import { TimeChartStack } from "../../src/components/TimeChartStack";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 import { SmallOutlinedButton } from "../../src/components/Button";
 import {
+  ActionSlot,
   CardGrid,
   CenteredColumn,
   FillColumn,
   HalfFillColumn,
   NarrowStack,
+  PageBodyBox,
+  PageFillChartBox,
   PaneRow,
   ScrollFillColumn,
   TwoUpGrid,
@@ -62,6 +65,8 @@ const PAGES = [
   { value: "scenarios", label: "Scenarios" },
   { value: "briefing", label: "Briefing" },
   { value: "timeline", label: "Timeline" },
+  { value: "stacked", label: "Chart over body" },
+  { value: "filling", label: "Filling chart" },
   { value: "compare", label: "Compare" },
   { value: "configure", label: "Configure" },
   { value: "import", label: "Import" },
@@ -78,6 +83,10 @@ const RECIPES: Record<string, string> = {
     "PageShell › ScrollFillColumn › text and chart sections. A document that scrolls inside the shell. Gap: none.",
   timeline:
     "PageShell › FillColumn › HalfFillColumn (TimeChartStack, 1 chart) over HalfFillColumn (PaneRow: list / detail / facts). Gap: a chart-over-body split with stated shares (today 50/50 only), and a 1:2:1 row (PaneRow gives equal shares).",
+  stacked:
+    "ScrollingPageShell › ActionSlot (a chart with a stated height) over PageBodyBox (360px or more). A frame too short for both scrolls under the bars.",
+  filling:
+    "ScrollingPageShell › PageFillChartBox (320px or more). A frame too short for it scrolls under the bars.",
   compare: "PageShell › TimeChartStack (1 chart, fills the body). Gap: none.",
   configure:
     "PageShell › RegionGrid with no aside › side (item list and editor) / main (TimeChartStack, 1 chart). This moves the list beside the chart, like Scenarios. Today the app puts it under the chart.",
@@ -194,6 +203,28 @@ export const LayoutStructureShowcase: Component = () => {
           </HalfFillColumn>
         </FillColumn>,
       ),
+    stacked: () => (
+      <ScrollingPageShell
+        fixed={false}
+        topBar={topBar()}
+        controls={controls("subject", "actions")}
+        alerts={<Box label="alerts" />}
+      >
+        <ActionSlot>
+          <Box label="chart" note="stated height" tall />
+        </ActionSlot>
+        <PageBodyBox>
+          <Box label="body" note="360px or more" tall />
+        </PageBodyBox>
+      </ScrollingPageShell>
+    ),
+    filling: () => (
+      <ScrollingPageShell fixed={false} topBar={topBar()} controls={controls("pair", "actions")}>
+        <PageFillChartBox>
+          <Box label="chart" note="320px or more" tall />
+        </PageFillChartBox>
+      </ScrollingPageShell>
+    ),
     compare: () =>
       shell(
         controls("pair picker (A, B)", "actions"),

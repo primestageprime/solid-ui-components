@@ -339,6 +339,9 @@
 .app-main--below-sub-header {
   padding-top: var(--sui-space-2, 8px);
 }
+.app-main--scrolls {
+  overflow-y: auto;
+}
 
 /* AppNavLink — top-bar router nav button. */
 .app-nav-link {
