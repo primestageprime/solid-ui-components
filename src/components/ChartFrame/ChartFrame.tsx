@@ -2,7 +2,7 @@
 // ChartFrame — Composite (Depth 2)
 // Tags: shows:chart, shows:header, shows:button, does:collapse, does:toggle, does:zoom, data:time-series, role:panel
 // Owns zero CSS. Composes FullscreenBox + Layout (Stack/Row/Box variants) +
-// Text (TextTitle, VerticalAxisTitle) + ButtonGroup + IconOnlyButton + Icon +
+// ChartTitle + Text (VerticalAxisTitle) + ButtonGroup + IconOnlyButton + Icon +
 // ModeSplitButton (the y-axis strategy split).
 //
 // Peter's chart visual language (2026-09-24) — EVERY chart has:
@@ -87,7 +87,8 @@ import {
   createRow,
   createStack,
 } from "../Layout";
-import { TextTitle, VerticalAxisTitle } from "../Text";
+import { VerticalAxisTitle } from "../Text";
+import { ChartTitle } from "./ChartTitle";
 import { ChartYAxisButton } from "./yAxisButton";
 import { type ChartYAxisMode, chartYAxisModeInfo } from "./yAxisModes";
 
@@ -306,7 +307,7 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
     >
       <FrameColumn style={contentSized() ? CONTENT_SIZED : undefined}>
         <ChartTitleRow>
-          <TextTitle>{props.title}</TextTitle>
+          <ChartTitle>{props.title}</ChartTitle>
           <Show when={props.actions} fallback={buttons()}>
             <ClusterRow>
               {props.actions}
