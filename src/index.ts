@@ -50,6 +50,7 @@ export * from "./components/TypeToConfirm";
 export * from "./components/PageStatus";
 export * from "./components/ConnectionBar";
 export * from "./components/NameDialog";
+export * from "./components/AccountSection";
 export * from "./components/LiveHeartbeatTrace";
 export * from "./components/ConnectionStatus";
 export * from "./components/ConversationTree";
