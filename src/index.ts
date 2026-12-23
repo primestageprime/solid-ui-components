@@ -49,6 +49,7 @@ export * from "./components/CopyField";
 export * from "./components/TypeToConfirm";
 export * from "./components/PageStatus";
 export * from "./components/ConnectionBar";
+export * from "./components/FormDialog";
 export * from "./components/NameDialog";
 export * from "./components/AccountSection";
 export * from "./components/BalanceEditRow";

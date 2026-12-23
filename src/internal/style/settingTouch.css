@@ -10,6 +10,10 @@
   :is([data-setting-row], [data-touch-room]) :is(.sui-number-input__group, .sui-dropdown__trigger, .sui-segmented, .sui-date-picker, .themed-input) {
     min-height: var(--sui-touch-target);
   }
+  /* This frame clips what is in it, so it is a border taller on each side. */
+  :is([data-setting-row], [data-touch-room]) .sui-segmented {
+    min-height: calc(var(--sui-touch-target) + 2px);
+  }
 
   /* A frame's border is not a part of the control in it: the control reaches
      over it. */

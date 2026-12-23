@@ -1,0 +1,6 @@
+/* A field whose value cannot be used has the danger colour on its frame, and
+   the words under it say why. The field itself says so with `aria-invalid`. */
+[data-form-field] .themed-input[aria-invalid="true"],
+[data-form-field] :is(.sui-number-input__group, .sui-date-picker):has([aria-invalid="true"]) {
+  border-color: var(--sui-danger);
+}

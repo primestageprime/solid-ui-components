@@ -1636,6 +1636,32 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
   gap: "xs",
 });
 
+/** DialogReasonBox — two lines of small text held open above a dialog's buttons,
+ *  so a reason that comes, goes or wraps moves nothing (`FormDialog`). One line
+ *  stands next to the buttons. */
+export const DialogReasonBox: Component<StackDataProps> = createStack({
+  justify: "end",
+  style: { "min-height": "2.5rem" },
+});
+
+/** DialogFixRow — the buttons that end a wait, in a `DialogFootStack` over the
+ *  main buttons. It keeps 16px to them and between its own lines, so the 44px
+ *  tap areas of two small buttons do not overlap. */
+export const DialogFixRow: Component<RowDataProps> = createRow({
+  align: "center",
+  gap: "lg",
+  wrap: true,
+  style: { "margin-bottom": "12px" },
+});
+
+/** EndSpacedClusterRow — an `EndClusterRow` at the md (12px) gap: the buttons of
+ *  a dialog that says something above them. */
+export const EndSpacedClusterRow: Component<RowDataProps> = createRow({
+  justify: "end",
+  align: "center",
+  gap: "md",
+});
+
 /** HugClusterRow — a `ClusterRow` whose box is exactly its children and the sm
  *  gaps between them, on both axes (`fit-content`, `flex:none`). No parent
  *  stretches or shrinks it, and it adds no margin: placing it is the parent's
@@ -1789,6 +1815,13 @@ export const WindowFootRow: Component<RowDataProps> = createRow({
     padding:
       "8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))",
   },
+});
+
+/** The foot of a dialog that says something above its buttons (`FormDialog`), so
+ *  the words are in view however long the body is. */
+export const DialogFootStack: Component<StackDataProps> = createStack({
+  gap: "xs",
+  style: { width: "100%" },
 });
 
 /** One line of small text held open under a field, so a short message that comes

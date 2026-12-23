@@ -59,6 +59,21 @@ describe("NameDialog", () => {
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith("Acme");
   });
 
+  it("says why its button is off while the name is blank", async () => {
+    open();
+    const reason = document.getElementById(button("Add").getAttribute("aria-describedby") ?? "");
+    expect(reason?.textContent).toBe("Company name: fill this in.");
+    enter();
+    await vi.waitFor(() =>
+      expect(document.querySelector(".sui-sr-only[aria-live]")?.textContent).toBe(
+        "Company name: fill this in.",
+      ),
+    );
+    type("Acme");
+    expect(screen.queryByText("Company name: fill this in.", { ignore: ".sui-sr-only" })).toBeNull();
+    expect(button("Add").hasAttribute("aria-describedby")).toBe(false);
+  });
+
   it("sends once for a double Enter, and stays open and busy while it runs", async () => {
     const { onSubmit, answer } = held();
     const { onClose } = open({ onSubmit });

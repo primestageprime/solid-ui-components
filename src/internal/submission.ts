@@ -22,6 +22,8 @@ export interface Submission {
   readonly reason: Accessor<string | undefined>;
   /** Send the action, unless one runs or is done. */
   readonly send: (act: () => Promise<SubmitOutcome>) => Promise<void>;
+  /** The person changed what was refused, so the reason is old. */
+  readonly forget: () => void;
   /** Be ready for another action after `done`. */
   readonly rearm: () => void;
 }
@@ -62,6 +64,9 @@ export const createSubmission = (part: string, failed: string): Submission => {
       setState({ kind: "running" });
       setState(await outcomeOf(part, failed, act));
       if (from instanceof HTMLButtonElement && from.isConnected && !from.disabled) from.focus();
+    },
+    forget: () => {
+      if (state().kind === "refused") setState({ kind: "idle" });
     },
     rearm: () => setState({ kind: "idle" }),
   };
