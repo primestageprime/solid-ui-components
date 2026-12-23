@@ -19,6 +19,26 @@ const POSITIVE = "var(--sui-cashflow-positive, var(--sui-success, rgba(0, 200, 1
 const OUTLINE =
   "var(--sui-outline, var(--sui-text-muted, rgba(255, 255, 255, 0.45)))";
 
+/** Every level has one weight and one dash. Its colour and its name say which
+ *  level it is. */
+const LEVEL = { "stroke-width": "1", "stroke-dasharray": "4 3" } as const;
+
+/** Whether a line is a level: flat, and read against the axis. */
+export const isLevelTone = (tone: CashflowLineTone | undefined): boolean => {
+  switch (tone) {
+    case "floor":
+    case "opening":
+    case "goal":
+      return true;
+    case "focus":
+    case "context":
+    case "faint":
+    case "edge":
+    case undefined:
+      return false;
+  }
+};
+
 const looksIn = (tone: CashflowLineTone, primary: string): LineStroke => {
   switch (tone) {
     case "focus":
@@ -48,21 +68,17 @@ const looksIn = (tone: CashflowLineTone, primary: string): LineStroke => {
     case "floor":
       return {
         stroke: "var(--sui-error, var(--sui-danger, rgba(230, 70, 70, 1)))",
-        "stroke-width": "1.4",
-        "stroke-dasharray": "1.5 3.5",
-        "stroke-linecap": "round",
+        ...LEVEL,
       };
     case "opening":
       return {
         stroke: `color-mix(in srgb, ${POSITIVE} 55%, var(--sui-text-muted, rgba(255, 255, 255, 0.45)))`,
-        "stroke-width": "1.2",
-        "stroke-dasharray": "10 4",
+        ...LEVEL,
       };
     case "goal":
       return {
         stroke: POSITIVE,
-        "stroke-width": "1.5",
-        "stroke-dasharray": "2 4",
+        ...LEVEL,
       };
   }
 };

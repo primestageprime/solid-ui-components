@@ -108,6 +108,7 @@ export const buildLineSegments = (
   cellToX: (i: number) => number,
   yToPlot: (cents: number) => number,
   value: (cell: CashflowCell, index: number) => number | null,
+  yDigits = 1,
 ): string[] => {
   const segments: string[] = [];
   let current: string[] = [];
@@ -123,7 +124,7 @@ export const buildLineSegments = (
       }
       continue;
     }
-    current.push(`${cellToX(i).toFixed(1)},${yToPlot(v).toFixed(1)}`);
+    current.push(`${cellToX(i).toFixed(1)},${yToPlot(v).toFixed(yDigits)}`);
   }
   if (current.length > 0) segments.push(current.join(" "));
   return segments;
