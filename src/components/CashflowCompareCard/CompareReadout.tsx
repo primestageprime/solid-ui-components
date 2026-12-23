@@ -8,15 +8,24 @@
 // narrow for names, a panel under it lists every line in place of the card.
 // ============================================
 import { type Component, Show, createMemo } from "solid-js";
+import { flatMap, map } from "../../fn";
 import type { CashflowCell, LineNames } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
 import type { ScrubChartContext } from "../ScrubChart";
+import { measureLabelWidth } from "../ScrubChart/helpers";
 import { isoDay } from "../ShortDateRange/formatShortDateRange";
 import { CashHoverCard } from "./CashHoverCard";
 import { ReadoutMarks } from "./ReadoutMarks";
 import { UnderChartPanel } from "./UnderChartPanel";
-import type { ComparedLines, DrawnLine } from "./comparedLines";
+import {
+  type ComparedLines,
+  type DrawnLine,
+  balanceOn,
+  rangeOn,
+} from "./comparedLines";
+import { type DayMark, type LineY, placeMarks } from "./dayMarks";
 import { hoverRows, panelRows } from "./hoverRows";
+import type { CashLevel } from "./levels";
 import { wholeRange } from "./readings";
 import { hoverReadout, isTerse, restReadout, terseReadout } from "./readout";
 import { type WidestRow, widestRow } from "./widestRow";
@@ -24,12 +33,46 @@ import { type WidestRow, widestRow } from "./widestRow";
 /** The panel is as wide as the chart, so no row holds its width. */
 const NO_WIDTH: WidestRow = { names: [], amount: "", range: null };
 
+/** The chart's names are measured at 10px, and a day's name is 11px and heavier. */
+const markNameWidth = (name: string): number =>
+  Math.ceil(measureLabelWidth(name) * 1.15);
+
+/** Each line that is drawn: the balances, the edges of a range and the levels. */
+const linesOf = (
+  drawn: readonly DrawnLine[],
+  levels: readonly CashLevel[],
+  yOf: (cents: number) => number,
+): readonly LineY[] => {
+  const at = (cents: number | null | undefined) =>
+    cents == null ? null : yOf(cents);
+  return [
+    ...flatMap((line: DrawnLine): readonly LineY[] => {
+      const balance: LineY = (day) => at(balanceOn(line.line, day));
+      return line.withRange
+        ? [
+            balance,
+            (day) => at(rangeOn(line, day)?.low),
+            (day) => at(rangeOn(line, day)?.high),
+          ]
+        : [balance];
+    }, drawn),
+    ...map(
+      ({ cents }: CashLevel): LineY =>
+        () =>
+          yOf(cents),
+      levels,
+    ),
+  ];
+};
+
 export interface CompareReadoutProps {
   ctx: ScrubChartContext<CashflowCell>;
   days: readonly Cell[];
   shown: ComparedLines;
   selected: readonly DrawnLine[];
   unselected: readonly DrawnLine[];
+  levels: readonly CashLevel[];
+  marks: readonly DayMark[];
   /** How the chart names its lines. With `panel`, a panel under the chart lists
    *  every line, in place of the hover card. */
   names: LineNames;
@@ -64,6 +107,22 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
             ? terseReadout(full)
             : full;
         });
+        const plot = createMemo(() => ({
+          left: props.ctx.plotLeft,
+          right: props.ctx.plotRight,
+          top: props.ctx.plotTop,
+          bottom: props.ctx.plotBottom,
+          frameRight: props.ctx.width,
+        }));
+        const marks = createMemo(() =>
+          placeMarks(
+            props.marks,
+            props.days,
+            markNameWidth,
+            linesOf([...props.selected, ...props.unselected], props.levels, yOf()),
+            { plot: plot(), days: props.days.length, xOf: props.ctx.cellToX },
+          ),
+        );
         return (
           <>
             <Show when={props.names === "panel" && hovered() !== null}>
@@ -85,13 +144,8 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
             </Show>
             <ReadoutMarks
               readout={readout()}
-              plot={{
-                left: props.ctx.plotLeft,
-                right: props.ctx.plotRight,
-                top: props.ctx.plotTop,
-                bottom: props.ctx.plotBottom,
-                frameRight: props.ctx.width,
-              }}
+              plot={plot()}
+              marks={marks()}
               card={
                 <Show
                   when={

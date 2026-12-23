@@ -36,6 +36,7 @@ import {
   isOutlined,
   scenarioOf,
 } from "./comparedLines";
+import type { DayMark } from "./dayMarks";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 import { spreadOf } from "./spread";
 
@@ -43,6 +44,9 @@ export interface CashflowCompareCardProps extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
   days: readonly Cell[];
   shown: ComparedLines;
+  /** Days with a name, such as today or the day a forecast was made: a thin
+   *  upright line with its name at the top. */
+  dayMarks?: readonly DayMark[];
   /** The scenario to light, such as the one whose card is under the pointer
    *  (`OutcomeCards`' `onHover`). One that is not drawn changes nothing. */
   litId?: string | null;
@@ -54,6 +58,8 @@ export interface CashflowCompareCardProps extends CashLevels {
    *  rest. Full screen shows both. */
   lower?: Omit<StackedLower, "height">;
 }
+
+const NO_MARKS: readonly DayMark[] = [];
 
 const ChartWithoutFilmstrip = createCashflowChartCard({
   title: "Cash Flow",
@@ -128,6 +134,8 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
           shown={props.shown}
           selected={drawn().selected}
           unselected={drawn().unselected}
+          levels={levelsOf(props)}
+          marks={props.dayMarks ?? NO_MARKS}
           names={names}
         />
       )}

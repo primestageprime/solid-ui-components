@@ -163,7 +163,8 @@ export const placeCard = (
  * A place for each label. `widths` has one array for each line, with the width
  * of each of its labels. The first line's labels get the best places. A label
  * that would cover another, or that `card` would cover, moves up or down by the
- * least it can. With no free place it can be under the card, but two labels
+ * least it can. `taken` has the boxes that are there already, such as the names of
+ * the marked days. With no free place it can be under the card, but two labels
  * still keep clear of each other.
  */
 export const placeLabels = (
@@ -171,9 +172,10 @@ export const placeLabels = (
   widths: readonly (readonly number[])[],
   plot: PlotBox,
   card: Box | null = null,
+  taken: readonly Box[] = [],
 ): readonly PlacedLabel[] => {
   const placed: PlacedLabel[] = [];
-  const boxes: Box[] = [];
+  const boxes: Box[] = [...taken];
   const shifts = map(
     (_, k: number) => (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 2,
     Array.from({ length: Math.ceil(plot.bottom - plot.top) }),
