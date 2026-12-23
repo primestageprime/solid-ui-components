@@ -10,5 +10,6 @@ export type {
 } from "./comparedLines";
 export type { DayRow } from "./dayRows";
 export type { DayMark } from "./dayMarks";
+export type { PointMark } from "./pointMarks";
 export type { DayDifference, DayDifferences } from "./differences";
 export { compareSelected, toggleSelected } from "./selection";

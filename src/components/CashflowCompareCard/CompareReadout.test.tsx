@@ -40,6 +40,7 @@ describe("CompareReadout", () => {
             unselected={[]}
             levels={[]}
             marks={[]}
+            points={[]}
           rows={[]}
             under="chart"
           names="names"
