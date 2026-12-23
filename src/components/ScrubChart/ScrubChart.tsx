@@ -55,6 +55,7 @@ import { ScrubChartYAxisModeControl } from "./ScrubChartYAxisModeControl";
 import { ScrubChartYRangeEditor } from "./ScrubChartYRangeEditor";
 import {
   ScrubChartAxes,
+  ScrubChartAxisLines,
   ScrubChartGrid,
   ScrubChartHighlights,
 } from "./ScrubChartAxes";
@@ -969,6 +970,20 @@ export const ScrubChart = <C extends Cell>(
               yTicks={yTicks}
             />
           </Show>
+          {/* The axis lines — beneath the series for the same reason, so a flat
+            line that lies on the x-axis shows. */}
+          <Show when={chartWidth() > 0 && (yScale() || xTicks().length > 0)}>
+            <ScrubChartAxisLines
+              chartWidth={chartWidth}
+              chartHeight={chartHeight}
+              plotLeft={plotLeft}
+              plotTop={plotTop}
+              plotRight={plotRight}
+              plotBottom={plotBottom}
+              yScaleActive={() => yScale() != null}
+              xTicks={xTicks}
+            />
+          </Show>
           <Show when={chartWidth() > 0}>{props.renderChart(ctx())}</Show>
           {/* Clip host — ScrubChart owns no <svg> around `renderChart` (the
             consumer supplies its own), so the plot-rect <clipPath> lives in a
@@ -1011,7 +1026,7 @@ export const ScrubChart = <C extends Cell>(
               </defs>
             </svg>
           </Show>
-          {/* Axis chrome — drawn after the chart so labels sit on top of any
+          {/* Ticks and labels — drawn after the chart so labels sit on top of any
             line bleed but the lines themselves can still be clipped to the
             plot region by the consumer. Pointer-events disabled so the
             gesture overlay above still captures clicks/drags. */}

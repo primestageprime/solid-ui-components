@@ -1932,6 +1932,7 @@ describe("ScrubChart corner control stacking", () => {
     // that layer climbs back over the data.
     for (const layer of [
       ".sui-scrub-chart__grid",
+      ".sui-scrub-chart__axis-lines",
       ".sui-scrub-chart__highlights",
     ]) {
       expect(ruleBody(css, layer)).toContain("z-index: -1;");
