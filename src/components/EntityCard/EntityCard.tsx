@@ -21,10 +21,12 @@
 //
 // Every region is optional except `identifier`; unused rows collapse. Selection
 // uses the standard accent affordance (3px left border + accent wash) baked
-// here so call sites never hand-roll it. `onRemove` is a hover-revealed ✕
-// overlay — it never occupies the status region.
+// here so call sites never hand-roll it. `onRemove` adds a ✕ at the end of the
+// top row, right of the status. It is faint until the card is hovered
+// (internal/style/rowDelete.css).
 import { Show, type JSX } from "solid-js";
 import "./EntityCard.css";
+import "../../internal/style/rowDelete.css";
 
 export interface EntityCardProps {
   /** Top-left — name / asset / abbreviated range. Required. */
@@ -41,7 +43,7 @@ export interface EntityCardProps {
   counts?: JSX.Element | string;
   selected?: boolean;
   onClick?: () => void;
-  /** Optional hover-revealed remove control (✕). */
+  /** Adds a remove control (✕), faint until the card is hovered. */
   onRemove?: () => void;
   class?: string;
 }
@@ -65,8 +67,11 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
     // biome-ignore lint/a11y/noStaticElementInteractions: see above — the click handler ships together with role="button", tabIndex and an Enter/Space keydown handler; the div is interactive exactly when the handlers exist.
     // biome-ignore lint/a11y/useAriaPropsSupportedByRole: see above — `aria-pressed` is only ever emitted on the same condition that emits role="button", where it is a supported attribute.
     <div
-      class={`sui-entity-card${props.class ? ` ${props.class}` : ""}`}
-      classList={{ "sui-entity-card--selected": !!props.selected }}
+      class={`sui-entity-card sui-delete-row${props.class ? ` ${props.class}` : ""}`}
+      classList={{
+        "sui-entity-card--selected": !!props.selected,
+        "sui-entity-card--removable": !!props.onRemove,
+      }}
       role={props.onClick ? "button" : undefined}
       tabIndex={props.onClick ? 0 : undefined}
       aria-pressed={props.onClick ? !!props.selected : undefined}
@@ -95,7 +100,7 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
       <Show when={props.onRemove}>
         <button
           type="button"
-          class="sui-entity-card__remove"
+          class="sui-entity-card__remove sui-delete-mark"
           title="Remove"
           aria-label="Remove"
           onClick={(e) => {

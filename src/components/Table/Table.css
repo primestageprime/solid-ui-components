@@ -219,7 +219,8 @@
 
 /* ============================================
    Per-row trailing action slot (rowActions)
-   Hover-revealed; always visible on keyboard focus-within.
+   Faint until the row is hovered or the keyboard is in it, in full on a screen
+   with no hover: the delete rule (internal/style/rowDelete.css).
    ============================================ */
 .hud-table__actions-header,
 .hud-table__actions-cell {
@@ -240,14 +241,6 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-/* Reveal on row hover or when an action inside receives keyboard focus. */
-.hud-table__row:hover .hud-table__actions-content,
-.hud-table__actions-cell:focus-within .hud-table__actions-content {
-  opacity: 1;
 }
 
 /* Striped variant */

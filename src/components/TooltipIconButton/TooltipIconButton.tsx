@@ -28,6 +28,7 @@ import { BarCountBadge } from "../Badge/CountBadge";
 import { BarIconButton, IconOnlyButton, type ButtonDataProps } from "../Button";
 import { Icon, type IconName, type IconSize } from "../Icon";
 import { Tooltip } from "../Tooltip";
+import "../../internal/style/rowDelete.css";
 
 /** Props for {@link TooltipIconButton}. All are data. */
 export interface TooltipIconButtonProps {
@@ -45,6 +46,7 @@ export interface TooltipIconButtonProps {
 interface TooltipIconButtonLook {
   Button: Component<ButtonDataProps>;
   iconSize: IconSize;
+  class?: string;
 }
 
 const createTooltipIconButton =
@@ -52,6 +54,7 @@ const createTooltipIconButton =
   (props) => (
     <Tooltip content={props.label} triggerAs="span">
       <look.Button
+        class={look.class}
         aria-label={props.label}
         disabled={props.disabled ?? false}
         onClick={() => props.onClick()}
@@ -64,6 +67,33 @@ const createTooltipIconButton =
 /** An icon-only button that names itself in a SUI Tooltip. */
 export const TooltipIconButton: Component<TooltipIconButtonProps> =
   createTooltipIconButton({ Button: IconOnlyButton, iconSize: "sm" });
+
+/** Props for {@link RowDeleteButton}. All are data. */
+export interface RowDeleteButtonProps
+  extends Omit<TooltipIconButtonProps, "icon"> {
+  /** `trash` (default) deletes the row's item. `minus` takes it out of its
+   *  parent and the item stays elsewhere. */
+  icon?: "trash" | "minus";
+}
+
+const FaintIconButton: Component<TooltipIconButtonProps> =
+  createTooltipIconButton({
+    Button: IconOnlyButton,
+    iconSize: "sm",
+    class: "sui-delete-mark",
+  });
+
+/** The delete button of a row in a table or a card in a list. It is faint
+ *  until the row is hovered or the keyboard is in it, and shows in full on a
+ *  touch screen (internal/style/rowDelete.css). */
+export const RowDeleteButton: Component<RowDeleteButtonProps> = (props) => (
+  <FaintIconButton
+    icon={props.icon ?? "trash"}
+    label={props.label}
+    disabled={props.disabled}
+    onClick={() => props.onClick()}
+  />
+);
 
 /** The same button in the look of an app's top bar: it matches the bell and
  *  the account menu beside it. Consumer: TopBarActions (owner, 2026-12-21). */

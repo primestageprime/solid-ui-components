@@ -1,0 +1,38 @@
+/* ============================================
+   The delete button of a row: ONE rule for every list.
+   ============================================
+   A row's delete button is faint until the row is hovered or the keyboard is
+   in it. A screen with no hover shows it in full. (Peter, 2026-12-23: "we mute
+   the delete button when it's not hovered, and then when you hover the row, the
+   delete button becomes more evident.") Faint is never hidden: the button keeps
+   its place and takes a click at any time.
+
+   A row carries `sui-delete-row`, or is a body row of a table. Its button
+   carries `sui-delete-mark`. The row states the strength in a custom property
+   and the button reads it, so a row inside a row answers for its own button.
+   A button outside every row shows in full. */
+.sui-delete-row,
+.hud-table__body > .hud-table__row {
+  --sui-delete-mark-opacity: 0.4;
+}
+
+:is(.sui-delete-row, .hud-table__body > .hud-table__row):is(:hover, :focus-visible, :has(:focus-visible)) {
+  --sui-delete-mark-opacity: 1;
+}
+
+@media (hover: none) {
+  .sui-delete-row,
+  .hud-table__body > .hud-table__row {
+    --sui-delete-mark-opacity: 1;
+  }
+}
+
+.sui-delete-mark {
+  opacity: var(--sui-delete-mark-opacity, 1);
+  transition: opacity 0.12s ease;
+}
+
+/* A disabled button stays fainter than an enabled one under the pointer. */
+.sui-delete-mark:disabled {
+  opacity: min(var(--sui-delete-mark-opacity, 1), 0.5);
+}

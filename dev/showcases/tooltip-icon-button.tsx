@@ -1,8 +1,10 @@
 // TooltipIconButton showcase — an icon-only button that names itself in a
 // SUI Tooltip. `label` is the tooltip text and the accessible name.
 import { type Component, createSignal } from "solid-js";
-import { TooltipIconButton } from "../../src/components/TooltipIconButton";
+import { RowDeleteButton, TooltipIconButton } from "../../src/components/TooltipIconButton";
 import { ClusterRow } from "../../src/components/Layout";
+import { RemovableItemCard } from "../../src/components/Card";
+import { TreeTable } from "../../src/components/TreeTable";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 
 export const TooltipIconButtonShowcase: Component = () => {
@@ -28,6 +30,35 @@ export const TooltipIconButtonShowcase: Component = () => {
             />
           </ClusterRow>
         </div>
+      </div>
+      <div class="example-group">
+        <SectionTitle>RowDeleteButton</SectionTitle>
+        <MutedBody>
+          Faint until its row is hovered or the keyboard is in it. A touch screen
+          shows it in full. Every list with a delete button follows this rule.
+        </MutedBody>
+        <TreeTable<{ readonly id: string }>
+          data={[{ id: "Rotor" }, { id: "Stator" }, { id: "Bearing" }]}
+          columns={[
+            { id: "name", header: "Part", accessor: (r) => r.id },
+            {
+              id: "delete",
+              header: "",
+              align: "right",
+              accessor: (r) => (
+                <RowDeleteButton label={`Delete ${r.id}`} onClick={bump} />
+              ),
+            },
+          ]}
+          childrenOf={() => undefined}
+          getRowId={(r) => r.id}
+          getRowLabel={(r) => r.id}
+          expanded={new Set()}
+          onToggle={() => {}}
+          compact
+          hoverable
+        />
+        <RemovableItemCard title="A card in a list" onRemove={bump} />
       </div>
     </div>
   );

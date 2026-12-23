@@ -2,9 +2,11 @@
 export {
   BarCountButton,
   BarTooltipIconButton,
+  RowDeleteButton,
   TooltipIconButton,
 } from "./TooltipIconButton";
 export type {
   BarCountButtonProps,
+  RowDeleteButtonProps,
   TooltipIconButtonProps,
 } from "./TooltipIconButton";
