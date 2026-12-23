@@ -27,6 +27,7 @@ import { type DayMark, type LineY, placeMarks } from "./dayMarks";
 import { type DayRow, rowsOn } from "./dayRows";
 import { hoverRows, panelRows } from "./hoverRows";
 import type { CashLevel } from "./levels";
+import { type LaidLine, laidAs, linesUnder } from "./linesUnder";
 import { wholeRange } from "./readings";
 import { hoverReadout, isTerse, restReadout, terseReadout } from "./readout";
 import { type WidestRow, widestRow } from "./widestRow";
@@ -45,29 +46,40 @@ const markNameWidth = (name: string): number =>
 
 /** Each line that is drawn: the balances, the edges of a range and the levels. */
 const linesOf = (
-  drawn: readonly DrawnLine[],
+  selected: readonly DrawnLine[],
+  unselected: readonly DrawnLine[],
   levels: readonly CashLevel[],
   yOf: (cents: number) => number,
-): readonly LineY[] => {
+): readonly LaidLine[] => {
   const at = (cents: number | null | undefined) =>
     cents == null ? null : yOf(cents);
-  return [
-    ...flatMap((line: DrawnLine): readonly LineY[] => {
-      const balance: LineY = (day) => at(balanceOn(line.line, day));
-      return line.withRange
+  const balances = map(
+    (line: DrawnLine): LineY =>
+      (day) =>
+        at(balanceOn(line.line, day)),
+  );
+  const edges = flatMap(
+    (line: DrawnLine): readonly LineY[] =>
+      line.withRange
         ? [
-            balance,
             (day) => at(rangeOn(line, day)?.low),
             (day) => at(rangeOn(line, day)?.high),
           ]
-        : [balance];
-    }, drawn),
-    ...map(
-      ({ cents }: CashLevel): LineY =>
-        () =>
-          yOf(cents),
-      levels,
-    ),
+        : [],
+    selected,
+  );
+  return [
+    ...laidAs(true, balances(selected)),
+    ...laidAs(false, [
+      ...balances(unselected),
+      ...edges,
+      ...map(
+        ({ cents }: CashLevel): LineY =>
+          () =>
+            yOf(cents),
+        levels,
+      ),
+    ]),
   ];
 };
 
@@ -128,13 +140,20 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
           bottom: props.ctx.plotBottom,
           frameRight: props.ctx.width,
         }));
+        const lines = createMemo(() =>
+          linesOf(props.selected, props.unselected, props.levels, yOf()),
+        );
+        const scale = () => ({
+          days: props.days.length,
+          xOf: props.ctx.cellToX,
+        });
         const marks = createMemo(() =>
           placeMarks(
             props.marks,
             props.days,
             markNameWidth,
-            linesOf([...props.selected, ...props.unselected], props.levels, yOf()),
-            { plot: plot(), days: props.days.length, xOf: props.ctx.cellToX },
+            map(({ y }: LaidLine) => y, lines()),
+            { plot: plot(), ...scale() },
           ),
         );
         return (
@@ -161,6 +180,7 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
               readout={readout()}
               plot={plot()}
               marks={marks()}
+              lines={linesUnder(lines(), scale())}
               card={
                 <Show
                   when={

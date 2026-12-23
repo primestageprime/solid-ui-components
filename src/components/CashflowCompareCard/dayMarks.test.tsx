@@ -80,8 +80,7 @@ it("keeps a reading's label off a marked day's name", () => {
     [{ x: 170, top: 60, bottom: 140, side: "left", labels: [label] }],
     [[50]],
     PLOT,
-    null,
-    [taken],
+    { taken: [taken] },
   );
   if (!placed) throw new Error("not placed");
   const box = { left: placed.left, top: placed.y - 8, width: 50, height: 16 };
