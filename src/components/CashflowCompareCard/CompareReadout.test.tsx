@@ -37,6 +37,8 @@ describe("CompareReadout", () => {
               secondary: line("b", low()),
             }}
             selected={[]}
+            unselected={[]}
+            names="names"
           />
         )}
       />

@@ -336,6 +336,13 @@
   cursor: default;
 }
 
+/* From a line's end to its name. The stroke is the line's own colour. */
+.sui-cashflow-scrub-chart__leader {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
 .sui-cashflow-scrub-chart__label-hit {
   fill: transparent;
   stroke: none;

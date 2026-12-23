@@ -3,6 +3,7 @@
 // `ReadoutMarks` draws them.
 import { filter, map } from "../../fn";
 import { fmtBalanceDollars } from "../CashflowScrubChart/helpers";
+import type { LineNames } from "../CashflowScrubChart";
 import type { ComparedLines } from "./comparedLines";
 import {
   type DatedPoint,
@@ -187,6 +188,34 @@ export const hoverReadout = (
     day: chip,
   };
 };
+
+/** The same reading without the names and the dates, for where they have no
+ *  room. The amounts and "apart" stay. */
+export const terseReadout = (readout: Readout): Readout => ({
+  ...readout,
+  spans: map(
+    (span: Span) => ({
+      ...span,
+      labels: map(
+        (label: ReadoutLabel) =>
+          label.at === "middle" ? label : { ...label, after: "" },
+        span.labels,
+      ),
+    }),
+    readout.spans,
+  ),
+});
+
+/** Under this plot width the two lines at rest have no room for names, in px. */
+const TERSE_REST_WIDTH = 640;
+
+/** Whether a reading leaves the names out: always when the panel under the chart
+ *  has them, and at rest on a narrow plot. */
+export const isTerse = (
+  names: LineNames,
+  hovered: boolean,
+  plotWidth: number,
+): boolean => names === "panel" || (!hovered && plotWidth < TERSE_REST_WIDTH);
 
 const wholeSpan = (
   whole: Ends<DatedPoint>,

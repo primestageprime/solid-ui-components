@@ -63,12 +63,19 @@ const COUNTS = [
   { value: "7", label: "Seven" },
 ];
 
+const WIDTHS = [
+  { value: "full", label: "Full" },
+  { value: "medium", label: "Medium" },
+  { value: "narrow", label: "Narrow" },
+];
+
 /** A chart over the cards that select its lines. */
 const Selecting: Component<{
   id: string;
   forecasts: readonly SampleForecast[];
 }> = (props) => {
   const [selected, setSelected] = createSignal<readonly string[]>([]);
+  const [width, setWidth] = createSignal("full");
   const shown = createMemo(() => compareSelected(props.forecasts, selected()));
   return (
     <div class="example-group" data-demo={props.id}>
@@ -87,7 +94,15 @@ const Selecting: Component<{
           )
         }
       />
-      <div class="cashflow-compare-card-demo">
+      <SmallSegmentedControl
+        aria-label={`Width of ${props.forecasts.length}`}
+        value={width()}
+        options={WIDTHS}
+        onValueChange={setWidth}
+      />
+      <div
+        class={`cashflow-compare-card-demo cashflow-compare-card-demo--${width()}`}
+      >
         <Show when={shown()}>
           {(lines) => (
             <CashflowCompareCard

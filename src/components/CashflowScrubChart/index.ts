@@ -24,3 +24,4 @@ export type {
   CashflowLabelZone,
 } from "./CashflowScrubChart";
 export type { CashflowLineTone } from "./types";
+export type { LineNames } from "../Chart/labelPlacement";

@@ -26,7 +26,7 @@
 
 import type { JSX } from "solid-js";
 import type { Cell } from "../DateAxis";
-import type { LabelZone } from "../Chart/labelPlacement";
+import type { LabelZone, LineNames } from "../Chart/labelPlacement";
 import type { PlotLock } from "../Chart/plotLock";
 import type {
   ScrubChartContext,
@@ -644,7 +644,16 @@ export interface CashflowScrubChartProps {
    * something when no day is hovered: read `ctx.liveHoverIndex()` for the day.
    * The layer takes no pointer. Set `hover` too, or no day is ever hovered.
    */
-  renderReadout?: (ctx: ScrubChartContext<CashflowCell>) => JSX.Element;
+  renderReadout?: (
+    ctx: ScrubChartContext<CashflowCell>,
+    names: LineNames,
+  ) => JSX.Element;
+  /** Names the lines by the chart's width (`LineNames`): with leaders, alone, or
+   *  not at all. It takes the place of the fallback that moves names below the
+   *  plot. In the `panel` case `renderReadout` must name the lines. On a
+   *  `plotLock` with shared labels the lock decides for every chart: `names`
+   *  while it names the lines at the right, else `panel`. */
+  namesByWidth?: boolean;
   /** Names that the right gutter keeps room for, whether or not their lines are
    *  drawn. A chart that shows and hides lines keeps its plot at one width. */
   gutterNames?: readonly string[];

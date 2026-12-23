@@ -35,6 +35,7 @@
 // what the pre-move `ChartLabelLayer` painted.
 // ============================================
 import { For, Show, createMemo } from "solid-js";
+import { find, map } from "../../fn";
 import type { Cell } from "../DateAxis";
 import {
   type ChartLabel,
@@ -69,10 +70,27 @@ export interface ScrubChartLabelsProps<C extends Cell> {
   onHoverLabel?: (id: string | null) => void;
   /** Colour of the line a label names, or `undefined` when none resolves. */
   colorOf?: (id: string) => string | undefined;
+  /** The room, in px, for a leader from each line's end to its name at the
+   *  right. The names move right by it. `reservedSpace` must include it. 0 or
+   *  absent draws no leader. */
+  leaderRoom?: number;
 }
 
 /** Clear space added around a label's text box to make it easy to point at. */
 const LABEL_HIT_PAD = 3;
+
+/** A leader's gaps from the plot and from the name, and its two flat ends. */
+const LEADER = { fromPlot: 3, toName: 4, flatStart: 3, flatEnd: 4 } as const;
+
+/** Flat, a slant, flat: from a line's end at `endY` to its name at `name`. */
+const leaderPath = (
+  plotRight: number,
+  endY: number,
+  name: { readonly x: number; readonly y: number },
+): string =>
+  `M${plotRight + LEADER.fromPlot} ${endY}h${LEADER.flatStart}L${
+    name.x - LEADER.toName - LEADER.flatEnd
+  } ${name.y}h${LEADER.flatEnd}`;
 
 /**
  * The left edge of a label's text box.
@@ -121,8 +139,21 @@ export function ScrubChartLabels<C extends Cell>(
       props.polylines,
       props.reservedSpace,
     );
-    return drawnLabels(props.labels, results);
+    const room = props.leaderRoom ?? 0;
+    return map(
+      (label: DrawnLabel) =>
+        room > 0 && label.placed.zone === "right"
+          ? { ...label, placed: { ...label.placed, x: label.placed.x + room } }
+          : label,
+      drawnLabels(props.labels, results),
+    );
   });
+  /** The leader of a name at the right, or undefined when it has none. */
+  const leaderOf = ({ placed: name }: DrawnLabel): string | undefined => {
+    if (!props.leaderRoom || name.zone !== "right") return undefined;
+    const source = find((l: ChartLabel) => l.id === name.id, props.labels);
+    return source && leaderPath(props.ctx.plotRight, source.endY, name);
+  };
 
   // Delegates to the shared pure core (`./emphasis.ts`) rather than
   // classifying highlighted/muted by hand — the same core
@@ -148,6 +179,18 @@ export function ScrubChartLabels<C extends Cell>(
             onPointerEnter={() => props.onHoverLabel?.(label.placed.id)}
             onPointerLeave={() => props.onHoverLabel?.(null)}
           >
+            <Show when={leaderOf(label)}>
+              {(path) => (
+                <path
+                  class={`${props.classPrefix}__leader`}
+                  d={path()}
+                  stroke={
+                    props.colorOf?.(label.placed.id) ??
+                    "var(--sui-text-secondary)"
+                  }
+                />
+              )}
+            </Show>
             <Show when={props.onHoverLabel}>
               <rect
                 class={`${props.classPrefix}__label-hit`}

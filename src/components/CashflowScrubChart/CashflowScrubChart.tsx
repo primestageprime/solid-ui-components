@@ -53,6 +53,9 @@ import {
   belowExtraHeight,
   demoteRightLabels,
   reserveLabelSpace,
+  type LineNames,
+  LEADER_ROOM,
+  lineNamesFor,
   rightGutterFits,
 } from "../Chart/labelPlacement";
 import {
@@ -313,19 +316,32 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
       ? !legendMode()
       : rightGutterFits(reservations(), frameWidth()),
   );
-  /** The labels this chart draws: right ones dropped in legend mode, demoted
-   *  below when an unshared gutter does not fit. */
+  // On a shared lock the lock decides, so every chart has the same case. It adds
+  // no leader there: the other members' gutters would have to grow with it.
+  const lineNames = createMemo((): LineNames => {
+    if (sharedLabels()) return legendMode() ? "panel" : "names";
+    return lineNamesFor(reservations(), frameWidth());
+  });
+  const leaderRoom = (): number =>
+    props.namesByWidth && lineNames() === "leaders" ? LEADER_ROOM : 0;
+  const hidesRightLabels = (): boolean =>
+    legendMode() || (props.namesByWidth === true && lineNames() === "panel");
+  /** The labels this chart draws: right ones dropped in legend mode and in the
+   *  panel case, demoted below when an unshared gutter does not fit. */
   const placedOf = <T extends { readonly placement: CashflowLabelZone }>(
     items: readonly T[],
   ): readonly T[] =>
-    legendMode()
+    hidesRightLabels()
       ? filter((item: T) => item.placement !== "right", items)
       : gutterFits()
         ? items
         : demoteRightLabels(items);
-  const reservedSpace = createMemo(() =>
-    reserveLabelSpace(placedOf(reservations())),
-  );
+  const reservedSpace = createMemo(() => {
+    const space = reserveLabelSpace(placedOf(reservations()));
+    return space.rightGutter === 0
+      ? space
+      : { ...space, rightGutter: space.rightGutter + leaderRoom() };
+  });
   /** The gutter the labels want, before any lock decision. */
   const wantedGutter = createMemo(
     () => reserveLabelSpace(reservations()).rightGutter,
@@ -885,6 +901,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
           highlightedId={emphasisId()}
           onHoverLabel={emphasis.setHoveredId}
           colorOf={emphasis.colorFor}
+          leaderRoom={leaderRoom()}
         />
       </svg>
     );
@@ -929,7 +946,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     <>
       {renderMarkers(ctx)}
       <Show when={hasChartLabels()}>{renderLabels(ctx)}</Show>
-      {props.renderReadout?.(ctx)}
+      {props.renderReadout?.(ctx, lineNames())}
     </>
   );
 

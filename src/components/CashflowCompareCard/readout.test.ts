@@ -2,7 +2,13 @@
 import { describe, expect, it } from "vitest";
 import type { ComparedLines, ForecastLine } from "./comparedLines";
 import { wholeRange } from "./readings";
-import { type Readout, hoverReadout, restReadout } from "./readout";
+import {
+  type Readout,
+  hoverReadout,
+  isTerse,
+  restReadout,
+  terseReadout,
+} from "./readout";
 
 const line = (name: string, ...dollars: number[]): ForecastLine => ({
   id: name,
@@ -123,5 +129,24 @@ describe("restReadout", () => {
     expect(
       rest({ kind: "pair", primary: RENT, secondary: VAN }).levels,
     ).toEqual([]);
+  });
+});
+
+describe("terseReadout", () => {
+  it("keeps the amounts and leaves out the names and the dates", () => {
+    const readout = terseReadout(rest({ kind: "none", lines: [RENT, HIRE, VAN] }));
+    expect(wordsOf(readout)).toEqual([
+      ["high: $5,000", "low: $2,000", "middle: $3,000 apart"],
+      ["high: Highest $5,000", "low: Lowest $1,000", "middle: $4,000 apart"],
+    ]);
+  });
+});
+
+describe("isTerse", () => {
+  it("is so with a panel, and at rest under 640px", () => {
+    expect(isTerse("panel", true, 900)).toBe(true);
+    expect(isTerse("names", false, 639)).toBe(true);
+    expect(isTerse("names", false, 640)).toBe(false);
+    expect(isTerse("names", true, 639)).toBe(false);
   });
 });
