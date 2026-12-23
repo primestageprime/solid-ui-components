@@ -159,13 +159,6 @@ export const TREATMENT_TOKENS = [
   "--sui-table-bar-danger-fill",
   "--sui-table-bar-danger-fill-hover",
   "--sui-table-glow",
-  // A card of ChoiceStacks: the colour of its 1px outline. Then a stack of them:
-  // the second card behind it (a shadow), and the room that the shadow takes.
-  // `initial` keeps the component's own: an outline, and a second outlined card
-  // down and to the right.
-  "--sui-choice-card-outline",
-  "--sui-choice-stack-behind",
-  "--sui-choice-stack-room",
 ] as const;
 
 export type TreatmentToken = (typeof TREATMENT_TOKENS)[number];
@@ -300,9 +293,6 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-table-bar-danger-fill-hover":
     "linear-gradient(color-mix(in srgb, var(--sui-danger) 20%, var(--sui-bg-elevated)) 0 0)",
   "--sui-table-glow": "initial",
-  "--sui-choice-card-outline": "initial",
-  "--sui-choice-stack-behind": "initial",
-  "--sui-choice-stack-room": "initial",
 };
 
 /**
@@ -413,10 +403,4 @@ export const M3_TREATMENT: Treatment = {
   "--sui-table-bar-danger-fill-hover":
     "linear-gradient(color-mix(in srgb, var(--sui-error) 12%, var(--sui-surface-container-lowest)) 0 0)",
   "--sui-table-glow": "none",
-  // Two outlines with round corners pinch where they meet, so the cards have
-  // none. The card behind shows only under the front one, narrower and darker.
-  "--sui-choice-card-outline": "transparent",
-  "--sui-choice-stack-behind":
-    "0 11px 0 -5px color-mix(in srgb, var(--sui-text-primary) 16%, var(--sui-bg-elevated))",
-  "--sui-choice-stack-room": "0 0 6px",
 };
