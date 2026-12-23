@@ -1,7 +1,7 @@
 // ProfitLossBar — one figure's profit or loss as a bar on $0: a profit, a loss,
 // a slice too thin for its label, break-even, nothing at all, and switched off.
 import { type Component, For } from "solid-js";
-import { ProfitLossBar } from "../../src/components/ProfitLossBar";
+import { ProfitLossBar, ProfitLossBarBase } from "../../src/components/ProfitLossBar";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 
 const k = (cents: number): string => `$${Math.round(cents / 10_000) / 10}k`;
@@ -15,6 +15,9 @@ const CASES = [
 	{ name: "Nothing yet", revenue: 0, expense: 0, on: true },
 	{ name: "Switched off", revenue: 97_000, expense: 41_000, on: false },
 ] as const;
+
+/** The bar in a taller box, from the base: `height` is a variant's to set. */
+const TALL = 220;
 
 export const ProfitLossBarShowcase: Component = () => (
 	<div class="component-section component-section--full">
@@ -41,6 +44,19 @@ export const ProfitLossBarShowcase: Component = () => (
 						</div>
 					)}
 				</For>
+				<div>
+					<MutedBody>Taller (ProfitLossBarBase)</MutedBody>
+					<ProfitLossBarBase
+						name="Taller"
+						mark={{ shape: "circle", color: "var(--sui-series-2)" }}
+						revenueCents={12_700_000}
+						expenseCents={2_500_000}
+						netCents={10_200_000}
+						format={k}
+						enabled
+						height={TALL}
+					/>
+				</div>
 			</div>
 		</div>
 	</div>
