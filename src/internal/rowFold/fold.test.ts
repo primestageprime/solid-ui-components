@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { foldingForm, foldingRoom } from "./fold";
+import { barMayFit, foldingForm, foldingRoom } from "./fold";
 
 describe("foldingRoom", () => {
   it.each([
@@ -30,5 +30,18 @@ describe("foldingForm", () => {
     [200, null, null], // row has no layout
   ] as const)("bar %s in room %s → %s", (barWidth, room, form) => {
     expect(foldingForm({ barWidth, room })).toBe(form);
+  });
+});
+
+describe("barMayFit", () => {
+  const failed = { barWidth: 112, room: 116 };
+  it.each([
+    [112, 116, null, true], // the bar has not failed yet
+    [112, 116, failed, false], // the same measurement fails again
+    [112, 110, failed, false],
+    [112, 117, failed, true], // more room
+    [90, 116, failed, true], // a narrower bar
+  ] as const)("bar %i in room %i after %j → %s", (barWidth, room, last, fits) => {
+    expect(barMayFit({ barWidth, room }, last)).toBe(fits);
   });
 });

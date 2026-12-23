@@ -13,7 +13,12 @@ import { type Accessor, createSignal, onCleanup, onMount } from "solid-js";
 import { isServer } from "solid-js/web";
 import { map } from "../../fn";
 import { observeSize } from "../dom/observeSize";
-import { type FoldingForm, foldingForm } from "./fold";
+import {
+  type FoldFailure,
+  type FoldingForm,
+  barMayFit,
+  foldingForm,
+} from "./fold";
 import { measureRowRoom, rowSiblings } from "./room";
 
 export interface RowFoldOptions {
@@ -34,14 +39,34 @@ export interface RowFold {
 export function createRowFold(options: RowFoldOptions): RowFold {
   const [form, setForm] = createSignal<FoldingForm>("bar");
 
-  const decide = () => {
+  /** What the bar and the row measure in the form that shows now. */
+  const measure = () => {
     const box = options.box();
-    if (!box) return;
-    const next = foldingForm({
-      barWidth: options.barWidth(form()),
-      room: measureRowRoom(box),
-    });
-    if (next !== null) setForm(next);
+    return box
+      ? { barWidth: options.barWidth(form()), room: measureRowRoom(box) }
+      : null;
+  };
+
+  // Where the bar last failed. Without it, a row that takes its width from its
+  // content folds and unfolds without end, and the page stops.
+  let failed: FoldFailure | null = null;
+
+  const decide = () => {
+    const now = measure();
+    if (now === null || now.room === null) return;
+    const next = foldingForm(now);
+    if (next === null || next === form()) return;
+    if (next === "bar") {
+      if (barMayFit({ barWidth: now.barWidth, room: now.room }, failed)) setForm("bar");
+      return;
+    }
+    setForm("menu");
+    // The menu shows now: this is the room that is not enough for the bar.
+    const folded = measure();
+    failed =
+      folded === null || folded.room === null
+        ? null
+        : { barWidth: folded.barWidth, room: folded.room };
   };
 
   onMount(() => {
