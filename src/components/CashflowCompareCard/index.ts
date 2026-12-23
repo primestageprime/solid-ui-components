@@ -8,6 +8,7 @@ export type {
   ManyLines,
   SomeLines,
 } from "./comparedLines";
+export type { DayRow } from "./dayRows";
 export type { DayMark } from "./dayMarks";
 export type { DayDifference, DayDifferences } from "./differences";
 export { compareSelected, toggleSelected } from "./selection";
