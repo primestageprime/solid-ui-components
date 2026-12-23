@@ -243,5 +243,11 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
     </Show>
   );
 
-  return { picks, statusOf, NeedChip, StatusBadge, Tally, NeedsList, PartsStep, Relations, Layouts, Settled, StillMissing };
+  /** What the person picked on the page, for SendRound. */
+  const said = (): Readonly<Record<string, string>> => ({
+    ...Object.fromEntries(Object.entries(picks()).map(([n, part]) => [`Part for ${n}`, String(part)])),
+    ...(layout() ? { Layout: layout()!.name } : {}),
+  });
+
+  return { picks, said, statusOf, NeedChip, StatusBadge, Tally, NeedsList, PartsStep, Relations, Layouts, Settled, StillMissing };
 };

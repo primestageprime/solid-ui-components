@@ -7,7 +7,8 @@ import type { Search } from "../../page-kit/searched";
 import { type Layout, type Relation, needsOf } from "../../page-kit/constraints/needs";
 import { createNeedsPage } from "../../page-kit/constraints/needsPage";
 import type { Never } from "../../page-kit/constraints/narrow";
-import { Rounds, createAnswers } from "../../page-kit/constraints/rounds";
+import { Rounds, createAnswers, saidOf } from "../../page-kit/constraints/rounds";
+import { SendRound } from "../../page-kit/constraints/send";
 import { BeingBuilt, createSaid } from "../../page-kit/constraints/said";
 import { CANDIDATES, type Id } from "./candidates";
 import { view } from "./constraints";
@@ -45,6 +46,7 @@ render(() => (
   <main class="nd-page">
     <h1>Team, constraints first</h1>
     <p class="nd-lead">Answer in any order; each answer settles what follows from it, so only what is still open is asked.</p>
+    <SendRound key="template" said={() => ({ ...saidOf(QUESTIONS, given()), ...page.said() })} />
     <BeingBuilt said={said()} />
     <Rounds questions={QUESTIONS} rules={RULES} given={given()} onChange={setGiven} />
     <page.Settled />

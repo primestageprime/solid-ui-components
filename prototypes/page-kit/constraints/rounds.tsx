@@ -15,6 +15,10 @@ export const createAnswers = <const Q extends Questions>(name: string, qs: Q) =>
     ? Object.fromEntries(Object.entries(raw).filter(([t, a]) => typeof a === "string" && qs[t]?.answers[a] !== undefined))
     : {}) as Answers<Q>);
 
+/** The answers as "question → answer" text, for SendRound. */
+export const saidOf = <Q extends Questions>(qs: Q, given: Answers<Q>): Readonly<Record<string, string>> =>
+  Object.fromEntries(Object.entries(given).flatMap(([t, a]) => (typeof a === "string" ? [[qs[t]!.ask, qs[t]!.answers[a] ?? a]] : [])));
+
 export interface RoundsProps<Q extends Questions> {
   readonly questions: Q;
   readonly rules: readonly Never<Q>[];
