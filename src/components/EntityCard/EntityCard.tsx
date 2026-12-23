@@ -25,6 +25,7 @@
 // top row, right of the status. It is faint until the card is hovered
 // (internal/style/rowDelete.css).
 import { Show, type JSX } from "solid-js";
+import type { DragSource } from "../../hooks/createDragTransfer";
 import "./EntityCard.css";
 import "../../internal/style/rowDelete.css";
 
@@ -45,6 +46,9 @@ export interface EntityCardProps {
   onClick?: () => void;
   /** Adds a remove control (✕), faint until the card is hovered. */
   onRemove?: () => void;
+  /** Lets the card be picked up: `drag.source(item, item.name)`, with `drag`
+   *  from `createDragTransfer`. Give the drop's action a button too. */
+  drag?: DragSource;
   class?: string;
 }
 
@@ -75,6 +79,9 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
       role={props.onClick ? "button" : undefined}
       tabIndex={props.onClick ? 0 : undefined}
       aria-pressed={props.onClick ? !!props.selected : undefined}
+      draggable={props.drag ? true : undefined}
+      onDragStart={(e) => props.drag?.onDragStart(e)}
+      onDragEnd={(e) => props.drag?.onDragEnd(e)}
       onClick={() => props.onClick?.()}
       onKeyDown={(e) => {
         if (props.onClick && (e.key === "Enter" || e.key === " ")) {

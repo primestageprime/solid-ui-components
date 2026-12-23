@@ -23,6 +23,7 @@ import { StackedProgressBar } from "../../src/components/Progress";
 import { Sparkline } from "../../src/components/Sparkline";
 import { ScrollYBox, Column, ContentStack, NarrowStack } from "../../src/components/Layout";
 import { SubsectionTitle, TextSublabel, MutedBody } from "../../src/components/Text";
+import { createDragTransfer } from "../../src/hooks";
 import "./entity-card.css";
 
 // ── One run of scenario executions ───────────────────────────────────────────
@@ -98,6 +99,50 @@ const OUTCOME_COLOR: Record<Outcome, string> = {
   failed: "var(--sui-danger)",
   flagged: "var(--sui-warning)",
   running: "var(--sui-accent)",
+};
+
+/** Cards that are picked up, and one card list that takes them. */
+const DragCards: Component = () => {
+  const drag = createDragTransfer<string>();
+  const [booked, setBooked] = createSignal<readonly string[]>([]);
+  const berth = drag.target({
+    takes: (name) => !booked().includes(name),
+    onDrop: (name) => setBooked((now) => [...now, name]),
+  });
+  return (
+    <ContentStack>
+      <SubsectionTitle>A card can be dragged</SubsectionTitle>
+      <TextSublabel>
+        Pass <code>drag</code> a source from <code>createDragTransfer</code>.
+        Drag a drill onto the last card to book it. A drill that is booked
+        already is refused, and the last card fades.
+      </TextSublabel>
+      <div class="entity-card-demo__list">
+        <NarrowStack>
+          <For each={SCENARIOS.slice(0, 3)}>
+            {(name) => (
+              <EntityCard
+                identifier={name}
+                timing="2 h"
+                drag={drag.source(name, name)}
+              />
+            )}
+          </For>
+          <div
+            data-drop={berth.state()}
+            onDragOver={berth.onDragOver}
+            onDragLeave={berth.onDragLeave}
+            onDrop={berth.onDrop}
+          >
+            <EntityCard
+              identifier="Booked for Monday"
+              detail={booked().join(", ") || "Nothing yet"}
+            />
+          </div>
+        </NarrowStack>
+      </div>
+    </ContentStack>
+  );
 };
 
 export const EntityCardShowcase: Component = () => {
@@ -243,6 +288,8 @@ export const EntityCardShowcase: Component = () => {
           </NarrowStack>
         </div>
       </ContentStack>
+
+      <DragCards />
     </div>
   );
 };

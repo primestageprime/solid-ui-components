@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
 import { EntityCard } from "./index";
 
@@ -64,5 +64,23 @@ describe("EntityCard", () => {
     fireEvent.click(remove);
     expect(removed).toBe(1);
     expect(clicks).toBe(0);
+  });
+
+  it("can be picked up only with a drag source", () => {
+    const onDragStart = vi.fn();
+    const onDragEnd = vi.fn();
+    const { container } = render(() => (
+      <>
+        <EntityCard identifier="x" drag={{ onDragStart, onDragEnd }} />
+        <EntityCard identifier="y" />
+      </>
+    ));
+    const [drags, stays] = [...container.querySelectorAll(".sui-entity-card")];
+    expect(drags.getAttribute("draggable")).toBe("true");
+    expect(stays.hasAttribute("draggable")).toBe(false);
+    fireEvent.dragStart(drags);
+    fireEvent.dragEnd(drags);
+    expect(onDragStart).toHaveBeenCalledTimes(1);
+    expect(onDragEnd).toHaveBeenCalledTimes(1);
   });
 });
