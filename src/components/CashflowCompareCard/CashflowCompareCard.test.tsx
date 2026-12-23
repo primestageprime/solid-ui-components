@@ -35,6 +35,27 @@ describe("drawComparison", () => {
     expect(drawn.beside.map((s) => s.tone)).toEqual(["context", "context"]);
   });
 
+  const ranged: ForecastLine = {
+    ...B,
+    rangeCents: B.balancesCents.map((c) => ({ low: c - 500, high: c + 500 })),
+  };
+
+  it("draws the range of the one line that leads, and shades no gap", () => {
+    const drawn = drawComparison({ kind: "one", line: ranged, others: [A] });
+    expect(drawn.beside.map((s) => [s.id, s.tone, s.fill?.tone])).toEqual([
+      ["b:low", "edge", undefined],
+      ["b:high", "edge", "focus"],
+      ["a", "context", undefined],
+    ]);
+  });
+
+  it("draws no range for all alike or for a pair", () => {
+    const all = drawComparison({ kind: "all", lines: [ranged, A] });
+    const pair = drawComparison({ kind: "pair", primary: A, secondary: ranged });
+    expect(all.beside.map((s) => s.id)).toEqual(["a"]);
+    expect(pair.beside.map((s) => [s.id, s.fill?.tone])).toEqual([["b", "gap"]]);
+  });
+
   it("measures the secondary against the primary", () => {
     const drawn = drawComparison({ kind: "pair", primary: A, secondary: B });
     expect(drawn.main.line.id).toBe("a");

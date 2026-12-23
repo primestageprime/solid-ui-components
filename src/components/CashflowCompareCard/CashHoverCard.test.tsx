@@ -56,6 +56,18 @@ describe("CashHoverCard", () => {
   });
 });
 
+describe("a row with a range", () => {
+  it("puts the range under the balance", () => {
+    const ranged = {
+      ...A,
+      rangeCents: DAYS.map(() => ({ low: -1_000_000, high: 2_000_000 })),
+    };
+    const root = hovered({ kind: "one", line: ranged, others: [B] });
+    const row = cardOf(root)?.querySelector('[data-hover-row="a"]');
+    expect(row?.textContent).toMatch(/^Plan a\$[\d,]+range −\$10,000 – \$20,000$/);
+  });
+});
+
 describe("the hover card on CashflowCompareCard", () => {
   it("is not there until the pointer is on the chart", () => {
     const { container } = render(() => (

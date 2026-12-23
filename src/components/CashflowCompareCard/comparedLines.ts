@@ -3,6 +3,12 @@
 import { join, map } from "../../fn";
 import type { CashflowBalanceSeries } from "../CashflowScrubChart";
 
+/** The low (P10) and the high (P90) of one day, in whole cents. */
+export interface CentsRange {
+  readonly low: number;
+  readonly high: number;
+}
+
 /** One forecast's line. */
 export interface ForecastLine {
   readonly id: string;
@@ -10,14 +16,18 @@ export interface ForecastLine {
   /** Its balance on each day of the chart, in whole cents. A line with fewer
    *  balances than days stops at its last one. */
   readonly balancesCents: readonly number[];
+  /** Its range on each day of the chart, `null` for a day without one. Drawn
+   *  only when the line leads (`one`). */
+  readonly rangeCents?: readonly (CentsRange | null)[];
   /** Its own colour (any CSS colour). Without one the theme's colour is used. */
   readonly color?: string;
 }
 
 /** What the chart shows.
  *  - `all`: every line alike.
- *  - `one`: a line that leads, and the others muted behind it.
- *  - `pair`: the secondary against the primary, with the gap shaded: solid
+ *  - `one`: a line that leads, solid, with its range when it has one. The
+ *    others are dashed behind it, and no gap is shaded.
+ *  - `pair`: the secondary, solid, against the primary, dashed, with the gap shaded: solid
  *    green where the secondary has more cash, striped red where it has less. */
 export type ComparedLines =
   | {
@@ -40,6 +50,8 @@ export type ComparedLines =
 export interface DrawnLine {
   readonly line: ForecastLine;
   readonly tone: "focus" | "context";
+  /** Whether its range is drawn, on the days that have one. */
+  readonly withRange: boolean;
 }
 
 /** The chart's own line, and the lines beside it. */
@@ -58,9 +70,19 @@ export interface DrawnComparison {
 export const balanceOn = (line: ForecastLine, i: number): number | null =>
   line.balancesCents[i] ?? null;
 
+/** The range that the chart draws for a line on day `i`, or null. A day with no
+ *  balance has none. */
+export const rangeOn = (
+  { line, withRange }: DrawnLine,
+  i: number,
+): CentsRange | null =>
+  withRange && balanceOn(line, i) !== null
+    ? (line.rangeCents?.[i] ?? null)
+    : null;
+
 const drawnAs =
   (tone: DrawnLine["tone"]) =>
-  (line: ForecastLine): DrawnLine => ({ line, tone });
+  (line: ForecastLine): DrawnLine => ({ line, tone, withRange: false });
 
 const seriesOf = ({ line, tone }: DrawnLine): CashflowBalanceSeries => ({
   id: line.id,
@@ -70,6 +92,24 @@ const seriesOf = ({ line, tone }: DrawnLine): CashflowBalanceSeries => ({
   color: line.color,
   balanceCents: (_, i) => balanceOn(line, i),
 });
+
+/** The two edges of a line's range, with the band between them. */
+const rangeSeries = (drawn: DrawnLine): readonly CashflowBalanceSeries[] => {
+  if (!drawn.withRange || drawn.line.rangeCents === undefined) return [];
+  const { id, color } = drawn.line;
+  const low = (_: unknown, i: number) => rangeOn(drawn, i)?.low ?? null;
+  const high = (_: unknown, i: number) => rangeOn(drawn, i)?.high ?? null;
+  return [
+    { id: `${id}:low`, tone: "edge", color, balanceCents: low },
+    {
+      id: `${id}:high`,
+      tone: "edge",
+      color,
+      balanceCents: high,
+      fill: { tone: "focus", baseline: low },
+    },
+  ];
+};
 
 const keyOf = (kind: string, lines: readonly ForecastLine[]): string =>
   join("|", [kind, ...map((line: ForecastLine) => line.id, lines)]);
@@ -89,12 +129,16 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
       };
     }
     case "one": {
-      const main = drawnAs("focus")(shown.line);
+      const main: DrawnLine = {
+        line: shown.line,
+        tone: "focus",
+        withRange: true,
+      };
       const others = map(drawnAs("context"), shown.others);
       return {
         subject: shown.line.name,
         main,
-        beside: map(seriesOf, others),
+        beside: [...rangeSeries(main), ...map(seriesOf, others)],
         lines: [main, ...others],
         key: keyOf("one", [shown.line, ...shown.others]),
       };
