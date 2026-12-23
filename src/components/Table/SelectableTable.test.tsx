@@ -117,6 +117,18 @@ describe("SelectableTable — single toggle", () => {
     expect(t.ids()).toEqual(["b"]);
   });
 
+  it("keeps the box and the selection the same through a whole press", () => {
+    // A press is mousedown, then click. The click must not flip the box back.
+    const t = mount();
+    const box = () => t.bodyRows()[1].querySelector("input") as HTMLInputElement;
+    for (const on of [true, false, true]) {
+      t.toggle(1);
+      fireEvent.click(t.rowToggle(1));
+      expect(t.ids()).toEqual(on ? ["b"] : []);
+      expect(box().checked).toBe(on);
+    }
+  });
+
   it("deselects a row already selected", () => {
     const t = mount({ initial: ["b"] });
     t.toggle(1);
