@@ -1,9 +1,10 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
-import { type Outcome, OutcomeCards } from "./index";
+import { type Outcome, OutcomeCards, type OutcomeFigures } from "./index";
 
-const outcome = (id: string, more: Partial<Outcome> = {}): Outcome => ({
+const outcome = (id: string, more: Partial<OutcomeFigures> = {}): Outcome => ({
+  kind: "figures",
   id,
   name: `Plan ${id}`,
   color: "red",
@@ -17,10 +18,7 @@ describe("OutcomeCards", () => {
   it("shows the last balance, and whether the cash lasts", () => {
     render(() => (
       <OutcomeCards
-        outcomes={[
-          outcome("a"),
-          outcome("b", { runsOut: new Date("2027-03-04T00:00:00Z") }),
-        ]}
+        outcomes={[outcome("a"), outcome("b", { runsOut: "2027-03-04" })]}
         onPress={() => {}}
       />
     ));
@@ -30,6 +28,22 @@ describe("OutcomeCards", () => {
     expect(card(/Plan b/).textContent).not.toContain("Solvent");
   });
 
+  it("shows no figure for a forecast that is loading or didn't come out", () => {
+    const base = (id: string) => ({ id, name: `Plan ${id}`, color: "red" });
+    const { container } = render(() => (
+      <OutcomeCards
+        outcomes={[
+          { kind: "loading", ...base("a") },
+          { kind: "failed", ...base("b"), reasons: ["No price.", "No day."] },
+        ]}
+        onPress={() => {}}
+      />
+    ));
+    expect(card(/Plan a/).textContent).toBe("Plan aLoading");
+    expect(card(/Plan b/).textContent).toBe("Plan bNo resultNo price.No day.");
+    expect(container.querySelector(".sui-trend-sparkline__line")).toBeNull();
+  });
+
   it("fades the cards without a place only while one is held", () => {
     const [held, setHeld] = createSignal(false);
     render(() => (
@@ -37,6 +51,13 @@ describe("OutcomeCards", () => {
         outcomes={[
           outcome("a", { place: { side: "primary", held: held() } }),
           outcome("b"),
+          {
+            kind: "failed",
+            id: "c",
+            name: "Plan c",
+            color: "red",
+            reasons: ["No price."],
+          },
         ]}
         onPress={() => {}}
       />
@@ -49,6 +70,10 @@ describe("OutcomeCards", () => {
     setHeld(true);
     expect(card(/Plan a/).getAttribute("aria-pressed")).toBe("true");
     expect(faded()).toBe(true);
+    // Its reasons stay easy to read.
+    expect(
+      card(/Plan c/).classList.contains("sui-entity-card--muted"),
+    ).toBe(false);
   });
 
   it("reports a press, and the card under the pointer or with the keyboard", () => {
