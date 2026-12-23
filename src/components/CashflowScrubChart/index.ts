@@ -18,6 +18,7 @@ export type {
   CashflowCell,
   CashflowScrubChartProps,
   CashflowBalanceSeries,
+  CashflowSharedRun,
   CashflowSeriesFill,
   CashflowChartMarker,
   CashflowHorizontalMarker,

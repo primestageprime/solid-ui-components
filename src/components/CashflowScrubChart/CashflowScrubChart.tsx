@@ -88,9 +88,10 @@ import type {
   CashflowLabelZone,
   CashflowScrubChartProps,
   CashflowSeriesFill,
+  CashflowSharedRun,
 } from "./types";
 import "./CashflowScrubChart.css";
-import { filter, join, map, some } from "../../fn";
+import { filter, find, flatMap, join, map, some } from "../../fn";
 import { type LineAtDay, nearestLineAt } from "./lineAt";
 
 import { HatchPattern } from "../SvgMarks/HatchPattern";
@@ -101,7 +102,9 @@ import {
   lineStrokeOf,
   type LineStroke,
   SPREAD_FILL,
+  toneStrokeOf,
 } from "./lineTone";
+import { SharedRunLine } from "./SharedRunLine";
 
 /** A series line's own default stroke (no tone). */
 const SERIES_STROKE: LineStroke = {
@@ -125,6 +128,7 @@ export type {
   CashflowLabelZone,
   CashflowScrubChartProps,
   CashflowSeriesFill,
+  CashflowSharedRun,
 };
 
 export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
@@ -545,6 +549,56 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
       </For>
     );
 
+    // Lines that lie on each other. While a line is lit, only a stretch that it is
+    // part of is drawn, whole and in its colour.
+    const strokeOfLine = (id: string): LineStroke | null => {
+      if (id === PRIMARY_LABEL_ID)
+        return lineStrokeOf(
+          props.lineTone,
+          PRIMARY_STROKE,
+          colorNow(id, props.lineColor, props.lineLitColor),
+        );
+      const s = find((one) => `series:${one.id}` === id, extraSeries);
+      return s === undefined
+        ? null
+        : lineStrokeOf(s.tone, SERIES_STROKE, colorNow(id, s.color, s.litColor));
+    };
+    const centsOfLine = (id: string, i: number): number | null => {
+      if (id === PRIMARY_LABEL_ID) return line[i]?.balanceCents ?? null;
+      const s = find(
+        (one: CashflowBalanceSeries) => `series:${one.id}` === id,
+        props.balanceSeries ?? [],
+      );
+      return s?.balanceCents(ctx.cells[i], i) ?? null;
+    };
+    const lit = emphasisId();
+    const sharedRuns = flatMap(({ from, to, lineIds }: CashflowSharedRun) => {
+      const shown = lit === null ? lineIds : filter((id) => id === lit, lineIds);
+      const strokes = flatMap((id: string) => {
+        const stroke = strokeOfLine(id);
+        return stroke === null ? [] : [stroke];
+      }, shown);
+      const [points] = buildLineSegments(
+        ctx.cells,
+        ctx.cellToX,
+        yToPlot,
+        (_, i) =>
+          i < from || i > to ? null : centsOfLine(lineIds[0], i),
+      );
+      if (strokes.length === 0 || points === undefined) return [];
+      // A dash would leave gaps in the blocks, so each block is a solid line's.
+      const solid = toneStrokeOf("focus");
+      return [
+        {
+          points,
+          strokes:
+            strokes.length === 1
+              ? strokes
+              : map(({ stroke }: LineStroke) => ({ ...solid, stroke }), strokes),
+        },
+      ];
+    }, props.sharedRuns ?? []);
+
     // Deviation bands — the coloured area between a `fill`-bearing series and
     // its reference line (primary line by default). Drawn at the very back so
     // the lines and decorations sit on top. Rendered by `ScrubChartBand`, the
@@ -741,6 +795,9 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
           {/* `layer: "over"` series paint last so a dashed line laid exactly
               over the solid primary stays visible instead of being buried. */}
           {seriesLines(seriesOver)}
+          <For each={sharedRuns}>
+            {(run) => <SharedRunLine {...run} lit={lit !== null} />}
+          </For>
         </g>
         {/* Over-top indicator — drawn OUTSIDE the clip so it sits at the top
             edge and the label stays fully visible. */}
