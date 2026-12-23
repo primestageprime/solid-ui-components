@@ -181,6 +181,7 @@ import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
 import { SettingsRowsShowcase } from "./showcases/settings-rows";
 import { CopyAndConfirmShowcase } from "./showcases/copy-and-confirm";
 import { ComposeDialogsShowcase } from "./showcases/compose-dialogs";
+import { SegmentFocusShowcase } from "./showcases/segment-focus";
 import { FormDialogShowcase } from "./showcases/form-dialog";
 import { EmptyBoardShowcase } from "./showcases/empty-board";
 import { PageStatusShowcase } from "./showcases/page-status";
@@ -1224,6 +1225,12 @@ const items: Item[] = [
     label: "Compose dialogs",
     component: ComposeDialogsShowcase,
     tags: ["depth:3", "form", "overlay"],
+  },
+  {
+    id: "segment-focus",
+    label: "Segment focus",
+    component: SegmentFocusShowcase,
+    tags: ["depth:1", "form"],
   },
   {
     id: "form-dialog",

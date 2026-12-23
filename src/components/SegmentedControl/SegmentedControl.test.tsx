@@ -527,3 +527,61 @@ describe("SegmentedControl size", () => {
     expect(stops()).toEqual(["Off"]);
   });
 });
+
+describe("SegmentedControl focus", () => {
+  const WITH_OFF: SegmentOption[] = [
+    { value: "a", label: "A" },
+    { value: "b", label: "B", disabled: true },
+    { value: "c", label: "C" },
+  ];
+  const setup = (start: string, take: (next: string, set: (v: string) => void) => void = (n, set) => set(n)) => {
+    const [value, setValue] = createSignal(start);
+    const { container } = render(() => (
+      <SegmentedControl
+        // New objects on each pick, as a caller that maps its data gives them.
+        options={WITH_OFF.map((o) => ({ ...o, group: value() && undefined }))}
+        value={value()}
+        onValueChange={(next) => take(next, setValue)}
+      />
+    ));
+    const stop = () => container.querySelectorAll<HTMLElement>('[role="radio"][tabindex="0"]');
+    const press = (key: string) => fireEvent.keyDown(document.activeElement ?? document.body, { key });
+    const focused = () => document.activeElement?.textContent;
+    return { container, setValue, stop, press, focused };
+  };
+
+  it("moves the focus with the selection, past a disabled segment and around the ends", () => {
+    const { stop, press, focused } = setup("a");
+    stop()[0].focus();
+    const seen = ["ArrowRight", "ArrowDown", "ArrowLeft", "Home", "End"].map((key) => {
+      press(key);
+      expect(stop()).toHaveLength(1);
+      expect(document.activeElement).toBe(stop()[0]);
+      return focused();
+    });
+    expect(seen).toEqual(["C", "A", "C", "A", "C"]);
+  });
+
+  it("stays on the selected segment when the owner refuses the key", () => {
+    const { stop, press, focused } = setup("a", () => {});
+    stop()[0].focus();
+    press("ArrowRight");
+    expect(focused()).toBe("A");
+    expect(document.activeElement).toBe(stop()[0]);
+  });
+
+  it("follows when the owner changes the value later", async () => {
+    const { stop, press, focused } = setup("a", (next, set) => queueMicrotask(() => set(next)));
+    stop()[0].focus();
+    press("ArrowRight");
+    expect(focused()).toBe("A");
+    await Promise.resolve();
+    expect(focused()).toBe("C");
+  });
+
+  it("takes no focus that it did not have", () => {
+    const { setValue } = setup("a");
+    setValue("c");
+    expect(document.activeElement).toBe(document.body);
+  });
+});

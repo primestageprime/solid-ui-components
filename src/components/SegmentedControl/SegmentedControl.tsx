@@ -12,6 +12,9 @@ import {
   type JSX,
   For,
   Show,
+  createComputed,
+  createEffect,
+  on,
   splitProps,
   mergeProps,
 } from "solid-js";
@@ -104,7 +107,9 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
     "size",
     "stacked",
     "class",
+    "ref",
   ]);
+  let group!: HTMLDivElement;
 
   const containerClasses = () => {
     const cl = ["sui-segmented"];
@@ -180,12 +185,28 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
     return vals[(idx + dir + vals.length) % vals.length];
   };
 
+  const hasFocus = () => group.contains(document.activeElement);
+  /** Put the focus on the one segment that Tab reaches. */
+  const focusTabStop = () =>
+    group.querySelector<HTMLElement>('[role="radio"][tabindex="0"]')?.focus();
+
+  // The focus follows the selection, also when the owner changes the value some
+  // time after the key. A click already put the focus on its own segment. An
+  // owner that redraws its options removes the focused segment, so the focus is
+  // read first (a computed runs before the page changes, an effect after).
+  let focused = false;
+  const value = () => local.value;
+  createComputed(on(value, () => (focused = hasFocus()), { defer: true }));
+  createEffect(on(value, () => focused && focusTabStop(), { defer: true }));
+
   const move = (dir: 1 | -1 | "home" | "end") => {
     if (local.disabled) return; // a fully-disabled control ignores keyboard nav
     const vals = enabledValues();
     if (vals.length === 0) return;
     const next = resolveNext(dir, vals);
     if (next !== local.value) local.onValueChange?.(next);
+    // An owner that refuses the key keeps the focus on the selected segment.
+    if (hasFocus()) focusTabStop();
   };
 
   const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
@@ -213,6 +234,10 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
 
   return (
     <div
+      ref={(el) => {
+        group = el;
+        if (typeof local.ref === "function") local.ref(el);
+      }}
       class={containerClasses()}
       role="radiogroup"
       aria-disabled={local.disabled ? "true" : undefined}
