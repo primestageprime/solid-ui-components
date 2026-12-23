@@ -2,7 +2,12 @@ import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { cardMoney, cardMonthly } from "./cardMoney";
-import { type Outcome, OutcomeCards, type OutcomeFigures } from "./index";
+import {
+  type Outcome,
+  OutcomeCards,
+  type OutcomeFigures,
+  placeAmong,
+} from "./index";
 
 const outcome = (id: string, more: Partial<OutcomeFigures> = {}): Outcome => ({
   kind: "figures",
@@ -103,9 +108,43 @@ describe("OutcomeCards", () => {
     expect(card(/Plan a/).getAttribute("aria-pressed")).toBe("true");
     expect(faded()).toBe(true);
     // Its reasons stay easy to read.
-    expect(
-      card(/Plan c/).classList.contains("sui-entity-card--muted"),
-    ).toBe(false);
+    expect(card(/Plan c/).classList.contains("sui-entity-card--muted")).toBe(
+      false,
+    );
+  });
+
+  it("shows a side only for a pair, and a card that is selected in any number", () => {
+    const [selected, setSelected] = createSignal<readonly string[]>(["a"]);
+    render(() => (
+      <OutcomeCards
+        outcomes={["a", "b", "c"].map((id) =>
+          outcome(id, { place: placeAmong(selected(), id) }),
+        )}
+        onPress={() => {}}
+      />
+    ));
+    const states = () =>
+      [/Plan a/, /Plan b/, /Plan c/].map((name) => [
+        card(name).getAttribute("aria-pressed"),
+        card(name).textContent?.match(/Primary|Secondary/)?.[0],
+      ]);
+    expect(states()).toEqual([
+      ["true", undefined],
+      ["false", undefined],
+      ["false", undefined],
+    ]);
+    setSelected(["b", "a"]);
+    expect(states()).toEqual([
+      ["true", "Secondary"],
+      ["true", "Primary"],
+      ["false", undefined],
+    ]);
+    setSelected(["b", "a", "c"]);
+    expect(states()).toEqual([
+      ["true", undefined],
+      ["true", undefined],
+      ["true", undefined],
+    ]);
   });
 
   it("keeps the card with the keyboard when the page passes a new list", () => {
