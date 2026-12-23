@@ -1,0 +1,1 @@
+- `EmptyState` fits a short panel: the room above and below its message gives way first, so the buttons stay in view. The title and the message are 4px apart.
