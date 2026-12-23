@@ -242,6 +242,7 @@ import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
 import { LayoutStructureShowcase } from "./showcases/layout-structure";
 import { DivisionCardShowcase } from "./showcases/division-card";
+import { ProfitLossBarShowcase } from "./showcases/profit-loss-bar";
 import { AssetCardShowcase } from "./showcases/asset-card";
 import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
 import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
@@ -1910,6 +1911,12 @@ const items: Item[] = [
     id: "division-card",
     label: "DivisionCard",
     component: DivisionCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "profit-loss-bar",
+    label: "ProfitLossBar",
+    component: ProfitLossBarShowcase,
     tags: ["depth:3"],
   },
   {

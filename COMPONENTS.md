@@ -3276,6 +3276,14 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   ```
   Use for: one division (or a similar business unit) in a wrapping row of equal cards.
 
+## ProfitLossBar
+- **ProfitLossBar** — Structural Primitive (Depth 1), an SVG 288 × 158 px. One figure's profit or loss as a bar on $0: revenue rises above the line, expenses hang below it, and the Profit slice (or the hatched Loss slice) sits on the line and names itself. The totals stand at the bar's ends. `mark` (a Chart `Descriptor`) stands at the net, solid for a profit and hollow for a loss. A slice too thin for its label gets a callout beside the bar. `enabled={false}` fades the bar and keeps the numbers. The page states all three figures, in integer cents (`revenueCents`, `expenseCents`, `netCents`), and `format`; the bar works out none. Hover hints: `netHint`, `revenueHint`, `expenseHint`. The scale is per bar, so two bars are not comparable by height. Theme tokens: `--sui-pnl-bar`, `--sui-pnl-profit`, `--sui-pnl-loss`, `--sui-pnl-on-profit`, `--sui-pnl-on-loss`. Factory: `createProfitLossBar({ width, height })`; base: `ProfitLossBarBase`.
+  ```tsx
+  <ProfitLossBar name="Decks" mark={{ shape: "diamond", color: "var(--sui-series-1)" }} enabled
+    revenueCents={12_700_000} expenseCents={2_500_000} netCents={10_200_000} format={k} />
+  ```
+  Use for: the profit of one business unit on its card. To compare units over time, use a chart on one axis.
+
 ## HorizonPicker
 - **HorizonPicker** — Composite (Depth 2), zero CSS. How far ahead a page projects: the label "Horizon", then 3m, 6m, 1y and 2y. Composes `ClusterRow`, `TextSublabel` and `SmallSegmentedControl`. Props: `value` (`HorizonDays`: 91, 182, 365 or 730), `onChange(days)` and `onHoverChange?(hovered)`, which fires while the pointer is on the buttons; wire it to a chart's `highlightXAxis`. The label and the lengths are curried in. Factory: `createHorizonPicker({ label, options })` for other words or lengths (`HorizonOption[]`, each `{ days, label }`). For a start and end date, use `DateRangePicker`.
   Use for: the `lens` of a `SubHeader`, on a page whose charts share one projection length.

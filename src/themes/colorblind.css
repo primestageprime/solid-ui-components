@@ -111,6 +111,13 @@ body {
      raise or cut. --sui-on-change is the text on a filled mark. */
   --sui-change: #b392ff;
   --sui-on-change: #0b0f16;
+  /* Profit and loss bar (ProfitLossBar): the quiet fill of revenue and
+     expenses, the Profit and Loss slices, and the text laid on each slice. */
+  --sui-pnl-bar: #3a4456;
+  --sui-pnl-profit: #2f8f55;
+  --sui-pnl-on-profit: #ffffff;
+  --sui-pnl-loss: #ff8b7b;
+  --sui-pnl-on-loss: #0b111b;
 
   /* ---- Backgrounds (dark, HUD-like) ---- */
   --sui-bg-deep: #0a0f16;
