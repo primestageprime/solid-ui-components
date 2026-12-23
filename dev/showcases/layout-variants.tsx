@@ -16,6 +16,8 @@ import {
   LooseWrapRow,
   IconClusterRow,
   SpacedClusterRow,
+  EndSpacedClusterRow,
+  DialogFixRow,
   GrowClusterRow,
   GrowCenterRow,
   GrowWrapRow,
@@ -31,6 +33,7 @@ import {
   CenteredColumn,
   SmallTightStack,
   SpacedStack,
+  DialogFootStack,
   ConversationStack,
   PaddedStack,
   DividedHeaderStack,
@@ -161,6 +164,16 @@ const ROWS: VariantSpec[] = [
     Variant: LooseWrapRow,
   },
   {
+    name: "EndSpacedClusterRow",
+    note: "the main buttons of a dialog, at the right, 12px apart",
+    Variant: EndSpacedClusterRow,
+  },
+  {
+    name: "DialogFixRow",
+    note: "the buttons that end a wait, 16px clear of the main buttons",
+    Variant: DialogFixRow,
+  },
+  {
     name: "SpacedClusterRow",
     note: "a centred cluster at the md (12px) gap: between ClusterRow (sm) and LooseClusterRow (lg)",
     Variant: SpacedClusterRow,
@@ -225,6 +238,11 @@ const COLUMNS: VariantSpec[] = [
     name: "SmallTightStack",
     note: "dense start-aligned column for indicator rows",
     Variant: SmallTightStack,
+  },
+  {
+    name: "DialogFootStack",
+    note: "a dialog's foot that says something above its buttons",
+    Variant: DialogFootStack,
   },
   {
     name: "SpacedStack",

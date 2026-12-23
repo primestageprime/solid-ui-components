@@ -1,0 +1,1 @@
+- **`FormDialog`** — a few questions in a small dialog and one typed answer: `fields` says what to ask, and `onSubmit` gets a value for each key (money as integer cents) and answers done or refused.

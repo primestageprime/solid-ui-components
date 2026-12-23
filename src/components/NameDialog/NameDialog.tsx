@@ -7,21 +7,14 @@
 // `onSubmit` gets the trimmed name and ANSWERS: done, or refused with a reason.
 // The dialog shows the reason and keeps what was typed.
 //
-// WHILE IT RUNS THE DIALOG STAYS. The page cannot take the request back, and a
-// closed dialog could not show a refusal. So Cancel is off, and Escape, the ×
-// and a click outside do nothing until the answer comes.
-//
-// AFTER "DONE" the button stays busy until the caller closes the dialog or the
-// page loads again, so one name is never sent twice.
+// The frame and the wait are `SubmitDialog`'s. For more than one question, use
+// `FormDialog`.
 // ============================================
 import { type Component, Show, createSignal, createUniqueId } from "solid-js";
-import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { NameInput } from "../Inputs";
-import { FieldMessageBox, NarrowStack, SpacedClusterRow } from "../Layout";
-import { SmallModal } from "../Modal";
+import { FieldMessageBox, NarrowStack } from "../Layout";
 import { DangerSublabel, TextBody, TextSublabel } from "../Text";
-import { BusyWord } from "../../internal/BusyWord";
-import "../../internal/style/settingTouch.css";
+import { SubmitDialog } from "../../internal/SubmitDialog";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 
 const FAILED = "Something went wrong, and the name may not be saved. Check before you try again.";
@@ -60,26 +53,15 @@ const OpenNameDialog: Component<NameDialogProps> = (props) => {
   const submit = (): void => {
     if (ready()) void submission.send(() => props.onSubmit(name()));
   };
-  const close = (): void => {
-    if (!submission.running()) props.onClose();
-  };
 
   return (
-    <SmallModal
-      open
-      onClose={close}
-      onSubmit={submit}
+    <SubmitDialog
       title={props.title}
-      footer={
-        <SpacedClusterRow data-touch-room="">
-          <SmallGhostButton disabled={submission.running()} onClick={close}>
-            Cancel
-          </SmallGhostButton>
-          <SmallPrimaryButton type="submit" disabled={!ready()} aria-busy={busy() || undefined}>
-            <BusyWord word={props.action} busy={busy()} />
-          </SmallPrimaryButton>
-        </SpacedClusterRow>
-      }
+      action={props.action}
+      ready={ready()}
+      submission={submission}
+      onClose={props.onClose}
+      onSubmit={submit}
     >
       <NarrowStack data-touch-room="">
         <Show when={props.note}>{(words) => <TextBody>{words()}</TextBody>}</Show>
@@ -101,7 +83,7 @@ const OpenNameDialog: Component<NameDialogProps> = (props) => {
           </Show>
         </FieldMessageBox>
       </NarrowStack>
-    </SmallModal>
+    </SubmitDialog>
   );
 };
 
