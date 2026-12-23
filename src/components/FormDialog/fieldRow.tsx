@@ -8,30 +8,33 @@ import {
   createEffect,
   createSignal,
   createUniqueId,
+  For,
 } from "solid-js";
-import { map, some } from "../../fn";
+import { filter, some } from "../../fn";
 import { Swap } from "../../internal/Swap";
 import { fieldsIn, nameField } from "../../internal/dom/nameField";
 import { centsOf } from "../../internal/format/cents";
 import "../../internal/style/invalidField.css";
 import "../../internal/style/settingTouch.css";
+import { CheckboxField } from "../Checkbox";
 import { CurrencyInputByScale } from "../CurrencyInput";
 import { DatePicker } from "../DatePicker";
 import { NameInput } from "../Inputs";
-import { Column, FieldMessageBox, TightStack } from "../Layout";
+import { Column, FieldMessageBox, SettingsStack, TightStack } from "../Layout";
 import { Picker } from "../Picker";
-import { SegmentedControl } from "../SegmentedControl";
 import { DangerSublabel, SettingLabelText, TextSublabel } from "../Text";
 import { ThemedNumberInput } from "../ThemedNumberInput";
-import type {
-  ChoiceFormField,
-  DateFormField,
-  FigureFormField,
-  FormField,
-  FormOption,
-  PickFormField,
-  RawValue,
-  TextFormField,
+import { FittingChoice } from "./fittingChoice";
+import {
+  type ChoiceFormField,
+  type DateFormField,
+  type FigureFormField,
+  type FormField,
+  type PickFormField,
+  type RawValue,
+  type SeveralFormField,
+  type TextFormField,
+  tickedOf,
 } from "./fields";
 
 const PERCENT: Intl.NumberFormatOptions = {
@@ -74,7 +77,8 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
 
   createEffect(() => {
     const el = slot();
-    if (el === undefined) return;
+    // Ticks name themselves, and the box around them is the group.
+    if (el === undefined || props.field.kind === "several") return;
     const wrong = props.problem !== undefined;
     const names = { label: props.field.label, labelId };
     const named = nameField(el, {
@@ -152,16 +156,44 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
           </Match>
           <Match when={as<ChoiceFormField>(props.field, "choice")}>
             {(field) => (
-              <SegmentedControl
-                options={map(
-                  ({ id, label }: FormOption) => ({ value: id, label }),
-                  [...field().options],
-                )}
+              <FittingChoice
+                options={field().options}
+                picked={props.raw === undefined ? undefined : text()}
+                first={props.first}
                 disabled={props.readOnly}
-                value={text()}
-                onValueChange={props.onEdit}
+                onPick={props.onEdit}
               />
             )}
+          </Match>
+          <Match when={as<SeveralFormField>(props.field, "several")}>
+            {(field) => {
+              const ticked = () => tickedOf(field(), props.raw);
+              return (
+                <SettingsStack
+                  role="group"
+                  aria-labelledby={labelId}
+                  aria-describedby={props.problem === undefined ? hintId : problemId}
+                >
+                  <For each={field().options}>
+                    {(option) => (
+                      <CheckboxField
+                        label={option.label}
+                        hint={option.hint}
+                        checked={ticked().includes(option.id)}
+                        disabled={props.readOnly}
+                        onCheckedChange={(on) =>
+                          props.onEdit(
+                            on
+                              ? [...ticked(), option.id]
+                              : filter((id: string) => id !== option.id, [...ticked()]),
+                          )
+                        }
+                      />
+                    )}
+                  </For>
+                </SettingsStack>
+              );
+            }}
           </Match>
           <Match when={as<PickFormField>(props.field, "pick")}>
             {(field) => (

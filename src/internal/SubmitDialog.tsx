@@ -57,6 +57,10 @@ export interface SubmitDialogProps {
   subtitle?: string;
   /** The main button's word. */
   action: string;
+  /** The word of the button that gives up. "Cancel" when absent. */
+  cancel?: string;
+  /** Opens on that button, so an Enter too many sends nothing. */
+  opensOnCancel?: boolean;
   /** Why nothing can be sent yet. While it is there, the main button is off. */
   held: string | undefined;
   /** The id of the `SubmitReason`. */
@@ -103,8 +107,12 @@ export const SubmitDialog: Component<SubmitDialogProps> = (props) => {
         <DialogFootStack>
           {props.foot}
           <EndSpacedClusterRow data-touch-room="">
-            <SmallGhostButton disabled={props.submission.running()} onClick={close}>
-              Cancel
+            <SmallGhostButton
+              data-autofocus-fallback={props.opensOnCancel ? "" : undefined}
+              disabled={props.submission.running()}
+              onClick={close}
+            >
+              {props.cancel ?? "Cancel"}
             </SmallGhostButton>
             <SmallPrimaryButton
               type="submit"

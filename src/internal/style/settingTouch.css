@@ -57,12 +57,12 @@
 
   /* The label covers the whole field: the box, the words and the hint. The
      padding takes 6px of the gap on each side, so two areas meet halfway. */
-  [data-settings-section] .sui-checkbox-field {
+  :is([data-settings-section], [data-form-field]) .sui-checkbox-field {
     position: relative;
     padding-block: 13px;
     margin-block: -6px;
   }
-  [data-settings-section] .sui-checkbox-field__label::before {
+  :is([data-settings-section], [data-form-field]) .sui-checkbox-field__label::before {
     content: "";
     position: absolute;
     inset: 0;

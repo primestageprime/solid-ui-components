@@ -66,6 +66,9 @@ export interface SegmentedControlProps
    * presentational override: curry it with `createSegmentedControl`.
    */
   size?: "md" | "sm" | "xs";
+  /** One segment under the other at the full width, with labels that wrap: for
+   *  answers too long for one row. */
+  stacked?: boolean;
   /**
    * Makes every segment removable: each one grows a × that fires this with the
    * segment's value. Omit and no segment carries one — the control is a pure
@@ -99,6 +102,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
     "color",
     "disabled",
     "size",
+    "stacked",
     "class",
   ]);
 
@@ -107,6 +111,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
     if (local.disabled) cl.push("sui-segmented--disabled");
     if (local.size === "xs") cl.push("sui-segmented--xs");
     if (local.size === "sm") cl.push("sui-segmented--sm");
+    if (local.stacked) cl.push("sui-segmented--stacked");
     if (local.class) cl.push(local.class);
     return cl.join(" ");
   };
@@ -284,7 +289,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
 /** Config/visual props locked at variant-definition time. */
 export type SegmentedControlOverrides = Pick<
   SegmentedControlProps,
-  "options" | "color" | "size"
+  "options" | "color" | "size" | "stacked"
 >;
 /** Props available to consumers of a curried variant. */
 export type SegmentedControlDataProps = Omit<

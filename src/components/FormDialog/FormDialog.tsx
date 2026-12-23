@@ -23,8 +23,8 @@ import { find, map } from "../../fn";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { fieldsIn } from "../../internal/dom/nameField";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
-import { SmallGhostButton } from "../Button";
-import { DialogFixRow, DialogReasonBox, SpacedStack } from "../Layout";
+import { SmallGhostButton, SmallOutlinedButton } from "../Button";
+import { ClusterRow, DialogFixRow, DialogReasonBox, SpacedStack } from "../Layout";
 import { TextSublabel } from "../Text";
 import { FormFieldRow } from "./fieldRow";
 import {
@@ -41,7 +41,7 @@ import {
 
 const FAILED = "Something went wrong, and this may not be saved. Check before you try again.";
 
-/** One way to end the wait, e.g. "Import your books". */
+/** A button beside the form's own two, e.g. "Import your books". */
 export interface FormFix {
   readonly label: string;
   readonly onPress: () => void;
@@ -68,6 +68,11 @@ export interface FormDialogProps<R extends FormFields> {
   waitingFor?: string;
   /** Buttons beside `waitingFor`. */
   fixes?: readonly FormFix[];
+  /** A button under the note that leads to another place, e.g. "Change the value
+   *  in Payroll". */
+  elsewhere?: FormFix;
+  /** The word of the button that gives up, e.g. "Change no others". */
+  cancel?: string;
   /** The reader gave up. Not called while a submit runs. */
   onClose: () => void;
   /** Use the values, close the dialog, and answer. */
@@ -111,7 +116,10 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
   const goToFault = (): void => {
     const key = props.waitingFor === undefined ? wrong() : undefined;
     const slot = key === undefined ? undefined : slots.get(key);
-    if (slot !== undefined) fieldsIn(slot)[0]?.focus();
+    if (slot === undefined) return;
+    // A choice is a group, and the way into it is its tab stop.
+    const stop = slot.querySelector<HTMLElement>('[role="radio"][tabindex="0"]');
+    (stop ?? fieldsIn(slot)[0])?.focus();
   };
 
   const submit = (): void => {
@@ -124,6 +132,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
       title={props.title}
       subtitle={props.subtitle}
       action={props.action}
+      cancel={props.cancel}
       held={held()}
       reasonId={reasonId}
       submission={submission}
@@ -165,6 +174,15 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
           )}
         </For>
         <Show when={note()}>{(words) => <TextSublabel>{words()}</TextSublabel>}</Show>
+        <Show when={props.elsewhere}>
+          {(place) => (
+            <ClusterRow data-touch-room="">
+              <SmallOutlinedButton disabled={busy()} onClick={() => place().onPress()}>
+                {place().label}
+              </SmallOutlinedButton>
+            </ClusterRow>
+          )}
+        </Show>
       </SpacedStack>
     </SubmitDialog>
   );
