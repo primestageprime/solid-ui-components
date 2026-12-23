@@ -430,8 +430,9 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                       (c) => c.id === span.fromColumnId,
                     );
                   };
-                  const drag = local.rowDrag?.(row);
-                  const drop = local.rowDrop?.(row);
+                  // Read live: a row can outlive the data it was drawn from.
+                  const drag = createMemo(() => local.rowDrag?.(row));
+                  const drop = createMemo(() => local.rowDrop?.(row));
                   const id = (): string | undefined =>
                     local.rowId?.(row) ?? (row as { id?: string }).id;
                   const selected = (): boolean =>
@@ -452,13 +453,13 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                         local.onRowClick?.(row, rowIndex());
                       }}
                       onMouseEnter={() => local.onRowHover?.(row, rowIndex())}
-                      draggable={drag ? true : undefined}
-                      onDragStart={drag?.onDragStart}
-                      onDragEnd={drag?.onDragEnd}
-                      data-drop={drop?.state()}
-                      onDragOver={drop?.onDragOver}
-                      onDragLeave={drop?.onDragLeave}
-                      onDrop={drop?.onDrop}
+                      draggable={drag() ? true : undefined}
+                      onDragStart={(e) => drag()?.onDragStart(e)}
+                      onDragEnd={(e) => drag()?.onDragEnd(e)}
+                      data-drop={drop()?.state()}
+                      onDragOver={(e) => drop()?.onDragOver(e)}
+                      onDragLeave={(e) => drop()?.onDragLeave(e)}
+                      onDrop={(e) => drop()?.onDrop(e)}
                       style={clickableCursor(!!local.onRowClick || !!local.onSelect)}
                     >
                       <Show

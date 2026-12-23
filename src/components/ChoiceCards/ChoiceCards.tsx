@@ -21,8 +21,9 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import { type Component, For, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
 import type { DragSource } from "../../hooks/createDragTransfer";
+import { EachById } from "../../internal/liveById";
 import { EntityCard } from "../EntityCard";
 import { LabeledDivider } from "../LabeledDivider";
 import { HugClusterRow, LooseFillCardGrid, NarrowStack } from "../Layout";
@@ -79,27 +80,28 @@ const Buttons: Component<{ choice: Choice }> = (props) => (
 
 export const ChoiceCards: Component<ChoiceCardsProps> = (props) => (
   <NarrowStack>
-    <For each={props.groups}>
+    {/* By id, so a card keeps the keyboard when the page passes a new list. */}
+    <EachById each={props.groups}>
       {(group) => (
         <>
-          <LabeledDivider label={group.label} />
+          <LabeledDivider label={group().label} />
           <LooseFillCardGrid>
-            <For each={group.choices}>
+            <EachById each={group().choices}>
               {(choice) => (
                 <EntityCard
-                  identifier={choice.name}
-                  status={<Buttons choice={choice} />}
-                  timing={choice.source}
-                  counts={choice.effect}
-                  selected={choice.selected}
-                  drag={choice.drag}
-                  onClick={() => props.onPress(choice.id)}
+                  identifier={choice().name}
+                  status={<Buttons choice={choice()} />}
+                  timing={choice().source}
+                  counts={choice().effect}
+                  selected={choice().selected}
+                  drag={choice().drag}
+                  onClick={() => props.onPress(choice().id)}
                 />
               )}
-            </For>
+            </EachById>
           </LooseFillCardGrid>
         </>
       )}
-    </For>
+    </EachById>
   </NarrowStack>
 );

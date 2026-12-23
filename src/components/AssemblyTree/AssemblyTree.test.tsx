@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { type AssemblyRow, AssemblyTree } from "./index";
 
@@ -66,6 +67,55 @@ describe("AssemblyTree", () => {
     expect(toggle).not.toHaveBeenCalled();
     fireEvent.click(button("Busy summer").closest("tr")!);
     expect(toggle).toHaveBeenCalledWith("a");
+  });
+
+  it("keeps the button with the keyboard when the page passes a new list", () => {
+    const dropped = vi.fn();
+    const list = (note: string, pinned: boolean): AssemblyRow[] => [
+      {
+        id: "a",
+        name: "Busy summer",
+        actions: { pin: { ...act("Pin it"), pinned } },
+        onPress: () => {},
+        drop: {
+          state: () => "ready",
+          onDragOver: () => {},
+          onDragLeave: () => {},
+          onDrop: () => dropped(note),
+        },
+        parts: [{ id: "a/1", name: "Cook", note, actions: { edit: act("Edit") } }],
+      },
+    ];
+    const [rows, setRows] = createSignal(list("one", false));
+    const [open, setOpen] = createSignal<ReadonlySet<string>>(new Set(["a"]));
+    render(() => (
+      <AssemblyTree
+        label="Plans"
+        rows={rows()}
+        expanded={open()}
+        onToggle={() => setOpen((o) => new Set(o.size ? [] : ["a"]))}
+      />
+    ));
+    const stays = (name: string, change: () => void) => {
+      const held = button(name);
+      held.focus();
+      change();
+      expect(document.activeElement).toBe(held);
+    };
+    stays("Pin", () => setRows(list("two", true)));
+    expect(button("Pin").getAttribute("aria-pressed")).toBe("true");
+    stays("Edit", () => setRows(list("three", true)));
+    expect(screen.getByText("three")).toBeTruthy();
+    stays("Busy summer", () => setRows(list("four", true)));
+    fireEvent.drop(button("Busy summer").closest("tr")!);
+    expect(dropped).toHaveBeenCalledWith("four");
+    // The chevron, on the press that closes its own row.
+    const chevron = button("Collapse Busy summer");
+    chevron.focus();
+    fireEvent.click(chevron);
+    expect(document.activeElement).toBe(chevron);
+    expect(chevron.getAttribute("aria-label")).toBe("Expand Busy summer");
+    expect(screen.queryByText("Cook")).toBeNull();
   });
 
   it("adds from the label's line, and shows a part's note", () => {
