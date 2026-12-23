@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { THEMES } from "../src/themes/manifest";
 import { CHECKED_THEMES, boxChanges, changeText, chosen, exceptionFor, judgeClick, judgeDeleteMark, pickItems, shardOf, spread, themesFor } from "./visual-qa-rules.mjs";
+import { judgePhonePage, judgeWidePage } from "./visual-qa-phone.mjs";
 
 const box = (name: string, width: number, x = 0, item = true) => ({ name, item, x, y: 0, width, height: 20 });
 const shot = (state: string, boxes: unknown[], expanded: string | null = null) => ({ state, expanded, boxes });
@@ -132,4 +133,46 @@ describe("exceptions", () => {
 
 it("changeText is readable", () => {
   expect(changeText({ width: 2, x: -1.04 })).toBe("width +2, x −1");
+});
+
+describe("judgePhonePage", () => {
+  const box = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom });
+  const good = {
+    screen: { width: 390, height: 844 },
+    slide: 0,
+    pane: box(20, 16, 370, 656),
+    rail: box(20, 664, 370, 1084),
+    charts: [box(20, 16, 370, 352), box(20, 360, 370, 656)],
+    card: box(20, 1092, 370, 1676),
+    bar: box(0, 787, 390, 844),
+    openTab: box(271, 787, 350, 819),
+    toolbar: box(33, 1105, 357, 1165),
+    note: box(33, 1137, 357, 1165),
+  };
+  const end = { ...good, card: box(20, 204, 370, 788) };
+
+  it("passes a stacked page with its bar in view", () => {
+    expect(judgePhonePage({ top: good, end })).toEqual([]);
+  });
+
+  it("names a rail beside its pane, a page that slides, and a bar out of view", () => {
+    const top = { ...good, slide: 403, rail: box(78, 16, 370, 435), bar: box(20, 1700, 813, 1740) };
+    const wrong = judgePhonePage({ top, end });
+    expect(wrong).toContain("the page slides sideways by 403px");
+    expect(wrong).toContain("the rail is not under its pane");
+    expect(wrong).toContain("the tab bar is not at the bottom of the screen");
+  });
+
+  it("names a last card behind the bar, and a note that is cut", () => {
+    const top = { ...good, toolbar: box(33, 1105, 357, 1135) };
+    expect(judgePhonePage({ top, end: { ...end, card: box(20, 260, 370, 844) } })).toEqual([
+      "the last card ends behind the tab bar",
+      "the note of the changes bar is cut",
+    ]);
+  });
+
+  it("at 600px the rail stands beside its pane", () => {
+    expect(judgeWidePage({ ...good, pane: box(20, 16, 280, 435), rail: box(288, 16, 580, 435) })).toEqual([]);
+    expect(judgeWidePage(good)).toHaveLength(1);
+  });
 });
