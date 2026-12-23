@@ -1,2 +1,2 @@
-export { ShortDateRange } from "./ShortDateRange";
+export { IsoDateRange, ShortDateRange } from "./ShortDateRange";
 export type { ShortDateRangeProps } from "./ShortDateRange";

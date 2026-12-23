@@ -2,17 +2,17 @@
 // HorizonRangePicker — Composite (Depth 3)
 // Tags: shows:button, shows:menu, shows:date, does:select, data:enum, data:range, role:control
 // Zero CSS. Composes HugClusterRow, TextSublabel, HorizonButtons,
-// HorizonDropdown, ReservedWidth, ShortDateRange and NowrapBody.
+// HorizonDropdown, ReservedWidth, IsoDateRange and NowrapBody.
 // One control for the horizon and the dates it covers, in four forms. The
 // screen's width picks the form (Adlai, 2026-12-22):
 //
-//   wide         768px and up   Horizon [3m|6m|1y|2y] Jan–Dec 2027
-//   medium       600 to 767px   [3m|6m|1y|2y] Jan–Dec 2027
-//   small        380 to 599px   [1y · Jan–Dec 2027 v]
+//   wide         768px and up   Horizon [3m|6m|1y|2y] 2027-01-01 – 2027-12-31
+//   medium       600 to 767px   [3m|6m|1y|2y] 2027-01-01 – 2027-12-31
+//   small        380 to 599px   [1y · 2027-01-01 – 2027-12-31 v]
 //   extra small  under 380px    [1y v]
 //
-// A pick moves nothing in the row. The short dates change width with the
-// horizon, so a form with buttons keeps room for the widest of its own, and Picker
+// A pick moves nothing in the row. The dates change width with their
+// digits, so a form with buttons keeps room for the widest of its own, and Picker
 // does the same for its options. HugClusterRow keeps that room in a tight row,
 // where a neighbour that can shrink gives way.
 // ============================================
@@ -29,7 +29,7 @@ import { findLast, map } from "../../fn";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { HugClusterRow } from "../Layout";
 import { ReservedWidth } from "../ReservedWidth";
-import { ShortDateRange } from "../ShortDateRange";
+import { IsoDateRange } from "../ShortDateRange";
 import { NowrapBody, TextSublabel } from "../Text";
 import { HorizonDropdown } from "./DropdownHorizonPicker";
 import { HorizonButtons, type HorizonPickerDataProps } from "./HorizonPicker";
@@ -83,7 +83,7 @@ export function createHorizonRangePicker<const D extends number>(
   return (props) => {
     const form = useForm();
     const range = (days: () => number): JSX.Element => (
-      <ShortDateRange start={props.start} end={horizonLastDay(props.start, days())} />
+      <IsoDateRange start={props.start} end={horizonLastDay(props.start, days())} />
     );
     // Every option's dates share the cell of the shown ones, invisible.
     const inRoomFor = (
@@ -129,8 +129,8 @@ export function createHorizonRangePicker<const D extends number>(
 }
 
 /** HorizonRangePicker — how far ahead a page projects, and the dates that
- *  covers: 3m, 6m, 1y and 2y, then "Jan–Dec 2027". A narrower screen drops
- *  the word "Horizon", then folds it all into one drop-down, then drops the
+ *  covers: 3m, 6m, 1y and 2y, then "2027-01-01 – 2027-12-31". A narrower
+ *  screen drops the word "Horizon", then folds it all into one drop-down, then drops the
  *  dates. */
 export const HorizonRangePicker: Component<HorizonRangePickerDataProps<HorizonDays>> =
   createHorizonRangePicker(HORIZONS);

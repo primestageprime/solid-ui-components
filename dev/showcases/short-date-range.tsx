@@ -3,7 +3,7 @@
 import { type Component, For } from "solid-js";
 import { DateTimeRange } from "../../src/components/DataDisplay";
 import { NarrowStack } from "../../src/components/Layout";
-import { ShortDateRange } from "../../src/components/ShortDateRange";
+import { IsoDateRange, ShortDateRange } from "../../src/components/ShortDateRange";
 import {
   MutedBody,
   SectionTitle,
@@ -33,7 +33,8 @@ export const ShortDateRangeShowcase: Component = () => (
       <SectionTitle>ShortDateRange</SectionTitle>
       <MutedBody>
         Both days are inclusive. Whole months drop the day numbers, and a shared
-        year shows once. The second line is DateTimeRange, for its width.
+        year shows once. The second line
+        is IsoDateRange, and the third is DateTimeRange, for its width.
       </MutedBody>
       <div class="short-date-range-demo">
         <For each={RANGES}>
@@ -42,6 +43,9 @@ export const ShortDateRangeShowcase: Component = () => (
               <TextSublabel>{range.label}</TextSublabel>
               <div>
                 <ShortDateRange start={day(range.start)} end={day(range.end)} />
+              </div>
+              <div>
+                <IsoDateRange start={day(range.start)} end={day(range.end)} />
               </div>
               <div>
                 <DateTimeRange

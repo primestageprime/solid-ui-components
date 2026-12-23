@@ -87,6 +87,21 @@ export const formatShortDateRange = inOrder((first, last) =>
     : exactDays(first, last),
 );
 
+/** The en-CA locale writes a day as 2026-12-22. */
+const isoDayFormat = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: "UTC",
+});
+const isoDay = (d: Date): string => isoDayFormat.format(d);
+
+/** Both days in full, as numbers: "2026-12-22 – 2027-12-21". One day is one
+ *  date. Every range of two days has the same length. */
+export const formatIsoDateRange = inOrder((first, last) =>
+  sameDay(first, last) ? isoDay(first) : `${isoDay(first)} – ${isoDay(last)}`,
+);
+
 /**
  * The same range with nothing shortened: "January 1, 2027 to December 31, 2027".
  * Read aloud, "Jul ’27" is the same words as the day "Jul 27".
