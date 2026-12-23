@@ -1,0 +1,3 @@
+- `NumberSettingRow`: a settings row with a number that saves on Enter or on leaving the field. A number that cannot be saved is never sent, and the line under it says why. Escape puts the saved number back. `ThemedNumberInput` takes `fit`, a range that sizes the field and limits nothing.
+- `SubmitFieldRow`: a text field with its button directly after it. The button is off while a send would fail, and the field keeps its text after a refusal.
+- `AccountSection` takes `title`, so several accounts can have their own names.
