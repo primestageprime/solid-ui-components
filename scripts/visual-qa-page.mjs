@@ -43,6 +43,7 @@ export function installProbe() {
 
   const selectables = (within) => [...within.querySelectorAll(SELECTABLE)].filter((el) => visible(face(el)));
 
+  const FOCUSABLE = "button, a[href], input, [tabindex]";
   const ROW = ".sui-delete-row, .hud-table__body > .hud-table__row";
   /** How strong it looks beside the rest of its row (0 to 1). A row dimmed as a whole dims both, so that isn't counted. */
   const strengthInRow = (el) => {
@@ -62,9 +63,11 @@ export function installProbe() {
       const el = document.querySelector(path);
       return el?.closest(ROW) ? strengthInRow(el) : null;
     },
-    /** Puts the keyboard on an element, or takes it away with null. */
+    /** Puts the keyboard on a delete button, or takes it away with null. A table marks the cell
+     *  around its buttons, so there it goes on the first button inside. */
     focus: (path) => {
-      if (path) document.querySelector(path)?.focus();
+      const el = path && document.querySelector(path);
+      if (el) (el.matches(FOCUSABLE) ? el : el.querySelector(FOCUSABLE))?.focus();
       else document.activeElement?.blur();
     },
     list: () =>
