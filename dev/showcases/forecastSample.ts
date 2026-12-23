@@ -108,18 +108,33 @@ const MANY_NAMES = [
   "Move the office",
 ] as const;
 
-/** Up to 20 lines that cross: each has its own drift and its own wave. */
-export const manyLines = (
-  count: number,
-): readonly [ForecastLine, ...ForecastLine[]] => {
-  const [first, ...rest] = MANY_NAMES.slice(0, count).map(
-    (name, k): ForecastLine => ({
-      id: `many-${k}`,
+/** Up to 20 forecasts whose lines cross: each has its own drift, its own two
+ *  waves, and one payment in or out. */
+export const manyForecasts = (count: number): readonly SampleForecast[] =>
+  MANY_NAMES.slice(0, count).map((name, k) => {
+    const driftCents = ((k * 7) % 20) * 2_500 - 14_000;
+    const paidOn = 40 + ((k * 53) % 280);
+    const paidCents = (((k * 11) % 9) - 4) * 500_000;
+    const made = forecast(
+      `many-${k}`,
       name,
-      balancesCents: balances(8_000_000 + k * 300_000, ((k * 7) % 20) * 2_500 - 20_000).map(
-        (cents, i) => cents + Math.round(Math.sin(i / 25 + k) * 1_500_000),
-      ),
-    }),
-  );
-  return [first, ...rest];
-};
+      (k % 8) + 1,
+      9_000_000,
+      driftCents,
+    );
+    const balancesCents = made.balancesCents.map(
+      (cents, i) =>
+        cents +
+        Math.round(
+          (Math.sin(i / 25 + k) - Math.sin(k)) * 1_200_000 +
+            (Math.sin(i / 9 + k * 2) - Math.sin(k * 2)) * 400_000,
+        ) +
+        (i < paidOn ? 0 : paidCents),
+    );
+    const out = balancesCents.findIndex((cents) => cents < 0);
+    return {
+      ...made,
+      balancesCents,
+      runsOut: out < 0 ? null : DAYS[out].start.toISOString().slice(0, 10),
+    };
+  });

@@ -23,17 +23,30 @@ export interface ForecastLine {
   readonly color?: string;
 }
 
-/** What the chart shows.
- *  - `all`: every line alike.
- *  - `one`: a line that leads, solid, with its range when it has one. The
- *    others are dashed behind it, and no gap is shaded.
- *  - `pair`: the secondary, solid, against the primary, dashed, with the gap shaded: solid
- *    green where the secondary has more cash, striped red where it has less. */
+/** At least one line. */
+export type SomeLines = readonly [ForecastLine, ...ForecastLine[]];
+/** Three lines or more. */
+export type ManyLines = readonly [
+  ForecastLine,
+  ForecastLine,
+  ForecastLine,
+  ...ForecastLine[],
+];
+
+/** What the chart shows. `compareSelected` makes it from the selected ids.
+ *  - `none`: nothing is selected. Every line is grey.
+ *  - `one`: the selected line, solid, with its range when it has one. The
+ *    others are grey behind it.
+ *  - `pair`: the secondary, solid, against the primary, dashed, with the gap
+ *    shaded: solid green where the secondary has more cash, striped red where
+ *    it has less. The others are not drawn.
+ *  - `many`: the selected lines, each solid. The others are not drawn.
+ *  - `all`: the older name of `none`, kept for its callers.
+ *
+ *  A selected line has its own colour. The others keep their names' room at the
+ *  right edge, so a selection does not change the plot's width. */
 export type ComparedLines =
-  | {
-      readonly kind: "all";
-      readonly lines: readonly [ForecastLine, ...ForecastLine[]];
-    }
+  | { readonly kind: "none"; readonly lines: SomeLines }
   | {
       readonly kind: "one";
       readonly line: ForecastLine;
@@ -43,7 +56,15 @@ export type ComparedLines =
       readonly kind: "pair";
       readonly primary: ForecastLine;
       readonly secondary: ForecastLine;
-    };
+      readonly others?: readonly ForecastLine[];
+    }
+  | {
+      readonly kind: "many";
+      readonly lines: ManyLines;
+      readonly others: readonly ForecastLine[];
+    }
+  /** @deprecated Pass `none`. */
+  | { readonly kind: "all"; readonly lines: SomeLines };
 
 /** A line and how the chart draws it. The chart and the hover card both read
  *  this one record, so a row can't disagree with its line. */
@@ -60,8 +81,10 @@ export interface DrawnComparison {
   readonly subject: string;
   readonly main: DrawnLine;
   readonly beside: readonly CashflowBalanceSeries[];
-  /** Every line on the chart, the one that leads first. */
-  readonly lines: readonly DrawnLine[];
+  /** The selected lines, in the order that the hover card lists them. */
+  readonly selected: readonly DrawnLine[];
+  /** The names of the lines that are not drawn. */
+  readonly hiddenNames: readonly string[];
   /** Changes when other lines are on the chart, and not when their data does. */
   readonly key: string;
 }
@@ -83,6 +106,13 @@ export const rangeOn = (
 const drawnAs =
   (tone: DrawnLine["tone"]) =>
   (line: ForecastLine): DrawnLine => ({ line, tone, withRange: false });
+
+/** A line that is not selected: grey, whatever its own colour is. */
+const greyLine = (line: ForecastLine): DrawnLine =>
+  drawnAs("context")({ ...line, color: undefined });
+
+const namesOf = (lines: readonly ForecastLine[]): readonly string[] =>
+  map((line: ForecastLine) => line.name, lines);
 
 const seriesOf = ({ line, tone }: DrawnLine): CashflowBalanceSeries => ({
   id: line.id,
@@ -119,16 +149,17 @@ const keyOf = (kind: string, lines: readonly ForecastLine[]): string =>
 
 export const drawComparison = (shown: ComparedLines): DrawnComparison => {
   switch (shown.kind) {
+    case "none":
     case "all": {
       const [first, ...rest] = shown.lines;
-      const main = drawnAs("focus")(first);
-      const others = map(drawnAs("focus"), rest);
+      const count = shown.lines.length;
       return {
-        subject: "All pinned",
-        main,
-        beside: map(seriesOf, others),
-        lines: [main, ...others],
-        key: keyOf("all", shown.lines),
+        subject: count === 1 ? first.name : `All ${count} scenarios`,
+        main: greyLine(first),
+        beside: map(seriesOf, map(greyLine, rest)),
+        selected: [],
+        hiddenNames: [],
+        key: keyOf("none", shown.lines),
       };
     }
     case "one": {
@@ -137,12 +168,15 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
         tone: "focus",
         withRange: true,
       };
-      const others = map(drawnAs("context"), shown.others);
       return {
         subject: shown.line.name,
         main,
-        beside: [...rangeSeries(main), ...map(seriesOf, others)],
-        lines: [main, ...others],
+        beside: [
+          ...rangeSeries(main),
+          ...map(seriesOf, map(greyLine, shown.others)),
+        ],
+        selected: [main],
+        hiddenNames: [],
         key: keyOf("one", [shown.line, ...shown.others]),
       };
     }
@@ -163,8 +197,23 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
             },
           },
         ],
-        lines: [lead, main],
+        selected: [lead, main],
+        hiddenNames: namesOf(shown.others ?? []),
         key: keyOf("pair", [shown.primary, shown.secondary]),
+      };
+    }
+    case "many": {
+      const [first, ...rest] = shown.lines;
+      const main = drawnAs("focus")(first);
+      const beside = map(drawnAs("focus"), rest);
+      const count = shown.lines.length;
+      return {
+        subject: `${count} of ${count + shown.others.length} scenarios`,
+        main,
+        beside: map(seriesOf, beside),
+        selected: [main, ...beside],
+        hiddenNames: namesOf(shown.others),
+        key: keyOf("many", shown.lines),
       };
     }
   }

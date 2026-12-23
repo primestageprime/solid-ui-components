@@ -1,7 +1,7 @@
 {
   "bareHexCss": 0,
   "bareHexTsx": 0,
-  "inlineStyleSrc": 73,
+  "inlineStyleSrc": 74,
   "inlineStyleShowcases": 17,
   "dotChains": 7,
   "collectionMethodCalls": 31,
@@ -21,9 +21,9 @@
   "compositesWithOwnCss": 38,
   "_raises": {
     "inlineStyleSrc": {
-      "from": 72,
-      "to": 73,
-      "reason": "MonthDayGrid day fill is a data-driven 0..1 value carried by a --sui-month-day-fill cssvar bridge (ADR 0003 cssvar category; diddit #4978)"
+      "from": 73,
+      "to": 74,
+      "reason": "ReadoutMarks puts labels, chips and the hover card at points computed from the data; one shared Placed element carries the left and top"
     },
     "collectionMethodCalls": {
       "from": 30,
