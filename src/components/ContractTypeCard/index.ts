@@ -6,6 +6,7 @@ export type {
 	ContractTypeRanges,
 	ContractTypeWarning,
 	NewContractTypeCardProps,
+	RemovedContractTypesCardProps,
 } from "./ContractTypeCard";
 export {
 	CONTRACT_TYPE_AMOUNT_LABEL,
@@ -14,8 +15,11 @@ export {
 	ContractTypeCard,
 	ContractTypeDials,
 	contractDialPriorOf,
+	ContractTypeCardRow,
+	contractTypePutBackLabel,
 	contractTypeRemoveHint,
 	contractTypeResetHint,
 	NEW_CONTRACT_TYPE_LABEL,
 	NewContractTypeCard,
+	RemovedContractTypesCard,
 } from "./ContractTypeCard";
