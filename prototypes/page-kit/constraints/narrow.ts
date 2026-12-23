@@ -8,7 +8,7 @@
  *  constraint says once chosen. */
 export interface Question { readonly ask: string; readonly answers: Readonly<Record<string, string>> }
 export type Questions = Readonly<Record<string, Question>>;
-type Topic<Q> = Extract<keyof Q, string>;
+export type Topic<Q> = Extract<keyof Q, string>;
 type Answer<Q, T> = T extends keyof Q ? Q[T] extends { readonly answers: infer A } ? Extract<keyof A, string> : never : never;
 /** Some topics, each with one of its own answers. */
 export type Answers<Q> = { readonly [T in Topic<Q>]?: Answer<Q, T> };

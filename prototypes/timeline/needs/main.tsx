@@ -8,7 +8,7 @@ import type { Search } from "../../page-kit/searched";
 import { type Layout, type Relation, needsOf } from "../../page-kit/constraints/needs";
 import { createNeedsPage } from "../../page-kit/constraints/needsPage";
 import type { Never } from "../../page-kit/constraints/narrow";
-import { Rounds, createAnswers, saidOf } from "../../page-kit/constraints/rounds";
+import { Rounds, createAnswers, createNotYet, saidOf } from "../../page-kit/constraints/rounds";
 import { SendRound } from "../../page-kit/constraints/send";
 import { BeingBuilt, createSaid } from "../../page-kit/constraints/said";
 import { SuiGaps } from "../../page-kit/gaps";
@@ -55,6 +55,7 @@ const QUESTIONS = {
 } as const;
 const RULES: readonly Never<typeof QUESTIONS>[] = [];
 const [given, setGiven] = createAnswers("timeline-rounds", QUESTIONS);
+const [notYet, setNotYet] = createNotYet("timeline-rounds", QUESTIONS);
 const [said] = createSaid("timeline");
 
 // The answers decide which layouts can follow: needing both at once rules out one panel at a time.
@@ -66,11 +67,11 @@ render(() => (
   <main class="nd-page">
     <h1>Timeline, constraints first</h1>
     <p class="nd-lead">First, what this page is for. Its parts and how they relate follow, and the layout comes last, from those. Answer in any order, here or in the thread.</p>
-    <SendRound key="timeline" said={() => ({ ...saidOf(QUESTIONS, given()), ...page.said() })} />
+    <SendRound key="timeline" said={() => ({ ...saidOf(QUESTIONS, given(), notYet()), ...page.said() })} />
     <BeingBuilt said={said()} />
     <h2>What this page is for</h2>
     <page.Purpose />
-    <Rounds questions={QUESTIONS} rules={RULES} given={given()} onChange={setGiven} />
+    <Rounds questions={QUESTIONS} rules={RULES} given={given()} onChange={setGiven} notYet={notYet()} onNotYet={setNotYet} />
     <page.Settled />
     <page.StillMissing />
     <h2>How the needs relate</h2>
