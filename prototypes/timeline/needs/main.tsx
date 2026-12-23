@@ -51,7 +51,7 @@ const LAYOUTS: readonly Layout<Id>[] = [
 // Questions about what the page is for, never about its layout: the layout
 // comes last and follows from the answers (Adlai, 2026-12-23).
 const QUESTIONS = {
-  together: { ask: "When you read why an item fired, do you need the day it read in view at the same time?", answers: { yes: "Yes, both at once", no: "No, one after the other is fine" } },
+  together: { ask: "When you check why an item paid out on a day, do you need that day's numbers beside the reason?", answers: { yes: "Yes, side by side", no: "No, one then the other is fine" } },
 } as const;
 const RULES: readonly Never<typeof QUESTIONS>[] = [];
 const [given, setGiven] = createAnswers("timeline-rounds", QUESTIONS);
