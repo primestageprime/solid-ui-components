@@ -1331,6 +1331,8 @@ body {
   --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
   --sui-segment-selected-ink: var(--sui-on-accent, var(--sui-bg-deep));
   --sui-segment-mark: none;
+  --sui-segment-end-corner: calc(var(--sui-radius-md) - 1px);
+  --sui-segment-corner: calc(var(--sui-radius-md) / 4);
   --sui-segment-inset: 2px;
   --sui-segment-chip-bg: var(--sui-bg-elevated);
   --sui-segment-chip-outline: var(--sui-border);
