@@ -80,7 +80,7 @@ describe("a line that starts late", () => {
         },
         false,
       ),
-    ).toEqual({ min: 52_000, max: 57_000 });
+    ).toEqual({ min: 52_000, max: 57_200 });
   });
 
   it("shades the gap only where both have a balance, green where the solid line has more", () => {

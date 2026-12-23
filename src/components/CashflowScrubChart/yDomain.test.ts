@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { chartYDomain, chartYDomainMode } from "./helpers";
+import { cashflowFitCents, chartYDomain, chartYDomainMode } from "./helpers";
 
 // One test per row of the table on `CashflowScrubChartProps.yMax`, because the
 // three y-domain props do not compose and the prop docs drifted from the code
@@ -71,5 +71,33 @@ describe("chartYDomain", () => {
     expect(chartYDomain([400, 400], { yPadFraction: 0.1 })).toEqual([360, 440]);
     // …and off ±1 when the value itself is zero.
     expect(chartYDomain([0, 0], { yPadFraction: 0.1 })).toEqual([-0.1, 0.1]);
+  });
+});
+
+describe("cashflowFitCents", () => {
+  const day = {
+    start: new Date("2026-05-01T00:00:00Z"),
+    end: new Date("2026-05-02T00:00:00Z"),
+    cashflowCents: 0,
+  };
+  const fit = (balances: readonly number[], withZero?: boolean) =>
+    cashflowFitCents(
+      { cells: balances.map((balanceCents) => ({ ...day, balanceCents })) },
+      withZero,
+    );
+
+  it("leaves headroom above the highest line, and none under the lowest", () => {
+    expect(fit([20_000_000, 45_000_000], false)).toEqual({
+      min: 20_000_000,
+      max: 46_000_000,
+    });
+  });
+
+  it("ends on a whole dollar", () => {
+    expect(fit([0, 1_010], false)).toEqual({ min: 0, max: 1_100 });
+  });
+
+  it("leaves none above a zero that no line reaches", () => {
+    expect(fit([-50_000, -10_000])).toEqual({ min: -50_000, max: 0 });
   });
 });
