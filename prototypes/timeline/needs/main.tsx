@@ -61,7 +61,7 @@ const [said] = createSaid("timeline");
 // The answers decide which layouts can follow: needing both at once rules out one panel at a time.
 const oneAtATime = (l: Layout<Id>): boolean => l.rows.some((r) => r.columns.some((c) => c.regions.some((x) => x.oneAtATime)));
 const page = createNeedsPage<Id>({ key: "timeline", needs: NEEDS, candidates: CANDIDATES, relations: RELATIONS, layouts: LAYOUTS, allows: (l) => !(given().together === "yes" && oneAtATime(l)), search,
-  places: { company: "PrimeStage", app: "Forecasting", section: "Timeline", view: "Timeline" } });
+  places: { company: "PrimeStage", app: "Thorcasting", section: "Timeline", view: "Timeline" } });
 
 render(() => (
   <main class="nd-page">

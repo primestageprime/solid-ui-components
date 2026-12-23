@@ -1,13 +1,13 @@
-// Forecasting: the app, its sections and their views. A constraint goes at the
+// Thorcasting (the app; this file keeps its old name): the app, its sections and their views. A constraint goes at the
 // widest level where it's true. See company.ts for what may not be written here.
 import { app, law, replaced, says, within } from "../model";
 import { authenticated, multiUser } from "./company";
 
-export const forecasting = app([authenticated, multiUser], "Forecasting", {
+export const forecasting = app([authenticated, multiUser], "Thorcasting", {
   adds: {
     header: says("Adlai", {
       problem: "When I move between pages, the things that belong to the whole app should stay put.",
-      today: "Every page shows the same Forecasting header.",
+      today: "Every page shows the same Thorcasting header.",
       breaks: "The company switcher is missing on one page.",
       guessed: true,
     }),
@@ -201,7 +201,8 @@ export const timeline = within(within(forecasting, "Timeline"), "Timeline", {
       today: "Choose the scenario on the page.",
       breaks: "The page shows one scenario, and switching means going to another page.",
     }),
-    "move day": says("Claude", {
+    // Adlai, 2026-12-23: "both for the moment".
+    "move day": says("Adlai", {
       problem: "When something on one day raises a question, I need to get to the day that answers it.",
       today: "Drag along the cash flow, or jump to a day an item fires.",
       breaks: "I have to drag day by day to reach the next payment.",
