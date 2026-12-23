@@ -65,12 +65,11 @@
     /* The scroller counts its own padding, so -16px is the edge of the screen. */
     bottom: -16px;
     z-index: 3;
-    /* biome-ignore lint/complexity/noImportantStyles: the bar's box is an inline style. */
-    box-sizing: content-box !important;
-    /* The stack's 8px gap goes, so the open tab hangs from its card. The sides and
+    /* The stack's 8px gap goes (and the bar's 1px top line), so the open tab hangs from its card. The sides and
        the bottom cover AppMain's padding (16px 20px), and the bottom keeps the
        phone's safe area. */
-    margin: -8px -20px -16px;
+    margin: -9px -20px -16px;
+    max-width: none;
     /* biome-ignore lint/complexity/noImportantStyles: the bar's padding is an inline style. */
     padding: 0 28px max(16px, env(safe-area-inset-bottom)) !important;
     /* biome-ignore lint/complexity/noImportantStyles: the bar's ground is an inline style. */

@@ -76,3 +76,33 @@
   border-radius: var(--sui-tab-dot-radius);
   background: var(--sui-folder-tab-color);
 }
+
+/* ON A PHONE a bar UNDER its card scrolls sideways inside itself, so it does not
+   make the page slide. A box that scrolls cuts what stands above it, and the open
+   tab rises 1px over its card: a 1px top line keeps that pixel, and the negative
+   margin gives it back. FolderTab scrolls the open tab into view. */
+@media (max-width: 599.98px) {
+  [role="tablist"]:has(.sui-folder-tab--opens-up) {
+    max-width: 100%;
+    /* biome-ignore lint/complexity/noImportantStyles: TabTray's bar states its height inline; here it is as tall as its tabs. */
+    height: auto !important;
+    /* biome-ignore lint/complexity/noImportantStyles: TabTray's bar states its lines inline. */
+    border-top: 1px solid transparent !important;
+    margin-top: -1px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  /* Room after the last tab. The tabs run over the end of their row, so the bar's
+     own end padding does not follow them. */
+  [role="tablist"] .row:has(> .sui-folder-tab--opens-up)::after {
+    content: "";
+    flex: 0 0 var(--sui-space-5, 20px);
+    /* A box with no height adds nothing to what a bar can scroll. */
+    height: 1px;
+  }
+  [role="tablist"]:has(.sui-folder-tab--opens-up)::-webkit-scrollbar {
+    display: none;
+  }
+}
