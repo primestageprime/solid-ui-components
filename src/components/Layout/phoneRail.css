@@ -46,4 +46,34 @@
     height: max(420px, 100dvh - 260px);
     min-height: max(420px, 100dvh - 260px);
   }
+
+  /* A TabTray under the rail: its bar stays at the bottom of the screen while the
+     page scrolls. A sticky box stays inside its parent, so the item and the tray
+     column step out of the layout (`display: contents`), and the bar's parent is
+     then the whole stack. At the end of the page the bar stands under its card. */
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item:has(> [data-tab-tray-placement="bottom"]),
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item > [data-tab-tray-placement="bottom"] {
+    display: contents;
+  }
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item > [data-tab-tray-placement="bottom"] > [role="tabpanel"] {
+    height: max(420px, 100dvh - 260px);
+    /* biome-ignore lint/complexity/noImportantStyles: the tray's flex is an inline style. */
+    flex: none !important;
+  }
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item > [data-tab-tray-placement="bottom"] > [role="tablist"] {
+    position: sticky;
+    /* The scroller counts its own padding, so -16px is the edge of the screen. */
+    bottom: -16px;
+    z-index: 3;
+    /* biome-ignore lint/complexity/noImportantStyles: the bar's box is an inline style. */
+    box-sizing: content-box !important;
+    /* The stack's 8px gap goes, so the open tab hangs from its card. The sides and
+       the bottom cover AppMain's padding (16px 20px), and the bottom keeps the
+       phone's safe area. */
+    margin: -8px -20px -16px;
+    /* biome-ignore lint/complexity/noImportantStyles: the bar's padding is an inline style. */
+    padding: 0 28px max(16px, env(safe-area-inset-bottom)) !important;
+    /* biome-ignore lint/complexity/noImportantStyles: the bar's ground is an inline style. */
+    background: var(--sui-bg-primary) !important;
+  }
 }
