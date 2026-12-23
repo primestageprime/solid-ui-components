@@ -187,10 +187,12 @@ export const timeline = within(within(forecasting, "Timeline"), "Timeline", {
       problem: "I need to see the context used to decide that it fires.",
       breaks: "The item says it fired, but not which rule or date caused it.",
     }),
-    "pick scenario": says("Claude", {
-      problem: "When I look at a day, I need to know which scenario it belongs to, and change it.",
+    // Adlai, 2026-12-23: "the whole point of it is that it's a debug page. It
+    // allows me to see precisely what fires on given days and why."
+    "pick scenario": says("Adlai", {
+      problem: "When a scenario behaves in a way I don't expect, I need to switch to it right on this page, to see what fires on given days and why.",
       today: "Choose the scenario on the page.",
-      breaks: "The page shows a scenario and never names it.",
+      breaks: "The page shows one scenario, and switching means going to another page.",
     }),
     "horizon dates": says("Claude", {
       problem: "When I pick a horizon, I need to know which days it covers.",
