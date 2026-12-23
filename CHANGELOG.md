@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 0.298.0 — 2026-12-23
+
+### Changed
+
+- `ConfirmationModal` and `ConfirmListDialog` draw no ×. Cancel, Escape and a click outside still give up, and still do nothing while an answer runs. The header keeps its height. A test that pressed `Close modal` in one of them must press Cancel.
+- `ConfirmationModal` with `alternatives` is wide enough for its buttons on one line: 520px for three, 720px for four or more, whatever smaller `size` it was given. On a phone the buttons fill their lines, four stand two by two, and each has a 44px tap area.
+- `FormDialog` is 520px wide, and on a phone it keeps the page margin. Every label is regular weight, 8px over its field; a hint is larger and close under its field; fields are 12px apart. The reason it can't be sent stands under the fields, on a line that is held. Seven fields and a note fit a window 844px high. A field with no hint holds no line for an error: its frame turns red, and the error is read aloud and shows under the fields.
+- The main button of `FormDialog`, `NameDialog` and `ConfirmListDialog` is as wide as its word, shows dots while it runs, and is an outline while it is off.
+- **`SegmentedControl` in Material 3:** the picked answer is a solid accent chip in a frame, as in `SegmentedInput`, at every size (`HorizonPicker`, `HorizonRangePicker` and `FormDialog`'s choices too). The check mark, the space each segment kept for it and the lines between segments are gone, so a row is narrower. New theme values `--sui-segment-end-corner` and `--sui-segment-corner` set a segment's corners. The other themes look the same.
+
+### Fixed
+
+- Confirm dialogs, and panels, sections and boxed tabs with cut corners, no longer keep HUD's cut corners when an app imports `hud.css` and loads another theme over it: the four corners are round and the border is whole. In HUD the border now follows each cut of a dialog and a panel.
+- `EmptyState` fits a short panel: the room above and below its message gives way first, so the buttons stay in view. The title and the message are 4px apart.
+- `FormDialog`: a pick in a `choice` or `pick` field no longer leaves a
+  computation behind. Solid warned that it "will never be disposed".
+- `LabeledDivider`: a long label wraps, and a short piece of the line stays at
+  each side. Before, it was cut off at the edge. This covers the group labels
+  of `ChoiceCards`.
+
 ## 0.297.0 — 2026-12-23
 
 ### Fixed

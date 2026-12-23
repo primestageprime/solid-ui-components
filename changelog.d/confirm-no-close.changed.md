@@ -1,1 +1,0 @@
-- `ConfirmationModal` and `ConfirmListDialog` draw no ×. Cancel, Escape and a click outside still give up, and still do nothing while an answer runs. The header keeps its height. A test that pressed `Close modal` in one of them must press Cancel.

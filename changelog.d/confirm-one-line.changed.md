@@ -1,1 +1,0 @@
-- `ConfirmationModal` with `alternatives` is wide enough for its buttons on one line: 520px for three, 720px for four or more, whatever smaller `size` it was given. On a phone the buttons fill their lines, four stand two by two, and each has a 44px tap area.
