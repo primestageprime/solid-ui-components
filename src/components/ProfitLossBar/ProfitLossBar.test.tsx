@@ -65,6 +65,24 @@ describe("profitLossLayoutOf", () => {
 		expect(l.revenueLabel).toEqual({ text: "Revenue $0", y: 74 });
 	});
 
+	it("a thinner profit moves its words out to a callout", () => {
+		const s = slice(lay(214_000, 168_000));
+		expect(s?.label).toBeNull();
+		expect(s?.callout).toBe("Profit $46k");
+	});
+
+	it("expenses too thin to see still read under the bar", () => {
+		const l = lay(92_000, 900);
+		expect(l.expenseLabel.text).toBe("Expenses $900");
+		expect(slice(l)?.label).toEqual(["Profit", "$91.1k"]);
+	});
+
+	it("a total steps clear only with the mark within 9 px of its bar end", () => {
+		const box = { ...BOX, bottom: 144 };
+		expect(lay(96, 4, box).revenueLabel.y).toBe(11);
+		expect(lay(91, 9, box).revenueLabel.y).toBe(17);
+	});
+
 	it("a figure below zero draws as none", () => {
 		expect(lay(-5, -9).segments).toEqual([]);
 	});

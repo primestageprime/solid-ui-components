@@ -148,11 +148,16 @@ describe("AssetDetails", () => {
 describe("asset quantity helpers", () => {
 	it("tops the dial in steps of 5, never below 10", () => {
 		expect(assetQuantityTopOf(0)).toBe(10);
+		expect(assetQuantityTopOf(9)).toBe(10);
+		expect(assetQuantityTopOf(10)).toBe(15);
 		expect(assetQuantityTopOf(12)).toBe(15);
+		expect(assetQuantityTopOf(23)).toBe(25);
 	});
 	it("words the change, with a percent against a prior", () => {
 		expect(assetQuantityDiffOf(2, 2)).toBeNull();
 		expect(assetQuantityDiffOf(0, 3)).toBe("+3");
 		expect(assetQuantityDiffOf(3, 2)).toBe("−1\n(33%)");
+		expect(assetQuantityDiffOf(2, 5)).toBe("+3\n(150%)");
+		expect(assetQuantityDiffOf(300, 301)).toBe("+1\n(<1%)");
 	});
 });
