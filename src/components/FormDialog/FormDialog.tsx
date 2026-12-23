@@ -11,7 +11,8 @@
 // what the caller waits for, else the first field that is wrong, else `check`,
 // the rule between fields. Enter then puts the cursor in that field.
 //
-// AN ERROR ALSO STANDS AT ITS FIELD, once the person has left the field.
+// AN ERROR ALSO MARKS ITS FIELD, once the person has left the field: a red frame,
+// and the words in place of the field's hint if it has one.
 //
 // `onSubmit` ANSWERS: done, or refused with a reason. The reason stands on the
 // same line until the next edit, and what was typed stays.
@@ -24,7 +25,7 @@ import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { fieldsIn } from "../../internal/dom/nameField";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 import { SmallGhostButton, SmallOutlinedButton } from "../Button";
-import { ClusterRow, DialogFixRow, DialogNoteBox, DialogReasonBox, SpacedStack } from "../Layout";
+import { ClusterRow, DialogFixRow, DialogNoteBox, DialogReasonBox, NarrowStack } from "../Layout";
 import { TextSublabel } from "../Text";
 import { FormFieldRow } from "./fieldRow";
 import {
@@ -158,7 +159,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
         </>
       }
     >
-      <SpacedStack>
+      <NarrowStack>
         <For each={keys}>
           {(key, at) => (
             <FormFieldRow
@@ -194,7 +195,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
             </ClusterRow>
           )}
         </Show>
-      </SpacedStack>
+      </NarrowStack>
     </SubmitDialog>
   );
 };

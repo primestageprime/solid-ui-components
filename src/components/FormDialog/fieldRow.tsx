@@ -1,9 +1,12 @@
-// FormFieldRow — one question of a `FormDialog`: its label, its control, and one
-// line for the hint or for what is wrong. Both have their room from the start,
-// so an error moves nothing. (Not exported from the package.)
+// FormFieldRow — one question of a `FormDialog`: its label, its control and its
+// hint. What is wrong takes the place of the hint, so it moves nothing. A field
+// with no hint holds no empty line for it: its frame turns red, a screen reader
+// gets the words, and the line above the dialog's buttons shows them.
+// (Not exported from the package.)
 import {
   type Component,
   Match,
+  Show,
   Switch,
   createEffect,
   createSignal,
@@ -20,7 +23,7 @@ import { CheckboxField } from "../Checkbox";
 import { CurrencyInputByScale } from "../CurrencyInput";
 import { DatePicker } from "../DatePicker";
 import { NameInput } from "../Inputs";
-import { Column, FieldMessageBox, SettingsStack, TightStack } from "../Layout";
+import { Column, SettingsStack, TightStack } from "../Layout";
 import { Picker } from "../Picker";
 import { DangerSublabel, SettingLabelText, TextSublabel } from "../Text";
 import { ThemedNumberInput } from "../ThemedNumberInput";
@@ -211,17 +214,26 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
           </Match>
         </Switch>
       </Column>
-      <FieldMessageBox>
-        <Swap
-          showing={props.problem === undefined ? "first" : "second"}
-          first={<TextSublabel id={hintId}>{props.field.hint}</TextSublabel>}
-          second={
-            <DangerSublabel id={problemId} aria-live="polite">
-              {props.problem}
-            </DangerSublabel>
-          }
-        />
-      </FieldMessageBox>
+      <Show
+        when={props.field.hint}
+        fallback={
+          <DangerSublabel class="sui-sr-only" id={problemId} aria-live="polite">
+            {props.problem}
+          </DangerSublabel>
+        }
+      >
+        {(hint) => (
+          <Swap
+            showing={props.problem === undefined ? "first" : "second"}
+            first={<TextSublabel id={hintId}>{hint()}</TextSublabel>}
+            second={
+              <DangerSublabel id={problemId} aria-live="polite">
+                {props.problem}
+              </DangerSublabel>
+            }
+          />
+        )}
+      </Show>
     </TightStack>
   );
 };
