@@ -5,6 +5,7 @@ import { type Component, Show, onMount } from "solid-js";
 import { render } from "solid-js/web";
 import { BaseTable, ScrollFillColumn, SectionTitle, TextBody, TightStack, loadTheme } from "../../../src/index";
 import "./notebook.css";
+import { type Gap, SuiGaps } from "../gaps";
 
 /** The run log: when each step started and how it ended. Times are Pacific. */
 export interface LogEntry {
@@ -27,6 +28,8 @@ export interface Notebook {
   readonly prototype: string | null;
   readonly log: readonly LogEntry[];
   readonly friction: readonly Friction[];
+  /** The page's gaps.ts: what it does that SUI doesn't yet. Shown above the run log. */
+  readonly gaps?: readonly Gap[];
 }
 
 type Embed = { render: (el: HTMLElement, call: unknown) => Promise<unknown> };
@@ -52,6 +55,7 @@ const App: Component<Notebook> = (nb) => (
       <Show when={nb.prototype} fallback={<TextBody>The prototype opens at step 2, once the framing is approved.</TextBody>}>
         {(slug) => <Live slug={slug()} />}
       </Show>
+      <Show when={nb.gaps}>{(gaps) => <SuiGaps gaps={gaps()} />}</Show>
       <SectionTitle>Run log</SectionTitle>
       <BaseTable
         data={nb.log.map((e, i) => ({ id: String(i), ...e }))}

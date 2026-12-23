@@ -12,7 +12,6 @@ import { Rounds, createAnswers, saidOf } from "../../page-kit/constraints/rounds
 import { SendRound } from "../../page-kit/constraints/send";
 import { BeingBuilt, createSaid } from "../../page-kit/constraints/said";
 import { SuiGaps } from "../../page-kit/gaps";
-import "../../page-kit/blueprint.css";
 import { GAPS } from "./gaps";
 import { CANDIDATES } from "./candidates";
 import { type Id, view } from "./constraints";

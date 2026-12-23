@@ -387,10 +387,3 @@ html, body, #root { margin: 0; height: 100%; }
 
 /* The section Tab or a click made active: a ring inside it (it never resizes) and its strip. */
 .bp-group[data-active] > .bp-strip { opacity: 1; }
-/* What the page does that SUI doesn't yet (gaps.tsx). */
-.bp-gaps { margin: 12px 0; padding: 8px 14px; border: 1px solid var(--sui-warning); border-radius: 8px; font-size: 13px; }
-.bp-gaps[data-ready] { border-color: var(--sui-border); }
-.bp-gaps > summary { cursor: pointer; font-weight: 600; }
-.bp-gaps ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
-.bp-gaps li[data-state="only here"] > b { color: var(--sui-warning); }
-.bp-gaps li span { opacity: .7; margin-left: 6px; }

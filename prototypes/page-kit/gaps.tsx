@@ -4,6 +4,7 @@
 // goes in with it, so the list never slows a change. A page with an entry still
 // "only here" is not ready to port.
 import { type Component, For, Show } from "solid-js";
+import "./gaps.css";
 
 export type GapState =
   /** Built in this page only. */
