@@ -857,6 +857,30 @@ body {
   );
 }
 
+/* The same two cut corners, and nothing cut outside the button: a finger's 44px
+   area (Modal.css) is 6px wider on each side. */
+@media (pointer: coarse) {
+  .sui-modal__close {
+    clip-path: polygon(
+      evenodd,
+      -8px -8px,
+      0 0,
+      0 4px,
+      4px 0,
+      0 0,
+      -8px -8px,
+      calc(100% + 8px) -8px,
+      calc(100% + 8px) calc(100% + 8px),
+      100% 100%,
+      100% calc(100% - 4px),
+      calc(100% - 4px) 100%,
+      100% 100%,
+      calc(100% + 8px) calc(100% + 8px),
+      -8px calc(100% + 8px)
+    );
+  }
+}
+
 .sui-modal__close:hover {
   background: rgba(var(--sui-danger-rgb), 0.2);
   border-color: var(--sui-danger);

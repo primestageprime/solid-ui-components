@@ -57,6 +57,20 @@
   align-self: center;
 }
 
+/* On a touch screen a tab and the "more" button are 44px tall to a finger. The
+   area is 3px to 4px past the strip, above and below. Nothing drawn changes. */
+@media (pointer: coarse) {
+  .sui-tabs:not(.sui-tabs--vertical) .sui-tab::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) 0;
+  }
+  .sui-tabs__more {
+    --sui-touch-top: 10px;
+    --sui-touch-bottom: 10px;
+  }
+}
+
 /* Default tab style - underline indicator */
 .sui-tabs--default .sui-tab--active::after {
   content: "";
