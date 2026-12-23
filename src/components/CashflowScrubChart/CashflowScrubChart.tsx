@@ -470,7 +470,11 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     const seriesUnder = filter((s) => !s.over && !s.level, extraSeries);
     const seriesOver = filter((s) => s.over && !s.level, extraSeries);
     // The edge goes directly under its own line, so that where two outlined
-    // lines cross, one reads as over the other.
+    // lines cross, one reads as over the other. The edge of a dashed line is the
+    // exception: it goes under every line, so it never cuts the solid line that
+    // the dashed one is compared with.
+    const isUnderAll = (tone: CashflowBalanceSeries["tone"]) =>
+      tone === "context";
     const outlineOf = (
       id: string,
       tone: CashflowBalanceSeries["tone"],
@@ -492,7 +496,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
           <For each={series.segments}>
             {(seg) => (
               <>
-              <Show when={series.outlined}>
+              <Show when={series.outlined && !isUnderAll(series.tone)}>
                 {outlineOf(`series:${series.id}`, series.tone, seg)}
               </Show>
               <polyline
@@ -691,11 +695,23 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         </defs>
         <g clip-path={`url(#${levelClipId})`}>{seriesLines(levels)}</g>
         <g clip-path={ctx.clip.plotPathUrl}>
+          <For each={filter((s) => isUnderAll(s.tone), extraSeries)}>
+            {(series) => (
+              <For each={series.outlined ? series.segments : []}>
+                {(seg) => outlineOf(`series:${series.id}`, series.tone, seg)}
+              </For>
+            )}
+          </For>
+          <Show when={props.lineOutlined && isUnderAll(props.lineTone)}>
+            <For each={primarySegments}>
+              {(seg) => outlineOf(PRIMARY_LABEL_ID, props.lineTone, seg)}
+            </For>
+          </Show>
           {seriesLines(seriesUnder)}
           <For each={primarySegments}>
             {(points) => (
               <>
-                <Show when={props.lineOutlined}>
+                <Show when={props.lineOutlined && !isUnderAll(props.lineTone)}>
                   {outlineOf(PRIMARY_LABEL_ID, props.lineTone, points)}
                 </Show>
                 <polyline
