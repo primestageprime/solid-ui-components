@@ -40,7 +40,15 @@ export type ColorMode = "light" | "dark";
 /** The bell's data and events, as NotificationCenter names them. */
 export type TopBarNotifications = Pick<
   NotificationCenterProps,
-  "items" | "badgeCount" | "onOpenChange" | "onAction" | "onMarkAllRead"
+  | "items"
+  | "badgeCount"
+  | "busy"
+  | "open"
+  | "arriving"
+  | "emptyLabel"
+  | "onOpenChange"
+  | "onAction"
+  | "onMarkAllRead"
 >;
 
 /** Props for {@link TopBarActions}. All are data or callbacks. */

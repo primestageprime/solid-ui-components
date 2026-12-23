@@ -47,6 +47,29 @@ describe("TopBarActions", () => {
     ]);
   });
 
+  it("hands the bell its busy, open and empty states", () => {
+    const [open, setOpen] = createSignal(false);
+    const onOpenChange = vi.fn(setOpen);
+    setup({
+      notifications: {
+        items: [],
+        busy: true,
+        emptyLabel: "Nothing new.",
+        onOpenChange,
+        get open() {
+          return open();
+        },
+      },
+    });
+    const bell = screen.getByRole("button", { name: "Notifications" });
+    expect(bell.getAttribute("aria-busy")).toBe("true");
+    expect(screen.queryByText("Nothing new.")).toBeNull();
+    setOpen(true);
+    expect(screen.getByText("Nothing new.")).toBeTruthy();
+    fireEvent.click(bell);
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
   it("shrink-wraps its buttons: no parent stretches or shrinks it", () => {
     const { container } = setup();
     const { width, height, flex, margin, padding } = (
