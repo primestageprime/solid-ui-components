@@ -70,7 +70,7 @@ export type ComparedLines =
  *  this one record, so a row can't disagree with its line. */
 export interface DrawnLine {
   readonly line: ForecastLine;
-  readonly tone: "focus" | "context";
+  readonly tone: "focus" | "context" | "faint";
   /** Whether its range is drawn, on the days that have one. */
   readonly withRange: boolean;
   /** Its colour while the reader points at its name. Set for a grey line. */
@@ -111,12 +111,16 @@ const drawnAs =
   (tone: DrawnLine["tone"]) =>
   (line: ForecastLine): DrawnLine => ({ line, tone, withRange: false });
 
-/** A line that is not selected: grey, whatever its own colour is. It takes that
+/** A line that is not selected: faint and grey, whatever its own colour is. It takes that
  *  colour while the reader points at its name. */
 const greyLine = (line: ForecastLine): DrawnLine => ({
-  ...drawnAs("context")({ ...line, color: undefined }),
+  ...drawnAs("faint")({ ...line, color: undefined }),
   litColor: line.color,
 });
+
+/** Whether a line has an edge around it: every selected line does. */
+export const isOutlined = ({ tone }: Pick<DrawnLine, "tone">): boolean =>
+  tone !== "faint";
 
 const namesOf = (lines: readonly ForecastLine[]): readonly string[] =>
   map((line: ForecastLine) => line.name, lines);
@@ -128,6 +132,7 @@ const seriesOf = ({ line, tone, litColor }: DrawnLine): CashflowBalanceSeries =>
   tone,
   color: line.color,
   litColor,
+  outlined: isOutlined({ tone }),
   balanceCents: (_, i) => balanceOn(line, i),
 });
 

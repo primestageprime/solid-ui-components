@@ -9,11 +9,15 @@ export interface LineStroke {
   readonly "stroke-width": string;
   readonly "stroke-dasharray"?: string;
   readonly "stroke-linecap"?: "round";
+  readonly "stroke-opacity"?: string;
 }
 
 const PRIMARY = "var(--sui-primary, var(--sui-accent, rgba(0, 168, 204, 1)))";
 
 const POSITIVE = "var(--sui-cashflow-positive, var(--sui-success, rgba(0, 200, 120, 1)))";
+
+const OUTLINE =
+  "var(--sui-outline, var(--sui-text-muted, rgba(255, 255, 255, 0.45)))";
 
 const looksIn = (tone: CashflowLineTone, primary: string): LineStroke => {
   switch (tone) {
@@ -26,10 +30,15 @@ const looksIn = (tone: CashflowLineTone, primary: string): LineStroke => {
       };
     case "context":
       return {
-        stroke:
-          "var(--sui-outline, var(--sui-text-muted, rgba(255, 255, 255, 0.45)))",
-        "stroke-width": "var(--sui-chart-context-line, 1.25)",
+        stroke: OUTLINE,
+        "stroke-width": "var(--sui-chart-context-line, 1.25px)",
         "stroke-dasharray": "var(--sui-chart-context-dash, 3 2)",
+      };
+    case "faint":
+      return {
+        stroke: OUTLINE,
+        "stroke-width": "var(--sui-chart-faint-line, 1px)",
+        "stroke-opacity": "0.5",
       };
     case "edge":
       return {
@@ -84,6 +93,11 @@ export const lineStrokeOf = (
 /** A focus band's wash: its line's colour, else the primary, at a sixth. */
 const focusBandFill = (color: string = PRIMARY): string =>
   `color-mix(in srgb, ${color} 16%, transparent)`;
+
+/** The shade of a day's spread: neutral, so that it does not read as a range
+ *  band, which takes its line's colour. */
+export const SPREAD_FILL =
+  "color-mix(in srgb, var(--sui-text-secondary, rgba(255, 255, 255, 0.7)) 12%, transparent)";
 
 /** A gap's two fills: solid where the series is above, and stripes in the given
  *  colour (`HatchPattern`) where it is below. */
