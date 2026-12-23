@@ -30,6 +30,7 @@ import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
 import {
   type ComparedLines,
+  balanceOn,
   chartLineId,
   drawComparison,
   isOutlined,
@@ -67,24 +68,28 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   props,
 ) => {
   const drawn = createMemo(() => drawComparison(props.shown));
-  const cells = createMemo((): CashflowCell[] => {
-    const line = drawn().main.line.balancesCents;
-    const on = (i: number) => line[i] ?? 0;
-    return map(
-      (day: Cell, i: number) => ({
+  // The chart's own line on each day, and null where it has no balance.
+  const mainCells = createMemo(() => {
+    const { line } = drawn().main;
+    return map((day: Cell, i: number): CashflowCell | null => {
+      const balanceCents = balanceOn(line, i);
+      return balanceCents === null
+        ? null
+        : { ...day, balanceCents, cashflowCents: 0 };
+    }, props.days);
+  });
+  // The chart takes only the days from these: `mainCells` has the balances, and
+  // no filmstrip shows a day's cash flow.
+  const cells = createMemo(() =>
+    map(
+      (day: Cell): CashflowCell => ({
         ...day,
-        balanceCents: on(i),
-        cashflowCents: i === 0 ? 0 : on(i) - on(i - 1),
+        balanceCents: 0,
+        cashflowCents: 0,
       }),
       props.days,
-    );
-  });
-  // A line can stop before the last day. The chart draws its own line from
-  // these, so it stops there too, and does not fall to $0.
-  const mainCells = createMemo(() => {
-    const all = cells();
-    return all.slice(0, drawn().main.line.balancesCents.length);
-  });
+    ),
+  );
   const series = createMemo(() => [
     ...drawn().beside,
     ...levelSeries(levelsOf(props)),

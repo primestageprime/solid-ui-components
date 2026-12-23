@@ -559,8 +559,10 @@ export interface CashflowScrubChartProps {
    * deriving from `cells`. When omitted, everything derives from `cells`
    * (backward-compatible). Use it to show one scenario's daily ribbon beneath a
    * different scenario's balance line. Should be the same length as `cells`.
+   * A `null` is a day on which the line has no balance: the line breaks there,
+   * and the y-axis and every readout leave the day out.
    */
-  balanceLineCells?: CashflowCell[];
+  balanceLineCells?: readonly (CashflowCell | null)[];
   /** CSS class added to the PRIMARY balance line's marks alongside each mark's
    *  base class — the polyline, and the primary dot on the hover crosshair.
    *  The counterpart of `CashflowBalanceSeries.class` for the line the chart
