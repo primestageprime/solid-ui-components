@@ -1,0 +1,1 @@
+- Confirm dialogs, and panels, sections and boxed tabs with cut corners, no longer keep HUD's cut corners when an app imports `hud.css` and loads another theme over it: the four corners are round and the border is whole. In HUD the border now follows each cut of a dialog and a panel.

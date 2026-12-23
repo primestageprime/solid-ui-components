@@ -323,10 +323,54 @@ body {
   border-top: none;
 }
 
+/* ---- Cut corners ----
+   `clip-path` cuts the border away with the corner. These draw it again along
+   each cut, in the border's own colour (`--sui-cut-line`), over the content. */
+.sui-modal--corners-clip {
+  --sui-cut-size: var(--sui-clip-lg);
+}
+.sui-panel--corners-clip {
+  --sui-cut-size: var(--sui-clip-sm);
+}
+.sui-panel--corners-notch {
+  --sui-cut-size: var(--sui-clip-md);
+}
+.sui-modal--corners-notch {
+  --sui-cut-size: var(--sui-clip-xl);
+}
+
+.sui-panel--corners-clip::after,
+.sui-modal--corners-clip::after,
+.sui-panel--corners-notch::after,
+.sui-modal--corners-notch::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: var(--sui-cut-size) var(--sui-cut-size);
+}
+.sui-panel--corners-clip::after,
+.sui-modal--corners-clip::after {
+  background-image:
+    linear-gradient(to bottom right, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to top left, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px));
+  background-position: left top, right bottom;
+}
+.sui-panel--corners-notch::after,
+.sui-modal--corners-notch::after {
+  background-image:
+    linear-gradient(to bottom left, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to top right, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px));
+  background-position: right top, left bottom;
+}
+
 /* ---- Panel ---- */
 .sui-panel {
   background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
+  --sui-cut-line: var(--sui-border);
+  border: 1px solid var(--sui-cut-line);
 }
 
 .sui-panel__header {
@@ -422,20 +466,24 @@ body {
 }
 
 .sui-panel--primary {
-  border-color: rgba(var(--sui-accent-rgb), 0.4);
+  --sui-cut-line: rgba(var(--sui-accent-rgb), 0.4);
+  border-color: var(--sui-cut-line);
 }
 .sui-panel--danger {
-  border-color: rgba(var(--sui-danger-rgb), 0.4);
+  --sui-cut-line: rgba(var(--sui-danger-rgb), 0.4);
+  border-color: var(--sui-cut-line);
   --sui-accent: var(--sui-danger);
   --sui-accent-rgb: var(--sui-danger-rgb);
 }
 .sui-panel--warning {
-  border-color: rgba(var(--sui-warning-rgb), 0.4);
+  --sui-cut-line: rgba(var(--sui-warning-rgb), 0.4);
+  border-color: var(--sui-cut-line);
   --sui-accent: var(--sui-warning);
   --sui-accent-rgb: var(--sui-warning-rgb);
 }
 .sui-panel--success {
-  border-color: rgba(var(--sui-success-rgb), 0.4);
+  --sui-cut-line: rgba(var(--sui-success-rgb), 0.4);
+  border-color: var(--sui-cut-line);
   --sui-accent: var(--sui-success);
   --sui-accent-rgb: var(--sui-success-rgb);
 }
@@ -785,7 +833,8 @@ body {
 
 .sui-modal {
   background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
+  --sui-cut-line: var(--sui-border-bright);
+  border: 1px solid var(--sui-cut-line);
   animation: sui-modal-scale-in 0.3s ease;
   box-shadow:
     0 0 40px rgba(var(--sui-accent-rgb), 0.2),
@@ -893,13 +942,16 @@ body {
 }
 
 .sui-modal--danger {
-  border-color: rgba(var(--sui-danger-rgb), 0.6);
+  --sui-cut-line: rgba(var(--sui-danger-rgb), 0.6);
+  border-color: var(--sui-cut-line);
 }
 .sui-modal--warning {
-  border-color: rgba(var(--sui-warning-rgb), 0.6);
+  --sui-cut-line: rgba(var(--sui-warning-rgb), 0.6);
+  border-color: var(--sui-cut-line);
 }
 .sui-modal--success {
-  border-color: rgba(var(--sui-success-rgb), 0.6);
+  --sui-cut-line: rgba(var(--sui-success-rgb), 0.6);
+  border-color: var(--sui-cut-line);
 }
 
 @keyframes sui-modal-fade-in {
