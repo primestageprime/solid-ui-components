@@ -3470,3 +3470,22 @@ th:has(.tf-th-center) .hud-table__header-content {
 .filter-box-demo[data-room="phone"] {
   width: 390px;
 }
+
+/* ChoiceStacks showcase demo frame — scaffolded by npm run new:component. */
+.choice-stacks-demo {
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 16px;
+  height: 560px;
+  padding: 16px 0;
+}
+.choice-stacks-demo > * {
+  min-height: 0;
+  overflow: auto;
+}
+.choice-stacks-demo[data-room="phone"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 200px minmax(0, 1fr);
+  width: 390px;
+  height: 760px;
+}

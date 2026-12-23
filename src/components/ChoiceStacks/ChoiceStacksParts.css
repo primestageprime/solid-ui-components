@@ -1,0 +1,159 @@
+/* ============================================
+   ChoiceStacksParts — Atomic (Depth 1)
+   The frame of a card, the second edge of a stack, and the lines that stay.
+   Everything inside a card is another SUI part's.
+   ============================================ */
+
+.sui-choice-stacks__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--sui-bg-elevated);
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md, 8px);
+  color: inherit;
+}
+
+/* The second edge is a shadow, so the stack can't clip. Its last row is rounded
+   itself. */
+.sui-choice-stacks__stack {
+  overflow: visible;
+  margin: 0 5px 5px 0;
+  padding: 0;
+  box-shadow:
+    5px 5px 0 -1px var(--sui-bg-elevated),
+    5px 5px 0 0 var(--sui-border);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sui-choice-stacks__stack > * {
+  pointer-events: none;
+}
+
+.sui-choice-stacks__stack > :last-child {
+  border-radius: 0 0 calc(var(--sui-radius-md, 8px) - 1px)
+    calc(var(--sui-radius-md, 8px) - 1px);
+}
+
+.sui-choice-stacks__stack:hover {
+  border-color: var(--sui-accent);
+}
+
+.sui-choice-stacks__stack:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: 2px;
+}
+
+.sui-choice-stacks__head {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 12px 4px;
+}
+
+.sui-choice-stacks__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sui-choice-stacks__name {
+  color: var(--sui-text-primary);
+  font-weight: 600;
+}
+
+.sui-choice-stacks__count {
+  flex: none;
+  color: var(--sui-text-muted);
+  font-size: 0.8em;
+}
+
+.sui-choice-stacks__count[data-some] {
+  color: var(--sui-accent);
+  font-weight: 600;
+}
+
+/* The row that holds them says how strong they are (internal/style/rowDelete.css).
+   The whole group fades as one, so a delete button in it doesn't fade again. */
+.sui-choice-stacks__buttons {
+  display: inline-flex;
+  opacity: var(--sui-delete-mark-opacity, 1);
+  transition: opacity 0.12s ease;
+}
+
+.sui-choice-stacks__buttons > * {
+  --sui-delete-mark-opacity: 1;
+}
+
+/* ---- The lines that stay ---- */
+/* On the ground of a StickyPaneHeader, so the cards don't show through them. */
+.sui-choice-stacks__top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-bottom: 8px;
+  background: var(--sui-bg-primary);
+}
+
+.sui-choice-stacks__bar {
+  display: grid;
+  align-items: center;
+  height: 36px;
+}
+
+.sui-choice-stacks__here {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.sui-choice-stacks__here > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sui-choice-stacks__here > .sui-choice-stacks__name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.sui-choice-stacks__note {
+  flex: 0 1000 auto;
+  min-width: 0;
+}
+
+.sui-choice-stacks__words {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ---- What moves ---- */
+.sui-choice-stacks__room,
+.sui-choice-stacks__opened {
+  position: relative;
+}
+
+/* What leaves, and the edge of the window that grows. */
+.sui-choice-stacks__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sui-choice-stacks__veil {
+  position: absolute;
+  inset: 0;
+}
+
+.sui-choice-stacks__edge {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md, 8px);
+}
