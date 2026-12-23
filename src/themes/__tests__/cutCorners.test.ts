@@ -47,6 +47,9 @@ describe("cut corners", () => {
       .filter((selector) => /^\.sui-(panel|modal)--corners-/.test(selector));
     expect(frames).toHaveLength(4);
     expect(frames.filter((selector) => !drawn.has(`${selector}::after`))).toEqual([]);
+    // The close button draws its own, in its background.
+    const close = rulesOf("hud").find(({ selector }) => selector === ".sui-modal__close");
+    expect(close?.decls.background).toContain("--sui-cut-line");
     // And the baseline takes that line back too.
     const bare = rulesOf("_baseline")
       .filter(({ decls }) => decls.content === "none")
