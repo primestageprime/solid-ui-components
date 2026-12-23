@@ -45,6 +45,7 @@ export * from "./components/PairedMutationSliders";
 export * from "./components/GroupedMutationSliders";
 export * from "./components/MutationToolbar";
 export * from "./components/SettingsSection";
+export * from "./components/NumberSettingRow";
 export * from "./components/CopyField";
 export * from "./components/TypeToConfirm";
 export * from "./components/PageStatus";
