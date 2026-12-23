@@ -11,6 +11,7 @@ import {
   type Ends,
   type Point,
   dayReading,
+  hoveredReading,
   lastReadDay,
 } from "./readings";
 
@@ -168,7 +169,7 @@ export const hoverReadout = (
   scale: ReadoutScale,
 ): Readout => {
   const chip = { at: scale.xOf(day), text: dayText };
-  const reading = dayReading(shown, day);
+  const reading = hoveredReading(shown, day);
   if (reading === null) return { ...NOTHING, day: chip };
   const y = reading.kind === "place" ? scale.yOf(reading.own.cents) : 0;
   const span = daySpan(reading, day, scale);

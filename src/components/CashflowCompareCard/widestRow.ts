@@ -3,7 +3,7 @@
 // that leaves the card, does not change it. Pure.
 import { filter, flatMap, map } from "../../fn";
 import { fmtBalanceDollars } from "../CashflowScrubChart/helpers";
-import type { CentsRange, DrawnLine } from "./comparedLines";
+import { type CentsRange, type DrawnLine, balancesOf } from "./comparedLines";
 
 export interface WidestRow {
   /** Every name. A name's width is not known from its length. */
@@ -42,7 +42,7 @@ export const widestRow = (lines: readonly DrawnLine[]): WidestRow => {
   return {
     names: map(({ line }: DrawnLine) => line.name, lines),
     amount: longestAmount(
-      flatMap(({ line }: DrawnLine) => line.balancesCents, lines),
+      flatMap(({ line }: DrawnLine) => balancesOf(line), lines),
     ),
     range:
       ranges.length === 0

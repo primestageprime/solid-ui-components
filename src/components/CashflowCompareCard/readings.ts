@@ -1,7 +1,7 @@
 // readings — what the chart says about one day, and about all its days. Pure,
 // in whole cents. A level (the cash floor, the goal, the starting balance) is
 // not a scenario, so it is never the highest or the lowest.
-import { flatMap, map } from "../../fn";
+import { flatMap } from "../../fn";
 import {
   type ComparedLines,
   type ForecastLine,
@@ -85,6 +85,18 @@ export const dayReading = (
   }
 };
 
+/** The reading under the pointer. Where only one of a pair has a balance there is
+ *  no gap to read, so that one is read alone. */
+export const hoveredReading = (
+  shown: ComparedLines,
+  day: number,
+): DayReading | null => {
+  const reading = dayReading(shown, day);
+  if (reading !== null || shown.kind !== "pair") return reading;
+  const [own] = pointsOn([shown.primary, shown.secondary], day);
+  return own === undefined ? null : { kind: "place", own, others: null };
+};
+
 /** The highest and the lowest point of all the days, where a set of lines is
  *  compared. Null for one line and for a pair. */
 export const wholeRange = (shown: ComparedLines): Ends<DatedPoint> | null => {
@@ -98,8 +110,9 @@ export const wholeRange = (shown: ComparedLines): Ends<DatedPoint> | null => {
       return endsOf(
         flatMap(
           (line: ForecastLine) =>
-            map(
-              (cents: number, day: number) => ({ name: line.name, cents, day }),
+            flatMap(
+              (cents: number | null, day: number) =>
+                cents === null ? [] : [{ name: line.name, cents, day }],
               line.balancesCents,
             ),
           shown.lines,

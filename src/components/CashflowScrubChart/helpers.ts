@@ -104,7 +104,7 @@ export const barFraction = (cents: number, maxAbsCents: number): number => {
 // statement of the boundary lives in `Chart/Series.tsx`, above
 // `isMissingPoint`.
 export const buildLineSegments = (
-  cells: CashflowCell[],
+  cells: readonly CashflowCell[],
   cellToX: (i: number) => number,
   yToPlot: (cents: number) => number,
   value: (cell: CashflowCell, index: number) => number | null,
@@ -215,9 +215,12 @@ export const chartYDomain = (
 /** What the chart draws as lines: the props that decide the y extent. */
 export interface DrawnLines {
   readonly cells: CashflowCell[];
-  readonly balanceLineCells?: CashflowCell[];
+  readonly balanceLineCells?: readonly (CashflowCell | null)[];
   readonly balanceSeries?: CashflowBalanceSeries[];
 }
+
+const onLine = (cell: CashflowCell | null | undefined): readonly number[] =>
+  cell ? [cell.balanceCents] : [];
 
 /**
  * Every balance the chart draws as a line, in cents: the primary line
@@ -230,7 +233,7 @@ export const drawnBalances = (lines: DrawnLines): number[] => {
   const series = lines.balanceSeries ?? [];
   return flatMap(
     (c, i) => [
-      ...(line[i] ? [line[i].balanceCents] : []),
+      ...onLine(line[i]),
       ...filter(
         (v): v is number => v != null,
         map((s) => s.balanceCents(c, i), series),

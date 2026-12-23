@@ -90,7 +90,7 @@ import type {
   CashflowSeriesFill,
 } from "./types";
 import "./CashflowScrubChart.css";
-import { filter, join, map, pipe, some } from "../../fn";
+import { filter, join, map, some } from "../../fn";
 import { type LineAtDay, nearestLineAt } from "./lineAt";
 
 import { HatchPattern } from "../SvgMarks/HatchPattern";
@@ -139,7 +139,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   // Source for the PRIMARY balance line + its dots/markers. Defaults to the
   // ribbon `cells`; when `balanceLineCells` is supplied the line is DECOUPLED
   // from the ribbon (same geometry, different balances). Indexed positionally.
-  const lineCells = (): CashflowCell[] => props.balanceLineCells ?? props.cells;
+  const lineCells = (): readonly (CashflowCell | null)[] =>
+    props.balanceLineCells ?? props.cells;
   // The primary line's own label, which the ladder places first. `undefined`
   // says the caller named none, and the primary line then joins no label list.
   const primaryLabel = (): PrimaryLineLabel | undefined =>
@@ -431,15 +432,12 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     // The primary line reads its balance from lineCells (decoupled from the
     // ribbon when balanceLineCells is set); geometry (x) stays from ctx.
     const line = lineCells();
-    const points = pipe(
+    // It breaks on a day without a balance, as every other line does.
+    const primarySegments = buildLineSegments(
       ctx.cells,
-      map((_, i) =>
-        line[i]
-          ? `${ctx.cellToX(i).toFixed(1)},${yToPlot(line[i].balanceCents).toFixed(1)}`
-          : null,
-      ),
-      filter((p): p is string => p !== null),
-      join(" "),
+      ctx.cellToX,
+      yToPlot,
+      (_, i) => line[i]?.balanceCents ?? null,
     );
 
     // Extra balance lines (forecasts, prior periods, other accounts). Each may
@@ -694,30 +692,36 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         <g clip-path={`url(#${levelClipId})`}>{seriesLines(levels)}</g>
         <g clip-path={ctx.clip.plotPathUrl}>
           {seriesLines(seriesUnder)}
-          <Show when={props.lineOutlined}>
-            {outlineOf(PRIMARY_LABEL_ID, props.lineTone, points)}
-          </Show>
-          <polyline
-            class={`sui-cashflow-scrub-chart__line${
-              props.lineClass ? ` ${props.lineClass}` : ""
-            }${emphasisClass(
-              "sui-cashflow-scrub-chart__line",
-              PRIMARY_LABEL_ID,
-            )}`}
-            // The colour effect reads this line's stroke back through this
-            // attribute, and gives it to the `lineLabel` caption.
-            data-primary-line={PRIMARY_LABEL_ID}
-            data-tone={props.lineTone}
-            points={drawnPoints(points)}
-            // Presentation attributes, so `lineClass` wins on a plain single
-            // class whatever the stylesheet order — see the series line above.
-            fill="none"
-            {...lineStrokeOf(
-              props.lineTone,
-              PRIMARY_STROKE,
-              colorNow(PRIMARY_LABEL_ID, props.lineColor, props.lineLitColor),
+          <For each={primarySegments}>
+            {(points) => (
+              <>
+                <Show when={props.lineOutlined}>
+                  {outlineOf(PRIMARY_LABEL_ID, props.lineTone, points)}
+                </Show>
+                <polyline
+                  class={`sui-cashflow-scrub-chart__line${
+                    props.lineClass ? ` ${props.lineClass}` : ""
+                  }${emphasisClass(
+                    "sui-cashflow-scrub-chart__line",
+                    PRIMARY_LABEL_ID,
+                  )}`}
+                  // The colour effect reads this line's stroke back through this
+                  // attribute, and gives it to the `lineLabel` caption.
+                  data-primary-line={PRIMARY_LABEL_ID}
+                  data-tone={props.lineTone}
+                  points={drawnPoints(points)}
+                  // Presentation attributes, so `lineClass` wins on a plain single
+                  // class whatever the stylesheet order — see the series line above.
+                  fill="none"
+                  {...lineStrokeOf(
+                    props.lineTone,
+                    PRIMARY_STROKE,
+                    colorNow(PRIMARY_LABEL_ID, props.lineColor, props.lineLitColor),
+                  )}
+                />
+              </>
             )}
-          />
+          </For>
           {/* `layer: "over"` series paint last so a dashed line laid exactly
               over the solid primary stays visible instead of being buried. */}
           {seriesLines(seriesOver)}
