@@ -21,5 +21,10 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--sui-text-muted);
-  white-space: nowrap;
+  /* A long label wraps, and leaves room at each side for the row's 8px gap and
+     16px of the line. */
+  max-width: calc(100% - 48px);
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-wrap: balance;
 }
