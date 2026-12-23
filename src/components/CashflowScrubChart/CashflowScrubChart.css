@@ -391,10 +391,10 @@
   opacity: 1;
 }
 
-/* A context line follows its own thickness: a thin line stays thin when lit. At
-   the default thickness this is the same 3px. */
+/* A context line follows its own thickness, so a thin line is only a little
+   thicker when lit. */
 .sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--highlighted[data-tone="context"] {
-  stroke-width: calc(var(--sui-chart-context-line, 1.6) * 1px + 1.4px);
+  stroke-width: calc(var(--sui-chart-context-line, 1.25) * 1px + 1.4px);
 }
 
 /* A highlighted BAND takes no rule at all, and that is the difference between

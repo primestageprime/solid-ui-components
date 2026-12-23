@@ -57,8 +57,8 @@ describe("lineStrokeOf", () => {
 describe("a context line's thickness and dash", () => {
   it("come from tokens, with today's values as the fallback", () => {
     expect(lineStrokeOf("context", FALLBACK)).toMatchObject({
-      "stroke-width": "var(--sui-chart-context-line, 1.6)",
-      "stroke-dasharray": "var(--sui-chart-context-dash, 5 4)",
+      "stroke-width": "var(--sui-chart-context-line, 1.25)",
+      "stroke-dasharray": "var(--sui-chart-context-dash, 3 2)",
     });
   });
 });

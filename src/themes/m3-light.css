@@ -180,7 +180,7 @@ html {
   --sui-gauge-band-gap-color: var(--sui-panel-bg);
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
-  --sui-chart-context-dash: 6 4;
+  --sui-chart-context-dash: 3 2;
 
   /* ---- Legacy names: surfaces and text, as roles ---- */
   /* Surfaces by M3 use: page, card, menu-on-card, dialog. */

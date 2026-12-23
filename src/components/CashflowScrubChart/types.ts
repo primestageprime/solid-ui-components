@@ -75,7 +75,8 @@ export type CashflowLabelZone = LabelZone;
  * - `"focus"`: the line the reader works on: primary, the theme's focus width
  *   and dash (`--sui-chart-focus-line`, `--sui-chart-focus-dash`).
  * - `"context"`: the line it is read against (a baseline): the outline colour,
- *   the theme's context dash (`--sui-chart-context-dash`).
+ *   thin and finely dashed (`--sui-chart-context-line`,
+ *   `--sui-chart-context-dash`).
  * - `"edge"`: a range edge (P10, P90): primary, thin and faint.
  * - `"floor"`: a level not to cross (a cash floor): the error colour, dotted.
  * - `"opening"`: the cash at the start: a quiet green, long dashes.
