@@ -15,12 +15,13 @@ export interface CashflowChartCardProps {
   centerOn?: null | { index: number; };
   today?: Date;
   balanceSeries?: CashflowBalanceSeries[];
-  balanceLineCells?: CashflowCell[];
+  balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
   lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
+  sharedRuns?: readonly CashflowSharedRun[];
   spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;

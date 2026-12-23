@@ -7711,6 +7711,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   pointer-events: none;
 }
 
+/* The axis lines take the gridlines' level, so a data line on an axis shows. */
+.sui-scrub-chart__axis-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
 /* Axis chrome — y-axis labels on the left + x-axis ticks at the bottom. */
 .sui-scrub-chart__axes {
   position: absolute;
@@ -7721,9 +7731,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-family: var(--sui-font-family, inherit);
 }
 
+/* Crisp like a gridline, so that both cover the same row of pixels, and so does a
+   flat data line on top of them. */
 .sui-scrub-chart__axis-line {
   stroke: var(--sui-border, rgba(255, 255, 255, 0.18));
   stroke-width: 1;
+  shape-rendering: crispEdges;
   fill: none;
 }
 
@@ -10903,8 +10916,22 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke: var(--sui-text-primary);
   stroke-width: 1;
 }
+/* Material 3's muted text is close to its main text, so the bar is also half
+   as strong. */
 .sui-variance-strip__bar--other {
   fill: var(--sui-text-muted);
+  fill-opacity: 0.5;
+}
+/* The hovered day's bar keeps its strength and the others step back. */
+.sui-variance-strip__bar {
+  transition: opacity 120ms ease;
+}
+.sui-variance-strip--lit
+  .sui-variance-strip__bar:not(.sui-variance-strip__bar--lit) {
+  opacity: 0.3;
+}
+.sui-variance-strip__mark {
+  display: block;
 }
 .sui-variance-strip__hatch line {
   stroke: var(--sui-text-primary);
@@ -13151,6 +13178,28 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-readout__dot {
   fill: var(--sui-text-primary);
+}
+
+/* A day with a name, such as today. The name has no surface: it stands where no
+   line of the chart is. */
+.sui-readout__day-mark {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+  /* Fainter than the line of the hovered day, which can be right beside it. */
+  opacity: 0.6;
+}
+.sui-readout__day-name {
+  position: absolute;
+  white-space: nowrap;
+  color: var(--sui-text-secondary);
+  font-weight: 500;
+  transition: opacity 120ms ease;
+}
+.sui-readout__day-name[data-side="left"] {
+  transform: translateX(-100%);
+}
+.sui-readout__day-name--covered {
+  opacity: 0;
 }
 
 .sui-readout__label,

@@ -5830,7 +5830,7 @@ export interface ScrubChartProps {
 export declare const ScrubChart: (props: ScrubChartProps) => ReactElement;
 
 export interface ScrubChartReferenceLineProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; liveReadoutIndex: () => number | null; clip: ScrubChartClip };
   value: number;
   label?: string;
   className?: string;
@@ -5843,7 +5843,7 @@ export interface ScrubChartReferenceLineProps {
 export declare const ScrubChartReferenceLine: (props: ScrubChartReferenceLineProps) => ReactElement;
 
 export interface ScrubChartBandProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; liveReadoutIndex: () => number | null; clip: ScrubChartClip };
   items: C[];
   series: (item: C, index: number) => number | null;
   reference: (item: C, index: number) => number | null;
@@ -5855,7 +5855,7 @@ export interface ScrubChartBandProps {
 export declare const ScrubChartBand: (props: ScrubChartBandProps) => ReactElement;
 
 export interface ScrubChartLabelsProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; liveReadoutIndex: () => number | null; clip: ScrubChartClip };
   labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "below" | "body"; x: number; y: number; endY: number })[];
   polylines: { x: number; y: number }[][];
   reservedSpace: { rightGutter: number; belowRows: number };
@@ -5868,7 +5868,7 @@ export interface ScrubChartLabelsProps {
 export declare const ScrubChartLabels: (props: ScrubChartLabelsProps) => ReactElement;
 
 export interface ScrubChartCrosshairProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; liveReadoutIndex: () => number | null; clip: ScrubChartClip };
   hoverIndex?: null | number;
   series: ({ id: string; value: (cell: C, index: number) => number | null; class?: string })[];
   guide?: boolean;
@@ -5885,7 +5885,7 @@ export interface ScrubChartCrosshairProps {
 export declare const ScrubChartCrosshair: (props: ScrubChartCrosshairProps) => ReactElement;
 
 export interface ScrubChartTooltipProps {
-  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; clip: ScrubChartClip };
+  ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; liveReadoutIndex: () => number | null; clip: ScrubChartClip };
   anchorX: number;
   anchorY: number;
   offset?: { x: number; y: number; };
@@ -5934,12 +5934,13 @@ export interface CashflowScrubChartProps {
   onYAxisModeChange?: (mode: ScrubChartYAxisMode) => void;
   onYRangeChange?: (range: ScrubChartYRange) => void;
   yAxisWidth?: number;
-  balanceLineCells?: CashflowCell[];
+  balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
   lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
+  sharedRuns?: readonly CashflowSharedRun[];
   spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
@@ -5989,12 +5990,13 @@ export interface FillCashflowScrubChartProps {
   onYScaleModeChange?: (mode: ScrubChartYScaleMode) => void;
   onYRangeChange?: (range: ScrubChartYRange) => void;
   yAxisWidth?: number;
-  balanceLineCells?: CashflowCell[];
+  balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
   lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
+  sharedRuns?: readonly CashflowSharedRun[];
   spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
@@ -6048,12 +6050,13 @@ export interface FramedCashflowScrubChartProps {
   onYScaleModeChange?: (mode: ScrubChartYScaleMode) => void;
   onYRangeChange?: (range: ScrubChartYRange) => void;
   yAxisWidth?: number;
-  balanceLineCells?: CashflowCell[];
+  balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
   lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
+  sharedRuns?: readonly CashflowSharedRun[];
   spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
@@ -6109,12 +6112,13 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   yScaleMode?: "series" | "visible";
   onYScaleModeChange?: (mode: ScrubChartYScaleMode) => void;
   onYRangeChange?: (range: ScrubChartYRange) => void;
-  balanceLineCells?: CashflowCell[];
+  balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
   lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
+  sharedRuns?: readonly CashflowSharedRun[];
   spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
@@ -6714,6 +6718,7 @@ export interface VarianceStripProps {
   format?: (value: number) => string;
   title?: string;
   guide?: boolean;
+  litX?: number;
   className?: string;
 }
 export declare const VarianceStrip: (props: VarianceStripProps) => ReactElement;
@@ -7551,12 +7556,13 @@ export interface CashflowChartCardProps {
   centerOn?: null | { index: number; };
   today?: Date;
   balanceSeries?: CashflowBalanceSeries[];
-  balanceLineCells?: CashflowCell[];
+  balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
   lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
+  sharedRuns?: readonly CashflowSharedRun[];
   spreadCents?: (index: number) => { readonly low: number; readonly high: number; } | null;
   lineLabel?: string;
   emphasis?: null | string;
@@ -7643,12 +7649,16 @@ export declare const ChoiceCards: (props: ChoiceCardsProps) => ReactElement;
 export interface CashflowCompareCardProps {
   days: { start: Date; end: Date; label?: string }[];
   shown: { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
+  dayMarks?: readonly DayMark[];
+  dayRows?: readonly DayRow[];
   litId?: null | string;
   onLit?: (id: string | null) => void;
-  lower?: { title: Element; actions?: Element; readout?: StackedReadout | undefined; legend?: Element; yAxis?: ChartYAxisControl | undefined; body: Element; };
   goalCents?: number;
   startingBalanceCents?: number;
+  startingBalanceName?: string;
   floorCents?: number;
+  lower?: { title: Element; actions?: Element; readout?: StackedReadout | undefined; legend?: Element; yAxis?: ChartYAxisControl | undefined; body: Element; };
+  differences?: DayDifferences;
 }
 export declare const CashflowCompareCard: (props: CashflowCompareCardProps) => ReactElement;
 
