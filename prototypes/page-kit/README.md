@@ -21,10 +21,20 @@ the kit: a change here reaches every page at its next build.
 - `greyTheme.ts`, `themeOverrides.ts`: the grey M3 theme and theme token
   overrides (data only).
 - `store.ts`: the prototype store (pure reducers over sample data).
+- `constraints/`: step 1, constraints first. `model.ts` (constraints at
+  company, app type, app, section and view; overrides only by name, with a
+  reason; `overriding` lists them), `narrow.ts` (short rounds: what follows
+  from the answers given, and what to ask next), `needs.ts` (needs,
+  candidates, status, layouts; pure), `needsPage.tsx` and `rounds.tsx` (the
+  page), `kept.ts` (answers kept where Claude can read them back).
+  `primestage/` holds every PrimeStage constraint; pages import `VIEWS` from
+  `primestage/index.ts`. `node constraints/overrides.mjs` prints every
+  override. Both model files are drafts still under design.
 - `notebook/`: `renderNotebook` (the prototype embedded live, the run log, the
   friction list) and its CSS.
 
 Build from the page folder: `npx vite build` (prototype, `dist/`),
-`TARGET=notebook npx vite build` (notebook, `dist-notebook/`); `OUT_DIR`
+`TARGET=notebook npx vite build` (notebook, `dist-notebook/`),
+`TARGET=needs npx vite build` (constraints first, `dist-needs/`); `OUT_DIR`
 overrides the folder. Both import SUI from `../../src`, so build on a checkout
 of SUI `staging`.

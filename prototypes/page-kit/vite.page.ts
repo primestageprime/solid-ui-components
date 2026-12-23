@@ -1,8 +1,10 @@
 // The Vite config every page uses: `export default pageConfig(__dirname)` in
-// the page's vite.config.ts. TARGET=notebook builds the run notebook into
-// dist-notebook/, else the prototype into dist/ (OUT_DIR overrides either).
+// the page's vite.config.ts. TARGET=<folder> builds that folder of the page
+// (notebook, needs) into dist-<folder>/, else the prototype into dist/
+// (OUT_DIR overrides either).
 // Each is one self-contained page to publish as an artifact. Every build
 // first reruns the page's SUI searches (search.mjs).
+import { existsSync } from "node:fs";
 import { defineConfig, type Plugin, type UserConfig } from "vite";
 import solidPlugin from "vite-plugin-solid";
 
@@ -22,13 +24,17 @@ const suiSearch = (pageDir: string): Plugin => ({
   },
 });
 
+/** TARGET names a folder of the page to build instead of the prototype:
+ *  "notebook" (the run notebook), or a step's own view such as "needs".
+ *  Each folder with a needs.json gets its SUI search rerun first. */
 export const pageConfig = (pageDir: string): UserConfig => {
-  const nb = process.env.TARGET === "notebook";
-  const out = process.env.OUT_DIR ?? `${pageDir}/${nb ? "dist-notebook" : "dist"}`;
+  const target = process.env.TARGET;
+  const root = target ? `${pageDir}/${target}` : pageDir;
+  const out = process.env.OUT_DIR ?? `${pageDir}/${target ? `dist-${target}` : "dist"}`;
   return defineConfig({
-    root: nb ? `${pageDir}/notebook` : pageDir,
+    root,
     base: "./",
-    plugins: [solidPlugin(), ...(nb ? [] : [suiSearch(pageDir)])],
+    plugins: [solidPlugin(), ...(existsSync(`${root}/needs.json`) ? [suiSearch(root)] : [])],
     build: { outDir: out, emptyOutDir: true, assetsInlineLimit: 100000000, cssCodeSplit: false,
       rollupOptions: { output: { inlineDynamicImports: true } } },
   });
