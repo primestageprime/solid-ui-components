@@ -67,7 +67,8 @@ export interface ReadoutScale {
 /** How far the line for all the days stands from the y-axis, in px. */
 const WHOLE_RANGE_INSET = 12;
 
-const signed = (cents: number): string =>
+/** An amount with its sign: "+$1,200". */
+export const fmtSignedDollars = (cents: number): string =>
   `${cents < 0 ? "" : "+"}${fmtBalanceDollars(cents)}`;
 
 const labelOf = (
@@ -94,7 +95,7 @@ const placeLabels = (
   { high, low }: Ends,
 ): readonly ReadoutLabel[] => {
   const label = (at: "high" | "low", point: Point) =>
-    labelOf(at, signed(point.cents - own.cents), ` ${point.name}`);
+    labelOf(at, fmtSignedDollars(point.cents - own.cents), ` ${point.name}`);
   // One other scenario is at one end only: its own.
   return high === low
     ? [label(high.cents < own.cents ? "low" : "high", high)]

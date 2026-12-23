@@ -39,6 +39,7 @@ import {
   scenarioOf,
 } from "./comparedLines";
 import type { DayMark } from "./dayMarks";
+import type { DayRow } from "./dayRows";
 import type { DayDifferences } from "./differences";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 import { spreadOf } from "./spread";
@@ -68,6 +69,9 @@ interface ChartedForecasts extends CashLevels {
   /** Days with a name, such as today or the day a forecast was made: a thin
    *  upright line with its name at the top. */
   dayMarks?: readonly DayMark[];
+  /** Rows for the hover card on some days, under the lines, such as a difference
+   *  and its reason: "Truck repair  −$12,500". */
+  dayRows?: readonly DayRow[];
   /** The scenario to light, such as the one whose card is under the pointer
    *  (`OutcomeCards`' `onHover`). One that is not drawn changes nothing. */
   litId?: string | null;
@@ -77,6 +81,7 @@ interface ChartedForecasts extends CashLevels {
 }
 
 const NO_MARKS: readonly DayMark[] = [];
+const NO_ROWS: readonly DayRow[] = [];
 
 const ChartWithoutFilmstrip = createCashflowChartCard({
   title: "Cash Flow",
@@ -173,6 +178,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
           unselected={drawn().unselected}
           levels={levelsOf(props)}
           marks={props.dayMarks ?? NO_MARKS}
+          rows={props.dayRows ?? NO_ROWS}
           under={hasDifferences() ? "card" : "chart"}
           names={names}
         />

@@ -24,6 +24,7 @@ import {
   rangeOn,
 } from "./comparedLines";
 import { type DayMark, type LineY, placeMarks } from "./dayMarks";
+import { type DayRow, rowsOn } from "./dayRows";
 import { hoverRows, panelRows } from "./hoverRows";
 import type { CashLevel } from "./levels";
 import { wholeRange } from "./readings";
@@ -34,6 +35,7 @@ import { type WidestRow, widestRow } from "./widestRow";
 const NO_WIDTH: WidestRow = {
   names: [],
   amount: "",
+  extra: [],
   range: null,
 };
 
@@ -77,6 +79,8 @@ export interface CompareReadoutProps {
   unselected: readonly DrawnLine[];
   levels: readonly CashLevel[];
   marks: readonly DayMark[];
+  /** What the page adds to the hover card on some days. */
+  rows: readonly DayRow[];
   /** What the panel of a narrow chart goes under. */
   under: PanelUnder;
   /** How the chart names its lines. With `panel`, a panel under the chart lists
@@ -86,13 +90,16 @@ export interface CompareReadoutProps {
 
 export const CompareReadout: Component<CompareReadoutProps> = (props) => {
   const whole = createMemo(() => wholeRange(props.shown));
-  const widest = createMemo(() => widestRow(props.selected));
+  const widest = createMemo(() => widestRow(props.selected, props.rows));
   const dayText = (i: number): string => {
     const day = props.days[i];
     return day ? isoDay(day.start) : "";
   };
   // The day under the pointer, on this chart or on the strip under it.
   const hovered = createMemo(() => props.ctx.liveReadoutIndex());
+  const extra = createMemo(() =>
+    rowsOn(props.rows, props.days[hovered() ?? -1]),
+  );
   return (
     <Show when={props.days.length > 0 && props.ctx.yToPlot}>
       {(yOf) => {
@@ -138,6 +145,7 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
                   <CashHoverCard
                     day={dayText(hovered() ?? 0)}
                     rows={panelRows(props, hovered() ?? 0)}
+                    extra={extra()}
                     // With too little room the first rows stay: the selected.
                     room={{
                       heightPx: heightPx(),
@@ -158,12 +166,13 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
                   when={
                     props.names !== "panel" &&
                     hovered() !== null &&
-                    props.selected.length > 0
+                    (props.selected.length > 0 || extra().length > 0)
                   }
                 >
                   <CashHoverCard
                     day={dayText(hovered() ?? 0)}
                     rows={hoverRows(props.selected, hovered() ?? 0)}
+                    extra={extra()}
                     room={{
                       // Clear of the day chip under the plot.
                       heightPx: props.ctx.plotBottom - props.ctx.plotTop,
