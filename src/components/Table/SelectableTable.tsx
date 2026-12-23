@@ -284,6 +284,8 @@ export function SelectableTable<T extends TableRow>(
                           e.preventDefault();
                           toggleRow(row, rowIndex(), e.shiftKey);
                         }}
+                        // The press above has set the box. The click that follows would flip it back.
+                        onClick={(e) => e.preventDefault()}
                       >
                         <input
                           type="checkbox"

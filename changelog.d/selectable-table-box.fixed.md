@@ -1,0 +1,1 @@
+- **`SelectableTable`:** a click on a row's checkbox left the box showing the opposite of the selection. It now shows what is selected.
