@@ -166,6 +166,10 @@ export interface CashflowBalanceSeries {
    * picks which layer they sort into.
    */
   layer?: "under" | "over";
+  /** The line this one belongs to, such as a range edge to its centre line, in
+   *  the emphasis vocabulary: `primary` or `series:<id>`. While that line is
+   *  emphasised, this one and its band do not step back. */
+  partOf?: string;
   /** When set, shade the variance between this series and a baseline line,
    *  green where this series is higher and red where lower. */
   fill?: CashflowSeriesFill;

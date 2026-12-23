@@ -194,6 +194,15 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   const emphasisClass = (block: string, id: string | null): string =>
     emphasisClassName(block, emphasisId(), id);
 
+  /** The same for a series, which keeps its strength with the line it is part of. */
+  const seriesEmphasisClass = (
+    block: string,
+    s: Pick<CashflowBalanceSeries, "id" | "partOf">,
+  ): string =>
+    s.partOf !== undefined && s.partOf === emphasisId()
+      ? ""
+      : emphasisClass(block, `series:${s.id}`);
+
   // ── Label colour, read back from the drawn line ──────────────────────
   // A label names one line, so it reads best in that line's own colour. The
   // colour comes from the consumer's own CSS class, and every consumer states
@@ -396,6 +405,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     const extraSeries = map(
       (s: CashflowBalanceSeries) => ({
         id: s.id,
+        partOf: s.partOf,
         class: s.class,
         tone: s.tone,
         color: s.color,
@@ -420,9 +430,9 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
               <polyline
                 class={`sui-cashflow-scrub-chart__line sui-cashflow-scrub-chart__line--series${
                   series.class ? ` ${series.class}` : ""
-                }${emphasisClass(
+                }${seriesEmphasisClass(
                   "sui-cashflow-scrub-chart__line",
-                  `series:${series.id}`,
+                  series,
                 )}`}
                 // The colour effect reads this line's stroke back through
                 // this attribute, and gives it to the series label. It reads
@@ -553,15 +563,15 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                   reference={reference}
                   positiveClass={`sui-cashflow-scrub-chart__band sui-cashflow-scrub-chart__band--positive${
                     fill.positiveClass ? ` ${fill.positiveClass}` : ""
-                  }${emphasisClass(
+                  }${seriesEmphasisClass(
                     "sui-cashflow-scrub-chart__band",
-                    `series:${s.id}`,
+                    s,
                   )}`}
                   negativeClass={`sui-cashflow-scrub-chart__band sui-cashflow-scrub-chart__band--negative${
                     fill.negativeClass ? ` ${fill.negativeClass}` : ""
-                  }${emphasisClass(
+                  }${seriesEmphasisClass(
                     "sui-cashflow-scrub-chart__band",
-                    `series:${s.id}`,
+                    s,
                   )}`}
                   positiveFill={bandFillsOf(fill.tone, hatchId, s.color).positive}
                   negativeFill={bandFillsOf(fill.tone, hatchId, s.color).negative}

@@ -99,10 +99,13 @@ const rangeSeries = (drawn: DrawnLine): readonly CashflowBalanceSeries[] => {
   const { id, color } = drawn.line;
   const low = (_: unknown, i: number) => rangeOn(drawn, i)?.low ?? null;
   const high = (_: unknown, i: number) => rangeOn(drawn, i)?.high ?? null;
+  // `one` leads with the chart's own line, so the range is part of that line.
+  const partOf = "primary";
   return [
-    { id: `${id}:low`, tone: "edge", color, balanceCents: low },
+    { id: `${id}:low`, partOf, tone: "edge", color, balanceCents: low },
     {
       id: `${id}:high`,
+      partOf,
       tone: "edge",
       color,
       balanceCents: high,

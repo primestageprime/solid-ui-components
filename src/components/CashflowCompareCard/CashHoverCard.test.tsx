@@ -68,6 +68,42 @@ describe("a row with a range", () => {
   });
 });
 
+describe("a pointer on the name of a line", () => {
+  it("keeps that line's range at full strength, and fades the others", () => {
+    const ranged = {
+      ...A,
+      rangeCents: DAYS.map(() => ({ low: 0, high: 2_000_000 })),
+    };
+    // The chart emphasises only a line that paints, and jsdom resolves no token.
+    const { container } = render(() => (
+      <>
+        <style>{".sui-cashflow-scrub-chart__line { stroke: rgb(1, 2, 3); }"}</style>
+        <CashflowCompareCard
+          days={DAYS}
+          shown={{ kind: "one", line: ranged, others: [B] }}
+        />
+      </>
+    ));
+    const name = [
+      ...container.querySelectorAll(".sui-cashflow-scrub-chart__label-group"),
+    ].find((g) => g.textContent === "Plan a");
+    if (!name) throw new Error("no name on the line");
+    name.dispatchEvent(new MouseEvent("pointerenter"));
+    const faded = (id: string) =>
+      container
+        .querySelector(`[data-series-id="${id}"]`)
+        ?.classList.contains("sui-cashflow-scrub-chart__line--muted");
+    expect([faded("a:low"), faded("a:high"), faded("b")]).toEqual([
+      false,
+      false,
+      true,
+    ]);
+    expect(
+      container.querySelector(".sui-cashflow-scrub-chart__band--muted"),
+    ).toBeNull();
+  });
+});
+
 describe("the hover card on CashflowCompareCard", () => {
   it("is not there until the pointer is on the chart", () => {
     const { container } = render(() => (
