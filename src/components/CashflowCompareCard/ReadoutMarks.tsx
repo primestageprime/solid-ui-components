@@ -9,7 +9,6 @@
 // the hover card, and `placeReadout.ts` places them, so none covers another.
 // ============================================
 import {
-  type Component,
   type JSX,
   For,
   Show,
@@ -18,11 +17,11 @@ import {
   createMemo,
   createSignal,
   onCleanup,
-  splitProps,
 } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { type PlotBox, placeCard, placeLabels } from "./placeReadout";
+import { Placed } from "./Placed";
 import { crispMiddle } from "./crispLine";
 import type { Readout, ReadoutLabel, Span } from "./readout";
 import "./ReadoutMarks.css";
@@ -47,18 +46,6 @@ const crispDrop = (x: number): number =>
   crispSpan(x) - (SPAN_WIDTH - RULE_WIDTH) / 2;
 const crispRule = (y: number): number =>
   crispMiddle(y, RULE_WIDTH, window.devicePixelRatio);
-
-/** A box at a point that the data gives. `ReadoutMarks.css` says which point of
- *  the box is there. */
-const Placed: Component<
-  Omit<JSX.HTMLAttributes<HTMLDivElement>, "style"> & {
-    x: number;
-    y: number;
-  }
-> = (props) => {
-  const [at, rest] = splitProps(props, ["x", "y"]);
-  return <div {...rest} style={{ left: `${at.x}px`, top: `${at.y}px` }} />;
-};
 
 export function ReadoutMarks(props: ReadoutMarksProps) {
   let labelsEl: HTMLDivElement | undefined;

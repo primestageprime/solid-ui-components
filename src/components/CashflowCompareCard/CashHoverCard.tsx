@@ -24,19 +24,12 @@ import {
   createSignal,
   onMount,
 } from "solid-js";
-import { fmtBalanceDollars } from "../CashflowScrubChart/helpers";
-import {
-  Column,
-  EndClusterRow,
-  SpreadRow,
-  TightStack,
-  WidthKeeperBox,
-} from "../Layout";
-import { Legend } from "../Legend";
-import { CompactMonoValue, NoWrapFigureSublabel } from "../Text";
+import { Column, TightStack, WidthKeeperBox } from "../Layout";
+import { NoWrapFigureSublabel } from "../Text";
+import { CashRow, NameAndAmount, RangeLine } from "./CashRow";
 import { type CardSizes, fitRows } from "./fitRows";
 import type { HoverRow } from "./hoverRows";
-import { type WidestRow, rangeText } from "./widestRow";
+import type { WidestRow } from "./widestRow";
 
 /** The room the card has, and the pointer beside it. All y values are px from
  *  the chart's top. */
@@ -58,31 +51,6 @@ export interface CashHoverCardProps {
   room: CardRoom;
   widest: WidestRow;
 }
-
-const NameAndAmount: Component<{
-  name: string;
-  amount: string;
-  stroke?: HoverRow["stroke"];
-}> = (props) => (
-  <SpreadRow>
-    <Legend
-      items={[
-        {
-          label: props.name,
-          color: props.stroke?.stroke ?? "transparent",
-          line: { dash: props.stroke?.["stroke-dasharray"] },
-        },
-      ]}
-    />
-    <CompactMonoValue>{props.amount}</CompactMonoValue>
-  </SpreadRow>
-);
-
-const RangeLine: Component<{ text: string }> = (props) => (
-  <EndClusterRow>
-    <NoWrapFigureSublabel>{props.text}</NoWrapFigureSublabel>
-  </EndClusterRow>
-);
 
 /** Read before the card is measured, and where nothing has a size (jsdom). */
 const TYPICAL: CardSizes = { framePx: 18, textPx: 16, rowPx: 20, gapPx: 4 };
@@ -120,27 +88,7 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => {
         <Column data-hover-day>
           <NoWrapFigureSublabel>{props.day}</NoWrapFigureSublabel>
         </Column>
-        <For each={fitted().rows}>
-          {(row) => (
-            <Column data-hover-row={row.id}>
-              <NameAndAmount
-                name={row.name}
-                amount={fmtBalanceDollars(row.balanceCents)}
-                stroke={row.stroke}
-              />
-              <Show when={row.rangeCents}>
-                {(range) => (
-                  <RangeLine
-                    text={rangeText(
-                      fmtBalanceDollars(range().low),
-                      fmtBalanceDollars(range().high),
-                    )}
-                  />
-                )}
-              </Show>
-            </Column>
-          )}
-        </For>
+        <For each={fitted().rows}>{(row) => <CashRow row={row} />}</For>
         <Show when={fitted().more > 0}>
           <NoWrapFigureSublabel>{`and ${fitted().more} more`}</NoWrapFigureSublabel>
         </Show>

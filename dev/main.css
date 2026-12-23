@@ -3441,3 +3441,9 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 460px;
   padding: 16px;
 }
+.cashflow-compare-card-demo--medium {
+  width: 592px;
+}
+.cashflow-compare-card-demo--narrow {
+  width: 422px;
+}

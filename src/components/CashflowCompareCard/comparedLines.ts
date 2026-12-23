@@ -83,6 +83,8 @@ export interface DrawnComparison {
   readonly beside: readonly CashflowBalanceSeries[];
   /** The selected lines, in the order that the hover card lists them. */
   readonly selected: readonly DrawnLine[];
+  /** The lines that are drawn and not selected. */
+  readonly unselected: readonly DrawnLine[];
   /** The names of the lines that are not drawn. */
   readonly hiddenNames: readonly string[];
   /** Changes when other lines are on the chart, and not when their data does. */
@@ -158,6 +160,7 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
         main: greyLine(first),
         beside: map(seriesOf, map(greyLine, rest)),
         selected: [],
+        unselected: map(greyLine, shown.lines),
         hiddenNames: [],
         key: keyOf("none", shown.lines),
       };
@@ -176,6 +179,7 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
           ...map(seriesOf, map(greyLine, shown.others)),
         ],
         selected: [main],
+        unselected: map(greyLine, shown.others),
         hiddenNames: [],
         key: keyOf("one", [shown.line, ...shown.others]),
       };
@@ -198,6 +202,7 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
           },
         ],
         selected: [lead, main],
+        unselected: [],
         hiddenNames: namesOf(shown.others ?? []),
         key: keyOf("pair", [shown.primary, shown.secondary]),
       };
@@ -212,6 +217,7 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
         main,
         beside: map(seriesOf, beside),
         selected: [main, ...beside],
+        unselected: [],
         hiddenNames: namesOf(shown.others),
         key: keyOf("many", shown.lines),
       };

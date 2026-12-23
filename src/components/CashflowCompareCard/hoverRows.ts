@@ -37,6 +37,15 @@ const lineRow =
         };
   };
 
+const rowsOf = (
+  lines: readonly DrawnLine[],
+  day: number,
+): readonly HoverRow[] =>
+  filter((row): row is HoverRow => row !== null, map(lineRow(day), lines));
+
+const mostCashFirst = (rows: readonly HoverRow[]): readonly HoverRow[] =>
+  sortBy((row: HoverRow) => -row.balanceCents, rows);
+
 /** A row for each selected line that has a balance on `day`. Three or more are
  *  in order of balance, the highest first. A pair keeps the order it has: the
  *  solid line, then the dashed one. */
@@ -44,11 +53,19 @@ export const hoverRows = (
   selected: readonly DrawnLine[],
   day: number,
 ): readonly HoverRow[] => {
-  const rows = filter(
-    (row): row is HoverRow => row !== null,
-    map(lineRow(day), selected),
-  );
-  return selected.length > 2
-    ? sortBy((row: HoverRow) => -row.balanceCents, rows)
-    : rows;
+  const rows = rowsOf(selected, day);
+  return selected.length > 2 ? mostCashFirst(rows) : rows;
 };
+
+/** A row for every line that is drawn: the selected ones as in `hoverRows`,
+ *  then the others, the highest balance first. */
+export const panelRows = (
+  drawn: {
+    readonly selected: readonly DrawnLine[];
+    readonly unselected: readonly DrawnLine[];
+  },
+  day: number,
+): readonly HoverRow[] => [
+  ...hoverRows(drawn.selected, day),
+  ...mostCashFirst(rowsOf(drawn.unselected, day)),
+];

@@ -96,12 +96,15 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       gutterNames={drawn().hiddenNames}
       // A reading compares every line, so a pointer near one fades no other.
       emphasis="none"
-      renderReadout={(ctx) => (
+      namesByWidth
+      renderReadout={(ctx, names) => (
         <CompareReadout
           ctx={ctx}
           days={props.days}
           shown={props.shown}
           selected={drawn().selected}
+          unselected={drawn().unselected}
+          names={names}
         />
       )}
     />
