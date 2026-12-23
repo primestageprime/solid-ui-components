@@ -28,7 +28,7 @@ import type { CashflowCell } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
-import { type ComparedLines, chartLineId, drawComparison } from "./comparedLines";
+import { type ComparedLines, chartLineId, drawComparison, scenarioOf } from "./comparedLines";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 
 export interface CashflowCompareCardProps extends CashLevels {
@@ -38,6 +38,9 @@ export interface CashflowCompareCardProps extends CashLevels {
   /** The scenario to light, such as the one whose card is under the pointer
    *  (`OutcomeCards`' `onHover`). One that is not drawn changes nothing. */
   litId?: string | null;
+  /** The scenario whose name the reader points at, and null on leaving it. Pass
+   *  it to `OutcomeCards`' `litId`, to light that scenario's card. */
+  onLit?: (id: string | null) => void;
   /** A panel under the chart in the same card, such as the `OutcomeCards` that
    *  choose the lines. It takes the height it needs, and the chart takes the
    *  rest. Full screen shows both. */
@@ -102,6 +105,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       // pointer on a name asks which line it is, and lights that line.
       emphasizeByNameOnly
       emphasis={chartLineId(drawn(), props.litId)}
+      onEmphasis={(id) => props.onLit?.(scenarioOf(drawn(), id))}
       namesByWidth
       renderReadout={(ctx, names) => (
         <CompareReadout

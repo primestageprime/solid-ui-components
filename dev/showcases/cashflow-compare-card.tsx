@@ -110,6 +110,7 @@ const Selecting: Component<{
               days={DAYS}
               shown={lines()}
               litId={lit()}
+              onLit={setLit}
               floorCents={FLOOR_CENTS}
             />
           )}
@@ -123,6 +124,7 @@ const Selecting: Component<{
         }))}
         onPress={(id) => setSelected((ids) => toggleSelected(ids, id))}
         onHover={setLit}
+        litId={lit()}
       />
     </div>
   );

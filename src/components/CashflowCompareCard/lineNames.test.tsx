@@ -246,3 +246,26 @@ describe("litId", () => {
     expect(container.querySelector('[class*="--muted"]')).toBeNull();
   });
 });
+
+describe("onLit", () => {
+  it("tells the page which scenario's name is under the pointer, and none for a level", async () => {
+    const said: (string | null)[] = [];
+    const { container } = render(() => (
+      <CashflowCompareCard
+        days={DAYS}
+        shown={{ kind: "none", lines: [line("low", 100_000), line("top", 300_000)] }}
+        floorCents={50_000}
+        onLit={(id) => said.push(id)}
+      />
+    ));
+    await sizer.resize(frameOf(container), { width: 1200, height: 300 });
+    for (const text of ["Scenario low", "Scenario top", "Cash floor"]) {
+      const name = [
+        ...container.querySelectorAll(".sui-cashflow-scrub-chart__label-group"),
+      ].find((g) => g.textContent === text);
+      name?.dispatchEvent(new MouseEvent("pointerenter"));
+      name?.dispatchEvent(new MouseEvent("pointerleave"));
+    }
+    expect(said).toEqual(["low", null, "top", null, null, null]);
+  });
+});
