@@ -2,7 +2,7 @@
 export { createAlertBox } from "./AlertBox";
 export type { AlertBoxDataProps, AlertBoxVariant } from "./AlertBox";
 export { createEmptyState } from "./EmptyState";
-export type { EmptyStateDataProps } from "./EmptyState";
+export type { EmptyStateAction, EmptyStateDataProps } from "./EmptyState";
 export * from "./variants";
 // InlineChartErrorOverlay has no design-config props — re-exported as-is.
 export { InlineChartErrorOverlay } from "./InlineChartErrorOverlay";
