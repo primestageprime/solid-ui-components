@@ -94,7 +94,8 @@ const isoDayFormat = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
   timeZone: "UTC",
 });
-const isoDay = (d: Date): string => isoDayFormat.format(d);
+/** A day as `YYYY-MM-DD`, in UTC. */
+export const isoDay = (d: Date): string => isoDayFormat.format(d);
 
 /** Both days in full, as numbers: "2026-12-22 – 2027-12-21". One day is one
  *  date. Every range of two days has the same length. */

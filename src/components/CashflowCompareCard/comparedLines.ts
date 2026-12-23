@@ -1,10 +1,7 @@
 // comparedLines — which line leads, which lines are beside it, and where the
 // gap is shaded, from what the reader has chosen. Pure: the card draws it.
 import { join, map } from "../../fn";
-import type {
-  CashflowBalanceSeries,
-  CashflowLineTone,
-} from "../CashflowScrubChart";
+import type { CashflowBalanceSeries } from "../CashflowScrubChart";
 
 /** One forecast's line. */
 export interface ForecastLine {
@@ -36,13 +33,21 @@ export type ComparedLines =
       readonly secondary: ForecastLine;
     };
 
+/** A line and how the chart draws it. The chart and the hover card both read
+ *  this one record, so a row can't disagree with its line. */
+export interface DrawnLine {
+  readonly line: ForecastLine;
+  readonly tone: "focus" | "context";
+}
+
 /** The chart's own line, and the lines beside it. */
 export interface DrawnComparison {
   /** What is compared, for the card's title. */
   readonly subject: string;
-  readonly main: ForecastLine;
-  readonly mainTone: CashflowLineTone;
-  readonly beside: CashflowBalanceSeries[];
+  readonly main: DrawnLine;
+  readonly beside: readonly CashflowBalanceSeries[];
+  /** Every line on the chart, the one that leads first. */
+  readonly lines: readonly DrawnLine[];
   /** Changes when other lines are on the chart, and not when their data does. */
   readonly key: string;
 }
@@ -51,15 +56,17 @@ export interface DrawnComparison {
 export const balanceOn = (line: ForecastLine, i: number): number | null =>
   line.balancesCents[i] ?? null;
 
-const seriesOf =
-  (tone: CashflowLineTone) =>
-  (line: ForecastLine): CashflowBalanceSeries => ({
-    id: line.id,
-    label: line.name,
-    labelPlacement: "right",
-    tone,
-    balanceCents: (_, i) => balanceOn(line, i),
-  });
+const drawnAs =
+  (tone: DrawnLine["tone"]) =>
+  (line: ForecastLine): DrawnLine => ({ line, tone });
+
+const seriesOf = ({ line, tone }: DrawnLine): CashflowBalanceSeries => ({
+  id: line.id,
+  label: line.name,
+  labelPlacement: "right",
+  tone,
+  balanceCents: (_, i) => balanceOn(line, i),
+});
 
 const keyOf = (kind: string, lines: readonly ForecastLine[]): string =>
   join("|", [kind, ...map((line: ForecastLine) => line.id, lines)]);
@@ -67,40 +74,48 @@ const keyOf = (kind: string, lines: readonly ForecastLine[]): string =>
 export const drawComparison = (shown: ComparedLines): DrawnComparison => {
   switch (shown.kind) {
     case "all": {
-      const [main, ...rest] = shown.lines;
+      const [first, ...rest] = shown.lines;
+      const main = drawnAs("focus")(first);
+      const others = map(drawnAs("focus"), rest);
       return {
         subject: "All pinned",
         main,
-        mainTone: "focus",
-        beside: map(seriesOf("focus"), rest),
+        beside: map(seriesOf, others),
+        lines: [main, ...others],
         key: keyOf("all", shown.lines),
       };
     }
-    case "one":
+    case "one": {
+      const main = drawnAs("focus")(shown.line);
+      const others = map(drawnAs("context"), shown.others);
       return {
         subject: shown.line.name,
-        main: shown.line,
-        mainTone: "focus",
-        beside: map(seriesOf("context"), shown.others),
+        main,
+        beside: map(seriesOf, others),
+        lines: [main, ...others],
         key: keyOf("one", [shown.line, ...shown.others]),
       };
-    case "pair":
+    }
+    case "pair": {
       // A band is green where its series is above the chart's own line, so the
       // primary is that line and the secondary is the series.
+      const main = drawnAs("context")(shown.primary);
+      const lead = drawnAs("focus")(shown.secondary);
       return {
         subject: `${shown.secondary.name} against ${shown.primary.name}`,
-        main: shown.primary,
-        mainTone: "context",
+        main,
         beside: [
           {
-            ...seriesOf("focus")(shown.secondary),
+            ...seriesOf(lead),
             fill: {
               tone: "gap",
               baseline: (_, i) => balanceOn(shown.primary, i),
             },
           },
         ],
+        lines: [lead, main],
         key: keyOf("pair", [shown.primary, shown.secondary]),
       };
+    }
   }
 };

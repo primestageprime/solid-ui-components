@@ -22,7 +22,7 @@ const [A, B, C] = [line("a", 1000), line("b", 2000), line("c", 3000)];
 describe("drawComparison", () => {
   it("draws every line alike when nothing is chosen", () => {
     const drawn = drawComparison({ kind: "all", lines: [A, B, C] });
-    expect([drawn.mainTone, ...drawn.beside.map((s) => s.tone)]).toEqual([
+    expect([drawn.main.tone, ...drawn.beside.map((s) => s.tone)]).toEqual([
       "focus",
       "focus",
       "focus",
@@ -31,13 +31,13 @@ describe("drawComparison", () => {
 
   it("puts one line in front of the others", () => {
     const drawn = drawComparison({ kind: "one", line: B, others: [A, C] });
-    expect(drawn.main.id).toBe("b");
+    expect(drawn.main.line.id).toBe("b");
     expect(drawn.beside.map((s) => s.tone)).toEqual(["context", "context"]);
   });
 
   it("measures the secondary against the primary", () => {
     const drawn = drawComparison({ kind: "pair", primary: A, secondary: B });
-    expect(drawn.main.id).toBe("a");
+    expect(drawn.main.line.id).toBe("a");
     expect(drawn.beside).toMatchObject([
       { id: "b", tone: "focus", fill: { tone: "gap" } },
     ]);

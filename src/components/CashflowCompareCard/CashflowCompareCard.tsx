@@ -9,6 +9,10 @@
 // primary. The card decides each line's tone, shades the gap and names what is
 // compared in its title, so a page sets no fill, no tone, no title and no class. `comparedLines.ts` holds that rule.
 //
+// A hover shows the day, each line's balance and each level (`hoverRows.ts`).
+// The rows come from the records that the lines are drawn from, so the page
+// passes no tooltip.
+//
 // It has no filmstrip: a day's own flow is not what is compared. The y-axis
 // fits the lines and the floor, not zero, so the gap between two lines shows.
 // It fits again when other lines come onto the chart.
@@ -21,7 +25,9 @@ import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
+import { CashHoverCard } from "./CashHoverCard";
 import { type ComparedLines, drawComparison } from "./comparedLines";
+import { hoverRows } from "./hoverRows";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 
 export interface CashflowCompareCardProps extends CashLevels {
@@ -48,7 +54,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
 ) => {
   const drawn = createMemo(() => drawComparison(props.shown));
   const cells = createMemo((): CashflowCell[] => {
-    const line = drawn().main.balancesCents;
+    const line = drawn().main.line.balancesCents;
     const on = (i: number) => line[i] ?? 0;
     return map(
       (day: Cell, i: number) => ({
@@ -63,7 +69,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   // these, so it stops there too, and does not fall to $0.
   const mainCells = createMemo(() => {
     const all = cells();
-    return all.slice(0, drawn().main.balancesCents.length);
+    return all.slice(0, drawn().main.line.balancesCents.length);
   });
   const levels = createMemo(() => levelsOf(props));
   const series = createMemo(() => [
@@ -83,9 +89,15 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       cells={cells()}
       balanceLineCells={mainCells()}
       balanceSeries={series()}
-      lineTone={drawn().mainTone}
-      lineLabel={drawn().main.name}
+      lineTone={drawn().main.tone}
+      lineLabel={drawn().main.line.name}
       lineLabelPlacement="right"
+      renderHoverTooltip={(day, i) => (
+        <CashHoverCard
+          day={day.start}
+          rows={hoverRows(drawn().lines, levels(), i)}
+        />
+      )}
     />
   );
 };
