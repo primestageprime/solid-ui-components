@@ -28,13 +28,16 @@ import type { CashflowCell } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
-import { type ComparedLines, drawComparison } from "./comparedLines";
+import { type ComparedLines, chartLineId, drawComparison } from "./comparedLines";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 
 export interface CashflowCompareCardProps extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
   days: readonly Cell[];
   shown: ComparedLines;
+  /** The scenario to light, such as the one whose card is under the pointer
+   *  (`OutcomeCards`' `onHover`). One that is not drawn changes nothing. */
+  litId?: string | null;
   /** A panel under the chart in the same card, such as the `OutcomeCards` that
    *  choose the lines. It takes the height it needs, and the chart takes the
    *  rest. Full screen shows both. */
@@ -94,8 +97,11 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       lineLabel={drawn().main.line.name}
       lineLabelPlacement="right"
       gutterNames={drawn().hiddenNames}
-      // A reading compares every line, so a pointer near one fades no other.
-      emphasis="none"
+      lineLitColor={drawn().main.litColor}
+      // A reading compares every line, so a pointer near one fades no other. A
+      // pointer on a name asks which line it is, and lights that line.
+      emphasizeByNameOnly
+      emphasis={chartLineId(drawn(), props.litId)}
       namesByWidth
       renderReadout={(ctx, names) => (
         <CompareReadout

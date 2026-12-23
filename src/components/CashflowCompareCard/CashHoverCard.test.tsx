@@ -170,24 +170,4 @@ describe("the reading on CashflowCompareCard", () => {
     expect(root.querySelectorAll(".sui-readout__span")).toHaveLength(1);
     expect(root.querySelectorAll(".sui-readout__rule--drop")).toHaveLength(1);
   });
-
-  it("fades no line for a pointer on a name", () => {
-    // The chart emphasises only a line that paints, and jsdom resolves no token.
-    const { container } = render(() => (
-      <>
-        <style>
-          {".sui-cashflow-scrub-chart__line { stroke: rgb(1, 2, 3); }"}
-        </style>
-        <CashflowCompareCard days={DAYS} shown={ONE} />
-      </>
-    ));
-    const name = [
-      ...container.querySelectorAll(".sui-cashflow-scrub-chart__label-group"),
-    ].find((g) => g.textContent === "Plan a");
-    if (!name) throw new Error("no name on the line");
-    name.dispatchEvent(new MouseEvent("pointerenter"));
-    expect(
-      container.querySelector(".sui-cashflow-scrub-chart__line--muted"),
-    ).toBeNull();
-  });
 });

@@ -1,6 +1,6 @@
 // comparedLines — which line leads, which lines are beside it, and where the
 // gap is shaded, from what the reader has chosen. Pure: the card draws it.
-import { join, map } from "../../fn";
+import { join, map, some } from "../../fn";
 import type { CashflowBalanceSeries } from "../CashflowScrubChart";
 
 /** The low (P10) and the high (P90) of one day, in whole cents. */
@@ -73,6 +73,8 @@ export interface DrawnLine {
   readonly tone: "focus" | "context";
   /** Whether its range is drawn, on the days that have one. */
   readonly withRange: boolean;
+  /** Its colour while the reader points at its name. Set for a grey line. */
+  readonly litColor?: string;
 }
 
 /** The chart's own line, and the lines beside it. */
@@ -109,19 +111,23 @@ const drawnAs =
   (tone: DrawnLine["tone"]) =>
   (line: ForecastLine): DrawnLine => ({ line, tone, withRange: false });
 
-/** A line that is not selected: grey, whatever its own colour is. */
-const greyLine = (line: ForecastLine): DrawnLine =>
-  drawnAs("context")({ ...line, color: undefined });
+/** A line that is not selected: grey, whatever its own colour is. It takes that
+ *  colour while the reader points at its name. */
+const greyLine = (line: ForecastLine): DrawnLine => ({
+  ...drawnAs("context")({ ...line, color: undefined }),
+  litColor: line.color,
+});
 
 const namesOf = (lines: readonly ForecastLine[]): readonly string[] =>
   map((line: ForecastLine) => line.name, lines);
 
-const seriesOf = ({ line, tone }: DrawnLine): CashflowBalanceSeries => ({
+const seriesOf = ({ line, tone, litColor }: DrawnLine): CashflowBalanceSeries => ({
   id: line.id,
   label: line.name,
   labelPlacement: "right",
   tone,
   color: line.color,
+  litColor,
   balanceCents: (_, i) => balanceOn(line, i),
 });
 
@@ -148,6 +154,18 @@ const rangeSeries = (drawn: DrawnLine): readonly CashflowBalanceSeries[] => {
 
 const keyOf = (kind: string, lines: readonly ForecastLine[]): string =>
   join("|", [kind, ...map((line: ForecastLine) => line.id, lines)]);
+
+/** The chart's own id for the scenario `id`, or null when it draws no line of
+ *  that scenario. */
+export const chartLineId = (
+  { main, beside }: Pick<DrawnComparison, "main" | "beside">,
+  id: string | null | undefined,
+): string | null => {
+  if (id === main.line.id) return "primary";
+  return some((s: CashflowBalanceSeries) => s.id === id, beside)
+    ? `series:${id}`
+    : null;
+};
 
 export const drawComparison = (shown: ComparedLines): DrawnComparison => {
   switch (shown.kind) {

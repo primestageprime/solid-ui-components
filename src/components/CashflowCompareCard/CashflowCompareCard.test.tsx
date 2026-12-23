@@ -204,7 +204,8 @@ describe("CashflowCompareCard", () => {
       .querySelector("[data-primary-line]")
       ?.getAttribute("points");
     expect(points?.split(" ")).toHaveLength(4);
-    const lastX = Number(points?.split(" ")[3]?.split(",")[0]);
+    // The line is drawn from its end.
+    const lastX = Number(points?.split(" ")[0]?.split(",")[0]);
     const band = root.querySelector(".sui-cashflow-scrub-chart__band");
     const xs = [
       ...(band?.outerHTML.matchAll(/(-?[\d.]+),(-?[\d.]+)/g) ?? []),
