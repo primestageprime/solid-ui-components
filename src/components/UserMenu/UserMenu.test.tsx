@@ -42,6 +42,12 @@ describe("userMenuItems", () => {
     ]);
     expect(userMenuItems([], false).map((i) => i.label)).toEqual(["Sign in"]);
   });
+  it("gives the pair its own heading only after a group of the caller's", () => {
+    const groups = (group?: string) =>
+      userMenuItems([{ id: "x", label: "X", group }], true).map((i) => i.group);
+    expect(groups("Dev")).toEqual(["Dev", "Account"]);
+    expect(groups()).toEqual([undefined, undefined]);
+  });
 });
 
 describe("UserMenu", () => {

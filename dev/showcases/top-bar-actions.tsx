@@ -119,6 +119,27 @@ export const TopBarActionsShowcase: Component = () => {
       </div>
 
       <div class="example-group">
+        <SectionTitle>Extra pages in the account menu</SectionTitle>
+        <MutedBody>The rows are links under their own heading. Sign out stays last.</MutedBody>
+        <Bar id="menu-pages">
+          <TopBarActions
+            user={USER}
+            mode="light"
+            menuPages={{
+              label: "Dev",
+              children: [
+                { href: "#/top-bar-actions", label: "Workshop" },
+                { href: "#/app-top-bar", label: "Import cases" },
+              ],
+            }}
+            currentPage="#/top-bar-actions"
+            onModeChange={changeMode}
+            {...events}
+          />
+        </Bar>
+      </div>
+
+      <div class="example-group">
         <SectionTitle>Light mode, then dark mode</SectionTitle>
         <MutedBody>
           The switch draws the mode that a click gives: a moon in light mode, a

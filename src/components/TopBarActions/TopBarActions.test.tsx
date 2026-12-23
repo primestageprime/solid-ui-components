@@ -70,6 +70,25 @@ describe("TopBarActions", () => {
     expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
   });
 
+  it("lists the menu pages as links under their heading, and Sign out last", () => {
+    setup({
+      menuPages: {
+        label: "Dev",
+        children: [
+          { href: "/workshop", label: "Workshop" },
+          { href: "/cases", label: "Cases" },
+        ],
+      },
+      currentPage: "/cases",
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
+    const rows = screen.getAllByRole("menuitem");
+    expect(rows.map((r) => r.textContent?.trim())).toEqual(["Workshop", "Cases", "Sign out"]);
+    expect(rows.map((r) => r.getAttribute("href"))).toEqual(["/workshop", "/cases", null]);
+    expect(rows.map((r) => r.getAttribute("aria-current"))).toEqual([null, "page", null]);
+    expect(screen.getByText("Dev")).toBeTruthy();
+  });
+
   it("shrink-wraps its buttons: no parent stretches or shrinks it", () => {
     const { container } = setup();
     const { width, height, flex, margin, padding } = (
