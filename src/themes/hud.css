@@ -892,8 +892,16 @@ body {
 }
 
 .sui-modal__close {
-  background: none;
-  border: 1px solid var(--sui-border);
+  /* Its `::after` is the tap area, so the button's own background draws the border
+     along the two 4px cuts. */
+  --sui-cut-line: var(--sui-border);
+  background:
+    linear-gradient(to bottom right, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px)) left top,
+    linear-gradient(to top left, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px)) right bottom;
+  background-origin: border-box;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--sui-cut-line);
   color: var(--sui-text-secondary);
   font-size: 18px;
   clip-path: polygon(
@@ -931,8 +939,8 @@ body {
 }
 
 .sui-modal__close:hover {
-  background: rgba(var(--sui-danger-rgb), 0.2);
-  border-color: var(--sui-danger);
+  --sui-cut-line: var(--sui-danger);
+  background-color: rgba(var(--sui-danger-rgb), 0.2);
   color: var(--sui-danger);
 }
 
