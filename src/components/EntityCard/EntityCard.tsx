@@ -24,9 +24,10 @@
 // here so call sites never hand-roll it. `onRemove` adds a ✕ at the end of the
 // top row, right of the status. It is faint until the card is hovered
 // (internal/style/rowDelete.css).
-import { Show, type JSX } from "solid-js";
-import type { DragSource } from "../../hooks/createDragTransfer";
+import { type JSX, Show, createMemo } from "solid-js";
+import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import "./EntityCard.css";
+import "../../internal/style/dropTarget.css";
 import "../../internal/style/rowDelete.css";
 
 export interface EntityCardProps {
@@ -52,10 +53,17 @@ export interface EntityCardProps {
   /** Lets the card be picked up: `drag.source(item, item.name)`, with `drag`
    *  from `createDragTransfer`. Give the drop's action a button too. */
   drag?: DragSource;
+  /** Lets the card take a drop: `drag.target({ takes, onDrop })`. While the
+   *  pointer carries something it takes, the card gets a line around it and
+   *  keeps its size. A card that refuses the load fades. */
+  drop?: DropTarget;
   class?: string;
 }
 
 export function EntityCard(props: EntityCardProps): JSX.Element {
+  // Held once: `drop={drag.target(…)}` makes a new target on each read, and a
+  // new target doesn't know that the pointer is over the old one.
+  const drop = createMemo(() => props.drop);
   const hasBottom = () =>
     props.timing !== undefined ||
     props.progress !== undefined ||
@@ -86,8 +94,14 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
       draggable={props.drag ? true : undefined}
       onDragStart={(e) => props.drag?.onDragStart(e)}
       onDragEnd={(e) => props.drag?.onDragEnd(e)}
+      data-drop={drop()?.state()}
+      onDragOver={(e) => drop()?.onDragOver(e)}
+      onDragLeave={(e) => drop()?.onDragLeave(e)}
+      onDrop={(e) => drop()?.onDrop(e)}
       onClick={() => props.onClick?.()}
       onKeyDown={(e) => {
+        // A button inside the card keeps its own keys.
+        if (e.target !== e.currentTarget) return;
         if (props.onClick && (e.key === "Enter" || e.key === " ")) {
           e.preventDefault();
           props.onClick();

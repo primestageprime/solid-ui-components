@@ -22,8 +22,8 @@
   background: rgba(var(--sui-accent-rgb), 0.08);
 }
 
-/* Others are chosen and this one isn't. */
-.sui-entity-card--muted {
+/* Others are chosen and this one isn't. Under a load it takes, it shows in full. */
+.sui-entity-card--muted:not([data-drop="over"]) {
   opacity: 0.5;
 }
 
@@ -32,6 +32,9 @@
   grid-column: 1;
   grid-row: 1;
   min-width: 0;
+  /* Room for the ring of a ScenarioGlyph, which the overflow would cut. */
+  margin-left: -2px;
+  padding-left: 2px;
   font-weight: 500;
   color: var(--sui-text-primary);
   overflow: hidden;

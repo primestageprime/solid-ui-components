@@ -111,9 +111,10 @@ const DragCards: Component = () => {
   });
   return (
     <ContentStack>
-      <SubsectionTitle>A card can be dragged</SubsectionTitle>
+      <SubsectionTitle>A card can be dragged, and can take a drop</SubsectionTitle>
       <TextSublabel>
-        Pass <code>drag</code> a source from <code>createDragTransfer</code>.
+        Pass <code>drag</code> a source and <code>drop</code> a target from
+        <code>createDragTransfer</code>.
         Drag a drill onto the last card to book it. A drill that is booked
         already is refused, and the last card fades.
       </TextSublabel>
@@ -128,17 +129,11 @@ const DragCards: Component = () => {
               />
             )}
           </For>
-          <div
-            data-drop={berth.state()}
-            onDragOver={berth.onDragOver}
-            onDragLeave={berth.onDragLeave}
-            onDrop={berth.onDrop}
-          >
-            <EntityCard
-              identifier="Booked for Monday"
-              detail={booked().join(", ") || "Nothing yet"}
-            />
-          </div>
+          <EntityCard
+            identifier="Booked for Monday"
+            detail={booked().join(", ") || "Nothing yet"}
+            drop={berth}
+          />
         </NarrowStack>
       </div>
     </ContentStack>

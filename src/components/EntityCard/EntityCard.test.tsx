@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { render, fireEvent } from "@solidjs/testing-library";
+import { render, fireEvent, waitFor } from "@solidjs/testing-library";
+import { createDragTransfer } from "../../hooks/createDragTransfer";
 import { EntityCard } from "./index";
 
 describe("EntityCard", () => {
@@ -83,6 +84,50 @@ describe("EntityCard", () => {
     fireEvent.dragEnd(drags);
     expect(onDragStart).toHaveBeenCalledTimes(1);
     expect(onDragEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes a drop, and marks itself only while the load is over it", async () => {
+    const onDrop = vi.fn();
+    const { container } = render(() => {
+      const drag = createDragTransfer<string>();
+      return (
+        <>
+          <EntityCard identifier="x" drag={drag.source("x", "x")} />
+          <EntityCard
+            identifier="y"
+            drop={drag.target({ takes: (load) => load === "x", onDrop })}
+          />
+        </>
+      );
+    });
+    const [source, target] = [...container.querySelectorAll(".sui-entity-card")];
+    const mark = () => target.getAttribute("data-drop");
+    expect(source.hasAttribute("data-drop")).toBe(false);
+    expect(mark()).toBe("idle");
+    fireEvent.dragStart(source);
+    await waitFor(() => expect(mark()).toBe("ready"));
+    fireEvent.dragOver(target);
+    expect(mark()).toBe("over");
+    fireEvent.dragLeave(target);
+    expect(mark()).toBe("ready");
+    fireEvent.dragOver(target);
+    fireEvent.drop(target);
+    expect(onDrop).toHaveBeenCalledWith("x");
+    expect(mark()).toBe("idle");
+  });
+
+  it("a button inside the card keeps its own keys", () => {
+    const onClick = vi.fn();
+    const { container } = render(() => (
+      <EntityCard
+        identifier="x"
+        status={<button type="button">Edit</button>}
+        onClick={onClick}
+      />
+    ));
+    const button = container.querySelector("button") as HTMLElement;
+    expect(fireEvent.keyDown(button, { key: "Enter" })).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
   });
 
   it("fades when muted, and still takes a click", () => {

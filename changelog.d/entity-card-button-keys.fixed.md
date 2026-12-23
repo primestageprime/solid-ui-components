@@ -1,0 +1,1 @@
+- `EntityCard`: Enter or Space on a button inside the card presses that button, and no longer the card.
