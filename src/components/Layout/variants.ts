@@ -1770,9 +1770,11 @@ export const SettingsStack: Component<StackDataProps> = createStack({
   style: { "font-size": "0.875rem" },
 });
 // SettingsPageStack — `SettingsSection`s one under the other, 24px apart: twice
-// the space between the lines inside one.
+// the space between the lines inside one. It fills a narrow window. In a wide
+// one it stops at 900px, at the start edge, so a row's control stays near its
+// label and a divider or a card is no longer than the rows.
 export const SettingsPageStack: Component<StackDataProps> = createStack({
-  style: { gap: "24px" },
+  style: { gap: "24px", width: "100%", "max-width": "900px" },
 });
 
 // ── PageStatus: a message in the middle of the region it is given ──────────
