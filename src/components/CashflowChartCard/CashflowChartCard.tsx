@@ -61,6 +61,9 @@ export interface CashflowChartCardOverrides {
   showGridlines: boolean;
   /** The filmstrip and its scrub gestures. */
   scrub: boolean;
+  /** Whether the y-axis always reaches zero (default). With `false`, the axis fits the
+   *  drawn lines alone, so lines that are close together stand further apart. */
+  zeroOnAxis?: boolean;
   /** The crosshair, and the tooltip `renderHoverTooltip` fills. */
   hover: boolean;
 }
@@ -70,6 +73,8 @@ export type CashflowChartCardDataProps = Omit<
   FixedAxisCashflowScrubChartDataProps,
   CardOwnedChartProps | keyof CashflowChartCardOverrides
 > & {
+  /** What is on the chart, after the title: "Cash Flow · Busy summer". */
+  subject?: string;
   /** The dataset on the chart (the scenario's id). A new id fits the y-axis to
    *  the new data; change it in the same batch as `cells`. */
   datasetId?: string;
@@ -82,15 +87,21 @@ export type CashflowChartCardProps = CashflowChartCardOverrides &
   CashflowChartCardDataProps;
 
 const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
-  const [card, chart] = splitProps(props, ["title", "datasetId", "lower"]);
+  const [card, chart] = splitProps(props, [
+    "title",
+    "subject",
+    "datasetId",
+    "lower",
+    "zeroOnAxis",
+  ]);
   // Held once: each read of the prop would build its panel again.
   const lower = createMemo(() => card.lower);
-  const fitCents = createMemo(() => cashflowFitCents(chart));
+  const fitCents = createMemo(() => cashflowFitCents(chart, card.zeroOnAxis));
   const y = createCentsYAxis(fitCents, () => card.datasetId);
   return (
     <>
       <StackedChartFrame
-        title={card.title}
+        title={card.subject ? `${card.title} · ${card.subject}` : card.title}
         lower={lower()}
         yAxis={{
           mode: y.axis.mode(),

@@ -37,6 +37,8 @@ export type ComparedLines =
 
 /** The chart's own line, and the lines beside it. */
 export interface DrawnComparison {
+  /** What is compared, for the card's title. */
+  readonly subject: string;
   readonly main: ForecastLine;
   readonly mainTone: CashflowLineTone;
   readonly beside: CashflowBalanceSeries[];
@@ -62,6 +64,7 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
     case "all": {
       const [main, ...rest] = shown.lines;
       return {
+        subject: "All pinned",
         main,
         mainTone: "focus",
         beside: map(seriesOf("focus"), rest),
@@ -70,6 +73,7 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
     }
     case "one":
       return {
+        subject: shown.line.name,
         main: shown.line,
         mainTone: "focus",
         beside: map(seriesOf("context"), shown.others),
@@ -79,6 +83,7 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
       // A band is green where its series is above the chart's own line, so the
       // primary is that line and the secondary is the series.
       return {
+        subject: `${shown.secondary.name} against ${shown.primary.name}`,
         main: shown.primary,
         mainTone: "context",
         beside: [
