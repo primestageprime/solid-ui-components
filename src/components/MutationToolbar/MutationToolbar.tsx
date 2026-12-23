@@ -13,7 +13,9 @@
 // THE CHIPS OR A SENTENCE, NEVER AN EMPTY BAR. With no changes there is nothing
 // to pick, and an empty segmented control is a control that cannot be
 // operated, so `emptyNote` takes its slot. It is a hint about a missing INPUT,
-// not `EmptyState`: the panel below still has content.
+// not `EmptyState`: the panel below still has content. On a phone the sentence has
+// its own line under the title and the buttons, and the bar grows to show it all
+// (`data-note-row`, Layout/phoneRow.css).
 //
 // AN ACTION IS OFFERED ONLY WHEN IT CAN ACT. Add, Reset and Save render only
 // when their callback is passed, because a screen that has no Save (the
@@ -242,10 +244,11 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
   });
   const addText = () => props.addLabel ?? labels().add;
   const resetText = () => props.resetLabel ?? labels().reset;
+  const noteShows = () => props.changes.length === 0 && Boolean(props.emptyNote);
   return (
-    <ChartTitleRow>
+    <ChartTitleRow data-note-row={noteShows() ? "" : undefined}>
       <TextTitle>{props.title}</TextTitle>
-      <Show when={props.changes.length > 0} fallback={<Show when={props.emptyNote}><NoteText>{props.emptyNote}</NoteText></Show>}>
+      <Show when={props.changes.length > 0} fallback={<Show when={props.emptyNote}><NoteText data-row-note="">{props.emptyNote}</NoteText></Show>}>
         <ChangeChips
           label={labels().chips}
           changes={props.changes}
