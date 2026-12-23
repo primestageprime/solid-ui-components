@@ -130,7 +130,7 @@ describe("AppTopBar", () => {
       },
     );
 
-  const setup = (width: number, switcher?: string) => {
+  const setup = (width: number, switcher?: string, beforeActions?: string) => {
     setBarWidth(width);
     const onModeChange = vi.fn();
     const onOpenSettings = vi.fn();
@@ -138,6 +138,7 @@ describe("AppTopBar", () => {
       <AppTopBar
         title="Brand"
         switcher={switcher}
+        beforeActions={beforeActions}
         actions={
           <TopBarActions
             notifications={{ items: [] }}
@@ -181,6 +182,20 @@ describe("AppTopBar", () => {
     setup(390);
     await waitFor(() => expect(buttons()).toHaveLength(2));
     expect(screen.getByText(/Brand/)).toBeTruthy();
+  });
+
+  it("moves who else is here into the account menu when narrow", async () => {
+    setup(390, "Acme", "Sam is here");
+    await waitFor(() => expect(screen.queryByText("Sam is here")).toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+    expect(screen.getAllByText("Sam is here")).toHaveLength(1);
+  });
+
+  it("shows who else is here once, in the bar, when it is not narrow", async () => {
+    setup(820, "Acme", "Sam is here");
+    await new Promise((done) => requestAnimationFrame(done));
+    fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+    expect(screen.getAllByText(/Sam is here/)).toHaveLength(1);
   });
 
   it("keeps every part in a bar that is not narrow", async () => {
