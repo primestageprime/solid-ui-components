@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
-import { TooltipIconButton } from "./TooltipIconButton";
+import { BarCountButton, RowDeleteButton, TooltipIconButton } from "./TooltipIconButton";
 
 describe("TooltipIconButton", () => {
   it("names the button with its label and draws no native title", () => {
@@ -28,5 +28,47 @@ describe("TooltipIconButton", () => {
     ));
     const button = getByRole("button", { name: "New" }) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
+  });
+});
+
+describe("RowDeleteButton", () => {
+  it("carries the shared delete mark, and deletes on a click", () => {
+    const onClick = vi.fn();
+    const { getByRole } = render(() => (
+      <RowDeleteButton label="Delete Rotor" onClick={onClick} />
+    ));
+    const button = getByRole("button", { name: "Delete Rotor" });
+    expect(button.classList.contains("sui-delete-mark")).toBe(true);
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("BarCountButton", () => {
+  const setup = (count: number, running?: boolean) => {
+    const { getByRole } = render(() => (
+      <BarCountButton icon="hourglass" label="Job Queue" count={count} running={running} onClick={() => {}} />
+    ));
+    const button = getByRole("button");
+    return { name: button.getAttribute("aria-label"), badge: button.querySelector(".sui-bar-badge") };
+  };
+  const pulses = (badge: Element | null) =>
+    badge?.classList.contains("sui-bar-badge--running");
+
+  it("says and draws the count, and pulses while work is running", () => {
+    const { name, badge } = setup(2, true);
+    expect(name).toBe("Job Queue (2 running)");
+    expect(badge?.textContent).toMatch(/2/);
+    expect(pulses(badge)).toBe(true);
+  });
+
+  it("does not pulse when nothing is running", () => {
+    const { name, badge } = setup(2);
+    expect(name).toBe("Job Queue (2)");
+    expect(pulses(badge)).toBe(false);
+  });
+
+  it("draws no badge for 0", () => {
+    expect(setup(0, true)).toEqual({ name: "Job Queue", badge: null });
   });
 });

@@ -1,0 +1,1 @@
+- `EntityCard` takes `muted`: the card fades while others are chosen and this one is not. It keeps its size and still takes a click.

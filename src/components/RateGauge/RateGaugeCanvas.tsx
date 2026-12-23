@@ -48,6 +48,7 @@ import {
   type Callout,
   type CalloutAlign,
   type CalloutMode,
+  type RingStyle,
   type CornerBlock,
   type CornerId,
   type CornerLabels,
@@ -128,6 +129,11 @@ export interface RateGaugeCanvasProps {
    * blocks instead. Never chosen here — see `calloutModeFor` in geometry.ts.
    */
   callouts?: CalloutMode;
+  /** `band` (default), or `thin` (one hairline pill, straight seams between zones). */
+  ring?: RingStyle;
+  /** Under `dial`: the scale's two ends in the caller's words, [bottom, top],
+   *  drawn by the ring's two ends. */
+  scaleLabels?: readonly [string, string];
   /** The corner blocks' strings, for sizing them (only read under `corners`). */
   cornerLabels?: CornerLabels;
   /** The lines one corner block carries, given the resolved geometry. */
@@ -227,6 +233,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
       labels: props.labels,
       box: scaledBox(box(), props.textScale),
       callouts: props.callouts,
+      ring: props.ring,
       cornerLabels: props.cornerLabels,
       align: props.align,
       alignLabels: props.alignLabels,
@@ -248,6 +255,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
     >
       <svg
         class="sui-rate-gauge__canvas"
+        data-ring={geometry().ring}
         viewBox={geometry().viewBox}
         aria-hidden="true"
       >
@@ -257,6 +265,28 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
         <For each={geometry().bands}>
           {(band) => <path class={bandClass(band)} d={band.path} />}
         </For>
+
+        {/* The scale's ends, by the ring's ends (dial mode only). */}
+        <Show when={geometry().calloutMode === "dial" ? props.scaleLabels : undefined}>
+          {(ends) => (
+            <>
+              <text
+                class="sui-rate-gauge__scale"
+                x={geometry().metrics.center.cx}
+                y={geometry().metrics.center.cy - geometry().metrics.ringOuter - 5}
+              >
+                {ends()[1]}
+              </text>
+              <text
+                class="sui-rate-gauge__scale"
+                x={geometry().metrics.center.cx}
+                y={geometry().metrics.center.cy + geometry().metrics.ringOuter + 13}
+              >
+                {ends()[0]}
+              </text>
+            </>
+          )}
+        </Show>
 
         {/* The delta as an AREA: the sector the two needles enclose, in the
             active tone at low alpha. Then the zero reference line. */}

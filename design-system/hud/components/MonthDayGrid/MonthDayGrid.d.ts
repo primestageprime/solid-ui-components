@@ -9,8 +9,12 @@ export interface MonthDayGridProps {
   hideWeeksBefore?: string;
   onDayClick?: (iso: string) => void;
   label?: string;
+  dimmed?: boolean;
 }
 export declare const MonthDayGrid: (props: MonthDayGridProps) => ReactElement;
 
 export type MondayMonthDayGridProps = MonthDayGridProps;
 export declare const MondayMonthDayGrid: (props: MondayMonthDayGridProps) => ReactElement;
+
+export type MonthHeatGridProps = MonthDayGridProps;
+export declare const MonthHeatGrid: (props: MonthHeatGridProps) => ReactElement;

@@ -13,6 +13,8 @@
 //                                         # freshness + usage-manifest (warn-only)
 //                                         # with --push-refs-stdin (the hook passes it): a push that updates
 //                                         # main is BLOCKED unless workmode holds a quality receipt for the commit
+//   node scripts/gate.mjs --staging-check --base <sha>   # used by scripts/push-staging.mjs: the staging push
+//                                         # tier for HEAD, before the push; a pass writes a receipt the hook accepts
 //   node scripts/gate.mjs --no-lock       # skip the machine-wide lock (see below)
 //
 // WHY THIS EXISTS
@@ -132,13 +134,17 @@ import {
 import { homedir, tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { acquireGateLock } from "./gate-lock.mjs";
+import { GateLockTimeout, LOCK_LIMIT_MS, acquireGateLock } from "./gate-lock.mjs";
 import { planTests } from "./affected-tests.mjs";
+import { cleanCommit, readReceipt, runStagingStages, writeReceipt } from "./gate-staging.mjs";
 import {
   PROFILES,
   ledgerCalls,
   mainPushCommits,
   planStages,
+  pushTierFor,
+  pushedRefs,
+  receiptCovers,
   receiptStages,
   resolveProfile,
 } from "./gate-stages.mjs";
@@ -426,7 +432,9 @@ const flagValue = (name) => {
   return i !== -1 ? (argv[i + 1] ?? "") : null;
 };
 const fast = argv.includes("--fast");
-const prePush = argv.includes("--pre-push");
+// `--staging-check` is the staging push tier, run by hand before the push.
+const stagingCheck = argv.includes("--staging-check");
+const prePush = argv.includes("--pre-push") || stagingCheck;
 const noLock = argv.includes("--no-lock");
 // `--stage` and `--only` are the same flag: run just the named stages.
 const named = [flagValue("--stage"), flagValue("--only")].filter((v) => v !== null);
@@ -456,9 +464,28 @@ function runnerFor(stage, mode) {
   return (cwd) => runCommands(stage, cwd);
 }
 
+// git's list of pushed refs, read ONCE: the tier and the main guard both use it.
+const readsPushRefs = argv.includes("--push-refs-stdin");
+function readPushRefs() {
+  if (!readsPushRefs || process.stdin.isTTY) return "";
+  try {
+    return readFileSync(0, "utf8");
+  } catch {
+    return ""; // no stdin at all: nothing is being pushed through this run
+  }
+}
+const pushRefs = readPushRefs();
+const pushTier = stagingCheck ? "staging" : pushTierFor(pushRefs);
+const stagingRun = prePush && pushTier === "staging" && !onlyNames;
+
+if (stagingRun && !stagingCheck && receiptCovers(readReceipt(root), pushRefs)) {
+  console.log("✓ gate passed — staging push: `npm run push:staging` already checked this exact commit against this exact staging commit");
+  process.exit(0);
+}
+
 let plan;
 try {
-  plan = planStages({ fast, prePush, only: onlyNames, profile });
+  plan = planStages({ fast, prePush, only: onlyNames, profile, pushTier });
 } catch (err) {
   console.error(`✗ ${err.message}`);
   if (err.known) console.error(`  Known stages: ${err.known.join(", ")}`);
@@ -474,7 +501,23 @@ if (profile) console.log(`gate: ${profile} profile — ${PROFILES[profile]} [${r
 // waits for any other gate already running against the SAME repo (shared
 // across worktrees, keyed off `git rev-parse --git-common-dir`) rather than
 // racing it. `--no-lock` opts out (e.g. CI, where each run is isolated).
-const lock = noLock ? null : await acquireGateLock(root);
+//
+// The wait has a limit. A staging push then goes on without the lock; any other
+// gate stops, because its full suite times out under contention.
+async function takeLock() {
+  try {
+    return await acquireGateLock(root, { limitMs: stagingRun ? LOCK_LIMIT_MS.staging : LOCK_LIMIT_MS.other });
+  } catch (err) {
+    if (!(err instanceof GateLockTimeout)) throw err;
+    if (stagingRun) {
+      console.log(`gate: ${err.message} — going on without the lock, so this run can be slower`);
+      return null;
+    }
+    console.error(`✗ gate: ${err.message}.\n  Nothing ran. Try again when that gate ends, or pass --no-lock to run beside it.`);
+    process.exit(1);
+  }
+}
+const lock = noLock ? null : await takeLock();
 
 // ── run ──────────────────────────────────────────────────────────────────
 
@@ -494,13 +537,7 @@ const printRemedy = (stage) => {
 // Runs first: it is instant, and nothing else matters if it refuses.
 function mainPushGuard() {
   if (process.stdin.isTTY) return { state: "skipped", note: "no pushed refs on stdin (run by hand)" };
-  let stdinText = "";
-  try {
-    stdinText = readFileSync(0, "utf8");
-  } catch {
-    /* no stdin at all: nothing is being pushed through this run */
-  }
-  const commits = mainPushCommits(stdinText);
+  const commits = mainPushCommits(pushRefs);
   if (commits.length === 0) return { state: "skipped", note: "this push does not update main" };
   const stages = receiptStages().join(",");
   for (const { sha, remoteRef } of commits) {
@@ -525,13 +562,22 @@ function mainPushGuard() {
 // everything "gate passed" does and does not cover.
 const results = [];
 let overall = 0;
-if (prePush && argv.includes("--push-refs-stdin")) {
+if (prePush && readsPushRefs) {
   const guard = mainPushGuard();
   // mode "guard": listed in the summary, never settled or deferred.
   results.push({ stage: { name: "main-receipt" }, mode: "guard", ...guard });
   if (guard.state === "FAILED") overall = 1;
 }
-for (const { stage, action, mode, why, deferred } of plan) {
+if (stagingRun) {
+  lock?.setStep("staging push checks");
+  const base = stagingCheck ? flagValue("--base") : (pushedRefs(pushRefs)[0]?.remoteSha ?? null);
+  const checked = cleanCommit(root);
+  const staged = await runStagingStages({ root, plan, base });
+  results.push(...staged.results);
+  overall = staged.status;
+  if (stagingCheck && overall === 0) console.log(`  ${writeReceipt(root, checked, base)}`);
+}
+for (const { stage, action, mode, why, deferred } of stagingRun ? [] : plan) {
   if (action === "skip") {
     results.push({ stage, mode, state: deferred ? "deferred" : "skipped", note: why });
     continue;
@@ -600,11 +646,13 @@ let deferFailed = false;
 const MARK = { passed: "✓", warned: "⚠", FAILED: "✗", skipped: "–", deferred: "…", "not run": "–" };
 const tierLabel = onlyNames
   ? `--stage ${onlyNames.join(",")}${prePush ? " (--pre-push)" : ""}`
-  : prePush
-    ? "--pre-push (push tier)"
-    : fast
-      ? "--fast"
-      : `${profile} profile [${resolved.source}]`;
+  : stagingRun
+    ? "staging push tier"
+    : prePush
+      ? "--pre-push (push tier)"
+      : fast
+        ? "--fast"
+        : `${profile} profile [${resolved.source}]`;
 const count = (state) => results.filter((r) => r.state === state).length;
 const ran = count("passed") + count("warned") + count("FAILED");
 const narrowed = results.filter((r) => r.mode === "affected" && r.state === "passed").length;

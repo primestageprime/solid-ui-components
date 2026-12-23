@@ -115,7 +115,7 @@ must keep working forever; unused ones are pure cost.
 
 All visual primitives — colors, spacing (the `--sui-space-*` 4px-base
 scale), radii, typography — are `--sui-*` **Tokens** defined in a **Theme**
-(`src/themes/default.css`, `hud.css`, `bronze.css`, …). Components reference
+(`src/themes/default.css`, `hud.css`, `m3-light.css`, …). Components reference
 Tokens only; never hardcode a color or an off-scale pixel value. Consumer
 apps import exactly one theme (which pulls in `_baseline.css`) plus
 `index.css` — the full import contract is in the

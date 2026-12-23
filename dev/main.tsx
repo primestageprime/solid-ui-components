@@ -12,6 +12,7 @@ import {
 } from "solid-js";
 import "../src/styles/global.css";
 import "./main.css";
+import { THEMES } from "./load-theme";
 import { ThemeSwitcher } from "./theme-switcher";
 import { Sandbox } from "./sandbox";
 import { LayoutsGallery } from "./layouts-gallery";
@@ -176,6 +177,15 @@ import { FormsAndInputsShowcase } from "./showcases/forms-and-inputs";
 import { OperatingWeekShowcase } from "./showcases/operating-week";
 import { EntityCardShowcase } from "./showcases/entity-card";
 import { HeatStreamGridShowcase } from "./showcases/heatstream-grid";
+import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
+import { SettingsRowsShowcase } from "./showcases/settings-rows";
+import { CopyAndConfirmShowcase } from "./showcases/copy-and-confirm";
+import { ComposeDialogsShowcase } from "./showcases/compose-dialogs";
+import { SegmentFocusShowcase } from "./showcases/segment-focus";
+import { FormDialogShowcase } from "./showcases/form-dialog";
+import { EmptyBoardShowcase } from "./showcases/empty-board";
+import { PageStatusShowcase } from "./showcases/page-status";
+import { AccountPartsShowcase } from "./showcases/account-parts";
 import { ConfirmationModalShowcase } from "./showcases/hud-confirmation-modal";
 import { NavBarShowcase } from "./showcases/nav-bar";
 import { NumberWithUnitsShowcase } from "./showcases/number-with-units";
@@ -211,10 +221,35 @@ import { RouterDemoShowcase } from "./showcases/router-demo";
 import { SwimlaneNodeCardShowcase } from "./showcases/swimlane-node-card";
 import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
+import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
+import { ChoiceCardsShowcase } from "./showcases/choice-cards";
+import { OutcomeCardsShowcase } from "./showcases/outcome-cards";
+import { NamedPairShowcase } from "./showcases/named-pair";
+import { AssemblyTreeShowcase } from "./showcases/assembly-tree";
+import { AlsoHereShowcase } from "./showcases/also-here";
+import { ListHeaderShowcase } from "./showcases/list-header";
+import { ShortDateRangeShowcase } from "./showcases/short-date-range";
+import { CashflowChartCardShowcase } from "./showcases/cashflow-chart-card";
 import { HorizonPickerShowcase } from "./showcases/horizon-picker";
+import { PickerShowcase } from "./showcases/picker";
 import { NavTabsShowcase } from "./showcases/nav-tabs";
+import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
+import { ProtoGapsShowcase } from "./showcases/proto-gaps";
+import { LayoutStructureShowcase } from "./showcases/layout-structure";
+import { DivisionCardShowcase } from "./showcases/division-card";
+import { AssetCardShowcase } from "./showcases/asset-card";
+import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
+import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
+import { UndoRedoControlShowcase } from "./showcases/undo-redo-control";
+import { PayRowShowcase } from "./showcases/pay-row";
+import { PayRowStackedShowcase } from "./showcases/pay-row-stacked";
+import { PaySliderShowcase } from "./showcases/pay-slider";
+import { GaugeTilesLayoutShowcase } from "./showcases/gauge-tiles-layout";
+import { GaugeTilesPanelShowcase } from "./showcases/gauge-tiles-panel";
+import { BoardGridShowcase } from "./showcases/board-grid";
 import { MonthHeatCalendarShowcase } from "./showcases/month-heat-calendar";
 import { MonthFitGridShowcase } from "./showcases/month-fit-grid";
 import { TooltipTableShowcase } from "./showcases/tooltip-table";
@@ -251,6 +286,7 @@ import { PinnedFillColumnShowcase } from "./showcases/pinned-fill-column";
 import { GapBoxShowcase } from "./showcases/gap-box";
 import { StepTimelineShowcase } from "./showcases/step-timeline";
 import { AppBarShowcase } from "./showcases/app-bar";
+import { AppTopBarShowcase } from "./showcases/app-top-bar";
 import { UserMenuShowcase } from "./showcases/user-menu";
 import { ThreeSlotRowShowcase } from "./showcases/three-slot-row";
 import { VarianceStripChartShowcase } from "./showcases/variance-strip-chart";
@@ -303,6 +339,12 @@ const items: Item[] = [
     label: "Generated Variants",
     component: GeneratedVariantsShowcase,
     tags: ["workshop"],
+  },
+  {
+    id: "fixed-option-variants",
+    label: "Fixed-Option Variants",
+    component: FixedOptionVariantsShowcase,
+    tags: ["depth:1", "layout"],
   },
   // Workshop: standalone entry, surfaced via the dedicated sidebar link.
   // Tagged "workshop" so the depth-grouped list filters it out.
@@ -1162,6 +1204,60 @@ const items: Item[] = [
     tags: ["depth:1", "data", "indicator"],
   },
   {
+    id: "confirm-and-changes",
+    label: "Confirm dialogs and Changes header",
+    component: ConfirmAndChangesShowcase,
+    tags: ["depth:2", "feedback"],
+  },
+  {
+    id: "settings-rows",
+    label: "Settings section and rows",
+    component: SettingsRowsShowcase,
+    tags: ["depth:2", "form"],
+  },
+  {
+    id: "copy-and-confirm",
+    label: "Copy field and type-to-confirm",
+    component: CopyAndConfirmShowcase,
+    tags: ["depth:2", "form", "feedback"],
+  },
+  {
+    id: "account-parts",
+    label: "Accounts and starting balance",
+    component: AccountPartsShowcase,
+    tags: ["depth:3", "form", "list"],
+  },
+  {
+    id: "compose-dialogs",
+    label: "Compose dialogs",
+    component: ComposeDialogsShowcase,
+    tags: ["depth:3", "form", "overlay"],
+  },
+  {
+    id: "segment-focus",
+    label: "Segment focus",
+    component: SegmentFocusShowcase,
+    tags: ["depth:1", "form"],
+  },
+  {
+    id: "form-dialog",
+    label: "Form dialog",
+    component: FormDialogShowcase,
+    tags: ["depth:3", "form", "overlay"],
+  },
+  {
+    id: "empty-board",
+    label: "Empty boards",
+    component: EmptyBoardShowcase,
+    tags: ["depth:2", "feedback"],
+  },
+  {
+    id: "page-status",
+    label: "Page status, connection bar and name dialog",
+    component: PageStatusShowcase,
+    tags: ["depth:2", "feedback", "form"],
+  },
+  {
     id: "hud-confirmation-modal",
     label: "ConfirmationModal",
     component: ConfirmationModalShowcase,
@@ -1453,6 +1549,12 @@ const items: Item[] = [
     tags: ["depth:3"],
   },
   {
+    id: "app-top-bar",
+    label: "AppTopBar",
+    component: AppTopBarShowcase,
+    tags: ["depth:2"],
+  },
+  {
     id: "step-timeline",
     label: "StepTimeline",
     component: StepTimelineShowcase,
@@ -1712,6 +1814,84 @@ const items: Item[] = [
     tags: ["depth:2"],
   },
   {
+    id: "board-grid",
+    label: "BoardGrid",
+    component: BoardGridShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "gauge-tiles-panel",
+    label: "GaugeTilesPanel",
+    component: GaugeTilesPanelShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "gauge-tiles-layout",
+    label: "GaugeTilesLayout",
+    component: GaugeTilesLayoutShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "pay-slider",
+    label: "PaySlider",
+    component: PaySliderShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "pay-row",
+    label: "PayRow",
+    component: PayRowShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "pay-row-stacked",
+    label: "PayRow (two lines)",
+    component: PayRowStackedShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "layout-structure",
+    label: "Page structure (boxes)",
+    component: LayoutStructureShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "proto-gaps",
+    label: "Scenarios prototype parts (review)",
+    component: ProtoGapsShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "undo-redo-control",
+    label: "UndoRedoControl",
+    component: UndoRedoControlShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "page-shortcuts",
+    label: "PageShortcuts",
+    component: PageShortcutsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "contract-type-card",
+    label: "ContractTypeCard",
+    component: ContractTypeCardShowcase,
+    tags: ["depth:4"],
+  },
+  {
+    id: "asset-card",
+    label: "AssetCard",
+    component: AssetCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "division-card",
+    label: "DivisionCard",
+    component: DivisionCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
     id: "horizon-picker",
     label: "HorizonPicker",
     component: HorizonPickerShowcase,
@@ -1722,6 +1902,72 @@ const items: Item[] = [
     label: "NavTabs",
     component: NavTabsShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "top-bar-actions",
+    label: "TopBarActions",
+    component: TopBarActionsShowcase,
+    tags: ["depth:4"],
+  },
+  {
+    id: "cashflow-chart-card",
+    label: "CashflowChartCard",
+    component: CashflowChartCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "picker",
+    label: "Picker",
+    component: PickerShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "short-date-range",
+    label: "ShortDateRange",
+    component: ShortDateRangeShowcase,
+    tags: ["depth:2", "time"],
+  },
+  {
+    id: "list-header",
+    label: "ListHeader",
+    component: ListHeaderShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "also-here",
+    label: "AlsoHere",
+    component: AlsoHereShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "assembly-tree",
+    label: "AssemblyTree",
+    component: AssemblyTreeShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "named-pair",
+    label: "NamedPair",
+    component: NamedPairShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "outcome-cards",
+    label: "OutcomeCards",
+    component: OutcomeCardsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "choice-cards",
+    label: "ChoiceCards",
+    component: ChoiceCardsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "cashflow-compare-card",
+    label: "CashflowCompareCard",
+    component: CashflowCompareCardShowcase,
+    tags: ["depth:4"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
@@ -1782,6 +2028,14 @@ const TAG_CATEGORIES: { label: string; tags: string[] }[] = [
 const itemById = new Map(items.map((i) => [i.id, i]));
 
 const TOTAL_ITEMS = items.length;
+
+// scripts/visual-qa.mjs opens each of these showcases in each theme.
+Object.assign(window, {
+  __SUI_GALLERY__: {
+    showcases: items.map((i) => i.id),
+    themes: Object.keys(THEMES),
+  },
+});
 
 type Route = { id: string | null; tags: Set<string>; query: string };
 

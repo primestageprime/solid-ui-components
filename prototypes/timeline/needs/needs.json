@@ -1,0 +1,11 @@
+{
+ "cash flow overview": "cash balance over time from a high level, a line chart",
+ "one day": "what happens on one day: money in, out, net and balance",
+ "what fires": "the list of items that fire on the focused day",
+ "other days": "the other dates one item fires on, a table of dates",
+ "why": "the rule an item follows in plain words and the facts it read",
+ "pick scenario": "pick one scenario from a drop-down",
+ "horizon dates": "pick the horizon length and show the dates it covers",
+ "move day": "move to any day: scrub a window over the chart or jump to a date",
+ "header": "app header with brand, company switcher, page nav and actions"
+}

@@ -73,7 +73,12 @@ import { SlideReveal } from "../SlideReveal";
 import { DisplayTitleText, TextSublabel } from "../Text";
 import { Tooltip } from "../Tooltip";
 import { TooltipIconButton } from "../TooltipIconButton";
-import { type ActionsProps, ResetCreateSlot, TitleActions } from "./actions";
+import {
+	type ActionsProps,
+	NewItemFooter,
+	ResetCreateSlot,
+	TitleActions,
+} from "./actions";
 import {
 	DIRTY_COMBO_NONE_ID,
 	type DirtyComboItem,
@@ -259,6 +264,7 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 					onChange={props.onSelect}
 					itemAction={DeleteAction}
 					onItemDelete={deleteFromKeyboard}
+					footer={isTitle() ? <NewItemFooter {...actions} /> : undefined}
 					trigger={(state) => (
 						// Gapless, so a collapsed save segment leaves no blank space
 						// inside the frame after the caret.

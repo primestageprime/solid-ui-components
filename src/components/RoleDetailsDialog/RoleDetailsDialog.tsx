@@ -54,14 +54,20 @@ export interface RoleDetails {
 
 /** Every word the dialog says. Presentational: curried, never inline. */
 export interface RoleDetailsDialogLabels {
+	/** The edit mode's title (with `onToggleRemoved`). */
 	readonly title: string;
+	/** The add mode's title (without `onToggleRemoved`). */
+	readonly addTitle: string;
 	readonly description: string;
 	readonly name: string;
 	readonly group: string;
 	readonly ungrouped: string;
 	readonly min: string;
 	readonly max: string;
+	/** The edit mode's submit button. */
 	readonly save: string;
+	/** The add mode's submit button. */
+	readonly add: string;
 	readonly cancel: string;
 	readonly remove: string;
 	readonly restore: string;
@@ -107,6 +113,8 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 	const [minEdit, setMinEdit] = createSignal<Edit<number | undefined>>(null);
 	const [maxEdit, setMaxEdit] = createSignal<Edit<number | undefined>>(null);
 	const [tried, setTried] = createSignal(false);
+	/** No Remove/Restore: the role exists only after the submit. */
+	const adding = (): boolean => props.onToggleRemoved === undefined;
 
 	const name = (): string => nameEdit()?.value ?? props.role.name;
 	const group = (): string => groupEdit()?.value ?? props.role.group;
@@ -172,7 +180,7 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 		<Modal
 			open={props.open}
 			onClose={props.onClose}
-			title={props.labels.title}
+			title={adding() ? props.labels.addTitle : props.labels.title}
 			subtitle={props.labels.description}
 			onSubmit={save}
 			footer={
@@ -189,7 +197,7 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 						{props.labels.cancel}
 					</SmallButton>
 					<SmallPrimaryButton type="submit">
-						{props.labels.save}
+						{adding() ? props.labels.add : props.labels.save}
 					</SmallPrimaryButton>
 				</>
 			}
@@ -258,6 +266,7 @@ export function createRoleDetailsDialog(
 /** The approved payroll prototype's words, word for word. */
 export const ROLE_DETAILS_LABELS: RoleDetailsDialogLabels = {
 	title: "Edit the role",
+	addTitle: "Add a role",
 	description:
 		"A drag stays inside the range. A typed amount can go outside it.",
 	name: "Name",
@@ -266,6 +275,7 @@ export const ROLE_DETAILS_LABELS: RoleDetailsDialogLabels = {
 	min: "Min",
 	max: "Max",
 	save: "Save",
+	add: "Add",
 	cancel: "Cancel",
 	remove: "Remove role",
 	restore: "Restore role",

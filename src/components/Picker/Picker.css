@@ -1,0 +1,286 @@
+/* ============================================
+   Picker — Atomic (Depth 1)
+   The theme's choices come from treatment tokens it already declares
+   (src/themes/treatment.ts): the frame from --sui-page-control-*, the picked
+   row from --sui-nav-active-*. A header hands its own resting look down as
+   --sui-here-control-*. No rule here names a theme.
+   ============================================ */
+
+/* A flex box fills a block or a stretched column, and hugs in a row. So the
+   place decides, with no prop and no marker. In a crowded row it gives up
+   width, but keeps room for the start of a name and the arrow: 96px, or its
+   whole width when that is less (.sui-picker__floor). */
+.sui-picker {
+  display: flex;
+  min-width: min-content;
+  max-width: 100%;
+}
+
+.sui-picker__trigger {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: var(--sui-control-height, 43px);
+  margin: 0;
+  padding: 0 12px;
+  background: var(--sui-here-control-bg, var(--sui-page-control-bg));
+  border: 1px solid var(--sui-here-control-border, var(--sui-page-control-border));
+  border-radius: var(--sui-radius-sm, 4px);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-family, inherit);
+  font-size: var(--sui-control-font-size, 0.875rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sui-picker__trigger:hover,
+.sui-picker__trigger:focus-visible:not([data-pointer]),
+.sui-picker__trigger[data-expanded] {
+  background: var(--sui-page-control-bg);
+  border-color: var(--sui-accent);
+}
+
+.sui-picker__trigger:focus-visible {
+  outline: none;
+}
+
+.sui-picker__trigger:focus-visible:not([data-pointer]) {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: 1px;
+}
+
+/* ── In a SubHeader, an AppHeader or a chart's title row ────────────
+   The small button's height and corner, as every control there has. */
+[data-sub-header] .sui-picker__trigger,
+[data-chart-title-row] .sui-picker__trigger,
+.app-header .sui-picker__trigger {
+  height: var(--sui-small-control-height, 28px);
+  border-radius: var(--sui-btn-radius, var(--sui-radius-md, 8px));
+  font-size: 12px;
+}
+
+.sui-picker__face {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sui-picker__label {
+  min-width: 0;
+}
+
+/* ---- The name shown ---- */
+.sui-picker__name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The least width of the name: 48px, or the longest name when that is less. The
+   padding, border, gap and arrow add the other 48px of the 96px. The cell below
+   can shrink to nothing, so this holds the names a second time, unseen. */
+.sui-picker__floor {
+  display: block;
+  width: max-content;
+  max-width: 48px;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* Every name shares one cell, so the cell is as wide as the longest. A name's
+   share stops at 34ch, about 30 characters (DropdownFitLabel's cap). The shown
+   name adds no width of its own: it takes the cell's. */
+.sui-picker__fit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sui-picker__fit > .sui-picker__face {
+  grid-area: 1 / 1;
+  width: 0;
+  min-width: 100%;
+}
+
+.sui-picker__fit > .sui-picker__face[data-sizer] {
+  width: auto;
+  min-width: 0;
+  max-width: 34ch;
+  visibility: hidden;
+}
+
+/* An app header keeps only the shown name, so the picker is as wide as that name
+   and a pick can move what follows. The one such place: see Picker.tsx. */
+.app-header .sui-picker [data-sizer]:not([data-picked]) {
+  display: none;
+}
+
+.sui-picker__name .sui-picker__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sui-picker__label[data-placeholder] {
+  color: var(--sui-text-secondary);
+}
+
+.sui-picker__mark {
+  display: block;
+  flex: 0 0 auto;
+}
+
+/* Its room is always there. Where the arrow rests hidden, it shows with the
+   frame, and always on a touch screen, which has no hover. */
+.sui-picker__arrow {
+  opacity: var(--sui-here-control-arrow, var(--sui-page-control-arrow));
+  display: flex;
+  flex: 0 0 auto;
+  color: var(--sui-text-secondary);
+}
+
+@media (hover: none) {
+  .sui-picker__arrow {
+    opacity: 1;
+  }
+}
+
+.sui-picker__trigger:is(:hover, :focus-visible:not([data-pointer]), [data-expanded]) .sui-picker__arrow {
+  opacity: 1;
+}
+
+.sui-picker__trigger[data-expanded] .sui-picker__arrow {
+  transform: rotate(180deg);
+}
+
+/* ---- The list ---- */
+/* Above the modal (1000) that opened it and below Toast (9999): see the note
+   on .sui-select__content in Select.css. */
+.sui-picker__list {
+  z-index: 1100;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: var(--kb-popper-anchor-width);
+  max-width: min(calc(100vw - 32px), 480px);
+  max-height: min(320px, var(--kb-popper-content-available-height, 320px));
+  overflow: hidden;
+  background: var(--sui-bg-primary);
+  border: 1px solid var(--sui-border-bright);
+  border-radius: var(--sui-radius-md, 4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-family, inherit);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* The gutter keeps a scroll bar's room, so it can't push a name onto a second
+   line. */
+.sui-picker__options {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  outline: none;
+}
+
+.sui-picker__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* A name longer than the widest list wraps here, so it can be read whole. */
+.sui-picker__option {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--sui-radius-sm, 4px);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  outline: none;
+}
+
+.sui-picker__option[data-selected] {
+  background-color: var(--sui-nav-active-bg, transparent);
+  color: var(--sui-nav-active-ink, var(--sui-accent));
+}
+
+/* A wash over the row's own fill, so a picked row shows both. */
+.sui-picker__option[data-highlighted] {
+  background-image: linear-gradient(
+    rgba(var(--sui-accent-rgb), 0.12),
+    rgba(var(--sui-accent-rgb), 0.12)
+  );
+}
+
+.sui-picker__options[data-keys] .sui-picker__option:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}
+
+.sui-picker__option[data-refused] {
+  color: var(--sui-text-muted);
+  cursor: default;
+}
+
+.sui-picker__option[data-refused] .sui-picker__mark {
+  opacity: 0.5;
+}
+
+/* The check marks the picked row by more than its hue. Its room is there in
+   every row. */
+.sui-picker__check {
+  display: flex;
+  flex: 0 0 auto;
+  visibility: hidden;
+}
+
+.sui-picker__option[data-selected] .sui-picker__check {
+  visibility: visible;
+}
+
+.sui-picker__action {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+/* Two actions one above the other each need a finger's height, or a tap at the
+   edge of one lands on its neighbour. */
+@media (pointer: coarse) {
+  .sui-picker__row:has(.sui-picker__action) {
+    min-height: var(--sui-touch-target);
+  }
+  .sui-picker__row:has(.sui-picker__action) .sui-picker__option {
+    align-self: stretch;
+  }
+  /* The action's own 44px column, so its tap area stops at the option. */
+  .sui-picker__action {
+    --sui-touch-left: 11px;
+    --sui-touch-right: 11px;
+    justify-content: center;
+    min-width: var(--sui-touch-target);
+  }
+}
+
+.sui-picker__footer {
+  flex: 0 0 auto;
+  padding: 4px;
+}
+
+.sui-picker__options + .sui-picker__footer {
+  border-top: 1px solid var(--sui-border);
+}

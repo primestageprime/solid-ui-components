@@ -3,7 +3,8 @@
  * A component stylesheet must not read a `--sui-*` name that nothing defines.
  *
  * Such a name always falls to its fallback, which is one fixed colour for every
- * theme. `--sui-bg-base, #111` put near-black boxes under dark text (2026-12-21).
+ * theme. `--sui-bg-base, #111` put near-black text on dark purple, and
+ * near-black boxes under dark text (2026-12-21).
  *
  * OPTIONAL holds names that a theme, an app or a component's inline style may
  * set. TO_FIX holds the wrong names left in the library. A new name fails, and
@@ -42,6 +43,8 @@ const unknown = [
 ].sort();
 
 const OPTIONAL: readonly string[] = [
+  "--sui-accent-fill",
+  "--sui-accent-fill-hover",
   "--sui-cashflow-cell-negative-bg",
   "--sui-cashflow-cell-neutral-bg",
   "--sui-cashflow-cell-positive-bg",
@@ -52,6 +55,7 @@ const OPTIONAL: readonly string[] = [
   "--sui-chart-title-color",
   "--sui-grouped-indent",
   "--sui-hatched-bar-h",
+  "--sui-on-success",
   "--sui-row-indent",
   "--sui-small-control-height",
   "--sui-trend-down",
@@ -70,9 +74,7 @@ const TO_FIX: readonly string[] = [
   "--sui-color-on-accent",
   "--sui-info",
   "--sui-mono",
-  "--sui-primary",
   "--sui-space-md",
-  "--sui-surface",
   "--sui-text",
 ];
 

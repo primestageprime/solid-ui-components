@@ -1,0 +1,105 @@
+/* ============================================
+   The bar button: ONE look for every button in an app's top bar.
+   ============================================
+   This file is the only owner of the box, the corner radius, the ink, and the
+   hover, focus and open looks. Three Primitives put the class on their own
+   <button>: NotificationCenter's bell, Button's `BarIconButton`, and
+   PopoverMenu's `triggerStyle="bar"`. The glyph inside is a `md` (16px) Icon.
+
+   No state changes a box property, so no state moves a neighbour.
+
+   The class is doubled because each theme injects its `.sui-btn` rules after
+   the component CSS (the same lift as `.sui-btn.sui-btn--pill`). */
+.sui-bar-button.sui-bar-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: none;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--sui-radius-sm, 4px);
+  color: var(--sui-text-secondary);
+  cursor: pointer;
+  /* The button sits on its line's middle, so its wrapper adds no descender
+     space and every button in the bar has the same centre. */
+  vertical-align: middle;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Icon only: a square. 32px leaves room for a corner badge beside the glyph. */
+.sui-bar-button.sui-bar-button--icon {
+  width: 32px;
+  padding: 0;
+}
+
+.sui-bar-button.sui-bar-button:hover:not(:disabled) {
+  background: rgba(var(--sui-accent-rgb), 0.06);
+  border-color: transparent;
+  color: var(--sui-text-primary);
+}
+
+/* Every bar button takes the browser's own focus ring. */
+.sui-bar-button.sui-bar-button:focus-visible {
+  outline: revert;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.sui-bar-button.sui-bar-button[aria-expanded="true"],
+.sui-bar-button.sui-bar-button[aria-expanded="true"]:hover:not(:disabled) {
+  background: rgba(var(--sui-accent-rgb), 0.14);
+  border-color: var(--sui-accent);
+  color: var(--sui-accent);
+}
+
+/* The ONE badge of a bar button (BarCountBadge): the bell's and a counting
+   button's. It sits on the button's corner and takes no room. The ring in the
+   page's colour cuts it out of the button's own tint when that is open. */
+.sui-count-badge.sui-bar-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  isolation: isolate;
+  box-shadow: 0 0 0 2px var(--sui-bg-primary);
+}
+
+/* Work is running: a halo grows out of the badge, under its digits. */
+.sui-bar-badge--running::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--sui-accent);
+  opacity: 0.4;
+  pointer-events: none;
+  animation: sui-bar-badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes sui-bar-badge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* No motion: the halo stands still, so "running" still shows. */
+@media (prefers-reduced-motion: reduce) {
+  .sui-bar-badge--running::after {
+    animation: none;
+    transform: scale(1.35);
+  }
+}

@@ -1,5 +1,7 @@
-import { describe, it, expect } from "vitest";
-import { render, fireEvent } from "@solidjs/testing-library";
+import { describe, it, expect, vi } from "vitest";
+import { createSignal } from "solid-js";
+import { render, fireEvent, waitFor } from "@solidjs/testing-library";
+import { createDragTransfer } from "../../hooks/createDragTransfer";
 import { EntityCard } from "./index";
 
 describe("EntityCard", () => {
@@ -64,5 +66,81 @@ describe("EntityCard", () => {
     fireEvent.click(remove);
     expect(removed).toBe(1);
     expect(clicks).toBe(0);
+  });
+
+  it("can be picked up only with a drag source", () => {
+    const onDragStart = vi.fn();
+    const onDragEnd = vi.fn();
+    const { container } = render(() => (
+      <>
+        <EntityCard identifier="x" drag={{ onDragStart, onDragEnd }} />
+        <EntityCard identifier="y" />
+      </>
+    ));
+    const [drags, stays] = [...container.querySelectorAll(".sui-entity-card")];
+    expect(drags.getAttribute("draggable")).toBe("true");
+    expect(stays.hasAttribute("draggable")).toBe(false);
+    fireEvent.dragStart(drags);
+    fireEvent.dragEnd(drags);
+    expect(onDragStart).toHaveBeenCalledTimes(1);
+    expect(onDragEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes a drop, and marks itself only while the load is over it", async () => {
+    const onDrop = vi.fn();
+    const { container } = render(() => {
+      const drag = createDragTransfer<string>();
+      return (
+        <>
+          <EntityCard identifier="x" drag={drag.source("x", "x")} />
+          <EntityCard
+            identifier="y"
+            drop={drag.target({ takes: (load) => load === "x", onDrop })}
+          />
+        </>
+      );
+    });
+    const [source, target] = [...container.querySelectorAll(".sui-entity-card")];
+    const mark = () => target.getAttribute("data-drop");
+    expect(source.hasAttribute("data-drop")).toBe(false);
+    expect(mark()).toBe("idle");
+    fireEvent.dragStart(source);
+    await waitFor(() => expect(mark()).toBe("ready"));
+    fireEvent.dragOver(target);
+    expect(mark()).toBe("over");
+    fireEvent.dragLeave(target);
+    expect(mark()).toBe("ready");
+    fireEvent.dragOver(target);
+    fireEvent.drop(target);
+    expect(onDrop).toHaveBeenCalledWith("x");
+    expect(mark()).toBe("idle");
+  });
+
+  it("a button inside the card keeps its own keys", () => {
+    const onClick = vi.fn();
+    const { container } = render(() => (
+      <EntityCard
+        identifier="x"
+        status={<button type="button">Edit</button>}
+        onClick={onClick}
+      />
+    ));
+    const button = container.querySelector("button") as HTMLElement;
+    expect(fireEvent.keyDown(button, { key: "Enter" })).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("fades when muted, and still takes a click", () => {
+    const onClick = vi.fn();
+    const [muted, setMuted] = createSignal(true);
+    const { container } = render(() => (
+      <EntityCard identifier="x" muted={muted()} onClick={onClick} />
+    ));
+    const card = container.querySelector(".sui-entity-card") as HTMLElement;
+    expect(card.classList.contains("sui-entity-card--muted")).toBe(true);
+    fireEvent.click(card);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    setMuted(false);
+    expect(card.classList.contains("sui-entity-card--muted")).toBe(false);
   });
 });

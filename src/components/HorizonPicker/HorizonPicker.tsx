@@ -4,25 +4,19 @@
 // Zero CSS. Composes ClusterRow, TextSublabel and SmallSegmentedControl.
 // Moved here from thorcasting-ui's page sub-header (Adlai, 2026-12-21).
 // ============================================
-import { type Component, onCleanup } from "solid-js";
-import { find, map } from "../../fn";
+import { type Component, type JSX, createMemo, onCleanup } from "solid-js";
+import { map } from "../../fn";
 import { ClusterRow } from "../Layout";
 import { SmallSegmentedControl } from "../SegmentedControl";
 import { TextSublabel } from "../Text";
-
-/** One horizon: its length in days and its button text. */
-export interface HorizonOption<D extends number = number> {
-  readonly days: D;
-  readonly label: string;
-}
-
-/** What a variant locks: the words and the lengths on offer. */
-export interface HorizonPickerOverrides<D extends number = number> {
-  /** The caption before the buttons. It also names the radio group. */
-  readonly label: string;
-  /** The horizons, shortest first. */
-  readonly options: readonly HorizonOption<D>[];
-}
+import {
+  HORIZONS,
+  type HorizonDays,
+  type HorizonPickerOverrides,
+  horizonChoices,
+  horizonDays,
+  horizonId,
+} from "./horizons";
 
 /** What a call site passes: the value and callbacks only. */
 export interface HorizonPickerDataProps<D extends number = number> {
@@ -36,55 +30,58 @@ export interface HorizonPickerDataProps<D extends number = number> {
   onHoverChange?: (hovered: boolean) => void;
 }
 
+/** The buttons with no label: HorizonPicker draws one before them, and
+ *  HorizonRangePicker does where it has room. The label is always their
+ *  accessible name. */
+export const HorizonButtons = <D extends number>(
+  props: HorizonPickerDataProps<D> & { locked: HorizonPickerOverrides<D> },
+): JSX.Element => {
+  const segments = createMemo(() =>
+    map(
+      (o: { id: string; label: string }) => ({ value: o.id, label: o.label }),
+      horizonChoices(props.locked.options),
+    ),
+  );
+  let hovered = false;
+  const setHovered = (next: boolean) => {
+    if (next === hovered) return;
+    hovered = next;
+    props.onHoverChange?.(next);
+  };
+  const select = (value: string) => {
+    const days = horizonDays(props.locked.options, value);
+    if (days !== undefined) props.onChange(days);
+  };
+  onCleanup(() => setHovered(false));
+  return (
+    <SmallSegmentedControl
+      aria-label={props.locked.label}
+      options={segments()}
+      value={horizonId(props.value)}
+      onValueChange={select}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+    />
+  );
+};
+
 export function createHorizonPicker<const D extends number>(
   overrides: HorizonPickerOverrides<D>,
 ): Component<HorizonPickerDataProps<D>> {
-  const segments = map(
-    (o: HorizonOption<D>) => ({ value: String(o.days), label: o.label }),
-    [...overrides.options],
+  return (props) => (
+    <ClusterRow>
+      <TextSublabel>{overrides.label}</TextSublabel>
+      <HorizonButtons
+        locked={overrides}
+        value={props.value}
+        onChange={props.onChange}
+        onHoverChange={props.onHoverChange}
+      />
+    </ClusterRow>
   );
-  return (props) => {
-    let hovered = false;
-    const setHovered = (next: boolean) => {
-      if (next === hovered) return;
-      hovered = next;
-      props.onHoverChange?.(next);
-    };
-    const select = (value: string) => {
-      const option = find((o: HorizonOption<D>) => String(o.days) === value, [
-        ...overrides.options,
-      ]);
-      if (option) props.onChange(option.days);
-    };
-    onCleanup(() => setHovered(false));
-    return (
-      <ClusterRow>
-        <TextSublabel>{overrides.label}</TextSublabel>
-        <SmallSegmentedControl
-          aria-label={overrides.label}
-          options={segments}
-          value={String(props.value)}
-          onValueChange={select}
-          onPointerEnter={() => setHovered(true)}
-          onPointerLeave={() => setHovered(false)}
-        />
-      </ClusterRow>
-    );
-  };
 }
-
-/** The lengths `HorizonPicker` offers, in days. */
-export type HorizonDays = 91 | 182 | 365 | 730;
 
 /** HorizonPicker — how far ahead a page projects: the label "Horizon", then
  *  3m, 6m, 1y and 2y. */
 export const HorizonPicker: Component<HorizonPickerDataProps<HorizonDays>> =
-  createHorizonPicker<HorizonDays>({
-    label: "Horizon",
-    options: [
-      { days: 91, label: "3m" },
-      { days: 182, label: "6m" },
-      { days: 365, label: "1y" },
-      { days: 730, label: "2y" },
-    ],
-  });
+  createHorizonPicker(HORIZONS);

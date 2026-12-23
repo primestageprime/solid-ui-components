@@ -14,7 +14,7 @@ export interface DropdownProps {
   onChange: (id: string) => void;
   placeholder?: string;
   footer?: ReactNode;
-  size?: "sm" | "md";
+  size?: "title" | "sm" | "md";
   subtle?: boolean;
   className?: string;
   trigger?: (state: DropdownTriggerState) => Element;
@@ -40,3 +40,9 @@ export declare const InlineSubtleDropdown: (props: InlineSubtleDropdownProps) =>
 
 export type CompactDropdownProps = InlineSubtleDropdownProps;
 export declare const CompactDropdown: (props: CompactDropdownProps) => ReactElement;
+
+export type TitleDropdownProps = InlineSubtleDropdownProps;
+export declare const TitleDropdown: (props: TitleDropdownProps) => ReactElement;
+
+export type EllipsizedSubtleDropdownProps = InlineSubtleDropdownProps;
+export declare const EllipsizedSubtleDropdown: (props: EllipsizedSubtleDropdownProps) => ReactElement;

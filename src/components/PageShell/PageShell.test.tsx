@@ -1,0 +1,154 @@
+import { fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { AppTopBar, PageShell } from "./index";
+import { TimeChartStack } from "../TimeChartStack";
+import { TopBarActions } from "../TopBarActions";
+
+describe("PageShell", () => {
+  it("draws the top bar, the controls bar only when given, and the body", () => {
+    const { getByText, queryByLabelText, unmount } = render(() => (
+      <PageShell topBar={<AppTopBar title="T" actions="A" />}>
+        {"Body"}
+      </PageShell>
+    ));
+    expect(getByText("T")).toBeTruthy();
+    expect(getByText("Body")).toBeTruthy();
+    expect(queryByLabelText("Page controls")).toBeNull();
+    unmount();
+    const withControls = render(() => (
+      <PageShell
+        topBar={<AppTopBar title="T" />}
+        controls={{ start: "Start", end: "End" }}
+      >
+        {"Body"}
+      </PageShell>
+    ));
+    expect(withControls.getByLabelText("Page controls").textContent).toBe(
+      "StartEnd",
+    );
+  });
+
+  it("tells the body it is below a sub-header only when controls are given", () => {
+    const below = (controls?: { start: string }) => {
+      const { container, unmount } = render(() => (
+        <PageShell topBar={<AppTopBar title="T" />} controls={controls}>
+          {"Body"}
+        </PageShell>
+      ));
+      const has = container
+        .querySelector("main")!
+        .classList.contains("app-main--below-sub-header");
+      unmount();
+      return has;
+    };
+    expect(below({ start: "Start" })).toBe(true);
+    expect(below()).toBe(false);
+  });
+});
+
+describe("AppTopBar", () => {
+  it("puts beforeActions first in the actions group", () => {
+    render(() => <AppTopBar title="T" beforeActions={<i>who</i>} actions={<b>bell</b>} />);
+    expect(screen.getByText("who").nextElementSibling).toBe(screen.getByText("bell"));
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** Every observed element reports this width: jsdom has no layout. */
+  const setBarWidth = (width: number) =>
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(private readonly report: ResizeObserverCallback) {}
+        observe(target: Element) {
+          const box = [{ inlineSize: width, blockSize: 56 }];
+          this.report(
+            [{ target, borderBoxSize: box } as unknown as ResizeObserverEntry],
+            this as unknown as ResizeObserver,
+          );
+        }
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+
+  const setup = (width: number, switcher?: string) => {
+    setBarWidth(width);
+    const onModeChange = vi.fn();
+    const onOpenSettings = vi.fn();
+    render(() => (
+      <AppTopBar
+        title="Brand"
+        switcher={switcher}
+        actions={
+          <TopBarActions
+            notifications={{ items: [] }}
+            mode="light"
+            onModeChange={onModeChange}
+            onOpenSettings={onOpenSettings}
+            onSignIn={() => {}}
+            onSignOut={() => {}}
+          />
+        }
+      />
+    ));
+    return { onModeChange, onOpenSettings };
+  };
+  const buttons = () =>
+    screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
+
+  it("moves the mode switch and Settings into the account menu when narrow", async () => {
+    const { onModeChange, onOpenSettings } = setup(390);
+    await waitFor(() =>
+      expect(buttons()).toEqual(["Notifications", "Account menu"]),
+    );
+    const choose = (name: string) => {
+      fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+      fireEvent.click(screen.getByText(name));
+    };
+    choose("Switch to dark mode");
+    expect(onModeChange).toHaveBeenCalledExactlyOnceWith("dark");
+    expect(onOpenSettings).not.toHaveBeenCalled();
+    choose("Settings");
+    expect(onOpenSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets the switcher stand in for the title when narrow", async () => {
+    setup(390, "Acme");
+    await waitFor(() => expect(screen.queryByText(/Brand/)).toBeNull());
+    expect(screen.getByText(/Acme/)).toBeTruthy();
+  });
+
+  it("keeps the title when narrow with no switcher", async () => {
+    setup(390);
+    await waitFor(() => expect(buttons()).toHaveLength(2));
+    expect(screen.getByText(/Brand/)).toBeTruthy();
+  });
+
+  it("keeps every part in a bar that is not narrow", async () => {
+    setup(820, "Acme");
+    await new Promise((done) => requestAnimationFrame(done));
+    expect(screen.getByText(/Brand/)).toBeTruthy();
+    expect(buttons()).toHaveLength(4);
+  });
+});
+
+describe("TimeChartStack", () => {
+  it("hands every chart the same plot lock", () => {
+    const seen: unknown[] = [];
+    render(() => (
+      <TimeChartStack
+        charts={[1, 2, 3].map((n) => ({
+          id: `c${n}`,
+          title: `Chart ${n}`,
+          body: (lock) => {
+            seen.push(lock);
+            return <p>{`body ${n}`}</p>;
+          },
+        }))}
+      />
+    ));
+    expect(seen).toHaveLength(3);
+    expect(new Set(seen).size).toBe(1);
+  });
+});

@@ -18,8 +18,11 @@
 //      (`aria-haspopup="listbox"`). SUI's `ThemedInput`, `ThemedNumberInput`,
 //      `CurrencyInput` and `Combobox` render a real `<input>`, so the query
 //      lands on that input, not on the wrapper;
-//   3. the first enabled `type="submit"` button;
-//   4. the container itself (it gets `tabindex="-1"` for this).
+//   3. an element marked `data-autofocus-fallback`: the safe button of a
+//      dialog that must not confirm on Enter when it opens (Cancel in
+//      `DangerConfirmationModal`);
+//   4. the first enabled `type="submit"` button;
+//   5. the container itself (it gets `tabindex="-1"` for this).
 //
 // A field is skipped when it is disabled, read-only, `type="hidden"`, out of
 // the tab order (`tabindex="-1"`, as Kobalte's hidden native `<select>` is),
@@ -52,6 +55,8 @@ const FIELD_SELECTOR = [
 ].join(", ");
 
 const MARKED_SELECTOR = "[data-autofocus], [autofocus]";
+
+const FALLBACK_SELECTOR = "[data-autofocus-fallback]";
 
 const SUBMIT_SELECTOR = 'button[type="submit"], input[type="submit"]';
 
@@ -109,6 +114,7 @@ export function initialFocusTarget(root: HTMLElement): HTMLElement {
   return (
     marked ??
     firstOf(root, FIELD_SELECTOR) ??
+    firstOf(root, FALLBACK_SELECTOR) ??
     firstOf(root, SUBMIT_SELECTOR) ??
     root
   );

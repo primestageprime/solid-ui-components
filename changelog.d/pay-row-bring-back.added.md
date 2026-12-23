@@ -1,0 +1,1 @@
+`StackedRolePayRow`: a struck row with `onHeads` keeps its stepper, at 0. − is off, and + ("Bring Ana back with one head") calls `onHeads(1)`. The rest of the row fades, and the name has a line through it. New text variant `StruckRowNameLabel`.

@@ -21,9 +21,19 @@
 //
 // ONE FOLDING RULE (./fold.ts): what does not fit goes into the menu, the
 // current tab always shows, the order never changes. ./stripFold.ts measures.
+// In a strip too narrow for the current tab and the menu, that tab's label
+// ends in an ellipsis, so the strip never leaves its box.
 // ============================================
-import { type Component, For, type JSX, Show, mergeProps } from "solid-js";
+import {
+  type Component,
+  createSignal,
+  For,
+  type JSX,
+  mergeProps,
+  Show,
+} from "solid-js";
 import { find, flatMap, map, some } from "../../fn";
+import { createTruncationObserver } from "../../hooks/createTruncationObserver";
 import { overflowTriggerReservePx } from "../OverflowNav/fold";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { Tooltip } from "../Tooltip/Tooltip";
@@ -52,6 +62,22 @@ type MenuItems = [PopoverMenuItem, ...PopoverMenuItem[]];
 
 const asMenu = (items: PopoverMenuItem[]): MenuItems | null =>
   items.length > 0 ? (items as MenuItems) : null;
+
+/** A tab's name. Cut short, it says the whole name on hover. A screen reader
+ *  always gets the whole name, because the text is all there. */
+const Label = (props: { text: string }) => {
+  const [el, setEl] = createSignal<HTMLElement>();
+  const cut = createTruncationObserver(el, () => props.text);
+  return (
+    <span
+      class="sui-nav-tab__label"
+      ref={setEl}
+      title={cut() ? props.text : undefined}
+    >
+      {props.text}
+    </span>
+  );
+};
 
 const Hint = (props: { text?: string }) => (
   <Show when={props.text}>
@@ -130,7 +156,7 @@ const PageTabLink = (props: { page: PageTab; current: boolean }) => {
       href={props.page.href}
       aria-current={props.current ? "page" : undefined}
     >
-      {props.page.label}
+      <Label text={props.page.label} />
       <Hint text={props.page.hint} />
     </a>
   );
@@ -153,7 +179,7 @@ const PageTabLink = (props: { page: PageTab; current: boolean }) => {
       <Show when={props.page.disabledReason} fallback={link()}>
         {(reason) => (
           <Tooltip content={reason} triggerAs={disabledTab}>
-            {props.page.label}
+            <Label text={props.page.label} />
             <Hint text={props.page.hint} />
           </Tooltip>
         )}
@@ -180,7 +206,7 @@ const PageGroupMenu = (props: { group: PageGroup; current: string }) => (
   >
     {(items) => (
       <PopoverMenu
-        trigger={props.group.label}
+        trigger={<Label text={props.group.label} />}
         triggerStyle="nav"
         triggerActive={isCurrent(props.group, props.current)}
         items={items()}
@@ -266,7 +292,7 @@ const STATUS_TITLE = { error: "Missing data", warning: "Partial data" } as const
 
 const PanelFace = (props: { tab: PanelTab }): JSX.Element => (
   <>
-    {props.tab.label}
+    <Label text={props.tab.label} />
     <Hint text={props.tab.hint} />
     <Show when={props.tab.iconEnd}>
       <span class="sui-nav-tab__icon-end">{props.tab.iconEnd}</span>

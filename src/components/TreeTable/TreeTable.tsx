@@ -2,7 +2,7 @@
 // TreeTable — Composite (Depth 2)
 // Tags: shows:table, shows:tree, does:expand, does:collapse, does:sort, data:tree, data:table, role:panel
 // No CSS. Composes BaseTable, IndentRail, ClusterRow, DisclosureButton,
-// ReservedDisclosureButton, Icon, SmallCheckbox and Tooltip.
+// ReservedDisclosureButton, Icon, ListAddButton, SmallCheckbox and Tooltip.
 //
 // A table whose parent rows expand to show the smaller rows they are made of.
 // The caller passes a tree (`data` + `childrenOf`); TreeTable flattens the
@@ -19,6 +19,9 @@
 // TreeTable sorts SIBLINGS inside each parent, so a child never leaves its
 // parent. Parents sort by their own `sortValue`, i.e. their aggregates.
 //
+// The tree column holds names, so it reads in the body font, not in BaseTable's
+// row-index style (`firstColumn="label"`).
+//
 // A11y: a plain table, with the disclosure on a real <button aria-expanded>.
 // Not role="treegrid" — nothing here provides its arrow-key contract (the
 // same reasoning as NestedList's list-not-tree note in COMPONENTS.md).
@@ -27,6 +30,7 @@ import { type JSX, Show, createMemo, createSignal } from "solid-js";
 import { DisclosureButton, ReservedDisclosureButton } from "../Button";
 import { SmallCheckbox } from "../Checkbox";
 import { Icon } from "../Icon";
+import { type ListAdd, ListAddButton } from "../ListHeader/ListHeader";
 import { Tooltip } from "../Tooltip";
 import { ClusterRow, IndentRail } from "../Layout";
 import { BaseTable } from "../Table/BaseTable";
@@ -38,6 +42,7 @@ import {
   getCellValue,
 } from "../Table/types";
 import { find, map } from "../../fn";
+import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import { type FlatTreeRow, flattenTree } from "./flattenTree";
 import {
   type CheckState,
@@ -101,6 +106,24 @@ export interface TreeTableProps<T extends TableRow>
   expanded: ReadonlySet<string>;
   /** Called with a parent's id when its chevron or its row is clicked. */
   onToggle: (id: string) => void;
+  /**
+   * Adds an add button at the far right of the header row. The first column's
+   * header is then the list's label ("Scenarios"), on the same line. The row
+   * stays when the list is empty. For a list of cards, use `ListHeader`.
+   */
+  add?: ListAdd;
+  /**
+   * Rows that can be picked up: `(row) => drag.source(row, row.name)`, with
+   * `drag` from `createDragTransfer`. Return `undefined` for a row that can't.
+   */
+  rowDrag?: (row: T) => DragSource | undefined;
+  /**
+   * Rows that take a drop: `(row) => drag.target({ takes, onDrop })`. While
+   * something is in the air, a row that refuses it fades, and the row under
+   * the pointer gets a line around it. Give the drop a button too, for the
+   * keyboard and a touch screen.
+   */
+  rowDrop?: (row: T) => DropTarget | undefined;
   /** Turns on the checkbox column. Omit for a table with no checkboxes. */
   selection?: TreeTableSelection;
   /**
@@ -285,6 +308,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
     <BaseTable
       data={rows()}
       columns={columns()}
+      firstColumn="label"
       maxHeight={props.maxHeight}
       fill={props.fill}
       stickyHeader={props.stickyHeader}
@@ -295,6 +319,11 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
       fit={props.fit}
       flush={props.flush}
       emptyMessage={props.emptyMessage}
+      headerAction={
+        props.add ? <ListAddButton add={props.add} /> : undefined
+      }
+      rowDrag={(flat) => props.rowDrag?.(flat.row)}
+      rowDrop={(flat) => props.rowDrop?.(flat.row)}
       class={props.class}
       sort={sort()}
       onSortChange={setSort}

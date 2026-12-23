@@ -36,12 +36,21 @@
 #
 # Other branches are not checked. The check itself is in scripts/gate.mjs
 # (mainPushGuard), not here.
+#
+# A PUSH TO `staging` GETS A SHORTER TIER: the typechecks and the affected
+# tests. gate.mjs reads the pushed refs and picks the tier (pushTierFor in
+# scripts/gate-stages.mjs). `npm run push:staging` runs that tier before it
+# opens the connection, and the hook then accepts its receipt. See
+# docs/staging-flow.md.
 echo "pre-push: SUI gate (scripts/gate.mjs --pre-push — lint, typecheck, AFFECTED tests, health ratchet, catalog freshness, usage-manifest warning; the full suite and the builds run at the PR gate)…"
 if ! node scripts/gate.mjs --pre-push --push-refs-stdin; then
   {
     echo ""
     echo "══════════════════════════════════════════════════════════════"
     echo " ✗ PUSH BLOCKED — see the failed step above"
+    echo ""
+    echo " A push to staging runs only the typechecks and the affected tests:"
+    echo " use 'npm run push:staging' (docs/staging-flow.md)."
     echo ""
     echo " Push tier = lint + typecheck + only the tests that reach your diff"
     echo " + the health ratchet + catalog freshness (stale catalog.json:"

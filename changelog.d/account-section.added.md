@@ -1,0 +1,1 @@
+- **`AccountSection`** — the one account of a company on its settings page: name and kind to edit, source and balances to read, and a delete that asks first. `onSave` and `onDelete` answer done or refused with a reason.

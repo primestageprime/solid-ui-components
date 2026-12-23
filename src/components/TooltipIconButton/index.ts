@@ -1,3 +1,12 @@
-// Data-only composite: no Overrides, so the component itself is the export.
-export { TooltipIconButton } from "./TooltipIconButton";
-export type { TooltipIconButtonProps } from "./TooltipIconButton";
+// Data-only composite: each look is curried, so there is no exported factory.
+export {
+  BarCountButton,
+  BarTooltipIconButton,
+  RowDeleteButton,
+  TooltipIconButton,
+} from "./TooltipIconButton";
+export type {
+  BarCountButtonProps,
+  RowDeleteButtonProps,
+  TooltipIconButtonProps,
+} from "./TooltipIconButton";

@@ -1,0 +1,1 @@
+- **`MutationToolbar`**, **`ChangesToolbar`** — when the row has no room for every change chip, the chips become a `Picker` with the same changes and a × on each row. Before, the chips that did not fit were cut off. `Picker` takes its 28px height in a chart's title row, and its rows with an action are 44px tall on a touch screen.

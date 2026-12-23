@@ -1,6 +1,6 @@
 import { render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { StackedChartFrame } from "./index";
 
 const lower = { title: <>Pay levels</>, body: <p>low</p> };
@@ -24,6 +24,26 @@ describe("StackedChartFrame", () => {
       expect(t.style.fontSize).toBe("");
     }
     expect(up.className).toBe(low.className);
+  });
+
+  // THE KEY IN THE HEAD (owner, 2026-12-18): a legend sits on its own line
+  // under the title row, outside the title's type.
+  it("puts each legend under its title row, outside the title", () => {
+    const { container } = render(() => (
+      <StackedChartFrame
+        title="Cash Flow"
+        legend={<i data-k="up">key up</i>}
+        lower={{ ...lower, legend: <i data-k="low">key low</i> }}
+      >
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    for (const [k, title] of [["up", "upper"], ["low", "lower"]] as const) {
+      const key = el(container, `[data-k="${k}"]`);
+      const t = el(container, `[data-stacked-title="${title}"]`);
+      expect(t.contains(key)).toBe(false);
+      expect(key.parentElement).toBe(t.parentElement!.parentElement);
+    }
   });
 
   it("draws the rule and lower body only with `lower`", () => {
@@ -117,5 +137,33 @@ describe("StackedChartFrame", () => {
       </StackedChartFrame>
     ));
     expect(getByLabelText("Full screen")).toBeTruthy();
+  });
+});
+
+describe("StackedChartFrame y-axis and readout", () => {
+  it("draws SUI's y-axis button and the readout in each card's header", () => {
+    const onPress = vi.fn();
+    const { container, getAllByText, getByLabelText } = render(() => (
+      <StackedChartFrame
+        title="Cash Flow"
+        yAxis={{ mode: "auto", onModeChange: () => {}, onPress }}
+        readout={{ date: "Mar 3", value: "$512k", change: { text: "−$40k", tone: "down" } }}
+        lower={{
+          title: "Pay Levels",
+          body: <p>low</p>,
+          yAxis: { mode: "fixed", onModeChange: () => {}, onPress: () => {} },
+          readout: { date: "Mar 3", value: "$68k" },
+        }}
+      >
+        <p>up</p>
+      </StackedChartFrame>
+    ));
+    expect(getAllByText("Y-axis mode")).toHaveLength(2);
+    getByLabelText("Shrink y-axis to fit current values").click();
+    expect(onPress).toHaveBeenCalled();
+    const readouts = container.querySelectorAll("[data-stacked-readout]");
+    expect(readouts).toHaveLength(2);
+    expect(readouts[0]?.textContent).toBe("Mar 3$512k−$40k");
+    expect(readouts[1]?.textContent).toBe("Mar 3$68k");
   });
 });

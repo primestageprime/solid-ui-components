@@ -12,7 +12,7 @@ export interface BandedSparklineProps {
   series: { id: string; points: BandedPoint[]; color?: string }[];
   xDomain: [number, number];
   offScaleMarks?: boolean;
-  markerCaptions?: "inside" | "above";
+  markerCaptions?: "above" | "inside";
   band?: BandedRange;
   spans?: readonly BandedSpan[];
   selection?: { from: number; to: number; };

@@ -1,0 +1,1 @@
+- **`SegmentedControl`** — Tab now reaches the control while nothing is selected: it lands on the first segment.

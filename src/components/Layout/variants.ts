@@ -636,7 +636,9 @@ export const ChartTitleRow: Component<RowDataProps> = createRow({
   align: "center",
   justify: "between",
   gap: "sm",
-  style: { height: "30px", "flex-shrink": "0" },
+  // The buttons in it stand 8px apart, some of them several wrappers deep, so a
+  // finger's area grows 4px to the left.
+  style: { height: "30px", "flex-shrink": "0", "--sui-touch-left": "4px" },
   ...CHART_TITLE_ROW_MARKER,
 });
 /** Spread row that wraps: when the groups do not fit on one line, the trailing
@@ -665,6 +667,15 @@ export const ClusterRow: Component<RowDataProps> = createRow({
 export const LooseClusterRow: Component<RowDataProps> = createRow({
   align: "center",
   gap: "lg",
+});
+// CenteredClusterRow — a cluster in the middle of its line, also after it wraps.
+// For the actions under a centred message (EmptyState). At the lg (16px) gap the
+// 44px tap areas of two small buttons meet and do not overlap.
+export const CenteredClusterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "lg",
+  wrap: true,
 });
 // SpacedClusterRow — a centred cluster at the md (12px) gap, between
 // ClusterRow (sm) and LooseClusterRow (lg). "Spaced" names the md step, as
@@ -859,6 +870,14 @@ export const ActionSlot: Component<BoxDataProps> = createBox({ shrink: false });
 export const GrowBox: Component<BoxDataProps> = createBox({
   grow: true,
   style: { "flex-basis": "0%", "min-width": "0" },
+});
+/** BarNavBox — the nav's place in an app's top bar: a GrowBox that keeps at
+ *  least 160px, the room of an open tab and the ⋮ menu. The number is fixed, so
+ *  the width that NavTabs folds to never depends on the tabs it shows. The
+ *  switcher beside it gives way instead. Consumer: AppTopBar. */
+export const BarNavBox: Component<BoxDataProps> = createBox({
+  grow: true,
+  style: { "flex-basis": "0%", "min-width": "160px" },
 });
 export const FadedBox: Component<BoxDataProps> = createBox({
   style: { opacity: "0.5" },
@@ -1626,6 +1645,50 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
   gap: "xs",
 });
 
+/** DialogReasonBox — two lines of small text held open above a dialog's buttons,
+ *  so a reason that comes, goes or wraps moves nothing (`FormDialog`). One line
+ *  stands next to the buttons. */
+export const DialogReasonBox: Component<StackDataProps> = createStack({
+  justify: "end",
+  style: { "min-height": "2.5rem" },
+});
+
+/** DialogNoteBox — two lines of small text held open for a note that follows the
+ *  answer, so the note moves nothing when it wraps (`FormDialog`). */
+export const DialogNoteBox: Component<BoxDataProps> = createBox({
+  style: { "min-height": "2.5rem" },
+});
+
+/** DialogFixRow — the buttons that end a wait, in a `DialogFootStack` over the
+ *  main buttons. It keeps 16px to them and between its own lines, so the 44px
+ *  tap areas of two small buttons do not overlap. */
+export const DialogFixRow: Component<RowDataProps> = createRow({
+  align: "center",
+  gap: "lg",
+  wrap: true,
+  style: { "margin-bottom": "12px" },
+});
+
+/** EndSpacedClusterRow — an `EndClusterRow` at the md (12px) gap: the buttons of
+ *  a dialog that says something above them. */
+export const EndSpacedClusterRow: Component<RowDataProps> = createRow({
+  justify: "end",
+  align: "center",
+  gap: "md",
+});
+
+/** HugClusterRow — a `ClusterRow` whose box is exactly its children and the sm
+ *  gaps between them, on both axes (`fit-content`, `flex:none`). No parent
+ *  stretches or shrinks it, and it adds no margin: placing it is the parent's
+ *  job. `ClusterRow` fills a block parent's width and a flex parent's height.
+ *  The root of `TopBarActions` (owner, 2026-12-21: "The actions bar should
+ *  probably shrink wrap its actions"). */
+export const HugClusterRow: Component<RowDataProps> = createRow({
+  align: "center",
+  gap: "sm",
+  style: { width: "fit-content", height: "fit-content", flex: "none" },
+});
+
 /** FlagLineRow — ONE line of a stated 20px height, centred, never wider than
  *  its parent: the slot for a small status badge (Off range) that comes and
  *  goes with the data. Empty, it still holds its line, so a column of dials
@@ -1651,4 +1714,133 @@ export const BreakdownRowGrid: Component<GridDataProps> = createGrid({
 export const BreakdownLinesStack: Component<StackDataProps> = createStack({
   gap: "sm",
   style: { padding: "0 14px 12px" },
+});
+
+// FieldWrapRow — a wrapping row of form fields, 8px apart, on one bottom line,
+// so fields with and without labels line up on their inputs (AssetDetails).
+export const FieldWrapRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  align: "end",
+  wrap: true,
+});
+
+/** UnseenSizerBox — an unseen copy of a control, laid out at its natural width so
+ *  a folding control can read how wide its full form would be. It is out of the
+ *  row, so it takes no room. It lies up and left of its corner, where nothing
+ *  scrolls: inside a transformed parent `fixed` counts in that parent's scroll
+ *  size. Give it `aria-hidden="true"`. Only `MutationToolbar` needs it: a page
+ *  has no use for it. */
+export const UnseenSizerBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "fixed",
+    bottom: "100%",
+    right: "100%",
+    width: "max-content",
+    visibility: "hidden",
+    "pointer-events": "none",
+  },
+});
+
+// SettingWrapRow / SettingLabelBox / SettingControlRow — the line of a
+// `SettingRow`. The label asks for 200px and the control for 260px. Where both
+// fit, the control takes the free width (999 to 1), so the controls of
+// successive rows start on one edge, whatever the labels say. Where they do
+// not, the row wraps and the control goes under its label. `min-width: 0` keeps
+// a wide control from making its own row wrap before the others do.
+export const SettingWrapRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  align: "center",
+  wrap: true,
+});
+export const SettingLabelBox: Component<BoxDataProps> = createBox({
+  style: { flex: "1 1 200px", "min-width": "0" },
+});
+export const SettingControlRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  align: "center",
+  wrap: true,
+  style: { flex: "999 1 260px", "min-width": "0" },
+});
+
+// SettingsStack — the lines of a `SettingsSection`, 12px apart. It states the
+// body size, so a `CheckboxField`, which takes the size around it, reads like
+// the `SettingRow`s beside it.
+export const SettingsStack: Component<StackDataProps> = createStack({
+  gap: "md",
+  style: { "font-size": "0.875rem" },
+});
+// SettingsPageStack — `SettingsSection`s one under the other, 24px apart: twice
+// the space between the lines inside one.
+export const SettingsPageStack: Component<StackDataProps> = createStack({
+  style: { gap: "24px" },
+});
+
+// ── PageStatus: a message in the middle of the region it is given ──────────
+// The room above and the room below the message are equal, so the message stays
+// in the middle. Open details take the room below and scroll there, so nothing
+// above them moves.
+export const PageStatusStack: Component<StackDataProps> = createStack({
+  align: "center",
+  gap: "sm",
+  style: {
+    height: "100%",
+    "min-height": "0",
+    padding: "16px",
+    "box-sizing": "border-box",
+    overflow: "auto",
+    "text-align": "center",
+    "overflow-wrap": "anywhere",
+  },
+});
+export const PageStatusRoom: Component<BoxDataProps> = createBox({
+  style: { position: "relative", flex: "1 1 0", "min-height": "0", width: "100%" },
+});
+/** The open details. They lie in the room below without taking part in its
+ *  size. Where that room is too low to read a few lines, the region scrolls. */
+export const PageStatusDetailBox: Component<BoxDataProps> = createBox({
+  style: {
+    position: "absolute",
+    inset: "0 0 auto 0",
+    "max-height": "max(100%, 120px)",
+    "max-width": "900px",
+    margin: "0 auto",
+    overflow: "auto",
+    padding: "12px",
+    "box-sizing": "border-box",
+    border: "1px solid var(--sui-border)",
+    "border-radius": "4px",
+    background: "var(--sui-bg-deep)",
+    "text-align": "left",
+  },
+});
+
+// ── ConnectionBar: pinned to the bottom of the window, over everything ─────
+// Above a toast's "Dismiss all" button (10000). It takes no room while empty.
+export const WindowFootBox: Component<BoxDataProps> = createBox({
+  style: { position: "fixed", inset: "auto 0 0 0", "z-index": "10001" },
+});
+/** The line inside a bar at the window's foot, clear of a phone's home
+ *  indicator and of its rounded sides. */
+export const WindowFootRow: Component<RowDataProps> = createRow({
+  align: "center",
+  justify: "center",
+  gap: "md",
+  wrap: true,
+  style: {
+    padding:
+      "8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))",
+  },
+});
+
+/** The foot of a dialog that says something above its buttons (`FormDialog`), so
+ *  the words are in view however long the body is. */
+export const DialogFootStack: Component<StackDataProps> = createStack({
+  gap: "xs",
+  style: { width: "100%" },
+});
+
+/** One line of small text held open under a field, so a short message that comes
+ *  or goes moves nothing (`NameDialog`). */
+export const FieldMessageBox: Component<BoxDataProps> = createBox({
+  style: { "min-height": "1.25rem" },
 });

@@ -44,6 +44,9 @@ export const DEFAULT_CHART_WIDTH = 1200;
 export const DEFAULT_CHART_HEIGHT = 200;
 export const DEFAULT_CELL_WIDTH = 40;
 export const DEFAULT_X_AXIS_HEIGHT = 22;
+/** The length of an x tick mark, and the whole x-axis row under
+ *  `hideXLabels`, which draws the marks alone. */
+export const X_TICK_LENGTH = 4;
 // Plot pixels one y tick stands for when the caller sets no `yTickCount`.
 // 40px keeps the default 200px chart at 5 ticks, and a chart expanded to
 // 480px gets 12, so the gridlines keep one density at every height.

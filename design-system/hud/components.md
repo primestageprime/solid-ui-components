@@ -1,8 +1,8 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 847 exports in 219 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 893 exports in 232 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 279 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 295 KB.
 
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
 - **ActionListItem** - shows card, status, button; does select, hotkey. `ActionListItem`
@@ -14,13 +14,14 @@ Pick the families a screen needs from this list. Then read only their props file
 - **AreaFocusGrid** - shows grid, table, number; does select, hover. `AreaFocusGrid`
 - **AssigneeChips** - Default (small) assignee chips. `Assignees`, `MdAssigneeChips`
 - **Auth** - shows notice, button, list, field; does dismiss, edit, submit. `DismissibleNoticeBanner`, `ManagedListSection`
-- **Badge** - shows chip, count, status, badge, icon; does view, animate, dismiss, select, edit. `CountChip`, `CountBadge`, `BaselineDot`, `ScenarioDot`, `ScenarioGlyph`, `TagPill`, `StatusChip`, `StatusChipDisplay`, `SmStatusBadge`, `CompliantBadge`, `ViolationBadge`, `WarningBadge`, `PendingBadge`, `InfoBadge`, `DoingBadge`, `TodoBadge`
+- **Badge** - shows chip, count, status, badge, icon; does view, animate, dismiss, select, edit. `CountChip`, `CountBadge`, `BaselineDot`, `ScenarioDot`, `ScenarioGlyph`, `ScenarioBadge`, `TagPill`, `StatusChip`, `StatusChipDisplay`, `SmStatusBadge`, `CompliantBadge`, `ViolationBadge`, `WarningBadge`, `PendingBadge`, `InfoBadge`, `DoingBadge`, `TodoBadge`
 - **BalanceReviewChart** - shows chart, bar; does hover, view. `BalanceReviewChart`
 - **BalanceTile** - shows card, money, bar, legend; does view. `BalanceTile`
 - **BandedSeriesChart** - A sparkline in a tile: no axes, 64px tall, filling its row. `BandedSparkline`, `BandedDetailChart`, `BandedMultipleChart`, `BandedCompactChart`
 - **BandRail** - shows gauge, bar; does drag, select. `BandRail`, `ThresholdRail`
 - **BatchBar** - shows progress, bar; does animate. `BatchBar`
 - **BigNumberInput** - shows number, money, field; does edit, type. `BigNumberInput`
+- **BoardGrid** - The scenario page's board: side (tabs + Changes), charts, rail (the slope). `ScenarioBoardGrid`
 - **BottomSheet** - shows dialog, menu; does dismiss, reveal. `BottomSheet`
 - **BottomTabBar** - shows tabs, icon, link; does navigate. `BottomTabBar`
 - **BreakdownRow** - shows list, bar, money; does expand, collapse. `BreakdownRow`
@@ -28,12 +29,12 @@ Pick the families a screen needs from this list. Then read only their props file
 - **BuilderBoard** - shows chart, table, field; does edit, view. `BuilderBoard`, `BuilderBoardBelowChart`
 - **BulkActionBar** - shows button, count, toolbar; does bulk, multi-select, submit. `BulkActionBar`
 - **BurndownChart** - SVG burndown bar chart with dual-axis stacked bars and trendline. `BurndownChart`
-- **Button** - Default button — standard, no-emphasis action (the no-variant baseline). `DefaultButton`, `PrimaryButton`, `SecondaryButton`, `DangerButton`, `WarningButton`, `GhostButton`, `OutlinedButton`, `TextButton`, `IconOnlyButton`, `SmallPrimaryButton`, `SmallButton`, `SmallDangerButton`, `SmallGhostButton`, `SmallOutlinedButton`, `SmallQuietButton`, `QuietDangerButton`, `SmallQuietDangerButton`, `SmallWarningButton`, `LargePrimaryButton`, `PressableLabelButton`, `GlyphSlotGhostButton`, `CountSlotGhostButton`, `ReservedGlyphSlotButton`, `DisclosureButton`, `ReservedDisclosureButton`, `FieldHeightGhostButton`, `RoundIconButton`, `ReservedRoundIconButton`, `EdgeRoundButton`, `ColumnToggleButton`, `CardSelectButton`, `DialAddButton`, `LinkIconButton`, `RowToggleButton`
+- **Button** - Default button — standard, no-emphasis action (the no-variant baseline). `DefaultButton`, `PrimaryButton`, `SecondaryButton`, `DangerButton`, `WarningButton`, `GhostButton`, `OutlinedButton`, `TextButton`, `IconOnlyButton`, `SmallPrimaryButton`, `SmallButton`, `SmallDangerButton`, `SmallGhostButton`, `SmallOutlinedButton`, `SmallQuietButton`, `QuietDangerButton`, `SmallQuietDangerButton`, `SmallWarningButton`, `LargePrimaryButton`, `PressableLabelButton`, `GlyphSlotGhostButton`, `CountSlotGhostButton`, `ReservedGlyphSlotButton`, `DisclosureButton`, `ReservedDisclosureButton`, `FieldHeightGhostButton`, `RoundIconButton`, `TonalStepButton`, `ReservedRoundIconButton`, `EdgeRoundButton`, `ColumnToggleButton`, `OpenColumnToggleButton`, `CardSelectButton`, `DialAddButton`, `LinkIconButton`, `RowToggleButton`, `SideCountButton`
 - **ButtonGroup** - shows button; does click. `HUDButtonGroup`, `ButtonGroup`, `VerticalButtonGroup`, `BorderedButtonGroup`
 - **CandlestickRenderer** - shows mark; does view. `CandlestickRenderer`
 - **Card** - shows card, button, status, text, progress; does select, dismiss, click, view. `RemovableItemCard`, `StatusCard`, `RowCard`
 - **CashflowChart** - shows chart, bar, money; does hover, view. `WeeklyCashflowChart`
-- **CashflowScrubChart** - shows chart, axis, money; does zoom, drag, hover. `CashflowScrubChart`, `FramedCashflowScrubChart`, `StillCashflowScrubChart`
+- **CashflowScrubChart** - shows chart, axis, money; does zoom, drag, hover. `CashflowScrubChart`, `FramedCashflowScrubChart`, `StillCashflowScrubChart`, `FixedAxisFramedCashflowScrubChart`
 - **Cell** - Table cell primitive (`<td>` or `<th>`) with alignment, color, and weight. `Cell`, `CellTable`, `CellRow`, `KVTable`, `BorderRow`, `DataTerm`, `DataTermMuted`, `DataValue`, `DataValueHighlight`, `DataValueSuccess`, `DataValuePrimary`, `DataValueMuted`, `DataHeader`, `DataHeaderRight`, `DataHeaderCenter`
 - **CensusView** - shows table, heatmap, count; does view, select. `CensusView`
 - **ChangeRenderer** - shows diff, text; does view. `ChangeRenderer`
@@ -68,7 +69,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **DnDHierarchySortBar** - shows chip, toolbar; does drag, reorder. `DnDHierarchySortBar`
 - **Dot** - shows status, icon; does view. `Dot`
 - **DragDrop** - a generic 2x2 grid of labeled, colored drop zones. `QuadrantGrid`
-- **Dropdown** - shows field, menu; does select, edit. `DropdownFitLabel`, `Dropdown`, `InlineSubtleDropdown`, `CompactDropdown`
+- **Dropdown** - shows field, menu; does select, edit. `DropdownFitLabel`, `Dropdown`, `InlineSubtleDropdown`, `CompactDropdown`, `TitleDropdown`, `EllipsizedSubtleDropdown`
 - **Duration** - shows duration, text; does view. `Duration`
 - **EditableTitle** - shows text, field; does edit, type. `EditableTitle`
 - **EntityCard** - shows card, status, text, date, progress; does select, click. `EntityCard`
@@ -77,12 +78,16 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Feedback** - Absolute-positioned overlay for chart error states. `InlineChartErrorOverlay`, `InfoAlert`, `WarningAlert`, `SuccessAlert`, `DangerAlert`, `EmptyState`, `MutedEmptyState`
 - **FileDropZone** - shows field, empty; does upload, drag. `FileDropZone`, `FileDropTarget`, `CompactFileDropTarget`
 - **FilterBar** - shows toolbar, field, chip; does filter, multi-select. `FilterBar`
-- **FixedCard** - Depth 2, owns CSS (the fixed box and the clip fade). `FixedCard`
+- **FixedCard** - Depth 2, owns CSS (the fixed box and the clip fade). `FixedCard`, `ShrinkFixedCard`
 - **FocusLabelBand** - shows header, progress, text; does view. `FocusLabelBand`
+- **FolderTab** - shows tabs; does select. `FolderTab`
+- **FoldingSegmentedControl** - shows tabs, menu; does select. `FoldingSegmentedControl`
 - **FormComposite** - shows field, money; does edit, submit. `FormComposite`
 - **FormulaCaption** - shows formula, number, text; does view. `FormulaCaption`
 - **FullscreenBox** - shows panel; does expand, toggle. `FullscreenBox`, `FillFullscreenBox`
 - **GapBox** - shows placeholder, text; does view. `GapBox`
+- **GaugeTilesLayout** - The card's layout, as one fixed variant. `CardGaugeTilesLayout`
+- **GaugeTilesPanel** - The scenario page's slope card: the gauge with its two runway tiles. `SlopeTilesPanel`
 - **GhostRow** - shows text, placeholder; does click, reveal. `GhostRow`, `IndentedGhostRow`
 - **Glyphs** - shows icon, calendar; does hover. `DirectionGlyph`, `CadenceGlyph`, `AmountShapeGlyph`
 - **GroupBracket** - shows mark, divider; does view. `GroupBracket`
@@ -105,7 +110,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **IntervalInput** - shows field, number, duration; does edit, select. `IntervalInput`
 - **Kbd** - shows kbd, text; does view. `Kbd`
 - **LabeledDivider** - shows divider, text; does view. `LabeledDivider`, `DateDivider`
-- **Layout** - shows panel, list, tree, mark, link, text, grid; does layout, resize, view, select, scroll, navigate, drag. `ProportionalStack`, `ProportionalItem`, `NestedList`, `NestedListItem`, `IndentRail`, `AutoStackRow`, `AutoStackItem`, `AppShell`, `AppMain`, `AppNavLink`, `SidebarPanel`, `Sidebar`, `Column`, `TightStack`, `NarrowStack`, `SpacedStack`, `ConversationStack`, `SmallTightStack`, `PageStack`, `ContentStack`, `CenteredStack`, `CenteredColumn`, `TightCenteredColumn`, `DialStack`, `FillDialStack`, `FillRuledDialStack`, `StripNameRow`, `TallStripNameRow`, `StripCountRow`, `StripCountFieldBox`, `StripCountActionBox`, `StripReadoutRow`, `StripTotalRow`, `StripFooterRow`, `StripScaleBox`, `StripScaleTrackStack`, `TallStripScaleTrackStack`, `ShownSlotBox`, `HiddenSlotBox`, `RuledDialStack`, `AddDialStack`, `DialMathStack`, `DialFigureStack`, `DialEmptyBox`, `DialScaleStack`, `DialScaleTrackStack`, `DialCardRow`, `DialCardStripRow`, `DialStripFrame`, `FillDialStripFrame`, `FillScrollXBox`, `NameSlotRow`, `TallNameSlotRow`, `AmountSlotRow`, `CountSlotBox`, `SmRegion`, `MdRegion`, `LgRegion`, `SpreadRow`, `TightSpreadRow`, `ClusterRow`, `LooseClusterRow`, `IconClusterRow`, `StretchRow`, `EqualRow`, `TopSpreadRow`, `CenteredWrapRow`, `BaselineSpreadRow`, `TightClusterRow`, `GrowClusterRow`, `TopClusterRow`, `BaselineClusterRow`, `NoShrinkClusterRow`, `CompactLineRow`, `BarLineRow`, `EndWrapRow`, `TagRow`, `WrapRow`, `ActionWrapRow`, `LooseWrapRow`, `FlexRow`, `BaselineWrapRow`, `ChipCluster`, `WrappedClusterRow`, `ActionSlot`, `GrowBox`, `FadedBox`, `ScrollXBox`, `ScrollYBox`, `ScrollBox`, `ScrollFillBox`, `ClipBox`, `LabelValueGrid`, `FillPaneRailGrid`, `AnchorBox`, `AnchorFillBox`, `TopRightOverlayBox`, `ConstrainedBox`, `ScrollPanel`, `PageCanvas`, `DelineatedSidebar`, `PaddedStack`, `DividedHeaderStack`, `StickyPaneHeader`, `FrostedStickyPaneHeader`, `FillColumn`, `FillColumnFlush`, `ViewportColumn`, `GrowFillBox`, `FixedHeightBox`, `HalfFillColumn`, `MajorPaneBox`, `NoShrinkScrollBox`, `PinnedHeaderBox`, `PinnedFooterBox`, `PaneRow`, `GrowColumn`, `NoShrinkColumn`, `GrowStack`, `GrowTightStack`, `WrapItemStack`, `ScrollColumn`, `ScrollFillColumn`, `ClipFillColumn`, `ClipFillColumnFlush`, `ClipFillBox`, `GrowWrapRow`, `FillWrapRow`, `FillStretchRow`, `GutteredFillStretchRow`, `GrowCenterColumn`, `GrowCenterRow`, `TightNoShrinkClusterRow`, `ClipColumn`, `AppHeader`, `CompactAppHeader`, `InlineAppHeader`, `CardGrid`, `LooseCardGrid`, `LooseFillCardGrid`, `WideCardGrid`, `TwoUpGrid`, `ChipGrid`, `CellGrid`, `FullRowCell`, `EndClusterRow`, `FlagLineRow`, `BreakdownRowGrid`, `BreakdownLinesStack`
+- **Layout** - shows panel, list, tree, mark, link, text, grid; does layout, resize, view, select, scroll, navigate, drag. `ProportionalStack`, `ProportionalItem`, `MatchedWidthItem`, `NestedList`, `NestedListItem`, `IndentRail`, `AutoStackRow`, `AutoStackItem`, `AppShell`, `AppMain`, `AppNavLink`, `SidebarPanel`, `Sidebar`, `Column`, `TightStack`, `NarrowStack`, `SpacedStack`, `ConversationStack`, `SmallTightStack`, `PageStack`, `ContentStack`, `CenteredStack`, `CenteredColumn`, `TightCenteredColumn`, `FillCenteredColumn`, `DialStack`, `FillDialStack`, `FillRuledDialStack`, `StripNameRow`, `TallStripNameRow`, `StripCountRow`, `StripCountFieldBox`, `StripCountActionBox`, `StripReadoutRow`, `StripTotalRow`, `StripFooterRow`, `StripScaleBox`, `StripScaleTrackStack`, `TallStripScaleTrackStack`, `ShownSlotBox`, `HiddenSlotBox`, `RuledDialStack`, `AddDialStack`, `DialMathStack`, `DialFigureStack`, `DialEmptyBox`, `DialScaleStack`, `DialScaleTrackStack`, `DialCardRow`, `DialCardStripRow`, `DialCardSlotBox`, `DialStripFrame`, `FillDialStripFrame`, `FillScrollXBox`, `ClosedFolderTabBox`, `OpenFolderTabBox`, `NameSlotRow`, `TallNameSlotRow`, `AmountSlotRow`, `CountSlotBox`, `SmRegion`, `MdRegion`, `LgRegion`, `SpreadRow`, `ChartTitleRow`, `SpreadWrapRow`, `TightSpreadRow`, `ClusterRow`, `LooseClusterRow`, `SpacedClusterRow`, `IconClusterRow`, `StretchRow`, `EqualRow`, `TopSpreadRow`, `CenteredWrapRow`, `BaselineSpreadRow`, `TightClusterRow`, `GrowClusterRow`, `TopClusterRow`, `BaselineClusterRow`, `NoShrinkClusterRow`, `CompactLineRow`, `BarLineRow`, `EndWrapRow`, `TagRow`, `WrapRow`, `ActionWrapRow`, `LooseWrapRow`, `FlexRow`, `BaselineWrapRow`, `ChipCluster`, `WrappedClusterRow`, `ActionSlot`, `GrowBox`, `FadedBox`, `ScrollXBox`, `ScrollYBox`, `ScrollBox`, `ScrollFillBox`, `ClipBox`, `LabelValueGrid`, `FillPaneRailGrid`, `AnchorBox`, `AnchorFillBox`, `TopRightOverlayBox`, `ConstrainedBox`, `ScrollPanel`, `PageCanvas`, `DelineatedSidebar`, `PaddedStack`, `DividedHeaderStack`, `StickyPaneHeader`, `FrostedStickyPaneHeader`, `FillColumn`, `FillColumnFlush`, `ViewportColumn`, `GrowFillBox`, `FixedHeightBox`, `HalfFillColumn`, `MajorPaneBox`, `NoShrinkScrollBox`, `PinnedHeaderBox`, `PinnedFooterBox`, `PaneRow`, `GrowColumn`, `NoShrinkColumn`, `GrowStack`, `GrowTightStack`, `WrapItemStack`, `ScrollColumn`, `ScrollFillColumn`, `ClipFillColumn`, `ClipFillColumnFlush`, `ClipFillBox`, `GrowWrapRow`, `FillWrapRow`, `FillStretchRow`, `GrowStretchRow`, `ShrinkCardRow`, `FillMinHeightBox`, `GutteredFillStretchRow`, `GrowCenterColumn`, `GrowCenterRow`, `TightNoShrinkClusterRow`, `ClipColumn`, `AppHeader`, `CompactAppHeader`, `InlineAppHeader`, `CardGrid`, `LooseCardGrid`, `LooseFillCardGrid`, `WideCardGrid`, `TwoUpGrid`, `ChipGrid`, `CellGrid`, `FullRowCell`, `EndClusterRow`, `FlagLineRow`, `BreakdownRowGrid`, `BreakdownLinesStack`
 - **Legend** - shows legend, text; does view, toggle. `Legend`
 - **LevelsTimeline** - shows timeline, bar, chart; does hover, view. `LevelsTimeline`, `LevelsRailChart`
 - **List** - shows list, status; does select, click. `HUDListItem`, `ListItem`, `ScrollList`
@@ -117,7 +122,9 @@ Pick the families a screen needs from this list. Then read only their props file
 - **MessageBubble** - Right-aligned, accented bubble for the current viewer's messages. `SelfBubble`, `OtherBubble`
 - **Modal** - shows dialog, button; does dismiss, submit. `HUDModal`, `HUDConfirmationModal`, `Modal`, `LargeModal`, `FullscreenModal`, `ConfirmationModal`, `DangerConfirmationModal`, `PrimaryConfirmationModal`, `LargePrimaryConfirmationModal`
 - **ModeSplitButton** - shows button, menu; does click, select. `ModeSplitButton`
-- **MonthDayGrid** - shows calendar, grid, count; does multi-select, toggle, hotkey. `MonthDayGrid`, `MondayMonthDayGrid`
+- **MonthDayGrid** - shows calendar, grid, count; does multi-select, toggle, hotkey. `MonthDayGrid`, `MondayMonthDayGrid`, `MonthHeatGrid`
+- **MonthFitGrid** - shows calendar, grid; does layout. `MonthFitGrid`
+- **MonthHeatCalendar** - shows calendar, heatmap, progress; does view. `MonthHeatCalendar`
 - **MonthOfYearPicker** - shows field, date; does pick, multi-select. `MonthOfYearPicker`
 - **MultiSelectFilter** - shows field, chip; does filter, multi-select. `MultiSelectFilter`
 - **MutableList** - shows list, card, field; does edit, reorder, drag, dismiss. `MutableList`
@@ -136,13 +143,14 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ParticipantNameLabel** - shows text, avatar; does view. `ParticipantNameLabel`
 - **ParticipantTimeLabel** - shows date, duration, text; does view. `ParticipantTimeLabel`
 - **PayChain** - shows text, money; does view, layout. `PayChain`
+- **PayRow** - A role's row: drag, type, step heads, rename, ⋯. `RolePayRow`, `GroupPayRow`, `PayRowList`, `PayRowIndent`
 - **PickCountPopover** - shows count; does click, pick, dismiss. `PickCountPopover`
 - **PinnedFillColumn** - shows panel, header; does scroll, view. `PinnedFillColumn`
 - **PivotGrid** - shows grid, table, heatmap, link; does view, hover, navigate, click. `PivotGrid`, `HeatPivotGrid`, `LinkPivotGrid`
 - **PivotTreemap** - shows treemap, grid, progress, chip, toolbar; does select, hover, drag. `PivotTreemap`, `PivotPills`
 - **Placeholder** - shows placeholder; does view. `Placeholder`, `FitPlaceholder`, `FillPlaceholder`, `BlockPlaceholder`, `SmallPlaceholder`, `MediumPlaceholder`, `LargePlaceholder`
 - **PopoverField** - shows field, date; does click, dismiss, pick. `PopoverField`, `DayOfMonthField`
-- **PopoverMenu** - shows menu, button; does click, dismiss. `PopoverMenu`, `RightPopoverMenu`
+- **PopoverMenu** - shows menu, button; does click, dismiss. `PopoverMenu`, `RightPopoverMenu`, `SubHeaderMenu`
 - **ProductGrid** - shows grid, card, progress; does select, view. `ProductGrid`
 - **ProductGridCard** - shows card, progress, text; does select, click. `ProductGridCard`
 - **Progress** - Multi-segment progress bar. `StackedProgressBar`, `ProportionStrip`, `ThinProportionStrip`, `AsyncProgress`, `HatchedProgressBar`
@@ -165,7 +173,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ScrubChart** - shows chart, axis, mark, text, tooltip; does zoom, drag, hover, toggle, view. `ScrubChart`, `ScrubChartReferenceLine`, `ScrubChartBand`, `ScrubChartLabels`, `ScrubChartCrosshair`, `ScrubChartTooltip`
 - **SearchInput** - shows field, icon; does search, type, filter. `SearchInput`, `SearchField`
 - **Section** - shows header, text, divider, panel; does scroll, view, collapse. `StickyGroupHeader`, `SectionLabel`, `CollapsibleSection`, `DecoratedSection`, `BorderedSection`
-- **SegmentedControl** - shows button, tabs; does select, toggle. `SegmentedControl`
+- **SegmentedControl** - The toolbar-size segmented bar (28px pill), with its options as data. `SmallSegmentedControl`, `SegmentedControl`
 - **SegmentedInput** - shows button, field; does select, toggle. `SegmentedInput`
 - **Select** - Unified single- and multi-select built on `@kobalte/core/select`. `Select`
 - **Selector** - Sidebar card list with selection content area (generic). `SidebarSelector`, `EpisodeCard`, `EpisodeSelection`
@@ -184,6 +192,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Sparkline** - shows sparkline; does view. `Sparkline`, `AreaSparkline`
 - **SplitQueueList** - **DEPRECATED, removed in the next major.** A compile shim over `BucketQueue` (see below), kept for one rele. `SplitQueueList`, `StaticSplitLayout`
 - **SprintSelector** - shows field, date, button; does select, navigate. `SprintSelector`
+- **StackedChartFrame** - shows chart, header; does toggle. `StackedChartFrame`
 - **StackedTimelineChart** - shows chart, bar, timeline; does hover, view. `StackedTimelineChart`
 - **StampedRow** - A 22px list line: glyph, label, mono time. `StampedRow`, `PinnedStampedRow`
 - **StatHeadline** - shows number, money, text; does view. `StatHeadline`
@@ -191,15 +200,17 @@ Pick the families a screen needs from this list. Then read only their props file
 - **StepChain** - shows text, list; does hover, view, layout. `StepChain`
 - **StepTimeline** - shows timeline, chart, progress; does hover, view. `StepTimeline`
 - **Strips** - The name of a line. `LabelStrip`, `AmountStrip`, `SmallAmountStrip`, `LargeAmountStrip`, `SeatsAmountStrip`, `HoursAmountStrip`, `CadenceStrip`, `RecurringCadenceStrip`, `MonthlyOrAnnualCadenceStrip`, `PayCadenceStrip`, `WindowStrip`, `StartWindowStrip`, `EndWindowStrip`, `HourlyWageAmountStrip`, `PayrollTaxStrip`, `SeatsPriceAmountStrip`, `UnitsAmountStrip`, `GrowthStrip`, `SimpleGrowthStrip`, `UnitsGrowthStrip`
+- **SubHeader** - shows header; does layout. `SubHeader`
 - **Surface** - Shape variants. `CardSurface`, `FillCardSurface`, `CompactSurface`, `FlushCardSurface`, `TabPanelSurface`, `InteractiveCard`, `InfoSurface`, `TierSurface`, `WarningSurface`, `SuccessSurface`, `DangerSurface`, `ItemTintSurface`, `CompactCard`, `NoteCard`, `WideCard`, `SquareCard`, `FormulaBlock`, `ContentSurface`, `CenteredSurface`, `PopoverSurface`, `InboxPopoverSurface`, `NoticeBar`, `SplitCard`, `DialCardSurface`, `SelectableDialCardSurface`, `StripDialCardSurface`
 - **SvgMarks** - a stroked ring standing off the box. `BoxRing`, `EndLabels`, `GlyphBadge`, `HatchPattern`, `SegmentBar`
 - **SwimlaneChart** - Public re-export of the base `SwimlaneChart` Primitive above (`export { SwimlaneChart as SwimlaneChartStati. `SwimlaneChartStatic`, `LinearFlowSwimlaneChart`
 - **TabbedSidePanel** - shows tabs, panel; does collapse, navigate, toggle. `TabbedSidePanel`, `RightDetailTabbedPanel`, `LeftNavTabbedPanel`
 - **Table** - shows table, status, date, money, number, header, count, text, field, diff, duration, chip, panel; does sort, filter, select, multi-select, view, search, scroll, bulk, truncate, toggle. `FieldTable`, `SortableFieldTable`, `TableSectionHeader`, `DateCell`, `DateTimeCell`, `MinuteDateTimeCell`, `FilterableTable`, `SectionTable`, `TableQuickFilter`, `GapCell`, `BaseTable`, `SelectableTable`, `IdCell`, `StringCell`, `LongTextCell`, `MoneyCell`, `DurationCell`, `FloatCell`, `IntCell`, `MetricValueCell`, `TagCell`, `StatusCell`, `CheckboxCell`, `DataTableContainer`, `CompactTable`, `CompactLabelTable`, `StripedTable`, `StickyTable`, `DataTable`
 - **Tabs** - shows tabs; does navigate, select. `HUDTabs`, `Tabs`, `UnderlineTabs`, `BoxedTabs`, `PillTabs`
+- **TabTray** - A sticky box that paints the tray tint of `color` (the data-driven paint bridge: the only style it sets at. `TabTray`, `TrayPinnedBox`
 - **TargetBarChart** - shows chart, bar; does hover, view. `TargetBarChart`
-- **Text** - `variant="value"`. `TextValue`, `TextLabel`, `TextTitle`, `TextBody`, `TextUnits`, `TextSublabel`, `CompactLabel`, `EndSublabel`, `NoWrapSublabel`, `FlexLabel`, `EllipsizedTitle`, `NowrapBody`, `NowrapLabel`, `FadedNowrapSublabel`, `MutedBody`, `AccentBody`, `ChipLabel`, `EllipsizedChipLabel`, `EllipsizedNodeLabel`, `CountText`, `MonoValue`, `CompactMonoValue`, `MonoDump`, `MonoMeta`, `SteadyMonoValue`, `SteadyMonoMeta`, `ReservedMonoMeta`, `DangerBody`, `WarningBody`, `SuccessBody`, `HighlightBody`, `EmphasisBody`, `AccentEmphasisBody`, `NoteText`, `VerticalAxisTitle`, `DangerSublabel`, `CaptionLabel`, `EllipsizedHudCaption`, `AccentCaptionLabel`, `SuccessTag`, `InlineUnits`, `PageTitle`, `RecordTitle`, `SectionTitle`, `SubsectionTitle`, `TopicTitle`, `InfoTitle`, `WarningTitle`, `SuccessTitle`, `DangerTitle`, `TextValueSuccessSm`, `TextValueDangerSm`, `TextValueHighlightSm`, `ScoreValue`, `MultiplierLabel`, `FormulaVar`, `HintText`, `EllipsisLabel`, `EllipsisMonoValue`, `EllipsisMonoMeta`, `ReservedEllipsisMonoMeta`, `DashedCountText`, `DialNameLabel`, `HeadCountText`, `WrapDialNameLabel`, `AnonymousDialNameLabel`, `DialMathText`, `ReservedDialMathText`, `DialEmptyText`, `StripReadoutText`, `DialTotalText`, `DialScaleText`, `HeadlineFigure`, `BalanceFigure`, `ChangeLine`, `TabularBody`
-- **ThemedNumberInput** - Themed numeric field built on `@kobalte/core/number-field` with stacked increment/decrement triggers. `ThemedNumberInput`
+- **Text** - `variant="value"`. `TextValue`, `TextLabel`, `TextTitle`, `TextBody`, `TextUnits`, `TextSublabel`, `CompactLabel`, `EndSublabel`, `NoWrapSublabel`, `FlexLabel`, `EllipsizedTitle`, `NowrapBody`, `NowrapLabel`, `FadedNowrapSublabel`, `MutedBody`, `AccentBody`, `ChipLabel`, `EllipsizedChipLabel`, `EllipsizedNodeLabel`, `CountText`, `MonoValue`, `CompactMonoValue`, `MonoDump`, `MonoMeta`, `SteadyMonoValue`, `SteadyMonoMeta`, `ReservedMonoMeta`, `DangerBody`, `WarningBody`, `SuccessBody`, `HighlightBody`, `EmphasisBody`, `AccentEmphasisBody`, `NoteText`, `VerticalAxisTitle`, `DangerSublabel`, `CaptionLabel`, `EllipsizedHudCaption`, `AccentCaptionLabel`, `SuccessTag`, `InlineUnits`, `PageTitle`, `RecordTitle`, `DisplayTitleText`, `SectionTitle`, `SubsectionTitle`, `TopicTitle`, `InfoTitle`, `WarningTitle`, `SuccessTitle`, `DangerTitle`, `TextValueSuccessSm`, `TextValueDangerSm`, `TextValueHighlightSm`, `ScoreValue`, `MultiplierLabel`, `FormulaVar`, `HintText`, `EllipsisLabel`, `RowNameLabel`, `EllipsisMonoValue`, `EllipsisMonoMeta`, `ReservedEllipsisMonoMeta`, `DashedCountText`, `DialNameLabel`, `HeadCountText`, `WrapDialNameLabel`, `AnonymousDialNameLabel`, `DialMathText`, `ReservedDialMathText`, `DialEmptyText`, `StripReadoutText`, `DialTotalText`, `DialScaleText`, `HeadlineFigure`, `BalanceFigure`, `ChangeLine`, `TabularBody`, `ChangeTabText`, `HeadsGainTabText`, `HeadsLossTabText`, `StruckNameText`
+- **ThemedNumberInput** - Themed numeric field built on `@kobalte/core/number-field` with stacked increment/decrement triggers. `ThemedNumberInput`, `SmallThemedNumberInput`
 - **ThreadGroup** - Indented thread group — the default for conversation trees with replies. `IndentedThreadGroup`, `FlatThreadGroup`
 - **ThreePanelLayout** - **@deprecated at the root** (phase 2 of add/deprecate/delete; removed in phase 3): internal primitive, use. `ThreePanelLayout`, `StandardThreePanel`, `ListDetailThreePanel`, `InspectorThreePanel`, `SplitThreePanel`, `FluidListDetailThreePanel`, `ListDetailLogThreePanel`
 - **ThreeSlotRow** - shows text, status; does view, layout. `ThreeSlotRow`
@@ -209,6 +220,8 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Toast** - Depth 1 curried atomic (`src/components/Toast/Toast.tsx`). `ToastRegion`, `ToastList`
 - **Toggle** - Checkbox toggle switch with label positioning and accent color. `Toggle`, `TruthToggle`, `LeftTruthToggle`
 - **Tooltip** - Hover/focus-activated tooltip built on `@kobalte/core/tooltip`. `Tooltip`, `PopoverTooltip`
+- **TooltipIconButton** - shows button, tooltip, icon; does click, hover. `TooltipIconButton`
+- **TooltipTable** - shows tooltip, table; does hover. `TooltipTable`
 - **TreeDiffChart** - shows tree, diff, chart; does view, hover. `TreeDiffChart`, `ScenarioTreeDiff`
 - **Treemap** - shows treemap, chart; does hover, click. `Treemap`, `SelectableTreemap`
 - **TreeTable** - A table with expandable sub-rows: each parent row expands or collapses the smaller rows it is made of, at a. `TreeTable`

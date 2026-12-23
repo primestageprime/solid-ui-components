@@ -35,6 +35,37 @@ needs to.
 
 The dev `ThemeSwitcher` picks the new entry up automatically.
 
+## Material 3 themes: the role contract
+
+`m3-light.css` and `m3-dark.css` are generated, not written. Each comes from
+a seed record in `m3/specs.ts` (seed colour, mode, contrast level and a few
+named source colours), through `m3/generate.ts` and Google's
+`@material/material-color-utilities` (`SchemeTonalSpot`). To change one, edit
+its record and run:
+
+```bash
+M3_WRITE=1 npx vitest run src/themes/__tests__/m3.test.ts
+```
+
+A record's optional `scheme` picks the M3 scheme: `"tonalSpot"` (the default)
+tints the roles toward the seed's hue, and `"monochrome"` (`SchemeMonochrome`)
+makes every role a pure grey except the error roles. The source colours
+(success, warning, series and the rest) keep their hues in both.
+
+Without `M3_WRITE`, that test fails when a checked-in file differs from its
+record, so a hand edit cannot land.
+
+An M3 theme declares every Material 3 colour role as `--sui-<role>`
+(`--sui-primary`, `--sui-on-primary-container`, `--sui-surface-container-high`,
+… the list is `M3_ROLE_TOKENS` in `m3/roles.ts`) and the shape scale
+`--sui-radius-xs` to `--sui-radius-full`. These roles are the token contract
+going forward. The legacy names below are declared too, as aliases of the
+roles where M3 has one (`--sui-accent: var(--sui-primary)`,
+`--sui-bg-elevated: var(--sui-surface-container-high)`), and as custom
+colours fitted to the same surfaces where it has none (success, warning,
+highlight, series). The plan is to port the older themes onto the roles,
+move components to the role names, then drop the aliases.
+
 ## Token contract
 
 Every theme MUST declare these custom properties at `:root`. The contract
@@ -96,8 +127,8 @@ Component density (list and bucket spacing, header heights, cell and panel
 padding) is a theme choice since 0.223.0. Every consuming rule is written
 `var(--sui-dense-<x>, <legacy px>)`, so a theme that declares **none** of these
 renders exactly as it did before the group existed. `default.css` and `hud.css`
-declare the dense values below; `bronze*` and `colorblind` declare
-nothing and keep the legacy spacing. Declare a subset to move only part of the
+declare the dense values below; `colorblind` declares
+nothing and keeps the legacy spacing. Declare a subset to move only part of the
 UI. `BucketQueue`'s water-fill reads the gap, the bucket overlap and the bucket
 borders back out of the live DOM, so these three can change per theme without
 a JS change.
@@ -167,8 +198,6 @@ weakest pair and record it in the theme's comment. Always declare the
 | Theme | Declares | Weakest pair |
 |---|---|---|
 | default | success `#38bdf8` | ΔE 11.3 (success vs highlight) |
-| bronze | danger `#640061`, success `#2945e5`, warning `#5b3602` | ΔE 12.0 (warning vs accent-dim, text ink) |
-| bronze-dark | danger `#fea2f5`, success `#9095fd` | ΔE 8.9 (danger vs success); a joint search found no better set |
 | hud, colorblind | nothing | — |
 
 ### Chart status colors
@@ -184,11 +213,6 @@ weakest pair and record it in the theme's comment. Always declare the
 Beyond tokens, a theme may need to override specific component rules when
 pure-token theming is insufficient. Examples:
 
-- `bronze.css` overrides `.sui-btn--secondary` because `_baseline.css`
-  inherits a Bootstrap-grey background from default that clashes with the
-  warm palette.
-- `bronze.css` softens `.sui-panel--glow-*` shadows because the baseline
-  uses `rgba(0,0,0,...)` opacities that read too heavy on bone bg.
 - `hud.css` overrides corner treatment everywhere because HUD uses
   `clip-path` instead of `border-radius`.
 
@@ -199,8 +223,7 @@ drift from baseline as components evolve.
 
 Themes that depend on a specific font face may either:
 
-- `@import` the font at the top of the theme CSS (Bronze does this with
-  Google Fonts), OR
+- `@import` the font at the top of the theme CSS, OR
 - Document the font load as a consumer responsibility in this README.
 
 There is no bundled font-self-hosting today.

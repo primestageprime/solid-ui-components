@@ -58,6 +58,13 @@
   stroke-width: 2;
 }
 
+/* A point marker: the box's size, the series' own colour (set as fill). */
+.sui-legend__marker {
+  width: calc(var(--sui-legend-swatch-size) * 0.85);
+  height: calc(var(--sui-legend-swatch-size) * 0.85);
+  flex-shrink: 0;
+}
+
 .sui-legend__mark {
   display: inline-flex;
   align-items: center;

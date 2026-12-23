@@ -8,7 +8,7 @@ In Claude Code, the `design-system` skill (`.claude/skills/design-system/SKILL.m
 
 ## How theming works
 
-Each theme registered in `src/themes/manifest.ts` gets its own complete folder, `design-system/<theme>/`. All folders share the components, the component docs, the brand-book rules and the design language. They differ in what the theme file sets: colours, fonts, radii, density, and the component rules the theme restyles (HUD restyles 15 component families; bronze restyles buttons, panels and the DAG chart).
+Each theme registered in `src/themes/manifest.ts` gets its own complete folder, `design-system/<theme>/`. All folders share the components, the component docs, the brand-book rules and the design language. They differ in what the theme file sets: colours, fonts, radii, density, and the component rules the theme restyles (HUD restyles 15 component families).
 
 A theme is one CSS file in `src/themes/`. It declares the `--sui-*` tokens at `:root` and may override baseline rules. An app loads one theme at a time and swaps it when the user switches theme. So a screen must work in every theme: design in one, then check the others.
 

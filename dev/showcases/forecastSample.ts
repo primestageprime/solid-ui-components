@@ -1,0 +1,52 @@
+// Made-up forecasts for the showcases of the parts that compare them:
+// OutcomeCards, CashflowCompareCard and NamedPair.
+import type { ForecastLine } from "../../src/components/CashflowCompareCard";
+import { dailyCells } from "../../src/components/DateAxis";
+
+export const DAYS = dailyCells(
+  new Date("2026-01-01T00:00:00Z"),
+  new Date("2026-12-31T00:00:00Z"),
+);
+
+/** A drift each day, a wave, and a pay day every 14th day. */
+const balances = (openingCents: number, driftCents: number): number[] =>
+  DAYS.map((_, i) =>
+    Math.round(
+      openingCents +
+        driftCents * i +
+        Math.sin(i / 40) * 2_500_000 -
+        (i % 14) * 60_000,
+    ),
+  );
+
+export interface SampleForecast extends ForecastLine {
+  readonly color: string;
+  readonly runsOut: Date | null;
+}
+
+const forecast = (
+  id: string,
+  name: string,
+  series: number,
+  openingCents: number,
+  driftCents: number,
+): SampleForecast => {
+  const balancesCents = balances(openingCents, driftCents);
+  const out = balancesCents.findIndex((cents) => cents < 0);
+  return {
+    id,
+    name,
+    color: `var(--sui-series-${series})`,
+    balancesCents,
+    runsOut: out < 0 ? null : DAYS[out].start,
+  };
+};
+
+export const FORECASTS = [
+  forecast("busy", "Busy summer", 1, 9_000_000, 35_000),
+  forecast("quiet", "Quiet winter", 2, 11_000_000, -12_000),
+  forecast("lean", "Lean plan", 3, 9_000_000, 12_000),
+  forecast("shop", "Second shop", 4, 9_000_000, -48_000),
+] as const;
+
+export const FLOOR_CENTS = 3_000_000;

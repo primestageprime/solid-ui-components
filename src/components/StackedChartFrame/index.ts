@@ -6,6 +6,7 @@ export type {
   StackedChartFrameDataProps,
   StackedChartFrameOverrides,
   StackedLower,
+  StackedReadout,
   StackedSplit,
   StackedWeights,
 } from "./StackedChartFrame";

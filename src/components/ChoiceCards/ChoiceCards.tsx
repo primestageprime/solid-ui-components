@@ -1,0 +1,106 @@
+// ============================================
+// ChoiceCards — Composite (Depth 3)
+// Tags: shows:card, shows:button, does:select, does:drag, data:grouped, role:section
+// Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
+// composes curried Primitives only).
+//
+// Everything a reader can put into the thing they build, as cards under a
+// labelled divider for each group:
+//
+//   ─────────── Price · pick one ───────────
+//   ┌──────────────────────┐ ┌──────────────────────┐
+//   │ $24 a seat      ✎ ↗ │ │ $29 a seat      ✎ ↗ │
+//   │ License · from May 1 │ │ License · from May 1 │
+//   │              +$4k/mo │ │              +$9k/mo │
+//   └──────────────────────┘ └──────────────────────┘
+//
+// A press puts a card in or takes it out. A drag carries it to a place that
+// takes it (`createDragTransfer`). The pencil edits it and the arrow opens the
+// page it comes from. Neither button presses the card.
+//
+// Data-only: every prop is call-site data, so there is no factory.
+// ============================================
+import { type Component, For, Show } from "solid-js";
+import type { DragSource } from "../../hooks/createDragTransfer";
+import { EntityCard } from "../EntityCard";
+import { LabeledDivider } from "../LabeledDivider";
+import { HugClusterRow, LooseFillCardGrid, NarrowStack } from "../Layout";
+import { TooltipIconButton } from "../TooltipIconButton";
+
+/** One icon button on a card or a row. */
+export interface ItemAction {
+  /** What it does, as its hover text and its name. When the action is
+   *  `disabled`, say why. */
+  readonly label: string;
+  readonly onClick: () => void;
+  readonly disabled?: boolean;
+}
+
+export interface Choice {
+  readonly id: string;
+  readonly name: string;
+  /** Where it comes from and when it starts: "License · from May 1". */
+  readonly source: string;
+  /** What it changes: "+$4k/mo". */
+  readonly effect: string;
+  /** It is in the thing the reader builds. */
+  readonly selected: boolean;
+  readonly edit?: ItemAction;
+  /** Opens the page the choice comes from. */
+  readonly open?: ItemAction;
+  /** `drag.source(choice, choice.name)`, with `drag` from
+   *  `createDragTransfer`. */
+  readonly drag?: DragSource;
+}
+
+export interface ChoiceGroup {
+  readonly id: string;
+  /** What the group sets, and its rule: "Price · pick one". */
+  readonly label: string;
+  readonly choices: readonly Choice[];
+}
+
+export interface ChoiceCardsProps {
+  groups: readonly ChoiceGroup[];
+  /** Puts the choice in, or takes it out. */
+  onPress: (id: string) => void;
+}
+
+const Buttons: Component<{ choice: Choice }> = (props) => (
+  // A click on a button must not press the card.
+  <HugClusterRow onClick={(e: MouseEvent) => e.stopPropagation()}>
+    <Show when={props.choice.edit}>
+      {(edit) => <TooltipIconButton icon="edit" {...edit()} />}
+    </Show>
+    <Show when={props.choice.open}>
+      {(open) => <TooltipIconButton icon="arrow-up-right" {...open()} />}
+    </Show>
+  </HugClusterRow>
+);
+
+export const ChoiceCards: Component<ChoiceCardsProps> = (props) => (
+  <NarrowStack>
+    <For each={props.groups}>
+      {(group) => (
+        <>
+          <LabeledDivider label={group.label} />
+          <LooseFillCardGrid>
+            <For each={group.choices}>
+              {(choice) => (
+                <EntityCard
+                  identifier={choice.name}
+                  status={<Buttons choice={choice} />}
+                  timing={choice.source}
+                  counts={choice.effect}
+                  selected={choice.selected}
+                  drag={choice.drag}
+                  onClick={() => props.onPress(choice.id)}
+                />
+              )}
+            </For>
+          </LooseFillCardGrid>
+        </>
+      )}
+    </For>
+  </NarrowStack>
+);

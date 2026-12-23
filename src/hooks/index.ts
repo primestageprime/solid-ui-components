@@ -20,6 +20,15 @@ export type {
   AxisRect,
   DragSize,
 } from "./createDnDReorder";
+// One thing dragged onto another: a card onto a table row, a row onto a row.
+export { createDragTransfer } from "./createDragTransfer";
+export type {
+  DragSource,
+  DragTransfer,
+  DropTargetState,
+  DropTarget,
+  DropTargetOptions,
+} from "./createDragTransfer";
 // An axis ceiling that rises with the data and falls only on reset — the fix
 // for a y-axis that jitters as values are edited.
 export {
@@ -77,6 +86,9 @@ export type {
   YAxisStep,
   YAxisStrategy,
 } from "./createYAxisStrategy";
+// The same axis for a MONEY chart: the data in cents, the axis in dollars.
+export { createCentsYAxis } from "./createCentsYAxis";
+export type { CentsYAxis } from "./createCentsYAxis";
 // Keyboard shortcuts from a table of { action, keys, scope }: one capture-phase
 // window listener (`useHotkeys` / `createHotkeyScope`) around a pure dispatcher
 // (`dispatchHotkey`) that ignores editable targets, lets a modal scope block the

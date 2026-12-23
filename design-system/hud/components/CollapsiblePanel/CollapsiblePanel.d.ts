@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface CollapsiblePanelProps {
-  side: "left" | "right";
+  side: "right" | "left";
   heading?: ReactNode;
   gutter?: boolean;
   label: string;

@@ -103,6 +103,23 @@
   transition: all 0.2s ease;
 }
 
+/* The room around the × takes a finger too. The header's padding is wider. */
+@media (pointer: coarse) {
+  .sui-modal__close {
+    position: relative;
+    overflow: visible;
+  }
+  .sui-modal__close::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--sui-touch-target);
+    height: var(--sui-touch-target);
+    transform: translate(-50%, -50%);
+  }
+}
+
 .sui-modal__body {
   padding: var(--sui-dense-modal-body-pad, 20px);
   overflow-y: auto;
@@ -116,6 +133,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  /* Three or four answers do not fit one line of a 360px dialog. */
+  flex-wrap: wrap;
   gap: var(--sui-dense-modal-footer-gap, 12px);
   padding: var(--sui-dense-modal-pad, 16px 20px);
 }

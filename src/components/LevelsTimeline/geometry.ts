@@ -104,7 +104,8 @@ export interface Point {
 /** A mutation, placed: the rule's x and the box the number sits in. */
 export interface Flag {
   readonly id: string;
-  /** The flag's painted text: its 1-based number in time order, as a string. */
+  /** The flag's painted text: its 1-based number in time order, as a string,
+   *  or its day when the chart dates its flags (`formatFlag`). */
   readonly label: string;
   /** The same number, as a number. */
   readonly number: number;
@@ -200,6 +201,25 @@ export const FLAG_BOX_WIDTH = Math.ceil(
 );
 export const FLAG_BOX_HEIGHT = 16;
 export const FLAG_BOX_TOP = 6;
+/**
+ * A DATED flag (`formatFlag`): a pill that names its day ("Jan 27") instead of
+ * a number. Still ONE width for every flag, the widest label's, so a pill
+ * never resizes between two dates of the same chart. The character estimate
+ * errs wide for the 10px/600 label (a month's capital is the widest glyph).
+ */
+export const FLAG_CHAR_PX = 6.2;
+export const FLAG_PILL_PAD_X = 7;
+/** The one box width for a chart's flags: the number box, or the widest pill. */
+export const flagBoxWidthFor = (labels: readonly string[] | undefined): number =>
+  labels === undefined
+    ? FLAG_BOX_WIDTH
+    : Math.max(
+        FLAG_BOX_WIDTH,
+        Math.ceil(
+          Math.max(0, ...map((l: string) => l.length, labels)) * FLAG_CHAR_PX +
+            FLAG_PILL_PAD_X * 2,
+        ),
+      );
 /** A rule starts at the bottom of its flag box and drops through the plot. */
 export const FLAG_RULE_TOP = FLAG_BOX_TOP + FLAG_BOX_HEIGHT;
 
@@ -534,13 +554,28 @@ export const flagPositions = (
   mutations: readonly Mutation[],
   xScale: (at: TimeValue) => number,
   frame: Frame = DEFAULT_FRAME,
+  /** Name each flag by its day (a pill) rather than its number. */
+  formatFlag?: (at: number) => string,
 ): readonly Flag[] => {
   const ordered = inTimeOrder(mutations);
   const xs = map((mutation: Mutation) => xScale(mutation.at), ordered);
-  const centres = nudgeFlagCentres(xs, frame.viewWidth);
+  const labels =
+    formatFlag === undefined
+      ? undefined
+      : map((mutation: Mutation) => formatFlag(timeOf(mutation.at)), ordered);
+  const width = flagBoxWidthFor(labels);
+  const centres = nudgeFlagCentres(xs, frame.viewWidth, width);
   return map(
     (mutation: Mutation, index: number) =>
-      placeFlag(mutation, index + 1, xs[index], centres[index], frame),
+      placeFlag(
+        mutation,
+        index + 1,
+        xs[index],
+        centres[index],
+        frame,
+        width,
+        labels?.[index],
+      ),
     ordered,
   );
 };
@@ -570,10 +605,11 @@ export const FLAG_LEADER_DROP = 8;
 export const nudgeFlagCentres = (
   xs: readonly number[],
   viewWidth: number,
+  boxWidth: number = FLAG_BOX_WIDTH,
 ): readonly number[] => {
-  const pitch = FLAG_BOX_WIDTH + FLAG_GAP;
-  const lo = FLAG_BOX_WIDTH / 2;
-  const hi = viewWidth - FLAG_BOX_WIDTH / 2;
+  const pitch = boxWidth + FLAG_GAP;
+  const lo = boxWidth / 2;
+  const hi = viewWidth - boxWidth / 2;
   interface Cluster {
     count: number;
     sum: number;
@@ -654,20 +690,19 @@ const placeFlag = (
   /** The box's centre, from `nudgeFlagCentres` — already on the canvas. */
   centre: number,
   frame: Frame,
+  boxWidth: number = FLAG_BOX_WIDTH,
+  /** A dated flag's text; absent, the flag shows its number. */
+  dated?: string,
 ): Flag => {
   // Clamped to the frame's OWN width. It was clamped to the default 640, so
   // on a measured wide card every flag right of ~620 piled up there, detached
   // from its rule.
-  const boxX = clamp(
-    centre - FLAG_BOX_WIDTH / 2,
-    0,
-    frame.viewWidth - FLAG_BOX_WIDTH,
-  );
-  const displaced = Math.abs(boxX + FLAG_BOX_WIDTH / 2 - x) > 0.5;
+  const boxX = clamp(centre - boxWidth / 2, 0, frame.viewWidth - boxWidth);
+  const displaced = Math.abs(boxX + boxWidth / 2 - x) > 0.5;
   return {
     displaced,
     id: mutation.id,
-    label: String(number),
+    label: dated ?? String(number),
     number,
     at: timeOf(mutation.at),
     title: mutation.label,
@@ -677,9 +712,9 @@ const placeFlag = (
     ruleBottom: frame.plotBottom,
     boxX,
     boxY: FLAG_BOX_TOP,
-    boxWidth: FLAG_BOX_WIDTH,
+    boxWidth,
     boxHeight: FLAG_BOX_HEIGHT,
-    textX: boxX + FLAG_BOX_WIDTH / 2,
+    textX: boxX + boxWidth / 2,
     textY: FLAG_BOX_TOP + FLAG_BOX_HEIGHT / 2,
   };
 };
@@ -727,6 +762,12 @@ export interface Level {
   /** The level's own figure. Decides its y, and RANK in the stack. */
   readonly value: number;
   readonly points: readonly CountPoint[];
+  /**
+   * Under `railColors: "series"`, take the colour of the level with this id
+   * rather than a place of its own: a role's pay BEFORE a change is the same
+   * role as its pay after. Such a level takes no key entry of its own.
+   */
+  readonly colorOf?: string;
 }
 
 /**
@@ -812,6 +853,8 @@ export interface Dropline {
 export interface LevelsRailGeometry {
   /** The vertical layout this was built in — what the component paints into. */
   readonly frame: Frame;
+  /** Today's x when `today` was given and falls in the domain. */
+  readonly todayX?: number;
   readonly yDomain: readonly [number, number];
   /** The largest TOTAL at any one moment — one half of the width scale. */
   readonly peak: number;
@@ -1775,6 +1818,10 @@ export const levelsRailGeometry = (input: {
    * gives the hover readout.
    */
   readonly formatValue?: (value: number) => string;
+  /** Name each flag by its day ("Jan 27", a pill) rather than its number. */
+  readonly formatFlag?: (at: number) => string;
+  /** Today, marked by a dotted rule when it falls inside the domain. */
+  readonly today?: TimeValue;
   /** A plot lock's answer: its insets, day-cell x rule, and shared ticks. */
   readonly locked?: LockedPlot;
 }): LevelsRailGeometry => {
@@ -1879,7 +1926,7 @@ export const levelsRailGeometry = (input: {
       input.domain,
       xScale,
     ),
-    flags: flagPositions(input.mutations, xScale, frame),
+    flags: flagPositions(input.mutations, xScale, frame, input.formatFlag),
     ticks:
       lock?.ticks === undefined
         ? datedAxisTicks(input.domain, input.mutations, xScale, frame)
@@ -1892,8 +1939,21 @@ export const levelsRailGeometry = (input: {
           ),
     yTicks: valueTickMarks(yDomain, yScale, frame, format),
     naturalInsets,
+    todayX: todayXOf(input.today, input.domain, xScale),
   };
 };
+
+/** Today's x, or undefined when it is not given or falls outside the domain. */
+export const todayXOf = (
+  today: TimeValue | undefined,
+  domain: TimeDomain,
+  xScale: (at: TimeValue) => number,
+): number | undefined =>
+  today === undefined ||
+  timeOf(today) < timeOf(domain[0]) ||
+  timeOf(today) > timeOf(domain[1])
+    ? undefined
+    : xScale(today);
 
 // ── the axis ─────────────────────────────────────────────────────────────────
 
@@ -2247,7 +2307,8 @@ export const lockedAxisTicks = (
       at,
       x,
       label: label ?? "",
-      showLabel: label !== undefined,
+      // An empty label is a tick whose label the lead dropped for room.
+      showLabel: label !== undefined && label !== "",
       event,
       tickLength: event ? EVENT_TICK_LENGTH : AXIS_TICK_LENGTH,
       labelX: x,

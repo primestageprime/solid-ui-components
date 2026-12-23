@@ -1,0 +1,1 @@
+- `StackedChartFrame`: `panelControls` gives each split card its own full-screen and minimize buttons.

@@ -41,6 +41,7 @@ import { insetSpan } from "../../internal/geometry/insetSpan";
 import { clamp } from "../../internal/math/clamp";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
 import { DateAxis, type Cell } from "../DateAxis";
+import { standsApart } from "../Chart/plotLock";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { ScrubChartExpandControl } from "./ScrubChartExpandControl";
 import { ScrubChartMinimizedBar } from "./ScrubChartMinimizedBar";
@@ -64,6 +65,7 @@ import {
   DEFAULT_CHART_HEIGHT,
   DEFAULT_CHART_WIDTH,
   DEFAULT_X_AXIS_HEIGHT,
+  X_TICK_LENGTH,
   DEFAULT_X_MAX_TICKS,
   defaultYTickCount,
   CORNER_FOOTPRINT,
@@ -73,8 +75,10 @@ import {
   defaultFormatX,
   defaultFormatY,
   matchesCadence,
+  measureLabelWidth,
   minimizedSummary,
 } from "./helpers";
+import { LABEL_STRIDES, calendarPosition, fitTickLabels } from "./tickLabels";
 import { createYAxisScales } from "./yAxis";
 import {
   DEFAULT_EXPAND_TRANSITION_MS,
@@ -232,6 +236,7 @@ export const ScrubChart = <C extends Cell>(
   // xAxisExtraHeight ADDS to it unconditionally — the extra row is for a
   // caller-owned layer below the axis (e.g. CashflowScrubChart's below-zone
   // labels), which needs its space whether or not ticks are drawn.
+  // `hideXLabels` leaves the row its tick marks only.
   // The x-axis row also HOSTS the y-fit control, in the corner where the two
   // axes meet. The 26px button is taller than the 22px label row, so the row
   // grows to the control's footprint — 6px, against the whole row this
@@ -243,7 +248,9 @@ export const ScrubChart = <C extends Cell>(
   const xAxisHeight = () =>
     Math.max(
       ((props.xTickCadence ?? "none") !== "none"
-        ? (props.xAxisHeight ?? DEFAULT_X_AXIS_HEIGHT)
+        ? props.hideXLabels === true
+          ? X_TICK_LENGTH
+          : (props.xAxisHeight ?? DEFAULT_X_AXIS_HEIGHT)
         : 0) + (props.xAxisExtraHeight ?? 0),
       yFitFootprint(),
     );
@@ -273,6 +280,9 @@ export const ScrubChart = <C extends Cell>(
   // Passive hover readout — the nearest cell under the pointer. Null unless
   // `hover` is on and the pointer is over the frame (and not mid-pan).
   const [hoverIndex, setHoverIndex] = createSignal<number | null>(null);
+  // The pointer's y over the frame, in px from its top, while it hovers: what
+  // a consumer reads to tell which LINE the pointer is on (`liveHoverY`).
+  const [hoverY, setHoverY] = createSignal<number | null>(null);
   let frameEl: HTMLDivElement | undefined;
   // The measurement attaches PER MOUNT of the frame, not once per component.
   // `minimized` unmounts the frame, so a component-level `onMount` would read
@@ -547,6 +557,9 @@ export const ScrubChart = <C extends Cell>(
         natural: naturalInsets(),
         origin: frameEl?.getBoundingClientRect().left ?? 0,
         width: chartWidth(),
+        ...(props.labelGutter === undefined ? {} : { gutter: props.labelGutter }),
+        // Opening full screen resizes the chart, so this re-reports then.
+        apart: standsApart(frameEl),
       });
     });
   const plotLeft = () => hSpan().start;
@@ -601,14 +614,24 @@ export const ScrubChart = <C extends Cell>(
       const stride = Math.ceil(indices.length / maxTicks);
       indices = filter((_, i) => i % stride === 0, indices);
     }
-    return map(
-      (i) => ({
-        x: indexToX(i),
-        label: fmt(props.cells[i], chosen),
-        at: utcDay(props.cells[i].start),
-      }),
-      indices,
-    );
+    // (3) every tick stays; the labels that would collide drop (tickLabels.ts).
+    // `highlightXAxis` draws them at weight 700, about a tenth wider.
+    const widen = props.highlightXAxis === true ? 1.1 : 1;
+    return [
+      ...fitTickLabels(
+        map(
+          (i) => ({
+            x: indexToX(i),
+            label: fmt(props.cells[i], chosen),
+            at: utcDay(props.cells[i].start),
+            position: calendarPosition(props.cells[i].start, chosen),
+          }),
+          indices,
+        ),
+        LABEL_STRIDES[chosen],
+        (label) => measureLabelWidth(label) * widen,
+      ),
+    ];
   });
   // The lock's first publisher owns the ticks the other members draw.
   if (lockMember)
@@ -755,6 +778,7 @@ export const ScrubChart = <C extends Cell>(
     // accessor, so a consumer that calls it inside its own memo subscribes
     // straight to the signal instead of to this (non-reactive) ctx snapshot.
     liveHoverIndex: hoverIndex,
+    liveHoverY: hoverY,
     clip,
   });
 
@@ -869,9 +893,12 @@ export const ScrubChart = <C extends Cell>(
     }
     // Outside the plot there is no cell to read out — see cellUnderClientX.
     setHoverIndex(cellUnderClientX(e.clientX));
+    setHoverY(frameEl ? e.clientY - frameEl.getBoundingClientRect().top : null);
   };
   const handleHoverLeave = () => {
-    if (props.hover) setHoverIndex(null);
+    if (!props.hover) return;
+    setHoverIndex(null);
+    setHoverY(null);
   };
 
   return (
@@ -1002,6 +1029,7 @@ export const ScrubChart = <C extends Cell>(
               xTicks={xTicks}
               formatY={fmtY}
               highlightX={() => props.highlightXAxis === true}
+              hideXLabels={() => props.hideXLabels === true}
             />
           </Show>
           {/* Window-band overlay — owned by ScrubChart so consumers don't

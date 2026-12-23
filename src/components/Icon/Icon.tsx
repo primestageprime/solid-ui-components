@@ -46,6 +46,7 @@ export const ICON_GROUPS = {
     "filter",
     "refresh",
     "undo",
+    "redo",
     "download",
     "split",
     "pause",
@@ -60,6 +61,8 @@ export const ICON_GROUPS = {
     "gear",
     "external-link",
     "bell",
+    "light-mode",
+    "dark-mode",
     "lock",
     "lock-open",
     "link",
@@ -115,6 +118,7 @@ export type IconName =
   | "filter"
   | "refresh"
   | "undo"
+  | "redo"
   | "download"
   | "split"
   | "pause"
@@ -128,6 +132,8 @@ export type IconName =
   | "gear"
   | "external-link"
   | "bell"
+  | "light-mode"
+  | "dark-mode"
   | "lock"
   | "lock-open"
   | "link"
@@ -154,6 +160,24 @@ export interface IconProps extends JSX.HTMLAttributes<HTMLSpanElement> {
    *  swapping glyphs. Omit it and the icon gets no transition. */
   flipped?: boolean;
 }
+
+// Machine gear: six teeth on the rim plus a hub hole. `settings` and `gear`
+// both draw it. The sun is `light-mode`.
+//
+// The rim path repeats one tooth six times, at 60° steps around the
+// centre (8,8). Each repeat draws a straight flank out to the tip
+// radius, an arc across the tip, a straight flank back to the root
+// radius, then an arc along the root to the next tooth. The outline
+// variant uses tip radius 6.5 and root radius 4.6, which keeps the
+// 1.3-unit stroke inside the 16-unit viewBox. The solid variant grows
+// the same shape to tip radius 7 and root radius 4.9, because a filled
+// shape needs no room for a stroke.
+const GEAR_GLYPH = {
+  outline: `<path d="M12.27 6.28L14.31 6.43A6.5 6.5 0 0 1 14.31 9.57L12.27 9.72A4.6 4.6 0 0 1 11.62 10.83L12.52 12.68A6.5 6.5 0 0 1 9.79 14.25L8.64 12.56A4.6 4.6 0 0 1 7.36 12.56L6.21 14.25A6.5 6.5 0 0 1 3.48 12.68L4.38 10.83A4.6 4.6 0 0 1 3.73 9.72L1.69 9.57A6.5 6.5 0 0 1 1.69 6.43L3.73 6.28A4.6 4.6 0 0 1 4.38 5.17L3.48 3.32A6.5 6.5 0 0 1 6.21 1.75L7.36 3.44A4.6 4.6 0 0 1 8.64 3.44L9.79 1.75A6.5 6.5 0 0 1 12.52 3.32L11.62 5.17A4.6 4.6 0 0 1 12.27 6.28Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+          <circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3" fill="none"/>`,
+  solid: `<path d="M12.54 6.16L14.79 6.31A7 7 0 0 1 14.79 9.69L12.54 9.84A4.9 4.9 0 0 1 11.86 11.02L12.86 13.04A7 7 0 0 1 9.93 14.73L8.68 12.85A4.9 4.9 0 0 1 7.32 12.85L6.07 14.73A7 7 0 0 1 3.14 13.04L4.14 11.02A4.9 4.9 0 0 1 3.46 9.84L1.21 9.69A7 7 0 0 1 1.21 6.31L3.46 6.16A4.9 4.9 0 0 1 4.14 4.98L3.14 2.96A7 7 0 0 1 6.07 1.27L7.32 3.15A4.9 4.9 0 0 1 8.68 3.15L9.93 1.27A7 7 0 0 1 12.86 2.96L11.86 4.98A4.9 4.9 0 0 1 12.54 6.16Z" fill="currentColor"/>
+        <circle cx="8" cy="8" r="2.4" fill="var(--sui-bg-primary)"/>`,
+};
 
 export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
   {
@@ -380,6 +404,13 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
       solid: `<path d="M3.5 6H9.5A3 3 0 0 1 9.5 12H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <path d="M5.5 4L3.5 6L5.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     },
+    // `undo` mirrored left to right: the head sits at the right end.
+    redo: {
+      outline: `<path d="M12.5 6H6.5A3 3 0 0 0 6.5 12H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M10.5 4L12.5 6L10.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M12.5 6H6.5A3 3 0 0 0 6.5 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M10.5 4L12.5 6L10.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    },
     // One stem forking into two legs: take part of a group off into a group of
     // its own. Not `dependency` (a root box over two child boxes, a relation).
     split: {
@@ -437,30 +468,8 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
       outline: `<circle cx="8" cy="3" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="13" r="1.4" fill="currentColor"/>`,
       solid: `<circle cx="8" cy="3" r="1.7" fill="currentColor"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/><circle cx="8" cy="13" r="1.7" fill="currentColor"/>`,
     },
-    settings: {
-      outline: `<circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
-              <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5l1.5 1.5M3 13l1.5-1.5M11.5 4.5l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>`,
-      solid: `<circle cx="8" cy="8" r="3" fill="currentColor"/>
-            <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5l1.5 1.5M3 13l1.5-1.5M11.5 4.5l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>`,
-    },
-    // Machine gear: six teeth on the rim plus a hub hole. `settings` draws
-    // eight rays from a hub, which reads as a sun. A reader finds a gear by
-    // the teeth, so this glyph puts the teeth on the rim.
-    //
-    // The rim path repeats one tooth six times, at 60° steps around the
-    // centre (8,8). Each repeat draws a straight flank out to the tip
-    // radius, an arc across the tip, a straight flank back to the root
-    // radius, then an arc along the root to the next tooth. The outline
-    // variant uses tip radius 6.5 and root radius 4.6, which keeps the
-    // 1.3-unit stroke inside the 16-unit viewBox. The solid variant grows
-    // the same shape to tip radius 7 and root radius 4.9, because a filled
-    // shape needs no room for a stroke.
-    gear: {
-      outline: `<path d="M12.27 6.28L14.31 6.43A6.5 6.5 0 0 1 14.31 9.57L12.27 9.72A4.6 4.6 0 0 1 11.62 10.83L12.52 12.68A6.5 6.5 0 0 1 9.79 14.25L8.64 12.56A4.6 4.6 0 0 1 7.36 12.56L6.21 14.25A6.5 6.5 0 0 1 3.48 12.68L4.38 10.83A4.6 4.6 0 0 1 3.73 9.72L1.69 9.57A6.5 6.5 0 0 1 1.69 6.43L3.73 6.28A4.6 4.6 0 0 1 4.38 5.17L3.48 3.32A6.5 6.5 0 0 1 6.21 1.75L7.36 3.44A4.6 4.6 0 0 1 8.64 3.44L9.79 1.75A6.5 6.5 0 0 1 12.52 3.32L11.62 5.17A4.6 4.6 0 0 1 12.27 6.28Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
-              <circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3" fill="none"/>`,
-      solid: `<path d="M12.54 6.16L14.79 6.31A7 7 0 0 1 14.79 9.69L12.54 9.84A4.9 4.9 0 0 1 11.86 11.02L12.86 13.04A7 7 0 0 1 9.93 14.73L8.68 12.85A4.9 4.9 0 0 1 7.32 12.85L6.07 14.73A7 7 0 0 1 3.14 13.04L4.14 11.02A4.9 4.9 0 0 1 3.46 9.84L1.21 9.69A7 7 0 0 1 1.21 6.31L3.46 6.16A4.9 4.9 0 0 1 4.14 4.98L3.14 2.96A7 7 0 0 1 6.07 1.27L7.32 3.15A4.9 4.9 0 0 1 8.68 3.15L9.93 1.27A7 7 0 0 1 12.86 2.96L11.86 4.98A4.9 4.9 0 0 1 12.54 6.16Z" fill="currentColor"/>
-            <circle cx="8" cy="8" r="2.4" fill="var(--sui-bg-primary)"/>`,
-    },
+    settings: GEAR_GLYPH,
+    gear: GEAR_GLYPH,
     // Up on the left, down on the right: an axis free to move both ways.
     "arrows-up-down": {
       outline: `<path d="M5 14V2M2.5 4.5L5 2l2.5 2.5M11 2v12M8.5 11.5L11 14l2.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
@@ -509,6 +518,19 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
               <path d="M6.8 11.5a1.3 1.3 0 0 0 2.4 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M8 2a3 3 0 0 0-3 3c0 3.5-1.5 4.5-1.5 4.5h9S11 8.5 11 5a3 3 0 0 0-3-3Z" fill="currentColor"/>
             <path d="M6.8 11.5a1.3 1.3 0 0 0 2.4 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>`,
+    },
+
+    // M3 light_mode / dark_mode: a sun with eight rays and a crescent moon,
+    // for a theme switch (owner, 2026-12-18: "use the sun/moon icon from M3").
+    "light-mode": {
+      outline: `<circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3" fill="none"/>
+              <path d="M13.3 8h1.5M8 13.3v1.5M2.7 8H1.2M8 2.7V1.2M11.75 11.75l1.06 1.06M4.25 11.75l-1.06 1.06M4.25 4.25 3.19 3.19M11.75 4.25l1.06-1.06" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>`,
+      solid: `<circle cx="8" cy="8" r="3.4" fill="currentColor"/>
+            <path d="M13.3 8h1.5M8 13.3v1.5M2.7 8H1.2M8 2.7V1.2M11.75 11.75l1.06 1.06M4.25 11.75l-1.06 1.06M4.25 4.25 3.19 3.19M11.75 4.25l1.06-1.06" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>`,
+    },
+    "dark-mode": {
+      outline: `<path d="M13.5 9.8A5.8 5.8 0 1 1 6.2 2.5a4.6 4.6 0 0 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M13.5 9.8A5.8 5.8 0 1 1 6.2 2.5a4.6 4.6 0 0 0 7.3 7.3Z" fill="currentColor"/>`,
     },
 
     // === AUTH ICONS ===
@@ -628,3 +650,8 @@ export function createIcon(
 /** Inline icon beside sublabel/meta text (outline, xs) — the glyph that
  *  rides in a row like `⏱ 2d4h` or `👤 Ryan`. */
 export const InlineMetaIcon = createIcon({ variant: "outline", size: "xs" });
+
+/** Small icon (`sm`), outline or solid: the size that sits inside a small button or beside body text. */
+export const SmallIcon: Component<Omit<IconProps, "size">> = (props) => (
+  <Icon {...mergeProps(props, { size: "sm" as const })} />
+);

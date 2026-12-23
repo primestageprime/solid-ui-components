@@ -2,7 +2,9 @@
 // Text Curried Variants — Depth 1 (zero CSS)
 // Pre-configured Text via createText() factory.
 // ============================================
-import { createText } from "./Text";
+import type { Component } from "solid-js";
+import { type TextDataProps, createText } from "./Text";
+import { withStyle } from "./withStyle";
 
 // Base text variants
 export const TextValue = createText({ variant: "value" });
@@ -506,6 +508,23 @@ export const EllipsisLabel = createText({
   style: { ...ELLIPSIS, display: "inline-block", "vertical-align": "bottom" },
 });
 
+/** A row's name in a dense list (PayRow): 13px semibold on one line,
+ *  ellipsised inside whatever width its slot leaves it. */
+const ROW_NAME = /* @__PURE__ */ withStyle(ELLIPSIS, {
+  display: "block",
+  "font-size": "13px",
+  "font-weight": "600",
+  "line-height": "18px",
+} as const);
+export const RowNameLabel = createText({ variant: "label", as: "span", style: ROW_NAME });
+
+/** `RowNameLabel` with a line through it: a removed row's name. */
+export const StruckRowNameLabel = createText({
+  variant: "label",
+  as: "span",
+  style: /* @__PURE__ */ withStyle(ROW_NAME, { "text-decoration": "line-through" } as const),
+});
+
 export const EllipsisMonoValue = createText({
   variant: "value",
   style: {
@@ -666,10 +685,6 @@ const DIAL_MATH_STYLE = {
   "line-height": "1.35",
 } as const;
 
-// A top-level object spread is a side effect to a bundler, so it keeps the
-// variant in every bundle. A PURE call to this helper lets it drop the variant.
-const withStyle = <A extends object, B extends object>(base: A, extra: B): A & B => ({ ...base, ...extra });
-
 export const DialMathText = createText({ variant: "sublabel", style: DIAL_MATH_STYLE });
 
 /** `DialMathText` that holds its line and says nothing. */
@@ -733,4 +748,42 @@ export const DialScaleText = createText({
     "line-height": "16px",
     "white-space": "nowrap",
   },
+});
+
+/** A setting's label (`SettingRow`): body text in the primary colour, on a real
+ *  `<label>`, so a press on it reaches the control that `for` names. */
+export const SettingLabelText: Component<TextDataProps & { for?: string }> =
+  createText({
+    variant: "body",
+    as: "label",
+    color: "var(--sui-text-primary)",
+  });
+
+/** `EmphasisBody` in the primary colour, for words that must stand out of the
+ *  line around them. A word longer than its line breaks. */
+export const PrimaryEmphasisBody = createText({
+  variant: "body",
+  as: "span",
+  color: "var(--sui-text-primary)",
+  style: { "font-weight": "600", "overflow-wrap": "anywhere" },
+});
+
+/** Technical details for a developer (`PageStatus`): small monospace that keeps
+ *  its line breaks and wraps, also inside a long word. */
+export const TechnicalDetailText = createText({
+  variant: "body",
+  as: "pre",
+  style: {
+    margin: "0",
+    "font-family": "var(--sui-font-mono)",
+    "font-size": "12px",
+    "white-space": "pre-wrap",
+    "overflow-wrap": "anywhere",
+  },
+});
+
+/** The words of a `ConnectionBar`: body text in the primary colour. */
+export const ConnectionMessageText = createText({
+  variant: "body",
+  color: "var(--sui-text-primary)",
 });

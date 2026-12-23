@@ -100,6 +100,9 @@ export declare const FieldHeightGhostButton: (props: FieldHeightGhostButtonProps
 export type RoundIconButtonProps = DefaultButtonProps;
 export declare const RoundIconButton: (props: RoundIconButtonProps) => ReactElement;
 
+export type TonalStepButtonProps = DefaultButtonProps;
+export declare const TonalStepButton: (props: TonalStepButtonProps) => ReactElement;
+
 export type ReservedRoundIconButtonProps = DefaultButtonProps;
 export declare const ReservedRoundIconButton: (props: ReservedRoundIconButtonProps) => ReactElement;
 
@@ -108,6 +111,9 @@ export declare const EdgeRoundButton: (props: EdgeRoundButtonProps) => ReactElem
 
 export type ColumnToggleButtonProps = DefaultButtonProps;
 export declare const ColumnToggleButton: (props: ColumnToggleButtonProps) => ReactElement;
+
+export type OpenColumnToggleButtonProps = DefaultButtonProps;
+export declare const OpenColumnToggleButton: (props: OpenColumnToggleButtonProps) => ReactElement;
 
 export type CardSelectButtonProps = DefaultButtonProps;
 export declare const CardSelectButton: (props: CardSelectButtonProps) => ReactElement;
@@ -120,3 +126,6 @@ export declare const LinkIconButton: (props: LinkIconButtonProps) => ReactElemen
 
 export type RowToggleButtonProps = DefaultButtonProps;
 export declare const RowToggleButton: (props: RowToggleButtonProps) => ReactElement;
+
+export type SideCountButtonProps = DefaultButtonProps;
+export declare const SideCountButton: (props: SideCountButtonProps) => ReactElement;

@@ -1,0 +1,1 @@
+- **`ContractTypeCard`** / **`NewContractTypeCard`** / **`ContractTypeDials`** — new composites (Depth 4), ported from the Thorcasting Contracts builder: a contract type as a card of vertical dials (Avg amount in cents, Avg duration, Cost share) with reset, remove and Details, and the "+ New type" card.

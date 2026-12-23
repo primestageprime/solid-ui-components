@@ -25,6 +25,7 @@ import {
 } from "solid-js";
 import "./Legend.css";
 import { pipe, filter, join } from "../../fn";
+import { LEGEND_MARKER_PATHS, type LegendMarker } from "./markers";
 
 export interface LegendItem {
   /** CSS color string applied to the swatch (any valid CSS color). Ignored when `swatch` is given. */
@@ -43,6 +44,12 @@ export interface LegendItem {
    * `swatch` is given.
    */
   line?: boolean | { readonly dash?: string };
+  /**
+   * Draw the swatch as a point MARKER in `color` (a circle, a triangle, …):
+   * a key for a chart whose series are told apart by shape as well as by
+   * colour. Ignored when `swatch` is given; wins over `line`.
+   */
+  marker?: LegendMarker;
   /** Human-readable label rendered next to the swatch. */
   label: string;
   /**
@@ -141,6 +148,9 @@ export const Legend: Component<LegendProps> = (rawProps) => {
               when={item.swatch}
               fallback={
                 <Show
+                  when={item.marker}
+                  fallback={
+                <Show
                   when={item.line}
                   fallback={
                     <span
@@ -160,6 +170,19 @@ export const Legend: Component<LegendProps> = (rawProps) => {
                       stroke-dasharray={lineDash(item.line)}
                     />
                   </svg>
+                </Show>
+                  }
+                >
+                  {(marker) => (
+                    <svg
+                      class="sui-legend__marker"
+                      viewBox="0 0 10 10"
+                      data-marker={marker()}
+                      aria-hidden="true"
+                    >
+                      <path d={LEGEND_MARKER_PATHS[marker()]} fill={item.color} />
+                    </svg>
+                  )}
                 </Show>
               }
             >

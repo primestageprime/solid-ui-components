@@ -13,6 +13,7 @@ import {
   type SubmitAction,
   type SubmitWork,
 } from "../../hooks/createSubmitAction";
+import "../../internal/style/touchTarget.css";
 import "./Button.css";
 
 export interface ButtonProps
@@ -91,6 +92,13 @@ export interface ButtonProps
    * `1fr` grid track inside it resolves to 0px. A presentational override.
    */
   fill?: boolean;
+  /**
+   * A HIT AREA OF AT LEAST 32px: a small button (a 24px stepper) takes
+   * pointer events over a 32px square round its centre, and draws at its own
+   * size. A presentational override. It is for a mouse: on a touch screen
+   * the area grows toward 44px (internal/style/touchTarget.css).
+   */
+  hit?: boolean;
 }
 
 export const Button: Component<ButtonProps> = (props) => {
@@ -102,6 +110,7 @@ export const Button: Component<ButtonProps> = (props) => {
     "tone",
     "casing",
     "fill",
+    "hit",
     "class",
     "children",
     "disabled",
@@ -137,6 +146,7 @@ export const Button: Component<ButtonProps> = (props) => {
     if (local.active) classList.push("sui-btn--active");
     if (local.casing === "normal") classList.push("sui-btn--normal-case");
     if (local.fill) classList.push("sui-btn--fill");
+    if (local.hit) classList.push("sui-btn--hit");
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };

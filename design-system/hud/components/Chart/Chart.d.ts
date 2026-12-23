@@ -12,11 +12,12 @@ export interface ChartProps {
   title?: string;
   responsive?: boolean;
   fill?: boolean;
-  titleAlign?: "center" | "start";
+  titleAlign?: "start" | "center";
   titleSize?: "sm" | "md";
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
+  hoverLock?: PlotLock;
   onPick?: (x: number | Date, meta: ChartPickMeta) => void;
 }
 export declare const Chart: (props: ChartProps) => ReactElement;
@@ -107,7 +108,7 @@ export interface ReferenceLineProps {
   strokeDasharray?: string;
   opacity?: number;
   label?: string;
-  labelSeat?: "inside" | "above";
+  labelSeat?: "above" | "inside";
   color?: string;
   labelColor?: string;
   orientation: "horizontal" | "vertical";
@@ -291,7 +292,7 @@ export interface TimelineBarProps {
   bandY?: { anchor: "top"; } | { anchor: "bottom"; } | { anchor: "margin-bottom"; gapPx?: number | undefined; } | { y: number; };
   label?: string;
   rotateLabel?: boolean;
-  labelAlign?: "center" | "top" | "bottom";
+  labelAlign?: "top" | "bottom" | "center";
   segmentStroke?: string;
   segmentStrokeWidth?: number;
   onBarClick?: (item: T, event: PointerEvent) => void;
@@ -409,7 +410,7 @@ export interface DenseTimelineBarProps {
   hoveredIds?: null | ReadonlySet<Id>;
   highlightedState?: null | string;
   rotateLabel?: boolean;
-  labelAlign?: "center" | "top" | "bottom";
+  labelAlign?: "top" | "bottom" | "center";
   onBarClick?: (item: TimelineBarDatum, event: PointerEvent) => void;
   onBarHover?: (item: TimelineBarDatum | null, event: PointerEvent) => void;
 }

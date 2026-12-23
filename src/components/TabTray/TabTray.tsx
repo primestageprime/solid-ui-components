@@ -41,21 +41,30 @@
 import {
 	type Component,
 	createMemo,
+	createSignal,
 	For,
 	type JSX,
 	mergeProps,
+	onCleanup,
+	onMount,
 	Show,
 	splitProps,
 } from "solid-js";
-import { find } from "../../fn";
+import { filter, find, findIndex, map } from "../../fn";
+import { observeSize } from "../../internal/dom/observeSize";
+import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
+import { TAB_TRAY_MORE_RESERVE_PX, tabTrayVisible } from "./fold";
 import { createDivider } from "../Divider";
 import { FolderTab } from "../FolderTab";
-import { createRow, FillColumnFlush, GrowBox } from "../Layout";
+import { createBox, createRow, FillColumnFlush, GrowBox } from "../Layout";
 import { SectionLabel } from "../Section";
 import { Surface } from "../Surface/Surface";
 
-/** The bar's stated height in px. */
+/** The bar's default height in px. The bar is as tall as one tab
+ *  (`--sui-tab-height`: 40px in the hand themes, 32px in Material 3, owner
+ *  2026-12-18: no space above and below the tabs). */
 export const TAB_TRAY_BAR_HEIGHT = 40;
+const BAR_HEIGHT = `var(--sui-tab-height, ${TAB_TRAY_BAR_HEIGHT}px)`;
 
 /** One tab: a stable id, its text, and its own colour. */
 export interface TabTrayTab {
@@ -64,16 +73,18 @@ export interface TabTrayTab {
 	color: string;
 }
 
-/** The tray tint for a colour: the same value as the active tab's fill. Exported so
- *  a pinned element inside the tray (a sticky header) can paint the tray's own colour. */
+/** The tray tint for a colour: the theme's share of it over the tray's ground
+ *  (`--sui-tray-scope-*`; the same value as the open tab's fill in the folder-tab
+ *  themes). Exported so a pinned element inside the tray (a sticky header) can
+ *  paint the tray's own colour. */
 export const trayTint = (color: string): string =>
-	`color-mix(in srgb, ${color} 13%, var(--sui-bg-primary))`;
+	`color-mix(in srgb, ${color} var(--sui-tray-scope-share), var(--sui-tray-scope-ground))`;
 
 // AppMain padded is 16px 20px (Layout.css); bleed cancels it.
 const BAR_STYLE: JSX.CSSProperties = {
-	height: `${TAB_TRAY_BAR_HEIGHT}px`,
+	height: BAR_HEIGHT,
 	"box-sizing": "border-box",
-	"border-width": "0 0 1px 0",
+	"border-width": "0 0 var(--sui-tab-border-width) 0",
 	"white-space": "nowrap",
 	"flex-shrink": "0",
 };
@@ -82,9 +93,14 @@ const BLEED_BAR_STYLE: JSX.CSSProperties = {
 	margin: "0 -20px",
 	padding: "0 20px",
 };
+// The tray's corner is the theme's (`--sui-tray-radius`); a rounded tray stands
+// a quarter of its radius off the bar and keeps its content half a radius in.
 const TRAY_STYLE: JSX.CSSProperties = {
 	border: "0",
-	"padding-top": "var(--sui-space-3)",
+	"border-radius": "var(--sui-tray-radius)",
+	"margin-top": "calc(var(--sui-tray-radius) / 4)",
+	padding:
+		"var(--sui-space-2) calc(var(--sui-tray-radius) / 2) calc(var(--sui-tray-radius) / 2)",
 	flex: "1 1 auto",
 	"min-height": "0",
 };
@@ -124,11 +140,33 @@ const TAB_TRAY_LABEL_PLACE: JSX.CSSProperties = {
 	"margin-right": "var(--sui-space-2-5)",
 };
 
+/** OVERFLOW: the main tabs' region, which may shrink and clips what it cannot hold. */
+const TabsRegion = createRow({
+	align: "start",
+	style: { flex: "1 1 0", "min-width": "0", overflow: "hidden" },
+});
+/** OVERFLOW: an off-screen row that lays out every main tab at its natural width. */
+const MeasureRow = createRow({
+	style: {
+		position: "absolute",
+		visibility: "hidden",
+		"pointer-events": "none",
+		width: "max-content",
+		height: "0",
+		overflow: "hidden",
+		"white-space": "nowrap",
+	},
+});
+/** OVERFLOW: one measured tab. */
+const MeasureCell = createBox({ style: { flex: "0 0 auto" } });
+/** OVERFLOW: the "+N" trigger's place on the bar, centred. */
+const MorePlace = createBox({ style: { "align-self": "center", flex: "0 0 auto" } });
+
 /** The right-hand summary: muted 13px, centred on the bar. */
 const SummaryRow = createRow({
 	align: "center",
 	style: {
-		height: `${TAB_TRAY_BAR_HEIGHT}px`,
+		height: BAR_HEIGHT,
 		color: "var(--sui-text-muted)",
 		"font-size": "13px",
 	},
@@ -154,6 +192,11 @@ export interface TabTrayProps {
 	 * `"bottom"` under a card tray that the open tab hangs from.
 	 */
 	placement?: "top" | "bottom";
+	/**
+	 * Keep the bar on one line: the main tabs that do not fit go into a "+N"
+	 * menu at the end of the row, and the open tab always shows.
+	 */
+	overflow?: boolean;
 	/** The tablist's accessible name. Default "Tabs". */
 	"aria-label"?: string;
 	/** The tray body. */
@@ -212,6 +255,7 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 		"summary",
 		"bleed",
 		"placement",
+		"overflow",
 		"aria-label",
 		"children",
 	]);
@@ -237,6 +281,86 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 		/>
 	);
 
+	// OVERFLOW: every main tab's natural width, the room the tabs have, and the
+	// tabs that stay on the bar. Without `overflow` every tab stays.
+	const [widths, setWidths] = createSignal<readonly number[]>([]);
+	const [room, setRoom] = createSignal(0);
+	const cells: HTMLElement[] = [];
+	const measure = (): void => {
+		setWidths(map((i: number) => cells[i]?.offsetWidth ?? 0, map((_t: TabTrayTab, i: number) => i, local.tabs)));
+	};
+	const visible = createMemo((): readonly TabTrayTab[] => {
+		if (local.overflow !== true) return local.tabs;
+		const indices = tabTrayVisible({
+			room: room(),
+			widths: widths(),
+			reserve: TAB_TRAY_MORE_RESERVE_PX,
+			active: findIndex((t: TabTrayTab) => t.id === local.value, local.tabs),
+		});
+		return indices === null
+			? local.tabs
+			: map((i: number) => local.tabs[i] as TabTrayTab, indices);
+	});
+	const folded = createMemo(() =>
+		filter((t: TabTrayTab) => !visible().includes(t), local.tabs),
+	);
+	const moreItems = (): [PopoverMenuItem, ...PopoverMenuItem[]] | null => {
+		const items = map((t: TabTrayTab) => ({ id: t.id, label: t.label }), folded());
+		return items.length === 0 ? null : (items as [PopoverMenuItem, ...PopoverMenuItem[]]);
+	};
+	const measureRegion = (el: HTMLElement): void => {
+		onMount(() => {
+			measure();
+			setRoom(el.clientWidth);
+			onCleanup(observeSize(el, (size) => {
+				measure();
+				setRoom(size.width);
+			}));
+			document.fonts?.ready.then(measure);
+		});
+	};
+	const mainTabs = (): JSX.Element => (
+		<Show when={local.overflow} fallback={<For each={local.tabs}>{renderTab}</For>}>
+			<TabsRegion ref={measureRegion} data-tab-tray-region="">
+				<For each={visible()}>{renderTab}</For>
+				<Show when={moreItems()}>
+					{(items) => (
+						<MorePlace>
+							<PopoverMenu
+								trigger={`+${folded().length}`}
+								triggerLabel={`${folded().length} more tabs`}
+								triggerStyle="nav"
+								items={items()}
+								onSelect={(id) => local.onChange(id)}
+								align="left"
+								size="sm"
+							/>
+						</MorePlace>
+					)}
+				</Show>
+			</TabsRegion>
+		</Show>
+	);
+	const measurer = (): JSX.Element => (
+		<Show when={local.overflow}>
+			<MeasureRow aria-hidden="true" inert data-tab-tray-measure="">
+				<For each={local.tabs}>
+					{(tab, i) => (
+						<MeasureCell ref={(el: HTMLElement) => (cells[i()] = el)}>
+							<FolderTab
+								label={tab.label}
+								color={tab.color}
+								active={tab.id === local.value}
+								opens={local.placement === "bottom" ? "up" : "down"}
+								tabIndex={-1}
+							/>
+						</MeasureCell>
+					)}
+				</For>
+			</MeasureRow>
+		</Show>
+	);
+
 	const bar = (): JSX.Element => (
 		<Surface
 			role="tablist"
@@ -257,8 +381,10 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 			<Show when={local.label}>
 				<SectionLabel style={TAB_TRAY_LABEL_PLACE}>{local.label}</SectionLabel>
 			</Show>
-			<For each={local.tabs}>{renderTab}</For>
-			<GrowBox />
+			{mainTabs()}
+			<Show when={!local.overflow}>
+				<GrowBox />
+			</Show>
 			<Show when={local.summary}>
 				<SummaryRow>{local.summary}</SummaryRow>
 			</Show>
@@ -267,6 +393,7 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 
 	return (
 		<FillColumnFlush data-tab-tray="" data-tab-tray-placement={bottom() ? "bottom" : "top"}>
+			{measurer()}
 			<Show
 				when={bottom()}
 				fallback={

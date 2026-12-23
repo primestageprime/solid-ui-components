@@ -49,6 +49,7 @@ import { SmStatusBadge } from "../Badge/variants";
 import { EllipsisText } from "../DataDisplay/EllipsisText";
 import { pipe, flatMap, filter, length, findIndex } from "../../fn";
 import "./SlotCard.css";
+import "../../internal/style/rowDelete.css";
 
 /** Flattening a row's groups needs a name for the identity step. */
 const identity = <T,>(value: T): T => value;
@@ -208,7 +209,7 @@ interface SlotCardConfig {
   accent?: boolean;
   corner?: boolean;
   removable?: boolean;
-  /** Show the remove ✕ at rest instead of only on hover or focus: for a short
+  /** Show the remove ✕ stronger at rest than the shared faint mark: for a short
    *  list of kept items where removing is a main act, not a stray one. */
   removeShown?: boolean;
   /** Put the remove ✕ at the end of the first row, in line with the name,
@@ -271,7 +272,7 @@ function createSlotCard(config: SlotCardConfig) {
     const removeButton = (extra: string) => (
       <button
         type="button"
-        class={`sui-slot-card__remove${config.removeShown ? " sui-slot-card__remove--shown" : ""}${extra}`}
+        class={`sui-slot-card__remove sui-delete-mark${config.removeShown ? " sui-slot-card__remove--shown" : ""}${extra}`}
         title="Remove"
         aria-label="Remove"
         onClick={(e) => { e.stopPropagation(); props.onRemove?.(); }}
@@ -390,7 +391,7 @@ function createSlotCard(config: SlotCardConfig) {
     onCleanup(cancelDwell);
     const card = (
       <Surface
-        class="sui-slot-card"
+        class="sui-slot-card sui-delete-row"
         active={props.active}
         onClick={props.onSelect}
         onPointerEnter={() => {

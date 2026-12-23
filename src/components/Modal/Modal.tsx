@@ -16,6 +16,7 @@ import {
   type JSX,
   Show,
   createEffect,
+  createUniqueId,
   onCleanup,
   mergeProps,
 } from "solid-js";
@@ -76,6 +77,7 @@ export const Modal: Component<ModalProps> = (props) => {
   // is the layer's own claim, so one Escape closes one modal (the top one),
   // even from a field in the modal.
   const layer = allocateHotkeyLayer();
+  const titleId = `modal-title-${createUniqueId()}`;
   createEffect(() => {
     if (props.open) {
       const closeLayer = openHotkeyLayer(layer);
@@ -131,6 +133,7 @@ export const Modal: Component<ModalProps> = (props) => {
             class={modalClasses()}
             role="dialog"
             aria-modal="true"
+            aria-labelledby={props.title && !props.header ? titleId : undefined}
             ref={focusOnOpen}
           >
             <Show
@@ -142,7 +145,7 @@ export const Modal: Component<ModalProps> = (props) => {
                   fallback={
                     <div class="sui-modal__title-group">
                       <Show when={props.title}>
-                        <h2 class="sui-modal__title">{props.title}</h2>
+                        <h2 id={titleId} class="sui-modal__title">{props.title}</h2>
                       </Show>
                       <Show when={props.subtitle}>
                         <p class="sui-modal__subtitle">{props.subtitle}</p>

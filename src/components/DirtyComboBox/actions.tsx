@@ -2,10 +2,11 @@
 // (TitleActions) and the md reset/create slot after the combo
 // (ResetCreateSlot). Both read one ActionsProps that the body derives.
 import { type Component, Show } from "solid-js";
-import { SmallButton, SmallPrimaryButton } from "../Button";
+import { PendingBadge } from "../Badge";
+import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { VerticalDivider } from "../Divider";
 import { Icon } from "../Icon";
-import { TightClusterRow } from "../Layout";
+import { ClusterRow, TightClusterRow } from "../Layout";
 import { SlideReveal } from "../SlideReveal";
 import { TooltipIconButton } from "../TooltipIconButton";
 import type { DirtyComboView } from "./dirtyComboModel";
@@ -30,33 +31,52 @@ export interface ActionsProps {
 	create: () => void;
 }
 
-/** TITLE SIZE (owner, 2026-12-09): the name is the page's title, plain text.
- *  ✓ ↺ + stand beside it as three separate 28px buttons, ✓ the primary one,
- *  as the prototype draws them. */
+/** TITLE SIZE (owner, 2026-12-09; the Material 3 header, 2026-12-17): the
+ *  name is the page's title, plain text. While the draft is unsaved a badge
+ *  says so, then one group of labelled buttons: Reset (a text button) and Save
+ *  (the filled one). "New" is not here: it is the footer of the name's menu
+ *  (`NewItemFooter`). The caller adds its own actions after the group. */
 export const TitleActions: Component<ActionsProps> = (props) => (
-	<TightClusterRow>
+	<ClusterRow>
+		<SlideReveal when={props.view.canSave}>
+			<PendingBadge label={props.labels.unsaved ?? "Unsaved changes"} />
+		</SlideReveal>
+		<Show when={props.view.canSave || props.view.canReset}>
+			<VerticalDivider />
+		</Show>
+		<SlideReveal when={props.view.canReset && !props.spinning}>
+			<SmallGhostButton aria-label={props.labels.reset} onClick={props.reset}>
+				<TightClusterRow>
+					<Icon name="undo" size="sm" />
+					{props.labels.resetButton ?? props.labels.reset}
+				</TightClusterRow>
+			</SmallGhostButton>
+		</SlideReveal>
 		<SlideReveal when={props.view.canSave}>
 			<SmallPrimaryButton
 				aria-label={props.saveLabel}
 				aria-busy={props.busy}
 				onClick={props.save}
 			>
-				<Icon name={props.saveIcon} size="sm" />
+				<Show when={props.spinning} fallback={props.labels.save}>
+					<Icon name="spinner" size="sm" />
+				</Show>
 			</SmallPrimaryButton>
 		</SlideReveal>
-		<SlideReveal when={props.view.canReset && !props.spinning}>
-			<SmallButton aria-label={props.labels.reset} onClick={props.reset}>
-				<Icon name="undo" size="sm" />
-			</SmallButton>
-		</SlideReveal>
-		<SlideReveal
-			when={props.hasCreate && props.view.canCreate && !props.spinning}
-		>
-			<SmallButton aria-label={props.labels.create} onClick={props.create}>
+	</ClusterRow>
+);
+
+/** The name menu's footer at title size: "+ New …", shown while the caller
+ *  can create (`onCreate` given and `view.canCreate`). */
+export const NewItemFooter: Component<ActionsProps> = (props) => (
+	<Show when={props.hasCreate && props.view.canCreate && !props.spinning}>
+		<SmallGhostButton aria-label={props.labels.create} onClick={props.create}>
+			<TightClusterRow>
 				<Icon name="plus" size="sm" />
-			</SmallButton>
-		</SlideReveal>
-	</TightClusterRow>
+				{props.labels.create}
+			</TightClusterRow>
+		</SmallGhostButton>
+	</Show>
 );
 
 /** The ↺ alone, or with `onCreate` the split [ ↺ reset | + new ]. */

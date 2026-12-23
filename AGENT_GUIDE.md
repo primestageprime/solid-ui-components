@@ -180,7 +180,7 @@ Record the approval where the rule lands: **the name, the date and the words**.
 A gate cleared by an owner nobody can name later is not cleared.
 
 **A new colour token also changes a consumer.** thorcasting-ui's theme tuner
-(`src/lib/themeTuner/derive.ts`) must derive every colour token `bronze.css`
+(`src/lib/themeTuner/derive.ts`) must derive every colour token `default.css`
 defines, and two of its tests fail on the first UI bump that lacks one. Say so
 in the token's changelog fragment, and name the token in the consumer's bump
 PR. The tuner derives from its seeds: the UI's styling ratchet refuses a new
@@ -416,6 +416,11 @@ This is not hypothetical. On 2026-07-28 a single session's work finished to find
 `v0.117.0`) cut in the meantime. The prepared release commit and tag both
 collided with an already-published version; git rejected the tag with *"would
 clobber existing tag."*
+
+**Unreleased work goes to `staging` first.** `npm run push:staging` rebases your
+commits onto it, runs the typechecks and the affected tests, and pushes, with no
+pull request per change. `docs/staging-flow.md` is the whole flow. The rules below
+are for work that goes to `main` through its own pull request.
 
 **Branch before your first commit.** Integrate through `gh pr create`. Never
 push local `main` — if you commit to it directly you are guaranteed a diverged

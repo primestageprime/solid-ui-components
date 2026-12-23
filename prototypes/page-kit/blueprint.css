@@ -1,0 +1,389 @@
+/* Blueprint ink and paper (Adlai 16:12 PT: dark ground, light marks). */
+:root { --bp-paper: #141414; --bp-ink: #a8c3f0; --bp-tint: #23272e; color-scheme: dark; }
+:root[data-bp-mode="light"] { --bp-paper: #fff; --bp-ink: #1a3d7c; --bp-tint: #e8edf6; color-scheme: light; }
+/* BESPOKE (pending SUI): blueprint box model. No theme styling on purpose:
+   1px lines, square corners, no gaps or padding between boxes. */
+html, body, #root { margin: 0; height: 100%; }
+.bp-page { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bp-paper); color: var(--bp-ink);
+  font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.bp-split, .bp-grid { position: relative; display: flex; min-width: 0; min-height: 0; }
+.bp-split[data-axis="column"] { flex-direction: column; }
+.bp-grid { display: grid; }
+.bp-cell { display: flex; min-width: 0; min-height: 0; }
+.bp-box { position: relative; box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden;
+  container-type: size; box-shadow: inset 0 0 0 0.5px var(--bp-ink), 0 0 0 0.5px var(--bp-ink); }
+.bp-cell > .bp-box { flex: 1 1 0 !important; max-width: none !important; min-width: 0 !important; }
+/* Width rule: along the top edge. Height rule: along the left edge. */
+.bp-w { position: absolute; top: 2px; left: 0; right: 0; text-align: center; font-size: 10px; opacity: .75; white-space: nowrap; }
+.bp-h { position: absolute; left: 2px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; opacity: .75; white-space: nowrap; }
+/* Scrolls: a scrollbar on the right edge, only when it scrolls. */
+.bp-box[data-overflow="scrolls"]::after { content: ""; position: absolute; top: 6px; bottom: 6px; right: 4px; width: 5px;
+  border: 1px solid var(--bp-ink); background: linear-gradient(var(--bp-ink), var(--bp-ink)) 0 0 / 100% 30% no-repeat; }
+/* Title a third of the way down, then the contents. */
+.bp-content { position: absolute; top: 33%; left: 22px; right: 18px; bottom: 4px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; }
+.bp-name { font-weight: 700; font-size: 13px; }
+.bp-list { margin: 6px 0 0; padding-left: 1.2em; max-width: 46em; align-self: center; }
+.bp-list li { margin: 2px 0; }
+.bp-list b { font-weight: 700; }
+/* A short bar has room for its title only. */
+@container (max-height: 90px) {
+  .bp-content { top: 14px; justify-content: center; }
+  .bp-list { margin: 0; padding: 0; list-style: none; text-align: center; opacity: .8; }
+  .bp-list li { display: none; }
+  .bp-list { align-self: stretch; }
+  .bp-list li:first-child { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bp-list li:first-child b { display: none; }
+}
+/* A container's SUI part, written in a corner over its children. */
+.bp-split-label { position: absolute; right: 14px; bottom: 2px; z-index: 1; font-size: 10px; opacity: 0.6; pointer-events: none; }
+.bp-split-label[data-corner="top"] { top: 2px; bottom: auto; right: 6px; }
+/* Hover card: the box's own face at a readable size, shown only when its
+   contents don't fit. Same rules as the page box. */
+.bp-pop { position: fixed; z-index: 10; width: 420px; height: 240px; background: var(--bp-paper); pointer-events: none;
+  font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bp-ink); }
+.bp-pop-face { height: 100%; }
+/* Nothing of the card is drawn outside it: the page never shows through. */
+.bp-pop { overflow: hidden; box-shadow: 0 0 0 1px var(--bp-ink), 0 6px 18px rgb(0 0 0 / .45); }
+.bp-box { cursor: zoom-in; }
+/* The zoomed section, centred over a dimmed page. */
+.bp-backdrop { position: fixed; inset: 0; z-index: 20; background: color-mix(in srgb, var(--bp-paper) 75%, transparent); display: flex; align-items: center; justify-content: center;
+  font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bp-ink); }
+.bp-modal { position: relative; width: min(760px, 94vw); max-height: 92vh; overflow: auto; box-sizing: border-box; padding: 30px 18px 18px; background: var(--bp-paper); border: 1px solid var(--bp-ink); }
+.bp-close { position: absolute; top: 4px; right: 6px; border: 0; background: none; color: inherit; font: inherit; font-size: 18px; cursor: pointer; }
+.bp-zoom { position: relative; box-sizing: border-box; height: 300px; background: var(--bp-paper); box-shadow: inset 0 0 0 1px var(--bp-ink); }
+.bp-zoom .bp-w, .bp-zoom .bp-h { font-size: 12px; opacity: 1; }
+.bp-zoom .bp-list li { display: list-item; white-space: normal; }
+.bp-zoom[data-overflow="scrolls"]::after { content: ""; position: absolute; top: 8px; bottom: 8px; right: 6px; width: 7px;
+  border: 1px solid var(--bp-ink); background: linear-gradient(var(--bp-ink), var(--bp-ink)) 0 0 / 100% 30% no-repeat; }
+.bp-zoom-body { position: absolute; top: 33%; left: 34px; right: 28px; bottom: 8px; overflow: auto; display: flex; flex-direction: column; align-items: center; }
+.bp-zoom-body .bp-name { font-size: 16px; }
+.bp-rec { margin-top: 14px; }
+.bp-rec-head { display: flex; gap: 10px; align-items: center; }
+.bp-q { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border: 1px dashed var(--bp-ink); font-size: 22px; font-weight: 700; }
+.bp-part { display: inline-block; padding: 1px 6px; border: 1px solid var(--bp-ink); font-weight: 700; }
+.bp-pick { padding: 6px 10px; font-size: 13px; }
+.bp-parts { margin: 8px 0 0; padding-left: 1.2em; }
+.bp-parts li { margin: 4px 0; }
+.bp-missing { margin-top: 8px; padding: 4px 8px; border: 1px dashed #b3261e; color: #b3261e; }
+/* Dimension lines: edge to edge with arrowheads, the rule in the middle. */
+.bp-dim { position: absolute; display: flex; align-items: center; gap: 4px; font-size: 10px; white-space: nowrap; pointer-events: none; }
+.bp-dim-x { top: 3px; left: 3px; right: 3px; height: 12px; }
+.bp-dim-y { left: 3px; top: 3px; bottom: 3px; width: 12px; flex-direction: column; }
+.bp-dim-y .bp-dim-label { writing-mode: vertical-rl; transform: rotate(180deg); }
+.bp-line { flex: 1 1 0; min-width: 0; min-height: 0; background: currentColor; opacity: .55; }
+.bp-dim-x .bp-line { height: 1px; }
+.bp-dim-y .bp-line { width: 1px; }
+.bp-dim .bp-line:first-of-type { margin-inline-start: -4px; }
+.bp-dim-y .bp-line:first-of-type { margin: -4px 0 0; }
+.bp-dim .bp-line:last-of-type { margin-inline-end: -4px; }
+.bp-dim-y .bp-line:last-of-type { margin: 0 0 -4px; }
+.bp-arrow { flex: none; width: 0; height: 0; border: 4px solid transparent; opacity: .55; }
+.bp-dim-x .bp-arrow-start { border-right-color: currentColor; border-left-width: 0; }
+.bp-dim-x .bp-arrow-end { border-left-color: currentColor; border-right-width: 0; }
+.bp-dim-y .bp-arrow-start { border-bottom-color: currentColor; border-top-width: 0; }
+.bp-dim-y .bp-arrow-end { border-top-color: currentColor; border-bottom-width: 0; }
+.bp-zoom .bp-dim { font-size: 12px; }
+.bp-zoom .bp-dim-x { top: 6px; left: 6px; right: 6px; }
+.bp-zoom .bp-dim-y { left: 6px; top: 6px; bottom: 6px; }
+/* Keep the two dimension lines from meeting in the top-left corner, and the
+   width line clear of a scrollbar. */
+.bp-dim-y { top: 17px; }
+.bp-zoom .bp-dim-y { top: 22px; }
+[data-overflow="scrolls"] > .bp-dim-x { right: 14px; }
+.bp-zoom[data-overflow="scrolls"] > .bp-dim-x { right: 18px; }
+/* A pinned hover card stays put and can be pointed at; a dashed outline says so. */
+.bp-pop[data-pinned] { pointer-events: auto; outline: 1px dashed var(--bp-ink); outline-offset: 3px; }
+.bp-pop[data-pinned]::after { content: "pinned · P or Esc to close"; position: absolute; right: 0; bottom: -18px; font-size: 10px; opacity: .7; }
+/* Hover card and zoom keep the hovered box's proportions (size set in JS). */
+.bp-pop { width: auto; height: auto; }
+.bp-zoom-frame { display: flex; justify-content: center; }
+.bp-zoom.bp-fit { height: 100%; }
+.bp-zoom.bp-pop-face { height: 100%; }
+/* The modal takes most of the window; the zoom fills what the recommendation
+   leaves (size set in JS, proportional unless the contents need more). */
+.bp-modal { width: 94vw; height: 92vh; max-height: none; display: flex; flex-direction: column; overflow: hidden; }
+.bp-zoom-frame { flex: 1 1 0; min-height: 0; align-items: center; }
+.bp-zoom-body { overflow: visible; }
+.bp-modal .bp-zoom .bp-list { max-width: 64ch; }
+.bp-rec { flex: none; max-height: 38vh; overflow: auto; }
+.bp-stretch { flex: none; margin-top: 6px; text-align: center; font-size: 11px; opacity: .75; }
+/* What SUI has for a box: a tag in the bottom-left corner. Solid square =
+   a complete component, half = compose from parts, empty = build. */
+.bp-fit-tag { position: absolute; left: 22px; bottom: 4px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 44px); }
+.bp-fit-tag[data-fit="build"] { color: #b3261e; }
+.bp-rec .bp-fit-tag { position: static; max-width: none; font-size: 12px; margin-bottom: 8px; font-weight: 700; }
+.bp-options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.bp-option .bp-rec-head { margin-bottom: 6px; }
+/* A live SUI render sits in a plain frame on the theme's own ground. */
+.bp-live { box-sizing: border-box; border: 1px dashed var(--bp-ink); padding: 6px; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  background: var(--sui-surface, #fff); color: var(--sui-on-surface, #1c1b1f); font-family: var(--sui-font-family, system-ui, sans-serif); }
+/* With live options the modal splits: the zoom on top, the options scroll. */
+.bp-zoom-frame { flex: 0 1 auto; max-height: 40vh; }
+.bp-rec { flex: 1 1 auto; max-height: none; min-height: 0; overflow: auto; }
+/* The zoom gets a set share of the modal (its size is measured from it). */
+.bp-zoom-frame { flex: none; height: 36vh; max-height: none; }
+.bp-modal:not(:has(.bp-live)) .bp-zoom-frame { height: 56vh; }
+/* A short box shows the glyph alone, in its bottom-right corner, clear of
+   its text; hover the glyph for the words. */
+@container (max-height: 90px) {
+  .bp-fit-tag { left: auto; right: 4px; bottom: 2px; }
+  .bp-fit-tag .bp-fit-text { display: none; }
+}
+.bp-fit-glyph { font-size: 11px; }
+.bp-live { max-width: 100%; padding: 0; }
+.bp-live-size { font-size: 10px; opacity: .7; margin: -2px 0 4px; }
+.bp-composed { border-style: dashed; }
+.bp-live + .bp-rec-head { margin-top: 14px; }
+/* A live option shows its whole behaviour: menus and popovers may leave the
+   frame, sit over the frames below it, and have room under the last one. */
+.bp-live { overflow: visible; position: relative; }
+.bp-live:focus-within, .bp-live:hover { z-index: 5; }
+.bp-rec { padding-bottom: 280px; }
+/* A section with a chosen SUI component: the component fills the box on the
+   theme's ground; a chip in its top-right corner names the section and opens
+   it again. The box keeps its hairline so the layout still reads. */
+.bp-box[data-picked] { cursor: default; }
+.bp-filled { position: absolute; inset: 0.5px; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  background: var(--sui-surface, #fff); color: var(--sui-on-surface, #1c1b1f); font-family: var(--sui-font-family, system-ui, sans-serif); }
+.bp-filled > * { min-height: 0; }
+.bp-chip { position: absolute; top: 0; right: 0; z-index: 3; padding: 0 5px; border: 0; border-left: 1px solid var(--bp-ink); border-bottom: 1px solid var(--bp-ink);
+  background: var(--bp-paper); color: var(--bp-ink); font: 10px/16px ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; opacity: .55; }
+.bp-chip:hover, .bp-box:hover > .bp-chip { opacity: 1; }
+.bp-use { margin-top: 6px; padding: 3px 10px; border: 1px solid var(--bp-ink); background: var(--bp-paper); color: var(--bp-ink); font: inherit; cursor: pointer; }
+.bp-use[data-on] { background: var(--bp-ink); color: var(--bp-paper); }
+/* A filled box scrolls for real, so the drawn scrollbar goes; the chip shows
+   only while the pointer is over the box, so it never covers content at rest. */
+.bp-box[data-picked]::after { display: none; }
+.bp-chip { opacity: 0; }
+.bp-box:hover > .bp-chip, .bp-chip:focus-visible { opacity: 1; }
+/* The pick strip: top-right of a box, a row of numbered frames like a
+   filmstrip. 0 is the bare blueprint; the lit frame is the one in use. Faint
+   on a blueprint box until hovered; always shown on a filled box. */
+.bp-strip { position: absolute; top: 0; right: 0; z-index: 4; display: flex; border-left: 1px solid var(--bp-ink); border-bottom: 1px solid var(--bp-ink);
+  background: var(--bp-paper); font: 10px/15px ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .35; }
+.bp-strip[data-picked], .bp-box:hover > .bp-strip, .bp-group:hover > .bp-strip { opacity: 1; }
+.bp-strip button { min-width: 16px; padding: 0 4px; border: 0; border-left: 1px solid var(--bp-ink); background: var(--bp-paper); color: var(--bp-ink); font: inherit; cursor: pointer; }
+.bp-strip button:first-child { border-left: 0; }
+.bp-strip button[data-on] { background: var(--bp-ink); color: var(--bp-paper); }
+.bp-strip button:hover:not([data-on]) { background: var(--bp-tint); }
+.bp-strip-name { opacity: .8; }
+/* On a blueprint box the strip waits for the pointer, so it never sits on
+   the box's own rules at rest; it stays clear of a drawn scrollbar. */
+.bp-strip:not([data-picked]) { opacity: 0; }
+.bp-box:hover > .bp-strip { opacity: 1; }
+.bp-box[data-overflow="scrolls"]:not([data-picked]) > .bp-strip { right: 14px; }
+/* A strip holding focus (keys step its frames) stays shown and says so. */
+.bp-strip:focus, .bp-strip:focus-within { opacity: 1; outline: 2px solid var(--bp-ink); outline-offset: 1px; }
+/* Sizing contract: a growing axis takes the box; a hugging axis shrink-wraps
+   and its wrap is outlined, so the box's leftover room is visibly the box's. */
+.bp-wrap { display: flex; flex-direction: column; min-width: 0; min-height: 0; box-sizing: border-box; }
+.bp-wrap[data-w="grows"] { align-self: stretch; width: 100%; }
+.bp-wrap[data-w="hugs"] { align-self: flex-start; width: max-content; max-width: 100%; }
+.bp-wrap[data-h="grows"] { flex: 1 1 auto; height: 100%; }
+.bp-wrap[data-h="hugs"] { flex: none; height: max-content; max-height: 100%; }
+.bp-wrap[data-w="hugs"], .bp-wrap[data-h="hugs"] { outline: 1px dashed color-mix(in srgb, var(--bp-ink) 45%, transparent); outline-offset: -1px; }
+.bp-wrap > * { min-height: 0; }
+.bp-wrap[data-h="grows"] > * { flex: 1 1 auto; }
+.bp-live { align-items: flex-start; }
+.bp-sizing { font-size: 10px; opacity: .8; margin-top: 3px; }
+/* A hugging component sits at the box's start; in a bar-height box it is
+   centred on the bar's line instead. */
+.bp-filled { justify-content: flex-start; }
+@container (max-height: 90px) { .bp-filled { justify-content: center; } }
+/* On a filled box too the strip waits for the pointer, so it never covers
+   the component's own first row. */
+.bp-strip[data-picked] { opacity: 0; }
+.bp-box:hover > .bp-strip, .bp-strip:focus, .bp-strip:focus-within { opacity: 1; }
+/* Section modal: header (name, what SUI has, Use, close), a live stage at
+   the section's proportions, a caption, and a row of still thumbnails. */
+.bp-modal2 { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 12px; overflow: hidden; }
+.bp-mhead { display: flex; align-items: center; gap: 12px; flex: none; }
+.bp-mtitle { font-size: 15px; font-weight: 700; }
+.bp-mhead .bp-fit-tag { margin: 0; font-weight: 400; }
+.bp-mspace { flex: 1; }
+.bp-mhead .bp-use { margin: 0; }
+.bp-close2 { border: 0; background: none; color: inherit; font: inherit; font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.bp-stage { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: visible; position: relative; }
+.bp-scaled { position: relative; flex: none; outline: 1px dashed var(--bp-ink); }
+.bp-scaled-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; flex-direction: column; justify-content: center;
+  background: var(--sui-surface, #fff); color: var(--sui-on-surface, #1c1b1f); font-family: var(--sui-font-family, system-ui, sans-serif); }
+.bp-scaled-in[inert] { pointer-events: none; }
+.bp-caption { flex: none; font-size: 11px; line-height: 1.4; }
+.bp-missing-inline { color: #b3261e; }
+.bp-thumbs { flex: none; display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 2px; border-top: 1px solid var(--bp-ink); }
+.bp-thumb { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 4px; border: 1px solid transparent; background: var(--bp-paper);
+  color: var(--bp-ink); font: 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; position: relative; overflow: hidden; }
+.bp-thumb[data-on] { border-color: var(--bp-ink); box-shadow: inset 0 0 0 1px var(--bp-ink); }
+.bp-thumb:hover:not([data-on]) { background: var(--bp-tint); }
+.bp-thumb .bp-scaled { overflow: hidden; }
+.bp-thumb-n { position: absolute; top: 4px; left: 4px; z-index: 2; min-width: 14px; text-align: center; background: var(--bp-ink); color: var(--bp-paper); }
+.bp-thumb-face { box-sizing: border-box; border: 1px solid var(--bp-ink); display: flex; align-items: center; justify-content: center; font-size: 10px; }
+.bp-thumb-label { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bp-mhead .bp-fit-tag { position: static; max-width: none; font-size: 11px; }
+.bp-thumb-label { max-width: 320px; }
+/* Section letter: top-left corner of every box, on the blueprint and on a picked component alike. */
+.bp-box { position: relative; }
+.bp-id { position: absolute; top: 0; left: 0; z-index: 6; min-width: 16px; height: 16px; padding: 0 3px; box-sizing: border-box;
+  font: 700 11px/16px ui-monospace, monospace; text-align: center; color: var(--bp-paper); background: var(--bp-ink); pointer-events: none; }
+.bp-mid { font: 700 13px/20px ui-monospace, monospace; color: var(--bp-paper); background: var(--bp-ink); padding: 0 6px; margin-right: 6px; }
+/* The slot: places a hugging component by the box's `place` (x = align-items, y = justify-content). */
+.bp-slot { display: flex; flex-direction: column; flex: 1 1 auto; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.bp-filled { justify-content: stretch; }
+@container (max-height: 90px) { .bp-filled { justify-content: stretch; } }
+.bp-wrap[data-w="hugs"] { align-self: auto; }
+/* On the page, a picked component's popups (dropdown menus, popovers) are
+   not clipped by its box: the box lets them spill and rises above its
+   neighbours while it is hovered or holds focus. */
+.bp-box[data-picked], .bp-box[data-picked] .bp-filled, .bp-box[data-picked] .bp-slot { overflow: visible; }
+.bp-box[data-picked]:hover, .bp-box[data-picked]:focus-within { z-index: 30; }
+/* A box that HUGS its content (size "shrink wrap"): with a component picked,
+   the box is as wide as the component; empty, it is wide enough to read. */
+.bp-box[data-shrink-wrap] { min-width: 140px; max-width: 40%; }
+.bp-box[data-shrink-wrap][data-picked] { min-width: 0; max-width: none; }
+.bp-box[data-shrink-wrap][data-picked] .bp-filled { position: relative; inset: auto; height: 100%; }
+.bp-box[data-shrink-wrap] .bp-slot { width: auto; }
+.bp-box[data-shrink-wrap] { container-type: normal; }
+/* The section that owns the arrow and digit keys (last clicked). */
+/* Drawn above the content, so a filled box shows it too. */
+.bp-box[data-active]::before, .bp-group[data-active]::before { content: ""; position: absolute; inset: 0; width: auto; height: auto; z-index: 5; pointer-events: none; box-shadow: inset 0 0 0 2px var(--bp-ink); }
+:root[data-bp-marks="off"] :is(.bp-box, .bp-group)[data-active]::before { display: none; }
+.bp-box[data-active] > .bp-strip { opacity: 1; }
+/* Compact strip (Adlai 16:18 PT: it must only cover the top-right corner):
+   at rest it shows the picked frame's number and ▸; it opens to every number
+   only while the pointer is on the strip itself. Keys work either way. */
+.bp-strip { font-size: 9px; line-height: 12px; }
+.bp-strip button { min-width: 12px; padding: 0 3px; }
+.bp-strip button:not(.bp-strip-name):not([data-on]) { display: none; }
+.bp-strip:hover button:not(.bp-strip-name) { display: inline-block; }
+
+/* Blueprint marks off (Adlai 16:41 PT): the page as its components only. */
+.bp-marks-toggle { position: fixed; right: 12px; bottom: 12px; z-index: 40; padding: 6px 10px; font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--bp-paper); background: var(--bp-ink); border: 0; border-radius: 0; cursor: pointer; opacity: .85; }
+.bp-marks-toggle:hover, .bp-marks-toggle:focus-visible { opacity: 1; }
+.bp-marks-toggle[aria-pressed="false"] { color: var(--bp-ink); background: var(--bp-paper); box-shadow: inset 0 0 0 1px var(--bp-ink); }
+:root[data-bp-marks="off"] .bp-box { box-shadow: none !important; cursor: default; }
+:root[data-bp-marks="off"] .bp-box::after,
+:root[data-bp-marks="off"] .bp-id,
+:root[data-bp-marks="off"] .bp-strip,
+:root[data-bp-marks="off"] .bp-split-label,
+:root[data-bp-marks="off"] .bp-dim,
+:root[data-bp-marks="off"] .bp-w,
+:root[data-bp-marks="off"] .bp-h,
+:root[data-bp-marks="off"] .bp-fit-tag,
+:root[data-bp-marks="off"] .bp-content,
+:root[data-bp-marks="off"] .bp-pop { display: none !important; }
+:root[data-bp-marks="off"] .bp-wrap { outline: none !important; }
+:root[data-bp-marks="off"] .bp-box[data-active] { box-shadow: none !important; }
+/* A stand-in for a part SUI lacks: a red dashed outline, a blueprint mark. */
+.bp-gap { display: inline-flex; outline: 1px dashed #b3261e; outline-offset: 2px; }
+:root[data-bp-marks="off"] .bp-gap { outline: none; }
+
+/* A short bar's height rule keeps its value and drops the arrows; an unpicked
+   shrink-wrapped box shows its name only (hover or click for the rest). */
+.bp-box > .bp-dim-y[data-short] { gap: 0; }
+.bp-box > .bp-dim-y[data-short] .bp-arrow { display: none; }
+.bp-box[data-shrink-wrap] > .bp-content { top: 16px; }
+.bp-box[data-shrink-wrap] > .bp-content .bp-list { visibility: hidden; }
+.bp-box[data-shrink-wrap] { min-width: 170px; }
+.bp-box[data-shrink-wrap] .bp-name { white-space: nowrap; }
+/* A group: one live component whose former sections are its holes. Marks are
+   absolute, so they never move the component. */
+.bp-group { position: relative; flex: none; z-index: 9; background: var(--sui-surface); color: var(--sui-on-surface); font-family: var(--sui-font-family, system-ui, sans-serif);
+  box-shadow: inset 0 0 0 0.5px var(--bp-ink), 0 0 0 0.5px var(--bp-ink); }
+.bp-hole { position: relative; display: flex; align-items: center; min-width: 0; }
+.bp-hole[data-w="hugs"] { flex: none; }
+.bp-hole[data-w="grows"] { width: 100%; }
+.bp-hole[data-w="grows"] > :first-child { flex: 1 1 0; min-width: 0; }
+.bp-hole { outline: 1px solid color-mix(in srgb, var(--bp-ink) 60%, transparent); outline-offset: 2px; }
+.bp-hole[data-scope="this app only"] { outline-style: dashed; }
+.bp-hole-tag, .bp-group-tag { position: absolute; font: 9px/11px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bp-ink); white-space: nowrap; pointer-events: none; }
+.bp-hole-tag { top: 100%; left: -2px; margin-top: 3px; }
+.bp-group-tag { top: 1px; right: 56px; }
+.bp-group-body { display: contents; }
+/* Nothing picked: the component keeps the room it takes, unseen. */
+.bp-group[data-empty] { background: none; }
+.bp-group[data-empty] > .bp-group-body > * { visibility: hidden; }
+:root[data-bp-marks="off"] .bp-group > .bp-strip { display: none; }
+.bp-hole-tag b { color: var(--bp-paper); background: var(--bp-ink); padding: 0 3px; }
+:root[data-bp-marks="off"] .bp-hole { outline: none; }
+:root[data-bp-marks="off"] :is(.bp-hole-tag, .bp-group-tag) { display: none; }
+:root[data-bp-marks="off"] .bp-group { box-shadow: none; }
+/* Phone: boxes start their text higher (the page's width, from BpViewport). */
+.bp-frame[data-phone] .bp-box > .bp-content { top: 16px; }
+.bp-frame[data-phone] .bp-box > .bp-content .bp-list { margin-top: 3px; }
+.bp-frame[data-phone] .bp-box[data-shrink-wrap] { min-width: 110px; }
+/* On a real phone the section view takes the window. */
+@media (max-width: 600px) {
+  .bp-modal { width: 100vw; height: 100%; padding: 10px; }
+  .bp-modal .bp-close2 { min-width: 44px; min-height: 44px; }
+}
+/* On a phone a short bar shows its name only; a tap shows the rest. */
+@container (max-height: 90px) {
+  .bp-frame[data-phone] .bp-box > .bp-content .bp-list { display: none; }
+  .bp-frame[data-phone] .bp-box > .bp-content .bp-name { white-space: nowrap; }
+}
+/* A box too narrow for sentences keeps its width rule and list readable. */
+@container (max-width: 120px) {
+  .bp-content { left: 18px; right: 4px; }
+  .bp-list { padding-left: 0; list-style: none; font-size: 10px; }
+}
+/* Touch: which option is in a box, or how many it has. */
+.bp-count { position: absolute; top: 0; right: 0; z-index: 5; padding: 0 4px; font: 700 10px/16px ui-monospace, monospace; color: var(--bp-paper); background: var(--bp-ink); pointer-events: none; }
+:root[data-bp-marks="off"] .bp-count { display: none; }
+/* Phone: the chip carries the option count; names of the header's holes don't fit. */
+.bp-frame[data-phone] .bp-box > .bp-fit-tag, .bp-frame[data-phone] .bp-group-tag { display: none; }
+.bp-frame[data-phone] .bp-hole-tag { font-size: 0; }
+.bp-frame[data-phone] .bp-hole-tag b { font-size: 9px; }
+@media (max-width: 600px) {
+  .bp-mhead .bp-fit-tag { display: none; }
+  .bp-mhead .bp-use { white-space: nowrap; min-height: 44px; padding: 0 14px; }
+  .bp-mtitle { white-space: nowrap; }
+  .bp-thumb { min-width: 72px; }
+}
+/* The viewport wrapper: a width bar above a frame that holds the page. */
+.bp-viewport { position: fixed; inset: 0; display: flex; flex-direction: column; background: color-mix(in srgb, var(--bp-paper) 70%, #000); }
+.bp-viewbar { flex: none; display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; box-sizing: border-box;
+  background: var(--bp-paper); color: var(--bp-ink); border-bottom: 1px solid var(--bp-ink); font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.bp-viewbar[hidden] { display: none; }
+.bp-viewbar-label { opacity: .7; margin-right: 4px; }
+.bp-viewbar-now { opacity: .7; margin-left: 8px; }
+.bp-viewbar-gap { flex: 1 1 auto; }
+.bp-viewbar-btn { padding: 4px 8px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.bp-viewbar-btn:hover { background: var(--bp-tint); }
+.bp-viewbar-btn[aria-pressed="true"] { background: var(--bp-ink); color: var(--bp-paper); }
+.bp-stage { flex: 1 1 0; min-height: 0; overflow-x: auto; display: flex; justify-content: center; }
+.bp-frame { position: relative; flex: none; height: 100%; overflow: hidden; box-shadow: 0 0 0 1px var(--bp-ink); }
+.bp-marks-chip { position: fixed; left: 6px; bottom: 6px; z-index: 40; width: 24px; height: 24px; padding: 0; border: 0; font-size: 14px; line-height: 24px;
+  color: var(--bp-paper); background: var(--bp-ink); opacity: .7; cursor: pointer; }
+.bp-marks-chip[aria-pressed="false"] { color: var(--bp-ink); background: var(--bp-paper); box-shadow: inset 0 0 0 1px var(--bp-ink); }
+
+/* The notice for a size the page has no layout for (sizes.tsx). */
+.bp-unsupported { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+
+/* A bar that stands for SUI's app header (BpSplit place) takes its place
+   tokens and rules, but none of its own layout: the blueprint tiles. */
+.bp-split.app-header { gap: 0; justify-content: normal; border-bottom: 0; background: none; }
+/* A bar in SubHeader's place draws SubHeader's rule, as SubHeader does
+   (--sui-subheader-rule; Adlai 2026-12-22). With the blueprint on, the
+   blueprint's own lines stand in for it. */
+:root[data-bp-marks="off"] .bp-split[data-sub-header] { box-sizing: border-box; border-bottom: var(--sui-subheader-rule, 1px) solid var(--sui-border); }
+
+/* Blueprint off: the page is its components only. No blueprint paper shows
+   between sections, so no seam reads as a border in either mode; a separator
+   is the theme's, drawn by the bar that owns it (Adlai, 2026-12-22). */
+:root[data-bp-marks="off"] .bp-page { background: var(--sui-surface); }
+:root[data-bp-marks="off"] .bp-filled { inset: 0; }
+:root[data-bp-marks="off"] .bp-group { box-shadow: none; }
+
+/* The width frame: the page at a chosen width, as its own document. */
+.bp-iframe { border: 0; display: block; background: var(--bp-paper); }
+/* Inside the frame the page fills it; the bar's window draws the edge. */
+:root:has(.bp-viewbar[hidden]) .bp-frame:not(.bp-iframe) { box-shadow: none; }
+
+/* Reset and its Undo share one place and one width, so the bar holds still. */
+.bp-viewbar-reset { box-sizing: content-box; width: 5ch; text-align: center; }
+
+/* The section Tab or a click made active: a ring inside it (it never resizes) and its strip. */
+.bp-group[data-active] > .bp-strip { opacity: 1; }

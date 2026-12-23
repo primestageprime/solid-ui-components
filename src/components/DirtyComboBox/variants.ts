@@ -16,9 +16,11 @@ export const ScenarioComboBox: Component<DirtyComboBoxDataProps> =
       versus: "vs",
       save: "Save",
       reset: "Reset to saved",
+      resetButton: "Reset",
+      unsaved: "Unsaved changes",
       deleteItem: (label) => `Delete ${label}`,
       create: "New scenario",
       choose: "Choose a scenario",
-      none: "None",
+      none: "Baseline",
     },
   });

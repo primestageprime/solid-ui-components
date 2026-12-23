@@ -1,0 +1,15 @@
+{
+  "about": "Known faults for scripts/visual-qa.mjs. Each one was on main when the check was added (2026-12-21). Fix a new fault; do not add it here. `match` is part of the fault's text. Optional: `themes`, a list of theme ids.",
+  "exceptions": [
+    {
+      "showcase": "hud-tabs",
+      "match": "selecting button.sui-tab ",
+      "reason": "BoxedTabs: the open tab gains a 1px border on each side, so it is 2px wider. NavTabs replaces it (RETIRING in src/themes/__tests__/selectionSize.test.ts)."
+    },
+    {
+      "showcase": "tabbed-side-panel",
+      "match": "selecting button.sui-tab ",
+      "reason": "The same border on the open tab of BoxedTabs, used inside TabbedSidePanel. It goes when the panel moves to NavTabs."
+    }
+  ]
+}

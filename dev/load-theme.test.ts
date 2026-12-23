@@ -61,13 +61,13 @@ describe("load-theme", () => {
     });
 
     it("persistTheme writes the theme id to localStorage", () => {
-      persistTheme("bronze");
-      expect(window.localStorage.getItem(STORAGE_KEY)).toBe("bronze");
+      persistTheme("m3-light");
+      expect(window.localStorage.getItem(STORAGE_KEY)).toBe("m3-light");
     });
 
     it("getPersistedTheme round-trips through persistTheme", () => {
-      persistTheme("bronze");
-      expect(getPersistedTheme()).toBe("bronze");
+      persistTheme("m3-light");
+      expect(getPersistedTheme()).toBe("m3-light");
       persistTheme("default");
       expect(getPersistedTheme()).toBe("default");
     });

@@ -10,6 +10,7 @@
 import { describe, expect, it } from "vitest";
 import {
   angleFor,
+  THIN_RING_INNER,
   bandAt,
   bandRanges,
   cautionDegrees,
@@ -51,6 +52,7 @@ import {
   LEADERS_MIN_HEIGHT,
   CALLOUT_HYSTERESIS,
   leadersFitWidth,
+  type CalloutMode,
 } from "./geometry";
 
 const DOMAIN: readonly [number, number] = [-30000, 30000];
@@ -1108,7 +1110,7 @@ describe("callouts — the leaders/corners breakpoint, and the corner layout", (
     baseline: ["Baseline", "$37,978/mo"],
   };
   const reading = { domain: [-40000, 40000] as const, baseline: 37978, value: 35058 };
-  const draw = (callouts: "leaders" | "corners", box?: { width: number; height: number }) =>
+  const draw = (callouts: CalloutMode, box?: { width: number; height: number }) =>
     gaugeGeometry({ ...reading, labels, cornerLabels, callouts, box });
   /** What a layout does: pick by the breakpoint, then draw that gauge. */
   const picked = (width: number, height: number) => {
@@ -1224,6 +1226,17 @@ describe("callouts — the leaders/corners breakpoint, and the corner layout", (
       cornerRingFor({ width: 10000, height: 500 }, cornerLabels),
     );
     expect(g.metrics.ringOuter).toBeGreaterThanOrEqual(18);
+  });
+
+  it("in dial: no words, no brace, the dial centred and as tall as the box allows", () => {
+    const box = { width: 260, height: 300 };
+    const g = draw("dial", box);
+    expect(g.callouts).toEqual([]);
+    expect(g.corners).toBeUndefined();
+    expect(g.brace).toBe("");
+    expect(g.metrics.ringOuter).toBeCloseTo(cornerRingFor(box, { value: [], baseline: [] }));
+    expect(g.offsetX).toBeGreaterThan(0);
+    expect(JSON.stringify(g)).not.toMatch(/NaN/);
   });
 
   it("an unmeasured corners gauge draws the default dial on a canvas cut to it", () => {
@@ -1435,5 +1448,31 @@ describe("leadersFitWidth and calloutModeFor's holdDial", () => {
     expect(calloutModeFor(box, LABELS, undefined, { textScale: 2 })).toBe(
       calloutModeFor({ width: 450, height: 150 }, LABELS),
     );
+  });
+});
+
+describe("thin ring (ring: thin)", () => {
+  const input = { domain: [-20_000, 20_000] as const, baseline: 5_000, value: 4_000 };
+  it("draws a ring a tenth of its radius wide", () => {
+    const g = gaugeGeometry({ ...input, ring: "thin" });
+    expect(g.metrics.ringInner / g.metrics.ringOuter).toBeCloseTo(THIN_RING_INNER);
+  });
+  it("keeps each needle's clearance from the ring's inner edge", () => {
+    const band = gaugeGeometry(input);
+    const thin = gaugeGeometry({ ...input, ring: "thin" });
+    expect(thin.metrics.ringInner - thin.metrics.valueNeedle).toBeCloseTo(band.metrics.ringInner - band.metrics.valueNeedle);
+    expect(thin.metrics.ringInner - thin.metrics.baselineNeedle).toBeCloseTo(band.metrics.ringInner - band.metrics.baselineNeedle);
+  });
+  it("leaves the band ring as it was", () => {
+    expect(gaugeGeometry(input).ring).toBe("band");
+  });
+});
+
+describe("thin ring as one pill", () => {
+  it("rounds only the ring's two outer ends; zones meet at straight seams", () => {
+    const g = gaugeGeometry({ domain: [-20_000, 20_000], baseline: 0, value: 4_000, caution: 8_000, ring: "thin" });
+    const half = (g.metrics.ringOuter - g.metrics.ringInner) / 2;
+    const rounds = g.bands.map((b) => b.path.match(new RegExp(`A ${half} ${half} 0 0 0`, "g"))?.length ?? 0);
+    expect(rounds).toEqual([1, 0, 1]);
   });
 });

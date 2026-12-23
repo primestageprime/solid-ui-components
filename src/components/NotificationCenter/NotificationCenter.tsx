@@ -7,7 +7,7 @@
 // of the trigger + its corner overlays (the same carve-out PopoverMenu/Dropdown
 // take), plus the trigger's open/hover skin and the row's intrinsic decoration
 // (glyph well, unread dot, hover wash). All content arrangement composes Icon,
-// CountBadge, TagPill, PopoverSurface, Layout/Text/Button variants + Link;
+// BarCountBadge, TagPill, PopoverSurface, Layout/Text/Button variants + Link;
 // no hand-rolled geometry. The dynamic panel position rides inline via the
 // computed panelStyle() (overlay anchor).
 //
@@ -35,7 +35,7 @@ import {
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { Icon } from "../Icon/Icon";
-import { CountBadge } from "../Badge/CountBadge";
+import { BarCountBadge } from "../Badge/CountBadge";
 import { TagPill } from "../Badge/TagPill";
 import { InboxPopoverSurface } from "../Surface/variants";
 import { Divider } from "../Divider/Divider";
@@ -50,6 +50,8 @@ import type {
   NotificationItem,
 } from "./types";
 import { pipe, filter, map, join } from "../../fn";
+import "../../internal/style/barButton.css";
+import "../../internal/style/touchTarget.css";
 import "./NotificationCenter.css";
 
 // Re-exported so `from "./NotificationCenter"` keeps resolving the types it
@@ -61,6 +63,10 @@ export type {
   NotificationItem,
   NotificationTone,
 } from "./types";
+
+/** The bell is a bar button: the shared look of an app's top bar. */
+const TRIGGER_CLASS =
+  "sui-notification-center__trigger sui-bar-button sui-bar-button--icon";
 
 export const NotificationCenter: Component<NotificationCenterProps> = (
   props,
@@ -201,8 +207,8 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
 
   const triggerClass = () =>
     isOpen()
-      ? "sui-notification-center__trigger sui-notification-center__trigger--open"
-      : "sui-notification-center__trigger";
+      ? `${TRIGGER_CLASS} sui-notification-center__trigger--open`
+      : TRIGGER_CLASS;
 
   return (
     <span ref={containerRef} class="sui-notification-center">
@@ -226,9 +232,7 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
           </span>
         </Show>
         <Show when={badge() > 0}>
-          <span class="sui-notification-center__corner sui-notification-center__corner--badge">
-            <CountBadge count={badge()} aria-hidden="true" />
-          </span>
+          <BarCountBadge count={badge()} />
         </Show>
       </button>
 

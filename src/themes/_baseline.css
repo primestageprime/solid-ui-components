@@ -275,14 +275,17 @@ body {
 }
 
 /* ---- Button ---- */
+/* The rest look is the theme's treatment (src/themes/treatment.ts): a filled
+   chip in the old themes (which declare `initial`, so these fallbacks hold),
+   an outlined pill with primary ink in Material 3. */
 .sui-btn {
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md);
-  color: var(--sui-text-primary);
+  background: var(--sui-btn-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-btn-border, var(--sui-border));
+  border-radius: var(--sui-btn-radius, var(--sui-radius-md));
+  color: var(--sui-btn-ink, var(--sui-text-primary));
   font-family: var(--sui-font-utility, var(--sui-font-family));
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--sui-btn-weight, 500);
   text-transform: none;
   letter-spacing: normal;
 }

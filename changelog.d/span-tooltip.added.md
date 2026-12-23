@@ -1,0 +1,1 @@
+- **`SpanTooltip`** — `Tooltip` with `triggerAs: "span"` baked, for a tooltip around a button or a link.

@@ -1,3 +1,4 @@
+import { createDragTransfer } from "../../src/hooks";
 import { type Component, createSignal } from "solid-js";
 import {
   IntCell,
@@ -6,7 +7,7 @@ import {
   TreeTable,
   textCol,
 } from "../../src";
-import { map, sum } from "../../src/fn";
+import { filter, map, sum } from "../../src/fn";
 
 // An item made of smaller items, three levels deep.
 interface Part {
@@ -110,6 +111,63 @@ const createExpanded = (initial: readonly string[]) => {
 /** Leaf ids whose box the checkbox example locks. */
 const LOCKED: ReadonlySet<string> = new Set(["seal"]);
 
+interface Kit {
+  readonly id: string;
+  readonly name: string;
+  readonly parts: readonly string[];
+}
+
+/** Kits that take parts, and other kits, by a drop on their row. */
+const DragIntoRows: Component = () => {
+  const drag = createDragTransfer<Kit>();
+  const [kits, setKits] = createSignal<readonly Kit[]>([
+    { id: "field", name: "Field kit", parts: ["Hose", "Seal"] },
+    { id: "bench", name: "Bench kit", parts: ["Rotor"] },
+    { id: "full", name: "Full kit", parts: ["Hose", "Seal", "Rotor"] },
+  ]);
+  const missing = (into: Kit, from: Kit) =>
+    filter((p: string) => !into.parts.includes(p), from.parts);
+  const put = (into: Kit, from: Kit) =>
+    setKits((now) =>
+      map(
+        (k: Kit) =>
+          k.id === into.id ? { ...k, parts: [...k.parts, ...missing(k, from)] } : k,
+        now,
+      ),
+    );
+  return (
+    <div class="example-group">
+      <h3>Rows that drag, and rows that take a drop</h3>
+      <p class="text-meta">
+        Drag one kit onto another to put its parts in. A kit that already holds
+        them all fades, because it doesn't take the drop. The kit under the
+        pointer gets a line around it.
+      </p>
+      <TreeTable<Kit>
+        data={kits()}
+        columns={[
+          { id: "name", header: "Kit", accessor: (k) => k.name },
+          { id: "parts", header: "Parts", accessor: (k) => k.parts.join(", ") },
+        ]}
+        childrenOf={() => undefined}
+        getRowId={(k) => k.id}
+        getRowLabel={(k) => k.name}
+        expanded={new Set()}
+        onToggle={() => {}}
+        rowDrag={(k) => drag.source(k, k.name)}
+        rowDrop={(k) =>
+          drag.target({
+            takes: (from) => missing(k, from).length > 0,
+            onDrop: (from) => put(k, from),
+          })
+        }
+        compact
+        hoverable
+      />
+    </div>
+  );
+};
+
 export const TreeTableShowcase: Component = () => {
   const plain = createExpanded(["pump"]);
   const checked = createExpanded(["pump", "motor"]);
@@ -165,6 +223,8 @@ export const TreeTableShowcase: Component = () => {
           hoverable
         />
       </div>
+
+      <DragIntoRows />
     </div>
   );
 };

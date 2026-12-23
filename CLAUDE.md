@@ -12,6 +12,24 @@ by `scripts/veronica-context.sh` (SessionStart and SubagentStart hooks in `.clau
 agent brief in this repo disagree, the persona wins. It is generated in singularity (`personae/veronica`),
 so change it there, not here (Peter, 2026-11-06: "I want every SUI session to use veronica").
 
+## Prototypes are SUI-only clickable Claude pages
+
+Adlai, 2026-12-18: "I'm going to build you a clickable prototype using only SUI
+components so that when we come to an agreement, I can remaster this to code
+using just SUI components without a gap."
+
+**Any new page, or any change to a page's layout or components, follows the
+`sui-page-design` skill** (`.claude/skills/sui-page-design/SKILL.md`; Adlai,
+2026-12-21). Its starter kit is `prototypes/page-kit/`; its first worked run is `prototypes/timeline/`.
+
+- A UI prototype is a claude.ai artifact he clicks through and comments on,
+  composed only from SUI's public components and tokens, running SUI natively
+  in Solid from this repo's `staging` branch. Sample data only.
+- Not hand-written HTML/CSS look-alikes, and not a workshop bench.
+- Where SUI lacks a look or a behaviour, fix SUI (a prop, variant or token
+  step), never a one-off style. Show a missing component as a visible gap.
+- Strict on structure, loose on pixels: take the nearest system step.
+
 ## Which skill — one winner per request
 
 Several skills answer the same sentence. Pick from this table, not by name
@@ -19,7 +37,8 @@ match, and read no further than the row you need.
 
 | You say | What runs |
 |---|---|
-| prototype this screen; turn this sketch into a bench; mock up X in SUI | the `sui-composer` agent — it makes its own bench |
+| design a page; change a page's layout or components; prototype this screen | the `sui-page-design` skill |
+| turn this sketch into a bench; mock up X in SUI on a bench | the `sui-composer` agent — it makes its own bench |
 | give me a bench; list benches; remove a bench | `/workshop` (`npm run new:bench -- <slug>` is the one-liner for a new one) |
 | which component should this region use? | `/design-options` |
 | break this bench into components | `/sui-build <bench>` |
@@ -42,6 +61,14 @@ Four things the table cannot fit:
   publish, and it is the one step with no cheap undo.
 - **Spawning any UI subagent**, here or in a consumer repo: splice
   `sui-agent-brief` into its prompt before the task-specific brief.
+
+## Unreleased work goes to `staging`
+
+Several threads work on SUI at once. Each one pushes one commit per change to the
+shared `staging` branch with `npm run push:staging`, with no pull request per
+change. Prototypes build from `staging`. One draft pull request from `staging` to
+`main` is the release, and it is merged only when Adlai asks. Read
+`docs/staging-flow.md` before your first push.
 
 ## Agent skills
 

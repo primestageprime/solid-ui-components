@@ -24,10 +24,8 @@
 // ============================================
 import type { Component, JSX } from "solid-js";
 import { Show } from "solid-js";
-import {
-  RightPopoverMenu,
-  type PopoverMenuItem,
-} from "../PopoverMenu/PopoverMenu";
+import type { PopoverMenuItem, PopoverMenuProps } from "../PopoverMenu/PopoverMenu";
+import { RightPopoverMenu } from "../PopoverMenu/variants";
 import { SmAvatar } from "../ParticipantAvatar/variants";
 import { TightClusterRow, TightStack } from "../Layout/variants";
 import { TextBody, TextSublabel } from "../Text/variants";
@@ -96,7 +94,10 @@ export const userMenuItems = (
   return items.length === 0 ? [signItem] : [items[0], ...items.slice(1), signItem];
 };
 
-export const UserMenu: Component<UserMenuProps> = (props) => {
+/** The static look, locked when a variant is defined. */
+type UserMenuLook = Pick<PopoverMenuProps, "triggerStyle">;
+
+const createUserMenu = (look: UserMenuLook): Component<UserMenuProps> => (props) => {
   const select = (id: string): void => {
     if (id === USER_MENU_SIGN_IN) props.onSignIn();
     else if (id === USER_MENU_SIGN_OUT) props.onSignOut();
@@ -104,6 +105,7 @@ export const UserMenu: Component<UserMenuProps> = (props) => {
   };
   return (
     <RightPopoverMenu
+      triggerStyle={look.triggerStyle}
       triggerLabel={userMenuLabel(props.user)}
       trigger={
         <TightClusterRow>
@@ -129,3 +131,11 @@ export const UserMenu: Component<UserMenuProps> = (props) => {
     />
   );
 };
+
+export const UserMenu: Component<UserMenuProps> = createUserMenu({});
+
+/** The same menu with the trigger of an app's top bar: as tall as the bell and
+ *  the icon buttons beside it. Consumer: TopBarActions (owner, 2026-12-21). */
+export const BarUserMenu: Component<UserMenuProps> = createUserMenu({
+  triggerStyle: "bar",
+});

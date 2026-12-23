@@ -15,19 +15,24 @@
 // The Tooltip trigger is a span, because a button inside a button is invalid
 // HTML. The span is not focusable, so the button carries the name.
 //
-// Data-only: every prop is call-site data, so there is no factory and no
-// curried variant (the MutableList rule).
+// `BarCountButton` is the top-bar button with a count on its corner, for work the
+// app does in the background (a job queue). It draws the bell's own badge.
+//
+// Data-only: every prop is call-site data. The two looks (`TooltipIconButton`,
+// `BarTooltipIconButton`) are curried here, and the factory stays private.
 //
 // Approved by the owner, 2026-12-10.
 // ============================================
-import type { Component } from "solid-js";
-import { IconOnlyButton } from "../Button";
-import { Icon, type IconName } from "../Icon";
+import { type Component, Show } from "solid-js";
+import { BarCountBadge } from "../Badge/CountBadge";
+import { BarIconButton, IconOnlyButton, type ButtonDataProps } from "../Button";
+import { Icon, type IconName, type IconSize } from "../Icon";
 import { Tooltip } from "../Tooltip";
+import "../../internal/style/rowDelete.css";
 
 /** Props for {@link TooltipIconButton}. All are data. */
 export interface TooltipIconButtonProps {
-  /** The glyph, drawn at the small (14px) size. */
+  /** The glyph. */
   icon: IconName;
   /** The tooltip text AND the button's accessible name. */
   label: string;
@@ -37,15 +42,92 @@ export interface TooltipIconButtonProps {
   disabled?: boolean;
 }
 
+/** The static look, locked when a variant is defined. */
+interface TooltipIconButtonLook {
+  Button: Component<ButtonDataProps>;
+  iconSize: IconSize;
+  class?: string;
+}
+
+const createTooltipIconButton =
+  (look: TooltipIconButtonLook): Component<TooltipIconButtonProps> =>
+  (props) => (
+    <Tooltip content={props.label} triggerAs="span">
+      <look.Button
+        class={look.class}
+        aria-label={props.label}
+        disabled={props.disabled ?? false}
+        onClick={() => props.onClick()}
+      >
+        <Icon name={props.icon} size={look.iconSize} />
+      </look.Button>
+    </Tooltip>
+  );
+
 /** An icon-only button that names itself in a SUI Tooltip. */
-export const TooltipIconButton: Component<TooltipIconButtonProps> = (props) => (
-  <Tooltip content={props.label} triggerAs="span">
-    <IconOnlyButton
-      aria-label={props.label}
-      disabled={props.disabled ?? false}
-      onClick={() => props.onClick()}
-    >
-      <Icon name={props.icon} size="sm" />
-    </IconOnlyButton>
-  </Tooltip>
+export const TooltipIconButton: Component<TooltipIconButtonProps> =
+  createTooltipIconButton({ Button: IconOnlyButton, iconSize: "sm" });
+
+/** Props for {@link RowDeleteButton}. All are data. */
+export interface RowDeleteButtonProps
+  extends Omit<TooltipIconButtonProps, "icon"> {
+  /** `trash` (default) deletes the row's item. `minus` takes it out of its
+   *  parent and the item stays elsewhere. */
+  icon?: "trash" | "minus";
+}
+
+const FaintIconButton: Component<TooltipIconButtonProps> =
+  createTooltipIconButton({
+    Button: IconOnlyButton,
+    iconSize: "sm",
+    class: "sui-delete-mark",
+  });
+
+/** The delete button of a row in a table or a card in a list. It is faint
+ *  until the row is hovered or the keyboard is in it, and shows in full on a
+ *  touch screen (internal/style/rowDelete.css). */
+export const RowDeleteButton: Component<RowDeleteButtonProps> = (props) => (
+  <FaintIconButton
+    icon={props.icon ?? "trash"}
+    label={props.label}
+    disabled={props.disabled}
+    onClick={() => props.onClick()}
+  />
 );
+
+/** The same button in the look of an app's top bar: it matches the bell and
+ *  the account menu beside it. Consumer: TopBarActions (owner, 2026-12-21). */
+export const BarTooltipIconButton: Component<TooltipIconButtonProps> =
+  createTooltipIconButton({ Button: BarIconButton, iconSize: "md" });
+
+/** Props for {@link BarCountButton}. All are data. */
+export interface BarCountButtonProps {
+  /** The glyph. */
+  icon: IconName;
+  /** What the button opens. The tooltip and the name add the count to it. */
+  label: string;
+  /** How many. 0 draws no badge. */
+  count: number;
+  /** Work is running now: the badge pulses. Default false. */
+  running?: boolean;
+  /** What a click does. */
+  onClick: () => void;
+}
+
+/** A top-bar button with a count on its corner. Consumer: jtf's job queue. */
+export const BarCountButton: Component<BarCountButtonProps> = (props) => {
+  const name = () => {
+    if (props.count <= 0) return props.label;
+    return `${props.label} (${props.count}${props.running ? " running" : ""})`;
+  };
+  return (
+    <Tooltip content={name()} triggerAs="span">
+      <BarIconButton aria-label={name()} onClick={() => props.onClick()}>
+        <Icon name={props.icon} size="md" />
+        <Show when={props.count > 0}>
+          <BarCountBadge count={props.count} running={props.running} />
+        </Show>
+      </BarIconButton>
+    </Tooltip>
+  );
+};

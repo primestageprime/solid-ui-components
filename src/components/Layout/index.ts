@@ -9,12 +9,17 @@ export type { BoxDataProps } from "./Box";
 export { createGrid } from "./Grid";
 export type { GridDataProps } from "./Grid";
 // No-config structural shell components — re-exported as-is.
-export { ProportionalStack, ProportionalItem } from "./ProportionalStack";
+export {
+  ProportionalStack,
+  ProportionalItem,
+  UnclippedProportionalItem,
+} from "./ProportionalStack";
 export { MatchedWidthItem } from "./MatchedWidthItem";
 export type { MatchedWidthItemProps } from "./MatchedWidthItem";
 export type {
   ProportionalStackProps,
   ProportionalItemProps,
+  UnclippedProportionalItemProps,
 } from "./ProportionalStack";
 // Hierarchical indent (role=list/listitem + aria-level). No-config shells:
 // every prop is per-instance data, so there is nothing to curry.

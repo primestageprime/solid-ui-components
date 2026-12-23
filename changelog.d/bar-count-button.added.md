@@ -1,0 +1,1 @@
+- `BarCountButton`: a top-bar button with a count on its corner, for background work such as a job queue. It draws the same badge as `NotificationCenter`'s bell, and the badge pulses while work is running.

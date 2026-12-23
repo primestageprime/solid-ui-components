@@ -1551,6 +1551,43 @@ describe("CashflowScrubChart gridlines", () => {
     />
   );
 
+  it("emphasises the line the page names (a legend item), as for a label hover", () => {
+    paint(PAINT_LINES);
+    const { container } = render(() => (
+      <CashflowScrubChart
+        cells={makeCells(16)}
+        selected={3}
+        onScrub={() => {}}
+        emphasis="series:upside"
+        balanceSeries={[
+          { id: "upside", label: "Up", class: "up-line", balanceCents: stoppingAt(6, 60_000) },
+          { id: "downside", label: "Down", class: "down-line", balanceCents: stoppingAt(11, -60_000) },
+        ]}
+      />
+    ));
+    expect(hasClass(container, ".up-line", HIGHLIGHTED)).toBe(true);
+    expect(hasClass(container, ".down-line", MUTED)).toBe(true);
+  });
+
+  it("reports the line whose label the pointer is on", () => {
+    paint(PAINT_LINES);
+    const seen: (string | null)[] = [];
+    const { container } = render(() => (
+      <CashflowScrubChart
+        cells={makeCells(16)}
+        selected={3}
+        onScrub={() => {}}
+        onEmphasis={(id) => seen.push(id)}
+        balanceSeries={[
+          { id: "upside", label: "Up", class: "up-line", balanceCents: stoppingAt(6, 60_000) },
+          { id: "downside", label: "Down", class: "down-line", balanceCents: stoppingAt(11, -60_000) },
+        ]}
+      />
+    ));
+    hover(labelGroup(container, "Up"), "pointerenter");
+    expect(seen).toEqual(["series:upside"]);
+  });
+
   it("highlights the hovered label's line and mutes every other line", () => {
     paint(PAINT_LINES);
     const { container } = render(twoLabelledLines);

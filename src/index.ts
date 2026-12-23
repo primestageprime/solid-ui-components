@@ -44,6 +44,16 @@ export * from "./components/MutationSliders";
 export * from "./components/PairedMutationSliders";
 export * from "./components/GroupedMutationSliders";
 export * from "./components/MutationToolbar";
+export * from "./components/SettingsSection";
+export * from "./components/CopyField";
+export * from "./components/TypeToConfirm";
+export * from "./components/PageStatus";
+export * from "./components/ConnectionBar";
+export * from "./components/ConfirmListDialog";
+export * from "./components/FormDialog";
+export * from "./components/NameDialog";
+export * from "./components/AccountSection";
+export * from "./components/BalanceEditRow";
 export * from "./components/LiveHeartbeatTrace";
 export * from "./components/ConnectionStatus";
 export * from "./components/ConversationTree";
@@ -388,6 +398,16 @@ export * from "./components/TooltipIconButton";
 export * from "./components/TooltipTable";
 export * from "./components/MonthFitGrid";
 export * from "./components/MonthHeatCalendar";
+export * from "./components/BoardGrid";
+export * from "./components/GaugeTilesPanel";
+export * from "./components/GaugeTilesLayout";
+export * from "./components/PaySlider";
+export * from "./components/PayRow";
+export * from "./components/UndoRedoControl";
+export * from "./components/PageShortcuts";
+export * from "./components/ContractTypeCard";
+export * from "./components/AssetCard";
+export * from "./components/DivisionCard";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
@@ -425,5 +445,24 @@ export {
   persistTheme,
 } from "./themes/loader";
 export type { ThemeId, ThemeEntry } from "./themes/manifest";
-export * from "./components/HorizonPicker";
+// The treatment contract: how a theme draws its surfaces (treatment.ts). A tool
+// that writes a theme file (a consumer's theme tuner) states LEGACY_TREATMENT.
+export { LEGACY_TREATMENT, M3_TREATMENT, TREATMENT_TOKENS } from "./themes/treatment";
+export type { Treatment, TreatmentToken } from "./themes/treatment";
+// Page structure (2026-12-21): a page is PageShell › RegionGrid › side / main / aside.
+export * from "./components/RegionGrid";
+export * from "./components/PageShell";
+export * from "./components/TimeChartStack";
 export * from "./components/NavTabs";
+export * from "./components/TopBarActions";
+export * from "./components/HorizonPicker";
+export * from "./components/CashflowChartCard";
+export * from "./components/Picker";
+export * from "./components/ShortDateRange";
+export * from "./components/ListHeader";
+export * from "./components/AlsoHere";
+export * from "./components/AssemblyTree";
+export * from "./components/NamedPair";
+export * from "./components/OutcomeCards";
+export * from "./components/ChoiceCards";
+export * from "./components/CashflowCompareCard";

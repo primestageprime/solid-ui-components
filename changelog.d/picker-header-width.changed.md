@@ -1,0 +1,1 @@
+- `Picker` in an `AppHeader` is as wide as the picked name, so a pick can move the items after it. Everywhere else it still holds the width of its longest option.

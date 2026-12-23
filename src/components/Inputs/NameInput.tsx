@@ -48,9 +48,11 @@ export interface NameInputProps
   /**
    * `"dial-name"`: the in-place rename over a dial's name (13px, weight 600,
    * 16px tall, centred, accent border). `"dial-name-strong"`: the same at
-   * weight 700. Omitted, the form field.
+   * weight 700. `"row-name"`: over a payroll row's name (`RowNameField`), in
+   * the row's own type, with no box: only a focus outline. Omitted, the form
+   * field.
    */
-  look?: "dial-name" | "dial-name-strong";
+  look?: "dial-name" | "dial-name-strong" | "row-name";
   /** Focus the field and select its text when it mounts. */
   autoSelect?: boolean;
 }
@@ -59,6 +61,7 @@ export interface NameInputProps
 const LOOK_CLASS: Record<NonNullable<NameInputProps["look"]>, string> = {
   "dial-name": "themed-input--dial-name",
   "dial-name-strong": "themed-input--dial-name themed-input--strong",
+  "row-name": "themed-input--row-name",
 };
 
 export const NameInput: Component<NameInputProps> = (props) => {
@@ -69,6 +72,7 @@ export const NameInput: Component<NameInputProps> = (props) => {
     "look",
     "autoSelect",
     "ref",
+    "readOnly",
   ]);
   const [readOnly, setReadOnly] = createSignal(true);
   const fieldName = `nm-${createUniqueId()}`;
@@ -120,7 +124,7 @@ export const NameInput: Component<NameInputProps> = (props) => {
         autocorrect="off"
         autocapitalize="off"
         spellcheck={false}
-        readonly={readOnly()}
+        readonly={readOnly() || local.readOnly === true}
         onFocus={() => setReadOnly(false)}
       />
     </GrowColumn>

@@ -1,0 +1,1 @@
+- `CashflowCompareCard`: the cash flow card for comparing forecasts. The page passes the lines and what is compared, and sets no tone or fill.

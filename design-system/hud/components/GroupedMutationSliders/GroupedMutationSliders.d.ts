@@ -16,5 +16,6 @@ export interface GroupedMutationSlidersProps {
   onAdd?: () => void;
   entityFrame?: (props: { children?: Element; }) => Element;
   showNames?: boolean;
+  fill?: boolean;
 }
 export declare const GroupedMutationSliders: (props: GroupedMutationSlidersProps) => ReactElement;

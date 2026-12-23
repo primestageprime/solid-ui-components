@@ -42,7 +42,11 @@ export const AppBarShowcase: Component = () => {
 
   return (
     <div class="component-section component-section--full">
-      <h2>AppBar — Composite (Depth 3)</h2>
+      <h2>AppBar — Composite (Depth 3), deprecated</h2>
+      <p class="text-meta">
+        Deprecated: use <a href="#/app-top-bar">AppTopBar</a>, the one header of
+        every app.
+      </p>
       <p class="text-meta">
         <code>AppHeader</code> around a <code>ThreeSlotRow</code> curried at a
         160px start: logo | <code>CenteredOverflowNav</code> centred in the

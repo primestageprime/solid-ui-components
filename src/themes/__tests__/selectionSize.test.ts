@@ -33,10 +33,7 @@ const sizes = (prop: string, value: string): boolean =>
 /** The classes of the element a selector draws, with a state's own suffix off. */
 const drawn = (selector: string): string[] =>
   requiredClasses(selector.split(/[\s>+~]+/).pop() ?? "").map((c) =>
-    c.replace(
-      /(--|__)([a-z-]*-)?(active|selected|current|checked|pressed)$/,
-      "",
-    ),
+    c.replace(/(--|__)([a-z-]*-)?(active|selected|current|checked|pressed)$/, ""),
   );
 
 /** `selector { prop: value }` for each state rule that can change a box. */
@@ -47,8 +44,7 @@ const findings = (css: string): string[] => {
   const atRest = (r: CssRule, prop: string, value: string): boolean => {
     const el = new Set(drawn(r.selector));
     return resting.some(
-      (o) =>
-        o.decls[prop] === value && drawn(o.selector).some((c) => el.has(c)),
+      (o) => o.decls[prop] === value && drawn(o.selector).some((c) => el.has(c)),
     );
   };
   return rules.filter(isState).flatMap((r) =>
@@ -71,7 +67,7 @@ const DELIBERATE: readonly string[] = [
   "components/Table/statusCells.css: .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after { border-width: 0 2px 2px 0 }",
   "components/Table/statusCells.css: .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after { border: solid var(--sui-bg-deep) }",
   // The tab has a fixed height, so its size holds. The open one rises to join its tray.
-  "components/FolderTab/FolderTab.css: .sui-folder-tab--opens-up.sui-folder-tab--active { border-bottom: 1px solid var(--sui-folder-tab-color) }",
+  "components/FolderTab/FolderTab.css: .sui-folder-tab--opens-up.sui-folder-tab--active { border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color) }",
   // Equal by arithmetic: a 3px border and 3px less padding.
   "components/Selector/SidebarSelector.css: .sidebar-selector__card--selected { border-left: 3px solid var(--sui-accent) }",
   "components/Selector/SidebarSelector.css: .sidebar-selector__card--selected { padding-left: 11px }",
@@ -103,21 +99,24 @@ describe("selecting something must not change its size", () => {
         (f) => `${relative(SRC, file)}: ${f}`,
       ),
     );
-    expect([...new Set(found)].sort()).toEqual(
-      [...DELIBERATE, ...RETIRING].sort(),
-    );
+    expect([...new Set(found)].sort()).toEqual([...DELIBERATE, ...RETIRING].sort());
+  });
+
+  // Adlai, 2026-12-22: the switcher in an app header may move the later items.
+  // "most instances of the picker should maintain the size of the largest option".
+  it("a pick can change Picker's width in an app header only", () => {
+    const css = readFileSync(path(SRC, "components/Picker/Picker.css"), "utf8");
+    expect(
+      parseRules(css)
+        .map((r) => r.selector)
+        .filter((s) => /data-sizer.*data-picked/.test(s)),
+    ).toEqual([".app-header .sui-picker [data-sizer]:not([data-picked])"]);
   });
 
   it("sees a bolder selected label, and not one whose weight is the resting one", () => {
     const rest = ".t { font-weight: var(--w, 400); }";
-    expect(
-      findings(`${rest} .t[aria-selected="true"] { font-weight: 600; }`),
-    ).toHaveLength(1);
-    expect(
-      findings(`${rest} .t--active { font-weight: var(--w, 400); }`),
-    ).toEqual([]);
-    expect(
-      findings(".t--active { color: red; } .t:active { padding: 1px; }"),
-    ).toEqual([]);
+    expect(findings(`${rest} .t[aria-selected="true"] { font-weight: 600; }`)).toHaveLength(1);
+    expect(findings(`${rest} .t--active { font-weight: var(--w, 400); }`)).toEqual([]);
+    expect(findings(".t--active { color: red; } .t:active { padding: 1px; }")).toEqual([]);
   });
 });

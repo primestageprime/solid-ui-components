@@ -1,6 +1,6 @@
-// Data-only: no Overrides, so no factory and no curried variant — the
-// component is already zero-config at the call site (MutableList precedent).
+// Data-only: both looks are curried, so there is no exported factory.
 export {
+  BarUserMenu,
   UserMenu,
   USER_MENU_SIGN_IN,
   USER_MENU_SIGN_OUT,

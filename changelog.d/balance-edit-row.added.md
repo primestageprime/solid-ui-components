@@ -1,0 +1,1 @@
+- **`BalanceEditRow`** — a balance and the day it is true for, saved as one fact, with an optional offer from a bank.

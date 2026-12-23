@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface CellProps {
-  align?: "center" | "left" | "right";
+  align?: "right" | "center" | "left";
   color?: string;
   weight?: "normal" | "medium" | "semibold";
   as?: "td" | "th";

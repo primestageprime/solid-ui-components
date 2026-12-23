@@ -75,6 +75,7 @@ import {
   type Callout,
   type CalloutAlign,
   type CalloutMode,
+  type RingStyle,
   type CornerId,
   type CornerLabels,
   clampedValue,
@@ -97,6 +98,9 @@ export interface RateGaugeProps {
   domain: Domain;
   /** The value to compare against, drawn as the dashed needle. */
   baseline: number;
+  /** Under `callouts: "dial"`, the words for the scale's two ends (the
+   *  domain's), drawn by the ring's ends. Absent: no scale words. */
+  formatScale?: (value: number) => string;
   /** The value right now, drawn as the solid needle. Clamped to the domain. */
   value: number;
   /** What the current value IS — its name, shown beside its needle. */
@@ -147,6 +151,12 @@ export interface RateGaugeProps {
    * LAYOUT picks between them at one breakpoint. The gauge never picks.
    */
   callouts?: CalloutMode;
+  /**
+   * How the ring is drawn: `band` (default), the wide annulus, or `thin`, a
+   * hairline pill ring (straight seams between zones, round outer ends) whose needles reach nearer the edge (the
+   * Material 3 Scenarios prototype, 2026-12-18). Presentational: curries.
+   */
+  ring?: RingStyle;
   /**
    * The WHOLE difference line of the corner layout, given the signed delta
    * (value minus baseline) and the baseline — so the consumer can say it as a
@@ -436,6 +446,10 @@ export const RateGauge: Component<RateGaugeProps> = (props) => {
       ariaLabel={props.label}
       renderLabel={renderLabel}
       callouts={props.callouts}
+      ring={props.ring}
+      {...(props.formatScale === undefined
+        ? {}
+        : { scaleLabels: [props.formatScale(props.domain[0]), props.formatScale(props.domain[1])] as const })}
       cornerLabels={cornerLabels()}
       cornerLines={cornerLines}
       align={props.align}
@@ -459,8 +473,10 @@ export type RateGaugeOverrides = Pick<
   | "formatAgainst"
   | "formatDelta"
   | "callouts"
+  | "ring"
   | "formatCornerDelta"
   | "align"
+  | "formatScale"
 >;
 
 /**

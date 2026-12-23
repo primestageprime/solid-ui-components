@@ -6,7 +6,17 @@
 // unchanged. React elements passed as children or props, or returned by a
 // render-function prop, render through a React root inside the Solid tree,
 // so the two compose both ways.
-import { $PROXY, createComponent, createSignal, type Component } from "solid-js";
+import {
+  $PROXY,
+  batch,
+  createComponent,
+  createEffect,
+  createMemo,
+  createRoot,
+  createSignal,
+  untrack,
+  type Component,
+} from "solid-js";
 import { render } from "solid-js/web";
 import * as Sui from "../../src/index";
 
@@ -16,7 +26,10 @@ declare const __SUI_EXPORTS__: readonly string[];
 const EXPORTS = __SUI_EXPORTS__;
 
 type Props = Record<string, unknown>;
-type Slot = { readonly span: HTMLElement; readonly root: { render: (n: unknown) => void; unmount: () => void } };
+type Slot = {
+  readonly span: HTMLElement;
+  readonly root: { render: (n: unknown) => void; unmount: () => void };
+};
 
 // The React and ReactDOM globals the artifact preloads.
 const R = () => (globalThis as any).React;
@@ -27,11 +40,14 @@ const isReactNode = (v: unknown): boolean =>
 
 // React spells two props differently from Solid: className for class, and a
 // camelCase style object with unitless numbers. Translate them.
-const UNITLESS = /^(opacity|zIndex|flex|flexGrow|flexShrink|order|fontWeight|lineHeight|zoom)$/;
+const UNITLESS =
+  /^(opacity|zIndex|flex|flexGrow|flexShrink|order|fontWeight|lineHeight|zoom)$/;
 const toSolidStyle = (style: Record<string, unknown>) =>
   Object.fromEntries(
     Object.entries(style).map(([k, v]) => [
-      k.startsWith("--") ? k : k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`),
+      k.startsWith("--")
+        ? k
+        : k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`),
       typeof v === "number" && !UNITLESS.test(k) ? `${v}px` : v,
     ]),
   );
@@ -55,7 +71,11 @@ const reactiveProps = (get: () => Props): Props =>
     get: (_, k) => (k === $PROXY ? true : get()[k as string]),
     has: (_, k) => k === $PROXY || k in get(),
     ownKeys: () => Reflect.ownKeys(get()),
-    getOwnPropertyDescriptor: (_, k) => ({ enumerable: true, configurable: true, get: () => get()[k as string] }),
+    getOwnPropertyDescriptor: (_, k) => ({
+      enumerable: true,
+      configurable: true,
+      get: () => get()[k as string],
+    }),
   });
 
 /** A render-function prop (`renderCell={(row) => <Cell/>}`) may return a
@@ -112,21 +132,65 @@ const solidProps = (props: Props, roots: Slot[]): Props =>
     }),
   );
 
-/** One wrapper instance's React props as Solid props. Element props keep
- *  one React root per key across renders (`slots`); nested SUI elements and
- *  render-function results get fresh roots (`fnRoots`). */
-const toSolidProps = (props: Props, slots: Map<string, Slot>, fnRoots: Slot[]): Props =>
+const isPlain = (v: unknown): v is Props =>
+  v !== null &&
+  typeof v === "object" &&
+  Object.getPrototypeOf(v) === Object.prototype;
+
+/** True when a React node sits anywhere in `v`, plain objects included. */
+const holdsNode = (v: unknown): boolean =>
+  isReactNode(v) ||
+  (Array.isArray(v)
+    ? v.some(holdsNode)
+    : isPlain(v) && Object.values(v).some(holdsNode));
+
+/** One prop value as Solid sees it. An element keeps one React root per
+ *  key path across renders (`slots`), so React reconciles inside it and the
+ *  SUI wrappers it holds keep their state; nested SUI elements and
+ *  render-function results get fresh roots (`fnRoots`). A plain object or
+ *  array that holds elements (`lower={{ body: <X/> }}`) converts key by key. */
+const toSolidValue = (
+  path: string,
+  v: unknown,
+  slots: Map<string, Slot>,
+  fnRoots: Slot[],
+): unknown => {
+  if (typeof v === "function")
+    return solidFn(v as (...a: unknown[]) => unknown, fnRoots);
+  if (containsSui(v)) return toSolidNode(v, fnRoots);
+  if (isReactNode(v) && !Array.isArray(v)) {
+    const slot = slots.get(path) ?? makeSlot();
+    slots.set(path, slot);
+    slot.root.render(v);
+    return slot.span;
+  }
+  if (Array.isArray(v) && holdsNode(v))
+    return v.map((x, i) => toSolidValue(`${path}.${i}`, x, slots, fnRoots));
+  if (isPlain(v) && holdsNode(v))
+    return Object.fromEntries(
+      Object.entries(v).map(([k, x]) => [
+        k,
+        toSolidValue(`${path}.${k}`, x, slots, fnRoots),
+      ]),
+    );
+  return v;
+};
+
+/** One wrapper instance's React props as Solid props. Event handlers
+ *  (`on*`) pass through as they are. */
+const toSolidProps = (
+  props: Props,
+  slots: Map<string, Slot>,
+  fnRoots: Slot[],
+): Props =>
   Object.fromEntries(
-    Object.entries(props).map(([k, v]) => {
-      if (typeof v === "function" && !/^on[A-Z]/.test(k))
-        return [k, solidFn(v as (...a: unknown[]) => unknown, fnRoots)];
-      if (containsSui(v)) return [k, toSolidNode(v, fnRoots)];
-      if (!isReactNode(v)) return toSolidKey(k, v);
-      const slot = slots.get(k) ?? makeSlot();
-      slots.set(k, slot);
-      slot.root.render(v);
-      return [k, slot.span];
-    }),
+    Object.entries(props).map(([k, v]) =>
+      typeof v === "function" && /^on[A-Z]/.test(k)
+        ? [k, v]
+        : holdsNode(v) || typeof v === "function"
+          ? [k, toSolidValue(k, v, slots, fnRoots)]
+          : toSolidKey(k, v),
+    ),
   );
 
 const toReact = (Comp: Component<Props>, name: string) => {
@@ -139,12 +203,20 @@ const toReact = (Comp: Component<Props>, name: string) => {
     React.useLayoutEffect(() => {
       const slots = new Map<string, Slot>();
       const fnRoots: Slot[] = [];
-      const [get, set] = createSignal<Props>(toSolidProps(props, slots, fnRoots), { equals: false });
-      const dispose = render(() => createComponent(Comp, reactiveProps(get)), host.current);
+      const [get, set] = createSignal<Props>(
+        toSolidProps(props, slots, fnRoots),
+        { equals: false },
+      );
+      const dispose = render(
+        () => createComponent(Comp, reactiveProps(get)),
+        host.current,
+      );
       state.current = { set, slots, fnRoots, first: props };
       return () => {
         dispose();
-        [...slots.values(), ...fnRoots].forEach((s) => queueMicrotask(() => s.root.unmount()));
+        [...slots.values(), ...fnRoots].forEach((s) =>
+          queueMicrotask(() => s.root.unmount()),
+        );
       };
     }, []);
     React.useLayoutEffect(() => {
@@ -153,13 +225,29 @@ const toReact = (Comp: Component<Props>, name: string) => {
       st.first = undefined;
       st.set(toSolidProps(props, st.slots, st.fnRoots));
     });
-    return React.createElement("span", { ref: host, style: { display: "contents" }, "data-sui": name });
+    return React.createElement("span", {
+      ref: host,
+      style: { display: "contents" },
+      "data-sui": name,
+    });
   };
   Wrapped.displayName = name;
   (Wrapped as any)[SOLID] = Comp;
   return Wrapped;
 };
 
-export default Object.fromEntries(
-  EXPORTS.map((n) => [n, toReact((Sui as any)[n] as Component<Props>, n)]),
-);
+export default {
+  ...Object.fromEntries(
+    EXPORTS.map((n) => [n, toReact((Sui as any)[n] as Component<Props>, n)]),
+  ),
+  // THE REST OF THE PACKAGE (SUI-only prototypes, owner 2026-12-18): the plain
+  // functions and constants a screen needs beside its components, such as
+  // `createPlotLock` (one lock shared by two charts) or `dirtyComboModel`.
+  lib: Sui,
+  // Solid's reactive core, for the state SUI's hooks keep (`createYAxisStrategy`
+  // needs a root and a signal to read). Same instance as the components use.
+  solid: { batch, createEffect, createMemo, createRoot, createSignal, untrack },
+  // A component a factory returns (`createRateGauge({...})`), as a React one.
+  wrap: (component: Component<Props>, name = "Custom") =>
+    toReact(component, name),
+};

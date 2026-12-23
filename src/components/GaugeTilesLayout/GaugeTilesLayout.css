@@ -1,0 +1,147 @@
+/* GaugeTilesPanel: tall = tiles above and below the gauge; wide = gauge on the
+   left under the title, tiles stacked on the right at even heights. The panel
+   is a size container, so the choice follows its own box, not the window. */
+.sui-gauge-tiles {
+  container-type: size;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: var(--sui-space-2);
+  border: var(--sui-panel-border-width) solid var(--sui-border);
+  border-radius: var(--sui-panel-radius);
+  background: var(--sui-panel-bg);
+}
+
+.sui-gauge-tiles__grid {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  gap: var(--sui-space-2);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "head"
+    "top"
+    "gauge"
+    "reading"
+    "bottom";
+}
+
+/* Tall: the wrappers dissolve and their children take the grid's areas. */
+.sui-gauge-tiles__main,
+.sui-gauge-tiles__dial,
+.sui-gauge-tiles__tiles {
+  display: contents;
+}
+
+/* The reading: a headline figure in the theme's display weight and width,
+   sized to the panel, and a muted note under it. Centred under the dial when
+   tall; beside it, left-aligned, when wide. */
+.sui-gauge-tiles__reading {
+  grid-area: reading;
+  min-width: 0;
+  text-align: center;
+}
+
+.sui-gauge-tiles__figure {
+  font-size: clamp(18px, 11cqi, 34px);
+  font-weight: var(--sui-display-weight);
+  font-stretch: var(--sui-display-stretch);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--sui-text-primary);
+  white-space: nowrap;
+}
+
+.sui-gauge-tiles__note {
+  margin-top: var(--sui-space-1);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--sui-text-secondary);
+}
+
+.sui-gauge-tiles__head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.sui-gauge-tiles__gauge {
+  grid-area: gauge;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sui-gauge-tiles__top {
+  grid-area: top;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sui-gauge-tiles__bottom {
+  grid-area: bottom;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@container (orientation: landscape) {
+  .sui-gauge-tiles__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "main tiles";
+  }
+
+  .sui-gauge-tiles__main,
+  .sui-gauge-tiles__tiles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sui-space-2);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .sui-gauge-tiles__main {
+    grid-area: main;
+  }
+
+  .sui-gauge-tiles__tiles {
+    grid-area: tiles;
+  }
+
+  .sui-gauge-tiles__dial {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--sui-space-2);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* The dial and its words share the row: the words take what they need of
+     their 55%, and the dial, drawn as tall as the row allows, the rest. */
+  .sui-gauge-tiles__gauge {
+    flex: 1 1 45%;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .sui-gauge-tiles__reading {
+    flex: 0 1 55%;
+    text-align: start;
+  }
+
+  .sui-gauge-tiles__figure {
+    font-size: clamp(16px, 5.2cqi, 28px);
+  }
+
+  .sui-gauge-tiles__top,
+  .sui-gauge-tiles__bottom {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+}

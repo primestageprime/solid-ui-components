@@ -46,13 +46,13 @@
       "source": "./src/themes/hud.css",
       "default": "./dist/themes/hud.css"
     },
-    "./themes/bronze.css": {
-      "source": "./src/themes/bronze.css",
-      "default": "./dist/themes/bronze.css"
+    "./themes/m3-light.css": {
+      "source": "./src/themes/m3-light.css",
+      "default": "./dist/themes/m3-light.css"
     },
-    "./themes/bronze-dark.css": {
-      "source": "./src/themes/bronze-dark.css",
-      "default": "./dist/themes/bronze-dark.css"
+    "./themes/m3-dark.css": {
+      "source": "./src/themes/m3-dark.css",
+      "default": "./dist/themes/m3-dark.css"
     },
     "./themes/colorblind.css": {
       "source": "./src/themes/colorblind.css",
@@ -131,6 +131,8 @@
     "format:write": "biome format --write",
     "check": "node scripts/lint-ci.mjs lint src && tsc --noEmit",
     "gate": "node scripts/gate.mjs",
+    "push:staging": "node scripts/push-staging.mjs",
+    "visual-qa": "node scripts/visual-qa.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --pool=forks",
     "test:watch": "vitest"
@@ -153,12 +155,14 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.2",
     "@huggingface/transformers": "^4.3.1",
+    "@material/material-color-utilities": "^0.3.0",
     "@solidjs/testing-library": "^0.8.10",
     "@types/d3-scale": "^4.0.8",
     "@types/node": "^26.1.0",
     "@vitest/coverage-v8": "^4.1.10",
     "d3-scale": "^4.0.2",
     "jsdom": "^30.0.1",
+    "playwright-core": "^1.66.1",
     "solid-devtools": "^0.34.5",
     "solid-js": "^1.9.14",
     "typescript": "^6.0.3",

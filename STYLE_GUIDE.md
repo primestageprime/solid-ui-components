@@ -386,6 +386,17 @@ After every commit, verify:
 2. **Build** — `npx vite build` succeeds
 3. If either check fails, fix the issue and create a new commit
 
+### A small button takes a 44px tap on a touch screen
+
+`src/internal/style/touchTarget.css` gives a small icon button, a small primary
+button, a bar button, and the triggers of PopoverMenu and Picker an invisible tap
+area of up to `--sui-touch-target` (44px) on `pointer: coarse`. The drawn size and
+the layout do not change. An area never takes a tap that another control had: it
+grows at most 8px sideways and stops at the next control. Ghost, outlined, text
+and full-size buttons get no area. In a tight composite, state the room there is
+with `--sui-touch-height` or one side (`--sui-touch-left`), in the curried variant.
+Do not write a second `::before` for a tap area.
+
 ### Selecting something must not change its size
 
 Adlai, 2026-12-21: "unless there's a specific reason why it should, selecting
@@ -393,8 +404,14 @@ something should not change its dimensions." Selected, current, checked and
 pressed states mark an item with colour, fill, or a line whose room is already
 there. If a state must change the size, say why in the component's header.
 
-**Make this the final pass on every visual component**, in a real browser and in
-every theme:
+One exception: a `Picker` in an `AppHeader` is as wide as the name it shows, so a
+pick can move the items after it. Adlai, 2026-12-22: "it's ok if it moves the
+later items in the header when it switches between long and short options. but
+most instances of the picker should maintain the size of the largest option".
+Everywhere else a `Picker` holds the width of its longest option.
+
+**Make this the final pass on every visual component**, in a real browser, in
+HUD and in Material 3 light and dark (`npm run visual-qa` does this):
 
 1. Read each item's `getBoundingClientRect()`, with transitions off.
 2. Select each other item in turn, and read again.

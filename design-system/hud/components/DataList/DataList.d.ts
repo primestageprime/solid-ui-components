@@ -21,7 +21,7 @@ export interface DHeaderProps {
 export declare const DHeader: (props: DHeaderProps) => ReactElement;
 
 export interface DHProps {
-  align?: "center" | "left" | "right";
+  align?: "right" | "center" | "left";
   className?: string;
   children?: ReactNode;
 }

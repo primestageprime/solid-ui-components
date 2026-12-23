@@ -165,7 +165,7 @@ export const NavTabsShowcase: Component = () => (
       <SectionTitle>NavTabs</SectionTitle>
       <MutedBody>
         The theme decides how the current tab is marked. Change "Theme" at the top of the sidebar:
-        HUD, Bronze, Default and Colorblind-safe underline it, Material 3 fills a pill.
+        HUD, Default and Colorblind-safe underline it, Material 3 fills a pill.
       </MutedBody>
     </div>
     <div class="example-group">

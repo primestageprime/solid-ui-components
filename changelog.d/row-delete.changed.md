@@ -1,0 +1,2 @@
+- Every list with a delete button follows one rule: the button is faint at rest, full on row hover or keyboard focus, and full on a touch screen. `MutableList`, `ActionListItem`, `EntityCard`, `SlotCard` and table `rowActions` hid it before. `RemovableItemCard`, `ManualConfigCards`, `ContractTypeCard` and the `delete` / `remove` table actions showed it in full.
+- `EntityCard`: the remove button has its own place at the end of the top row. It no longer covers the status.

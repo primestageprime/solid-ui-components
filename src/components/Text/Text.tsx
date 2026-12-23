@@ -28,7 +28,7 @@ export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
    *  presentation, so it stays live on every curried Text variant (it is
    *  never locked into TextOverrides): `<TextBody tone="highlight">`. */
   tone?: Tone;
-  as?: "span" | "p" | "pre" | "h1" | "h2" | "h3" | "h4" | "div";
+  as?: "span" | "p" | "pre" | "h1" | "h2" | "h3" | "h4" | "div" | "label";
 }
 
 export const Text: Component<TextProps> = (props) => {

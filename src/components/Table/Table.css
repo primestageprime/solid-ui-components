@@ -142,6 +142,18 @@
   justify-content: center;
 }
 
+/* The header row's action, at the far right. It is taller than the label, so
+   the negative margin keeps the header row at its own height. */
+.hud-table__header-action {
+  display: inline-flex;
+  margin-block: -6px;
+  margin-inline-start: auto;
+}
+
+.hud-table__header-cell--align-right .hud-table__header-action {
+  margin-inline-start: 0;
+}
+
 .hud-table__sort-indicator {
   font-size: 10px;
   opacity: 0.8;
@@ -219,7 +231,8 @@
 
 /* ============================================
    Per-row trailing action slot (rowActions)
-   Hover-revealed; always visible on keyboard focus-within.
+   Faint until the row is hovered or the keyboard is in it, in full on a screen
+   with no hover: the delete rule (internal/style/rowDelete.css).
    ============================================ */
 .hud-table__actions-header,
 .hud-table__actions-cell {
@@ -240,14 +253,6 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-/* Reveal on row hover or when an action inside receives keyboard focus. */
-.hud-table__row:hover .hud-table__actions-content,
-.hud-table__actions-cell:focus-within .hud-table__actions-content {
-  opacity: 1;
 }
 
 /* Striped variant */
@@ -419,6 +424,9 @@
   );
 }
 
+/* Both marks are `position: absolute`. In flow, a mark gives the checkbox a
+   text baseline of its own, and a checked row becomes 2-3px shorter. The
+   indicator's flex centring still places them. */
 .hud-table__checkbox input:checked + .hud-table__checkbox-indicator {
   background-color: var(--sui-accent);
   border-color: var(--sui-accent);
@@ -427,6 +435,7 @@
 
 .hud-table__checkbox input:checked + .hud-table__checkbox-indicator::after {
   content: "";
+  position: absolute;
   width: 4px;
   height: 8px;
   border: solid var(--sui-bg-deep);
@@ -444,6 +453,7 @@
   input:indeterminate
   + .hud-table__checkbox-indicator::after {
   content: "";
+  position: absolute;
   width: 8px;
   height: 2px;
   background-color: var(--sui-bg-deep);

@@ -112,7 +112,7 @@ describe("DirtyComboBox (as ScenarioComboBox)", () => {
       el.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
       );
-    // options[0] is "None" (ScenarioComboBox names it), which is no item.
+    // options[0] is "Baseline" (ScenarioComboBox's none row), which is no item.
     press(options[0]!);
     press(options[1]!); // the selected row
     press(options[3]!);
@@ -123,7 +123,7 @@ describe("DirtyComboBox (as ScenarioComboBox)", () => {
     const [store] = createSignal(PAYROLL_STORE);
     const { container, calls, open } = mount(store());
     await open();
-    // [0] is "None", [1] the selected row.
+    // [0] is "Baseline" (the none row), [1] the selected row.
     (container.querySelectorAll('[role="option"]')[2] as HTMLElement).click();
     expect(calls).toEqual(["select:s2"]);
   });
@@ -266,12 +266,12 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     expect(field()!.closest(".sui-editable-title--fill")).toBe(title);
   });
 
-  it("None leads the menu, carries no trash, and makes the name inert", async () => {
+  it("the none row (Baseline) leads the menu, carries no trash, and makes the name inert", async () => {
     const { live, button, store } = mountLive(PAYROLL_STORE);
     button("Choose a scenario").click();
     await tick();
     const options = live().querySelectorAll('[role="option"]');
-    expect(options[0]?.textContent).toContain("None");
+    expect(options[0]?.textContent).toContain("Baseline");
     expect(options[0]?.querySelector('[aria-label^="Delete"]')).toBeNull();
     (options[0] as HTMLElement).click();
     await tick();
@@ -279,7 +279,7 @@ describe("DirtyComboBox parity (onCreate + onRename)", () => {
     const name = live().querySelector<HTMLButtonElement>(
       ".sui-editable-title__text",
     )!;
-    expect(name.textContent).toBe("None");
+    expect(name.textContent).toBe("Baseline");
     expect(name.disabled).toBe(true);
   });
 
@@ -500,7 +500,8 @@ describe("DirtyComboBox hideReference", () => {
       />
     ));
     expect(container.textContent).not.toContain("vs");
-    expect(container.textContent).not.toContain("Baseline");
+    // The reference pill is gone. ("Baseline" still names the none row.)
+    expect(container.querySelector(".sui-tag-pill")).toBeNull();
   });
 });
 
@@ -627,14 +628,25 @@ describe("DirtyComboBox size", () => {
   const button = (c: HTMLElement, label: string) =>
     c.querySelector<HTMLElement>(`[aria-label="${label}"]`);
 
-  it("puts ✓ ↺ + beside the title, outside its frame, with ✓ the primary button", () => {
+  it("puts the unsaved badge, Reset and Save beside the title, outside its frame, Save the filled one", () => {
     const c = drawDirty("title");
     const save = button(c, "Save")!;
     expect(save).not.toBeNull();
     expect(save.closest(".sui-dropdown")).toBeNull();
     expect(save.classList).toContain("sui-btn--primary");
-    expect(button(c, "Reset to saved")!.closest(".sui-dropdown")).toBeNull();
-    expect(button(c, "New scenario")!.closest(".sui-dropdown")).toBeNull();
+    expect(save.textContent).toBe("Save");
+    const reset = button(c, "Reset to saved")!;
+    expect(reset.closest(".sui-dropdown")).toBeNull();
+    expect(reset.textContent).toContain("Reset");
+    expect(c.textContent).toContain("Unsaved changes");
+  });
+
+  it("offers New in the name menu's footer at the title size, not beside the title", () => {
+    const c = drawDirty("title");
+    expect(button(c, "New scenario")).toBeNull();
+    fireEvent.click(button(c, "Choose a scenario") ?? c.querySelector("button")!);
+    const footer = document.querySelector(".sui-dropdown__footer");
+    expect(footer?.querySelector('[aria-label="New scenario"]')).not.toBeNull();
   });
 
   it("keeps ✓ inside the frame at the md size", () => {

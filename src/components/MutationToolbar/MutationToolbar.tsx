@@ -1,10 +1,10 @@
-// MutationToolbar — Composite (Depth 2). The header row of a "changes" panel:
+// MutationToolbar — Composite (Depth 3). The header row of a "changes" panel:
 // Tags: shows:toolbar, shows:button, shows:date, does:submit, does:pick, data:schedule, role:toolbar
 // a title, the as-of chips that pick which change is being edited, and the
 // panel's actions. Composes ChartTitleRow / ClusterRow (Layout), TextTitle /
 // NoteText (Atomic), SmallSegmentedControl (the 28px chips, so they fit the 30px
-// title row) and Tooltip (Atomic), the Buttons and Icon —
-// every one Depth 1, so this is Depth 2 and owns no CSS.
+// title row), Picker (the chips when the row has no room for them), Tooltip, the
+// Buttons, Icon, and HotkeyButton, which is Depth 2. It owns no CSS.
 //
 // WHY IT EXISTS: the Scenario Board and Hourly Board benches built this row by
 // hand, identically, and Thorcasting's payroll simulator did too, with a TODO
@@ -27,16 +27,20 @@
 // being removed is the thing under the pointer, and the corner gets that much
 // quieter. Reset shrinks to an icon for the same reason — one destructive
 // word per row was already one too many.
-import { type Component, type JSX, Show, mergeProps } from "solid-js";
-import { map } from "../../fn";
+import { type Component, type JSX, Show, createEffect, mergeProps, on } from "solid-js";
+import { find, map } from "../../fn";
+import { createRowFold } from "../../internal/rowFold/createRowFold";
 import {
   DangerButton,
   GhostButton,
   IconOnlyButton,
   PrimaryButton,
 } from "../Button";
+import { HotkeyButton } from "../HotkeyButton/HotkeyButton";
 import { Icon } from "../Icon";
-import { ChartTitleRow, ClusterRow } from "../Layout";
+import { ChartTitleRow, ClusterRow, TightNoShrinkClusterRow } from "../Layout";
+import { UnseenSizerBox } from "../Layout/variants";
+import { Picker, type PickerOption } from "../Picker";
 import { SmallSegmentedControl } from "../SegmentedControl";
 import { NoteText, TextTitle } from "../Text";
 import { Tooltip } from "../Tooltip";
@@ -74,12 +78,20 @@ export interface MutationToolbarProps {
   selected: string | null;
   /** Fires with the id of the chip picked. */
   onSelect: (id: string) => void;
-  /** What stands in the chips' slot while there are no changes. */
-  emptyNote: JSX.Element;
+  /** What stands in the chips' slot while there are no changes. Omit for a list that has no dates to pick. */
+  emptyNote?: JSX.Element;
   /** Add. Omit and no Add button renders. */
   onAdd?: () => void;
+  /** Grays Add, and its key does nothing. */
+  addDisabled?: boolean;
+  /** The word on Add when it is not `labels.add` ("Hire", "Add segment"). */
+  addLabel?: string;
   /** Reset. Omit and no Reset button renders. */
   onReset?: () => void;
+  /** Grays Reset — typically "nothing has changed yet". The button keeps its place. */
+  resetDisabled?: boolean;
+  /** Reset's tooltip and accessible name when it is not `labels.reset` ("Reset Hourly changes"). */
+  resetLabel?: string;
   /** Save. Omit and no Save button renders. */
   onSave?: () => void;
   /** Disables Save — typically "nothing has changed since the last save". */
@@ -103,6 +115,11 @@ export interface MutationToolbarProps {
    * screens that have not moved; prefer `onRemove` in new code.
    */
   onDelete?: (id: string) => void;
+  /**
+   * The key that presses Add from anywhere on the page, underlined in its
+   * label. An open Modal blocks it. Curried, so every screen has the same key.
+   */
+  addHotkey?: string;
   /** The words. See `MutationToolbarLabels`. */
   labels?: Partial<MutationToolbarLabels>;
 }
@@ -116,36 +133,150 @@ export const DEFAULT_MUTATION_TOOLBAR_LABELS: MutationToolbarLabels = {
   chips: "Change being edited",
 };
 
+interface ChangeChipsProps {
+  label: string;
+  changes: readonly MutationToolbarChange[];
+  selected: string | null;
+  onSelect: (id: string) => void;
+  onRemove?: (id: string) => void;
+}
+
+/**
+ * The as-of chips, all of them or a Picker. When the row has no room for every
+ * chip, a cut-off chip can't be read or picked, so the whole bar becomes a
+ * Picker with the same changes, and each row keeps its own × (Adlai's phone
+ * rule: a row pages or folds, it never scrolls). The room is measured
+ * (internal/rowFold); there is no breakpoint.
+ */
+const ChangeChips: Component<ChangeChipsProps> = (props) => {
+  let box: HTMLDivElement | undefined;
+  let sizer: HTMLDivElement | undefined;
+
+  const fold = createRowFold({
+    box: () => box,
+    barWidth: (form) =>
+      (form === "bar" ? box : sizer)?.getBoundingClientRect().width ?? 0,
+  });
+  createEffect(on(() => props.changes, fold.decide, { defer: true }));
+
+  const bar = () => (
+    <SmallSegmentedControl
+      options={map(
+        (change: MutationToolbarChange) => ({
+          value: change.id,
+          label: change.label,
+          removable: change.removable,
+        }),
+        props.changes,
+      )}
+      value={props.selected ?? ""}
+      onValueChange={props.onSelect}
+      onRemove={props.onRemove}
+      aria-label={props.label}
+    />
+  );
+
+  /** The × of one row. It has the chip's own words, and no × where the chip has none. */
+  const RemoveChange: Component<{ option: PickerOption<string> }> = (row) => {
+    const removable = () =>
+      find((c: MutationToolbarChange) => c.id === row.option.id, props.changes)
+        ?.removable !== false;
+    return (
+      <Show when={removable()}>
+        <IconOnlyButton
+          aria-label={`Remove ${row.option.label}`}
+          title={`Remove ${row.option.label}`}
+          onClick={() => props.onRemove?.(row.option.id)}
+        >
+          <Icon name="close" size="sm" />
+        </IconOnlyButton>
+      </Show>
+    );
+  };
+
+  return (
+    <Show
+      when={fold.form() === "menu"}
+      fallback={
+        <TightNoShrinkClusterRow
+          ref={(el: HTMLDivElement) => {
+            box = el;
+          }}
+        >
+          {bar()}
+        </TightNoShrinkClusterRow>
+      }
+    >
+      <ClusterRow
+        ref={(el: HTMLDivElement) => {
+          box = el;
+        }}
+      >
+        <Picker
+          label={props.label}
+          options={map(
+            (change: MutationToolbarChange) => ({ id: change.id, label: change.label }),
+            props.changes,
+          )}
+          picked={props.selected}
+          onPick={props.onSelect}
+          rowAction={props.onRemove ? RemoveChange : undefined}
+        />
+        <UnseenSizerBox
+          ref={(el: HTMLDivElement) => {
+            sizer = el;
+          }}
+          aria-hidden="true"
+        >
+          {bar()}
+        </UnseenSizerBox>
+      </ClusterRow>
+    </Show>
+  );
+};
+
 export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
   const labels = (): MutationToolbarLabels => ({
     ...DEFAULT_MUTATION_TOOLBAR_LABELS,
     ...props.labels,
   });
+  const addText = () => props.addLabel ?? labels().add;
+  const resetText = () => props.resetLabel ?? labels().reset;
   return (
     <ChartTitleRow>
       <TextTitle>{props.title}</TextTitle>
-      <Show when={props.changes.length > 0} fallback={<NoteText>{props.emptyNote}</NoteText>}>
-        <SmallSegmentedControl
-          options={map(
-            (change: MutationToolbarChange) => ({
-              value: change.id,
-              label: change.label,
-              removable: change.removable,
-            }),
-            props.changes,
-          )}
-          value={props.selected ?? ""}
-          onValueChange={props.onSelect}
+      <Show when={props.changes.length > 0} fallback={<Show when={props.emptyNote}><NoteText>{props.emptyNote}</NoteText></Show>}>
+        <ChangeChips
+          label={labels().chips}
+          changes={props.changes}
+          selected={props.selected}
+          onSelect={props.onSelect}
           onRemove={props.onRemove}
-          aria-label={labels().chips}
         />
       </Show>
       <ClusterRow>
         <Show when={props.onAdd}>
           {(add) => (
-            <GhostButton onClick={() => add()()}>
-              <Icon name="plus" size="sm" /> {labels().add}
-            </GhostButton>
+            <Show
+              when={props.addHotkey}
+              fallback={
+                <GhostButton disabled={props.addDisabled ?? false} onClick={() => add()()}>
+                  <Icon name="plus" size="sm" /> {addText()}
+                </GhostButton>
+              }
+            >
+              {(key) => (
+                <HotkeyButton
+                  size="sm"
+                  hotkey={key()}
+                  once
+                  disabled={props.addDisabled ?? false}
+                  onTrigger={() => add()()}
+                >
+                  {addText()}
+                </HotkeyButton>
+              )}
+            </Show>
           )}
         </Show>
         {/* RESET IS A GLYPH, NOT A WORD. It is the row's least-used control
@@ -158,9 +289,10 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
             inside a button is invalid HTML; the button carries the name. */}
         <Show when={props.onReset}>
           {(reset) => (
-            <Tooltip content={labels().reset} triggerAs="span">
+            <Tooltip content={resetText()} triggerAs="span">
               <IconOnlyButton
-                aria-label={labels().reset}
+                aria-label={resetText()}
+                disabled={props.resetDisabled ?? false}
                 onClick={() => reset()()}
               >
                 <Icon name="undo" size="sm" />
@@ -191,7 +323,7 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
 };
 
 /** Props that are presentational — locked at curry time. */
-export type MutationToolbarOverrides = Pick<MutationToolbarProps, "labels">;
+export type MutationToolbarOverrides = Pick<MutationToolbarProps, "labels" | "addHotkey">;
 
 /** Props left to the call site: data and callbacks only. */
 export type MutationToolbarDataProps = Omit<
@@ -209,3 +341,10 @@ export function createMutationToolbar(
 ): Component<MutationToolbarDataProps> {
   return (props) => <MutationToolbar {...mergeProps(defaults, props)} />;
 }
+
+/**
+ * The header of a builder's Changes panel. `A` presses Add on every builder,
+ * so the key lives here and no page states it.
+ */
+export const ChangesToolbar: Component<MutationToolbarDataProps> =
+  createMutationToolbar({ addHotkey: "a" });

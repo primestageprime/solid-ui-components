@@ -1,6 +1,10 @@
 // ============================================
 // AppBar — Composite (Depth 3)
 // Tags: shows:tabs, shows:menu, shows:avatar, does:navigate, data:enum, role:header, role:shell
+//
+// DEPRECATED (Adlai, 2026-12-21): use AppTopBar (../PageShell), the one header
+// of every app. AppBar stays, unchanged, until its last app (jtf) moves.
+//
 // Owns zero CSS files and zero inline style={}. Composes AppHeader + GrowBox
 // (Layout variants), a ThreeSlotRow curried at a 160px start (Depth 2),
 // CenteredOverflowNav (Depth 2), UserMenu (Depth 2), EndClusterRow and
@@ -37,11 +41,14 @@ import { UserMenu, type UserMenuProps } from "../UserMenu/UserMenu";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { find, map } from "../../fn";
 
-/** The canon's logo box. */
+/** The canon's logo box.
+ *  @deprecated Use AppTopBar, which has no fixed logo box. */
 export const APP_BAR_LOGO_WIDTH = "160px";
-/** At or below this width the status folds into the user menu. */
+/** At or below this width the status folds into the user menu.
+ *  @deprecated Use AppTopBar, which folds by its own width. */
 export const APP_BAR_FOLD_QUERY = "(max-width: 480px)";
 
+/** @deprecated Use AppTopBar with a NavTabs, whose items are PageTab and PageGroup. */
 export interface AppBarNavItem {
   id: string;
   label: string;
@@ -55,6 +62,7 @@ export interface AppBarNavItem {
   children?: readonly AppBarNavItem[];
 }
 
+/** @deprecated Use AppTopBar with a NavTabs. */
 export interface AppBarNav {
   items: readonly AppBarNavItem[];
   /** The current view; its item is underlined. */
@@ -67,6 +75,7 @@ export interface AppBarNav {
   menuQuery?: string;
 }
 
+/** @deprecated Use AppTopBar and its AppTopBarProps. */
 export interface AppBarProps {
   /** The start slot — a wordmark (`PageTitle`) or an image. Held at 160px. */
   logo: JSX.Element;
@@ -77,7 +86,8 @@ export interface AppBarProps {
   user: Omit<UserMenuProps, "status">;
 }
 
-/** The bar's nav items as OverflowNav items: active from `activeId`, click → `onSelect`. */
+/** The bar's nav items as OverflowNav items: active from `activeId`, click → `onSelect`.
+ *  @deprecated Use AppTopBar with a NavTabs. */
 export const appBarNavItems = (nav: AppBarNav, items: readonly AppBarNavItem[] = nav.items): OverflowNavItem[] =>
   map(
     (item: AppBarNavItem) => ({
@@ -121,6 +131,7 @@ const NavMenu: Component<{ nav: AppBarNav }> = (props) => {
   );
 };
 
+/** @deprecated Use AppTopBar. */
 export const AppBar: Component<AppBarProps> = (props) => {
   const folded = useMediaQuery(APP_BAR_FOLD_QUERY);
   const menu = useMediaQuery(props.nav.menuQuery ?? NEVER);

@@ -1,0 +1,1 @@
+`StackedGroupPayRow`: a round tinted button before the name opens the group (new `RoundDisclosureButton`: 24px, 32px on touch, its chevron turns down when open). A tap on the bar or an empty part of the row toggles too. With `onRename`, a tap on the group's name renames it; `nameEditor` works on a group.

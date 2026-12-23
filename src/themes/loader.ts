@@ -90,7 +90,7 @@ const isThemeId = (v: unknown): v is ThemeId =>
 /**
  * Reads the persisted theme from localStorage, or returns `fallback` when
  * nothing valid is stored. The fallback defaults to "hud"; an app with its
- * own house theme passes it — `getPersistedTheme("bronze")` — because this
+ * own house theme passes it — `getPersistedTheme("m3-light")` — because this
  * never returns undefined, so `getPersistedTheme() ?? mine` can never reach
  * `mine`.
  */

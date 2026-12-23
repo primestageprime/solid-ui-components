@@ -195,14 +195,16 @@ export const PopoverSurface = createSurface({
  *  It is the **minWidth** that does the work, not maxWidth: the surface is
  *  shrink-to-fit, so a wrapping action row simply wraps instead of forcing the
  *  box wider, and a raised cap alone is never reached. The floor is what buys
- *  the room. Kept separate so plain menus/dropdowns keep the narrow measure. */
+ *  the room. Kept separate so plain menus/dropdowns keep the narrow measure.
+ *  In a window under 416px the floor is the window less 8px on each side, so
+ *  the popover stays inside a phone's screen. */
 export const InboxPopoverSurface = createSurface({
   padding: "sm",
   radius: "md",
   bg: "var(--sui-bg-elevated)",
   borderColor: "var(--sui-border)",
   shadow: true,
-  minWidth: "400px",
+  minWidth: "min(400px, calc(100vw - 16px))",
   maxWidth: "460px",
 });
 

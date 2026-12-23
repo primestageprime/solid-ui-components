@@ -12,6 +12,7 @@
 import { createButton } from "./Button";
 import type { ButtonDataProps } from "./Button";
 import type { Component } from "solid-js";
+import "../../internal/style/barButton.css";
 // The strip card's geometry (MutationSliders/stripRows.ts): a group column's
 // cover reaches the card's border.
 import {
@@ -63,6 +64,15 @@ export const TextButton: Component<ButtonDataProps> = createButton({
 // Icon-only button — square 1.4rem, accent-colored icon
 export const IconOnlyButton: Component<ButtonDataProps> = createButton({
   variant: "icon-only",
+});
+
+// Bar icon button — the icon-only button of an app's top bar: the same box,
+// radius, ink and hover as NotificationCenter's bell, from one shared rule
+// (src/internal/style/barButton.css). Pass a `md` Icon as the child and an
+// `aria-label`; `BarTooltipIconButton` does both. Consumer: TopBarActions
+// (thorcasting's top bar, owner 2026-12-21: "The button should match").
+export const BarIconButton: Component<ButtonDataProps> = createButton({
+  class: "sui-bar-button sui-bar-button--icon",
 });
 
 // Small primary button — compact primary action
@@ -134,6 +144,37 @@ export const LargePrimaryButton: Component<ButtonDataProps> = createButton({
 // it — see MutationSliders.
 export const PressableLabelButton: Component<ButtonDataProps> = createButton({
   variant: "plain-label",
+});
+
+// Row name button — the name of a two-line payroll row, pressed to rename it.
+// A `PressableLabelButton` with no line box of its own round the text, so a
+// name that turns into plain text (a removed role) stays on the same pixel,
+// and a long name ends in an ellipsis. The name reads as written in every
+// theme.
+export const RowNameButton: Component<ButtonDataProps> = createButton({
+  variant: "plain-label",
+  fill: true,
+  casing: "normal",
+});
+
+// Name button — a name in a row or a tree that selects what it names. As
+// `RowNameButton`, but only as wide as its text, so that the rest of the row
+// keeps its own click. First use: AssemblyTree.
+export const NameButton: Component<ButtonDataProps> = createButton({
+  variant: "plain-label",
+  casing: "normal",
+});
+
+// Round disclosure button — a tinted circle that opens a row: 24px, and 32px on
+// a touch screen (Button.css). Give it one `chevron-right` Icon
+// (`variant="solid"`, the bold one), an "Open X" / "Close X" `aria-label` and
+// `aria-expanded`; the chevron turns down while the row is open. First use: a
+// group's two-line payroll row (StackedGroupPayRow).
+export const RoundDisclosureButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  hit: true,
+  class: "sui-btn--round-disclosure",
 });
 
 // Glyph-slot ghost button — a compact ghost action whose BOX IS PINNED (24px,
@@ -241,6 +282,29 @@ export const RoundIconButton: Component<ButtonDataProps> = createButton({
     padding: "0",
     "border-radius": "50%",
     "line-height": "1",
+  },
+});
+
+// Tonal step button — a 24px circle (a 32px hit area for a mouse) in the secondary container holding one
+// Icon: the − and + of a head count in a payroll row (Material 3 tonal icon
+// button, the Scenarios prototype, 2026-12-18). Pinned box. Pass an
+// `aria-label`; it has no text of its own.
+export const TonalStepButton: Component<ButtonDataProps> = createButton({
+  variant: "ghost",
+  size: "sm",
+  // A 32px hit area round the 24px circle (stacked PayRow, 2026-12-18).
+  hit: true,
+  style: {
+    width: "24px",
+    height: "24px",
+    "min-width": "24px",
+    padding: "0",
+    "border-radius": "50%",
+    "line-height": "1",
+    // A container on the secondary container sets --sui-tonal-step-bg (a
+    // changed PayRow), so the button steps a tone and stays visible.
+    background: "var(--sui-tonal-step-bg, var(--sui-secondary-container, var(--sui-bg-elevated)))",
+    color: "var(--sui-on-secondary-container, var(--sui-text-primary))",
   },
 });
 

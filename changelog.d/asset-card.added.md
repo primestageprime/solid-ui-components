@@ -1,0 +1,1 @@
+- **`AssetCard`** / **`AssetDetails`** — new composites, ported from the Thorcasting CapEx builder: an asset card with an in-use switch, a whole-unit quantity dial against the month before and the total (cents), and the full editor its More opens.

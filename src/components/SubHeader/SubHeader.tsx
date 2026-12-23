@@ -39,8 +39,10 @@ const SubHeaderRow = createRow({
     height: `${SUB_HEADER_HEIGHT}px`,
     "box-sizing": "border-box",
     padding: "0 var(--sui-space-5)",
-    "border-bottom": "1px solid var(--sui-border)",
-    background: "var(--sui-bg-primary)",
+    // The rule and the fill are treatment tokens: the theme decides whether each
+    // shows. The rule has its own token, apart from the app header's.
+    "border-bottom": "var(--sui-subheader-rule, 1px) solid var(--sui-border)",
+    background: "var(--sui-header-bg, var(--sui-bg-primary))",
     "white-space": "nowrap",
     "flex-shrink": "0",
   },

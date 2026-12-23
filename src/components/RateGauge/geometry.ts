@@ -783,6 +783,52 @@ export const ringArcPath = (
 };
 
 /**
+ * One band of the THIN ring: the annular band between two radii. Zones meet
+ * at straight seams; only an end at the ring's own pole is round, a half
+ * circle the ring's width across (Material 3's soft ends, Adlai 2026-12-18:
+ * "a single pill" with straight lines between the zones). A round end is
+ * pulled in by its own radius, so the ring keeps its footprint. A band too
+ * short for its round end is a dot at its middle.
+ */
+export const ringPillPath = (
+  center: Center,
+  inner: number,
+  outer: number,
+  from: number,
+  to: number,
+): string => {
+  if (from === to) return "";
+  const half = (outer - inner) / 2;
+  const mid = (outer + inner) / 2;
+  const capAngle = (radius: number): number => ((radius / mid) * 180) / Math.PI;
+  const lo0 = Math.min(from, to);
+  const hi0 = Math.max(from, to);
+  const roundLo = lo0 <= -QUARTER_TURN;
+  const roundHi = hi0 >= QUARTER_TURN;
+  const inset = capAngle(half);
+  const lo = roundLo ? lo0 + inset : lo0;
+  const hi = roundHi ? hi0 - inset : hi0;
+  if (hi <= lo) {
+    const at = pointAt(center, mid, (from + to) / 2);
+    return `M ${at.x - half} ${at.y} a ${half} ${half} 0 1 0 ${half * 2} 0 a ${half} ${half} 0 1 0 ${-half * 2} 0 Z`;
+  }
+  const outerLo = pointAt(center, outer, lo);
+  const outerHi = pointAt(center, outer, hi);
+  const innerHi = pointAt(center, inner, hi);
+  const innerLo = pointAt(center, inner, lo);
+  const end = (round: boolean, to: Point): string =>
+    round ? `A ${half} ${half} 0 0 0 ${to.x} ${to.y}` : `L ${to.x} ${to.y}`;
+  return [
+    `M ${outerLo.x} ${outerLo.y}`,
+    `A ${outer} ${outer} 0 ${arcFlags(lo, hi)} ${outerHi.x} ${outerHi.y}`,
+    end(roundHi, innerHi),
+    `A ${inner} ${inner} 0 ${arcFlags(hi, lo)} ${innerLo.x} ${innerLo.y}`,
+    end(roundLo, outerLo),
+    "Z",
+  ].join(" ");
+};
+
+/**
  * The cap across a needle's tip: a short arc CONCENTRIC with the ring, not a
  * straight chord.
  *
@@ -1043,10 +1089,14 @@ export interface GaugeInput {
   /**
    * Which callout layout to draw. `leaders` (the default) is the leader
    * column, exactly as it always was; `corners` sets the words in the box's
-   * right-hand corners with no leaders. The gauge never picks — a layout
-   * does, with `calloutModeFor`.
+   * right-hand corners with no leaders; `dial` draws no words, the dial as
+   * tall as the box allows. The gauge never picks — a layout does, with
+   * `calloutModeFor`.
    */
   readonly callouts?: CalloutMode;
+  /** How the ring is drawn: the wide `band` (default) or a `thin` ring of
+   *  round-ended pills (`RingStyle` below). */
+  readonly ring?: RingStyle;
   /**
    * The lines each corner block will carry, for sizing the corner layout —
    * the same role `labels` plays for the leader column. Only read under
@@ -1070,6 +1120,35 @@ export interface GaugeInput {
    */
   readonly alignLabels?: readonly string[];
 }
+
+/**
+ * How the ring is drawn. `band`: the wide annulus the gauge always drew.
+ * `thin` (Material 3 Scenarios prototype, 2026-12-18): a hairline ring a
+ * tenth of the radius wide, one pill whose zones meet at straight seams,
+ * round only at its two outer ends, so the needles carry the reading and the
+ * ring only the zones. No scale ticks (Adlai: they made it read as a
+ * speedometer). Its needles keep the band ring's clearance from the ring's
+ * inner edge, so they reach further in.
+ */
+export type RingStyle = "band" | "thin";
+
+/** The thin ring's inner radius as a fraction of the outer one. */
+export const THIN_RING_INNER = 0.9;
+/** The metrics re-cut for a ring style: the inner edge, and the needles that
+ *  keep their clearance from it. `band` returns them unchanged. */
+export const metricsForRing = (metrics: Metrics, ring: RingStyle): Metrics => {
+  if (ring === "band") return metrics;
+  const outer = metrics.ringOuter;
+  const inner = outer * THIN_RING_INNER;
+  const shift = inner - metrics.ringInner;
+  return {
+    ...metrics,
+    ringInner: inner,
+    valueNeedle: metrics.valueNeedle + shift,
+    baselineNeedle: metrics.baselineNeedle + shift,
+    sector: metrics.sector + shift,
+  };
+};
 
 /** Where a leader drawing sits in a box wider than it needs. */
 export type CalloutAlign = "start" | "center";
@@ -1114,6 +1193,8 @@ export interface GaugeGeometry {
   readonly labelWidth: number;
   /** Which callout layout was drawn — the input's `callouts`, echoed. */
   readonly calloutMode: CalloutMode;
+  /** The ring style drawn — the input's `ring`, echoed. */
+  readonly ring: RingStyle;
   /** The corner blocks, placed — only in `corners` mode, where `callouts`
    *  is empty. */
   readonly corners: readonly CornerBlock[] | undefined;
@@ -1524,8 +1605,14 @@ const placeCallouts = (
 // screen shows is the LAYOUT's decision, at one breakpoint — `calloutModeFor`
 // below is that breakpoint, pure, for a layout to call.
 
-/** The two callout layouts a gauge can be asked to draw. */
-export type CalloutMode = "leaders" | "corners";
+/** The callout layouts a gauge can be asked to draw. `dial` draws no words at
+ *  all: the dial alone, as tall as the box allows, for a layout that sets the
+ *  reading beside it in its own type (the Material 3 slope card, 2026-12-18). */
+export type CalloutMode = "leaders" | "corners" | "dial";
+
+/** The two layouts a breakpoint chooses between (`calloutModeFor`); `dial` is
+ *  a card's choice, never a breakpoint's. */
+export type BreakpointCalloutMode = Exclude<CalloutMode, "dial">;
 
 /** The two blocks a corner layout carries: the current value's (name, where
  *  it stands, the difference) and the reference needle's (name, where it
@@ -1668,9 +1755,9 @@ export const CALLOUT_HYSTERESIS = 8;
 export const calloutModeFor = (
   box: Box,
   labels: readonly string[],
-  previous?: CalloutMode,
+  previous?: BreakpointCalloutMode,
   options?: CalloutModeOptions,
-): CalloutMode => {
+): BreakpointCalloutMode => {
   const scale = validScale(options?.textScale);
   const drawn = { width: box.width / scale, height: box.height / scale };
   const slack = (previous === "leaders" ? CALLOUT_HYSTERESIS : 0) / scale;
@@ -1872,10 +1959,13 @@ export const leaderConflicts = (
 /**
  * How far to move a leader drawing right to centre it in its box: half the
  * width the drawing leaves unused, measured against the widest column it can
- * carry (`alignLabels`) so the dial does not drift as the words change. Never
- * negative, and 0 for the default alignment, the corner layout, or no box.
+ * carry (`alignLabels`) so the dial does not drift as the words change. A
+ * `dial` gauge (no words) always centres its dial. Never negative, and 0 for
+ * the default alignment, the corner layout, or no box.
  */
 const centringOffset = (input: GaugeInput, metrics: Metrics): number => {
+  if (input.callouts === "dial" && input.box !== undefined)
+    return Math.max(0, (input.box.width - (CANVAS_MARGIN * 2 + cornerExtentOf(metrics.ringOuter))) / 2);
   if (input.align !== "center" || input.box === undefined) return 0;
   if ((input.callouts ?? "leaders") !== "leaders") return 0;
   const room = input.box.width - metrics.textX - CANVAS_MARGIN;
@@ -1900,19 +1990,22 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
   const calloutMode = input.callouts ?? "leaders";
   const cornerLabels = input.cornerLabels ?? NO_CORNERS;
   const cornerBox = input.box ?? defaultCornerBox(cornerLabels);
-  const metrics =
-    calloutMode === "corners"
+  const ring = input.ring ?? "band";
+  const metrics = metricsForRing(
+    calloutMode !== "leaders"
       ? metricsWithRing(
-          cornerRingFor(cornerBox, cornerLabels),
+          cornerRingFor(cornerBox, calloutMode === "dial" ? NO_CORNERS : cornerLabels),
           cornerBox,
           wantedColumnWidth(labels),
           wantedColumnWidth(labels),
         )
-      : metricsFor(input.box, labels);
+      : metricsFor(input.box, labels),
+    ring,
+  );
   const zoneEnd = pointAt(metrics.center, metrics.ringOuter, zero);
   const collapsed = drawn === drawnBaseline;
   const tone = bandAt(input.domain, input.value, input.caution);
-  const brace = bracePath(
+  const brace = calloutMode === "dial" ? "" : bracePath(
     metrics.center,
     metrics.brace,
     baselineAngle,
@@ -1934,13 +2027,16 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
         tone: range.tone,
         from: range.from,
         to: range.to,
-        path: ringArcPath(
-          metrics.center,
-          metrics.ringInner,
-          metrics.ringOuter,
-          range.from,
-          range.to,
-        ),
+        path:
+          ring === "band"
+            ? ringArcPath(metrics.center, metrics.ringInner, metrics.ringOuter, range.from, range.to)
+            : ringPillPath(
+                metrics.center,
+                metrics.ringInner,
+                metrics.ringOuter,
+                range.from,
+                range.to,
+              ),
         lit: range.tone === tone,
       }),
       bandRanges(input.domain, input.caution),
@@ -1976,7 +2072,7 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
     offsetX,
     labelWidth: metrics.labelWidth,
     callouts:
-      calloutMode === "corners"
+      calloutMode !== "leaders"
         ? []
         : placeCallouts(
             { zero, baseline: baselineAngle, value: valueAngle },
@@ -1987,5 +2083,6 @@ export const gaugeGeometry = (input: GaugeInput): GaugeGeometry => {
           ),
     calloutMode,
     corners: calloutMode === "corners" ? placeCorners(cornerBox, cornerLabels) : undefined,
+    ring,
   };
 };
