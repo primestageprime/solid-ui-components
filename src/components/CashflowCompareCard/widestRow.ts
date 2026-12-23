@@ -3,13 +3,16 @@
 // that leaves the card, does not change it. Pure.
 import { filter, flatMap, map } from "../../fn";
 import { fmtBalanceDollars } from "../CashflowScrubChart/helpers";
-import type { CentsRange, DrawnLine } from "./comparedLines";
+import { type CentsRange, type DrawnLine, balancesOf } from "./comparedLines";
+import { type DayRow, type RowText, rowText } from "./dayRows";
 
 export interface WidestRow {
   /** Every name. A name's width is not known from its length. */
   readonly names: readonly string[];
   /** The longest amount. Its figures all have one width. */
   readonly amount: string;
+  /** Every row that the page adds to a day (`dayRows.ts`). */
+  readonly extra: readonly RowText[];
   /** The longest range, or null when the chart draws none. */
   readonly range: string | null;
 }
@@ -29,8 +32,11 @@ const longestAmount = (cents: readonly number[]): string => {
   return low.length > high.length ? low : high;
 };
 
-/** For the lines that are selected. */
-export const widestRow = (lines: readonly DrawnLine[]): WidestRow => {
+/** For the lines that are selected and the rows that the page adds. */
+export const widestRow = (
+  lines: readonly DrawnLine[],
+  extra: readonly DayRow[] = [],
+): WidestRow => {
   const ranges = filter(
     (range): range is CentsRange => range !== null,
     flatMap(
@@ -42,8 +48,9 @@ export const widestRow = (lines: readonly DrawnLine[]): WidestRow => {
   return {
     names: map(({ line }: DrawnLine) => line.name, lines),
     amount: longestAmount(
-      flatMap(({ line }: DrawnLine) => line.balancesCents, lines),
+      flatMap(({ line }: DrawnLine) => balancesOf(line), lines),
     ),
+    extra: map(rowText, extra),
     range:
       ranges.length === 0
         ? null

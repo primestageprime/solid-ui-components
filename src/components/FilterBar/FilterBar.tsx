@@ -1,7 +1,12 @@
 // ============================================
 // FilterBar — Composed (Depth 1). Owns FilterBar.css; composes no library
 // Tags: shows:toolbar, shows:field, shows:chip, does:filter, does:multi-select, data:grouped, data:enum, role:toolbar
-// components. Promoted from the matchmaking workshop bench (spec:
+// components.
+//
+// DEPRECATED (Adlai, 2026-12-23): use FilterBox (../FilterBox), one box for words
+// and tags. FilterBar stays, unchanged, until its last page moves.
+//
+// Promoted from the matchmaking workshop bench (spec:
 // docs/superpowers/specs/2026-07-28-progressive-filter-bar-design.md).
 //
 // Presentational. Knows NOTHING about the filter engine.
@@ -102,6 +107,7 @@ type OpenMenu =
   | { kind: "overflow" }
   | null;
 
+/** @deprecated Use FilterBox. */
 export const FilterBar: Component<FilterBarProps> = (props) => {
   const [openMenu, setOpenMenu] = createSignal<OpenMenu>(null);
   const [query, setQuery] = createSignal("");

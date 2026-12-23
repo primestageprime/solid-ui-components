@@ -22,37 +22,68 @@
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
 import { type Component, createMemo } from "solid-js";
-import { map } from "../../fn";
+import { flatMap, map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
+import { createPlotLock } from "../Chart/plotLock";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
+import { DifferenceLegend, DifferenceStrip } from "./DifferenceStrip";
 import {
   type ComparedLines,
+  type DrawnLine,
+  balanceOn,
   chartLineId,
   drawComparison,
   isOutlined,
   scenarioOf,
 } from "./comparedLines";
+import type { DayMark } from "./dayMarks";
+import type { DayRow } from "./dayRows";
+import type { DayDifferences } from "./differences";
+import { type EqualRun, equalRuns } from "./sharedRuns";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 import { spreadOf } from "./spread";
 
-export interface CashflowCompareCardProps extends CashLevels {
+/** The one panel under the chart. */
+type LowerPanel =
+  | {
+      /** A panel under the chart in the same card, such as the `OutcomeCards` that
+       *  choose the lines. It takes the height it needs, and the chart takes the
+       *  rest. Full screen shows both. */
+      lower?: Omit<StackedLower, "height">;
+      differences?: undefined;
+    }
+  | {
+      lower?: undefined;
+      /** A bar under the chart for each day's difference, on the chart's days. The
+       *  pointer on either one reads the day on both. */
+      differences?: DayDifferences;
+    };
+
+export type CashflowCompareCardProps = ChartedForecasts & LowerPanel;
+
+interface ChartedForecasts extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
   days: readonly Cell[];
   shown: ComparedLines;
+  /** Days with a name, such as today or the day a forecast was made: a thin
+   *  upright line with its name at the top. */
+  dayMarks?: readonly DayMark[];
+  /** Rows for the hover card on some days, under the lines, such as a difference
+   *  and its reason: "Truck repair  −$12,500". */
+  dayRows?: readonly DayRow[];
   /** The scenario to light, such as the one whose card is under the pointer
    *  (`OutcomeCards`' `onHover`). One that is not drawn changes nothing. */
   litId?: string | null;
   /** The scenario whose name the reader points at, and null on leaving it. Pass
    *  it to `OutcomeCards`' `litId`, to light that scenario's card. */
   onLit?: (id: string | null) => void;
-  /** A panel under the chart in the same card, such as the `OutcomeCards` that
-   *  choose the lines. It takes the height it needs, and the chart takes the
-   *  rest. Full screen shows both. */
-  lower?: Omit<StackedLower, "height">;
 }
+
+const NO_MARKS: readonly DayMark[] = [];
+const NO_ROWS: readonly DayRow[] = [];
 
 const ChartWithoutFilmstrip = createCashflowChartCard({
   title: "Cash Flow",
@@ -67,29 +98,69 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   props,
 ) => {
   const drawn = createMemo(() => drawComparison(props.shown));
-  const cells = createMemo((): CashflowCell[] => {
-    const line = drawn().main.line.balancesCents;
-    const on = (i: number) => line[i] ?? 0;
-    return map(
-      (day: Cell, i: number) => ({
+  // The chart's own line on each day, and null where it has no balance.
+  const mainCells = createMemo(() => {
+    const { line } = drawn().main;
+    return map((day: Cell, i: number): CashflowCell | null => {
+      const balanceCents = balanceOn(line, i);
+      return balanceCents === null
+        ? null
+        : { ...day, balanceCents, cashflowCents: 0 };
+    }, props.days);
+  });
+  // The chart takes only the days from these: `mainCells` has the balances, and
+  // no filmstrip shows a day's cash flow.
+  const cells = createMemo(() =>
+    map(
+      (day: Cell): CashflowCell => ({
         ...day,
-        balanceCents: on(i),
-        cashflowCents: i === 0 ? 0 : on(i) - on(i - 1),
+        balanceCents: 0,
+        cashflowCents: 0,
       }),
       props.days,
-    );
-  });
-  // A line can stop before the last day. The chart draws its own line from
-  // these, so it stops there too, and does not fall to $0.
-  const mainCells = createMemo(() => {
-    const all = cells();
-    return all.slice(0, drawn().main.line.balancesCents.length);
-  });
+    ),
+  );
   const series = createMemo(() => [
     ...drawn().beside,
     ...levelSeries(levelsOf(props)),
   ]);
+  // Only selected lines: the others are all grey.
+  const sharedRuns = createMemo(() =>
+    map(
+      ({ from, to, ids }: EqualRun) => ({
+        from,
+        to,
+        lineIds: flatMap((id: string) => {
+          const lineId = chartLineId(drawn(), id);
+          return lineId === null ? [] : [lineId];
+        }, ids),
+      }),
+      equalRuns(
+        map(({ line }: DrawnLine) => line, drawn().selected),
+        props.days.length,
+      ),
+    ),
+  );
+  // Both panels are in one card, so they open full screen together.
+  const lock = createPlotLock({ fullScreen: "together" });
+  const hasDifferences = createMemo(() => props.differences !== undefined);
+  const differences = () => props.differences?.days ?? [];
   const lower = createMemo((): StackedLower | undefined => {
+    const [first, ...rest] = props.days;
+    // The strip is built once, and new differences only move its bars.
+    if (hasDifferences() && first !== undefined)
+      return {
+        title: <>{props.differences?.title}</>,
+        legend: <DifferenceLegend days={differences()} />,
+        body: (
+          <DifferenceStrip
+            days={[first, ...rest]}
+            differences={differences()}
+            lock={lock}
+          />
+        ),
+        height: "content",
+      };
     // Read once: each read of the prop builds the panel again.
     const panel = props.lower;
     return panel && { ...panel, height: "content" };
@@ -97,11 +168,13 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   return (
     <ChartWithoutFilmstrip
       lower={lower()}
+      plotLock={lock}
       subject={drawn().subject}
       datasetId={drawn().key}
       cells={cells()}
       balanceLineCells={mainCells()}
       balanceSeries={series()}
+      sharedRuns={sharedRuns()}
       lineTone={drawn().main.tone}
       lineColor={drawn().main.line.color}
       lineLabel={drawn().main.line.name}
@@ -123,6 +196,10 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
           shown={props.shown}
           selected={drawn().selected}
           unselected={drawn().unselected}
+          levels={levelsOf(props)}
+          marks={props.dayMarks ?? NO_MARKS}
+          rows={props.dayRows ?? NO_ROWS}
+          under={hasDifferences() ? "card" : "chart"}
           names={names}
         />
       )}

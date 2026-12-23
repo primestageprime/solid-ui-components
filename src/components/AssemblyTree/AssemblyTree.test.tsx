@@ -47,15 +47,71 @@ const mount = () => {
 const button = (name: string) => screen.getByRole("button", { name });
 
 describe("AssemblyTree", () => {
+  it("keeps room only for the buttons a row has, and never breaks a date", () => {
+    render(() => (
+      <AssemblyTree
+        label="Plans"
+        rows={[
+          {
+            id: "a",
+            name: "Hire a cook from 2027-03-01",
+            actions: { edit: act("Change it") },
+          },
+        ]}
+        expanded={new Set()}
+        onToggle={() => {}}
+      />
+    ));
+    const cell = button("Change it").closest("td")!;
+    expect(cell.style.width).toBe("");
+    expect(cell.textContent).toContain("Hire a cook from 2027-03-01");
+    expect(screen.getByText("2027-03-01").className).toBe("sui-whole-date");
+  });
+
   it("draws only the buttons a row has, always in the same order", () => {
     mount();
-    const names = [...button("Open it").closest("td")!.querySelectorAll("button")].map(
+    const names = [...button("Open it").closest(".row")!.querySelectorAll("button")].map(
       (b) => b.getAttribute("aria-label") ?? b.textContent?.trim(),
     );
     expect(names).toEqual(["It is selected", "Delete it", "Pin", "Open it"]);
     expect(
-      button("Take it out").closest("td")!.querySelectorAll("button"),
+      button("Take it out").closest(".row")!.querySelectorAll("button"),
     ).toHaveLength(1);
+  });
+
+  it("puts the only button first, on a row and on a nested one, and says when it is on", () => {
+    const only = vi.fn();
+    const [pressed, setPressed] = createSignal(false);
+    const row = (id: string, parts?: readonly AssemblyRow[]): AssemblyRow => ({
+      id,
+      name: id,
+      parts,
+      actions: {
+        putIn: act(`Put ${id} in`),
+        only: { ...act(`Only ${id}`, () => only(id)), pressed: pressed() },
+      },
+    });
+    const toggle = vi.fn();
+    render(() => (
+      <AssemblyTree
+        label="Plans"
+        rows={[row("a", [row("b")])]}
+        expanded={new Set(["a"])}
+        onToggle={toggle}
+      />
+    ));
+    for (const id of ["a", "b"]) {
+      const it = button(`Only ${id}`);
+      expect(it.closest(".row")!.querySelector("button")).toBe(it);
+      fireEvent.click(it);
+    }
+    expect(only.mock.calls).toEqual([["a"], ["b"]]);
+    expect(toggle).not.toHaveBeenCalled();
+    const held = button("Only b");
+    expect(held.getAttribute("aria-pressed")).toBe("false");
+    setPressed(true);
+    expect(held.getAttribute("aria-pressed")).toBe("true");
+    expect(button("Put a in").hasAttribute("aria-pressed")).toBe(false);
   });
 
   it("a name and a row button don't open or close the row; the row does", () => {

@@ -582,6 +582,9 @@ export declare const FillWrapRow: (props: FillWrapRowProps) => ReactElement;
 export type FillStretchRowProps = StripNameRowProps;
 export declare const FillStretchRow: (props: FillStretchRowProps) => ReactElement;
 
+export type FloorStretchRowProps = StripNameRowProps;
+export declare const FloorStretchRow: (props: FloorStretchRowProps) => ReactElement;
+
 export type GrowStretchRowProps = StripNameRowProps;
 export declare const GrowStretchRow: (props: GrowStretchRowProps) => ReactElement;
 

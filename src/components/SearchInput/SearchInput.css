@@ -34,9 +34,15 @@
   color: var(--sui-text-muted);
 }
 
+/* A wide leading slot, such as FilterBox's tags, gives way to the text. */
+.sui-search-field__leading {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
 .sui-search-field__input {
   flex: 1;
-  min-width: 0;
+  min-width: var(--sui-search-text-min-width, 0);
   height: 100%;
   padding: 0;
   margin: 0;

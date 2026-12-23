@@ -1,0 +1,113 @@
+/* ============================================
+   FilterBoxParts — Atomic (Depth 1)
+   What FilterBox adds to a SearchField: the tags in it, the filters it offers
+   at its right end, and the place of its list. The box is the SearchField's
+   own, so it is as high as a SearchInput and a Picker in every theme.
+   ============================================ */
+
+.sui-filter-box {
+  --sui-search-text-min-width: 80px;
+  position: relative;
+  min-width: 0;
+}
+
+.sui-filter-box__field {
+  position: relative;
+}
+
+/* The tags shorten before the words lose their room, so the box never wraps. */
+.sui-filter-box__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sui-filter-box__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.sui-filter-box__tag,
+.sui-filter-box__offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 40px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-family: var(--sui-font-family, inherit);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.sui-filter-box__tag {
+  padding-right: 4px;
+  background: var(--sui-accent-fill, var(--sui-accent));
+  color: var(--sui-on-accent, var(--sui-bg-deep));
+}
+
+.sui-filter-box__tag-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sui-filter-box__tag-remove {
+  display: inline-flex;
+  flex: none;
+  padding: 1px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.sui-filter-box__tag-remove:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.sui-filter-box__tag-remove:focus-visible {
+  outline: 2px solid currentColor;
+}
+
+/* Over the box's right end, left of its cross. */
+.sui-filter-box__offers {
+  position: absolute;
+  top: 0;
+  right: 34px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 60%;
+}
+
+.sui-filter-box__offer {
+  background: var(--sui-bg-primary);
+  border: 1px dashed var(--sui-border-strong, var(--sui-border));
+  color: var(--sui-text-secondary);
+  cursor: pointer;
+}
+
+.sui-filter-box__offer:is(:hover, [data-highlighted]) {
+  border-color: var(--sui-accent);
+  color: var(--sui-text-primary);
+}
+
+.sui-filter-box__list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 260px;
+  max-height: 320px;
+}
+
+.sui-filter-box__kind {
+  padding: 8px 10px 2px;
+  color: var(--sui-text-muted);
+  font-size: 12px;
+}

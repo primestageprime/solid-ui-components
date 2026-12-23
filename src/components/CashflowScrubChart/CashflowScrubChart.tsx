@@ -88,19 +88,23 @@ import type {
   CashflowLabelZone,
   CashflowScrubChartProps,
   CashflowSeriesFill,
+  CashflowSharedRun,
 } from "./types";
 import "./CashflowScrubChart.css";
-import { filter, join, map, pipe, some } from "../../fn";
+import { filter, find, flatMap, join, map, some } from "../../fn";
 import { type LineAtDay, nearestLineAt } from "./lineAt";
 
 import { HatchPattern } from "../SvgMarks/HatchPattern";
 import {
   bandFillsOf,
   GAP_BELOW_COLOR,
+  isLevelTone,
   lineStrokeOf,
   type LineStroke,
   SPREAD_FILL,
+  toneStrokeOf,
 } from "./lineTone";
+import { SharedRunLine } from "./SharedRunLine";
 
 /** A series line's own default stroke (no tone). */
 const SERIES_STROKE: LineStroke = {
@@ -124,6 +128,7 @@ export type {
   CashflowLabelZone,
   CashflowScrubChartProps,
   CashflowSeriesFill,
+  CashflowSharedRun,
 };
 
 export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
@@ -133,11 +138,13 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   // only the numeric path needs the local default.
   const chartHeight = () => props.chartHeight ?? 200;
   const hatchId = `sui-cashflow-gap-${createUniqueId()}`;
+  const levelClipId = `sui-cashflow-level-clip-${createUniqueId()}`;
   const cellWidth = () => props.cellWidth ?? 60;
   // Source for the PRIMARY balance line + its dots/markers. Defaults to the
   // ribbon `cells`; when `balanceLineCells` is supplied the line is DECOUPLED
   // from the ribbon (same geometry, different balances). Indexed positionally.
-  const lineCells = (): CashflowCell[] => props.balanceLineCells ?? props.cells;
+  const lineCells = (): readonly (CashflowCell | null)[] =>
+    props.balanceLineCells ?? props.cells;
   // The primary line's own label, which the ladder places first. `undefined`
   // says the caller named none, and the primary line then joins no label list.
   const primaryLabel = (): PrimaryLineLabel | undefined =>
@@ -429,15 +436,12 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     // The primary line reads its balance from lineCells (decoupled from the
     // ribbon when balanceLineCells is set); geometry (x) stays from ctx.
     const line = lineCells();
-    const points = pipe(
+    // It breaks on a day without a balance, as every other line does.
+    const primarySegments = buildLineSegments(
       ctx.cells,
-      map((_, i) =>
-        line[i]
-          ? `${ctx.cellToX(i).toFixed(1)},${yToPlot(line[i].balanceCents).toFixed(1)}`
-          : null,
-      ),
-      filter((p): p is string => p !== null),
-      join(" "),
+      ctx.cellToX,
+      yToPlot,
+      (_, i) => line[i]?.balanceCents ?? null,
     );
 
     // Extra balance lines (forecasts, prior periods, other accounts). Each may
@@ -453,20 +457,28 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         color: s.color,
         litColor: s.litColor,
         outlined: s.outlined,
+        level: isLevelTone(s.tone),
         over: s.layer === "over",
         segments: buildLineSegments(
           ctx.cells,
           ctx.cellToX,
           yToPlot,
           s.balanceCents,
+          // Exact, so that a level and the gridline under it take one row.
+          isLevelTone(s.tone) ? 4 : 1,
         ),
       }),
       props.balanceSeries ?? [],
     );
-    const seriesUnder = filter((s) => !s.over, extraSeries);
-    const seriesOver = filter((s) => s.over, extraSeries);
+    const levels = filter((s) => s.level, extraSeries);
+    const seriesUnder = filter((s) => !s.over && !s.level, extraSeries);
+    const seriesOver = filter((s) => s.over && !s.level, extraSeries);
     // The edge goes directly under its own line, so that where two outlined
-    // lines cross, one reads as over the other.
+    // lines cross, one reads as over the other. The edge of a dashed line is the
+    // exception: it goes under every line, so it never cuts the solid line that
+    // the dashed one is compared with.
+    const isUnderAll = (tone: CashflowBalanceSeries["tone"]) =>
+      tone === "context";
     const outlineOf = (
       id: string,
       tone: CashflowBalanceSeries["tone"],
@@ -488,7 +500,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
           <For each={series.segments}>
             {(seg) => (
               <>
-              <Show when={series.outlined}>
+              <Show when={series.outlined && !isUnderAll(series.tone)}>
                 {outlineOf(`series:${series.id}`, series.tone, seg)}
               </Show>
               <polyline
@@ -518,6 +530,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // rules keep their double-class selectors and still win, which
                 // is what keeps a highlighted line at full strength.
                 fill="none"
+                // As a gridline is, so that a level covers the one it lies on.
+                shape-rendering={series.level ? "crispEdges" : undefined}
                 {...lineStrokeOf(
                   series.tone,
                   SERIES_STROKE,
@@ -534,6 +548,56 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         )}
       </For>
     );
+
+    // Lines that lie on each other. While a line is lit, only a stretch that it is
+    // part of is drawn, whole and in its colour.
+    const strokeOfLine = (id: string): LineStroke | null => {
+      if (id === PRIMARY_LABEL_ID)
+        return lineStrokeOf(
+          props.lineTone,
+          PRIMARY_STROKE,
+          colorNow(id, props.lineColor, props.lineLitColor),
+        );
+      const s = find((one) => `series:${one.id}` === id, extraSeries);
+      return s === undefined
+        ? null
+        : lineStrokeOf(s.tone, SERIES_STROKE, colorNow(id, s.color, s.litColor));
+    };
+    const centsOfLine = (id: string, i: number): number | null => {
+      if (id === PRIMARY_LABEL_ID) return line[i]?.balanceCents ?? null;
+      const s = find(
+        (one: CashflowBalanceSeries) => `series:${one.id}` === id,
+        props.balanceSeries ?? [],
+      );
+      return s?.balanceCents(ctx.cells[i], i) ?? null;
+    };
+    const lit = emphasisId();
+    const sharedRuns = flatMap(({ from, to, lineIds }: CashflowSharedRun) => {
+      const shown = lit === null ? lineIds : filter((id) => id === lit, lineIds);
+      const strokes = flatMap((id: string) => {
+        const stroke = strokeOfLine(id);
+        return stroke === null ? [] : [stroke];
+      }, shown);
+      const [points] = buildLineSegments(
+        ctx.cells,
+        ctx.cellToX,
+        yToPlot,
+        (_, i) =>
+          i < from || i > to ? null : centsOfLine(lineIds[0], i),
+      );
+      if (strokes.length === 0 || points === undefined) return [];
+      // A dash would leave gaps in the blocks, so each block is a solid line's.
+      const solid = toneStrokeOf("focus");
+      return [
+        {
+          points,
+          strokes:
+            strokes.length === 1
+              ? strokes
+              : map(({ stroke }: LineStroke) => ({ ...solid, stroke }), strokes),
+        },
+      ];
+    }, props.sharedRuns ?? []);
 
     // Deviation bands — the coloured area between a `fill`-bearing series and
     // its reference line (primary line by default). Drawn at the very back so
@@ -670,34 +734,70 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             value={0}
             class="sui-cashflow-scrub-chart__zero-line"
           />
-          {seriesLines(seriesUnder)}
-          <Show when={props.lineOutlined}>
-            {outlineOf(PRIMARY_LABEL_ID, props.lineTone, points)}
-          </Show>
-          <polyline
-            class={`sui-cashflow-scrub-chart__line${
-              props.lineClass ? ` ${props.lineClass}` : ""
-            }${emphasisClass(
-              "sui-cashflow-scrub-chart__line",
-              PRIMARY_LABEL_ID,
-            )}`}
-            // The colour effect reads this line's stroke back through this
-            // attribute, and gives it to the `lineLabel` caption.
-            data-primary-line={PRIMARY_LABEL_ID}
-            data-tone={props.lineTone}
-            points={drawnPoints(points)}
-            // Presentation attributes, so `lineClass` wins on a plain single
-            // class whatever the stylesheet order — see the series line above.
-            fill="none"
-            {...lineStrokeOf(
-              props.lineTone,
-              PRIMARY_STROKE,
-              colorNow(PRIMARY_LABEL_ID, props.lineColor, props.lineLitColor),
+        </g>
+        {/* The plot's clip cuts at the middle of a level on the plot's edge, so
+            the levels have a clip with room for their thickness. */}
+        <defs>
+          <clipPath id={levelClipId} clipPathUnits="userSpaceOnUse">
+            <rect
+              x={ctx.plotLeft}
+              y={ctx.plotTop - 1}
+              width={Math.max(0, ctx.plotRight - ctx.plotLeft)}
+              height={Math.max(0, ctx.plotBottom - ctx.plotTop) + 2}
+            />
+          </clipPath>
+        </defs>
+        <g clip-path={`url(#${levelClipId})`}>{seriesLines(levels)}</g>
+        <g clip-path={ctx.clip.plotPathUrl}>
+          <For each={filter((s) => isUnderAll(s.tone), extraSeries)}>
+            {(series) => (
+              <For each={series.outlined ? series.segments : []}>
+                {(seg) => outlineOf(`series:${series.id}`, series.tone, seg)}
+              </For>
             )}
-          />
+          </For>
+          <Show when={props.lineOutlined && isUnderAll(props.lineTone)}>
+            <For each={primarySegments}>
+              {(seg) => outlineOf(PRIMARY_LABEL_ID, props.lineTone, seg)}
+            </For>
+          </Show>
+          {seriesLines(seriesUnder)}
+          <For each={primarySegments}>
+            {(points) => (
+              <>
+                <Show when={props.lineOutlined && !isUnderAll(props.lineTone)}>
+                  {outlineOf(PRIMARY_LABEL_ID, props.lineTone, points)}
+                </Show>
+                <polyline
+                  class={`sui-cashflow-scrub-chart__line${
+                    props.lineClass ? ` ${props.lineClass}` : ""
+                  }${emphasisClass(
+                    "sui-cashflow-scrub-chart__line",
+                    PRIMARY_LABEL_ID,
+                  )}`}
+                  // The colour effect reads this line's stroke back through this
+                  // attribute, and gives it to the `lineLabel` caption.
+                  data-primary-line={PRIMARY_LABEL_ID}
+                  data-tone={props.lineTone}
+                  points={drawnPoints(points)}
+                  // Presentation attributes, so `lineClass` wins on a plain single
+                  // class whatever the stylesheet order — see the series line above.
+                  fill="none"
+                  {...lineStrokeOf(
+                    props.lineTone,
+                    PRIMARY_STROKE,
+                    colorNow(PRIMARY_LABEL_ID, props.lineColor, props.lineLitColor),
+                  )}
+                />
+              </>
+            )}
+          </For>
           {/* `layer: "over"` series paint last so a dashed line laid exactly
               over the solid primary stays visible instead of being buried. */}
           {seriesLines(seriesOver)}
+          <For each={sharedRuns}>
+            {(run) => <SharedRunLine {...run} lit={lit !== null} />}
+          </For>
         </g>
         {/* Over-top indicator — drawn OUTSIDE the clip so it sits at the top
             edge and the label stays fully visible. */}

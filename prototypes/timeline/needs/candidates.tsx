@@ -78,12 +78,12 @@ export const CANDIDATES: readonly Candidate<Id>[] = [
     demo: HorizonComposed,
   },
   {
-    part: "AppTopBar (Forecasting)",
-    covers: ["header", "profile"],
+    part: "AppTopBar (Thorcasting)",
+    covers: ["header", "profile", "presence", "date setting"],
     over: [],
     short: [],
     breaks: [],
-    why: "The app header every Forecasting page shares: brand, company, page tabs, bell, theme, settings, user.",
+    why: "The app header every Thorcasting page shares: brand, company, page tabs, who else is here (AlsoHere), bell, theme, settings, user. The date format is app-wide, in Settings > Display, opened from its gear.",
     demo: Header,
   },
 ];

@@ -3,6 +3,19 @@ import { fireEvent, render } from "@solidjs/testing-library";
 import { BarCountButton, RowDeleteButton, TooltipIconButton } from "./TooltipIconButton";
 
 describe("TooltipIconButton", () => {
+  it("says whether it is on, only when it stays on or off", () => {
+    const { getByRole } = render(() => (
+      <>
+        <TooltipIconButton icon="filter" label="Only" pressed={false} onClick={() => {}} />
+        <TooltipIconButton icon="plus" label="New" onClick={() => {}} />
+      </>
+    ));
+    const at = (name: string) =>
+      getByRole("button", { name }).getAttribute("aria-pressed");
+    expect(at("Only")).toBe("false");
+    expect(at("New")).toBeNull();
+  });
+
   it("names the button with its label and draws no native title", () => {
     const { getByRole } = render(() => (
       <TooltipIconButton icon="undo" label="Reset to saved" onClick={() => {}} />

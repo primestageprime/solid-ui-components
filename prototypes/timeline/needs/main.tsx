@@ -72,8 +72,8 @@ render(() => (
     <h2>What this page is for</h2>
     <page.Purpose />
     <Rounds questions={QUESTIONS} rules={RULES} given={given()} onChange={setGiven} notYet={notYet()} onNotYet={setNotYet} />
-    <page.Settled />
     <page.StillMissing />
+    <page.Settled />
     <h2>How the needs relate</h2>
     <page.Relations />
     <h2>The layout that follows</h2>

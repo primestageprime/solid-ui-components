@@ -10,6 +10,7 @@
 //        range $121,000 – $171,500
 //   ╌╌ Baseline         $131,900
 //   and 4 more
+//      Truck repair     −$12,500
 //
 // The chart owns the card's surface and its place. The card never runs past the
 // chart's bottom: it measures its own parts and leaves out the rows that do not
@@ -28,6 +29,7 @@ import { Column, TightStack, WidthKeeperBox } from "../Layout";
 import { NoWrapFigureSublabel } from "../Text";
 import { CashRow, NameAndAmount, RangeLine } from "./CashRow";
 import { type CardSizes, fitRows } from "./fitRows";
+import type { RowText } from "./dayRows";
 import type { HoverRow } from "./hoverRows";
 import type { WidestRow } from "./widestRow";
 
@@ -48,6 +50,8 @@ export interface CashHoverCardProps {
   day: string;
   /** A row for each selected line. */
   rows: readonly HoverRow[];
+  /** The day's own rows, under the lines. They always show. */
+  extra?: readonly RowText[];
   room: CardRoom;
   widest: WidestRow;
 }
@@ -80,7 +84,14 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => {
     const y = props.room.pointerY();
     const distanceOf = (row: HoverRow) =>
       y === null ? 0 : Math.abs(props.room.yOf(row.balanceCents) - y);
-    return fitRows(props.rows, distanceOf, props.room.heightPx, sizes());
+    const { rowPx, gapPx } = sizes();
+    const forExtra = (props.extra?.length ?? 0) * (rowPx + gapPx);
+    return fitRows(
+      props.rows,
+      distanceOf,
+      props.room.heightPx - forExtra,
+      sizes(),
+    );
   });
   return (
     <Column ref={body}>
@@ -92,10 +103,20 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => {
         <Show when={fitted().more > 0}>
           <NoWrapFigureSublabel>{`and ${fitted().more} more`}</NoWrapFigureSublabel>
         </Show>
+        <For each={props.extra}>
+          {(row) => (
+            <Column data-hover-extra="">
+              <NameAndAmount name={row.label} amount={row.amount} />
+            </Column>
+          )}
+        </For>
       </TightStack>
       <WidthKeeperBox aria-hidden="true">
         <For each={props.widest.names}>
           {(name) => <NameAndAmount name={name} amount={props.widest.amount} />}
+        </For>
+        <For each={props.widest.extra}>
+          {(row) => <NameAndAmount name={row.label} amount={row.amount} />}
         </For>
         <Show when={props.widest.range}>
           {(text) => <RangeLine text={text()} />}

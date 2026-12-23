@@ -7,6 +7,7 @@ import {
   placeCard,
   placeLabels,
 } from "./placeReadout";
+import type { LineExtent } from "./linesUnder";
 import type { ReadoutLabel, Span } from "./readout";
 
 const PLOT: PlotBox = {
@@ -91,13 +92,13 @@ describe("placeLabels", () => {
     spans: readonly Span[],
     width: number,
     plot = PLOT,
-    card?: Parameters<typeof placeLabels>[3],
+    around?: Parameters<typeof placeLabels>[3],
   ) =>
     placeLabels(
       spans,
       spans.map((s) => s.labels.map(() => width)),
       plot,
-      card,
+      around,
     ).map(({ left, y }) => ({
       left,
       right: left + width,
@@ -136,7 +137,56 @@ describe("placeLabels", () => {
   it("moves a label out from under the card when there is a free place", () => {
     const card = { left: 300, top: 0, width: 200, height: 80 };
     const cardBox = { left: 300, right: 500, top: 0, bottom: 80 };
-    for (const box of boxesOf([span(400, 60, 200)], 80, PLOT, card))
+    for (const box of boxesOf([span(400, 60, 200)], 80, PLOT, { card }))
       expect(cross(box, cardBox)).toBe(false);
+  });
+});
+
+describe("labels and the lines of the chart", () => {
+  const MIDDLE = [label("middle")];
+  /** The middle of the one label, wanted at 150. */
+  const yWith = (
+    lines: readonly LineExtent[],
+    last?: number,
+  ): number | undefined =>
+    placeLabels([span(400, 100, 200, { labels: MIDDLE })], [[80]], PLOT, {
+      lines: () => lines,
+      before:
+        last === undefined ? [] : [{ label: MIDDLE[0], left: 0, y: last }],
+    })[0]?.y;
+  const from = (top: number, bottom: number, selected = true): LineExtent => ({
+    top,
+    bottom,
+    selected,
+  });
+
+  it("stays where it wants to be with no line there", () => {
+    expect(yWith([from(20, 60)])).toBe(150);
+  });
+  it("goes to the nearest free place, up or down", () => {
+    expect(yWith([from(145, 190)])).toBe(134);
+    expect(yWith([from(110, 155)])).toBe(166);
+  });
+  it("goes above the highest line or below the lowest when all between is full", () => {
+    expect(yWith([from(60, 160), from(150, 280)])).toBe(50);
+  });
+  it("covers a grey line before a selected one, and a selected one last", () => {
+    expect(yWith([from(0, 300, false), from(140, 160)])).toBe(130);
+    expect(yWith([from(0, 300)])).toBe(150);
+  });
+  it("does not jump from where it was while that place is free", () => {
+    const between = [from(90, 180)];
+    expect(yWith(between)).toBe(190);
+    expect(yWith(between, 80)).toBe(80);
+  });
+  it("goes back by a short step a day when nothing is in the way", () => {
+    const next = yWith([], 40) ?? 0;
+    expect(next).toBeGreaterThan(40);
+    expect(next).toBeLessThan(150);
+    expect(yWith([], 130)).toBe(150);
+  });
+  it("jumps when no place near there is free", () => {
+    expect(yWith([from(60, 180)], 80)).toBe(50);
+    expect(yWith([from(0, 180)], 80)).toBe(190);
   });
 });

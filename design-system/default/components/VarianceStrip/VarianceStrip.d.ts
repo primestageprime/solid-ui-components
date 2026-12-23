@@ -15,6 +15,7 @@ export interface VarianceStripProps {
   format?: (value: number) => string;
   title?: string;
   guide?: boolean;
+  litX?: number;
   className?: string;
 }
 export declare const VarianceStrip: (props: VarianceStripProps) => ReactElement;

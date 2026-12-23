@@ -3,7 +3,7 @@
 // passes its own address and the letters it gives the holes; it never fills
 // them itself. One file per app, so the header is the same on every page.
 import { type Component, createEffect, onCleanup } from "solid-js";
-import { AppTopBar, NavTabs, Picker, TextLabel, TopBarActions } from "../../src/index";
+import { AlsoHere, AppTopBar, NavTabs, Picker, TextLabel, TopBarActions } from "../../src/index";
 import { BpHole } from "../page-kit/blueprint";
 import { createHeld } from "../page-kit/held";
 import { type Mode, loadGreyTheme } from "../page-kit/greyTheme";
@@ -24,8 +24,10 @@ const NOTES = [
 const noop = () => {};
 
 /** The letter each hole has on the page that shows it. */
-export interface HeaderIds { readonly brand: string; readonly company: string; readonly nav: string; readonly actions: string }
-const DEFAULT_IDS: HeaderIds = { brand: "A", company: "B", nav: "C", actions: "D" };
+export interface HeaderIds { readonly brand: string; readonly company: string; readonly nav: string; readonly presence?: string; readonly actions: string }
+const DEFAULT_IDS: HeaderIds = { brand: "A", company: "B", nav: "C", presence: "P", actions: "D" };
+/** Sample people with this company open (the app fills it from presence). */
+const OTHERS = [{ id: "p1", name: "Jo Park" }, { id: "p2", name: "Lee Chen" }] as const;
 
 /** `page` is the page's own address (e.g. "#timeline"). */
 export const ForecastingHeader: Component<{ page: string; ids?: HeaderIds }> = (props) => {
@@ -53,6 +55,11 @@ export const ForecastingHeader: Component<{ page: string; ids?: HeaderIds }> = (
       nav={
         <BpHole id={ids().nav} name="page nav" scope="every app" w="grows">
           <NavTabs to="pages" label="Pages" items={PAGES} current={hash() || props.page} />
+        </BpHole>
+      }
+      beforeActions={
+        <BpHole id={ids().presence ?? "P"} name="who else is here" scope="this app only" w="hugs">
+          <AlsoHere others={OTHERS} />
         </BpHole>
       }
       actions={

@@ -7710,6 +7710,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   pointer-events: none;
 }
 
+/* The axis lines take the gridlines' level, so a data line on an axis shows. */
+.sui-scrub-chart__axis-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
 /* Axis chrome — y-axis labels on the left + x-axis ticks at the bottom. */
 .sui-scrub-chart__axes {
   position: absolute;
@@ -7720,9 +7730,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-family: var(--sui-font-family, inherit);
 }
 
+/* Crisp like a gridline, so that both cover the same row of pixels, and so does a
+   flat data line on top of them. */
 .sui-scrub-chart__axis-line {
   stroke: var(--sui-border, rgba(255, 255, 255, 0.18));
   stroke-width: 1;
+  shape-rendering: crispEdges;
   fill: none;
 }
 
@@ -9145,6 +9158,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-sparkline__area {
   fill-opacity: 0.14;
   stroke: none;
+}
+.sui-whole-date {
+  white-space: nowrap;
 }
 /* ============================================
  * NestedList — the hierarchical-indent rail.
@@ -10899,8 +10915,22 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke: var(--sui-text-primary);
   stroke-width: 1;
 }
+/* Material 3's muted text is close to its main text, so the bar is also half
+   as strong. */
 .sui-variance-strip__bar--other {
   fill: var(--sui-text-muted);
+  fill-opacity: 0.5;
+}
+/* The hovered day's bar keeps its strength and the others step back. */
+.sui-variance-strip__bar {
+  transition: opacity 120ms ease;
+}
+.sui-variance-strip--lit
+  .sui-variance-strip__bar:not(.sui-variance-strip__bar--lit) {
+  opacity: 0.3;
+}
+.sui-variance-strip__mark {
+  display: block;
 }
 .sui-variance-strip__hatch line {
   stroke: var(--sui-text-primary);
@@ -13149,6 +13179,28 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   fill: var(--sui-text-primary);
 }
 
+/* A day with a name, such as today. The name has no surface: it stands where no
+   line of the chart is. */
+.sui-readout__day-mark {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+  /* Fainter than the line of the hovered day, which can be right beside it. */
+  opacity: 0.6;
+}
+.sui-readout__day-name {
+  position: absolute;
+  white-space: nowrap;
+  color: var(--sui-text-secondary);
+  font-weight: 500;
+  transition: opacity 120ms ease;
+}
+.sui-readout__day-name[data-side="left"] {
+  transform: translateX(-100%);
+}
+.sui-readout__day-name--covered {
+  opacity: 0;
+}
+
 .sui-readout__label,
 .sui-readout__chip {
   position: absolute;
@@ -13639,6 +13691,84 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   overflow-wrap: anywhere;
 }
 /* ============================================
+   The list that drops from a field, and its rows: ONE look for every one.
+   ============================================
+   Picker and FilterBox draw it. The part that owns the list places it and says
+   how wide it is. A row carries `data-selected` while it is picked, and
+   `data-highlighted` while the pointer or the arrow keys are on it. */
+
+/* Above the modal (1000) that opened it and below Toast (9999): see the note
+   on .sui-select__content in Select.css. */
+.sui-option-list {
+  z-index: 1100;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: min(calc(100vw - 32px), 480px);
+  overflow: hidden;
+  background: var(--sui-bg-primary);
+  border: 1px solid var(--sui-border-bright);
+  border-radius: var(--sui-radius-md, 4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-family, inherit);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* The gutter keeps a scroll bar's room, so it can't push a name onto a second
+   line. */
+.sui-option-list__rows {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  outline: none;
+}
+
+/* A name longer than the widest list wraps here, so it can be read whole. */
+.sui-option-list__row {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--sui-radius-sm, 4px);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  outline: none;
+}
+
+.sui-option-list__row[data-selected] {
+  background-color: var(--sui-nav-active-bg, transparent);
+  color: var(--sui-nav-active-ink, var(--sui-accent));
+}
+
+/* A wash over the row's own fill, so a picked row shows both. */
+.sui-option-list__row[data-highlighted] {
+  background-image: linear-gradient(
+    rgba(var(--sui-accent-rgb), 0.12),
+    rgba(var(--sui-accent-rgb), 0.12)
+  );
+}
+
+/* The check marks the picked row by more than its hue. Its room is there in
+   every row. */
+.sui-option-list__check {
+  display: flex;
+  flex: 0 0 auto;
+  visibility: hidden;
+}
+
+.sui-option-list__row[data-selected] .sui-option-list__check {
+  visibility: visible;
+}
+/* ============================================
    Picker — Atomic (Depth 1)
    The theme's choices come from treatment tokens it already declares
    (src/themes/treatment.ts): the frame from --sui-page-control-*, the picked
@@ -13799,72 +13929,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 /* ---- The list ---- */
-/* Above the modal (1000) that opened it and below Toast (9999): see the note
-   on .sui-select__content in Select.css. */
+/* Its look and its rows' are internal/style/optionList.css. */
 .sui-picker__list {
-  z-index: 1100;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  width: max-content;
   min-width: var(--kb-popper-anchor-width);
-  max-width: min(calc(100vw - 32px), 480px);
   max-height: min(320px, var(--kb-popper-content-available-height, 320px));
-  overflow: hidden;
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
-  border-radius: var(--sui-radius-md, 4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  color: var(--sui-text-primary);
-  font-family: var(--sui-font-family, inherit);
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-/* The gutter keeps a scroll bar's room, so it can't push a name onto a second
-   line. */
-.sui-picker__options {
-  flex: 0 1 auto;
-  min-height: 0;
-  padding: 4px;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
-  outline: none;
 }
 
 .sui-picker__row {
   display: flex;
   align-items: center;
   gap: 4px;
-}
-
-/* A name longer than the widest list wraps here, so it can be read whole. */
-.sui-picker__option {
-  box-sizing: border-box;
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
-  padding: 8px 10px;
-  border-radius: var(--sui-radius-sm, 4px);
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  outline: none;
-}
-
-.sui-picker__option[data-selected] {
-  background-color: var(--sui-nav-active-bg, transparent);
-  color: var(--sui-nav-active-ink, var(--sui-accent));
-}
-
-/* A wash over the row's own fill, so a picked row shows both. */
-.sui-picker__option[data-highlighted] {
-  background-image: linear-gradient(
-    rgba(var(--sui-accent-rgb), 0.12),
-    rgba(var(--sui-accent-rgb), 0.12)
-  );
 }
 
 .sui-picker__options[data-keys] .sui-picker__option:focus-visible {
@@ -13879,18 +13953,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-picker__option[data-refused] .sui-picker__mark {
   opacity: 0.5;
-}
-
-/* The check marks the picked row by more than its hue. Its room is there in
-   every row. */
-.sui-picker__check {
-  display: flex;
-  flex: 0 0 auto;
-  visibility: hidden;
-}
-
-.sui-picker__option[data-selected] .sui-picker__check {
-  visibility: visible;
 }
 
 .sui-picker__action {
@@ -14438,10 +14500,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   overflow-wrap: anywhere;
 }
 
-.sui-entity-card__date {
-  white-space: nowrap;
-}
-
 .sui-entity-card__progress {
   justify-self: center;
   min-width: 0;
@@ -14477,6 +14535,384 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-entity-card__remove:hover {
   color: var(--sui-danger);
+}
+/* ============================================
+   ChoiceStacksParts — Atomic (Depth 1)
+   The frame of a card, the second edge of a stack, and the lines that stay.
+   Everything inside a card is another SUI part's.
+   ============================================ */
+
+.sui-choice-stacks__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--sui-bg-elevated);
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md, 8px);
+  color: inherit;
+}
+
+/* The second edge is a shadow, so the stack can't clip. Its last row is rounded
+   itself. */
+.sui-choice-stacks__stack {
+  overflow: visible;
+  margin: 0 5px 5px 0;
+  padding: 0;
+  box-shadow:
+    5px 5px 0 -1px var(--sui-bg-elevated),
+    5px 5px 0 0 var(--sui-border);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sui-choice-stacks__stack > * {
+  pointer-events: none;
+}
+
+.sui-choice-stacks__stack > :last-child {
+  border-radius: 0 0 calc(var(--sui-radius-md, 8px) - 1px)
+    calc(var(--sui-radius-md, 8px) - 1px);
+}
+
+.sui-choice-stacks__stack:hover {
+  border-color: var(--sui-accent);
+}
+
+/* Inside the edge, so the scroller, the lines that stay and the card's own clip
+   do not cut it. */
+.sui-choice-stacks__stack:focus-visible,
+.sui-choice-stacks__card > [role="button"]:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}
+
+/* The ring of a choice follows the corners of its card. */
+.sui-choice-stacks__card > [role="button"]:focus-visible:first-child {
+  border-top-left-radius: calc(var(--sui-radius-md, 8px) - 1px);
+  border-top-right-radius: calc(var(--sui-radius-md, 8px) - 1px);
+}
+
+.sui-choice-stacks__card > [role="button"]:focus-visible:last-child {
+  border-bottom-left-radius: calc(var(--sui-radius-md, 8px) - 1px);
+  border-bottom-right-radius: calc(var(--sui-radius-md, 8px) - 1px);
+}
+
+.sui-choice-stacks__head {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 12px 4px;
+}
+
+.sui-choice-stacks__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sui-choice-stacks__name {
+  color: var(--sui-text-primary);
+  font-weight: 600;
+}
+
+.sui-choice-stacks__count {
+  flex: none;
+  color: var(--sui-text-muted);
+  font-size: 0.8em;
+}
+
+.sui-choice-stacks__count[data-some] {
+  color: var(--sui-accent);
+  font-weight: 600;
+}
+
+/* The row that holds them says how strong they are (internal/style/rowDelete.css).
+   The whole group fades as one, so a delete button in it doesn't fade again. */
+.sui-choice-stacks__buttons {
+  display: inline-flex;
+  opacity: var(--sui-delete-mark-opacity, 1);
+  transition: opacity 0.12s ease;
+}
+
+.sui-choice-stacks__buttons > * {
+  --sui-delete-mark-opacity: 1;
+}
+
+/* ---- The lines that stay ---- */
+/* On the ground of a StickyPaneHeader, so the cards don't show through them. */
+.sui-choice-stacks__top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-bottom: 8px;
+  background: var(--sui-bg-primary);
+}
+
+/* Back and "Sort by" touch the sides of the panel, so their ring is inside too. */
+.sui-choice-stacks__bar button:focus-visible,
+.sui-choice-stacks__top button[aria-haspopup]:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}
+
+/* What takes the keyboard stops under the lines that stay, not behind them:
+   the bar, the filter and the space below it. */
+.sui-choice-stacks__room :is([data-choice-card], button, [role="button"]) {
+  scroll-margin-top: calc(36px + 43px + 8px);
+}
+
+.sui-choice-stacks__bar {
+  display: grid;
+  align-items: center;
+  height: 36px;
+}
+
+.sui-choice-stacks__here {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.sui-choice-stacks__here > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sui-choice-stacks__here > .sui-choice-stacks__name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.sui-choice-stacks__note {
+  flex: 0 1000 auto;
+  min-width: 0;
+}
+
+.sui-choice-stacks__words {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ---- What moves ---- */
+.sui-choice-stacks__room,
+.sui-choice-stacks__opened {
+  position: relative;
+}
+
+/* What leaves, and the edge of the window that grows. */
+.sui-choice-stacks__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sui-choice-stacks__veil {
+  position: absolute;
+  inset: 0;
+}
+
+.sui-choice-stacks__edge {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md, 8px);
+}
+/* ============================================
+   FilterBoxParts — Atomic (Depth 1)
+   What FilterBox adds to a SearchField: the tags in it, the filters it offers
+   at its right end, and the place of its list. The box is the SearchField's
+   own, so it is as high as a SearchInput and a Picker in every theme.
+   ============================================ */
+
+.sui-filter-box {
+  --sui-search-text-min-width: 80px;
+  position: relative;
+  min-width: 0;
+}
+
+.sui-filter-box__field {
+  position: relative;
+}
+
+/* The tags shorten before the words lose their room, so the box never wraps. */
+.sui-filter-box__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sui-filter-box__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.sui-filter-box__tag,
+.sui-filter-box__offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 40px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-family: var(--sui-font-family, inherit);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.sui-filter-box__tag {
+  padding-right: 4px;
+  background: var(--sui-accent-fill, var(--sui-accent));
+  color: var(--sui-on-accent, var(--sui-bg-deep));
+}
+
+.sui-filter-box__tag-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sui-filter-box__tag-remove {
+  display: inline-flex;
+  flex: none;
+  padding: 1px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.sui-filter-box__tag-remove:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.sui-filter-box__tag-remove:focus-visible {
+  outline: 2px solid currentColor;
+}
+
+/* Over the box's right end, left of its cross. */
+.sui-filter-box__offers {
+  position: absolute;
+  top: 0;
+  right: 34px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 60%;
+}
+
+.sui-filter-box__offer {
+  background: var(--sui-bg-primary);
+  border: 1px dashed var(--sui-border-strong, var(--sui-border));
+  color: var(--sui-text-secondary);
+  cursor: pointer;
+}
+
+.sui-filter-box__offer:is(:hover, [data-highlighted]) {
+  border-color: var(--sui-accent);
+  color: var(--sui-text-primary);
+}
+
+.sui-filter-box__list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 260px;
+  max-height: 320px;
+}
+
+.sui-filter-box__kind {
+  padding: 8px 10px 2px;
+  color: var(--sui-text-muted);
+  font-size: 12px;
+}
+/* ============================================
+   SearchField — Atomic Primitive (Depth 1). The chrome of a search box: one
+   32px bordered row — leading glyph, bare text input, clear button — with the
+   focus ring on the whole row. Colours are theme tokens. The input is bare
+   (no border or background of its own) so the row reads as one field.
+   ============================================ */
+
+.sui-search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  /* The form control height (`--sui-control-height`, global.css), level with
+     a Select or Dropdown beside it in a filter bar (thorcasting 4357). Was 32px. */
+  height: var(--sui-control-height, 43px);
+  padding: 0 8px;
+  background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
+  border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
+  border-radius: var(--sui-radius-sm, 6px);
+  color: var(--sui-text-primary);
+  transition: border-color 0.15s ease;
+}
+
+.sui-search-field:focus-within {
+  border-color: var(--sui-border-focus, var(--sui-accent));
+}
+
+.sui-search-field__leading,
+.sui-search-field__clear {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--sui-text-muted);
+}
+
+/* A wide leading slot, such as FilterBox's tags, gives way to the text. */
+.sui-search-field__leading {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.sui-search-field__input {
+  flex: 1;
+  min-width: var(--sui-search-text-min-width, 0);
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-family: var(--sui-font-family, system-ui, sans-serif);
+  font-size: var(--sui-control-font-size, 0.875rem);
+  /* Drop the browser's own clear cross and rounded search styling. */
+  appearance: none;
+}
+
+.sui-search-field__input::-webkit-search-cancel-button,
+.sui-search-field__input::-webkit-search-decoration {
+  appearance: none;
+  display: none;
+}
+
+.sui-search-field__input::placeholder {
+  color: var(--sui-text-muted);
+}
+
+.sui-search-field__clear {
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.sui-search-field__clear:hover,
+.sui-search-field__clear:focus-visible {
+  color: var(--sui-text-primary);
 }
 /* ============================================
    ClampedText — Atomic Primitive (Depth 1). Body text that is `min` lines
@@ -22791,79 +23227,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   bottom: 0;
   background: linear-gradient(to bottom, transparent, var(--sui-bg-primary));
   border-radius: 0 0 var(--sui-radius-sm, 4px) var(--sui-radius-sm, 4px);
-}
-/* ============================================
-   SearchField — Atomic Primitive (Depth 1). The chrome of a search box: one
-   32px bordered row — leading glyph, bare text input, clear button — with the
-   focus ring on the whole row. Colours are theme tokens. The input is bare
-   (no border or background of its own) so the row reads as one field.
-   ============================================ */
-
-.sui-search-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
-  width: 100%;
-  /* The form control height (`--sui-control-height`, global.css), level with
-     a Select or Dropdown beside it in a filter bar (thorcasting 4357). Was 32px. */
-  height: var(--sui-control-height, 43px);
-  padding: 0 8px;
-  background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
-  border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 6px);
-  color: var(--sui-text-primary);
-  transition: border-color 0.15s ease;
-}
-
-.sui-search-field:focus-within {
-  border-color: var(--sui-border-focus, var(--sui-accent));
-}
-
-.sui-search-field__leading,
-.sui-search-field__clear {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  color: var(--sui-text-muted);
-}
-
-.sui-search-field__input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: inherit;
-  font-family: var(--sui-font-family, system-ui, sans-serif);
-  font-size: var(--sui-control-font-size, 0.875rem);
-  /* Drop the browser's own clear cross and rounded search styling. */
-  appearance: none;
-}
-
-.sui-search-field__input::-webkit-search-cancel-button,
-.sui-search-field__input::-webkit-search-decoration {
-  appearance: none;
-  display: none;
-}
-
-.sui-search-field__input::placeholder {
-  color: var(--sui-text-muted);
-}
-
-.sui-search-field__clear {
-  padding: 0;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-}
-
-.sui-search-field__clear:hover,
-.sui-search-field__clear:focus-visible {
-  color: var(--sui-text-primary);
 }
 /* ServiceHealthDot — structural geometry, position, animation mechanics.
    Colors ride tokens: --sui-success, --sui-danger, --sui-text-muted. */

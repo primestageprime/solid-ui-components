@@ -319,6 +319,19 @@ describe("PairedMutationSliders", () => {
       expect([...sliders].map((el) => el.classList.contains("sui-marked-slider--fill"))).toEqual([true, true]);
     });
 
+    it("keeps each pair at the height of its content, so a card that is too short scrolls", () => {
+      const { getByRole } = render(() => (
+        <PairedMutationSliders
+          entities={[THREE[0]]}
+          axes={AXES}
+          summary={() => "$15k"}
+          onChange={() => {}}
+        />
+      ));
+      const pair = getByRole("group", { name: THREE[0].label });
+      expect(pair.style.minHeight).toBe("min-content");
+    });
+
     it("draws the summary line only when the consumer computes one, and keeps it when empty", () => {
       const bare = render(() => (
         <PairedMutationSliders

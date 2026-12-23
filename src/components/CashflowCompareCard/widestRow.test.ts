@@ -19,8 +19,16 @@ describe("widestRow", () => {
     expect(widestRow(lines)).toEqual({
       names: ["Plan b", "Plan a"],
       amount: "$1,000",
+      extra: [],
       range: null,
     });
+  });
+
+  it("has every row that the page adds to a day", () => {
+    const rows = [{ date: new Date(0), label: "Truck repair", cents: -5_00 }];
+    expect(
+      widestRow(linesOf({ kind: "one", line, others: [] }), rows).extra,
+    ).toEqual([{ label: "Truck repair", amount: "−$5" }]);
   });
 
   it("takes a negative amount when its sign makes it longer", () => {

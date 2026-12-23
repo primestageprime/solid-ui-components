@@ -67,7 +67,7 @@ describe("CashHoverCard", () => {
         day="2026-05-03"
         rows={hoverRows(drawComparison(ONE).selected, 2)}
         room={{ heightPx: 300, pointerY: () => null, yOf: () => 0 }}
-        widest={{ names: [], amount: "", range: null }}
+        widest={{ names: [], amount: "", extra: [], range: null }}
       />
     ));
     expect(container.textContent).toBe("2026-05-03Plan a$37,035");

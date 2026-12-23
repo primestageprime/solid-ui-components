@@ -2709,6 +2709,13 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 420px;
 }
 
+/* PairedMutationSliders — a frame lower than the pair's least height. */
+.mutation-sliders-demo__short-frame {
+  display: flex;
+  flex-direction: column;
+  height: 214px;
+}
+
 /* GroupedMutationSliders — the same sized frame, sized ABOVE the ~325px a
    grouped column needs (name + caption + the MarkedSlider's 180px floor + two
    readouts + the summary + the footer). A frame SHORTER than that hands the
@@ -3453,4 +3460,36 @@ th:has(.tf-th-center) .hud-table__header-content {
 }
 .cashflow-compare-card-demo--narrow {
   width: 422px;
+}
+
+/* FilterBox showcase demo frame — scaffolded by npm run new:component. */
+.filter-box-demo {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  align-items: start;
+  gap: 8px;
+  padding: 16px;
+}
+.filter-box-demo[data-room="phone"] {
+  width: 390px;
+}
+
+/* ChoiceStacks showcase demo frame — scaffolded by npm run new:component. */
+.choice-stacks-demo {
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 16px;
+  height: 560px;
+  padding: 16px 0;
+}
+.choice-stacks-demo > * {
+  min-height: 0;
+  overflow: auto;
+}
+.choice-stacks-demo[data-room="phone"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 200px minmax(0, 1fr);
+  width: 390px;
+  height: 760px;
 }

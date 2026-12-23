@@ -121,6 +121,16 @@
   pointer-events: none;
 }
 
+/* The axis lines take the gridlines' level, so a data line on an axis shows. */
+.sui-scrub-chart__axis-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
 /* Axis chrome — y-axis labels on the left + x-axis ticks at the bottom. */
 .sui-scrub-chart__axes {
   position: absolute;
@@ -131,9 +141,12 @@
   font-family: var(--sui-font-family, inherit);
 }
 
+/* Crisp like a gridline, so that both cover the same row of pixels, and so does a
+   flat data line on top of them. */
 .sui-scrub-chart__axis-line {
   stroke: var(--sui-border, rgba(255, 255, 255, 0.18));
   stroke-width: 1;
+  shape-rendering: crispEdges;
   fill: none;
 }
 

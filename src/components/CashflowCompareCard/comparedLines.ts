@@ -1,6 +1,6 @@
 // comparedLines — which line leads, which lines are beside it, and where the
 // gap is shaded, from what the reader has chosen. Pure: the card draws it.
-import { find, join, map, some } from "../../fn";
+import { filter, find, join, map, some } from "../../fn";
 import type { CashflowBalanceSeries } from "../CashflowScrubChart";
 
 /** The low (P10) and the high (P90) of one day, in whole cents. */
@@ -13,9 +13,11 @@ export interface CentsRange {
 export interface ForecastLine {
   readonly id: string;
   readonly name: string;
-  /** Its balance on each day of the chart, in whole cents. A line with fewer
-   *  balances than days stops at its last one. */
-  readonly balancesCents: readonly number[];
+  /** Its balance on each day of the chart, in whole cents. `null` is a day
+   *  without one, such as each day before a forecast was made: the line is not
+   *  drawn there, and no reading counts it. A line with fewer balances than days
+   *  stops at its last one. */
+  readonly balancesCents: readonly (number | null)[];
   /** Its range on each day of the chart, `null` for a day without one. Drawn
    *  only when the line leads (`one`). */
   readonly rangeCents?: readonly (CentsRange | null)[];
@@ -96,6 +98,10 @@ export interface DrawnComparison {
 /** Its balance on day `i`, or null when it has none. */
 export const balanceOn = (line: ForecastLine, i: number): number | null =>
   line.balancesCents[i] ?? null;
+
+/** Every balance that it has. */
+export const balancesOf = (line: ForecastLine): readonly number[] =>
+  filter((cents): cents is number => cents !== null, line.balancesCents);
 
 /** The range that the chart draws for a line on day `i`, or null. A day with no
  *  balance has none. */

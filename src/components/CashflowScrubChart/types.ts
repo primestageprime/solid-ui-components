@@ -80,9 +80,11 @@ export type CashflowLabelZone = LabelZone;
  * - `"faint"`: one of many lines behind the ones that matter: the outline
  *   colour, solid, thin and at half strength (`--sui-chart-faint-line`).
  * - `"edge"`: a range edge (P10, P90): primary, thin and faint.
- * - `"floor"`: a level not to cross (a cash floor): the error colour, dotted.
- * - `"opening"`: the cash at the start: a quiet green, long dashes.
- * - `"goal"`: a level to reach (a cash goal): green, dotted.
+ * - `"floor"`: a level not to cross (a cash floor): the error colour.
+ * - `"opening"`: the cash at the start: a quiet green.
+ * - `"goal"`: a level to reach (a cash goal): green.
+ *   These three are LEVELS: flat, 1px, with one fine dash. A level that lies on a
+ *   gridline or on the x-axis shows on top of it.
  * A consumer class still wins over a tone (presentation attributes).
  */
 export type CashflowLineTone =
@@ -112,6 +114,14 @@ export interface CashflowSeriesFill {
    *    reference, striped red where it is below, so that the two differ without
    *    their colours too. */
   tone?: "focus" | "gap";
+}
+
+/** Days, by index from `from` to `to`, on which lines lie on each other. */
+export interface CashflowSharedRun {
+  readonly from: number;
+  readonly to: number;
+  /** The lines' label ids: `primary`, or `series:` and the series' id. */
+  readonly lineIds: readonly string[];
 }
 
 /**
@@ -557,8 +567,10 @@ export interface CashflowScrubChartProps {
    * deriving from `cells`. When omitted, everything derives from `cells`
    * (backward-compatible). Use it to show one scenario's daily ribbon beneath a
    * different scenario's balance line. Should be the same length as `cells`.
+   * A `null` is a day on which the line has no balance: the line breaks there,
+   * and the y-axis and every readout leave the day out.
    */
-  balanceLineCells?: CashflowCell[];
+  balanceLineCells?: readonly (CashflowCell | null)[];
   /** CSS class added to the PRIMARY balance line's marks alongside each mark's
    *  base class — the polyline, and the primary dot on the hover crosshair.
    *  The counterpart of `CashflowBalanceSeries.class` for the line the chart
@@ -574,6 +586,9 @@ export interface CashflowScrubChartProps {
   lineLitColor?: string;
   /** The running-balance line's edge, as a series' `outlined`. */
   lineOutlined?: boolean;
+  /** The stretches of days on which two or more lines lie on each other. Each is
+   *  drawn as one line in blocks of their colours. */
+  sharedRuns?: readonly CashflowSharedRun[];
   /** A light neutral shade behind every line, from the lowest to the highest
    *  value of each day, such as the span of all the lines. `null` breaks it. */
   spreadCents?: (

@@ -34,6 +34,11 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
   const isRecord = (raw: unknown): raw is Readonly<Record<string, unknown>> => typeof raw === "object" && raw !== null && !Array.isArray(raw);
   const [picks, setPicks] = createKept<Picks<Id>>(`${spec.key}-picks`,
     (raw) => (isRecord(raw) ? (Object.fromEntries(Object.entries(raw).filter(([, v]) => typeof v === "string")) as Picks<Id>) : none<Id>()));
+  // Needs where no candidate is right: the answer is "build something else" (Adlai 2026-12-23).
+  const [elsewise, setElsewise] = createKept<readonly Id[]>(`${spec.key}-else`,
+    (raw) => (Array.isArray(raw) ? raw.filter((v): v is Id => typeof v === "string") : []));
+  const isElse = (n: Id): boolean => elsewise().includes(n);
+  const toggleElse = (n: Id): void => setElsewise(isElse(n) ? elsewise().filter((x) => x !== n) : [...elsewise(), n]);
   const [layoutName, setLayoutName] = createKept<string>(`${spec.key}-layout`, (raw) => (typeof raw === "string" ? raw : spec.layouts[0]?.name ?? ""));
   const chosen = createMemo(() => chosenOf(picks(), spec.candidates));
   const partFor = (n: Id): Candidate<Id> | undefined => chosen().find((c) => c.part === picks()[n]) ?? chosen().find((c) => c.covers.includes(n));
@@ -156,6 +161,14 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
         <Show when={list().length || n().judged !== "part"} fallback={<p class="nd-gap">No SUI part meets this yet: a gap.</p>}>
           <For each={list()}>{(c, i) => <CandidateCard c={c} need={p.need} best={i() === 0 && c.covers.includes(p.need)} />}</For>
         </Show>
+        <Show when={n().judged === "part"}>
+          <div class="nd-else" data-chosen={isElse(p.need) ? "" : undefined}>
+            <Show when={isElse(p.need)} fallback={<OutlinedButton onClick={() => toggleElse(p.need)}>{list().length ? "None of these: build something else" : "Build something else"}</OutlinedButton>}>
+              <PrimaryButton onClick={() => toggleElse(p.need)}>Build something else (chosen)</PrimaryButton>
+              <span class="nd-muted"> Tell Claude in the thread what's wrong with these, and it drafts a new part.</span>
+            </Show>
+          </div>
+        </Show>
         <Show when={found().length}><p class="nd-found">SUI's search also found, not judged yet: {found().map((f) => f.part).join(", ")}.</p></Show>
       </section>
     );
@@ -265,17 +278,21 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
       </details>
     );
   };
-  /** The needs not met in full, each with its parts to pick from, under the page. */
+  /** The needs a part meets and no pick meets yet, each with its parts drawn live to pick
+   *  from, or "build something else" (Adlai 2026-12-23: always shown, even a single
+   *  candidate). Rules every part keeps to stay in Settled. */
+  const openParts = (): readonly Need<Id>[] => spec.needs.filter((n) => n.judged === "part" && !claimed(statusOf(n.id)));
   const StillMissing: Component = () => (
-    <Show when={spec.needs.some((n) => !claimed(statusOf(n.id)))}>
-      <h2>Still to pick</h2>
-      <For each={spec.needs.filter((n) => !claimed(statusOf(n.id)))}>{(n) => <PartsFor need={n.id} />}</For>
+    <Show when={openParts().length}>
+      <h2>{`The parts, to see and pick (${openParts().length} open)`}</h2>
+      <For each={openParts()}>{(n) => <PartsFor need={n.id} />}</For>
     </Show>
   );
 
   /** What the person picked on the page, for SendRound. */
   const said = (): Readonly<Record<string, string>> => ({
     ...Object.fromEntries(Object.entries(picks()).map(([n, part]) => [`Part for ${n}`, String(part)])),
+    ...Object.fromEntries(elsewise().map((n) => [`Part for ${n}`, "none of these: build something else"])),
     ...(layout() && spec.needs.every((n) => n.judged !== "part" || partFor(n.id)) ? { Layout: layout()!.name } : {}),
   });
 

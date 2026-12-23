@@ -170,4 +170,16 @@ describe("a member that stands apart", () => {
       dispose();
     });
   });
+
+  it("does not stand apart on a lock whose members go full screen together", () => {
+    createRoot((dispose) => {
+      const lock = createPlotLock({ fullScreen: "together" });
+      const [cash, strip] = [lock.join(), lock.join()];
+      cash.report({ natural: { left: 40, right: 9 }, origin: 0, width: 1280, apart: true });
+      strip.report({ natural: { left: 52, right: 0 }, origin: 0, width: 1280 });
+      expect(cash.insets()).toEqual({ left: 52, right: 9 });
+      expect(strip.insets()).toEqual({ left: 52, right: 9 });
+      dispose();
+    });
+  });
 });

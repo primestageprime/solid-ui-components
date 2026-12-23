@@ -14,7 +14,11 @@ import { Placed } from "./Placed";
 import { underChart, underChartRoom } from "./underChart";
 import "./UnderChartPanel.css";
 
+/** The chart, or its whole card where a second chart in it reads the same day. */
+export type PanelUnder = "chart" | "card";
+
 export function UnderChartPanel(props: {
+  under: PanelUnder;
   /** The panel's content, for a panel of at most `heightPx`. */
   children: (heightPx: () => number) => JSX.Element;
 }) {
@@ -24,7 +28,11 @@ export function UnderChartPanel(props: {
   const [room, setRoom] = createSignal(Number.POSITIVE_INFINITY);
   const place = () => {
     if (!anchor || !panel) return;
-    const chart = anchor.getBoundingClientRect();
+    const card =
+      props.under === "card"
+        ? anchor.closest("[data-stacked-chart-frame]")
+        : null;
+    const chart = (card ?? anchor).getBoundingClientRect();
     setRoom(underChartRoom(chart, window.innerHeight));
     setAt({
       x: chart.left,

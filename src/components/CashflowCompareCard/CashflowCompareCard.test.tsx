@@ -68,7 +68,10 @@ describe("drawComparison", () => {
 
   const ranged: ForecastLine = {
     ...B,
-    rangeCents: B.balancesCents.map((c) => ({ low: c - 500, high: c + 500 })),
+    rangeCents: DAYS.map((_, i) => ({
+      low: 2000 * (i + 1) - 500,
+      high: 2000 * (i + 1) + 500,
+    })),
   };
 
   it("draws the range of the one line that leads, and shades no gap", () => {
@@ -169,7 +172,7 @@ describe("CashflowCompareCard", () => {
   it("fits the y-axis to the lines and the floor, not to zero", () => {
     const high = (l: ForecastLine): ForecastLine => ({
       ...l,
-      balancesCents: l.balancesCents.map((cents) => cents + 50_000),
+      balancesCents: l.balancesCents.map((cents) => (cents ?? 0) + 50_000),
     });
     const { container } = render(() => (
       <CashflowCompareCard

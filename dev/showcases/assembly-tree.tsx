@@ -7,15 +7,16 @@ import { createDragTransfer } from "../../src/hooks/createDragTransfer";
 
 const PLANS = [
   { id: "busy", name: "Busy summer", color: "var(--sui-series-1)", items: ["Hire a cook", "$24 a seat"] },
-  { id: "quiet", name: "Quiet winter", color: "var(--sui-series-2)", items: ["Close on Mondays"] },
+  { id: "quiet", name: "Quiet winter", color: "var(--sui-series-2)", items: ["Close on Mondays", "Site visits: 20 hours a week from 2027-03-01"] },
   { id: "empty", name: "New plan", color: "var(--sui-series-3)", items: [] },
 ] as const;
 
 export const AssemblyTreeShowcase: Component = () => {
   const drag = createDragTransfer<string>();
-  const [open, setOpen] = createSignal<ReadonlySet<string>>(new Set(["busy"]));
+  const [open, setOpen] = createSignal<ReadonlySet<string>>(new Set(["busy", "quiet"]));
   const [selected, setSelected] = createSignal("busy");
   const [pinned, setPinned] = createSignal<ReadonlySet<string>>(new Set(["busy"]));
+  const [only, setOnly] = createSignal<string | null>(null);
   const [last, setLast] = createSignal("nothing yet");
   const flip = (ids: ReadonlySet<string>, id: string): ReadonlySet<string> => {
     const next = new Set(ids);
@@ -36,6 +37,11 @@ export const AssemblyTreeShowcase: Component = () => {
         onDrop: (id) => setLast(`put ${id} into ${plan.id}`),
       }),
       actions: {
+        only: {
+          label: only() === plan.id ? "Show everything" : `Show only what is in ${plan.name}`,
+          pressed: only() === plan.id,
+          onClick: () => setOnly((id) => (id === plan.id ? null : plan.id)),
+        },
         putIn: {
           ...say(selected() === plan.id ? "This is the selected plan" : `Put all of ${plan.name} in`),
           disabled: selected() === plan.id,

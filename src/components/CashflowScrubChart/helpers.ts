@@ -104,10 +104,11 @@ export const barFraction = (cents: number, maxAbsCents: number): number => {
 // statement of the boundary lives in `Chart/Series.tsx`, above
 // `isMissingPoint`.
 export const buildLineSegments = (
-  cells: CashflowCell[],
+  cells: readonly CashflowCell[],
   cellToX: (i: number) => number,
   yToPlot: (cents: number) => number,
   value: (cell: CashflowCell, index: number) => number | null,
+  yDigits = 1,
 ): string[] => {
   const segments: string[] = [];
   let current: string[] = [];
@@ -123,7 +124,7 @@ export const buildLineSegments = (
       }
       continue;
     }
-    current.push(`${cellToX(i).toFixed(1)},${yToPlot(v).toFixed(1)}`);
+    current.push(`${cellToX(i).toFixed(1)},${yToPlot(v).toFixed(yDigits)}`);
   }
   if (current.length > 0) segments.push(current.join(" "));
   return segments;
@@ -214,9 +215,12 @@ export const chartYDomain = (
 /** What the chart draws as lines: the props that decide the y extent. */
 export interface DrawnLines {
   readonly cells: CashflowCell[];
-  readonly balanceLineCells?: CashflowCell[];
+  readonly balanceLineCells?: readonly (CashflowCell | null)[];
   readonly balanceSeries?: CashflowBalanceSeries[];
 }
+
+const onLine = (cell: CashflowCell | null | undefined): readonly number[] =>
+  cell ? [cell.balanceCents] : [];
 
 /**
  * Every balance the chart draws as a line, in cents: the primary line
@@ -229,7 +233,7 @@ export const drawnBalances = (lines: DrawnLines): number[] => {
   const series = lines.balanceSeries ?? [];
   return flatMap(
     (c, i) => [
-      ...(line[i] ? [line[i].balanceCents] : []),
+      ...onLine(line[i]),
       ...filter(
         (v): v is number => v != null,
         map((s) => s.balanceCents(c, i), series),
@@ -239,10 +243,20 @@ export const drawnBalances = (lines: DrawnLines): number[] => {
   );
 };
 
+/** How far the fitted axis goes past the highest line, as a share of what the
+ *  axis spans. The highest line then stands clear of the plot's top edge, which
+ *  would cut half its width. */
+const HEADROOM = 0.04;
+
+/** `max` and the headroom, in whole dollars, which the axis lock dialog shows. */
+const withHeadroom = (min: number, max: number): number =>
+  Math.ceil((max + (max - min) * HEADROOM) / 100) * 100;
+
 /** The y extent that fits every drawn line, in cents, with zero in it unless
  *  `withZero` is false. Lines that are all one flat level keep zero, so the
- *  extent has a height. Null when there are no cells: nothing is drawn, so
- *  nothing is fitted. */
+ *  extent has a height. There is headroom above the highest line, and none above
+ *  a zero that no line reaches. Null when there are no cells: nothing is drawn,
+ *  so nothing is fitted. */
 export const cashflowFitCents = (
   lines: DrawnLines,
   withZero = true,
@@ -252,7 +266,7 @@ export const cashflowFitCents = (
   const [low, high] = extentOf(drawn);
   const [min, max] =
     withZero || low === high ? chartYDomain(drawn, {}) : [low, high];
-  return { min, max };
+  return { min, max: max > high ? max : withHeadroom(min, max) };
 };
 
 /**

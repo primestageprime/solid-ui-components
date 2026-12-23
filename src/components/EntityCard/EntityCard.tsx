@@ -25,8 +25,8 @@
 // top row, right of the status. It is faint until the card is hovered
 // (internal/style/rowDelete.css).
 import { type JSX, Show, createMemo } from "solid-js";
-import { map } from "../../fn";
 import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
+import { WholeDates } from "../../internal/WholeDates";
 import "./EntityCard.css";
 import "../../internal/style/dropTarget.css";
 import "../../internal/style/rowDelete.css";
@@ -64,28 +64,13 @@ export interface EntityCardProps {
   class?: string;
 }
 
-const ISO_DATE = /(\d{4}-\d{2}-\d{2})/;
-
-/** The text, with each ISO date in one piece: a browser may break a line after
- *  a hyphen, and "2027-02-" at the end of a line doesn't read as a date. */
-const wholeDates = (text: string): JSX.Element =>
-  map(
-    (part: string) =>
-      ISO_DATE.test(part) ? (
-        <span class="sui-entity-card__date">{part}</span>
-      ) : (
-        part
-      ),
-    text.split(ISO_DATE),
-  );
-
 export function EntityCard(props: EntityCardProps): JSX.Element {
   // Held once: `drop={drag.target(…)}` makes a new target on each read, and a
   // new target doesn't know that the pointer is over the old one.
   const drop = createMemo(() => props.drop);
   const timing = createMemo(() => {
     const given = props.timing;
-    return typeof given === "string" ? wholeDates(given) : given;
+    return typeof given === "string" ? <WholeDates text={given} /> : given;
   });
   const hasBottom = () =>
     props.timing !== undefined ||

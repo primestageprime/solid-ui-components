@@ -91,10 +91,6 @@
   overflow-wrap: anywhere;
 }
 
-.sui-entity-card__date {
-  white-space: nowrap;
-}
-
 .sui-entity-card__progress {
   justify-self: center;
   min-width: 0;

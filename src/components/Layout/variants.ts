@@ -1517,6 +1517,15 @@ export const FillStretchRow: Component<RowDataProps> = createRow({
   style: { height: "100%", "min-height": "0" },
 });
 
+/** FloorStretchRow — a `FillStretchRow` that never goes below the height of its
+ *  content (`min-height: min-content`). Its content then keeps clear of what
+ *  comes after it, and a scroll region around it scrolls. For a pair of filling
+ *  dials with a line under it (PairedMutationSliders). */
+export const FloorStretchRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  style: { height: "100%", "min-height": "min-content" },
+});
+
 /** GrowStretchRow — a `FillStretchRow` that GROWS into what its column leaves
  *  (`flex:1 1 0; min-height:0`) instead of taking the column's whole height.
  *  For a row under a header in a fill chain: `height:100%` beside a header
