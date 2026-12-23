@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { createSignal } from "solid-js";
 import { render, fireEvent } from "@solidjs/testing-library";
 import { EntityCard } from "./index";
 
@@ -82,5 +83,19 @@ describe("EntityCard", () => {
     fireEvent.dragEnd(drags);
     expect(onDragStart).toHaveBeenCalledTimes(1);
     expect(onDragEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("fades when muted, and still takes a click", () => {
+    const onClick = vi.fn();
+    const [muted, setMuted] = createSignal(true);
+    const { container } = render(() => (
+      <EntityCard identifier="x" muted={muted()} onClick={onClick} />
+    ));
+    const card = container.querySelector(".sui-entity-card") as HTMLElement;
+    expect(card.classList.contains("sui-entity-card--muted")).toBe(true);
+    fireEvent.click(card);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    setMuted(false);
+    expect(card.classList.contains("sui-entity-card--muted")).toBe(false);
   });
 });

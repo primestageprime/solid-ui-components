@@ -10,7 +10,7 @@
   padding: 6px 10px;
   border-left: 3px solid transparent;
   cursor: pointer;
-  transition: background 0.12s ease, border-left-color 0.12s ease;
+  transition: background 0.12s ease, border-left-color 0.12s ease, opacity 0.12s ease;
 }
 
 .sui-entity-card:hover {
@@ -20,6 +20,11 @@
 .sui-entity-card--selected {
   border-left-color: var(--sui-accent);
   background: rgba(var(--sui-accent-rgb), 0.08);
+}
+
+/* Others are chosen and this one isn't. */
+.sui-entity-card--muted {
+  opacity: 0.5;
 }
 
 /* Top-left identifier */
