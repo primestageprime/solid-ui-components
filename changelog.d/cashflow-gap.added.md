@@ -1,1 +1,0 @@
-- `CashflowSeriesFill.tone: "gap"`: the space between two lines on `CashflowScrubChart`, solid green where the series is above and striped red where it is below.

@@ -1,1 +1,0 @@
-Plot lock: a member opened full screen (inside `data-fullscreen="true"`) stands apart: it draws with its own insets and no longer holds the other members to its width, nor they it (`PlotLockReport.apart`).

@@ -1,1 +1,0 @@
-- `EntityCard` takes `drag`, a source from `createDragTransfer`: the card can be dragged onto a table row or any other target.

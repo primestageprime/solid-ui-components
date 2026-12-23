@@ -1,1 +1,0 @@
-- **`SegmentedControl`** — the selected segment's check mark (Material 3) stays hidden when the control's parent is hidden.

@@ -1,1 +1,0 @@
-- `ChoiceCards`: draggable cards under a labelled divider for each group, with an edit button and an open button.

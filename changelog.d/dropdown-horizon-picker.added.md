@@ -1,1 +1,0 @@
-- `DropdownHorizonPicker`: `HorizonPicker` as a drop-down, for touch widths. It is a curried `Picker` with the same lengths, and it is as wide as its longest option wherever it is put. `createDropdownHorizonPicker({ label, options })` locks other words or lengths.

@@ -1,1 +1,0 @@
-- `NamedPair`: the names being edited or compared, with their badges, the state of the work, Save and Undo, for `SubHeader`.

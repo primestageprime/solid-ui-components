@@ -1,2 +1,0 @@
-- `SubHeader` takes the thickness of its bottom rule from its own token, `--sui-subheader-rule`. It used `--sui-header-rule`, the app header's token. A custom theme that sets `--sui-header-rule` to `0px` must also set `--sui-subheader-rule` to `0px` to hide both rules.
-- Material 3 light and dark now draw a 1px rule under the app header and under the sub-header (both tokens are `1px`). They drew neither.

@@ -1,1 +1,0 @@
-- M3 themes: the focused chart line (`--sui-chart-focus-line`) is 2px, down from 3.5px.

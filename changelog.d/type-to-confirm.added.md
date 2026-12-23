@@ -1,1 +1,0 @@
-- **`TypeToConfirm`** — a danger card that runs an action after the person types an exact phrase. `onConfirm` answers done or refused with a reason, and the card shows the reason. `PrimaryEmphasisBody` comes with it.

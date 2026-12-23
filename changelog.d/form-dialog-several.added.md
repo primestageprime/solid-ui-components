@@ -1,1 +1,0 @@
-- **`FormDialog`** — a `choice` stacks its answers where a row does not fit, and can start with nothing picked. The new field kind `several` ticks any of a few options and gives their ids. `cancel` names the button that gives up, and `elsewhere` adds a button that leads to another place. `SegmentedControl` takes `stacked`.

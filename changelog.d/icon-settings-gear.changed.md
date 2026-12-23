@@ -1,1 +1,0 @@
-- `Icon`: `settings` now draws the gear, the same drawing as `gear`. It drew a hub with eight rays, which reads as a sun. For a sun, use `light-mode`.

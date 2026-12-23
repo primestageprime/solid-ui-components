@@ -1,2 +1,0 @@
-- `createDragTransfer`: drag one thing onto another. It gives a source its handlers, and a target its handlers and its state (ready, over, refuses).
-- `TreeTable` and `BaseTable` take `rowDrag` and `rowDrop`: rows that can be picked up, and rows that take a drop. A row that refuses the load fades.
