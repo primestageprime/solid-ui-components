@@ -83,6 +83,46 @@ describe("the change chips fold by the room they have", () => {
     expect(bar()).not.toBeNull();
   });
 
+  // The row hugs its content at 300.45px, and `clientWidth` rounds that down
+  // (Thorcasting's Payroll page, 2026-12-22).
+  it("keeps the chips in a row that hugs them at a fraction of a pixel", () => {
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+      return this.hasAttribute("data-chart-title-row") ? 300 : 0;
+    });
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
+      return this.hasAttribute("data-chart-title-row") ? 300 : 0;
+    });
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const wide = this.hasAttribute("data-chart-title-row") || this.querySelector(":scope > [role=radiogroup]");
+      return new DOMRect(0, 0, wide ? 300.45 : 0, 28);
+    });
+    mount();
+    expect(bar()).not.toBeNull();
+    expect(trigger()).toBeNull();
+  });
+
+  // Thorcasting's Payroll page froze here (Adlai, 2026-12-22): its row takes its
+  // width from its content, so the menu makes the row wide enough for the bar,
+  // and the bar makes it too narrow again.
+  it("settles in a row that the menu makes wider than the bar does", async () => {
+    let reads = 0;
+    let extra = 0;
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+      if (!this.hasAttribute("data-chart-title-row")) return 0;
+      reads += 1;
+      if (reads > 200) throw new Error("the fold does not settle");
+      return extra + (this.querySelector(".sui-picker__trigger") ? 305 : 299);
+    });
+    mount();
+    await new Promise((done) => setTimeout(done, 20));
+    expect(reads).toBeLessThan(30);
+    expect(trigger()).not.toBeNull();
+    // One more pixel is enough for the bar, and it comes back.
+    extra = 1;
+    await sizer.resizeAll({ width: 306, height: 30 });
+    expect(bar()).not.toBeNull();
+  });
+
   it("folds when a change is added and the chips no longer fit", () => {
     rowWidth = 300;
     const { setChanges } = mount();

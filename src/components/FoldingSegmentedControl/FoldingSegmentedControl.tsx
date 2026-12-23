@@ -14,8 +14,9 @@
 // sibling (SubHeader's spacer) is free space. The bar's natural width is
 // cached while the bar is on the page (first read synchronously in onMount),
 // and the pure `foldingForm` (internal/rowFold/fold.ts) compares that cached width with the
-// room. The room never includes the control itself, so the fold cannot
-// oscillate at the boundary.
+// room. The room never includes the control itself. In a row that takes its
+// width from its content, the menu tries the bar again only with more room than
+// the bar last failed at (`barMayFit`), so the fold always settles.
 //
 // Re-measured: when the row or any sibling resizes, when the row's children
 // change, when the options or labels change, and once web fonts are ready.

@@ -17,6 +17,17 @@ const px = (value: string): number => {
   return Number.isFinite(n) ? n : 0;
 };
 
+/**
+ * The row's inner width with its fraction. `clientWidth` and `offsetWidth` are
+ * rounded, so in a row that hugs its content (202.45px) a bar that fits exactly
+ * reads as too wide. A transform scales the rect and not `offsetWidth`; there
+ * the rounded width stands.
+ */
+const innerWidth = (row: HTMLElement): number => {
+  const lost = row.getBoundingClientRect().width - row.offsetWidth;
+  return row.clientWidth + (Math.abs(lost) < 1 ? lost : 0);
+};
+
 const inFlow = (style: CSSStyleDeclaration): boolean =>
   style.display !== "none" &&
   style.position !== "absolute" &&
@@ -44,7 +55,9 @@ export function measureRowRoom(self: HTMLElement): number | null {
   );
   return foldingRoom({
     rowContentWidth:
-      row.clientWidth - px(rowStyle.paddingLeft) - px(rowStyle.paddingRight),
+      innerWidth(row) -
+      px(rowStyle.paddingLeft) -
+      px(rowStyle.paddingRight),
     fixedSiblingWidths: map(
       (el: Element) => el.getBoundingClientRect().width,
       fixedSiblings,
