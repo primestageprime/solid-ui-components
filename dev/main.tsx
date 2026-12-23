@@ -95,6 +95,7 @@ import { LegendShowcase } from "./showcases/legend";
 import { StatusLightShowcase } from "./showcases/status-light";
 import { DropdownShowcase } from "./showcases/dropdown";
 import { PopoverMenuShowcase } from "./showcases/popover-menu";
+import { NotificationOverDialogDemo } from "./showcases/notification-over-dialog";
 import { NotificationCenterShowcase } from "./showcases/notification-center";
 import { ProgressCheckShowcase } from "./showcases/progress-check";
 import { SprintSelectorShowcase } from "./showcases/sprint-selector";
@@ -798,6 +799,12 @@ const items: Item[] = [
     id: "notification-center",
     label: "NotificationCenter",
     component: NotificationCenterShowcase,
+    tags: ["depth:3", "feedback", "navigation"],
+  },
+  {
+    id: "notification-over-dialog",
+    label: "Notifications over a dialog",
+    component: NotificationOverDialogDemo,
     tags: ["depth:3", "feedback", "navigation"],
   },
   {

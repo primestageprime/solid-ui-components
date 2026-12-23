@@ -19,6 +19,9 @@
 // canon for this surface. The row itself lives in NotificationRow.tsx; this
 // file owns the trigger, the overlay positioning, and the panel shell.
 //
+// A notification that ARRIVES while a dialog is open (`arriving`) shows in the
+// dialog's layer (DialogNotice.tsx). The bell's own list stays behind a dialog.
+//
 // Router-agnostic + domain-agnostic: consumer supplies items (including the
 // pre-formatted `when` string — no date library in SUI) and navigates via
 // onAction. See docs/superpowers/plans/2026-07-24-sui-notification-center.md
@@ -43,6 +46,8 @@ import { FillColumn, ScrollColumn, SpreadRow } from "../Layout/variants";
 import { TextTitle, MutedBody } from "../Text/variants";
 import { TextButton } from "../Button/variants";
 import { NotificationRow } from "./NotificationRow";
+import { noticeHost } from "../../internal/dialogNotice";
+import { DialogNotice } from "./DialogNotice";
 import { closesPanel } from "./actions";
 import type {
   NotificationAction,
@@ -132,6 +137,9 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
       : { position: "fixed" };
   };
 
+  /** The dialog that an arriving notification goes into, if one is open. */
+  const overDialog = () => (isOpen() && props.arriving && !empty() ? noticeHost() : undefined);
+
   // Single choke point for every open/close intent. Emits onOpenChange always;
   // mutates internal state ONLY when uncontrolled (never fight the consumer).
   const requestOpen = (next: boolean) => {
@@ -166,7 +174,9 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
   // controlled opens the consumer drives, e.g. auto-open). Side effects live in
   // an effect, not a memo — the render reads `isOpen()` for the panel directly.
   createEffect(() => {
-    if (isOpen()) {
+    // Over a dialog, a click in the dialog is no wish to close the notification,
+    // and the dialog hands Escape on.
+    if (isOpen() && overDialog() === undefined) {
       computePosition();
       setupListeners();
       // Re-measure once the panel exists so the clamp above uses its real
@@ -240,7 +250,18 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
         {announce()}
       </span>
 
-      <Show when={isOpen()}>
+      <Show when={overDialog()} keyed>
+        {(host) => (
+          <DialogNotice
+            host={host}
+            label={label()}
+            item={props.items[0]}
+            onActivateAction={activate}
+            onDismiss={() => requestOpen(false)}
+          />
+        )}
+      </Show>
+      <Show when={isOpen() && overDialog() === undefined}>
         <Portal>
           {/* A named <section> is implicitly a region landmark — same semantics
               as role="region", without the explicit ARIA role. This raw

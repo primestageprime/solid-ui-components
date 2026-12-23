@@ -127,3 +127,14 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* ============================================
+   A notification over a dialog (DialogNotice.tsx)
+   ============================================
+   The number counts inside the dialog's own layer: over its sticky headers (20
+   at most) and its text, under a menu that opens in the dialog (50 and up). A
+   menu or a tooltip on the page's body is over the whole dialog (1100). */
+.sui-notification-center__over-dialog {
+  position: fixed;
+  z-index: 40;
+}
