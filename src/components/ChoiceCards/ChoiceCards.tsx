@@ -4,6 +4,9 @@
 // Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
 // composes curried Primitives only).
 //
+// DEPRECATED (Adlai, 2026-12-23): use ChoiceStacks (../ChoiceStacks), which keeps
+// a long list short. ChoiceCards stays, unchanged, until its last page moves.
+//
 // Everything a reader can put into the thing they build, as cards under a
 // labelled divider for each group:
 //
@@ -78,6 +81,7 @@ const Buttons: Component<{ choice: Choice }> = (props) => (
   </HugClusterRow>
 );
 
+/** @deprecated Use ChoiceStacks. */
 export const ChoiceCards: Component<ChoiceCardsProps> = (props) => (
   <NarrowStack>
     {/* By id, so a card keeps the keyboard when the page passes a new list. */}
