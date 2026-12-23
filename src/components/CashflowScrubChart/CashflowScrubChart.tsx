@@ -477,6 +477,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // attribute feeds like any rule, so the defaults below stay
                 // visible to it.
                 data-series-id={series.id}
+                data-tone={series.tone}
                 points={drawnPoints(seg)}
                 // Defaults as PRESENTATION ATTRIBUTES rather than a rule in
                 // CashflowScrubChart.css — the same move already made for the
@@ -640,6 +641,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
             // The colour effect reads this line's stroke back through this
             // attribute, and gives it to the `lineLabel` caption.
             data-primary-line={PRIMARY_LABEL_ID}
+            data-tone={props.lineTone}
             points={drawnPoints(points)}
             // Presentation attributes, so `lineClass` wins on a plain single
             // class whatever the stylesheet order — see the series line above.

@@ -3451,6 +3451,31 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 460px;
   padding: 16px;
 }
+.context-line--medium {
+  --sui-chart-context-line: 1.25;
+}
+.context-line--thin {
+  --sui-chart-context-line: 1;
+}
+.context-line--hairline {
+  --sui-chart-context-line: 0.75;
+}
+.context-dash--shorter {
+  --sui-chart-context-dash: 4 3;
+}
+.context-dash--short {
+  --sui-chart-context-dash: 3 2;
+}
+.context-dash--tiny {
+  --sui-chart-context-dash: 2 2;
+}
+.cashflow-compare-card-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
 .cashflow-compare-card-demo--medium {
   width: 592px;
 }
