@@ -154,6 +154,13 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
       pluck("value"),
     );
 
+  /** The one segment that Tab reaches: the selected one, or the first one while
+   *  nothing that can be used is selected. */
+  const tabStop = () => {
+    const vals = enabledValues();
+    return vals.includes(local.value) ? local.value : vals[0];
+  };
+
   const resolveNext = (
     dir: 1 | -1 | "home" | "end",
     vals: string[],
@@ -233,7 +240,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
               aria-disabled={isDisabled(opt) ? "true" : undefined}
               aria-keyshortcuts={isRemovable(opt) ? "Delete" : undefined}
               disabled={isDisabled(opt)}
-              tabindex={!isDisabled(opt) && selected() ? 0 : -1}
+              tabindex={opt.value === tabStop() ? 0 : -1}
               class={segClasses(opt)}
               onClick={() => select(opt)}
               onKeyDown={onSegKeyDown}
