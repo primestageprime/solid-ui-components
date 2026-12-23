@@ -3407,6 +3407,14 @@ th:has(.tf-th-center) .hud-table__header-content {
   padding: 16px 0;
 }
 
+/* AssemblyTree showcase demo frame — scaffolded by npm run new:component. */
+.assembly-tree-demo {
+  padding: 16px;
+}
+.assembly-tree-demo[data-room="phone"] {
+  width: 390px;
+}
+
 /* OutcomeCards showcase demo frame — scaffolded by npm run new:component. */
 .outcome-cards-demo {
   padding: 16px;
