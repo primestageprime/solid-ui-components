@@ -28,6 +28,7 @@
 // ============================================
 
 import {
+  createUniqueId,
   type Component,
   For,
   Show,
@@ -89,7 +90,8 @@ import "./CashflowScrubChart.css";
 import { filter, join, map, pipe, some } from "../../fn";
 import { type LineAtDay, nearestLineAt } from "./lineAt";
 
-import { FOCUS_BAND_FILL, lineStrokeOf, type LineStroke } from "./lineTone";
+import { HatchPattern } from "../SvgMarks/HatchPattern";
+import { bandFillsOf, GAP_BELOW_COLOR, lineStrokeOf, type LineStroke } from "./lineTone";
 
 /** A series line's own default stroke (no tone). */
 const SERIES_STROKE: LineStroke = {
@@ -121,6 +123,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   // `"fill"` passes straight through to ScrubChart, which owns the measuring;
   // only the numeric path needs the local default.
   const chartHeight = () => props.chartHeight ?? 200;
+  const hatchId = `sui-cashflow-gap-${createUniqueId()}`;
   const cellWidth = () => props.cellWidth ?? 60;
   // Source for the PRIMARY balance line + its dots/markers. Defaults to the
   // ribbon `cells`; when `balanceLineCells` is supplied the line is DECOUPLED
@@ -523,6 +526,11 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         viewBox={`0 0 ${ctx.width} ${ctx.height}`}
         preserveAspectRatio="none"
       >
+        {some((s) => s.fill?.tone === "gap", fillSeries) && (
+          <defs>
+            <HatchPattern id={hatchId} color={GAP_BELOW_COLOR} />
+          </defs>
+        )}
         {/* Clip the plotted content (cone fills + balance lines) to the plot
             rect so a cone exceeding the line-based domain clips at the plot TOP
             rather than spilling over the axis labels. ScrubChart owns the rect
@@ -554,16 +562,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                     "sui-cashflow-scrub-chart__band",
                     `series:${s.id}`,
                   )}`}
-                  positiveFill={
-                    fill.tone === "focus"
-                      ? FOCUS_BAND_FILL
-                      : "var(--sui-cashflow-band-positive, rgba(0, 200, 120, 0.18))"
-                  }
-                  negativeFill={
-                    fill.tone === "focus"
-                      ? FOCUS_BAND_FILL
-                      : "var(--sui-cashflow-band-negative, rgba(230, 70, 70, 0.18))"
-                  }
+                  positiveFill={bandFillsOf(fill.tone, hatchId).positive}
+                  negativeFill={bandFillsOf(fill.tone, hatchId).negative}
                 />
               );
             }}
