@@ -1,1 +1,0 @@
-- **`DivisionCard`** draws its profit bar (`ProfitLossBar`) where a placeholder stood. The page now states `expenseCents` and `netCents`; `divisionBarOf` is gone. A division that is off keeps its name's size and its solid mark, because a hollow mark means a loss. `splitHint` replaces the hover words of the cost split.

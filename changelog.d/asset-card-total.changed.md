@@ -1,2 +1,0 @@
-- **`AssetCard`** shows the total the page gives it (`totalOf(quantity)`) and no longer multiplies price by quantity. Null shows "—". `formatExact` words the hover, and `quantityHint` replaces the dial's.
-- **`AssetDetails`** takes `terms={null}` when nothing is in use at the month, and then says nothing of payment. A term's field stays in place while the page rebuilds its terms. New hover words: `monthHint`, `usedByHint`, `acquisitionHint`.

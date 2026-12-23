@@ -2,6 +2,82 @@
 
 ## Unreleased
 
+## 0.300.0 — 2026-12-23
+
+### Added
+
+- **`ContractTypeCardRow`** and **`RemovedContractTypesCard`** — the row the contract type cards stand in, and the card that offers a removed type back.
+- `CashflowCompareCard` has a hover card: the day, then a swatch, a name and a balance
+  for each selected line. The card builds the rows from the records it draws the lines
+  from. A page passes no tooltip.
+- The hover card of `CashflowCompareCard` stays inside the chart with any number of
+  lines. When the rows do not fit, it keeps the line nearest the pointer and the lines
+  next to it. It ends with "and N more". It keeps one width while the pointer moves.
+- New variants: `WidthKeeperBox` and `NoWrapFigureSublabel`.
+- `CashflowCompareCard` writes the name of each level at the right edge of the chart:
+  "Cash goal", "Starting balance" and "Cash floor".
+- `CashflowCompareCard` draws two more levels: `goalCents` and `startingBalanceCents`,
+  beside `floorCents`. `CashflowLineTone` gains `"goal"` and `"opening"`.
+- A `ForecastLine` can carry its own `color`. The line and its swatch take it, and keep
+  the width and the dash that say what the line is. `CashflowScrubChart` takes the same
+  as `lineColor`, and as `color` on a balance series.
+- `CashflowCompareCard` names its lines by its width: with a leader from each line to its
+  name, with the names alone, or, on a narrow chart, in a panel under the chart while the
+  pointer is on it. The panel lists every line and takes the place of the hover card.
+- `CashflowScrubChart` takes `namesByWidth`. `renderReadout` gets the case as its second
+  argument (`LineNames`).
+- `CashflowCompareCard` takes `onLit`, and `OutcomeCards` takes `litId`: a pointer on a name
+  on the chart lights that scenario's card, and a faded card comes to full strength.
+- `EntityCard` takes `lit`.
+- `CashflowCompareCard`: a pointer on a name at the right edge lights its line and its
+  leader, and the others fade. A grey line takes its own color while it is lit.
+  `litId` does the same for a scenario whose card is under the pointer.
+- `CashflowScrubChart` takes `emphasizeByNameOnly` and `lineLitColor`, and a balance series
+  takes `litColor`.
+- `CashflowBalanceSeries.partOf` names the line a series belongs to. A range no longer
+  fades while the reader points at its own line.
+- A `ForecastLine` can carry `rangeCents`: a low and a high for each day. For
+  `{ kind: "one" }` the card draws it as a band round the line that leads, and the hover
+  card states it. The other kinds draw no range.
+- `CashflowScrubChart` takes `renderReadout`, which draws over the chart at all times in
+  place of the hover rule, dots and tooltip. It takes `gutterNames`, the names that the
+  right gutter keeps room for.
+- `CashflowCompareCard` compares any number of lines. `ComparedLines` gains `none` (every
+  line grey) and `many` (three or more, each in its color), and a pair can carry `others`.
+  `compareSelected` and `toggleSelected` make it from the selected ids. `all` is
+  deprecated and is drawn as `none`.
+- `CashflowCompareCard` reads the chart for the reader: the highest and the lowest line and
+  how far apart they are, the place of the one that is selected, or the gap of a pair. It
+  reads the last day, or the hovered one.
+- `OutcomeCards`: `place` can be `"selected"`, for one of any number of selected cards.
+  `placeAmong` gives each card its place, and the badges show only for a pair.
+- **`ProfitLossBar`** — one figure's profit or loss as a bar on $0: revenue above, expenses below, a named Profit or Loss slice, and the caller's mark at the net. Every theme states its colours (`--sui-pnl-*`).
+
+### Changed
+
+- **`AssetCard`** shows the total the page gives it (`totalOf(quantity)`) and no longer multiplies price by quantity. Null shows "—". `formatExact` words the hover, and `quantityHint` replaces the dial's.
+- **`AssetDetails`** takes `terms={null}` when nothing is in use at the month, and then says nothing of payment. A term's field stays in place while the page rebuilds its terms. New hover words: `monthHint`, `usedByHint`, `acquisitionHint`.
+- **`ContractTypeCard`** gives each of its `notes` a line of its own.
+- **`DivisionCard`** draws its profit bar (`ProfitLossBar`) where a placeholder stood. The page now states `expenseCents` and `netCents`; `divisionBarOf` is gone. A division that is off keeps its name's size and its solid mark, because a hollow mark means a loss. `splitHint` replaces the hover words of the cost split.
+- A chart line with the tone `context` is thinner and has shorter dashes in every theme: 1.25px,
+  dash 3, space 2 (before: 1.6px, and 5 4 or, in Material 3, 6 4). This changes every
+  `CashflowScrubChart`, `CashflowChartCard` and `CashflowCompareCard` that draws such a line.
+  The new token `--sui-chart-context-line` sets the thickness, as `--sui-chart-context-dash`
+  sets the dashes.
+- `CashflowCompareCard`: a line that is not selected is solid, 1px and at half strength, in
+  place of dashed. A dash now only means "compared with". Every selected line has an edge in
+  the card's background color, and a light shade runs from each day's lowest to its highest
+  unselected line.
+- `CashflowScrubChart` has the line tone `faint` (token `--sui-chart-faint-line`), `outlined` on
+  a series, `lineOutlined` and `spreadCents`.
+
+### Fixed
+
+- `CashflowScrubChart`: the hover rule takes the text colour of the theme. It was white
+  in every theme, so it did not show in Material 3 light.
+- `CashflowCompareCard`: a line with fewer balances than days stops on its last day.
+  The leading line fell to $0 there, and the gap was shaded down to it.
+
 ## 0.299.0 — 2026-12-23
 
 ### Added
