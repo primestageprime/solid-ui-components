@@ -8,4 +8,5 @@ export type {
   ManyLines,
   SomeLines,
 } from "./comparedLines";
+export type { DayMark } from "./dayMarks";
 export { compareSelected, toggleSelected } from "./selection";

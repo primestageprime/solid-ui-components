@@ -38,6 +38,8 @@ describe("CompareReadout", () => {
             }}
             selected={[]}
             unselected={[]}
+            levels={[]}
+            marks={[]}
             names="names"
           />
         )}

@@ -38,6 +38,26 @@
   fill: var(--sui-text-primary);
 }
 
+/* A day with a name, such as today. The name has no surface: it stands where no
+   line of the chart is. */
+.sui-readout__day-mark {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+}
+.sui-readout__day-name {
+  position: absolute;
+  white-space: nowrap;
+  color: var(--sui-text-secondary);
+  font-weight: 500;
+  transition: opacity 120ms ease;
+}
+.sui-readout__day-name[data-side="left"] {
+  transform: translateX(-100%);
+}
+.sui-readout__day-name--covered {
+  opacity: 0;
+}
+
 .sui-readout__label,
 .sui-readout__chip {
   position: absolute;

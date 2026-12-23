@@ -5,7 +5,8 @@
 // Owns ReadoutMarks.css.
 //
 // Draws a reading (`readout.ts`) over the chart: the vertical lines, the dots,
-// the dotted levels, the labels and the axis chips. It measures its labels and
+// the dotted levels, the labels and the axis chips. Under them it draws the days
+// that have a name (`dayMarks.ts`). It measures its labels and
 // the hover card, and `placeReadout.ts` places them, so none covers another.
 // ============================================
 import {
@@ -20,7 +21,8 @@ import {
 } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
-import { type PlotBox, placeCard, placeLabels } from "./placeReadout";
+import { MARK_GAP, type PlacedMark, boxesMeet } from "./dayMarks";
+import { type Box, type PlotBox, placeCard, placeLabels } from "./placeReadout";
 import { Placed } from "./Placed";
 import { crispMiddle } from "./crispLine";
 import type { Readout, ReadoutLabel, Span } from "./readout";
@@ -29,6 +31,8 @@ import "./ReadoutMarks.css";
 export interface ReadoutMarksProps {
   readout: Readout;
   plot: PlotBox;
+  /** The days that have a name, such as today. */
+  marks?: readonly PlacedMark[];
   /** The hover card, or undefined for none. */
   card?: JSX.Element;
 }
@@ -44,8 +48,8 @@ const crispSpan = (x: number): number =>
 /** The line down to the day chip starts at the same edge as the span above. */
 const crispDrop = (x: number): number =>
   crispSpan(x) - (SPAN_WIDTH - RULE_WIDTH) / 2;
-const crispRule = (y: number): number =>
-  crispMiddle(y, RULE_WIDTH, window.devicePixelRatio);
+const crispRule = (at: number): number =>
+  crispMiddle(at, RULE_WIDTH, window.devicePixelRatio);
 
 export function ReadoutMarks(props: ReadoutMarksProps) {
   let labelsEl: HTMLDivElement | undefined;
@@ -94,6 +98,11 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       props.plot,
     );
   });
+  const cardBox = createMemo((): Box | null =>
+    cardSize().width > 0
+      ? { ...cardSize(), left: card().left, top: props.plot.top }
+      : null,
+  );
   const placed = createMemo(() => {
     const hovered = props.readout.day !== null;
     // On a hovered day the labels keep clear of the card. With no card they go
@@ -108,11 +117,16 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       sided,
       widthsBySpan(),
       props.plot,
-      cardSize().width > 0
-        ? { ...cardSize(), left: card().left, top: props.plot.top }
-        : null,
+      cardBox(),
+      map((mark: PlacedMark) => mark.box, props.marks ?? []),
     );
   });
+  /** Whether the hover card is over a day's name. The name then fades, so that no
+   *  part of it stands out past the card. */
+  const isCovered = (mark: PlacedMark): boolean => {
+    const box = cardBox();
+    return box !== null && boxesMeet(mark.box, box);
+  };
   /** The day chip's middle, held inside the chart. */
   const [chipWidth, setChipWidth] = createSignal(0);
   const chipX = (at: number) =>
@@ -133,6 +147,17 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
   return (
     <div class="sui-readout">
       <svg class="sui-readout__marks" aria-hidden="true">
+        <For each={props.marks}>
+          {(mark) => (
+            <line
+              class="sui-readout__day-mark"
+              x1={crispRule(mark.x)}
+              x2={crispRule(mark.x)}
+              y1={props.plot.top}
+              y2={props.plot.bottom}
+            />
+          )}
+        </For>
         <For each={props.readout.levels}>
           {(rule) => (
             <line
@@ -183,6 +208,19 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
           )}
         </For>
       </svg>
+      <For each={props.marks}>
+        {(mark) => (
+          <Placed
+            class="sui-readout__day-name"
+            classList={{ "sui-readout__day-name--covered": isCovered(mark) }}
+            data-side={mark.side}
+            x={mark.side === "right" ? mark.box.left : mark.x - MARK_GAP}
+            y={mark.box.top}
+          >
+            {mark.label}
+          </Placed>
+        )}
+      </For>
       <div ref={labelsEl}>
         <For each={labels()}>
           {(label, i) => (
