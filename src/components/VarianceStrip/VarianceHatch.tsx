@@ -1,5 +1,13 @@
+// lastReviewedAt: 2026-12-23
+// lastReviewedBy: adlai.arnold
+// ============================================
+// VarianceHatch — Structural (Depth 1), internal to the library.
+// Tags: shows:mark, does:view, data:none, role:inline
+// Composes no library components. Its look is VarianceStrip.css's.
+//
 // The hatch of a cost bar, and which bars take it. The strip and its legend mark
 // (`VarianceMark`) both draw it from here.
+// ============================================
 import type { VarianceKind } from "./varianceStripGeometry";
 
 export const VarianceHatch = (props: { readonly id: string }) => (
