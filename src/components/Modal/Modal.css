@@ -83,6 +83,9 @@
 .sui-modal__title-group {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  /* The height of the ×, so a dialog without one has the same header. */
+  min-height: 32px;
   gap: 2px;
 }
 

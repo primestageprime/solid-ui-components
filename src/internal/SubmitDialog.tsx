@@ -71,8 +71,9 @@ export interface SubmitDialogProps {
   action: string;
   /** The word of the button that gives up. "Cancel" when absent. */
   cancel?: string;
-  /** Opens on that button, so an Enter too many sends nothing. */
-  opensOnCancel?: boolean;
+  /** A decision, not a form: it opens on that button, so an Enter too many sends
+   *  nothing, and it draws no ×, which says the same as the button. */
+  decision?: boolean;
   /** Why nothing can be sent yet. While it is there, the main button is off. */
   held: string | undefined;
   /** The id of the `SubmitReason`. */
@@ -113,6 +114,7 @@ export const SubmitDialog: Component<SubmitDialogProps> = (props) => {
     <Frame
       open
       onClose={close}
+      showClose={!props.decision}
       onSubmit={() => props.onSubmit()}
       title={props.title}
       subtitle={props.subtitle}
@@ -121,7 +123,7 @@ export const SubmitDialog: Component<SubmitDialogProps> = (props) => {
           {props.foot}
           <EndSpacedClusterRow data-touch-room="">
             <SmallGhostButton
-              data-autofocus-fallback={props.opensOnCancel ? "" : undefined}
+              data-autofocus-fallback={props.decision ? "" : undefined}
               disabled={props.submission.running()}
               onClick={close}
             >
