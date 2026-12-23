@@ -1650,13 +1650,13 @@ export const EndClusterRow: Component<RowDataProps> = createRow({
  *  stands next to the buttons. */
 export const DialogReasonBox: Component<StackDataProps> = createStack({
   justify: "end",
-  style: { "min-height": "2.5rem" },
+  style: { "min-height": "2.125rem" },
 });
 
 /** DialogNoteBox — two lines of small text held open for a note that follows the
  *  answer, so the note moves nothing when it wraps (`FormDialog`). */
 export const DialogNoteBox: Component<BoxDataProps> = createBox({
-  style: { "min-height": "2.5rem" },
+  style: { "min-height": "2.125rem" },
 });
 
 /** DialogFixRow — the buttons that end a wait, in a `DialogFootStack` over the

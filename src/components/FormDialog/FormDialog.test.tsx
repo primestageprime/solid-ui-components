@@ -131,7 +131,7 @@ describe("FormDialog", () => {
     fireEvent.keyDown(figure("Price"), { key: "Enter" });
     expect(document.activeElement).toBe(name());
     await vi.waitFor(() =>
-      expect(document.querySelector(".sui-sr-only[aria-live]")?.textContent).toBe("Name: fill this in."),
+      expect(document.querySelector('.sui-sr-only[aria-live="assertive"]')?.textContent).toBe("Name: fill this in."),
     );
     expect(onSubmit).not.toHaveBeenCalled();
   });
@@ -144,6 +144,8 @@ describe("FormDialog", () => {
     focus.mockReturnValue(true);
     fireEvent.focusOut(name(), { relatedTarget: figure("Price") });
     expect(says(name())).toBe("Fill this in.");
+    // It has no hint, so it holds no line for the words: only a screen reader gets them here.
+    expect(screen.getByText("Fill this in.").classList.contains("sui-sr-only")).toBe(true);
     expect(figure("Price").getAttribute("aria-invalid")).toBe("false");
   });
 

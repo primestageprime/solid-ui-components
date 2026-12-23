@@ -1,0 +1,1 @@
+- `FormDialog` is more compact: a field with no hint holds no empty line for an error, and the rows are 8px apart. Seven fields and a note now fit a window 844px high. An error on such a field still turns its frame red, is read aloud, and shows above the buttons.
