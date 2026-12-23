@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { THEMES } from "../src/themes/manifest";
-import { CHECKED_THEMES, boxChanges, changeText, chosen, exceptionFor, judgeClick, pickItems, shardOf, spread, themesFor } from "./visual-qa-rules.mjs";
+import { CHECKED_THEMES, boxChanges, changeText, chosen, exceptionFor, judgeClick, judgeDeleteMark, pickItems, shardOf, spread, themesFor } from "./visual-qa-rules.mjs";
 
 const box = (name: string, width: number, x = 0, item = true) => ({ name, item, x, y: 0, width, height: 20 });
 const shot = (state: string, boxes: unknown[], expanded: string | null = null) => ({ state, expanded, boxes });
@@ -36,6 +36,24 @@ describe("judgeClick", () => {
     const readout = (text: string, width: number) => box(text, width, 100, false);
     expect(judgeClick({ before: shot("a", [box("One", 40), readout("Payroll", 50)]), after: shot("b", [box("One", 40), readout("CapEx", 30)]) })).toEqual([]);
     expect(judgeClick({ before: shot("a", [box("One", 40), readout("Payroll", 50)]), after: shot("b", [box("One", 44), readout("CapEx", 30)]) })).toHaveLength(1);
+  });
+});
+
+describe("judgeDeleteMark", () => {
+  const good = { rest: 0.4, hover: 1, keyboard: 1, touch: 1 };
+
+  it("passes a button that is muted at rest and in full otherwise", () => {
+    expect(judgeDeleteMark(good)).toEqual([]);
+  });
+
+  it.each([
+    [{ rest: 0 }, "hidden until its row is hovered"],
+    [{ rest: 1 }, "not muted at rest"],
+    [{ hover: 0.4 }, "not in full when its row is hovered"],
+    [{ keyboard: 0.4 }, "not in full when the keyboard is in its row"],
+    [{ touch: 0.4 }, "not in full on a touch screen"],
+  ])("reports %o", (change, wrong) => {
+    expect(judgeDeleteMark({ ...good, ...change })).toEqual([wrong]);
   });
 });
 

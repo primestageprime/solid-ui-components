@@ -43,7 +43,30 @@ export function installProbe() {
 
   const selectables = (within) => [...within.querySelectorAll(SELECTABLE)].filter((el) => visible(face(el)));
 
+  const ROW = ".sui-delete-row, .hud-table__body > .hud-table__row";
+  /** How strong it looks beside the rest of its row (0 to 1). A row dimmed as a whole dims both, so that isn't counted. */
+  const strengthInRow = (el) => {
+    const row = el.closest(ROW);
+    let strength = 1;
+    for (let e = el; e && e !== row; e = e.parentElement) strength *= Number(getComputedStyle(e).opacity);
+    return visible(el) ? strength : 0;
+  };
+
   window.__visualQa = {
+    /** The delete buttons that belong to a row (src/internal/style/rowDelete.css). */
+    deleteMarks: () =>
+      [...root().querySelectorAll(".sui-delete-mark")]
+        .filter((el) => enabled(el) && el.closest(ROW))
+        .map((el) => ({ path: pathOf(el), row: pathOf(el.closest(ROW)), name: nameOf(el) })),
+    strength: (path) => {
+      const el = document.querySelector(path);
+      return el?.closest(ROW) ? strengthInRow(el) : null;
+    },
+    /** Puts the keyboard on an element, or takes it away with null. */
+    focus: (path) => {
+      if (path) document.querySelector(path)?.focus();
+      else document.activeElement?.blur();
+    },
     list: () =>
       selectables(root())
         .filter(enabled)

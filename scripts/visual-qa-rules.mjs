@@ -4,6 +4,9 @@
 // THE RULE (Adlai): selecting something must never change its size. So a click
 // that selects an item must leave the item and its siblings where they were and
 // as large as they were.
+//
+// THE RULE (Peter): a row's delete button is muted until its row is hovered.
+// Muted is never hidden, and a reader with no mouse sees it in full.
 // ============================================
 
 /** Movement below this is sub-pixel rounding, not a fault. */
@@ -46,6 +49,25 @@ export const judgeClick = ({ before, after }) => {
   const readoutChanged = before.boxes.some((b, i) => b && !b.item && after.boxes[i] && after.boxes[i].name !== b.name);
   const judged = readoutChanged ? before.boxes.map((b) => (b?.item ? b : null)) : before.boxes;
   return boxChanges(judged, after.boxes);
+};
+
+/** At most this many delete buttons of one showcase are looked at. */
+export const MAX_DELETE_MARKS = 3;
+
+/**
+ * What is wrong with a row's delete button, given how strong it looks (0 to 1)
+ * with nothing on the row, under the pointer, with the keyboard in the row, and
+ * on a screen that has no hover. `null` means it was gone by then. Pure.
+ */
+export const judgeDeleteMark = ({ rest, hover, keyboard, touch }) => {
+  const full = (strength) => strength === null || strength > 0.99;
+  return [
+    rest === 0 && "hidden until its row is hovered",
+    rest !== null && full(rest) && "not muted at rest",
+    !full(hover) && "not in full when its row is hovered",
+    !full(keyboard) && "not in full when the keyboard is in its row",
+    !full(touch) && "not in full on a touch screen",
+  ].filter(Boolean);
 };
 
 /** `max` entries spread evenly over a list, first and last included. Pure. */
