@@ -6,6 +6,7 @@ import {
 	type ContractTypeRanges,
 	contractDialPriorOf,
 	NewContractTypeCard,
+	RemovedContractTypesCard,
 } from "./index";
 
 // Kobalte's Slider measures its track through ResizeObserver; jsdom lacks it.
@@ -130,5 +131,23 @@ describe("contractDialPriorOf", () => {
 		expect(contractDialPriorOf(5, 9, false)).toBe(5);
 		expect(contractDialPriorOf(null, 9, true)).toBeNull();
 		expect(contractDialPriorOf(null, 9, false)).toBe(9);
+	});
+});
+
+describe("ContractTypeCard's notes", () => {
+	it("gives each note a line of its own", () => {
+		const { getByText } = card({ notes: ["Forecast defaults: split 30/70", "This line adds nothing."] });
+		expect(getByText("Forecast defaults: split 30/70")).not.toBe(getByText("This line adds nothing."));
+	});
+});
+
+describe("RemovedContractTypesCard", () => {
+	it("offers each removed type back by its id", () => {
+		const onPutBack = vi.fn();
+		const { getByText } = render(() => (
+			<RemovedContractTypesCard types={[{ id: "deck", name: "Decks" }]} onPutBack={onPutBack} />
+		));
+		fireEvent.click(getByText("Put back Decks"));
+		expect(onPutBack).toHaveBeenCalledWith("deck");
 	});
 });
