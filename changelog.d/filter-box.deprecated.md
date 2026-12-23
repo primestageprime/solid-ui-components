@@ -1,1 +1,0 @@
-- `FilterBar`: use `FilterBox`. `FilterBar` still works, unchanged.

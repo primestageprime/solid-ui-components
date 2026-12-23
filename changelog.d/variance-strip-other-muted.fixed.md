@@ -1,1 +1,0 @@
-- `VarianceStrip`: an `other` bar is half as strong, so it differs from a revenue bar in Material 3 too.

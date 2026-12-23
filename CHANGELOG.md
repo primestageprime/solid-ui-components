@@ -2,6 +2,74 @@
 
 ## Unreleased
 
+## 0.301.0 — 2026-12-23
+
+### Added
+
+- `AssemblyTree` rows take an `only` action, first in the row: a filter button that
+  shows only what is in the row, in another part of the page. It is amber while it is
+  on. The buttons' column is 28px wider.
+- `TooltipIconButton` takes `pressed`, for a button that stays on or off.
+- **`ChoiceStacks`**: a card for each group of choices, and a stack for a group with
+  many. A stack opens in place with a card for each choice. It has a `FilterBox` and a
+  "Sort by" `Picker`, and the page does the filtering and the sorting.
+- **`FilterBox`**: one box that filters by words and by tags. A press lists every
+  filter. Typing narrows the page, and offers the filters that the words name at the
+  right end of the box. It is as high as a `SearchInput` and a `Picker` beside it.
+- `CashflowCompareCard`: `startingBalanceName` names the starting balance line, such as
+  "Current balance". The default is "Starting balance".
+- `CashflowCompareCard`: `dayMarks` (`{ date, label }`, type `DayMark`) draws a thin upright
+  line with its name on a day, such as "Today" or "Forecast made". The name keeps clear of
+  the lines, of the plot's edges and of the reading's labels.
+- `CashflowCompareCard`: `dayRows` (`DayRow[]`) adds rows to the hover card on some days, such as a
+  difference and its reason.
+- `CashflowCompareCard`: `differences` (`DayDifferences`) draws a strip under the chart with a
+  bar for each day's difference and a legend. The strip has the chart's own days, and a
+  pointer on either one reads the day on both.
+- `VarianceStrip`: `litX` lights one bar.
+- `createPlotLock`: `fullScreen: "together"` keeps the charts of one card in line in full screen.
+- `ScrubChart`: the render context has `liveReadoutIndex`, the cell under the pointer or the day
+  that another chart on the plot lock hovers.
+- `CashflowCompareCard`: the days on which two or more selected lines have the same cash are one line in blocks of their colors. Pointing at a name shows that line whole.
+- `CashflowScrubChart`: `sharedRuns` (`CashflowSharedRun[]`) draws such a stretch.
+- `CashflowCompareCard`: a balance in `ForecastLine.balancesCents` can be `null`, for a day
+  without one, such as each day before a forecast was made. The line is not drawn there,
+  and the y-axis, the readings, the gap and the hover card leave the day out. Where one
+  line of a pair has no balance, the pointer reads the other one alone.
+- `CashflowScrubChart`: a `null` in `balanceLineCells` breaks the chart's own line.
+
+### Changed
+
+- `CashflowScrubChart`, `CashflowCompareCard`: the goal, the starting balance and the cash
+  floor (tones `goal`, `opening`, `floor`) all have one look: 1px with 4-3 dashes. The
+  color and the name tell them apart.
+
+### Deprecated
+
+- `ChoiceCards`: use `ChoiceStacks`. `ChoiceCards` still works, unchanged. `ItemAction`
+  and `ItemRemove` are not deprecated.
+- `FilterBar`: use `FilterBox`. `FilterBar` still works, unchanged.
+
+### Fixed
+
+- `CashflowChartCard`, `CashflowCompareCard`: the fitted y-axis goes 4% past the highest line, so that
+  line no longer touches the top edge.
+- `ChartFrame`, `StackedChartFrame`: a title of words stays on one line. In a narrow card it ends in
+  an ellipsis, with the full title in a tooltip, and it no longer covers the chart.
+- **`PairedMutationSliders`**: in a card that is too short, the unit under each
+  slider no longer runs into the summary line. The pair keeps the height of its
+  content, and the card scrolls. The new `FloorStretchRow` in `Layout` does this.
+- **`AssemblyTree`**: a row keeps room only for the buttons it has, so its name
+  gets the rest of the line. A date in a name never breaks over two lines.
+- `CashflowCompareCard`: the amount labels keep off the lines, at rest and on a hovered day. A label
+  goes to the nearest free place, and it stays near there while the pointer moves.
+- `CashflowCompareCard`: in a pair, the dashed line's edge is under the solid line and no longer hides
+  it where the two nearly touch.
+- `ScrubChart`: the two axis lines are under the plot, in the layer of the gridlines, so a
+  data line that lies on an axis shows on top of it. `CashflowScrubChart` draws a level at
+  its full thickness on the edge of the plot.
+- `VarianceStrip`: an `other` bar is half as strong, so it differs from a revenue bar in Material 3 too.
+
 ## 0.300.0 — 2026-12-23
 
 ### Added
