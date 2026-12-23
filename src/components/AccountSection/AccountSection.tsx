@@ -76,6 +76,9 @@ export interface AccountKind {
 }
 
 export interface AccountSectionProps {
+  /** The heading. "Account" when absent. A page with several accounts gives each
+   *  one its name. */
+  title?: string;
   /** The account on file, or null when the company has none. */
   account: HeldAccount | null;
   /** The kinds to pick from. A new account starts with the first. */
@@ -202,7 +205,7 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
 
   return (
     <SubmitForm onSubmit={() => void save()}>
-      <SettingsSection title="Account">
+      <SettingsSection title={props.title ?? "Account"}>
         <SettingRow label="Name">
           <NameInput
             placeholder="Account name"
