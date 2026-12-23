@@ -4,8 +4,8 @@
 // Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
 // composes curried Primitives only).
 //
-// A card for each forecast, side by side, in a row that fills the width and
-// wraps when it is full. Each card shows where its cash goes:
+// A card for each forecast, side by side in columns. A card is one column wide,
+// also when it is alone, and a full row wraps. Each card shows where its cash goes:
 //
 //   ┌────────────────────────────────────────┐
 //   │ ● Busy summer      [Primary] [Solvent] │
@@ -37,7 +37,7 @@ import {
   FlagLineRow,
   GrowBox,
   HugClusterRow,
-  LooseCardGrid,
+  LooseFillCardGrid,
   NarrowStack,
 } from "../Layout";
 import { TextLabel, WrapSublabel } from "../Text";
@@ -208,7 +208,7 @@ const OutcomeCard: Component<{
 export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
   const comparing = () => some((o: Outcome) => isHeld(o.place), props.outcomes);
   return (
-    <LooseCardGrid>
+    <LooseFillCardGrid>
       {/* By id, so a card keeps the keyboard when the page passes a new list. */}
       <EachById each={props.outcomes}>
         {(outcome) => (
@@ -233,6 +233,6 @@ export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
           </GrowBox>
         )}
       </EachById>
-    </LooseCardGrid>
+    </LooseFillCardGrid>
   );
 };
