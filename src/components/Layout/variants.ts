@@ -1762,17 +1762,26 @@ export const SettingControlRow: Component<RowDataProps> = createRow({
   style: { flex: "999 1 260px", "min-width": "0" },
 });
 
-// SettingsStack — the lines of a `SettingsSection`, 12px apart. It states the
-// body size, so a `CheckboxField`, which takes the size around it, reads like
-// the `SettingRow`s beside it.
+/** SettingFieldBox — a text field with a button directly after it, in the control
+ *  column of a `SettingRow`. The field takes 200px to 400px. Where it can't have
+ *  200px beside the button, the button goes under it. */
+export const SettingFieldBox: Component<BoxDataProps> = createBox({
+  style: { flex: "1 1 200px", "min-width": "0", "max-width": "400px" },
+});
+
+/** SettingsStack — the lines of a `SettingsSection`, 12px apart. It states the
+ *  body size, so a `CheckboxField`, which takes the size around it, reads like
+ *  the `SettingRow`s beside it. */
 export const SettingsStack: Component<StackDataProps> = createStack({
   gap: "md",
   style: { "font-size": "0.875rem" },
 });
-// SettingsPageStack — `SettingsSection`s one under the other, 24px apart: twice
-// the space between the lines inside one.
+/** SettingsPageStack — `SettingsSection`s one under the other, 24px apart: twice
+ *  the space between the lines inside one. It fills a narrow window. In a wide
+ *  one it stops at 900px, at the start edge, so a row's control stays near its
+ *  label and a divider or a card is no longer than the rows. */
 export const SettingsPageStack: Component<StackDataProps> = createStack({
-  style: { gap: "24px" },
+  style: { gap: "24px", width: "100%", "max-width": "900px" },
 });
 
 // ── PageStatus: a message in the middle of the region it is given ──────────

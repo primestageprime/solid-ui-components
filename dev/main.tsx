@@ -95,6 +95,7 @@ import { LegendShowcase } from "./showcases/legend";
 import { StatusLightShowcase } from "./showcases/status-light";
 import { DropdownShowcase } from "./showcases/dropdown";
 import { PopoverMenuShowcase } from "./showcases/popover-menu";
+import { NotificationOverDialogDemo } from "./showcases/notification-over-dialog";
 import { NotificationCenterShowcase } from "./showcases/notification-center";
 import { ProgressCheckShowcase } from "./showcases/progress-check";
 import { SprintSelectorShowcase } from "./showcases/sprint-selector";
@@ -179,6 +180,7 @@ import { EntityCardShowcase } from "./showcases/entity-card";
 import { HeatStreamGridShowcase } from "./showcases/heatstream-grid";
 import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
 import { SettingsRowsShowcase } from "./showcases/settings-rows";
+import { SettingsFitShowcase } from "./showcases/settings-fit";
 import { CopyAndConfirmShowcase } from "./showcases/copy-and-confirm";
 import { ComposeDialogsShowcase } from "./showcases/compose-dialogs";
 import { SegmentFocusShowcase } from "./showcases/segment-focus";
@@ -800,6 +802,12 @@ const items: Item[] = [
     tags: ["depth:3", "feedback", "navigation"],
   },
   {
+    id: "notification-over-dialog",
+    label: "Notifications over a dialog",
+    component: NotificationOverDialogDemo,
+    tags: ["depth:3", "feedback", "navigation"],
+  },
+  {
     id: "progress-check",
     label: "ProgressCheck",
     component: ProgressCheckShowcase,
@@ -1214,6 +1222,12 @@ const items: Item[] = [
     label: "Settings section and rows",
     component: SettingsRowsShowcase,
     tags: ["depth:2", "form"],
+  },
+  {
+    id: "settings-fit",
+    label: "Settings page: numbers, a field with its button",
+    component: SettingsFitShowcase,
+    tags: ["depth:3", "form"],
   },
   {
     id: "copy-and-confirm",

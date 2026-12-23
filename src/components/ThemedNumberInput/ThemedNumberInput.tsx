@@ -76,6 +76,12 @@ interface ThemedNumberInputOwnProps {
    * `CountInput…` / `CurrencyInput…` variants rather than passing this.
    */
   maxValue?: number;
+  /**
+   * The range the field is SIZED for, when nothing limits what is typed. A
+   * caller that answers a value out of range in words uses it: `maxValue` and
+   * `max` would change the typed value instead.
+   */
+  fit?: { readonly min?: number; readonly max: number };
   /** Increment/decrement step (default `1`) — forwarded as kobalte's `step`. */
   step?: number;
   /**
@@ -196,6 +202,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     "min",
     "max",
     "maxValue",
+    "fit",
     "step",
     "stepFor",
     "stepper",
@@ -450,19 +457,25 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
   });
 
   // `maxValue` sizes in ch, so the root carries the input's font size.
-  const fitted = () => local.maxValue !== undefined;
+  const fit = () =>
+    local.fit ??
+    (local.maxValue === undefined
+      ? undefined
+      : { max: local.maxValue, min: local.min });
+  const fitted = () => fit() !== undefined;
   const sides = () => local.stepper === "sides";
   const rootClass = () =>
     `sui-number-input sui-number-input--${local.size ?? DEFAULT_SIZE}${fitted() ? " sui-number-input--fit" : ""}${sides() ? " sui-number-input--sides" : ""}${local.look === "headcount" ? " sui-number-input--headcount" : ""}`;
-  const maxWidth = (): string =>
-    fitted()
-      ? tightNumberWidth({
-          max: local.maxValue as number,
-          min: local.min,
+  const maxWidth = (): string => {
+    const range = fit();
+    return range === undefined
+      ? `${widthRem()}rem`
+      : tightNumberWidth({
+          ...range,
           step: step(),
           formatOptions: (rest as KobalteNumberFieldRootProps).formatOptions,
-        })
-      : `${widthRem()}rem`;
+        });
+  };
 
   return (
     <KobalteNumberField

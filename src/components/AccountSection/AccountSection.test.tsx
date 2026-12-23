@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SubmitOutcome } from "../../internal/submission";
+import { Modal } from "../Modal";
 import { AccountSection, type AccountSectionProps, type HeldAccount } from "./AccountSection";
 
 const KINDS = [
@@ -36,7 +37,8 @@ const draw = (start: HeldAccount | null, more: Partial<AccountSectionProps> = {}
 const field = () => screen.getByRole<HTMLInputElement>("textbox", { name: "Name" });
 const button = (name: string) => screen.getByRole<HTMLButtonElement>("button", { name });
 const radio = (name: string) => screen.getByRole("radio", { name });
-const news = () => screen.getByRole("status").textContent;
+/** The section itself holds a focus that has lost its button. */
+const section = () => screen.getByRole("group", { name: "Account" });
 const type = (value: string) => fireEvent.input(field(), { target: { value } });
 const enter = () => fireEvent.keyDown(field(), { key: "Enter" });
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -67,12 +69,13 @@ describe("AccountSection", () => {
     enter();
     await settle();
     expect(onSave).toHaveBeenCalledExactlyOnceWith({ name: "Harbor Checking", kind: "cash" });
-    expect(news()).toBe("Saved.");
+    expect(screen.queryByText(/saved/i)).toBeNull();
     expect(button("Save").disabled).toBe(true);
     fireEvent.click(radio("Card"));
-    expect(news()).toBe("");
+    button("Save").focus();
     fireEvent.click(button("Save"));
     await settle();
+    expect(document.activeElement).toBe(section());
     expect(onSave).toHaveBeenLastCalledWith({ name: "Harbor Checking", kind: "card" });
   });
 
@@ -92,11 +95,11 @@ describe("AccountSection", () => {
     type("");
     fireEvent.click(radio("Card"));
     expect(button("Save").disabled).toBe(true);
+    button("Cancel").focus();
     fireEvent.click(button("Cancel"));
+    expect(document.activeElement).toBe(section());
     expect(field().value).toBe("Harbor");
     expect(radio("Cash").getAttribute("aria-checked")).toBe("true");
-    expect(news()).toBe("Changes dropped.");
-    expect(document.activeElement?.textContent).toBe("Changes dropped.");
     type("Till");
     enter();
     await settle();
@@ -133,7 +136,7 @@ describe("AccountSection", () => {
     await settle();
     setAccount(added);
     expect(onSave).toHaveBeenCalledExactlyOnceWith({ name: "Till", kind: "cash" });
-    expect(news()).toBe("Added.");
+    expect(screen.queryByText(/added\./i)).toBeNull();
     expect(field().value).toBe("Till");
     expect(button("Save").disabled).toBe(true);
     setAccount({ ...added, name: "Till 2" });
@@ -174,10 +177,25 @@ describe("AccountSection", () => {
     setAccount(null);
     await settle();
     expect(field().value).toBe("");
-    expect(news()).toBe("Deleted Harbor.");
+    expect(screen.queryByText(/deleted/i)).toBeNull();
+    expect(document.activeElement).toBe(section());
     expect(button("Add").disabled).toBe(true);
     setAccount(HARBOR);
     expect(out(button("Delete Harbor"))).toBe(false);
+  });
+
+  it("takes a new account when the row was gone before the answer", async () => {
+    const { setAccount } = draw(HARBOR, {
+      onDelete: async () => {
+        setAccount(null);
+        return DONE;
+      },
+    });
+    fireEvent.click(button("Delete Harbor"));
+    fireEvent.click(button("Delete Harbor now"));
+    await settle();
+    type("Till");
+    expect(button("Add").disabled).toBe(false);
   });
 
   it("says why a delete was refused, and goes back to the first step", async () => {
@@ -186,6 +204,27 @@ describe("AccountSection", () => {
     fireEvent.click(button("Delete Harbor now"));
     await settle();
     expect(screen.getByRole("alert").textContent).toBe("Scenario 14 uses it.");
+    expect(document.activeElement).toBe(button("Delete Harbor"));
+  });
+
+  it("takes its own heading", () => {
+    render(() => (
+      <AccountSection title="Harbor" account={HARBOR} kinds={KINDS} onSave={vi.fn()} onDelete={vi.fn()} />
+    ));
+    expect(screen.getByRole("group", { name: "Harbor" })).toBeTruthy();
+  });
+
+  it("keeps the account on Escape, and the dialog around it stays open", () => {
+    const onClose = vi.fn();
+    render(() => (
+      <Modal open onClose={onClose} title="Settings">
+        <AccountSection account={HARBOR} kinds={KINDS} onSave={vi.fn()} onDelete={vi.fn()} />
+      </Modal>
+    ));
+    fireEvent.click(button("Delete Harbor"));
+    expect(document.activeElement).toBe(button("Keep Harbor"));
+    fireEvent.keyDown(button("Keep Harbor"), { key: "Escape" });
+    expect(onClose).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(button("Delete Harbor"));
   });
 });

@@ -59,7 +59,19 @@ describe("BalanceEditRow", () => {
     await settle();
     expect(onSave).toHaveBeenCalledExactlyOnceWith({ cents, day: "2026-10-20" });
     expect(button("Save").disabled).toBe(true);
-    expect(screen.getByRole("status").textContent).toBe("Saved.");
+    expect(screen.queryByText(/saved/i)).toBeNull();
+  });
+
+  it("holds the focus of a button that goes off, under its own name", async () => {
+    draw();
+    type("50");
+    button("Save").focus();
+    fireEvent.click(button("Save"));
+    await settle();
+    const row = screen.getByRole("group", { name: "Starting balance" });
+    expect(document.activeElement).toBe(row);
+    amount().focus();
+    expect(row.hasAttribute("tabindex") || row.hasAttribute("role")).toBe(false);
   });
 
   it("saves the day alone, and neither a blank day nor a blank amount", async () => {

@@ -6,11 +6,12 @@
 //
 // CashflowChartCard for comparing forecasts. The page says WHAT is compared,
 // as data: every line alike, one line over the others, or a secondary against a
-// primary. The card decides each line's tone and shades the gap, so a page sets
-// no fill, no tone and no class. `comparedLines.ts` holds that rule.
+// primary. The card decides each line's tone, shades the gap and names what is
+// compared in its title, so a page sets no fill, no tone, no title and no class. `comparedLines.ts` holds that rule.
 //
 // It has no filmstrip: a day's own flow is not what is compared. The y-axis
-// fits again when other lines come onto the chart.
+// fits the lines and the floor, not zero, so the gap between two lines shows.
+// It fits again when other lines come onto the chart.
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
@@ -39,6 +40,7 @@ const ChartWithoutFilmstrip = createCashflowChartCard({
   cellWidth: 56,
   showGridlines: true,
   scrub: false,
+  zeroOnAxis: false,
   hover: true,
 });
 
@@ -77,6 +79,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   return (
     <ChartWithoutFilmstrip
       lower={lower()}
+      subject={drawn().subject}
       datasetId={drawn().key}
       cells={cells()}
       balanceSeries={series()}

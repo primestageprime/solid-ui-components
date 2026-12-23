@@ -1,0 +1,2 @@
+- **Breaking:** `ManagedListSection` no longer takes `class` and `style`. It draws as a `SettingsSection`, with the same heading as the rest of a settings page.
+- `SettingsPageStack` stops at 900px in a wide window. A narrow window is filled as before.

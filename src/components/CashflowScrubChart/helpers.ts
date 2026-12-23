@@ -239,11 +239,19 @@ export const drawnBalances = (lines: DrawnLines): number[] => {
   );
 };
 
-/** The y extent that fits every drawn line, zero included, in cents. Null
- *  when there are no cells: nothing is drawn, so nothing is fitted. */
-export const cashflowFitCents = (lines: DrawnLines): FitDomain | null => {
+/** The y extent that fits every drawn line, in cents, with zero in it unless
+ *  `withZero` is false. Lines that are all one flat level keep zero, so the
+ *  extent has a height. Null when there are no cells: nothing is drawn, so
+ *  nothing is fitted. */
+export const cashflowFitCents = (
+  lines: DrawnLines,
+  withZero = true,
+): FitDomain | null => {
   if (lines.cells.length === 0) return null;
-  const [min, max] = chartYDomain(drawnBalances(lines), {});
+  const drawn = drawnBalances(lines);
+  const [low, high] = extentOf(drawn);
+  const [min, max] =
+    withZero || low === high ? chartYDomain(drawn, {}) : [low, high];
   return { min, max };
 };
 
