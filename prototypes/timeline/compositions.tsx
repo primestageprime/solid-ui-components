@@ -13,7 +13,7 @@ import {
   DT,
   DTable,
   GroupedBucketQueue,
-  HighlightBody,
+  EmphasisBody,
   MutedBody,
   TopBarActions,
   QuickFilter,
@@ -31,7 +31,7 @@ import {
   TightClusterRow,
   TightStack,
   Toggle,
-  Tooltip,
+
   WrapRow,
 } from "../../src/index";
 import { dayText } from "../page-kit/dayText";
@@ -128,24 +128,30 @@ export const ItemsComposed: Component = () => {
     </ScrollFillColumn>
   );
 };
-
-/** item detail: the rule as a sentence whose clauses are HighlightBody in a
+/** item detail: the rule as a sentence of clauses (EmphasisBody, lit in the highlight tone),
+ *  effect and membership in a DTable (ScenarioBadge), and the fire
  *  Tooltip, effect and membership in a DTable (ScenarioBadge), and the fire
- *  dates in a BaseTable whose row click jumps the chart. The two-way hover
- *  link to day context is the part SUI lacks: the tooltip says what it would light. */
+ *  dates in a BaseTable whose row click jumps the chart. Hovering a clause
+ *  lights the day facts it reads, and a fact lights its clause (as in the app);
+ *  SUI has no part for that link yet, so it is composed here (gaps.ts). */
 export const DetailComposed: Component = () => {
   const item = () => ITEMS.find((i) => i.id === timeline().selected) ?? ITEMS[3]!;
   const rows = createMemo(() =>
     fireIndices(item()).map((k) => ({ id: String(k), date: dayText(CELLS[timeline().scenario][k]!.start), amount: money(item().amountCents) })),
-  );
+  undefined, { equals: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
   return (
     <ScrollFillColumn style={{ padding: "8px" }}>
       <TextLabel>{item().name}</TextLabel>
       <TextBody>
         Fires{" "}
-        <Tooltip content="Would light 'Day of month' / 'Weekday' in day context (two-way hover: missing in SUI)">
-          <HighlightBody>{item().rule.toLowerCase()}</HighlightBody>
-        </Tooltip>
+        <For each={item().clauses}>{(c, i) => (
+          <>
+            {i() > 0 ? " " : ""}
+            <span onPointerEnter={() => act.setHot(c.reads[0] ?? null)} onPointerLeave={() => act.setHot(null)}>
+              <EmphasisBody {...(c.reads.some((k) => k === timeline().hot) ? { tone: "highlight" as const } : {})}>{c.text}</EmphasisBody>
+            </span>
+          </>
+        )}</For>
         .
       </TextBody>
       <DTable>
