@@ -12,7 +12,7 @@ const choice = (
   name: string,
   effect: string,
   excludes: readonly string[] = [],
-  notes: readonly string[] = ["Typed in"],
+  notes: readonly string[] = [],
 ): DatedChoice => ({
   id,
   name,
@@ -31,12 +31,12 @@ export const CARDS: readonly DatedChoiceCard[] = [
       {
         start: on("2027-01-01"),
         choices: [
-          choice("alex-150", "$150,000 a year", "-$1.2K/mo", ["alex-160"], ["Payroll"]),
-          // Out of place: it is drawn beside the one that it excludes.
-          choice("alex-laptop", "New laptop", "-$2K once"),
-          choice("alex-160", "$160,000 a year", "-$2.1K/mo", [], ["Payroll"]),
+          choice("alex-150", "$150,000 a year", "-$1.2K/mo", ["alex-160"]),
+          // Out of place: the ones that exclude each other are drawn together.
           choice("alex-four", "Four days a week", "+$2.4K/mo", ["alex-three"]),
+          choice("alex-160", "$160,000 a year", "-$2.1K/mo"),
           choice("alex-three", "Three days a week", "+$4.8K/mo"),
+          choice("alex-laptop", "New laptop", "-$2K once"),
         ],
       },
       {
@@ -51,10 +51,11 @@ export const CARDS: readonly DatedChoiceCard[] = [
     starts: [
       {
         start: on("2027-03-01"),
+        // From several places, so each one says where it comes from.
         // The van excludes the courier and the rental. Those two go together.
         choices: [
-          choice("courier", "Courier for small orders", "-$400/mo"),
-          choice("rental", "Rent a truck for big orders", "-$900/mo"),
+          choice("courier", "Courier for small orders", "-$400/mo", [], ["Typed in"]),
+          choice("rental", "Rent a truck for big orders", "-$900/mo", [], ["Typed in"]),
           choice("van", "Buy a van for all orders", "-$38K once", ["courier", "rental"], ["Dealer", "from 2027-03-01"]),
         ],
       },

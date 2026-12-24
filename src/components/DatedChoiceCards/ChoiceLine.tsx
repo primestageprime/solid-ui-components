@@ -3,7 +3,7 @@
 // Tags: shows:text, shows:button, does:select, does:drag, data:scalar, role:row
 // Owns zero CSS files.
 //
-// One choice in DatedChoiceCards: its mark, its name, its quiet lines, and edit
+// One choice in DatedChoiceCards: its mark, its name, its quiet line, and edit
 // and delete at the end. The whole line is one toggle button. Edit and delete
 // stand on top of it, so a press on them, or between them, isn't a press on the
 // line. Private to DatedChoiceCards.
@@ -11,16 +11,16 @@
 import { type Component, Show } from "solid-js";
 import { join } from "../../fn";
 import { WholeDates } from "../../internal/WholeDates";
-import { CardSelectButton, createButton } from "../Button";
+import { createButton } from "../Button";
 import { createDivider } from "../Divider";
 import { TightClusterRow, createRow, createStack } from "../Layout";
 import { FlushCardSurface, createSurface } from "../Surface";
-import { NoWrapFigureSublabel, WrapSublabel, createText } from "../Text";
+import { WrapSublabel, createText } from "../Text";
 import { Tooltip } from "../Tooltip";
 import { RowDeleteButton, TooltipIconButton } from "../TooltipIconButton";
-import { ChoiceMark } from "./DatedChoiceCardsParts";
+import { ChoiceMark, EffectRoom } from "./DatedChoiceCardsParts";
 import type { ChoiceMarkShape } from "./rules";
-import type { ChoiceEffect, ChoiceTarget, DatedChoice } from "./types";
+import type { ChoiceTarget, DatedChoice } from "./types";
 
 /** It reaches past the heading on each side, so its padding takes no width from
  *  the name. */
@@ -43,7 +43,7 @@ const MarkAndName = createRow({
   gap: "xs",
   style: { flex: "1", "min-width": "0" },
 });
-/** The name over its quiet lines. */
+/** The name over its quiet line. */
 const ChoiceWords = createStack({ style: { flex: "1", "min-width": "0" } });
 const ChoiceName = createText({
   variant: "body",
@@ -61,27 +61,31 @@ const SegmentLine = createDivider({
   style: { margin: "0" },
 });
 
-/** The button of a line that can't be pressed now. It takes the pointer and the
+/** The button that covers a line. The surface has a row inside, so the corners
+ *  can't be inherited: they are the surface's 4px, less its border. */
+const COVER = {
+  position: "absolute",
+  inset: "0",
+  "z-index": "-1",
+  padding: "0",
+  "border-width": "0",
+  "border-radius": "3px",
+  "min-width": "0",
+} as const;
+const LineCover = createButton({
+  variant: "ghost",
+  size: "sm",
+  class: "sui-btn--cover",
+  style: COVER,
+});
+/** The one of a line that can't be pressed now. It takes the pointer and the
  *  keyboard, so its hint can be read, and it doesn't light up. */
 const ClosedCover = createButton({
   variant: "ghost",
   size: "sm",
   class: "sui-btn--cover",
-  style: {
-    position: "absolute",
-    inset: "0",
-    "z-index": "-1",
-    padding: "0",
-    "border-width": "0",
-    "border-radius": "inherit",
-    "min-width": "0",
-    background: "transparent",
-    cursor: "default",
-  },
+  style: { ...COVER, background: "transparent", cursor: "default" },
 });
-
-const effectWords = (effect: ChoiceEffect): string =>
-  effect.kind === "known" ? effect.text : "Working out…";
 
 const hintOf = (target: ChoiceTarget): string | undefined =>
   target.kind === "closed" ? target.hint : undefined;
@@ -102,6 +106,7 @@ export interface ChoiceLineProps {
 export const ChoiceLine: Component<ChoiceLineProps> = (props) => {
   const isIn = () =>
     props.target.kind === "open" && props.target.chosen.has(props.choice.id);
+  const notes = () => join(" · ", props.choice.notes ?? []);
   const pressWords = () =>
     props.replaces.length > 0
       ? `${props.words}. Replaces ${join(", ", props.replaces)}`
@@ -118,7 +123,7 @@ export const ChoiceLine: Component<ChoiceLineProps> = (props) => {
       <Show
         when={hintOf(props.target)}
         fallback={
-          <CardSelectButton
+          <LineCover
             aria-pressed={isIn()}
             aria-label={pressWords()}
             onClick={() => props.onPress()}
@@ -144,17 +149,18 @@ export const ChoiceLine: Component<ChoiceLineProps> = (props) => {
         <ChoiceMark shape={props.shape} filled={isIn()} />
         <ChoiceWords>
           <ChoiceName>{props.choice.name}</ChoiceName>
-          <Show when={props.choice.notes?.length}>
+          <Show when={notes() !== "" || props.choice.effect}>
             <WrapSublabel>
-              <WholeDates text={join(" · ", props.choice.notes ?? [])} />
+              <WholeDates text={notes()} />
+              <Show when={props.choice.effect}>
+                {(effect) => (
+                  <>
+                    {notes() === "" ? "" : " · "}
+                    <EffectRoom effect={effect()} />
+                  </>
+                )}
+              </Show>
             </WrapSublabel>
-          </Show>
-          <Show when={props.choice.effect}>
-            {(effect) => (
-              <NoWrapFigureSublabel>
-                {effectWords(effect())}
-              </NoWrapFigureSublabel>
-            )}
           </Show>
         </ChoiceWords>
       </MarkAndName>

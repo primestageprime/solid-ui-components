@@ -128,7 +128,9 @@ describe("DatedChoiceCards", () => {
     // The last two exclude each other from one card to another.
     expect(shapes).toEqual(["circle", "circle", "square", "circle", "circle"]);
     expect(screen.queryAllByRole("radio")).toHaveLength(0);
-    expect(container.querySelectorAll("input[type=checkbox], button button")).toHaveLength(0);
+    expect(
+      container.querySelectorAll("input[type=checkbox], button button"),
+    ).toHaveLength(0);
   });
 
   it("says what a press would replace, also on another card", () => {
@@ -250,9 +252,28 @@ describe("DatedChoiceCards", () => {
     });
     const { set, container } = draw({ cards: [card({ kind: "working out" })] });
     expect(container.textContent).toContain("Quote · from 2027-02-01");
-    screen.getByText("Working out…");
+    expect(container.textContent).toContain("2027-02-01 · Working out…");
     set({ cards: [card({ kind: "known", text: "-$5K/mo" })] });
-    screen.getByText("-$5K/mo");
+    expect(container.textContent).toContain("2027-02-01 · -$5K/mo");
+    // The width of the words stays with the figure.
+    expect(screen.getByText("-$5K/mo").dataset.waiting).toBe("Working out…");
+  });
+
+  it("has no quiet line for a choice with no note and no effect", () => {
+    const { container } = draw({
+      cards: [
+        {
+          ...OFFICE,
+          starts: [
+            { start: on("2027-02-01"), choices: [choice("x", "Paint it", {})] },
+          ],
+        },
+      ],
+    });
+    expect(screen.getByText("Paint it").parentElement?.childElementCount).toBe(
+      1,
+    );
+    expect(container.textContent).not.toContain("·");
   });
 
   it("lets a line be picked up only when the page gives it a drag", () => {

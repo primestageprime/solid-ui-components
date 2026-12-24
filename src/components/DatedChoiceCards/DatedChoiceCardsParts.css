@@ -1,6 +1,6 @@
 /* ============================================
    DatedChoiceCardsParts — Atomic (Depth 1)
-   The circle and the square in front of a choice.
+   The circle and the square in front of a choice, and the room for its effect.
    ============================================ */
 
 /* As high as the first line of the choice's name, so the mark stays on it when
@@ -49,4 +49,17 @@
   border: solid var(--sui-text-secondary);
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
+}
+
+/* The words that stand in for a figure keep their width, unseen, under it. */
+.sui-choice-effect {
+  display: inline-grid;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sui-choice-effect::after {
+  content: attr(data-waiting) / "";
+  height: 0;
+  visibility: hidden;
 }

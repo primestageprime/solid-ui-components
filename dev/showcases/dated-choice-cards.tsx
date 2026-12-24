@@ -163,7 +163,7 @@ export const DatedChoiceCardsShowcase: Component = () => {
         title="DatedChoiceCards"
         about="Press a choice to put it in the open plan, or drag it onto a plan. Press the open plan to close it. A circle excludes another choice. The van excludes the courier and the truck, which go together. Working from home excludes a desk on another card."
       >
-        <Panel cards={CARDS} start={["alex-150", "courier", "rental", "alex-desk"]} size={4} />
+        <Panel cards={CARDS} start={["alex-150", "alex-laptop", "courier", "rental", "alex-desk"]} size={4} />
       </Group>
       <Group title="No figure for a choice" about="The same cards without an effect.">
         <Panel cards={CARDS} start={["alex-160", "van"]} size={4} draw={withoutEffect} />
