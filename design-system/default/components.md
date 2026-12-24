@@ -1,8 +1,8 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 1015 exports in 270 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 1016 exports in 271 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 332 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 333 KB.
 
 - **AccountSection** - shows panel, field, money, button; does type, select, submit. `AccountSection`
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
@@ -71,6 +71,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **DataDisplay** - shows text, date, number, card, formula, table; does truncate, hover, view, animate. `EllipsisText`, `DateTimeRange`, `DigitRoller`, `MetricCard`, `ResultDisplay`, `ResultPanel`, `StatsTable`, `NumberWithUnits`
 - **DataList** - Compact key-value data table wrapper. `DTable`, `DTableWithHeader`, `DHeader`, `DH`, `DRow`, `DT`, `DD`, `Units`, `Badge`, `Val`, `SigFig`
 - **DateAxis** - shows axis, date, heatmap; does select, drag. `DateAxis`, `DailyDateAxis`
+- **DatedChoiceCards** - shows card, date, button; does select, filter, expand, drag. `DatedChoiceCards`
 - **DatePicker** - shows field, date, calendar; does pick. `DatePicker`
 - **DateRangePicker** - shows field, date, calendar; does pick. `DateRangePicker`
 - **DayOfMonthPicker** - shows field, date; does pick, multi-select. `DayOfMonthPicker`, `CompactDayOfMonthPicker`

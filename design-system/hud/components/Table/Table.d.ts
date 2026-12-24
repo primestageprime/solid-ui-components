@@ -248,7 +248,7 @@ export interface MoneyCellProps {
 export declare const MoneyCell: (props: MoneyCellProps) => ReactElement;
 
 export interface DurationCellProps {
-  unit?: "ms" | "s" | "m" | "h";
+  unit?: "h" | "m" | "s" | "ms";
   value: null | number;
   row?: unknown;
 }
