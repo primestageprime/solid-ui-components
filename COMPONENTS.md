@@ -3441,3 +3441,6 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## CenteredPage
 - **CenteredPage** — Composite (Depth 2). A page with one short job and no app bar: sign in, accept an invite, connect an account. `title`, an optional `sentence`, then the content, in one 440px column. The title stands at one height, so it does not move when the content changes. `<CenteredPage title="Connect QuickBooks" sentence="…">…</CenteredPage>`.
+
+## AnswerLine
+- **AnswerLine** — Composite (Depth 2). What came of the one thing a page does: `answer` is `{ kind: "busy" | "done" | "failed", words }` or `null`. One `role="status"` region that stays, so each answer is announced. Use it on a page with no notification bell. For a page that is not there, use `PageStatus`.
