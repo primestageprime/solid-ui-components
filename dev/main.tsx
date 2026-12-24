@@ -256,6 +256,7 @@ import { NavTabsShowcase } from "./showcases/nav-tabs";
 import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
 import { ProtoGapsShowcase } from "./showcases/proto-gaps";
 import { LayoutStructureShowcase } from "./showcases/layout-structure";
+import { PanelRegionGridShowcase } from "./showcases/panel-region-grid";
 import { DivisionCardShowcase } from "./showcases/division-card";
 import { ProfitLossBarShowcase } from "./showcases/profit-loss-bar";
 import { AssetCardShowcase } from "./showcases/asset-card";
@@ -1898,6 +1899,12 @@ const items: Item[] = [
     label: "Page structure (boxes)",
     component: LayoutStructureShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "panel-region-grid",
+    label: "PanelRegionGrid",
+    component: PanelRegionGridShowcase,
+    tags: ["depth:1"],
   },
   {
     id: "proto-gaps",
