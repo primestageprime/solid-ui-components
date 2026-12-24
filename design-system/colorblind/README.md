@@ -126,6 +126,9 @@ The generator leaves these out. It never invents a value.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-corner-scale`: value has no place in the token format.
+  - `--sui-cut-shape`: value has no place in the token format.
+  - `--sui-panel-cut`: value has no place in the token format.
+  - `--sui-tile-cut`: value has no place in the token format.
   - `--sui-panel-radius`: value has no place in the token format.
   - `--sui-tile-radius`: value has no place in the token format.
   - `--sui-tab-radius`: value has no place in the token format.

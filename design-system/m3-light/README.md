@@ -121,6 +121,9 @@ The generator leaves these out. It never invents a value.
 
 - **Theme variables the token format cannot hold.** `components/bundle.css` still declares each one:
   - `--sui-corner-scale`: value has no place in the token format.
+  - `--sui-cut-shape`: value has no place in the token format.
+  - `--sui-panel-cut`: value has no place in the token format.
+  - `--sui-tile-cut`: value has no place in the token format.
   - `--sui-header-bg`: value has no place in the token format.
   - `--sui-header-rule`: value has no place in the token format.
   - `--sui-subheader-rule`: value has no place in the token format.

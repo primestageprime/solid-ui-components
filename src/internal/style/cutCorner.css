@@ -111,7 +111,8 @@
     /* A card's change mark (Surface.css) is an outline, and an outline follows
        the cut. Here the mark is the clipped border, over an open group's strips. */
     .surface--radius-md:not(.surface--shadow, [style*="overflow"]):has(> .row > [data-change-mark="card"]) {
-      outline-color: transparent;
+      /* `none`, not a clear colour: an interactive card would fade to it. */
+      outline: none;
     }
     .surface--radius-md:not(.surface--shadow, [style*="overflow"]):has(
         > .row > [data-change-mark="card"]

@@ -4084,6 +4084,158 @@ a.status-badge--link:hover {
     display: none;
   }
 }
+/* ============================================
+   The cut corners of a panel, a card and a tile: ONE rule.
+   ============================================
+   A theme may cut the top left and bottom right corners (treatment.ts,
+   `--sui-cut-shape`; HUD). The straight edges stop at the cut, and NO line runs
+   along it, as on HUD's table (Adlai, 2026-12-24: "get rid of the border on the
+   corners, the corner cuts themselves").
+
+   The table clips itself. A panel or a card can't: a `clip-path` also clips what
+   opens inside it (Dropdown, MultiSelectFilter, FullscreenBox have no portal),
+   cuts its glow, and makes a stacking context that puts a menu under the next
+   card. So the host clips nothing:
+
+   | Part           | What draws it                                             |
+   |----------------|-----------------------------------------------------------|
+   | Fill and glow  | the host, with `corner-shape`                             |
+   | Border         | `::before`: the host's own border, square, clipped at the |
+   |                | table's two cuts. It holds no content.                    |
+   | Host's border  | a transparent border image hides it; its width stays      |
+
+   The `@container style()` block applies only in a theme that cuts, so another
+   theme gets no pseudo-element, no position and no clip. A browser without
+   `corner-shape` keeps the square corners and the whole border.
+
+   A host that clips or scrolls its content would clip its `::before` too. One
+   with an inline `overflow` is not cut: it keeps square corners and its own
+   border. One that clips in its CSS needs `overflow: clip` and
+   `overflow-clip-margin: border-box`, as FixedCard below. */
+@supports (corner-shape: bevel) {
+  @container style(--sui-cut-shape: bevel) {
+    /* Positioned at no specificity, so a host's own `position` wins. */
+    :where(
+      .surface--radius-md,
+      .surface--panel,
+      .sui-gauge-tiles,
+      .sui-metric-card,
+      .sui-placeholder
+    ):where(:not(.surface--shadow, [style*="overflow"])) {
+      position: relative;
+    }
+
+    /* A floating surface (a popover, a menu) is not a card. */
+    :is(
+        .surface--radius-md,
+        .surface--panel,
+        .sui-gauge-tiles,
+        .sui-metric-card,
+        .sui-placeholder
+      ):not(.surface--shadow, [style*="overflow"]) {
+      --sui-cut-start: var(--sui-panel-cut);
+      --sui-cut-end: var(--sui-panel-cut);
+      /* The table's two cuts (Table.css), at this host's sizes. The other edges
+         stand 1px outside the box: a clip does not snap to the pixels, so an edge
+         on the box would shave a line of a card that sits on a half pixel. */
+      --sui-cut-clip: polygon(
+        calc(var(--sui-cut-start) + 1px) -1px,
+        calc(100% + 1px) -1px,
+        calc(100% + 1px) calc(100% - var(--sui-cut-end) - 1px),
+        calc(100% - var(--sui-cut-end) - 1px) calc(100% + 1px),
+        -1px calc(100% + 1px),
+        -1px calc(var(--sui-cut-start) + 1px)
+      );
+      border-radius: var(--sui-cut-start) 0 var(--sui-cut-end);
+      corner-shape: var(--sui-cut-shape);
+      border-image-source: linear-gradient(transparent, transparent);
+    }
+
+    /* The small cut: a tile, and a card whose contents reach its edge. */
+    :is(
+        .sui-metric-card,
+        .sui-placeholder,
+        .surface--radius-md.surface--padding-none
+      ):not(.surface--shadow, [style*="overflow"]) {
+      --sui-cut-start: var(--sui-tile-cut);
+      --sui-cut-end: var(--sui-tile-cut);
+    }
+
+    /* An open tab hangs from this corner (TabTray): a cut would open a gap. */
+    .surface--radius-md[data-tab-at-corner]:not(.surface--shadow, [style*="overflow"]) {
+      --sui-cut-end: 0px;
+    }
+
+    :is(
+        .surface--radius-md,
+        .surface--panel,
+        .sui-gauge-tiles,
+        .sui-metric-card,
+        .sui-placeholder
+      ):not(.surface--shadow, [style*="overflow"])::before {
+      content: "";
+      position: absolute;
+      /* Over the host's 1px border. */
+      inset: -1px;
+      box-sizing: border-box;
+      border: inherit;
+      border-image: none;
+      clip-path: var(--sui-cut-clip);
+      pointer-events: none;
+    }
+    /* Surface's `edgeColor`: a 4px left border. */
+    .surface--edge:is(.surface--radius-md, .surface--panel):not(.surface--shadow, [style*="overflow"])::before {
+      left: -4px;
+    }
+
+    /* FixedCard clips its content at its padding, which is inside its border. */
+    .sui-fixed-card.surface--radius-md {
+      overflow: clip;
+      overflow-clip-margin: border-box;
+    }
+
+    /* A card's change mark (Surface.css) is an outline, and an outline follows
+       the cut. Here the mark is the clipped border, over an open group's strips. */
+    .surface--radius-md:not(.surface--shadow, [style*="overflow"]):has(> .row > [data-change-mark="card"]) {
+      /* `none`, not a clear colour: an interactive card would fade to it. */
+      outline: none;
+    }
+    .surface--radius-md:not(.surface--shadow, [style*="overflow"]):has(
+        > .row > [data-change-mark="card"]
+      )::before {
+      z-index: 2;
+      border: 2px solid var(--sui-change);
+    }
+
+    /* The card edge behind a closed group (Surface.css) is a shadow, and a shadow
+       follows the cut. Here it is a box 5px right and 5px up, clipped to the part
+       that shows past the card. */
+    .surface--radius-md:not(.surface--shadow, [style*="overflow"]):has(
+        > .row > [data-group-column="closed"]
+      ) {
+      box-shadow: none;
+    }
+    .surface--radius-md:not(.surface--shadow, [style*="overflow"]):has(
+        > .row > [data-group-column="closed"]
+      )::after {
+      content: "";
+      position: absolute;
+      inset: -6px -6px 4px 4px;
+      box-sizing: border-box;
+      border: 1px solid rgba(var(--sui-accent-rgb), 0.3);
+      background: var(--surface-bg, var(--sui-bg-secondary)) padding-box;
+      clip-path: polygon(
+        calc(var(--sui-cut-start) + 1px) -1px,
+        calc(100% + 1px) -1px,
+        calc(100% + 1px) calc(100% - var(--sui-cut-end) - 1px),
+        calc(100% - 5px) calc(100% - var(--sui-cut-end) + 5px),
+        calc(100% - 5px) 5px,
+        calc(var(--sui-cut-start) - 5px) 5px
+      );
+      pointer-events: none;
+    }
+  }
+}
 .surface {
   border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
   background: var(--surface-bg, var(--sui-bg-secondary, #0d1a2a));
@@ -4240,6 +4392,8 @@ a.status-badge--link:hover {
   inset: -1px;
   border: 1px solid rgba(var(--sui-accent-rgb), 0.7);
   border-radius: inherit;
+  /* No line along a cut corner (internal/style/cutCorner.css). */
+  clip-path: var(--sui-cut-clip, none);
   pointer-events: none;
 }
 
@@ -25331,6 +25485,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 /* ---- Treatment: how surfaces are drawn (src/themes/treatment.ts, LEGACY_TREATMENT) ---- */
 :root {
   --sui-corner-scale: 1;
+  --sui-cut-shape: initial;
+  --sui-panel-cut: initial;
+  --sui-tile-cut: initial;
   --sui-page-bg: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
   --sui-header-bg: var(--sui-bg-primary);
   --sui-header-rule: 1px;
