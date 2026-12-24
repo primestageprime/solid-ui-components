@@ -85,6 +85,8 @@ export interface ButtonProps
   /** Label casing: `theme` (default; the hud theme sets small caps) or `normal`, the label as written
    *  (a sketch's "Oldest", "Create"). Additive: no theme changes. */
   casing?: "theme" | "normal";
+  /** A label that is wider than its place goes on over more lines. Without it a label stays on one. */
+  wraps?: boolean;
   /**
    * The label content FILLS the button, left-aligned, instead of hugging its
    * own width: for a whole-row button whose child is a grid or a growing bar
@@ -109,6 +111,7 @@ export const Button: Component<ButtonProps> = (props) => {
     "active",
     "tone",
     "casing",
+    "wraps",
     "fill",
     "hit",
     "class",
@@ -145,6 +148,7 @@ export const Button: Component<ButtonProps> = (props) => {
     if (loading()) classList.push("sui-btn--loading");
     if (local.active) classList.push("sui-btn--active");
     if (local.casing === "normal") classList.push("sui-btn--normal-case");
+    if (local.wraps) classList.push("sui-btn--wraps");
     if (local.fill) classList.push("sui-btn--fill");
     if (local.hit) classList.push("sui-btn--hit");
     if (local.class) classList.push(local.class);
