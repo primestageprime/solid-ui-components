@@ -37,7 +37,7 @@ import {
 } from "../../src/index";
 import { dayText } from "../page-kit/dayText";
 import { BUCKETS, money } from "./model";
-import { createLinkedRule } from "../../src/draft";
+import { createLinkedRule } from "../../src/index";
 import { horizon, page, setHorizon } from "./sample";
 import type { FactKey, IsoDay, ItemDetail, ItemKind, ItemRow } from "./page";
 import { ReadView } from "./readView";

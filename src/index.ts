@@ -23,6 +23,7 @@ export * from "./components/SlotFillBar";
 export * from "./components/BatchBar";
 export * from "./components/ExtractionBoard";
 export * from "./components/Legend";
+export * from "./components/LinkedRule";
 export * from "./components/StatusLight";
 export * from "./components/Dot";
 export * from "./components/TruthIndicator";

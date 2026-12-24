@@ -9,7 +9,7 @@
   "styleRubricViolations": 0,
   "showcaseStyleRubricViolations": 0,
   "cssTypedProps": 10,
-  "componentsNeverRendered": 15,
+  "componentsNeverRendered": 17,
   "undocumentedExports": 76,
   "brokenDocImports": 0,
   "missingDepthHeaders": 0,
@@ -39,6 +39,11 @@
       "from": 44,
       "to": 45,
       "reason": "873c8e1d (#358) changed Dropdown from Atomic (Depth 1) to Composite (Depth 2) by composing Tooltip. Its 8 spans, 6 divs and 2 buttons are PRE-EXISTING markup that the depth change brought into the intrinsic rule's scope — no raw element was added. This PR touches no src/ file, so the rise is main's. Dropdown's raw markup is real adherence debt and needs its own refactor."
+    },
+    "componentsNeverRendered": {
+      "from": 15,
+      "to": 17,
+      "reason": "LinkedRule's two modules are mounted by LinkedRule.test.tsx through createLinkedRule's bound Rule and Facts; the scanner only sees PascalCase exports"
     }
   }
 }
