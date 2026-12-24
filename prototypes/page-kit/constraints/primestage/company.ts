@@ -191,3 +191,26 @@ export const datedChoiceCards = within(sui, "DatedChoiceCards", {
     }),
   },
 });
+
+/** Adlai picked the drawn version with the day beside each clause, 2026-12-24. */
+export const linkedRule = within(sui, "LinkedRule", {
+  adds: {
+    "why at a glance": says("Adlai", {
+      problem: "When something fires or doesn't, I need to see which part of its rule decided that, and what the day was.",
+      today: "Each part of the rule is marked met or not met, next to the day's own value.",
+      breaks: "I have to hover over each part to find the one that wasn't met.",
+      guessed: true,
+    }),
+    "both ways": says("Adlai", {
+      problem: "When the rule and the day are in two panels, I need to see which fact goes with which part.",
+      today: "Pointing at a part lights the facts it reads, and pointing at a fact lights its part. A tap or the keyboard does the same.",
+      breaks: "Pointing at a fact lights nothing in the rule.",
+      guessed: true,
+    }),
+    "no false link": says("Claude", {
+      problem: "When something looks linked, I expect pointing at it to do something.",
+      today: "Only words with another half are underlined.",
+      breaks: "The money out is underlined, and pointing at it does nothing.",
+    }),
+  },
+});

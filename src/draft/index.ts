@@ -13,4 +13,4 @@
 // When the part's page is settled (`prototypes/page-kit/settled.ts`), one
 // commit moves it to `src/components/` and exports it from the root barrel.
 // ============================================
-export {};
+export * from "./LinkedRule";
