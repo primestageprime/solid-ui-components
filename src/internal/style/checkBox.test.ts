@@ -1,12 +1,12 @@
 // @vitest-environment node
-// CheckboxCell's edge, corner and tap area, read from the CSS that ships. jsdom
-// loads no theme; the pictures show the result.
+// checkBox.css: the edge, corner, ring and tap area that every checkbox shares,
+// read from the CSS that ships. jsdom loads no theme; the pictures show the result.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const read = (rel: string) => readFileSync(join(__dirname, rel), "utf8");
-const css = read("statusCells.css");
+const css = read("checkBox.css");
 const token = (theme: string, name: string): string | undefined =>
   read(`../../themes/${theme}.css`).match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim();
 /** Follows `var(--x)` inside one theme file to the colour. */
@@ -28,7 +28,7 @@ const contrast = (a: string, b: string): number => {
 };
 const THEMES = ["default", "hud", "colorblind", "m3-light", "m3-dark"];
 
-describe("CheckboxCell's box", () => {
+describe("a checkbox's box", () => {
   it("draws the empty box's edge in the muted text tone", () => {
     expect(css).toContain("border: 1.5px solid var(--sui-text-muted)");
   });
@@ -56,8 +56,31 @@ describe("CheckboxCell's box", () => {
     expect(css).toMatch(/clip-path: var\(--sui-table-check-clip, polygon\(/);
   });
 
-  it("gives a finger the 44px tap area, and keeps the mark out of flow", () => {
-    expect(css).toMatch(/pointer: coarse[\s\S]*sui-value-checkbox::before[\s\S]*--sui-touch-target/);
-    expect(css).toMatch(/:checked \+ \.sui-value-checkbox__indicator::after \{\s*content: "";\s*position: absolute/);
+  it("gives a finger the 44px tap area, and a row that holds it", () => {
+    const touch = css.slice(css.indexOf("(pointer: coarse)"));
+    expect(touch).toMatch(/\.sui-checkbox__control > \.sui-checkbox__input,\s*:is\(\.sui-value-checkbox, \.hud-table__checkbox\)::before/);
+    expect(touch).toMatch(/__cell[\s\S]*:has\([\s\S]*height: var\(--sui-touch-target, 44px\)/);
+  });
+
+  it("keeps the mark out of flow and drawn at rest, so a check changes no size", () => {
+    expect(css).toMatch(/indicator\)::after \{\s*content: "";\s*position: absolute;[\s\S]*?opacity: 0;/);
+  });
+
+  it.each([
+    "components/Checkbox/Checkbox.tsx",
+    "components/Table/statusCells.tsx",
+    "components/Table/SelectableTable.tsx",
+  ])("%s loads it", (path) => {
+    expect(read(`../../${path}`)).toContain("internal/style/checkBox.css");
+  });
+
+  it.each([
+    "components/Checkbox/Checkbox.css",
+    "components/Table/statusCells.css",
+    "components/Table/Table.css",
+  ])("%s states only sizes for its box, no edge or corner of its own", (path) => {
+    const own = read(`../../${path}`).match(/\.(sui-checkbox__box|sui-value-checkbox__indicator|hud-table__checkbox-indicator)[^{]*\{[^}]*\}/g);
+    expect(own?.length).toBeGreaterThan(0);
+    expect(own?.join("\n")).not.toMatch(/border|clip-path|background|outline/);
   });
 });

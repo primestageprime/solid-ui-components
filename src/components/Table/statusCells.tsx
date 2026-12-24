@@ -5,6 +5,7 @@
  * owns its styling via the co-located CSS below. */
 import { type Component, Show } from "solid-js";
 import type { CellRendererProps } from "./cellStyle";
+import "../../internal/style/checkBox.css";
 import "./statusCells.css";
 import "./cellEmpty.css";
 

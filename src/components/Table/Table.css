@@ -461,74 +461,12 @@
   height: 0;
 }
 
+/* The rest of the look is the shared one (internal/style/checkBox.css). */
 .hud-table__checkbox-indicator {
+  --check-w: 4px;
+  --check-h: 8px;
   width: 16px;
   height: 16px;
-  border: 1.5px solid var(--sui-border);
-  background-color: var(--sui-bg-primary);
-  transition: all 0.15s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Small clip on corners */
-  border-radius: var(--sui-table-check-radius, 0);
-  clip-path: var(--sui-table-check-clip, polygon(
-    3px 0,
-    100% 0,
-    100% calc(100% - 3px),
-    calc(100% - 3px) 100%,
-    0 100%,
-    0 3px
-  ));
-}
-
-/* On the label: the indicator's own clip would cut the ring off. */
-.hud-table__checkbox:has(input:focus-visible) {
-  border-radius: var(--sui-table-check-radius, 0);
-  outline: 2px solid var(--sui-accent);
-  outline-offset: 2px;
-}
-
-/* Both marks are `position: absolute`. In flow, a mark gives the checkbox a
-   text baseline of its own, and a checked row becomes 2-3px shorter. The
-   indicator's flex centring still places them. */
-.hud-table__checkbox input:checked + .hud-table__checkbox-indicator {
-  background-color: var(--sui-accent);
-  border-color: var(--sui-accent);
-  box-shadow: var(--sui-table-glow, 0 0 8px var(--sui-accent));
-}
-
-.hud-table__checkbox input:checked + .hud-table__checkbox-indicator::after {
-  content: "";
-  position: absolute;
-  width: 4px;
-  height: 8px;
-  border: solid var(--sui-bg-deep);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg) translateY(-1px);
-}
-
-.hud-table__checkbox input:indeterminate + .hud-table__checkbox-indicator {
-  background-color: var(--sui-accent);
-  border-color: var(--sui-accent);
-  box-shadow: var(--sui-table-glow, 0 0 8px var(--sui-accent));
-}
-
-.hud-table__checkbox
-  input:indeterminate
-  + .hud-table__checkbox-indicator::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 2px;
-  background-color: var(--sui-bg-deep);
-  border: none;
-  transform: none;
-}
-
-.hud-table__checkbox:hover .hud-table__checkbox-indicator {
-  border-color: var(--sui-accent);
-  box-shadow: var(--sui-table-glow, 0 0 6px rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* Selected row */

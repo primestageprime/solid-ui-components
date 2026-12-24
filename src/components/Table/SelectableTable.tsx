@@ -18,6 +18,7 @@
 // ============================================
 import { splitProps, For, createMemo, Show, createEffect } from "solid-js";
 import { Dynamic } from "solid-js/web";
+import "../../internal/style/checkBox.css";
 import { clickableCursor } from "../../internal/style/clickable";
 import {
   type SelectableTableProps,

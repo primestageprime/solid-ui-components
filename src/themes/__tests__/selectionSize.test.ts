@@ -61,11 +61,6 @@ const stylesheets = (): string[] =>
     .sort();
 
 const DELIBERATE: readonly string[] = [
-  // A checkbox's tick: positioned inside a box of fixed size.
-  "components/Table/Table.css: .hud-table__checkbox input:checked + .hud-table__checkbox-indicator::after { border-width: 0 2px 2px 0 }",
-  "components/Table/Table.css: .hud-table__checkbox input:checked + .hud-table__checkbox-indicator::after { border: solid var(--sui-bg-deep) }",
-  "components/Table/statusCells.css: .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after { border-width: 0 2px 2px 0 }",
-  "components/Table/statusCells.css: .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after { border: solid var(--sui-bg-deep) }",
   // The tab has a fixed height, so its size holds. The open one rises to join its tray.
   "components/FolderTab/FolderTab.css: .sui-folder-tab--opens-up.sui-folder-tab--active { border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color) }",
   // Equal by arithmetic: a 3px border and 3px less padding.
