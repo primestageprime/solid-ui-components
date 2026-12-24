@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { CenteredPageShowcase } from "./showcases/centered-page";
 import { FilePickerButtonShowcase } from "./showcases/file-picker-button";
 import { SliderBesideShowcase } from "./showcases/slider-beside";
 import { NotedCardShowcase } from "./showcases/noted-card";
@@ -2065,6 +2066,12 @@ const items: Item[] = [
     id: "file-picker-button",
     label: "FilePickerButton",
     component: FilePickerButtonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "centered-page",
+    label: "CenteredPage",
+    component: CenteredPageShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

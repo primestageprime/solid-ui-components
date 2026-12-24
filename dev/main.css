@@ -3575,3 +3575,9 @@ th:has(.tf-th-center) .hud-table__header-content {
     min-height: 0;
   }
 }
+
+/* CenteredPage showcase demo frame — scaffolded by npm run new:component. */
+.centered-page-demo {
+  height: 560px;
+  border: 1px solid var(--sui-border);
+}
