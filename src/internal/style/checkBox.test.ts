@@ -62,6 +62,12 @@ describe("a checkbox's box", () => {
     expect(touch).toMatch(/__cell[\s\S]*:has\([\s\S]*height: var\(--sui-touch-target, 44px\)/);
   });
 
+  it("grows 4px outside a table, so no area covers the next checkbox of a list", () => {
+    expect(css).toContain("--grow-top: max(-1 * var(--sui-touch-top, 4px), var(--grow-y))");
+    expect(css).toContain("--grow-bottom: max(-1 * var(--sui-touch-bottom, 4px), var(--grow-y))");
+    expect(css).toMatch(/__header-cell\):has\([^{]*\{\s*--sui-touch-top: 100vh;\s*--sui-touch-bottom: 100vh;/);
+  });
+
   it("keeps the mark out of flow and drawn at rest, so a check changes no size", () => {
     expect(css).toMatch(/indicator\)::after \{\s*content: "";\s*position: absolute;[\s\S]*?opacity: 0;/);
   });

@@ -88,15 +88,19 @@ input:disabled
   outline-offset: 2px;
 }
 
-/* A finger's 44px, within the room that touchTarget.css states. In a Checkbox
-   the input itself takes the tap; the other two are labels. */
+/* A finger's area, within the room that touchTarget.css states. In a Checkbox
+   the input itself takes the tap; the other two are labels.
+
+   In a table the area is 44px high. Elsewhere it grows 4px up and down: the next
+   checkbox can be 8px away, in a list of fields or of groups, and an area must
+   not take that one's tap. There the label takes a tap too. */
 @media (pointer: coarse) {
   .sui-checkbox__control > .sui-checkbox__input,
   :is(.sui-value-checkbox, .hud-table__checkbox)::before {
     --grow-y: min(0px, calc((100% - var(--sui-touch-target, 44px)) / 2));
     --grow-x: min(0px, calc((100% - var(--sui-touch-target, 44px)) / 2));
-    --grow-top: max(-1 * var(--sui-touch-top, 100vh), var(--grow-y));
-    --grow-bottom: max(-1 * var(--sui-touch-bottom, 100vh), var(--grow-y));
+    --grow-top: max(-1 * var(--sui-touch-top, 4px), var(--grow-y));
+    --grow-bottom: max(-1 * var(--sui-touch-bottom, 4px), var(--grow-y));
     --grow-left: max(-1 * var(--sui-touch-left, 8px), var(--grow-x));
     --grow-right: max(-1 * var(--sui-touch-right, 8px), var(--grow-x));
     content: "";
