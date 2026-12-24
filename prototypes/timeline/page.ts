@@ -96,6 +96,8 @@ export interface ItemDetail {
   /** The other days it fires within the horizon. */
   readonly otherDays: readonly IsoDay[];
   readonly scenarioIds: readonly string[];
+  /** Where it is set; null where no screen sets it. */
+  readonly whereSet: WhereSet | null;
 }
 
 /** Everything the page reads. */
@@ -121,6 +123,18 @@ export interface TimelineSends {
   readonly selectItem: (id: string | null) => void;
   readonly setShowAll: (on: boolean) => void;
   readonly setQuery: (q: string) => void;
+  /** Leaves the page for the screen where the item is set. */
+  readonly openWhereSet: (to: WhereSet) => void;
+}
+
+/** Where an item is set (company constraint `links out`; Adlai 2026-12-24).
+ *  The screen must show that exact item in that scenario, saved or not. */
+export interface WhereSet {
+  readonly screen: "builder" | "configure" | "actuals";
+  /** The builder tab, for screen "builder". */
+  readonly tab: string | null;
+  readonly itemId: string;
+  readonly scenarioId: string;
 }
 
 export interface TimelinePage { readonly reads: TimelineReads; readonly sends: TimelineSends }
