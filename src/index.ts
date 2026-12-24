@@ -451,7 +451,11 @@ export {
 export type { ThemeId, ThemeEntry } from "./themes/manifest";
 // The treatment contract: how a theme draws its surfaces (treatment.ts). A tool
 // that writes a theme file (a consumer's theme tuner) states LEGACY_TREATMENT.
-export { LEGACY_TREATMENT, M3_TREATMENT, TREATMENT_TOKENS } from "./themes/treatment";
+export {
+  LEGACY_TREATMENT,
+  M3_TREATMENT,
+  TREATMENT_TOKENS,
+} from "./themes/treatment";
 export type { Treatment, TreatmentToken } from "./themes/treatment";
 // Page structure (2026-12-21): a page is PageShell › RegionGrid › side / main / aside.
 export * from "./components/RegionGrid";
@@ -480,3 +484,9 @@ export * from "./components/ColumnChart";
 export * from "./components/NotedCard";
 export * from "./components/SliderBeside";
 export * from "./components/FilePickerButton";
+export * from "./components/CenteredPage";
+export * from "./components/AnswerLine";
+export * from "./components/ArticlePage";
+export * from "./components/ReportPage";
+export * from "./components/ShareBarList";
+export * from "./components/ScenarioOutcomeRow";

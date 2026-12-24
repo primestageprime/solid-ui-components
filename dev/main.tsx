@@ -226,6 +226,12 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { ScenarioOutcomeRowShowcase } from "./showcases/scenario-outcome-row";
+import { ShareBarListShowcase } from "./showcases/share-bar-list";
+import { ReportPageShowcase } from "./showcases/report-page";
+import { ArticlePageShowcase } from "./showcases/article-page";
+import { AnswerLineShowcase } from "./showcases/answer-line";
+import { CenteredPageShowcase } from "./showcases/centered-page";
 import { FilePickerButtonShowcase } from "./showcases/file-picker-button";
 import { SliderBesideShowcase } from "./showcases/slider-beside";
 import { NotedCardShowcase } from "./showcases/noted-card";
@@ -2066,6 +2072,42 @@ const items: Item[] = [
     label: "FilePickerButton",
     component: FilePickerButtonShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "centered-page",
+    label: "CenteredPage",
+    component: CenteredPageShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "answer-line",
+    label: "AnswerLine",
+    component: AnswerLineShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "article-page",
+    label: "ArticlePage",
+    component: ArticlePageShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "report-page",
+    label: "ReportPage",
+    component: ReportPageShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "share-bar-list",
+    label: "ShareBarList",
+    component: ShareBarListShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "scenario-outcome-row",
+    label: "ScenarioOutcomeRow",
+    component: ScenarioOutcomeRowShowcase,
+    tags: ["depth:3"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

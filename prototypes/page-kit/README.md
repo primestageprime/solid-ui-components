@@ -30,6 +30,9 @@ the kit: a change here reaches every page at its next build.
   `primestage/` holds every PrimeStage constraint; pages import `VIEWS` from
   `primestage/index.ts`. `node constraints/overrides.mjs` prints every
   override. Both model files are drafts still under design.
+- `settled.ts`: `PageState` (`drafting`, or `settled` with who and on which day)
+  and `readyToRelease(state, gaps)`: a page goes to a SUI release and the app's
+  staging only when the developer has settled it and no gap is `only here`.
 - `gaps.tsx`: `Gap` (what the page does that SUI doesn't yet, where it
   belongs in SUI, and its state), `SuiGaps` to show a page's `gaps.ts`, and
   `readyToPort`: false while any entry is still `only here`. A page with no

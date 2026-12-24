@@ -17,20 +17,30 @@
 // The card grows to fill its parent on both axes. The parent must have a
 // definite height.
 // ============================================
-import { type Component, createMemo, mergeProps, splitProps } from "solid-js";
+import {
+  type Component,
+  Show,
+  createMemo,
+  mergeProps,
+  splitProps,
+} from "solid-js";
+import { findLast } from "../../fn";
 import { createCentsYAxis } from "../../hooks/createCentsYAxis";
 import {
+  type CashflowCell,
   type FixedAxisCashflowScrubChartDataProps,
   FixedAxisFramedCashflowScrubChart,
 } from "../CashflowScrubChart";
-import { cashflowFitCents } from "../CashflowScrubChart/helpers";
-import { YAxisLockDialog } from "../ChartFrame";
+import { cashflowFitCents, fmtBalanceDollars } from "../CashflowScrubChart/helpers";
+import { type ChartCollapse, YAxisLockDialog } from "../ChartFrame";
+import { minimizedSummary } from "../ScrubChart/helpers";
 import {
   StackedChartFrame,
   type StackedLower,
   type StackedSplit,
   type StackedWeights,
 } from "../StackedChartFrame";
+import { MutedBody } from "../Text";
 
 /** The chart props the card decides itself: the y-axis, the size, and the
  *  chart's own controls, which the card's header replaces. */
@@ -90,6 +100,9 @@ export type CashflowChartCardDataProps = Omit<
   split?: StackedSplit;
   /** The chart's and the second panel's shares of the height. Default 3 to 2. */
   weights?: StackedWeights;
+  /** The collapse chevron, for a card with no second panel. Collapsed, the header
+   *  shows the line's last balance and the dates. */
+  collapse?: ChartCollapse;
 };
 
 export type CashflowChartCardProps = CashflowChartCardOverrides &
@@ -103,12 +116,24 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
     "lower",
     "split",
     "weights",
+    "collapse",
     "zeroOnAxis",
   ]);
   // Held once: each read of the prop would build its panel again.
   const lower = createMemo(() => card.lower);
   const fitCents = createMemo(() => cashflowFitCents(chart, card.zeroOnAxis));
   const y = createCentsYAxis(fitCents, () => card.datasetId);
+  // On its own line under the title: beside the buttons it has no room on a phone.
+  const summary = createMemo((): string | undefined => {
+    if (card.lower !== undefined || card.collapse?.collapsed !== true) return;
+    const last = findLast(
+      (cell: CashflowCell | null): cell is CashflowCell => cell !== null,
+      chart.balanceLineCells ?? chart.cells,
+    );
+    return last
+      ? `${fmtBalanceDollars(last.balanceCents)} · ${minimizedSummary(chart.cells)}`
+      : undefined;
+  });
   return (
     <>
       <StackedChartFrame
@@ -116,6 +141,12 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
         lower={lower()}
         split={card.split}
         weights={card.weights}
+        collapse={card.collapse}
+        legend={
+          <Show when={summary()}>
+            {(line) => <MutedBody data-chart-summary="">{line()}</MutedBody>}
+          </Show>
+        }
         yAxis={{
           mode: y.axis.mode(),
           onModeChange: y.axis.setMode,

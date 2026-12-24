@@ -28,6 +28,12 @@ export const primestage = company("PrimeStage", {
     breaks: "A new page draws the balance over time with a second chart of its own.",
     guessed: true,
   }),
+  "links out": says("Adlai", {
+    problem: "When I click something that takes me to another screen, I need to land on exactly what I clicked.",
+    today: "Every link out of a page names the screen it opens and what that screen must be able to show, also when the thing isn't saved yet. Each page settles this with its other constraints, before any layout.",
+    breaks: "An option's arrow opens its builder on today instead of the option's own start day.",
+    guessed: true,
+  }),
   // Lists of things people can add to, change or delete from.
   "list label": says("Peter", {
     problem: "When I look at a page, I need to see what each list holds.",
@@ -67,7 +73,7 @@ export const primestage = company("PrimeStage", {
 /** Company rules that any part of a page can break, for `needsOf`. A part that
  *  has nothing to do with one can't break it, so it holds there by itself. */
 export const partRules = {
-  dates: "parts", "one chart per kind": "parts", "list label": "parts", "list add": "parts", "list add place": "parts",
+  dates: "parts", "one chart per kind": "parts", "links out": "parts", "list label": "parts", "list add": "parts", "list add place": "parts",
   "list delete": "parts", "list edit": "parts", "list without hover": "parts",
 } as const satisfies Partial<Record<keyof typeof primestage.holds, "parts">>;
 
@@ -182,6 +188,29 @@ export const datedChoiceCards = within(sui, "DatedChoiceCards", {
       today: "Each choice has its own edit and delete. A card with more than one choice has Delete all as well.",
       breaks: "A card with one choice has two delete buttons that do the same.",
       guessed: true,
+    }),
+  },
+});
+
+/** Adlai picked the drawn version with the day beside each clause, 2026-12-24. */
+export const linkedRule = within(sui, "LinkedRule", {
+  adds: {
+    "why at a glance": says("Adlai", {
+      problem: "When something fires or doesn't, I need to see which part of its rule decided that, and what the day was.",
+      today: "Each part of the rule is marked met or not met, next to the day's own value.",
+      breaks: "I have to hover over each part to find the one that wasn't met.",
+      guessed: true,
+    }),
+    "both ways": says("Adlai", {
+      problem: "When the rule and the day are in two panels, I need to see which fact goes with which part.",
+      today: "Pointing at a part lights the facts it reads, and pointing at a fact lights its part. A tap or the keyboard does the same.",
+      breaks: "Pointing at a fact lights nothing in the rule.",
+      guessed: true,
+    }),
+    "no false link": says("Claude", {
+      problem: "When something looks linked, I expect pointing at it to do something.",
+      today: "Only words with another half are underlined.",
+      breaks: "The money out is underlined, and pointing at it does nothing.",
     }),
   },
 });

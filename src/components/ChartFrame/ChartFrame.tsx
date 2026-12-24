@@ -68,17 +68,13 @@ import {
   type Component,
   type JSX,
   Show,
-  createEffect,
   createSignal,
   mergeProps,
-  on,
-  onCleanup,
 } from "solid-js";
-import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { IconOnlyButton } from "../Button";
 import { ButtonGroup } from "../ButtonGroup";
 import { FillFullscreenBox, FullscreenBox } from "../FullscreenBox";
-import { HEIGHT_REVEAL_MS, HeightReveal } from "../HeightReveal";
+import { HeightReveal } from "../HeightReveal";
 import { createIcon } from "../Icon";
 import {
   ClusterRow,
@@ -89,6 +85,7 @@ import {
 } from "../Layout";
 import { VerticalAxisTitle } from "../Text";
 import { ChartTitle } from "./ChartTitle";
+import { CONTENT_SIZED, CollapseButton, createContentSized } from "./collapse";
 import { ChartYAxisButton } from "./yAxisButton";
 import { type ChartYAxisMode, chartYAxisModeInfo } from "./yAxisModes";
 
@@ -167,12 +164,6 @@ const frameColumn = (height: ChartFrameProps["height"]) =>
     style: columnHeight(height),
   });
 
-/** The frame as tall as its content: the header alone when collapsed, the
- *  header plus the moving HeightReveal while a fill frame opens. Set on the
- *  box AND the column: a fill box's CSS gives both `flex: 1 1 0`, and a zero
- *  basis in a content-sized parent shrinks the frame below its header. */
-const CONTENT_SIZED: JSX.CSSProperties = { height: "auto", flex: "0 0 auto" };
-
 /** Rail + chart; takes what the header leaves. */
 const BodyRow = createRow({
   gap: "xs",
@@ -210,32 +201,9 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
     props.collapsible === true &&
     !fullscreen() &&
     (props.collapsed ?? ownedCollapsed());
-  // While a FILL frame moves, it sizes to its content, not to its parent:
-  // the header plus a HeightReveal that eases its row around the held chart.
-  // A `100%` height cannot follow a parent that eases to or from `auto` (it
-  // resolves to 0px), and a fill column eased from a `0px` flex basis. Both
-  // made the chart vanish at once and the empty frame roll up (thorcasting,
-  // 2026-10-16). So a close takes the content size at once, and an open keeps
-  // it until the reveal ends, then fills again. A stated-height column eases
-  // its own height, so it follows `collapsed` directly.
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const [contentSized, setContentSized] = createSignal(collapsed());
-  createEffect(
-    on(
-      collapsed,
-      (shut) => {
-        if (shut || props.height !== "fill" || reducedMotion()) {
-          setContentSized(shut);
-          return;
-        }
-        const timer = setTimeout(
-          () => setContentSized(false),
-          HEIGHT_REVEAL_MS,
-        );
-        onCleanup(() => clearTimeout(timer));
-      },
-      { defer: true },
-    ),
+  const contentSized = createContentSized(
+    collapsed,
+    () => props.height === "fill",
   );
   const setCollapsed = (next: boolean): void => {
     if (props.collapsed === undefined) setOwnedCollapsed(next);
@@ -256,7 +224,6 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
   };
   const fullscreenName = () =>
     fullscreen() ? "Exit full screen" : "Full screen";
-  const collapseName = () => (collapsed() ? "Expand chart" : "Collapse chart");
 
   const buttons = (): JSX.Element => (
     <ButtonGroup>
@@ -268,14 +235,7 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
         <ButtonIcon name={fullscreen() ? "fullscreen-exit" : "fullscreen"} />
       </IconOnlyButton>
       <Show when={props.collapsible}>
-        <IconOnlyButton
-          onClick={toggleCollapsed}
-          aria-expanded={!collapsed()}
-          aria-label={collapseName()}
-          title={collapseName()}
-        >
-          <ButtonIcon name="chevron-up" flipped={collapsed()} />
-        </IconOnlyButton>
+        <CollapseButton collapsed={collapsed()} onPress={toggleCollapsed} />
       </Show>
       <Show when={props.yAxisStrategy === "auto-grow-only"}>
         <IconOnlyButton

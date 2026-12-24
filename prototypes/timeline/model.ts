@@ -1,6 +1,7 @@
 // Sample data and pure derivations for the Timeline prototype. Sample only:
 // made-up companies, amounts and dates. Money is integer cents.
 import { type CashflowCell, dailyCells } from "../../src/index";
+import type { ItemKind } from "./page";
 
 export type ScenarioId = "baseline" | "hire";
 export interface Scenario { readonly id: ScenarioId; readonly label: string; readonly color: string }
@@ -42,6 +43,10 @@ export interface Item {
   readonly party: string;
   readonly scenarios: readonly ScenarioId[];
   readonly fires: Fires;
+  /** Line or open item, and the entry that made a line (page.ts ItemKind). */
+  readonly kind?: ItemKind;
+  /** The builder tab that sets it; null: Configure; absent for an open item. */
+  readonly tab?: string | null;
 }
 
 const BOTH: readonly ScenarioId[] = ["baseline", "hire"];
@@ -50,13 +55,14 @@ export const ITEMS: readonly Item[] = [
   { id: "globex", name: "Globex invoices", bucket: "revenue", rule: "Every Monday", clauses: [{ text: "every Monday", reads: ["weekday"] }], amountCents: 310_000, party: "Globex", scenarios: BOTH, fires: everyNDaysFrom("2027-01-04", 7) },
   { id: "initech", name: "Initech project", bucket: "revenue", rule: "On the 28th of every month", clauses: [{ text: "on the 28th", reads: ["dayOfMonth"] }, { text: "of every month", reads: [] }], amountCents: 950_000, party: "Initech", scenarios: BOTH, fires: dayOfMonth(28) },
   { id: "payroll", name: "Payroll", bucket: "payroll", rule: "Every other Friday", clauses: [{ text: "every other", reads: ["parity"] }, { text: "Friday", reads: ["weekday"] }], amountCents: -1_850_000, party: "Staff (6)", scenarios: BOTH, fires: everyNDaysFrom("2027-01-08", 14) },
-  { id: "hires", name: "New engineers", bucket: "payroll", rule: "Every other Friday from 2027-03-05", clauses: [{ text: "every other", reads: ["parity"] }, { text: "Friday", reads: ["weekday"] }, { text: "from 2027-03-05", reads: ["date"] }], amountCents: -900_000, party: "Staff (2)", scenarios: ["hire"], fires: (d) => d.getTime() >= Date.parse("2027-03-05T00:00:00Z") && everyNDaysFrom("2027-01-08", 14)(d) },
+  { id: "hires", name: "New engineers", bucket: "payroll", rule: "Every other Friday from 2027-03-05", clauses: [{ text: "every other", reads: ["parity"] }, { text: "Friday", reads: ["weekday"] }, { text: "from 2027-03-05", reads: ["date"] }], amountCents: -900_000, party: "Staff (2)", scenarios: ["hire"], fires: (d) => d.getTime() >= Date.parse("2027-03-05T00:00:00Z") && everyNDaysFrom("2027-01-08", 14)(d), kind: { kind: "line", from: { kind: "builder option", builder: "Payroll", label: "Hire 2 engineers from Mar 5" } }, tab: "payroll" },
   { id: "rent", name: "Office rent", bucket: "overhead", rule: "On the 1st of every month", clauses: [{ text: "on the 1st", reads: ["dayOfMonth"] }, { text: "of every month", reads: [] }], amountCents: -420_000, party: "Landlord LLC", scenarios: BOTH, fires: dayOfMonth(1) },
   { id: "software", name: "Software", bucket: "overhead", rule: "On the 5th of every month", clauses: [{ text: "on the 5th", reads: ["dayOfMonth"] }, { text: "of every month", reads: [] }], amountCents: -125_000, party: "SaaS vendors", scenarios: BOTH, fires: dayOfMonth(5) },
+  { id: "inv1042", name: "Initech invoice 1042", bucket: "revenue", rule: "Open receivable, due 2027-01-20", clauses: [], amountCents: 480_000, party: "Initech", scenarios: BOTH, fires: (d) => d.getTime() === Date.parse("2027-01-20T00:00:00Z"), kind: { kind: "open item" } },
   { id: "insurance", name: "Insurance", bucket: "overhead", rule: "Quarterly, on the 1st", clauses: [{ text: "quarterly", reads: ["date"] }, { text: "on the 1st", reads: ["dayOfMonth"] }], amountCents: -600_000, party: "Insurer", scenarios: BOTH, fires: quarterlyOn(1) },
 ];
 
-const START_CENTS = 12_000_000;
+export const START_CENTS = 12_000_000;
 const DAYS = dailyCells(new Date("2027-01-01T00:00:00Z"), new Date("2027-06-30T00:00:00Z"));
 
 export const itemsIn = (s: ScenarioId): readonly Item[] => ITEMS.filter((i) => i.scenarios.includes(s));

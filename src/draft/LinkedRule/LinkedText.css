@@ -1,0 +1,30 @@
+/* The cue is an underline that turns solid. Nothing here changes a size, so
+   nothing moves under the pointer. */
+.linked-text {
+  cursor: help;
+  border-radius: 2px;
+  text-decoration: underline dotted var(--sui-text-muted);
+  text-underline-offset: 3px;
+  transition: color 90ms linear;
+}
+.linked-text--lit {
+  color: var(--sui-accent);
+  text-decoration: underline solid var(--sui-accent);
+}
+.linked-text:focus {
+  outline: none;
+}
+.linked-text:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: 2px;
+}
+/* Two classes: a table row keeps its own background otherwise. */
+.cell-table tr.linked-row--lit {
+  /* biome-ignore lint/complexity/noImportantStyles: .cell-table tr sets its background with !important. */
+  background: color-mix(in srgb, var(--sui-accent) 16%, transparent) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .linked-text {
+    transition: none;
+  }
+}

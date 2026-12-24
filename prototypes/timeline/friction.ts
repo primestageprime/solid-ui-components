@@ -50,4 +50,8 @@ export const FRICTION: readonly Friction[] = [
     fix: "SUI: every public component declares its sizing per axis (grows / hugs). A hugging one is shrink-wrapped by its wrapper; a growing one must fill (a test renders it in a tall box and checks for no gap). CashflowScrubChart in a filling frame should default to chartHeight=\"fill\"." },
   { at: "15:08", step: "Candidates", edge: "SUI classes chartHeight as a data prop (not in CashflowScrubChartOverrides), so SUI's own curry factory can't lock it; the page had to pass it. The prototype's compositions still pass options too (Toggle size, BaseTable compact/hoverable, ScenarioGlyph shape/size, Icon size, inline padding styles).",
     fix: "SUI: move presentational props (sizes, density, fill) into each component's Overrides so a curried variant locks them; add the variants compositions need. A guard in the prototype: a slot may pass only data and on* props." },
+  { at: "2026-12-24 11:58", step: "Data model", edge: "First full run: the prototype read its sample store directly in every view, so drawing the hard states (and later the port) took a refactor onto a typed page model and a ReadView for pending and failed.",
+    fix: "Template: every page starts with page.ts (the typed model) and sample.ts (named states); views read only page(). The viewport bar picks the state (BpViewport states)." },
+  { at: "2026-12-24 11:56", step: "Data model", edge: "Checking the model against the app was not enough: whether items are lines or options, and what a moved company stores, was known only by the engine thread, and my first answer to Adlai was wrong.",
+    fix: "Skill step 1 item 7: ask the engine or server owner to confirm the model's kinds, not only the app's current page." },
 ];

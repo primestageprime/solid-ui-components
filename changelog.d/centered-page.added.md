@@ -1,0 +1,1 @@
+- `CenteredPage`: a page with one short job, such as sign in or connect an account. Its title stands at one height, so it does not move when the content changes.

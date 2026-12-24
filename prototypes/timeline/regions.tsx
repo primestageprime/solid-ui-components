@@ -1,15 +1,11 @@
 // The Timeline regions at level 2-3: direct candidates where SUI has one,
 // Stubs where it does not. Each reads the one prototype store.
 import { dayText } from "../page-kit/dayText";
-import { type Component, For, createMemo } from "solid-js";
+import { type Component, createMemo } from "solid-js";
 import {
   type CashflowChartMarker,
-  DD,
-  DRow,
-  DT,
-  DTable,
+  type CashflowCell,
   Picker,
-  TextBody,
   ScrollFillColumn,
 } from "../../src/index";
 import {
@@ -17,49 +13,65 @@ import {
   CELLS,
   ITEMS,
   SCENARIOS,
-  type ScenarioId,
-  type FactKey,
-  balance,
   fireIndices,
   firesOn,
   itemsIn,
   money,
-  rangeOf,
-  weekParity,
 } from "./model";
 import { act, timeline } from "./timelineStore";
+import { linked } from "./compositions";
+import { page } from "./sample";
+import type { DayCell, IsoDay, Read } from "./page";
+import { ReadView } from "./readView";
 import { Stub } from "./stub";
 import { CashflowChartCard } from "../../src/index";
 
 const cells = () => CELLS[timeline().scenario];
-const cell = () => cells()[timeline().day]!;
 const selectedItem = () => ITEMS.find((i) => i.id === timeline().selected) ?? null;
+
+const reads = () => page().reads;
+const sends = () => page().sends;
+const DAY_MS = 86_400_000;
+const toCell = (c: DayCell): CashflowCell => {
+  const start = new Date(`${c.day}T00:00:00Z`);
+  return { start, end: new Date(start.getTime() + DAY_MS), cashflowCents: c.netCents, balanceCents: c.balanceCents };
+};
+const readyOr = <T,>(r: Read<T>, none: T): T => (r.kind === "ready" ? r.value : none);
+const chosen = () => { const s = reads().selected; return s && s.kind === "ready" ? s.value : null; };
 
 /** Best pick: SUI's Picker, a colour dot per scenario. */
 export const ScenarioPicker: Component = () => (
   <Picker
     label="Scenario"
-    options={SCENARIOS.map((s) => ({ id: s.id, label: s.label, mark: { color: s.color } }))}
-    picked={timeline().scenario}
-    onPick={(id) => act.pickScenario(id as ScenarioId)}
+    options={reads().scenarios.map((s) => ({ id: s.id, label: s.name, mark: { color: s.color } }))}
+    picked={reads().scenarioId}
+    onPick={(id) => sends().pickScenario(id)}
   />
 );
 
-/** Direct candidate: CashflowScrubChart (cash line, scrub window, filmstrip, markers). */
+/** Direct candidate: CashflowChartCard (cash line, scrub window, filmstrip, markers). */
 export const TimelineChart: Component = () => {
+  const cells = createMemo(() => readyOr(reads().cells, []).map(toCell), undefined, { equals: (a, b) => a.length === b.length && a.every((c, i) => c.balanceCents === b[i]!.balanceCents) });
+  const days = () => readyOr(reads().cells, []).map((c) => c.day as string);
+  const dayIndex = () => { const d = readyOr(reads().day, null); return d ? days().indexOf(d.day) : 0; };
   const markers = createMemo<CashflowChartMarker[]>(() => {
-    const it = selectedItem();
-    return it ? fireIndices(it).map((index) => ({ index, variant: "rule", selected: index === timeline().day })) : [];
+    const it = chosen();
+    return it ? it.otherDays.map((d) => days().indexOf(d)).filter((k) => k >= 0).map((index) => ({ index, variant: "rule", selected: index === dayIndex() })) : [];
   });
+  const go = (i: number) => { const d = days()[i]; if (d) sends().focusDay(d as IsoDay); };
   return (
-    <CashflowChartCard
-      cells={cells()}
-      datasetId={timeline().scenario}
-      selected={timeline().day}
-      onScrub={(i) => act.focusDay(i)}
-      markers={markers()}
-      onMarkerClick={(i) => act.focusDay(i)}
-    />
+    <ReadView read={reads().cells} what="the forecast">
+      {() => (
+        <CashflowChartCard
+          cells={cells()}
+          datasetId={reads().scenarioId}
+          selected={dayIndex()}
+          onScrub={go}
+          markers={markers()}
+          onMarkerClick={go}
+        />
+      )}
+    </ReadView>
   );
 };
 
@@ -123,43 +135,14 @@ export const DetailRegion: Component = () => {
   );
 };
 
-/** Direct candidate: DTable (DataList) of the day's facts. A fact the chosen
- *  item's rule reads lights with its clause, both ways (as in the app). */
-export const DayRegion: Component = () => {
-  const facts = createMemo((): readonly (readonly [string, string, FactKey | null])[] => {
-    const c = cell();
-    const d = c.start;
-    const fired = itemsIn(timeline().scenario).filter((i) => firesOn(i, timeline().day));
-    const inflow = fired.filter((i) => i.amountCents > 0).reduce((t, i) => t + i.amountCents, 0);
-    const outflow = fired.filter((i) => i.amountCents < 0).reduce((t, i) => t + i.amountCents, 0);
-    const range = rangeOf(c.balanceCents, timeline().day);
-    return [
-      ["Date", dayText(d), "date"],
-      ["Day of month", String(d.getUTCDate()), "dayOfMonth"],
-      ["Weekday", d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }), "weekday"],
-      ["Week parity", weekParity(d), "parity"],
-      ["In", money(inflow), null],
-      ["Out", money(outflow), null],
-      ["Net", money(c.cashflowCents), null],
-      ["Balance", balance(c.balanceCents), null],
-      ["Range", `${balance(range.lo)} – ${balance(range.hi)}`, null],
-    ];
-  }, undefined, { equals: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
-  const reads = (k: FactKey | null): boolean => k !== null && (selectedItem()?.clauses.some((c) => c.reads.includes(k)) ?? false);
-  return (
-    <ScrollFillColumn>
-      <DTable>
-        <For each={facts()}>{([label, value, key]) => (
-          <DRow highlight={key !== null && timeline().hot === key}>
-            <DT>
-              <span onPointerEnter={() => reads(key) && act.setHot(key)} onPointerLeave={() => act.setHot(null)}>
-                <TextBody {...(key !== null && timeline().hot === key ? { tone: "highlight" as const } : {})}>{label}</TextBody>
-              </span>
-            </DT>
-            <DD>{value}</DD>
-          </DRow>
-        )}</For>
-      </DTable>
-    </ScrollFillColumn>
-  );
-};
+/** The day's facts: the Facts half of SUI's LinkedRule (staging a0e4ff4), so
+ *  a fact the chosen item's rule reads lights with its clause, both ways. */
+export const DayRegion: Component = () => (
+  <ReadView read={reads().day} what="the day">
+    {() => (
+      <ScrollFillColumn>
+        <linked.Facts />
+      </ScrollFillColumn>
+    )}
+  </ReadView>
+);

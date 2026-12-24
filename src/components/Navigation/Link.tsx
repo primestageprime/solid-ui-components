@@ -34,3 +34,11 @@ export const Link: Component<LinkProps> = (props) => {
 export const NewTabLink: Component<LinkProps> = (props) => {
   return <Link target="_blank" rel="noopener noreferrer" {...props} />;
 };
+
+/**
+ * StandaloneLink — a link that stands on a line of its own ("Back to Settings"), where
+ * Link is for a link inside a line of text. A finger gets 44px to tap.
+ */
+export const StandaloneLink: Component<LinkProps> = (props) => (
+  <Link {...props} class="link--standalone" />
+);

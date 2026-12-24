@@ -15,12 +15,14 @@ import { BpLayouts } from "../page-kit/sizes";
 import { HorizonRange, HorizonDropdown, RangeShort, DetailComposed, ItemsComposed } from "./compositions";
 import { loadGreyTheme } from "../page-kit/greyTheme";
 import { syncAddress } from "./timelineStore";
+import { STATES, type StateName, setState, stateName } from "./sample";
 
 // The live options in the modal render on M3 from a grey seed.
 loadGreyTheme();
 // SUI's search for each section's need (needs.json), rerun on every build.
 const search = Object.values(import.meta.glob<Search>("./search.json", { eager: true, import: "default" }))[0];
 startPage({
+  page: "timeline",
   search,
   // Parts Adlai settled: each starts in its box.
   picks: { "app header": "AppTopBar", "scenario picker": "Picker", items: COMPOSED, "item detail": COMPOSED, chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonRangePicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", actions: "TopBarActions" },
@@ -88,13 +90,20 @@ const TopBar = () => (
   </BpGroup>
 );
 
-/** G, H, I at 1:2:1 in one row at every width, as the app splits them: the
+/** G, H, I at 1:2:1 in one row from the medium arrangement up, as the app splits them: the
  *  item detail is twice as wide as the list and the day (Adlai 2026-12-23). */
 const APP: Tracks = {
   cols: "minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)", rows: "minmax(0, 1fr)", areas: '"side main aside"',
   sizes: { side: { w: grow(1), h: fill }, main: { w: grow(2), h: fill }, aside: { w: grow(1), h: fill } },
 };
-const APP_TRACKS: Record<RegionArrangement, Tracks> = { wide: APP, medium: APP, narrow: APP };
+/** Tablet (Adlai 2026-12-24, card: "Day facts under the detail"): at the
+ *  narrow arrangement the list keeps a full-height column and the day's facts
+ *  go under the item detail, so the list and the facts get wider. */
+const STACKED: Tracks = {
+  cols: "minmax(0, 1fr) minmax(0, 2fr)", rows: "minmax(0, 1.618fr) minmax(0, 1fr)", areas: '"side main" "side aside"',
+  sizes: { side: { w: grow(1), h: fill }, main: { w: grow(2), h: grow(1.618) }, aside: { w: grow(2), h: grow(1) } },
+};
+const APP_TRACKS: Record<RegionArrangement, Tracks> = { wide: APP, medium: APP, narrow: STACKED };
 
 const WidePage = () => (
   <div class="bp-page">
@@ -186,7 +195,7 @@ export const PhonePage = () => (
 /** The sizes this page is defined for. The phone layout (PhonePage) is paused
  *  (Adlai, 2026-12-22): kept here, unlisted, so a phone shows the notice. */
 const Page = () => (
-  <BpViewport>
+  <BpViewport states={{ names: STATES, now: stateName, pick: (n) => setState(n as StateName) }}>
     <BpLayouts layouts={{ tablet: WidePage, desktop: WidePage }} />
   </BpViewport>
 );

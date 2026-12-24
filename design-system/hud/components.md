@@ -1,8 +1,8 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 1028 exports in 277 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 1044 exports in 283 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 336 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 339 KB.
 
 - **AccountSection** - shows panel, field, money, button; does type, select, submit. `AccountSection`
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
@@ -12,8 +12,10 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Alarm** - pure SVG renderer of translucent red rectangles, one per pre-computed `Range`. `AlarmBands`, `AlarmHotZones`, `AlarmStripeDefs`, `AlarmOverlay`
 - **AlsoHere** - shows avatar, tooltip; does hover. `AlsoHere`
 - **AnimatedSwimlaneChart** - shows flow, graph, card; does animate, click, pan, zoom. `SwimlaneChart`, `AnimatedSwimlaneChart`
+- **AnswerLine** - shows text, icon; does view. `AnswerLine`
 - **AppBar** - shows tabs, menu, avatar; does navigate. `AppBar`
 - **AreaFocusGrid** - shows grid, table, number; does select, hover. `AreaFocusGrid`
+- **ArticlePage** - shows text, link; does scroll. `ArticlePage`
 - **AssemblyTree** - shows tree, table, button; does expand, drag, select. `AssemblyTree`
 - **AssetCard** - shows card, money, count, field; does drag, toggle, edit, multi-select. `AssetCard`, `AssetDetails`
 - **AssigneeChips** - Default (small) assignee chips. `Assignees`, `MdAssigneeChips`
@@ -46,6 +48,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **CategoryMark** - the same mark inside an SVG, at `cx`, `cy` and half-size `s`. `CategoryGlyph`, `CategoryMark`
 - **Cell** - Table cell primitive (`<td>` or `<th>`) with alignment, color, and weight. `Cell`, `CellTable`, `CellRow`, `KVTable`, `BorderRow`, `DataTerm`, `DataTermMuted`, `DataValue`, `DataValueHighlight`, `DataValueSuccess`, `DataValuePrimary`, `DataValueMuted`, `DataHeader`, `DataHeaderRight`, `DataHeaderCenter`
 - **CensusView** - shows table, heatmap, count; does view, select. `CensusView`
+- **CenteredPage** - shows header; does layout. `CenteredPage`
 - **ChangeRenderer** - shows diff, text; does view. `ChangeRenderer`
 - **ChannelChart** - shows chart, legend; does hover, view. `ChannelChart`, `ChannelDivergenceChart`
 - **Chart** - shows chart, scatter, mark, axis, bar, text, timeline, number, tooltip, icon; does click, hover, view, drag, zoom, select, edit. `Chart`, `Grid`, `XAxis`, `YAxis`, `LineSeries`, `AreaSeries`, `PointSeries`, `BarSeries`, `ReferenceLine`, `StackedAreaSeries`, `Crosshair`, `DeviationBand`, `ChartLabels`, `SlotTrack`, `SlotTrackSwatch`, `PointCaptions`, `XSpan`, `TickSeries`, `OutOfRangeMarkers`, `ExcursionMarks`, `ExactPlotClip`, `GapBracket`, `ChartTooltip`, `ShapeGlyph`, `HighlightSegments`, `TimelineBar`, `SpanLanes`, `PinMarkers`, `GhostPin`, `GhostArc`, `DragRangeSelect`, `CurrentValueIndicator`, `ValueHandle`, `FaintHighlightSegments`, `AccentHighlightSegments`, `DenseTimelineBar`, `SparseTimelineBar`, `WarningPinMarkers`, `CompactPinMarkers`, `WarningGhostPin`, `SubtleGhostPin`, `WarningGhostArc`, `SubtleGhostArc`, `CommitOnReleaseDragRangeSelect`, `EagerDragRangeSelect`, `AccentCurrentValueIndicator`, `WarningCurrentValueIndicator`
@@ -155,7 +158,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **MutationToolbar** - shows toolbar, button, date; does submit, pick. `ChangesToolbar`, `MutationToolbar`
 - **NameDialog** - shows dialog, field; does type, submit, dismiss. `NameDialog`
 - **NamedPair** - shows header, badge, button; does edit, click. `NamedPair`
-- **Navigation** - Anchor link with active state, color variants, and optional badge. `NavLink`, `Link`, `NewTabLink`
+- **Navigation** - Anchor link with active state, color variants, and optional badge. `NavLink`, `Link`, `NewTabLink`, `StandaloneLink`
 - **NavTabs** - Page tabs and panel tabs: one strip of tabs for going to pages or switching panels, folding what doesn't fi. `NavTabs`, `CompactNavTabs`, `CenteredNavTabs`
 - **NotedCard** - shows card, header; does view. `NotedCard`
 - **NotificationCenter** - shows menu, badge, count, list; does click, dismiss, navigate. `NotificationCenter`
@@ -199,12 +202,14 @@ Pick the families a screen needs from this list. Then read only their props file
 - **RecentStarred** - a 5-point star `<button>` that fills when the item is starred; click flips state via `store.toggleStar`. `StarToggle`, `RecentStarredSidebar`
 - **RedactedRow** - A locked row standing in for content the viewer may not see yet. `LockedRow`
 - **RegionGrid** - does layout. `RegionGrid`
+- **ReportPage** - The report's name and subject at the start, its date and a note at the end. `ReportHeader`, `ReportPage`, `ReportChart`, `ShortReportChart`, `AnswerText`, `Figure`, `QuestionSection`
 - **ReservedWidth** - shows panel; does animate, layout. `ReservedWidth`
 - **ResizableContainer** - Container with draggable edge handles for manual resize. `ResizableContainer`
 - **ResponsiveMoney** - shows money, number; does truncate, view. `ResponsiveMoney`
 - **RingChart** - shows gauge, chart, progress; does view. `RingChart`
 - **RoleDetailsDialog** - shows dialog, field; does edit, submit. `RoleDetailsDialog`
 - **ScatterChart** - Points on a scale from 0 to an amount. `AmountScatterChart`, `PercentScatterChart`
+- **ScenarioOutcomeRow** - What the rows under it are held against, in one line that wraps. `GoalLine`, `ScenarioOutcomeRow`
 - **ScrollRegion** - shows panel, list; does scroll. `ScrollRegion`, `ScrollRegionMd`, `ScrollRegionLg`
 - **ScrubChart** - shows chart, axis, mark, text, tooltip; does zoom, drag, hover, toggle, view. `ScrubChart`, `ScrubChartReferenceLine`, `ScrubChartBand`, `ScrubChartLabels`, `ScrubChartCrosshair`, `ScrubChartTooltip`
 - **SearchInput** - shows field, icon; does search, type, filter. `SearchInput`, `SearchField`
@@ -217,6 +222,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ServiceHealthDot** - shows status, icon, tooltip; does hover. `ServiceHealthDot`
 - **SettingsSection** - shows panel, header, text, field; does edit, view. `SettingsSection`, `SettingRow`
 - **SettingsTabs** - The Localization settings tab body: a locale choice and a 12-hour toggle, on the persisted stub model or th. `LocalizationSettings`, `SharingSettings`
+- **ShareBarList** - Two or more lists side by side, and one under the other on a narrow page. `ShareBarColumns`, `StrongShareBarList`, `QuietShareBarList`
 - **ShortcutHelp** - shows list; does hotkey, dismiss. `ShortcutHelp`
 - **ShortDateRange** - IsoDateRange — the same range as two full dates: "2026-12-22 – 2027-12-21". `IsoDateRange`, `ShortDateRange`
 - **SignedAreaChart** - shows chart; does hover, view. `SignedAreaChart`

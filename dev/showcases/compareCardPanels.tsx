@@ -1,6 +1,6 @@
 // The Cash Flow card with another chart of the page on its days: in a card of
 // its own, and as a second panel that shares the card's height.
-import type { Component } from "solid-js";
+import { type Component, createSignal } from "solid-js";
 import { createPlotLock } from "../../src/components/Chart/plotLock";
 import { CashflowCompareCard } from "../../src/components/CashflowCompareCard";
 import { type Level, LevelsTimeline } from "../../src/components/LevelsTimeline";
@@ -77,6 +77,31 @@ export const SharedHeight: Component = () => {
               />
             ),
           }}
+        />
+      </div>
+    </div>
+  );
+};
+
+export const Collapsing: Component = () => {
+  const [collapsed, setCollapsed] = createSignal(false);
+  return (
+    <div class="example-group">
+      <SectionTitle>With a collapse</SectionTitle>
+      <MutedBody>
+        The chevron folds the card to its header, with the last balance and the
+        dates. The page holds the state and gives back the height.
+      </MutedBody>
+      <div
+        class={collapsed() ? undefined : "cashflow-compare-card-demo"}
+        data-demo="collapse"
+      >
+        <CashflowCompareCard
+          days={DAYS}
+          shown={SHOWN}
+          baseline={BASELINE}
+          floorCents={FLOOR_CENTS}
+          collapse={{ collapsed: collapsed(), onChange: setCollapsed }}
         />
       </div>
     </div>

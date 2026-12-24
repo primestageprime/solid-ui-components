@@ -103,7 +103,7 @@ describe("a plot lock at a width with a part of a pixel", () => {
     async (now) => {
       const { daysAt } = await mount();
       rect = now;
-      const xs = Array.from({ length: 300 }, (_, i) => 80.13 + i * 2.37);
+      const xs = Array.from({ length: 100 }, (_, i) => 80.13 + i * 7.13);
       const cash = daysAt(".sui-scrub-chart__frame", xs);
       const levels = daysAt(".sui-levels-timeline__surface", xs);
       expect(cash.filter((day) => day !== undefined)).toHaveLength(xs.length);

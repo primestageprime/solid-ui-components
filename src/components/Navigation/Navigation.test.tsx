@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
 import { NavLink } from "./NavLink";
-import { Link, NewTabLink } from "./Link";
+import { Link, NewTabLink, StandaloneLink } from "./Link";
 
 describe("NavLink", () => {
   it("renders a base nav-link anchor with its label", () => {
@@ -30,9 +30,7 @@ describe("NavLink", () => {
 
   it("fires onClick", () => {
     const onClick = vi.fn();
-    const { container } = render(() => (
-      <NavLink onClick={onClick}>Go</NavLink>
-    ));
+    const { container } = render(() => <NavLink onClick={onClick}>Go</NavLink>);
     fireEvent.click(container.querySelector("a.nav-link")!);
     expect(onClick).toHaveBeenCalledOnce();
   });
@@ -55,5 +53,14 @@ describe("Link", () => {
     const a = container.querySelector("a.link")!;
     expect(a.getAttribute("target")).toBe("_blank");
     expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+  });
+
+  it("StandaloneLink is a link to its address", () => {
+    const { getByRole } = render(() => (
+      <StandaloneLink href="/settings">Back</StandaloneLink>
+    ));
+    expect(getByRole("link", { name: "Back" }).getAttribute("href")).toBe(
+      "/settings",
+    );
   });
 });

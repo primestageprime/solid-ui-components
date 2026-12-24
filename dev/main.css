@@ -3575,3 +3575,36 @@ th:has(.tf-th-center) .hud-table__header-content {
     min-height: 0;
   }
 }
+
+/* CenteredPage showcase demo frame — scaffolded by npm run new:component. */
+.centered-page-demo {
+  height: 560px;
+  border: 1px solid var(--sui-border);
+}
+
+/* AnswerLine showcase demo frame — scaffolded by npm run new:component. */
+.answer-line-demo {
+  padding: 16px;
+}
+
+/* ArticlePage showcase demo frame — scaffolded by npm run new:component. */
+.article-page-demo {
+  height: 560px;
+  border: 1px solid var(--sui-border);
+}
+
+/* ReportPage showcase demo frame — scaffolded by npm run new:component. */
+.report-page-demo {
+  height: 560px;
+  border: 1px solid var(--sui-border);
+}
+
+/* ShareBarList showcase demo frame — scaffolded by npm run new:component. */
+.share-bar-list-demo {
+  padding: 16px;
+}
+
+/* ScenarioOutcomeRow showcase demo frame — scaffolded by npm run new:component. */
+.scenario-outcome-row-demo {
+  padding: 16px;
+}

@@ -3438,3 +3438,21 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## FilePickerButton
 - **FilePickerButton**, **FilesPickerButton**, **FilesPickerCard** — Composite (Depth 2), zero CSS. A control that opens the system's file dialog and owns the hidden input. One file: `onFile(file)`. One or more: `onFiles(files)`, a list that is never empty (`PickedFiles`). `FilesPickerCard` is the same pick from an `InteractiveCard` with a `note`. Common props: `accept` (dotted extensions and types), `label`, `busyLabel`, `busy?`, `onRefused(reason)`; the buttons also take `disabled?`. A file outside `accept` refuses the whole pick, and `reason` is a sentence for the user. The same file can be picked again. The width is held for both words.
   Use for: "Choose a file" where nothing is dropped. For a drop target use `FileDropZone`.
+
+## CenteredPage
+- **CenteredPage** — Composite (Depth 2). A page with one short job and no app bar: sign in, accept an invite, connect an account. `title`, an optional `sentence`, then the content, in one 440px column. The title stands at one height, so it does not move when the content changes. `<CenteredPage title="Connect QuickBooks" sentence="…">…</CenteredPage>`.
+
+## AnswerLine
+- **AnswerLine** — Composite (Depth 2). What came of the one thing a page does: `answer` is `{ kind: "busy" | "done" | "failed", words }` or `null`. One `role="status"` region that stays, so each answer is announced. Use it on a page with no notification bell. For a page that is not there, use `PageStatus`.
+
+## ArticlePage
+- **ArticlePage** — Composite (Depth 3). One long text to read: terms, a policy, release notes. `title`, `source` (markdown), an optional `notice` over it, and `back` (`{ href, label }`) at the end. Its link is a `StandaloneLink`: a link on a line of its own, with 44px to tap.
+
+## ReportPage
+- **ReportPage** — Composite (Depth 2). A report a person presents from top to bottom; it fills its region and scrolls there. Put in it a `ReportHeader` (`title`, `subject`, `date`, `note`), then a `QuestionSection` for each question (`n`, `of`, `ask`, `note`, and the answer). An answer starts with an `AnswerText`, with each number in a `Figure`. `ReportChart` (360px, 480px with `strip`) and `ShortReportChart` (320px) are plain rooms for a chart that fills its box: no surface, border or padding.
+
+## ShareBarList
+- **ShareBarList** — Composite (Depth 2). What a total is made of: `title`, `total`, and `parts` (`{ label, size, value, share }`). A bar is drawn against the largest part; `share` is of the total. `StrongShareBarList` for the side that matters more, `QuietShareBarList` for the other (both from `createShareBarList`), `ShareBarColumns` to set them side by side. For a total that opens, use `BreakdownRow`.
+
+## ScenarioOutcomeRow
+- **ScenarioOutcomeRow** — Composite (Depth 3). Where one scenario ends up, to read and not to pick: `scenario` (`{ name, color }`), `facts` (`{ before, figure, after }`), an optional `verdict`, and `balances` as a small line with the `floor` and the `goal`. `GoalLine` over the rows says what they are held against. To pick forecasts to compare, use `OutcomeCards`.

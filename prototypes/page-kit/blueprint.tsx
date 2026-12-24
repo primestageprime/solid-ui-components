@@ -61,9 +61,15 @@ const flexOf = (s: Size): JSX.CSSProperties => {
  *  part name, or COMPOSED for the section's composition. Kept across reloads
  *  where storage is allowed. */
 export const COMPOSED = "(composed)";
-const PICKS_KEY = "bp-picks";
+/** Every page served from one origin shares its storage (Claude artifacts
+ *  do), so picks are kept under the page's own name: one map for all pages
+ *  let Scenarios' picks or a Reset there empty Timeline (2026-12-24). */
+const [pageName, setPageName] = createSignal("");
+const picksKey = (): string => `bp-picks:${pageName()}`;
 /** A page's own data for the kit, given once before it renders. */
 export interface PageSetup {
+  /** The page's own name, unique among the pages that share an origin. */
+  readonly page: string;
   /** The page's `search.json`, rewritten by `suiSearch()` on every build. */
   readonly search?: Search;
   /** Parts already settled, by section name: each starts in its box. */
@@ -77,7 +83,7 @@ const readPicks = (setup: PageSetup): Readonly<Record<string, string>> => {
     // The stored map is the whole state once the reviewer has picked or reset:
     // a section missing from it has nothing picked. The page's settled picks
     // are only where a first visit starts.
-    const stored = localStorage.getItem(PICKS_KEY);
+    const stored = localStorage.getItem(picksKey());
     if (stored === null) return { ...setup.picks };
     const saved = JSON.parse(stored) as Record<string, string>;
     return Object.fromEntries(Object.entries(saved).map(([section, part]) => [section, movedPick(section, part, setup.moved)] as const));
@@ -88,11 +94,13 @@ const readPicks = (setup: PageSetup): Readonly<Record<string, string>> => {
 const [picks, setPicks] = createSignal<Readonly<Record<string, string>>>({});
 /** Call once in a page's main.tsx, before `render`. */
 export const startPage = (setup: PageSetup): void => {
+  setPageName(setup.page);
   if (setup.search) useSearch(setup.search);
   setPicks(readPicks(setup));
+  setUndoable(readUndo() !== null);
   // A pick made in the width frame (another document) reaches this one.
   window.addEventListener("storage", (e) => {
-    if (e.key === PICKS_KEY) setPicks(readPicks(setup));
+    if (e.key === picksKey()) setPicks(readPicks(setup));
   });
 };
 /** Back to the bare blueprint: every section, the app header too, has
@@ -100,27 +108,27 @@ export const startPage = (setup: PageSetup): void => {
  *  viewing settings and stay. Reloading also restarts the sample data. */
 /** The picks a Reset cleared, kept until Undo or the next pick (Adlai
  *  2026-12-22: "reset should have an undo once it's been clicked"). */
-const UNDO_KEY = "bp-picks-before-reset";
+const undoKey = (): string => `bp-picks-before-reset:${pageName()}`;
 const readUndo = (): string | null => {
   try {
-    return localStorage.getItem(UNDO_KEY);
+    return localStorage.getItem(undoKey());
   } catch {
     return null;
   }
 };
-const [undoable, setUndoable] = createSignal(readUndo() !== null);
+const [undoable, setUndoable] = createSignal(false);
 const dropUndo = (): void => {
   setUndoable(false);
   try {
-    localStorage.removeItem(UNDO_KEY);
+    localStorage.removeItem(undoKey());
   } catch {
     // Storage is best-effort in a sandboxed frame.
   }
 };
 const resetPage = (): void => {
   try {
-    localStorage.setItem(UNDO_KEY, JSON.stringify(picks()));
-    localStorage.setItem(PICKS_KEY, "{}");
+    localStorage.setItem(undoKey(), JSON.stringify(picks()));
+    localStorage.setItem(picksKey(), "{}");
   } catch {
     // Storage is best-effort in a sandboxed frame.
   }
@@ -132,7 +140,7 @@ const undoReset = (): void => {
   dropUndo();
   if (before === null) return;
   try {
-    localStorage.setItem(PICKS_KEY, before);
+    localStorage.setItem(picksKey(), before);
   } catch {
     // Storage is best-effort in a sandboxed frame.
   }
@@ -144,7 +152,7 @@ const choose = (section: string, part: string | null): void => {
   setPicks(next);
   dropUndo();
   try {
-    localStorage.setItem(PICKS_KEY, JSON.stringify(next));
+    localStorage.setItem(picksKey(), JSON.stringify(next));
   } catch {
     // Storage is best-effort in a sandboxed frame.
   }
@@ -267,7 +275,15 @@ const frameSrc = (px: number): string => {
  *  part that reads the window's width (a media query, matchMedia) sees the
  *  chosen width, as on that device (2026-12-22). Inside that frame, and on a
  *  real phone, there is no bar. */
-export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
+/** The page's named hard states (skill step 6): each is a sample model the
+ *  page can be drawn in, picked from the viewport bar beside the widths. */
+export interface BpStates {
+  readonly names: readonly string[];
+  readonly now: () => string;
+  readonly pick: (name: string) => void;
+}
+
+export const BpViewport: Component<{ children: JSX.Element; states?: BpStates }> = (p) => {
   const framed = () => !inFrame && !onPhone() && chosenWidth() !== null;
   const ref = (el: HTMLDivElement) => {
     const ro = new ResizeObserver(([e]) => setFrameW(Math.round(e!.contentRect.width)));
@@ -294,6 +310,18 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
           </button>
         ))}
         <span class="bp-viewbar-now">{framed() ? chosenWidth() : frameW()}px</span>
+        <Show when={p.states}>
+          {(st) => (
+            <>
+              <span class="bp-viewbar-label">State</span>
+              {st().names.map((n) => (
+                <button class="bp-viewbar-btn" aria-pressed={st().now() === n} onClick={() => st().pick(n)}>
+                  {n}
+                </button>
+              ))}
+            </>
+          )}
+        </Show>
         <span class="bp-viewbar-gap" />
         <Show
           when={undoable()}
