@@ -54,16 +54,29 @@ export const whatOf = (option: DatedOption, { start }: OptionStart): string =>
     ? `${option.value} from ${start.day}`
     : `${option.value}, no start day`;
 
-/** The option that is in and can't stay beside this one. Two options of a thing
- *  clash when they set one control from one start, and no day is a start too. */
+/** Two options of one start replace each other when they set one control. No
+ *  day is a start too. */
+const replaceEachOther = (a: DatedOption, b: DatedOption): boolean =>
+  a.id !== b.id && a.control === b.control;
+
+/** The option that is in and can't stay beside this one. */
 export const clashWith = (
   option: DatedOption,
   at: OptionStart,
   members: ReadonlySet<string>,
 ): DatedOption | undefined =>
-  at.options.find(
-    (o) =>
-      o.id !== option.id && o.control === option.control && members.has(o.id),
+  at.options.find((o) => replaceEachOther(o, option) && members.has(o.id));
+
+/** If another option of this start can take the place of this one. */
+export const isReplaceable = (option: DatedOption, at: OptionStart): boolean =>
+  at.options.some((o) => replaceEachOther(o, option));
+
+/** The options of a start, with the ones that set one control together. */
+export const controlsOf = (
+  at: OptionStart,
+): readonly (readonly DatedOption[])[] =>
+  [...new Set(at.options.map((o) => o.control))].map((control) =>
+    at.options.filter((o) => o.control === control),
   );
 
 export const hasOneOption = ({ starts }: OptionSubject): boolean =>
@@ -104,6 +117,9 @@ export const SUBJECTS: readonly OptionSubject[] = [
           { id: "alex-160", control: "pay", value: "$160,000 a year" },
           // Another control on the same day: it goes in beside a pay.
           { id: "alex-days", control: "days", value: "Four days a week" },
+          { id: "alex-three", control: "days", value: "Three days a week" },
+          // The only one of its control: nothing replaces it.
+          { id: "alex-laptop", control: "laptop", value: "New laptop" },
         ],
       },
       { start: on("2027-04-01"), options: [{ id: "alex-165", control: "pay", value: "$165,000 a year" }] },

@@ -15,54 +15,45 @@
 // one control from one start clash, so the second one asks which to keep. The scenario
 // is the one that is open. With none open, no value can be pressed, and says why.
 import { type Component, For, Show, createMemo, createSignal } from "solid-js";
-import { CardSelectButton, createButton } from "../../../src/components/Button";
-import { createDivider } from "../../../src/components/Divider";
+import { Dynamic } from "solid-js/web";
 import { FormDialog } from "../../../src/components/FormDialog";
-import { Icon } from "../../../src/components/Icon";
 import {
   ClusterRow,
   Column,
   GrowBox,
   NarrowStack,
-  TightClusterRow,
   TightStack,
   TopSpreadRow,
-  createBox,
   createGrid,
-  createRow,
 } from "../../../src/components/Layout";
 import { SmallSegmentedControl } from "../../../src/components/SegmentedControl";
-import {
-  CardSurface,
-  FlushCardSurface,
-  createSurface,
-} from "../../../src/components/Surface";
+import { CardSurface } from "../../../src/components/Surface";
 import {
   MutedBody,
   SectionTitle,
   TextLabel,
   TextSublabel,
-  createText,
 } from "../../../src/components/Text";
-import { Tooltip } from "../../../src/components/Tooltip";
+import { RowDeleteButton } from "../../../src/components/TooltipIconButton";
 import {
-  RowDeleteButton,
-  TooltipIconButton,
-} from "../../../src/components/TooltipIconButton";
+  type Actions,
+  type Aim,
+  type Look,
+  ValueLineOf,
+} from "./dated-option-cards-kit/ValueLineOf";
 import {
   NONE_OPEN,
   SCENARIOS,
   SUBJECTS,
   type DatedOption,
-  type OptionStart,
   type OptionSubject,
   type Scenario,
   type Open,
   clashWith,
+  controlsOf,
   hasOneOption,
   headingOf,
   idsOf,
-  whatOf,
   without,
 } from "./dated-option-cards.model";
 
@@ -73,164 +64,11 @@ const OptionColumns = createGrid({
   columns: "repeat(auto-fill, minmax(min(100%, 236px), 1fr))",
   gap: "sm",
 });
-/** VerticalDivider gets a margin from the theme, which pushes the halves apart. */
-const SegmentLine = createDivider({
-  orientation: "vertical",
-  style: { margin: "0" },
-});
-/** The line of a value's text, and of the check mark beside it. */
-const LINE = "20px";
-/** A value: the prominent text of the card, under the quiet heading of its day. */
-const ValueText = createText({
-  variant: "body",
-  color: "var(--sui-text-primary)",
-  style: {
-    "line-height": LINE,
-    "white-space": "normal",
-    "overflow-wrap": "anywhere",
-  },
-});
-/** The check mark and the value start on one line, also when the value wraps. */
-const MarkedValueRow = createRow({
-  align: "start",
-  gap: "xs",
-  style: { flex: "1", "min-width": "0" },
-});
-const MARK_SLOT = {
-  display: "flex",
-  "align-items": "center",
-  height: LINE,
-  flex: "none",
-} as const;
-const ShownMarkSlot = createBox({ style: MARK_SLOT });
-const HiddenMarkSlot = createBox({
-  style: { ...MARK_SLOT, visibility: "hidden" },
-});
-/** The line of a value: clear, or in the theme's selected tint when `active`. */
-const ValueLine = createSurface({
-  padding: "none",
-  radius: "sm",
-  bg: "transparent",
-  borderColor: "transparent",
-  direction: "row",
-  align: "center",
-  gap: "xs",
-  // It reaches past the day on each side, so the padding takes no text width.
-  style: {
-    position: "relative",
-    padding: "var(--sui-space-1-5) var(--sui-space-2)",
-    margin: "0 calc(-1 * var(--sui-space-1-5))",
-  },
-});
-
-/** The cover of a value that can't be pressed now. It takes the pointer and the
- *  keyboard, so its hint can be read, and it doesn't light up. */
-const ClosedCover = createButton({
-  variant: "ghost",
-  size: "sm",
-  class: "sui-btn--cover",
-  style: {
-    position: "absolute",
-    inset: "0",
-    "z-index": "-1",
-    padding: "0",
-    "border-width": "0",
-    "border-radius": "inherit",
-    "min-width": "0",
-    background: "transparent",
-    cursor: "default",
-  },
-});
-
-interface Actions {
-  /** The open scenario, or undefined with none open. */
-  readonly open: () => Scenario | undefined;
-  readonly press: (option: DatedOption, at: OptionStart, subject: OptionSubject) => void;
-  readonly edit: (what: string) => void;
-  readonly remove: (option: DatedOption, what: string) => void;
-  readonly removeAll: (subject: OptionSubject) => void;
-}
-
-const EditOrDelete: Component<{
-  what: string;
-  onEdit: () => void;
-  onDelete: () => void;
-}> = (props) => (
-  // It takes the pointer, so a press on its line doesn't reach the toggle.
-  <FlushCardSurface data-takes-pointer>
-    <TightClusterRow>
-      <TooltipIconButton
-        icon="arrow-up-right"
-        label={`Edit ${props.what}`}
-        onClick={props.onEdit}
-      />
-      <SegmentLine />
-      <RowDeleteButton label={`Delete ${props.what}`} onClick={props.onDelete} />
-    </TightClusterRow>
-  </FlushCardSurface>
-);
-
-/** The room of the check mark is there also when the value is out. */
-const InMark: Component<{ shown: boolean }> = (props) => (
-  <Show
-    when={props.shown}
-    fallback={
-      <HiddenMarkSlot>
-        <Icon name="check" size="sm" />
-      </HiddenMarkSlot>
-    }
-  >
-    <ShownMarkSlot>
-      <Icon name="check" size="sm" />
-    </ShownMarkSlot>
-  </Show>
-);
-
-const ValueLineOf: Component<{
-  option: DatedOption;
-  at: OptionStart;
-  subject: OptionSubject;
-  actions: Actions;
-}> = (props) => {
-  const what = () => whatOf(props.option, props.at);
-  const isIn = () => props.actions.open()?.members.has(props.option.id) ?? false;
-  return (
-    <ValueLine class="sui-delete-row" data-pass-through active={isIn()}>
-      <Show
-        when={props.actions.open()}
-        fallback={
-          <Tooltip
-            content="Open a scenario to add this"
-            triggerAs={(trigger: object) => (
-              <ClosedCover {...trigger} aria-disabled="true" aria-label={what()} />
-            )}
-          >
-            {null}
-          </Tooltip>
-        }
-      >
-        {(scenario) => (
-          <CardSelectButton
-            aria-pressed={isIn()}
-            aria-label={`${what()}, in ${scenario().name}`}
-            onClick={() => props.actions.press(props.option, props.at, props.subject)}
-          />
-        )}
-      </Show>
-      <MarkedValueRow>
-        <InMark shown={isIn()} />
-        <GrowBox>
-          <ValueText>{props.option.value}</ValueText>
-        </GrowBox>
-      </MarkedValueRow>
-      <EditOrDelete
-        what={what()}
-        onEdit={() => props.actions.edit(what())}
-        onDelete={() => props.actions.remove(props.option, what())}
-      />
-    </ValueLine>
-  );
-};
+const LOOKS: readonly { value: Look; label: string }[] = [
+  { value: "now", label: "Now" },
+  { value: "shapes", label: "Circles and squares" },
+  { value: "hover", label: "On hover" },
+];
 
 const SubjectCard: Component<{ subject: OptionSubject; actions: Actions }> = (
   props,
@@ -252,16 +90,27 @@ const SubjectCard: Component<{ subject: OptionSubject; actions: Actions }> = (
         {(at) => (
           <TightStack>
             <TextSublabel>{headingOf(at.start)}</TextSublabel>
-            <For each={at.options}>
-              {(option) => (
-                <ValueLineOf
-                  option={option}
-                  at={at}
-                  subject={props.subject}
-                  actions={props.actions}
-                />
-              )}
-            </For>
+            {/* With shapes, the controls are a step further apart than their values. */}
+            <Dynamic
+              component={props.actions.look() === "shapes" ? NarrowStack : TightStack}
+            >
+              <For each={controlsOf(at)}>
+                {(options) => (
+                  <TightStack>
+                    <For each={options}>
+                      {(option) => (
+                        <ValueLineOf
+                          option={option}
+                          at={at}
+                          subject={props.subject}
+                          actions={props.actions}
+                        />
+                      )}
+                    </For>
+                  </TightStack>
+                )}
+              </For>
+            </Dynamic>
           </TightStack>
         )}
       </For>
@@ -316,6 +165,8 @@ const DatedOptionCardsBench: Component = () => {
   const [scenarios, setScenarios] = createSignal(SCENARIOS);
   const [open, setOpen] = createSignal<Open>({ kind: "open", id: "growth" });
   const [clash, setClash] = createSignal<Clash>();
+  const [look, setLook] = createSignal<Look>("now");
+  const [aim, setAim] = createSignal<Aim>();
   const [log, setLog] = createSignal<readonly string[]>([]);
   const say = (line: string) => setLog((lines) => [line, ...lines].slice(0, 5));
 
@@ -343,6 +194,13 @@ const DatedOptionCardsBench: Component = () => {
 
   const actions: Actions = {
     open: scenario,
+    look,
+    aim: setAim,
+    fadingId: () => {
+      const now = aim();
+      const isStillOut = now && !scenario()?.members.has(now.id);
+      return look() === "hover" && isStillOut ? now.replaces : undefined;
+    },
     press: (option, at, subject) => {
       const into = scenario();
       if (!into) return;
@@ -399,6 +257,18 @@ const DatedOptionCardsBench: Component = () => {
             onValueChange={(id) =>
               setOpen(id === NONE_OPEN ? { kind: "none" } : { kind: "open", id })
             }
+          />
+        </ClusterRow>
+        <ClusterRow>
+          <TextSublabel>Show which values replace each other</TextSublabel>
+          <SmallSegmentedControl
+            aria-label="Show which values replace each other"
+            options={[...LOOKS]}
+            value={look()}
+            onValueChange={(value) => {
+              const picked = LOOKS.find((l) => l.value === value);
+              if (picked) setLook(picked.value);
+            }}
           />
         </ClusterRow>
         <MutedBody>
