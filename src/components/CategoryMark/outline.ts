@@ -1,6 +1,7 @@
 // The outlines a category's mark can take. Pure: a half-size in, a radius or
 // the corners round 0,0 out. The proportions make the six shapes look equally
 // large, not measure equally wide.
+import { join, map } from "../../fn";
 import type { Descriptor } from "../Chart";
 
 export type CategoryShape =
@@ -31,16 +32,39 @@ const ngon = (sides: number, radius: number, turn: number): readonly Corner[] =>
   });
 
 /** The outline of `shape` at half-size `s`, centred on 0,0. */
-export const categoryOutline = (shape: CategoryShape, s: number): CategoryOutline => {
+export const categoryOutline = (
+  shape: CategoryShape,
+  s: number,
+): CategoryOutline => {
   switch (shape) {
     case "circle":
       return { r: s * 0.95 };
     case "triangle":
-      return { points: [[0, -s * 1.2], [s * 1.1, s * 0.75], [-s * 1.1, s * 0.75]] };
+      return {
+        points: [
+          [0, -s * 1.2],
+          [s * 1.1, s * 0.75],
+          [-s * 1.1, s * 0.75],
+        ],
+      };
     case "diamond":
-      return { points: [[0, -s * 1.15], [s * 1.15, 0], [0, s * 1.15], [-s * 1.15, 0]] };
+      return {
+        points: [
+          [0, -s * 1.15],
+          [s * 1.15, 0],
+          [0, s * 1.15],
+          [-s * 1.15, 0],
+        ],
+      };
     case "square":
-      return { points: [[-s * 0.9, -s * 0.9], [s * 0.9, -s * 0.9], [s * 0.9, s * 0.9], [-s * 0.9, s * 0.9]] };
+      return {
+        points: [
+          [-s * 0.9, -s * 0.9],
+          [s * 0.9, -s * 0.9],
+          [s * 0.9, s * 0.9],
+          [-s * 0.9, s * 0.9],
+        ],
+      };
     case "pentagon":
       return { points: ngon(5, s * 1.1, 0) };
     case "hexagon":
@@ -54,10 +78,16 @@ const MARK_BOX = 12;
 const pathOf = (o: CategoryOutline): string =>
   "r" in o
     ? `M${-o.r},0 a${o.r},${o.r} 0 1,0 ${2 * o.r},0 a${o.r},${o.r} 0 1,0 ${-2 * o.r},0 Z`
-    : `M${o.points.map(([x, y]) => `${x},${y}`).join(" L")} Z`;
+    : `M${join(
+        " L",
+        map(([x, y]) => `${x},${y}`, o.points),
+      )} Z`;
 
 /** The same mark as a chart `Descriptor`, for the parts that draw a `ShapeGlyph`. */
 export const categoryDescriptor = (look: CategoryLook): Descriptor => ({
-  shape: { path: pathOf(categoryOutline(look.shape, 5)), viewBox: [MARK_BOX, MARK_BOX] },
+  shape: {
+    path: pathOf(categoryOutline(look.shape, 5)),
+    viewBox: [MARK_BOX, MARK_BOX],
+  },
   color: look.color,
 });

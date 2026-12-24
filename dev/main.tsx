@@ -226,6 +226,8 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { ColumnChartShowcase } from "./showcases/column-chart";
+import { ScatterChartShowcase } from "./showcases/scatter-chart";
 import { CategoryMarkShowcase } from "./showcases/category-mark";
 import { DatedChoiceCardsShowcase } from "./showcases/dated-choice-cards";
 import { ChoiceStacksShowcase } from "./showcases/choice-stacks";
@@ -2031,6 +2033,18 @@ const items: Item[] = [
     label: "CategoryMark",
     component: CategoryMarkShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "scatter-chart",
+    label: "ScatterChart",
+    component: ScatterChartShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "column-chart",
+    label: "ColumnChart",
+    component: ColumnChartShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

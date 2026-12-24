@@ -475,3 +475,5 @@ export * from "./components/FilterBox";
 export * from "./components/ChoiceStacks";
 export * from "./components/DatedChoiceCards";
 export * from "./components/CategoryMark";
+export * from "./components/ScatterChart";
+export * from "./components/ColumnChart";
