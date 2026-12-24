@@ -8,4 +8,9 @@ export const GAPS: readonly Gap[] = [
     belongsIn: "a new SUI part: a linked-hover pair (rule clauses and a DTable sharing one hot key)",
     state: "only here",
   },
+  {
+    what: "The largest-customer state (1,500 made-up lines) takes about 0.8 s to redraw the day's list after Show all, because GroupedBucketQueue draws every row (measured headless, 2026-12-24).",
+    belongsIn: "GroupedBucketQueue: draw only the rows in view",
+    state: "only here",
+  },
 ];

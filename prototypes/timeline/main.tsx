@@ -15,6 +15,7 @@ import { BpLayouts } from "../page-kit/sizes";
 import { HorizonRange, HorizonDropdown, RangeShort, DetailComposed, ItemsComposed } from "./compositions";
 import { loadGreyTheme } from "../page-kit/greyTheme";
 import { syncAddress } from "./timelineStore";
+import { STATES, type StateName, setState, stateName } from "./sample";
 
 // The live options in the modal render on M3 from a grey seed.
 loadGreyTheme();
@@ -186,7 +187,7 @@ export const PhonePage = () => (
 /** The sizes this page is defined for. The phone layout (PhonePage) is paused
  *  (Adlai, 2026-12-22): kept here, unlisted, so a phone shows the notice. */
 const Page = () => (
-  <BpViewport>
+  <BpViewport states={{ names: STATES, now: stateName, pick: (n) => setState(n as StateName) }}>
     <BpLayouts layouts={{ tablet: WidePage, desktop: WidePage }} />
   </BpViewport>
 );

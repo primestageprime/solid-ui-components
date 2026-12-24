@@ -2,13 +2,16 @@
 // SUI's public parts as though they were one finished component, on the
 // prototype's sample store. Each names the parts it uses; a part SUI lacks is
 // marked where it would sit.
-import { type Component, For, Show, createMemo } from "solid-js";
+import { type Accessor, type Component, For, Match, Show, Switch, createMemo } from "solid-js";
 import { createHeld } from "../page-kit/held";
 import {
   BaseTable,
   ClusterRow,
   CountChip,
   DD,
+  DangerAlert,
+  MutedEmptyState,
+  TooltipIconButton,
   DRow,
   DT,
   DTable,
@@ -25,7 +28,6 @@ import {
   DropdownHorizonPicker,
   ShortDateRange,
   HorizonRangePicker,
-  type HorizonDays,
   TextBody,
   TextLabel,
   TightClusterRow,
@@ -35,12 +37,15 @@ import {
   WrapRow,
 } from "../../src/index";
 import { dayText } from "../page-kit/dayText";
-import { BUCKETS, CELLS, ITEMS, type Item, SCENARIOS, fireIndices, firesOn, itemsIn, money } from "./model";
+import { BUCKETS, type FactKey as ModelFactKey, money } from "./model";
+import { horizon, page, setHorizon } from "./sample";
+import type { Clause, IsoDay, ItemDetail, ItemKind, ItemRow } from "./page";
+import { ReadView } from "./readView";
 import { act, timeline } from "./timelineStore";
 import { type Mode, loadGreyTheme } from "../page-kit/greyTheme";
 
 const noop = () => undefined;
-const scenarioOf = (id: string) => SCENARIOS.find((s) => s.id === id)!;
+const scenarioOf = (id: string) => page().reads.scenarios.find((s) => s.id === id)!;
 
 /** brand: the product name as text; no logo yet (Adlai 16:44 PT). */
 export const BrandComposed: Component = () => <TextLabel>thorcasting</TextLabel>;
@@ -70,8 +75,6 @@ export const ActionsSui: Component = () => (
 
 /** horizon: SUI's HorizonPicker (moved from thorcasting-ui's HorizonControl,
  *  SUI PR #387). Label and lengths are curried in; only value and callback here. */
-const [horizon, held] = createHeld<HorizonDays>("horizon", 365);
-const setHorizon = (d: HorizonDays) => held(() => d);
 export const HorizonComposed: Component = () => <HorizonPicker value={horizon()} onChange={setHorizon} />;
 
 /** horizon on the phone: SUI's DropdownHorizonPicker (Adlai OK, staging ac78add). */
@@ -89,100 +92,140 @@ export const RangeIso: Component = () => (
   <DateTimeRange start={RANGE_START.toISOString()} end={rangeEnd().toISOString()} mode="date" />
 );
 
-const fired = (i: Item) => firesOn(i, timeline().day);
+const reads = () => page().reads;
+const sends = () => page().sends;
+const kindNote = (k: ItemKind): string | null =>
+  k.kind === "open item" ? "open item" : k.from?.kind === "builder option" ? k.from.label : k.from?.kind === "line edit" ? k.from.label : null;
 
 /** items: a header (CountChip, Toggle, QuickFilter) over a GroupedBucketQueue
- *  whose cards carry ScenarioGlyphs and a fired-today mark. */
-export const ItemsComposed: Component = () => {
-  const all = () => itemsIn(timeline().scenario);
-  const shown = () => (timeline().showAll ? all() : all().filter(fired));
-  return (
-    <ScrollFillColumn style={{ padding: "8px" }}>
-      <QuickFilter items={shown()} extract={(i) => i.name} placeholder="Filter items" onQueryChange={act.setQuery}>
-        {(filtered) => (
-          <TightStack>
-            <ClusterRow>
-              <CountChip count={all().filter(fired).length} label={`of ${all().length} fired`} />
-              <Toggle label="Show all" checked={timeline().showAll} onCheckedChange={() => act.toggleShowAll()} size="sm" />
-            </ClusterRow>
-            <GroupedBucketQueue<Item>
-              groups={BUCKETS.map((b) => ({ key: b.key, label: b.label, bucketKey: b.key }))}
-              items={[...filtered]}
-              bucketOf={(i) => i.bucket}
-              keyOf={(i) => i.id}
-              selectedKey={timeline().selected ?? undefined}
-              onSelect={(k) => act.selectItem(k)}
-              renderItem={(i) => (
-                <TightClusterRow>
-                  <For each={i.scenarios}>{(s) => <ScenarioGlyph color={scenarioOf(s).color} shape="circle" size={8} />}</For>
-                  <TextBody>{i.name}</TextBody>
-                  <Show when={fired(i)}>
-                    <MutedBody>· fired</MutedBody>
+ *  whose cards carry ScenarioGlyphs, a fired-today mark and what made the line. */
+export const ItemsComposed: Component = () => (
+  <ReadView read={reads().items} what="the day's items">
+    {(all) => {
+      const shown = () => (reads().showAll ? all() : all().filter((i) => i.firesToday));
+      return (
+        <ScrollFillColumn style={{ padding: "8px" }}>
+          <QuickFilter items={shown()} extract={(i) => i.name} placeholder="Filter items" onQueryChange={sends().setQuery}>
+            {(filtered) => (
+              <TightStack>
+                <ClusterRow>
+                  <CountChip count={all().filter((i) => i.firesToday).length} label={`of ${all().length} fired`} />
+                  <Toggle label="Show all" checked={reads().showAll} onCheckedChange={(on) => sends().setShowAll(on)} size="sm" />
+                </ClusterRow>
+                <Show when={all().length > 0} fallback={<MutedEmptyState title="Nothing in this scenario yet" />}>
+                  <Show when={filtered.length > 0} fallback={<MutedEmptyState title="Nothing fires on this day" />}>
+                    <GroupedBucketQueue<ItemRow>
+                      groups={BUCKETS.map((b) => ({ key: b.key, label: b.label, bucketKey: b.key }))}
+                      items={[...filtered]}
+                      bucketOf={(i) => i.bucket}
+                      keyOf={(i) => i.id}
+                      selectedKey={chosen()?.id}
+                      onSelect={(k) => sends().selectItem(k)}
+                      renderItem={(i) => (
+                        <TightClusterRow>
+                          <For each={i.scenarioIds}>{(s) => <ScenarioGlyph color={scenarioOf(s).color} shape="circle" size={8} />}</For>
+                          <TextBody>{i.name}</TextBody>
+                          <Show when={i.firesToday}>
+                            <MutedBody>· fired</MutedBody>
+                          </Show>
+                          <Show when={kindNote(i.kind)}>{(n) => <MutedBody>· {n()}</MutedBody>}</Show>
+                        </TightClusterRow>
+                      )}
+                    />
                   </Show>
-                </TightClusterRow>
-              )}
-            />
-          </TightStack>
-        )}
-      </QuickFilter>
-    </ScrollFillColumn>
-  );
-};
+                </Show>
+              </TightStack>
+            )}
+          </QuickFilter>
+        </ScrollFillColumn>
+      );
+    }}
+  </ReadView>
+);
+
+const chosen = () => { const s = reads().selected; return s && s.kind === "ready" ? s.value : null; };
+
 /** item detail: the rule as a sentence of clauses (EmphasisBody, lit in the highlight tone),
- *  effect and membership in a DTable (ScenarioBadge), and the fire
- *  dates in a BaseTable whose row click jumps the chart. Hovering a clause
- *  lights the day facts it reads, and a fact lights its clause (as in the app);
- *  SUI has no part for that link yet, so it is composed here (gaps.ts). */
-export const DetailComposed: Component = () => {
-  const item = () => ITEMS.find((i) => i.id === timeline().selected) ?? ITEMS[3]!;
-  const rows = createMemo(() =>
-    fireIndices(item()).map((k) => ({ id: String(k), date: dayText(CELLS[timeline().scenario][k]!.start), amount: money(item().amountCents) })),
-  undefined, { equals: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
-  return (
-    <ScrollFillColumn style={{ padding: "8px" }}>
-      <TextLabel>{item().name}</TextLabel>
-      <TextBody>
-        Fires{" "}
-        <For each={item().clauses}>{(c, i) => (
-          <>
-            {i() > 0 ? " " : ""}
-            <span onPointerEnter={() => act.setHot(c.reads[0] ?? null)} onPointerLeave={() => act.setHot(null)}>
-              <EmphasisBody {...(c.reads.some((k) => k === timeline().hot) ? { tone: "highlight" as const } : {})}>{c.text}</EmphasisBody>
-            </span>
-          </>
-        )}</For>
-        .
-      </TextBody>
-      <DTable>
-        <DRow>
-          <DT>Effect</DT>
-          <DD>
-            {money(item().amountCents)} → {item().party}
-          </DD>
-        </DRow>
-        <DRow>
-          <DT>In</DT>
-          <DD>
-            <WrapRow>
-              <For each={item().scenarios}>{(s) => <ScenarioBadge color={scenarioOf(s).color} shape="circle" label={scenarioOf(s).label} />}</For>
-            </WrapRow>
-          </DD>
-        </DRow>
-      </DTable>
-      <BaseTable
-        compact
-        hoverable
-        data={rows()}
-        columns={[
-          { id: "date", header: "Fire date", accessor: "date" },
-          { id: "amount", header: "Amount", accessor: "amount", align: "right" },
-        ]}
-        selectedId={String(timeline().day)}
-        onSelect={(id) => act.focusDay(Number(id))}
-      />
-    </ScrollFillColumn>
-  );
-};
+ *  effect and membership in a DTable (ScenarioBadge), the way to where it is
+ *  set (company constraint `links out`), and the fire dates in a BaseTable
+ *  whose row click jumps the chart. Hovering a clause lights the day facts it
+ *  reads, and a fact lights its clause (as in the app); SUI has no part for
+ *  that link yet, so it is composed here (gaps.ts). */
+export const DetailComposed: Component = () => (
+  <Show when={reads().selected} fallback={<MutedEmptyState title="Pick an item to see why it fires" />}>
+    {(sel) => (
+      <ReadView read={sel()} what="the item">
+        {(item: Accessor<ItemDetail>) => {
+          const rows = createMemo(() =>
+            item().otherDays.map((d) => ({ id: d as string, date: dayText(new Date(`${d}T00:00:00Z`)), amount: money(item().amountCents) })),
+          undefined, { equals: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
+          const today = () => { const d = reads().day; return d.kind === "ready" ? (d.value.day as string) : ""; };
+          return (
+            <ScrollFillColumn style={{ padding: "8px" }}>
+              <ClusterRow>
+                <TextLabel>{item().name}</TextLabel>
+                <Show when={item().whereSet}>
+                  {(to) => <TooltipIconButton icon="arrow-up-right" label={to().screen === "builder" ? `Open in ${to().tab ?? "its builder"}` : "Open in Configure"} onClick={() => sends().openWhereSet(to())} />}
+                </Show>
+              </ClusterRow>
+              <Switch>
+                <Match when={item().rule.kind === "none"}>
+                  <MutedBody>An open receivable or payable from your books; no rule sets it.</MutedBody>
+                </Match>
+                <Match when={item().rule.kind === "failed" && item().rule}>
+                  {(r) => <DangerAlert title="Couldn't read this rule" description={(r() as { reason: string }).reason} />}
+                </Match>
+                <Match when={item().rule.kind === "ready" && item().rule}>
+                  {(r) => (
+                    <TextBody>
+                      Fires{" "}
+                      <For each={(r() as { value: readonly Clause[] }).value}>{(c, i) => (
+                        <>
+                          {i() > 0 ? " " : ""}
+                          <span onPointerEnter={() => act.setHot((c.reads[0] ?? null) as ModelFactKey | null)} onPointerLeave={() => act.setHot(null)}>
+                            <EmphasisBody {...(c.reads.some((k) => k === timeline().hot) ? { tone: "highlight" as const } : {})}>{c.text}</EmphasisBody>
+                          </span>
+                        </>
+                      )}</For>
+                      .
+                    </TextBody>
+                  )}
+                </Match>
+              </Switch>
+              <DTable>
+                <DRow>
+                  <DT>Effect</DT>
+                  <DD>
+                    {money(item().amountCents)}{item().party ? ` → ${item().party}` : ""}
+                  </DD>
+                </DRow>
+                <DRow>
+                  <DT>In</DT>
+                  <DD>
+                    <WrapRow>
+                      <For each={item().scenarioIds}>{(s) => <ScenarioBadge color={scenarioOf(s).color} shape="circle" label={scenarioOf(s).name} />}</For>
+                    </WrapRow>
+                  </DD>
+                </DRow>
+              </DTable>
+              <BaseTable
+                compact
+                hoverable
+                data={rows()}
+                columns={[
+                  { id: "date", header: "Fire date", accessor: "date" },
+                  { id: "amount", header: "Amount", accessor: "amount", align: "right" },
+                ]}
+                selectedId={today()}
+                onSelect={(id) => sends().focusDay(id as IsoDay)}
+              />
+            </ScrollFillColumn>
+          );
+        }}
+      </ReadView>
+    )}
+  </Show>
+);
 
 /** E (wide): SUI's HorizonRangePicker, the horizon and its dates in one
  *  control (Adlai OK, staging d748e12); replaces the old E + J pair. */

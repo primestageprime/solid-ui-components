@@ -267,7 +267,15 @@ const frameSrc = (px: number): string => {
  *  part that reads the window's width (a media query, matchMedia) sees the
  *  chosen width, as on that device (2026-12-22). Inside that frame, and on a
  *  real phone, there is no bar. */
-export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
+/** The page's named hard states (skill step 6): each is a sample model the
+ *  page can be drawn in, picked from the viewport bar beside the widths. */
+export interface BpStates {
+  readonly names: readonly string[];
+  readonly now: () => string;
+  readonly pick: (name: string) => void;
+}
+
+export const BpViewport: Component<{ children: JSX.Element; states?: BpStates }> = (p) => {
   const framed = () => !inFrame && !onPhone() && chosenWidth() !== null;
   const ref = (el: HTMLDivElement) => {
     const ro = new ResizeObserver(([e]) => setFrameW(Math.round(e!.contentRect.width)));
@@ -294,6 +302,18 @@ export const BpViewport: Component<{ children: JSX.Element }> = (p) => {
           </button>
         ))}
         <span class="bp-viewbar-now">{framed() ? chosenWidth() : frameW()}px</span>
+        <Show when={p.states}>
+          {(st) => (
+            <>
+              <span class="bp-viewbar-label">State</span>
+              {st().names.map((n) => (
+                <button class="bp-viewbar-btn" aria-pressed={st().now() === n} onClick={() => st().pick(n)}>
+                  {n}
+                </button>
+              ))}
+            </>
+          )}
+        </Show>
         <span class="bp-viewbar-gap" />
         <Show
           when={undoable()}
