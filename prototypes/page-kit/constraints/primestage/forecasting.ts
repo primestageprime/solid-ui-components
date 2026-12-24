@@ -109,7 +109,8 @@ export const compose = within(scenarios, "Compose", {
     }),
     exclusion: law("Peter", {
       problem: "When two options can't both be true, a scenario mustn't give me a forecast that holds both.",
-      today: "A scenario never holds two options that exclude each other. The page asks which to keep.",
+      today:
+        "A scenario never holds two options that exclude each other. Clicking one replaces the other, and Undo brings it back. Dragging or nesting asks which to keep.",
       breaks: "Bob is paid two different salaries from the same day, and the chart draws anyway.",
       guessed: true,
     }),
