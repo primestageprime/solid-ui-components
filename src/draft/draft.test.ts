@@ -18,7 +18,7 @@ const importsDraft = (text: string) => /(?:from|import)\s*\(?\s*["'][^"']*\/draf
 describe("draft parts stay out of releases", () => {
 	it("no file outside src/draft imports from it", () => {
 		const offenders = filesUnder(src)
-			.filter((f) => !f.startsWith(draft + "/") && /\.(ts|tsx|js|mjs)$/.test(f))
+			.filter((f) => !f.startsWith(`${draft}/`) && /\.(ts|tsx|js|mjs)$/.test(f))
 			.filter((f) => importsDraft(readFileSync(f, "utf8")))
 			.map((f) => relative(root, f));
 		expect(offenders).toEqual([]);
