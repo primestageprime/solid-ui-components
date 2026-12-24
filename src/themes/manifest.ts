@@ -11,6 +11,13 @@ export interface ThemeEntry {
   readonly css: string;
 }
 
+/**
+ * The one list of themes, for every app (Adlai, 2026-12-24: "offer the same
+ * themes across all of our apps"). An app's theme picker offers these entries,
+ * all of them, by `displayName` and `mode`, and keeps no list of its own. So a
+ * theme added here appears in each app at its next SUI bump, and a theme
+ * removed here leaves each app.
+ */
 export const THEMES = {
   default: {
     id: "default",
