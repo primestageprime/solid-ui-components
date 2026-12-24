@@ -169,6 +169,9 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 	const saveLabel = () =>
 		spinning() ? (props.labels.saving ?? "Saving…") : props.labels.save;
 	const saveIcon = () => (spinning() ? "spinner" : "check");
+	// The caret's tip hangs where the open list draws its first row, so it does
+	// not show while the list is open.
+	const [caretTip, setCaretTip] = createSignal(false);
 	const isTitle = () => props.size === "title";
 	// "None" leads the menu when the labels name it.
 	const noneRow = (): DirtyComboItem[] =>
@@ -322,10 +325,18 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 									</NameType>
 									{/* An xs caret, so not TooltipIconButton (sm): a
 									    SUI Tooltip names it, never a native title. */}
-									<Tooltip content={props.labels.choose} triggerAs="span">
+									<Tooltip
+										content={props.labels.choose}
+										triggerAs="span"
+										open={caretTip() && !state.open}
+										onOpenChange={(open) => setCaretTip(open && !state.open)}
+									>
 										<IconOnlyButton
 											aria-label={props.labels.choose}
-											onClick={state.toggle}
+											onClick={() => {
+												setCaretTip(false);
+												state.toggle();
+											}}
 										>
 											<Icon
 												name={state.open ? "chevron-up" : "chevron-down"}

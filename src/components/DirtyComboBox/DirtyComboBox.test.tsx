@@ -194,6 +194,42 @@ function mountLive(initial: DirtyComboStore<PayrollConfig>) {
   return { container, store, live, button, field };
 }
 
+describe("the caret's tip", () => {
+  // The tip hangs under the caret, where the open list draws its first row.
+  const tip = () => document.querySelector(".sui-tooltip__content");
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  const hover = (el: Element) => {
+    const trigger = el.closest(".sui-tooltip__trigger")!;
+    fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
+    fireEvent.pointerMove(trigger, { pointerType: "mouse" });
+  };
+
+  it("shows on hover, and goes when the caret opens the list", async () => {
+    const { button, live } = mountLive(PAYROLL_STORE);
+    const caret = button("Choose a scenario");
+    hover(caret);
+    await wait(150);
+    expect(tip()?.textContent).toBe("Choose a scenario");
+    caret.click();
+    await wait(150);
+    expect(live().textContent).toContain("Lean 2027");
+    expect(tip()).toBeNull();
+  });
+
+  it("stays away while the list is open and the pointer moves on the caret", async () => {
+    const { button } = mountLive(PAYROLL_STORE);
+    const caret = button("Choose a scenario");
+    caret.click();
+    hover(caret);
+    await wait(200);
+    expect(tip()).toBeNull();
+    // The list closes: the tip does not jump up by itself.
+    caret.click();
+    await wait(200);
+    expect(tip()).toBeNull();
+  });
+});
+
 describe("DirtyComboBox parity (onCreate + onRename)", () => {
   it("pristine: the split is collapsed and inert — new is unreachable", () => {
     // ↺ and + are two independent SlideReveals (canReset/canCreate gate them
