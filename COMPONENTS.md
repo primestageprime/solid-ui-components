@@ -2515,6 +2515,12 @@ Where the constituents live (design decision — prefer siblings of existing fam
   - `DateTimeCell` extras (additive, optional): `timeZone` (IANA, e.g. `"America/Los_Angeles"` — formats in that zone instead of host-local), `showZoneAbbreviation` (boolean — appends `(PDT)`-style suffix via `Intl.DateTimeFormat({ timeZoneName: "short" })`), `emptyVariant` (`"default"` italic em-dash, `"plain"` non-italic em-dash). CSS hook `--cell-empty-font-style` also lets ancestors globally restyle the empty italic default.
   - `DateCell` also accepts `timeZone` (IANA, same semantics as `DateTimeCell` — unset means host-local, matching pre-existing behavior). Without it, a UTC instant near midnight can render as the wrong calendar day west of UTC; pass `timeZone` when the value is a UTC instant and the caller needs the date in a specific zone rather than the viewer's.
 
+## TabbedCard
+- **TabbedCard** — Composite (Depth 2), zero CSS. A card that fills its cell: a head (`lead?`, `tabs?`), a rule from border to border, and the open tab's body (`children`), which takes the height left and starts at the rule. Without `tabs` there is no rule, for a page that loads or is empty. A `ThreePanelLayout` in the body has no background of its own (`--sui-three-panel-bg`). Use for: a page section whose content is behind tabs, such as an import's steps. For a chart's card use `FillCardSurface` or `StackedChartFrame`.
+    ```tsx
+    <TabbedCard tabs={<SpreadRow><UnderlineTabs {...tabs} /><PrimaryButton>Next</PrimaryButton></SpreadRow>}><OpenTab /></TabbedCard>
+    ```
+
 ## TabbedSidePanel
 - **TabbedSidePanel** — Pure Composite (Depth 2). Composes `Tabs` (vertical) + `Row` (Layout Curried Variant). Owns zero CSS — visual styling lives entirely in the composed Primitives. Vertical tab strip whose active tab doubles as the collapse trigger: clicking the active tab toggles `isOpen`, clicking any other tab activates it (and opens the panel if closed). Fully controlled — consumer owns both `activeTab` and `isOpen` state. Key props: `tabs` (`TabbedPanelTab[]` — `{ id, label, content, hint?, status?, disabled? }`), `activeTab`, `onTabChange`, `isOpen`, `onOpenChange`, `side?` (`"left"`|`"right"`, default `"right"` — controls DOM order so the tab strip sits flush against the page edge), `tabsVariant?` (forwarded to inner `Tabs`, default `"default"`), `color?` (`ColorVariant`, forwarded to inner `Tabs`). Consumers pre-filter `tabs` via `createMemo` before passing them in; there is no built-in per-tab `available()` flag. Use for: persistent right- or left-side detail panels where the tab strip itself is the open/close affordance (asset detail panes, inspector panels, secondary navigation rails).
 - Curried variants (always prefer these over configuring `TabbedSidePanel` directly):
@@ -2526,13 +2532,13 @@ Where the constituents live (design decision — prefer siblings of existing fam
 
 ## Text
 - **Text** — Polymorphic text element with variant and color. Key props: `variant` (`value`|`label`|`title`|`body`|`units`|`sublabel`), `color` (literal `var(--sui-*)` escape hatch), `tone` (`Tone` — `"default"|"success"|"warning"|"danger"|"accent"|"muted"|"highlight"`, the shared semantic vocabulary from `src/types.ts`, same one `Table fields`/`ValueMatrix`/`InlineText` key off; resolves to a themed color class), `as` (`span`|`p`|`pre`|`h1`..`h4`|`div`). `tone` is DATA (ruled 2026-07-17), not a curry-locked visual — it is intentionally left OFF `TextOverrides`, so it stays live on every curried variant below: `<TextBody tone="highlight">`. Use for: all themed text rendering.
+- **StepNote** — Curried `Text` (`sublabel`, a line of its own, 12px above). The note under a step's header and above its table: "12 of 14 checked". Use it in place of a `TextSublabel` in a padded row.
 - **InlineText** — Atomic Primitive (Depth 1, styleless; owns no CSS file). A bare `<span>` that imposes **no typography of its own** — font-size/weight/family all inherit from the surrounding context — with a single optional **data-driven** colour applied inline (same pattern as `Duration`/`NumberWithUnits`), via either `color?` (a literal `var(--sui-*)` string) or `tone?` (a `Tone` name — `"default"|"success"|"warning"|"danger"|"accent"|"muted"|"highlight"` — resolved internally to its themed token; wins over `color` when both are set). Exported directly (no factory/variants — colour is the only input and it's data, not design-config); pass-through standard `<span>` attrs + `children`. Use for: numeric/text cell values whose colour is computed from data (e.g. muted grey when zero/null, normal otherwise; or flagged/notable when non-zero) while their size must match the host table/list — where no size-baking `Text` variant fits. Replaces bare `<span style={{color: "#somehex"}}>` in dense grids (e.g. `ViolationsPivotGrid` cells, a Census "Gap" column flagging a non-zero remaining count+percent).
   - `tone` example — the zero-config, no-color-value call site (added 2026-08-26, for flagging a notable in-cell value like a non-zero gap count):
     ```tsx
     import { InlineText } from "solid-ui-components";
 
     <InlineText tone={remaining > 0 ? "highlight" : "default"}>
-- **StepNote** — Curried `Text` (`sublabel`, a line of its own, 12px above). The note under a step's header and above its table: "12 of 14 checked". Use it in place of a `TextSublabel` in a padded row.
       {`${remaining} (${pct}%)`}
     </InlineText>
     ```

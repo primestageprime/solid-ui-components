@@ -17,7 +17,8 @@
 .sui-three-panel {
   display: flex;
   flex-direction: column;
-  background: var(--sui-bg-primary);
+  /* A card that holds the layout can set `--sui-three-panel-bg` (TabbedCard). */
+  background: var(--sui-three-panel-bg, var(--sui-bg-primary));
   color: var(--sui-text-primary);
   overflow: hidden;
   /* `height` is set inline via the `height` / `fullHeight` props. */
