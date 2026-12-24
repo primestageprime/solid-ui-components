@@ -12,7 +12,7 @@
  * checks `focusedKey` before `selectedKey`, where the original checked
  * `selectedKey` first. */
 import { createMemo, createSignal } from "solid-js";
-import { findIndex } from "../../fn";
+import { find } from "../../fn";
 import { clamp } from "../../internal/math/clamp";
 
 export interface RowKeyboardDeps {
@@ -59,28 +59,27 @@ export function createRowKeyboard(deps: RowKeyboardDeps): RowKeyboard {
     return allKeys[0] ?? null;
   });
 
-  // Move DOM focus across ALL buckets as one sequence, driven off live DOM
-  // order so it tracks the rendered rows without threading indices through
-  // state. Clamped — the queue does not wrap. Scoped to [data-bq-interactive]
-  // so a non-interactive row (rendered with [data-bq-key] for scrollToKey /
-  // the transfer animation, but no way to activate it) is never an arrow-key
-  // target.
+  // Move DOM focus across ALL buckets as one sequence. The order comes from
+  // `allKeys`, not from the DOM, because a long GroupedBucketQueue draws only
+  // some of its rows. The queue draws its tab stop wherever it is, so
+  // `setActiveKey` puts the target row in the DOM before the query below.
+  // Clamped — the queue does not wrap.
   const moveFocus = (fromKey: string, dir: 1 | -1 | "home" | "end") => {
-    const rootEl = deps.getRootEl();
-    if (!rootEl) return;
-    const rows = [...rootEl.querySelectorAll<HTMLElement>("[data-bq-interactive]")];
-    if (rows.length === 0) return;
-    const idx = findIndex((r) => r.dataset.bqKey === fromKey, rows);
-    const target =
+    const keys = deps.allKeys();
+    const last = keys.length - 1;
+    const at =
       dir === "home"
-        ? rows[0]
+        ? 0
         : dir === "end"
-          ? rows[rows.length - 1]
-          : rows[clamp(idx + dir, 0, rows.length - 1)];
-    if (!target) return;
-    const key = target.dataset.bqKey ?? null;
+          ? last
+          : clamp(keys.indexOf(fromKey) + dir, 0, last);
+    const key = keys[at];
+    if (key === undefined) return;
     setActiveKey(key);
-    target.focus();
+    const rows =
+      deps.getRootEl()?.querySelectorAll<HTMLElement>("[data-bq-interactive]") ??
+      [];
+    find((r) => r.dataset.bqKey === key, [...rows])?.focus();
     deps.onFocusChange(key);
   };
 

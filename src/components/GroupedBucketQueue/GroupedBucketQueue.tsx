@@ -42,6 +42,9 @@ import {
   type FlatGroupHeader,
   type GroupCollapseOverrides,
 } from "./groupTree";
+import { createRowWindow } from "./createRowWindow";
+import { RowsInOrder } from "./rowOrder";
+import type { RowSlot } from "./rowWindow";
 import type { GroupedBucketQueueProps } from "./types";
 
 export type { GroupedBucketQueueProps } from "./types";
@@ -58,6 +61,16 @@ const Chevron = (): JSX.Element => (
     />
   </svg>
 );
+
+/** A drawn row holds the place of the undrawn rows beside it, as margin. No
+ *  style at all when every row is drawn. */
+const gapStyle = (slot: RowSlot | undefined): JSX.CSSProperties | undefined =>
+  slot && (slot.gapBefore > 0 || slot.gapAfter > 0)
+    ? {
+        "margin-top": `${slot.gapBefore}px`,
+        "margin-bottom": `${slot.gapAfter}px`,
+      }
+    : undefined;
 
 export function GroupedBucketQueue<T>(
   props: GroupedBucketQueueProps<T>,
@@ -161,6 +174,37 @@ export function GroupedBucketQueue<T>(
     onFocusChange: (key) => props.onFocusChange?.(key),
   });
 
+  // A long list draws only the rows near the visible part (./rowWindow). Some
+  // rows stay drawn wherever they are: the tab stop, so Tab and the arrow keys
+  // find it; the row that holds focus, so a scroll does not drop focus; and
+  // `scrollToKey`, so there is a row to scroll to.
+  const [focusWithin, setFocusWithin] = createSignal<string>();
+  const rowWindow = createRowWindow({
+    root: () => rootRef,
+    leaves: createMemo(() =>
+      pipe(
+        flat(),
+        filter((h: FlatGroupHeader) => h.isLeaf && !h.collapsed && h.count > 0),
+        map((h) => ({
+          key: h.key,
+          rowKeys: map(
+            (it: T) => props.keyOf(it),
+            itemsIn(h.bucketKey as string),
+          ),
+        })),
+      ),
+    ),
+    pinned: createMemo(
+      () =>
+        new Set(
+          filter(
+            (key): key is string => key != null,
+            [keyboard.tabbableKey(), focusWithin(), props.scrollToKey],
+          ),
+        ),
+    ),
+  });
+
   const revealRow = (key: string) => {
     requestAnimationFrame(() => {
       const candidates =
@@ -225,6 +269,11 @@ export function GroupedBucketQueue<T>(
       ref={(el) => {
         rootRef = el;
       }}
+      onFocusIn={(e) =>
+        setFocusWithin(
+          e.target.closest<HTMLElement>("[data-gbq-key]")?.dataset.gbqKey,
+        )
+      }
     >
       <For each={headerKeys()}>
         {(key) => {
@@ -235,6 +284,9 @@ export function GroupedBucketQueue<T>(
           const bodyId = createUniqueId();
           const leafNode = () =>
             h().isLeaf ? leafByKey().get(key) : undefined;
+          const rowsHere = () => itemsIn(h().bucketKey as string);
+          const slots = () => rowWindow.slotsIn(key);
+          let body!: HTMLDivElement;
           return (
             <div
               class={`grouped-bucket-queue__node${h().isLeaf ? " grouped-bucket-queue__node--leaf" : ""}`}
@@ -301,94 +353,115 @@ export function GroupedBucketQueue<T>(
                 >
                   <div
                     class="bucket-queue__body grouped-bucket-queue__body"
+                    ref={body}
                     id={bodyId}
+                    data-gbq-body={key}
                     role="listbox"
                     aria-label={h().label}
                   >
-                    <For each={itemsIn(h().bucketKey as string)}>
-                      {(it) => {
-                        const key = props.keyOf(it);
-                        const blocked = () => blockedIn(it, h());
-                        const focusable = () => interactiveIn(h());
-                        const activatable = () => focusable() && !blocked();
-                        const selected = () =>
-                          props.selectedKey != null &&
-                          props.selectedKey === key;
-                        const checked = () =>
-                          props.checkedKeys?.has(key) === true;
-                        return (
-                          // biome-ignore lint/a11y/useFocusableInteractive: option rows carry a roving tabindex (0/-1) driven by createRowKeyboard; they are focusable.
-                          <div
-                            data-gbq-key={key}
-                            data-bq-key={key}
-                            data-bq-interactive={focusable() ? "" : undefined}
-                            class={
-                              "bucket-queue__row" +
-                              (activatable()
-                                ? " bucket-queue__row--interactive"
-                                : "") +
-                              (selected() ? " bucket-queue__row--selected" : "")
-                            }
-                            role="option"
-                            aria-selected={selected()}
-                            aria-disabled={blocked() ? true : undefined}
-                            title={
-                              blocked()
-                                ? props.uncheckableReason?.(it)
-                                : undefined
-                            }
-                            tabindex={
-                              focusable() && keyboard.tabbableKey() === key
-                                ? 0
-                                : -1
-                            }
-                            classList={{
-                              "bucket-queue__row--checked":
-                                checkableIn(h()) && checked(),
-                              "bucket-queue__row--focused":
-                                props.focusedKey === key,
-                              "bucket-queue__row--uncheckable": blocked(),
-                            }}
-                            onClick={
-                              activatable()
-                                ? (e: MouseEvent) =>
-                                    activate(key, it, h(), {
-                                      shift: e.shiftKey,
-                                      meta: e.metaKey || e.ctrlKey,
-                                    })
-                                : undefined
-                            }
-                            onKeyDown={
-                              focusable()
-                                ? (e: KeyboardEvent) =>
-                                    keyboard.onRowKeyDown(e, key)
-                                : undefined
-                            }
-                            onFocus={
-                              focusable()
-                                ? () => keyboard.setActiveKey(key)
-                                : undefined
-                            }
-                          >
-                            <Show when={checkableIn(h())}>
-                              <span
-                                class="bucket-queue__checkbox"
-                                classList={{
-                                  "bucket-queue__checkbox--checked": checked(),
-                                  "bucket-queue__checkbox--disabled": blocked(),
-                                }}
-                                aria-hidden="true"
-                              >
-                                {checked() ? "✓" : ""}
+                    <RowsInOrder parent={() => body}>
+                      <For each={map((r) => rowsHere()[r.index] as T, slots())}>
+                        {(it, i) => {
+                          const slot = () => slots()[i()];
+                          const key = props.keyOf(it);
+                          const blocked = () => blockedIn(it, h());
+                          const focusable = () => interactiveIn(h());
+                          const activatable = () => focusable() && !blocked();
+                          const selected = () =>
+                            props.selectedKey != null &&
+                            props.selectedKey === key;
+                          const checked = () =>
+                            props.checkedKeys?.has(key) === true;
+                          return (
+                            // biome-ignore lint/a11y/useFocusableInteractive: option rows carry a roving tabindex (0/-1) driven by createRowKeyboard; they are focusable.
+                            <div
+                              data-gbq-key={key}
+                              data-bq-key={key}
+                              data-bq-interactive={focusable() ? "" : undefined}
+                              class={
+                                "bucket-queue__row" +
+                                (activatable()
+                                  ? " bucket-queue__row--interactive"
+                                  : "") +
+                                (selected()
+                                  ? " bucket-queue__row--selected"
+                                  : "")
+                              }
+                              role="option"
+                              style={gapStyle(slot())}
+                              // Some options are not in the DOM, so state the place.
+                              aria-setsize={
+                                rowWindow.windowed()
+                                  ? rowsHere().length
+                                  : undefined
+                              }
+                              aria-posinset={
+                                rowWindow.windowed()
+                                  ? (slot()?.index ?? 0) + 1
+                                  : undefined
+                              }
+                              aria-selected={selected()}
+                              aria-disabled={blocked() ? true : undefined}
+                              title={
+                                blocked()
+                                  ? props.uncheckableReason?.(it)
+                                  : undefined
+                              }
+                              tabindex={
+                                focusable() && keyboard.tabbableKey() === key
+                                  ? 0
+                                  : -1
+                              }
+                              classList={{
+                                "bucket-queue__row--checked":
+                                  checkableIn(h()) && checked(),
+                                "bucket-queue__row--focused":
+                                  props.focusedKey === key,
+                                "bucket-queue__row--uncheckable": blocked(),
+                              }}
+                              onClick={
+                                activatable()
+                                  ? (e: MouseEvent) =>
+                                      activate(key, it, h(), {
+                                        shift: e.shiftKey,
+                                        meta: e.metaKey || e.ctrlKey,
+                                      })
+                                  : undefined
+                              }
+                              onKeyDown={
+                                focusable()
+                                  ? (e: KeyboardEvent) =>
+                                      keyboard.onRowKeyDown(e, key)
+                                  : undefined
+                              }
+                              onFocus={
+                                focusable()
+                                  ? () => keyboard.setActiveKey(key)
+                                  : undefined
+                              }
+                            >
+                              <Show when={checkableIn(h())}>
+                                <span
+                                  class="bucket-queue__checkbox"
+                                  classList={{
+                                    "bucket-queue__checkbox--checked":
+                                      checked(),
+                                    "bucket-queue__checkbox--disabled":
+                                      blocked(),
+                                  }}
+                                  aria-hidden="true"
+                                >
+                                  {checked() ? "✓" : ""}
+                                </span>
+                              </Show>
+                              <span class="bucket-queue__content">
+                                {props.renderItem(it)}
                               </span>
-                            </Show>
-                            <span class="bucket-queue__content">
-                              {props.renderItem(it)}
-                            </span>
-                          </div>
-                        );
-                      }}
-                    </For>
+                            </div>
+                          );
+                        }}
+                      </For>
+                    </RowsInOrder>
                   </div>
                 </Show>
               </Show>
