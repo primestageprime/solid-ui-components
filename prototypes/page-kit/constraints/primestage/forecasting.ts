@@ -207,6 +207,12 @@ export const timeline = within(within(forecasting, "Timeline"), "Timeline", {
       today: "Drag along the cash flow, or jump to a day an item fires.",
       breaks: "I have to drag day by day to reach the next payment.",
     }),
+    // Adlai, 2026-12-24, card: "Yes, like the app".
+    "every owner": says("Adlai", {
+      problem: "I need to see everything that moves cash on the day, not only my config lines.",
+      today: "The day's list holds config lines, options and open receivables or payables, each marked by kind.",
+      breaks: "The day's total counts an open invoice that the list doesn't show.",
+    }),
     // Adlai, 2026-12-24, card: "Yes, open where it's set" (company constraint `links out`).
     "open where set": says("Adlai", {
       problem: "Once I see why an item fires wrongly, I need to go fix it.",
