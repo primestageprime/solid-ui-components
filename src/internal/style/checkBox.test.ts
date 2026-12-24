@@ -76,8 +76,17 @@ describe("a checkbox's box", () => {
     "components/Checkbox/Checkbox.tsx",
     "components/Table/statusCells.tsx",
     "components/Table/SelectableTable.tsx",
+    "components/DatedChoiceCards/DatedChoiceCardsParts.tsx",
   ])("%s loads it", (path) => {
     expect(read(`../../${path}`)).toContain("internal/style/checkBox.css");
+  });
+
+  it("is also the mark of a choice, which has no input", () => {
+    expect(css).toMatch(/\.sui-choice-mark,\s*:is\([^)]*\) \{\s*display: block/);
+    expect(css).toMatch(/\.sui-choice-mark--filled,\s*input:is/);
+    const own = read("../../components/DatedChoiceCards/DatedChoiceCardsParts.css");
+    expect(own.match(/\.sui-choice-mark \{[^}]*\}/)?.[0]).not.toMatch(/border|clip-path|background/);
+    expect(own).not.toContain("--square");
   });
 
   it.each([

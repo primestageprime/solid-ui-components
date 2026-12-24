@@ -12,43 +12,28 @@
   height: 20px;
 }
 
-/* The mark is the text colour: the theme's border is too faint for a control. */
+/* The square is the box of a checkbox (internal/style/checkBox.css), at the
+   size of the small one. The circle is the same box with round corners and a
+   dot. */
 .sui-choice-mark {
-  position: relative;
-  box-sizing: border-box;
+  --check-w: 4px;
+  --check-h: 8px;
   width: 14px;
   height: 14px;
-  border: 1.5px solid var(--sui-text-secondary);
 }
 
-.sui-choice-mark--circle {
+.sui-choice-mark.sui-choice-mark--circle {
   border-radius: 50%;
+  clip-path: none;
 }
 
-.sui-choice-mark--square {
-  border-radius: 2px;
-}
-
-.sui-choice-mark--filled::after {
-  content: "";
-  position: absolute;
-}
-
-.sui-choice-mark--circle.sui-choice-mark--filled::after {
-  inset: 2px;
+.sui-choice-mark.sui-choice-mark--circle::after {
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: none;
   border-radius: 50%;
-  background: var(--sui-text-secondary);
-}
-
-.sui-choice-mark--square.sui-choice-mark--filled::after {
-  left: 3.25px;
-  top: 0.5px;
-  width: 4.5px;
-  height: 8px;
-  box-sizing: border-box;
-  border: solid var(--sui-text-secondary);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
+  background: var(--sui-bg-deep);
 }
 
 /* The words that stand in for a figure keep their width, unseen, under it. */
