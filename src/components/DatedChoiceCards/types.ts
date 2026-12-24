@@ -35,6 +35,9 @@ export interface DatedChoice {
    *  under another start or on another card. One side is enough: this one
    *  excludes that one also when only that one says so. */
   readonly excludes: readonly string[];
+  /** Whether it can be changed. When it can't, its line has only the delete
+   *  button, in the same place. */
+  readonly editable: boolean;
   /** Short quiet texts under the name, such as where it comes from. */
   readonly notes?: readonly string[];
   /** Leave it out when the page shows no figure for a choice on its own. */
@@ -79,6 +82,7 @@ export interface DatedChoiceCardsProps {
   perCard?: number;
   /** A press on a choice, in or out. The page decides what it does. */
   onPress: (choiceId: string) => void;
+  /** Only for a choice that is `editable`. */
   onEdit: (choiceId: string) => void;
   onDelete: (choiceId: string) => void;
   /** Deletes all the choices of a card, also the ones that aren't shown. */
