@@ -149,6 +149,7 @@ describe("export surface — props", () => {
       "once",
       "tone",
       "type",
+      "wraps",
     ]);
     expect(button.inherited).toBeGreaterThan(400);
     for (const prop of button.props ?? [])
@@ -182,6 +183,7 @@ describe("export surface — props", () => {
       "once",
       "tone",
       "type",
+      "wraps",
     ]);
   });
 
