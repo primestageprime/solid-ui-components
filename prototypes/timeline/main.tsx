@@ -89,21 +89,20 @@ const TopBar = () => (
   </BpGroup>
 );
 
-/** G, H, I at 1:2:1 in one row at every width, as the app splits them: the
+/** G, H, I at 1:2:1 in one row from the medium arrangement up, as the app splits them: the
  *  item detail is twice as wide as the list and the day (Adlai 2026-12-23). */
 const APP: Tracks = {
   cols: "minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)", rows: "minmax(0, 1fr)", areas: '"side main aside"',
   sizes: { side: { w: grow(1), h: fill }, main: { w: grow(2), h: fill }, aside: { w: grow(1), h: fill } },
 };
-/** Tablet candidate (2026-12-24, asked of Adlai): at the narrow arrangement
- *  the list keeps a full-height column and the day's facts go under the item
- *  detail, so the list and the facts get wider. `?tablet=stack` draws it. */
+/** Tablet (Adlai 2026-12-24, card: "Day facts under the detail"): at the
+ *  narrow arrangement the list keeps a full-height column and the day's facts
+ *  go under the item detail, so the list and the facts get wider. */
 const STACKED: Tracks = {
   cols: "minmax(0, 1fr) minmax(0, 2fr)", rows: "minmax(0, 1.618fr) minmax(0, 1fr)", areas: '"side main" "side aside"',
   sizes: { side: { w: grow(1), h: fill }, main: { w: grow(2), h: grow(1.618) }, aside: { w: grow(2), h: grow(1) } },
 };
-const tablet = new URLSearchParams(location.search).get("tablet") === "stack" ? STACKED : APP;
-const APP_TRACKS: Record<RegionArrangement, Tracks> = { wide: APP, medium: APP, narrow: tablet };
+const APP_TRACKS: Record<RegionArrangement, Tracks> = { wide: APP, medium: APP, narrow: STACKED };
 
 const WidePage = () => (
   <div class="bp-page">
