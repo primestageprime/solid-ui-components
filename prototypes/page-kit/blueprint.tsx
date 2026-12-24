@@ -1035,7 +1035,7 @@ export const BpRegionGrid: Component<{ size: Size; tracks?: Record<RegionArrange
       class="bp-grid"
       style={{ ...flexOf(p.size), "grid-template-columns": t().cols, "grid-template-rows": t().rows, "grid-template-areas": t().areas }}
     >
-      <div class="bp-split-label">RegionGrid · {arr()}</div>
+      <div class="bp-split-label">{p.tracks ? "Custom grid, not a SUI part (list it in gaps.ts)" : "RegionGrid"} · {arr()}</div>
       {cell("side")}
       {cell("main")}
       {cell("aside")}

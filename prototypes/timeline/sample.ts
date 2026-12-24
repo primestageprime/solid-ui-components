@@ -7,6 +7,7 @@ import { type HorizonDays } from "../../src/index";
 import { createHeld } from "../page-kit/held";
 import { dayText } from "../page-kit/dayText";
 import {
+  BUCKETS,
   CELLS,
   START_CENTS,
   ITEMS,
@@ -89,7 +90,7 @@ const kindOf = (i: Item): ItemRow["kind"] => i.kind ?? { kind: "line", from: { k
 
 const readsOf = (t: TimelineState, state: StateName): TimelineReads => {
   const scenarios = SCENARIOS.map((s) => ({ id: s.id, name: s.label, color: s.color, shape: "circle" }));
-  const base = { scenarios, scenarioId: t.scenario, horizonDays: horizon(), showAll: t.showAll, query: t.query };
+  const base = { scenarios, scenarioId: t.scenario, horizonStart: iso("2027-01-01"), horizonDays: horizon(), buckets: BUCKETS, showAll: t.showAll, query: t.query };
   if (state === "loading") return { ...base, cells: pending, day: pending, items: pending, selected: null };
   if (state === "failed") {
     const failed = { kind: "failed", reason: "The forecast could not run: a line refers to an account that no longer exists." } as const;

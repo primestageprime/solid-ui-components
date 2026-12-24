@@ -15,4 +15,9 @@ export const GAPS: readonly Gap[] = [
     state: "on staging",
     sha: "288bc95",
   },
+  {
+    what: "The panels' proportions: 1:2:1 under the chart on desktop, and on a tablet the day facts under the detail. The blueprint drew them with its own grid (main.tsx APP, STACKED); SUI's RegionGrid has other widths. Found at the port (2026-12-24).",
+    belongsIn: "RegionGrid: the page's arrangements (Adlai chose to add them to SUI first, own thread)",
+    state: "building in SUI",
+  },
 ];
