@@ -1,6 +1,6 @@
 {
   "oneButtonKb": 17,
-  "typicalAppKb": 36,
+  "typicalAppKb": 37,
   "mathKb": 266,
   "dagKb": 120,
   "ssrOneButtonKb": 2,
@@ -12,9 +12,9 @@
       "reason": "InlineText/Text tone=\"highlight\" resolution (TONE_COLOR map + new Tone CSS rules) — deliberate new capability, not bloat"
     },
     "typicalAppKb": {
-      "from": 34,
-      "to": 36,
-      "reason": "BaseTable headerAction, rowDrag and rowDrop (Compose, fa05d726 to 8708b4d5): a typical app ships BaseTable; +1385 B, all in BaseTable plus Solid's children() helper, no new dependency (createDragTransfer is not in the bundle)"
+      "from": 36,
+      "to": 37,
+      "reason": "security refresh (roundtuit #317): solid-js 1.9.14 to 1.9.21 and seroval 1.5.4 to 1.6.12 are the only shipped libraries that changed; typical app 36957 B crosses the 36 KB step"
     },
     "ssrOneButtonKb": {
       "from": 1,
