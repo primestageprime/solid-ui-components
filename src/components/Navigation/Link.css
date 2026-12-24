@@ -22,3 +22,16 @@
 .link:hover {
   text-decoration: underline;
 }
+
+/* On its own line: as wide as its words, and tall enough to tap. */
+.link--standalone {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+}
+
+@media (pointer: coarse) {
+  .link--standalone {
+    min-height: var(--sui-touch-target, 44px);
+  }
+}
