@@ -54,8 +54,10 @@
 
 /* OPENS UP: the bar sits under its tray, and the open tab hangs from the tray's
    card. Rounded bottom corners; side and bottom lines in its colour; no top
-   line; the card's ground as its fill. It rises 1px over the card's bottom
-   border, so that border breaks where the tab opens (owner, 2026-12-16). */
+   line; the card's ground as its fill. The card's bottom border breaks where the
+   tab opens (owner, 2026-12-16). The tab stays where it rests: only the join
+   above it covers that border. A theme whose tabs have no border draws a chip,
+   and a chip has no join. */
 .sui-folder-tab--opens-up {
   border-radius: var(--sui-tab-foot-radius) var(--sui-tab-foot-radius)
     var(--sui-tab-radius) var(--sui-tab-radius);
@@ -63,10 +65,26 @@
 
 .sui-folder-tab--opens-up.sui-folder-tab--active {
   z-index: 1;
-  margin-top: -1px;
   border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color);
   background: var(--sui-bg-secondary);
   box-shadow: none;
+}
+
+.sui-folder-tab--opens-up.sui-folder-tab--active::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--sui-tab-border-width));
+  right: calc(-1 * var(--sui-tab-border-width));
+  left: calc(-1 * var(--sui-tab-border-width));
+  height: var(--sui-tab-border-width);
+  /* The tab's two side lines, with the card's ground between them. */
+  background: linear-gradient(
+    to right,
+    var(--sui-folder-tab-color) var(--sui-tab-border-width),
+    var(--sui-bg-secondary) var(--sui-tab-border-width)
+      calc(100% - var(--sui-tab-border-width)),
+    var(--sui-folder-tab-color) calc(100% - var(--sui-tab-border-width))
+  );
 }
 
 .sui-folder-tab__dot {
@@ -79,7 +97,7 @@
 
 /* ON A PHONE a bar UNDER its card scrolls sideways inside itself, so it does not
    make the page slide. A box that scrolls cuts what stands above it, and the open
-   tab rises 1px over its card: a 1px top line keeps that pixel, and the negative
+   tab's join is 1px over its card: a 1px top line keeps that pixel, and the negative
    margin gives it back. FolderTab scrolls the open tab into view. */
 @media (max-width: 599.98px) {
   [role="tablist"]:has(.sui-folder-tab--opens-up) {

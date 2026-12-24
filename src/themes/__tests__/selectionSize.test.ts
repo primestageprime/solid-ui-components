@@ -61,7 +61,7 @@ const stylesheets = (): string[] =>
     .sort();
 
 const DELIBERATE: readonly string[] = [
-  // The tab has a fixed height, so its size holds. The open one rises to join its tray.
+  // The tab has a fixed height, so its size and place hold.
   "components/FolderTab/FolderTab.css: .sui-folder-tab--opens-up.sui-folder-tab--active { border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color) }",
   // Equal by arithmetic: a 3px border and 3px less padding.
   "components/Selector/SidebarSelector.css: .sidebar-selector__card--selected { border-left: 3px solid var(--sui-accent) }",
