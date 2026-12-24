@@ -9,10 +9,18 @@ export interface CentsRange {
   readonly high: number;
 }
 
-/** One forecast's line. */
-export interface ForecastLine {
+/** Which scenario a line is of. */
+export interface LineName {
   readonly id: string;
   readonly name: string;
+  /** What is so for it now, such as "unsaved". The card's title gives it after
+   *  the name, "Plan a (unsaved)". The name at the line's end does not, so a
+   *  change of state keeps the plot's width. */
+  readonly state?: string;
+}
+
+/** One forecast's line. */
+export interface ForecastLine extends LineName {
   /** Its balance on each day of the chart, in whole cents. `null` is a day
    *  without one, such as each day before a forecast was made: the line is not
    *  drawn there, and no reading counts it. A line with fewer balances than days
@@ -74,6 +82,7 @@ export type Charted =
       /** The lines, and which of them are selected. */
       readonly shown: ComparedLines;
       readonly baseline?: undefined;
+      readonly awaited?: undefined;
     }
   | {
       /** The lines, and which of them are selected. Null when there is no line
@@ -84,6 +93,16 @@ export type Charted =
        *  selected. When the reader selects it too, it is drawn once, as a
        *  selected line. It can be among the lines of `shown` or not. */
       readonly baseline: ForecastLine;
+      readonly awaited?: undefined;
+    }
+  | {
+      readonly shown: null;
+      readonly baseline: ForecastLine;
+      /** The selected scenario while its figures are not known yet. The title
+       *  names it and its name keeps its room at the right edge, but no line is
+       *  drawn. Give it as `shown`'s one line when the figures come: the plot
+       *  and the y-axis stay in place. */
+      readonly awaited: LineName;
     };
 
 /** A line and how the chart draws it. The chart and the hover card both read
@@ -231,8 +250,12 @@ const rangeSeries = (drawn: DrawnLine): readonly CashflowBalanceSeries[] => {
   ];
 };
 
-const keyOf = (kind: string, lines: readonly ForecastLine[]): string =>
-  join("|", [kind, ...map((line: ForecastLine) => line.id, lines)]);
+const keyOf = (kind: string, lines: readonly LineName[]): string =>
+  join("|", [kind, ...map((line: LineName) => line.id, lines)]);
+
+/** A scenario in the title: its name, and its state when it has one. */
+const titleOf = ({ name, state }: LineName): string =>
+  state === undefined ? name : `${name} (${state})`;
 
 /** The chart's own id for the scenario `id`, or null when it draws no line of
  *  that scenario. */
@@ -262,16 +285,17 @@ const subjectOfNone = (
 ): string => {
   const scenarios = baseline ? without(baseline, lines) : lines;
   const [only, ...more] = scenarios;
-  if (only === undefined) return lines[0].name;
+  if (only === undefined) return titleOf(lines[0]);
   if (more.length > 0) return `All ${scenarios.length} scenarios`;
-  return baseline ? `${only.name} and ${baseline.name}` : only.name;
+  return baseline ? `${titleOf(only)} and ${titleOf(baseline)}` : titleOf(only);
 };
 
 /** How each line is drawn. `shown` is from `comparedWith`, with the same
- *  `baseline`. */
+ *  `baseline`. `awaited` is the scenario whose line is not known yet. */
 export const drawComparison = (
   shown: ComparedLines,
   baseline?: ForecastLine,
+  awaited?: LineName,
 ): DrawnComparison => {
   const isBaseline = ({ id }: ForecastLine) => id === baseline?.id;
   const behind = (line: ForecastLine): DrawnLine =>
@@ -296,7 +320,9 @@ export const drawComparison = (
     case "all": {
       const [first, ...rest] = shown.lines;
       return {
-        subject: subjectOfNone(shown.lines, baseline),
+        subject: awaited
+          ? titleOf(awaited)
+          : subjectOfNone(shown.lines, baseline),
         // `comparedWith` puts the baseline first, so it is the chart's own line,
         // which is over the others.
         main: behind(first),
@@ -304,8 +330,11 @@ export const drawComparison = (
         selected: [],
         unselected: scenariosOf(shown.lines),
         baseline: baselineAmong(shown.lines),
-        hiddenNames: [],
-        key: keyOf("none", shown.lines),
+        hiddenNames: awaited ? [awaited.name] : [],
+        // The key that the awaited line has when it comes, so the y-axis stays.
+        key: awaited
+          ? keyOf("one", [awaited, ...shown.lines])
+          : keyOf("none", shown.lines),
       };
     }
     case "one": {
@@ -315,7 +344,7 @@ export const drawComparison = (
         withRange: true,
       };
       return {
-        subject: shown.line.name,
+        subject: titleOf(shown.line),
         main,
         beside: [
           ...rangeSeries(main),
@@ -339,7 +368,7 @@ export const drawComparison = (
       const lead = drawnAs("focus")(shown.secondary);
       const always = besideSelected([shown.primary, shown.secondary]);
       return {
-        subject: `${shown.secondary.name} against ${shown.primary.name}`,
+        subject: `${titleOf(shown.secondary)} against ${titleOf(shown.primary)}`,
         main,
         beside: [
           ...seriesOfBaseline(always),

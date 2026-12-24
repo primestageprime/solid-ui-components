@@ -137,7 +137,9 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   props,
 ) => {
   const compared = createMemo(() => comparedWith(props));
-  const drawn = createMemo(() => drawComparison(compared(), props.baseline));
+  const drawn = createMemo(() =>
+    drawComparison(compared(), props.baseline, props.awaited),
+  );
   // The chart's own line on each day, and null where it has no balance.
   const mainCells = createMemo(() => {
     const { line } = drawn().main;
