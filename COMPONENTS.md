@@ -3164,7 +3164,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
       <BuilderCards />
     </TabTray>
     ```
-- **TabTrayBar** — Composite (Depth 2). The bottom bar of a `TabTray` by itself: `lead`, `label`, `tabs`, `value`, `onChange`, `summary`, `overflow` and `aria-label`, as on `TabTray`. Use it for a page whose tabs run along the bottom and whose body is not one tray card. `TabTray` draws the same part, so the tabs stand in the same place on both kinds of page.
+- **TabTrayBar** — Composite (Depth 2). The bottom bar of a `TabTray` by itself: `lead`, `label`, `tabs`, `value`, `onChange`, `summary`, `overflow` and `aria-label`, as on `TabTray`. Use it for a page whose tabs run along the bottom and whose body is not one tray card. `TabTray` draws the same part, so the tabs stand in the same place on both kinds of page. Curry with `createTabTrayBar`.
 
 - **MonthHeatGrid** — curried `MonthDayGrid` variant (`createMonthDayGrid({ cell: "square" })`): a heat calendar month, square days with no numbers or weekday heads, each washed in accent at its `fill` (0..1); days size to `--sui-month-day-size` (44px default; `MonthFitGrid` fits it to the width). `MonthDayState.fill` and `dimmed` also work on the button variants.
 
