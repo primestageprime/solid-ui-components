@@ -17,7 +17,13 @@
 // The card grows to fill its parent on both axes. The parent must have a
 // definite height.
 // ============================================
-import { type Component, createMemo, mergeProps, splitProps } from "solid-js";
+import {
+  type Component,
+  Show,
+  createMemo,
+  mergeProps,
+  splitProps,
+} from "solid-js";
 import { findLast } from "../../fn";
 import { createCentsYAxis } from "../../hooks/createCentsYAxis";
 import {
@@ -31,10 +37,10 @@ import { minimizedSummary } from "../ScrubChart/helpers";
 import {
   StackedChartFrame,
   type StackedLower,
-  type StackedReadout,
   type StackedSplit,
   type StackedWeights,
 } from "../StackedChartFrame";
+import { MutedBody } from "../Text";
 
 /** The chart props the card decides itself: the y-axis, the size, and the
  *  chart's own controls, which the card's header replaces. */
@@ -117,17 +123,15 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
   const lower = createMemo(() => card.lower);
   const fitCents = createMemo(() => cashflowFitCents(chart, card.zeroOnAxis));
   const y = createCentsYAxis(fitCents, () => card.datasetId);
-  const summary = createMemo((): StackedReadout | undefined => {
+  // On its own line under the title: beside the buttons it has no room on a phone.
+  const summary = createMemo((): string | undefined => {
     if (card.lower !== undefined || card.collapse?.collapsed !== true) return;
     const last = findLast(
       (cell: CashflowCell | null): cell is CashflowCell => cell !== null,
       chart.balanceLineCells ?? chart.cells,
     );
     return last
-      ? {
-          date: minimizedSummary(chart.cells),
-          value: fmtBalanceDollars(last.balanceCents),
-        }
+      ? `${fmtBalanceDollars(last.balanceCents)} · ${minimizedSummary(chart.cells)}`
       : undefined;
   });
   return (
@@ -138,7 +142,11 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
         split={card.split}
         weights={card.weights}
         collapse={card.collapse}
-        readout={summary()}
+        legend={
+          <Show when={summary()}>
+            {(line) => <MutedBody data-chart-summary="">{line()}</MutedBody>}
+          </Show>
+        }
         yAxis={{
           mode: y.axis.mode(),
           onModeChange: y.axis.setMode,

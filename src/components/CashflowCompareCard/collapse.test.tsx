@@ -40,7 +40,7 @@ const mount = (start: boolean) => {
       vi.advanceTimersByTime(HEIGHT_REVEAL_MS);
     },
     chart: () => container.querySelector(".sui-scrub-chart__frame"),
-    summary: () => container.querySelector("[data-stacked-readout]")?.textContent,
+    summary: () => container.querySelector("[data-chart-summary]")?.textContent,
     box: () => container.querySelector<HTMLElement>(".sui-fullscreen-box"),
   };
 };
@@ -56,8 +56,7 @@ describe("CashflowCompareCard collapse", () => {
     card.press("Collapse chart");
     expect(card.onChange).toHaveBeenLastCalledWith(true);
     expect(card.chart()).toBeNull();
-    expect(card.summary()).toContain("$90,000");
-    expect(card.summary()).toContain("May 1");
+    expect(card.summary()).toBe("$90,000 · May 1 – May 10");
     expect(card.box()?.style.height).toBe("auto");
     card.press("Expand chart");
     expect(card.chart()).toBeTruthy();
