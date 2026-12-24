@@ -3,6 +3,7 @@ export { CashflowCompareCard } from "./CashflowCompareCard";
 export type { CashflowCompareCardProps } from "./CashflowCompareCard";
 export type {
   CentsRange,
+  Charted,
   ComparedLines,
   ForecastLine,
   ManyLines,

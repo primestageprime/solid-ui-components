@@ -1,6 +1,6 @@
 // CashflowCompareCard showcase — any number of scenarios selected among 10 and
 // among 20, then a range, every level, and a panel. The figures are made up.
-import { type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { type Component, For, createMemo, createSignal } from "solid-js";
 import {
   CashflowCompareCard,
   type CashflowCompareCardProps,
@@ -14,6 +14,7 @@ import { MutedBody, SectionTitle } from "../../src/components/Text";
 import { PAST_AND_FORECAST, WHERE_WE_ARE } from "./briefingSample";
 import {
   BASELINE,
+  BASELINE_SCENARIO,
   BUSY,
   DAYS,
   FLOOR_CENTS,
@@ -28,8 +29,9 @@ import {
 interface Demo
   extends Pick<
     CashflowCompareCardProps,
-    "shown" | "goalCents" | "startingBalanceCents" | "floorCents"
+    "goalCents" | "startingBalanceCents" | "floorCents"
   > {
+  readonly shown: ComparedLines | null;
   readonly id: string;
   readonly title: string;
   readonly note: string;
@@ -38,7 +40,7 @@ interface Demo
 const ONE: ComparedLines = {
   kind: "one",
   line: withRange(BUSY),
-  others: [BASELINE],
+  others: [],
 };
 
 const DEMOS: readonly Demo[] = [
@@ -52,8 +54,15 @@ const DEMOS: readonly Demo[] = [
   {
     id: "one",
     title: "One line with its range, against the Baseline",
-    note: "The selected line is solid and bold, with its P10–P90 range. The Baseline is faint and grey behind it.",
+    note: "The selected line is solid and bold, with its P10–P90 range. The Baseline is always there, in a look of its own.",
     shown: ONE,
+    floorCents: FLOOR_CENTS,
+  },
+  {
+    id: "baseline-alone",
+    title: "The Baseline alone",
+    note: "With no scenario yet, the Baseline is the only line.",
+    shown: null,
     floorCents: FLOOR_CENTS,
   },
   {
@@ -104,13 +113,15 @@ const Selecting: Component<{
   const [selected, setSelected] = createSignal<readonly string[]>([]);
   const [width, setWidth] = createSignal("full");
   const [lit, setLit] = createSignal<string | null>(null);
-  const shown = createMemo(() => compareSelected(props.forecasts, selected()));
+  const cards = createMemo(() => [BASELINE_SCENARIO, ...props.forecasts]);
+  const shown = createMemo(() => compareSelected(cards(), selected()));
   return (
     <div class="example-group" data-demo={props.id}>
       <SectionTitle>{`${props.forecasts.length} scenarios`}</SectionTitle>
       <MutedBody>
         Press any number of cards, and press one again to let it go. Put the
-        pointer on the chart to read a day.
+        pointer on the chart to read a day. The Baseline is on the chart whether
+        or not it is selected.
       </MutedBody>
       <SmallSegmentedControl
         aria-label={`Selected of ${props.forecasts.length}`}
@@ -131,20 +142,17 @@ const Selecting: Component<{
       <div
         class={`cashflow-compare-card-demo cashflow-compare-card-demo--${width()}`}
       >
-        <Show when={shown()}>
-          {(lines) => (
-            <CashflowCompareCard
-              days={DAYS}
-              shown={lines()}
-              litId={lit()}
-              onLit={setLit}
-              floorCents={FLOOR_CENTS}
-            />
-          )}
-        </Show>
+        <CashflowCompareCard
+          days={DAYS}
+          shown={shown()}
+          baseline={BASELINE_SCENARIO}
+          litId={lit()}
+          onLit={setLit}
+          floorCents={FLOOR_CENTS}
+        />
       </div>
       <OutcomeCards
-        outcomes={props.forecasts.map((f) => ({
+        outcomes={cards().map((f) => ({
           ...f,
           kind: "figures",
           place: placeAmong(selected(), f.id),
@@ -179,6 +187,7 @@ export const CashflowCompareCardShowcase: Component = () => (
             <CashflowCompareCard
               days={DAYS}
               shown={demo.shown}
+              baseline={BASELINE}
               goalCents={demo.goalCents}
               startingBalanceCents={demo.startingBalanceCents}
               floorCents={demo.floorCents}

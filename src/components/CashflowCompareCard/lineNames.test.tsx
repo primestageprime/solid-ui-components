@@ -53,14 +53,17 @@ const hover = (root: HTMLElement) =>
 const panelOf = () => document.querySelector(".sui-under-chart-panel");
 
 describe("the names of the lines, by the chart's width", () => {
-  it("starts each leader at its line's last point, where a dash starts too", async () => {
+  it("starts each leader at its line's last point, where a dash starts too but a grey one", async () => {
     const root = await cardAt(1200);
     const starts = [...root.querySelectorAll(".sui-cashflow-scrub-chart__leader")].map(
       (el) => el.getAttribute("d")?.match(/^M([\d.]+) ([\d.]+)H/)?.slice(1).map(Number),
     );
-    const ends = [...root.querySelectorAll(".sui-cashflow-scrub-chart__line")].map((el) =>
-      el.getAttribute("points")?.split(" ")[0]?.split(",").map(Number),
-    );
+    const ends = [...root.querySelectorAll(".sui-cashflow-scrub-chart__line")].map((el) => {
+      const points = el.getAttribute("points")?.split(" ") ?? [];
+      // Grey dashes start on the first day, so that equal lines dash together.
+      const isGrey = el.getAttribute("data-tone") === "faint";
+      return points[isGrey ? points.length - 1 : 0]?.split(",").map(Number);
+    });
     expect(starts).toHaveLength(4);
     for (const start of starts) {
       const near = ends.some(

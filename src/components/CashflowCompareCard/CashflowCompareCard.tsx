@@ -31,10 +31,12 @@ import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
 import { DifferenceLegend, DifferenceStrip } from "./DifferenceStrip";
 import {
-  type ComparedLines,
+  type Charted,
   type DrawnLine,
   balanceOn,
+  behindSelected,
   chartLineId,
+  comparedWith,
   drawComparison,
   isOutlined,
   scenarioOf,
@@ -63,12 +65,11 @@ type LowerPanel =
       differences?: DayDifferences;
     };
 
-export type CashflowCompareCardProps = ChartedForecasts & LowerPanel;
+export type CashflowCompareCardProps = ChartedForecasts & Charted & LowerPanel;
 
 interface ChartedForecasts extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
   days: readonly Cell[];
-  shown: ComparedLines;
   /** Days with a name, such as today or the day a forecast was made: a thin
    *  upright line with its name at the top. */
   dayMarks?: readonly DayMark[];
@@ -104,7 +105,8 @@ const ChartWithoutFilmstrip = createCashflowChartCard({
 export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   props,
 ) => {
-  const drawn = createMemo(() => drawComparison(props.shown));
+  const compared = createMemo(() => comparedWith(props));
+  const drawn = createMemo(() => drawComparison(compared(), props.baseline));
   // The chart's own line on each day, and null where it has no balance.
   const mainCells = createMemo(() => {
     const { line } = drawn().main;
@@ -189,7 +191,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       gutterNames={drawn().hiddenNames}
       lineLitColor={drawn().main.litColor}
       lineOutlined={isOutlined(drawn().main)}
-      spreadCents={spreadOf(drawn().unselected)}
+      spreadCents={spreadOf(behindSelected(drawn()))}
       // A reading compares every line, so a pointer near one fades no other. A
       // pointer on a name asks which line it is, and lights that line.
       emphasizeByNameOnly
@@ -200,9 +202,10 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
         <CompareReadout
           ctx={ctx}
           days={props.days}
-          shown={props.shown}
+          shown={compared()}
           selected={drawn().selected}
           unselected={drawn().unselected}
+          baseline={drawn().baseline}
           levels={levelsOf(props)}
           marks={props.dayMarks ?? NO_MARKS}
           points={props.pointMarks ?? NO_POINTS}
