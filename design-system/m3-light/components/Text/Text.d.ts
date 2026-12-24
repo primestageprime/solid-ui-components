@@ -31,6 +31,9 @@ export declare const TextSublabel: (props: TextSublabelProps) => ReactElement;
 export type WrapSublabelProps = TextValueProps;
 export declare const WrapSublabel: (props: WrapSublabelProps) => ReactElement;
 
+export type StepNoteProps = TextValueProps;
+export declare const StepNote: (props: StepNoteProps) => ReactElement;
+
 export type CompactLabelProps = TextValueProps;
 export declare const CompactLabel: (props: CompactLabelProps) => ReactElement;
 
