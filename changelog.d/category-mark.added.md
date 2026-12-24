@@ -1,1 +1,0 @@
-- **`CategoryMark`** and **`CategoryGlyph`**: one category's shape and colour, the same beside a name and in a chart. `outline` draws it hollow. `categoryDescriptor` gives the mark to the parts that draw a chart `Descriptor`.

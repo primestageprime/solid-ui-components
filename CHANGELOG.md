@@ -2,6 +2,42 @@
 
 ## Unreleased
 
+## 0.306.0 — 2026-12-24
+
+### Added
+
+- **`CategoryMark`** and **`CategoryGlyph`**: one category's shape and colour, the same beside a name and in a chart. `outline` draws it hollow. `categoryDescriptor` gives the mark to the parts that draw a chart `Descriptor`.
+- **`ChartTooltip`** takes `active`: the datum to describe when the caller chooses it, not the hovered x. The box then stays inside the chart, above and below too.
+- **`StackedColumnChart`** and **`GroupedColumnChart`**: columns over ordered categories, split by the same few parts. Hover, a tap or the arrow keys read a whole category with its total.
+- `CashflowCompareCard` can say that a scenario changes: a line takes a `state`, such as "unsaved", for the card's title only. `awaited` names the selected scenario while its figures are not known: only the baseline is drawn, and the plot and the y-axis stay in place.
+- `CashflowCompareCard` takes an optional `plotLock`: the time scale of the page, for a chart in another card on the same days. A day is then at the same x on both charts. Without it the card keeps its own.
+- `CashflowCompareCard` can share its height with a second chart: `lower` takes `height: "share"`, with optional `weights` and `split`, as `StackedChartFrame` does. A panel without `height` still takes the height it needs. `CashflowChartCard` takes `split` and `weights` too.
+- **`FilePickerButton`**, **`FilesPickerButton`** and **`FilesPickerCard`**: a control that opens the file dialog, owns the hidden input and checks each file against `accept`. `FileDropZone` uses the same check, and so also takes a type such as `text/csv`.
+- **`NotedCard`**: a card with a title, a one-line note and its content.
+- **`PercentScatterChart`** and **`AmountScatterChart`**: one mark per item in its category's shape and colour, with reference lines, quarter names, a trend line and faded marks. Hover, a tap or the arrow keys read a mark, and a hidden list has the same words.
+- **`PercentSliderBeside`**: content that takes the width, with one vertical percent slider beside it in a column of fixed width.
+- `TabTrayBar`: the bottom bar of a `TabTray` by itself, for a page whose tabs run
+  along the bottom and whose body is not one tray card. `TabTray` draws the same
+  part, so the tabs stand in the same place on both kinds of page. `TabTray` looks
+  as before.
+
+### Fixed
+
+- **`ChartTooltip`**: the hover box is opaque in every theme. Bars, marks and labels no longer show through it in the HUD theme.
+- `DirtyComboBox`: the caret's tip does not show while the list is open. It covered
+  part of the first row.
+- `FolderTab` with `opens="up"` (the bar under a card): the open tab stays in line
+  with the other tabs. It stood 1px higher, and 5px higher in Material 3 light.
+- `LevelsTimeline` draws at the exact size of its box. In a box with a fraction of a pixel it was a little too small, so a day was up to 1.5 px away from the same day on the other charts of its plot lock.
+- `LevelsTimeline` on a plot lock picks the day whose cell is under the pointer,
+  the same day as the lead chart. The left half of each day's cell picked the day
+  before, for a hover and for a click. A `pickAt` strategy now receives that day.
+  A chart without a lock behaves as before.
+- `ScrubChart`, and so `CashflowScrubChart` and `CashflowCompareCard`, draws at the exact width of its frame, and reads the pointer in the drawing's own units. In a frame with a fraction of a pixel, the last day was up to 0.5 px from the same day on the other charts of a plot lock, and a pointer near the edge of a day could read the day beside it.
+`StackedChartFrame` keeps its charts on the page when its props change. New figures replaced the upper chart's card, so a chart that follows a slider was built again on each step.
+- The dev gallery's component list can be reached in a window shorter than about
+  800px, and the gallery works on a phone.
+
 ## 0.305.0 — 2026-12-24
 
 ### Added

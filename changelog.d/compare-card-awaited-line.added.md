@@ -1,1 +1,0 @@
-- `CashflowCompareCard` can say that a scenario changes: a line takes a `state`, such as "unsaved", for the card's title only. `awaited` names the selected scenario while its figures are not known: only the baseline is drawn, and the plot and the y-axis stay in place.

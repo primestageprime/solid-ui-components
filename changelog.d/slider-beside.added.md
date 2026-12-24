@@ -1,1 +1,0 @@
-- **`PercentSliderBeside`**: content that takes the width, with one vertical percent slider beside it in a column of fixed width.

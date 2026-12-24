@@ -1,1 +1,0 @@
-- **`ChartTooltip`** takes `active`: the datum to describe when the caller chooses it, not the hovered x. The box then stays inside the chart, above and below too.

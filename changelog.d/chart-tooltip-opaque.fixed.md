@@ -1,1 +1,0 @@
-- **`ChartTooltip`**: the hover box is opaque in every theme. Bars, marks and labels no longer show through it in the HUD theme.
