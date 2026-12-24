@@ -130,7 +130,6 @@ export const ItemsComposed: Component = () => {
 };
 /** item detail: the rule as a sentence of clauses (EmphasisBody, lit in the highlight tone),
  *  effect and membership in a DTable (ScenarioBadge), and the fire
- *  Tooltip, effect and membership in a DTable (ScenarioBadge), and the fire
  *  dates in a BaseTable whose row click jumps the chart. Hovering a clause
  *  lights the day facts it reads, and a fact lights its clause (as in the app);
  *  SUI has no part for that link yet, so it is composed here (gaps.ts). */
