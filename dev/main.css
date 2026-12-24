@@ -3493,3 +3493,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   width: 390px;
   height: 760px;
 }
+
+/* DatedChoiceCards showcase demo frame — scaffolded by npm run new:component. */
+.dated-choice-cards-demo {
+  padding: 16px;
+}
