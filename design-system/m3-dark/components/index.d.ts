@@ -7695,7 +7695,8 @@ export interface ChoiceStacksProps {
   label: string;
   hint: string;
   groups: { id: string; name: string; note: string; total: number; choices: StackedChoice[] }[];
-  cardSize: number;
+  cardSize: 1 | 2 | 4 | 3;
+  onCardSize?: (size: 1 | 2 | 4 | 3) => void;
   filter: { label: string; placeholder: string; words: string; kinds: FilterKind[]; onWords: (words: string) => void; onPick: (kind: string, picked: readonly string[]) => void };
   sort: { options: { readonly id: SortId; readonly label: string; }[]; picked: SortId; onPick: (id: SortId) => void };
   empty: { message: string; action?: { readonly label: string; readonly onClick: () => void; } };

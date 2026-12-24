@@ -14522,9 +14522,11 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   overflow-wrap: anywhere;
 }
 
+/* Buttons here keep their own width, so they never cover the counts. The timing
+   wraps instead. */
 .sui-entity-card__progress {
   justify-self: center;
-  min-width: 0;
+  min-width: min-content;
   width: 100%;
   display: flex;
   justify-content: center;
