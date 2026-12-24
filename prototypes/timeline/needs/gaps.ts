@@ -10,8 +10,9 @@ export const GAPS: readonly Gap[] = [
     sha: "a0e4ff4",
   },
   {
-    what: "The largest-customer state (1,500 made-up lines) takes about 0.8 s to redraw the day's list after Show all, because GroupedBucketQueue draws every row (measured headless, 2026-12-24).",
-    belongsIn: "GroupedBucketQueue: draw only the rows in view",
-    state: "only here",
+    what: "The largest-customer state (1,500 made-up lines) takes about 0.8 s to redraw the day's list after Show all, because GroupedBucketQueue drew every row (measured headless, 2026-12-24). Now it draws only the rows near the screen past 100 open rows: Show all 234 to 42 ms.",
+    belongsIn: "GroupedBucketQueue: draw only the rows in view (Adlai reviewed, own thread)",
+    state: "on staging",
+    sha: "288bc95",
   },
 ];
