@@ -477,3 +477,5 @@ export * from "./components/DatedChoiceCards";
 export * from "./components/CategoryMark";
 export * from "./components/ScatterChart";
 export * from "./components/ColumnChart";
+export * from "./components/NotedCard";
+export * from "./components/SliderBeside";
