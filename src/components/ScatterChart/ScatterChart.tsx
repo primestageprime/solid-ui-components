@@ -126,6 +126,18 @@ const ScatterPlot: Component<PlotProps> = (p) => {
     ),
   );
 
+  const lineX = (box: PlotBox, line: ScatterLine): number =>
+    box.x(heldOn(p.xTop, line.at));
+  const lineY = (box: PlotBox, line: ScatterLine): number =>
+    box.y(heldOn(yTop(), line.at));
+  /** Above the line at its right end, or under it near the top; clear of the
+   *  quarters' names at the two edges. */
+  const yCaptionAt = (box: PlotBox, y: number): number => {
+    const edge = p.quarters ? NAME_ROOM : 0;
+    return y < edge + 14
+      ? Math.max(y + 14, edge + 12)
+      : Math.min(y - 5, box.height - edge);
+  };
   const read = (id: string | null): PlotMark | undefined =>
     find((m: PlotMark) => m.id === id, placed());
   const markAt = (px: number, py: number, box: PlotBox): string | null =>
@@ -152,77 +164,7 @@ const ScatterPlot: Component<PlotProps> = (p) => {
     >
       {(box, active) => (
         <>
-          <Show when={p.xLine}>
-            {(line) => {
-              const x = () => box().x(heldOn(p.xTop, line().at));
-              return (
-                <>
-                  <line
-                    class="sui-readout-plot__rule"
-                    x1={x()}
-                    x2={x()}
-                    y1={0}
-                    y2={box().height}
-                  />
-                  <text
-                    class="sui-readout-plot__caption"
-                    x={x()}
-                    y={-5}
-                    text-anchor="middle"
-                  >
-                    {line().caption}
-                  </text>
-                </>
-              );
-            }}
-          </Show>
-          <Show when={p.yLine}>
-            {(line) => {
-              const y = () => box().y(heldOn(yTop(), line().at));
-              // Above the line at its right end, or under it near the top; clear
-              // of the quarters' names at the two edges.
-              const captionY = () => {
-                const edge = p.quarters ? NAME_ROOM : 0;
-                return y() < edge + 14
-                  ? Math.max(y() + 14, edge + 12)
-                  : Math.min(y() - 5, box().height - edge);
-              };
-              return (
-                <>
-                  <line
-                    class="sui-readout-plot__rule"
-                    classList={{
-                      "sui-readout-plot__rule--dashed": !p.quarters,
-                    }}
-                    x1={0}
-                    x2={box().width}
-                    y1={y()}
-                    y2={y()}
-                  />
-                  <text
-                    class="sui-readout-plot__caption"
-                    x={box().width - INSET}
-                    y={captionY()}
-                    text-anchor="end"
-                  >
-                    {line().caption}
-                  </text>
-                </>
-              );
-            }}
-          </Show>
-          <For each={placed()}>
-            {(m) => (
-              <g opacity={m.point.faded ? 0.15 : 0.85} data-point={m.id}>
-                <CategoryGlyph
-                  look={m.point.look}
-                  cx={box().x(m.x)}
-                  cy={box().y(m.y)}
-                  s={HALF_MARK}
-                />
-              </g>
-            )}
-          </For>
+          {/* Lines, then marks, then words: a word's halo cuts what it crosses. */}
           <Show when={p.trend}>
             {(trend) => (
               // Its own viewport cuts the line at the plot's edge: an end held
@@ -241,6 +183,65 @@ const ScatterPlot: Component<PlotProps> = (p) => {
                   y2={box().y(trend().to.y)}
                 />
               </svg>
+            )}
+          </Show>
+          <Show when={p.xLine}>
+            {(line) => (
+              <line
+                class="sui-readout-plot__rule"
+                x1={lineX(box(), line())}
+                x2={lineX(box(), line())}
+                y1={0}
+                y2={box().height}
+              />
+            )}
+          </Show>
+          <Show when={p.yLine}>
+            {(line) => (
+              <line
+                class="sui-readout-plot__rule"
+                classList={{ "sui-readout-plot__rule--dashed": !p.quarters }}
+                x1={0}
+                x2={box().width}
+                y1={lineY(box(), line())}
+                y2={lineY(box(), line())}
+              />
+            )}
+          </Show>
+          <For each={placed()}>
+            {(m) => (
+              <g opacity={m.point.faded ? 0.15 : 0.85} data-point={m.id}>
+                <CategoryGlyph
+                  look={m.point.look}
+                  cx={box().x(m.x)}
+                  cy={box().y(m.y)}
+                  s={HALF_MARK}
+                />
+              </g>
+            )}
+          </For>
+          <Show when={p.xLine}>
+            {(line) => (
+              <text
+                class="sui-readout-plot__caption"
+                x={lineX(box(), line())}
+                y={-5}
+                text-anchor="middle"
+              >
+                {line().caption}
+              </text>
+            )}
+          </Show>
+          <Show when={p.yLine}>
+            {(line) => (
+              <text
+                class="sui-readout-plot__caption"
+                x={box().width - INSET}
+                y={yCaptionAt(box(), lineY(box(), line()))}
+                text-anchor="end"
+              >
+                {line().caption}
+              </text>
             )}
           </Show>
           <Show when={box().width >= NAMES_WIDTH && p.quarters}>
