@@ -1,5 +1,6 @@
 // The panel under the chart: as tall as its content, or sharing the card's height.
 import { render } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
 import { describe, expect, it } from "vitest";
 import { dailyCells } from "../DateAxis";
 import {
@@ -16,6 +17,7 @@ const CHART = {
   },
 } as const satisfies CashflowCompareCardProps;
 const PANEL = { title: "Pay levels", body: <p>levels</p> };
+const SHARED = { ...PANEL, height: "share" } as const;
 
 const draw = (props: CashflowCompareCardProps): HTMLElement =>
   render(() => <CashflowCompareCard {...props} />).container;
@@ -41,9 +43,8 @@ describe("the panel under the chart", () => {
   );
 
   it("shares the height 3 to 2, or by the weights", () => {
-    const lower = { ...PANEL, height: "share" } as const;
-    expect(grow(draw({ ...CHART, lower }), "body")).toEqual(["3", "2"]);
-    expect(grow(draw({ ...CHART, lower, weights: [1, 1] }), "body")).toEqual([
+    expect(grow(draw({ ...CHART, lower: SHARED }), "body")).toEqual(["3", "2"]);
+    expect(grow(draw({ ...CHART, lower: SHARED, weights: [1, 1] }), "body")).toEqual([
       "1",
       "1",
     ]);
@@ -52,7 +53,7 @@ describe("the panel under the chart", () => {
   it("is a second card with split, by the same weights", () => {
     const root = draw({
       ...CHART,
-      lower: { ...PANEL, height: "share" },
+      lower: SHARED,
       split: { lowerBorder: "rgb(1, 2, 3)" },
       weights: [1, 1],
     });
@@ -60,6 +61,29 @@ describe("the panel under the chart", () => {
     expect(part(root, '[data-stacked-card="lower"]').textContent).toContain(
       "levels",
     );
+  });
+
+  // A slider's drag gives new figures on each frame: a remount there is slow.
+  it("keeps both charts on the page when the figures change", () => {
+    const [cents, setCents] = createSignal([1, 2, 3]);
+    const given = (): CashflowCompareCardProps => ({
+      ...CHART,
+      shown: {
+        kind: "one",
+        line: { id: "a", name: "Plan a", balancesCents: cents() },
+        others: [],
+      },
+      lower: SHARED,
+      split: {},
+    });
+    const { container } = render(() => <CashflowCompareCard {...given()} />);
+    const parts = () =>
+      ['[data-stacked-card="upper"] svg', '[data-stacked-card="lower"] p'].map(
+        (selector) => part(container, selector),
+      );
+    const before = parts();
+    setCents([3, 2, 1]);
+    expect(parts().map((now, i) => now === before[i])).toEqual([true, true]);
   });
 
   it("has types that refuse a split or weights with no second chart", () => {
