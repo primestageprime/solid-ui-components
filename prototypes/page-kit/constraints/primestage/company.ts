@@ -149,3 +149,39 @@ export const appTopBar = within(sui, "AppTopBar", {
     }),
   },
 });
+
+/** Agreed with Adlai on 2026-12-24, one drawn version at a time. */
+export const datedChoiceCards = within(sui, "DatedChoiceCards", {
+  adds: {
+    "choices by start": says("Adlai", {
+      problem: "When I plan for one thing, I need to see everything I could change about it, and when each change would start.",
+      today: "One card per thing, with its choices under the day they start.",
+      breaks: "One person's raise and shorter week are on two cards.",
+      guessed: true,
+    }),
+    "press to put in": says("Adlai", {
+      problem: "When I try out a plan, I need to put a choice in or take it out in one step, and to see at a glance what is in.",
+      today: "A press on a choice puts it in, and a second press takes it out. A choice that is in is highlighted.",
+      breaks: "I have to find a small plus button to put a choice in.",
+      guessed: true,
+    }),
+    "nothing open": says("Adlai", {
+      problem: "When nothing is open to put a choice in, a press can't do anything, and I need to know why.",
+      today: "While nothing is open, no choice can be pressed, and each one says what to open first.",
+      breaks: "I press a choice and nothing happens.",
+      guessed: true,
+    }),
+    "what replaces what": says("Adlai", {
+      problem: "When I put a choice in, I need to know first if it would push out another one.",
+      today: "A choice that excludes another one has a circle. A choice on its own has a square.",
+      breaks: "Two salaries for one person look as if both could be in.",
+      guessed: true,
+    }),
+    "edit and delete": says("Adlai", {
+      problem: "When a choice is wrong or no longer needed, I need to fix it or remove it where I see it.",
+      today: "Each choice has its own edit and delete. A card with more than one choice has Delete all as well.",
+      breaks: "A card with one choice has two delete buttons that do the same.",
+      guessed: true,
+    }),
+  },
+});
