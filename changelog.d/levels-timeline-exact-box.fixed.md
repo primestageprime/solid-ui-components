@@ -1,0 +1,1 @@
+- `LevelsTimeline` draws at the exact size of its box. In a box with a fraction of a pixel it was a little too small, so a day was up to 1.5 px away from the same day on the other charts of its plot lock.
