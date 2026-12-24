@@ -1,1 +1,0 @@
-- **`src/draft/`**: SUI parts whose page is not settled yet. Its barrel is not published (no `./draft` export, never re-exported from the root or `/unstable`; `draft.test.ts` enforces it), so a release leaves out another page's unfinished parts. Page prototypes import it from source; a settled page's parts move to `src/components/` in one commit.

@@ -1,1 +1,0 @@
-- **`CashflowCompareCard` `collapse`**: a chevron that folds a card with one chart to its header, with the last balance of its line and the dates. The page holds the state (`collapsed`, `onChange`). `StackedChartFrame` takes the same prop.
