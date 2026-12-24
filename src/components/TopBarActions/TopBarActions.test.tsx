@@ -47,6 +47,55 @@ describe("TopBarActions", () => {
     ]);
   });
 
+  it("hands the bell its busy, open and empty states", () => {
+    const [open, setOpen] = createSignal(false);
+    const onOpenChange = vi.fn(setOpen);
+    setup({
+      notifications: {
+        items: [],
+        busy: true,
+        emptyLabel: "Nothing new.",
+        onOpenChange,
+        get open() {
+          return open();
+        },
+      },
+    });
+    const bell = screen.getByRole("button", { name: "Notifications" });
+    expect(bell.getAttribute("aria-busy")).toBe("true");
+    expect(screen.queryByText("Nothing new.")).toBeNull();
+    setOpen(true);
+    expect(screen.getByText("Nothing new.")).toBeTruthy();
+    fireEvent.click(bell);
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it("lists the menu pages as links under their heading, and Sign out last", () => {
+    setup({
+      menuPages: {
+        label: "Dev",
+        children: [
+          { href: "/workshop", label: "Workshop" },
+          { href: "/cases", label: "Cases" },
+        ],
+      },
+      currentPage: "/cases",
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
+    const rows = screen.getAllByRole("menuitem");
+    expect(rows.map((r) => r.textContent?.trim())).toEqual(["Workshop", "Cases", "Sign out"]);
+    expect(rows.map((r) => r.getAttribute("href"))).toEqual(["/workshop", "/cases", null]);
+    expect(rows.map((r) => r.getAttribute("aria-current"))).toEqual([null, "page", null]);
+    expect(screen.getByText("Dev")).toBeTruthy();
+  });
+
+  it("puts no heading over a lone Sign out, as in a production build", () => {
+    setup({ menuPages: undefined });
+    fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
+    expect(screen.getAllByRole("menuitem")).toHaveLength(1);
+    expect(screen.queryByText("Account")).toBeNull();
+  });
+
   it("shrink-wraps its buttons: no parent stretches or shrinks it", () => {
     const { container } = setup();
     const { width, height, flex, margin, padding } = (

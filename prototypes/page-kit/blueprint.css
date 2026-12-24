@@ -299,7 +299,7 @@ html, body, #root { margin: 0; height: 100%; }
 .bp-hole { outline: 1px solid color-mix(in srgb, var(--bp-ink) 60%, transparent); outline-offset: 2px; }
 .bp-hole[data-scope="this app only"] { outline-style: dashed; }
 .bp-hole-tag, .bp-group-tag { position: absolute; font: 9px/11px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bp-ink); white-space: nowrap; pointer-events: none; }
-.bp-hole-tag { top: 100%; left: -2px; margin-top: 3px; }
+.bp-hole-tag { top: 100%; left: -2px; margin-top: 3px; max-width: calc(100% + 4px); overflow: hidden; text-overflow: ellipsis; }
 .bp-group-tag { top: 1px; right: 56px; }
 .bp-group-body { display: contents; }
 /* Nothing picked: the component keeps the room it takes, unseen. */

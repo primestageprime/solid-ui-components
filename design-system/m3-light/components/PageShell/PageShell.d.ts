@@ -5,10 +5,14 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 export interface PageShellProps {
   topBar: ReactNode;
   controls?: PageControls;
+  alerts?: ReactNode;
   children: ReactNode;
   fixed?: boolean;
 }
 export declare const PageShell: (props: PageShellProps) => ReactElement;
+
+export type ScrollingPageShellProps = PageShellProps;
+export declare const ScrollingPageShell: (props: ScrollingPageShellProps) => ReactElement;
 
 export interface AppTopBarProps {
   title: ReactNode;

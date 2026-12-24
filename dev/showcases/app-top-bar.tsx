@@ -15,13 +15,13 @@ import {
   type PageLink,
 } from "../../src/components/NavTabs";
 import type { NotificationItem } from "../../src/components/NotificationCenter";
+import { BrandLink } from "../../src/components/BrandLink";
 import { AppTopBar } from "../../src/components/PageShell";
 import {
   DisplayTitleText,
   MutedBody,
   NoWrapSublabel,
   SectionTitle,
-  TextLabel,
 } from "../../src/components/Text";
 import { BarCountButton } from "../../src/components/TooltipIconButton";
 import { type ColorMode, TopBarActions } from "../../src/components/TopBarActions";
@@ -159,7 +159,7 @@ const ForecastingHeader: Component<{
   onEvent: (e: string) => void;
 }> = (props) => (
   <AppTopBar
-    title={<TextLabel>thorcasting</TextLabel>}
+    title={<BrandLink name="thorcasting" href={address("forecasting", "briefing")} />}
     switcher={
       <EllipsizedSubtleDropdown
         items={COMPANIES}
