@@ -31,7 +31,13 @@ import type { CashLevel } from "./levels";
 import { type PointMark, pointsOn } from "./pointMarks";
 import { type LaidLine, laidAs, linesUnder } from "./linesUnder";
 import { wholeRange } from "./readings";
-import { hoverReadout, isTerse, restReadout, terseReadout } from "./readout";
+import {
+  NOTHING,
+  hoverReadout,
+  isTerse,
+  restReadout,
+  terseReadout,
+} from "./readout";
 import { type WidestRow, widestRow } from "./widestRow";
 
 /** The panel is as wide as the chart, so no row holds its width. */
@@ -103,6 +109,8 @@ export interface CompareReadoutProps {
   /** How the chart names its lines. With `panel`, a panel under the chart lists
    *  every line, in place of the hover card. */
   names: LineNames;
+  /** The selected scenario's figures are not known yet: nothing is read at rest. */
+  awaiting?: boolean;
 }
 
 export const CompareReadout: Component<CompareReadoutProps> = (props) => {
@@ -129,6 +137,7 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
           const { plotLeft, plotRight, cellToX } = props.ctx;
           const scale = { plotLeft, plotRight, xOf: cellToX, yOf: yOf() };
           const day = hovered();
+          if (day === null && props.awaiting) return NOTHING;
           const full =
             day === null
               ? restReadout(

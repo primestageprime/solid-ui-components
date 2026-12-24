@@ -52,6 +52,13 @@ describe("a scenario whose figures are awaited", () => {
     expect(drawn(awaited).selected).toEqual([]);
   });
 
+  it("gets no reading at rest: a reading of the baseline would flash", () => {
+    const spans = (given: Parameters<typeof card>[0]) =>
+      card(given).querySelectorAll(".sui-readout__span").length;
+    expect(spans(one(SAVED))).toBeGreaterThan(0);
+    expect(spans(awaited)).toBe(0);
+  });
+
   it("keeps the plot's width and the y-axis from the saved line to the changed one", () => {
     const keys = [one(SAVED), awaited, one(CHANGED)].map((g) => drawn(g).key);
     expect(new Set(keys).size).toBe(1);

@@ -146,7 +146,7 @@ const daySpan = (
   };
 };
 
-const NOTHING: Readout = {
+export const NOTHING: Readout = {
   spans: [],
   dots: [],
   levels: [],

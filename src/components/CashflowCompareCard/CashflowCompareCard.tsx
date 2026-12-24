@@ -247,6 +247,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
           rows={props.dayRows ?? NO_ROWS}
           under={hasDifferences() ? "card" : "chart"}
           names={names}
+          awaiting={props.awaited !== undefined}
         />
       )}
     />
