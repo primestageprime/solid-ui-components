@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { ReportPageShowcase } from "./showcases/report-page";
 import { ArticlePageShowcase } from "./showcases/article-page";
 import { AnswerLineShowcase } from "./showcases/answer-line";
 import { CenteredPageShowcase } from "./showcases/centered-page";
@@ -2087,6 +2088,12 @@ const items: Item[] = [
     label: "ArticlePage",
     component: ArticlePageShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "report-page",
+    label: "ReportPage",
+    component: ReportPageShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
