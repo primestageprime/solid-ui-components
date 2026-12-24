@@ -85,7 +85,7 @@
   margin: calc(-1 * var(--sui-editable-pad-y)) calc(-1 * var(--sui-editable-pad-x));
   outline: none;
   box-shadow: inset 0 0 0 1px var(--sui-accent);
-  border-radius: 3px;
+  border-radius: calc(3px * var(--sui-corner-scale, 1));
   caret-color: var(--sui-accent);
 }
 /* While editing the host must not clip the field's padding, which sits outside the text box. */
@@ -120,7 +120,7 @@
   caret-color: var(--sui-accent);
   padding: 0 4px;
   margin: 0;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   box-sizing: border-box;
 }
 

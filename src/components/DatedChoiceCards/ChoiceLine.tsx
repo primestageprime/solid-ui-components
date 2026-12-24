@@ -9,6 +9,7 @@
 // line. Private to DatedChoiceCards.
 // ============================================
 import { type Component, Show } from "solid-js";
+import { corner } from "../../internal/style/corner";
 import { join } from "../../fn";
 import { WholeDates } from "../../internal/WholeDates";
 import { createButton } from "../Button";
@@ -69,7 +70,7 @@ const COVER = {
   "z-index": "-1",
   padding: "0",
   "border-width": "0",
-  "border-radius": "3px",
+  "border-radius": corner(3),
   "min-width": "0",
 } as const;
 const LineCover = createButton({

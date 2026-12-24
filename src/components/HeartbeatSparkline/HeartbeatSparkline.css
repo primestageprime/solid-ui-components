@@ -6,7 +6,7 @@
 
 .sui-heartbeat__svg {
   display: block;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   overflow: hidden;
 }
 

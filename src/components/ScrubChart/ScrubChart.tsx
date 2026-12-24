@@ -36,6 +36,7 @@ import {
   onCleanup,
   onMount,
 } from "solid-js";
+import { corner } from "../../internal/style/corner";
 import { observeSize } from "../../internal/dom/observeSize";
 import { insetSpan } from "../../internal/geometry/insetSpan";
 import { clamp } from "../../internal/math/clamp";
@@ -1204,7 +1205,7 @@ export const ScrubChart = <C extends Cell>(
                     border: `1px ${
                       props.ribbonAccentDashed ? "dashed" : "solid"
                     } ${props.ribbonAccent}`,
-                    "border-radius": "6px",
+                    "border-radius": corner(6),
                     overflow: "hidden",
                   }
                 : undefined

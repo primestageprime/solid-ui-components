@@ -8,6 +8,7 @@
 // `var(--sui-*)` token), so the same mark reads as danger, warning or focus.
 // ============================================
 import { type Component, mergeProps } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import { type SvgBox, inflate } from "./geometry";
 import "./SvgMarks.css";
 
@@ -34,7 +35,7 @@ export const BoxRing: Component<BoxRingProps> = (raw) => {
       y={ring().y}
       width={ring().width}
       height={ring().height}
-      rx={props.radius}
+      {...rectCorner(props.radius)}
       stroke={props.color}
     />
   );

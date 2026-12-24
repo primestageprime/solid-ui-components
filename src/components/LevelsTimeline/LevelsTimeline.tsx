@@ -62,6 +62,7 @@ import {
   onCleanup,
   onMount,
 } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import {
   DAY_MS,
   DRAG_THRESHOLD_PX,
@@ -1247,7 +1248,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                     y={0}
                     width={panelWidth()}
                     height={panelHeight(at().rows.length)}
-                    rx="3"
+                    {...rectCorner(3)}
                   />
                   <text
                     class="sui-levels-timeline__panel-date"
@@ -1325,7 +1326,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 y={flag().boxY}
                 width={flag().boxWidth}
                 height={flag().boxHeight}
-                rx={props.formatFlag === undefined ? 3 : flag().boxHeight / 2}
+                {...(props.formatFlag === undefined ? rectCorner(3) : { rx: flag().boxHeight / 2 })}
               />
               <text
                 class="sui-levels-timeline__flag-label"
@@ -1355,7 +1356,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 y={0}
                 width={tipWidth()}
                 height={panelHeight(flag().details.length)}
-                rx="3"
+                {...rectCorner(3)}
               />
               <text
                 class="sui-levels-timeline__panel-date"

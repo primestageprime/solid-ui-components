@@ -22,6 +22,7 @@
 // listener of its own; a part answers the pointer with an SVG <title>.
 // ============================================
 import type { PeriodCalendar } from "../Chart/lockedTimeAxis";
+import { rectCorner } from "../../internal/style/corner";
 import { type Component, For, Index, Show, createMemo } from "solid-js";
 import { useChart } from "../Chart/context";
 import { seriesPaint } from "../Chart/StackedAreaSeries";
@@ -305,7 +306,7 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
                     y={chip().y}
                     width={chip().width}
                     height={chip().height}
-                    rx={3}
+                    {...rectCorner(3)}
                   />
                 )}
               </Show>

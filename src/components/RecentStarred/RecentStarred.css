@@ -48,7 +48,7 @@
 .sui-recent-starred {
   background: var(--sui-recent-bg);
   border: 1px solid var(--sui-recent-border);
-  border-radius: 6px;
+  border-radius: calc(6px * var(--sui-corner-scale, 1));
   padding: 10px 8px;
   font:
     12px -apple-system,

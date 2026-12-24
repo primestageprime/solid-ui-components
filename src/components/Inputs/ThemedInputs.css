@@ -51,7 +51,7 @@
   margin: 0;
   padding: 0 3px;
   border-color: var(--sui-accent);
-  border-radius: 3px;
+  border-radius: calc(3px * var(--sui-corner-scale, 1));
   font-size: 13px;
   line-height: 14px;
   font-weight: 600;
@@ -74,7 +74,7 @@
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   background: none;
   font-family: inherit;
   font-size: 13px;

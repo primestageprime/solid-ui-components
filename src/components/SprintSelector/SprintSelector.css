@@ -26,7 +26,7 @@
 .sui-sprint-selector__bar-container svg {
   width: 100%;
   height: 100%;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   border: 1px solid transparent;
   transition: border-color 0.15s;
 }

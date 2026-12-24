@@ -13,6 +13,7 @@ import {
   type Component,
   type JSX,
 } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import {
   buildLaneTrajectory,
   dashednessAt,
@@ -264,7 +265,7 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
         y={0}
         width={props.stageWidth - props.lanePadding}
         height={laneHeight()}
-        rx={8}
+        {...rectCorner(8)}
         class="sui-asc__lane-bg"
       />
       <Show when={lozengeCounts().left > 0}>

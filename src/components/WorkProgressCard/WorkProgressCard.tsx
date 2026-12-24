@@ -6,6 +6,7 @@
 // all styling comes from cardProgress.ts. It carries no visual/size overrides,
 // so per the curried-only convention it's re-exported directly (no factory).
 import { For, Show, type Component, type JSX } from "solid-js";
+import { corner } from "../../internal/style/corner";
 import { Surface } from "../Surface/Surface";
 import { BaselineSpreadRow } from "../Layout/variants";
 import { Text } from "../Text/Text";
@@ -43,7 +44,7 @@ export const WorkProgressCard: Component<WorkProgressCardProps> = (props) => {
   // per-status inline border-color override.
   const cardStyle = (): JSX.CSSProperties => ({
     padding: "8px 12px",
-    "border-radius": "6px",
+    "border-radius": corner(6),
   });
   return (
     <Surface

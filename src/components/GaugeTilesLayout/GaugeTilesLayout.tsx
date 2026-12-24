@@ -18,6 +18,7 @@
 // size, and never scrolls. GaugeTilesPanel is the card built on it.
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
+import "../../internal/style/cutCorner.css";
 import "./GaugeTilesLayout.css";
 
 export interface GaugeTilesLayoutProps {

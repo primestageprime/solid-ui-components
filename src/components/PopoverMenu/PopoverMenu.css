@@ -88,7 +88,7 @@
   min-height: 36px;
   padding: 6px 10px;
   border: 1px dashed var(--sui-border-strong, var(--sui-text-muted));
-  border-radius: 12px;
+  border-radius: calc(12px * var(--sui-corner-scale, 1));
   color: var(--sui-text-muted);
   white-space: normal;
 }
