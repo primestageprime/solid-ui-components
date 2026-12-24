@@ -3,9 +3,9 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface ChoiceStacksProps {
+  groups: { id: string; name: string; note: string; total: number; choices: StackedChoice[] }[];
   label: string;
   hint: string;
-  groups: { id: string; name: string; note: string; total: number; choices: StackedChoice[] }[];
   cardSize: 1 | 2 | 4 | 3;
   onCardSize?: (size: 1 | 2 | 4 | 3) => void;
   filter: { label: string; placeholder: string; words: string; kinds: FilterKind[]; onWords: (words: string) => void; onPick: (kind: string, picked: readonly string[]) => void };
