@@ -1,6 +1,6 @@
 // DatedChoiceCards showcase — a live panel that works as a page would, then a
 // long card, and the lines without a figure and with one on its way.
-import { type Component, type JSX, createSignal } from "solid-js";
+import { type Component, type JSX, createMemo, createSignal } from "solid-js";
 import { type AssemblyRow, AssemblyTree } from "../../src/components/AssemblyTree";
 import {
   type ChoiceTarget,
@@ -8,7 +8,7 @@ import {
   type DatedChoiceCard,
   DatedChoiceCards,
 } from "../../src/components/DatedChoiceCards";
-import { ClusterRow } from "../../src/components/Layout";
+import type { StackCardSize } from "../../src/components/ChoiceStacks";
 import { SmallSegmentedControl } from "../../src/components/SegmentedControl";
 import { MutedBody, SectionTitle, TextSublabel } from "../../src/components/Text";
 import { createDragTransfer } from "../../src/hooks/createDragTransfer";
@@ -34,24 +34,30 @@ const pressed = (ids: Ids, id: string, cards: readonly DatedChoiceCard[]): Ids =
   return new Set([...[...ids].filter((x) => !isOut(x)), id]);
 };
 
-const LIMITS = ["2", "4", "8", "All"].map((value) => ({ value, label: value }));
+const SORTS = [
+  { id: "given", label: "As planned" },
+  { id: "name", label: "Name" },
+] as const;
+type SortId = (typeof SORTS)[number]["id"];
+const sorted = (cards: readonly DatedChoiceCard[], by: SortId) =>
+  by === "name" ? [...cards].sort((a, b) => a.name.localeCompare(b.name)) : cards;
 
 const Panel: Component<{
-  name: string;
   cards: readonly DatedChoiceCard[];
   start: readonly string[];
-  limit: string;
+  size: StackCardSize;
   draw?: (cards: readonly DatedChoiceCard[]) => readonly DatedChoiceCard[];
 }> = (props) => {
   const drag = createDragTransfer<string>();
   const [cards, setCards] = createSignal(props.cards);
   const [plans, setPlans] = createSignal<Record<PlanId, Ids>>({ growth: new Set(props.start), lean: new Set() });
   const [open, setOpen] = createSignal<PlanId | "none">("growth");
-  const [limit, setLimit] = createSignal(props.limit);
-  const [filter, setFilter] = createSignal("all");
+  const [size, setSize] = createSignal(props.size);
+  const [sort, setSort] = createSignal<SortId>("given");
+  const [words, setWords] = createSignal("");
+  const [inPlans, setInPlans] = createSignal<readonly string[]>([]);
   const [last, setLast] = createSignal("nothing yet");
-  const put = (plan: PlanId, id: string) =>
-    setPlans((all) => ({ ...all, [plan]: pressed(all[plan], id, cards()) }));
+  const put = (plan: PlanId, id: string) => setPlans((all) => ({ ...all, [plan]: pressed(all[plan], id, cards()) }));
   const target = (): ChoiceTarget => {
     const now = open();
     return now === "none" ? CLOSED : { kind: "open", chosen: plans()[now] };
@@ -63,13 +69,31 @@ const Panel: Component<{
     setCards(left);
     setPlans((all) => ({ growth: kept(all.growth), lean: kept(all.lean) }));
   };
-  const priced = () => new Set(allOf(cards()).filter((c) => c.name.startsWith("$")).map((c) => c.id));
+  /** The words are in the card's name or in the choice's. */
+  const only = createMemo((): Ids | undefined => {
+    const text = words().trim().toLowerCase();
+    if (text === "" && inPlans().length === 0) return undefined;
+    const isIn = (id: string) =>
+      inPlans().length === 0 || PLANS.some((p) => inPlans().includes(p.id) && plans()[p.id].has(id));
+    return new Set(
+      cards().flatMap((card) =>
+        allOf([card])
+          .filter((c) => `${card.name} ${c.name}`.toLowerCase().includes(text) && isIn(c.id))
+          .map((c) => c.id),
+      ),
+    );
+  });
+  const showAll = () => {
+    setWords("");
+    setInPlans([]);
+  };
   const rows = (): readonly AssemblyRow[] =>
     PLANS.map((plan) => ({
       ...plan,
       selected: open() === plan.id,
       note: `${plans()[plan.id].size} in`,
-      onPress: () => setOpen(plan.id),
+      // A second press closes the plan, so that none is open.
+      onPress: () => setOpen((now) => (now === plan.id ? "none" : plan.id)),
       actions: {},
       drop: drag.target({
         takes: (id) => !plans()[plan.id].has(id),
@@ -78,37 +102,47 @@ const Panel: Component<{
     }));
   return (
     <div class="dated-choice-cards-demo">
-      <ClusterRow>
-        <SmallSegmentedControl
-          aria-label={`Open plan, ${props.name}`}
-          options={[...PLANS.map((p) => ({ value: p.id, label: p.name })), { value: "none", label: "None open" }]}
-          value={open()}
-          onValueChange={(id) => setOpen(PLANS.find((p) => p.id === id)?.id ?? "none")}
+      <div class="dated-choice-cards-demo__tree">
+        <AssemblyTree label="Plans" rows={rows()} expanded={new Set()} onToggle={() => {}} />
+        <TextSublabel>{`Last edit: ${last()}`}</TextSublabel>
+      </div>
+      <div class="dated-choice-cards-demo__panel">
+        <DatedChoiceCards
+          label="Options"
+          hint="Press an option to put it in"
+          filter={{
+            label: "Filter options",
+            placeholder: "Filter",
+            words: words(),
+            kinds: [
+              {
+                id: "plan",
+                label: "In a plan",
+                several: (n) => `In ${n} plans`,
+                choices: PLANS.map((p) => ({ value: p.id, label: p.name, tag: `In ${p.name}` })),
+                picked: inPlans(),
+              },
+            ],
+            onWords: setWords,
+            onPick: (_, picked) => setInPlans(picked),
+          }}
+          sort={{ options: SORTS, picked: sort(), onPick: setSort }}
+          cardSize={size()}
+          onCardSize={setSize}
+          empty={{ message: "No option matches the filter.", action: { label: "Show all", onClick: showAll } }}
+          topKey={JSON.stringify([words(), inPlans(), sort()])}
+          cards={withDrag((props.draw ?? ((same) => same))(sorted(cards(), sort())), (c) => drag.source(c.id, c.name))}
+          target={target()}
+          only={only()}
+          onPress={(id) => {
+            const plan = open();
+            if (plan !== "none") put(plan, id);
+          }}
+          onEdit={(id) => setLast(`edit ${id}`)}
+          onDelete={(id) => forget((choice) => choice.id === id)}
+          onDeleteAll={(id) => forget((_, card) => card.id === id)}
         />
-        <TextSublabel>Per card</TextSublabel>
-        <SmallSegmentedControl aria-label={`Per card, ${props.name}`} options={LIMITS} value={limit()} onValueChange={setLimit} />
-        <SmallSegmentedControl
-          aria-label={`Filter, ${props.name}`}
-          options={[{ value: "all", label: "No filter" }, { value: "price", label: "Only pay and prices" }]}
-          value={filter()}
-          onValueChange={setFilter}
-        />
-      </ClusterRow>
-      <AssemblyTree label="Plans (drop a choice here)" rows={rows()} expanded={new Set()} onToggle={() => {}} />
-      <DatedChoiceCards
-        cards={withDrag((props.draw ?? ((same) => same))(cards()), (c) => drag.source(c.id, c.name))}
-        target={target()}
-        only={filter() === "price" ? priced() : undefined}
-        perCard={limit() === "All" ? undefined : Number(limit())}
-        onPress={(id) => {
-          const plan = open();
-          if (plan !== "none") put(plan, id);
-        }}
-        onEdit={(id) => setLast(`edit ${id}`)}
-        onDelete={(id) => forget((choice) => choice.id === id)}
-        onDeleteAll={(id) => forget((_, card) => card.id === id)}
-      />
-      <TextSublabel>{`Last edit: ${last()}`}</TextSublabel>
+      </div>
     </div>
   );
 };
@@ -127,12 +161,12 @@ export const DatedChoiceCardsShowcase: Component = () => {
     <div class="component-section component-section--full">
       <Group
         title="DatedChoiceCards"
-        about="Press a choice to put it in the open plan, or drag it onto a plan. A circle excludes another choice. The van excludes the courier and the truck, which go together. Working from home excludes a desk on another card."
+        about="Press a choice to put it in the open plan, or drag it onto a plan. Press the open plan to close it. A circle excludes another choice. The van excludes the courier and the truck, which go together. Working from home excludes a desk on another card."
       >
-        <Panel name="main" cards={CARDS} start={["alex-150", "courier", "rental", "alex-desk"]} limit="All" />
+        <Panel cards={CARDS} start={["alex-150", "courier", "rental", "alex-desk"]} size={4} />
       </Group>
       <Group title="No figure for a choice" about="The same cards without an effect.">
-        <Panel name="no figure" cards={CARDS} start={["alex-160", "van"]} limit="All" draw={withoutEffect} />
+        <Panel cards={CARDS} start={["alex-160", "van"]} size={4} draw={withoutEffect} />
       </Group>
       <Group title="Figures on their way" about="A figure takes the room that was kept for it, so nothing moves.">
         <SmallSegmentedControl
@@ -142,10 +176,9 @@ export const DatedChoiceCardsShowcase: Component = () => {
           onValueChange={setArrived}
         />
         <Panel
-          name="figures"
           cards={CARDS}
           start={["alex-four"]}
-          limit="All"
+          size={4}
           draw={(cards) => (arrived() === "here" ? cards : workingOut(cards))}
         />
       </Group>
@@ -153,7 +186,7 @@ export const DatedChoiceCardsShowcase: Component = () => {
         title="A long card"
         about="24 choices. It shows the first ones and each one that is in, then how many more there are."
       >
-        <Panel name="long" cards={LONG} start={["price-0-2", "price-2-3", "extra-3-1"]} limit="4" />
+        <Panel cards={LONG} start={["price-0-2", "price-2-3", "extra-3-1"]} size={2} />
       </Group>
     </div>
   );

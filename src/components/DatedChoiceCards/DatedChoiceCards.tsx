@@ -2,10 +2,13 @@
 // DatedChoiceCards — Composite (Depth 5)
 // Tags: shows:card, shows:date, shows:button, does:select, does:filter, does:expand, does:drag, data:grouped, role:panel
 // Owns zero CSS files (composes curried Primitives, ChoiceLine and the private
-// mark of DatedChoiceCardsParts).
+// mark of DatedChoiceCardsParts, and the frame that ChoiceStacks has too).
 //
-// A card for each thing that has choices, with its choices by the day they start:
+// A card for each thing that has choices, with its choices by the day they start,
+// under the bar of ChoiceStacks (ChoicePanel):
 //
+//   Options                         Press one to put it in
+//   [▽ Filter    ]  Sort by [Start day ▾]  Per card [2 ▾]
 //   ┌─────────────────────────────┐  ┌─────────────────────────────┐
 //   │ Alex Reed                 🗑 │  │ Seat price                  │
 //   │ 2027-01-01                  │  │ Always                      │
@@ -29,6 +32,7 @@
 // ============================================
 import {
   type Component,
+  type JSX,
   Show,
   createEffect,
   createMemo,
@@ -38,6 +42,8 @@ import {
 import { filter, flatMap, map } from "../../fn";
 import { EachById } from "../../internal/liveById";
 import { SmallQuietButton } from "../Button";
+import { ChoicePanel, NoChoices } from "../ChoiceStacks/ChoicePanel";
+import { StacksRoom } from "../ChoiceStacks/ChoiceStacksParts";
 import {
   Column,
   GrowBox,
@@ -124,7 +130,9 @@ const narrowed = (
     ),
   );
 
-export const DatedChoiceCards: Component<DatedChoiceCardsProps> = (props) => {
+export const DatedChoiceCards = <SortId extends string = string>(
+  props: DatedChoiceCardsProps<SortId>,
+): JSX.Element => {
   const [unfolded, setUnfolded] = createSignal(NONE);
   /** What the cards showed at the last press. */
   const [held, setHeld] = createSignal(NONE);
@@ -149,13 +157,14 @@ export const DatedChoiceCards: Component<DatedChoiceCardsProps> = (props) => {
       }),
       card.starts,
     );
-    const { only, perCard } = props;
+    const { only } = props;
     const open = only ? narrowed(every, only) : every;
     const ids = idsIn(open);
-    const folded =
-      perCard === undefined
-        ? ids
-        : foldedTo(ids, perCard, (id) => chosen().has(id) || held().has(id));
+    const folded = foldedTo(
+      ids,
+      props.cardSize,
+      (id) => chosen().has(id) || held().has(id),
+    );
     const isUnfolded = unfolded().has(card.id);
     const shown = isUnfolded ? ids : folded;
     const rest = ids.length - folded.length;
@@ -169,15 +178,12 @@ export const DatedChoiceCards: Component<DatedChoiceCardsProps> = (props) => {
     };
   };
   const views = createMemo(() =>
-    filter(
-      (card: CardView) => card.shown.length > 0,
-      map(viewOf, props.cards),
-    ),
+    filter((card: CardView) => card.shown.length > 0, map(viewOf, props.cards)),
   );
 
   // Another limit, or another state of the target, starts afresh.
   const kind = createMemo(() => props.target.kind);
-  const limit = createMemo(() => props.perCard);
+  const limit = createMemo(() => props.cardSize);
   createEffect(on([kind, limit], () => setHeld(NONE), { defer: true }));
 
   const press = (id: string) => {
@@ -273,15 +279,32 @@ export const DatedChoiceCards: Component<DatedChoiceCardsProps> = (props) => {
   );
 
   return (
-    <CardColumns>
-      <EachById each={views()}>
-        {(card) => (
-          // A box for each cell, so a card keeps its own height.
-          <Column>
-            <Card card={card()} />
-          </Column>
-        )}
-      </EachById>
-    </CardColumns>
+    <ChoicePanel
+      label={props.label}
+      hint={props.hint}
+      cardSize={props.cardSize}
+      onCardSize={props.onCardSize}
+      filter={props.filter}
+      sort={props.sort}
+      topKey={props.topKey}
+    >
+      <StacksRoom>
+        <Show
+          when={views().length > 0}
+          fallback={<NoChoices empty={props.empty} />}
+        >
+          <CardColumns>
+            <EachById each={views()}>
+              {(card) => (
+                // A box for each cell, so a card keeps its own height.
+                <Column>
+                  <Card card={card()} />
+                </Column>
+              )}
+            </EachById>
+          </CardColumns>
+        </Show>
+      </StacksRoom>
+    </ChoicePanel>
   );
 };

@@ -24,7 +24,11 @@ const blocks = (choices: readonly DatedChoice[]) =>
 
 describe("exclusionsOf", () => {
   it("reads one-sided data both ways, so both are circles", () => {
-    const exclusions = exclusionsOf([choice("a", "b"), choice("b"), choice("c")]);
+    const exclusions = exclusionsOf([
+      choice("a", "b"),
+      choice("b"),
+      choice("c"),
+    ]);
     expect(["a", "b", "c"].map((id) => shapeOf(id, exclusions))).toEqual([
       "circle",
       "circle",
@@ -44,31 +48,33 @@ describe("exclusionsOf", () => {
 describe("blocksOf", () => {
   it("brings connected circles together at the first one, in order", () => {
     expect(
-      blocks([choice("a", "d"), choice("s"), choice("b", "c"), choice("c"), choice("d")]),
+      blocks([
+        choice("a", "d"),
+        choice("s"),
+        choice("b", "c"),
+        choice("c"),
+        choice("d"),
+      ]),
     ).toEqual(["circle ad", "square s", "circle bc"]);
   });
 
   it("joins circles that are only connected through a third one", () => {
     // x excludes a and b, and a and b go together.
-    expect(blocks([choice("a"), choice("s"), choice("b"), choice("x", "a", "b")])).toEqual([
-      "circle abx",
-      "square s",
-    ]);
+    expect(
+      blocks([choice("a"), choice("s"), choice("b"), choice("x", "a", "b")]),
+    ).toEqual(["circle abx", "square s"]);
   });
 
   it("gives a circle whose others are elsewhere a block of its own", () => {
-    expect(blocks([choice("a", "far"), choice("b", "away"), choice("s")])).toEqual([
-      "circle a",
-      "circle b",
-      "square s",
-    ]);
+    expect(
+      blocks([choice("a", "far"), choice("b", "away"), choice("s")]),
+    ).toEqual(["circle a", "circle b", "square s"]);
   });
 
   it("puts squares in a row in one block, also when a circle between them moved up", () => {
-    expect(blocks([choice("a", "b"), choice("s"), choice("b"), choice("t")])).toEqual([
-      "circle ab",
-      "square st",
-    ]);
+    expect(
+      blocks([choice("a", "b"), choice("s"), choice("b"), choice("t")]),
+    ).toEqual(["circle ab", "square st"]);
   });
 });
 
@@ -104,13 +110,19 @@ describe("replacedNames", () => {
 
 describe("foldedTo", () => {
   it("shows the first ones and each one that has to show, in order", () => {
-    expect(foldedTo(["a", "b", "c", "d"], 2, (id) => id === "d")).toEqual(["a", "b", "d"]);
-  });
-  it.each([0, -3, 1.9])("shows one at a limit of %s", (limit) => {
-    expect(foldedTo(["a", "b"], limit, () => false)).toEqual(["a"]);
+    expect(foldedTo(["a", "b", "c", "d"], 2, (id) => id === "d")).toEqual([
+      "a",
+      "b",
+      "d",
+    ]);
   });
 });
 
 it("isStartLabel refuses blank text", () => {
-  expect(["Always", "«When»", "", "  "].map(isStartLabel)).toEqual([true, true, false, false]);
+  expect(["Always", "«When»", "", "  "].map(isStartLabel)).toEqual([
+    true,
+    true,
+    false,
+    false,
+  ]);
 });

@@ -1,13 +1,38 @@
 // The data that a page gives DatedChoiceCards.
 import type { DragSource } from "../../hooks/createDragTransfer";
+import type { ChoicePanelData } from "../ChoiceStacks/types";
 
 /** A list that always has something in it. */
 export type NonEmptyList<T> = readonly [T, ...T[]];
 
 type Digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
 type Small =
-  | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m"
-  | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z";
+  | "a"
+  | "b"
+  | "c"
+  | "d"
+  | "e"
+  | "f"
+  | "g"
+  | "h"
+  | "i"
+  | "j"
+  | "k"
+  | "l"
+  | "m"
+  | "n"
+  | "o"
+  | "p"
+  | "q"
+  | "r"
+  | "s"
+  | "t"
+  | "u"
+  | "v"
+  | "w"
+  | "x"
+  | "y"
+  | "z";
 /** Text that isn't blank. A text in the code just works: "Always". For any
  *  other text, ask `isStartLabel`. */
 export type StartLabel = `${Digit | Small | Uppercase<Small>}${string}`;
@@ -69,17 +94,20 @@ export type ChoiceTarget =
   /** `chosen` holds the ids of the choices that are in. */
   | { readonly kind: "open"; readonly chosen: ReadonlySet<string> };
 
-export interface DatedChoiceCardsProps {
-  /** All the cards, with the choices that a filter hides. */
+/** The bar is the one of ChoiceStacks and takes the same data: `label`, `hint`,
+ *  `filter`, `sort`, `cardSize`, `onCardSize`, `empty` and `topKey`. A card with
+ *  more choices than `cardSize` shows the first ones and each one that is in,
+ *  then "12 more". */
+export interface DatedChoiceCardsProps<SortId extends string = string>
+  extends ChoicePanelData<SortId> {
+  /** All the cards in the order to show them, with the choices that a filter
+   *  hides. */
   cards: readonly DatedChoiceCard[];
   target: ChoiceTarget;
   /** Shows only these choices. A start or a card with none left isn't drawn. A
    *  choice keeps its mark, also when the filter hides what it excludes. Leave it
-   *  out to show them all. When nothing is left, the page says so itself. */
+   *  out to show them all. When nothing is left, `empty` shows. */
   only?: ReadonlySet<string>;
-  /** How many choices a card shows before "12 more", 1 or more. What is in
-   *  always shows. Leave it out for no limit. */
-  perCard?: number;
   /** A press on a choice, in or out. The page decides what it does. */
   onPress: (choiceId: string) => void;
   /** Only for a choice that is `editable`. */

@@ -151,7 +151,9 @@ export const ChoiceLine: Component<ChoiceLineProps> = (props) => {
           </Show>
           <Show when={props.choice.effect}>
             {(effect) => (
-              <NoWrapFigureSublabel>{effectWords(effect())}</NoWrapFigureSublabel>
+              <NoWrapFigureSublabel>
+                {effectWords(effect())}
+              </NoWrapFigureSublabel>
             )}
           </Show>
         </ChoiceWords>

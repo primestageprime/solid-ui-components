@@ -23,9 +23,7 @@ const NONE: ReadonlySet<string> = new Set();
 
 /** Reads `excludes` both ways, over all the cards. A choice can't exclude
  *  itself. */
-export const exclusionsOf = (
-  choices: readonly DatedChoice[],
-): Exclusions => {
+export const exclusionsOf = (choices: readonly DatedChoice[]): Exclusions => {
   const pairs = flatMap(
     (choice) =>
       flatMap(
@@ -65,10 +63,13 @@ export const replacedNames = (
 ): readonly string[] =>
   chosen.has(id)
     ? []
-    : flatMap((other) => {
-        const name = nameOf.get(other);
-        return chosen.has(other) && name !== undefined ? [name] : [];
-      }, [...excludedBy(id, exclusions)]);
+    : flatMap(
+        (other) => {
+          const name = nameOf.get(other);
+          return chosen.has(other) && name !== undefined ? [name] : [];
+        },
+        [...excludedBy(id, exclusions)],
+      );
 
 /** Choices that stand together, with more room around them. */
 export interface ChoiceBlock {
@@ -152,7 +153,4 @@ export const foldedTo = (
   ids: readonly string[],
   limit: number,
   hasToShow: (id: string) => boolean,
-): readonly string[] => {
-  const most = Math.max(1, Math.floor(limit));
-  return filter((id, i) => i < most || hasToShow(id), ids);
-};
+): readonly string[] => filter((id, i) => i < limit || hasToShow(id), ids);

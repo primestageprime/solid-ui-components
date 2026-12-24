@@ -11,7 +11,11 @@ import type {
   DatedChoices,
 } from "./types";
 
-const choice = (id: string, name: string, more: Partial<DatedChoice> = {}): DatedChoice => ({
+const choice = (
+  id: string,
+  name: string,
+  more: Partial<DatedChoice> = {},
+): DatedChoice => ({
   id,
   name,
   excludes: [],
@@ -31,25 +35,67 @@ const ALEX: DatedChoiceCard = {
         choice("laptop", "New laptop"),
       ],
     },
-    { start: { kind: "words", label: "Always" }, choices: [choice("desk", "Own desk")] },
+    {
+      start: { kind: "words", label: "Always" },
+      choices: [choice("desk", "Own desk")],
+    },
   ],
 };
 const OFFICE: DatedChoiceCard = {
   id: "office",
   name: "Office",
   starts: [
-    { start: on("2027-02-01"), choices: [choice("close", "Close it", { excludes: ["desk"] })] },
+    {
+      start: on("2027-02-01"),
+      choices: [choice("close", "Close it", { excludes: ["desk"] })],
+    },
   ],
 };
-const open = (...ids: string[]): ChoiceTarget => ({ kind: "open", chosen: new Set(ids) });
+const open = (...ids: string[]): ChoiceTarget => ({
+  kind: "open",
+  chosen: new Set(ids),
+});
 
 const draw = (first: Partial<DatedChoiceCardsProps> = {}) => {
   const [more, setMore] = createSignal(first);
-  const calls = { onPress: vi.fn(), onEdit: vi.fn(), onDelete: vi.fn(), onDeleteAll: vi.fn() };
+  const calls = {
+    onPress: vi.fn(),
+    onEdit: vi.fn(),
+    onDelete: vi.fn(),
+    onDeleteAll: vi.fn(),
+  };
   const { container } = render(() => (
-    <DatedChoiceCards cards={[ALEX, OFFICE]} target={open()} {...calls} {...more()} />
+    <DatedChoiceCards
+      label="Options"
+      hint="Press one to put it in"
+      filter={{
+        label: "Filter options",
+        placeholder: "Filter",
+        words: "",
+        kinds: [],
+        onWords: () => {},
+        onPick: () => {},
+      }}
+      sort={{
+        options: [{ id: "day", label: "Start day" }],
+        picked: "day",
+        onPick: () => {},
+      }}
+      empty={{ message: "No option matches the filter." }}
+      topKey=""
+      cards={[ALEX, OFFICE]}
+      cardSize={4}
+      target={open()}
+      {...calls}
+      {...more()}
+    />
   ));
-  return { container, calls, set: (next: Partial<DatedChoiceCardsProps>) => setMore({ ...first, ...next }) };
+  return {
+    container,
+    calls,
+    set: (next: Partial<DatedChoiceCardsProps>) =>
+      setMore({ ...first, ...next }),
+  };
 };
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const names = () =>
@@ -75,13 +121,14 @@ describe("DatedChoiceCards", () => {
 
   it("draws a circle for what excludes something, and a square for the rest", () => {
     const { container } = draw();
-    const shapes = [...container.querySelectorAll(".sui-choice-mark")].map((m) =>
-      m.classList.contains("sui-choice-mark--circle") ? "circle" : "square",
+    const shapes = [...container.querySelectorAll(".sui-choice-mark")].map(
+      (m) =>
+        m.classList.contains("sui-choice-mark--circle") ? "circle" : "square",
     );
     // The last two exclude each other from one card to another.
     expect(shapes).toEqual(["circle", "circle", "square", "circle", "circle"]);
     expect(screen.queryAllByRole("radio")).toHaveLength(0);
-    expect(container.querySelectorAll("input, button button")).toHaveLength(0);
+    expect(container.querySelectorAll("input[type=checkbox], button button")).toHaveLength(0);
   });
 
   it("says what a press would replace, also on another card", () => {
@@ -92,7 +139,9 @@ describe("DatedChoiceCards", () => {
   });
 
   it("takes no press while nothing is open, and still edits and deletes", () => {
-    const { calls } = draw({ target: { kind: "closed", hint: "Open a plan first" } });
+    const { calls } = draw({
+      target: { kind: "closed", hint: "Open a plan first" },
+    });
     const laptop = button("New laptop, 2027-01-01, Alex");
     expect(laptop.getAttribute("aria-disabled")).toBe("true");
     expect(laptop.hasAttribute("aria-pressed")).toBe(false);
@@ -119,7 +168,10 @@ describe("DatedChoiceCards", () => {
         {
           ...OFFICE,
           starts: [
-            { start: on("2027-02-01"), choices: [choice("a", "A", { editable: false })] },
+            {
+              start: on("2027-02-01"),
+              choices: [choice("a", "A", { editable: false })],
+            },
           ],
         },
       ],
@@ -131,7 +183,9 @@ describe("DatedChoiceCards", () => {
 
   it("has no Delete all on a card with one choice", () => {
     draw();
-    expect(screen.queryByRole("button", { name: /Delete all .* Office/ })).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: /Delete all .* Office/ }),
+    ).toBeNull();
   });
 
   it("filters choices, starts and cards, and keeps the circle", () => {
@@ -144,14 +198,17 @@ describe("DatedChoiceCards", () => {
     button("Delete all 4 of Alex");
   });
 
-  it("draws no card when the filter leaves nothing", () => {
+  it("says so when the filter leaves nothing, and keeps the bar", () => {
     draw({ only: new Set() });
+    screen.getByText("No option matches the filter.");
+    screen.getByText("Press one to put it in");
+    screen.getByLabelText("Filter options");
     expect(names()).toEqual([]);
     expect(screen.queryByText("Alex")).toBeNull();
   });
 
   it("folds a card, shows what is in, and opens in place", () => {
-    draw({ perCard: 1, target: open("desk") });
+    draw({ cardSize: 1, target: open("desk") });
     expect(names().sort()).toEqual(["$150", "Close it", "Own desk"]);
     const more = button("Show 2 more of Alex");
     expect(more.textContent).toBe("2 more");
@@ -166,13 +223,13 @@ describe("DatedChoiceCards", () => {
   });
 
   it("keeps a choice in place when a press takes it out of a folded card", () => {
-    const { set } = draw({ perCard: 1, target: open("desk") });
+    const { set } = draw({ cardSize: 1, target: open("desk") });
     // It pushes out the desk, which is past the limit of another card.
     fireEvent.click(button(/^Close it/));
     set({ target: open("close") });
     expect(names()).toContain("Own desk");
     // Another limit starts afresh.
-    set({ target: open("close"), perCard: 2 });
+    set({ target: open("close"), cardSize: 2 });
     expect(names()).not.toContain("Own desk");
   });
 
@@ -182,7 +239,12 @@ describe("DatedChoiceCards", () => {
       starts: [
         {
           start: on("2027-02-01"),
-          choices: [choice("x", "Paint it", { notes: ["Quote", "from 2027-02-01"], effect })],
+          choices: [
+            choice("x", "Paint it", {
+              notes: ["Quote", "from 2027-02-01"],
+              effect,
+            }),
+          ],
         },
       ],
     });
@@ -208,8 +270,13 @@ describe("DatedChoiceCards", () => {
         },
       ],
     });
-    const lines = container.querySelectorAll<HTMLElement>("[data-pass-through]");
-    expect([...lines].map((l) => l.getAttribute("draggable"))).toEqual(["true", null]);
+    const lines = container.querySelectorAll<HTMLElement>(
+      "[data-pass-through]",
+    );
+    expect([...lines].map((l) => l.getAttribute("draggable"))).toEqual([
+      "true",
+      null,
+    ]);
     fireEvent.dragStart(lines[0]);
     fireEvent.dragEnd(lines[0]);
     expect(drag.onDragStart).toHaveBeenCalledTimes(1);

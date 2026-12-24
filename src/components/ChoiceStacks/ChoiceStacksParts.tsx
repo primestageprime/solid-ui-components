@@ -54,12 +54,16 @@ export const StacksWords: Component<{ children: JSX.Element }> = (props) => (
 
 /** The cards. `layerRef` holds what moves while a stack opens or closes. */
 export const StacksRoom: Component<{
-  ref: (el: HTMLElement) => void;
-  layerRef: (el: HTMLElement) => void;
+  ref?: (el: HTMLElement) => void;
+  layerRef?: (el: HTMLElement) => void;
   children: JSX.Element;
 }> = (props) => (
   <div class="sui-choice-stacks__room" ref={props.ref}>
-    <div class="sui-choice-stacks__layer" ref={props.layerRef} />
+    <Show when={props.layerRef}>
+      {(layerRef) => (
+        <div class="sui-choice-stacks__layer" ref={(el) => layerRef()(el)} />
+      )}
+    </Show>
     {props.children}
   </div>
 );
