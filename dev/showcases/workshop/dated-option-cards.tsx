@@ -23,13 +23,13 @@ import {
   ClusterRow,
   Column,
   GrowBox,
-  HiddenSlotBox,
   NarrowStack,
-  ShownSlotBox,
   TightClusterRow,
   TightStack,
   TopSpreadRow,
+  createBox,
   createGrid,
+  createRow,
 } from "../../../src/components/Layout";
 import { SmallSegmentedControl } from "../../../src/components/SegmentedControl";
 import {
@@ -42,7 +42,7 @@ import {
   SectionTitle,
   TextLabel,
   TextSublabel,
-  WrapSublabel,
+  createText,
 } from "../../../src/components/Text";
 import { Tooltip } from "../../../src/components/Tooltip";
 import {
@@ -77,6 +77,34 @@ const SegmentLine = createDivider({
   orientation: "vertical",
   style: { margin: "0" },
 });
+/** The line of a value's text, and of the check mark beside it. */
+const LINE = "20px";
+/** A value: the prominent text of the card, under the quiet heading of its day. */
+const ValueText = createText({
+  variant: "body",
+  color: "var(--sui-text-primary)",
+  style: {
+    "line-height": LINE,
+    "white-space": "normal",
+    "overflow-wrap": "anywhere",
+  },
+});
+/** The check mark and the value start on one line, also when the value wraps. */
+const MarkedValueRow = createRow({
+  align: "start",
+  gap: "xs",
+  style: { flex: "1", "min-width": "0" },
+});
+const MARK_SLOT = {
+  display: "flex",
+  "align-items": "center",
+  height: LINE,
+  flex: "none",
+} as const;
+const ShownMarkSlot = createBox({ style: MARK_SLOT });
+const HiddenMarkSlot = createBox({
+  style: { ...MARK_SLOT, visibility: "hidden" },
+});
 /** The line of a value: clear, or in the theme's selected tint when `active`. */
 const ValueLine = createSurface({
   padding: "none",
@@ -86,7 +114,7 @@ const ValueLine = createSurface({
   direction: "row",
   align: "center",
   gap: "xs",
-  style: { position: "relative", "padding-left": "2px" },
+  style: { position: "relative", padding: "2px" },
 });
 
 /** The cover of a value that can't be pressed now. It takes the pointer and the
@@ -141,14 +169,14 @@ const InMark: Component<{ shown: boolean }> = (props) => (
   <Show
     when={props.shown}
     fallback={
-      <HiddenSlotBox>
+      <HiddenMarkSlot>
         <Icon name="check" size="sm" />
-      </HiddenSlotBox>
+      </HiddenMarkSlot>
     }
   >
-    <ShownSlotBox>
+    <ShownMarkSlot>
       <Icon name="check" size="sm" />
-    </ShownSlotBox>
+    </ShownMarkSlot>
   </Show>
 );
 
@@ -183,10 +211,12 @@ const ValueLineOf: Component<{
           />
         )}
       </Show>
-      <InMark shown={isIn()} />
-      <GrowBox>
-        <WrapSublabel>{props.option.value}</WrapSublabel>
-      </GrowBox>
+      <MarkedValueRow>
+        <InMark shown={isIn()} />
+        <GrowBox>
+          <ValueText>{props.option.value}</ValueText>
+        </GrowBox>
+      </MarkedValueRow>
       <EditOrDelete
         what={what()}
         onEdit={() => props.actions.edit(what())}
