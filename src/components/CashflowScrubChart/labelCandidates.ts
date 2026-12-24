@@ -78,6 +78,8 @@ export interface PrimaryLineLabel {
   readonly text: string;
   /** Zone the caller prefers. */
   readonly placement: CashflowLabelZone;
+  /** The line is the baseline, whose name always stays. */
+  readonly kept: boolean;
 }
 
 /** Pixel geometry the candidate builder needs, taken from the chart context. */
@@ -201,6 +203,7 @@ const primaryCandidates = (
       width: measureLabelWidth(primary.text),
       height: LABEL_ROW_HEIGHT,
       placement: primary.placement,
+      kept: primary.kept,
       x: geometry.cellToX(last),
       y,
       endY: y,
@@ -232,6 +235,7 @@ const seriesCandidates = (
         width: measureLabelWidth(s.label ?? ""),
         height: LABEL_ROW_HEIGHT,
         placement: s.labelPlacement ?? ("auto" as const),
+        kept: s.tone === "baseline",
         x: geometry.cellToX(last),
         y,
         endY: y,

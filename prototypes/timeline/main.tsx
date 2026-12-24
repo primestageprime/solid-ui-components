@@ -1,18 +1,20 @@
 // Timeline prototype, level 0: the blueprint box model. Raw boxes tile the
 // window; each states its sizing (width on top, height on the left), shows
 // a scrollbar only if it scrolls, and lists what it will hold.
+import type { RegionArrangement } from "../../src/index";
 import { Show } from "solid-js";
 import { createHeld } from "../page-kit/held";
 import { render } from "solid-js/web";
 import { NavTabs } from "../../src/index";
 import "../../src/styles/global.css";
 import { ForecastingHeader } from "../forecasting/header";
-import { BpGroup, type BoxSpec, type Feature, BpViewport, shrinkWrap, BpBox, BpRegionGrid, BpSplit, COMPOSED, EVEN_TRACKS, fixed, grow, startPage } from "../page-kit/blueprint";
+import { BpGroup, type BoxSpec, type Feature, BpViewport, shrinkWrap, BpBox, BpRegionGrid, BpSplit, COMPOSED, type Tracks, fill, fixed, grow, startPage } from "../page-kit/blueprint";
 import type { Search } from "../page-kit/searched";
 import { OPTIONS } from "./demos";
 import { BpLayouts } from "../page-kit/sizes";
 import { HorizonRange, HorizonDropdown, RangeShort, DetailComposed, ItemsComposed } from "./compositions";
 import { loadGreyTheme } from "../page-kit/greyTheme";
+import { syncAddress } from "./timelineStore";
 
 // The live options in the modal render on M3 from a grey seed.
 loadGreyTheme();
@@ -21,7 +23,7 @@ const search = Object.values(import.meta.glob<Search>("./search.json", { eager: 
 startPage({
   search,
   // Parts Adlai settled: each starts in its box.
-  picks: { "app header": "AppTopBar", "scenario picker": "Picker", chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonRangePicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", actions: "TopBarActions" },
+  picks: { "app header": "AppTopBar", "scenario picker": "Picker", items: COMPOSED, "item detail": COMPOSED, chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonRangePicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", actions: "TopBarActions" },
   // Old picks that became a SUI component.
   moved: {
     actions: { [COMPOSED]: "TopBarActions" },
@@ -62,7 +64,7 @@ const DETAIL: Spec = {
     { kind: "Table", text: "fire dates. Columns: date, amount. ~12–60 rows a year, no pagination or filter; click a row to jump." },
   ],
   parts: [
-    { part: "HighlightBody + Tooltip", role: "the rule sentence with hoverable clauses." },
+    { part: "EmphasisBody + DRow highlight", role: "the rule sentence; a hovered clause lights the day facts it reads, and back (pending SUI: a linked-hover part)." },
     { part: "DTable", role: "effect and party, scenario membership." },
     { part: "ScenarioBadge", role: "names the scenarios that include the item." },
     { part: "SelectableTable", role: "the fire dates; the focused one selected, a row click jumps." },
@@ -85,6 +87,14 @@ const TopBar = () => (
     <ForecastingHeader page="#timeline" ids={{ brand: "A", company: "K", nav: "B", actions: "C" }} />
   </BpGroup>
 );
+
+/** G, H, I at 1:2:1 in one row at every width, as the app splits them: the
+ *  item detail is twice as wide as the list and the day (Adlai 2026-12-23). */
+const APP: Tracks = {
+  cols: "minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)", rows: "minmax(0, 1fr)", areas: '"side main aside"',
+  sizes: { side: { w: grow(1), h: fill }, main: { w: grow(2), h: fill }, aside: { w: grow(1), h: fill } },
+};
+const APP_TRACKS: Record<RegionArrangement, Tracks> = { wide: APP, medium: APP, narrow: APP };
 
 const WidePage = () => (
   <div class="bp-page">
@@ -111,7 +121,7 @@ const WidePage = () => (
       />
       <BpRegionGrid
         size={grow(1.618)}
-        tracks={EVEN_TRACKS}
+        tracks={APP_TRACKS}
         side={(s) => <BpBox axis="row" {...ITEMS} size={s().w} cross={s().h} />}
         main={(s) => <BpBox axis="row" {...DETAIL} size={s().w} cross={s().h} />}
         aside={(s) => <BpBox axis="row" {...DAY} size={s().w} cross={s().h} />}
@@ -181,4 +191,4 @@ const Page = () => (
   </BpViewport>
 );
 
-render(() => <Page />, document.getElementById("root")!);
+render(() => { syncAddress(); return <Page />; }, document.getElementById("root")!);

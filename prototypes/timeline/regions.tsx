@@ -1,7 +1,7 @@
 // The Timeline regions at level 2-3: direct candidates where SUI has one,
 // Stubs where it does not. Each reads the one prototype store.
 import { dayText } from "../page-kit/dayText";
-import { type Component, createMemo } from "solid-js";
+import { type Component, For, createMemo } from "solid-js";
 import {
   type CashflowChartMarker,
   DD,
@@ -9,6 +9,7 @@ import {
   DT,
   DTable,
   Picker,
+  TextBody,
   ScrollFillColumn,
 } from "../../src/index";
 import {
@@ -17,11 +18,14 @@ import {
   ITEMS,
   SCENARIOS,
   type ScenarioId,
+  type FactKey,
   balance,
   fireIndices,
   firesOn,
   itemsIn,
   money,
+  rangeOf,
+  weekParity,
 } from "./model";
 import { act, timeline } from "./timelineStore";
 import { Stub } from "./stub";
@@ -119,33 +123,42 @@ export const DetailRegion: Component = () => {
   );
 };
 
-/** Direct candidate: DTable (DataList) of the day's facts. */
+/** Direct candidate: DTable (DataList) of the day's facts. A fact the chosen
+ *  item's rule reads lights with its clause, both ways (as in the app). */
 export const DayRegion: Component = () => {
-  const facts = createMemo(() => {
+  const facts = createMemo((): readonly (readonly [string, string, FactKey | null])[] => {
     const c = cell();
     const d = c.start;
     const fired = itemsIn(timeline().scenario).filter((i) => firesOn(i, timeline().day));
     const inflow = fired.filter((i) => i.amountCents > 0).reduce((t, i) => t + i.amountCents, 0);
     const outflow = fired.filter((i) => i.amountCents < 0).reduce((t, i) => t + i.amountCents, 0);
+    const range = rangeOf(c.balanceCents, timeline().day);
     return [
-      ["Date", dayText(d)],
-      ["Day of month", String(d.getUTCDate())],
-      ["Weekday", d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" })],
-      ["In", money(inflow)],
-      ["Out", money(outflow)],
-      ["Net", money(c.cashflowCents)],
-      ["Balance", balance(c.balanceCents)],
-    ] as const;
-  });
+      ["Date", dayText(d), "date"],
+      ["Day of month", String(d.getUTCDate()), "dayOfMonth"],
+      ["Weekday", d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }), "weekday"],
+      ["Week parity", weekParity(d), "parity"],
+      ["In", money(inflow), null],
+      ["Out", money(outflow), null],
+      ["Net", money(c.cashflowCents), null],
+      ["Balance", balance(c.balanceCents), null],
+      ["Range", `${balance(range.lo)} – ${balance(range.hi)}`, null],
+    ];
+  }, undefined, { equals: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
+  const reads = (k: FactKey | null): boolean => k !== null && (selectedItem()?.clauses.some((c) => c.reads.includes(k)) ?? false);
   return (
     <ScrollFillColumn>
       <DTable>
-        {facts().map(([k, v]) => (
-          <DRow>
-            <DT>{k}</DT>
-            <DD>{v}</DD>
+        <For each={facts()}>{([label, value, key]) => (
+          <DRow highlight={key !== null && timeline().hot === key}>
+            <DT>
+              <span onPointerEnter={() => reads(key) && act.setHot(key)} onPointerLeave={() => act.setHot(null)}>
+                <TextBody {...(key !== null && timeline().hot === key ? { tone: "highlight" as const } : {})}>{label}</TextBody>
+              </span>
+            </DT>
+            <DD>{value}</DD>
           </DRow>
-        ))}
+        )}</For>
       </DTable>
     </ScrollFillColumn>
   );

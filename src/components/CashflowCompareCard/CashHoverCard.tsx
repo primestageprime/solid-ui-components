@@ -8,8 +8,9 @@
 //   2026-06-14
 //   ── Busy summer      $148,204
 //        range $121,000 – $171,500
-//   ╌╌ Baseline         $131,900
+//   ╌╌ Quiet winter     $131,900
 //   and 4 more
+//   ── Baseline         $126,300
 //      Truck repair     −$12,500
 //
 // The chart owns the card's surface and its place. The card never runs past the
@@ -50,6 +51,8 @@ export interface CashHoverCardProps {
   day: string;
   /** A row for each selected line. */
   rows: readonly HoverRow[];
+  /** The baseline's row, under the others. It always shows. */
+  baseline?: HoverRow | null;
   /** The day's own rows, under the lines. They always show. */
   extra?: readonly RowText[];
   room: CardRoom;
@@ -85,11 +88,12 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => {
     const distanceOf = (row: HoverRow) =>
       y === null ? 0 : Math.abs(props.room.yOf(row.balanceCents) - y);
     const { rowPx, gapPx } = sizes();
-    const forExtra = (props.extra?.length ?? 0) * (rowPx + gapPx);
+    const kept = (props.extra?.length ?? 0) + (props.baseline ? 1 : 0);
+    const forKept = kept * (rowPx + gapPx);
     return fitRows(
       props.rows,
       distanceOf,
-      props.room.heightPx - forExtra,
+      props.room.heightPx - forKept,
       sizes(),
     );
   });
@@ -103,6 +107,7 @@ export const CashHoverCard: Component<CashHoverCardProps> = (props) => {
         <Show when={fitted().more > 0}>
           <NoWrapFigureSublabel>{`and ${fitted().more} more`}</NoWrapFigureSublabel>
         </Show>
+        <Show when={props.baseline}>{(row) => <CashRow row={row()} />}</Show>
         <For each={props.extra}>
           {(row) => (
             <Column data-hover-extra="">

@@ -38,9 +38,9 @@ const RELATIONS: readonly Relation<Id>[] = [
 const header = { grow: 0, place: "app-header", columns: [{ grow: 1, regions: [{ needs: ["header"], grow: 0 }] }] } as const;
 const bar = { grow: 0, place: "sub-header", columns: [{ grow: 0, regions: [{ needs: ["pick scenario"], grow: 0 }] }, { grow: 0, regions: [{ needs: ["horizon"], grow: 0 }] }] } as const;
 const LAYOUTS: readonly Layout<Id>[] = [
-  { name: "Chart over three panels", trade: "Every relation holds, all at once. The chart gets half the height, and each panel a third of the width.", against: [],
+  { name: "Chart over three panels", trade: "Every relation holds, all at once. The chart gets half the height; under it the item detail is twice as wide as the list and the day, 1:2:1 as in the app.", against: [],
     rows: [header, bar, { grow: 1, columns: [{ grow: 1, regions: [{ needs: ["cash flow overview"], grow: 1 }] }] },
-      { grow: 1, columns: [{ grow: 1, regions: [{ needs: ["what fires"], grow: 1 }] }, { grow: 1, regions: [{ needs: ["other days", "why"], grow: 1 }] }, { grow: 1, regions: [{ needs: ["one day"], grow: 1 }] }] }] },
+      { grow: 1, columns: [{ grow: 1, regions: [{ needs: ["what fires"], grow: 1 }] }, { grow: 2, regions: [{ needs: ["other days", "why"], grow: 1 }] }, { grow: 1, regions: [{ needs: ["one day"], grow: 1 }] }] }] },
   { name: "Chart beside a rail", trade: "Every relation holds. The chart takes the full height, but the item, its rule and the day share one narrow column.", against: [],
     rows: [header, bar, { grow: 1, columns: [{ grow: 2, regions: [{ needs: ["cash flow overview"], grow: 1 }] }, { grow: 1, regions: [{ needs: ["what fires", "other days", "why", "one day"], grow: 1 }] }] }] },
   { name: "Chart over one panel at a time", trade: "Most room for each panel, as on a phone. But the rule and the day it read are never on screen together.", against: [],

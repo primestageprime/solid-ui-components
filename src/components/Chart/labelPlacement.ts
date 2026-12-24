@@ -147,6 +147,8 @@ export interface LabelCandidate {
   /** Pixel y at the series' last point — where the right zone parks the text.
    *  A label with no series of its own passes its own `y`. */
   readonly endY: number;
+  /** In the right zone, a label beside this one goes before this one does. */
+  readonly kept?: boolean;
 }
 
 // ── Output ──────────────────────────────────────────────────────────────────

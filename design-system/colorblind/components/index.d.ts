@@ -5863,7 +5863,7 @@ export declare const ScrubChartBand: (props: ScrubChartBandProps) => ReactElemen
 
 export interface ScrubChartLabelsProps {
   ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; liveReadoutIndex: () => number | null; clip: ScrubChartClip };
-  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "below" | "body"; x: number; y: number; endY: number })[];
+  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "below" | "body"; x: number; y: number; endY: number; kept?: boolean })[];
   polylines: { x: number; y: number }[][];
   reservedSpace: { rightGutter: number; belowRows: number };
   classPrefix: string;
@@ -5943,7 +5943,7 @@ export interface CashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -5999,7 +5999,7 @@ export interface FillCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -6059,7 +6059,7 @@ export interface FramedCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -6121,7 +6121,7 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   onYRangeChange?: (range: ScrubChartYRange) => void;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -7577,7 +7577,7 @@ export interface CashflowChartCardProps {
   balanceSeries?: CashflowBalanceSeries[];
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -7667,8 +7667,8 @@ export declare const ChoiceCards: (props: ChoiceCardsProps) => ReactElement;
 
 export interface CashflowCompareCardProps {
   days: { start: Date; end: Date; label?: string }[];
-  shown: { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
   dayMarks?: readonly DayMark[];
+  pointMarks?: readonly PointMark[];
   dayRows?: readonly DayRow[];
   litId?: null | string;
   onLit?: (id: string | null) => void;
@@ -7676,6 +7676,8 @@ export interface CashflowCompareCardProps {
   startingBalanceCents?: number;
   startingBalanceName?: string;
   floorCents?: number;
+  shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
+  baseline?: ForecastLine;
   lower?: { title: Element; actions?: Element; readout?: StackedReadout | undefined; legend?: Element; yAxis?: ChartYAxisControl | undefined; body: Element; };
   differences?: DayDifferences;
 }

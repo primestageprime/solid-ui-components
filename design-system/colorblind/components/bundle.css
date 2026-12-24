@@ -7151,6 +7151,13 @@ a.status-badge--link:hover {
 .sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--muted[data-tone="faint"] {
   opacity: 0.36;
 }
+/* The baseline is at three quarters already. */
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--highlighted[data-tone="baseline"] {
+  stroke-width: 2.65px;
+}
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--muted[data-tone="baseline"] {
+  opacity: 0.24;
+}
 
 /* The edge around an outlined line: a wider line under it, in the card's
    background, 1.5px on each side. HUD's background lets some light through, and
@@ -10909,6 +10916,14 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-weight: 500;
   color: var(--sui-text-secondary);
 }
+
+/* Paper can be narrower than the screen, and a print makes no new layout: the
+   whole drawing shrinks, so its marks stay on their dates. */
+@media print {
+  .sui-chart__svg {
+    max-width: 100%;
+  }
+}
 /* ============================================
    VarianceStrip — Structural (Depth 1)
    The kind is a MARK, not a hue: filled, hatched, muted. Every colour is a
@@ -13159,6 +13174,43 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   color: var(--sui-warning);
   white-space: nowrap;
 }
+/* The captions of some days of a line, over a cash flow chart. They are in
+   `.sui-readout`, which sets the font and the line height. */
+.sui-point-captions__dot {
+  stroke: var(--sui-panel-bg, transparent);
+  stroke-width: 1.5;
+}
+.sui-point-captions__leader {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+  opacity: 0.7;
+  transition: opacity 120ms ease;
+}
+.sui-point-captions__caption {
+  position: absolute;
+  white-space: nowrap;
+  /* It hides the upright line of a day where it covers one. */
+  background: var(--sui-panel-bg, transparent);
+  color: var(--sui-text-secondary);
+  font-weight: 500;
+  transition: opacity 120ms ease;
+}
+/* HUD's panel lets some light through, and the surface must not. */
+@supports (color: rgb(from red r g b)) {
+  .sui-point-captions__caption {
+    background: rgb(from var(--sui-panel-bg, transparent) r g b / 1);
+  }
+}
+.sui-point-captions__caption b {
+  color: var(--sui-text-primary);
+  font-weight: 600;
+}
+.sui-point-captions__caption--no-room {
+  visibility: hidden;
+}
+.sui-point-captions--away {
+  opacity: 0;
+}
 /* The reading over a cash flow chart: vertical lines, dots, labels and axis
    chips. Px from the chart's top left corner. It takes no pointer. */
 .sui-readout {
@@ -13262,6 +13314,21 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-scrub-chart__frame:has(.sui-readout__chip--amount)
   .sui-scrub-chart__label--y {
   opacity: 0.4;
+}
+
+/* On paper the chart's lines shrink or grow to the paper's width with no new
+   layout. The reading does the same, so each mark stays on its day. `tan(atan2())`
+   makes a number of the two lengths. */
+@media print {
+  .sui-scrub-chart__frame:has(.sui-readout) {
+    container-type: inline-size;
+  }
+  .sui-readout {
+    right: auto;
+    width: var(--sui-chart-drawn-width);
+    transform-origin: 0 0;
+    transform: scaleX(tan(atan2(100cqw, var(--sui-chart-drawn-width))));
+  }
 }
 /* Over the page, so the chart's own box does not cut it and nothing moves. It
    sits over a full-screen chart (900) and takes no pointer. */

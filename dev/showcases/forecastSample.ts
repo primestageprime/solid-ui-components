@@ -67,12 +67,15 @@ export const [BUSY, QUIET, LEAN, SHOP] = [
   lineOf(FORECASTS[3]),
 ];
 
-/** What the others are compared with. */
-export const BASELINE: ForecastLine = {
-  id: "baseline",
-  name: "Baseline",
-  balancesCents: balances(9_000_000, 4_000),
-};
+/** What the others are compared with, as a scenario that can be selected too. */
+export const BASELINE_SCENARIO = forecast(
+  "baseline",
+  "Baseline",
+  7,
+  9_000_000,
+  4_000,
+);
+export const BASELINE = lineOf(BASELINE_SCENARIO);
 
 /** A forecast with a P10–P90 range that starts closed and opens with time. */
 export const withRange = (line: ForecastLine): ForecastLine => ({

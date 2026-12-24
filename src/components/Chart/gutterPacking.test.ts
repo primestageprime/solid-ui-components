@@ -111,6 +111,14 @@ describe("spreadGutterRows", () => {
     expect(spilled).toEqual([second]);
   });
 
+  it("spills a label beside a kept one, and never the kept one", () => {
+    const oneRow: GutterMetrics = { ...METRICS, maxRows: 1 };
+    const [first, kept] = [at(50), { ...at(50), kept: true }];
+    const { rows, spilled } = spreadGutterRows([first, kept], PLOT, oneRow);
+    expect(rows.map((row) => row.label)).toEqual([kept]);
+    expect(spilled).toEqual([first]);
+  });
+
   it("spills what the plot band cannot hold, never drawing outside it", () => {
     // 63px holds five 11px rows on a 13px pitch.
     const short: PlotRect = { left: 0, top: 0, right: 200, bottom: 63 };

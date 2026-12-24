@@ -736,6 +736,12 @@ export const ScrubChart = <C extends Cell>(
     const [a, b] = yScale()?.domain() ?? [0, 1];
     return { min: Math.min(a, b), max: Math.max(a, b) };
   };
+  /** The frame's measured size. A print makes no new layout, so what is over the
+   *  lines reads the width that they are drawn at, to stay on them. */
+  const frameStyle = () => ({
+    height: filling() ? undefined : `${chartHeight()}px`,
+    "--sui-chart-drawn-width": `${chartWidth()}px`,
+  });
   const axisHitStyle = (): JSX.CSSProperties => ({
     top: `${plotTop()}px`,
     width: `${plotLeft()}px`,
@@ -935,7 +941,7 @@ export const ScrubChart = <C extends Cell>(
           // resolved against a root with no height of its own — computing to
           // `auto`, sizing from content, and feeding the fallback straight back
           // into the measurement.
-          style={filling() ? undefined : { height: `${chartHeight()}px` }}
+          style={frameStyle()}
           ref={attachFrame}
           onPointerMove={handleHoverMove}
           onPointerLeave={handleHoverLeave}

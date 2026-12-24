@@ -95,6 +95,18 @@ export const WHERE_WE_ARE: CashflowCompareCardProps = {
       kind,
     })),
   },
+  // The three largest, the largest first.
+  pointMarks: [
+    ...DIFFERENCES.filter(({ reason }) => reason !== "")
+      .sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents))
+      .map(({ date, cents, reason }) => ({
+        date: utc(date),
+        lineId: ACTUAL.id,
+        label: reason,
+        cents,
+      })),
+    { date: utc("2026-11-23"), lineId: ACTUAL.id, label: "A month ago" },
+  ],
   dayRows: DIFFERENCES.map(({ date, cents, reason }) => ({
     date: utc(date),
     label: reason === "" ? "Difference that day" : reason,

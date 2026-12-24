@@ -43,6 +43,7 @@ describe("lineStrokeOf", () => {
       "focus",
       "context",
       "faint",
+      "baseline",
       "edge",
       "floor",
       "opening",
@@ -65,10 +66,18 @@ describe("a context line's thickness and dash", () => {
 });
 
 describe("a faint line", () => {
-  it("is solid and at half strength, so that it is never read as a dashed one", () => {
+  it("is dashed and at half strength", () => {
     const s = lineStrokeOf("faint", FALLBACK);
-    expect(s["stroke-dasharray"]).toBeUndefined();
+    expect(s["stroke-dasharray"]).toBe("3 2");
     expect(s["stroke-opacity"]).toBe("0.5");
     expect(s["stroke-width"]).toBe("var(--sui-chart-faint-line, 1px)");
+  });
+});
+
+describe("the baseline", () => {
+  it("is solid, in the text's color", () => {
+    const s = lineStrokeOf("baseline", FALLBACK);
+    expect(s["stroke-dasharray"]).toBeUndefined();
+    expect(s.stroke).toContain("--sui-text-primary");
   });
 });
