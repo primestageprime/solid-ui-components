@@ -1,1 +1,0 @@
-- `createLinkedRule`: a rule's clauses and a day's facts, each in its own panel, linked so hovering or focusing one lights the other; each clause marked met, not met or can't tell, beside the day's value (from the engine, never worked out in the page). Out of drafts now that the Timeline page is settled.

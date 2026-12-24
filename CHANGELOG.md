@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 0.308.0 — 2026-12-24
+
+### Added
+
+- `createLinkedRule`: a rule's clauses and a day's facts, each in its own panel, linked so hovering or focusing one lights the other; each clause marked met, not met or can't tell, beside the day's value (from the engine, never worked out in the page). Out of drafts now that the Timeline page is settled.
+
+### Changed
+
+- `GroupedBucketQueue` draws only the rows near the visible part when more than
+  100 rows are open. With 1,341 rows, a toggle or a selection takes about a
+  fifth of the time. Callers change nothing. The browser's own find sees only
+  the drawn rows, so put a filter above a long list.
+- **HUD has square corners, and cuts two corners of its panels, cards, tiles and modals, as it cuts its table. No line runs along a cut.** Board panels, gauge tiles, figure tiles and card-level `Surface`s (`radius="md"`, the status surfaces among them) have the top left and bottom right corners cut: 12px on a panel or a card, 8px on a tile or a card with no padding. The straight edges stop at the cut and no line runs along it, as on the table. The other corners, and every other box corner (buttons, inputs, segmented controls, folder tabs), are square, also when an app loads `colorblind.css` after `hud.css`. The older cuts look the same: `corners="clip"` and `"notch"` on `Panel` and `Modal` (`ConfirmationModal` among them) and the modal's close button keep their size and place, and lose the line that HUD drew along the cut. They now also show in an app that loads `colorblind.css` after `hud.css`, where they were square, and in HUD they no longer cut the glow or a menu that opens past the modal. New treatment tokens: `--sui-corner-scale` (HUD `0`, every other theme `1`) squares the corners that a component sizes in px; `--sui-cut-shape`, `--sui-panel-cut` and `--sui-tile-cut` state the cut (`initial` in every other theme). The cut uses CSS `corner-shape`, so it clips no menu, tooltip or focus ring; a browser without it shows square corners. In HUD, `::before` of a cut panel or card (`::after` of a `Panel`, a `Modal` and its close button) draws its border, so a card with an inline `overflow` keeps square corners, and a card that clips in its CSS needs `overflow: clip` and `overflow-clip-margin: border-box`. A `TabTray` card keeps its corner whole where the open tab reaches it. `colorblind.css` now yields its corners to the theme it is loaded with; on its own it looks as before. Pills, dots, avatars, switch tracks and thin bars stay round. The other themes do not change.
+
 ## 0.307.0 — 2026-12-24
 
 ### Added
