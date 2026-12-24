@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { ArticlePageShowcase } from "./showcases/article-page";
 import { AnswerLineShowcase } from "./showcases/answer-line";
 import { CenteredPageShowcase } from "./showcases/centered-page";
 import { FilePickerButtonShowcase } from "./showcases/file-picker-button";
@@ -2080,6 +2081,12 @@ const items: Item[] = [
     label: "AnswerLine",
     component: AnswerLineShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "article-page",
+    label: "ArticlePage",
+    component: ArticlePageShowcase,
+    tags: ["depth:3"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

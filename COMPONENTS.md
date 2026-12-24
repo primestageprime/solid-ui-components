@@ -3444,3 +3444,6 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## AnswerLine
 - **AnswerLine** — Composite (Depth 2). What came of the one thing a page does: `answer` is `{ kind: "busy" | "done" | "failed", words }` or `null`. One `role="status"` region that stays, so each answer is announced. Use it on a page with no notification bell. For a page that is not there, use `PageStatus`.
+
+## ArticlePage
+- **ArticlePage** — Composite (Depth 3). One long text to read: terms, a policy, release notes. `title`, `source` (markdown), an optional `notice` over it, and `back` (`{ href, label }`) at the end. Its link is a `StandaloneLink`: a link on a line of its own, with 44px to tap.

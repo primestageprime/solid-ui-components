@@ -1,0 +1,2 @@
+- `ArticlePage`: one long text to read, with a notice over it and a link out at the end.
+- `StandaloneLink`: a link on a line of its own, with 44px to tap.

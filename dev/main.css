@@ -3586,3 +3586,9 @@ th:has(.tf-th-center) .hud-table__header-content {
 .answer-line-demo {
   padding: 16px;
 }
+
+/* ArticlePage showcase demo frame — scaffolded by npm run new:component. */
+.article-page-demo {
+  height: 560px;
+  border: 1px solid var(--sui-border);
+}
