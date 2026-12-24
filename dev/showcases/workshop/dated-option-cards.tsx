@@ -9,110 +9,38 @@
 //   │   Value 1             [↗ | 🗑]│
 //   └───────────────────────────────┘
 //
-// A card with one option has no "Delete all". The data decides that, not a prop.
-// A press on a value's line puts it in the scenario, and a second press takes it
-// out. A value that is in has a tint and a filled mark: a circle for one of
-// several that replace each other, a square for one on its own. Two values that set
-// one control from one start clash, so the second one asks which to keep. The scenario
-// is the one that is open. With none open, no value can be pressed, and says why.
+// SUI's DatedChoiceCards draws the cards. This page holds the rest: which scenario
+// is open, which options replace each other, and the question of which to keep.
 import { type Component, For, Show, createMemo, createSignal } from "solid-js";
 import { FormDialog } from "../../../src/components/FormDialog";
+import type { StackCardSize } from "../../../src/components/ChoiceStacks";
 import {
-  ClusterRow,
-  Column,
-  GrowBox,
-  NarrowStack,
-  SpacedStack,
-  TightStack,
-  TopSpreadRow,
-  createGrid,
-  createStack,
-} from "../../../src/components/Layout";
+  type ChoiceTarget,
+  DatedChoiceCards,
+} from "../../../src/components/DatedChoiceCards";
+import { ClusterRow, NarrowStack } from "../../../src/components/Layout";
 import { SmallSegmentedControl } from "../../../src/components/SegmentedControl";
-import { CardSurface } from "../../../src/components/Surface";
 import {
   MutedBody,
   SectionTitle,
-  TextLabel,
   TextSublabel,
 } from "../../../src/components/Text";
-import { RowDeleteButton } from "../../../src/components/TooltipIconButton";
 import {
-  type Actions,
-  ValueLineOf,
-} from "./dated-option-cards-kit/ValueLineOf";
-import {
+  type DatedOption,
   NONE_OPEN,
+  type Open,
   SCENARIOS,
   SUBJECTS,
-  type DatedOption,
-  type OptionSubject,
   type Scenario,
-  type Open,
+  cardOf,
   clashWith,
-  controlsOf,
-  hasOneOption,
   headingOf,
   idsOf,
+  placeOf,
   without,
 } from "./dated-option-cards.model";
 
 export const meta = { label: "Dated option cards" };
-
-/** The columns of the option cards today (ChoiceStacks). */
-const OptionColumns = createGrid({
-  columns: "repeat(auto-fill, minmax(min(100%, 236px), 1fr))",
-  gap: "sm",
-});
-/** The starts of a card: clearly further apart than the controls of one start. */
-const StartsStack = createStack({ style: { gap: "var(--sui-space-5)" } });
-
-const SubjectCard: Component<{ subject: OptionSubject; actions: Actions }> = (
-  props,
-) => (
-  <CardSurface>
-    <NarrowStack>
-      <TopSpreadRow class="sui-delete-row">
-        <GrowBox>
-          <TextLabel>{props.subject.name}</TextLabel>
-        </GrowBox>
-        <Show when={!hasOneOption(props.subject)}>
-          <RowDeleteButton
-            label={`Delete all options of ${props.subject.name}`}
-            onClick={() => props.actions.removeAll(props.subject)}
-          />
-        </Show>
-      </TopSpreadRow>
-      <StartsStack>
-        <For each={props.subject.starts}>
-          {(at) => (
-            <TightStack>
-              <TextSublabel>{headingOf(at.start)}</TextSublabel>
-              <SpacedStack>
-                <For each={controlsOf(at)}>
-                  {(options) => (
-                    <TightStack>
-                      <For each={options}>
-                        {(option) => (
-                          <ValueLineOf
-                            option={option}
-                            at={at}
-                            subject={props.subject}
-                            actions={props.actions}
-                          />
-                        )}
-                      </For>
-                    </TightStack>
-                  )}
-                </For>
-              </SpacedStack>
-            </TightStack>
-          )}
-        </For>
-      </StartsStack>
-    </NarrowStack>
-  </CardSurface>
-);
 
 /** The value that is in, and the one that was pressed. Only one can stay. */
 interface Clash {
@@ -160,6 +88,8 @@ const DatedOptionCardsBench: Component = () => {
   const [subjects, setSubjects] = createSignal(SUBJECTS);
   const [scenarios, setScenarios] = createSignal(SCENARIOS);
   const [open, setOpen] = createSignal<Open>({ kind: "open", id: "growth" });
+  const [size, setSize] = createSignal<StackCardSize>(4);
+  const [words, setWords] = createSignal("");
   const [clash, setClash] = createSignal<Clash>();
   const [log, setLog] = createSignal<readonly string[]>([]);
   const say = (line: string) => setLog((lines) => [line, ...lines].slice(0, 5));
@@ -186,39 +116,52 @@ const DatedOptionCardsBench: Component = () => {
       (ids) => ids.filter((id) => !gone.includes(id)),
     );
 
-  const actions: Actions = {
-    open: scenario,
-    press: (option, at, subject) => {
-      const into = scenario();
-      if (!into) return;
-      const isInto = (s: Scenario) => s.id === into.id;
-      if (into.members.has(option.id)) {
-        changeMembers(isInto, (ids) => ids.filter((id) => id !== option.id));
-        return say(`Took ${option.value} out of ${into.name}`);
-      }
-      const inNow = clashWith(option, at, into.members);
-      if (inNow)
-        return setClash({
-          into,
-          inNow,
-          pressed: option,
-          about: `${subject.name}, ${option.control}: ${headingOf(at.start)}`,
-        });
-      changeMembers(isInto, (ids) => [...ids, option.id]);
-      say(`Put ${option.value} in ${into.name}`);
-    },
-    edit: (what) => say(`Edit ${what}`),
-    remove: (option, what) => {
-      setSubjects((all) => without(all, option.id));
-      forget([option.id]);
-      say(`Delete ${what}`);
-    },
-    removeAll: (subject) => {
-      setSubjects((all) => all.filter((s) => s.id !== subject.id));
-      forget(idsOf(subject));
-      say(`Delete all options of ${subject.name}`);
-    },
+  const press = (id: string) => {
+    const into = scenario();
+    const place = placeOf(subjects(), id);
+    if (!into || !place) return;
+    const { option, at, subject } = place;
+    const isInto = (s: Scenario) => s.id === into.id;
+    if (into.members.has(id)) {
+      changeMembers(isInto, (ids) => ids.filter((each) => each !== id));
+      return say(`Took ${option.value} out of ${into.name}`);
+    }
+    const inNow = clashWith(option, at, into.members);
+    if (inNow)
+      return setClash({
+        into,
+        inNow,
+        pressed: option,
+        about: `${subject.name}, ${option.control}: ${headingOf(at.start)}`,
+      });
+    changeMembers(isInto, (ids) => [...ids, id]);
+    say(`Put ${option.value} in ${into.name}`);
   };
+  const removeAll = (id: string) => {
+    const subject = subjects().find((s) => s.id === id);
+    if (!subject) return;
+    setSubjects((all) => all.filter((s) => s.id !== id));
+    forget(idsOf(subject));
+    say(`Delete all options of ${subject.name}`);
+  };
+  const nameOf = (id: string) => placeOf(subjects(), id)?.option.value ?? id;
+  const target = (): ChoiceTarget => {
+    const now = scenario();
+    return now
+      ? { kind: "open", chosen: now.members }
+      : { kind: "closed", hint: "Open a scenario to add this" };
+  };
+  const only = createMemo(() => {
+    const text = words().trim().toLowerCase();
+    if (text === "") return undefined;
+    return new Set(
+      subjects().flatMap((subject) =>
+        idsOf(subject).filter((id) =>
+          `${subject.name} ${nameOf(id)}`.toLowerCase().includes(text),
+        ),
+      ),
+    );
+  });
   const swap = ({ into, inNow, pressed }: Clash) => {
     changeMembers(
       (s) => s.id === into.id,
@@ -248,22 +191,46 @@ const DatedOptionCardsBench: Component = () => {
             }
           />
         </ClusterRow>
-        <MutedBody>
-          {scenario()
-            ? "Press a value to put it in, and again to take it out."
-            : "Open a scenario to add options to it."}
-        </MutedBody>
         <div data-bench-cards>
-          <OptionColumns>
-            <For each={subjects()}>
-              {(subject) => (
-                // A box for each cell, so a card keeps its own height.
-                <Column>
-                  <SubjectCard subject={subject} actions={actions} />
-                </Column>
-              )}
-            </For>
-          </OptionColumns>
+          <DatedChoiceCards
+            label="Options"
+            hint={
+              scenario()
+                ? "Press an option to put it in"
+                : "Open a scenario to add options to it"
+            }
+            filter={{
+              label: "Filter options",
+              placeholder: "Filter",
+              words: words(),
+              kinds: [],
+              onWords: setWords,
+              onPick: () => {},
+            }}
+            sort={{
+              options: [{ id: "given", label: "As planned" }],
+              picked: "given",
+              onPick: () => {},
+            }}
+            cardSize={size()}
+            onCardSize={setSize}
+            empty={{
+              message: "No option matches the filter.",
+              action: { label: "Show all", onClick: () => setWords("") },
+            }}
+            topKey={words()}
+            cards={subjects().map(cardOf)}
+            target={target()}
+            only={only()}
+            onPress={press}
+            onEdit={(id) => say(`Edit ${nameOf(id)}`)}
+            onDelete={(id) => {
+              say(`Delete ${nameOf(id)}`);
+              setSubjects((all) => without(all, id));
+              forget([id]);
+            }}
+            onDeleteAll={removeAll}
+          />
         </div>
         <TextSublabel>
           Log. Reload the page to get deleted options back.

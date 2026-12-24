@@ -1,5 +1,10 @@
 // The data of the dated option cards bench: what a card can hold, and made-up
 // samples. A card with no options, and a start with none, can't be written.
+import type {
+  DatedChoice,
+  DatedChoiceCard,
+} from "../../../src/components/DatedChoiceCards";
+
 type NonEmpty<T> = readonly [T, ...T[]];
 type Day = `${number}-${number}-${number}`;
 
@@ -26,7 +31,7 @@ export interface OptionSubject {
   readonly starts: NonEmpty<OptionStart>;
 }
 
-const nonEmpty = <T,>(items: readonly T[]): NonEmpty<T> | undefined =>
+const nonEmpty = <T>(items: readonly T[]): NonEmpty<T> | undefined =>
   items.length > 0 ? (items as NonEmpty<T>) : undefined;
 
 /** Without one option. A day or a thing that has no option left goes too. */
@@ -67,20 +72,41 @@ export const clashWith = (
 ): DatedOption | undefined =>
   at.options.find((o) => replaceEachOther(o, option) && members.has(o.id));
 
-/** If another option of this start can take the place of this one. */
-export const isReplaceable = (option: DatedOption, at: OptionStart): boolean =>
-  at.options.some((o) => replaceEachOther(o, option));
+/** The options as DatedChoiceCards takes them. The bench has the rule of what
+ *  excludes what, as the app's engine does. */
+const choiceOf = (option: DatedOption, at: OptionStart): DatedChoice => ({
+  id: option.id,
+  name: option.value,
+  excludes: at.options
+    .filter((o) => replaceEachOther(o, option))
+    .map((o) => o.id),
+  editable: true,
+});
+const mapped = <A, B>(
+  [first, ...rest]: NonEmpty<A>,
+  change: (a: A) => B,
+): NonEmpty<B> => [change(first), ...rest.map(change)];
+export const cardOf = (subject: OptionSubject): DatedChoiceCard => ({
+  id: subject.id,
+  name: subject.name,
+  starts: mapped(subject.starts, (at) => ({
+    start:
+      at.start.kind === "day"
+        ? at.start
+        : { kind: "words", label: "No start day" },
+    choices: mapped(at.options, (option) => choiceOf(option, at)),
+  })),
+});
 
-/** The options of a start, with the ones that set one control together. */
-export const controlsOf = (
-  at: OptionStart,
-): readonly (readonly DatedOption[])[] =>
-  [...new Set(at.options.map((o) => o.control))].map((control) =>
-    at.options.filter((o) => o.control === control),
-  );
-
-export const hasOneOption = ({ starts }: OptionSubject): boolean =>
-  starts.length === 1 && starts[0].options.length === 1;
+/** Where an option is, by its id. */
+export const placeOf = (subjects: readonly OptionSubject[], id: string) =>
+  subjects
+    .flatMap((subject) =>
+      subject.starts.flatMap((at) =>
+        at.options.map((option) => ({ subject, at, option })),
+      ),
+    )
+    .find(({ option }) => option.id === id);
 
 export interface Scenario {
   readonly id: string;
@@ -91,7 +117,14 @@ export const SCENARIOS: readonly Scenario[] = [
   {
     id: "growth",
     name: "Growth plan",
-    members: new Set(["alex-150", "alex-165", "van-rent", "seat-26", "seat-27", "office-room"]),
+    members: new Set([
+      "alex-150",
+      "alex-165",
+      "van-rent",
+      "seat-26",
+      "seat-27",
+      "office-room",
+    ]),
   },
   {
     id: "lean",
@@ -100,7 +133,9 @@ export const SCENARIOS: readonly Scenario[] = [
   },
 ];
 /** Which scenario is open. With none open, there are no members to read. */
-export type Open = { readonly kind: "none" } | { readonly kind: "open"; readonly id: string };
+export type Open =
+  | { readonly kind: "none" }
+  | { readonly kind: "open"; readonly id: string };
 export const NONE_OPEN = "none";
 
 const on = (day: Day): Start => ({ kind: "day", day });
@@ -122,20 +157,42 @@ export const SUBJECTS: readonly OptionSubject[] = [
           { id: "alex-laptop", control: "laptop", value: "New laptop" },
         ],
       },
-      { start: on("2027-04-01"), options: [{ id: "alex-165", control: "pay", value: "$165,000 a year" }] },
+      {
+        start: on("2027-04-01"),
+        options: [{ id: "alex-165", control: "pay", value: "$165,000 a year" }],
+      },
     ],
   },
   {
     id: "sam",
     name: "Sam Field",
-    starts: [{ start: on("2027-02-15"), options: [{ id: "sam-90", control: "pay", value: "$90,000 a year" }] }],
+    starts: [
+      {
+        start: on("2027-02-15"),
+        options: [{ id: "sam-90", control: "pay", value: "$90,000 a year" }],
+      },
+    ],
   },
   {
     id: "long",
     name: "Weekend delivery van with a refrigerated trailer",
     starts: [
-      { start: on("2027-03-01"), options: [{ id: "van-rent", control: "way to pay", value: "Rent it for $1,200 a month" }] },
-      { start: on("2027-06-01"), options: [{ id: "van-buy", control: "way to pay", value: "Buy it for $38,000" }] },
+      {
+        start: on("2027-03-01"),
+        options: [
+          {
+            id: "van-rent",
+            control: "way to pay",
+            value: "Rent it for $1,200 a month",
+          },
+        ],
+      },
+      {
+        start: on("2027-06-01"),
+        options: [
+          { id: "van-buy", control: "way to pay", value: "Buy it for $38,000" },
+        ],
+      },
     ],
   },
   {
@@ -150,7 +207,10 @@ export const SUBJECTS: readonly OptionSubject[] = [
           { id: "seat-29", control: "price", value: "$29 a seat" },
         ],
       },
-      { start: on("2027-04-01"), options: [{ id: "seat-27", control: "price", value: "$27 a seat" }] },
+      {
+        start: on("2027-04-01"),
+        options: [{ id: "seat-27", control: "price", value: "$27 a seat" }],
+      },
       {
         start: on("2027-07-01"),
         options: [
@@ -158,7 +218,10 @@ export const SUBJECTS: readonly OptionSubject[] = [
           { id: "seat-32", control: "price", value: "$32 a seat" },
         ],
       },
-      { start: on("2027-10-01"), options: [{ id: "seat-34", control: "price", value: "$34 a seat" }] },
+      {
+        start: on("2027-10-01"),
+        options: [{ id: "seat-34", control: "price", value: "$34 a seat" }],
+      },
     ],
   },
   {
@@ -168,8 +231,16 @@ export const SUBJECTS: readonly OptionSubject[] = [
       {
         start: { kind: "no day" },
         options: [
-          { id: "office-room", control: "spare room", value: "Rent out the spare room" },
-          { id: "office-store", control: "spare room", value: "Store tools in the spare room" },
+          {
+            id: "office-room",
+            control: "spare room",
+            value: "Rent out the spare room",
+          },
+          {
+            id: "office-store",
+            control: "spare room",
+            value: "Store tools in the spare room",
+          },
           { id: "office-phone", control: "phone", value: "Cheaper phone plan" },
         ],
       },
