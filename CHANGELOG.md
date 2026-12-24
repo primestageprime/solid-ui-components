@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+## 0.304.0 — 2026-12-24
+
+### Added
+
+- `StepNote`: the note under a step's header, such as "12 of 14 checked". It owns the gap above it.
+- `TabbedCard`: a card with a tab strip, a rule from border to border and the open tab's body. A
+  `ThreePanelLayout` in it takes no background of its own.
+
+### Changed
+
+- `CheckboxCell`: Material 3 light and dark draw round corners and a complete border, and no glow. HUD
+  keeps its cut corners. In every theme the box edge is now at least 3:1 on the row, the box shows a
+  focus ring, a finger gets a 44px tap area, and a check does not change the row's height.
+- `Checkbox`, its variants and `CheckboxField`, `CheckboxCell` and `SelectableTable` share one look for
+  the box: corners by theme (HUD cuts two, Material 3 rounds all four), an edge of at least 3:1, one
+  focus ring and one check mark. Each box keeps its size. A finger gets a larger tap area: 44px high in
+  a table, 4px more above and below elsewhere. On a touch screen, a table row with a checkbox is at
+  least 44px high.
+- Tables: in a right-aligned sortable column, the sort mark stands in the header cell's side padding.
+  The label ends where the numbers end, and the mark no longer makes the column wider.
+
+### Fixed
+
+- `BaseTable`: Tab reaches a sortable header, and Enter or Space sorts it. The label and the arrow are
+  now a real button. The look, the click and `aria-sort` do not change.
+
 ## 0.303.0 — 2026-12-24
 
 ### Added
