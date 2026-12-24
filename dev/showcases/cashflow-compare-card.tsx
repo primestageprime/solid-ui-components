@@ -12,6 +12,7 @@ import { OutcomeCards, placeAmong } from "../../src/components/OutcomeCards";
 import { SmallSegmentedControl } from "../../src/components/SegmentedControl";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 import { PAST_AND_FORECAST, WHERE_WE_ARE } from "./briefingSample";
+import { SharedTimeScale } from "./compareCardPanels";
 import {
   BASELINE,
   BASELINE_SCENARIO,
@@ -229,5 +230,6 @@ export const CashflowCompareCardShowcase: Component = () => (
         />
       </div>
     </div>
+    <SharedTimeScale />
   </div>
 );
