@@ -487,3 +487,4 @@ export * from "./components/FilePickerButton";
 export * from "./components/CenteredPage";
 export * from "./components/AnswerLine";
 export * from "./components/ArticlePage";
+export * from "./components/ReportPage";

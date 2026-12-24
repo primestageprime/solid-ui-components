@@ -3447,3 +3447,6 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## ArticlePage
 - **ArticlePage** — Composite (Depth 3). One long text to read: terms, a policy, release notes. `title`, `source` (markdown), an optional `notice` over it, and `back` (`{ href, label }`) at the end. Its link is a `StandaloneLink`: a link on a line of its own, with 44px to tap.
+
+## ReportPage
+- **ReportPage** — Composite (Depth 2). A report a person presents from top to bottom; it fills its region and scrolls there. Put in it a `ReportHeader` (`title`, `subject`, `date`, `note`), then a `QuestionSection` for each question (`n`, `of`, `ask`, `note`, and the answer). An answer starts with an `AnswerText`, with each number in a `Figure`. `ReportChart` (360px, 480px with `strip`) and `ShortReportChart` (320px) are plain rooms for a chart that fills its box: no surface, border or padding.

@@ -1,0 +1,1 @@
+- `ReportPage`, `ReportHeader`, `QuestionSection`, `AnswerText`, `Figure`, `ReportChart` and `ShortReportChart`: a report a person presents, as numbered questions with their answers.
