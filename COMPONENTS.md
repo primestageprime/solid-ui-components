@@ -3433,3 +3433,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## SliderBeside
 - **PercentSliderBeside** — Composite (Depth 2), zero CSS. Content that takes the width, with one vertical `MarkedSlider` beside it, from 0 to 100 by 5. The slider's column has one fixed width, so its figure never moves the content. Props: `title` (over the slider), `label` (its accessible name), `value`, `figure` (under the slider), `valueText`, `onChange`, `children`. Factory: `createSliderBeside({ domain, step })`.
   Use for: a cutoff that changes the chart or the table beside it.
+
+## FilePickerButton
+- **FilePickerButton**, **FilesPickerButton**, **FilesPickerCard** — Composite (Depth 2), zero CSS. A control that opens the system's file dialog and owns the hidden input. One file: `onFile(file)`. One or more: `onFiles(files)`, a list that is never empty (`PickedFiles`). `FilesPickerCard` is the same pick from an `InteractiveCard` with a `note`. Common props: `accept` (dotted extensions and types), `label`, `busyLabel`, `busy?`, `onRefused(reason)`; the buttons also take `disabled?`. A file outside `accept` refuses the whole pick, and `reason` is a sentence for the user. The same file can be picked again. The width is held for both words.
+  Use for: "Choose a file" where nothing is dropped. For a drop target use `FileDropZone`.

@@ -3531,3 +3531,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .slider-beside-demo {
   padding: 16px;
 }
+
+/* FilePickerButton showcase demo frame — scaffolded by npm run new:component. */
+.file-picker-button-demo {
+  padding: 16px;
+}
