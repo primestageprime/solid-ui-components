@@ -95,7 +95,15 @@ const APP: Tracks = {
   cols: "minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)", rows: "minmax(0, 1fr)", areas: '"side main aside"',
   sizes: { side: { w: grow(1), h: fill }, main: { w: grow(2), h: fill }, aside: { w: grow(1), h: fill } },
 };
-const APP_TRACKS: Record<RegionArrangement, Tracks> = { wide: APP, medium: APP, narrow: APP };
+/** Tablet candidate (2026-12-24, asked of Adlai): at the narrow arrangement
+ *  the list keeps a full-height column and the day's facts go under the item
+ *  detail, so the list and the facts get wider. `?tablet=stack` draws it. */
+const STACKED: Tracks = {
+  cols: "minmax(0, 1fr) minmax(0, 2fr)", rows: "minmax(0, 1.618fr) minmax(0, 1fr)", areas: '"side main" "side aside"',
+  sizes: { side: { w: grow(1), h: fill }, main: { w: grow(2), h: grow(1.618) }, aside: { w: grow(2), h: grow(1) } },
+};
+const tablet = new URLSearchParams(location.search).get("tablet") === "stack" ? STACKED : APP;
+const APP_TRACKS: Record<RegionArrangement, Tracks> = { wide: APP, medium: APP, narrow: tablet };
 
 const WidePage = () => (
   <div class="bp-page">
