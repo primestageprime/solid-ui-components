@@ -203,6 +203,17 @@
   opacity: 0.8;
 }
 
+/* In a right-aligned column the mark stands in the cell's side padding. The
+   label then ends where its numbers end, and the mark adds no column width. */
+.hud-table__header-cell--align-right .hud-table__sort-button:last-child {
+  gap: 0px;
+  margin-inline-end: -11px;
+}
+.hud-table__header-cell--align-right .hud-table__sort-button:last-child .hud-table__sort-indicator {
+  width: 11px;
+  letter-spacing: 0;
+}
+
 .hud-table__sort-placeholder {
   opacity: 0.3;
 }
