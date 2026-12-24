@@ -225,7 +225,12 @@ const ScatterPlot: Component<PlotProps> = (p) => {
             {(trend) => (
               // Its own viewport cuts the line at the plot's edge: an end held
               // on the axis would give the trend another slope.
-              <svg width={box().width} height={box().height} overflow="hidden">
+              <svg
+                width={box().width}
+                height={box().height}
+                overflow="hidden"
+                aria-hidden="true"
+              >
                 <line
                   class="sui-readout-plot__trend"
                   x1={box().x(trend().from.x)}
