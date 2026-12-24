@@ -1,0 +1,145 @@
+// The data of the dated option cards bench: what a card can hold, and made-up
+// samples. A card with no options, and a start with none, can't be written.
+type NonEmpty<T> = readonly [T, ...T[]];
+type Day = `${number}-${number}-${number}`;
+
+export interface DatedOption {
+  readonly id: string;
+  /** What it sets: "$150,000 a year". */
+  readonly value: string;
+}
+/** When an option starts. Some have no day, and that is not a day. */
+type Start =
+  | { readonly kind: "day"; readonly day: Day }
+  | { readonly kind: "no day" };
+/** A start, and what can start then. There is always something. */
+export interface OptionStart {
+  readonly start: Start;
+  readonly options: NonEmpty<DatedOption>;
+}
+/** One thing that has options, such as a person. It always has one. */
+export interface OptionSubject {
+  readonly id: string;
+  readonly name: string;
+  readonly starts: NonEmpty<OptionStart>;
+}
+
+const nonEmpty = <T,>(items: readonly T[]): NonEmpty<T> | undefined =>
+  items.length > 0 ? (items as NonEmpty<T>) : undefined;
+
+/** Without one option. A day or a thing that has no option left goes too. */
+export const without = (
+  subjects: readonly OptionSubject[],
+  id: string,
+): readonly OptionSubject[] =>
+  subjects.flatMap((subject) => {
+    const starts = nonEmpty(
+      subject.starts.flatMap((at) => {
+        const options = nonEmpty(at.options.filter((o) => o.id !== id));
+        return options ? [{ ...at, options }] : [];
+      }),
+    );
+    return starts ? [{ ...subject, starts }] : [];
+  });
+
+export const idsOf = (subject: OptionSubject): readonly string[] =>
+  subject.starts.flatMap((at) => at.options.map((o) => o.id));
+
+export const headingOf = (start: Start): string =>
+  start.kind === "day" ? start.day : "No start day";
+export const whatOf = (option: DatedOption, { start }: OptionStart): string =>
+  start.kind === "day"
+    ? `${option.value} from ${start.day}`
+    : `${option.value}, no start day`;
+
+export const hasOneOption = ({ starts }: OptionSubject): boolean =>
+  starts.length === 1 && starts[0].options.length === 1;
+
+export interface Scenario {
+  readonly id: string;
+  readonly name: string;
+  readonly members: ReadonlySet<string>;
+}
+export const SCENARIOS: readonly Scenario[] = [
+  {
+    id: "growth",
+    name: "Growth plan",
+    members: new Set(["alex-150", "alex-165", "van-rent", "seat-26", "seat-27", "office-room"]),
+  },
+  {
+    id: "lean",
+    name: "Lean plan",
+    members: new Set(["sam-90", "van-buy", "seat-24", "seat-30"]),
+  },
+];
+/** Which scenario is open. With none open, there are no members to read. */
+export type Open = { readonly kind: "none" } | { readonly kind: "open"; readonly id: string };
+export const NONE_OPEN = "none";
+
+const on = (day: Day): Start => ({ kind: "day", day });
+
+export const SUBJECTS: readonly OptionSubject[] = [
+  {
+    id: "alex",
+    name: "Alex Reed",
+    starts: [
+      {
+        start: on("2027-01-01"),
+        options: [
+          { id: "alex-150", value: "$150,000 a year" },
+          { id: "alex-160", value: "$160,000 a year" },
+        ],
+      },
+      { start: on("2027-04-01"), options: [{ id: "alex-165", value: "$165,000 a year" }] },
+    ],
+  },
+  {
+    id: "sam",
+    name: "Sam Field",
+    starts: [{ start: on("2027-02-15"), options: [{ id: "sam-90", value: "$90,000 a year" }] }],
+  },
+  {
+    id: "long",
+    name: "Weekend delivery van with a refrigerated trailer",
+    starts: [
+      { start: on("2027-03-01"), options: [{ id: "van-rent", value: "Rent it for $1,200 a month" }] },
+      { start: on("2027-06-01"), options: [{ id: "van-buy", value: "Buy it for $38,000" }] },
+    ],
+  },
+  {
+    id: "seats",
+    name: "Seat price",
+    starts: [
+      {
+        start: on("2027-01-01"),
+        options: [
+          { id: "seat-24", value: "$24 a seat" },
+          { id: "seat-26", value: "$26 a seat" },
+          { id: "seat-29", value: "$29 a seat" },
+        ],
+      },
+      { start: on("2027-04-01"), options: [{ id: "seat-27", value: "$27 a seat" }] },
+      {
+        start: on("2027-07-01"),
+        options: [
+          { id: "seat-30", value: "$30 a seat" },
+          { id: "seat-32", value: "$32 a seat" },
+        ],
+      },
+      { start: on("2027-10-01"), options: [{ id: "seat-34", value: "$34 a seat" }] },
+    ],
+  },
+  {
+    id: "office",
+    name: "Office",
+    starts: [
+      {
+        start: { kind: "no day" },
+        options: [
+          { id: "office-room", value: "Rent out the spare room" },
+          { id: "office-phone", value: "Cheaper phone plan" },
+        ],
+      },
+    ],
+  },
+];

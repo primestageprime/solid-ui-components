@@ -12,13 +12,15 @@
 // A card with one option has no "Delete all". The data decides that, not a prop.
 // A press on a value's line puts it in the scenario, and a second press takes it
 // out. A value that is in has a tint and a check mark. Two values of one thing on
-// one day exclude each other, so the second one asks which to keep.
-import { type Component, For, Show, createSignal } from "solid-js";
-import { CardSelectButton } from "../../../src/components/Button";
+// one day exclude each other, so the second one asks which to keep. The scenario
+// is the one that is open. With none open, no value can be pressed, and says why.
+import { type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { CardSelectButton, createButton } from "../../../src/components/Button";
 import { createDivider } from "../../../src/components/Divider";
 import { FormDialog } from "../../../src/components/FormDialog";
 import { Icon } from "../../../src/components/Icon";
 import {
+  ClusterRow,
   Column,
   GrowBox,
   HiddenSlotBox,
@@ -29,6 +31,7 @@ import {
   TopSpreadRow,
   createGrid,
 } from "../../../src/components/Layout";
+import { SmallSegmentedControl } from "../../../src/components/SegmentedControl";
 import {
   CardSurface,
   FlushCardSurface,
@@ -41,112 +44,28 @@ import {
   TextSublabel,
   WrapSublabel,
 } from "../../../src/components/Text";
+import { Tooltip } from "../../../src/components/Tooltip";
 import {
   RowDeleteButton,
   TooltipIconButton,
 } from "../../../src/components/TooltipIconButton";
+import {
+  NONE_OPEN,
+  SCENARIOS,
+  SUBJECTS,
+  type DatedOption,
+  type OptionStart,
+  type OptionSubject,
+  type Scenario,
+  type Open,
+  hasOneOption,
+  headingOf,
+  idsOf,
+  whatOf,
+  without,
+} from "./dated-option-cards.model";
 
 export const meta = { label: "Dated option cards" };
-
-type NonEmpty<T> = readonly [T, ...T[]];
-type Day = `${number}-${number}-${number}`;
-
-interface DatedOption {
-  readonly id: string;
-  /** What it sets: "$150,000 a year". */
-  readonly value: string;
-}
-/** A day, and what can start on it. There is always something. */
-interface OptionDay {
-  readonly day: Day;
-  readonly options: NonEmpty<DatedOption>;
-}
-/** One thing that has options, such as a person. It always has one. */
-interface OptionSubject {
-  readonly id: string;
-  readonly name: string;
-  readonly days: NonEmpty<OptionDay>;
-}
-
-const nonEmpty = <T,>(items: readonly T[]): NonEmpty<T> | undefined =>
-  items.length > 0 ? (items as NonEmpty<T>) : undefined;
-
-/** Without one option. A day or a thing that has no option left goes too. */
-const without = (
-  subjects: readonly OptionSubject[],
-  id: string,
-): readonly OptionSubject[] =>
-  subjects.flatMap((subject) => {
-    const days = nonEmpty(
-      subject.days.flatMap((day) => {
-        const options = nonEmpty(day.options.filter((o) => o.id !== id));
-        return options ? [{ ...day, options }] : [];
-      }),
-    );
-    return days ? [{ ...subject, days }] : [];
-  });
-
-const idsOf = (subject: OptionSubject): readonly string[] =>
-  subject.days.flatMap((day) => day.options.map((o) => o.id));
-
-const hasOneOption = ({ days }: OptionSubject): boolean =>
-  days.length === 1 && days[0].options.length === 1;
-
-const SCENARIO = "Growth plan";
-const FIRST_IN = ["alex-150", "alex-165", "van-rent", "seat-26", "seat-27"];
-
-const SUBJECTS: readonly OptionSubject[] = [
-  {
-    id: "alex",
-    name: "Alex Reed",
-    days: [
-      {
-        day: "2027-01-01",
-        options: [
-          { id: "alex-150", value: "$150,000 a year" },
-          { id: "alex-160", value: "$160,000 a year" },
-        ],
-      },
-      { day: "2027-04-01", options: [{ id: "alex-165", value: "$165,000 a year" }] },
-    ],
-  },
-  {
-    id: "sam",
-    name: "Sam Field",
-    days: [{ day: "2027-02-15", options: [{ id: "sam-90", value: "$90,000 a year" }] }],
-  },
-  {
-    id: "long",
-    name: "Weekend delivery van with a refrigerated trailer",
-    days: [
-      { day: "2027-03-01", options: [{ id: "van-rent", value: "Rent it for $1,200 a month" }] },
-      { day: "2027-06-01", options: [{ id: "van-buy", value: "Buy it for $38,000" }] },
-    ],
-  },
-  {
-    id: "seats",
-    name: "Seat price",
-    days: [
-      {
-        day: "2027-01-01",
-        options: [
-          { id: "seat-24", value: "$24 a seat" },
-          { id: "seat-26", value: "$26 a seat" },
-          { id: "seat-29", value: "$29 a seat" },
-        ],
-      },
-      { day: "2027-04-01", options: [{ id: "seat-27", value: "$27 a seat" }] },
-      {
-        day: "2027-07-01",
-        options: [
-          { id: "seat-30", value: "$30 a seat" },
-          { id: "seat-32", value: "$32 a seat" },
-        ],
-      },
-      { day: "2027-10-01", options: [{ id: "seat-34", value: "$34 a seat" }] },
-    ],
-  },
-];
 
 /** The columns of the option cards today (ChoiceStacks). */
 const OptionColumns = createGrid({
@@ -170,9 +89,29 @@ const ValueLine = createSurface({
   style: { position: "relative", "padding-left": "2px" },
 });
 
+/** The cover of a value that can't be pressed now. It takes the pointer and the
+ *  keyboard, so its hint can be read, and it doesn't light up. */
+const ClosedCover = createButton({
+  variant: "ghost",
+  size: "sm",
+  class: "sui-btn--cover",
+  style: {
+    position: "absolute",
+    inset: "0",
+    "z-index": "-1",
+    padding: "0",
+    "border-width": "0",
+    "border-radius": "inherit",
+    "min-width": "0",
+    background: "transparent",
+    cursor: "default",
+  },
+});
+
 interface Actions {
-  readonly isIn: (id: string) => boolean;
-  readonly press: (option: DatedOption, day: OptionDay, subject: OptionSubject) => void;
+  /** The open scenario, or undefined with none open. */
+  readonly open: () => Scenario | undefined;
+  readonly press: (option: DatedOption, at: OptionStart, subject: OptionSubject) => void;
   readonly edit: (what: string) => void;
   readonly remove: (option: DatedOption, what: string) => void;
   readonly removeAll: (subject: OptionSubject) => void;
@@ -213,21 +152,37 @@ const InMark: Component<{ shown: boolean }> = (props) => (
   </Show>
 );
 
-const ValueToggle: Component<{
+const ValueLineOf: Component<{
   option: DatedOption;
-  day: OptionDay;
+  at: OptionStart;
   subject: OptionSubject;
   actions: Actions;
 }> = (props) => {
-  const what = () => `${props.option.value} from ${props.day.day}`;
-  const isIn = () => props.actions.isIn(props.option.id);
+  const what = () => whatOf(props.option, props.at);
+  const isIn = () => props.actions.open()?.members.has(props.option.id) ?? false;
   return (
     <ValueLine class="sui-delete-row" data-pass-through active={isIn()}>
-      <CardSelectButton
-        aria-pressed={isIn()}
-        aria-label={`${what()}, in ${SCENARIO}`}
-        onClick={() => props.actions.press(props.option, props.day, props.subject)}
-      />
+      <Show
+        when={props.actions.open()}
+        fallback={
+          <Tooltip
+            content="Open a scenario to add this"
+            triggerAs={(trigger: object) => (
+              <ClosedCover {...trigger} aria-disabled="true" aria-label={what()} />
+            )}
+          >
+            {null}
+          </Tooltip>
+        }
+      >
+        {(scenario) => (
+          <CardSelectButton
+            aria-pressed={isIn()}
+            aria-label={`${what()}, in ${scenario().name}`}
+            onClick={() => props.actions.press(props.option, props.at, props.subject)}
+          />
+        )}
+      </Show>
       <InMark shown={isIn()} />
       <GrowBox>
         <WrapSublabel>{props.option.value}</WrapSublabel>
@@ -257,15 +212,15 @@ const SubjectCard: Component<{ subject: OptionSubject; actions: Actions }> = (
           />
         </Show>
       </TopSpreadRow>
-      <For each={props.subject.days}>
-        {(day) => (
+      <For each={props.subject.starts}>
+        {(at) => (
           <TightStack>
-            <TextSublabel>{day.day}</TextSublabel>
-            <For each={day.options}>
+            <TextSublabel>{headingOf(at.start)}</TextSublabel>
+            <For each={at.options}>
               {(option) => (
-                <ValueToggle
+                <ValueLineOf
                   option={option}
-                  day={day}
+                  at={at}
                   subject={props.subject}
                   actions={props.actions}
                 />
@@ -280,6 +235,7 @@ const SubjectCard: Component<{ subject: OptionSubject; actions: Actions }> = (
 
 /** The value that is in, and the one that was pressed. Only one can stay. */
 interface Clash {
+  readonly into: Scenario;
   readonly inNow: DatedOption;
   readonly pressed: DatedOption;
   readonly about: string;
@@ -293,7 +249,7 @@ const KeepOne: Component<{
   <FormDialog
     open
     title="Pick one to keep"
-    subtitle={`Only one of these can be in ${SCENARIO}. Pick the one to keep.`}
+    subtitle={`Only one of these can be in ${props.clash.into.name}. Pick the one to keep.`}
     fields={{
       keep: {
         kind: "choice",
@@ -321,59 +277,99 @@ const KeepOne: Component<{
 
 const DatedOptionCardsBench: Component = () => {
   const [subjects, setSubjects] = createSignal(SUBJECTS);
-  const [members, setMembers] = createSignal<ReadonlySet<string>>(new Set(FIRST_IN));
+  const [scenarios, setScenarios] = createSignal(SCENARIOS);
+  const [open, setOpen] = createSignal<Open>({ kind: "open", id: "growth" });
   const [clash, setClash] = createSignal<Clash>();
   const [log, setLog] = createSignal<readonly string[]>([]);
   const say = (line: string) => setLog((lines) => [line, ...lines].slice(0, 5));
-  const put = (id: string) => setMembers((ids) => new Set([...ids, id]));
-  const takeOut = (gone: readonly string[]) =>
-    setMembers((ids) => new Set([...ids].filter((id) => !gone.includes(id))));
+
+  const scenario = createMemo((): Scenario | undefined => {
+    const now = open();
+    return now.kind === "open"
+      ? scenarios().find((s) => s.id === now.id)
+      : undefined;
+  });
+  const changeMembers = (
+    which: (s: Scenario) => boolean,
+    change: (ids: readonly string[]) => readonly string[],
+  ) =>
+    setScenarios((all) =>
+      all.map((s) =>
+        which(s) ? { ...s, members: new Set(change([...s.members])) } : s,
+      ),
+    );
+  /** A deleted option leaves every scenario, not only the open one. */
+  const forget = (gone: readonly string[]) =>
+    changeMembers(
+      () => true,
+      (ids) => ids.filter((id) => !gone.includes(id)),
+    );
 
   const actions: Actions = {
-    isIn: (id) => members().has(id),
-    press: (option, day, subject) => {
-      if (members().has(option.id)) {
-        takeOut([option.id]);
-        return say(`Took ${option.value} out of ${SCENARIO}`);
+    open: scenario,
+    press: (option, at, subject) => {
+      const into = scenario();
+      if (!into) return;
+      const isInto = (s: Scenario) => s.id === into.id;
+      if (into.members.has(option.id)) {
+        changeMembers(isInto, (ids) => ids.filter((id) => id !== option.id));
+        return say(`Took ${option.value} out of ${into.name}`);
       }
-      const inNow = day.options.find((o) => members().has(o.id));
-      if (inNow)
+      const inNow = at.options.find((o) => into.members.has(o.id));
+      if (inNow && at.start.kind === "day")
         return setClash({
+          into,
           inNow,
           pressed: option,
-          about: `${subject.name}, ${day.day}`,
+          about: `${subject.name}, ${at.start.day}`,
         });
-      put(option.id);
-      say(`Put ${option.value} in ${SCENARIO}`);
+      changeMembers(isInto, (ids) => [...ids, option.id]);
+      say(`Put ${option.value} in ${into.name}`);
     },
     edit: (what) => say(`Edit ${what}`),
     remove: (option, what) => {
       setSubjects((all) => without(all, option.id));
-      takeOut([option.id]);
+      forget([option.id]);
       say(`Delete ${what}`);
     },
     removeAll: (subject) => {
       setSubjects((all) => all.filter((s) => s.id !== subject.id));
-      takeOut(idsOf(subject));
+      forget(idsOf(subject));
       say(`Delete all options of ${subject.name}`);
     },
   };
-  const swap = ({ inNow, pressed }: Clash) => {
-    takeOut([inNow.id]);
-    put(pressed.id);
+  const swap = ({ into, inNow, pressed }: Clash) => {
+    changeMembers(
+      (s) => s.id === into.id,
+      (ids) => ids.map((id) => (id === inNow.id ? pressed.id : id)),
+    );
     setClash(undefined);
-    say(`Swapped ${inNow.value} for ${pressed.value} in ${SCENARIO}`);
+    say(`Swapped ${inNow.value} for ${pressed.value} in ${into.name}`);
   };
 
   return (
     <div class="component-section component-section--full">
       <NarrowStack>
         <SectionTitle>Dated option cards</SectionTitle>
+        <ClusterRow>
+          <TextSublabel>Open scenario (stands in for the tree)</TextSublabel>
+          <SmallSegmentedControl
+            aria-label="Open scenario"
+            options={[
+              ...SCENARIOS.map((s) => ({ value: s.id, label: s.name })),
+              { value: NONE_OPEN, label: "None open" },
+            ]}
+            value={scenario()?.id ?? NONE_OPEN}
+            onValueChange={(id) =>
+              setOpen(id === NONE_OPEN ? { kind: "none" } : { kind: "open", id })
+            }
+          />
+        </ClusterRow>
         <MutedBody>
-          Press a value to put it in the scenario, and again to take it out.
-          Reload the page to get deleted options back.
+          {scenario()
+            ? "Press a value to put it in, and again to take it out."
+            : "Open a scenario to add options to it."}
         </MutedBody>
-        <TextLabel>{`Editing scenario: ${SCENARIO} · ${members().size} in`}</TextLabel>
         <div data-bench-cards>
           <OptionColumns>
             <For each={subjects()}>
@@ -386,17 +382,17 @@ const DatedOptionCardsBench: Component = () => {
             </For>
           </OptionColumns>
         </div>
-        <TextSublabel>Log</TextSublabel>
+        <TextSublabel>Log. Reload the page to get deleted options back.</TextSublabel>
         <For each={log()} fallback={<MutedBody>Nothing pressed yet.</MutedBody>}>
           {(line) => <MutedBody>{line}</MutedBody>}
         </For>
       </NarrowStack>
       <Show when={clash()} keyed>
-        {(open) => (
+        {(asked) => (
           <KeepOne
-            clash={open}
+            clash={asked}
             onClose={() => setClash(undefined)}
-            onSwap={() => swap(open)}
+            onSwap={() => swap(asked)}
           />
         )}
       </Show>
