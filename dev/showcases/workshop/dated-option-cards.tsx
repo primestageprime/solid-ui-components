@@ -10,20 +10,30 @@
 //   └───────────────────────────────┘
 //
 // A card with one option has no "Delete all". The data decides that, not a prop.
+// A press on a value's line puts it in the scenario, and a second press takes it
+// out. A value that is in has a tint and a check mark. Two values of one thing on
+// one day exclude each other, so the second one asks which to keep.
 import { type Component, For, Show, createSignal } from "solid-js";
+import { CardSelectButton } from "../../../src/components/Button";
 import { createDivider } from "../../../src/components/Divider";
+import { FormDialog } from "../../../src/components/FormDialog";
+import { Icon } from "../../../src/components/Icon";
 import {
   Column,
   GrowBox,
+  HiddenSlotBox,
   NarrowStack,
-  SpreadRow,
+  ShownSlotBox,
   TightClusterRow,
   TightStack,
   TopSpreadRow,
-  createBox,
   createGrid,
 } from "../../../src/components/Layout";
-import { CardSurface, FlushCardSurface } from "../../../src/components/Surface";
+import {
+  CardSurface,
+  FlushCardSurface,
+  createSurface,
+} from "../../../src/components/Surface";
 import {
   MutedBody,
   SectionTitle,
@@ -58,8 +68,32 @@ interface OptionSubject {
   readonly days: NonEmpty<OptionDay>;
 }
 
+const nonEmpty = <T,>(items: readonly T[]): NonEmpty<T> | undefined =>
+  items.length > 0 ? (items as NonEmpty<T>) : undefined;
+
+/** Without one option. A day or a thing that has no option left goes too. */
+const without = (
+  subjects: readonly OptionSubject[],
+  id: string,
+): readonly OptionSubject[] =>
+  subjects.flatMap((subject) => {
+    const days = nonEmpty(
+      subject.days.flatMap((day) => {
+        const options = nonEmpty(day.options.filter((o) => o.id !== id));
+        return options ? [{ ...day, options }] : [];
+      }),
+    );
+    return days ? [{ ...subject, days }] : [];
+  });
+
+const idsOf = (subject: OptionSubject): readonly string[] =>
+  subject.days.flatMap((day) => day.options.map((o) => o.id));
+
 const hasOneOption = ({ days }: OptionSubject): boolean =>
   days.length === 1 && days[0].options.length === 1;
+
+const SCENARIO = "Growth plan";
+const FIRST_IN = ["alex-150", "alex-165", "van-rent", "seat-26", "seat-27"];
 
 const SUBJECTS: readonly OptionSubject[] = [
   {
@@ -124,51 +158,92 @@ const SegmentLine = createDivider({
   orientation: "vertical",
   style: { margin: "0" },
 });
-const IndentBox = createBox({ style: { "padding-left": "12px" } });
+/** The line of a value: clear, or in the theme's selected tint when `active`. */
+const ValueLine = createSurface({
+  padding: "none",
+  radius: "sm",
+  bg: "transparent",
+  borderColor: "transparent",
+  direction: "row",
+  align: "center",
+  gap: "xs",
+  style: { position: "relative", "padding-left": "2px" },
+});
 
-type Log = (line: string) => void;
+interface Actions {
+  readonly isIn: (id: string) => boolean;
+  readonly press: (option: DatedOption, day: OptionDay, subject: OptionSubject) => void;
+  readonly edit: (what: string) => void;
+  readonly remove: (option: DatedOption, what: string) => void;
+  readonly removeAll: (subject: OptionSubject) => void;
+}
 
-const EditOrDelete: Component<{ what: string; log: Log }> = (props) => (
-  <FlushCardSurface>
+const EditOrDelete: Component<{
+  what: string;
+  onEdit: () => void;
+  onDelete: () => void;
+}> = (props) => (
+  // It takes the pointer, so a press on its line doesn't reach the toggle.
+  <FlushCardSurface data-takes-pointer>
     <TightClusterRow>
       <TooltipIconButton
         icon="arrow-up-right"
         label={`Edit ${props.what}`}
-        onClick={() => props.log(`Edit ${props.what}`)}
+        onClick={props.onEdit}
       />
       <SegmentLine />
-      <RowDeleteButton
-        label={`Delete ${props.what}`}
-        onClick={() => props.log(`Delete ${props.what}`)}
-      />
+      <RowDeleteButton label={`Delete ${props.what}`} onClick={props.onDelete} />
     </TightClusterRow>
   </FlushCardSurface>
 );
 
-const DayOptions: Component<{ day: OptionDay; log: Log }> = (props) => (
-  <TightStack>
-    <TextSublabel>{props.day.day}</TextSublabel>
-    <IndentBox>
-      <TightStack>
-        <For each={props.day.options}>
-          {(option) => (
-            <SpreadRow class="sui-delete-row">
-              <GrowBox>
-                <WrapSublabel>{option.value}</WrapSublabel>
-              </GrowBox>
-              <EditOrDelete
-                what={`${option.value} from ${props.day.day}`}
-                log={props.log}
-              />
-            </SpreadRow>
-          )}
-        </For>
-      </TightStack>
-    </IndentBox>
-  </TightStack>
+/** The room of the check mark is there also when the value is out. */
+const InMark: Component<{ shown: boolean }> = (props) => (
+  <Show
+    when={props.shown}
+    fallback={
+      <HiddenSlotBox>
+        <Icon name="check" size="sm" />
+      </HiddenSlotBox>
+    }
+  >
+    <ShownSlotBox>
+      <Icon name="check" size="sm" />
+    </ShownSlotBox>
+  </Show>
 );
 
-const SubjectCard: Component<{ subject: OptionSubject; log: Log }> = (props) => (
+const ValueToggle: Component<{
+  option: DatedOption;
+  day: OptionDay;
+  subject: OptionSubject;
+  actions: Actions;
+}> = (props) => {
+  const what = () => `${props.option.value} from ${props.day.day}`;
+  const isIn = () => props.actions.isIn(props.option.id);
+  return (
+    <ValueLine class="sui-delete-row" data-pass-through active={isIn()}>
+      <CardSelectButton
+        aria-pressed={isIn()}
+        aria-label={`${what()}, in ${SCENARIO}`}
+        onClick={() => props.actions.press(props.option, props.day, props.subject)}
+      />
+      <InMark shown={isIn()} />
+      <GrowBox>
+        <WrapSublabel>{props.option.value}</WrapSublabel>
+      </GrowBox>
+      <EditOrDelete
+        what={what()}
+        onEdit={() => props.actions.edit(what())}
+        onDelete={() => props.actions.remove(props.option, what())}
+      />
+    </ValueLine>
+  );
+};
+
+const SubjectCard: Component<{ subject: OptionSubject; actions: Actions }> = (
+  props,
+) => (
   <CardSurface>
     <NarrowStack>
       <TopSpreadRow class="sui-delete-row">
@@ -178,35 +253,134 @@ const SubjectCard: Component<{ subject: OptionSubject; log: Log }> = (props) => 
         <Show when={!hasOneOption(props.subject)}>
           <RowDeleteButton
             label={`Delete all options of ${props.subject.name}`}
-            onClick={() => props.log(`Delete all options of ${props.subject.name}`)}
+            onClick={() => props.actions.removeAll(props.subject)}
           />
         </Show>
       </TopSpreadRow>
       <For each={props.subject.days}>
-        {(day) => <DayOptions day={day} log={props.log} />}
+        {(day) => (
+          <TightStack>
+            <TextSublabel>{day.day}</TextSublabel>
+            <For each={day.options}>
+              {(option) => (
+                <ValueToggle
+                  option={option}
+                  day={day}
+                  subject={props.subject}
+                  actions={props.actions}
+                />
+              )}
+            </For>
+          </TightStack>
+        )}
       </For>
     </NarrowStack>
   </CardSurface>
 );
 
+/** The value that is in, and the one that was pressed. Only one can stay. */
+interface Clash {
+  readonly inNow: DatedOption;
+  readonly pressed: DatedOption;
+  readonly about: string;
+}
+
+const KeepOne: Component<{
+  clash: Clash;
+  onClose: () => void;
+  onSwap: () => void;
+}> = (props) => (
+  <FormDialog
+    open
+    title="Pick one to keep"
+    subtitle={`Only one of these can be in ${SCENARIO}. Pick the one to keep.`}
+    fields={{
+      keep: {
+        kind: "choice",
+        label: props.clash.about,
+        options: [props.clash.inNow, props.clash.pressed].map((o) => ({
+          id: o.id,
+          label: o.value,
+        })),
+        start: props.clash.pressed.id,
+      },
+    }}
+    check={({ keep }) =>
+      keep === props.clash.inNow.id
+        ? `${props.clash.inNow.value} is in already.`
+        : undefined
+    }
+    action="Swap"
+    onClose={props.onClose}
+    onSubmit={async () => {
+      props.onSwap();
+      return { kind: "done" };
+    }}
+  />
+);
+
 const DatedOptionCardsBench: Component = () => {
+  const [subjects, setSubjects] = createSignal(SUBJECTS);
+  const [members, setMembers] = createSignal<ReadonlySet<string>>(new Set(FIRST_IN));
+  const [clash, setClash] = createSignal<Clash>();
   const [log, setLog] = createSignal<readonly string[]>([]);
-  const add: Log = (line) => setLog((lines) => [line, ...lines].slice(0, 5));
+  const say = (line: string) => setLog((lines) => [line, ...lines].slice(0, 5));
+  const put = (id: string) => setMembers((ids) => new Set([...ids, id]));
+  const takeOut = (gone: readonly string[]) =>
+    setMembers((ids) => new Set([...ids].filter((id) => !gone.includes(id))));
+
+  const actions: Actions = {
+    isIn: (id) => members().has(id),
+    press: (option, day, subject) => {
+      if (members().has(option.id)) {
+        takeOut([option.id]);
+        return say(`Took ${option.value} out of ${SCENARIO}`);
+      }
+      const inNow = day.options.find((o) => members().has(o.id));
+      if (inNow)
+        return setClash({
+          inNow,
+          pressed: option,
+          about: `${subject.name}, ${day.day}`,
+        });
+      put(option.id);
+      say(`Put ${option.value} in ${SCENARIO}`);
+    },
+    edit: (what) => say(`Edit ${what}`),
+    remove: (option, what) => {
+      setSubjects((all) => without(all, option.id));
+      takeOut([option.id]);
+      say(`Delete ${what}`);
+    },
+    removeAll: (subject) => {
+      setSubjects((all) => all.filter((s) => s.id !== subject.id));
+      takeOut(idsOf(subject));
+      say(`Delete all options of ${subject.name}`);
+    },
+  };
+  const swap = ({ inNow, pressed }: Clash) => {
+    takeOut([inNow.id]);
+    put(pressed.id);
+    setClash(undefined);
+    say(`Swapped ${inNow.value} for ${pressed.value} in ${SCENARIO}`);
+  };
+
   return (
     <div class="component-section component-section--full">
       <NarrowStack>
         <SectionTitle>Dated option cards</SectionTitle>
         <MutedBody>
-          The paper sketch, from the SUI parts of today. The buttons only write
-          to the log under the cards.
+          Press a value to put it in the scenario, and again to take it out.
+          Reload the page to get deleted options back.
         </MutedBody>
+        <TextLabel>{`Editing scenario: ${SCENARIO} · ${members().size} in`}</TextLabel>
         <div data-bench-cards>
           <OptionColumns>
-            <For each={SUBJECTS}>
+            <For each={subjects()}>
               {(subject) => (
                 // A box for each cell, so a card keeps its own height.
                 <Column>
-                  <SubjectCard subject={subject} log={add} />
+                  <SubjectCard subject={subject} actions={actions} />
                 </Column>
               )}
             </For>
@@ -217,6 +391,15 @@ const DatedOptionCardsBench: Component = () => {
           {(line) => <MutedBody>{line}</MutedBody>}
         </For>
       </NarrowStack>
+      <Show when={clash()} keyed>
+        {(open) => (
+          <KeepOne
+            clash={open}
+            onClose={() => setClash(undefined)}
+            onSwap={() => swap(open)}
+          />
+        )}
+      </Show>
     </div>
   );
 };
