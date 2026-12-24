@@ -2532,6 +2532,7 @@ Where the constituents live (design decision — prefer siblings of existing fam
     import { InlineText } from "solid-ui-components";
 
     <InlineText tone={remaining > 0 ? "highlight" : "default"}>
+- **StepNote** — Curried `Text` (`sublabel`, a line of its own, 12px above). The note under a step's header and above its table: "12 of 14 checked". Use it in place of a `TextSublabel` in a padded row.
       {`${remaining} (${pct}%)`}
     </InlineText>
     ```
