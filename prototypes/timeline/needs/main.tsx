@@ -35,8 +35,8 @@ const RELATIONS: readonly Relation<Id>[] = [
   { a: "other days", kind: "is the detail of", b: ["what fires"], why: "Dates and rule belong to the item picked in the list.", by: "Claude" },
 ];
 
-const header = { grow: 0, columns: [{ grow: 1, regions: [{ needs: ["header"], grow: 0 }] }] } as const;
-const bar = { grow: 0, columns: [{ grow: 0, regions: [{ needs: ["pick scenario"], grow: 0 }] }, { grow: 0, regions: [{ needs: ["horizon"], grow: 0 }] }] } as const;
+const header = { grow: 0, place: "app-header", columns: [{ grow: 1, regions: [{ needs: ["header"], grow: 0 }] }] } as const;
+const bar = { grow: 0, place: "sub-header", columns: [{ grow: 0, regions: [{ needs: ["pick scenario"], grow: 0 }] }, { grow: 0, regions: [{ needs: ["horizon"], grow: 0 }] }] } as const;
 const LAYOUTS: readonly Layout<Id>[] = [
   { name: "Chart over three panels", trade: "Every relation holds, all at once. The chart gets half the height, and each panel a third of the width.", against: [],
     rows: [header, bar, { grow: 1, columns: [{ grow: 1, regions: [{ needs: ["cash flow overview"], grow: 1 }] }] },

@@ -3,7 +3,7 @@
 // and the layouts that follow, drawn with the picked parts. A page gives only
 // data (needs.ts); every status here is derived from the picks.
 import { type Accessor, type Component, type JSX, For, Match, Show, Switch, createMemo, createSignal } from "solid-js";
-import { NavTabs, OutlinedButton, PrimaryButton, SmStatusBadge } from "../../../src/index";
+import { NavTabs, OutlinedButton, PrimaryButton, SmStatusBadge, SubHeader } from "../../../src/index";
 import { type Level, inShort } from "./model";
 import {
   type Candidate, type Layout, type Need, type Picks, type Placed, type Relation, type Status,
@@ -239,7 +239,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
   const Layouts: Component = () => {
     const placed = createMemo(() => { const l = layout(); return l ? placeAll(regionsOf(l), partFor) : new Map<never, never>(); });
     const rows = () => (layout()?.rows ?? []).map((r) => ({
-      grow: r.grow,
+      grow: r.grow, place: r.place,
       columns: r.columns.map((c) => ({ grow: c.grow, slots: c.regions.map((x) => placed().get(x)!).filter((x) => x.parts.length > 0) })).filter((c) => c.slots.length > 0),
     })).filter((r) => r.columns.length > 0);
     const unpicked = () => spec.needs.filter((n) => n.judged === "part" && !partFor(n.id)).map((n) => n.id);
@@ -253,9 +253,25 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
           <Show when={offered().length < possible().length}><p class="nd-muted">{`${possible().length - offered().length} more came out the same with these parts, so they aren't shown.`}</p></Show>
           <div class="nd-frame">
             <For each={rows()}>{(row) => (
-              <div class="nd-row" data-hug={row.grow === 0 ? "" : undefined} style={{ flex: `${row.grow} 1 0` }}>
-                <For each={row.columns}>{(c) => <div class="nd-col" data-hug={c.grow === 0 ? "" : undefined} style={{ "flex-grow": c.grow }}><For each={c.slots}>{(s) => <Slot placed={s} />}</For></div>}</For>
-              </div>
+              <Switch fallback={
+                <div class="nd-row" data-hug={row.grow === 0 ? "" : undefined} style={{ flex: `${row.grow} 1 0` }}>
+                  <For each={row.columns}>{(c) => <div class="nd-col" data-hug={c.grow === 0 ? "" : undefined} style={{ "flex-grow": c.grow }}><For each={c.slots}>{(s) => <Slot placed={s} />}</For></div>}</For>
+                </div>
+              }>
+                <Match when={row.place === "sub-header"}>
+                  <div class="nd-row" data-hug="" data-place="sub-header">
+                    <SubHeader
+                      start={<For each={row.columns.slice(0, 1)}>{(c) => <For each={c.slots}>{(s) => <Slot placed={s} />}</For>}</For>}
+                      end={<For each={row.columns.slice(1)}>{(c) => <For each={c.slots}>{(s) => <Slot placed={s} />}</For>}</For>}
+                    />
+                  </div>
+                </Match>
+                <Match when={row.place === "app-header"}>
+                  <div class="nd-row" data-hug="" data-place="app-header">
+                    <For each={row.columns}>{(c) => <div class="nd-col" style={{ "flex-grow": 1 }}><For each={c.slots}>{(s) => <Slot placed={s} />}</For></div>}</For>
+                  </div>
+                </Match>
+              </Switch>
             )}</For>
           </div>
         </>
