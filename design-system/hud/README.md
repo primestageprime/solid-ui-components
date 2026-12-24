@@ -110,7 +110,7 @@ HUD Theme — Sci-Fi Interface. The HUD theme uses sharp edges and clip-paths in
 
 ### Rules this theme overrides
 
-Component rules (the theme restyles these families beyond their tokens): `.sui-toggle` (29), `.sui-btn` (26), `.sui-panel` (24), `.sui-modal` (16), `.sui-section` (15), `.sui-dag` (12), `.sui-dropdown` (12), `.sui-tabs` (12), `.sui-list-item` (10), `.sui-tab` (8), `.sui-divider` (6), `.sui-list` (3), `.sui-page` (3), `:root` (1), `.sui-btn-group` (1), `.sui-modal-overlay` (1).
+Component rules (the theme restyles these families beyond their tokens): `.sui-toggle` (29), `.sui-btn` (26), `.sui-panel` (17), `.sui-section` (15), `.sui-dag` (12), `.sui-dropdown` (12), `.sui-tabs` (12), `.sui-modal` (11), `.sui-list-item` (10), `.sui-tab` (8), `.sui-divider` (6), `.sui-list` (3), `.sui-page` (3), `:root` (1), `.sui-btn-group` (1), `.sui-modal-overlay` (1).
 Page-level rules: `*` (7), `body` (1).
 
 Other themes: [Default](../default/README.md), [Colorblind-safe](../colorblind/README.md), [Material 3](../m3-light/README.md), [Material 3 (dark)](../m3-dark/README.md).

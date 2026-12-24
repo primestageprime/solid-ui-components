@@ -1,5 +1,5 @@
 /* ============================================
-   The cut corners of a panel, a card and a tile: ONE rule.
+   The cut corners of a panel, a card, a tile and a modal: ONE rule.
    ============================================
    A theme may cut the top left and bottom right corners (treatment.ts,
    `--sui-cut-shape`; HUD). The straight edges stop at the cut, and NO line runs
@@ -25,7 +25,11 @@
    A host that clips or scrolls its content would clip its `::before` too. One
    with an inline `overflow` is not cut: it keeps square corners and its own
    border. One that clips in its CSS needs `overflow: clip` and
-   `overflow-clip-margin: border-box`, as FixedCard below. */
+   `overflow-clip-margin: border-box`, as FixedCard below.
+
+   The older cuts (`corners` on Panel and Modal, and the modal's close button)
+   are at the end: the same parts, with `::after` for the border, because
+   `edgeAccents` and the close button's tap area hold `::before`. */
 @supports (corner-shape: bevel) {
   @container style(--sui-cut-shape: bevel) {
     /* Positioned at no specificity, so a host's own `position` wins. */
@@ -39,16 +43,16 @@
       position: relative;
     }
 
-    /* A floating surface (a popover, a menu) is not a card. */
     :is(
         .surface--radius-md,
         .surface--panel,
         .sui-gauge-tiles,
         .sui-metric-card,
         .sui-placeholder
-      ):not(.surface--shadow, [style*="overflow"]) {
-      --sui-cut-start: var(--sui-panel-cut);
-      --sui-cut-end: var(--sui-panel-cut);
+      ):not(.surface--shadow, [style*="overflow"]),
+    .sui-panel:is(.sui-panel--corners-clip, .sui-panel--corners-notch):not(.sui-panel--frameless)::after,
+    .sui-modal:is(.sui-modal--corners-clip, .sui-modal--corners-notch)::after,
+    .sui-modal .sui-modal__close::after {
       /* The table's two cuts (Table.css), at this host's sizes. The other edges
          stand 1px outside the box: a clip does not snap to the pixels, so an edge
          on the box would shave a line of a card that sits on a half pixel. */
@@ -60,6 +64,18 @@
         -1px calc(100% + 1px),
         -1px calc(var(--sui-cut-start) + 1px)
       );
+    }
+
+    /* A floating surface (a popover, a menu) is not a card. */
+    :is(
+        .surface--radius-md,
+        .surface--panel,
+        .sui-gauge-tiles,
+        .sui-metric-card,
+        .sui-placeholder
+      ):not(.surface--shadow, [style*="overflow"]) {
+      --sui-cut-start: var(--sui-panel-cut);
+      --sui-cut-end: var(--sui-panel-cut);
       border-radius: var(--sui-cut-start) 0 var(--sui-cut-end);
       corner-shape: var(--sui-cut-shape);
       border-image-source: linear-gradient(transparent, transparent);
@@ -147,6 +163,84 @@
         calc(var(--sui-cut-start) - 5px) 5px
       );
       pointer-events: none;
+    }
+
+    /* ---- Panel and Modal `corners`, and the modal's close button ---- */
+    .sui-panel.sui-panel--corners-clip {
+      --sui-cut-start: var(--sui-clip-sm);
+      --sui-cut-end: var(--sui-clip-sm);
+    }
+    .sui-panel.sui-panel--corners-notch {
+      --sui-cut-start: var(--sui-clip-md);
+      --sui-cut-end: var(--sui-clip-md);
+    }
+    .sui-modal.sui-modal--corners-clip {
+      --sui-cut-start: var(--sui-clip-lg);
+      --sui-cut-end: var(--sui-clip-lg);
+    }
+    .sui-modal.sui-modal--corners-notch {
+      --sui-cut-start: var(--sui-clip-xl);
+      --sui-cut-end: var(--sui-clip-xl);
+    }
+    .sui-modal .sui-modal__close {
+      --sui-cut-start: 4px;
+      --sui-cut-end: 4px;
+      position: relative;
+    }
+
+    .sui-panel:is(.sui-panel--corners-clip, .sui-panel--corners-notch):not(.sui-panel--frameless),
+    .sui-modal:is(.sui-modal--corners-clip, .sui-modal--corners-notch),
+    .sui-modal .sui-modal__close {
+      border-radius: var(--sui-cut-start) 0 var(--sui-cut-end);
+      corner-shape: var(--sui-cut-shape);
+      border-image-source: linear-gradient(transparent, transparent);
+    }
+    /* A notch is the other two corners. */
+    .sui-panel.sui-panel--corners-notch:not(.sui-panel--frameless),
+    .sui-modal.sui-modal--corners-notch {
+      border-radius: 0 var(--sui-cut-start) 0 var(--sui-cut-end);
+    }
+
+    .sui-panel:is(.sui-panel--corners-clip, .sui-panel--corners-notch):not(.sui-panel--frameless)::after,
+    .sui-modal:is(.sui-modal--corners-clip, .sui-modal--corners-notch)::after,
+    .sui-modal .sui-modal__close::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      box-sizing: border-box;
+      border: inherit;
+      border-image: none;
+      clip-path: var(--sui-cut-clip);
+      pointer-events: none;
+    }
+    .sui-panel.sui-panel--corners-notch::after,
+    .sui-modal.sui-modal--corners-notch::after {
+      transform: scaleX(-1);
+    }
+
+    /* A panel clips its content (ClipColumn), so see FixedCard above. */
+    .sui-panel:is(.sui-panel--corners-clip, .sui-panel--corners-notch):not(.sui-panel--frameless) {
+      overflow-clip-margin: border-box;
+    }
+
+    /* A modal clips nothing, so what fills its corner has the cut too: the
+       header, and the footer or, with no footer, the scrolling body. 2px less,
+       because each stands inside the border. */
+    .sui-modal--corners-clip .sui-modal__header {
+      border-radius: calc(var(--sui-cut-start) - 2px) 0 0;
+      corner-shape: var(--sui-cut-shape);
+    }
+    .sui-modal--corners-notch .sui-modal__header {
+      border-radius: 0 calc(var(--sui-cut-start) - 2px) 0 0;
+      corner-shape: var(--sui-cut-shape);
+    }
+    .sui-modal--corners-clip :is(.sui-modal__footer, .sui-modal__body:not(:has(+ .sui-modal__footer))) {
+      border-radius: 0 0 calc(var(--sui-cut-end) - 2px);
+      corner-shape: var(--sui-cut-shape);
+    }
+    .sui-modal--corners-notch :is(.sui-modal__footer, .sui-modal__body:not(:has(+ .sui-modal__footer))) {
+      border-radius: 0 0 0 calc(var(--sui-cut-end) - 2px);
+      corner-shape: var(--sui-cut-shape);
     }
   }
 }

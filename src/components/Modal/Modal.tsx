@@ -33,6 +33,7 @@ import {
   registerHotkey,
 } from "../../hooks/hotkeys/hotkeyRegistry";
 import { HotkeyLayerContext } from "../../hooks/hotkeys/useHotkey";
+import "../../internal/style/cutCorner.css";
 import "./Modal.css";
 
 export interface ModalProps {

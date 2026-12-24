@@ -186,12 +186,10 @@ body {
 /* Baseline: corners-clip / corners-notch → border-radius. Themes may override. */
 .sui-panel--corners-clip {
   border-radius: var(--sui-radius-lg);
-  clip-path: none;
 }
 
 .sui-panel--corners-notch {
   border-radius: var(--sui-radius-lg);
-  clip-path: none;
 }
 
 .sui-panel--corners-round {
@@ -675,14 +673,6 @@ body {
   background: var(--sui-success);
 }
 
-/* HUD draws a line along each cut. A round corner has none. */
-.sui-panel--corners-clip::after,
-.sui-panel--corners-notch::after,
-.sui-modal--corners-clip::after,
-.sui-modal--corners-notch::after {
-  content: none;
-}
-
 /* ---- Modal ---- */
 .sui-modal-overlay {
   background: rgba(0, 0, 0, 0.6);
@@ -701,12 +691,10 @@ body {
 /* Baseline: clip / notch corners → rounded. Themes may override. */
 .sui-modal--corners-clip {
   border-radius: var(--sui-radius-lg);
-  clip-path: none;
 }
 
 .sui-modal--corners-notch {
   border-radius: var(--sui-radius-lg);
-  clip-path: none;
 }
 
 .sui-modal--corners-round {
@@ -737,7 +725,6 @@ body {
 
 .sui-modal__close {
   background: none;
-  clip-path: none;
   border: 1px solid var(--sui-border);
   border-radius: var(--sui-radius-sm);
   color: var(--sui-text-secondary);

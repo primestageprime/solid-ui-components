@@ -16,6 +16,7 @@ import {
 } from "solid-js";
 import type { ColorVariant, CornerStyle } from "../../types";
 import { ClipColumn, ClusterRow, ScrollFillColumn } from "../Layout/variants";
+import "../../internal/style/cutCorner.css";
 import "./Panel.css";
 
 export interface PanelProps extends JSX.HTMLAttributes<HTMLDivElement> {

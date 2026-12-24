@@ -330,54 +330,12 @@ body {
   border-top: none;
 }
 
-/* ---- Cut corners ----
-   `clip-path` cuts the border away with the corner. These draw it again along
-   each cut, in the border's own colour (`--sui-cut-line`), over the content. */
-.sui-modal--corners-clip {
-  --sui-cut-size: var(--sui-clip-lg);
-}
-.sui-panel--corners-clip {
-  --sui-cut-size: var(--sui-clip-sm);
-}
-.sui-panel--corners-notch {
-  --sui-cut-size: var(--sui-clip-md);
-}
-.sui-modal--corners-notch {
-  --sui-cut-size: var(--sui-clip-xl);
-}
-
-.sui-panel--corners-clip::after,
-.sui-modal--corners-clip::after,
-.sui-panel--corners-notch::after,
-.sui-modal--corners-notch::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: 1;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  background-size: var(--sui-cut-size) var(--sui-cut-size);
-}
-.sui-panel--corners-clip::after,
-.sui-modal--corners-clip::after {
-  background-image:
-    linear-gradient(to bottom right, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px)),
-    linear-gradient(to top left, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px));
-  background-position: left top, right bottom;
-}
-.sui-panel--corners-notch::after,
-.sui-modal--corners-notch::after {
-  background-image:
-    linear-gradient(to bottom left, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px)),
-    linear-gradient(to top right, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px));
-  background-position: right top, left bottom;
-}
-
-/* ---- Panel ---- */
+/* ---- Panel ----
+   internal/style/cutCorner.css cuts the clip and notch corners of a panel and a
+   modal, and the modal's close button. */
 .sui-panel {
   background: var(--sui-bg-secondary);
-  --sui-cut-line: var(--sui-border);
-  border: 1px solid var(--sui-cut-line);
+  border: 1px solid var(--sui-border);
 }
 
 .sui-panel__header {
@@ -396,28 +354,6 @@ body {
   content: "//";
   margin-right: 6px;
   opacity: 0.5;
-}
-
-.sui-panel--corners-clip {
-  clip-path: polygon(
-    var(--sui-clip-sm) 0,
-    100% 0,
-    100% calc(100% - var(--sui-clip-sm)),
-    calc(100% - var(--sui-clip-sm)) 100%,
-    0 100%,
-    0 var(--sui-clip-sm)
-  );
-}
-
-.sui-panel--corners-notch {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--sui-clip-md)) 0,
-    100% var(--sui-clip-md),
-    100% 100%,
-    var(--sui-clip-md) 100%,
-    0 calc(100% - var(--sui-clip-md))
-  );
 }
 
 .sui-panel--corners-round {
@@ -473,24 +409,20 @@ body {
 }
 
 .sui-panel--primary {
-  --sui-cut-line: rgba(var(--sui-accent-rgb), 0.4);
-  border-color: var(--sui-cut-line);
+  border-color: rgba(var(--sui-accent-rgb), 0.4);
 }
 .sui-panel--danger {
-  --sui-cut-line: rgba(var(--sui-danger-rgb), 0.4);
-  border-color: var(--sui-cut-line);
+  border-color: rgba(var(--sui-danger-rgb), 0.4);
   --sui-accent: var(--sui-danger);
   --sui-accent-rgb: var(--sui-danger-rgb);
 }
 .sui-panel--warning {
-  --sui-cut-line: rgba(var(--sui-warning-rgb), 0.4);
-  border-color: var(--sui-cut-line);
+  border-color: rgba(var(--sui-warning-rgb), 0.4);
   --sui-accent: var(--sui-warning);
   --sui-accent-rgb: var(--sui-warning-rgb);
 }
 .sui-panel--success {
-  --sui-cut-line: rgba(var(--sui-success-rgb), 0.4);
-  border-color: var(--sui-cut-line);
+  border-color: rgba(var(--sui-success-rgb), 0.4);
   --sui-accent: var(--sui-success);
   --sui-accent-rgb: var(--sui-success-rgb);
 }
@@ -840,34 +772,11 @@ body {
 
 .sui-modal {
   background: var(--sui-bg-primary);
-  --sui-cut-line: var(--sui-border-bright);
-  border: 1px solid var(--sui-cut-line);
+  border: 1px solid var(--sui-border-bright);
   animation: sui-modal-scale-in 0.3s ease;
   box-shadow:
     0 0 40px rgba(var(--sui-accent-rgb), 0.2),
     0 0 100px rgba(var(--sui-accent-rgb), 0.1);
-}
-
-.sui-modal--corners-clip {
-  clip-path: polygon(
-    var(--sui-clip-lg) 0,
-    100% 0,
-    100% calc(100% - var(--sui-clip-lg)),
-    calc(100% - var(--sui-clip-lg)) 100%,
-    0 100%,
-    0 var(--sui-clip-lg)
-  );
-}
-
-.sui-modal--corners-notch {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--sui-clip-xl)) 0,
-    100% var(--sui-clip-xl),
-    100% 100%,
-    var(--sui-clip-xl) 100%,
-    0 calc(100% - var(--sui-clip-xl))
-  );
 }
 
 .sui-modal--corners-round {
@@ -899,54 +808,14 @@ body {
 }
 
 .sui-modal__close {
-  /* Its `::after` is the tap area, so the button's own background draws the border
-     along the two 4px cuts. */
-  --sui-cut-line: var(--sui-border);
-  background:
-    linear-gradient(to bottom right, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px)) left top,
-    linear-gradient(to top left, var(--sui-cut-line) calc(50% + 1px), transparent calc(50% + 1px)) right bottom;
-  background-origin: border-box;
-  background-size: 4px 4px;
-  background-repeat: no-repeat;
-  border: 1px solid var(--sui-cut-line);
+  background: none;
+  border: 1px solid var(--sui-border);
   color: var(--sui-text-secondary);
   font-size: 18px;
-  clip-path: polygon(
-    4px 0,
-    100% 0,
-    100% calc(100% - 4px),
-    calc(100% - 4px) 100%,
-    0 100%,
-    0 4px
-  );
-}
-
-/* The same two cut corners, and nothing cut outside the button: a finger's 44px
-   area (Modal.css) is 6px wider on each side. */
-@media (pointer: coarse) {
-  .sui-modal__close {
-    clip-path: polygon(
-      evenodd,
-      -8px -8px,
-      0 0,
-      0 4px,
-      4px 0,
-      0 0,
-      -8px -8px,
-      calc(100% + 8px) -8px,
-      calc(100% + 8px) calc(100% + 8px),
-      100% 100%,
-      100% calc(100% - 4px),
-      calc(100% - 4px) 100%,
-      100% 100%,
-      calc(100% + 8px) calc(100% + 8px),
-      -8px calc(100% + 8px)
-    );
-  }
 }
 
 .sui-modal__close:hover {
-  --sui-cut-line: var(--sui-danger);
+  border-color: var(--sui-danger);
   background-color: rgba(var(--sui-danger-rgb), 0.2);
   color: var(--sui-danger);
 }
@@ -957,16 +826,13 @@ body {
 }
 
 .sui-modal--danger {
-  --sui-cut-line: rgba(var(--sui-danger-rgb), 0.6);
-  border-color: var(--sui-cut-line);
+  border-color: rgba(var(--sui-danger-rgb), 0.6);
 }
 .sui-modal--warning {
-  --sui-cut-line: rgba(var(--sui-warning-rgb), 0.6);
-  border-color: var(--sui-cut-line);
+  border-color: rgba(var(--sui-warning-rgb), 0.6);
 }
 .sui-modal--success {
-  --sui-cut-line: rgba(var(--sui-success-rgb), 0.6);
-  border-color: var(--sui-cut-line);
+  border-color: rgba(var(--sui-success-rgb), 0.6);
 }
 
 @keyframes sui-modal-fade-in {

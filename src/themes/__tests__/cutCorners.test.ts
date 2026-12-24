@@ -6,7 +6,8 @@
  * The baseline then rounds a corner, but a `clip-path` that no rule takes back
  * stays: it slices the round corner and its border (2026-12-23, the confirm
  * dialogs in Material 3). So each frame that a theme cuts is `clip-path: none`
- * in the baseline, and each bordered frame that HUD cuts draws its cut edge.
+ * in the baseline, or HUD's own token turns the cut on (cutCorner.css). No cut
+ * draws a line along itself, as on HUD's table.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -94,7 +95,7 @@ describe("cut corners", () => {
 
     it("clips no host, so a menu, a glow or a fullscreen box inside it stays whole", () => {
       const clipped = css.match(/[^{}]+\{[^{}]*\bclip-path:[^{}]*\}/g) ?? [];
-      expect(clipped).toHaveLength(2);
+      expect(clipped).toHaveLength(3);
       expect(clipped.filter((rule) => !/::(before|after) \{/.test(rule))).toEqual([]);
     });
 
@@ -107,7 +108,10 @@ describe("cut corners", () => {
       const cutLines = (value?: string) => [0, 5, 2, 3].map((i) => lines(value)[i]);
       expect(cutLines(table)).toEqual([12, 12, 188, 188]);
       expect(cutLines(cut?.["--sui-cut-clip"])).toEqual([12, 12, 188, 188]);
-      expect(cut?.["border-image-source"]).toBe("linear-gradient(transparent, transparent)");
+      const hidden = rules.filter(({ decls }) => decls["border-image-source"]);
+      expect(new Set(hidden.map(({ decls }) => decls["border-image-source"]))).toEqual(
+        new Set(["linear-gradient(transparent, transparent)"]),
+      );
       expect(css).toMatch(/border: inherit;\s*border-image: none;\s*clip-path: var\(--sui-cut-clip\);/);
     });
 
@@ -116,30 +120,45 @@ describe("cut corners", () => {
       "GaugeTilesLayout/GaugeTilesLayout",
       "DataDisplay/MetricCard",
       "Placeholder/Placeholder",
+      "Panel/Panel",
+      "Modal/Modal",
     ])("%s loads it, and states no cut of its own", (file) => {
       expect(read(`components/${file}.tsx`)).toContain("internal/style/cutCorner.css");
       expect(read(`components/${file}.css`)).not.toMatch(/corner-shape|-(panel|tile)-cut\b/);
     });
   });
 
-  it("HUD draws the border along each cut of a panel and a modal", () => {
-    const drawn = new Set(
-      rulesOf("hud")
-        .filter(({ decls }) => decls["background-image"]?.includes("--sui-cut-line"))
-        .map(({ selector }) => selector),
-    );
-    const frames = cuts("hud")
-      .map(({ selector }) => selector)
-      .filter((selector) => /^\.sui-(panel|modal)--corners-/.test(selector));
-    expect(frames).toHaveLength(4);
-    expect(frames.filter((selector) => !drawn.has(`${selector}::after`))).toEqual([]);
-    // The close button draws its own, in its background.
-    const close = rulesOf("hud").find(({ selector }) => selector === ".sui-modal__close");
-    expect(close?.decls.background).toContain("--sui-cut-line");
-    // And the baseline takes that line back too.
-    const bare = rulesOf("_baseline")
-      .filter(({ decls }) => decls.content === "none")
-      .map(({ selector }) => selector);
-    expect([...drawn].filter((selector) => !bare.includes(selector))).toEqual([]);
+  // Thorcasting loads colorblind.css over hud.css, and its baseline takes back a
+  // `clip-path` that hud.css states. The cut of these frames is a token instead.
+  describe("the older cuts of a panel, a modal and its close button", () => {
+    const css = readFileSync(join(__dirname, "../../internal/style/cutCorner.css"), "utf8");
+    const rules = parseRules(css);
+
+    it.each(["hud", "_baseline"])("%s states no cut and no line for them", (id) => {
+      const stated = rulesOf(id).filter(
+        ({ selector, decls }) =>
+          /^\.sui-(panel|modal)(--corners-(clip|notch)|__close)/.test(selector) &&
+          (decls["clip-path"] !== undefined ||
+            /::/.test(selector) ||
+            Object.values(decls).some((value) => value.includes("gradient"))),
+      );
+      expect(stated.map(({ selector }) => selector)).toEqual([]);
+    });
+
+    it("keeps each size", () => {
+      const size = (selector: string) =>
+        rules.find((r) => r.selector === selector && r.decls["--sui-cut-start"])?.decls;
+      const sizes = {
+        ".sui-panel.sui-panel--corners-clip": "var(--sui-clip-sm)",
+        ".sui-panel.sui-panel--corners-notch": "var(--sui-clip-md)",
+        ".sui-modal.sui-modal--corners-clip": "var(--sui-clip-lg)",
+        ".sui-modal.sui-modal--corners-notch": "var(--sui-clip-xl)",
+        ".sui-modal .sui-modal__close": "4px",
+      };
+      Object.entries(sizes).forEach(([selector, value]) => {
+        expect(size(selector)?.["--sui-cut-start"], selector).toBe(value);
+        expect(size(selector)?.["--sui-cut-end"], selector).toBe(value);
+      });
+    });
   });
 });
