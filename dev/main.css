@@ -3506,3 +3506,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   min-height: 0;
   overflow: auto;
 }
+
+/* CategoryMark showcase demo frame — scaffolded by npm run new:component. */
+.category-mark-demo {
+  padding: 16px;
+}

@@ -474,3 +474,4 @@ export * from "./components/CashflowCompareCard";
 export * from "./components/FilterBox";
 export * from "./components/ChoiceStacks";
 export * from "./components/DatedChoiceCards";
+export * from "./components/CategoryMark";
