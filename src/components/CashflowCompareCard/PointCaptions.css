@@ -1,0 +1,37 @@
+/* The captions of some days of a line, over a cash flow chart. They are in
+   `.sui-readout`, which sets the font and the line height. */
+.sui-point-captions__dot {
+  stroke: var(--sui-panel-bg, transparent);
+  stroke-width: 1.5;
+}
+.sui-point-captions__leader {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+  opacity: 0.7;
+  transition: opacity 120ms ease;
+}
+.sui-point-captions__caption {
+  position: absolute;
+  white-space: nowrap;
+  /* It hides the upright line of a day where it covers one. */
+  background: var(--sui-panel-bg, transparent);
+  color: var(--sui-text-secondary);
+  font-weight: 500;
+  transition: opacity 120ms ease;
+}
+/* HUD's panel lets some light through, and the surface must not. */
+@supports (color: rgb(from red r g b)) {
+  .sui-point-captions__caption {
+    background: rgb(from var(--sui-panel-bg, transparent) r g b / 1);
+  }
+}
+.sui-point-captions__caption b {
+  color: var(--sui-text-primary);
+  font-weight: 600;
+}
+.sui-point-captions__caption--no-room {
+  visibility: hidden;
+}
+.sui-point-captions--away {
+  opacity: 0;
+}

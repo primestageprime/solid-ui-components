@@ -405,6 +405,13 @@
 .sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--muted[data-tone="faint"] {
   opacity: 0.36;
 }
+/* The baseline is at three quarters already. */
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--highlighted[data-tone="baseline"] {
+  stroke-width: 2.65px;
+}
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--muted[data-tone="baseline"] {
+  opacity: 0.24;
+}
 
 /* The edge around an outlined line: a wider line under it, in the card's
    background, 1.5px on each side. HUD's background lets some light through, and

@@ -316,6 +316,7 @@ export declare const AppShell: (props: AppShellProps) => ReactElement;
 export interface AppMainProps {
   padded?: boolean;
   belowSubHeader?: boolean;
+  scrolls?: boolean;
   title?: string;
   className?: string;
   id?: string;
@@ -707,6 +708,12 @@ export declare const ViewportColumn: (props: ViewportColumnProps) => ReactElemen
 
 export type GrowFillBoxProps = HUDButtonGroupProps;
 export declare const GrowFillBox: (props: GrowFillBoxProps) => ReactElement;
+
+export type PageBodyBoxProps = HUDButtonGroupProps;
+export declare const PageBodyBox: (props: PageBodyBoxProps) => ReactElement;
+
+export type PageFillChartBoxProps = HUDButtonGroupProps;
+export declare const PageFillChartBox: (props: PageFillChartBoxProps) => ReactElement;
 
 export type FixedHeightBoxProps = HUDButtonGroupProps;
 export declare const FixedHeightBox: (props: FixedHeightBoxProps) => ReactElement;
@@ -5856,7 +5863,7 @@ export declare const ScrubChartBand: (props: ScrubChartBandProps) => ReactElemen
 
 export interface ScrubChartLabelsProps {
   ctx: { cellToX: (index: number) => number; cellBounds: (index: number) => [number, number]; dayPitch: number; selected: number; cells: C[]; windowCells: [number, number]; windowBounds: [number, number]; width: number; height: number; plotLeft: number; plotTop: number; plotRight: number; plotBottom: number; plotWidth: number; plotHeight: number; yToPlot: null | (value: number) => number; hoverIndex: null | number; liveHoverIndex: () => number | null; liveHoverY: () => number | null; liveReadoutIndex: () => number | null; clip: ScrubChartClip };
-  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "below" | "body"; x: number; y: number; endY: number })[];
+  labels: ({ text: string; id: string; width: number; height: number; placement: "auto" | "right" | "below" | "body"; x: number; y: number; endY: number; kept?: boolean })[];
   polylines: { x: number; y: number }[][];
   reservedSpace: { rightGutter: number; belowRows: number };
   classPrefix: string;
@@ -5936,7 +5943,7 @@ export interface CashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -5992,7 +5999,7 @@ export interface FillCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -6052,7 +6059,7 @@ export interface FramedCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -6114,7 +6121,7 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   onYRangeChange?: (range: ScrubChartYRange) => void;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -7477,10 +7484,14 @@ export declare const RegionGrid: (props: RegionGridProps) => ReactElement;
 export interface PageShellProps {
   topBar: ReactNode;
   controls?: PageControls;
+  alerts?: ReactNode;
   children: ReactNode;
   fixed?: boolean;
 }
 export declare const PageShell: (props: PageShellProps) => ReactElement;
+
+export type ScrollingPageShellProps = PageShellProps;
+export declare const ScrollingPageShell: (props: ScrollingPageShellProps) => ReactElement;
 
 export interface AppTopBarProps {
   title: ReactNode;
@@ -7490,6 +7501,12 @@ export interface AppTopBarProps {
   actions?: ReactNode;
 }
 export declare const AppTopBar: (props: AppTopBarProps) => ReactElement;
+
+export interface BrandLinkProps {
+  name: string;
+  href: string;
+}
+export declare const BrandLink: (props: BrandLinkProps) => ReactElement;
 
 export interface TimeChartStackProps {
   charts: { id: string; title: string; body: (lock: PlotLock) => Element; actions?: ReactNode; legend?: ReactNode }[];
@@ -7512,9 +7529,11 @@ export type CenteredNavTabsProps = NavTabsProps;
 export declare const CenteredNavTabs: (props: CenteredNavTabsProps) => ReactElement;
 
 export interface TopBarActionsProps {
-  notifications?: { onAction?: ((item: NotificationItem) => void) | undefined; items: NotificationItem[]; onOpenChange?: ((open: boolean) => void) | undefined; badgeCount?: number | undefined; onMarkAllRead?: (() => void) | undefined; };
+  notifications?: { open?: boolean | undefined; onAction?: ((item: NotificationItem) => void) | undefined; items: NotificationItem[]; emptyLabel?: string | undefined; onOpenChange?: ((open: boolean) => void) | undefined; badgeCount?: number | undefined; busy?: boolean | undefined; arriving?: boolean | undefined; onMarkAllRead?: (() => void) | undefined; };
   mode: "dark" | "light";
   onModeChange: (mode: ColorMode) => void;
+  menuPages?: PageGroup;
+  currentPage?: string;
   onOpenSettings: () => void;
   user?: UserMenuUser;
   onSignIn: () => void;
@@ -7558,7 +7577,7 @@ export interface CashflowChartCardProps {
   balanceSeries?: CashflowBalanceSeries[];
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -7648,8 +7667,8 @@ export declare const ChoiceCards: (props: ChoiceCardsProps) => ReactElement;
 
 export interface CashflowCompareCardProps {
   days: { start: Date; end: Date; label?: string }[];
-  shown: { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
   dayMarks?: readonly DayMark[];
+  pointMarks?: readonly PointMark[];
   dayRows?: readonly DayRow[];
   litId?: null | string;
   onLit?: (id: string | null) => void;
@@ -7657,6 +7676,8 @@ export interface CashflowCompareCardProps {
   startingBalanceCents?: number;
   startingBalanceName?: string;
   floorCents?: number;
+  shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
+  baseline?: ForecastLine;
   lower?: { title: Element; actions?: Element; readout?: StackedReadout | undefined; legend?: Element; yAxis?: ChartYAxisControl | undefined; body: Element; };
   differences?: DayDifferences;
 }
@@ -7676,7 +7697,8 @@ export interface ChoiceStacksProps {
   label: string;
   hint: string;
   groups: { id: string; name: string; note: string; total: number; choices: StackedChoice[] }[];
-  cardSize: number;
+  cardSize: 1 | 2 | 4 | 3;
+  onCardSize?: (size: 1 | 2 | 4 | 3) => void;
   filter: { label: string; placeholder: string; words: string; kinds: FilterKind[]; onWords: (words: string) => void; onPick: (kind: string, picked: readonly string[]) => void };
   sort: { options: { readonly id: SortId; readonly label: string; }[]; picked: SortId; onPick: (id: SortId) => void };
   empty: { message: string; action?: { readonly label: string; readonly onClick: () => void; } };

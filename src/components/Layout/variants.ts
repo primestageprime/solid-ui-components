@@ -1244,6 +1244,22 @@ export const GrowFillBox: Component<BoxDataProps> = createBox({
   style: { "flex-basis": "0%", "min-height": "0", "min-width": "0" },
 });
 
+/** PageBodyBox — a page's body under its chart, in a `ScrollingPageShell`: it
+ *  takes the height that is left, and never less than 360px. In a shorter
+ *  window the page scrolls instead of squeezing the body to nothing. */
+export const PageBodyBox: Component<BoxDataProps> = createBox({
+  grow: true,
+  style: { "min-height": "360px" },
+});
+
+/** PageFillChartBox — a chart that is the whole page, in a
+ *  `ScrollingPageShell`: it takes the height that is left, and never less than
+ *  320px, the stated height of a `ChartFrame`. */
+export const PageFillChartBox: Component<BoxDataProps> = createBox({
+  grow: true,
+  style: { "min-height": "320px" },
+});
+
 /** FixedHeightBox — a Box whose height is STATED rather than left to a parent
  *  fill/flex context (`height:{DEFAULT_CHART_HEIGHT}px; min-height:0;
  *  overflow:hidden`). `DEFAULT_CHART_HEIGHT` (200px) is `ScrubChart`'s own

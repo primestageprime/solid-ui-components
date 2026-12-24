@@ -2,6 +2,49 @@
 
 ## Unreleased
 
+## 0.303.0 — 2026-12-24
+
+### Added
+
+- `CashflowCompareCard`: `baseline` (`ForecastLine`) is a line that is always drawn, solid and in a look
+  of its own, whatever is selected. `shown` can be `null` with it. The lines that are not selected are
+  now dashed.
+- `CashflowCompareCard`: `pointMarks` (`PointMark[]`) puts a dot and a caption on some days of a
+  selected line, such as "Truck repair −$12,500". The captions cover no line and no other label.
+
+### Fixed
+
+- `CashflowCompareCard`: on paper the day marks, the captions, the reading and the strip's bars stay
+  on their days when the paper is narrower than the screen.
+
+## 0.302.0 — 2026-12-24
+
+### Added
+
+- **`BrandLink`** — the app's name as a real link to its first page, for the `title` of an `AppTopBar`.
+- **`ChoiceStacks`**: `onCardSize` adds a "Per card" list right of the sort, where
+  the reader picks how many choices a card shows, from 1 to 4. `cardSize` is now a
+  `StackCardSize`, one of `STACK_CARD_SIZES`.
+- **`PageShell`** — `alerts` holds messages about the page, between the controls bar and the body.
+- **`ScrollingPageShell`**, **`PageBodyBox`** and **`PageFillChartBox`** — a `PageShell` whose body scrolls when the window is too short for the least heights of the chart and the body.
+- **`TopBarActions`** — `notifications` also takes `busy`, `open`, `arriving` and `emptyLabel`, as `NotificationCenter` names them.
+- **`TopBarActions`** — `menuPages` lists extra pages in the account menu under a heading, as real links. `currentPage` marks the open one.
+- **`UserMenu`** — after a group of the caller's items, Sign in / Sign out gets the heading "Account".
+
+### Changed
+
+- **`OutcomeCards`**: a card is one column wide, also when there are only one or
+  two. The cards no longer stretch across the page.
+- **`UserMenu`** — a signed-in user with an empty email reads "Signed in" in the menu, not an empty line.
+
+### Fixed
+
+- **`EntityCard`**: buttons in the bottom line keep their own width, so they no
+  longer cover the counts beside a long date. The date line wraps instead.
+- **`PageShell`** — each part of `controls` is built once. It was built twice, and the second one was thrown away.
+- **`PopoverMenu`** — the open menu is solid in every theme. In HUD the page showed through the account menu and the "More" menu.
+- **`AppTopBar`** — a narrow bar shows `beforeActions` (who else is here) in the account menu, under the email. It covered the end of the navigation.
+
 ## 0.301.0 — 2026-12-23
 
 ### Added

@@ -28,6 +28,8 @@ export interface GutterLabel {
   readonly height: number;
   /** Pixel y the label asks to park at, before any clamp. */
   readonly endY: number;
+  /** This label stays when there is no row for it: one beside it goes. */
+  readonly kept?: boolean;
 }
 
 /** The pixel vocabulary of the gutter. The caller owns these numbers. */
@@ -199,6 +201,37 @@ const spreadRows = <Label extends GutterLabel>(
 /** Below a thousandth of a pixel, a move is rounding, not a move. */
 const MOVE_TOLERANCE = 1e-6;
 
+/** A label with its row and its place in the input. */
+interface RankedRow<Label> {
+  readonly label: Label;
+  readonly rank: number;
+}
+
+const lastRanked = <Label>(
+  rows: readonly RankedRow<Label>[],
+): RankedRow<Label> | undefined =>
+  sortBy((row: RankedRow<Label>) => -row.rank, rows)[0];
+
+/** The label that goes: the last one of those with no row. When only `kept`
+ *  labels have none, it is one of the two beside the first of them, the later in
+ *  input order. A kept label goes only when no other is left. */
+const labelToSpill = <Label extends GutterLabel>(
+  rows: readonly RankedRow<Label>[],
+  misfits: readonly RankedRow<Label>[],
+): Label => {
+  const free = (row: RankedRow<Label>) => row.label.kept !== true;
+  const [stuck] = misfits;
+  const beside = sortBy(
+    (row: RankedRow<Label>) => Math.abs(row.label.endY - stuck.label.endY),
+    filter(free, rows),
+  );
+  return (
+    lastRanked(filter(free, misfits)) ??
+    lastRanked(beside.slice(0, 2)) ??
+    stuck
+  ).label;
+};
+
 /**
  * Give every gutter label a row at the y where its line ends.
  *
@@ -213,7 +246,8 @@ const MOVE_TOLERANCE = 1e-6;
  * A label spills when its row would sit more than `maxRows - 1` pitches
  * from its own y, or outside the band. The LAST label in input order among
  * those that do not fit spills first, then the rest spread again. So a
- * caller lists the labels it most wants kept first.
+ * caller lists the labels it most wants kept first. A `kept` label with no row
+ * does not spill: a label beside it does.
  *
  * @param labels  The gutter labels, most important first.
  * @param plot    The plot rectangle in pixel space.
@@ -247,7 +281,7 @@ export const spreadGutterRows = <Label extends GutterLabel>(
       spilled: [],
     };
   }
-  const drop = sortBy((m: (typeof misfits)[number]) => -m.rank, misfits)[0].label;
+  const drop = labelToSpill(rows, misfits);
   const rest = spreadGutterRows(
     filter((label: Label) => label !== drop, labels),
     plot,

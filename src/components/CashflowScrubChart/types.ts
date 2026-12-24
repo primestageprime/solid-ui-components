@@ -76,9 +76,11 @@ export type CashflowLabelZone = LabelZone;
  *   and dash (`--sui-chart-focus-line`, `--sui-chart-focus-dash`).
  * - `"context"`: the line it is read against (a baseline): the outline colour,
  *   thin and finely dashed (`--sui-chart-context-line`,
- *   `--sui-chart-context-dash`). A dash always means "compared with".
+ *   `--sui-chart-context-dash`).
  * - `"faint"`: one of many lines behind the ones that matter: the outline
- *   colour, solid, thin and at half strength (`--sui-chart-faint-line`).
+ *   colour, dashed, thin and at half strength (`--sui-chart-faint-line`).
+ * - `"baseline"`: the one line that is always there to compare with: the text's
+ *   colour, solid and thin. No other line has it.
  * - `"edge"`: a range edge (P10, P90): primary, thin and faint.
  * - `"floor"`: a level not to cross (a cash floor): the error colour.
  * - `"opening"`: the cash at the start: a quiet green.
@@ -91,6 +93,7 @@ export type CashflowLineTone =
   | "focus"
   | "context"
   | "faint"
+  | "baseline"
   | "edge"
   | "floor"
   | "opening"

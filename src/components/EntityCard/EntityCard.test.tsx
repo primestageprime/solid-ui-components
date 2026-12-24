@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { render, fireEvent, waitFor } from "@solidjs/testing-library";
@@ -157,5 +158,15 @@ describe("EntityCard", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
     setMuted(false);
     expect(card.classList.contains("sui-entity-card--muted")).toBe(false);
+  });
+
+  // jsdom has no layout, so this reads the rule that the browser lays out by.
+  it("the middle of the bottom line keeps the width of its buttons, and the timing wraps", () => {
+    const css = readFileSync("src/components/EntityCard/EntityCard.css", "utf8");
+    const rule = (name: string) =>
+      css.match(new RegExp(`\\.sui-entity-card__${name} \\{([^}]*)\\}`))?.[1];
+    expect(rule("progress")).toContain("min-width: min-content");
+    expect(rule("timing")).toContain("min-width: 0");
+    expect(rule("counts")).toContain("white-space: nowrap");
   });
 });

@@ -123,6 +123,7 @@ export declare const AppShell: (props: AppShellProps) => ReactElement;
 export interface AppMainProps {
   padded?: boolean;
   belowSubHeader?: boolean;
+  scrolls?: boolean;
   title?: string;
   className?: string;
   id?: string;
@@ -521,6 +522,12 @@ export declare const ViewportColumn: (props: ViewportColumnProps) => ReactElemen
 
 export type GrowFillBoxProps = ColumnProps;
 export declare const GrowFillBox: (props: GrowFillBoxProps) => ReactElement;
+
+export type PageBodyBoxProps = ColumnProps;
+export declare const PageBodyBox: (props: PageBodyBoxProps) => ReactElement;
+
+export type PageFillChartBoxProps = ColumnProps;
+export declare const PageFillChartBox: (props: PageFillChartBoxProps) => ReactElement;
 
 export type FixedHeightBoxProps = ColumnProps;
 export declare const FixedHeightBox: (props: FixedHeightBoxProps) => ReactElement;

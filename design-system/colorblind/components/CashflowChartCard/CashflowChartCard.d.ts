@@ -17,7 +17,7 @@ export interface CashflowChartCardProps {
   balanceSeries?: CashflowBalanceSeries[];
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;

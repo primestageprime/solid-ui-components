@@ -102,3 +102,18 @@
   .sui-scrub-chart__label--y {
   opacity: 0.4;
 }
+
+/* On paper the chart's lines shrink or grow to the paper's width with no new
+   layout. The reading does the same, so each mark stays on its day. `tan(atan2())`
+   makes a number of the two lengths. */
+@media print {
+  .sui-scrub-chart__frame:has(.sui-readout) {
+    container-type: inline-size;
+  }
+  .sui-readout {
+    right: auto;
+    width: var(--sui-chart-drawn-width);
+    transform-origin: 0 0;
+    transform: scaleX(tan(atan2(100cqw, var(--sui-chart-drawn-width))));
+  }
+}

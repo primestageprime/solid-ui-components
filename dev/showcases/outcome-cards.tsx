@@ -10,14 +10,14 @@ import {
 } from "../../src/components/OutcomeCards";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 import {
-  BASELINE_FORECAST,
+  BASELINE_SCENARIO,
   FORECASTS,
   LONG_NAMES,
   manyForecasts,
   type SampleForecast,
 } from "./forecastSample";
 
-const PAGE: readonly SampleForecast[] = [BASELINE_FORECAST, ...FORECASTS];
+const PAGE: readonly SampleForecast[] = [BASELINE_SCENARIO, ...FORECASTS];
 const MANY = manyForecasts(12);
 
 /** The cards of `forecasts` when `selected` is selected, in that order. */

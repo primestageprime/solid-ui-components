@@ -31,16 +31,19 @@ import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
 import { DifferenceLegend, DifferenceStrip } from "./DifferenceStrip";
 import {
-  type ComparedLines,
+  type Charted,
   type DrawnLine,
   balanceOn,
+  behindSelected,
   chartLineId,
+  comparedWith,
   drawComparison,
   isOutlined,
   scenarioOf,
 } from "./comparedLines";
 import type { DayMark } from "./dayMarks";
 import type { DayRow } from "./dayRows";
+import type { PointMark } from "./pointMarks";
 import type { DayDifferences } from "./differences";
 import { type EqualRun, equalRuns } from "./sharedRuns";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
@@ -62,15 +65,19 @@ type LowerPanel =
       differences?: DayDifferences;
     };
 
-export type CashflowCompareCardProps = ChartedForecasts & LowerPanel;
+export type CashflowCompareCardProps = ChartedForecasts & Charted & LowerPanel;
 
 interface ChartedForecasts extends CashLevels {
   /** The days on the chart, from `dailyCells(start, end)`. */
   days: readonly Cell[];
-  shown: ComparedLines;
   /** Days with a name, such as today or the day a forecast was made: a thin
    *  upright line with its name at the top. */
   dayMarks?: readonly DayMark[];
+  /** Days of a selected line with a caption beside a dot, such as "Truck repair
+   *  −$12,500". Give the most important first: where the chart is small, the last
+   *  captions are left out. The card shows them with no pointer on the chart, so
+   *  give each reason in `dayRows` too. */
+  pointMarks?: readonly PointMark[];
   /** Rows for the hover card on some days, under the lines, such as a difference
    *  and its reason: "Truck repair  −$12,500". */
   dayRows?: readonly DayRow[];
@@ -83,6 +90,7 @@ interface ChartedForecasts extends CashLevels {
 }
 
 const NO_MARKS: readonly DayMark[] = [];
+const NO_POINTS: readonly PointMark[] = [];
 const NO_ROWS: readonly DayRow[] = [];
 
 const ChartWithoutFilmstrip = createCashflowChartCard({
@@ -97,7 +105,8 @@ const ChartWithoutFilmstrip = createCashflowChartCard({
 export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   props,
 ) => {
-  const drawn = createMemo(() => drawComparison(props.shown));
+  const compared = createMemo(() => comparedWith(props));
+  const drawn = createMemo(() => drawComparison(compared(), props.baseline));
   // The chart's own line on each day, and null where it has no balance.
   const mainCells = createMemo(() => {
     const { line } = drawn().main;
@@ -182,7 +191,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       gutterNames={drawn().hiddenNames}
       lineLitColor={drawn().main.litColor}
       lineOutlined={isOutlined(drawn().main)}
-      spreadCents={spreadOf(drawn().unselected)}
+      spreadCents={spreadOf(behindSelected(drawn()))}
       // A reading compares every line, so a pointer near one fades no other. A
       // pointer on a name asks which line it is, and lights that line.
       emphasizeByNameOnly
@@ -193,11 +202,13 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
         <CompareReadout
           ctx={ctx}
           days={props.days}
-          shown={props.shown}
+          shown={compared()}
           selected={drawn().selected}
           unselected={drawn().unselected}
+          baseline={drawn().baseline}
           levels={levelsOf(props)}
           marks={props.dayMarks ?? NO_MARKS}
+          points={props.pointMarks ?? NO_POINTS}
           rows={props.dayRows ?? NO_ROWS}
           under={hasDifferences() ? "card" : "chart"}
           names={names}

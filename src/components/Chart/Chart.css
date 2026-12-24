@@ -521,3 +521,11 @@
   font-weight: 500;
   color: var(--sui-text-secondary);
 }
+
+/* Paper can be narrower than the screen, and a print makes no new layout: the
+   whole drawing shrinks, so its marks stay on their dates. */
+@media print {
+  .sui-chart__svg {
+    max-width: 100%;
+  }
+}
