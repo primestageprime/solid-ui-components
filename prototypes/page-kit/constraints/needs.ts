@@ -121,6 +121,10 @@ export interface Region<Id extends string> {
   readonly oneAtATime?: boolean;
 }
 export interface Column<Id extends string> { readonly grow: number; readonly regions: readonly Region<Id>[] }
+/** A band of the page. `place` names the SUI bar it stands for, drawn as that
+ *  bar draws: "app-header" bare (AppTopBar has its own rule), "sub-header" in
+ *  SUI's SubHeader, first column at the start and the rest at the end. */
+export interface Band<Id extends string> { readonly grow: number; readonly columns: readonly Column<Id>[]; readonly place?: "app-header" | "sub-header" }
 export interface Layout<Id extends string> {
   readonly name: string;
   readonly trade: string;
@@ -129,7 +133,7 @@ export interface Layout<Id extends string> {
   /** For each need it claims to keep, what proves it. */
   readonly evidence?: Readonly<Partial<Record<Id, Evidence>>>;
   /** Bands from top to bottom, each a row of columns. */
-  readonly rows: readonly { readonly grow: number; readonly columns: readonly Column<Id>[] }[];
+  readonly rows: readonly Band<Id>[];
 }
 export interface Placed<Id extends string> { readonly region: Region<Id>; readonly parts: readonly Candidate<Id>[] }
 

@@ -58,7 +58,7 @@ export const ForecastingHeader: Component<{ page: string; ids?: HeaderIds }> = (
         </BpHole>
       }
       beforeActions={
-        <BpHole id={ids().presence ?? "P"} name="who else is here" scope="this app only" w="hugs">
+        <BpHole id={ids().presence ?? "P"} name="here" scope="this app only" w="hugs">
           <AlsoHere others={OTHERS} />
         </BpHole>
       }

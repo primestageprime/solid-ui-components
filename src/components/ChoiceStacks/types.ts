@@ -4,6 +4,10 @@ import type { ItemAction } from "../ChoiceCards/itemAction";
 import type { ItemRemove } from "../ChoiceCards/itemRemove";
 import type { FilterBoxProps } from "../FilterBox";
 
+/** How many choices a card can show before its group is a stack. */
+export const STACK_CARD_SIZES = [1, 2, 3, 4] as const;
+export type StackCardSize = (typeof STACK_CARD_SIZES)[number];
+
 export interface StackedChoice {
   /** Unique among all the groups. */
   readonly id: string;
@@ -55,7 +59,9 @@ export interface ChoiceStacksProps<SortId extends string = string> {
    *  all filtered out: it isn't drawn, but it stays open if it is the open one. */
   groups: readonly ChoiceStackGroup[];
   /** How many choices a card shows. A group with more is a stack. */
-  cardSize: number;
+  cardSize: StackCardSize;
+  /** Lets the reader change it, in the bar, right of the sort. */
+  onCardSize?: (size: StackCardSize) => void;
   filter: FilterBoxProps;
   sort: StackSort<SortId>;
   /** Shown when no choice is left. */

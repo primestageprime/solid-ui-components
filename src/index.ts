@@ -455,6 +455,7 @@ export type { Treatment, TreatmentToken } from "./themes/treatment";
 // Page structure (2026-12-21): a page is PageShell › RegionGrid › side / main / aside.
 export * from "./components/RegionGrid";
 export * from "./components/PageShell";
+export * from "./components/BrandLink";
 export * from "./components/TimeChartStack";
 export * from "./components/NavTabs";
 export * from "./components/TopBarActions";

@@ -18,13 +18,24 @@
 // A bar under 600px is narrow (./barRoom.ts). There:
 //   • the switcher stands in for the title, when there is a switcher;
 //   • TopBarActions moves the mode switch and Settings into the account menu;
+//   • `beforeActions` moves into the account menu, under the email;
 //   • the bar's own padding is one step smaller.
 // ============================================
-import { children, type Component, createSignal, type JSX, Show } from "solid-js";
+import {
+  children,
+  type Component,
+  createSignal,
+  type JSX,
+  Show,
+} from "solid-js";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
 import { AppHeader } from "../Layout/AppShell";
 import { BarNavBox, ClusterRow, GrowClusterRow } from "../Layout/variants";
-import { BAR_NARROW_BELOW_PX, BarNarrowContext } from "./barRoom";
+import {
+  BAR_NARROW_BELOW_PX,
+  BarFoldedContext,
+  BarNarrowContext,
+} from "./barRoom";
 
 export interface AppTopBarProps {
   /** The product name or brand mark. Give a long name as an `EllipsisLabel`.
@@ -35,7 +46,8 @@ export interface AppTopBarProps {
   /** The page navigation, a `NavTabs` with `to="pages"`. */
   nav?: JSX.Element;
   /** Something the actions start with, left of the bell: who else is here (an
-   *  `AlsoHere`). When it draws nothing, it leaves no gap. */
+   *  `AlsoHere`). When it draws nothing, it leaves no gap. A narrow bar shows
+   *  it in the account menu. */
   beforeActions?: JSX.Element;
   /** The actions at the right: a `TopBarActions`, or bar buttons and a
    *  `BarUserMenu` in a `HugClusterRow`. */
@@ -49,17 +61,21 @@ export const AppTopBar: Component<AppTopBarProps> = (props) => {
   const switcher = children(() => props.switcher);
   return (
     <BarNarrowContext.Provider value={narrow}>
-      <AppHeader ref={setBar} size={narrow() ? "sm" : "md"}>
-        <GrowClusterRow>
-          <Show when={!(narrow() && switcher())}>{props.title}</Show>
-          {switcher()}
-          <BarNavBox>{props.nav}</BarNavBox>
-        </GrowClusterRow>
-        <ClusterRow>
-          {props.beforeActions}
-          {props.actions}
-        </ClusterRow>
-      </AppHeader>
+      <BarFoldedContext.Provider
+        value={() => (narrow() ? props.beforeActions : undefined)}
+      >
+        <AppHeader ref={setBar} size={narrow() ? "sm" : "md"}>
+          <GrowClusterRow>
+            <Show when={!(narrow() && switcher())}>{props.title}</Show>
+            {switcher()}
+            <BarNavBox>{props.nav}</BarNavBox>
+          </GrowClusterRow>
+          <ClusterRow>
+            <Show when={!narrow()}>{props.beforeActions}</Show>
+            {props.actions}
+          </ClusterRow>
+        </AppHeader>
+      </BarFoldedContext.Provider>
     </BarNarrowContext.Provider>
   );
 };

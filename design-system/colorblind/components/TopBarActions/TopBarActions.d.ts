@@ -3,9 +3,11 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface TopBarActionsProps {
-  notifications?: { onAction?: ((item: NotificationItem) => void) | undefined; items: NotificationItem[]; onOpenChange?: ((open: boolean) => void) | undefined; badgeCount?: number | undefined; onMarkAllRead?: (() => void) | undefined; };
+  notifications?: { open?: boolean | undefined; onAction?: ((item: NotificationItem) => void) | undefined; items: NotificationItem[]; emptyLabel?: string | undefined; onOpenChange?: ((open: boolean) => void) | undefined; badgeCount?: number | undefined; busy?: boolean | undefined; arriving?: boolean | undefined; onMarkAllRead?: (() => void) | undefined; };
   mode: "dark" | "light";
   onModeChange: (mode: ColorMode) => void;
+  menuPages?: PageGroup;
+  currentPage?: string;
   onOpenSettings: () => void;
   user?: UserMenuUser;
   onSignIn: () => void;

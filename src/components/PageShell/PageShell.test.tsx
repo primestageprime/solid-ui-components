@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AppTopBar, PageShell } from "./index";
+import { AppTopBar, PageShell, ScrollingPageShell } from "./index";
+import { PageBodyBox, PageFillChartBox } from "../Layout";
 import { TimeChartStack } from "../TimeChartStack";
 import { TopBarActions } from "../TopBarActions";
 
@@ -28,6 +29,35 @@ describe("PageShell", () => {
     );
   });
 
+  it("draws the alerts between the controls bar and the body", () => {
+    render(() => (
+      <PageShell
+        topBar={<AppTopBar title="T" />}
+        controls={{ start: "Start" }}
+        alerts={<p>Watch out</p>}
+      >
+        {"Body"}
+      </PageShell>
+    ));
+    const alert = screen.getByText("Watch out");
+    expect(alert.previousElementSibling).toBe(screen.getByLabelText("Page controls"));
+    expect(alert.nextElementSibling?.tagName).toBe("MAIN");
+  });
+
+  it("builds each control once", () => {
+    const made = vi.fn();
+    const Start = () => {
+      made();
+      return <i>Start</i>;
+    };
+    render(() => (
+      <PageShell topBar={<AppTopBar title="T" />} controls={{ start: <Start /> }}>
+        {"Body"}
+      </PageShell>
+    ));
+    expect(made).toHaveBeenCalledTimes(1);
+  });
+
   it("tells the body it is below a sub-header only when controls are given", () => {
     const below = (controls?: { start: string }) => {
       const { container, unmount } = render(() => (
@@ -43,6 +73,34 @@ describe("PageShell", () => {
     };
     expect(below({ start: "Start" })).toBe(true);
     expect(below()).toBe(false);
+  });
+});
+
+describe("ScrollingPageShell", () => {
+  it("scrolls its body only: the bars stay, and PageShell's body never scrolls", () => {
+    const scrolls = (Shell: typeof PageShell) => {
+      const { container, unmount } = render(() => (
+        <Shell topBar={<AppTopBar title="T" />} controls={{ start: "S" }}>
+          <PageBodyBox>Body</PageBodyBox>
+        </Shell>
+      ));
+      const has = [...container.querySelectorAll(".app-main--scrolls")].map((e) => e.tagName);
+      unmount();
+      return has;
+    };
+    expect(scrolls(ScrollingPageShell)).toEqual(["MAIN"]);
+    expect(scrolls(PageShell)).toEqual([]);
+  });
+
+  it("keeps a least height for the body and for a filling chart", () => {
+    render(() => (
+      <>
+        <PageBodyBox>Body</PageBodyBox>
+        <PageFillChartBox>Chart</PageFillChartBox>
+      </>
+    ));
+    expect(screen.getByText("Body").style.minHeight).toBe("360px");
+    expect(screen.getByText("Chart").style.minHeight).toBe("320px");
   });
 });
 
@@ -72,7 +130,7 @@ describe("AppTopBar", () => {
       },
     );
 
-  const setup = (width: number, switcher?: string) => {
+  const setup = (width: number, switcher?: string, beforeActions?: string) => {
     setBarWidth(width);
     const onModeChange = vi.fn();
     const onOpenSettings = vi.fn();
@@ -80,6 +138,7 @@ describe("AppTopBar", () => {
       <AppTopBar
         title="Brand"
         switcher={switcher}
+        beforeActions={beforeActions}
         actions={
           <TopBarActions
             notifications={{ items: [] }}
@@ -123,6 +182,20 @@ describe("AppTopBar", () => {
     setup(390);
     await waitFor(() => expect(buttons()).toHaveLength(2));
     expect(screen.getByText(/Brand/)).toBeTruthy();
+  });
+
+  it("moves who else is here into the account menu when narrow", async () => {
+    setup(390, "Acme", "Sam is here");
+    await waitFor(() => expect(screen.queryByText("Sam is here")).toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+    expect(screen.getAllByText("Sam is here")).toHaveLength(1);
+  });
+
+  it("shows who else is here once, in the bar, when it is not narrow", async () => {
+    setup(820, "Acme", "Sam is here");
+    await new Promise((done) => requestAnimationFrame(done));
+    fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+    expect(screen.getAllByText(/Sam is here/)).toHaveLength(1);
   });
 
   it("keeps every part in a bar that is not narrow", async () => {

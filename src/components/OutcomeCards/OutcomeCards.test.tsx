@@ -37,6 +37,15 @@ describe("cardMoney", () => {
 });
 
 describe("OutcomeCards", () => {
+  it("keeps a lone card one column wide", () => {
+    const { container } = render(() => (
+      <OutcomeCards outcomes={[outcome("a")]} onPress={() => {}} />
+    ));
+    expect(container.firstElementChild!.getAttribute("style")).toContain(
+      "auto-fill",
+    );
+  });
+
   it("shows the last balance, the change a month, and whether the cash lasts", () => {
     render(() => (
       <OutcomeCards

@@ -1,0 +1,1 @@
+- **`UserMenu`** — a signed-in user with an empty email reads "Signed in" in the menu, not an empty line.
