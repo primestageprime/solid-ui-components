@@ -16,6 +16,7 @@
 // ============================================
 import { type Component, For, type JSX, mergeProps } from "solid-js";
 import { map } from "../../fn";
+import { corner } from "../../internal/style/corner";
 import { NumberWithUnits } from "../DataDisplay";
 import {
   ClusterRow,
@@ -30,7 +31,7 @@ import { TextLabel, TextSublabel, createText } from "../Text";
 
 const Bar = createStackedProgressBar({
   background: "transparent",
-  style: { height: "12px", "border-radius": "4px" },
+  style: { height: "12px", "border-radius": corner(4) },
 });
 const ListStack = createStack({
   gap: "sm",

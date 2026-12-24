@@ -200,6 +200,10 @@
 
 /* ---- Treatment: how surfaces are drawn (src/themes/treatment.ts, LEGACY_TREATMENT) ---- */
 :root {
+  --sui-corner-scale: 1;
+  --sui-cut-shape: initial;
+  --sui-panel-cut: initial;
+  --sui-tile-cut: initial;
   --sui-page-bg: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
   --sui-header-bg: var(--sui-bg-primary);
   --sui-header-rule: 1px;

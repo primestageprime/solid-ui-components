@@ -81,6 +81,23 @@ fix landing in either module benefits both components with no manual port.
   scoped to leaves declaring `selectable: true` — `isCheckable` /
   `uncheckableReason` behave exactly as in `BucketQueue`.
 
+## Long lists
+
+A list of more than 100 open rows draws only the rows near the visible part,
+plus one view more on each side. No prop turns this on. It works when the queue
+scrolls, when a box around it scrolls, and when the page scrolls.
+
+- `./rowWindow.ts` is pure: row heights and the visible span in, the rows to
+  draw and the gaps between them out. `./createRowWindow.ts` reads the page.
+- Rows can differ in height. A row not measured yet counts as the mean height,
+  so the scrollbar of a list with wrapped names settles as the user scrolls.
+- The first row of each group, the tab stop, the row that holds focus and
+  `scrollToKey` are drawn wherever they are.
+- Each drawn row states `aria-setsize` and `aria-posinset`.
+- **The browser's own find (Cmd+F) sees only the drawn rows**, and so does
+  print. Put a `QuickFilter` above a long list.
+- jsdom has no layout, so a test draws every row.
+
 ## What this is NOT
 
 No transfer *animation* (BucketQueue's water-fill sizing and FLIP motion have

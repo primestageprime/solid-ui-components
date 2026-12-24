@@ -44,4 +44,18 @@ describe("TabTray placement", () => {
 		const list = container.querySelector('[role="tablist"]')!;
 		expect(list.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 	});
+
+	// A theme may cut the card's bottom right corner (HUD). The open tab may stand there.
+	it.each([
+		["reaches the corner", 295, true],
+		["stops before the corner", 200, false],
+	])("bottom: the open tab %s", (_name, tabRight, marked) => {
+		const rect = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+			const right = this.classList.contains("sui-folder-tab--active") ? tabRight : 300;
+			return new DOMRect(0, 0, right, 40);
+		});
+		const { container } = mount("bottom");
+		expect(container.querySelector('[role="tabpanel"]')?.hasAttribute("data-tab-at-corner")).toBe(marked);
+		rect.mockRestore();
+	});
 });

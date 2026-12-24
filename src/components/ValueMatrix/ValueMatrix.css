@@ -41,7 +41,7 @@
    surfaces — ruled in jtf). None of them takes room, so the columns stay
    where they are. */
 .sui-value-matrix__cell--selected {
-  border-radius: 1px;
+  border-radius: calc(1px * var(--sui-corner-scale, 1));
   background: color-mix(in srgb, currentColor 14%, transparent);
   box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 14%, transparent);
   outline: 1px solid currentColor;

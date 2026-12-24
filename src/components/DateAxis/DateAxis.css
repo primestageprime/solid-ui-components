@@ -34,7 +34,7 @@
     var(--sui-bg-elevated, rgba(0, 0, 0, 0.7)) 78%,
     transparent
   );
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   font-family: var(--sui-font-family, inherit);
   white-space: nowrap;
 }
@@ -78,7 +78,7 @@
 
 .sui-date-axis::-webkit-scrollbar-thumb {
   background: var(--sui-border);
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
 }
 
 /* Track — single flex row; min-width keeps cells from collapsing when the

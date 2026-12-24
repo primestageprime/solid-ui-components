@@ -4,6 +4,7 @@
 // variants, and the frame's fill for each state. No behaviour here.
 // ============================================
 import type { JSX } from "solid-js";
+import { corner } from "../../internal/style/corner";
 import { createBox, createRow, createStack } from "../Layout";
 import type { DropState, Point } from "./liftState";
 
@@ -12,7 +13,7 @@ const FRAME = {
   "min-height": "30px",
   padding: "2px 6px 2px 10px",
   "box-sizing": "border-box",
-  "border-radius": "12px",
+  "border-radius": corner(12),
   "min-width": "0",
 } as const;
 
@@ -100,7 +101,7 @@ export const LiftCopyBox = createBox({
     position: "fixed",
     "z-index": "1100",
     "pointer-events": "none",
-    "border-radius": "12px",
+    "border-radius": corner(12),
     background: "var(--sui-bg-primary)",
     "box-shadow": "0 8px 24px rgba(0, 0, 0, 0.35)",
   },

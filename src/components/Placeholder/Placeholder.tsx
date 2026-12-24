@@ -17,6 +17,7 @@
 import type { Component } from "solid-js";
 import { CenteredStack } from "../Layout";
 import { TextSublabel } from "../Text";
+import "../../internal/style/cutCorner.css";
 import "./Placeholder.css";
 
 export type PlaceholderSize = "sm" | "md" | "lg";

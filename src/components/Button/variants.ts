@@ -10,6 +10,7 @@
 // strip the declarations entirely and surface as TS2305 downstream.
 // ============================================
 import { createButton } from "./Button";
+import { corner } from "../../internal/style/corner";
 import type { ButtonDataProps } from "./Button";
 import type { Component } from "solid-js";
 import "../../internal/style/barButton.css";
@@ -374,7 +375,7 @@ export const ColumnToggleButton: Component<ButtonDataProps> = createButton({
     "z-index": "-1",
     padding: "0",
     "border-width": "0",
-    "border-radius": `${STRIP_CARD_RADIUS - STRIP_CARD_BORDER}px`,
+    "border-radius": corner(STRIP_CARD_RADIUS - STRIP_CARD_BORDER),
     "min-width": "0",
   },
 });
@@ -395,7 +396,7 @@ export const OpenColumnToggleButton: Component<ButtonDataProps> = createButton({
     "z-index": "-1",
     padding: "0",
     "border-width": "0",
-    "border-radius": `${STRIP_CARD_RADIUS - STRIP_CARD_BORDER}px 0 0 ${STRIP_CARD_RADIUS - STRIP_CARD_BORDER}px`,
+    "border-radius": `${corner(STRIP_CARD_RADIUS - STRIP_CARD_BORDER)} 0 0 ${corner(STRIP_CARD_RADIUS - STRIP_CARD_BORDER)}`,
     "min-width": "0",
   },
 });
@@ -433,7 +434,7 @@ export const DialAddButton: Component<ButtonDataProps> = createButton({
     "font-size": "11px",
     "line-height": "1.2",
     padding: "4px 2px",
-    "border-radius": "6px",
+    "border-radius": corner(6),
     "min-width": "0",
   },
 });
@@ -491,7 +492,7 @@ export const SideCountButton: Component<ButtonDataProps> = createButton({
     padding: "0",
     "box-sizing": "border-box",
     border: `${STRIP_CARD_BORDER}px solid var(--sui-border)`,
-    "border-radius": `${STRIP_CARD_RADIUS}px`,
+    "border-radius": corner(STRIP_CARD_RADIUS),
     "font-family": "var(--sui-font-mono)",
     color: "var(--sui-text-secondary)",
   },

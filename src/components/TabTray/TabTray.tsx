@@ -34,6 +34,9 @@
 //   * The bar has no line of its own. The open tab hangs from the card
 //     (FolderTab `opens="up"`) and breaks the card's bottom border.
 //   * `bleed` does not apply: the card keeps the page padding.
+//   * A theme may cut the card's bottom right corner. When the open tab reaches
+//     that corner (a narrow window), the card keeps it whole, so no gap opens
+//     between the card and its tab.
 //
 // The bar is its own part (`TabTrayBar.tsx`), so a page can draw it without a
 // tray. TabTray draws that same part.
@@ -41,7 +44,19 @@
 // Keyboard: one tablist (lead + tabs). Arrow keys move the focus, Home/End
 // go to the ends, Enter/Space select. No motion anywhere.
 // ============================================
-import { type Component, type JSX, mergeProps, Show, splitProps } from "solid-js";
+import {
+	type Component,
+	createEffect,
+	createSignal,
+	type JSX,
+	mergeProps,
+	on,
+	onCleanup,
+	onMount,
+	Show,
+	splitProps,
+} from "solid-js";
+import { observeSize } from "../../internal/dom/observeSize";
 import { FillColumnFlush } from "../Layout";
 import { Surface } from "../Surface/Surface";
 import { activeTabColor, type TabTrayBarProps, TrayBar } from "./TabTrayBar";
@@ -76,6 +91,17 @@ const BOTTOM_TRAY_STYLE: JSX.CSSProperties = {
 	"min-height": "0",
 };
 
+/** The end of the card's bottom edge that a cut may take, px: the largest panel
+ *  cut (12px) and room for the tab's own line. */
+const CORNER_ROOM_PX = 16;
+
+/** Does the open tab reach the corner at the end of the card's bottom edge? */
+const tabAtCorner = (card: HTMLElement): boolean => {
+	const tab = card.parentElement?.querySelector('[role="tablist"] .sui-folder-tab--active');
+	const box = card.getBoundingClientRect();
+	return tab != null && box.width > 0 && tab.getBoundingClientRect().right > box.right - CORNER_ROOM_PX;
+};
+
 export interface TabTrayProps extends TabTrayBarProps {
 	/** Span the bar and the tray edge to edge inside `AppMain padded`. Top placement only. */
 	bleed?: boolean;
@@ -92,6 +118,19 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 	const [local, barProps] = splitProps(rawProps, ["bleed", "placement", "children"]);
 	const activeColor = (): string => activeTabColor(barProps);
 	const bottom = (): boolean => local.placement === "bottom";
+	const [atCorner, setAtCorner] = createSignal(false);
+	const watchCorner = (card: HTMLElement): void => {
+		const measure = (): void => void setAtCorner(tabAtCorner(card));
+		createEffect(on(() => [barProps.value, barProps.tabs, barProps.lead], measure));
+		onMount(() => {
+			onCleanup(observeSize(card, measure));
+			document.fonts?.ready.then(measure);
+			// On a phone the bar scrolls sideways, and the tab moves with it.
+			const list = card.parentElement?.querySelector('[role="tablist"]');
+			list?.addEventListener("scroll", measure, { passive: true });
+			onCleanup(() => list?.removeEventListener("scroll", measure));
+		});
+	};
 	const bar = (): JSX.Element => (
 		<TrayBar {...barProps} placement={bottom() ? "bottom" : "top"} bleed={local.bleed} />
 	);
@@ -118,6 +157,8 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 				}
 			>
 				<Surface
+					ref={watchCorner}
+					data-tab-at-corner={atCorner() ? "" : undefined}
 					role="tabpanel"
 					padding="md"
 					radius="md"

@@ -3,7 +3,7 @@
 .sui-placeholder {
   background: var(--sui-bg-elevated);
   border: 1px dashed var(--sui-border-bright);
-  border-radius: 6px;
+  border-radius: calc(6px * var(--sui-corner-scale, 1));
   padding: 8px 12px;
 }
 

@@ -16,6 +16,7 @@
 //     (Peter, 2026-12-02; priorBand.ts).
 // ============================================
 import { type Component, Index, Show } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import {
   BAND_HALF,
   BAND_RADIUS,
@@ -98,7 +99,7 @@ export const Marks: Component<MarksProps> = (props) => {
         y={props.dial.band.y}
         width={BAND_HALF * 2}
         height={props.dial.band.height}
-        rx={BAND_RADIUS}
+        {...rectCorner(BAND_RADIUS)}
       />
       <path class="sui-marked-slider__track-line" d={trackPath(props.height)} />
       <path class="sui-marked-slider__ticks" d={ticksPath(props.height)} />
@@ -112,7 +113,7 @@ export const Marks: Component<MarksProps> = (props) => {
             y={band().y}
             width={PRIOR_BAND_HALF * 2}
             height={band().height}
-            rx={PRIOR_BAND_RADIUS}
+            {...rectCorner(PRIOR_BAND_RADIUS)}
           />
         )}
       </Show>

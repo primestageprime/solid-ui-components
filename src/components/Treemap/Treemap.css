@@ -26,7 +26,7 @@
   gap: 6px;
   padding: 8px;
   border: 1px solid var(--sui-border);
-  border-radius: 4px;
+  border-radius: calc(4px * var(--sui-corner-scale, 1));
   background: var(--sui-bg-elevated);
 }
 
@@ -64,7 +64,7 @@
   min-width: 15ch;
   padding: 4px 6px;
   border: 1px solid var(--sui-border);
-  border-radius: 3px;
+  border-radius: calc(3px * var(--sui-corner-scale, 1));
   background: var(--sui-bg-deep, rgba(0, 0, 0, 0.2));
   display: flex;
   flex-direction: column;
@@ -83,7 +83,7 @@
 .sui-treemap__sidebar {
   /* `flex` is set inline (weight-driven). */
   border: 1px dashed var(--sui-border);
-  border-radius: 4px;
+  border-radius: calc(4px * var(--sui-corner-scale, 1));
   padding: 8px;
   min-width: 15ch;
   max-width: 20ch;
