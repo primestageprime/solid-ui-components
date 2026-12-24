@@ -47,6 +47,7 @@ import {
   createBox,
 } from "../Layout";
 import { IconOnlyButton } from "../Button";
+import { HeightReveal } from "../HeightReveal";
 import { createIcon } from "../Icon";
 import { createSurface } from "../Surface";
 import { TooltipIconButton } from "../TooltipIconButton";
@@ -55,6 +56,12 @@ import {
   ChartYAxisButton,
 } from "../ChartFrame/yAxisButton";
 import { ChartTitle } from "../ChartFrame/ChartTitle";
+import {
+  CONTENT_SIZED,
+  type ChartCollapse,
+  CollapseButton,
+  createContentSized,
+} from "../ChartFrame/collapse";
 import {
   DangerBody,
   EmphasisBody,
@@ -147,6 +154,12 @@ export interface StackedChartFrameProps {
    * card takes the room. Ignored without `split`.
    */
   panelControls?: boolean;
+  /**
+   * The collapse chevron after the fullscreen button. A collapsed card keeps
+   * only its header, and is as tall as that: the parent gives back the space.
+   * Full screen opens it. Ignored with `lower`.
+   */
+  collapse?: ChartCollapse;
 }
 
 /** One of the two cards. */
@@ -262,6 +275,25 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const UpperCard = createMemo(() => splitCardFor(upperShare()));
   const LowerCard = createMemo(() => splitCardFor(lowerWeight()));
 
+  // COLLAPSE: full screen wins, so a full-screen card always shows its chart.
+  const collapsible = createMemo(
+    () => !hasLower() && props.collapse !== undefined,
+  );
+  const collapsed = createMemo(
+    () => collapsible() && !fullscreen() && props.collapse?.collapsed === true,
+  );
+  const contentSized = createContentSized(collapsed, () => height() === "fill");
+  const sized = () => (contentSized() ? CONTENT_SIZED : undefined);
+  const toggleCollapsed = (): void => {
+    const next = !collapsed();
+    setFullscreen(false);
+    props.collapse?.onChange(next);
+  };
+  const setCardFullscreen = (next: boolean): void => {
+    if (next && collapsed()) props.collapse?.onChange(false);
+    setFullscreen(next);
+  };
+
   // PANEL CONTROLS: which card is full screen, and which are minimized.
   const panels = createMemo(() => split() && props.panelControls === true);
   const [full, setFull] = createSignal<StackedPanel | null>(null);
@@ -279,7 +311,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const onBoxFullscreen = (next: boolean): void => {
     if (panels()) {
       if (!next) setFull(null);
-    } else setFullscreen(next);
+    } else setCardFullscreen(next);
   };
   const upperMin = createMemo(() => isMin("upper"));
   const lowerMin = createMemo(() => isMin("lower"));
@@ -368,8 +400,14 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
                 <TooltipIconButton
                   icon={fullscreen() ? "fullscreen-exit" : "fullscreen"}
                   label={name()}
-                  onClick={() => setFullscreen(!fullscreen())}
+                  onClick={() => setCardFullscreen(!fullscreen())}
                 />
+                <Show when={collapsible()}>
+                  <CollapseButton
+                    collapsed={collapsed()}
+                    onPress={toggleCollapsed}
+                  />
+                </Show>
               </ButtonGroup>
             }
           >
@@ -405,6 +443,11 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       </ChartTitleRow>
       {lower().legend}
     </HeaderRow>
+  );
+  const upperBody = (): JSX.Element => (
+    <Dynamic component={UpperBody()} data-stacked-body="upper">
+      <GrowFillBox>{props.children}</GrowFillBox>
+    </Dynamic>
   );
   /* The two cards. Each body is a plain column filling its card: the card
      carries the weight. */
@@ -487,16 +530,21 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       component={Box()}
       fullscreen={boxFullscreen()}
       onFullscreenChange={onBoxFullscreen}
+      style={sized()}
       renderCorner={() => null}
     >
       <Show
         when={split() ? props.lower : undefined}
         fallback={
-          <Dynamic component={Card()} data-stacked-chart-frame="">
+          <Dynamic
+            component={Card()}
+            style={sized()}
+            data-stacked-chart-frame=""
+          >
             {upperHeader()}
-            <Dynamic component={UpperBody()} data-stacked-body="upper">
-              <GrowFillBox>{props.children}</GrowFillBox>
-            </Dynamic>
+            <Show when={collapsible()} fallback={upperBody()}>
+              <HeightReveal when={!collapsed()}>{upperBody()}</HeightReveal>
+            </Show>
             <Show when={props.lower}>
               {(lower) => (
                 <>

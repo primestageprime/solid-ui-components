@@ -23,11 +23,13 @@ import {
   type FixedAxisCashflowScrubChartDataProps,
   FixedAxisFramedCashflowScrubChart,
 } from "../CashflowScrubChart";
-import { cashflowFitCents } from "../CashflowScrubChart/helpers";
-import { YAxisLockDialog } from "../ChartFrame";
+import { cashflowFitCents, fmtBalanceDollars } from "../CashflowScrubChart/helpers";
+import { type ChartCollapse, YAxisLockDialog } from "../ChartFrame";
+import { minimizedSummary } from "../ScrubChart/helpers";
 import {
   StackedChartFrame,
   type StackedLower,
+  type StackedReadout,
   type StackedSplit,
   type StackedWeights,
 } from "../StackedChartFrame";
@@ -90,6 +92,9 @@ export type CashflowChartCardDataProps = Omit<
   split?: StackedSplit;
   /** The chart's and the second panel's shares of the height. Default 3 to 2. */
   weights?: StackedWeights;
+  /** The collapse chevron, for a card with no second panel. Collapsed, the header
+   *  shows the line's last balance and the dates. */
+  collapse?: ChartCollapse;
 };
 
 export type CashflowChartCardProps = CashflowChartCardOverrides &
@@ -103,12 +108,25 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
     "lower",
     "split",
     "weights",
+    "collapse",
     "zeroOnAxis",
   ]);
   // Held once: each read of the prop would build its panel again.
   const lower = createMemo(() => card.lower);
   const fitCents = createMemo(() => cashflowFitCents(chart, card.zeroOnAxis));
   const y = createCentsYAxis(fitCents, () => card.datasetId);
+  const summary = createMemo((): StackedReadout | undefined => {
+    if (card.lower !== undefined || card.collapse?.collapsed !== true) return;
+    const last = (chart.balanceLineCells ?? chart.cells).findLast(
+      (cell) => cell !== null,
+    );
+    return last
+      ? {
+          date: minimizedSummary(chart.cells),
+          value: fmtBalanceDollars(last.balanceCents),
+        }
+      : undefined;
+  });
   return (
     <>
       <StackedChartFrame
@@ -116,6 +134,8 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
         lower={lower()}
         split={card.split}
         weights={card.weights}
+        collapse={card.collapse}
+        readout={summary()}
         yAxis={{
           mode: y.axis.mode(),
           onModeChange: y.axis.setMode,
