@@ -28,7 +28,7 @@ const everyNDaysFrom = (iso: string, n: number): Fires => {
 const quarterlyOn = (n: number): Fires => (d) => d.getUTCDate() === n && d.getUTCMonth() % 3 === 0;
 
 /** A day fact a rule can read; the day panel shows each one. */
-export type FactKey = "date" | "dayOfMonth" | "weekday" | "parity";
+export type FactKey = "date" | "month" | "dayOfMonth" | "dayOfWeek" | "weekParity";
 /** One clause of an item's rule, with the day facts it reads. */
 export interface Clause { readonly text: string; readonly reads: readonly FactKey[] }
 
@@ -52,10 +52,10 @@ export interface Item {
 const BOTH: readonly ScenarioId[] = ["baseline", "hire"];
 export const ITEMS: readonly Item[] = [
   { id: "acme", name: "Acme retainer", bucket: "revenue", rule: "On the 15th of every month", clauses: [{ text: "on the 15th", reads: ["dayOfMonth"] }, { text: "of every month", reads: [] }], amountCents: 2_200_000, party: "Acme Corp", scenarios: BOTH, fires: dayOfMonth(15) },
-  { id: "globex", name: "Globex invoices", bucket: "revenue", rule: "Every Monday", clauses: [{ text: "every Monday", reads: ["weekday"] }], amountCents: 310_000, party: "Globex", scenarios: BOTH, fires: everyNDaysFrom("2027-01-04", 7) },
+  { id: "globex", name: "Globex invoices", bucket: "revenue", rule: "Every Monday", clauses: [{ text: "every Monday", reads: ["dayOfWeek"] }], amountCents: 310_000, party: "Globex", scenarios: BOTH, fires: everyNDaysFrom("2027-01-04", 7) },
   { id: "initech", name: "Initech project", bucket: "revenue", rule: "On the 28th of every month", clauses: [{ text: "on the 28th", reads: ["dayOfMonth"] }, { text: "of every month", reads: [] }], amountCents: 950_000, party: "Initech", scenarios: BOTH, fires: dayOfMonth(28) },
-  { id: "payroll", name: "Payroll", bucket: "payroll", rule: "Every other Friday", clauses: [{ text: "every other", reads: ["parity"] }, { text: "Friday", reads: ["weekday"] }], amountCents: -1_850_000, party: "Staff (6)", scenarios: BOTH, fires: everyNDaysFrom("2027-01-08", 14) },
-  { id: "hires", name: "New engineers", bucket: "payroll", rule: "Every other Friday from 2027-03-05", clauses: [{ text: "every other", reads: ["parity"] }, { text: "Friday", reads: ["weekday"] }, { text: "from 2027-03-05", reads: ["date"] }], amountCents: -900_000, party: "Staff (2)", scenarios: ["hire"], fires: (d) => d.getTime() >= Date.parse("2027-03-05T00:00:00Z") && everyNDaysFrom("2027-01-08", 14)(d), kind: { kind: "line", from: { kind: "builder option", builder: "Payroll", label: "Hire 2 engineers from Mar 5" } }, tab: "payroll" },
+  { id: "payroll", name: "Payroll", bucket: "payroll", rule: "Every other Friday", clauses: [{ text: "every other", reads: ["weekParity"] }, { text: "Friday", reads: ["dayOfWeek"] }], amountCents: -1_850_000, party: "Staff (6)", scenarios: BOTH, fires: everyNDaysFrom("2027-01-08", 14) },
+  { id: "hires", name: "New engineers", bucket: "payroll", rule: "Every other Friday from 2027-03-05", clauses: [{ text: "every other", reads: ["weekParity"] }, { text: "Friday", reads: ["dayOfWeek"] }, { text: "from 2027-03-05", reads: ["date"] }], amountCents: -900_000, party: "Staff (2)", scenarios: ["hire"], fires: (d) => d.getTime() >= Date.parse("2027-03-05T00:00:00Z") && everyNDaysFrom("2027-01-08", 14)(d), kind: { kind: "line", from: { kind: "builder option", builder: "Payroll", label: "Hire 2 engineers from Mar 5" } }, tab: "payroll" },
   { id: "rent", name: "Office rent", bucket: "overhead", rule: "On the 1st of every month", clauses: [{ text: "on the 1st", reads: ["dayOfMonth"] }, { text: "of every month", reads: [] }], amountCents: -420_000, party: "Landlord LLC", scenarios: BOTH, fires: dayOfMonth(1) },
   { id: "software", name: "Software", bucket: "overhead", rule: "On the 5th of every month", clauses: [{ text: "on the 5th", reads: ["dayOfMonth"] }, { text: "of every month", reads: [] }], amountCents: -125_000, party: "SaaS vendors", scenarios: BOTH, fires: dayOfMonth(5) },
   { id: "inv1042", name: "Initech invoice 1042", bucket: "revenue", rule: "Open receivable, due 2027-01-20", clauses: [], amountCents: 480_000, party: "Initech", scenarios: BOTH, fires: (d) => d.getTime() === Date.parse("2027-01-20T00:00:00Z"), kind: { kind: "open item" } },
