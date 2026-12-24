@@ -60,10 +60,18 @@ export interface Day {
   readonly facts: readonly DayFact[];
 }
 
-/** What an item is. The app also shows owners that are not config lines:
- *  an option resolved under its own id, and an open receivable or payable the
- *  engine adds. The prototype has only lines. */
-export type ItemKind = "line" | "option" | "open item";
+/** What an item is. Every forecast runs on lines, so a line is what every
+ *  company has. On a company moved to Compose a line can also say which entry
+ *  made it (`from`): a builder option, a plain line, or a line edit. An open
+ *  item is a receivable or payable the engine adds from actuals at fold time;
+ *  it is neither a line nor an option, and nothing in the app sets it. */
+export type Entry =
+  | { readonly kind: "builder option"; readonly builder: string; readonly label: string }
+  | { readonly kind: "plain line" }
+  | { readonly kind: "line edit"; readonly label: string };
+export type ItemKind =
+  | { readonly kind: "line"; readonly from: Entry | null }
+  | { readonly kind: "open item" };
 
 /** One row of the day's list. */
 export interface ItemRow {

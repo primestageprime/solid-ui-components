@@ -210,7 +210,7 @@ export const timeline = within(within(forecasting, "Timeline"), "Timeline", {
     // Adlai, 2026-12-24, card: "Yes, like the app".
     "every owner": says("Adlai", {
       problem: "I need to see everything that moves cash on the day, not only my config lines.",
-      today: "The day's list holds config lines, options and open receivables or payables, each marked by kind.",
+      today: "The day's list holds every line of the forecast (with the option that made it, where there is one) and every open receivable or payable, each marked by kind.",
       breaks: "The day's total counts an open invoice that the list doesn't show.",
     }),
     // Adlai, 2026-12-24, card: "Yes, open where it's set" (company constraint `links out`).
