@@ -311,7 +311,7 @@ export const ScrubChart = <C extends Cell>(
       const box = el.getBoundingClientRect();
       const width = Math.round(box.width);
       if (width > 0) {
-        setChartWidth(width);
+        setChartWidth(box.width);
         // Reported from the two measurements only — the seed is a guess.
         props.onChartWidthChange?.(width);
       }
@@ -334,7 +334,9 @@ export const ScrubChart = <C extends Cell>(
       // notifications" during a window drag. See internal/dom/observeSize.
       onCleanup(
         observeSize(el, (size) => {
-          setChartWidth(size.width);
+          // The frame's own width, not the rounded one: on a plot lock each
+          // chart must take its day pitch from the same width.
+          setChartWidth(el.getBoundingClientRect().width || size.width);
           props.onChartWidthChange?.(size.width);
           // Only in fill mode: in the numeric path the height is the caller's
           // and measuring it would be a second, contradicting source of truth.
@@ -804,6 +806,16 @@ export const ScrubChart = <C extends Cell>(
   // panning — only single clicks (here) and axis cell taps (handled by
   // DateAxis) move the selected day.
   const CHART_PAN_THRESHOLD_PX = 4;
+  /**
+   * A client x in the drawing's own units. A resize of less than a pixel is not
+   * observed, so the frame can differ from `chartWidth` by a part of a pixel,
+   * and the drawing stretches over it.
+   */
+  const xInFrameOf = (frame: HTMLElement, clientX: number): number => {
+    const rect = frame.getBoundingClientRect();
+    const x = clientX - rect.left;
+    return rect.width > 0 ? (x * chartWidth()) / rect.width : x;
+  };
   // `cellAtClientX` CLAMPS a coordinate outside the plot to the nearest cell.
   // The pan gesture and the click-to-scrub gesture both want that: a drag or a
   // click that ends past an edge still means the edge cell. The hover readout
@@ -812,8 +824,7 @@ export const ScrubChart = <C extends Cell>(
     if (!frameEl || props.cells.length === 0) return null;
     const pitch = dayPitch();
     if (pitch <= 0) return null;
-    const rect = frameEl.getBoundingClientRect();
-    const xInPlot = clientX - rect.left - plotLeft();
+    const xInPlot = xInFrameOf(frameEl, clientX) - plotLeft();
     return Math.max(
       0,
       Math.min(props.cells.length - 1, Math.floor(xInPlot / pitch)),
@@ -832,7 +843,7 @@ export const ScrubChart = <C extends Cell>(
    */
   const cellUnderClientX = (clientX: number): number | null => {
     if (!frameEl) return null;
-    const xInFrame = clientX - frameEl.getBoundingClientRect().left;
+    const xInFrame = xInFrameOf(frameEl, clientX);
     if (xInFrame < plotLeft() || xInFrame > plotRight()) return null;
     return cellAtClientX(clientX);
   };
