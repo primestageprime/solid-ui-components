@@ -28,6 +28,12 @@ export const primestage = company("PrimeStage", {
     breaks: "A new page draws the balance over time with a second chart of its own.",
     guessed: true,
   }),
+  "links out": says("Adlai", {
+    problem: "When I click something that takes me to another screen, I need to land on exactly what I clicked.",
+    today: "Every link out of a page names the screen it opens and what that screen must be able to show, also when the thing isn't saved yet. Each page settles this with its other constraints, before any layout.",
+    breaks: "An option's arrow opens its builder on today instead of the option's own start day.",
+    guessed: true,
+  }),
   // Lists of things people can add to, change or delete from.
   "list label": says("Peter", {
     problem: "When I look at a page, I need to see what each list holds.",
@@ -67,7 +73,7 @@ export const primestage = company("PrimeStage", {
 /** Company rules that any part of a page can break, for `needsOf`. A part that
  *  has nothing to do with one can't break it, so it holds there by itself. */
 export const partRules = {
-  dates: "parts", "one chart per kind": "parts", "list label": "parts", "list add": "parts", "list add place": "parts",
+  dates: "parts", "one chart per kind": "parts", "links out": "parts", "list label": "parts", "list add": "parts", "list add place": "parts",
   "list delete": "parts", "list edit": "parts", "list without hover": "parts",
 } as const satisfies Partial<Record<keyof typeof primestage.holds, "parts">>;
 
