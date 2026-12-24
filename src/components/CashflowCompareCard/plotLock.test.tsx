@@ -53,13 +53,13 @@ const drawnEnds = (root: HTMLElement): readonly [number, number] => {
   return [Math.min(...xs), Math.max(...xs)];
 };
 
+const BOX = { width: 1200, height: 300 };
 /** Gives each chart a box to measure, which jsdom does not. */
 class MeasuredBox {
   constructor(private readonly report: ResizeObserverCallback) {}
   observe(target: Element): void {
-    const contentRect = { width: 1200, height: 300 };
     this.report(
-      [{ target, contentRect } as unknown as ResizeObserverEntry],
+      [{ target, contentRect: BOX } as unknown as ResizeObserverEntry],
       this as unknown as ResizeObserver,
     );
   }
@@ -69,8 +69,16 @@ class MeasuredBox {
 /** A chart takes its measured size on the next frame. */
 const nextFrame = (): Promise<unknown> =>
   new Promise((resolve) => requestAnimationFrame(resolve));
-beforeEach(() => vi.stubGlobal("ResizeObserver", MeasuredBox));
-afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => {
+  vi.stubGlobal("ResizeObserver", MeasuredBox);
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, 0, BOX.width, BOX.height),
+  );
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe("the page's plot lock", () => {
   it.each([
