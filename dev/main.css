@@ -3511,3 +3511,13 @@ th:has(.tf-th-center) .hud-table__header-content {
 .category-mark-demo {
   padding: 16px;
 }
+
+/* ScatterChart showcase demo frame — scaffolded by npm run new:component. */
+.scatter-chart-demo {
+  padding: 16px;
+}
+
+/* ColumnChart showcase demo frame — scaffolded by npm run new:component. */
+.column-chart-demo {
+  padding: 16px;
+}

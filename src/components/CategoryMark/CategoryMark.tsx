@@ -14,6 +14,7 @@
 // the page's colour goes down first.
 // ============================================
 import { type Component, Show } from "solid-js";
+import { join, map } from "../../fn";
 import { type CategoryLook, categoryOutline } from "./outline";
 import "./CategoryMark.css";
 
@@ -37,7 +38,13 @@ const Pass: Component<{
   const corners = () => {
     const o = outline();
     return "points" in o
-      ? o.points.map(([x, y]) => `${(p.cx + x).toFixed(1)},${(p.cy + y).toFixed(1)}`).join(" ")
+      ? join(
+          " ",
+          map(
+            ([x, y]) => `${(p.cx + x).toFixed(1)},${(p.cy + y).toFixed(1)}`,
+            o.points,
+          ),
+        )
       : undefined;
   };
   const stroke = () => (p.grow === undefined ? "none" : p.fill);
@@ -55,7 +62,14 @@ const Pass: Component<{
       }
     >
       {(r) => (
-        <circle cx={p.cx} cy={p.cy} r={r()} fill={p.fill} stroke={stroke()} stroke-width={p.grow ?? 0} />
+        <circle
+          cx={p.cx}
+          cy={p.cy}
+          r={r()}
+          fill={p.fill}
+          stroke={stroke()}
+          stroke-width={p.grow ?? 0}
+        />
       )}
     </Show>
   );
@@ -105,7 +119,13 @@ export interface CategoryMarkProps {
 /** The mark beside a name, in a legend, a table cell or a tooltip. Decorative:
  *  the name next to it says which category it is. */
 export const CategoryMark: Component<CategoryMarkProps> = (p) => (
-  <svg class="sui-category-mark" width="13" height="13" viewBox="-8 -8 16 16" aria-hidden="true">
+  <svg
+    class="sui-category-mark"
+    width="13"
+    height="13"
+    viewBox="-8 -8 16 16"
+    aria-hidden="true"
+  >
     <CategoryGlyph look={p.look} cx={0} cy={0} s={5} outline={p.outline} />
   </svg>
 );

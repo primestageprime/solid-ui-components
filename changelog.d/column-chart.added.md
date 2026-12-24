@@ -1,0 +1,1 @@
+- **`StackedColumnChart`** and **`GroupedColumnChart`**: columns over ordered categories, split by the same few parts. Hover, a tap or the arrow keys read a whole category with its total.

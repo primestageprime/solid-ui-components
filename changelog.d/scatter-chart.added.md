@@ -1,0 +1,1 @@
+- **`PercentScatterChart`** and **`AmountScatterChart`**: one mark per item in its category's shape and colour, with reference lines, quarter names, a trend line and faded marks. Hover, a tap or the arrow keys read a mark, and a hidden list has the same words.
