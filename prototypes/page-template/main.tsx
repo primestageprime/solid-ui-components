@@ -13,7 +13,7 @@ import "../../src/styles/global.css";
 loadGreyTheme();
 // SUI's search for each section's need (needs.json), rerun on every build.
 const search = Object.values(import.meta.glob<Search>("./search.json", { eager: true, import: "default" }))[0];
-startPage({ search, picks: {} });
+startPage({ page: "template", search, picks: {} });
 
 const Page = () => (
   <div class="bp-page">

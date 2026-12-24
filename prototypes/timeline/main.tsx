@@ -22,6 +22,7 @@ loadGreyTheme();
 // SUI's search for each section's need (needs.json), rerun on every build.
 const search = Object.values(import.meta.glob<Search>("./search.json", { eager: true, import: "default" }))[0];
 startPage({
+  page: "timeline",
   search,
   // Parts Adlai settled: each starts in its box.
   picks: { "app header": "AppTopBar", "scenario picker": "Picker", items: COMPOSED, "item detail": COMPOSED, chart: "CashflowChartCard", "day context": "DTable", horizon: "HorizonRangePicker", "horizon (phone)": "DropdownHorizonPicker", "time range (phone)": "ShortDateRange", actions: "TopBarActions" },
