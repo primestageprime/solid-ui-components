@@ -1,1 +1,0 @@
-- `StrongShareBarList`, `QuietShareBarList` and `ShareBarColumns`: what a total is made of, as a bar for each part with its figure and share.

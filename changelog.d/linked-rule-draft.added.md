@@ -1,1 +1,0 @@
-- **`createLinkedRule`** (draft, not exported from the package): a rule beside the day it is read on, as two halves for two panels. Each clause is marked met or not next to the day's own value, and a clause and the facts it reads light each other on hover, focus and tap.

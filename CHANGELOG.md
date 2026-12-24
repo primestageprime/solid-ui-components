@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 0.307.0 — 2026-12-24
+
+### Added
+
+- `AnswerLine`: what came of the one thing a page does (busy, done or failed), for a page with no notification bell.
+- `ArticlePage`: one long text to read, with a notice over it and a link out at the end.
+- `StandaloneLink`: a link on a line of its own, with 44px to tap.
+- `CenteredPage`: a page with one short job, such as sign in or connect an account. Its title stands at one height, so it does not move when the content changes.
+- **`CashflowCompareCard` `collapse`**: a chevron that folds a card with one chart to its header, with the last balance of its line and the dates. The page holds the state (`collapsed`, `onChange`). `StackedChartFrame` takes the same prop.
+- **`src/draft/`**: SUI parts whose page is not settled yet. Its barrel is not published (no `./draft` export, never re-exported from the root or `/unstable`; `draft.test.ts` enforces it), so a release leaves out another page's unfinished parts. Page prototypes import it from source; a settled page's parts move to `src/components/` in one commit.
+- **`createLinkedRule`** (draft, not exported from the package): a rule beside the day it is read on, as two halves for two panels. Each clause is marked met or not next to the day's own value, and a clause and the facts it reads light each other on hover, focus and tap.
+- `ReportPage`, `ReportHeader`, `QuestionSection`, `AnswerText`, `Figure`, `ReportChart` and `ShortReportChart`: a report a person presents, as numbered questions with their answers.
+- `ScenarioOutcomeRow` and `GoalLine`: where each scenario ends up against one goal, to read and not to pick.
+- `StrongShareBarList`, `QuietShareBarList` and `ShareBarColumns`: what a total is made of, as a bar for each part with its figure and share.
+
 ## 0.306.0 — 2026-12-24
 
 ### Added

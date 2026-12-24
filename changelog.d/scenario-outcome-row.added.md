@@ -1,1 +1,0 @@
-- `ScenarioOutcomeRow` and `GoalLine`: where each scenario ends up against one goal, to read and not to pick.
