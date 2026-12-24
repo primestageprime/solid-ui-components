@@ -53,6 +53,15 @@ export const FORECASTS = [
   forecast("shop", "Second shop", 4, 9_000_000, -48_000),
 ] as const;
 
+/** What the others are compared with, as a card. */
+export const BASELINE_FORECAST = forecast("baseline", "Baseline", 5, 9_000_000, 4_000);
+
+/** Names that don't fit on one line of a card. The second one runs out. */
+export const LONG_NAMES = [
+  forecast("long-a", "Open the second shop in spring and hire two bakers", 6, 9_000_000, 35_000),
+  forecast("long-b", "Raise every price by a tenth and close on Mondays", 7, 9_000_000, -48_000),
+] as const;
+
 /** The same forecasts with no colour of their own, for a chart that draws them
  *  in the theme's colour. */
 const lineOf = ({ id, name, balancesCents }: SampleForecast): ForecastLine => ({
@@ -68,11 +77,7 @@ export const [BUSY, QUIET, LEAN, SHOP] = [
 ];
 
 /** What the others are compared with. */
-export const BASELINE: ForecastLine = {
-  id: "baseline",
-  name: "Baseline",
-  balancesCents: balances(9_000_000, 4_000),
-};
+export const BASELINE: ForecastLine = lineOf(BASELINE_FORECAST);
 
 /** A forecast with a P10–P90 range that starts closed and opens with time. */
 export const withRange = (line: ForecastLine): ForecastLine => ({
