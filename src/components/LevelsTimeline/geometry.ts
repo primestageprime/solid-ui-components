@@ -51,7 +51,7 @@
 import { clamp } from "../../internal/math/clamp";
 import { hCurve } from "../../internal/geometry/hCurve";
 import { linearScale } from "../Chart/scales";
-import { dayCellEnds } from "../Chart/plotLock";
+import { dayCellEnds, hoverDayOf } from "../Chart/plotLock";
 import { monthlyCells } from "../DateAxis/cells";
 import { filter, find, findIndex, join, map, sortBy, sum } from "../../fn";
 
@@ -2572,7 +2572,11 @@ export const hoverAt = (
   frame: Frame = DEFAULT_FRAME,
   pick: PickStrategy = pickNearestMonth,
 ): Hover => {
-  const at = pick(timeAtX(domain, x, frame), domain);
+  const raw = timeAtX(domain, x, frame);
+  // On a plot lock a day's x is its cell's CENTRE, so the left half of a cell
+  // is a moment on the day before. The pick gets the cell's own day, the day
+  // the lead chart reads there. Without a lock a day starts at its x.
+  const at = pick(frame.domainEnds === undefined ? raw : hoverDayOf(raw), domain);
   return { at, x: xScaleFor(domain, frame)(at), rows: levelsAt(levels, at) };
 };
 

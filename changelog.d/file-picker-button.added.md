@@ -1,0 +1,1 @@
+- **`FilePickerButton`**, **`FilesPickerButton`** and **`FilesPickerCard`**: a control that opens the file dialog, owns the hidden input and checks each file against `accept`. `FileDropZone` uses the same check, and so also takes a type such as `text/csv`.

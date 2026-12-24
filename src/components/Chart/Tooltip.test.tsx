@@ -415,3 +415,35 @@ describe("ChartTooltip — openDelay", () => {
     expect(shown()).toBe("8");
   });
 });
+
+describe("ChartTooltip — active: the caller chooses the datum", () => {
+  const chart = (active: () => { x: number; y: number } | null) =>
+    render(() => (
+      <Chart width={200} height={100} xDomain={[0, 10]} yDomain={[0, 100]} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
+        <ChartTooltip data={[]} x={(d: { x: number; y: number }) => d.x} y={(d) => d.y} active={active()}>
+          {(p) => `at ${p.x}`}
+        </ChartTooltip>
+      </Chart>
+    ));
+  it("describes the chosen datum with no pointer on the chart", () => {
+    const { container } = chart(() => ({ x: 5, y: 50 }));
+    const tip = container.querySelector<HTMLElement>(".sui-chart__tooltip");
+    expect(tip?.textContent).toBe("at 5");
+    expect(tip?.style.left).toBe("112px");
+    expect(tip?.style.top).toBe("50px");
+  });
+  it("shows nothing for null, whatever the pointer does", () => {
+    const { container } = chart(() => null);
+    expect(container.querySelector(".sui-chart__tooltip")).toBeNull();
+  });
+  it("stays inside the chart's box, above and below", () => {
+    const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetHeight");
+    Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, get: () => 60 });
+    const topAt = (y: number) =>
+      chart(() => ({ x: 5, y })).container.querySelector<HTMLElement>(".sui-chart__tooltip")?.style.top;
+    expect(topAt(100)).toBe("0px");
+    expect(topAt(50)).toBe("20px");
+    expect(topAt(0)).toBe("40px");
+    if (original) Object.defineProperty(HTMLElement.prototype, "offsetHeight", original);
+  });
+});

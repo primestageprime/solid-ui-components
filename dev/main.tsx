@@ -226,6 +226,12 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { FilePickerButtonShowcase } from "./showcases/file-picker-button";
+import { SliderBesideShowcase } from "./showcases/slider-beside";
+import { NotedCardShowcase } from "./showcases/noted-card";
+import { ColumnChartShowcase } from "./showcases/column-chart";
+import { ScatterChartShowcase } from "./showcases/scatter-chart";
+import { CategoryMarkShowcase } from "./showcases/category-mark";
 import { DatedChoiceCardsShowcase } from "./showcases/dated-choice-cards";
 import { ChoiceStacksShowcase } from "./showcases/choice-stacks";
 import { FilterBoxShowcase } from "./showcases/filter-box";
@@ -2024,6 +2030,42 @@ const items: Item[] = [
     label: "DatedChoiceCards",
     component: DatedChoiceCardsShowcase,
     tags: ["depth:5"],
+  },
+  {
+    id: "category-mark",
+    label: "CategoryMark",
+    component: CategoryMarkShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "scatter-chart",
+    label: "ScatterChart",
+    component: ScatterChartShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "column-chart",
+    label: "ColumnChart",
+    component: ColumnChartShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "noted-card",
+    label: "NotedCard",
+    component: NotedCardShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "slider-beside",
+    label: "SliderBeside",
+    component: SliderBesideShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "file-picker-button",
+    label: "FilePickerButton",
+    component: FilePickerButtonShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

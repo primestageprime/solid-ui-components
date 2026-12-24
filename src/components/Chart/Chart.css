@@ -301,7 +301,10 @@
 .sui-chart__tooltip {
   position: absolute;
   pointer-events: none;
-  background: var(--sui-surface, rgba(20, 26, 36, 0.96));
+  /* Opaque in every theme: the box covers bars, marks and axis labels, and none
+     of them may read through it. The primary ground also keeps the small text
+     of a row at 4.5:1 in the HUD theme; the elevated one gives 4.0:1. */
+  background: var(--sui-bg-primary);
   border: 1px solid var(--sui-border);
   border-radius: 4px;
   padding: 6px 8px;
@@ -456,10 +459,18 @@
   fill: var(--sui-text-secondary);
   fill-opacity: 0.12;
 }
-.sui-chart__x-span[data-tone="success"] rect { fill: var(--sui-success); }
-.sui-chart__x-span[data-tone="warning"] rect { fill: var(--sui-warning); }
-.sui-chart__x-span[data-tone="danger"] rect { fill: var(--sui-danger); }
-.sui-chart__x-span[data-tone="accent"] rect { fill: var(--sui-accent); }
+.sui-chart__x-span[data-tone="success"] rect {
+  fill: var(--sui-success);
+}
+.sui-chart__x-span[data-tone="warning"] rect {
+  fill: var(--sui-warning);
+}
+.sui-chart__x-span[data-tone="danger"] rect {
+  fill: var(--sui-danger);
+}
+.sui-chart__x-span[data-tone="accent"] rect {
+  fill: var(--sui-accent);
+}
 .sui-chart__x-span:not([data-tone]) rect {
   fill-opacity: 1;
 }

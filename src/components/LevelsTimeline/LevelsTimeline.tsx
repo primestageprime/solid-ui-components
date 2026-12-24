@@ -387,7 +387,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     measureHost();
     const stop = observeSize(host, (measured) => {
       if (measured.width > 0 && measured.height > 0) {
-        setBox(measured);
+        // Not `measured`: it is in whole pixels. A viewBox larger than the box
+        // by a part of a pixel shrinks the drawing, and each day moves.
+        measureHost();
         return;
       }
       // Not laid out yet. Look again once this frame's layout has settled
@@ -978,6 +980,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
       <svg
         class="sui-levels-timeline__canvas"
         viewBox={`0 0 ${frame().viewWidth} ${frame().viewHeight}`}
+        // The viewBox is the box's own size. A resize of less than a pixel is not
+        // observed, and it must not shrink the drawing.
+        preserveAspectRatio={box() === undefined ? undefined : "none"}
         aria-label={SVG_TITLE}
       >
         <desc>{description()}</desc>

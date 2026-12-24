@@ -1,0 +1,56 @@
+.sui-readout-plot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--sui-radius-sm, 4px);
+  outline: none;
+  /* A tap reads a mark; a swipe still scrolls the page. */
+  touch-action: manipulation;
+}
+
+.sui-readout-plot:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: 2px;
+}
+
+.sui-readout-plot__band {
+  fill: var(--sui-text-primary);
+  fill-opacity: 0.08;
+}
+
+.sui-readout-plot__ring {
+  fill: none;
+  stroke: var(--sui-text-primary);
+  stroke-width: 1.5;
+}
+
+.sui-readout-plot__rule {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1.25;
+}
+
+.sui-readout-plot__rule--dashed {
+  stroke-dasharray: 5 4;
+}
+
+.sui-readout-plot__rule--quiet {
+  stroke-width: 1;
+  stroke-opacity: 0.3;
+}
+
+.sui-readout-plot__trend {
+  stroke: var(--sui-text-primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+/* These words cross solid lines and marks, so the halo is wide enough to close
+   the gaps between the letters and between the words. */
+.sui-readout-plot__caption {
+  fill: var(--sui-text-secondary);
+  font-size: 0.7rem;
+  paint-order: stroke fill;
+  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}

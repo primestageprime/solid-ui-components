@@ -244,7 +244,8 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   // only a change in height, a weight, or whether `lower` exists does.
   const height = createMemo(() => props.height);
   const hasLower = createMemo(() => props.lower !== undefined);
-  const upperWeight = createMemo(() => (hasLower() ? props.weights[0] : 1));
+  const upperShare = createMemo(() => props.weights[0]);
+  const upperWeight = createMemo(() => (hasLower() ? upperShare() : 1));
   const lowerWeight = createMemo(() => props.weights[1]);
   const Card = createMemo(() => cardFor(height()));
   const Box = createMemo(() =>
@@ -258,7 +259,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const SplitColumn = createMemo(() => splitColumnFor(height()));
   const upperBorder = createMemo(() => props.split?.upperBorder);
   const lowerBorder = createMemo(() => props.split?.lowerBorder);
-  const UpperCard = createMemo(() => splitCardFor(props.weights[0]));
+  const UpperCard = createMemo(() => splitCardFor(upperShare()));
   const LowerCard = createMemo(() => splitCardFor(lowerWeight()));
 
   // PANEL CONTROLS: which card is full screen, and which are minimized.
@@ -283,7 +284,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
   const upperMin = createMemo(() => isMin("upper"));
   const lowerMin = createMemo(() => isMin("lower"));
   const UpperPanelCard = createMemo(() =>
-    splitCardFor(props.weights[0], upperMin() && full() === null),
+    splitCardFor(upperShare(), upperMin() && full() === null),
   );
   const LowerPanelCard = createMemo(() =>
     splitCardFor(lowerWeight(), lowerMin() && full() === null),

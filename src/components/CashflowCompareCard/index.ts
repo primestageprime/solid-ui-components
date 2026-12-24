@@ -6,6 +6,7 @@ export type {
   Charted,
   ComparedLines,
   ForecastLine,
+  LineName,
   ManyLines,
   SomeLines,
 } from "./comparedLines";

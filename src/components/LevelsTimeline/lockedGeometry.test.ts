@@ -7,6 +7,7 @@ import type { Level, Mutation, TimeDomain, Transfer } from "./geometry";
 
 const utc = (iso: string): Date => new Date(`${iso}T00:00:00.000Z`);
 const DOMAIN: TimeDomain = [utc("2026-11-06"), utc("2027-11-05")];
+const DAY = 86_400_000;
 const LEVELS: readonly Level[] = [
   {
     id: "a",
@@ -118,6 +119,41 @@ describe("LevelsTimeline geometry under a plot lock", () => {
       expect(hover.at).toBe(at);
       expect(Math.abs(hover.x - x)).toBeLessThan(0.5);
     }
+  });
+
+  // The lead chart splits the plot into equal day cells and takes the cell under
+  // the pointer. Every x across the plot must give the same day here: a date
+  // sits at its cell's CENTRE, so the left half of a cell is that day too.
+  it("picks the lead chart's day at every x of the plot, for a hover and a click", () => {
+    const { plotLeft, plotRight } = locked.frame;
+    const pitch = (plotRight - plotLeft) / days;
+    const leadDay = (x: number): number =>
+      first + Math.min(days - 1, Math.max(0, Math.floor((x - plotLeft) / pitch))) * DAY;
+    const across = Array.from({ length: 4001 }, (_, i) => plotLeft + ((plotRight - plotLeft) * i) / 4000);
+    const edges = Array.from({ length: days - 1 }, (_, i) => plotLeft + (i + 1) * pitch).flatMap((x) => [x - 0.01, x + 0.01]);
+    const wrong = [...across, ...edges, plotLeft, plotRight].filter((x) => {
+      const near = Math.abs((x - plotLeft) / pitch - Math.round((x - plotLeft) / pitch)) < 1e-6;
+      return !(near && x !== plotLeft && x !== plotRight) && hoverAt(LEVELS, DOMAIN, x, locked.frame, pickDay).at !== leadDay(x);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it("gives a coarser pick the lead chart's day, so a month starts at its first cell's left edge", () => {
+    const { plotLeft, plotRight } = locked.frame;
+    const pitch = (plotRight - plotLeft) / days;
+    const monthOf = (raw: number): number => Date.UTC(new Date(raw).getUTCFullYear(), new Date(raw).getUTCMonth(), 1);
+    const march = Date.UTC(2027, 2, 1);
+    const edge = dayCellX(march, first, days, plotLeft, plotRight) - pitch / 2;
+    expect(hoverAt(LEVELS, DOMAIN, edge + 0.01, locked.frame, monthOf).at).toBe(march);
+    expect(hoverAt(LEVELS, DOMAIN, edge - 0.01, locked.frame, monthOf).at).toBe(Date.UTC(2027, 1, 1));
+  });
+
+  it("without a lock a pick still gets the raw moment under the pointer", () => {
+    const { frame } = geometry();
+    const seen: number[] = [];
+    const x = frame.plotLeft + 123.4;
+    hoverAt(LEVELS, DOMAIN, x, frame, (raw) => { seen.push(raw); return raw; });
+    expect(seen).toEqual([timeAtX(DOMAIN, x, frame)]);
   });
 
   it("without a lock the dated axis is unchanged", () => {

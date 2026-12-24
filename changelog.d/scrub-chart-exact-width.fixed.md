@@ -1,0 +1,1 @@
+- `ScrubChart`, and so `CashflowScrubChart` and `CashflowCompareCard`, draws at the exact width of its frame, and reads the pointer in the drawing's own units. In a frame with a fraction of a pixel, the last day was up to 0.5 px from the same day on the other charts of a plot lock, and a pointer near the edge of a day could read the day beside it.

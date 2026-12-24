@@ -1,8 +1,8 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 1016 exports in 271 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 1028 exports in 277 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 333 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 336 KB.
 
 - **AccountSection** - shows panel, field, money, button; does type, select, submit. `AccountSection`
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
@@ -43,6 +43,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **CashflowChartCard** - shows chart, header, axis, money; does toggle, drag, hover. `CashflowChartCard`
 - **CashflowCompareCard** - shows chart, money; does hover. `CashflowCompareCard`
 - **CashflowScrubChart** - shows chart, axis, money; does zoom, drag, hover. `CashflowScrubChart`, `FillCashflowScrubChart`, `FramedCashflowScrubChart`, `StillCashflowScrubChart`, `FixedAxisFramedCashflowScrubChart`, `UpperFixedAxisFramedCashflowScrubChart`
+- **CategoryMark** - the same mark inside an SVG, at `cx`, `cy` and half-size `s`. `CategoryGlyph`, `CategoryMark`
 - **Cell** - Table cell primitive (`<td>` or `<th>`) with alignment, color, and weight. `Cell`, `CellTable`, `CellRow`, `KVTable`, `BorderRow`, `DataTerm`, `DataTermMuted`, `DataValue`, `DataValueHighlight`, `DataValueSuccess`, `DataValuePrimary`, `DataValueMuted`, `DataHeader`, `DataHeaderRight`, `DataHeaderCenter`
 - **CensusView** - shows table, heatmap, count; does view, select. `CensusView`
 - **ChangeRenderer** - shows diff, text; does view. `ChangeRenderer`
@@ -57,6 +58,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ClampedText** - shows text; does truncate. `ClampedText`
 - **CodeBlock** - shows code; does view. `CodeBlock`
 - **CollapsiblePanel** - shows panel; does collapse, toggle. `CollapsiblePanel`
+- **ColumnChart** - How the parts of each category compare. `GroupedColumnChart`, `StackedColumnChart`
 - **Combobox** - Unified single- and multi-combobox built on `@kobalte/core/combobox`. `Combobox`
 - **CompletionTimeline** - shows chart, bar, timeline; does hover, view. `CompletionTimeline`
 - **ConfiguredViews** - shows card, log, status; does view. `ConfiguredCard`, `ConfiguredDetail`, `ConfiguredLog`
@@ -93,6 +95,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Fab** - shows button, icon; does click. `Fab`, `AddFab`
 - **Feedback** - Absolute-positioned overlay for chart error states. `InlineChartErrorOverlay`, `InfoAlert`, `WarningAlert`, `SuccessAlert`, `DangerAlert`, `EmptyState`, `MutedEmptyState`
 - **FileDropZone** - shows field, empty; does upload, drag. `FileDropZone`, `FileDropTarget`, `CompactFileDropTarget`
+- **FilePickerButton** - A button that opens the file dialog and hands over the one file picked. `FilePickerButton`, `FilesPickerButton`, `FilesPickerCard`
 - **FilterBar** - **DEPRECATED (Adlai, 2026-12-23): use `FilterBox`**, one box for words and tags. `FilterBar`
 - **FilterBox** - shows field, chip, menu; does filter, search, multi-select. `FilterBox`
 - **FixedCard** - Depth 2, owns CSS (the fixed box and the clip fade). `FixedCard`, `ShrinkFixedCard`
@@ -154,6 +157,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **NamedPair** - shows header, badge, button; does edit, click. `NamedPair`
 - **Navigation** - Anchor link with active state, color variants, and optional badge. `NavLink`, `Link`, `NewTabLink`
 - **NavTabs** - Page tabs and panel tabs: one strip of tabs for going to pages or switching panels, folding what doesn't fi. `NavTabs`, `CompactNavTabs`, `CenteredNavTabs`
+- **NotedCard** - shows card, header; does view. `NotedCard`
 - **NotificationCenter** - shows menu, badge, count, list; does click, dismiss, navigate. `NotificationCenter`
 - **NumberPickGrid** - shows grid, number; does pick, select, hotkey. `NumberPickGrid`
 - **NumberSettingRow** - shows field, number; does type, edit, submit. `NumberSettingRow`
@@ -200,6 +204,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ResponsiveMoney** - shows money, number; does truncate, view. `ResponsiveMoney`
 - **RingChart** - shows gauge, chart, progress; does view. `RingChart`
 - **RoleDetailsDialog** - shows dialog, field; does edit, submit. `RoleDetailsDialog`
+- **ScatterChart** - Points on a scale from 0 to an amount. `AmountScatterChart`, `PercentScatterChart`
 - **ScrollRegion** - shows panel, list; does scroll. `ScrollRegion`, `ScrollRegionMd`, `ScrollRegionLg`
 - **ScrubChart** - shows chart, axis, mark, text, tooltip; does zoom, drag, hover, toggle, view. `ScrubChart`, `ScrubChartReferenceLine`, `ScrubChartBand`, `ScrubChartLabels`, `ScrubChartCrosshair`, `ScrubChartTooltip`
 - **SearchInput** - shows field, icon; does search, type, filter. `SearchInput`, `SearchField`
@@ -217,6 +222,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **SignedAreaChart** - shows chart; does hover, view. `SignedAreaChart`
 - **SignedText** - The change line under a headline figure, coloured by the change's sign: `<SignedChangeLine value={delta}>▲. `SignedChangeLine`, `SignedShare`
 - **Slider** - shows field, number; does drag, edit, type. `Slider`, `SliderField`
+- **SliderBeside** - shows panel; does drag, layout. `PercentSliderBeside`
 - **SlideReveal** - shows panel, button; does reveal, animate. `SlideReveal`
 - **SlotCard** - Single-line (header row only). `TitleStatus`, `TitleCount`, `RangeCountStatus`, `DenseStatusRow`, `DenseStatusNote`, `ChipNote`, `IdStatusRange`, `SingleLine`, `TitleMeta3`, `TitleAssetDate`, `TitleProgress`, `TitleAssetProgress`, `TitleDotsMeta`, `TitleAssetMarks`, `TitleMetaCount`, `TitleNoteMetaRemovable`, `PickCard`, `StatTile`
 - **SlotFillBar** - shows progress, bar, status; does animate. `SlotFillBar`
@@ -242,7 +248,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **TabbedSidePanel** - shows tabs, panel; does collapse, navigate, toggle. `TabbedSidePanel`, `RightDetailTabbedPanel`, `LeftNavTabbedPanel`
 - **Table** - shows table, status, date, money, number, header, count, text, field, diff, duration, chip, panel; does sort, filter, select, multi-select, view, search, scroll, bulk, truncate, toggle. `FieldTable`, `SortableFieldTable`, `TableSectionHeader`, `DateCell`, `DateTimeCell`, `MinuteDateTimeCell`, `FilterableTable`, `SectionTable`, `TableQuickFilter`, `GapCell`, `BaseTable`, `SelectableTable`, `IdCell`, `StringCell`, `LongTextCell`, `MoneyCell`, `DurationCell`, `FloatCell`, `IntCell`, `MetricValueCell`, `TagCell`, `StatusCell`, `CheckboxCell`, `DataTableContainer`, `CompactTable`, `DenseTable`, `CompactLabelTable`, `StripedTable`, `StickyTable`, `DataTable`
 - **Tabs** - shows tabs; does navigate, select. `HUDTabs`, `Tabs`, `UnderlineTabs`, `BoxedTabs`, `PillTabs`
-- **TabTray** - A sticky box that paints the tray tint of `color` (the data-driven paint bridge: the only style it sets at. `TabTray`, `SidePanel`, `TrayPinnedBox`
+- **TabTray** - A sticky box that paints the tray tint of `color` (the data-driven paint bridge: the only style it sets at. `TabTray`, `SidePanel`, `TabTrayBar`, `TrayPinnedBox`
 - **TargetBarChart** - shows chart, bar; does hover, view. `TargetBarChart`
 - **Text** - `variant="value"`. `TextValue`, `TextLabel`, `TextTitle`, `TextBody`, `TextUnits`, `TextSublabel`, `WrapSublabel`, `StepNote`, `CompactLabel`, `EndSublabel`, `NoWrapSublabel`, `NoWrapFigureSublabel`, `FlexLabel`, `EllipsizedTitle`, `NowrapBody`, `NowrapLabel`, `FadedNowrapSublabel`, `MutedBody`, `AccentBody`, `ChipLabel`, `EllipsizedChipLabel`, `EllipsizedNodeLabel`, `CountText`, `MonoValue`, `CompactMonoValue`, `MonoDump`, `MonoMeta`, `SteadyMonoValue`, `SteadyMonoMeta`, `ReservedMonoMeta`, `DangerBody`, `WarningBody`, `SuccessBody`, `HighlightBody`, `EmphasisBody`, `AccentEmphasisBody`, `NoteText`, `VerticalAxisTitle`, `DangerSublabel`, `CaptionLabel`, `EllipsizedHudCaption`, `AccentCaptionLabel`, `SuccessTag`, `InlineUnits`, `PageTitle`, `RecordTitle`, `DisplayTitleText`, `SectionTitle`, `SubsectionTitle`, `TopicTitle`, `InfoTitle`, `WarningTitle`, `SuccessTitle`, `DangerTitle`, `TextValueSuccessSm`, `TextValueDangerSm`, `TextValueHighlightSm`, `ScoreValue`, `MultiplierLabel`, `FormulaVar`, `HintText`, `EllipsisLabel`, `RowNameLabel`, `StruckRowNameLabel`, `EllipsisMonoValue`, `EllipsisMonoMeta`, `ReservedEllipsisMonoMeta`, `DashedCountText`, `DialNameLabel`, `HeadCountText`, `WrapDialNameLabel`, `AnonymousDialNameLabel`, `DialMathText`, `ReservedDialMathText`, `DialEmptyText`, `StripReadoutText`, `DialTotalText`, `DialScaleText`, `SettingLabelText`, `PrimaryEmphasisBody`, `TechnicalDetailText`, `ConnectionMessageText`, `HeadlineFigure`, `BalanceFigure`, `ChangeLine`, `TabularBody`, `RowFigureText`, `ChangedRowFigureText`, `ChangeTabText`, `HeadsGainTabText`, `HeadsLossTabText`, `StruckNameText`
 - **ThemedNumberInput** - Themed numeric field built on `@kobalte/core/number-field` with stacked increment/decrement triggers. `ThemedNumberInput`, `SmallThemedNumberInput`

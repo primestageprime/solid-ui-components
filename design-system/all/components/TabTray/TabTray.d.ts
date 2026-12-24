@@ -11,14 +11,26 @@ export interface TabTrayProps {
   value: string;
   placement?: "top" | "bottom";
   overflow?: boolean;
+  bleed?: boolean;
   lead?: readonly TabTrayTab[];
   summary?: ReactNode;
-  bleed?: boolean;
 }
 export declare const TabTray: (props: TabTrayProps) => ReactElement;
 
 export type SidePanelProps = TabTrayProps;
 export declare const SidePanel: (props: SidePanelProps) => ReactElement;
+
+export interface TabTrayBarProps {
+  tabs: { id: string; label: string; color: string }[];
+  label?: string;
+  onChange: (id: string) => void;
+  "aria-label"?: string;
+  value: string;
+  overflow?: boolean;
+  lead?: readonly TabTrayTab[];
+  summary?: ReactNode;
+}
+export declare const TabTrayBar: (props: TabTrayBarProps) => ReactElement;
 
 export interface TrayPinnedBoxProps {
   title?: string;

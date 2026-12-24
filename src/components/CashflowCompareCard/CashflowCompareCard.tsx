@@ -25,9 +25,13 @@ import { type Component, createMemo } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
-import { createPlotLock } from "../Chart/plotLock";
+import { type PlotLock, createPlotLock } from "../Chart/plotLock";
 import type { Cell } from "../DateAxis";
-import type { StackedLower } from "../StackedChartFrame";
+import type {
+  StackedLower,
+  StackedSplit,
+  StackedWeights,
+} from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
 import { DifferenceLegend, DifferenceStrip } from "./DifferenceStrip";
 import {
@@ -49,20 +53,41 @@ import { type EqualRun, equalRuns } from "./sharedRuns";
 import { type CashLevels, levelSeries, levelsOf } from "./levels";
 import { spreadOf } from "./spread";
 
+/** A panel that takes the height it needs, and the chart takes the rest. */
+type ContentPanel = Omit<StackedLower, "height"> & {
+  readonly height?: "content";
+};
+/** A panel that shares the card's height with the chart, as a second chart does. */
+type SharedPanel = Omit<StackedLower, "height"> & { readonly height: "share" };
+
 /** The one panel under the chart. */
 type LowerPanel =
   | {
-      /** A panel under the chart in the same card, such as the `OutcomeCards` that
-       *  choose the lines. It takes the height it needs, and the chart takes the
-       *  rest. Full screen shows both. */
-      lower?: Omit<StackedLower, "height">;
+      /** A panel under the chart in the same card. Full screen shows both.
+       *  - `height: "content"` (default) is for the `OutcomeCards` that choose
+       *    the lines: it takes the height it needs.
+       *  - `height: "share"` is for a second chart: the two share the height by
+       *    `weights`. */
+      lower?: ContentPanel;
       differences?: undefined;
+      split?: undefined;
+      weights?: undefined;
+    }
+  | {
+      lower: SharedPanel;
+      differences?: undefined;
+      /** Draw the panel as a second card, each card in its own border colour. */
+      split?: StackedSplit;
+      /** The chart's and the panel's shares of the height. Default 3 to 2. */
+      weights?: StackedWeights;
     }
   | {
       lower?: undefined;
       /** A bar under the chart for each day's difference, on the chart's days. The
        *  pointer on either one reads the day on both. */
       differences?: DayDifferences;
+      split?: undefined;
+      weights?: undefined;
     };
 
 export type CashflowCompareCardProps = ChartedForecasts & Charted & LowerPanel;
@@ -84,6 +109,12 @@ interface ChartedForecasts extends CashLevels {
   /** The scenario to light, such as the one whose card is under the pointer
    *  (`OutcomeCards`' `onHover`). One that is not drawn changes nothing. */
   litId?: string | null;
+  /** The page's one time scale, for a chart in another card on the same days: a
+   *  day sits at the same x on both, and a pointer on one marks the day on the
+   *  other. Without it the card keeps its own. Give the same lock for as long as
+   *  the card is on the page. When every chart on it is in this card, make it
+   *  with `createPlotLock({ fullScreen: "together" })`. */
+  plotLock?: PlotLock;
   /** The scenario whose name the reader points at, and null on leaving it. Pass
    *  it to `OutcomeCards`' `litId`, to light that scenario's card. */
   onLit?: (id: string | null) => void;
@@ -106,7 +137,9 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   props,
 ) => {
   const compared = createMemo(() => comparedWith(props));
-  const drawn = createMemo(() => drawComparison(compared(), props.baseline));
+  const drawn = createMemo(() =>
+    drawComparison(compared(), props.baseline, props.awaited),
+  );
   // The chart's own line on each day, and null where it has no balance.
   const mainCells = createMemo(() => {
     const { line } = drawn().main;
@@ -151,7 +184,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
     ),
   );
   // Both panels are in one card, so they open full screen together.
-  const lock = createPlotLock({ fullScreen: "together" });
+  const lock = props.plotLock ?? createPlotLock({ fullScreen: "together" });
   const hasDifferences = createMemo(() => props.differences !== undefined);
   const differences = () => props.differences?.days ?? [];
   const lower = createMemo((): StackedLower | undefined => {
@@ -172,11 +205,13 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       };
     // Read once: each read of the prop builds the panel again.
     const panel = props.lower;
-    return panel && { ...panel, height: "content" };
+    return panel && { ...panel, height: panel.height ?? "content" };
   });
   return (
     <ChartWithoutFilmstrip
       lower={lower()}
+      split={props.split}
+      weights={props.weights}
       plotLock={lock}
       subject={drawn().subject}
       datasetId={drawn().key}
@@ -212,6 +247,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
           rows={props.dayRows ?? NO_ROWS}
           under={hasDifferences() ? "card" : "chart"}
           names={names}
+          awaiting={props.awaited !== undefined}
         />
       )}
     />

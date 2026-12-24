@@ -3506,3 +3506,72 @@ th:has(.tf-th-center) .hud-table__header-content {
   min-height: 0;
   overflow: auto;
 }
+
+/* CategoryMark showcase demo frame — scaffolded by npm run new:component. */
+.category-mark-demo {
+  padding: 16px;
+}
+
+/* ScatterChart showcase demo frame — scaffolded by npm run new:component. */
+.scatter-chart-demo {
+  padding: 16px;
+}
+
+/* ColumnChart showcase demo frame — scaffolded by npm run new:component. */
+.column-chart-demo {
+  padding: 16px;
+}
+
+/* NotedCard showcase demo frame — scaffolded by npm run new:component. */
+.noted-card-demo {
+  padding: 16px;
+}
+
+/* SliderBeside showcase demo frame — scaffolded by npm run new:component. */
+.slider-beside-demo {
+  padding: 16px;
+}
+
+/* FilePickerButton showcase demo frame — scaffolded by npm run new:component. */
+.file-picker-button-demo {
+  padding: 16px;
+}
+
+/* ── Small windows (a Claude page, a phone) ─────────────────
+   The frozen head is about 750px tall. In a shorter window it left the list
+   no height at all, so the whole sidebar scrolls there instead. */
+
+@media (max-height: 1000px) {
+  .showcase__sidebar {
+    overflow-y: auto;
+  }
+
+  .showcase__sidebar-list {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* On a phone the sidebar sits above the component, not beside it, and the tag
+   filters go: finding by name is enough there. */
+@media (max-width: 700px) {
+  .showcase {
+    flex-direction: column;
+  }
+
+  .showcase__sidebar {
+    width: 100%;
+    height: 40vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--sui-border);
+  }
+
+  .showcase__tags {
+    display: none;
+  }
+
+  .showcase__content {
+    --showcase-pad: 16px;
+    min-height: 0;
+  }
+}
