@@ -32,6 +32,7 @@ import {
   tableContainerStyle,
 } from "./types";
 import { warnBareDateAccessor } from "./bareAccessorWarning";
+import { SortButton } from "./SortButton";
 import "./Table.css";
 import "../../internal/style/dropTarget.css";
 import "../../internal/style/rowDelete.css";
@@ -69,23 +70,6 @@ function computeColumnGroups<T>(columns: TableColumn<T>[]): GroupSpan[] | null {
     }
   }
   return spans;
-}
-
-/** Sort indicator arrows shared between single-row and grouped headers */
-function sortIndicator(
-  columnId: string,
-  sortCol: string | null,
-  sortDir: SortDirection,
-) {
-  return (
-    <span class="hud-table__sort-indicator">
-      <Show when={sortCol === columnId && sortDir === "asc"}>▲</Show>
-      <Show when={sortCol === columnId && sortDir === "desc"}>▼</Show>
-      <Show when={sortCol !== columnId}>
-        <span class="hud-table__sort-placeholder">⇅</span>
-      </Show>
-    </span>
-  );
 }
 
 /**
@@ -293,9 +277,12 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
       onClick={() => handleSort(column.id)}
     >
       <span class="hud-table__header-content">
-        {column.header}
-        <Show when={column.sortable}>
-          {sortIndicator(column.id, sortColumn(), sortDirection())}
+        <Show when={column.sortable} fallback={column.header}>
+          <SortButton
+            direction={sortColumn() === column.id ? sortDirection() : null}
+          >
+            {column.header}
+          </SortButton>
         </Show>
         <Show when={holdsAction(column)}>{headerAction()}</Show>
       </span>

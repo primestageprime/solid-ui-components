@@ -265,6 +265,7 @@ import { PhoneBuilderPageShowcase } from "./showcases/phone-builder-page";
 import { FolderTabShowcase } from "./showcases/folder-tab";
 import { FoldingSegmentedControlShowcase } from "./showcases/folding-segmented-control";
 import { StackedChartFrameShowcase } from "./showcases/stacked-chart-frame";
+import { TabbedCardShowcase } from "./showcases/tabbed-card";
 import { SubHeaderShowcase } from "./showcases/sub-header";
 import { BreakdownRowShowcase } from "./showcases/breakdown-row";
 import { RangedSparklineShowcase } from "./showcases/ranged-sparkline";
@@ -1782,6 +1783,12 @@ const items: Item[] = [
     id: "sub-header",
     label: "SubHeader",
     component: SubHeaderShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tabbed-card",
+    label: "TabbedCard",
+    component: TabbedCardShowcase,
     tags: ["depth:2"],
   },
   {

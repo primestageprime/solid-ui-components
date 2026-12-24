@@ -43,116 +43,41 @@
   z-index: 1;
 }
 
-.sui-checkbox__box {
-  display: block;
-  box-sizing: border-box;
-  border: 1.5px solid var(--sui-border);
-  border-radius: 4px;
-  background: transparent;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-  position: relative;
-}
-
-/* Checkmark — drawn with a rotated border, revealed when checked. */
-.sui-checkbox__box::after {
-  content: "";
-  position: absolute;
-  opacity: 0;
-  border: solid var(--sui-bg-deep, #001018);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-  transition: opacity 0.15s ease;
-}
-
-/* Sizes */
+/* The box, its mark, its states, its focus ring and its tap area are the shared
+   ones (internal/style/checkBox.css). Here: the sizes and the colours. */
 .sui-checkbox--sm .sui-checkbox__box {
+  --check-w: 4px;
+  --check-h: 8px;
   width: 14px;
   height: 14px;
-}
-.sui-checkbox--sm .sui-checkbox__box::after {
-  left: 4px;
-  top: 1px;
-  width: 4px;
-  height: 8px;
 }
 
 .sui-checkbox--md .sui-checkbox__box {
   width: 18px;
   height: 18px;
 }
-.sui-checkbox--md .sui-checkbox__box::after {
-  left: 5px;
-  top: 1px;
-  width: 5px;
-  height: 10px;
-}
 
 .sui-checkbox--lg .sui-checkbox__box {
+  --check-w: 6px;
+  --check-h: 12px;
   width: 24px;
   height: 24px;
 }
-.sui-checkbox--lg .sui-checkbox__box::after {
-  left: 7px;
-  top: 2px;
-  width: 6px;
-  height: 12px;
+
+.sui-checkbox--primary {
+  --check-fill: var(--sui-primary, var(--sui-accent));
+}
+.sui-checkbox--success {
+  --check-fill: var(--sui-success);
+}
+.sui-checkbox--danger {
+  --check-fill: var(--sui-danger);
 }
 
-/* Checked state — accent fill + revealed checkmark. */
-.sui-checkbox__input:checked + .sui-checkbox__box {
-  background: var(--sui-accent);
-  border-color: var(--sui-accent);
-}
-
-.sui-checkbox__input:checked + .sui-checkbox__box::after {
-  opacity: 1;
-}
-
-/* Color variants — override the checked accent. */
-.sui-checkbox--primary .sui-checkbox__input:checked + .sui-checkbox__box {
-  background: var(--sui-primary, var(--sui-accent));
-  border-color: var(--sui-primary, var(--sui-accent));
-}
-.sui-checkbox--success .sui-checkbox__input:checked + .sui-checkbox__box {
-  background: var(--sui-success);
-  border-color: var(--sui-success);
-}
-.sui-checkbox--danger .sui-checkbox__input:checked + .sui-checkbox__box {
-  background: var(--sui-danger);
-  border-color: var(--sui-danger);
-}
-
-/* Focus state */
-.sui-checkbox__input:focus-visible + .sui-checkbox__box {
-  outline: 2px solid var(--sui-accent);
-  outline-offset: 2px;
-}
-
-/* Disabled state */
-.sui-checkbox:has(.sui-checkbox__input:disabled) {
+.sui-checkbox__input:disabled,
+.sui-checkbox:has(.sui-checkbox__input:disabled) .sui-checkbox__label {
   cursor: not-allowed;
+}
+.sui-checkbox:has(.sui-checkbox__input:disabled) .sui-checkbox__label {
   opacity: 0.5;
-}
-.sui-checkbox:has(.sui-checkbox__input:disabled) .sui-checkbox__label,
-.sui-checkbox__input:disabled + .sui-checkbox__box {
-  cursor: not-allowed;
-}
-
-/* Indeterminate state — accent fill + centered dash (aggregate checkboxes
-   over a partial selection, e.g. a table's select-all header). */
-.sui-checkbox__input:indeterminate + .sui-checkbox__box {
-  background: var(--sui-accent);
-  border-color: var(--sui-accent);
-}
-.sui-checkbox__input:indeterminate + .sui-checkbox__box::after {
-  opacity: 1;
-  border: none;
-  background: var(--sui-bg-deep, #001018);
-  transform: none;
-  left: 25%;
-  width: 50%;
-  top: calc(50% - 1px);
-  height: 2px;
 }

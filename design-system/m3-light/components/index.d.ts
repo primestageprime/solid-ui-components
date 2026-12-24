@@ -967,6 +967,9 @@ export declare const TextSublabel: (props: TextSublabelProps) => ReactElement;
 export type WrapSublabelProps = TextValueProps;
 export declare const WrapSublabel: (props: WrapSublabelProps) => ReactElement;
 
+export type StepNoteProps = TextValueProps;
+export declare const StepNote: (props: StepNoteProps) => ReactElement;
+
 export type CompactLabelProps = TextValueProps;
 export declare const CompactLabel: (props: CompactLabelProps) => ReactElement;
 
@@ -4615,6 +4618,13 @@ export declare const BoxedTabs: (props: BoxedTabsProps) => ReactElement;
 
 export type PillTabsProps = HUDTabsProps;
 export declare const PillTabs: (props: PillTabsProps) => ReactElement;
+
+export interface TabbedCardProps {
+  lead?: ReactNode;
+  tabs?: ReactNode;
+  children: ReactNode;
+}
+export declare const TabbedCard: (props: TabbedCardProps) => ReactElement;
 
 export interface TabbedSidePanelProps {
   side?: "right" | "left";

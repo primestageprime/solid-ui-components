@@ -21,6 +21,15 @@ export const WrapSublabel = createText({
   style: { "white-space": "normal", "overflow-wrap": "anywhere" },
 });
 
+/** The note under a step's header and above its content ("12 of 14 checked"):
+ *  a sublabel on a line of its own, with a 12px gap that keeps it off the
+ *  header. */
+export const StepNote = createText({
+  variant: "sublabel",
+  as: "div",
+  style: { "padding-top": "var(--sui-space-3)" },
+});
+
 /** A row name in a dense list (CompactBucketQueue): the label colour at
  *  12px, weight 500, on a 16px line. TextLabel is 16px bold, too big for a
  *  narrow pane. For a muted row, use TextSublabel (12px, muted). */
