@@ -38,6 +38,7 @@ match, and read no further than the row you need.
 | You say | What runs |
 |---|---|
 | design a page; change a page's layout or components; prototype this screen | the `sui-page-design` skill |
+| design one component; redesign or nitpick an existing one | the `sui-component-design` skill |
 | turn this sketch into a bench; mock up X in SUI on a bench | the `sui-composer` agent — it makes its own bench |
 | give me a bench; list benches; remove a bench | `/workshop` (`npm run new:bench -- <slug>` is the one-liner for a new one) |
 | which component should this region use? | `/design-options` |
