@@ -50,15 +50,13 @@ export interface StackSort<Id extends string> {
   readonly onPick: (id: Id) => void;
 }
 
-export interface ChoiceStacksProps<SortId extends string = string> {
+/** What the frame around the cards takes (ChoicePanel). */
+export interface ChoicePanelData<SortId extends string> {
   /** What the cards are, at the top left: "Options". */
   label: string;
   /** What a reader can do with them, at the right end of the same line. */
   hint: string;
-  /** All the groups, in the order to show them. Keep a group whose choices are
-   *  all filtered out: it isn't drawn, but it stays open if it is the open one. */
-  groups: readonly ChoiceStackGroup[];
-  /** How many choices a card shows. A group with more is a stack. */
+  /** How many choices a card shows. */
   cardSize: StackCardSize;
   /** Lets the reader change it, in the bar, right of the sort. */
   onCardSize?: (size: StackCardSize) => void;
@@ -72,4 +70,12 @@ export interface ChoiceStacksProps<SortId extends string = string> {
   /** The cards scroll back to the top when this changes. Make it from what the
    *  reader filters and sorts by. */
   topKey: string;
+}
+
+export interface ChoiceStacksProps<SortId extends string = string>
+  extends ChoicePanelData<SortId> {
+  /** All the groups, in the order to show them. Keep a group whose choices are
+   *  all filtered out: it isn't drawn, but it stays open if it is the open one.
+   *  A group with more choices than `cardSize` is a stack. */
+  groups: readonly ChoiceStackGroup[];
 }
