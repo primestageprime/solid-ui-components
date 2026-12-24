@@ -1,0 +1,1 @@
+- `CashflowCompareCard` can share its height with a second chart: `lower` takes `height: "share"`, with optional `weights` and `split`, as `StackedChartFrame` does. A panel without `height` still takes the height it needs. `CashflowChartCard` takes `split` and `weights` too.

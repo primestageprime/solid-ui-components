@@ -1,4 +1,5 @@
-// The Cash Flow card with a chart in another card, on the same days.
+// The Cash Flow card with another chart of the page on its days: in a card of
+// its own, and as a second panel that shares the card's height.
 import type { Component } from "solid-js";
 import { createPlotLock } from "../../src/components/Chart/plotLock";
 import { CashflowCompareCard } from "../../src/components/CashflowCompareCard";
@@ -41,6 +42,42 @@ export const SharedTimeScale: Component = () => {
             plotLock={lock}
           />
         </FillCardSurface>
+      </div>
+    </div>
+  );
+};
+
+export const SharedHeight: Component = () => {
+  const lock = createPlotLock({ fullScreen: "together" });
+  return (
+    <div class="example-group">
+      <SectionTitle>With a second chart in the card</SectionTitle>
+      <MutedBody>
+        The two charts share the height, here in equal parts. Full screen shows
+        both.
+      </MutedBody>
+      <div class="cashflow-compare-card-demo" data-demo="shared-height">
+        <CashflowCompareCard
+          days={DAYS}
+          shown={SHOWN}
+          baseline={BASELINE}
+          floorCents={FLOOR_CENTS}
+          plotLock={lock}
+          split={{ lowerBorder: "var(--sui-accent)" }}
+          weights={[1, 1]}
+          lower={{
+            title: "Pay levels",
+            height: "share",
+            body: (
+              <LevelsTimeline
+                levels={LEVELS}
+                mutations={[]}
+                domain={[FIRST, LAST]}
+                plotLock={lock}
+              />
+            ),
+          }}
+        />
       </div>
     </div>
   );
