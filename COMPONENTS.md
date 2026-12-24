@@ -3438,3 +3438,6 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## FilePickerButton
 - **FilePickerButton**, **FilesPickerButton**, **FilesPickerCard** — Composite (Depth 2), zero CSS. A control that opens the system's file dialog and owns the hidden input. One file: `onFile(file)`. One or more: `onFiles(files)`, a list that is never empty (`PickedFiles`). `FilesPickerCard` is the same pick from an `InteractiveCard` with a `note`. Common props: `accept` (dotted extensions and types), `label`, `busyLabel`, `busy?`, `onRefused(reason)`; the buttons also take `disabled?`. A file outside `accept` refuses the whole pick, and `reason` is a sentence for the user. The same file can be picked again. The width is held for both words.
   Use for: "Choose a file" where nothing is dropped. For a drop target use `FileDropZone`.
+
+## CenteredPage
+- **CenteredPage** — Composite (Depth 2). A page with one short job and no app bar: sign in, accept an invite, connect an account. `title`, an optional `sentence`, then the content, in one 440px column. The title stands at one height, so it does not move when the content changes. `<CenteredPage title="Connect QuickBooks" sentence="…">…</CenteredPage>`.
