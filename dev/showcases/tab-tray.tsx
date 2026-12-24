@@ -4,6 +4,7 @@
 import { type Component, createSignal } from "solid-js";
 import {
 	TabTray,
+	TabTrayBar,
 	type TabTrayTab,
 	TrayPinnedBox,
 } from "../../src/components/TabTray";
@@ -59,6 +60,21 @@ export const TabTrayShowcase: Component = () => {
 						<TextBody>The tray fills the remaining height.</TextBody>
 					</TabTray>
 				</div>
+			</div>
+			<div class="example-group">
+				<SectionTitle>TabTrayBar</SectionTitle>
+				<MutedBody>
+					The bottom bar by itself, for a page whose body is not one tray card.
+					Its tabs stand where the tabs of a `placement="bottom"` TabTray stand.
+				</MutedBody>
+				<TabTrayBar
+					aria-label="Builder, bar only"
+					lead={lead}
+					label="Builders"
+					tabs={builders}
+					value={value()}
+					onChange={setValue}
+				/>
 			</div>
 		</div>
 	);
