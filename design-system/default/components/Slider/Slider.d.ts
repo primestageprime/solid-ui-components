@@ -27,6 +27,6 @@ export interface SliderFieldProps {
   onCommit: (text: string) => void;
   disabled?: boolean;
   tone?: "warning";
-  size?: "lg" | "total";
+  size?: "total" | "lg";
 }
 export declare const SliderField: (props: SliderFieldProps) => ReactElement;

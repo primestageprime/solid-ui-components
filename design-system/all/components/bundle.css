@@ -9830,6 +9830,215 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   fill-opacity: 0.14;
   stroke: none;
 }
+/* ============================================
+   Markdown Component — Structural
+   ============================================ */
+.sui-markdown {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sui-text-primary, inherit);
+  max-width: 80ch;
+}
+
+.sui-markdown h1,
+.sui-markdown h2,
+.sui-markdown h3 {
+  color: var(--sui-text-primary, inherit);
+  margin: 0.8em 0 0.4em 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sui-markdown h1 {
+  font-size: 1.5em;
+}
+.sui-markdown h2 {
+  font-size: 1.25em;
+}
+.sui-markdown h3 {
+  font-size: 1.1em;
+}
+
+.sui-markdown p {
+  margin: 0 0 0.8em 0;
+}
+
+.sui-markdown ul {
+  margin: 0 0 0.8em 0;
+  padding-left: 1.4em;
+}
+
+.sui-markdown li {
+  margin: 0.15em 0;
+}
+
+.sui-markdown code {
+  font-family: var(
+    --sui-font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace
+  );
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--sui-bg-elevated);
+  color: var(--sui-text-primary, inherit);
+}
+
+.sui-markdown strong {
+  font-weight: 700;
+}
+.sui-markdown em {
+  font-style: italic;
+}
+
+/* ============================================
+   MarkdownEditor — Composed
+   ============================================ */
+/* Layout composed via the Grid primitive (layout-purity): the 50/50 editor
+   split → <Grid columns="1fr 1fr" gap="md"> (gap 12=md exact). Only the
+   non-geometry sizing (width/min-height) stays here. The __preview keeps its
+   own overflow-y:auto (the preview panel's own content scroll). */
+.sui-markdown-editor {
+  width: 100%;
+  min-height: 200px;
+}
+
+.sui-markdown-editor__textarea {
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid var(--sui-border);
+  border-radius: 4px;
+  background: var(--sui-bg-deep, rgba(0, 0, 0, 0.4));
+  color: var(--sui-text-primary, inherit);
+  font-family: var(
+    --sui-font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace
+  );
+  font-size: 13px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.sui-markdown-editor__textarea:focus {
+  outline: none;
+  border-color: var(--sui-accent);
+}
+
+.sui-markdown-editor__preview {
+  padding: 10px 12px;
+  border: 1px solid var(--sui-border);
+  border-radius: 4px;
+  background: var(--sui-bg-deep, rgba(0, 0, 0, 0.2));
+  overflow-y: auto;
+}
+
+/* ============================================
+   Links, images, tables, fenced code, strikethrough
+   ============================================ */
+.sui-markdown a {
+  color: var(--sui-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sui-markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 0.8em 0;
+  border: 1px solid var(--sui-border);
+  border-radius: 4px;
+}
+
+.sui-markdown table {
+  border-collapse: collapse;
+  margin: 0 0 0.8em 0;
+  font-size: 0.95em;
+}
+
+.sui-markdown th,
+.sui-markdown td {
+  border: 1px solid var(--sui-border);
+  padding: 3px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sui-markdown th {
+  font-weight: 600;
+  background: var(--sui-bg-elevated);
+}
+
+.sui-markdown [data-align="center"] {
+  text-align: center;
+}
+.sui-markdown [data-align="right"] {
+  text-align: right;
+}
+
+.sui-markdown pre {
+  margin: 0 0 0.8em 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--sui-bg-elevated);
+}
+
+.sui-markdown pre code {
+  padding: 0;
+  background: none;
+  white-space: pre;
+}
+
+.sui-markdown del {
+  text-decoration: line-through;
+  color: var(--sui-text-secondary, inherit);
+}
+/* Link — the unpadded accent anchor for inline CTAs.
+ *
+ * The type scale is deliberate, not incidental. `Link` previously declared only
+ * colour/decoration/cursor and appears in NO theme, so it rendered at whatever
+ * font-size it happened to inherit — the document's 16px in practice. That made
+ * an inline link LARGER than the 0.875rem title above it wherever it sat in a
+ * dense component (caught in NotificationCenter, 2026-07-27), and made it
+ * silently disagree with a sibling `TextButton` rendering the same affordance.
+ *
+ * 13px/500 matches `.sui-btn` in themes/_baseline.css on purpose: a text button
+ * and an inline link are alternate renderings of the SAME inline action — one
+ * navigates, one calls back — and a component that picks between them by
+ * `href` presence must not change size as a result. Pair them freely. */
+.link {
+  color: var(--sui-accent);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* On its own line: as wide as its words, and tall enough to tap. */
+.link--standalone {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+}
+
+@media (pointer: coarse) {
+  .link--standalone {
+    min-height: var(--sui-touch-target, 44px);
+  }
+}
 .sui-whole-date {
   white-space: nowrap;
 }
@@ -20906,30 +21115,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke: none;
   font-size: 8px;
 }
-/* Link — the unpadded accent anchor for inline CTAs.
- *
- * The type scale is deliberate, not incidental. `Link` previously declared only
- * colour/decoration/cursor and appears in NO theme, so it rendered at whatever
- * font-size it happened to inherit — the document's 16px in practice. That made
- * an inline link LARGER than the 0.875rem title above it wherever it sat in a
- * dense component (caught in NotificationCenter, 2026-07-27), and made it
- * silently disagree with a sibling `TextButton` rendering the same affordance.
- *
- * 13px/500 matches `.sui-btn` in themes/_baseline.css on purpose: a text button
- * and an inline link are alternate renderings of the SAME inline action — one
- * navigates, one calls back — and a component that picks between them by
- * `href` presence must not change size as a result. Pair them freely. */
-.link {
-  color: var(--sui-accent);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
 /* RedactedRow — the hatched well only. Alignment comes from the composed
    ClusterRow (layout purity); the stripes are two theme tokens so every
    theme, light or dark, draws its own. */
@@ -20946,178 +21131,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     var(--sui-bg-tertiary) 0 8px,
     var(--sui-bg-secondary) 8px 16px
   );
-}
-/* ============================================
-   Markdown Component — Structural
-   ============================================ */
-.sui-markdown {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--sui-text-primary, inherit);
-  max-width: 80ch;
-}
-
-.sui-markdown h1,
-.sui-markdown h2,
-.sui-markdown h3 {
-  color: var(--sui-text-primary, inherit);
-  margin: 0.8em 0 0.4em 0;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.sui-markdown h1 {
-  font-size: 1.5em;
-}
-.sui-markdown h2 {
-  font-size: 1.25em;
-}
-.sui-markdown h3 {
-  font-size: 1.1em;
-}
-
-.sui-markdown p {
-  margin: 0 0 0.8em 0;
-}
-
-.sui-markdown ul {
-  margin: 0 0 0.8em 0;
-  padding-left: 1.4em;
-}
-
-.sui-markdown li {
-  margin: 0.15em 0;
-}
-
-.sui-markdown code {
-  font-family: var(
-    --sui-font-mono,
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace
-  );
-  font-size: 0.9em;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: var(--sui-bg-elevated);
-  color: var(--sui-text-primary, inherit);
-}
-
-.sui-markdown strong {
-  font-weight: 700;
-}
-.sui-markdown em {
-  font-style: italic;
-}
-
-/* ============================================
-   MarkdownEditor — Composed
-   ============================================ */
-/* Layout composed via the Grid primitive (layout-purity): the 50/50 editor
-   split → <Grid columns="1fr 1fr" gap="md"> (gap 12=md exact). Only the
-   non-geometry sizing (width/min-height) stays here. The __preview keeps its
-   own overflow-y:auto (the preview panel's own content scroll). */
-.sui-markdown-editor {
-  width: 100%;
-  min-height: 200px;
-}
-
-.sui-markdown-editor__textarea {
-  width: 100%;
-  min-height: 200px;
-  resize: vertical;
-  padding: 10px 12px;
-  border: 1px solid var(--sui-border);
-  border-radius: 4px;
-  background: var(--sui-bg-deep, rgba(0, 0, 0, 0.4));
-  color: var(--sui-text-primary, inherit);
-  font-family: var(
-    --sui-font-mono,
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace
-  );
-  font-size: 13px;
-  line-height: 1.5;
-  box-sizing: border-box;
-}
-
-.sui-markdown-editor__textarea:focus {
-  outline: none;
-  border-color: var(--sui-accent);
-}
-
-.sui-markdown-editor__preview {
-  padding: 10px 12px;
-  border: 1px solid var(--sui-border);
-  border-radius: 4px;
-  background: var(--sui-bg-deep, rgba(0, 0, 0, 0.2));
-  overflow-y: auto;
-}
-
-/* ============================================
-   Links, images, tables, fenced code, strikethrough
-   ============================================ */
-.sui-markdown a {
-  color: var(--sui-accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.sui-markdown img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 0 0.8em 0;
-  border: 1px solid var(--sui-border);
-  border-radius: 4px;
-}
-
-.sui-markdown table {
-  border-collapse: collapse;
-  margin: 0 0 0.8em 0;
-  font-size: 0.95em;
-}
-
-.sui-markdown th,
-.sui-markdown td {
-  border: 1px solid var(--sui-border);
-  padding: 3px 8px;
-  text-align: left;
-  vertical-align: top;
-}
-
-.sui-markdown th {
-  font-weight: 600;
-  background: var(--sui-bg-elevated);
-}
-
-.sui-markdown [data-align="center"] {
-  text-align: center;
-}
-.sui-markdown [data-align="right"] {
-  text-align: right;
-}
-
-.sui-markdown pre {
-  margin: 0 0 0.8em 0;
-  padding: 8px 10px;
-  overflow-x: auto;
-  border-radius: 4px;
-  background: var(--sui-bg-elevated);
-}
-
-.sui-markdown pre code {
-  padding: 0;
-  background: none;
-  white-space: pre;
-}
-
-.sui-markdown del {
-  text-decoration: line-through;
-  color: var(--sui-text-secondary, inherit);
 }
 /* ============================================
    MetricCard — Atomic Primitive (Depth 1)

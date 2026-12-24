@@ -14,5 +14,6 @@ export interface StackedChartFrameProps {
   yAxis?: ChartYAxisControl;
   lower?: StackedLower;
   panelControls?: boolean;
+  collapse?: ChartCollapse;
 }
 export declare const StackedChartFrame: (props: StackedChartFrameProps) => ReactElement;

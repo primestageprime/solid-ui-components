@@ -3727,6 +3727,9 @@ export declare const Link: (props: LinkProps) => ReactElement;
 export type NewTabLinkProps = NestedListProps;
 export declare const NewTabLink: (props: NewTabLinkProps) => ReactElement;
 
+export type StandaloneLinkProps = NestedListProps;
+export declare const StandaloneLink: (props: StandaloneLinkProps) => ReactElement;
+
 export interface OverflowNavProps {
   onClose?: (id: string) => void;
   className?: string;
@@ -5209,7 +5212,7 @@ export interface SliderFieldProps {
   onCommit: (text: string) => void;
   disabled?: boolean;
   tone?: "warning";
-  size?: "lg" | "total";
+  size?: "total" | "lg";
 }
 export declare const SliderField: (props: SliderFieldProps) => ReactElement;
 
@@ -7121,6 +7124,7 @@ export interface StackedChartFrameProps {
   yAxis?: ChartYAxisControl;
   lower?: StackedLower;
   panelControls?: boolean;
+  collapse?: ChartCollapse;
 }
 export declare const StackedChartFrame: (props: StackedChartFrameProps) => ReactElement;
 
@@ -7622,6 +7626,7 @@ export interface CashflowChartCardProps {
   lower?: StackedLower;
   split?: StackedSplit;
   weights?: readonly [number, number];
+  collapse?: ChartCollapse;
 }
 export declare const CashflowChartCard: (props: CashflowChartCardProps) => ReactElement;
 
@@ -7705,6 +7710,7 @@ export interface CashflowCompareCardProps {
   shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
   baseline?: ForecastLine;
   awaited?: LineName;
+  collapse?: ChartCollapse;
   lower?: Omit<StackedLower, "height"> & { readonly height?: "content" | undefined; } | Omit<StackedLower, "height"> & { readonly height: "share"; };
   differences?: DayDifferences;
   split?: StackedSplit;
@@ -7860,3 +7866,86 @@ export interface FilesPickerCardProps {
   busy?: boolean;
 }
 export declare const FilesPickerCard: (props: FilesPickerCardProps) => ReactElement;
+
+export interface CenteredPageProps {
+  title: string;
+  sentence?: ReactNode;
+  children?: ReactNode;
+}
+export declare const CenteredPage: (props: CenteredPageProps) => ReactElement;
+
+export interface AnswerLineProps {
+  answer: null | AnswerLineValue;
+}
+export declare const AnswerLine: (props: AnswerLineProps) => ReactElement;
+
+export interface ArticlePageProps {
+  title: string;
+  source: string;
+  notice?: string;
+  back: { href: string; label: string };
+}
+export declare const ArticlePage: (props: ArticlePageProps) => ReactElement;
+
+export interface ReportHeaderProps {
+  title: string;
+  subject: string;
+  date: string;
+  note: string;
+}
+export declare const ReportHeader: (props: ReportHeaderProps) => ReactElement;
+
+export type ReportPageProps = ExactPlotClipProps;
+export declare const ReportPage: (props: ReportPageProps) => ReactElement;
+
+export interface ReportChartProps {
+  strip?: boolean;
+  children: ReactNode;
+}
+export declare const ReportChart: (props: ReportChartProps) => ReactElement;
+
+export type ShortReportChartProps = ExactPlotClipProps;
+export declare const ShortReportChart: (props: ShortReportChartProps) => ReactElement;
+
+export type AnswerTextProps = TextValueProps;
+export declare const AnswerText: (props: AnswerTextProps) => ReactElement;
+
+export type FigureProps = ExactPlotClipProps;
+export declare const Figure: (props: FigureProps) => ReactElement;
+
+export interface QuestionSectionProps {
+  n: number;
+  of: number;
+  ask: string;
+  note: string;
+  children: ReactNode;
+}
+export declare const QuestionSection: (props: QuestionSectionProps) => ReactElement;
+
+export type ShareBarColumnsProps = ExactPlotClipProps;
+export declare const ShareBarColumns: (props: ShareBarColumnsProps) => ReactElement;
+
+export interface StrongShareBarListProps {
+  title: string;
+  parts: { label: string; size: number; value: string; share: string }[];
+  total: string;
+}
+export declare const StrongShareBarList: (props: StrongShareBarListProps) => ReactElement;
+
+export type QuietShareBarListProps = StrongShareBarListProps;
+export declare const QuietShareBarList: (props: QuietShareBarListProps) => ReactElement;
+
+export interface GoalLineProps {
+  goals: { before?: string; figure: string; after?: string; verdict?: Verdict }[];
+}
+export declare const GoalLine: (props: GoalLineProps) => ReactElement;
+
+export interface ScenarioOutcomeRowProps {
+  scenario: { name: string; color: string };
+  facts: { before?: string; figure: string; after?: string; verdict?: Verdict }[];
+  verdict?: Verdict;
+  balances: number[];
+  floor?: number;
+  goal?: number;
+}
+export declare const ScenarioOutcomeRow: (props: ScenarioOutcomeRowProps) => ReactElement;
