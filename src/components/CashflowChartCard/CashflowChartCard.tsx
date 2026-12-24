@@ -18,8 +18,10 @@
 // definite height.
 // ============================================
 import { type Component, createMemo, mergeProps, splitProps } from "solid-js";
+import { findLast } from "../../fn";
 import { createCentsYAxis } from "../../hooks/createCentsYAxis";
 import {
+  type CashflowCell,
   type FixedAxisCashflowScrubChartDataProps,
   FixedAxisFramedCashflowScrubChart,
 } from "../CashflowScrubChart";
@@ -117,8 +119,9 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
   const y = createCentsYAxis(fitCents, () => card.datasetId);
   const summary = createMemo((): StackedReadout | undefined => {
     if (card.lower !== undefined || card.collapse?.collapsed !== true) return;
-    const last = (chart.balanceLineCells ?? chart.cells).findLast(
-      (cell) => cell !== null,
+    const last = findLast(
+      (cell: CashflowCell | null): cell is CashflowCell => cell !== null,
+      chart.balanceLineCells ?? chart.cells,
     );
     return last
       ? {
