@@ -3598,3 +3598,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 560px;
   border: 1px solid var(--sui-border);
 }
+
+/* ShareBarList showcase demo frame — scaffolded by npm run new:component. */
+.share-bar-list-demo {
+  padding: 16px;
+}
