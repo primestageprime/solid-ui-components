@@ -165,7 +165,7 @@ const DatedOptionCardsBench: Component = () => {
   const [scenarios, setScenarios] = createSignal(SCENARIOS);
   const [open, setOpen] = createSignal<Open>({ kind: "open", id: "growth" });
   const [clash, setClash] = createSignal<Clash>();
-  const [look, setLook] = createSignal<Look>("now");
+  const [look, setLook] = createSignal<Look>("shapes");
   const [aim, setAim] = createSignal<Aim>();
   const [log, setLog] = createSignal<readonly string[]>([]);
   const say = (line: string) => setLog((lines) => [line, ...lines].slice(0, 5));
