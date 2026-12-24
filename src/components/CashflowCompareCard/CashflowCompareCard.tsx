@@ -26,6 +26,7 @@ import { flatMap, map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
 import { type PlotLock, createPlotLock } from "../Chart/plotLock";
+import type { ChartCollapse } from "../ChartFrame";
 import type { Cell } from "../DateAxis";
 import type {
   StackedLower,
@@ -60,8 +61,18 @@ type ContentPanel = Omit<StackedLower, "height"> & {
 /** A panel that shares the card's height with the chart, as a second chart does. */
 type SharedPanel = Omit<StackedLower, "height"> & { readonly height: "share" };
 
-/** The one panel under the chart. */
+/** The one panel under the chart, or a collapse for a chart alone in its card. */
 type LowerPanel =
+  | {
+      /** A chevron that folds the card to its header, with the last balance of the
+       *  chart's line and the dates. The page holds the state, and gives back the
+       *  height: a collapsed card is only as tall as its header. */
+      collapse: ChartCollapse;
+      lower?: undefined;
+      differences?: undefined;
+      split?: undefined;
+      weights?: undefined;
+    }
   | {
       /** A panel under the chart in the same card. Full screen shows both.
        *  - `height: "content"` (default) is for the `OutcomeCards` that choose
@@ -70,12 +81,14 @@ type LowerPanel =
        *    `weights`. */
       lower?: ContentPanel;
       differences?: undefined;
+      collapse?: undefined;
       split?: undefined;
       weights?: undefined;
     }
   | {
       lower: SharedPanel;
       differences?: undefined;
+      collapse?: undefined;
       /** Draw the panel as a second card, each card in its own border colour. */
       split?: StackedSplit;
       /** The chart's and the panel's shares of the height. Default 3 to 2. */
@@ -83,6 +96,7 @@ type LowerPanel =
     }
   | {
       lower?: undefined;
+      collapse?: undefined;
       /** A bar under the chart for each day's difference, on the chart's days. The
        *  pointer on either one reads the day on both. */
       differences?: DayDifferences;
@@ -212,6 +226,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       lower={lower()}
       split={props.split}
       weights={props.weights}
+      collapse={props.collapse}
       plotLock={lock}
       subject={drawn().subject}
       datasetId={drawn().key}
