@@ -1,8 +1,9 @@
 // ============================================
-// ChoiceStacks — Composite (Depth 4)
+// ChoiceStacks — Composite (Depth 5)
 // Tags: shows:card, shows:grid, shows:button, does:select, does:expand, does:filter, does:sort, does:drag, data:grouped, role:panel
 // Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
-// composes curried Primitives and the private marks of ChoiceStacksParts).
+// composes curried Primitives, ChoicePanel and the private marks of
+// ChoiceStacksParts).
 //
 // Everything a reader can put into the thing they build, as a card for each
 // group. A group with few choices shows them all. One with many is a stack:
@@ -44,32 +45,20 @@ import {
 import { every, filter, find, flatMap, map } from "../../fn";
 import { EachById } from "../../internal/liveById";
 import { EntityCard } from "../EntityCard";
-import { MutedEmptyState } from "../Feedback";
-import { FilterBox } from "../FilterBox";
-import {
-  ClusterRow,
-  GrowBox,
-  HugClusterRow,
-  NarrowStack,
-  SpreadRow,
-} from "../Layout";
+import { ClusterRow, HugClusterRow, NarrowStack } from "../Layout";
 import { createGrid } from "../Layout/Grid";
-import { Picker } from "../Picker";
 import { SectionLabel } from "../Section";
 import { TextSublabel } from "../Text";
 import { TooltipIconButton } from "../TooltipIconButton";
 import { ChoiceOption } from "./ChoiceOption";
+import { ChoicePanel, NoChoices } from "./ChoicePanel";
 import {
   ChoiceCardFrame,
   ChoiceCardHead,
   ChoiceStackFrame,
   OpenedStack,
-  StacksBar,
-  StacksFrame,
   StacksHere,
   StacksRoom,
-  StacksTop,
-  StacksWords,
 } from "./ChoiceStacksParts";
 import {
   cardOf,
@@ -81,11 +70,10 @@ import {
   spotsOf,
 } from "./expand";
 import { faceOf, matchWords, selectedIn, stackWords } from "./stackWords";
-import {
-  type ChoiceStackGroup,
-  type ChoiceStacksProps,
-  STACK_CARD_SIZES,
-  type StackedChoice,
+import type {
+  ChoiceStackGroup,
+  ChoiceStacksProps,
+  StackedChoice,
 } from "./types";
 
 /** SUI's other card grids start at 280px, which gives this panel two columns.
@@ -94,11 +82,6 @@ const OptionGrid = createGrid({
   columns: "repeat(auto-fill, minmax(min(100%, 236px), 1fr))",
   gap: "sm",
 });
-
-const CARD_SIZES = map(
-  (size) => ({ id: String(size), label: String(size), size }),
-  STACK_CARD_SIZES,
-);
 
 /** A stack shows this many of its choices, or fewer when a card does. */
 const FACE_SIZE = 2;
@@ -158,13 +141,6 @@ const OpenedChoices: Component<{ choices: readonly StackedChoice[] }> = (
   </OptionGrid>
 );
 
-const scrollerOf = (el: Element): Element | null => {
-  const up = el.parentElement;
-  if (up === null || /auto|scroll/.test(getComputedStyle(up).overflowY))
-    return up;
-  return scrollerOf(up);
-};
-
 const FOCUSABLE = 'button:not(:disabled), [role="button"]';
 
 const isSameOrder = (a: readonly string[], b: readonly string[]): boolean =>
@@ -186,7 +162,6 @@ export const ChoiceStacks = <SortId extends string = string>(
     filter((group) => group.choices.length > 0, props.groups),
   );
   const isEmpty = () => (open()?.choices ?? groups()).length === 0;
-  let top!: HTMLElement;
   let tools!: HTMLElement;
   let back: HTMLElement | undefined;
   let room!: HTMLElement;
@@ -275,14 +250,6 @@ export const ChoiceStacks = <SortId extends string = string>(
     ),
   );
 
-  createEffect(
-    on(
-      () => props.topKey,
-      () => scrollerOf(top)?.scrollTo?.({ top: 0 }),
-      { defer: true },
-    ),
-  );
-
   /** Escape closes the group, but not from the filter and the sort: there it
    *  closes a list. The sort's list is outside the frame in the page. */
   const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLElement }) => {
@@ -291,98 +258,45 @@ export const ChoiceStacks = <SortId extends string = string>(
     if (e.currentTarget.contains(from)) leave();
   };
 
-  const Empty: Component = () => (
-    <MutedEmptyState
-      message={props.empty.message}
-      actions={
-        props.empty.action && [
-          {
-            label: props.empty.action.label,
-            onPress: props.empty.action.onClick,
-          },
-        ]
-      }
-    />
-  );
-
   return (
-    <StacksFrame onKeyDown={onKeyDown}>
-      <StacksTop
-        ref={(el) => {
-          top = el;
-        }}
-      >
-        <StacksBar>
-          <SpreadRow>
-            <GrowBox>
-              <Show
-                when={open()}
-                fallback={<SectionLabel>{props.label}</SectionLabel>}
-              >
-                {(group) => (
-                  <ClusterRow>
-                    <HugClusterRow
-                      ref={(el: HTMLElement) => {
-                        back = el;
-                      }}
-                    >
-                      <TooltipIconButton
-                        icon="chevron-left"
-                        label={`Back to all of ${props.label}`}
-                        onClick={leave}
-                      />
-                    </HugClusterRow>
-                    <StacksHere name={group().name}>
-                      <TextSublabel>{group().note}</TextSublabel>
-                    </StacksHere>
-                  </ClusterRow>
-                )}
-              </Show>
-            </GrowBox>
-            <StacksWords>
-              <TextSublabel>{props.hint}</TextSublabel>
-            </StacksWords>
-          </SpreadRow>
-        </StacksBar>
-        <ClusterRow
-          ref={(el: HTMLElement) => {
-            tools = el;
-          }}
+    <ChoicePanel
+      label={props.label}
+      hint={props.hint}
+      cardSize={props.cardSize}
+      onCardSize={props.onCardSize}
+      filter={props.filter}
+      sort={props.sort}
+      topKey={props.topKey}
+      toolsRef={(el) => {
+        tools = el;
+      }}
+      onKeyDown={onKeyDown}
+      heading={
+        <Show
+          when={open()}
+          fallback={<SectionLabel>{props.label}</SectionLabel>}
         >
-          <GrowBox>
-            <FilterBox {...props.filter} />
-          </GrowBox>
-          <HugClusterRow>
-            <StacksWords>
-              <TextSublabel>Sort by</TextSublabel>
-            </StacksWords>
-            <Picker
-              label="Sort by"
-              options={props.sort.options}
-              picked={props.sort.picked}
-              onPick={props.sort.onPick}
-            />
-          </HugClusterRow>
-          <Show when={props.onCardSize}>
-            {(onCardSize) => (
-              <HugClusterRow>
-                <StacksWords>
-                  <TextSublabel>Per card</TextSublabel>
-                </StacksWords>
-                <Picker
-                  label="Options per card"
-                  options={CARD_SIZES}
-                  picked={String(props.cardSize)}
-                  onPick={(id) => {
-                    const picked = find((each) => each.id === id, CARD_SIZES);
-                    if (picked) onCardSize()(picked.size);
-                  }}
+          {(group) => (
+            <ClusterRow>
+              <HugClusterRow
+                ref={(el: HTMLElement) => {
+                  back = el;
+                }}
+              >
+                <TooltipIconButton
+                  icon="chevron-left"
+                  label={`Back to all of ${props.label}`}
+                  onClick={leave}
                 />
               </HugClusterRow>
-            )}
-          </Show>
-        </ClusterRow>
-      </StacksTop>
+              <StacksHere name={group().name}>
+                <TextSublabel>{group().note}</TextSublabel>
+              </StacksHere>
+            </ClusterRow>
+          )}
+        </Show>
+      }
+    >
       <StacksRoom
         ref={(el) => {
           room = el;
@@ -394,7 +308,7 @@ export const ChoiceStacks = <SortId extends string = string>(
         <Show
           when={open()}
           fallback={
-            <Show when={!isEmpty()} fallback={<Empty />}>
+            <Show when={!isEmpty()} fallback={<NoChoices empty={props.empty} />}>
               <OptionGrid>
                 <EachById each={groups()}>
                   {(group) => (
@@ -416,7 +330,7 @@ export const ChoiceStacks = <SortId extends string = string>(
           {(group) => (
             <OpenedStack>
               <NarrowStack>
-                <Show when={!isEmpty()} fallback={<Empty />}>
+                <Show when={!isEmpty()} fallback={<NoChoices empty={props.empty} />}>
                   <OpenedChoices choices={group().choices} />
                 </Show>
               </NarrowStack>
@@ -424,6 +338,6 @@ export const ChoiceStacks = <SortId extends string = string>(
           )}
         </Show>
       </StacksRoom>
-    </StacksFrame>
+    </ChoicePanel>
   );
 };

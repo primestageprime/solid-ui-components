@@ -2010,13 +2010,13 @@ const items: Item[] = [
     id: "choice-stacks",
     label: "ChoiceStacks",
     component: ChoiceStacksShowcase,
-    tags: ["depth:4"],
+    tags: ["depth:5"],
   },
   {
     id: "dated-choice-cards",
     label: "DatedChoiceCards",
     component: DatedChoiceCardsShowcase,
-    tags: ["depth:4"],
+    tags: ["depth:5"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
