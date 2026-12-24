@@ -167,33 +167,48 @@
   height: 0;
 }
 
+/* The corner, the cut and the glow are the table checkbox's own treatment
+   tokens (treatment.ts): HUD cuts two corners, Material 3 rounds all four and
+   has no glow. The edge is a text tone, not `--sui-border`, because an empty box
+   is only its edge: it needs 3:1 on the row in every theme. */
 .sui-value-checkbox__indicator {
   width: 18px;
   height: 18px;
-  border: 1.5px solid var(--sui-border);
+  border: 1.5px solid var(--sui-text-muted);
+  border-radius: var(--sui-table-check-radius, 0);
   background-color: var(--sui-bg-primary);
   transition: all 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  clip-path: polygon(
+  clip-path: var(--sui-table-check-clip, polygon(
     3px 0,
     100% 0,
     100% calc(100% - 3px),
     calc(100% - 3px) 100%,
     0 100%,
     0 3px
-  );
+  ));
+}
+
+/* On the label: the indicator's own clip would cut the ring off. */
+.sui-value-checkbox:has(input:focus-visible) {
+  border-radius: var(--sui-table-check-radius, 0);
+  outline: 2px solid var(--sui-accent);
+  outline-offset: 2px;
 }
 
 .sui-value-checkbox input:checked + .sui-value-checkbox__indicator {
   background-color: var(--sui-accent);
   border-color: var(--sui-accent);
-  box-shadow: 0 0 10px var(--sui-accent);
+  box-shadow: var(--sui-table-glow, 0 0 10px var(--sui-accent));
 }
 
+/* Out of flow: in flow, the mark gives the box a text baseline of its own, and
+   the row changes its height when the box is checked. */
 .sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after {
   content: "";
+  position: absolute;
   width: 5px;
   height: 9px;
   border: solid var(--sui-bg-deep);
@@ -201,12 +216,24 @@
   transform: rotate(45deg) translateY(-1px);
 }
 
-.sui-value-checkbox:hover .sui-value-checkbox__indicator {
+.sui-value-checkbox:hover input:enabled + .sui-value-checkbox__indicator {
   border-color: var(--sui-accent);
-  box-shadow: 0 0 6px rgba(var(--sui-accent-rgb), 0.3);
+  box-shadow: var(--sui-table-glow, 0 0 6px rgba(var(--sui-accent-rgb), 0.3));
+}
+
+.sui-value-checkbox:has(input:disabled) {
+  cursor: not-allowed;
 }
 
 .sui-value-checkbox input:disabled + .sui-value-checkbox__indicator {
   opacity: 0.5;
-  cursor: not-allowed;
+}
+
+/* A finger's 44px. */
+@media (pointer: coarse) {
+  .sui-value-checkbox::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--sui-touch-target)) / 2));
+  }
 }
