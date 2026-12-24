@@ -479,3 +479,4 @@ export * from "./components/ScatterChart";
 export * from "./components/ColumnChart";
 export * from "./components/NotedCard";
 export * from "./components/SliderBeside";
+export * from "./components/FilePickerButton";
