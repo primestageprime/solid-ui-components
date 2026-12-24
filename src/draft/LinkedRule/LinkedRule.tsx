@@ -13,6 +13,7 @@ import { DD, DRow, DT, DTable } from "../../components/DataList";
 import { Icon } from "../../components/Icon";
 import { TightClusterRow, TightStack } from "../../components/Layout";
 import { MutedBody, TextBody } from "../../components/Text";
+import { filter, join, map, pipe, some } from "../../fn";
 import { type Link, type RuleClause, type RuleOnDay, clausesOf, createLink } from "./link";
 import { LinkedText } from "./LinkedText";
 
@@ -41,10 +42,12 @@ const Mark: Component<{ readonly met: boolean | null }> = (props) => {
 
 const RuleHalf = <K extends string>(props: HalfProps<K>): JSX.Element => {
 	const dayIs = (clause: RuleClause<K>) =>
-		props.on.facts
-			.filter((f) => clause.reads.includes(f.key))
-			.map((f) => f.value)
-			.join(", ");
+		pipe(
+			props.on.facts,
+			filter((f) => clause.reads.includes(f.key)),
+			map((f) => f.value),
+			join(", "),
+		);
 	const none = () => (props.on.rule.kind === "none" ? props.on.rule : null);
 	const read = () => (props.on.rule.kind === "clauses" ? props.on.rule : null);
 	return (
@@ -83,7 +86,7 @@ const RuleHalf = <K extends string>(props: HalfProps<K>): JSX.Element => {
 
 /** A fact the rule reads carries the cue; the rest are plain. */
 const FactsHalf = <K extends string>(props: HalfProps<K>): JSX.Element => {
-	const linkedKeys = (key: K): readonly K[] => (clausesOf(props.on.rule).some((c) => c.reads.includes(key)) ? [key] : []);
+	const linkedKeys = (key: K): readonly K[] => (some((c) => c.reads.includes(key), clausesOf(props.on.rule)) ? [key] : []);
 	return (
 		<DTable>
 			<For each={props.on.facts}>

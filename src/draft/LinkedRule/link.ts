@@ -2,6 +2,7 @@
 // lit now, and who lit them. One link serves one rule and its facts, so two
 // rules on a page can't light each other.
 import { type Accessor, createSignal } from "solid-js";
+import { some } from "../../fn";
 
 /** One clause of a rule. `K` names the facts, so a clause can only read a fact that exists. */
 export interface RuleClause<K extends string> {
@@ -65,7 +66,7 @@ export const createLink = <K extends string>(): Link<K> => {
 	const lit = () => (pointed() ?? focused())?.keys() ?? [];
 	const unless = (by: symbol) => (held: Held<K> | null) => (held?.by === by ? null : held);
 	return {
-		isLit: (keys) => keys.some((k) => lit().includes(k)),
+		isLit: (keys) => some((k) => lit().includes(k), keys),
 		lighter: (keys) => {
 			const by = Symbol("lighter");
 			return {
