@@ -24,14 +24,21 @@ type PlanId = (typeof PLANS)[number]["id"];
 const allOf = (cards: readonly DatedChoiceCard[]): readonly DatedChoice[] =>
   cards.flatMap((card) => card.starts.flatMap((at) => [...at.choices]));
 
-/** What this page does on a press: out if it is in, or in without what it
- *  excludes. Another page can ask which one to keep. */
-const pressed = (ids: Ids, id: string, cards: readonly DatedChoiceCard[]): Ids => {
-  if (ids.has(id)) return new Set([...ids].filter((x) => x !== id));
+/** What a press does: a choice that is in goes out. Any other goes in straight
+ *  away, and every choice that is in and that it excludes goes out. */
+const pressed = (ids: Ids, id: string, cards: readonly DatedChoiceCard[]): { ids: Ids; log: string } => {
   const all = allOf(cards);
   const isOut = (x: string) =>
-    all.some((c) => (c.id === id && c.excludes.includes(x)) || (c.id === x && c.excludes.includes(id)));
-  return new Set([...[...ids].filter((x) => !isOut(x)), id]);
+    ids.has(id)
+      ? x === id
+      : all.some((c) => (c.id === id && c.excludes.includes(x)) || (c.id === x && c.excludes.includes(id)));
+  const out = [...ids].filter(isOut);
+  const names = (of: readonly string[]) =>
+    of.map((x) => all.find((c) => c.id === x)?.name ?? x).join(" and ");
+  const left = [...ids].filter((x) => !isOut(x));
+  if (ids.has(id)) return { ids: new Set(left), log: `took out ${names(out)}` };
+  const swap = out.length > 0 ? `, took out ${names(out)}` : "";
+  return { ids: new Set([...left, id]), log: `put in ${names([id])}${swap}` };
 };
 
 const SORTS = [
@@ -57,7 +64,11 @@ const Panel: Component<{
   const [words, setWords] = createSignal("");
   const [inPlans, setInPlans] = createSignal<readonly string[]>([]);
   const [last, setLast] = createSignal("nothing yet");
-  const put = (plan: PlanId, id: string) => setPlans((all) => ({ ...all, [plan]: pressed(all[plan], id, cards()) }));
+  const put = (plan: PlanId, id: string) => {
+    const next = pressed(plans()[plan], id, cards());
+    setPlans((all) => ({ ...all, [plan]: next.ids }));
+    setLast(next.log);
+  };
   const target = (): ChoiceTarget => {
     const now = open();
     return now === "none" ? CLOSED : { kind: "open", chosen: plans()[now] };
@@ -161,7 +172,7 @@ export const DatedChoiceCardsShowcase: Component = () => {
     <div class="component-section component-section--full">
       <Group
         title="DatedChoiceCards"
-        about="Press a choice to put it in the open plan, or drag it onto a plan. Press the open plan to close it. A circle excludes another choice. The van excludes the courier and the truck, which go together. Working from home excludes a desk on another card."
+        about="Press a choice to put it in the open plan, or drag it onto a plan. Press the open plan to close it. A circle excludes another choice, and a press swaps them straight away. The van excludes the courier and the truck, which go together. Working from home excludes a desk on another card."
       >
         <Panel cards={CARDS} start={["alex-150", "alex-laptop", "courier", "rental", "alex-desk"]} size={4} />
       </Group>
