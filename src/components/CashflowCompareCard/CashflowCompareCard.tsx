@@ -25,7 +25,7 @@ import { type Component, createMemo } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
-import { createPlotLock } from "../Chart/plotLock";
+import { type PlotLock, createPlotLock } from "../Chart/plotLock";
 import type { Cell } from "../DateAxis";
 import type { StackedLower } from "../StackedChartFrame";
 import { CompareReadout } from "./CompareReadout";
@@ -84,6 +84,12 @@ interface ChartedForecasts extends CashLevels {
   /** The scenario to light, such as the one whose card is under the pointer
    *  (`OutcomeCards`' `onHover`). One that is not drawn changes nothing. */
   litId?: string | null;
+  /** The page's one time scale, for a chart in another card on the same days: a
+   *  day sits at the same x on both, and a pointer on one marks the day on the
+   *  other. Without it the card keeps its own. Give the same lock for as long as
+   *  the card is on the page. When every chart on it is in this card, make it
+   *  with `createPlotLock({ fullScreen: "together" })`. */
+  plotLock?: PlotLock;
   /** The scenario whose name the reader points at, and null on leaving it. Pass
    *  it to `OutcomeCards`' `litId`, to light that scenario's card. */
   onLit?: (id: string | null) => void;
@@ -151,7 +157,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
     ),
   );
   // Both panels are in one card, so they open full screen together.
-  const lock = createPlotLock({ fullScreen: "together" });
+  const lock = props.plotLock ?? createPlotLock({ fullScreen: "together" });
   const hasDifferences = createMemo(() => props.differences !== undefined);
   const differences = () => props.differences?.days ?? [];
   const lower = createMemo((): StackedLower | undefined => {

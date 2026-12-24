@@ -1,0 +1,1 @@
+- `CashflowCompareCard` takes an optional `plotLock`: the time scale of the page, for a chart in another card on the same days. A day is then at the same x on both charts. Without it the card keeps its own.
