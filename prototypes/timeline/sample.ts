@@ -64,6 +64,22 @@ const longItems: readonly Item[] = ITEMS.map((i) => ({ ...i, name: `${i.name}: $
 const itemsFor = (state: StateName): readonly Item[] =>
   state === "largest customer" ? [...ITEMS, ...largeItems] : state === "long names" ? longItems : state === "nothing yet" ? [] : ITEMS;
 
+/** The sample's stand-in for the engine's verdict on one clause (the app
+ *  reads it from the engine). Made-up rules only. */
+const PAYROLL_START = Date.parse("2027-01-08T00:00:00Z");
+const metOn = (text: string, d: Date): boolean | null => {
+  const t = text.toLowerCase();
+  const nth = /on (?:the |day )?(\d+)/.exec(t);
+  if (nth) return d.getUTCDate() === Number(nth[1]);
+  if (t.includes("every other")) return Math.round((d.getTime() - PAYROLL_START) / 86_400_000 / 7) % 2 === 0;
+  const from = /from (\d{4}-\d{2}-\d{2})/.exec(t);
+  if (from) return d.getTime() >= Date.parse(`${from[1]}T00:00:00Z`);
+  if (t.includes("quarterly")) return d.getUTCMonth() % 3 === 0;
+  const day = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"].findIndex((w) => t.includes(w));
+  if (day >= 0) return d.getUTCDay() === day;
+  return t.includes("every month") ? true : null;
+};
+
 const whereSetOf = (i: Item, scenarioId: string): WhereSet | null =>
   i.kind?.kind === "open item"
     ? null
@@ -99,11 +115,11 @@ const readsOf = (t: TimelineState, state: StateName): TimelineReads => {
     { key: "dayOfMonth", label: "Day of month", value: String(d.getUTCDate()) },
     { key: "weekday", label: "Weekday", value: d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }) },
     { key: "parity", label: "Week parity", value: weekParity(d) },
-    { key: null, label: "In", value: money(inCents) },
-    { key: null, label: "Out", value: money(outCents) },
-    { key: null, label: "Net", value: money(cell.netCents) },
-    { key: null, label: "Balance", value: balance(cell.balanceCents) },
-    ...(cell.range ? [{ key: null, label: "Range", value: `${balance(cell.range.loCents)} – ${balance(cell.range.hiCents)}` }] : []),
+    { key: "in", label: "In", value: money(inCents) },
+    { key: "out", label: "Out", value: money(outCents) },
+    { key: "net", label: "Net", value: money(cell.netCents) },
+    { key: "balance", label: "Balance", value: balance(cell.balanceCents) },
+    ...(cell.range ? [{ key: "range" as const, label: "Range", value: `${balance(cell.range.loCents)} – ${balance(cell.range.hiCents)}` }] : []),
   ];
   const rows: readonly ItemRow[] = all.map((i) => ({
     id: i.id,
@@ -123,10 +139,10 @@ const readsOf = (t: TimelineState, state: StateName): TimelineReads => {
     party: i.party,
     rule:
       i.kind?.kind === "open item"
-        ? { kind: "none" }
+        ? { kind: "none", why: "An open receivable or payable from your books; no rule sets it." }
         : state === "rule refused"
           ? { kind: "failed", reason: "The engine could not split this line's schedule into parts." }
-          : ready(i.clauses),
+          : ready({ fires: i.fires(d), clauses: i.clauses.map((c) => ({ ...c, met: metOn(c.text, d) })) }),
     otherDays: fireIndices(i).map((k) => iso(dayIso(k))),
     scenarioIds: i.scenarios,
     whereSet: whereSetOf(i, t.scenario),

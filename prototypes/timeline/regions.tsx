@@ -1,16 +1,11 @@
 // The Timeline regions at level 2-3: direct candidates where SUI has one,
 // Stubs where it does not. Each reads the one prototype store.
 import { dayText } from "../page-kit/dayText";
-import { type Component, For, createMemo } from "solid-js";
+import { type Component, createMemo } from "solid-js";
 import {
   type CashflowChartMarker,
   type CashflowCell,
-  DD,
-  DRow,
-  DT,
-  DTable,
   Picker,
-  TextBody,
   ScrollFillColumn,
 } from "../../src/index";
 import {
@@ -24,10 +19,10 @@ import {
   money,
 } from "./model";
 import { act, timeline } from "./timelineStore";
+import { linked } from "./compositions";
 import { page } from "./sample";
-import type { DayCell, FactKey, IsoDay, Read } from "./page";
+import type { DayCell, IsoDay, Read } from "./page";
 import { ReadView } from "./readView";
-import type { FactKey as ModelFactKey } from "./model";
 import { Stub } from "./stub";
 import { CashflowChartCard } from "../../src/index";
 
@@ -140,31 +135,14 @@ export const DetailRegion: Component = () => {
   );
 };
 
-/** Direct candidate: DTable (DataList) of the day's facts. A fact the chosen
- *  item's rule reads lights with its clause, both ways (as in the app). */
-export const DayRegion: Component = () => {
-  const ruleReads = (k: FactKey | null): boolean => {
-    const r = chosen()?.rule;
-    return k !== null && r?.kind === "ready" && r.value.some((c) => c.reads.includes(k));
-  };
-  return (
-    <ReadView read={reads().day} what="the day">
-      {(day) => (
-        <ScrollFillColumn>
-          <DTable>
-            <For each={day().facts}>{(f) => (
-              <DRow highlight={f.key !== null && timeline().hot === f.key}>
-                <DT>
-                  <span onPointerEnter={() => ruleReads(f.key) && act.setHot(f.key as ModelFactKey)} onPointerLeave={() => act.setHot(null)}>
-                    <TextBody {...(f.key !== null && timeline().hot === f.key ? { tone: "highlight" as const } : {})}>{f.label}</TextBody>
-                  </span>
-                </DT>
-                <DD>{f.value}</DD>
-              </DRow>
-            )}</For>
-          </DTable>
-        </ScrollFillColumn>
-      )}
-    </ReadView>
-  );
-};
+/** The day's facts: the Facts half of SUI's LinkedRule (staging a0e4ff4), so
+ *  a fact the chosen item's rule reads lights with its clause, both ways. */
+export const DayRegion: Component = () => (
+  <ReadView read={reads().day} what="the day">
+    {() => (
+      <ScrollFillColumn>
+        <linked.Facts />
+      </ScrollFillColumn>
+    )}
+  </ReadView>
+);

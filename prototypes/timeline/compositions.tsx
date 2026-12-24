@@ -2,7 +2,7 @@
 // SUI's public parts as though they were one finished component, on the
 // prototype's sample store. Each names the parts it uses; a part SUI lacks is
 // marked where it would sit.
-import { type Accessor, type Component, For, Match, Show, Switch, createMemo } from "solid-js";
+import { type Accessor, type Component, For, Match, Show, Switch, createMemo, createRoot } from "solid-js";
 import { createHeld } from "../page-kit/held";
 import {
   BaseTable,
@@ -16,7 +16,6 @@ import {
   DT,
   DTable,
   GroupedBucketQueue,
-  EmphasisBody,
   MutedBody,
   TopBarActions,
   QuickFilter,
@@ -37,11 +36,11 @@ import {
   WrapRow,
 } from "../../src/index";
 import { dayText } from "../page-kit/dayText";
-import { BUCKETS, type FactKey as ModelFactKey, money } from "./model";
+import { BUCKETS, money } from "./model";
+import { createLinkedRule } from "../../src/draft";
 import { horizon, page, setHorizon } from "./sample";
-import type { Clause, IsoDay, ItemDetail, ItemKind, ItemRow } from "./page";
+import type { FactKey, IsoDay, ItemDetail, ItemKind, ItemRow } from "./page";
 import { ReadView } from "./readView";
-import { act, timeline } from "./timelineStore";
 import { type Mode, loadGreyTheme } from "../page-kit/greyTheme";
 
 const noop = () => undefined;
@@ -145,12 +144,27 @@ export const ItemsComposed: Component = () => (
 
 const chosen = () => { const s = reads().selected; return s && s.kind === "ready" ? s.value : null; };
 
+/** The chosen item's rule beside the focused day's facts: SUI's draft
+ *  LinkedRule (staging a0e4ff4), one pair for the detail and the day panel,
+ *  so hovering a clause lights the facts it reads and the other way round. */
+export const linked = createRoot(() =>
+  createLinkedRule<FactKey>(() => {
+    const r = chosen()?.rule;
+    const d = reads().day;
+    const facts = d.kind === "ready" ? d.value.facts : [];
+    const rule =
+      r?.kind === "ready"
+        ? { kind: "clauses" as const, fires: r.value.fires, clauses: r.value.clauses, ...(r.value.note ? { note: r.value.note } : {}) }
+        : { kind: "none" as const, why: r?.kind === "none" ? r.why : "" };
+    return { rule, facts };
+  }),
+);
+
 /** item detail: the rule as a sentence of clauses (EmphasisBody, lit in the highlight tone),
  *  effect and membership in a DTable (ScenarioBadge), the way to where it is
  *  set (company constraint `links out`), and the fire dates in a BaseTable
- *  whose row click jumps the chart. Hovering a clause lights the day facts it
- *  reads, and a fact lights its clause (as in the app); SUI has no part for
- *  that link yet, so it is composed here (gaps.ts). */
+ *  whose row click jumps the chart. The rule is SUI's LinkedRule, paired
+ *  with the day panel's facts. */
 export const DetailComposed: Component = () => (
   <Show when={reads().selected} fallback={<MutedEmptyState title="Pick an item to see why it fires" />}>
     {(sel) => (
@@ -169,27 +183,14 @@ export const DetailComposed: Component = () => (
                 </Show>
               </ClusterRow>
               <Switch>
-                <Match when={item().rule.kind === "none"}>
-                  <MutedBody>An open receivable or payable from your books; no rule sets it.</MutedBody>
-                </Match>
                 <Match when={item().rule.kind === "failed" && item().rule}>
                   {(r) => <DangerAlert title="Couldn't read this rule" description={(r() as { reason: string }).reason} />}
                 </Match>
-                <Match when={item().rule.kind === "ready" && item().rule}>
-                  {(r) => (
-                    <TextBody>
-                      Fires{" "}
-                      <For each={(r() as { value: readonly Clause[] }).value}>{(c, i) => (
-                        <>
-                          {i() > 0 ? " " : ""}
-                          <span onPointerEnter={() => act.setHot((c.reads[0] ?? null) as ModelFactKey | null)} onPointerLeave={() => act.setHot(null)}>
-                            <EmphasisBody {...(c.reads.some((k) => k === timeline().hot) ? { tone: "highlight" as const } : {})}>{c.text}</EmphasisBody>
-                          </span>
-                        </>
-                      )}</For>
-                      .
-                    </TextBody>
-                  )}
+                <Match when={item().rule.kind === "pending"}>
+                  <MutedEmptyState title="Working out the rule…" />
+                </Match>
+                <Match when={true}>
+                  <linked.Rule />
                 </Match>
               </Switch>
               <DTable>

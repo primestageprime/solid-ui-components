@@ -41,10 +41,10 @@ export interface DayCell {
 
 /** A day fact a rule can read. The same keys name a clause's reads, so the
  *  two sides light each other on hover. */
-export type FactKey = "date" | "dayOfMonth" | "weekday" | "parity" | "month" | "quarter";
+export type FactKey = "date" | "dayOfMonth" | "weekday" | "parity" | "in" | "out" | "net" | "balance" | "range";
 
 export interface DayFact {
-  readonly key: FactKey | null; // null: a fact no rule reads (money in, out)
+  readonly key: FactKey;
   readonly label: string;
   readonly value: string;
 }
@@ -87,8 +87,17 @@ export interface ItemRow {
   readonly scenarioIds: readonly string[];
 }
 
-/** One clause of an item's rule and the facts it reads. */
-export interface Clause { readonly text: string; readonly reads: readonly FactKey[] }
+/** One clause of an item's rule, the facts it reads, and whether the focused
+ *  day meets it (null: the day alone can't say). From the engine. */
+export interface Clause { readonly text: string; readonly reads: readonly FactKey[]; readonly met: boolean | null }
+
+/** An item's rule on the focused day: the engine's verdict and its clauses. */
+export interface RuleOnDay {
+  readonly fires: boolean | null;
+  readonly clauses: readonly Clause[];
+  /** Said under the clauses, e.g. that they are read on an earlier day. */
+  readonly note?: string;
+}
 
 /** The chosen item. */
 export interface ItemDetail {
@@ -100,7 +109,7 @@ export interface ItemDetail {
   readonly party: string | null;
   /** The rule in clauses. The engine can refuse to cut a rule into clauses
    *  (the app shows its refusal); an open item has no rule. */
-  readonly rule: Read<readonly Clause[]> | { readonly kind: "none" };
+  readonly rule: Read<RuleOnDay> | { readonly kind: "none"; readonly why: string };
   /** The other days it fires within the horizon. */
   readonly otherDays: readonly IsoDay[];
   readonly scenarioIds: readonly string[];
