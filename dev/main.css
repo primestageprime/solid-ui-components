@@ -3603,3 +3603,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .share-bar-list-demo {
   padding: 16px;
 }
+
+/* ScenarioOutcomeRow showcase demo frame — scaffolded by npm run new:component. */
+.scenario-outcome-row-demo {
+  padding: 16px;
+}

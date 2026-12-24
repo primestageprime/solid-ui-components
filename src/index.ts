@@ -489,3 +489,4 @@ export * from "./components/AnswerLine";
 export * from "./components/ArticlePage";
 export * from "./components/ReportPage";
 export * from "./components/ShareBarList";
+export * from "./components/ScenarioOutcomeRow";
