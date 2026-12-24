@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.305.0 — 2026-12-24
+
+### Added
+
+- **`DatedChoiceCards`**: a card for each thing that has choices, with the choices by the day they start. A press on a choice reports it, a circle marks a choice that replaces another one, and the filter and sort bar is the one of `ChoiceStacks`.
+
+### Changed
+
+- **`OutcomeCards`** showcase: a live row that works as the Compose page does,
+  and a fixed row for each state.
+
 ## 0.304.0 — 2026-12-24
 
 ### Added
