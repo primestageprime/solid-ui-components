@@ -473,3 +473,4 @@ export * from "./components/ChoiceCards";
 export * from "./components/CashflowCompareCard";
 export * from "./components/FilterBox";
 export * from "./components/ChoiceStacks";
+export * from "./components/DatedChoiceCards";

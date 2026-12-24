@@ -4,11 +4,14 @@
    Three parts draw one, each at its own size: Checkbox (14, 18 or 24px),
    CheckboxCell (18px) and the selection column of SelectableTable (16px). Each
    states its size and, with `--check-w` and `--check-h`, the size of its mark.
+   The mark of a choice in DatedChoiceCards (14px) has the same look. It has no
+   input: the button around it is the control, so a class says it is filled.
 
    The corner and the cut are the table checkbox's treatment tokens
    (treatment.ts): HUD cuts two corners, Material 3 rounds all four. The edge is
    a text tone, not `--sui-border`, because an empty box is only its edge: it
    needs 3:1 on the ground in every theme. */
+.sui-choice-mark,
 :is(.sui-checkbox__box, .sui-value-checkbox__indicator, .hud-table__checkbox-indicator) {
   display: block;
   position: relative;
@@ -30,6 +33,7 @@
 }
 
 /* The mark is always there and out of flow, so a check changes no size. */
+.sui-choice-mark::after,
 :is(.sui-checkbox__box, .sui-value-checkbox__indicator, .hud-table__checkbox-indicator)::after {
   content: "";
   position: absolute;
@@ -50,12 +54,14 @@
   border-color: var(--check-fill, var(--sui-accent));
 }
 
+.sui-choice-mark--filled,
 input:is(:checked, :indeterminate)
   + :is(.sui-checkbox__box, .sui-value-checkbox__indicator, .hud-table__checkbox-indicator) {
   background-color: var(--check-fill, var(--sui-accent));
   border-color: var(--check-fill, var(--sui-accent));
 }
 
+.sui-choice-mark--filled::after,
 input:is(:checked, :indeterminate)
   + :is(.sui-checkbox__box, .sui-value-checkbox__indicator, .hud-table__checkbox-indicator)::after {
   opacity: 1;

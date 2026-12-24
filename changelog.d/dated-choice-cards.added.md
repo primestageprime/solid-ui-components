@@ -1,0 +1,1 @@
+- **`DatedChoiceCards`**: a card for each thing that has choices, with the choices by the day they start. A press on a choice reports it, a circle marks a choice that replaces another one, and the filter and sort bar is the one of `ChoiceStacks`.
