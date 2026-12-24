@@ -1,1 +1,0 @@
-- **`AppTopBar`** — a narrow bar shows `beforeActions` (who else is here) in the account menu, under the email. It covered the end of the navigation.

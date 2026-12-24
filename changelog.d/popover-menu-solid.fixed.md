@@ -1,1 +1,0 @@
-- **`PopoverMenu`** — the open menu is solid in every theme. In HUD the page showed through the account menu and the "More" menu.

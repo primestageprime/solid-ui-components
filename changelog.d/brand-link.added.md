@@ -1,1 +1,0 @@
-- **`BrandLink`** — the app's name as a real link to its first page, for the `title` of an `AppTopBar`.

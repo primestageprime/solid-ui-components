@@ -1,1 +1,0 @@
-- **`TopBarActions`** — `notifications` also takes `busy`, `open`, `arriving` and `emptyLabel`, as `NotificationCenter` names them.
