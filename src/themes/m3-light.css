@@ -104,6 +104,9 @@ html {
   /* ---- Treatment: how surfaces are drawn ---- */
   /* src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines. */
   --sui-corner-scale: 1;
+  --sui-cut-shape: initial;
+  --sui-panel-cut: initial;
+  --sui-tile-cut: initial;
   --sui-page-bg: var(--sui-surface);
   --sui-header-bg: transparent;
   --sui-header-rule: 1px;

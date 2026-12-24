@@ -377,6 +377,9 @@ html[data-colorblind="true"] {
   --sui-radius-md: 8px;
   --sui-radius-lg: 12px;
   --sui-corner-scale: 1;
+  --sui-cut-shape: initial;
+  --sui-panel-cut: initial;
+  --sui-tile-cut: initial;
   --sui-panel-radius: 8px;
   --sui-tile-radius: 6px;
   --sui-tab-radius: 8px;

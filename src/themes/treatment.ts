@@ -20,6 +20,15 @@ export const TREATMENT_TOKENS = [
   // How much of a box corner that a component sizes itself (in px) shows: 1
   // draws it, 0 squares it. Pills, dots and thumbs do not read it.
   "--sui-corner-scale",
+  // The cut of a corner, where a theme cuts one: a `border-radius` value that
+  // names the corners and the size, and the `corner-shape` that draws it. The
+  // panel cut is for a board panel and a card, the tile cut for a figure tile
+  // and a card with no padding.
+  // `initial` in a theme that cuts none, and its radius shows. A browser
+  // without `corner-shape` reads none of the three.
+  "--sui-cut-shape",
+  "--sui-panel-cut",
+  "--sui-tile-cut",
   // The page: the ground under every panel, the app header's and the
   // sub-header's fill, and the thickness of the rule under each of them.
   "--sui-page-bg",
@@ -199,6 +208,9 @@ const PLAIN_TEXT: ControlLook = {
 /** Today's look: outlined cards, small corners, uppercase labels, folder tabs. */
 export const LEGACY_TREATMENT: Treatment = {
   "--sui-corner-scale": "1",
+  "--sui-cut-shape": "initial",
+  "--sui-panel-cut": "initial",
+  "--sui-tile-cut": "initial",
   "--sui-page-bg": "var(--sui-bg-deep, var(--sui-bg-primary, transparent))",
   "--sui-header-bg": "var(--sui-bg-primary)",
   "--sui-header-rule": "1px",
@@ -301,10 +313,15 @@ export const LEGACY_TREATMENT: Treatment = {
 };
 
 /** HUD: today's look with square corners (Adlai, 2026-12-24: "HUD is generally
- *  intended to have sharp corners"). */
+ *  intended to have sharp corners"). A panel and a card cut the two corners that
+ *  the table cuts, top left and bottom right: 12px, the table's size, on a panel
+ *  or a card, and 8px on a tile or a card with no padding. */
 export const HUD_TREATMENT: Treatment = {
   ...LEGACY_TREATMENT,
   "--sui-corner-scale": "0",
+  "--sui-cut-shape": "bevel",
+  "--sui-panel-cut": "var(--sui-clip-md) 0",
+  "--sui-tile-cut": "var(--sui-clip-sm) 0",
   "--sui-panel-radius": "0px",
   "--sui-tile-radius": "0px",
   "--sui-tab-radius": "0px",
@@ -323,6 +340,9 @@ export const HUD_TREATMENT: Treatment = {
  */
 export const M3_TREATMENT: Treatment = {
   "--sui-corner-scale": "1",
+  "--sui-cut-shape": "initial",
+  "--sui-panel-cut": "initial",
+  "--sui-tile-cut": "initial",
   "--sui-page-bg": "var(--sui-surface)",
   "--sui-header-bg": "transparent",
   "--sui-header-rule": "1px",

@@ -38,6 +38,12 @@
   border-radius: var(--sui-tile-radius);
   text-align: center;
 }
+@supports (corner-shape: bevel) {
+  .sui-metric-card {
+    border-radius: var(--sui-tile-cut, var(--sui-tile-radius));
+    corner-shape: var(--sui-cut-shape, round);
+  }
+}
 
 .sui-metric-card__label {
   color: var(--sui-text-muted);
