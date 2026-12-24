@@ -3453,3 +3453,6 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## ShareBarList
 - **ShareBarList** — Composite (Depth 2). What a total is made of: `title`, `total`, and `parts` (`{ label, size, value, share }`). A bar is drawn against the largest part; `share` is of the total. `StrongShareBarList` for the side that matters more, `QuietShareBarList` for the other (both from `createShareBarList`), `ShareBarColumns` to set them side by side. For a total that opens, use `BreakdownRow`.
+
+## ScenarioOutcomeRow
+- **ScenarioOutcomeRow** — Composite (Depth 3). Where one scenario ends up, to read and not to pick: `scenario` (`{ name, color }`), `facts` (`{ before, figure, after }`), an optional `verdict`, and `balances` as a small line with the `floor` and the `goal`. `GoalLine` over the rows says what they are held against. To pick forecasts to compare, use `OutcomeCards`.
