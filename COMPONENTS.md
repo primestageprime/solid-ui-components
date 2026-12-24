@@ -3450,3 +3450,6 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## ReportPage
 - **ReportPage** — Composite (Depth 2). A report a person presents from top to bottom; it fills its region and scrolls there. Put in it a `ReportHeader` (`title`, `subject`, `date`, `note`), then a `QuestionSection` for each question (`n`, `of`, `ask`, `note`, and the answer). An answer starts with an `AnswerText`, with each number in a `Figure`. `ReportChart` (360px, 480px with `strip`) and `ShortReportChart` (320px) are plain rooms for a chart that fills its box: no surface, border or padding.
+
+## ShareBarList
+- **ShareBarList** — Composite (Depth 2). What a total is made of: `title`, `total`, and `parts` (`{ label, size, value, share }`). A bar is drawn against the largest part; `share` is of the total. `StrongShareBarList` for the side that matters more, `QuietShareBarList` for the other (both from `createShareBarList`), `ShareBarColumns` to set them side by side. For a total that opens, use `BreakdownRow`.
