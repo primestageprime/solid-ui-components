@@ -177,6 +177,43 @@ describe("AmountScatterChart", () => {
   });
 });
 
+describe("the drawing order", () => {
+  it("draws the lines, then the marks, then the words", () => {
+    const { container } = render(() =>
+      amount([point("a", 50, 50)], {
+        xLine: { at: 50, caption: "median 50 days" },
+        yLine: { at: 50, caption: "median $50" },
+        quarters: {
+          topLeft: "TL",
+          topRight: "TR",
+          bottomLeft: "BL",
+          bottomRight: "BR",
+        },
+        trend: { from: { x: 0, y: 0 }, to: { x: 100, y: 100 } },
+      }),
+    );
+    const kinds = [
+      ...container.querySelectorAll(
+        ".sui-readout-plot__trend, .sui-readout-plot__rule, [data-point], .sui-readout-plot__caption",
+      ),
+    ].map((el) =>
+      el.tagName === "line" ? "line" : el.tagName === "text" ? "word" : "mark",
+    );
+    expect(kinds).toEqual([
+      "line",
+      "line",
+      "line",
+      "mark",
+      "word",
+      "word",
+      "word",
+      "word",
+      "word",
+      "word",
+    ]);
+  });
+});
+
 describe("a narrow plot", () => {
   it("leaves the quarters' names out and keeps their lines", () => {
     const box = vi

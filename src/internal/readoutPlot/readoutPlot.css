@@ -44,11 +44,13 @@
   stroke-dasharray: 6 4;
 }
 
+/* These words cross solid lines and marks, so the halo is wide enough to close
+   the gaps between the letters and between the words. */
 .sui-readout-plot__caption {
   fill: var(--sui-text-secondary);
   font-size: 0.7rem;
   paint-order: stroke fill;
   stroke: var(--sui-chart-surface, var(--sui-bg-primary));
-  stroke-width: 3px;
+  stroke-width: 5px;
   stroke-linejoin: round;
 }
