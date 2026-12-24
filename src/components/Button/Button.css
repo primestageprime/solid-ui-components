@@ -18,6 +18,12 @@
   white-space: nowrap;
 }
 
+.sui-btn.sui-btn--wraps {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
 .sui-btn:disabled {
   cursor: not-allowed;
 }

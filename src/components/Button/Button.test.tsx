@@ -5,6 +5,7 @@ import { fireEvent, render, waitFor } from "@solidjs/testing-library";
 import { Button, createButton } from "./Button";
 import {
   DisclosureButton,
+  NameButton,
   ReservedDisclosureButton,
   TextButton,
 } from "./variants";
@@ -173,5 +174,21 @@ describe("Button onAction", () => {
     // fill button stays a shrinking flex item and its 1fr track is 0px.
     const css = readFileSync(join(__dirname, "Button.css"), "utf8").replace(/\s+/g, " ");
     expect(css).toContain(".sui-btn--fill > .sui-btn__content > * { flex: 1 1 auto; min-width: 0; }");
+  });
+});
+
+describe("wraps", () => {
+  it("is off unless asked for, and on for the name in a tree's row", () => {
+    const { container } = render(() => (
+      <>
+        <Button>One line</Button>
+        <NameButton>A long name that goes on over two lines</NameButton>
+      </>
+    ));
+    expect(
+      [...container.querySelectorAll("button")].map((b) =>
+        b.classList.contains("sui-btn--wraps"),
+      ),
+    ).toEqual([false, true]);
   });
 });
