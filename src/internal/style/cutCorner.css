@@ -14,8 +14,8 @@
    | Part           | What draws it                                             |
    |----------------|-----------------------------------------------------------|
    | Fill and glow  | the host, with `corner-shape`                             |
-   | Border         | `::before`: the host's own border, square, clipped to the |
-   |                | table's polygon. It holds no content.                     |
+   | Border         | `::before`: the host's own border, square, clipped at the |
+   |                | table's two cuts. It holds no content.                    |
    | Host's border  | a transparent border image hides it; its width stays      |
 
    The `@container style()` block applies only in a theme that cuts, so another
@@ -49,14 +49,16 @@
       ):not(.surface--shadow, [style*="overflow"]) {
       --sui-cut-start: var(--sui-panel-cut);
       --sui-cut-end: var(--sui-panel-cut);
-      /* The table's polygon (Table.css), at this host's sizes. */
+      /* The table's two cuts (Table.css), at this host's sizes. The other edges
+         stand 1px outside the box: a clip does not snap to the pixels, so an edge
+         on the box would shave a line of a card that sits on a half pixel. */
       --sui-cut-clip: polygon(
-        var(--sui-cut-start) 0,
-        100% 0,
-        100% calc(100% - var(--sui-cut-end)),
-        calc(100% - var(--sui-cut-end)) 100%,
-        0 100%,
-        0 var(--sui-cut-start)
+        calc(var(--sui-cut-start) + 1px) -1px,
+        calc(100% + 1px) -1px,
+        calc(100% + 1px) calc(100% - var(--sui-cut-end) - 1px),
+        calc(100% - var(--sui-cut-end) - 1px) calc(100% + 1px),
+        -1px calc(100% + 1px),
+        -1px calc(var(--sui-cut-start) + 1px)
       );
       border-radius: var(--sui-cut-start) 0 var(--sui-cut-end);
       corner-shape: var(--sui-cut-shape);
@@ -136,9 +138,9 @@
       border: 1px solid rgba(var(--sui-accent-rgb), 0.3);
       background: var(--surface-bg, var(--sui-bg-secondary)) padding-box;
       clip-path: polygon(
-        var(--sui-cut-start) 0,
-        100% 0,
-        100% calc(100% - var(--sui-cut-end)),
+        calc(var(--sui-cut-start) + 1px) -1px,
+        calc(100% + 1px) -1px,
+        calc(100% + 1px) calc(100% - var(--sui-cut-end) - 1px),
         calc(100% - 5px) calc(100% - var(--sui-cut-end) + 5px),
         calc(100% - 5px) 5px,
         calc(var(--sui-cut-start) - 5px) 5px

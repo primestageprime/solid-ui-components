@@ -74,7 +74,14 @@ describe("cut corners", () => {
   describe("a cut panel or card (internal/style/cutCorner.css)", () => {
     const read = (path: string) => readFileSync(join(__dirname, "../..", path), "utf8");
     const css = read("internal/style/cutCorner.css").replace(/\/\*[\s\S]*?\*\//g, "");
-    const points = (value = "") => value.replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")");
+    /** Each corner of a polygon as `x + y` on a 100px box: one number per 45° line. */
+    const lines = (value = ""): number[] => {
+      const list = value.replace(/var\(--sui-cut-(start|end)\)/g, "12px").match(/polygon\(([\s\S]*)\)/)?.[1] ?? "";
+      return list
+        .replace(/\)\)*\s*$/, ")")
+        .split(",")
+        .map((point) => (point.match(/[+-]?\s*\d+/g) ?? []).reduce((sum, n) => sum + Number(n.replace(/\s+/g, "")), 0));
+    };
     const rules = parseRules(css);
 
     it("applies only in a browser with corner-shape, and a theme that cuts", () => {
@@ -91,14 +98,15 @@ describe("cut corners", () => {
       expect(clipped.filter((rule) => !/::(before|after) \{/.test(rule))).toEqual([]);
     });
 
-    it("draws the border at the table's polygon, with no line along the cut", () => {
+    it("draws the border to the table's two cuts, with no line along the cut", () => {
       const cut = rules.find(({ decls }) => decls["--sui-cut-clip"])?.decls;
       const table = parseRules(read("components/Table/Table.css")).find(
         ({ selector }) => selector === ".hud-table",
       )?.decls["clip-path"];
-      expect(points(table)).toContain(
-        points(cut?.["--sui-cut-clip"]).replace(/var\(--sui-cut-(start|end)\)/g, "12px"),
-      );
+      // The ends of the two cuts: points 1 and 6 (top left), 3 and 4 (bottom right).
+      const cutLines = (value?: string) => [0, 5, 2, 3].map((i) => lines(value)[i]);
+      expect(cutLines(table)).toEqual([12, 12, 188, 188]);
+      expect(cutLines(cut?.["--sui-cut-clip"])).toEqual([12, 12, 188, 188]);
       expect(cut?.["border-image-source"]).toBe("linear-gradient(transparent, transparent)");
       expect(css).toMatch(/border: inherit;\s*border-image: none;\s*clip-path: var\(--sui-cut-clip\);/);
     });
