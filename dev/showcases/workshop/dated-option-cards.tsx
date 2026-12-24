@@ -115,7 +115,12 @@ const ValueLine = createSurface({
   direction: "row",
   align: "center",
   gap: "xs",
-  style: { position: "relative", padding: "2px" },
+  // It reaches past the day on each side, so the padding takes no text width.
+  style: {
+    position: "relative",
+    padding: "var(--sui-space-1-5) var(--sui-space-2)",
+    margin: "0 calc(-1 * var(--sui-space-1-5))",
+  },
 });
 
 /** The cover of a value that can't be pressed now. It takes the pointer and the
