@@ -100,7 +100,7 @@ export type Charted =
       readonly baseline: ForecastLine;
       /** The selected scenario while its figures are not known yet. The title
        *  names it and its name keeps its room at the right edge, but no line is
-       *  drawn. Give it as `shown`'s one line when the figures come: the plot
+       *  drawn, and with no pointer on the chart nothing is read. Give it as `shown`'s one line when the figures come: the plot
        *  and the y-axis stay in place. */
       readonly awaited: LineName;
     };
