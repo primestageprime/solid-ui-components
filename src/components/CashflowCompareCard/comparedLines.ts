@@ -39,8 +39,8 @@ export type ManyLines = readonly [
  *  - `none`: nothing is selected. Every line is grey.
  *  - `one`: the selected line, solid, with its range when it has one. The
  *    others are grey behind it.
- *  - `pair`: the secondary, solid, against the primary, dashed, with the gap
- *    shaded: solid green where the secondary has more cash, striped red where
+ *  - `pair`: the secondary, solid, against the primary, dashed (solid when one
+ *    of the two is the baseline), with the gap shaded: solid green where the secondary has more cash, striped red where
  *    it has less. The others are not drawn.
  *  - `many`: the selected lines, each solid. The others are not drawn.
  *  - `all`: the older name of `none`, kept for its callers.
@@ -68,11 +68,29 @@ export type ComparedLines =
   /** @deprecated Pass `none`. */
   | { readonly kind: "all"; readonly lines: SomeLines };
 
+/** What the page gives the card: the lines, and the line that is always drawn. */
+export type Charted =
+  | {
+      /** The lines, and which of them are selected. */
+      readonly shown: ComparedLines;
+      readonly baseline?: undefined;
+    }
+  | {
+      /** The lines, and which of them are selected. Null when there is no line
+       *  but the baseline. */
+      readonly shown: ComparedLines | null;
+      /** A line that is always drawn, whatever is selected, such as the
+       *  Baseline. It is solid, in a look of its own, and it never counts as
+       *  selected. When the reader selects it too, it is drawn once, as a
+       *  selected line. It can be among the lines of `shown` or not. */
+      readonly baseline: ForecastLine;
+    };
+
 /** A line and how the chart draws it. The chart and the hover card both read
  *  this one record, so a row can't disagree with its line. */
 export interface DrawnLine {
   readonly line: ForecastLine;
-  readonly tone: "focus" | "context" | "faint";
+  readonly tone: "focus" | "context" | "faint" | "baseline";
   /** Whether its range is drawn, on the days that have one. */
   readonly withRange: boolean;
   /** Its colour while the reader points at its name. Set for a grey line. */
@@ -87,8 +105,10 @@ export interface DrawnComparison {
   readonly beside: readonly CashflowBalanceSeries[];
   /** The selected lines, in the order that the hover card lists them. */
   readonly selected: readonly DrawnLine[];
-  /** The lines that are drawn and not selected. */
+  /** The lines that are drawn and not selected, without the baseline. */
   readonly unselected: readonly DrawnLine[];
+  /** The line that is always drawn, or null when it is selected or not given. */
+  readonly baseline: DrawnLine | null;
   /** The names of the lines that are not drawn. */
   readonly hiddenNames: readonly string[];
   /** Changes when other lines are on the chart, and not when their data does. */
@@ -124,9 +144,57 @@ const greyLine = (line: ForecastLine): DrawnLine => ({
   litColor: line.color,
 });
 
+/** The line that is always drawn. Its look says which line it is, so it takes no
+ *  colour of its own. */
+const baselineLine = (line: ForecastLine): DrawnLine =>
+  drawnAs("baseline")({ ...line, color: undefined });
+
 /** Whether a line has an edge around it: every selected line does. */
 export const isOutlined = ({ tone }: Pick<DrawnLine, "tone">): boolean =>
-  tone !== "faint";
+  tone === "focus" || tone === "context";
+
+/** The lines that are drawn behind the selected ones, the baseline last. */
+export const behindSelected = ({
+  unselected,
+  baseline,
+}: Pick<DrawnComparison, "unselected" | "baseline">): readonly DrawnLine[] =>
+  baseline === null ? unselected : [...unselected, baseline];
+
+const without = (
+  { id }: ForecastLine,
+  lines: readonly ForecastLine[],
+): readonly ForecastLine[] =>
+  filter((line: ForecastLine) => line.id !== id, lines);
+
+/** The lines that the readings and the shade are made from. With none or one
+ *  selected, the baseline is one of the others. With more they read the selected
+ *  lines only, so it is not there. */
+export const comparedWith = (charted: Charted): ComparedLines => {
+  if (charted.baseline === undefined) return charted.shown;
+  const { shown, baseline } = charted;
+  if (shown === null) return { kind: "none", lines: [baseline] };
+  switch (shown.kind) {
+    case "none":
+    case "all":
+      return { kind: "none", lines: [baseline, ...without(baseline, shown.lines)] };
+    case "one": {
+      const others = without(baseline, shown.others);
+      return {
+        ...shown,
+        others:
+          shown.line.id === baseline.id ? others : [...others, baseline],
+      };
+    }
+    case "pair":
+    case "many":
+      return { ...shown, others: without(baseline, shown.others ?? []) };
+  }
+};
+
+const isOneOf = (
+  lines: readonly ForecastLine[],
+  { id }: ForecastLine,
+): boolean => some((line: ForecastLine) => line.id === id, lines);
 
 const namesOf = (lines: readonly ForecastLine[]): readonly string[] =>
   map((line: ForecastLine) => line.name, lines);
@@ -188,18 +256,54 @@ export const scenarioOf = (
     : (find((s: CashflowBalanceSeries) => `series:${s.id}` === chartId, beside)
         ?.id ?? null);
 
-export const drawComparison = (shown: ComparedLines): DrawnComparison => {
+const subjectOfNone = (
+  lines: SomeLines,
+  baseline: ForecastLine | undefined,
+): string => {
+  const scenarios = baseline ? without(baseline, lines) : lines;
+  const [only, ...more] = scenarios;
+  if (only === undefined) return lines[0].name;
+  if (more.length > 0) return `All ${scenarios.length} scenarios`;
+  return baseline ? `${only.name} and ${baseline.name}` : only.name;
+};
+
+/** How each line is drawn. `shown` is from `comparedWith`, with the same
+ *  `baseline`. */
+export const drawComparison = (
+  shown: ComparedLines,
+  baseline?: ForecastLine,
+): DrawnComparison => {
+  const isBaseline = ({ id }: ForecastLine) => id === baseline?.id;
+  const behind = (line: ForecastLine): DrawnLine =>
+    isBaseline(line) ? baselineLine(line) : greyLine(line);
+  const scenariosOf = (lines: readonly ForecastLine[]) =>
+    map(greyLine, filter((line: ForecastLine) => !isBaseline(line), lines));
+  /** The baseline beside two or more selected lines. */
+  const besideSelected = (selected: readonly ForecastLine[]) =>
+    baseline === undefined || isOneOf(selected, baseline)
+      ? null
+      : baselineLine(baseline);
+  const baselineAmong = (lines: readonly ForecastLine[]) => {
+    const line = find(isBaseline, lines);
+    return line === undefined ? null : baselineLine(line);
+  };
+  const seriesOfBaseline = (drawn: DrawnLine | null) =>
+    drawn === null ? [] : [seriesOf(drawn)];
+  const idsWith = (lines: readonly ForecastLine[], drawn: DrawnLine | null) =>
+    drawn === null ? lines : [...lines, drawn.line];
   switch (shown.kind) {
     case "none":
     case "all": {
       const [first, ...rest] = shown.lines;
-      const count = shown.lines.length;
       return {
-        subject: count === 1 ? first.name : `All ${count} scenarios`,
-        main: greyLine(first),
-        beside: map(seriesOf, map(greyLine, rest)),
+        subject: subjectOfNone(shown.lines, baseline),
+        // `comparedWith` puts the baseline first, so it is the chart's own line,
+        // which is over the others.
+        main: behind(first),
+        beside: map(seriesOf, map(behind, rest)),
         selected: [],
-        unselected: map(greyLine, shown.lines),
+        unselected: scenariosOf(shown.lines),
+        baseline: baselineAmong(shown.lines),
         hiddenNames: [],
         key: keyOf("none", shown.lines),
       };
@@ -215,10 +319,12 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
         main,
         beside: [
           ...rangeSeries(main),
-          ...map(seriesOf, map(greyLine, shown.others)),
+          // The baseline is last, so it is over the grey ones.
+          ...map(seriesOf, map(behind, shown.others)),
         ],
         selected: [main],
-        unselected: map(greyLine, shown.others),
+        unselected: scenariosOf(shown.others),
+        baseline: baselineAmong(shown.others),
         hiddenNames: [],
         key: keyOf("one", [shown.line, ...shown.others]),
       };
@@ -226,12 +332,17 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
     case "pair": {
       // A band is green where its series is above the chart's own line, so the
       // primary is that line and the secondary is the series.
-      const main = drawnAs("context")(shown.primary);
+      // A dash is for a line that the reader compares with. The baseline is always
+      // that, so a pair with it has none: both lines are solid.
+      const hasBaseline = some(isBaseline, [shown.primary, shown.secondary]);
+      const main = drawnAs(hasBaseline ? "focus" : "context")(shown.primary);
       const lead = drawnAs("focus")(shown.secondary);
+      const always = besideSelected([shown.primary, shown.secondary]);
       return {
         subject: `${shown.secondary.name} against ${shown.primary.name}`,
         main,
         beside: [
+          ...seriesOfBaseline(always),
           {
             ...seriesOf(lead),
             fill: {
@@ -242,23 +353,26 @@ export const drawComparison = (shown: ComparedLines): DrawnComparison => {
         ],
         selected: [lead, main],
         unselected: [],
+        baseline: always,
         hiddenNames: namesOf(shown.others ?? []),
-        key: keyOf("pair", [shown.primary, shown.secondary]),
+        key: keyOf("pair", idsWith([shown.primary, shown.secondary], always)),
       };
     }
     case "many": {
       const [first, ...rest] = shown.lines;
       const main = drawnAs("focus")(first);
       const beside = map(drawnAs("focus"), rest);
+      const always = besideSelected(shown.lines);
       const count = shown.lines.length;
       return {
         subject: `${count} of ${count + shown.others.length} scenarios`,
         main,
-        beside: map(seriesOf, beside),
+        beside: [...seriesOfBaseline(always), ...map(seriesOf, beside)],
         selected: [main, ...beside],
         unselected: [],
+        baseline: always,
         hiddenNames: namesOf(shown.others),
-        key: keyOf("many", shown.lines),
+        key: keyOf("many", idsWith(shown.lines, always)),
       };
     }
   }

@@ -152,6 +152,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
       ? {
           text: props.lineLabel,
           placement: props.lineLabelPlacement ?? "auto",
+          kept: props.lineTone === "baseline",
         }
       : undefined;
 
@@ -212,9 +213,14 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     emphasisClassName(block, emphasisId(), id);
 
   /** A line's points, from its end when a leader can follow it. Its dashes then
-   *  start at that end, so no gap is between the line and its leader. */
-  const drawnPoints = (points: string): string => {
-    if (!props.namesByWidth) return points;
+   *  start at that end, so no gap is between the line and its leader. The dashes
+   *  of faint lines start on the first day: two that are equal up to some day then
+   *  dash together, and do not fill each other's gaps. */
+  const drawnPoints = (
+    points: string,
+    tone: CashflowBalanceSeries["tone"],
+  ): string => {
+    if (!props.namesByWidth || tone === "faint") return points;
     const fromEnd = points.split(" ");
     fromEnd.reverse();
     return join(" ", fromEnd);
@@ -517,7 +523,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // visible to it.
                 data-series-id={series.id}
                 data-tone={series.tone}
-                points={drawnPoints(seg)}
+                points={drawnPoints(seg, series.tone)}
                 // Defaults as PRESENTATION ATTRIBUTES rather than a rule in
                 // CashflowScrubChart.css — the same move already made for the
                 // hover dot and the highlight band, for the same reason: a
@@ -779,7 +785,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                   // attribute, and gives it to the `lineLabel` caption.
                   data-primary-line={PRIMARY_LABEL_ID}
                   data-tone={props.lineTone}
-                  points={drawnPoints(points)}
+                  points={drawnPoints(points, props.lineTone)}
                   // Presentation attributes, so `lineClass` wins on a plain single
                   // class whatever the stylesheet order — see the series line above.
                   fill="none"

@@ -57,8 +57,14 @@ export const hoverRows = (
   return selected.length > 2 ? mostCashFirst(rows) : rows;
 };
 
-/** A row for every line that is drawn: the selected ones as in `hoverRows`,
- *  then the others, the highest balance first. */
+/** The baseline's row, or null when it is selected or has no balance on `day`. */
+export const baselineRow = (
+  baseline: DrawnLine | null,
+  day: number,
+): HoverRow | null => (baseline === null ? null : lineRow(day)(baseline));
+
+/** A row for every line that is drawn but the baseline: the selected ones as in
+ *  `hoverRows`, then the others, the highest balance first. */
 export const panelRows = (
   drawn: {
     readonly selected: readonly DrawnLine[];

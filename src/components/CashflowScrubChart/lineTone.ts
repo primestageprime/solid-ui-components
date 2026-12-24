@@ -33,6 +33,7 @@ export const isLevelTone = (tone: CashflowLineTone | undefined): boolean => {
     case "focus":
     case "context":
     case "faint":
+    case "baseline":
     case "edge":
     case undefined:
       return false;
@@ -59,6 +60,13 @@ const looksIn = (tone: CashflowLineTone, primary: string): LineStroke => {
         stroke: OUTLINE,
         "stroke-width": "var(--sui-chart-faint-line, 1px)",
         "stroke-opacity": "0.5",
+        "stroke-dasharray": "3 2",
+      };
+    case "baseline":
+      return {
+        stroke: "var(--sui-text-primary, rgba(255, 255, 255, 0.92))",
+        "stroke-width": "1.25px",
+        "stroke-opacity": "0.75",
       };
     case "edge":
       return {
