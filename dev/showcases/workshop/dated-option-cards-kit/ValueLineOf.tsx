@@ -1,7 +1,9 @@
 // One value of a dated option card: its line, its mark, and its edit and delete.
 import { type Component, Show } from "solid-js";
-import { Dynamic } from "solid-js/web";
-import { CardSelectButton, createButton } from "../../../../src/components/Button";
+import {
+  CardSelectButton,
+  createButton,
+} from "../../../../src/components/Button";
 import { createDivider } from "../../../../src/components/Divider";
 import { Dot } from "../../../../src/components/Dot";
 import { Icon } from "../../../../src/components/Icon";
@@ -11,7 +13,10 @@ import {
   createBox,
   createRow,
 } from "../../../../src/components/Layout";
-import { FlushCardSurface, createSurface } from "../../../../src/components/Surface";
+import {
+  FlushCardSurface,
+  createSurface,
+} from "../../../../src/components/Surface";
 import { createText } from "../../../../src/components/Text";
 import { Tooltip } from "../../../../src/components/Tooltip";
 import {
@@ -46,17 +51,10 @@ const ValueText = createText({
   },
 });
 /** The check mark and the value start on one line, also when the value wraps. */
-const MARKED_VALUE = { flex: "1", "min-width": "0" } as const;
 const MarkedValueRow = createRow({
   align: "start",
   gap: "xs",
-  style: MARKED_VALUE,
-});
-/** The same row, for a value that the one under the pointer would replace. */
-const FadedMarkedValueRow = createRow({
-  align: "start",
-  gap: "xs",
-  style: { ...MARKED_VALUE, opacity: "0.5" },
+  style: { flex: "1", "min-width": "0" },
 });
 const MARK_SLOT = {
   display: "flex",
@@ -64,10 +62,7 @@ const MARK_SLOT = {
   height: LINE,
   flex: "none",
 } as const;
-const ShownMarkSlot = createBox({ style: MARK_SLOT });
-const HiddenMarkSlot = createBox({
-  style: { ...MARK_SLOT, visibility: "hidden" },
-});
+const MarkSlot = createBox({ style: MARK_SLOT });
 type MarkKind = "pick one" | "free";
 const OUTLINE = {
   display: "flex",
@@ -78,7 +73,9 @@ const OUTLINE = {
   border: "1.5px solid currentColor",
   color: "var(--sui-text-secondary)",
 } as const;
-const CircleOutline = createBox({ style: { ...OUTLINE, "border-radius": "50%" } });
+const CircleOutline = createBox({
+  style: { ...OUTLINE, "border-radius": "50%" },
+});
 const SquareOutline = createBox({
   style: { ...OUTLINE, "border-radius": "var(--sui-space-0-5)" },
 });
@@ -118,23 +115,14 @@ const ClosedCover = createButton({
   },
 });
 
-/** How a card shows which values replace each other: not at all ("now"), by the
- *  shape of the mark ("shapes"), or when the pointer is on one ("hover"). */
-export type Look = "now" | "shapes" | "hover";
-/** The value under the pointer or the focus, and the one that it would replace. */
-export interface Aim {
-  readonly id: string;
-  readonly replaces: string;
-}
-
 export interface Actions {
-  readonly look: () => Look;
-  /** The value that fades, because the one under the pointer would replace it. */
-  readonly fadingId: () => string | undefined;
-  readonly aim: (at: Aim | undefined) => void;
   /** The open scenario, or undefined with none open. */
   readonly open: () => Scenario | undefined;
-  readonly press: (option: DatedOption, at: OptionStart, subject: OptionSubject) => void;
+  readonly press: (
+    option: DatedOption,
+    at: OptionStart,
+    subject: OptionSubject,
+  ) => void;
   readonly edit: (what: string) => void;
   readonly remove: (option: DatedOption, what: string) => void;
   readonly removeAll: (subject: OptionSubject) => void;
@@ -154,30 +142,17 @@ const EditOrDelete: Component<{
         onClick={props.onEdit}
       />
       <SegmentLine />
-      <RowDeleteButton label={`Delete ${props.what}`} onClick={props.onDelete} />
+      <RowDeleteButton
+        label={`Delete ${props.what}`}
+        onClick={props.onDelete}
+      />
     </TightClusterRow>
   </FlushCardSurface>
 );
 
-/** The room of the check mark is there also when the value is out. */
-const CheckMark: Component<{ shown: boolean }> = (props) => (
-  <Show
-    when={props.shown}
-    fallback={
-      <HiddenMarkSlot>
-        <Icon name="check" size="sm" />
-      </HiddenMarkSlot>
-    }
-  >
-    <ShownMarkSlot>
-      <Icon name="check" size="sm" />
-    </ShownMarkSlot>
-  </Show>
-);
-
 /** A circle for a value that replaces another one, a square for any other. */
 const ShapeMark: Component<{ kind: MarkKind; shown: boolean }> = (props) => (
-  <ShownMarkSlot aria-hidden="true">
+  <MarkSlot aria-hidden="true">
     <Show
       when={props.kind === "pick one"}
       fallback={
@@ -194,7 +169,7 @@ const ShapeMark: Component<{ kind: MarkKind; shown: boolean }> = (props) => (
         </Show>
       </CircleOutline>
     </Show>
-  </ShownMarkSlot>
+  </MarkSlot>
 );
 
 export const ValueLineOf: Component<{
@@ -204,8 +179,8 @@ export const ValueLineOf: Component<{
   actions: Actions;
 }> = (props) => {
   const what = () => whatOf(props.option, props.at);
-  const isIn = () => props.actions.open()?.members.has(props.option.id) ?? false;
-  const isFading = () => props.actions.fadingId() === props.option.id;
+  const isIn = () =>
+    props.actions.open()?.members.has(props.option.id) ?? false;
   /** The value that goes out when this one goes in. */
   const outgoing = () => {
     const members = props.actions.open()?.members;
@@ -213,28 +188,25 @@ export const ValueLineOf: Component<{
       ? clashWith(props.option, props.at, members)
       : undefined;
   };
-  const press = () => props.actions.press(props.option, props.at, props.subject);
+  const press = () =>
+    props.actions.press(props.option, props.at, props.subject);
   const nameIn = (scenario: Scenario) => {
-    const out = props.actions.look() === "shapes" ? outgoing() : undefined;
+    const out = outgoing();
     return `${what()}, in ${scenario.name}${out ? `, replaces ${out.value}` : ""}`;
   };
-  const aim = (isOver: boolean) => {
-    const out = isOver ? outgoing() : undefined;
-    props.actions.aim(out && { id: props.option.id, replaces: out.id });
-  };
   return (
-    <ValueLine
-      class="sui-delete-row"
-      data-pass-through
-      active={isIn() && !isFading()}
-    >
+    <ValueLine class="sui-delete-row" data-pass-through active={isIn()}>
       <Show
         when={props.actions.open()}
         fallback={
           <Tooltip
             content="Open a scenario to add this"
             triggerAs={(trigger: object) => (
-              <ClosedCover {...trigger} aria-disabled="true" aria-label={what()} />
+              <ClosedCover
+                {...trigger}
+                aria-disabled="true"
+                aria-label={what()}
+              />
             )}
           >
             {null}
@@ -242,53 +214,22 @@ export const ValueLineOf: Component<{
         }
       >
         {(scenario) => (
-          <Show
-            when={props.actions.look() === "hover"}
-            fallback={
-              <CardSelectButton
-                aria-pressed={isIn()}
-                aria-label={nameIn(scenario())}
-                onClick={press}
-              />
-            }
-          >
-            <Tooltip
-              content={() => `Replaces ${outgoing()?.value ?? ""}`}
-              disabled={!outgoing()}
-              // Beside the line: above or below, it covers the value that fades.
-              placement="right"
-              ignoreSafeArea
-              onOpenChange={aim}
-              triggerAs={(trigger: object) => (
-                // The cover keeps its own class, so it lights up as before.
-                <CardSelectButton
-                  {...trigger}
-                  class="sui-btn--cover"
-                  aria-pressed={isIn()}
-                  aria-label={nameIn(scenario())}
-                  onClick={press}
-                />
-              )}
-            >
-              {null}
-            </Tooltip>
-          </Show>
+          <CardSelectButton
+            aria-pressed={isIn()}
+            aria-label={nameIn(scenario())}
+            onClick={press}
+          />
         )}
       </Show>
-      <Dynamic component={isFading() ? FadedMarkedValueRow : MarkedValueRow}>
-        <Show
-          when={props.actions.look() === "shapes"}
-          fallback={<CheckMark shown={isIn()} />}
-        >
-          <ShapeMark
-            kind={isReplaceable(props.option, props.at) ? "pick one" : "free"}
-            shown={isIn()}
-          />
-        </Show>
+      <MarkedValueRow>
+        <ShapeMark
+          kind={isReplaceable(props.option, props.at) ? "pick one" : "free"}
+          shown={isIn()}
+        />
         <GrowBox>
           <ValueText>{props.option.value}</ValueText>
         </GrowBox>
-      </Dynamic>
+      </MarkedValueRow>
       <EditOrDelete
         what={what()}
         onEdit={() => props.actions.edit(what())}

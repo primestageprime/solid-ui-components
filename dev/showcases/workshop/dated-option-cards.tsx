@@ -11,20 +11,22 @@
 //
 // A card with one option has no "Delete all". The data decides that, not a prop.
 // A press on a value's line puts it in the scenario, and a second press takes it
-// out. A value that is in has a tint and a check mark. Two values that set
+// out. A value that is in has a tint and a filled mark: a circle for one of
+// several that replace each other, a square for one on its own. Two values that set
 // one control from one start clash, so the second one asks which to keep. The scenario
 // is the one that is open. With none open, no value can be pressed, and says why.
 import { type Component, For, Show, createMemo, createSignal } from "solid-js";
-import { Dynamic } from "solid-js/web";
 import { FormDialog } from "../../../src/components/FormDialog";
 import {
   ClusterRow,
   Column,
   GrowBox,
   NarrowStack,
+  SpacedStack,
   TightStack,
   TopSpreadRow,
   createGrid,
+  createStack,
 } from "../../../src/components/Layout";
 import { SmallSegmentedControl } from "../../../src/components/SegmentedControl";
 import { CardSurface } from "../../../src/components/Surface";
@@ -37,8 +39,6 @@ import {
 import { RowDeleteButton } from "../../../src/components/TooltipIconButton";
 import {
   type Actions,
-  type Aim,
-  type Look,
   ValueLineOf,
 } from "./dated-option-cards-kit/ValueLineOf";
 import {
@@ -64,11 +64,8 @@ const OptionColumns = createGrid({
   columns: "repeat(auto-fill, minmax(min(100%, 236px), 1fr))",
   gap: "sm",
 });
-const LOOKS: readonly { value: Look; label: string }[] = [
-  { value: "now", label: "Now" },
-  { value: "shapes", label: "Circles and squares" },
-  { value: "hover", label: "On hover" },
-];
+/** The starts of a card: clearly further apart than the controls of one start. */
+const StartsStack = createStack({ style: { gap: "var(--sui-space-5)" } });
 
 const SubjectCard: Component<{ subject: OptionSubject; actions: Actions }> = (
   props,
@@ -86,34 +83,33 @@ const SubjectCard: Component<{ subject: OptionSubject; actions: Actions }> = (
           />
         </Show>
       </TopSpreadRow>
-      <For each={props.subject.starts}>
-        {(at) => (
-          <TightStack>
-            <TextSublabel>{headingOf(at.start)}</TextSublabel>
-            {/* With shapes, the controls are a step further apart than their values. */}
-            <Dynamic
-              component={props.actions.look() === "shapes" ? NarrowStack : TightStack}
-            >
-              <For each={controlsOf(at)}>
-                {(options) => (
-                  <TightStack>
-                    <For each={options}>
-                      {(option) => (
-                        <ValueLineOf
-                          option={option}
-                          at={at}
-                          subject={props.subject}
-                          actions={props.actions}
-                        />
-                      )}
-                    </For>
-                  </TightStack>
-                )}
-              </For>
-            </Dynamic>
-          </TightStack>
-        )}
-      </For>
+      <StartsStack>
+        <For each={props.subject.starts}>
+          {(at) => (
+            <TightStack>
+              <TextSublabel>{headingOf(at.start)}</TextSublabel>
+              <SpacedStack>
+                <For each={controlsOf(at)}>
+                  {(options) => (
+                    <TightStack>
+                      <For each={options}>
+                        {(option) => (
+                          <ValueLineOf
+                            option={option}
+                            at={at}
+                            subject={props.subject}
+                            actions={props.actions}
+                          />
+                        )}
+                      </For>
+                    </TightStack>
+                  )}
+                </For>
+              </SpacedStack>
+            </TightStack>
+          )}
+        </For>
+      </StartsStack>
     </NarrowStack>
   </CardSurface>
 );
@@ -165,8 +161,6 @@ const DatedOptionCardsBench: Component = () => {
   const [scenarios, setScenarios] = createSignal(SCENARIOS);
   const [open, setOpen] = createSignal<Open>({ kind: "open", id: "growth" });
   const [clash, setClash] = createSignal<Clash>();
-  const [look, setLook] = createSignal<Look>("shapes");
-  const [aim, setAim] = createSignal<Aim>();
   const [log, setLog] = createSignal<readonly string[]>([]);
   const say = (line: string) => setLog((lines) => [line, ...lines].slice(0, 5));
 
@@ -194,13 +188,6 @@ const DatedOptionCardsBench: Component = () => {
 
   const actions: Actions = {
     open: scenario,
-    look,
-    aim: setAim,
-    fadingId: () => {
-      const now = aim();
-      const isStillOut = now && !scenario()?.members.has(now.id);
-      return look() === "hover" && isStillOut ? now.replaces : undefined;
-    },
     press: (option, at, subject) => {
       const into = scenario();
       if (!into) return;
@@ -255,20 +242,10 @@ const DatedOptionCardsBench: Component = () => {
             ]}
             value={scenario()?.id ?? NONE_OPEN}
             onValueChange={(id) =>
-              setOpen(id === NONE_OPEN ? { kind: "none" } : { kind: "open", id })
+              setOpen(
+                id === NONE_OPEN ? { kind: "none" } : { kind: "open", id },
+              )
             }
-          />
-        </ClusterRow>
-        <ClusterRow>
-          <TextSublabel>Show which values replace each other</TextSublabel>
-          <SmallSegmentedControl
-            aria-label="Show which values replace each other"
-            options={[...LOOKS]}
-            value={look()}
-            onValueChange={(value) => {
-              const picked = LOOKS.find((l) => l.value === value);
-              if (picked) setLook(picked.value);
-            }}
           />
         </ClusterRow>
         <MutedBody>
@@ -288,8 +265,13 @@ const DatedOptionCardsBench: Component = () => {
             </For>
           </OptionColumns>
         </div>
-        <TextSublabel>Log. Reload the page to get deleted options back.</TextSublabel>
-        <For each={log()} fallback={<MutedBody>Nothing pressed yet.</MutedBody>}>
+        <TextSublabel>
+          Log. Reload the page to get deleted options back.
+        </TextSublabel>
+        <For
+          each={log()}
+          fallback={<MutedBody>Nothing pressed yet.</MutedBody>}
+        >
           {(line) => <MutedBody>{line}</MutedBody>}
         </For>
       </NarrowStack>
