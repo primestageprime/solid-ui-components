@@ -302,14 +302,9 @@
   position: absolute;
   pointer-events: none;
   /* Opaque in every theme: the box covers bars, marks and axis labels, and none
-     of them may read through it. A theme's surface colour lies on the opaque
-     elevated ground. */
-  background:
-    linear-gradient(
-      var(--sui-surface, transparent),
-      var(--sui-surface, transparent)
-    ),
-    var(--sui-bg-elevated);
+     of them may read through it. The primary ground also keeps the small text
+     of a row at 4.5:1 in the HUD theme; the elevated one gives 4.0:1. */
+  background: var(--sui-bg-primary);
   border: 1px solid var(--sui-border);
   border-radius: 4px;
   padding: 6px 8px;
