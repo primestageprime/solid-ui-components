@@ -3426,3 +3426,11 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## ColumnChart
 - **StackedColumnChart**, **GroupedColumnChart** — Composite (Depth 2), zero CSS. Columns over ordered categories (score buckets, months), each split by the same few parts. Stacked shows the whole and what it is made of; grouped compares the parts. Hover, a tap or the arrow keys read a whole category: every part with its mark and figure, then the total. Props: `label`, `categories` (`ColumnCategory[]`: `id`, `name`, `parts` with `id`, `label`, `look`, `value`, and `total?`), `xTicks` (`ColumnTick[]`: `at` in categories from the left edge, `label`, `narrow?`), `xTitle?`, `yTitle`, `yMax`, `valueFormat`. The caller computes the totals. Factory: `createColumnChart`.
   Use for: a histogram by category, or a few parts compared over a few periods. Not a time-series chart: the periods are places in an order, not dates on a scale. For stacks over time use `StackedTimelineChart`.
+
+## NotedCard
+- **NotedCard** — Composite (Depth 2), zero CSS. Composes `CardSurface`, `TextTitle` and `TextSublabel`. A card with a title, a one-line note beside it (it wraps under the title on a narrow card), then the content. Props: `title`, `note`, `children`.
+  Use for: a chart or a table whose title alone does not say what it shows.
+
+## SliderBeside
+- **PercentSliderBeside** — Composite (Depth 2), zero CSS. Content that takes the width, with one vertical `MarkedSlider` beside it, from 0 to 100 by 5. The slider's column has one fixed width, so its figure never moves the content. Props: `title` (over the slider), `label` (its accessible name), `value`, `figure` (under the slider), `valueText`, `onChange`, `children`. Factory: `createSliderBeside({ domain, step })`.
+  Use for: a cutoff that changes the chart or the table beside it.

@@ -1,0 +1,1 @@
+- **`NotedCard`**: a card with a title, a one-line note and its content.

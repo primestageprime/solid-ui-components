@@ -3521,3 +3521,13 @@ th:has(.tf-th-center) .hud-table__header-content {
 .column-chart-demo {
   padding: 16px;
 }
+
+/* NotedCard showcase demo frame — scaffolded by npm run new:component. */
+.noted-card-demo {
+  padding: 16px;
+}
+
+/* SliderBeside showcase demo frame — scaffolded by npm run new:component. */
+.slider-beside-demo {
+  padding: 16px;
+}

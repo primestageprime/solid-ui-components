@@ -226,6 +226,8 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { SliderBesideShowcase } from "./showcases/slider-beside";
+import { NotedCardShowcase } from "./showcases/noted-card";
 import { ColumnChartShowcase } from "./showcases/column-chart";
 import { ScatterChartShowcase } from "./showcases/scatter-chart";
 import { CategoryMarkShowcase } from "./showcases/category-mark";
@@ -2044,6 +2046,18 @@ const items: Item[] = [
     id: "column-chart",
     label: "ColumnChart",
     component: ColumnChartShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "noted-card",
+    label: "NotedCard",
+    component: NotedCardShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "slider-beside",
+    label: "SliderBeside",
+    component: SliderBesideShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
