@@ -1,0 +1,1 @@
+- `StepNote`: the note under a step's header, such as "12 of 14 checked". It owns the gap above it.

@@ -18,6 +18,7 @@ import {
   createUniqueId,
 } from "solid-js";
 import type { ColorVariant } from "../../types";
+import "../../internal/style/checkBox.css";
 import "./Checkbox.css";
 
 export type CheckboxSize = "sm" | "md" | "lg";
