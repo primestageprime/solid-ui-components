@@ -97,6 +97,8 @@ const REACH = 24;
 const INSET = 6;
 /** The room a quarter's name takes from the plot's edge. */
 const NAME_ROOM = 20;
+/** Under this plot width two quarters' names on one line would overprint. */
+const NAMES_WIDTH = 320;
 
 interface PlotProps extends ScatterCommon {
   height: number;
@@ -241,7 +243,7 @@ const ScatterPlot: Component<PlotProps> = (p) => {
               </svg>
             )}
           </Show>
-          <Show when={p.quarters}>
+          <Show when={box().width >= NAMES_WIDTH && p.quarters}>
             {(q) => (
               <>
                 <text class="sui-readout-plot__caption" x={INSET} y={12}>

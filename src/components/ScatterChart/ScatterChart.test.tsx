@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   AmountScatterChart,
   PercentScatterChart,
@@ -174,6 +174,39 @@ describe("AmountScatterChart", () => {
     // A median on the floor keeps its words off the quarter's name.
     const y = (i: number) => Number(words[i]?.getAttribute("y"));
     expect(y(5) - y(1)).toBeGreaterThanOrEqual(12);
+  });
+});
+
+describe("a narrow plot", () => {
+  it("leaves the quarters' names out and keeps their lines", () => {
+    const box = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue({
+        width: 300,
+        height: 270,
+        left: 0,
+        top: 0,
+        right: 300,
+        bottom: 270,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      });
+    const { container } = render(() =>
+      amount([], {
+        xLine: { at: 50, caption: "median 50 days" },
+        quarters: {
+          topLeft: "TL",
+          topRight: "TR",
+          bottomLeft: "BL",
+          bottomRight: "BR",
+        },
+      }),
+    );
+    box.mockRestore();
+    expect(container.querySelector(".sui-readout-plot__rule")).toBeTruthy();
+    expect(container.textContent).toContain("median 50 days");
+    expect(container.textContent).not.toContain("TL");
   });
 });
 
