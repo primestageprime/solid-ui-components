@@ -253,6 +253,7 @@ export interface ChartTooltipProps {
   maxWidth?: number;
   fallback?: (dataX: number) => Element;
   openDelay?: number;
+  active?: null | T;
 }
 export declare const ChartTooltip: (props: ChartTooltipProps) => ReactElement;
 

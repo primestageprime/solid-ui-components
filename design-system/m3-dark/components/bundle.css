@@ -4015,8 +4015,10 @@ a.status-badge--link:hover {
 
 /* OPENS UP: the bar sits under its tray, and the open tab hangs from the tray's
    card. Rounded bottom corners; side and bottom lines in its colour; no top
-   line; the card's ground as its fill. It rises 1px over the card's bottom
-   border, so that border breaks where the tab opens (owner, 2026-12-16). */
+   line; the card's ground as its fill. The card's bottom border breaks where the
+   tab opens (owner, 2026-12-16). The tab stays where it rests: only the join
+   above it covers that border. A theme whose tabs have no border draws a chip,
+   and a chip has no join. */
 .sui-folder-tab--opens-up {
   border-radius: var(--sui-tab-foot-radius) var(--sui-tab-foot-radius)
     var(--sui-tab-radius) var(--sui-tab-radius);
@@ -4024,10 +4026,26 @@ a.status-badge--link:hover {
 
 .sui-folder-tab--opens-up.sui-folder-tab--active {
   z-index: 1;
-  margin-top: -1px;
   border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color);
   background: var(--sui-bg-secondary);
   box-shadow: none;
+}
+
+.sui-folder-tab--opens-up.sui-folder-tab--active::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--sui-tab-border-width));
+  right: calc(-1 * var(--sui-tab-border-width));
+  left: calc(-1 * var(--sui-tab-border-width));
+  height: var(--sui-tab-border-width);
+  /* The tab's two side lines, with the card's ground between them. */
+  background: linear-gradient(
+    to right,
+    var(--sui-folder-tab-color) var(--sui-tab-border-width),
+    var(--sui-bg-secondary) var(--sui-tab-border-width)
+      calc(100% - var(--sui-tab-border-width)),
+    var(--sui-folder-tab-color) calc(100% - var(--sui-tab-border-width))
+  );
 }
 
 .sui-folder-tab__dot {
@@ -4040,7 +4058,7 @@ a.status-badge--link:hover {
 
 /* ON A PHONE a bar UNDER its card scrolls sideways inside itself, so it does not
    make the page slide. A box that scrolls cuts what stands above it, and the open
-   tab rises 1px over its card: a 1px top line keeps that pixel, and the negative
+   tab's join is 1px over its card: a 1px top line keeps that pixel, and the negative
    margin gives it back. FolderTab scrolls the open tab into view. */
 @media (max-width: 599.98px) {
   [role="tablist"]:has(.sui-folder-tab--opens-up) {
@@ -4066,6 +4084,173 @@ a.status-badge--link:hover {
   [role="tablist"]:has(.sui-folder-tab--opens-up)::-webkit-scrollbar {
     display: none;
   }
+}
+.surface {
+  border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
+  background: var(--surface-bg, var(--sui-bg-secondary, #0d1a2a));
+}
+
+.surface--padding-none {
+  padding: 0;
+}
+.surface--padding-sm {
+  padding: 8px;
+}
+.surface--padding-md {
+  padding: var(--sui-dense-panel-pad, 16px);
+}
+
+.surface--radius-none {
+  border-radius: 0;
+}
+.surface--radius-sm {
+  border-radius: 4px;
+}
+.surface--radius-md {
+  border-radius: 8px;
+}
+
+/* A board panel: the theme's treatment (treatment.ts) in place of the radius
+   scale. After the radius rules, so it wins on source order. */
+.surface--panel {
+  border-width: var(--sui-panel-border-width);
+  border-radius: var(--sui-panel-radius);
+  background: var(--surface-bg, var(--sui-panel-bg));
+}
+
+/* A panel of a scope (an open tab): the scope's colour is its outline, and a
+   share of its fill. A theme with a 0% share keeps the plain panel fill. */
+.surface--panel.surface--scoped {
+  border-color: var(--surface-scope);
+  background: color-mix(
+    in srgb,
+    var(--surface-scope) var(--sui-panel-scope-share),
+    var(--sui-panel-bg)
+  );
+}
+
+/* Layout (direction/align/gap) is delegated to a composed Stack/Row in
+   Surface.tsx — Surface owns no flex/gap/align-items geometry (layout-purity).
+   The surface--dir-/align-/gap- classes remain as inert back-compat hooks. The
+   one non-geometry survivor is the stretch variant's centered text, which
+   inherits into the composed children. */
+.surface--align-stretch {
+  text-align: center;
+}
+
+.surface--interactive {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.surface--interactive:hover {
+  box-shadow: 0 0 10px rgba(var(--sui-accent-rgb), 0.2);
+  filter: brightness(1.3);
+}
+
+.surface--active {
+  background: rgba(var(--sui-accent-rgb), 0.15);
+  border-color: var(--sui-accent);
+  box-shadow: 0 0 15px rgba(var(--sui-accent-rgb), 0.3);
+}
+
+/* Drop shadow for elevated/floating surfaces (popover/menu panels).
+   Decoration only — box-shadow, never geometry (layout-purity). */
+.surface--shadow {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* A row surface with a stated height (`StripDialCardSurface`) hands that
+   height to its inner Row, so columns that fill (MutationDial `fill`) reach
+   the card's bottom edge. With no stated height, 100% of auto is auto: an
+   idle row card is unchanged. Height only; the arrangement stays the Row's. */
+.surface--dir-row > .row {
+  height: 100%;
+  min-height: 0;
+}
+
+/* ── The group card look (group look 9, owner 2026-12-03) ─────────────────
+   A group column (MutationDial `onToggle`) sets `data-group-column` to
+   "closed" or "open" on itself. Its card's front border is brighter than a
+   role card's, and a CLOSED group shows a second card edge behind it, 5px
+   right and 5px up, with the same corner radius. The edge behind is a role
+   card's own border colour (`--surface-border`'s default), so it reads as
+   clearly as a role card does; the front border is brighter. An open group
+   shows no edge behind it. A change mark's border (below) replaces the bright front
+   border; the edge behind stays. */
+.surface:has(> .row > [data-group-column]) {
+  border-color: rgba(var(--sui-accent-rgb), 0.7);
+}
+
+.surface:has(> .row > [data-group-column="closed"]) {
+  box-shadow:
+    5px -5px 0 -1px var(--surface-bg, var(--sui-bg-secondary)),
+    5px -5px 0 0 rgba(var(--sui-accent-rgb), 0.3);
+}
+
+/* ── Change marks (the payroll change marks, owner 2026-12-03) ──────────────
+   A dial column (MutationDial `mark.fresh`) that is new at the change date
+   sets `data-change-mark` on itself. The card shows the mark:
+   - "card": the column stands directly in the card (a role card, a group
+     card). The card's OWN border turns the change colour. The outline
+     replaces the border; it never draws a second line beside it.
+   - "strip": a role inside an open group card. A square frame runs down that
+     column from the card's top border to its bottom border: 5px out from the
+     column (the card's 4px padding and 1px border, `STRIP_CARD_INSET`), and
+     1px past each side, so two framed neighbours share one 2px line. */
+.surface:has(> .row > [data-change-mark="card"]) {
+  border-color: transparent;
+  outline: 2px solid var(--sui-change);
+  outline-offset: -2px;
+}
+
+/* ── An open group card (the group open animation, owner 2026-12-03) ────────
+   The card is a step lighter (`--surface-bg`, so the stacked edge's cut-out
+   above takes the same colour). Each role column in it (MutationDial
+   `strip`, `data-strip`) is a darker strip that reaches the inner edge of
+   the card's border top and bottom: its own fill, and a 4px shadow above
+   and below it over the card's padding (`STRIP_CARD_PADDING`). No z-index
+   and no transform, so a strip makes NO stacking context: a name's hover box
+   still draws over the next strip, and a toggle's `z-index: -1` still works.
+   A faint dashed rule parts two strips; the column is border-box and of
+   fixed width, so the rule moves nothing. */
+.surface:has(> .row > [data-group-column="open"]) {
+  --surface-bg: var(--sui-bg-elevated);
+}
+
+.surface [data-strip] {
+  background: var(--sui-bg-deep);
+  box-shadow:
+    0 -4px 0 var(--sui-bg-deep),
+    0 4px 0 var(--sui-bg-deep);
+}
+
+.surface [data-strip="next"] {
+  border-left: 1px dashed var(--sui-border);
+}
+
+/* The open group's border, drawn again ABOVE the strips' fills (z 2), and
+   below a strip's change frame (z 3, below). Not on a card whose own border
+   is a change mark: that outline is the border. */
+.surface:has(> .row > [data-group-column="open"]):not(
+    :has(> .row > [data-change-mark="card"])
+  )::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  border: 1px solid rgba(var(--sui-accent-rgb), 0.7);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.surface [data-change-mark="strip"]::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: -5px -1px;
+  border: 2px solid var(--sui-change);
+  pointer-events: none;
 }
 /* ============================================
    PopoverMenu — Atomic Primitive (Depth 1)
@@ -4329,173 +4514,6 @@ a.status-badge--link:hover {
   padding-block: 0;
   font-size: 12px;
   border-radius: var(--sui-radius-md, 8px);
-}
-.surface {
-  border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
-  background: var(--surface-bg, var(--sui-bg-secondary, #0d1a2a));
-}
-
-.surface--padding-none {
-  padding: 0;
-}
-.surface--padding-sm {
-  padding: 8px;
-}
-.surface--padding-md {
-  padding: var(--sui-dense-panel-pad, 16px);
-}
-
-.surface--radius-none {
-  border-radius: 0;
-}
-.surface--radius-sm {
-  border-radius: 4px;
-}
-.surface--radius-md {
-  border-radius: 8px;
-}
-
-/* A board panel: the theme's treatment (treatment.ts) in place of the radius
-   scale. After the radius rules, so it wins on source order. */
-.surface--panel {
-  border-width: var(--sui-panel-border-width);
-  border-radius: var(--sui-panel-radius);
-  background: var(--surface-bg, var(--sui-panel-bg));
-}
-
-/* A panel of a scope (an open tab): the scope's colour is its outline, and a
-   share of its fill. A theme with a 0% share keeps the plain panel fill. */
-.surface--panel.surface--scoped {
-  border-color: var(--surface-scope);
-  background: color-mix(
-    in srgb,
-    var(--surface-scope) var(--sui-panel-scope-share),
-    var(--sui-panel-bg)
-  );
-}
-
-/* Layout (direction/align/gap) is delegated to a composed Stack/Row in
-   Surface.tsx — Surface owns no flex/gap/align-items geometry (layout-purity).
-   The surface--dir-/align-/gap- classes remain as inert back-compat hooks. The
-   one non-geometry survivor is the stretch variant's centered text, which
-   inherits into the composed children. */
-.surface--align-stretch {
-  text-align: center;
-}
-
-.surface--interactive {
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.surface--interactive:hover {
-  box-shadow: 0 0 10px rgba(var(--sui-accent-rgb), 0.2);
-  filter: brightness(1.3);
-}
-
-.surface--active {
-  background: rgba(var(--sui-accent-rgb), 0.15);
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 15px rgba(var(--sui-accent-rgb), 0.3);
-}
-
-/* Drop shadow for elevated/floating surfaces (popover/menu panels).
-   Decoration only — box-shadow, never geometry (layout-purity). */
-.surface--shadow {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-/* A row surface with a stated height (`StripDialCardSurface`) hands that
-   height to its inner Row, so columns that fill (MutationDial `fill`) reach
-   the card's bottom edge. With no stated height, 100% of auto is auto: an
-   idle row card is unchanged. Height only; the arrangement stays the Row's. */
-.surface--dir-row > .row {
-  height: 100%;
-  min-height: 0;
-}
-
-/* ── The group card look (group look 9, owner 2026-12-03) ─────────────────
-   A group column (MutationDial `onToggle`) sets `data-group-column` to
-   "closed" or "open" on itself. Its card's front border is brighter than a
-   role card's, and a CLOSED group shows a second card edge behind it, 5px
-   right and 5px up, with the same corner radius. The edge behind is a role
-   card's own border colour (`--surface-border`'s default), so it reads as
-   clearly as a role card does; the front border is brighter. An open group
-   shows no edge behind it. A change mark's border (below) replaces the bright front
-   border; the edge behind stays. */
-.surface:has(> .row > [data-group-column]) {
-  border-color: rgba(var(--sui-accent-rgb), 0.7);
-}
-
-.surface:has(> .row > [data-group-column="closed"]) {
-  box-shadow:
-    5px -5px 0 -1px var(--surface-bg, var(--sui-bg-secondary)),
-    5px -5px 0 0 rgba(var(--sui-accent-rgb), 0.3);
-}
-
-/* ── Change marks (the payroll change marks, owner 2026-12-03) ──────────────
-   A dial column (MutationDial `mark.fresh`) that is new at the change date
-   sets `data-change-mark` on itself. The card shows the mark:
-   - "card": the column stands directly in the card (a role card, a group
-     card). The card's OWN border turns the change colour. The outline
-     replaces the border; it never draws a second line beside it.
-   - "strip": a role inside an open group card. A square frame runs down that
-     column from the card's top border to its bottom border: 5px out from the
-     column (the card's 4px padding and 1px border, `STRIP_CARD_INSET`), and
-     1px past each side, so two framed neighbours share one 2px line. */
-.surface:has(> .row > [data-change-mark="card"]) {
-  border-color: transparent;
-  outline: 2px solid var(--sui-change);
-  outline-offset: -2px;
-}
-
-/* ── An open group card (the group open animation, owner 2026-12-03) ────────
-   The card is a step lighter (`--surface-bg`, so the stacked edge's cut-out
-   above takes the same colour). Each role column in it (MutationDial
-   `strip`, `data-strip`) is a darker strip that reaches the inner edge of
-   the card's border top and bottom: its own fill, and a 4px shadow above
-   and below it over the card's padding (`STRIP_CARD_PADDING`). No z-index
-   and no transform, so a strip makes NO stacking context: a name's hover box
-   still draws over the next strip, and a toggle's `z-index: -1` still works.
-   A faint dashed rule parts two strips; the column is border-box and of
-   fixed width, so the rule moves nothing. */
-.surface:has(> .row > [data-group-column="open"]) {
-  --surface-bg: var(--sui-bg-elevated);
-}
-
-.surface [data-strip] {
-  background: var(--sui-bg-deep);
-  box-shadow:
-    0 -4px 0 var(--sui-bg-deep),
-    0 4px 0 var(--sui-bg-deep);
-}
-
-.surface [data-strip="next"] {
-  border-left: 1px dashed var(--sui-border);
-}
-
-/* The open group's border, drawn again ABOVE the strips' fills (z 2), and
-   below a strip's change frame (z 3, below). Not on a card whose own border
-   is a change mark: that outline is the border. */
-.surface:has(> .row > [data-group-column="open"]):not(
-    :has(> .row > [data-change-mark="card"])
-  )::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: -1px;
-  border: 1px solid rgba(var(--sui-accent-rgb), 0.7);
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.surface [data-change-mark="strip"]::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  inset: -5px -1px;
-  border: 2px solid var(--sui-change);
-  pointer-events: none;
 }
 .sui-sticky-group-header {
   position: sticky;
@@ -8376,6 +8394,608 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-alarm-count-size: 11px;
   --sui-alarm-count-weight: 600;
 }
+/* A mark keeps its size beside a long name in a row. */
+.sui-category-mark {
+  flex: none;
+}
+.sui-readout-plot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--sui-radius-sm, 4px);
+  outline: none;
+  /* A tap reads a mark; a swipe still scrolls the page. */
+  touch-action: manipulation;
+}
+
+.sui-readout-plot:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: 2px;
+}
+
+.sui-readout-plot__band {
+  fill: var(--sui-text-primary);
+  fill-opacity: 0.08;
+}
+
+.sui-readout-plot__ring {
+  fill: none;
+  stroke: var(--sui-text-primary);
+  stroke-width: 1.5;
+}
+
+.sui-readout-plot__rule {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1.25;
+}
+
+.sui-readout-plot__rule--dashed {
+  stroke-dasharray: 5 4;
+}
+
+.sui-readout-plot__rule--quiet {
+  stroke-width: 1;
+  stroke-opacity: 0.3;
+}
+
+.sui-readout-plot__trend {
+  stroke: var(--sui-text-primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+/* These words cross solid lines and marks, so the halo is wide enough to close
+   the gaps between the letters and between the words. */
+.sui-readout-plot__caption {
+  fill: var(--sui-text-secondary);
+  font-size: 0.7rem;
+  paint-order: stroke fill;
+  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.sui-chart {
+  position: relative;
+  display: inline-block;
+  font-family: var(--sui-font-family, inherit);
+  color: var(--sui-text-primary, inherit);
+}
+
+.sui-chart__svg {
+  display: block;
+  overflow: visible;
+  /* A chart is a GRAPHIC, and `onPick` makes it a click target, so a click or
+     a drag inside it would otherwise select the axis tick text and leave it
+     highlighted. The overlay is a sibling, so portal-rendered tooltip text
+     stays selectable. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Responsive: fill the container width; the SVG's viewBox keeps the aspect
+   ratio (width/height props become the ratio, not fixed pixels). Lets callers
+   drop container measurement entirely. */
+.sui-chart--responsive {
+  display: block;
+  width: 100%;
+}
+.sui-chart__svg--responsive {
+  width: 100%;
+  height: auto;
+}
+
+/* Fill: the root takes its parent's box and the SVG takes the root's. The
+   viewBox is the measured size, one unit per px, so nothing scales. */
+/* A column, so a title above the SVG takes its own height and the SVG
+   takes the rest of the box, not all of it (it would overflow the box). */
+.sui-chart--fill {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.sui-chart__svg--fill {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+}
+
+/* Overlay — sibling of <svg> inside .sui-chart. Hosts portal-rendered
+   HTML overlays (e.g. ChartTooltip) since HTML inside <svg><g> has no
+   layout box. position: absolute makes this element the positioning
+   context for its absolutely-positioned tooltip children. */
+.sui-chart__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Grid — distinct from `--sui-border` so consumers can mute the in-plot
+   chrome (the reference design wants grid lines almost-invisible) without
+   bleeding into the chart card / table / button border palette.
+   `pointer-events: none` is critical — without it the line nodes
+   intercept the cursor and short-circuit data-hovered on the highlight
+   rects beneath when grid spacing aligns with alarm band edges. */
+.sui-chart__grid-line {
+  stroke: var(--sui-border);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+
+/* Axes */
+.sui-chart__axis-line {
+  stroke: var(--sui-border-bright);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.sui-chart__axis-tick {
+  stroke: var(--sui-chart-tick-color, #c0c0c0);
+  stroke-width: 1.5;
+}
+.sui-chart__title {
+  color: var(--sui-chart-title-color, #dfdfdf);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 4px 0 6px;
+}
+
+/* Tick + axis-title labels — chart-scoped so consumers can tint chart
+   text muted-cool-gray independently of the broader app's --sui-text-muted
+   (which may be a warmer hue used by surfaces, tables, etc.). */
+.sui-chart__axis-label,
+.sui-chart__axis-title {
+  fill: var(--sui-chart-tick-color, #c0c0c0);
+  font-size: 0.7rem;
+}
+
+/* Series */
+/* The accent is only the DEFAULT stroke: a `stroke` prop lands as an SVG
+   presentation attribute, which loses to ANY author rule (zero specificity
+   included), so an unconditional `stroke` here painted every LineSeries
+   accent whatever its caller passed. `:not([stroke])` steps aside for the
+   prop; `:where()` keeps the rule at zero so a consumer's class still wins. */
+.sui-chart__line {
+  fill: none;
+}
+:where(.sui-chart__line:not([stroke])) {
+  stroke: var(--sui-accent);
+}
+/* The same rule as the line's, for the same reason: an AreaSeries `fill` prop
+   is a presentation attribute, which any author rule beats, so an
+   unconditional `fill` here painted every area accent. */
+:where(.sui-chart__area:not([fill])) {
+  fill: var(--sui-accent);
+}
+/* A stacked band is translucent so the grid still reads through the stack,
+   and it carries a hairline of its own hue on its TOP edge — the edge is what
+   the eye follows from one segment to the next, and a fill alone loses it
+   where two neighbouring hues are close in lightness. Both numbers are fixed
+   here rather than exposed: the mark's claim is that band k sits on band k−1,
+   and a caller who could repaint one band could break that reading. */
+.sui-chart__stacked-area-band {
+  stroke: none;
+  fill-opacity: 0.28;
+}
+.sui-chart__stacked-area-edge {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+/* Data-point dots are pure visualization: emphasis is computed by the
+   chart-root pointer listener (no per-dot handlers). Disabling pointer
+   events lets hover pass through to highlight segments / timeline bars
+   underneath, so an alarm rect doesn't lose :hover when the cursor
+   crosses a dot inside it. */
+.sui-chart__points {
+  pointer-events: none;
+}
+
+/* Reference */
+.sui-chart__ref-label {
+  fill: var(--sui-chart-tick-color, #c0c0c0);
+  font-size: 0.65rem;
+  paint-order: stroke fill;
+  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* ChartLabels' text. Added with ChannelChart: the slot shipped with no rule,
+   so its labels painted the SVG default (black) on every theme. Same tint and
+   size as a reference-line caption; `central` because the ladder's box is
+   centred on the label's y. */
+/* THE HALO. Every caption wears a stroke in the chart's surface colour,
+   painted under the fill, so text that lands on a line, a rule or a grid
+   line stays readable. A chart on another surface sets
+   `--sui-chart-surface` to match. */
+.sui-chart__label {
+  fill: var(--sui-chart-tick-color, #c0c0c0);
+  font-size: 0.65rem;
+  dominant-baseline: central;
+  paint-order: stroke fill;
+  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* Crosshair — purely decorative; cursor must pass through to siblings
+   below (HighlightSegments, TimelineBar) so their `:hover` / data-hovered
+   states fire without interruption when the cursor crosses the guide or
+   the per-series dot. */
+.sui-chart__crosshair-guide {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+  opacity: 0.85;
+  pointer-events: none;
+}
+/* SHARED HOVER: another chart's hovered day (Chart `hoverLock`). The SAME
+   look as the crosshair guide, so one hover reads as one line down the stack. */
+.sui-chart__shared-hover {
+  stroke: var(--sui-text-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.sui-chart__crosshair-dot {
+  fill: var(--sui-bg, #111);
+  stroke: var(--sui-accent);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* Highlight segments — :hover bumps alpha + adds a thin stroke. */
+.sui-chart__highlight-segment {
+  transition:
+    opacity 120ms ease,
+    stroke-width 120ms ease;
+}
+.sui-chart__highlight-segment:hover {
+  opacity: 1;
+  stroke: var(--sui-text, #e8eef7);
+  stroke-width: 1.5;
+}
+/* Attribute-driven hover — robust against sibling slots (PointSeries dots,
+   crosshair dot/guide, PinMarkers chevrons) capturing pointer events. The
+   chart root tracks `hoverX` continuously regardless of which child rect
+   the cursor is technically "over"; HighlightSegments mirrors that into
+   `data-hovered` so the visual state never flickers during in-segment moves. */
+.sui-chart__highlight-segment[data-hovered="true"] {
+  opacity: 1;
+  stroke: var(--sui-text, #e8eef7);
+  stroke-width: 1.5;
+}
+.sui-chart__highlight-segment[data-emphasized="true"] {
+  opacity: 1;
+  stroke: var(--sui-text, #e8eef7);
+  stroke-width: 1.5;
+}
+
+/* Pin markers — attribute-driven emphasis for sibling-slot hover sync.
+   Mirrors HighlightSegments[data-emphasized] so a hovered alarm edge
+   visibly lights up every pin pointing at it (and vice versa). Uses a
+   subtle scale-up around the glyph center; the glyph itself is wrapped
+   in a translate(cx, cy), so transform-origin: center keeps the
+   emphasis growing AROUND the pin, not from the corner of its bbox. */
+.sui-chart__pin-marker {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease;
+}
+.sui-chart__pin-marker[data-emphasized="true"] {
+  transform: scale(1.4);
+}
+
+/* Timeline strip track — full-width background outline so empty regions
+   (no segment data) still show the strip's extent. Same subtle stroke as
+   the axis line. */
+.sui-chart__timeline-track {
+  fill: none;
+  stroke: var(--sui-border-bright);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+/* Timeline bars — same affordance, slightly thinner stroke. */
+.sui-chart__timeline-bar {
+  transition:
+    opacity 120ms ease,
+    stroke-width 120ms ease;
+}
+.sui-chart__timeline-bar:hover {
+  opacity: 1;
+  stroke: var(--sui-text, #e8eef7);
+  stroke-width: 1;
+}
+/* Externally hover-linked bar(s) — driven by `hoveredId` / `hoveredIds` rather
+   than a direct cursor :hover, so a consumer can mirror hover from a linked
+   surface (e.g. a list row) onto the matching bar(s). Same white stroke as
+   :hover plus an accent glow so it reads through an already-opaque fill. */
+.sui-chart__timeline-bar[data-hovered="true"] {
+  opacity: 1;
+  stroke: var(--sui-text, #e8eef7);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 4px rgba(var(--sui-accent-rgb, 59, 130, 246), 0.95));
+}
+/* Group highlight — every bar sharing the highlighted `state` lights up at
+   once (legend-/hover-linked "highlight all segments of status X"). Consumer
+   styling per the data attribute; this is the gallery's reference treatment. */
+.sui-chart__timeline-bar[data-highlighted="true"] {
+  opacity: 1;
+  stroke: var(--sui-text, #e8eef7);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px var(--sui-accent, #5b8def))
+    drop-shadow(0 0 10px var(--sui-accent, #5b8def));
+}
+
+/* Timeline-strip labels — rendered in the chart's left margin, right-aligned
+   against the strip's start. Same tick-color palette as axis labels so labels
+   read as chart chrome rather than data. */
+.sui-chart__timeline-bar-label {
+  fill: var(--sui-chart-tick-color, #c0c0c0);
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+/* Bars with a click/hover handler advertise interactivity. */
+.sui-chart__timeline-bar--interactive {
+  cursor: pointer;
+}
+
+/* Pin markers in a non-interactive lane pass pointer events through to the
+   chart's root svg listener. */
+.sui-chart__pin-markers--inert {
+  pointer-events: none;
+}
+
+/* Tooltip */
+.sui-chart__tooltip {
+  position: absolute;
+  pointer-events: none;
+  /* Opaque in every theme: the box covers bars, marks and axis labels, and none
+     of them may read through it. The primary ground also keeps the small text
+     of a row at 4.5:1 in the HUD theme; the elevated one gives 4.0:1. */
+  background: var(--sui-bg-primary);
+  border: 1px solid var(--sui-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+/* Opt-in multi-line body — ChartTooltip's `maxWidth` prop, bridged in as
+   --sui-chart-tooltip-max-width. Without a cap, wrapping content would size to
+   whatever space is left of the chart's right edge and change width as it
+   moves, so the class and the variable are always set together. */
+.sui-chart__tooltip--wrap {
+  white-space: normal;
+  max-width: var(--sui-chart-tooltip-max-width);
+}
+
+/* Bars show a pointer only when a click handler is wired. */
+.sui-chart__bar--interactive {
+  cursor: pointer;
+}
+
+/* The pick surface — only a chart that CAN be picked says so. A crosshair
+   cursor on a readout promises an interaction that isn't there, which is the
+   same rule `.sui-levels-timeline__surface--pickable` follows; the rect is
+   only rendered when `onPick` is supplied, so the class needs no modifier.
+   `fill: transparent` rather than none, because a shape with no fill takes no
+   pointer events and therefore shows no cursor at all. */
+.sui-chart__pick-surface {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+/* MutationFlags — numbered flags in the top margin, a rule down the plot
+   (LevelsTimeline's flags, inside any Chart; G24). */
+.sui-chart__mutation-rule {
+  stroke: var(--sui-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.sui-chart__mutation-box {
+  fill: var(--sui-bg-elevated);
+  stroke: var(--sui-text-muted);
+  stroke-width: 1;
+}
+.sui-chart__mutation-label {
+  fill: var(--sui-text-primary);
+  font-size: 10px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.sui-chart__mutation--selected .sui-chart__mutation-box {
+  fill: var(--sui-accent);
+  stroke: var(--sui-accent);
+}
+.sui-chart__mutation--selected .sui-chart__mutation-label {
+  fill: var(--sui-bg-elevated);
+}
+.sui-chart__mutation--selected .sui-chart__mutation-rule {
+  stroke: var(--sui-accent);
+  stroke-dasharray: none;
+  stroke-width: 2;
+}
+.sui-chart__mutation--muted {
+  opacity: 0.7;
+}
+.sui-chart__mutation[role="button"] {
+  cursor: pointer;
+}
+.sui-chart__mutation--draggable {
+  cursor: grab;
+  touch-action: none;
+}
+.sui-chart__mutation--dragging {
+  cursor: grabbing;
+}
+.sui-chart__mutation:focus-visible {
+  outline: none;
+}
+.sui-chart__mutation:focus-visible .sui-chart__mutation-box {
+  stroke: var(--sui-accent);
+  stroke-width: 2;
+}
+
+/* SlotTrack — one lozenge per expected slot. The state is a class, the
+   colours are tokens, so a consumer never paints a slot by hand. */
+.sui-chart__slot rect {
+  fill: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 1.5;
+}
+.sui-chart__slot--filled rect {
+  stroke: var(--sui-success);
+}
+.sui-chart__slot--partial rect {
+  stroke: var(--sui-warning);
+}
+.sui-chart__slot--empty rect {
+  fill: none;
+  stroke: var(--sui-text-secondary);
+  stroke-dasharray: 2 2;
+}
+.sui-chart__slot circle {
+  fill: var(--sui-success);
+}
+.sui-chart__slot--partial circle {
+  fill: var(--sui-warning);
+}
+.sui-chart__slot--empty circle {
+  fill: none;
+}
+.sui-chart__slot-caption {
+  fill: var(--sui-chart-tick-color, #c0c0c0);
+  font-size: 0.6rem;
+}
+.sui-chart__slot--partial .sui-chart__slot-caption {
+  fill: var(--sui-warning);
+}
+.sui-chart__slot-swatch {
+  display: block;
+}
+
+/* PointCaptions — a one-word verdict beside its own mark, with the same halo
+   as every other caption. */
+.sui-chart__point-caption {
+  fill: var(--sui-chart-tick-color, #c0c0c0);
+  font-size: 0.6rem;
+  paint-order: stroke fill;
+  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.sui-chart__point-caption[data-tone="success"] {
+  fill: var(--sui-success);
+}
+.sui-chart__point-caption[data-tone="warning"] {
+  fill: var(--sui-warning);
+}
+.sui-chart__point-caption[data-tone="danger"] {
+  fill: var(--sui-danger);
+}
+.sui-chart__point-caption[data-tone="accent"] {
+  fill: var(--sui-accent);
+}
+.sui-chart__point-caption[data-tone="muted"] {
+  fill: var(--sui-text-secondary);
+}
+
+/* XSpan — a translucent wash of its tone; a `paint` sets the fill inline. */
+.sui-chart__x-span rect {
+  fill: var(--sui-text-secondary);
+  fill-opacity: 0.12;
+}
+.sui-chart__x-span[data-tone="success"] rect {
+  fill: var(--sui-success);
+}
+.sui-chart__x-span[data-tone="warning"] rect {
+  fill: var(--sui-warning);
+}
+.sui-chart__x-span[data-tone="danger"] rect {
+  fill: var(--sui-danger);
+}
+.sui-chart__x-span[data-tone="accent"] rect {
+  fill: var(--sui-accent);
+}
+.sui-chart__x-span:not([data-tone]) rect {
+  fill-opacity: 1;
+}
+.sui-chart__x-span-label {
+  fill: var(--sui-text-secondary);
+  font-size: 0.6rem;
+  paint-order: stroke fill;
+  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* TickSeries — the chart's tick colour unless the consumer strokes it. */
+.sui-chart__tick {
+  stroke: var(--sui-chart-tick-color, #c0c0c0);
+  stroke-linecap: round;
+}
+
+/* OutOfRangeMarkers — the chevron and the value take the group's tone. */
+.sui-chart__out-of-range {
+  color: var(--sui-text-secondary);
+}
+.sui-chart__out-of-range[data-tone="success"] {
+  color: var(--sui-success);
+}
+.sui-chart__out-of-range[data-tone="warning"] {
+  color: var(--sui-warning);
+}
+.sui-chart__out-of-range[data-tone="danger"] {
+  color: var(--sui-danger);
+}
+.sui-chart__out-of-range[data-tone="accent"] {
+  color: var(--sui-accent);
+}
+.sui-chart__out-of-range-chevron {
+  fill: currentColor;
+  opacity: 0.85;
+}
+.sui-chart__out-of-range-label {
+  fill: currentColor;
+  font-size: 0.6rem;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* `titleAlign="start"`: the title reads as a tile heading, flush left over the plot. */
+.sui-chart__title--start {
+  text-align: left;
+  font-weight: 600;
+  padding: 0 0 4px;
+}
+/* A caption under a tile's own heading: smaller, lighter and muted, so the
+   tile heading stays the strongest text in the tile. */
+.sui-chart__title--sm {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--sui-text-secondary);
+}
+
+/* Paper can be narrower than the screen, and a print makes no new layout: the
+   whole drawing shrinks, so its marks stay on their dates. */
+@media print {
+  .sui-chart__svg {
+    max-width: 100%;
+  }
+}
 /* ============================================
    Glyphs — Structural
    The 1em svg box shared by DirectionGlyph, CadenceGlyph and AmountShapeGlyph.
@@ -10427,537 +11047,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .cell--weight-semibold {
   font-weight: 600;
-}
-.sui-chart {
-  position: relative;
-  display: inline-block;
-  font-family: var(--sui-font-family, inherit);
-  color: var(--sui-text-primary, inherit);
-}
-
-.sui-chart__svg {
-  display: block;
-  overflow: visible;
-  /* A chart is a GRAPHIC, and `onPick` makes it a click target, so a click or
-     a drag inside it would otherwise select the axis tick text and leave it
-     highlighted. The overlay is a sibling, so portal-rendered tooltip text
-     stays selectable. */
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-/* Responsive: fill the container width; the SVG's viewBox keeps the aspect
-   ratio (width/height props become the ratio, not fixed pixels). Lets callers
-   drop container measurement entirely. */
-.sui-chart--responsive {
-  display: block;
-  width: 100%;
-}
-.sui-chart__svg--responsive {
-  width: 100%;
-  height: auto;
-}
-
-/* Fill: the root takes its parent's box and the SVG takes the root's. The
-   viewBox is the measured size, one unit per px, so nothing scales. */
-/* A column, so a title above the SVG takes its own height and the SVG
-   takes the rest of the box, not all of it (it would overflow the box). */
-.sui-chart--fill {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-}
-.sui-chart__svg--fill {
-  display: block;
-  flex: 1 1 0;
-  width: 100%;
-  min-height: 0;
-}
-
-/* Overlay — sibling of <svg> inside .sui-chart. Hosts portal-rendered
-   HTML overlays (e.g. ChartTooltip) since HTML inside <svg><g> has no
-   layout box. position: absolute makes this element the positioning
-   context for its absolutely-positioned tooltip children. */
-.sui-chart__overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* Grid — distinct from `--sui-border` so consumers can mute the in-plot
-   chrome (the reference design wants grid lines almost-invisible) without
-   bleeding into the chart card / table / button border palette.
-   `pointer-events: none` is critical — without it the line nodes
-   intercept the cursor and short-circuit data-hovered on the highlight
-   rects beneath when grid spacing aligns with alarm band edges. */
-.sui-chart__grid-line {
-  stroke: var(--sui-border);
-  stroke-width: 1;
-  shape-rendering: crispEdges;
-  pointer-events: none;
-}
-
-/* Axes */
-.sui-chart__axis-line {
-  stroke: var(--sui-border-bright);
-  stroke-width: 1;
-  shape-rendering: crispEdges;
-}
-.sui-chart__axis-tick {
-  stroke: var(--sui-chart-tick-color, #c0c0c0);
-  stroke-width: 1.5;
-}
-.sui-chart__title {
-  color: var(--sui-chart-title-color, #dfdfdf);
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-align: center;
-  padding: 4px 0 6px;
-}
-
-/* Tick + axis-title labels — chart-scoped so consumers can tint chart
-   text muted-cool-gray independently of the broader app's --sui-text-muted
-   (which may be a warmer hue used by surfaces, tables, etc.). */
-.sui-chart__axis-label,
-.sui-chart__axis-title {
-  fill: var(--sui-chart-tick-color, #c0c0c0);
-  font-size: 0.7rem;
-}
-
-/* Series */
-/* The accent is only the DEFAULT stroke: a `stroke` prop lands as an SVG
-   presentation attribute, which loses to ANY author rule (zero specificity
-   included), so an unconditional `stroke` here painted every LineSeries
-   accent whatever its caller passed. `:not([stroke])` steps aside for the
-   prop; `:where()` keeps the rule at zero so a consumer's class still wins. */
-.sui-chart__line {
-  fill: none;
-}
-:where(.sui-chart__line:not([stroke])) {
-  stroke: var(--sui-accent);
-}
-/* The same rule as the line's, for the same reason: an AreaSeries `fill` prop
-   is a presentation attribute, which any author rule beats, so an
-   unconditional `fill` here painted every area accent. */
-:where(.sui-chart__area:not([fill])) {
-  fill: var(--sui-accent);
-}
-/* A stacked band is translucent so the grid still reads through the stack,
-   and it carries a hairline of its own hue on its TOP edge — the edge is what
-   the eye follows from one segment to the next, and a fill alone loses it
-   where two neighbouring hues are close in lightness. Both numbers are fixed
-   here rather than exposed: the mark's claim is that band k sits on band k−1,
-   and a caller who could repaint one band could break that reading. */
-.sui-chart__stacked-area-band {
-  stroke: none;
-  fill-opacity: 0.28;
-}
-.sui-chart__stacked-area-edge {
-  fill: none;
-  stroke-width: 1.25;
-  stroke-linejoin: round;
-}
-/* Data-point dots are pure visualization: emphasis is computed by the
-   chart-root pointer listener (no per-dot handlers). Disabling pointer
-   events lets hover pass through to highlight segments / timeline bars
-   underneath, so an alarm rect doesn't lose :hover when the cursor
-   crosses a dot inside it. */
-.sui-chart__points {
-  pointer-events: none;
-}
-
-/* Reference */
-.sui-chart__ref-label {
-  fill: var(--sui-chart-tick-color, #c0c0c0);
-  font-size: 0.65rem;
-  paint-order: stroke fill;
-  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-/* ChartLabels' text. Added with ChannelChart: the slot shipped with no rule,
-   so its labels painted the SVG default (black) on every theme. Same tint and
-   size as a reference-line caption; `central` because the ladder's box is
-   centred on the label's y. */
-/* THE HALO. Every caption wears a stroke in the chart's surface colour,
-   painted under the fill, so text that lands on a line, a rule or a grid
-   line stays readable. A chart on another surface sets
-   `--sui-chart-surface` to match. */
-.sui-chart__label {
-  fill: var(--sui-chart-tick-color, #c0c0c0);
-  font-size: 0.65rem;
-  dominant-baseline: central;
-  paint-order: stroke fill;
-  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-/* Crosshair — purely decorative; cursor must pass through to siblings
-   below (HighlightSegments, TimelineBar) so their `:hover` / data-hovered
-   states fire without interruption when the cursor crosses the guide or
-   the per-series dot. */
-.sui-chart__crosshair-guide {
-  stroke: var(--sui-text-secondary);
-  stroke-width: 1;
-  stroke-dasharray: 3 2;
-  opacity: 0.85;
-  pointer-events: none;
-}
-/* SHARED HOVER: another chart's hovered day (Chart `hoverLock`). The SAME
-   look as the crosshair guide, so one hover reads as one line down the stack. */
-.sui-chart__shared-hover {
-  stroke: var(--sui-text-secondary);
-  stroke-width: 1;
-  stroke-dasharray: 3 2;
-  opacity: 0.85;
-  pointer-events: none;
-}
-.sui-chart__crosshair-dot {
-  fill: var(--sui-bg, #111);
-  stroke: var(--sui-accent);
-  stroke-width: 2;
-  pointer-events: none;
-}
-
-/* Highlight segments — :hover bumps alpha + adds a thin stroke. */
-.sui-chart__highlight-segment {
-  transition:
-    opacity 120ms ease,
-    stroke-width 120ms ease;
-}
-.sui-chart__highlight-segment:hover {
-  opacity: 1;
-  stroke: var(--sui-text, #e8eef7);
-  stroke-width: 1.5;
-}
-/* Attribute-driven hover — robust against sibling slots (PointSeries dots,
-   crosshair dot/guide, PinMarkers chevrons) capturing pointer events. The
-   chart root tracks `hoverX` continuously regardless of which child rect
-   the cursor is technically "over"; HighlightSegments mirrors that into
-   `data-hovered` so the visual state never flickers during in-segment moves. */
-.sui-chart__highlight-segment[data-hovered="true"] {
-  opacity: 1;
-  stroke: var(--sui-text, #e8eef7);
-  stroke-width: 1.5;
-}
-.sui-chart__highlight-segment[data-emphasized="true"] {
-  opacity: 1;
-  stroke: var(--sui-text, #e8eef7);
-  stroke-width: 1.5;
-}
-
-/* Pin markers — attribute-driven emphasis for sibling-slot hover sync.
-   Mirrors HighlightSegments[data-emphasized] so a hovered alarm edge
-   visibly lights up every pin pointing at it (and vice versa). Uses a
-   subtle scale-up around the glyph center; the glyph itself is wrapped
-   in a translate(cx, cy), so transform-origin: center keeps the
-   emphasis growing AROUND the pin, not from the corner of its bbox. */
-.sui-chart__pin-marker {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 120ms ease;
-}
-.sui-chart__pin-marker[data-emphasized="true"] {
-  transform: scale(1.4);
-}
-
-/* Timeline strip track — full-width background outline so empty regions
-   (no segment data) still show the strip's extent. Same subtle stroke as
-   the axis line. */
-.sui-chart__timeline-track {
-  fill: none;
-  stroke: var(--sui-border-bright);
-  stroke-width: 1;
-  pointer-events: none;
-}
-
-/* Timeline bars — same affordance, slightly thinner stroke. */
-.sui-chart__timeline-bar {
-  transition:
-    opacity 120ms ease,
-    stroke-width 120ms ease;
-}
-.sui-chart__timeline-bar:hover {
-  opacity: 1;
-  stroke: var(--sui-text, #e8eef7);
-  stroke-width: 1;
-}
-/* Externally hover-linked bar(s) — driven by `hoveredId` / `hoveredIds` rather
-   than a direct cursor :hover, so a consumer can mirror hover from a linked
-   surface (e.g. a list row) onto the matching bar(s). Same white stroke as
-   :hover plus an accent glow so it reads through an already-opaque fill. */
-.sui-chart__timeline-bar[data-hovered="true"] {
-  opacity: 1;
-  stroke: var(--sui-text, #e8eef7);
-  stroke-width: 1.5;
-  filter: drop-shadow(0 0 4px rgba(var(--sui-accent-rgb, 59, 130, 246), 0.95));
-}
-/* Group highlight — every bar sharing the highlighted `state` lights up at
-   once (legend-/hover-linked "highlight all segments of status X"). Consumer
-   styling per the data attribute; this is the gallery's reference treatment. */
-.sui-chart__timeline-bar[data-highlighted="true"] {
-  opacity: 1;
-  stroke: var(--sui-text, #e8eef7);
-  stroke-width: 2;
-  filter: drop-shadow(0 0 6px var(--sui-accent, #5b8def))
-    drop-shadow(0 0 10px var(--sui-accent, #5b8def));
-}
-
-/* Timeline-strip labels — rendered in the chart's left margin, right-aligned
-   against the strip's start. Same tick-color palette as axis labels so labels
-   read as chart chrome rather than data. */
-.sui-chart__timeline-bar-label {
-  fill: var(--sui-chart-tick-color, #c0c0c0);
-  font-size: 0.7rem;
-  pointer-events: none;
-}
-
-/* Bars with a click/hover handler advertise interactivity. */
-.sui-chart__timeline-bar--interactive {
-  cursor: pointer;
-}
-
-/* Pin markers in a non-interactive lane pass pointer events through to the
-   chart's root svg listener. */
-.sui-chart__pin-markers--inert {
-  pointer-events: none;
-}
-
-/* Tooltip */
-.sui-chart__tooltip {
-  position: absolute;
-  pointer-events: none;
-  background: var(--sui-surface, rgba(20, 26, 36, 0.96));
-  border: 1px solid var(--sui-border);
-  border-radius: 4px;
-  padding: 6px 8px;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  z-index: 10;
-}
-
-/* Opt-in multi-line body — ChartTooltip's `maxWidth` prop, bridged in as
-   --sui-chart-tooltip-max-width. Without a cap, wrapping content would size to
-   whatever space is left of the chart's right edge and change width as it
-   moves, so the class and the variable are always set together. */
-.sui-chart__tooltip--wrap {
-  white-space: normal;
-  max-width: var(--sui-chart-tooltip-max-width);
-}
-
-/* Bars show a pointer only when a click handler is wired. */
-.sui-chart__bar--interactive {
-  cursor: pointer;
-}
-
-/* The pick surface — only a chart that CAN be picked says so. A crosshair
-   cursor on a readout promises an interaction that isn't there, which is the
-   same rule `.sui-levels-timeline__surface--pickable` follows; the rect is
-   only rendered when `onPick` is supplied, so the class needs no modifier.
-   `fill: transparent` rather than none, because a shape with no fill takes no
-   pointer events and therefore shows no cursor at all. */
-.sui-chart__pick-surface {
-  fill: transparent;
-  cursor: crosshair;
-}
-
-/* MutationFlags — numbered flags in the top margin, a rule down the plot
-   (LevelsTimeline's flags, inside any Chart; G24). */
-.sui-chart__mutation-rule {
-  stroke: var(--sui-text-muted);
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-}
-.sui-chart__mutation-box {
-  fill: var(--sui-bg-elevated);
-  stroke: var(--sui-text-muted);
-  stroke-width: 1;
-}
-.sui-chart__mutation-label {
-  fill: var(--sui-text-primary);
-  font-size: 10px;
-  font-weight: 600;
-  pointer-events: none;
-}
-.sui-chart__mutation--selected .sui-chart__mutation-box {
-  fill: var(--sui-accent);
-  stroke: var(--sui-accent);
-}
-.sui-chart__mutation--selected .sui-chart__mutation-label {
-  fill: var(--sui-bg-elevated);
-}
-.sui-chart__mutation--selected .sui-chart__mutation-rule {
-  stroke: var(--sui-accent);
-  stroke-dasharray: none;
-  stroke-width: 2;
-}
-.sui-chart__mutation--muted {
-  opacity: 0.7;
-}
-.sui-chart__mutation[role="button"] {
-  cursor: pointer;
-}
-.sui-chart__mutation--draggable {
-  cursor: grab;
-  touch-action: none;
-}
-.sui-chart__mutation--dragging {
-  cursor: grabbing;
-}
-.sui-chart__mutation:focus-visible {
-  outline: none;
-}
-.sui-chart__mutation:focus-visible .sui-chart__mutation-box {
-  stroke: var(--sui-accent);
-  stroke-width: 2;
-}
-
-/* SlotTrack — one lozenge per expected slot. The state is a class, the
-   colours are tokens, so a consumer never paints a slot by hand. */
-.sui-chart__slot rect {
-  fill: var(--sui-chart-surface, var(--sui-bg-primary));
-  stroke-width: 1.5;
-}
-.sui-chart__slot--filled rect {
-  stroke: var(--sui-success);
-}
-.sui-chart__slot--partial rect {
-  stroke: var(--sui-warning);
-}
-.sui-chart__slot--empty rect {
-  fill: none;
-  stroke: var(--sui-text-secondary);
-  stroke-dasharray: 2 2;
-}
-.sui-chart__slot circle {
-  fill: var(--sui-success);
-}
-.sui-chart__slot--partial circle {
-  fill: var(--sui-warning);
-}
-.sui-chart__slot--empty circle {
-  fill: none;
-}
-.sui-chart__slot-caption {
-  fill: var(--sui-chart-tick-color, #c0c0c0);
-  font-size: 0.6rem;
-}
-.sui-chart__slot--partial .sui-chart__slot-caption {
-  fill: var(--sui-warning);
-}
-.sui-chart__slot-swatch {
-  display: block;
-}
-
-/* PointCaptions — a one-word verdict beside its own mark, with the same halo
-   as every other caption. */
-.sui-chart__point-caption {
-  fill: var(--sui-chart-tick-color, #c0c0c0);
-  font-size: 0.6rem;
-  paint-order: stroke fill;
-  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-.sui-chart__point-caption[data-tone="success"] {
-  fill: var(--sui-success);
-}
-.sui-chart__point-caption[data-tone="warning"] {
-  fill: var(--sui-warning);
-}
-.sui-chart__point-caption[data-tone="danger"] {
-  fill: var(--sui-danger);
-}
-.sui-chart__point-caption[data-tone="accent"] {
-  fill: var(--sui-accent);
-}
-.sui-chart__point-caption[data-tone="muted"] {
-  fill: var(--sui-text-secondary);
-}
-
-/* XSpan — a translucent wash of its tone; a `paint` sets the fill inline. */
-.sui-chart__x-span rect {
-  fill: var(--sui-text-secondary);
-  fill-opacity: 0.12;
-}
-.sui-chart__x-span[data-tone="success"] rect { fill: var(--sui-success); }
-.sui-chart__x-span[data-tone="warning"] rect { fill: var(--sui-warning); }
-.sui-chart__x-span[data-tone="danger"] rect { fill: var(--sui-danger); }
-.sui-chart__x-span[data-tone="accent"] rect { fill: var(--sui-accent); }
-.sui-chart__x-span:not([data-tone]) rect {
-  fill-opacity: 1;
-}
-.sui-chart__x-span-label {
-  fill: var(--sui-text-secondary);
-  font-size: 0.6rem;
-  paint-order: stroke fill;
-  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-/* TickSeries — the chart's tick colour unless the consumer strokes it. */
-.sui-chart__tick {
-  stroke: var(--sui-chart-tick-color, #c0c0c0);
-  stroke-linecap: round;
-}
-
-/* OutOfRangeMarkers — the chevron and the value take the group's tone. */
-.sui-chart__out-of-range {
-  color: var(--sui-text-secondary);
-}
-.sui-chart__out-of-range[data-tone="success"] {
-  color: var(--sui-success);
-}
-.sui-chart__out-of-range[data-tone="warning"] {
-  color: var(--sui-warning);
-}
-.sui-chart__out-of-range[data-tone="danger"] {
-  color: var(--sui-danger);
-}
-.sui-chart__out-of-range[data-tone="accent"] {
-  color: var(--sui-accent);
-}
-.sui-chart__out-of-range-chevron {
-  fill: currentColor;
-  opacity: 0.85;
-}
-.sui-chart__out-of-range-label {
-  fill: currentColor;
-  font-size: 0.6rem;
-  font-weight: 600;
-  paint-order: stroke fill;
-  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-/* `titleAlign="start"`: the title reads as a tile heading, flush left over the plot. */
-.sui-chart__title--start {
-  text-align: left;
-  font-weight: 600;
-  padding: 0 0 4px;
-}
-/* A caption under a tile's own heading: smaller, lighter and muted, so the
-   tile heading stays the strongest text in the tile. */
-.sui-chart__title--sm {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--sui-text-secondary);
-}
-
-/* Paper can be narrower than the screen, and a print makes no new layout: the
-   whole drawing shrinks, so its marks stay on their dates. */
-@media print {
-  .sui-chart__svg {
-    max-width: 100%;
-  }
 }
 /* ============================================
    VarianceStrip — Structural (Depth 1)

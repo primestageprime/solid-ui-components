@@ -2565,6 +2565,7 @@ export interface ChartTooltipProps {
   maxWidth?: number;
   fallback?: (dataX: number) => Element;
   openDelay?: number;
+  active?: null | T;
 }
 export declare const ChartTooltip: (props: ChartTooltipProps) => ReactElement;
 
@@ -5087,7 +5088,7 @@ export interface TooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "a" | "b" | "g" | "i" | "p" | "q" | "s" | "u" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "nav" | "abbr" | "address" | "article" | "audio" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "picture" | "pre" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "a" | "b" | "g" | "i" | "p" | "q" | "s" | "u" | "figure" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "nav" | "abbr" | "address" | "article" | "audio" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "picture" | "pre" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   id?: string;
   disabled?: boolean;
 }
@@ -5097,7 +5098,7 @@ export interface PopoverTooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "a" | "b" | "g" | "i" | "p" | "q" | "s" | "u" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "nav" | "abbr" | "address" | "article" | "audio" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "picture" | "pre" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "a" | "b" | "g" | "i" | "p" | "q" | "s" | "u" | "figure" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "nav" | "abbr" | "address" | "article" | "audio" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "picture" | "pre" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   contentClass?: string;
   closeDelay?: number;
   id?: string;
@@ -7154,14 +7155,26 @@ export interface TabTrayProps {
   value: string;
   placement?: "top" | "bottom";
   overflow?: boolean;
+  bleed?: boolean;
   lead?: readonly TabTrayTab[];
   summary?: ReactNode;
-  bleed?: boolean;
 }
 export declare const TabTray: (props: TabTrayProps) => ReactElement;
 
 export type SidePanelProps = TabTrayProps;
 export declare const SidePanel: (props: SidePanelProps) => ReactElement;
+
+export interface TabTrayBarProps {
+  tabs: { id: string; label: string; color: string }[];
+  label?: string;
+  onChange: (id: string) => void;
+  "aria-label"?: string;
+  value: string;
+  overflow?: boolean;
+  lead?: readonly TabTrayTab[];
+  summary?: ReactNode;
+}
+export declare const TabTrayBar: (props: TabTrayBarProps) => ReactElement;
 
 export interface TrayPinnedBoxProps {
   title?: string;
@@ -7607,6 +7620,8 @@ export interface CashflowChartCardProps {
   subject?: string;
   datasetId?: string;
   lower?: StackedLower;
+  split?: StackedSplit;
+  weights?: readonly [number, number];
 }
 export declare const CashflowChartCard: (props: CashflowChartCardProps) => ReactElement;
 
@@ -7681,6 +7696,7 @@ export interface CashflowCompareCardProps {
   pointMarks?: readonly PointMark[];
   dayRows?: readonly DayRow[];
   litId?: null | string;
+  plotLock?: PlotLock;
   onLit?: (id: string | null) => void;
   goalCents?: number;
   startingBalanceCents?: number;
@@ -7688,8 +7704,11 @@ export interface CashflowCompareCardProps {
   floorCents?: number;
   shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
   baseline?: ForecastLine;
-  lower?: { title: Element; actions?: Element; readout?: StackedReadout | undefined; legend?: Element; yAxis?: ChartYAxisControl | undefined; body: Element; };
+  awaited?: LineName;
+  lower?: Omit<StackedLower, "height"> & { readonly height?: "content" | undefined; } | Omit<StackedLower, "height"> & { readonly height: "share"; };
   differences?: DayDifferences;
+  split?: StackedSplit;
+  weights?: readonly [number, number];
 }
 export declare const CashflowCompareCard: (props: CashflowCompareCardProps) => ReactElement;
 
@@ -7734,3 +7753,110 @@ export interface DatedChoiceCardsProps {
   topKey: string;
 }
 export declare const DatedChoiceCards: (props: DatedChoiceCardsProps) => ReactElement;
+
+export interface CategoryGlyphProps {
+  look: { shape: "circle" | "triangle" | "square" | "diamond" | "pentagon" | "hexagon"; color: string };
+  cx: number;
+  cy: number;
+  s: number;
+  outline?: boolean;
+}
+export declare const CategoryGlyph: (props: CategoryGlyphProps) => ReactElement;
+
+export interface CategoryMarkProps {
+  look: { shape: "circle" | "triangle" | "square" | "diamond" | "pentagon" | "hexagon"; color: string };
+  outline?: boolean;
+}
+export declare const CategoryMark: (props: CategoryMarkProps) => ReactElement;
+
+export interface AmountScatterChartProps {
+  xMax: number;
+  xLine?: ScatterLine;
+  quarters?: ScatterQuarters;
+  trend?: ScatterTrend;
+  label: string;
+  points: { id: string; x: number; y: number; look: CategoryLook; readout: MarkReadout; faded?: boolean }[];
+  xTitle: string;
+  yTitle: string;
+  yMax: number;
+  yFormat: (value: number) => string;
+  yLine?: ScatterLine;
+}
+export declare const AmountScatterChart: (props: AmountScatterChartProps) => ReactElement;
+
+export interface PercentScatterChartProps {
+  ends?: readonly [zero: string, hundred: string];
+  label: string;
+  points: { id: string; x: number; y: number; look: CategoryLook; readout: MarkReadout; faded?: boolean }[];
+  xTitle: string;
+  yTitle: string;
+  yMax: number;
+  yFormat: (value: number) => string;
+  yLine?: ScatterLine;
+}
+export declare const PercentScatterChart: (props: PercentScatterChartProps) => ReactElement;
+
+export interface GroupedColumnChartProps {
+  label: string;
+  yTitle: string;
+  yMax: number;
+  categories: { id: string; name: string; parts: ColumnPart[]; total?: number }[];
+  xTicks: { at: number; label: string; narrow?: string }[];
+  xTitle?: string;
+  valueFormat: (value: number) => string;
+}
+export declare const GroupedColumnChart: (props: GroupedColumnChartProps) => ReactElement;
+
+export type StackedColumnChartProps = GroupedColumnChartProps;
+export declare const StackedColumnChart: (props: StackedColumnChartProps) => ReactElement;
+
+export interface NotedCardProps {
+  title: string;
+  note: string;
+  children: ReactNode;
+}
+export declare const NotedCard: (props: NotedCardProps) => ReactElement;
+
+export interface PercentSliderBesideProps {
+  title: string;
+  children: ReactNode;
+  label: string;
+  onChange: (value: number) => void;
+  value: number;
+  valueText: string;
+  figure: string;
+}
+export declare const PercentSliderBeside: (props: PercentSliderBesideProps) => ReactElement;
+
+export interface FilePickerButtonProps {
+  onFile: (file: File) => void;
+  disabled?: boolean;
+  accept: string[];
+  onRefused: (reason: string) => void;
+  label: string;
+  busyLabel: string;
+  busy?: boolean;
+}
+export declare const FilePickerButton: (props: FilePickerButtonProps) => ReactElement;
+
+export interface FilesPickerButtonProps {
+  onFiles: (files: PickedFiles) => void;
+  disabled?: boolean;
+  accept: string[];
+  onRefused: (reason: string) => void;
+  label: string;
+  busyLabel: string;
+  busy?: boolean;
+}
+export declare const FilesPickerButton: (props: FilesPickerButtonProps) => ReactElement;
+
+export interface FilesPickerCardProps {
+  note: string;
+  onFiles: (files: PickedFiles) => void;
+  accept: string[];
+  onRefused: (reason: string) => void;
+  label: string;
+  busyLabel: string;
+  busy?: boolean;
+}
+export declare const FilesPickerCard: (props: FilesPickerCardProps) => ReactElement;
