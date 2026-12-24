@@ -4284,7 +4284,7 @@ export interface MoneyCellProps {
 export declare const MoneyCell: (props: MoneyCellProps) => ReactElement;
 
 export interface DurationCellProps {
-  unit?: "ms" | "s" | "m" | "h";
+  unit?: "h" | "m" | "s" | "ms";
   value: null | number;
   row?: unknown;
 }
@@ -5087,7 +5087,7 @@ export interface TooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "a" | "b" | "g" | "i" | "p" | "q" | "s" | "u" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "nav" | "abbr" | "address" | "article" | "audio" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "picture" | "pre" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   id?: string;
   disabled?: boolean;
 }
@@ -5097,7 +5097,7 @@ export interface PopoverTooltipProps {
   content: ReactNode;
   children: ReactNode;
   className?: string;
-  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "s" | "nav" | "a" | "abbr" | "address" | "article" | "audio" | "b" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "i" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "p" | "picture" | "pre" | "q" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "u" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "g" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
+  triggerAs?: "symbol" | "object" | string & {} | "title" | "header" | "footer" | "label" | "slot" | "style" | "circle" | "area" | "legend" | "data" | "form" | "pattern" | "table" | "search" | "filter" | "menu" | "link" | "time" | "progress" | "view" | "mask" | "summary" | "head" | "mark" | "main" | "aside" | "a" | "b" | "g" | "i" | "p" | "q" | "s" | "u" | "map" | "input" | "body" | "line" | "annotation" | "td" | "th" | "button" | "text" | "big" | "small" | "sub" | "sup" | "ms" | "nav" | "abbr" | "address" | "article" | "audio" | "base" | "bdi" | "bdo" | "blockquote" | "br" | "canvas" | "caption" | "cite" | "code" | "col" | "colgroup" | "datalist" | "dd" | "del" | "details" | "dfn" | "dialog" | "div" | "dl" | "dt" | "em" | "embed" | "fieldset" | "figcaption" | "figure" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "hgroup" | "hr" | "html" | "iframe" | "img" | "ins" | "kbd" | "li" | "meta" | "meter" | "noscript" | "ol" | "optgroup" | "option" | "output" | "picture" | "pre" | "rp" | "rt" | "ruby" | "samp" | "script" | "section" | "select" | "source" | "span" | "strong" | "tbody" | "template" | "textarea" | "tfoot" | "thead" | "tr" | "track" | "ul" | "var" | "video" | "wbr" | "webview" | "keygen" | "menuitem" | "param" | "animate" | "animateMotion" | "animateTransform" | "clipPath" | "defs" | "desc" | "ellipse" | "feBlend" | "feColorMatrix" | "feComponentTransfer" | "feComposite" | "feConvolveMatrix" | "feDiffuseLighting" | "feDisplacementMap" | "feDistantLight" | "feDropShadow" | "feFlood" | "feFuncA" | "feFuncB" | "feFuncG" | "feFuncR" | "feGaussianBlur" | "feImage" | "feMerge" | "feMergeNode" | "feMorphology" | "feOffset" | "fePointLight" | "feSpecularLighting" | "feSpotLight" | "feTile" | "feTurbulence" | "foreignObject" | "image" | "linearGradient" | "marker" | "metadata" | "mpath" | "path" | "polygon" | "polyline" | "radialGradient" | "rect" | "set" | "stop" | "svg" | "switch" | "textPath" | "tspan" | "use" | "annotation-xml" | "math" | "merror" | "mfrac" | "mi" | "mmultiscripts" | "mn" | "mo" | "mover" | "mpadded" | "mphantom" | "mprescripts" | "mroot" | "mrow" | "mspace" | "msqrt" | "mstyle" | "msub" | "msubsup" | "msup" | "mtable" | "mtd" | "mtext" | "mtr" | "munder" | "munderover" | "semantics" | "menclose" | "maction" | "mfenced" | (props: any) => Element;
   contentClass?: string;
   closeDelay?: number;
   id?: string;
@@ -7704,9 +7704,9 @@ export interface FilterBoxProps {
 export declare const FilterBox: (props: FilterBoxProps) => ReactElement;
 
 export interface ChoiceStacksProps {
+  groups: { id: string; name: string; note: string; total: number; choices: StackedChoice[] }[];
   label: string;
   hint: string;
-  groups: { id: string; name: string; note: string; total: number; choices: StackedChoice[] }[];
   cardSize: 1 | 2 | 4 | 3;
   onCardSize?: (size: 1 | 2 | 4 | 3) => void;
   filter: { label: string; placeholder: string; words: string; kinds: FilterKind[]; onWords: (words: string) => void; onPick: (kind: string, picked: readonly string[]) => void };
@@ -7715,3 +7715,22 @@ export interface ChoiceStacksProps {
   topKey: string;
 }
 export declare const ChoiceStacks: (props: ChoiceStacksProps) => ReactElement;
+
+export interface DatedChoiceCardsProps {
+  cards: { id: string; name: string; starts: readonly [DatedChoices, ...DatedChoices[]] }[];
+  target: { readonly kind: "closed"; readonly hint: string; } | { readonly kind: "open"; readonly chosen: ReadonlySet<string>; };
+  only?: ReadonlySet<string>;
+  onPress: (choiceId: string) => void;
+  onEdit: (choiceId: string) => void;
+  onDelete: (choiceId: string) => void;
+  onDeleteAll: (cardId: string) => void;
+  label: string;
+  hint: string;
+  cardSize: 1 | 2 | 4 | 3;
+  onCardSize?: (size: 1 | 2 | 4 | 3) => void;
+  filter: { label: string; placeholder: string; words: string; kinds: FilterKind[]; onWords: (words: string) => void; onPick: (kind: string, picked: readonly string[]) => void };
+  sort: { options: { readonly id: SortId; readonly label: string; }[]; picked: SortId; onPick: (id: SortId) => void };
+  empty: { message: string; action?: { readonly label: string; readonly onClick: () => void; } };
+  topKey: string;
+}
+export declare const DatedChoiceCards: (props: DatedChoiceCardsProps) => ReactElement;

@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { DatedChoiceCardsShowcase } from "./showcases/dated-choice-cards";
 import { ChoiceStacksShowcase } from "./showcases/choice-stacks";
 import { FilterBoxShowcase } from "./showcases/filter-box";
 import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
@@ -2016,7 +2017,13 @@ const items: Item[] = [
     id: "choice-stacks",
     label: "ChoiceStacks",
     component: ChoiceStacksShowcase,
-    tags: ["depth:4"],
+    tags: ["depth:5"],
+  },
+  {
+    id: "dated-choice-cards",
+    label: "DatedChoiceCards",
+    component: DatedChoiceCardsShowcase,
+    tags: ["depth:5"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
