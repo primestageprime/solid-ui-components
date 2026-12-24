@@ -11,8 +11,8 @@
 //
 // A card with one option has no "Delete all". The data decides that, not a prop.
 // A press on a value's line puts it in the scenario, and a second press takes it
-// out. A value that is in has a tint and a check mark. Two values of one thing on
-// one day exclude each other, so the second one asks which to keep. The scenario
+// out. A value that is in has a tint and a check mark. Two values that set
+// one control from one start clash, so the second one asks which to keep. The scenario
 // is the one that is open. With none open, no value can be pressed, and says why.
 import { type Component, For, Show, createMemo, createSignal } from "solid-js";
 import { CardSelectButton, createButton } from "../../../src/components/Button";
@@ -58,6 +58,7 @@ import {
   type OptionSubject,
   type Scenario,
   type Open,
+  clashWith,
   hasOneOption,
   headingOf,
   idsOf,
@@ -345,13 +346,13 @@ const DatedOptionCardsBench: Component = () => {
         changeMembers(isInto, (ids) => ids.filter((id) => id !== option.id));
         return say(`Took ${option.value} out of ${into.name}`);
       }
-      const inNow = at.options.find((o) => into.members.has(o.id));
-      if (inNow && at.start.kind === "day")
+      const inNow = clashWith(option, at, into.members);
+      if (inNow)
         return setClash({
           into,
           inNow,
           pressed: option,
-          about: `${subject.name}, ${at.start.day}`,
+          about: `${subject.name}, ${option.control}: ${headingOf(at.start)}`,
         });
       changeMembers(isInto, (ids) => [...ids, option.id]);
       say(`Put ${option.value} in ${into.name}`);

@@ -5,7 +5,9 @@ type Day = `${number}-${number}-${number}`;
 
 export interface DatedOption {
   readonly id: string;
-  /** What it sets: "$150,000 a year". */
+  /** What it sets, in words of its thing: "pay". */
+  readonly control: string;
+  /** What it sets it to: "$150,000 a year". */
   readonly value: string;
 }
 /** When an option starts. Some have no day, and that is not a day. */
@@ -52,6 +54,18 @@ export const whatOf = (option: DatedOption, { start }: OptionStart): string =>
     ? `${option.value} from ${start.day}`
     : `${option.value}, no start day`;
 
+/** The option that is in and can't stay beside this one. Two options of a thing
+ *  clash when they set one control from one start, and no day is a start too. */
+export const clashWith = (
+  option: DatedOption,
+  at: OptionStart,
+  members: ReadonlySet<string>,
+): DatedOption | undefined =>
+  at.options.find(
+    (o) =>
+      o.id !== option.id && o.control === option.control && members.has(o.id),
+  );
+
 export const hasOneOption = ({ starts }: OptionSubject): boolean =>
   starts.length === 1 && starts[0].options.length === 1;
 
@@ -86,24 +100,26 @@ export const SUBJECTS: readonly OptionSubject[] = [
       {
         start: on("2027-01-01"),
         options: [
-          { id: "alex-150", value: "$150,000 a year" },
-          { id: "alex-160", value: "$160,000 a year" },
+          { id: "alex-150", control: "pay", value: "$150,000 a year" },
+          { id: "alex-160", control: "pay", value: "$160,000 a year" },
+          // Another control on the same day: it goes in beside a pay.
+          { id: "alex-days", control: "days", value: "Four days a week" },
         ],
       },
-      { start: on("2027-04-01"), options: [{ id: "alex-165", value: "$165,000 a year" }] },
+      { start: on("2027-04-01"), options: [{ id: "alex-165", control: "pay", value: "$165,000 a year" }] },
     ],
   },
   {
     id: "sam",
     name: "Sam Field",
-    starts: [{ start: on("2027-02-15"), options: [{ id: "sam-90", value: "$90,000 a year" }] }],
+    starts: [{ start: on("2027-02-15"), options: [{ id: "sam-90", control: "pay", value: "$90,000 a year" }] }],
   },
   {
     id: "long",
     name: "Weekend delivery van with a refrigerated trailer",
     starts: [
-      { start: on("2027-03-01"), options: [{ id: "van-rent", value: "Rent it for $1,200 a month" }] },
-      { start: on("2027-06-01"), options: [{ id: "van-buy", value: "Buy it for $38,000" }] },
+      { start: on("2027-03-01"), options: [{ id: "van-rent", control: "way to pay", value: "Rent it for $1,200 a month" }] },
+      { start: on("2027-06-01"), options: [{ id: "van-buy", control: "way to pay", value: "Buy it for $38,000" }] },
     ],
   },
   {
@@ -113,20 +129,20 @@ export const SUBJECTS: readonly OptionSubject[] = [
       {
         start: on("2027-01-01"),
         options: [
-          { id: "seat-24", value: "$24 a seat" },
-          { id: "seat-26", value: "$26 a seat" },
-          { id: "seat-29", value: "$29 a seat" },
+          { id: "seat-24", control: "price", value: "$24 a seat" },
+          { id: "seat-26", control: "price", value: "$26 a seat" },
+          { id: "seat-29", control: "price", value: "$29 a seat" },
         ],
       },
-      { start: on("2027-04-01"), options: [{ id: "seat-27", value: "$27 a seat" }] },
+      { start: on("2027-04-01"), options: [{ id: "seat-27", control: "price", value: "$27 a seat" }] },
       {
         start: on("2027-07-01"),
         options: [
-          { id: "seat-30", value: "$30 a seat" },
-          { id: "seat-32", value: "$32 a seat" },
+          { id: "seat-30", control: "price", value: "$30 a seat" },
+          { id: "seat-32", control: "price", value: "$32 a seat" },
         ],
       },
-      { start: on("2027-10-01"), options: [{ id: "seat-34", value: "$34 a seat" }] },
+      { start: on("2027-10-01"), options: [{ id: "seat-34", control: "price", value: "$34 a seat" }] },
     ],
   },
   {
@@ -136,8 +152,9 @@ export const SUBJECTS: readonly OptionSubject[] = [
       {
         start: { kind: "no day" },
         options: [
-          { id: "office-room", value: "Rent out the spare room" },
-          { id: "office-phone", value: "Cheaper phone plan" },
+          { id: "office-room", control: "spare room", value: "Rent out the spare room" },
+          { id: "office-store", control: "spare room", value: "Store tools in the spare room" },
+          { id: "office-phone", control: "phone", value: "Cheaper phone plan" },
         ],
       },
     ],
