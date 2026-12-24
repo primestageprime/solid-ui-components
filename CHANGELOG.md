@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 0.303.0 — 2026-12-24
+
+### Added
+
+- `CashflowCompareCard`: `baseline` (`ForecastLine`) is a line that is always drawn, solid and in a look
+  of its own, whatever is selected. `shown` can be `null` with it. The lines that are not selected are
+  now dashed.
+- `CashflowCompareCard`: `pointMarks` (`PointMark[]`) puts a dot and a caption on some days of a
+  selected line, such as "Truck repair −$12,500". The captions cover no line and no other label.
+
+### Fixed
+
+- `CashflowCompareCard`: on paper the day marks, the captions, the reading and the strip's bars stay
+  on their days when the paper is narrower than the screen.
+
 ## 0.302.0 — 2026-12-24
 
 ### Added
