@@ -6,12 +6,6 @@
   border-radius: calc(6px * var(--sui-corner-scale, 1));
   padding: 8px 12px;
 }
-@supports (corner-shape: bevel) {
-  .sui-placeholder {
-    border-radius: var(--sui-tile-cut, calc(6px * var(--sui-corner-scale, 1)));
-    corner-shape: var(--sui-cut-shape, round);
-  }
-}
 
 /* width axis */
 .sui-placeholder--fit {

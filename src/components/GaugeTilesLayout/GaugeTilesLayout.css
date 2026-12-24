@@ -13,12 +13,6 @@
   border-radius: var(--sui-panel-radius);
   background: var(--sui-panel-bg);
 }
-@supports (corner-shape: bevel) {
-  .sui-gauge-tiles {
-    border-radius: var(--sui-panel-cut, var(--sui-panel-radius));
-    corner-shape: var(--sui-cut-shape, round);
-  }
-}
 
 .sui-gauge-tiles__grid {
   display: grid;

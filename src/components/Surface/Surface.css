@@ -23,37 +23,12 @@
   border-radius: calc(8px * var(--sui-corner-scale, 1));
 }
 
-/* A theme may cut a card's corners (treatment.ts). `corner-shape` draws the
-   border along the cut and clips nothing, so a menu or a focus ring inside the
-   card stays whole. A card is cut as a board panel is, so the panels of one
-   board match. With no padding its contents reach the edge, so the cut is the
-   small one. A floating surface (a popover, a menu) is not a card. */
-@supports (corner-shape: bevel) {
-  .surface--radius-md:not(.surface--shadow) {
-    border-radius: var(--sui-panel-cut, calc(8px * var(--sui-corner-scale, 1)));
-    corner-shape: var(--sui-cut-shape, round);
-  }
-  .surface--radius-md.surface--padding-none:not(.surface--shadow) {
-    border-radius: var(--sui-tile-cut, calc(8px * var(--sui-corner-scale, 1)));
-  }
-  /* An open tab hangs from this corner (TabTray): a cut would open a gap. */
-  .surface--radius-md[data-tab-at-corner]:not(.surface--shadow) {
-    border-bottom-right-radius: calc(8px * var(--sui-corner-scale, 1));
-  }
-}
-
 /* A board panel: the theme's treatment (treatment.ts) in place of the radius
    scale. After the radius rules, so it wins on source order. */
 .surface--panel {
   border-width: var(--sui-panel-border-width);
   border-radius: var(--sui-panel-radius);
   background: var(--surface-bg, var(--sui-panel-bg));
-}
-@supports (corner-shape: bevel) {
-  .surface--panel:not(.surface--shadow) {
-    border-radius: var(--sui-panel-cut, var(--sui-panel-radius));
-    corner-shape: var(--sui-cut-shape, round);
-  }
 }
 
 /* A panel of a scope (an open tab): the scope's colour is its outline, and a
@@ -179,7 +154,8 @@
   inset: -1px;
   border: 1px solid rgba(var(--sui-accent-rgb), 0.7);
   border-radius: inherit;
-  corner-shape: inherit;
+  /* No line along a cut corner (internal/style/cutCorner.css). */
+  clip-path: var(--sui-cut-clip, none);
   pointer-events: none;
 }
 

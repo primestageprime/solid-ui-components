@@ -61,8 +61,8 @@ describe("cut corners", () => {
     const tokens = ["--sui-cut-shape", "--sui-panel-cut", "--sui-tile-cut"];
     expect(tokens.map((token) => root("hud")[token])).toEqual([
       "bevel",
-      "var(--sui-clip-md) 0",
-      "var(--sui-clip-sm) 0",
+      "var(--sui-clip-md)",
+      "var(--sui-clip-sm)",
     ]);
     expect(root("hud")["--sui-clip-md"]).toBe("12px");
     const others = Object.keys(THEMES).filter((id) => id !== "hud");
@@ -71,16 +71,47 @@ describe("cut corners", () => {
     expect(loud.filter(({ decls }) => tokens.some((token) => token in decls))).toEqual([]);
   });
 
-  // A browser with no `corner-shape` (Firefox, 2026-12) would draw the cut's
-  // radius round, so each use of a cut stands inside `@supports`.
-  it("a browser without corner-shape keeps the square corner", () => {
-    const files = ["Surface/Surface", "GaugeTilesLayout/GaugeTilesLayout", "DataDisplay/MetricCard", "Placeholder/Placeholder"];
-    const uses = files.map((file) => {
-      const css = readFileSync(join(__dirname, "../../components", `${file}.css`), "utf8");
-      const outside = css.replace(/@supports \(corner-shape: bevel\) \{[\s\S]*?\n\}/g, "");
-      return [/-cut\b/.test(css), /-cut\b/.test(outside)];
+  describe("a cut panel or card (internal/style/cutCorner.css)", () => {
+    const read = (path: string) => readFileSync(join(__dirname, "../..", path), "utf8");
+    const css = read("internal/style/cutCorner.css").replace(/\/\*[\s\S]*?\*\//g, "");
+    const points = (value = "") => value.replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")");
+    const rules = parseRules(css);
+
+    it("applies only in a browser with corner-shape, and a theme that cuts", () => {
+      expect(css.trim()).toMatch(
+        /^@supports \(corner-shape: bevel\) \{\s*@container style\(--sui-cut-shape: bevel\) \{[\s\S]*\}\s*\}$/,
+      );
+      expect(css.match(/^@/gm)).toHaveLength(1);
+      expect(css.match(/^ {2}\S/gm)).toEqual(["  @", "  }"]);
     });
-    expect(uses).toEqual(files.map(() => [true, false]));
+
+    it("clips no host, so a menu, a glow or a fullscreen box inside it stays whole", () => {
+      const clipped = css.match(/[^{}]+\{[^{}]*\bclip-path:[^{}]*\}/g) ?? [];
+      expect(clipped).toHaveLength(2);
+      expect(clipped.filter((rule) => !/::(before|after) \{/.test(rule))).toEqual([]);
+    });
+
+    it("draws the border at the table's polygon, with no line along the cut", () => {
+      const cut = rules.find(({ decls }) => decls["--sui-cut-clip"])?.decls;
+      const table = parseRules(read("components/Table/Table.css")).find(
+        ({ selector }) => selector === ".hud-table",
+      )?.decls["clip-path"];
+      expect(points(table)).toContain(
+        points(cut?.["--sui-cut-clip"]).replace(/var\(--sui-cut-(start|end)\)/g, "12px"),
+      );
+      expect(cut?.["border-image-source"]).toBe("linear-gradient(transparent, transparent)");
+      expect(css).toMatch(/border: inherit;\s*border-image: none;\s*clip-path: var\(--sui-cut-clip\);/);
+    });
+
+    it.each([
+      "Surface/Surface",
+      "GaugeTilesLayout/GaugeTilesLayout",
+      "DataDisplay/MetricCard",
+      "Placeholder/Placeholder",
+    ])("%s loads it, and states no cut of its own", (file) => {
+      expect(read(`components/${file}.tsx`)).toContain("internal/style/cutCorner.css");
+      expect(read(`components/${file}.css`)).not.toMatch(/corner-shape|-(panel|tile)-cut\b/);
+    });
   });
 
   it("HUD draws the border along each cut of a panel and a modal", () => {

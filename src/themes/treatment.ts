@@ -20,10 +20,10 @@ export const TREATMENT_TOKENS = [
   // How much of a box corner that a component sizes itself (in px) shows: 1
   // draws it, 0 squares it. Pills, dots and thumbs do not read it.
   "--sui-corner-scale",
-  // The cut of a corner, where a theme cuts one: a `border-radius` value that
-  // names the corners and the size, and the `corner-shape` that draws it. The
-  // panel cut is for a board panel and a card, the tile cut for a figure tile
-  // and a card with no padding.
+  // The cut of a corner, where a theme cuts one: the `corner-shape`, and the
+  // size of the cut at the top left and the bottom right. The panel cut is for a
+  // board panel and a card, the tile cut for a figure tile and a card with no
+  // padding. internal/style/cutCorner.css reads them; no line runs along a cut.
   // `initial` in a theme that cuts none, and its radius shows. A browser
   // without `corner-shape` reads none of the three.
   "--sui-cut-shape",
@@ -320,8 +320,8 @@ export const HUD_TREATMENT: Treatment = {
   ...LEGACY_TREATMENT,
   "--sui-corner-scale": "0",
   "--sui-cut-shape": "bevel",
-  "--sui-panel-cut": "var(--sui-clip-md) 0",
-  "--sui-tile-cut": "var(--sui-clip-sm) 0",
+  "--sui-panel-cut": "var(--sui-clip-md)",
+  "--sui-tile-cut": "var(--sui-clip-sm)",
   "--sui-panel-radius": "0px",
   "--sui-tile-radius": "0px",
   "--sui-tab-radius": "0px",

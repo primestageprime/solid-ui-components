@@ -9,6 +9,7 @@
 import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
 import { Stack } from "../Layout/Stack";
 import { Row } from "../Layout/Row";
+import "../../internal/style/cutCorner.css";
 import "./Surface.css";
 
 export interface SurfaceProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -78,6 +79,7 @@ export const Surface: Component<SurfaceProps> = (rawProps) => {
     if (local.radius) classList.push(`surface--radius-${local.radius}`);
     if (local.panel) classList.push("surface--panel");
     if (local.scope) classList.push("surface--scoped");
+    if (local.edgeColor) classList.push("surface--edge");
     if (local.direction) classList.push(`surface--dir-${local.direction}`);
     if (local.align) classList.push(`surface--align-${local.align}`);
     if (local.gap) classList.push(`surface--gap-${local.gap}`);
