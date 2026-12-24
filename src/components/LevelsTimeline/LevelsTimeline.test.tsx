@@ -73,6 +73,16 @@ const renderRails = () =>
     />
   ));
 
+/** Gives every element the size that the observer reports, as in a browser. */
+const stubRect = (box: { width: number; height: number }): (() => void) => {
+  const original = Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect = () =>
+    new DOMRect(0, 0, box.width, box.height);
+  return () => {
+    Element.prototype.getBoundingClientRect = original;
+  };
+};
+
 describe("LevelsTimeline — rails", () => {
   it("names the canvas by aria-label and paints no native tooltip (no <title>)", () => {
     const { container } = renderRails();
@@ -435,11 +445,13 @@ describe("LevelsTimeline — fill-height", () => {
       disconnect() {}
     }
     globalThis.ResizeObserver = Stub as unknown as typeof ResizeObserver;
+    const restoreRect = stubRect(box);
     try {
       run();
       await new Promise((resolve) => requestAnimationFrame(resolve));
     } finally {
       globalThis.ResizeObserver = original;
+      restoreRect();
     }
   };
 
@@ -642,11 +654,13 @@ describe("LevelsTimeline — compact chrome in a short box", () => {
       disconnect() {}
     }
     globalThis.ResizeObserver = Stub as unknown as typeof ResizeObserver;
+    const restoreRect = stubRect(box);
     try {
       run();
       await new Promise((resolve) => requestAnimationFrame(resolve));
     } finally {
       globalThis.ResizeObserver = original;
+      restoreRect();
     }
   };
 
@@ -751,11 +765,13 @@ describe("LevelsTimeline — the board's wide short cell", () => {
       disconnect() {}
     }
     globalThis.ResizeObserver = Stub as unknown as typeof ResizeObserver;
+    const restoreRect = stubRect(box);
     try {
       run();
       await new Promise((resolve) => requestAnimationFrame(resolve));
     } finally {
       globalThis.ResizeObserver = original;
+      restoreRect();
     }
   };
 
