@@ -85,7 +85,7 @@ const scopeSelector = (selector, themeId, isDefault) => {
   const when = isDefault
     ? `:where([data-theme="${themeId}"], :not([data-theme]))`
     : `:where([data-theme="${themeId}"])`;
-  const root = /^(:root|html)(?=$|[\s.:#[>+~])/.exec(selector);
+  const root = /^(:root|html|:where\(:root\))(?=$|[\s.:#[>+~])/.exec(selector);
   if (root) return `${root[1]}${when}${selector.slice(root[1].length)}`;
   return `${when} ${selector}`;
 };

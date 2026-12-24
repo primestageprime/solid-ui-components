@@ -76,7 +76,7 @@ HUD Theme — Sci-Fi Interface. The HUD theme uses sharp edges and clip-paths in
 
 - **Mode:** dark. **Theme file:** `src/themes/hud.css`. **`data-theme`:** `hud`.
 - **Fonts:** body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace.
-- **Radii:** `sui-radius-sm` 0, `sui-radius-md` 0, `sui-radius-lg` 0.
+- **Radii:** `sui-radius-sm` 0px, `sui-radius-md` 0px, `sui-radius-lg` 0px.
 - **Clip sizes:** `sui-clip-sm` 8px, `sui-clip-md` 12px, `sui-clip-lg` 16px, `sui-clip-xl` 24px.
 - **Density group:** declared (dense layout).
 

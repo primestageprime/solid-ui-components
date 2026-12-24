@@ -11,6 +11,7 @@
 // starts on a cap.
 // ============================================
 import { type Component, Index } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import { type Box, TRACK_X, VIEW_WIDTH } from "./geometry";
 
 /** The range's two edges, top first, so Tab meets them in reading order. */
@@ -72,7 +73,7 @@ export const RangeCaps: Component<{
 							y={yOf(edge()) - HIT_HALF_HEIGHT}
 							width={HIT_HALF_WIDTH * 2}
 							height={HIT_HALF_HEIGHT * 2}
-							rx={3}
+							{...rectCorner(3)}
 						/>
 						<path
 							class="sui-marked-slider__cap-bar"

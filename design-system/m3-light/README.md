@@ -120,6 +120,7 @@ Other themes: [Default](../default/README.md), [HUD](../hud/README.md), [Colorbl
 The generator leaves these out. It never invents a value.
 
 - **Theme variables the token format cannot hold.** `components/bundle.css` still declares each one:
+  - `--sui-corner-scale`: value has no place in the token format.
   - `--sui-header-bg`: value has no place in the token format.
   - `--sui-header-rule`: value has no place in the token format.
   - `--sui-subheader-rule`: value has no place in the token format.

@@ -358,6 +358,6 @@
 [data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger {
   box-sizing: border-box;
   height: 44px;
-  border-radius: 8px;
+  border-radius: calc(8px * var(--sui-corner-scale, 1));
 }
 

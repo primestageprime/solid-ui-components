@@ -27,18 +27,24 @@ const firstSentence = (text) => {
   return sentence.length > 300 ? `${sentence.slice(0, 297)}...` : sentence;
 };
 
+/** The body of the first `<selector> {` block that starts a line, or "". */
+const blockBody = (css, selector) => {
+  const open = selector.exec(css);
+  if (!open) return "";
+  const start = open.index + open[0].length;
+  return css.slice(start, css.indexOf("\n}", start));
+};
+
 /**
  * Split the :root body into declarations, each with the comment that sits
  * directly above it and the section header ("---- Accent / Primary ----")
  * that governs it.
  */
 const parseRoot = (css) => {
-  // Anchor on a `:root {` line: theme comments also mention ":root".
-  const start = /^:root\s*\{/m.exec(css)?.index ?? -1;
-  if (start === -1) return [];
-  const open = css.indexOf("{", start);
-  const close = css.indexOf("\n}", open);
-  const body = css.slice(open + 1, close);
+  // Anchor on a `:root {` line: theme comments also mention ":root". A
+  // `:where(:root) {` block holds the tokens that yield to a theme under this
+  // one (colorblind.css: the radii).
+  const body = `${blockBody(css, /^:root\s*\{/m)}\n${blockBody(css, /^:where\(:root\)\s*\{/m)}`;
   const tokenRe = /\/\*([\s\S]*?)\*\/|--([A-Za-z0-9_-]+)\s*:\s*([^;]+);/g;
   const items = [...body.matchAll(tokenRe)].map((m) =>
     m[1] !== undefined

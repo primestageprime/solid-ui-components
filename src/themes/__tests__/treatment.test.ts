@@ -4,13 +4,14 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { THEMES } from "../manifest";
-import { LEGACY_TREATMENT, M3_TREATMENT, TREATMENT_TOKENS, type Treatment } from "../treatment";
+import { HUD_TREATMENT, LEGACY_TREATMENT, M3_TREATMENT, TREATMENT_TOKENS, type Treatment } from "../treatment";
 
 // Every theme states the whole treatment, with the values of its record: the
-// generated M3 themes M3_TREATMENT, every hand-written theme LEGACY_TREATMENT
-// (today's look). A hand edit that drifts from the record fails here.
+// generated M3 themes M3_TREATMENT, HUD its own HUD_TREATMENT, every other
+// hand-written theme LEGACY_TREATMENT (today's look). A hand edit that drifts from the record fails here.
 const themeDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const expected = (id: string): Treatment => (id.startsWith("m3-") ? M3_TREATMENT : LEGACY_TREATMENT);
+const expected = (id: string): Treatment =>
+  id.startsWith("m3-") ? M3_TREATMENT : id === "hud" ? HUD_TREATMENT : LEGACY_TREATMENT;
 const declared = (css: string, token: string): string | undefined =>
   css.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1]?.trim();
 

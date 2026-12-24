@@ -10,6 +10,7 @@
 // strip the declarations entirely and surface as TS2305 downstream.
 // ============================================
 import { createStack } from "./Stack";
+import { corner } from "../../internal/style/corner";
 import { createRow } from "./Row";
 import { createBox } from "./Box";
 import { createGrid } from "./Grid";
@@ -526,7 +527,7 @@ const FOLDER_TAB_STYLE = {
   background: "var(--sui-folder-tab-bg, var(--sui-bg-elevated))",
   border: "1px solid var(--sui-folder-tab-border, rgba(var(--sui-accent-rgb), 0.7))",
   "border-right": "0",
-  "border-radius": `${FOLDER_TAB_RADIUS}px 0 0 ${FOLDER_TAB_RADIUS}px`,
+  "border-radius": `${corner(FOLDER_TAB_RADIUS)} 0 0 ${corner(FOLDER_TAB_RADIUS)}`,
   "pointer-events": "none",
 } as const;
 
@@ -1106,7 +1107,7 @@ export const ScrollPanel = createBox({
     "max-height": "320px",
     overflow: "auto",
     border: "1px solid var(--sui-border)",
-    "border-radius": "4px",
+    "border-radius": corner(4),
   },
 });
 
@@ -1917,7 +1918,7 @@ export const PageStatusDetailBox: Component<BoxDataProps> = createBox({
     padding: "12px",
     "box-sizing": "border-box",
     border: "1px solid var(--sui-border)",
-    "border-radius": "4px",
+    "border-radius": corner(4),
     background: "var(--sui-bg-deep)",
     "text-align": "left",
   },

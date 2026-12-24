@@ -15,6 +15,7 @@
 // and with null on leave. The mark whose key is `hotKey` gets an accent edge.
 // ============================================
 import { type Component, For, Show } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import "./LaneChart.css";
 import { filter } from "../../fn";
 import {
@@ -194,7 +195,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 							y={laneY(unRow(), b.bottom, b.height)}
 							width={b.width}
 							height={b.height}
-							rx={4}
+							{...rectCorner(4)}
 						/>
 					)}
 				</For>
@@ -220,7 +221,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 										y={laneY(laneRow(i()), floorOf(s), s.height)}
 										width={s.width}
 										height={s.height}
-										rx={3}
+										{...rectCorner(3)}
 										fill={s.missing ? `url(#${props.hatchId})` : undefined}
 									>
 										<title>{s.title}</title>
@@ -266,7 +267,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 									y={laneY(laneRow(i()), ghostFloor(l.slots, g) ?? 0, g.height)}
 									width={g.width}
 									height={Math.max(1, g.height)}
-									rx={g.kind === "bar" ? 0 : 3}
+									{...rectCorner(g.kind === "bar" ? 0 : 3)}
 								/>
 							)}
 						</For>

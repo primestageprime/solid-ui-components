@@ -11,6 +11,7 @@
 //
 // Internal: composed by StackedTimelineChart, not exported from the barrel.
 import { type Component, Index, createMemo, createSignal, onCleanup, onMount } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import { filter, findIndex, join, map } from "../../fn";
 
 const classNames = (names: readonly string[]): string =>
@@ -305,7 +306,7 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 							y={top()}
 							width={FLAG_BOX_WIDTH}
 							height={MUTATION_FLAG_HEIGHT}
-							rx={2}
+							{...rectCorner(2)}
 						/>
 						<text
 							class="sui-chart__mutation-label"

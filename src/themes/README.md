@@ -118,7 +118,15 @@ How `NavTabs` and `NavLink` mark the open page or panel.
 ### Radii, clip sizes, spacing
 | Token | Notes |
 |---|---|
-| `--sui-radius-sm`, `--sui-radius-md`, `--sui-radius-lg` | Rounded-corner sizes |
+| `--sui-radius-sm`, `--sui-radius-md`, `--sui-radius-lg` | Rounded-corner sizes. HUD declares `0px`. |
+| `--sui-corner-scale` | `1`, or `0` for square corners (HUD). A box corner that a component sizes itself in px is `calc(<n>px * var(--sui-corner-scale, 1))`; in TSX use `corner(n)` or `rectCorner(n)` from `src/internal/style/corner.ts`. Pills, dots, thumbs and thin bars do not read it. |
+
+`colorblind.css` declares its corners in `:where(:root)`, so a theme loaded
+before or after it keeps its own corners (thorcasting loads `hud.css`, then
+`colorblind.css`).
+
+| Token | Notes |
+|---|---|
 | `--sui-clip-sm`..`--sui-clip-xl` | Clip-path sizes (HUD-style themes) |
 | `--sui-space-0` through `--sui-space-6` plus `-px`, `-0-5`, `-1-5`, `-2-5` | Spacing scale, identical across themes |
 

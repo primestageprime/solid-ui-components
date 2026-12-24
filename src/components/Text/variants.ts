@@ -3,6 +3,7 @@
 // Pre-configured Text via createText() factory.
 // ============================================
 import type { Component } from "solid-js";
+import { corner } from "../../internal/style/corner";
 import { type TextDataProps, createText } from "./Text";
 import { withStyle } from "./withStyle";
 
@@ -595,7 +596,7 @@ export const DashedCountText = createText({
     height: "28px",
     padding: "0 10px",
     border: "1px dashed var(--sui-border)",
-    "border-radius": "6px",
+    "border-radius": corner(6),
     "box-sizing": "border-box",
     "font-family": "var(--sui-font-mono)",
     "font-size": "14px",

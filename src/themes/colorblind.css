@@ -136,11 +136,6 @@ body {
   --sui-border-bright: #3e5163;
   --sui-border-focus: #00d4ff;
 
-  /* ---- Radii ---- */
-  --sui-radius-sm: 4px;
-  --sui-radius-md: 8px;
-  --sui-radius-lg: 12px;
-
   /* ---- Clip Sizes ---- */
   --sui-clip-sm: 8px;
   --sui-clip-md: 12px;
@@ -329,22 +324,18 @@ html[data-colorblind="true"] {
   --sui-segment-chip-end-radius: calc(var(--sui-radius-md, 8px) - 2px);
   --sui-segment-chip-radius: calc(var(--sui-radius-md, 8px) - 2px);
   --sui-panel-bg: var(--sui-bg-secondary);
-  --sui-panel-radius: 8px;
   --sui-panel-border-width: 1px;
   --sui-panel-scope-share: 0%;
   --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
-  --sui-tile-radius: 6px;
   --sui-tile-border-width: 1px;
   --sui-label-transform: uppercase;
   --sui-label-tracking: 0.5px;
   --sui-display-weight: 600;
   --sui-display-stretch: 100%;
-  --sui-tab-radius: 8px;
   --sui-tab-foot-radius: 0px;
   --sui-tab-height: 40px;
   --sui-tab-border-width: 1px;
   --sui-tab-line: 2px;
-  --sui-tab-dot-radius: 2px;
   --sui-tab-scope-share: 13%;
   --sui-tab-scope-ground: var(--sui-bg-primary);
   --sui-tray-radius: 0px;
@@ -374,4 +365,20 @@ html[data-colorblind="true"] {
   --sui-table-bar-danger-fill: initial;
   --sui-table-bar-danger-fill-hover: linear-gradient(color-mix(in srgb, var(--sui-danger) 20%, var(--sui-bg-elevated)) 0 0);
   --sui-table-glow: initial;
+}
+
+/* Corners belong to the theme under this one. An app may import hud.css and
+   then this file (thorcasting does), and HUD's corners are square. `:where()`
+   has no specificity, so a base theme's `:root` wins in either order, and the
+   file on its own still has the corners below. */
+:where(:root) {
+  /* ---- Radii ---- */
+  --sui-radius-sm: 4px;
+  --sui-radius-md: 8px;
+  --sui-radius-lg: 12px;
+  --sui-corner-scale: 1;
+  --sui-panel-radius: 8px;
+  --sui-tile-radius: 6px;
+  --sui-tab-radius: 8px;
+  --sui-tab-dot-radius: 2px;
 }

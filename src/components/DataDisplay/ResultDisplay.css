@@ -48,7 +48,7 @@
 .sui-result-display--highlightable {
   cursor: pointer;
   transition: background 0.15s ease;
-  border-radius: 6px;
+  border-radius: calc(6px * var(--sui-corner-scale, 1));
   padding: 8px 12px;
   margin: -8px -12px;
 }

@@ -20,7 +20,7 @@
 .jtf-heatstack__legend-color {
   width: 12px;
   height: 12px;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
 }
 
 .jtf-heatstack__legend-color--full {
@@ -100,13 +100,13 @@
   flex: 1;
   min-width: 0;
   height: 3px;
-  border-radius: 1px;
+  border-radius: calc(1px * var(--sui-corner-scale, 1));
 }
 
 /* When labels are shown, cells match the text height */
 .jtf-heatstack--labeled .jtf-heatstack__cell {
   height: 14px;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
 }
 
 .jtf-heatstack--labeled .jtf-heatstack__rows {
@@ -159,7 +159,7 @@
   padding: 8px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border);
-  border-radius: 4px;
+  border-radius: calc(4px * var(--sui-corner-scale, 1));
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
   pointer-events: none;
   z-index: 10000;
@@ -209,5 +209,5 @@
 
 .jtf-heatstack__preview-cells .jtf-heatstack__cell {
   height: 14px;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
 }

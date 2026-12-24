@@ -23,7 +23,7 @@
      and below the bottom row. 8px horizontal. */
   padding: 2rem 8px;
   gap: 16px;
-  border-radius: 8px;
+  border-radius: calc(8px * var(--sui-corner-scale, 1));
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border);
 }
@@ -57,7 +57,7 @@
   box-sizing: border-box;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border);
-  border-radius: 6px;
+  border-radius: calc(6px * var(--sui-corner-scale, 1));
   color: var(--sui-text-primary);
   display: flex;
   flex-direction: column;

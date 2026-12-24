@@ -24,7 +24,7 @@
   align-items: center;
   gap: 6px;
   line-height: 1;
-  border-radius: 3px;
+  border-radius: calc(3px * var(--sui-corner-scale, 1));
 }
 
 .sui-legend__item--highlighted {
@@ -41,7 +41,7 @@
   display: inline-block;
   width: var(--sui-legend-swatch-size);
   height: var(--sui-legend-swatch-size);
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   border: 1px solid var(--sui-border);
   flex-shrink: 0;
 }

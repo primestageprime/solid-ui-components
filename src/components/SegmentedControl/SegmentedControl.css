@@ -297,15 +297,15 @@
    inside it, so the selected fill never touches the border. Centred in its
    row, where the other sizes sit at the start. */
 .sui-segmented.sui-segmented--sm {
-  --sui-segmented-radius-outer: 4px;
-  --sui-segmented-radius-inner: 4px;
+  --sui-segmented-radius-outer: calc(4px * var(--sui-corner-scale, 1));
+  --sui-segmented-radius-inner: calc(4px * var(--sui-corner-scale, 1));
   align-self: center;
   box-sizing: border-box;
   height: 28px;
   padding: var(--sui-segment-inset, 2px);
   gap: var(--sui-segment-inset, 2px);
   border-color: var(--sui-segment-chip-outline, var(--sui-border));
-  border-radius: 6px;
+  border-radius: calc(6px * var(--sui-corner-scale, 1));
   background: var(--sui-segment-chip-bg, var(--sui-bg-elevated));
 }
 .sui-segmented--sm .sui-segmented__seg {

@@ -184,7 +184,7 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: calc(3px * var(--sui-corner-scale, 1));
 }
 
 .sui-btn.sui-btn--plain-label:focus-visible {

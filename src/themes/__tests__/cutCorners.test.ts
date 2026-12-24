@@ -36,6 +36,23 @@ describe("cut corners", () => {
     expect(Object.keys(THEMES).filter((id) => cuts(id).length > 0)).toEqual(["hud"]);
   });
 
+  // thorcasting imports hud.css and then colorblind.css, so a corner that
+  // colorblind.css states at `:root` would round HUD again (2026-12-24).
+  it("the colorblind theme leaves the corners of the theme under it alone", () => {
+    const stated = (id: string, selector: string) =>
+      Object.assign({}, ...rulesOf(id).filter((r) => r.selector === selector).map((r) => r.decls));
+    const hud = stated("hud", ":root");
+    const squared = Object.keys(hud).filter(
+      (token) => /-radius(-sm|-md|-lg)?$|-corner-scale$/.test(token) && /^0(px)?$/.test(hud[token]),
+    );
+    const differs = squared.filter((token) => {
+      const alone = { ...stated("colorblind", ":root"), ...stated("colorblind", ":where(:root)") }[token];
+      return alone !== undefined && !/^0(px)?$/.test(alone);
+    });
+    expect(differs).toContain("--sui-panel-radius");
+    expect(differs.filter((token) => token in stated("colorblind", ":root"))).toEqual([]);
+  });
+
   it("HUD draws the border along each cut of a panel and a modal", () => {
     const drawn = new Set(
       rulesOf("hud")

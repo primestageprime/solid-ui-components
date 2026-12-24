@@ -2,7 +2,7 @@
    nothing moves under the pointer. */
 .linked-text {
   cursor: help;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   text-decoration: underline dotted var(--sui-text-muted);
   text-underline-offset: 3px;
   transition: color 90ms linear;
