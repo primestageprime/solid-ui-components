@@ -4,8 +4,8 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface CashflowCompareCardProps {
   days: { start: Date; end: Date; label?: string }[];
-  shown: { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
   dayMarks?: readonly DayMark[];
+  pointMarks?: readonly PointMark[];
   dayRows?: readonly DayRow[];
   litId?: null | string;
   onLit?: (id: string | null) => void;
@@ -13,6 +13,8 @@ export interface CashflowCompareCardProps {
   startingBalanceCents?: number;
   startingBalanceName?: string;
   floorCents?: number;
+  shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
+  baseline?: ForecastLine;
   lower?: { title: Element; actions?: Element; readout?: StackedReadout | undefined; legend?: Element; yAxis?: ChartYAxisControl | undefined; body: Element; };
   differences?: DayDifferences;
 }

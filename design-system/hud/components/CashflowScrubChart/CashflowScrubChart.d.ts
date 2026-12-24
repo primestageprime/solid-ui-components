@@ -44,7 +44,7 @@ export interface CashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -100,7 +100,7 @@ export interface FillCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -160,7 +160,7 @@ export interface FramedCashflowScrubChartProps {
   yAxisWidth?: number;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
@@ -222,7 +222,7 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   onYRangeChange?: (range: ScrubChartYRange) => void;
   balanceLineCells?: readonly (CashflowCell | null)[];
   lineClass?: string;
-  lineTone?: "floor" | "goal" | "focus" | "context" | "faint" | "edge" | "opening";
+  lineTone?: "floor" | "goal" | "baseline" | "focus" | "context" | "faint" | "edge" | "opening";
   lineColor?: string;
   lineLitColor?: string;
   lineOutlined?: boolean;
