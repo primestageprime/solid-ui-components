@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { RecordFormShowcase } from "./showcases/record-form";
 import { ChipChoiceShowcase } from "./showcases/chip-choice";
 import { CaptionedFieldShowcase } from "./showcases/captioned-field";
 import { ScenarioOutcomeRowShowcase } from "./showcases/scenario-outcome-row";
@@ -2129,6 +2130,12 @@ const items: Item[] = [
     label: "ChipChoice",
     component: ChipChoiceShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "record-form",
+    label: "RecordForm",
+    component: RecordFormShowcase,
+    tags: ["depth:3"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

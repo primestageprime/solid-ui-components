@@ -3464,6 +3464,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## ChipChoice
 - **ChipChoice** — Composite (Depth 2). A short set of choices as chips that wrap, all in view: `options` (`{ id, label }`), `value`, `onChange`. `ChipMultiChoice` picks any number (`values`, in the order of the picks). For two to four short words use `SegmentedInput`, for a long list `Picker`, for groups `GroupedChipPicker`.
 
+## RecordForm
+- **RecordForm** — Composite (Depth 3). The editor of one stored thing: `name` with a pencil (`onRename`, `renameNow`), `badges` (`{ label, variant, tip }`), the `state` of the edits in words, `actions`, the fields, and a `side` block that sits beside them when the form is 900px or wider. Put in it a `ResultLine` (`lead`, `rest`: the record as one sentence), a `FormSection` for each group of fields, or a `CodeNote` (`note`, `code`) for a record with no form. In a dialog use `FormDialog`.
+
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.
