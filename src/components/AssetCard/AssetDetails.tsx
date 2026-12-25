@@ -49,7 +49,8 @@ export interface AssetDetailsProps {
 	/** A stable id for the fields' names. */
 	readonly id: string;
 	readonly name: string;
-	readonly vendor: string;
+	/** Who is paid. The "Paid to" field draws only with `onVendor`. */
+	readonly vendor?: string;
 	readonly inUse: boolean;
 	/** The month the details read and write at, worded ("Mar 2027"). */
 	readonly monthLabel: string;
@@ -75,7 +76,7 @@ export interface AssetDetailsProps {
 	readonly usedByHint?: string;
 	readonly acquisitionHint?: string;
 	readonly onName: (name: string) => void;
-	readonly onVendor: (vendor: string) => void;
+	readonly onVendor?: (vendor: string) => void;
 	readonly onInUse: (on: boolean) => void;
 	readonly onPrice: (cents: number) => void;
 	readonly onQuantity: (quantity: number) => void;
@@ -145,11 +146,15 @@ export const AssetDetails: Component<AssetDetailsProps> = (props) => (
 				value={props.name}
 				onChange={(e) => props.onName(e.currentTarget.value)}
 			/>
-			<ThemedInput
-				label="Paid to"
-				value={props.vendor}
-				onChange={(e) => props.onVendor(e.currentTarget.value)}
-			/>
+			<Show when={props.onVendor}>
+				{(onVendor) => (
+					<ThemedInput
+						label="Paid to"
+						value={props.vendor ?? ""}
+						onChange={(e) => onVendor()(e.currentTarget.value)}
+					/>
+				)}
+			</Show>
 			<LeftTruthToggle
 				label="Enable"
 				checked={props.inUse}
