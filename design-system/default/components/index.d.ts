@@ -1271,6 +1271,9 @@ export declare const CardSurface: (props: CardSurfaceProps) => ReactElement;
 export type FillCardSurfaceProps = CardSurfaceProps;
 export declare const FillCardSurface: (props: FillCardSurfaceProps) => ReactElement;
 
+export type NeutralFillCardSurfaceProps = CardSurfaceProps;
+export declare const NeutralFillCardSurface: (props: NeutralFillCardSurfaceProps) => ReactElement;
+
 export type CompactSurfaceProps = CardSurfaceProps;
 export declare const CompactSurface: (props: CompactSurfaceProps) => ReactElement;
 
@@ -1429,7 +1432,7 @@ export interface StatusChipDisplayProps {
 export declare const StatusChipDisplay: (props: StatusChipDisplayProps) => ReactElement;
 
 export interface SmStatusBadgeProps {
-  variant?: "warning" | "info" | "neutral" | "compliant" | "violation" | "pending";
+  variant?: "pending" | "warning" | "info" | "neutral" | "compliant" | "violation";
   title?: string;
   children?: ReactNode;
   label?: string;
@@ -1786,7 +1789,10 @@ export interface RateGaugeProps {
   formatDelta?: (delta: number) => string;
   baselineLabel?: string;
   caution?: number;
-  callouts?: "corners" | "leaders" | "dial";
+  callouts?: "corners" | "leaders" | "dial" | "fit";
+  title?: string;
+  pending?: boolean;
+  settling?: boolean;
   ring?: "band" | "thin";
   formatCornerDelta?: (delta: number, baseline: number) => string;
   align?: "start" | "center";
@@ -1800,6 +1806,8 @@ export interface RateDialProps {
   domain: { 0: number; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<number>[]): number[]; (...items: (number | ConcatArray<number>)[]): number[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => number[]; indexOf: (searchElement: number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: number, fromIndex?: number | undefined) => number; every: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: number, index: number, array: readonly number[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: number, index: number, array: readonly number[]) => U, thisArg?: any) => U[]; filter: { <S extends number>(predicate: (value: number, index: number, array: readonly number[]) => value is S, thisArg?: any): S[]; (predicate: (value: number, index: number, array: readonly number[]) => unknown, thisArg?: any): number[]; }; reduce: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number): number; (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: readonly number[]) => number, initialValue: number): number; <U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: readonly number[]) => U, initialValue: U): U; }; find: { <S extends number>(predicate: (value: number, index: number, obj: readonly number[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any): number | undefined; }; findIndex: (predicate: (value: number, index: number, obj: readonly number[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<number>; includes: (searchElement: number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: number, index: number, array: number[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => number | undefined; __@iterator@905: () => ArrayIterator<number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } };
   baseline: number;
   caution?: number;
+  pending?: boolean;
+  settling?: boolean;
   textScale?: number;
 }
 export declare const RateDial: (props: RateDialProps) => ReactElement;
@@ -3488,6 +3496,16 @@ export interface MetricCardProps {
 }
 export declare const MetricCard: (props: MetricCardProps) => ReactElement;
 
+export interface PressableMetricCardProps {
+  label: string;
+  value: string | number;
+  tone?: "default" | "warning" | "success" | "danger";
+  hint: string;
+  spokenHint?: string;
+  onPress: () => void;
+}
+export declare const PressableMetricCard: (props: PressableMetricCardProps) => ReactElement;
+
 export interface ResultDisplayProps {
   value: ReactNode;
   units?: string;
@@ -3692,6 +3710,13 @@ export interface ThemedInputProps {
   autofill?: boolean;
 }
 export declare const ThemedInput: (props: ThemedInputProps) => ReactElement;
+
+export interface DigitsInputProps {
+  label: string;
+  text: string;
+  onText: (text: string) => void;
+}
+export declare const DigitsInput: (props: DigitsInputProps) => ReactElement;
 
 export interface NameInputProps {
   label?: string;
@@ -4380,7 +4405,7 @@ export interface TagCellProps {
 export declare const TagCell: (props: TagCellProps) => ReactElement;
 
 export interface StatusCellProps {
-  statusMap?: { [x: string]: { label?: string | undefined; variant: "active" | "error" | "warning" | "success" | "inactive" | "pending"; }; };
+  statusMap?: { [x: string]: { label?: string | undefined; variant: "active" | "pending" | "error" | "warning" | "success" | "inactive"; }; };
   href?: string;
   value: null | string;
   row?: unknown;
@@ -4505,8 +4530,8 @@ export interface LinkPivotGridProps {
   columns: ColKey[];
   className?: string;
   compact?: boolean;
-  getCellHeat?: (cell: Cell, row: RowKey, col: ColKey) => number | null;
   rows: RowKey[];
+  getCellHeat?: (cell: Cell, row: RowKey, col: ColKey) => number | null;
   rowLabel: (row: RowKey) => string | Element;
   colLabel: (col: ColKey) => string | Element;
   cell: (row: RowKey, col: ColKey) => Cell | null;
@@ -5230,12 +5255,14 @@ export interface ThemedNumberInputProps {
   size?: "sm" | "md";
   stepper?: "sides" | "column";
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   id?: string;
   disabled?: boolean;
 }
 export declare const ThemedNumberInput: (props: ThemedNumberInputProps) => ReactElement;
 
-export interface SmallThemedNumberInputProps {
+export interface DecimalNumberInputProps {
+  size?: "sm" | "md";
   description?: string;
   label?: string;
   id?: string;
@@ -5253,7 +5280,34 @@ export interface SmallThemedNumberInputProps {
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
 }
+export declare const DecimalNumberInput: (props: DecimalNumberInputProps) => ReactElement;
+
+export type SignedWholeNumberInputProps = DecimalNumberInputProps;
+export declare const SignedWholeNumberInput: (props: SignedWholeNumberInputProps) => ReactElement;
+
+export interface SmallThemedNumberInputProps {
+  description?: string;
+  label?: string;
+  id?: string;
+  onChange?: (value: number | undefined) => void;
+  value?: () => number | undefined;
+  disabled?: boolean;
+  name: string;
+  max?: number;
+  min?: number;
+  step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
+  look?: "headcount";
+  maxValue?: number;
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
+  errorMessage?: string;
+  stepFor?: (value: number, direction: 1 | -1) => number;
+  stepper?: "sides" | "column";
+}
 export declare const SmallThemedNumberInput: (props: SmallThemedNumberInputProps) => ReactElement;
+
+export type WholeNumberInputProps = DecimalNumberInputProps;
+export declare const WholeNumberInput: (props: WholeNumberInputProps) => ReactElement;
 
 export interface SliderProps {
   value: number;
@@ -5300,6 +5354,7 @@ export interface CurrencyInputProps {
   step?: number;
   fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
@@ -5320,6 +5375,7 @@ export interface CountInput100Props {
   step?: number;
   fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
@@ -5346,6 +5402,7 @@ export interface CurrencyInput10KProps {
   step?: number;
   fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
@@ -5391,11 +5448,15 @@ export interface CurrencyInputByScaleProps {
   step?: number;
   fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
 }
 export declare const CurrencyInputByScale: (props: CurrencyInputByScaleProps) => ReactElement;
+
+export type AmountInputByScaleProps = CurrencyInputByScaleProps;
+export declare const AmountInputByScale: (props: AmountInputByScaleProps) => ReactElement;
 
 export interface LabelStripProps {
   onChange: (value: string) => void;
@@ -6458,7 +6519,7 @@ export interface ActionListProps {
 export declare const ActionList: (props: ActionListProps) => ReactElement;
 
 export interface CensusViewProps {
-  tables: ({ key: string; entity: string; subtitle?: null | string; version?: null | string; fieldCount: null | number; fieldCountByType?: null | { [x: string]: number; }; sourceRows: null | number; localRows: null | number; targetRows?: null | number; status: "error" | "done" | "pending" | "todo" | "doing" | "skipped" | "missing" | "partial" | "empty" | "short" | "overfetch" | "noaccess"; rawStatus?: null | string; truncated?: boolean | null; approx?: boolean | null; note?: null | string; error?: null | string; columns?: null | CensusColumn[]; keyLabel?: null | string; keyTitle?: null | string; pkColumns?: null | string[]; detail?: ReactNode })[];
+  tables: ({ key: string; entity: string; subtitle?: null | string; version?: null | string; fieldCount: null | number; fieldCountByType?: null | { [x: string]: number; }; sourceRows: null | number; localRows: null | number; targetRows?: null | number; status: "pending" | "error" | "done" | "todo" | "doing" | "skipped" | "missing" | "partial" | "empty" | "short" | "overfetch" | "noaccess"; rawStatus?: null | string; truncated?: boolean | null; approx?: boolean | null; note?: null | string; error?: null | string; columns?: null | CensusColumn[]; keyLabel?: null | string; keyTitle?: null | string; pkColumns?: null | string[]; detail?: ReactNode })[];
   onSelect?: (t: CensusTable | null) => void;
   selectedKey?: null | string;
   actions?: (t: CensusTable) => Element;
@@ -7359,10 +7420,10 @@ export interface RolePayRowProps {
   menu?: readonly PopoverMenuItem<string>[];
   changed?: boolean;
   onRename?: () => void;
+  amount: string;
   expanded?: boolean;
   saved?: number;
   axis?: readonly [number, number];
-  amount: string;
   delta?: string;
   heads: number;
   savedHeads?: number;
@@ -7482,6 +7543,102 @@ export interface RemovedContractTypesCardProps {
   onPutBack: (id: string) => void;
 }
 export declare const RemovedContractTypesCard: (props: RemovedContractTypesCardProps) => ReactElement;
+
+export interface ContractTypeDetailsProps {
+  name: string;
+  amount: number;
+  days: number;
+  split: { label: string; choices: SegmentedInputOption[]; choice: string; percent: null | SplitPercent; onChoice: (id: string) => void; onPercent: (percent: number | undefined) => void };
+  costShare: string;
+  notes: string[];
+  months: { label: string; count: number }[];
+  monthsNote?: string;
+  roleHours?: RoleHoursFieldsProps;
+  onName: (name: string) => void;
+  onAmount: (dollars: number | undefined) => void;
+  onDays: (days: number | undefined) => void;
+  onCostShare: (text: string) => void;
+  onMonth: (month: number, count: number | undefined) => void;
+}
+export declare const ContractTypeDetails: (props: ContractTypeDetailsProps) => ReactElement;
+
+export interface RoleHoursFieldsProps {
+  roles: { role: string; low: number; high: number }[];
+  onHours: (role: string, end: "high" | "low", hours: number | undefined) => void;
+  onRemove: (role: string) => void;
+  onAdd: (role: string) => void;
+  canAdd: (role: string) => boolean;
+}
+export declare const RoleHoursFields: (props: RoleHoursFieldsProps) => ReactElement;
+
+export interface SplitInputProps {
+  label: string;
+  choices: { id: string; label: string }[];
+  choice: string;
+  percent: null | SplitPercent;
+  onChoice: (id: string) => void;
+  onPercent: (percent: number | undefined) => void;
+}
+export declare const SplitInput: (props: SplitInputProps) => ReactElement;
+
+export interface ChartsTrayLayoutProps {
+  above?: ReactNode;
+  charts: ReactNode;
+  dial: ReactNode;
+  tray: ReactNode;
+}
+export declare const ChartsTrayLayout: (props: ChartsTrayLayoutProps) => ReactElement;
+
+export interface ControlCardProps {
+  id: string;
+  name: string;
+  nameHint?: string;
+  mark?: SeriesMarkValue;
+  badge?: string;
+  actions?: ReactNode;
+  children?: ReactNode;
+  note?: string;
+  noteHint?: string;
+}
+export declare const ControlCard: (props: ControlCardProps) => ReactElement;
+
+export interface SeriesMarkProps {
+  color: null | string;
+  shape?: "circle" | "square" | "diamond" | "pentagon" | "chevron-down" | "chevron" | "cross" | "pin" | { path: string; viewBox?: [number, number] | undefined; };
+}
+export declare const SeriesMark: (props: SeriesMarkProps) => ReactElement;
+
+export interface DatedJumpRowProps {
+  label: string;
+  jumps: { id: string; label: string; hint: string; reachable: boolean }[];
+  onJump: (id: string) => void;
+}
+export declare const DatedJumpRow: (props: DatedJumpRowProps) => ReactElement;
+
+export interface HintedBadgesProps {
+  badges: ({ label: string; tone: "pending" | "warning" | "info" | "neutral" | "compliant" | "violation" })[];
+  hint: string;
+}
+export declare const HintedBadges: (props: HintedBadgesProps) => ReactElement;
+
+export interface HintedTitleProps {
+  title: string;
+  hint: string;
+}
+export declare const HintedTitle: (props: HintedTitleProps) => ReactElement;
+
+export interface MonthBadgeCardsProps {
+  months: { id: string; label: string }[];
+  rows: ({ id: string; name: string; hint?: string; seriesColor?: null | string; badges: (null | MonthBadge)[] })[];
+}
+export declare const MonthBadgeCards: (props: MonthBadgeCardsProps) => ReactElement;
+
+export interface MonthBadgeTableProps {
+  nameHeader: string;
+  months: { id: string; label: string }[];
+  rows: ({ id: string; name: string; hint?: string; seriesColor?: null | string; badges: (null | MonthBadge)[] })[];
+}
+export declare const MonthBadgeTable: (props: MonthBadgeTableProps) => ReactElement;
 
 export interface AssetCardProps {
   title: string;

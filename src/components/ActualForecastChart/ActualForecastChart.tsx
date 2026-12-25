@@ -42,11 +42,14 @@ import type {
 } from "./types";
 
 /**
- * Fix the words once, then pass data at every call site.
+ * Deprecated: use `CashflowCompareCard`. This factory fixes the words once,
+ * then every call site passes data.
  *
  *   const BriefingCashChart = createActualForecastChart({
  *     labels: { forecast: "Baseline", openingBalance: "Starting balance" },
  *   });
+ *
+ * @deprecated Use CashflowCompareCard, which has no factory: its data carries the names.
  */
 export const createActualForecastChart = (
   overrides: ActualForecastChartOverrides = {},
@@ -98,6 +101,8 @@ export const createActualForecastChart = (
   return ActualForecastChartView;
 };
 
-/** The chart with its English words. */
+/** The chart with its English words.
+ *  @deprecated Use CashflowCompareCard, with what happened and the forecast as a
+ *  pair of lines. The forecast is null on each day before it starts. */
 export const ActualForecastChart: Component<ActualForecastChartProps> =
   createActualForecastChart();

@@ -56,7 +56,36 @@ const CONTRACT = {
   },
 } as const satisfies FormFields;
 
-type Dialog = "service" | "product" | "contract" | "blocked" | "count";
+/** A range that follows the rate, and fields asked only for a new rate. */
+const RATE = {
+  target: {
+    kind: "pick",
+    label: "Rate",
+    options: [
+      { id: "new", label: "New rate" },
+      { id: "same", label: "Same rate" },
+    ],
+    start: "new",
+  },
+  lag: { kind: "whole", label: "Days until payday", min: 0, max: 60, optional: true },
+  rate: {
+    kind: "money",
+    label: "Pay a year",
+    start: 6_000_000,
+    blank: "Enter a pay",
+    when: ({ target }) => target === "new",
+  },
+  range: {
+    kind: "moneyRange",
+    label: "Range",
+    start: [5_500_000, 7_800_000],
+    blank: "Enter a number",
+    when: ({ target }) => target === "new",
+    follows: ({ rate }) => (typeof rate === "number" ? [rate * 0.9, rate * 1.3] : undefined),
+  },
+} as const satisfies FormFields;
+
+type Dialog = "rate" | "service" | "product" | "contract" | "blocked" | "count";
 
 /** Every dialog, each behind its button. The page and a review page draw it. */
 export const FormDialogDemo: Component = () => {
@@ -79,6 +108,12 @@ export const FormDialogDemo: Component = () => {
       <TextBody role="status">{last()}</TextBody>
       <SettingsSection title="Form dialogs">
         <Opener dialog="service" label="Hourly" words="Add a service" hint="Three questions and a note. It lands at once." />
+        <Opener
+          dialog="rate"
+          label="Dependent fields"
+          words="Change a rate"
+          hint="The range follows the pay until you type one of its ends. The same rate asks nothing more."
+        />
         <Opener
           dialog="product"
           label="Licenses"
@@ -114,6 +149,21 @@ export const FormDialogDemo: Component = () => {
         onClose={close}
         onSubmit={async ({ name, hours, rate }) =>
           land(`Added ${name}: ${hours} hours a week at ${formatCents(rate)}.`)
+        }
+      />
+      <FormDialog
+        open={open() === "rate"}
+        title="Change one person's rate"
+        fields={RATE}
+        note={({ target }) => (target === "new" ? "A new rate starts today." : "The rate stays.")}
+        action="Change rate"
+        onClose={close}
+        onSubmit={async ({ rate, range }) =>
+          land(
+            rate === undefined || range === undefined
+              ? "Kept the rate."
+              : `Changed to ${formatCents(rate)}, between ${formatCents(range[0])} and ${formatCents(range[1])}.`,
+          )
         }
       />
       <FormDialog

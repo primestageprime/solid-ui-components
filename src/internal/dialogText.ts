@@ -15,3 +15,13 @@ export const DangerUnits = createText({
   color: "var(--sui-danger)",
   as: "span",
 });
+
+/** The same, under a field that has no hint to give up. It is as tall as the
+ *  line above the buttons and that line's wider gap (`FormDialog`), which goes
+ *  while this one shows, so the dialog keeps its height. */
+export const FaultLine: Component<TextDataProps> = createText({
+  variant: "units",
+  color: "var(--sui-danger)",
+  as: "span",
+  style: { "min-height": "calc(1.25rem + 8px)" },
+});

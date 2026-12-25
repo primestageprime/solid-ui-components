@@ -15,6 +15,13 @@ export interface ThemedInputProps {
 }
 export declare const ThemedInput: (props: ThemedInputProps) => ReactElement;
 
+export interface DigitsInputProps {
+  label: string;
+  text: string;
+  onText: (text: string) => void;
+}
+export declare const DigitsInput: (props: DigitsInputProps) => ReactElement;
+
 export interface NameInputProps {
   label?: string;
   look?: "dial-name" | "dial-name-strong" | "row-name";

@@ -157,9 +157,49 @@ describe("FormDialog", () => {
     focus.mockReturnValue(true);
     fireEvent.focusOut(name(), { relatedTarget: figure("Price") });
     expect(says(name())).toBe("Fill this in.");
-    // It has no hint, so it holds no line for the words: only a screen reader gets them here.
-    expect(screen.getByText("Fill this in.").classList.contains("sui-sr-only")).toBe(true);
+    expect(screen.getByText("Fill this in.").classList.contains("sui-sr-only")).toBe(false);
     expect(figure("Price").getAttribute("aria-invalid")).toBe("false");
+  });
+
+  it("says the words once: at the field after it is left, else above the buttons", () => {
+    vi.spyOn(document, "hasFocus").mockReturnValue(true);
+    open();
+    const line = () => document.querySelector("[data-form-reason]");
+    expect(line()?.textContent).toBe("Name: fill this in.");
+    fireEvent.focusOut(name(), { relatedTarget: figure("Price") });
+    expect(screen.queryByText("Name: fill this in.")).toBeNull();
+    // The line's own room went to the field, so the dialog keeps its height.
+    expect(line()).toBeNull();
+    // The button is off, and still leads to the reason.
+    expect(button("Add").disabled).toBe(true);
+    expect(says(button("Add"))).toBe("Fill this in.");
+    type(name(), "Harbor");
+    expect(screen.queryByText("Fill this in.")).toBeNull();
+    expect(line()?.textContent).toBe("");
+    // A field with a hint has its own room, so the line stays.
+    type(figure("Hours a week"), "95");
+    fireEvent.focusOut(figure("Hours a week"), { relatedTarget: name() });
+    expect(says(button("Add"))).toBe("Type 80 or less.");
+    expect(line()?.textContent).toBe("");
+  });
+
+  it("shows the error at the field on Enter", () => {
+    open();
+    fireEvent.keyDown(name(), { key: "Enter" });
+    expect(says(name())).toBe("Fill this in.");
+    expect(name().getAttribute("aria-invalid")).toBe("true");
+  });
+
+  it("moves nothing under a press: an error waits until the button is up", async () => {
+    vi.spyOn(document, "hasFocus").mockReturnValue(true);
+    open();
+    fireEvent.pointerDown(button("Cancel"));
+    fireEvent.focusOut(name(), { relatedTarget: button("Cancel") });
+    expect(name().getAttribute("aria-invalid")).toBe("false");
+    fireEvent.pointerUp(button("Cancel"));
+    expect(name().getAttribute("aria-invalid")).toBe("false");
+    await settle();
+    expect(name().getAttribute("aria-invalid")).toBe("true");
   });
 
   it("keeps what was typed after a refusal, and drops the reason at the next edit", async () => {

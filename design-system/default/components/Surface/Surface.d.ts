@@ -18,6 +18,9 @@ export declare const CardSurface: (props: CardSurfaceProps) => ReactElement;
 export type FillCardSurfaceProps = CardSurfaceProps;
 export declare const FillCardSurface: (props: FillCardSurfaceProps) => ReactElement;
 
+export type NeutralFillCardSurfaceProps = CardSurfaceProps;
+export declare const NeutralFillCardSurface: (props: NeutralFillCardSurfaceProps) => ReactElement;
+
 export type CompactSurfaceProps = CardSurfaceProps;
 export declare const CompactSurface: (props: CompactSurfaceProps) => ReactElement;
 

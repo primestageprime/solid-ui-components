@@ -62,3 +62,9 @@ export const CurrencyInputByScale: Component<CurrencyInputByScaleProps> = (
       : stepForAmount(Math.round(local.scaleOf * 100)) / 100;
   return CurrencyInput(mergeProps({ stepFor }, rest));
 };
+
+/** An amount that is never below zero: `CurrencyInputByScale` that refuses a
+ *  minus sign. It sets no `min`, so a stored figure is never clamped. */
+export const AmountInputByScale: Component<CurrencyInputByScaleProps> = (
+  props,
+) => CurrencyInputByScale(mergeProps(props, { takes: "amount" as const }));

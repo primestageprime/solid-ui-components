@@ -1614,6 +1614,10 @@ export type CalloutMode = "leaders" | "corners" | "dial";
  *  a card's choice, never a breakpoint's. */
 export type BreakpointCalloutMode = Exclude<CalloutMode, "dial">;
 
+/** What a gauge can be asked for: a layout, or `fit`, where the gauge picks
+ *  leaders or corners from its own box (`fittingCalloutMode`). */
+export type CalloutChoice = CalloutMode | "fit";
+
 /** The two blocks a corner layout carries: the current value's (name, where
  *  it stands, the difference) and the reference needle's (name, where it
  *  stands). */
@@ -1769,6 +1773,26 @@ export const calloutModeFor = (
     ? "leaders"
     : "corners";
 };
+
+/**
+ * The layout `callouts: "fit"` draws: leaders where the box has clear room for
+ * the leader dial beside the widest words of the scale, else corners. It never
+ * reads the words shown now, so the dial is one size whatever the reading says.
+ * An unmeasured gauge draws corners.
+ *
+ * THE LIMIT IS CAREFUL: it asks about the box less half its height. The leader
+ * ring is about 6% smaller than the corner ring in the same box, so a gauge
+ * near the limit keeps the larger ring. For the exact limit, call
+ * `calloutModeFor(box, widestLabels, undefined, { holdDial: true, textScale })`.
+ */
+export const fittingCalloutMode = (
+  box: Box | undefined,
+  widestLabels: readonly string[],
+  textScale?: number,
+): BreakpointCalloutMode =>
+  box === undefined
+    ? "corners"
+    : calloutModeFor({ ...box, width: box.width - box.height / 2 }, widestLabels, undefined, { textScale });
 
 /** The optional fourth argument of `calloutModeFor`. Both default off. */
 export interface CalloutModeOptions {

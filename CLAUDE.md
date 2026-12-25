@@ -68,8 +68,10 @@ Four things the table cannot fit:
 Several threads work on SUI at once. Each one pushes one commit per change to the
 shared `staging` branch with `npm run push:staging`, with no pull request per
 change. Prototypes build from `staging`. One draft pull request from `staging` to
-`main` is the release, and it is merged only when Adlai asks. Read
-`docs/staging-flow.md` before your first push.
+`main` is the release, and it is merged only when Adlai asks. It carries the label
+`ready for batch`, which stands for everything on `staging` and is no approval.
+SUI work that must wait before it goes to `staging` gets a draft pull request into
+`staging` with the same label. Read `docs/staging-flow.md` before your first push.
 
 ## Agent skills
 

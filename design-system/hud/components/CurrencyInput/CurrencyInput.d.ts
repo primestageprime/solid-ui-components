@@ -18,6 +18,7 @@ export interface CurrencyInputProps {
   step?: number;
   fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
@@ -38,6 +39,7 @@ export interface CountInput100Props {
   step?: number;
   fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
@@ -64,6 +66,7 @@ export interface CurrencyInput10KProps {
   step?: number;
   fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
@@ -109,8 +112,12 @@ export interface CurrencyInputByScaleProps {
   step?: number;
   fit?: { readonly min?: number | undefined; readonly max: number; };
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   errorMessage?: string;
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
 }
 export declare const CurrencyInputByScale: (props: CurrencyInputByScaleProps) => ReactElement;
+
+export type AmountInputByScaleProps = CurrencyInputByScaleProps;
+export declare const AmountInputByScale: (props: AmountInputByScaleProps) => ReactElement;

@@ -18,12 +18,14 @@ export interface ThemedNumberInputProps {
   size?: "sm" | "md";
   stepper?: "sides" | "column";
   look?: "headcount";
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
   id?: string;
   disabled?: boolean;
 }
 export declare const ThemedNumberInput: (props: ThemedNumberInputProps) => ReactElement;
 
-export interface SmallThemedNumberInputProps {
+export interface DecimalNumberInputProps {
+  size?: "sm" | "md";
   description?: string;
   label?: string;
   id?: string;
@@ -41,4 +43,31 @@ export interface SmallThemedNumberInputProps {
   stepFor?: (value: number, direction: 1 | -1) => number;
   stepper?: "sides" | "column";
 }
+export declare const DecimalNumberInput: (props: DecimalNumberInputProps) => ReactElement;
+
+export type SignedWholeNumberInputProps = DecimalNumberInputProps;
+export declare const SignedWholeNumberInput: (props: SignedWholeNumberInputProps) => ReactElement;
+
+export interface SmallThemedNumberInputProps {
+  description?: string;
+  label?: string;
+  id?: string;
+  onChange?: (value: number | undefined) => void;
+  value?: () => number | undefined;
+  disabled?: boolean;
+  name: string;
+  max?: number;
+  min?: number;
+  step?: number;
+  fit?: { readonly min?: number | undefined; readonly max: number; };
+  look?: "headcount";
+  maxValue?: number;
+  takes?: "any" | "whole" | "signedWhole" | "decimal" | "amount";
+  errorMessage?: string;
+  stepFor?: (value: number, direction: 1 | -1) => number;
+  stepper?: "sides" | "column";
+}
 export declare const SmallThemedNumberInput: (props: SmallThemedNumberInputProps) => ReactElement;
+
+export type WholeNumberInputProps = DecimalNumberInputProps;
+export declare const WholeNumberInput: (props: WholeNumberInputProps) => ReactElement;

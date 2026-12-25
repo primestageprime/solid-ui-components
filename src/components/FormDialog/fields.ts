@@ -6,11 +6,20 @@
 import { filter, map, some } from "../../fn";
 import { formatCents } from "../../internal/format/cents";
 
+/** The answers so far, as a rule of one field reads them. */
+export type FormAnswers = Readonly<Record<string, unknown>>;
+
 interface FieldWords {
   /** What it asks. It names the field. */
   readonly label: string;
   /** One line under the field. */
   readonly hint?: string;
+  /** The field is asked only while this is true. Hidden, it holds what was
+   *  typed, and its answer is undefined. Pure. */
+  readonly when?: (answers: FormAnswers) => boolean;
+  /** The words for an empty field, e.g. "Enter a pay". They stand alone, so they
+   *  name the field. */
+  readonly blank?: string;
 }
 
 /** Words, trimmed. They cannot be blank. */
@@ -28,7 +37,21 @@ export interface FigureFormField extends FieldWords {
   /** The least and the most, in the field's own unit (cents for money). */
   readonly min?: number;
   readonly max?: number;
+  /** An empty field is an answer: null. */
+  readonly optional?: true;
 }
+
+/** A least and a most amount of money, side by side. Each is integer cents, and
+ *  the most is above the least. */
+export interface MoneyRangeFormField extends FieldWords {
+  readonly kind: "moneyRange";
+  readonly start: MoneyRange;
+  /** The range that the other answers propose. The field follows it until the
+   *  person types either end. Undefined leaves the range as it is. Pure. */
+  readonly follows?: (answers: FormAnswers) => MoneyRange | undefined;
+}
+
+export type MoneyRange = readonly [min: number, max: number];
 
 /** A day, as ISO `YYYY-MM-DD`. */
 export interface DateFormField extends FieldWords {
@@ -75,6 +98,7 @@ export interface SeveralFormField<Id extends string = string> extends FieldWords
 export type FormField =
   | TextFormField
   | FigureFormField
+  | MoneyRangeFormField
   | DateFormField
   | ChoiceFormField
   | SeveralFormField
@@ -97,13 +121,22 @@ export type FormFieldValue<F extends FormField> = F extends {
   ? F extends { readonly kind: "several" }
     ? readonly Id[]
     : Id
-  : F extends FigureFormField
-    ? number
-    : string;
+  : F extends MoneyRangeFormField
+    ? MoneyRange
+    : F extends FigureFormField
+      ? F extends { readonly optional: true }
+        ? number | null
+        : number
+      : string;
 
-/** The answer: every field has a value that can be used. */
+/** What an answer holds for a field: its value, or undefined when it may be hidden. */
+type FormAnswerOf<F extends FormField> = F extends { readonly when: unknown }
+  ? FormFieldValue<F> | undefined
+  : FormFieldValue<F>;
+
+/** The answer: every field that is asked has a value that can be used. */
 export type FormValues<R extends FormFields> = {
-  readonly [K in keyof R]: FormFieldValue<R[K]>;
+  readonly [K in keyof R]: FormAnswerOf<R[K]>;
 };
 
 /** The answer so far: a field that cannot be used yet is undefined. */
@@ -111,7 +144,21 @@ export type FormDraft<R extends FormFields> = {
   readonly [K in keyof R]: FormFieldValue<R[K]> | undefined;
 };
 
-export type RawValue = string | number | readonly string[] | undefined;
+/** The two ends of a range as typed. */
+export type RawRange = readonly [min: number | undefined, max: number | undefined];
+
+export type RawValue = string | number | readonly string[] | RawRange | undefined;
+
+export const rangeEnds = (raw: RawValue): RawRange =>
+  Array.isArray(raw) ? (raw as unknown as RawRange) : [undefined, undefined];
+
+/** Is `next` what the field holds already? A number field also reports its own
+ *  value when it mounts. */
+export const sameRaw = (field: FormField, before: RawValue, next: RawValue): boolean => {
+  if (field.kind !== "moneyRange") return before === next;
+  const [was, now] = [rangeEnds(before), rangeEnds(next)];
+  return was[0] === now[0] && was[1] === now[1];
+};
 
 /** What the field holds when the dialog opens. */
 export const startOf = (field: FormField): RawValue =>
@@ -145,9 +192,27 @@ const figureProblem = (field: FigureFormField, raw: RawValue): string | undefine
   return undefined;
 };
 
+const rangeProblem = (raw: RawValue): string | undefined => {
+  const [min, max] = rangeEnds(raw);
+  if (min === undefined || max === undefined) return "Type an amount.";
+  return max > min ? undefined : "Max must be greater than min";
+};
+
+/** Nothing is typed, in one of the two ends for a range. */
+const isBlank = (field: FormField, raw: RawValue): boolean =>
+  field.kind === "moneyRange"
+    ? some((end: number | undefined) => end === undefined, [...rangeEnds(raw)])
+    : raw === undefined || (typeof raw === "string" && raw.trim() === "");
+
 /** Why the value cannot be sent, or undefined when it can. */
 export const problemOf = (field: FormField, raw: RawValue): string | undefined => {
+  if (isBlank(field, raw)) {
+    if ("optional" in field && field.optional) return undefined;
+    if (field.blank !== undefined) return field.blank;
+  }
   switch (field.kind) {
+    case "moneyRange":
+      return rangeProblem(raw);
     case "text":
       return String(raw ?? "").trim() === "" ? "Fill this in." : undefined;
     case "date":
@@ -167,15 +232,20 @@ export const problemOf = (field: FormField, raw: RawValue): string | undefined =
   }
 };
 
-/** The same, for a line that is not at the field: "Price: type an amount." */
+/** The same, for a line that is not at the field: "Price: type an amount." The
+ *  field's own words for a blank name it, and so do the words of a range. */
 export const problemWithLabel = (field: FormField, raw: RawValue): string | undefined => {
   const words = problemOf(field, raw);
+  if (words !== undefined && (words === field.blank || (field.kind === "moneyRange" && !isBlank(field, raw))))
+    return words;
   return words && `${field.label}: ${words.charAt(0).toLowerCase()}${words.slice(1)}`;
 };
 
-/** The value to send, or undefined when it cannot be used. */
-export const usableOf = (field: FormField, raw: RawValue): RawValue => {
+/** The value to send, or undefined when it cannot be used. An empty optional
+ *  figure is null. */
+export const usableOf = (field: FormField, raw: RawValue): RawValue | null => {
   if (problemOf(field, raw) !== undefined) return undefined;
+  if ("optional" in field && field.optional && isBlank(field, raw)) return null;
   if (field.kind === "several") return tickedOf(field, raw);
   return field.kind === "text" ? String(raw).trim() : raw;
 };

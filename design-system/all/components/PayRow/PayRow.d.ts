@@ -13,10 +13,10 @@ export interface RolePayRowProps {
   menu?: readonly PopoverMenuItem<string>[];
   changed?: boolean;
   onRename?: () => void;
+  amount: string;
   expanded?: boolean;
   saved?: number;
   axis?: readonly [number, number];
-  amount: string;
   delta?: string;
   heads: number;
   savedHeads?: number;

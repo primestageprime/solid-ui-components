@@ -287,7 +287,7 @@ export interface TagCellProps {
 export declare const TagCell: (props: TagCellProps) => ReactElement;
 
 export interface StatusCellProps {
-  statusMap?: { [x: string]: { label?: string | undefined; variant: "active" | "error" | "warning" | "success" | "inactive" | "pending"; }; };
+  statusMap?: { [x: string]: { label?: string | undefined; variant: "active" | "pending" | "error" | "warning" | "success" | "inactive"; }; };
   href?: string;
   value: null | string;
   row?: unknown;

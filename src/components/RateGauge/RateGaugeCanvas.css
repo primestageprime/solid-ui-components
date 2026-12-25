@@ -20,6 +20,15 @@
      from its width exactly as it always did. That is why there is no `fill`
      prop — there is nothing for a caller to choose between. */
   height: 100%;
+  transition: opacity 100ms ease;
+}
+
+/* The figures answer an older question, and a newer answer is on its way. The
+   wait keeps an answer that comes within a frame or two from blinking the
+   gauge on each step of a drag. */
+.sui-rate-gauge[data-settling] {
+  opacity: 0.55;
+  transition: opacity 200ms ease 150ms;
 }
 
 .sui-rate-gauge__canvas {

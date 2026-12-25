@@ -48,6 +48,7 @@ export interface WeeklyCashflowChartData {
   bankruptcyDate?: string | null;
 }
 
+/** @deprecated Use CashflowCompareCard and its CashflowCompareCardProps. */
 export interface WeeklyCashflowChartProps {
   data: WeeklyCashflowChartData;
   /**

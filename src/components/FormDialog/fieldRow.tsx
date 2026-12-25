@@ -1,7 +1,7 @@
 // FormFieldRow — one question of a `FormDialog`: its label, its control and its
-// hint. What is wrong takes the place of the hint, so it moves nothing. A field
-// with no hint holds no empty line for it: its frame turns red, a screen reader
-// gets the words, and the line under the fields shows them.
+// hint. What is wrong stands right under the control, in the error colour. It
+// takes the place of the hint. A field with no hint holds no empty line for it:
+// the line above the buttons gives up its room then (`FormDialog`).
 // (Not exported from the package.)
 import {
   type Component,
@@ -14,7 +14,7 @@ import {
   For,
 } from "solid-js";
 import { filter, some } from "../../fn";
-import { DangerUnits, FieldLabelText } from "../../internal/dialogText";
+import { DangerUnits, FaultLine, FieldLabelText } from "../../internal/dialogText";
 import { Swap } from "../../internal/Swap";
 import { fieldsIn, nameField } from "../../internal/dom/nameField";
 import { centsOf } from "../../internal/format/cents";
@@ -26,6 +26,7 @@ import { DatePicker } from "../DatePicker";
 import { NameInput } from "../Inputs";
 import { Column, NarrowStack, SettingsStack, TightStack } from "../Layout";
 import { Picker } from "../Picker";
+import { RangeAmountGroup } from "../RangeAmountGroup";
 import { TextUnits } from "../Text";
 import { ThemedNumberInput } from "../ThemedNumberInput";
 import { FittingChoice } from "./fittingChoice";
@@ -34,8 +35,10 @@ import {
   type DateFormField,
   type FigureFormField,
   type FormField,
+  type MoneyRangeFormField,
   type PickFormField,
   type RawValue,
+  rangeEnds,
   type SeveralFormField,
   type TextFormField,
   tickedOf,
@@ -52,6 +55,8 @@ export interface FormFieldRowProps {
   raw: RawValue;
   /** What is wrong, once it is time to say so. */
   problem?: string;
+  /** The id of those words. The main button names them as its reason. */
+  problemId: string;
   /** The first field takes the focus when the dialog opens. */
   first: boolean;
   readOnly: boolean;
@@ -69,7 +74,6 @@ const as = <F extends FormField>(field: FormField, ...kinds: readonly F["kind"][
 export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
   const labelId = `form-${createUniqueId()}`;
   const hintId = `${labelId}-hint`;
-  const problemId = `${labelId}-problem`;
   const [slot, setSlot] = createSignal<HTMLElement>();
   const [labelFor, setLabelFor] = createSignal<string>();
 
@@ -83,18 +87,28 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
    *  is an error in words: a figure that changes by itself is not what was typed. */
   const floor = (field: FigureFormField) => ((field.min ?? -1) >= 0 ? 0 : undefined);
 
+  const namesItself = () => props.field.kind === "several" || props.field.kind === "moneyRange";
+  const group = () => ({
+    role: "group" as const,
+    "aria-labelledby": labelId,
+    "aria-describedby": props.problem === undefined ? hintId : props.problemId,
+  });
+
   createEffect(() => {
     const el = slot();
-    // Ticks name themselves, and the box around them is the group.
-    if (el === undefined || props.field.kind === "several") return;
+    if (el === undefined) return;
     const wrong = props.problem !== undefined;
+    if (props.field.kind === "moneyRange")
+      for (const end of fieldsIn(el)) end.setAttribute("aria-invalid", String(wrong));
+    // Ticks and the ends of a range name themselves, in a group.
+    if (namesItself()) return;
     const names = { label: props.field.label, labelId };
     const named = nameField(el, {
       ...names,
       hintId,
       hasHint: !wrong && Boolean(props.field.hint),
     });
-    nameField(el, { ...names, hintId: problemId, hasHint: wrong });
+    nameField(el, { ...names, hintId: props.problemId, hasHint: wrong });
     setLabelFor(named?.labelFor);
     fieldsIn(el)[0]?.setAttribute("aria-invalid", String(wrong));
   });
@@ -110,7 +124,11 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
         props.onLeave();
       }}
     >
-      <FieldLabelText id={labelId} for={labelFor()}>
+      <FieldLabelText
+        id={labelId}
+        for={labelFor()}
+        class={props.field.kind === "moneyRange" ? "sui-sr-only" : undefined}
+      >
         {props.field.label}
       </FieldLabelText>
       <TightStack>
@@ -148,6 +166,33 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 />
               )}
             </Match>
+            <Match when={as<MoneyRangeFormField>(props.field, "moneyRange")}>
+              {(_) => {
+                const ends = () => rangeEnds(props.raw);
+                const dollars = (cents: number | undefined) =>
+                  cents === undefined ? undefined : cents / 100;
+                const cents = (typed: number | undefined) =>
+                  typed === undefined ? undefined : centsOf(typed);
+                return (
+                  <RangeAmountGroup {...group()}>
+                    <CurrencyInputByScale
+                      name={`${labelId}-min`}
+                      label="Min"
+                      readOnly={props.readOnly}
+                      value={() => dollars(ends()[0])}
+                      onChange={(typed) => props.onEdit([cents(typed), ends()[1]])}
+                    />
+                    <CurrencyInputByScale
+                      name={`${labelId}-max`}
+                      label="Max"
+                      readOnly={props.readOnly}
+                      value={() => dollars(ends()[1])}
+                      onChange={(typed) => props.onEdit([ends()[0], cents(typed)])}
+                    />
+                  </RangeAmountGroup>
+                );
+              }}
+            </Match>
             <Match when={as<FigureFormField>(props.field, "whole", "percent")}>
               {(field) => (
                 <ThemedNumberInput
@@ -179,9 +224,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 const ticked = () => tickedOf(field(), props.raw);
                 return (
                   <SettingsStack
-                    role="group"
-                    aria-labelledby={labelId}
-                    aria-describedby={props.problem === undefined ? hintId : problemId}
+                    {...group()}
                   >
                     <For each={field().options}>
                       {(option) => (
@@ -219,9 +262,13 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
         <Show
           when={props.field.hint}
           fallback={
-            <DangerUnits class="sui-sr-only" id={problemId} aria-live="polite">
+            <FaultLine
+              class={props.problem === undefined ? "sui-sr-only" : undefined}
+              id={props.problemId}
+              aria-live="polite"
+            >
               {props.problem}
-            </DangerUnits>
+            </FaultLine>
           }
         >
           {(hint) => (
@@ -229,7 +276,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
               showing={props.problem === undefined ? "first" : "second"}
               first={<TextUnits id={hintId}>{hint()}</TextUnits>}
               second={
-                <DangerUnits id={problemId} aria-live="polite">
+                <DangerUnits id={props.problemId} aria-live="polite">
                   {props.problem}
                 </DangerUnits>
               }

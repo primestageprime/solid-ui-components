@@ -16,6 +16,8 @@ export type {
 } from "./noAutofill";
 export { ThemedInput } from "./ThemedInput";
 export type { ThemedInputProps } from "./ThemedInput";
+export { DigitsInput } from "./DigitsInput";
+export type { DigitsInputProps } from "./DigitsInput";
 export { NameInput } from "./NameInput";
 export type { NameInputProps } from "./NameInput";
 // The in-place rename over a dial's name (MutationDial `nameEditor`).

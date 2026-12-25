@@ -20,6 +20,8 @@ export interface ActualForecastRange {
 /**
  * Every word the chart draws. The chart ships English defaults; a consumer
  * curries its own once through `createActualForecastChart`.
+ *
+ * @deprecated Use CashflowCompareCard, whose lines and day marks carry their names.
  */
 export interface ActualForecastChartLabels {
   /** Caption of the solid line up to the anchor. */
@@ -37,7 +39,8 @@ export interface ActualForecastChartLabels {
   floor: string;
 }
 
-/** Presentational decisions, fixed once by `createActualForecastChart`. */
+/** Presentational decisions, fixed once by `createActualForecastChart`.
+ *  @deprecated Use CashflowCompareCard, which has no factory. */
 export interface ActualForecastChartOverrides {
   labels?: Partial<ActualForecastChartLabels>;
 }
@@ -49,6 +52,8 @@ export interface ActualForecastChartOverrides {
  * hold the balance as it happened; the cells after it hold the forecast.
  * The chart draws the first part solid and the second part dashed, and the
  * range cone starts at the anchor.
+ *
+ * @deprecated Use CashflowCompareCard and its CashflowCompareCardProps.
  */
 export interface ActualForecastChartProps {
   /** Every day of the window, actuals first, then the forecast. */

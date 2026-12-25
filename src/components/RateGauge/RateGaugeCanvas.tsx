@@ -47,7 +47,7 @@ import {
   type Box,
   type Callout,
   type CalloutAlign,
-  type CalloutMode,
+  type CalloutChoice,
   type RingStyle,
   type CornerBlock,
   type CornerId,
@@ -55,6 +55,7 @@ import {
   COLUMN_TICK_HALF,
   type Domain,
   type GaugeGeometry,
+  fittingCalloutMode,
   gaugeGeometry,
   PIVOT_RADIUS,
   TERMINAL_RADIUS,
@@ -126,9 +127,14 @@ export interface RateGaugeCanvasProps {
   renderLabel: (slot: RateGaugeLabelSlot) => JSX.Element;
   /**
    * `leaders` (default) draws the leader column; `corners` draws the corner
-   * blocks instead. Never chosen here — see `calloutModeFor` in geometry.ts.
+   * blocks instead; `fit` picks one of the two from the measured box and
+   * `widestLabels` (`fittingCalloutMode` in geometry.ts).
    */
-  callouts?: CalloutMode;
+  callouts?: CalloutChoice;
+  /** Under `fit`: the widest words the leader column can carry on the scale. */
+  widestLabels?: readonly string[];
+  /** The figures answer an older question: draw the gauge dimmed. */
+  settling?: boolean;
   /** `band` (default), or `thin` (one hairline pill, straight seams between zones). */
   ring?: RingStyle;
   /** Under `dial`: the scale's two ends in the caller's words, [bottom, top],
@@ -224,6 +230,16 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
     onCleanup(stop);
   });
 
+  const callouts = createMemo(() =>
+    props.callouts === "fit"
+      ? fittingCalloutMode(
+          box(),
+          props.widestLabels ?? props.labels,
+          props.textScale,
+        )
+      : props.callouts,
+  );
+
   const geometry = createMemo(() =>
     gaugeGeometry({
       domain: props.domain,
@@ -232,7 +248,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
       caution: props.caution,
       labels: props.labels,
       box: scaledBox(box(), props.textScale),
-      callouts: props.callouts,
+      callouts: callouts(),
       ring: props.ring,
       cornerLabels: props.cornerLabels,
       align: props.align,
@@ -246,6 +262,8 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
     <div
       ref={host}
       class={`sui-rate-gauge sui-rate-gauge--${tone()}`}
+      data-callouts={geometry().calloutMode}
+      data-settling={props.settling ? "" : undefined}
       role="meter"
       aria-label={props.ariaLabel}
       aria-valuemin={props.domain[0]}
