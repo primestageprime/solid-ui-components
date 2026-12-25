@@ -11,7 +11,7 @@ import {
 import { OutcomeCards, placeAmong } from "../../src/components/OutcomeCards";
 import { SmallSegmentedControl } from "../../src/components/SegmentedControl";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
-import { PAST_AND_FORECAST, WHERE_WE_ARE } from "./briefingSample";
+import { MODEL_AND_ACTUAL, PAST_AND_FORECAST, WHERE_WE_ARE } from "./briefingSample";
 import { Collapsing, SharedHeight, SharedTimeScale } from "./compareCardPanels";
 import {
   BASELINE,
@@ -83,6 +83,12 @@ const LOOKING_BACK = [
     title: "What happened, against an older forecast",
     note: "The forecast starts on the day it was made. Before that day there is nothing to compare, so no gap is shaded. The strip has a bar for each day that differs. Point at a bar or at the chart: both read that day, and the card gives the reason.",
     card: WHERE_WE_ARE,
+  },
+  {
+    id: "model-and-actual",
+    title: "What happened, against a model with its range",
+    note: "The model's range is under the shaded gap, so the chart shows how far apart the two are, and whether what happened is inside the range. The hover card gives both.",
+    card: MODEL_AND_ACTUAL,
   },
   {
     id: "past-and-forecast",
