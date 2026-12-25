@@ -238,13 +238,25 @@ html {
   --sui-change: #d0bcff;
   --sui-on-change: #3b0091;
 
-  /* ---- Profit and loss bar ---- */
-  /* ProfitLossBar. Dark keeps the owner's design; light takes the theme's own success and danger. */
+  /* ---- Profit and loss, and categories ---- */
+  /* ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger. */
   --sui-pnl-bar: #3a4456;
   --sui-pnl-profit: #2f8f55;
   --sui-pnl-on-profit: #ffffff;
   --sui-pnl-loss: #ff8b7b;
   --sui-pnl-on-loss: #0b111b;
+  --sui-pnl-loss-hatch: rgba(11, 17, 27, 0.45);
+  --sui-pnl-chart-label: var(--sui-text-muted);
+  --sui-pnl-chart-rule-opacity: 0.6;
+  --sui-pnl-chart-season-opacity: 0.28;
+  --sui-pnl-chart-rest-line-opacity: 0.4;
+  --sui-pnl-chart-rest-label-opacity: 0.8;
+  --sui-category-1: #4ea3e8;
+  --sui-category-2: #d27ef2;
+  --sui-category-3: #f2d35a;
+  --sui-category-4: #5fd0c5;
+  --sui-category-5: #f29a4e;
+  --sui-category-6: #b8c2d6;
 
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */

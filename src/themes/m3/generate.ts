@@ -221,7 +221,8 @@ const decl = (name: string, value: string): Decl => ({ name, value });
 const alias = (name: string, role: M3RoleKey): Decl =>
   decl(name, `var(${roleToken(role)})`);
 
-/** The profit and loss bar's colours by mode: the design's on dark, roles on light. */
+/** The colours of the profit and loss bar, the monthly chart and a list of
+ *  categories, by mode: the design's on dark, roles and series on light. */
 const PNL: Readonly<Record<"dark" | "light", Readonly<Record<string, string>>>> = {
   dark: {
     "--sui-pnl-bar": "#3a4456",
@@ -229,6 +230,18 @@ const PNL: Readonly<Record<"dark" | "light", Readonly<Record<string, string>>>> 
     "--sui-pnl-on-profit": "#ffffff",
     "--sui-pnl-loss": "#ff8b7b",
     "--sui-pnl-on-loss": "#0b111b",
+    "--sui-pnl-loss-hatch": "rgba(11, 17, 27, 0.45)",
+    "--sui-pnl-chart-label": "var(--sui-text-muted)",
+    "--sui-pnl-chart-rule-opacity": "0.6",
+    "--sui-pnl-chart-season-opacity": "0.28",
+    "--sui-pnl-chart-rest-line-opacity": "0.4",
+    "--sui-pnl-chart-rest-label-opacity": "0.8",
+    "--sui-category-1": "#4ea3e8",
+    "--sui-category-2": "#d27ef2",
+    "--sui-category-3": "#f2d35a",
+    "--sui-category-4": "#5fd0c5",
+    "--sui-category-5": "#f29a4e",
+    "--sui-category-6": "#b8c2d6",
   },
   light: {
     "--sui-pnl-bar": "var(--sui-text-muted)",
@@ -236,6 +249,18 @@ const PNL: Readonly<Record<"dark" | "light", Readonly<Record<string, string>>>> 
     "--sui-pnl-on-profit": "var(--sui-on-accent)",
     "--sui-pnl-loss": "var(--sui-danger)",
     "--sui-pnl-on-loss": "var(--sui-on-accent)",
+    "--sui-pnl-loss-hatch": "rgba(11, 17, 27, 0.45)",
+    "--sui-pnl-chart-label": "var(--sui-chart-tick-color)",
+    "--sui-pnl-chart-rule-opacity": "1",
+    "--sui-pnl-chart-season-opacity": "1",
+    "--sui-pnl-chart-rest-line-opacity": "0.85",
+    "--sui-pnl-chart-rest-label-opacity": "1",
+    "--sui-category-1": "var(--sui-series-1)",
+    "--sui-category-2": "var(--sui-series-5)",
+    "--sui-category-3": "var(--sui-series-2)",
+    "--sui-category-4": "var(--sui-series-3)",
+    "--sui-category-5": "var(--sui-series-4)",
+    "--sui-category-6": "var(--sui-text-muted)",
   },
 };
 
@@ -303,8 +328,8 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
       ],
     },
     {
-      title: "Profit and loss bar",
-      note: "ProfitLossBar. Dark keeps the owner's design; light takes the theme's own success and danger.",
+      title: "Profit and loss, and categories",
+      note: "ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger.",
       decls: map(([n, v]) => decl(n, v), Object.entries(PNL[spec.mode])),
     },
     {

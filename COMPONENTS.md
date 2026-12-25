@@ -3425,6 +3425,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## CategoryMark
 - **CategoryMark** — Atomic (Depth 1). One category's look, a shape and a colour, beside its name. Props: `look` (`CategoryLook`: `shape`, one of six, and `color`), `outline?` (the state of what it stands for: a loss, a category that is off).
+- **categoryLookOf** — the look of the category at a place in a list: six shapes, each with its own theme colour (`--sui-category-1` to `-6`). Give every chart and card of one list the same looks.
 - **CategoryGlyph** — the same mark inside an SVG, at `cx`, `cy` and half-size `s`. `categoryDescriptor(look)` gives it as a chart `Descriptor`, and `categoryOutline(shape, s)` gives its corners.
   Use for: a category that must be known without its colour, in a chart, its legend, a table cell and a tooltip.
 
