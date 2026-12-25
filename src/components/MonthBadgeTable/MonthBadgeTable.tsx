@@ -18,7 +18,7 @@
 import { type Component, For, Index, type JSX, Show } from "solid-js";
 import { map } from "../../fn";
 import { SmStatusBadge, type StatusBadgeVariant } from "../Badge";
-import { ControlCard } from "../ControlCard";
+import { ControlCard, type SeriesMarkValue } from "../ControlCard";
 import {
   NarrowStack,
   TightStack,
@@ -110,6 +110,9 @@ const MonthGrid = createGrid({
 /** Holds a badge at its own width in the column. */
 const MonthCell = createBox({});
 
+const markOf = (row: MonthBadgeRow): SeriesMarkValue | undefined =>
+  row.seriesColor === undefined ? undefined : { color: row.seriesColor };
+
 export const MonthBadgeCards: Component<
   Omit<MonthBadgeTableProps, "nameHeader">
 > = (props) => (
@@ -120,7 +123,7 @@ export const MonthBadgeCards: Component<
           id={row().name}
           name={row().name}
           nameHint={row().hint}
-          seriesColor={row().seriesColor}
+          mark={markOf(row())}
         >
           <MonthGrid>
             <For each={props.months}>
