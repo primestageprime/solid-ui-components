@@ -1,0 +1,1 @@
+- `PaperSheet`: buttons and fields inside the sheet stay out of the print.

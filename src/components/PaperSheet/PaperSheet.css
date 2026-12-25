@@ -11,6 +11,20 @@
     display: none;
   }
 
+  /* Nobody can press paper. A table heading that sorts keeps its words. */
+  .sui-paper-sheet
+  :is(
+    button,
+    input,
+    select,
+    textarea,
+    [role="button"],
+    [role="switch"],
+    [role="slider"]
+  ):not(th *) {
+    display: none;
+  }
+
   /* An app frame is as tall as the window and clips, so a print would show one
      screen. All that holds the sheet lets go of its height. */
   /* biome-ignore-start lint/complexity/noImportantStyles: the heights of the layout parts are inline styles, so only !important can release them. */
