@@ -64,6 +64,42 @@ describe("EarlyRegionGrid", () => {
   });
 });
 
+describe("a narrow grid under 575px", () => {
+  let sizer: ReturnType<typeof installFakeSizer>;
+  beforeEach(() => {
+    sizer = installFakeSizer();
+  });
+  afterEach(() => sizer.restore());
+
+  const stackedAt = async (width: number, grid: HTMLElement) => {
+    await sizer.resize(grid, { width, height: 600 });
+    return grid.hasAttribute("data-stacked");
+  };
+  const gridOf = (container: HTMLElement) =>
+    container.querySelector("[data-region-grid]") as HTMLElement;
+
+  it("stacks its three regions, and is still narrow", async () => {
+    const { container } = render(() => (
+      <RegionGrid side="S" main="M" aside="A" />
+    ));
+    const grid = gridOf(container);
+    expect(await stackedAt(1400, grid)).toBe(false);
+    expect(await stackedAt(575, grid)).toBe(false);
+    expect(await stackedAt(574, grid)).toBe(true);
+    expect(grid.getAttribute("data-arrangement")).toBe("narrow");
+    expect(await stackedAt(900, grid)).toBe(false);
+  });
+
+  it("changes nothing with no aside, or with shares", async () => {
+    const two = render(() => <RegionGrid side="S" main="M" />);
+    expect(await stackedAt(335, gridOf(two.container))).toBe(false);
+    const shares = render(() => (
+      <PanelRegionGrid side="S" main="M" aside="A" />
+    ));
+    expect(await stackedAt(335, gridOf(shares.container))).toBe(false);
+  });
+});
+
 describe("PanelRegionGrid", () => {
   const sizer = installFakeSizer();
   afterEach(() => sizer.restore());
@@ -81,7 +117,7 @@ describe("PanelRegionGrid", () => {
   });
 });
 
-describe("the tracks of the shares split", () => {
+describe("the tracks", () => {
   // jsdom does no layout, so read the rules themselves.
   const css = readFileSync(resolve(__dirname, "RegionGrid.css"), "utf8");
   const rule = (selector: string) => {
@@ -89,6 +125,13 @@ describe("the tracks of the shares split", () => {
     expect(start).toBeGreaterThan(-1);
     return css.slice(start, css.indexOf("}", start)).replace(/\s+/g, " ");
   };
+
+  it("puts main, side and aside in one column that scrolls, when stacked", () => {
+    const stacked = rule('[data-stacked][data-arrangement="narrow"]');
+    expect(stacked).toContain("columns: minmax(0, 1fr);");
+    expect(stacked).toContain('"main" "side" "aside"');
+    expect(stacked).toContain("overflow-y: auto");
+  });
 
   it("is side | main | aside at 1:2:1 in one row", () => {
     const wide = rule('[data-split="shares"][data-arrangement]');
