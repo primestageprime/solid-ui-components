@@ -1,7 +1,7 @@
 // MonthBadgeTable — one word per row per month, as a table and as the narrow
 // column's cards (ControlCard), with HintedTitle and HintedBadges over them.
 import type { Component } from "solid-js";
-import { ControlCard, SeriesMark } from "../../src/components/ControlCard";
+import { ControlCard, DatedJumpRow, SeriesMark } from "../../src/components/ControlCard";
 import {
   HintedBadges,
   HintedTitle,
@@ -38,6 +38,14 @@ export const MonthBadgeTableShowcase: Component = () => (
     <MutedBody>The same rows in a narrow column.</MutedBody>
     <div class="demo-maxw-420">
       <MonthBadgeCards months={MONTHS} rows={ROWS} />
+      <DatedJumpRow
+        label="Starts later:"
+        jumps={[
+          { id: "ada", label: "Ada — starts Jan 3", hint: "Show Ada on that day", reachable: true },
+          { id: "ben", label: "Ben — starts Jun 1", hint: "After the end of the chart", reachable: false },
+        ]}
+        onJump={() => {}}
+      />
       <ControlCard id="roof" name="Roofing" mark={{ color: "var(--sui-cat-2)" }} badge="Changed" note="12 contracts a year" />
     </div>
   </div>

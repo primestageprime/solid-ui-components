@@ -20,7 +20,7 @@
 // The frame and the wait are `SubmitDialog`'s. For one name, use `NameDialog`.
 // ============================================
 import { For, type JSX, Show, createMemo, createSignal, createUniqueId, untrack } from "solid-js";
-import { find, map } from "../../fn";
+import { filter, find, map } from "../../fn";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { fieldsIn } from "../../internal/dom/nameField";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
@@ -36,6 +36,7 @@ import {
   type StartsOnOwnOption,
   problemOf,
   problemWithLabel,
+  sameRaw,
   startOf,
   usableOf,
 } from "./fields";
@@ -94,10 +95,23 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
 
   const busy = () => submission.running() || submission.done();
   const problem = (key: string) => problemOf(props.fields[key], raw()[key]);
-  const wrong = () => find((key: string) => problem(key) !== undefined, keys);
-  const draft = () =>
-    Object.fromEntries(map((key: string) => [key, usableOf(props.fields[key], raw()[key])], keys));
-  const note = () => (typeof props.note === "function" ? props.note(draft()) : props.note);
+  /** Each field's answer in `held`, also of a field that is not asked now. */
+  const answersIn = (held: Readonly<Record<string, RawValue>>) =>
+    Object.fromEntries(map((key: string) => [key, usableOf(props.fields[key], held[key])], keys));
+  /** The fields that are asked now. */
+  const asked = createMemo(
+    () => filter((key: string) => props.fields[key].when?.(answersIn(raw())) ?? true, keys),
+    [] as string[],
+    { equals: (a, b) => a.join() === b.join() },
+  );
+  const wrong = () => find((key: string) => problem(key) !== undefined, asked());
+  const draft = () => {
+    const answers = answersIn(raw());
+    return Object.fromEntries(
+      map((key: string) => [key, asked().includes(key) ? answers[key] : undefined], keys),
+    );
+  };
+  const note = () => (typeof props.note === "function" ? props.note(draft() as FormDraft<FormFields>) : props.note);
 
   /** Why it can't be sent yet. */
   const held = createMemo((): string | undefined => {
@@ -108,9 +122,24 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
     return props.check?.(draft() as FormValues<FormFields>);
   });
 
+  /** The fields the person changed: a range stops following the others then. */
+  const typed = new Set<string>();
+  const followed = (held: Readonly<Record<string, RawValue>>) => {
+    const answers = answersIn(held);
+    return Object.fromEntries(
+      map((key: string) => {
+        const field = props.fields[key];
+        const next =
+          field.kind === "moneyRange" && !typed.has(key) ? field.follows?.(answers) : undefined;
+        return [key, next ?? held[key]];
+      }, keys),
+    );
+  };
+
   const edit = (key: string, next: RawValue): void => {
-    if (busy() || raw()[key] === next) return;
-    setRaw({ ...raw(), [key]: next });
+    if (busy() || sameRaw(props.fields[key], raw()[key], next)) return;
+    typed.add(key);
+    setRaw(followed({ ...raw(), [key]: next }));
     submission.forget();
   };
 
@@ -143,7 +172,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
       onHeldEnter={goToFault}
     >
       <SpacedStack>
-        <For each={keys}>
+        <For each={asked()}>
           {(key, at) => (
             <FormFieldRow
               ref={(slot) => slots.set(key, slot)}
