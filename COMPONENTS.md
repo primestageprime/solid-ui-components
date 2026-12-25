@@ -3460,6 +3460,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## CaptionedField
 - **CaptionedField** — Composite (Depth 2). One field of a form: `caption`, the control, a `hint` and an `error`. `FieldFlow` sets fields side by side and wraps them; `FieldBlock` holds a field and the fields that depend on it. An input that shows its own error (`ThemedNumberInput`) gets it there. In a one-column form use `FormField`.
 
+## ChipChoice
+- **ChipChoice** — Composite (Depth 2). A short set of choices as chips that wrap, all in view: `options` (`{ id, label }`), `value`, `onChange`. `ChipMultiChoice` picks any number (`values`, in the order of the picks). For two to four short words use `SegmentedInput`, for a long list `Picker`, for groups `GroupedChipPicker`.
+
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.

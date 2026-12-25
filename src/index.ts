@@ -492,3 +492,4 @@ export * from "./components/ReportPage";
 export * from "./components/ShareBarList";
 export * from "./components/ScenarioOutcomeRow";
 export * from "./components/CaptionedField";
+export * from "./components/ChipChoice";
