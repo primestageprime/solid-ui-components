@@ -333,6 +333,7 @@ State derivation:
     ```
 
 ## TrendSparkline
+- **TrendFigureRow** — Composite (Depth 2). One line: a `name`, a small line of its `values`, and the `figure` it has now. Without a figure it says `absent` ("Idle"), and the row keeps its height.
 - **TrendSparkline** — Atomic (Depth 1). Tiny value sparkline (no axes). Series scaled into a fixed rect, stroked by trajectory — UP green, DOWN red, FLAT grey. Exports `trendOf(initial, final)` as the pure color rule (`final > initial` → `"up"`, `< initial` → `"down"`, equal → `"flat"`). Distinct from `HeartbeatSparkline` (which plots 0..1 connection health): `TrendSparkline` plots arbitrary numeric series — projected balances, rolling totals, any "which direction is this heading?" micro-visual. Owns CSS. Key props: `values` (number[], oldest first), `trend` (`"up"`|`"down"`|`"flat"`), `width` (default 120), `height` (default 24), `capacity` (max points; longer series downsampled, default 80), `yDomain` ([min, max] — shared scale for groups of sparklines; omit for per-series auto-scale). Exported types: `SparklineTrend`, `TrendSparklineProps`. Exported helper: `trendOf`. Use for: projected balances, running totals, any compact "where is this heading?" indicator alongside a value.
   - Example:
     ```tsx

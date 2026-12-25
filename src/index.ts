@@ -506,4 +506,5 @@ export * from "./components/PrintReport";
 export * from "./components/SummaryStep";
 export * from "./components/HeadedStep";
 export * from "./components/QueueStep";
+export * from "./components/TrendFigureRow";
 export * from "./components/ProjectionBench";
