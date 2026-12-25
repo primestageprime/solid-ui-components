@@ -3,7 +3,7 @@
 import { cleanup, render } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { map } from "../../fn";
-import { leadersFitWidth } from "./geometry";
+import { leadersFitWidth, leadersMinWidth } from "./geometry";
 import {
   type RateGaugeDataProps,
   createRateGauge,
@@ -63,7 +63,7 @@ const draw = (data: RateGaugeDataProps, width: number, height: number) => {
 };
 
 describe('a gauge with callouts "fit"', () => {
-  it("draws flyouts where they fit beside a full-height dial, else corners", () => {
+  it("draws flyouts where the box has clear room for them, else corners", () => {
     const of = (width: number, height: number) =>
       draw(READINGS[1], width, height).callouts;
     expect([of(1500, 1000), of(600, 400), of(260, 420), of(0, 0)]).toEqual([
@@ -74,7 +74,7 @@ describe('a gauge with callouts "fit"', () => {
     ]);
   });
 
-  it("is one layout and one dial for every reading, on both sides of the exact limit", () => {
+  it("is one layout and one dial for every reading, on both sides of the limit", () => {
     const at = (value: number, baseline: number) =>
       rateGaugeCalloutLabels({ ...BASE, ...WORDING, value, baseline });
     const widest = [
@@ -83,7 +83,9 @@ describe('a gauge with callouts "fit"', () => {
       ...at(-40_000, -40_000),
     ];
     for (const height of [200, 300, 420, 1000]) {
-      const limit = Math.ceil(leadersFitWidth(height, widest));
+      const limit = Math.ceil(leadersMinWidth(widest) + height / 2);
+      // Past the width where the words stop moving the ring.
+      expect(limit).toBeGreaterThan(leadersFitWidth(height, widest));
       for (const [width, callouts] of [
         [limit - 1, "corners"],
         [limit, "leaders"],
