@@ -14,7 +14,7 @@
 //
 // For a form in a dialog use FormDialog.
 // ============================================
-import { type Component, For, type JSX, Show } from "solid-js";
+import { type Component, For, type JSX, Show, children } from "solid-js";
 import { Badge, type BadgeProps } from "../DataList";
 import { EditableTitle } from "../EditableTitle";
 import { Icon } from "../Icon";
@@ -117,42 +117,46 @@ const RecordBadgeMark: Component<{ badge: RecordBadge }> = (props) => (
   </Show>
 );
 
-export const RecordForm: Component<RecordFormProps> = (props) => (
-  <SimplePanel>
-    <SpacedStack>
-      <SpreadWrapRow>
-        <WrappedClusterRow>
-          <RecordName
-            name={props.name}
-            onRename={props.onRename}
-            renameNow={props.renameNow}
-          />
-          <For each={props.badges}>
-            {(badge) => <RecordBadgeMark badge={badge} />}
-          </For>
-        </WrappedClusterRow>
-        <ClusterRow>
-          <Show when={props.state}>
-            <TextSublabel>{props.state}</TextSublabel>
-          </Show>
-          {props.actions}
-        </ClusterRow>
-      </SpreadWrapRow>
-      <Show
-        when={props.side !== undefined}
-        fallback={
-          <WholeBox>
-            <SpacedStack>{props.children}</SpacedStack>
-          </WholeBox>
-        }
-      >
-        <BodyRow>
-          <FieldsBox>
-            <SpacedStack>{props.children}</SpacedStack>
-          </FieldsBox>
-          <SideBox>{props.side}</SideBox>
-        </BodyRow>
-      </Show>
-    </SpacedStack>
-  </SimplePanel>
-);
+export const RecordForm: Component<RecordFormProps> = (props) => {
+  // Resolved once: each read of a JSX prop builds it again.
+  const side = children(() => props.side);
+  return (
+    <SimplePanel>
+      <SpacedStack>
+        <SpreadWrapRow>
+          <WrappedClusterRow>
+            <RecordName
+              name={props.name}
+              onRename={props.onRename}
+              renameNow={props.renameNow}
+            />
+            <For each={props.badges}>
+              {(badge) => <RecordBadgeMark badge={badge} />}
+            </For>
+          </WrappedClusterRow>
+          <ClusterRow>
+            <Show when={props.state}>
+              <TextSublabel>{props.state}</TextSublabel>
+            </Show>
+            {props.actions}
+          </ClusterRow>
+        </SpreadWrapRow>
+        <Show
+          when={side() !== undefined}
+          fallback={
+            <WholeBox>
+              <SpacedStack>{props.children}</SpacedStack>
+            </WholeBox>
+          }
+        >
+          <BodyRow>
+            <FieldsBox>
+              <SpacedStack>{props.children}</SpacedStack>
+            </FieldsBox>
+            <SideBox>{side()}</SideBox>
+          </BodyRow>
+        </Show>
+      </SpacedStack>
+    </SimplePanel>
+  );
+};

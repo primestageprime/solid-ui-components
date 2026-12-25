@@ -23,6 +23,7 @@ import {
   type Component,
   type JSX,
   Show,
+  children,
   createEffect,
   createSignal,
   on,
@@ -127,7 +128,8 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
   // non-button element so a plain single click can reach the enclosing row
   // (selection) instead of editing. Only meaningful when editable.
   const fallsThrough = () =>
-    (props.editTrigger === "doubleClick" || props.editTrigger === "clickSelected") &&
+    (props.editTrigger === "doubleClick" ||
+      props.editTrigger === "clickSelected") &&
     !!props.onChange;
   // "clickSelected": edit only when the row is already selected, and only for a
   // plain click (a modifier click is a selection gesture). stopPropagation keeps
@@ -143,13 +145,17 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
   const onTextDblClick = () => {
     if (props.editTrigger === "doubleClick") startEdit();
   };
+  // Resolved once: each read of a JSX prop builds it again.
+  const mark = children(() => props.mark);
   return (
     <span
       class={[
         "sui-editable-title",
         props.fill ? "sui-editable-title--fill" : "",
         editing() ? "sui-editable-title--editing" : "",
-      ].join(" ").trim()}
+      ]
+        .join(" ")
+        .trim()}
     >
       <Show
         when={!editing()}
@@ -162,7 +168,12 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
               class="sui-editable-title__input"
               value={props.title}
               size={1}
-              ref={(el) => queueMicrotask(() => { el.focus(); el.select(); })}
+              ref={(el) =>
+                queueMicrotask(() => {
+                  el.focus();
+                  el.select();
+                })
+              }
               onInput={(e) => {
                 setDraft(e.currentTarget.value);
                 props.onDraft?.(e.currentTarget.value);
@@ -194,7 +205,7 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
             <button
               type="button"
               class={
-                props.mark
+                mark()
                   ? "sui-editable-title__text sui-editable-title__text--marked"
                   : "sui-editable-title__text"
               }
@@ -202,9 +213,9 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
               aria-label={`Rename ${shown()}`}
               onClick={startEdit}
             >
-              <Show when={props.mark} fallback={shown()}>
+              <Show when={mark()} fallback={shown()}>
                 <span class="sui-editable-title__name">{shown()}</span>
-                {props.mark}
+                {mark()}
               </Show>
             </button>
           }
