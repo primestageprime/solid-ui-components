@@ -1,0 +1,1 @@
+- `Icon` has `sun` and `moon` glyphs (outline and solid) in the ui group, for a light/dark switch.
