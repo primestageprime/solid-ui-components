@@ -195,6 +195,18 @@ export interface HUDSectionProps {
 }
 export declare const HUDSection: (props: HUDSectionProps) => ReactElement;
 
+export interface ActionPillProps {
+  text: string;
+  detail?: string;
+  color?: string;
+  active?: boolean;
+  pressLabel: string;
+  removeLabel: string;
+  onPress: () => void;
+  onRemove: () => void;
+}
+export declare const ActionPill: (props: ActionPillProps) => ReactElement;
+
 export interface ProportionalStackProps {
   direction?: "column" | "row";
   gap?: "sm" | "xs";
