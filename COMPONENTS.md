@@ -3047,6 +3047,7 @@ The renderers family is a set of small, composable components for displaying fie
 
 - **CompactLabelTable** — curried `BaseTable` (`createBaseTable({ compact, stickyHeader, maxHeight: "300px", firstColumn: "label" })`): `CompactTable` for a table whose first column is a NAME, so the first column keeps the body font instead of the monospace row-index look. `BaseTableProps.firstColumn` (`"index"` default | `"label"`) is the presentational switch behind it; curry it rather than passing it at a call site.
 - **DenseTable** — curried `BaseTable` (`createBaseTable({ compact })`): compact rows, every row shown. Use for: a short table inside a page or a printed report. Not `CompactTable`, which scrolls inside a capped box.
+- **DenseLabelTable** (compact rows) and **StripedLabelTable** (striped rows, hover) — every row shown, for a table whose first column is a NAME.
 
 - **getPersistedTheme(fallback?)** — the theme loader now takes an optional fallback (default `"hud"`), returned when nothing valid is stored: `getPersistedTheme("m3-light")`. It never returns undefined, so `getPersistedTheme() ?? mine` never reaches `mine`.
 
