@@ -8,6 +8,7 @@ export {
   ReportChart,
   ShortReportChart,
   type ReportChartProps,
+  type ShortReportChartProps,
 } from "./ReportChart";
 export {
   AnswerText,

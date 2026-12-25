@@ -1,5 +1,6 @@
 // ReportPage — a report a person presents from top to bottom.
-import type { Component } from "solid-js";
+import { type Component, createSignal } from "solid-js";
+import { CashflowCompareCard } from "../../src/components/CashflowCompareCard";
 import { PageStatus } from "../../src/components/PageStatus";
 import {
   AnswerText,
@@ -11,6 +12,21 @@ import {
   ShortReportChart,
 } from "../../src/components/ReportPage";
 import { SectionTitle } from "../../src/components/Text";
+import { BUSY, DAYS, withRange } from "./forecastSample";
+
+/** Folded, the chart gives its room back to the report. */
+const FoldingForecast: Component = () => {
+  const [folded, setFolded] = createSignal(false);
+  return (
+    <ShortReportChart folded={folded()}>
+      <CashflowCompareCard
+        days={DAYS}
+        shown={{ kind: "one", line: withRange(BUSY), others: [] }}
+        collapse={{ collapsed: folded(), onChange: setFolded }}
+      />
+    </ShortReportChart>
+  );
+};
 
 export const ReportPageShowcase: Component = () => (
   <div class="component-section component-section--full">
@@ -49,9 +65,7 @@ export const ReportPageShowcase: Component = () => (
             <AnswerText>
               Cash ends the year at <Figure>$58,900</Figure>.
             </AnswerText>
-            <ShortReportChart>
-              <PageStatus status={{ kind: "loading", what: "the forecast" }} />
-            </ShortReportChart>
+            <FoldingForecast />
           </QuestionSection>
         </ReportPage>
       </div>

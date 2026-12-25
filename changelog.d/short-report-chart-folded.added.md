@@ -1,0 +1,1 @@
+- `ShortReportChart` takes `folded`. The room is then only as tall as the header of its collapsed chart, not 320px.
