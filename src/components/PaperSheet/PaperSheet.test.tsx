@@ -1,0 +1,29 @@
+import { readFileSync } from "node:fs";
+import { cleanup, render } from "@solidjs/testing-library";
+import { afterEach, expect, it } from "vitest";
+import { PaperBar, PaperSheet, PaperWhole } from "./index";
+
+afterEach(cleanup);
+const css = readFileSync("src/components/PaperSheet/PaperSheet.css", "utf8");
+
+it("marks the sheet, the bar and the whole by names that the paper rules use", () => {
+  const { container } = render(() => (
+    <PaperSheet>
+      <PaperBar>bar</PaperBar>
+      <PaperWhole>whole</PaperWhole>
+    </PaperSheet>
+  ));
+  for (const name of [
+    "sui-paper-sheet",
+    "sui-paper-sheet__bar",
+    "sui-paper-sheet__whole",
+  ]) {
+    expect(container.querySelector(`.${name}`)).not.toBeNull();
+    expect(css).toMatch(new RegExp(`\\.${name}[\\s,){]`));
+  }
+});
+
+it("keeps every rule for paper out of a page with no sheet", () => {
+  // A bare `@page` would change the margin of every print of every app.
+  expect(css).not.toMatch(/@page\s*\{/);
+});

@@ -3662,3 +3662,9 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 180px;
   padding: 16px;
 }
+
+/* PrintReport showcase demo frame. */
+.print-report-demo {
+  height: 480px;
+  padding: 16px;
+}

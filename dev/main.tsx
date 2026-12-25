@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { PrintReportShowcase } from "./showcases/print-report";
 import { StepTablesShowcase } from "./showcases/step-tables";
 import { AttentionRingShowcase } from "./showcases/attention-ring";
 import { PreviewGridShowcase } from "./showcases/preview-grid";
@@ -2184,6 +2185,12 @@ const items: Item[] = [
     id: "step-tables",
     label: "StepTables",
     component: StepTablesShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "print-report",
+    label: "PrintReport",
+    component: PrintReportShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

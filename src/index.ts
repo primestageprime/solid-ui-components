@@ -501,3 +501,5 @@ export * from "./components/DescribedChoiceCard";
 export * from "./components/PreviewGrid";
 export * from "./components/AttentionRing";
 export * from "./components/StepTables";
+export * from "./components/PaperSheet";
+export * from "./components/PrintReport";

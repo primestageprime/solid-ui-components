@@ -3495,3 +3495,11 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## StepTables
 - **StepTables** — Composite (Depth 2). One step whose answer is a table: `note`, `hint` and `warning`, each on its own line, then the tables, which fill the height that is left. `empty` stands in for all of it. Give the tables `fill`.
 - **PairedTables** (two tables from 1100px) and **WidePairedTables** (from 1600px, for a tree or many columns) — `rows` of two `sides`. With room, each side has its own table under its title; with less room, one table holds both and `table` gets `together`.
+
+## PaperSheet
+- **PaperSheet** — Primitive (Depth 1). The part of a page that goes on paper. No look on the screen; printing the window prints only the sheet, in ink on white, on all its pages. `PrintReport` composes it; use it directly only for another printable page.
+- **PaperBar** — what belongs to the screen only, such as buttons. **PaperWhole** — what no page break may cut.
+
+## PrintReport
+- **PrintReport** — Composite (Depth 2). A saved record: a `back` link and one `action`, `title` and `source`, then `figures`, a `chart` in a box of 340px, tables and a `note`. `status` stands in for the figures (loading, no such report). Printing the window prints only the report, in ink on white, on all its pages; the page needs no print rule. For a page that answers questions use `ReportPage`.
+- **PrintReportTable** — one table of the report under its `title`.
