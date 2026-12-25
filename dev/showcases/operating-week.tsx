@@ -319,7 +319,11 @@ export const OperatingWeekShowcase: Component = () => {
       </ContentStack>
 
       <ContentStack>
-        <SubsectionTitle>WeeklyCashflowChart</SubsectionTitle>
+        <SubsectionTitle>WeeklyCashflowChart, deprecated</SubsectionTitle>
+        <TextSublabel>
+          Deprecated: use <a href="#/cashflow-compare-card">CashflowCompareCard</a> for
+          the balance. It does not draw the weekly bars.
+        </TextSublabel>
         <TextSublabel>
           The same sixteen weeks as revenue and expense bars with the running
           balance drawn over them. Revenue splits into the retainer and the

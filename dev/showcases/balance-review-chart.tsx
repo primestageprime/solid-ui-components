@@ -12,7 +12,11 @@ const short = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: 
 export const BalanceReviewChartShowcase: Component = () => (
   <div class="component-section component-section--full">
     <div class="example-group">
-      <SectionTitle>BalanceReviewChart — Composite (Depth 2)</SectionTitle>
+      <SectionTitle>BalanceReviewChart — Composite (Depth 2), deprecated</SectionTitle>
+      <MutedBody>
+        Deprecated: use <a href="#/cashflow-compare-card">CashflowCompareCard</a>, with
+        what happened and the forecast as a pair of lines.
+      </MutedBody>
       <MutedBody>
         The actual balance, solid, against the forecast frozen on the 1st,
         dashed from that day. The floor is the chart's bottom. The largest

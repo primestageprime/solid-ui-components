@@ -82,6 +82,7 @@ export interface BalanceReviewMark {
   readonly label: string;
 }
 
+/** @deprecated Use CashflowCompareCard and its CashflowCompareCardProps. */
 export interface BalanceReviewChartProps {
   readonly actual: readonly BalanceReviewPoint[];
   /** The frozen forecast. Omitted or empty, no dashed line, no strip. */
@@ -143,6 +144,9 @@ const GUTTER_INSET = BRACKET_OFFSET + BRACKET_TICK + 2;
 const isoDay = (d: Date): string => d.toISOString().substring(0, 10);
 const sameDay = (a: Date, b: Date): boolean => isoDay(a) === isoDay(b);
 
+/** @deprecated Use CashflowCompareCard, with what happened and the forecast as a
+ *  pair of lines. Its `differences` replace the strip, `pointMarks` the captioned
+ *  dots, and `dayMarks` the "forecast made" rule. */
 export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) => {
   const hasStrip = () => (props.variance?.length ?? 0) > 0;
   const stripHeight = () => props.strip?.height ?? 64;
