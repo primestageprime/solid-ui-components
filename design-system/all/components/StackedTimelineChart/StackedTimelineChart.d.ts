@@ -17,7 +17,7 @@ export interface StackedTimelineChartProps {
   onMoveMutationEnd?: () => void;
   pickAt?: (raw: number, domain: TimeDomain) => number;
   selectedEvent?: number;
-  hoverLabel?: (at: number) => string;
+  hoverLabel?: (at: number) => string | ChartReadout;
   onPick?: (at: Date) => void;
   columns?: readonly TimeValue[];
   curve?: "linear" | "smoothStep";
@@ -29,3 +29,47 @@ export interface StackedTimelineChartProps {
   yTickFormat?: (value: number) => string;
 }
 export declare const StackedTimelineChart: (props: StackedTimelineChartProps) => ReactElement;
+
+export interface MonthlyMoneyChartProps {
+  columns: (number | Date)[];
+  yDomain: [number, number];
+  series: { id: string; label?: string; points: StackedAreaPoint[] }[];
+  xDomain: [Date, Date];
+  xTickValues?: readonly number[];
+  rule?: StackedTimelineRule;
+  events?: readonly StackedTimelineEvent[];
+  mutations?: readonly Mutation[];
+  selectedMutationId?: string;
+  onSelectMutation?: (id: string) => void;
+  onMoveMutation?: (id: string, at: TimeValue) => void;
+  flagsPassNeighbours?: boolean;
+  onMoveMutationEnd?: () => void;
+  pickAt?: (raw: number, domain: TimeDomain) => number;
+  selectedEvent?: number;
+  hoverLabel?: (at: number) => string | ChartReadout;
+  onPick?: (at: Date) => void;
+  plotLock?: PlotLock;
+}
+export declare const MonthlyMoneyChart: (props: MonthlyMoneyChartProps) => ReactElement;
+
+export interface WeeklyHoursChartProps {
+  columns?: readonly TimeValue[];
+  yDomain: [number, number];
+  series: { id: string; label?: string; points: StackedAreaPoint[] }[];
+  xDomain: [Date, Date];
+  xTickValues?: readonly number[];
+  rule?: StackedTimelineRule;
+  events?: readonly StackedTimelineEvent[];
+  mutations?: readonly Mutation[];
+  selectedMutationId?: string;
+  onSelectMutation?: (id: string) => void;
+  onMoveMutation?: (id: string, at: TimeValue) => void;
+  flagsPassNeighbours?: boolean;
+  onMoveMutationEnd?: () => void;
+  pickAt?: (raw: number, domain: TimeDomain) => number;
+  selectedEvent?: number;
+  hoverLabel?: (at: number) => string | ChartReadout;
+  onPick?: (at: Date) => void;
+  plotLock?: PlotLock;
+}
+export declare const WeeklyHoursChart: (props: WeeklyHoursChartProps) => ReactElement;

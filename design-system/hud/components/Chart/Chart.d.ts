@@ -244,6 +244,12 @@ export interface GapBracketProps {
 }
 export declare const GapBracket: (props: GapBracketProps) => ReactElement;
 
+export interface ChartReadoutLinesProps {
+  title: string;
+  lines: { label: string; value?: string }[];
+}
+export declare const ChartReadoutLines: (props: ChartReadoutLinesProps) => ReactElement;
+
 export interface ChartTooltipProps {
   data: T[];
   x: (d: T) => number;

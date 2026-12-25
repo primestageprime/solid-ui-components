@@ -1,0 +1,1 @@
+- `TrendFigureRow`: a name, a small trend line and the figure now, or a quiet word when there is none.

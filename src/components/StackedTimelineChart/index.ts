@@ -1,6 +1,4 @@
-// Barrel — the PUBLIC surface, re-exported from src/index.ts. No curried
-// variant: tick text carries a screen's units, so the consumer curries once
-// with `createStackedTimelineChart`. Every type is qualified with the
+// Barrel — the PUBLIC surface, re-exported from src/index.ts. Every type is qualified with the
 // component's name, because an ambiguous `export *` resolves to nothing.
 export {
   STACKED_TIMELINE_FALLBACK_SIZE,
@@ -14,3 +12,5 @@ export type {
   StackedTimelineEvent,
   StackedTimelineRule,
 } from "./StackedTimelineChart";
+export { MonthlyMoneyChart, WeeklyHoursChart } from "./variants";
+export type { MonthlyMoneyChartProps } from "./variants";

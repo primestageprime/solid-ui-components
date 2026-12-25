@@ -1,0 +1,21 @@
+/* KeepClearPopover: a hover card fixed to the screen, hidden until it has a spot. */
+.sui-keep-clear-popover {
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 50;
+  min-width: 180px;
+  display: grid;
+  gap: 6px;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: var(--sui-text-primary);
+  background: var(--sui-bg-elevated, var(--sui-bg-primary));
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md, 6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sui-keep-clear-popover[data-placed] {
+  visibility: visible;
+}

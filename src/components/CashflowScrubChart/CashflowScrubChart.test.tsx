@@ -1716,6 +1716,40 @@ describe("CashflowScrubChart gridlines", () => {
     expect(labelText(container, "Down").style.fill).toBe("");
   });
 
+  it("reads the line colours again when the chart is measured again, as before a print", () => {
+    paint(".up-line { stroke: rgb(1, 2, 3); }");
+    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get");
+    const original = globalThis.ResizeObserver;
+    const resizes: (() => void)[] = [];
+    vi.stubGlobal("requestAnimationFrame", (run: () => void) => {
+      run();
+      return 0;
+    });
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(cb: (entries: unknown[]) => void) {
+          resizes.push(() => cb([{ contentRect: { width: 900, height: 200 } }]));
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    try {
+      const { container } = render(twoLabelledLines);
+      for (const run of resizes) run();
+      expect(labelText(container, "Up").style.fill).toBe("rgb(1, 2, 3)");
+      paint(".up-line { stroke: rgb(4, 5, 6); }");
+      width.mockReturnValue(700);
+      window.dispatchEvent(new Event("beforeprint"));
+      expect(labelText(container, "Up").style.fill).toBe("rgb(4, 5, 6)");
+    } finally {
+      width.mockRestore();
+      vi.unstubAllGlobals();
+      globalThis.ResizeObserver = original;
+    }
+  });
+
   it("keeps the label colour under a plain label rule from a stale stylesheet", () => {
     // The defect this guards: a consumer imports the package's `index.css`,
     // `package.json` maps that to `dist/index.css` even while the `source`

@@ -7,6 +7,7 @@ import { type HorizonDays } from "../../src/index";
 import { createHeld } from "../page-kit/held";
 import { dayText } from "../page-kit/dayText";
 import {
+  BUCKETS,
   CELLS,
   START_CENTS,
   ITEMS,
@@ -17,7 +18,6 @@ import {
   dayIndexOf,
   dayIso,
   fireIndices,
-  money,
   rangeOf,
   weekParity,
 } from "./model";
@@ -89,7 +89,7 @@ const kindOf = (i: Item): ItemRow["kind"] => i.kind ?? { kind: "line", from: { k
 
 const readsOf = (t: TimelineState, state: StateName): TimelineReads => {
   const scenarios = SCENARIOS.map((s) => ({ id: s.id, name: s.label, color: s.color, shape: "circle" }));
-  const base = { scenarios, scenarioId: t.scenario, horizonDays: horizon(), showAll: t.showAll, query: t.query };
+  const base = { scenarios, scenarioId: t.scenario, horizonStart: iso("2027-01-01"), horizonDays: horizon(), buckets: BUCKETS, showAll: t.showAll, query: t.query };
   if (state === "loading") return { ...base, cells: pending, day: pending, items: pending, selected: null };
   if (state === "failed") {
     const failed = { kind: "failed", reason: "The forecast could not run: a line refers to an account that no longer exists." } as const;
@@ -110,17 +110,20 @@ const readsOf = (t: TimelineState, state: StateName): TimelineReads => {
   const fired = all.filter((i) => i.fires(d));
   const inCents = fired.filter((i) => i.amountCents > 0).reduce((s, i) => s + i.amountCents, 0);
   const outCents = fired.filter((i) => i.amountCents < 0).reduce((s, i) => s + i.amountCents, 0);
+  // The same facts, labels and order as the app's day panel (timelineModel.ts dayFacts).
   const facts: readonly DayFact[] = [
     { key: "date", label: "Date", value: dayText(d) },
+    { key: "month", label: "Month", value: d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }) },
     { key: "dayOfMonth", label: "Day of month", value: String(d.getUTCDate()) },
-    { key: "weekday", label: "Weekday", value: d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }) },
-    { key: "parity", label: "Week parity", value: weekParity(d) },
-    { key: "in", label: "In", value: money(inCents) },
-    { key: "out", label: "Out", value: money(outCents) },
-    { key: "net", label: "Net", value: money(cell.netCents) },
+    { key: "dayOfWeek", label: "Day of week", value: d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }) },
+    { key: "weekParity", label: "Week parity", value: weekParity(d) === "Odd week" ? "A" : "B" },
+    { key: "firedCount", label: "Rules fired", value: String(fired.length) },
+    ...(inCents !== 0 ? [{ key: "in" as const, label: "In", value: balance(inCents) }] : []),
+    ...(outCents !== 0 ? [{ key: "out" as const, label: "Out", value: balance(-outCents) }] : []),
     { key: "balance", label: "Balance", value: balance(cell.balanceCents) },
     ...(cell.range ? [{ key: "range" as const, label: "Range", value: `${balance(cell.range.loCents)} – ${balance(cell.range.hiCents)}` }] : []),
   ];
+
   const rows: readonly ItemRow[] = all.map((i) => ({
     id: i.id,
     name: i.name,
@@ -143,7 +146,7 @@ const readsOf = (t: TimelineState, state: StateName): TimelineReads => {
         : state === "rule refused"
           ? { kind: "failed", reason: "The engine could not split this line's schedule into parts." }
           : ready({ fires: i.fires(d), clauses: i.clauses.map((c) => ({ ...c, met: metOn(c.text, d) })) }),
-    otherDays: fireIndices(i).map((k) => iso(dayIso(k))),
+    otherDays: fireIndices(i).map((k) => ({ day: iso(dayIso(k)), amountCents: i.amountCents })),
     scenarioIds: i.scenarios,
     whereSet: whereSetOf(i, t.scenario),
   });

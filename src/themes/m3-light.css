@@ -238,13 +238,25 @@ html {
   --sui-change: #6b44c5;
   --sui-on-change: #ffffff;
 
-  /* ---- Profit and loss bar ---- */
-  /* ProfitLossBar. Dark keeps the owner's design; light takes the theme's own success and danger. */
+  /* ---- Profit and loss, and categories ---- */
+  /* ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger. */
   --sui-pnl-bar: var(--sui-text-muted);
   --sui-pnl-profit: var(--sui-success);
   --sui-pnl-on-profit: var(--sui-on-accent);
   --sui-pnl-loss: var(--sui-danger);
   --sui-pnl-on-loss: var(--sui-on-accent);
+  --sui-pnl-loss-hatch: rgba(11, 17, 27, 0.45);
+  --sui-pnl-chart-label: var(--sui-chart-tick-color);
+  --sui-pnl-chart-rule-opacity: 1;
+  --sui-pnl-chart-season-opacity: 1;
+  --sui-pnl-chart-rest-line-opacity: 0.85;
+  --sui-pnl-chart-rest-label-opacity: 1;
+  --sui-category-1: var(--sui-series-1);
+  --sui-category-2: var(--sui-series-5);
+  --sui-category-3: var(--sui-series-2);
+  --sui-category-4: var(--sui-series-3);
+  --sui-category-5: var(--sui-series-4);
+  --sui-category-6: var(--sui-text-muted);
 
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */

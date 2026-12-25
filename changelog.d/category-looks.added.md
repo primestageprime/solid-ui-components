@@ -1,0 +1,1 @@
+- **`categoryLookOf`** and the theme tokens `--sui-category-1` to `--sui-category-6`: the shape and colour of each category in a list, by place.

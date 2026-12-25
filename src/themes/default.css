@@ -57,6 +57,22 @@
   --sui-pnl-on-profit: #ffffff;
   --sui-pnl-loss: #ff8b7b;
   --sui-pnl-on-loss: #0b111b;
+  /* MonthlyProfitLossChart: the loss slice's hatch, the axis words, and how
+     loud its rules, season lines, average lines and their names stand. */
+  --sui-pnl-loss-hatch: rgba(11, 17, 27, 0.45);
+  --sui-pnl-chart-label: var(--sui-text-muted);
+  --sui-pnl-chart-rule-opacity: 0.6;
+  --sui-pnl-chart-season-opacity: 0.28;
+  --sui-pnl-chart-rest-line-opacity: 0.4;
+  --sui-pnl-chart-rest-label-opacity: 0.8;
+  /* A list of categories (categoryLookOf), by place: each stands beside the
+     profit green and the loss coral, with its own shape. */
+  --sui-category-1: #4ea3e8;
+  --sui-category-2: #d27ef2;
+  --sui-category-3: #f2d35a;
+  --sui-category-4: #5fd0c5;
+  --sui-category-5: #f29a4e;
+  --sui-category-6: #b8c2d6;
 
   /* ---- Colorblind modifier hooks (optional, see README.md) ----
      The success colour colorblind-modifier.css uses on this theme. Its

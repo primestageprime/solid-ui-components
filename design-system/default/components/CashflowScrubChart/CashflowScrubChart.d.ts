@@ -70,10 +70,10 @@ export interface FillCashflowScrubChartProps {
   yAxisMode?: "auto" | "fixed" | "autoscale";
   onYAxisModeChange?: (mode: ScrubChartYAxisMode) => void;
   selected?: number;
+  plotLock?: PlotLock;
   cells: Cell & { cashflowCents: number; balanceCents: number; }[];
   onScrub?: (index: number, cell: CashflowCell) => void;
   scrub?: boolean;
-  plotLock?: PlotLock;
   highlightXAxis?: boolean;
   highlights?: ScrubChartHighlight[];
   markers?: CashflowChartMarker[];
@@ -127,10 +127,10 @@ export interface FramedCashflowScrubChartProps {
   onYAxisModeChange?: (mode: ScrubChartYAxisMode) => void;
   selected?: number;
   onExpandedChange?: (expanded: boolean) => void;
+  plotLock?: PlotLock;
   cells: Cell & { cashflowCents: number; balanceCents: number; }[];
   onScrub?: (index: number, cell: CashflowCell) => void;
   scrub?: boolean;
-  plotLock?: PlotLock;
   highlightXAxis?: boolean;
   highlights?: ScrubChartHighlight[];
   markers?: CashflowChartMarker[];
@@ -190,10 +190,10 @@ export interface FixedAxisFramedCashflowScrubChartProps {
   onYAxisModeChange?: (mode: ScrubChartYAxisMode) => void;
   selected?: number;
   onExpandedChange?: (expanded: boolean) => void;
+  plotLock?: PlotLock;
   cells: Cell & { cashflowCents: number; balanceCents: number; }[];
   onScrub?: (index: number, cell: CashflowCell) => void;
   scrub?: boolean;
-  plotLock?: PlotLock;
   highlightXAxis?: boolean;
   highlights?: ScrubChartHighlight[];
   markers?: CashflowChartMarker[];

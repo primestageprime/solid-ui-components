@@ -89,6 +89,9 @@
       "anchored",
       "cssvar"
     ],
+    "src/components/KeepClearPopover/KeepClearPopover.tsx": [
+      "anchored"
+    ],
     "src/components/ScrubChart/ScrubChartTooltip.tsx": [
       "anchored"
     ],

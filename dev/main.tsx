@@ -226,8 +226,11 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { MonthlyProfitLossChartShowcase } from "./showcases/monthly-profit-loss-chart";
+import { KeepClearPopoverShowcase } from "./showcases/keep-clear-popover";
 import { ProjectionBenchShowcase } from "./showcases/projection-bench";
 import { QueueStepShowcase } from "./showcases/queue-step";
+import { TrendFigureRowShowcase } from "./showcases/trend-figure-row";
 import { HeadedStepShowcase } from "./showcases/headed-step";
 import { SummaryStepShowcase } from "./showcases/summary-step";
 import { PrintReportShowcase } from "./showcases/print-report";
@@ -2220,6 +2223,24 @@ const items: Item[] = [
     label: "ProjectionBench",
     component: ProjectionBenchShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "trend-figure-row",
+    label: "TrendFigureRow",
+    component: TrendFigureRowShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "keep-clear-popover",
+    label: "KeepClearPopover",
+    component: KeepClearPopoverShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "monthly-profit-loss-chart",
+    label: "MonthlyProfitLossChart",
+    component: MonthlyProfitLossChartShowcase,
+    tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

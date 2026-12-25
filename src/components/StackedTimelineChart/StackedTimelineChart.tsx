@@ -32,6 +32,7 @@ import {
 	createMemo,
 	createSignal,
 	Index,
+	type JSX,
 	mergeProps,
 	onCleanup,
 	onMount,
@@ -57,7 +58,8 @@ import {
 	lockedXTicks,
 } from "../Chart/lockedTimeAxis";
 import type { PlotLock } from "../Chart/plotLock";
-import { seriesPaint } from "../Chart/StackedAreaSeries";
+import { type ChartReadout, ChartReadoutLines } from "../Chart/Readout";
+import { stackSeriesColor } from "../Chart/seriesColor";
 import { stackBuckets } from "../Chart/stackedArea";
 import { createBox } from "../Layout";
 import {
@@ -123,6 +125,9 @@ const GhostPickRule: Component<{
 		</Show>
 	);
 };
+
+const readoutOf = (said: string | ChartReadout): JSX.Element =>
+	typeof said === "string" ? said : <ChartReadoutLines {...said} />;
 
 /** The selected rule's accent. It matches whatever picked the change. */
 const SELECTED_RULE = "var(--sui-accent)";
@@ -193,8 +198,9 @@ export interface StackedTimelineChartProps {
 	 * second cue and never the only one.
 	 */
 	selectedEvent?: number;
-	/** The readout under the pointer, from its raw timestamp. Omit for none. */
-	hoverLabel?: (at: number) => string;
+	/** The readout under the pointer, from its raw timestamp: one line of text,
+	 *  or a title with a line per series. Omit for none. */
+	hoverLabel?: (at: number) => string | ChartReadout;
 	/** A click on the plot, as the RAW date under the pointer. */
 	onPick?: (at: Date) => void;
 	/**
@@ -438,7 +444,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 							map(
 								(value: number, index: number) => ({
 									value,
-									fill: seriesPaint(index),
+									fill: stackSeriesColor(index),
 									key: index,
 								}),
 								bucket.values,
@@ -507,7 +513,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 						<ChartTooltip
 							data={[]}
 							x={(at: number) => at}
-							fallback={(at) => label()(at)}
+							fallback={(at) => readoutOf(label()(at))}
 						>
 							{() => null}
 						</ChartTooltip>
@@ -537,9 +543,9 @@ export type StackedTimelineChartDataProps = Omit<
 >;
 
 /**
- * Curry the crossing, the inset and the tick text once per screen. Tick text
- * carries the screen's units ("40h", "2025-Q3"), which a library cannot guess,
- * so there is no shipped variant — the consumer curries its own. The crossing
+ * Curry the crossing, the inset and the tick text once. Tick text carries the
+ * units ("40h", "2025-Q3"). Hours a week and money by month are shipped
+ * (`WeeklyHoursChart`, `MonthlyMoneyChart`). The crossing
  * curries with them because whether the x-axis carries a continuum or a row of
  * buckets is one fact about a screen's data, not a per-render choice.
  */

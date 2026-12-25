@@ -54,4 +54,6 @@ export const FRICTION: readonly Friction[] = [
     fix: "Template: every page starts with page.ts (the typed model) and sample.ts (named states); views read only page(). The viewport bar picks the state (BpViewport states)." },
   { at: "2026-12-24 11:56", step: "Data model", edge: "Checking the model against the app was not enough: whether items are lines or options, and what a moved company stores, was known only by the engine thread, and my first answer to Adlai was wrong.",
     fix: "Skill step 1 item 7: ask the engine or server owner to confirm the model's kinds, not only the app's current page." },
+  { at: "2026-12-24 15:45", step: "Port", edge: "The blueprint's grid takes custom tracks, so the settled 1:2:1 and tablet layouts looked like SUI's RegionGrid but were not; no gap was listed and the page passed readyToPort. Found only when writing the app's page.",
+    fix: "Kit: a grid with custom tracks labels itself as not a SUI part; skill: list it in gaps.ts the moment a layout leaves a SUI part's own arrangements." },
 ];

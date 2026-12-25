@@ -1,0 +1,1 @@
+- `barSeriesColor` and `stackSeriesColor`: the color a chart draws a series in, for a page that marks a name with it.

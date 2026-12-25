@@ -4,9 +4,9 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface CashflowChartCardProps {
   selected?: number;
+  plotLock?: PlotLock;
   cells: Cell & { cashflowCents: number; balanceCents: number; }[];
   onScrub?: (index: number, cell: CashflowCell) => void;
-  plotLock?: PlotLock;
   highlightXAxis?: boolean;
   highlights?: ScrubChartHighlight[];
   markers?: CashflowChartMarker[];

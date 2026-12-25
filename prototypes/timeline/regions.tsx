@@ -2,12 +2,7 @@
 // Stubs where it does not. Each reads the one prototype store.
 import { dayText } from "../page-kit/dayText";
 import { type Component, createMemo } from "solid-js";
-import {
-  type CashflowChartMarker,
-  type CashflowCell,
-  Picker,
-  ScrollFillColumn,
-} from "../../src/index";
+import { Picker, ScrollFillColumn } from "../../src/index";
 import {
   BUCKETS,
   CELLS,
@@ -19,27 +14,19 @@ import {
   money,
 } from "./model";
 import { act, timeline } from "./timelineStore";
-import { linked } from "./compositions";
+import { linked, props } from "./compositions";
+import { Chart } from "timeline-page/chart";
 import { page } from "./sample";
-import type { DayCell, IsoDay, Read } from "./page";
 import { ReadView } from "./readView";
 import { Stub } from "./stub";
-import { CashflowChartCard } from "../../src/index";
 
 const cells = () => CELLS[timeline().scenario];
 const selectedItem = () => ITEMS.find((i) => i.id === timeline().selected) ?? null;
 
 const reads = () => page().reads;
 const sends = () => page().sends;
-const DAY_MS = 86_400_000;
-const toCell = (c: DayCell): CashflowCell => {
-  const start = new Date(`${c.day}T00:00:00Z`);
-  return { start, end: new Date(start.getTime() + DAY_MS), cashflowCents: c.netCents, balanceCents: c.balanceCents };
-};
-const readyOr = <T,>(r: Read<T>, none: T): T => (r.kind === "ready" ? r.value : none);
-const chosen = () => { const s = reads().selected; return s && s.kind === "ready" ? s.value : null; };
 
-/** Best pick: SUI's Picker, a colour dot per scenario. */
+/** Best pick: SUI's Picker, a colour dot per scenario (as the app's page bar draws it). */
 export const ScenarioPicker: Component = () => (
   <Picker
     label="Scenario"
@@ -49,30 +36,10 @@ export const ScenarioPicker: Component = () => (
   />
 );
 
-/** Direct candidate: CashflowChartCard (cash line, scrub window, filmstrip, markers). */
+/** Direct candidate: CashflowChartCard, drawn by the app's page part. */
 export const TimelineChart: Component = () => {
-  const cells = createMemo(() => readyOr(reads().cells, []).map(toCell), undefined, { equals: (a, b) => a.length === b.length && a.every((c, i) => c.balanceCents === b[i]!.balanceCents) });
-  const days = () => readyOr(reads().cells, []).map((c) => c.day as string);
-  const dayIndex = () => { const d = readyOr(reads().day, null); return d ? days().indexOf(d.day) : 0; };
-  const markers = createMemo<CashflowChartMarker[]>(() => {
-    const it = chosen();
-    return it ? it.otherDays.map((d) => days().indexOf(d)).filter((k) => k >= 0).map((index) => ({ index, variant: "rule", selected: index === dayIndex() })) : [];
-  });
-  const go = (i: number) => { const d = days()[i]; if (d) sends().focusDay(d as IsoDay); };
-  return (
-    <ReadView read={reads().cells} what="the forecast">
-      {() => (
-        <CashflowChartCard
-          cells={cells()}
-          datasetId={reads().scenarioId}
-          selected={dayIndex()}
-          onScrub={go}
-          markers={markers()}
-          onMarkerClick={go}
-        />
-      )}
-    </ReadView>
-  );
+  const chosen = () => { const s = reads().selected; return s && s.kind === "ready" ? s.value : null; };
+  return <Chart {...props} chosen={chosen()} />;
 };
 
 /** Gap (Stub): the day's items. Close cousin: GroupedBucketQueue. */

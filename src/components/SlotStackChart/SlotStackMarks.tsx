@@ -25,7 +25,7 @@ import type { PeriodCalendar } from "../Chart/lockedTimeAxis";
 import { rectCorner } from "../../internal/style/corner";
 import { type Component, For, Index, Show, createMemo } from "solid-js";
 import { useChart } from "../Chart/context";
-import { seriesPaint } from "../Chart/StackedAreaSeries";
+import { stackSeriesColor } from "../Chart/seriesColor";
 import { createHatchPattern } from "../SvgMarks";
 import {
   type PlacedSlot,
@@ -138,7 +138,7 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
   const colorOf = (i: number): string =>
     i === SLOT_STACK_TOTAL_INDEX
       ? totalPaint()
-      : (props.paintOfSeries ?? seriesPaint)(i);
+      : (props.paintOfSeries ?? stackSeriesColor)(i);
   const patternId = (paint: SlotFillPaint, i: number): string =>
     `${props.paintId}-${paint}-${i === SLOT_STACK_TOTAL_INDEX ? "total" : i}`;
   const paintOf = (fill: SlotFill, i: number): string =>

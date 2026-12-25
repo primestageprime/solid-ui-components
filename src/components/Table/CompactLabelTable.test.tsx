@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
-import { CompactLabelTable, CompactTable } from ".";
+import {
+  CompactLabelTable,
+  CompactTable,
+  DenseLabelTable,
+  StripedLabelTable,
+} from ".";
 
 const data = [{ id: "1", name: "Ann" }];
 const columns = [
@@ -20,5 +25,13 @@ describe("CompactLabelTable", () => {
       <CompactTable data={data} columns={columns} />
     ));
     expect(container.querySelector(".hud-table--label-first")).toBeNull();
+  });
+  it.each([
+    ["DenseLabelTable", DenseLabelTable, "hud-table--compact"],
+    ["StripedLabelTable", StripedLabelTable, "hud-table--striped"],
+  ])("%s keeps the look of its table and the body font of the name", (_, Table, look) => {
+    const { container } = render(() => <Table data={data} columns={columns} />);
+    expect(container.querySelector(`.hud-table--label-first.${look}`)).not.toBeNull();
+    expect(container.innerHTML).not.toContain("300px");
   });
 });

@@ -71,6 +71,13 @@
   flex-shrink: 0;
 }
 
+/* A named mark, one unit per pixel. */
+.sui-legend__sample {
+  display: block;
+  width: 22px;
+  height: 14px;
+}
+
 .sui-legend__label {
   white-space: nowrap;
 }
