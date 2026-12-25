@@ -94,6 +94,24 @@ nothing, because it is public and uses GitHub's standard runners. What costs mon
 is the app side: each release leads to a version bump, and the app repos are
 private, so their checks are billed.
 
+### The label `ready for batch`
+
+In all four repos, finished work that waits for Adlai's yes is a draft pull
+request with the label `ready for batch` (Adlai, 2026-12-24). The batch is
+`org:primestageprime is:open is:pr label:"ready for batch"`.
+
+- The release pull request always carries the label. It stands for everything on
+  `staging`, so a change that is on `staging` needs no pull request of its own.
+  Whoever opens the next release pull request adds the label.
+- Finished work that must wait before it goes to `staging` gets a draft pull
+  request into `staging` with the label. Say in its text what it waits for. CI
+  does not run on it, because `ci.yml` covers only `main`, so run the checks
+  yourself. Once Adlai agrees, push the commits with `npm run push:staging` and
+  close the pull request.
+- The label covers every commit on the branch. Take it off before you push
+  unfinished work there.
+- The label is no approval. Nothing merges or releases before Adlai's yes.
+
 A merge to `main` does not publish. `release.yml` runs only when someone
 dispatches it on `main`, and `publish.yml` runs only after a green CI run on
 `main`. A push to `staging` starts neither.
