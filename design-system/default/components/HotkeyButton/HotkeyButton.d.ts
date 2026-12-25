@@ -27,6 +27,7 @@ export interface HotkeyButtonProps {
   onAction?: () => unknown;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  wraps?: boolean;
   hit?: boolean;
   disabled?: boolean;
 }
@@ -48,6 +49,7 @@ export interface HotkeyDefaultButtonProps {
   once?: boolean;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  wraps?: boolean;
   hit?: boolean;
   disabled?: boolean;
   hotkeys?: readonly string[];

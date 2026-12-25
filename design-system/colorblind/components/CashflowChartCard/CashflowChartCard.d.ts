@@ -40,5 +40,6 @@ export interface CashflowChartCardProps {
   split?: StackedSplit;
   weights?: readonly [number, number];
   collapse?: ChartCollapse;
+  foldedCents?: null | number;
 }
 export declare const CashflowChartCard: (props: CashflowChartCardProps) => ReactElement;

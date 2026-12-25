@@ -21,7 +21,10 @@ export interface ReportChartProps {
 }
 export declare const ReportChart: (props: ReportChartProps) => ReactElement;
 
-export type ShortReportChartProps = ReportPageProps;
+export interface ShortReportChartProps {
+  folded?: boolean;
+  children: ReactNode;
+}
 export declare const ShortReportChart: (props: ShortReportChartProps) => ReactElement;
 
 export interface AnswerTextProps {

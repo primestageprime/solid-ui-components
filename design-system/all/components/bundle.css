@@ -2550,6 +2550,12 @@ a.status-badge--link:hover {
   white-space: nowrap;
 }
 
+.sui-btn.sui-btn--wraps {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
 .sui-btn:disabled {
   cursor: not-allowed;
 }
@@ -5217,6 +5223,30 @@ a.status-badge--link:hover {
   grid-template-areas:
     "main"
     "side";
+}
+
+/* split "shares": the columns share the width, with no fixed column.
+   wide and medium: side | main | aside at 1:2:1 */
+.sui-region-grid[data-split="shares"][data-arrangement] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "side main aside";
+}
+
+/* narrow: side keeps a full-height column; main over aside at 1.618:1 */
+.sui-region-grid[data-split="shares"][data-arrangement="narrow"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1.618fr) minmax(0, 1fr);
+  grid-template-areas:
+    "side main"
+    "side aside";
+}
+
+/* two regions (no aside): side | main at 1:2, at every width */
+.sui-region-grid[data-split="shares"][data-aside="none"][data-arrangement] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "side main";
 }
 /* ============================================
    Section Component — Structural

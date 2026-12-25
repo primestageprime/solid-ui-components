@@ -14,7 +14,7 @@ export interface CashflowCompareCardProps {
   startingBalanceCents?: number;
   startingBalanceName?: string;
   floorCents?: number;
-  shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
+  shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly range?: "primary" | undefined; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
   baseline?: ForecastLine;
   awaited?: LineName;
   collapse?: ChartCollapse;

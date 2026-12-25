@@ -1,8 +1,8 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 1044 exports in 283 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 1045 exports in 283 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 339 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 340 KB.
 
 - **AccountSection** - shows panel, field, money, button; does type, select, submit. `AccountSection`
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
@@ -201,7 +201,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **RateGauge** - shows gauge, number, progress; does view. `RateGauge`, `RateDial`
 - **RecentStarred** - a 5-point star `<button>` that fills when the item is starred; click flips state via `store.toggleStar`. `StarToggle`, `RecentStarredSidebar`
 - **RedactedRow** - A locked row standing in for content the viewer may not see yet. `LockedRow`
-- **RegionGrid** - does layout. `RegionGrid`
+- **RegionGrid** - does layout. `RegionGrid`, `PanelRegionGrid`
 - **ReportPage** - The report's name and subject at the start, its date and a note at the end. `ReportHeader`, `ReportPage`, `ReportChart`, `ShortReportChart`, `AnswerText`, `Figure`, `QuestionSection`
 - **ReservedWidth** - shows panel; does animate, layout. `ReservedWidth`
 - **ResizableContainer** - Container with draggable edge handles for manual resize. `ResizableContainer`

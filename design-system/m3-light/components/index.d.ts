@@ -3038,6 +3038,7 @@ export interface DefaultButtonProps {
   once?: boolean;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  wraps?: boolean;
   hit?: boolean;
   disabled?: boolean;
 }
@@ -3188,6 +3189,7 @@ export interface HotkeyButtonProps {
   onAction?: () => unknown;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  wraps?: boolean;
   hit?: boolean;
   disabled?: boolean;
 }
@@ -3209,6 +3211,7 @@ export interface HotkeyDefaultButtonProps {
   once?: boolean;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  wraps?: boolean;
   hit?: boolean;
   disabled?: boolean;
   hotkeys?: readonly string[];
@@ -7508,6 +7511,9 @@ export interface RegionGridProps {
 }
 export declare const RegionGrid: (props: RegionGridProps) => ReactElement;
 
+export type PanelRegionGridProps = RegionGridProps;
+export declare const PanelRegionGrid: (props: PanelRegionGridProps) => ReactElement;
+
 export interface PageShellProps {
   topBar: ReactNode;
   controls?: PageControls;
@@ -7627,6 +7633,7 @@ export interface CashflowChartCardProps {
   split?: StackedSplit;
   weights?: readonly [number, number];
   collapse?: ChartCollapse;
+  foldedCents?: null | number;
 }
 export declare const CashflowChartCard: (props: CashflowChartCardProps) => ReactElement;
 
@@ -7707,7 +7714,7 @@ export interface CashflowCompareCardProps {
   startingBalanceCents?: number;
   startingBalanceName?: string;
   floorCents?: number;
-  shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
+  shown: null | { readonly kind: "none"; readonly lines: SomeLines; } | { readonly kind: "one"; readonly line: ForecastLine; readonly others: readonly ForecastLine[]; } | { readonly kind: "pair"; readonly primary: ForecastLine; readonly secondary: ForecastLine; readonly range?: "primary" | undefined; readonly others?: readonly ForecastLine[] | undefined; } | { readonly kind: "many"; readonly lines: ManyLines; readonly others: readonly ForecastLine[]; } | { readonly kind: "all"; readonly lines: SomeLines; };
   baseline?: ForecastLine;
   awaited?: LineName;
   collapse?: ChartCollapse;
@@ -7904,7 +7911,10 @@ export interface ReportChartProps {
 }
 export declare const ReportChart: (props: ReportChartProps) => ReactElement;
 
-export type ShortReportChartProps = ExactPlotClipProps;
+export interface ShortReportChartProps {
+  folded?: boolean;
+  children: ReactNode;
+}
 export declare const ShortReportChart: (props: ShortReportChartProps) => ReactElement;
 
 export type AnswerTextProps = TextValueProps;
