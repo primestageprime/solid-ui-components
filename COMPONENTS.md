@@ -3533,3 +3533,6 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 - **ProjectionBench** — Composite (Depth 2). `groups` at 240px, the open group, `payments` at 300px. Each scrolls on its own. As tall as the window under two bars, at least 480px.
 - **BenchColumn** — the parts of the open group, one under the other.
 - **AskLine** — a question on the page before a small step that can be done again: `ask`, `action`, Cancel.
+
+## KeepClearPopover
+- **KeepClearPopover** — Atomic (Depth 1). A hover card that never covers the marks it explains. It measures itself, then takes the nearest spot beside `anchor` (`x` in the chart, `clientY` on screen) that covers none of the `keepClear` boxes (`KeepClearRect`, in the `host`'s pixels). With no clear spot inside the chart it stands just above or just below it. A scroll calls `onClose`. Use for a chart whose lines and labels a `ChartTooltip` would cover.

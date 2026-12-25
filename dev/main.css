@@ -3690,3 +3690,9 @@ th:has(.tf-th-center) .hud-table__header-content {
 .projection-bench-demo {
   padding: 16px;
 }
+
+/* KeepClearPopover showcase: the box that plays the chart. */
+.keep-clear-popover-demo {
+  width: 640px;
+  height: 220px;
+}

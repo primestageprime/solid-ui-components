@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { KeepClearPopoverShowcase } from "./showcases/keep-clear-popover";
 import { ProjectionBenchShowcase } from "./showcases/projection-bench";
 import { QueueStepShowcase } from "./showcases/queue-step";
 import { TrendFigureRowShowcase } from "./showcases/trend-figure-row";
@@ -2227,6 +2228,12 @@ const items: Item[] = [
     label: "TrendFigureRow",
     component: TrendFigureRowShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "keep-clear-popover",
+    label: "KeepClearPopover",
+    component: KeepClearPopoverShowcase,
+    tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
