@@ -27,6 +27,18 @@ export const FillCardSurface = createSurface({
   style: { height: "100%" },
 });
 
+/** NeutralFillCardSurface — `FillCardSurface` with the plain border in every
+ *  theme, for a card that is the same on every tab of a page. The cards that
+ *  belong to one tab carry that tab's colour. */
+export const NeutralFillCardSurface = createSurface({
+  padding: "sm",
+  radius: "md",
+  direction: "column",
+  gap: "xs",
+  borderColor: "var(--sui-border)",
+  style: { height: "100%" },
+});
+
 export const CompactSurface = createSurface({ padding: "sm", radius: "sm" });
 
 /** FlushCardSurface — a rounded card with no padding: its first child is a
