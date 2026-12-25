@@ -494,3 +494,4 @@ export * from "./components/ScenarioOutcomeRow";
 export * from "./components/CaptionedField";
 export * from "./components/ChipChoice";
 export * from "./components/RecordForm";
+export * from "./components/ListDetailPanes";

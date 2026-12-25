@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { ListDetailPanesShowcase } from "./showcases/list-detail-panes";
 import { RecordFormShowcase } from "./showcases/record-form";
 import { ChipChoiceShowcase } from "./showcases/chip-choice";
 import { CaptionedFieldShowcase } from "./showcases/captioned-field";
@@ -2129,6 +2130,12 @@ const items: Item[] = [
     label: "RecordForm",
     component: RecordFormShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "list-detail-panes",
+    label: "ListDetailPanes",
+    component: ListDetailPanesShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
