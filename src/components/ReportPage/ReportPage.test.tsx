@@ -58,4 +58,25 @@ describe("ReportPage", () => {
     expect(mounted).toHaveBeenCalledTimes(1);
     expect(container.textContent).toBe("chartshort");
   });
+
+  it("gives the short room back while its chart is folded, and keeps the chart", () => {
+    const mounted = vi.fn();
+    const Chart = () => {
+      onMount(mounted);
+      return <p>chart</p>;
+    };
+    const [folded, setFolded] = createSignal(false);
+    const { container } = render(() => (
+      <ShortReportChart folded={folded()}>
+        <Chart />
+      </ShortReportChart>
+    ));
+    const height = () => container.querySelector<HTMLElement>(".box")?.style.height;
+    expect(height()).toBe("320px");
+    setFolded(true);
+    expect(height()).toBe("auto");
+    setFolded(false);
+    expect(height()).toBe("320px");
+    expect(mounted).toHaveBeenCalledTimes(1);
+  });
 });
