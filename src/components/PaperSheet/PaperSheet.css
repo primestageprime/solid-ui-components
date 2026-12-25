@@ -54,6 +54,9 @@
     --sui-text-primary: var(--sui-paper-ink);
     --sui-text-secondary: var(--sui-paper-ink-soft);
     --sui-text-muted: var(--sui-paper-ink-faint);
+    --sui-accent: var(--sui-paper-accent);
+    --sui-primary: var(--sui-paper-accent);
+    --sui-table-head-ink: var(--sui-paper-accent);
     --sui-border: var(--sui-paper-line);
     --sui-border-bright: var(--sui-paper-line-strong);
     --sui-chart-tick-color: var(--sui-paper-ink-faint);
