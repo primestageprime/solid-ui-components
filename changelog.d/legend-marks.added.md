@@ -1,1 +1,0 @@
-- `LegendItem.mark`: a `Legend` draws a named mark as the charts draw it (`outline`, `solid`, `translucent`, `lighter`, `hatched`, `missing`, `now`), in the color of a series or in neutral grey.

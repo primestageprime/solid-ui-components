@@ -1,1 +1,0 @@
-- `DenseLabelTable` and `StripedLabelTable`: `DenseTable` and `StripedTable` whose first column is a name, so it keeps the body font.

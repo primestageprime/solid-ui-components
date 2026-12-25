@@ -1,1 +1,0 @@
-- `npm run find`: a composite always ranks above the parts that point at it. One new component could change that order.

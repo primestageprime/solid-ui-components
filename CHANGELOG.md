@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## 0.312.0 — 2026-12-25
+
+### Added
+
+- **`categoryLookOf`** and the theme tokens `--sui-category-1` to `--sui-category-6`: the shape and colour of each category in a list, by place.
+- `StackedTimelineChart`: `hoverLabel` may give a `ChartReadout`, a title with a line per series.
+- **`KeepClearPopover`**: a hover card that takes the nearest spot that covers none of the boxes a chart names.
+- `DenseLabelTable` and `StripedLabelTable`: `DenseTable` and `StripedTable` whose first column is a name, so it keeps the body font.
+- `LegendItem.mark`: a `Legend` draws a named mark as the charts draw it (`outline`, `solid`, `translucent`, `lighter`, `hatched`, `missing`, `now`), in the color of a series or in neutral grey.
+- `WeeklyHoursChart` (hours a week as bands) and `MonthlyMoneyChart` (cents by month as columns): `StackedTimelineChart` with its mark and units fixed.
+- **`MonthlyProfitLossChart`**: revenue, expense and profit or loss per category and month, on the page's plot lock, with averages, season lines, a spotlight and segment pins that drag. With it: `createHeldProfitLossDomain` and `ProfitLossSwatch`.
+- `barSeriesColor` and `stackSeriesColor`: the color a chart draws a series in, for a page that marks a name with it.
+- `TrendFigureRow`: a name, a small trend line and the figure now, or a quiet word when there is none.
+
+### Fixed
+
+- `CashflowScrubChart`: the name of a line takes the color of the line again when the width of the chart changes. On paper (`PaperSheet`) the name and its leader print in the color of the paper, not of the screen.
+- `npm run find`: a composite always ranks above the parts that point at it. One new component could change that order.
+
 ## 0.311.0 — 2026-12-25
 
 ### Added

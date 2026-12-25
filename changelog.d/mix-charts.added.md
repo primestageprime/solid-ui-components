@@ -1,1 +1,0 @@
-- `WeeklyHoursChart` (hours a week as bands) and `MonthlyMoneyChart` (cents by month as columns): `StackedTimelineChart` with its mark and units fixed.

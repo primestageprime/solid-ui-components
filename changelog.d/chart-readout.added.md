@@ -1,1 +1,0 @@
-- `StackedTimelineChart`: `hoverLabel` may give a `ChartReadout`, a title with a line per series.

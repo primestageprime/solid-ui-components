@@ -1,1 +1,0 @@
-- `CashflowScrubChart`: the name of a line takes the color of the line again when the width of the chart changes. On paper (`PaperSheet`) the name and its leader print in the color of the paper, not of the screen.
