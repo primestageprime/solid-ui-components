@@ -22,4 +22,11 @@ describe("catalog indexes", () => {
     expect(text).toContain("Label7 → createText — Label number 7.");
     expect(text.split("\n").filter((l) => l.includes("→ createText"))).toHaveLength(8);
   });
+
+  it("leaves out a doc that only repeats the depth", () => {
+    const at = (name: string, summary: string) => ({ name, kind: "composite", depth: 2, tags: ["shows:card"], summary });
+    const index = buildIndex([at("Plain", "Composite (Depth 2). Composes Row."), at("Told", "A card.")]);
+    expect(index).toContain("\nPlain (2) card\n");
+    expect(index).toContain("\nTold (2) card — A card.\n");
+  });
 });

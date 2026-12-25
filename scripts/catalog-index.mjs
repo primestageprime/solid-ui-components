@@ -41,6 +41,13 @@ const firstSentence = (s) =>
     .split(/(?<=[.;])\s/)[0]
     .slice(0, 80);
 
+// "Composite (Depth 2)." says only what the line's own `(2)` says.
+const REPEATS_DEPTH = /^[A-Z][A-Za-z ]*\(Depth \d\)\.?$/;
+const docOf = (r) => {
+  const doc = firstSentence(r.useFor ?? r.summary ?? r.notes);
+  return REPEATS_DEPTH.test(doc) ? "" : doc;
+};
+
 const shortTags = (tags) =>
   (tags ?? [])
     .map((t) => t.replace(/^shows:/, "").replace(/^does:/, "~").replace(/^data:/, "=").replace(/^role:/, "@"))
@@ -62,12 +69,12 @@ export function buildIndex(records) {
     "",
   ];
   for (const r of base.sort((a, b) => a.name.localeCompare(b.name))) {
-    const doc = firstSentence(r.useFor ?? r.summary ?? r.notes);
+    const doc = docOf(r);
     const vs = variantsOf.get(r.name) ?? [];
     // Only the count: catalog-variants.md lists each variant by name. Six names per factory put the index over MAX_CHARS.
     const vtext = vs.length ? ` variants: ${vs.length}` : "";
     const depth = r.depth ?? (/Depth\s*([0-9])/.exec(`${r.summary ?? ""} ${r.notes ?? ""}`)?.[1] ?? (r.kind === "composite" ? 2 : 1));
-    lines.push(`${r.name} (${depth}) ${shortTags(r.tags)} — ${doc}${vtext}`);
+    lines.push(`${r.name} (${depth}) ${shortTags(r.tags)}${doc ? ` — ${doc}` : ""}${vtext}`);
   }
   return `${lines.join("\n")}\n`;
 }
