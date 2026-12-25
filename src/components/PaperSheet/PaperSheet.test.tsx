@@ -47,3 +47,13 @@ it("keeps controls off the paper, but not the words of a table heading", () => {
   const hidden = [...container.querySelectorAll(rule)];
   expect(hidden.map((e) => e.textContent)).toEqual(["menu"]);
 });
+
+it("takes the width of the paper only while the window prints", () => {
+  const { container } = render(() => <PaperSheet>x</PaperSheet>);
+  const fitted = () => container.querySelector(".sui-paper-sheet--fitted");
+  expect(fitted()).toBeNull();
+  window.dispatchEvent(new Event("beforeprint"));
+  expect(fitted()).not.toBeNull();
+  window.dispatchEvent(new Event("afterprint"));
+  expect(fitted()).toBeNull();
+});

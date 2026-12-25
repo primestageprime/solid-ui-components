@@ -11,7 +11,10 @@ const isLost = (): boolean => {
 };
 
 /** Give a lost focus to `box`. `name` is for a box with no name of its own. */
-export const restFocus = (box: HTMLElement | null | undefined, name?: string): void => {
+export const restFocus = (
+  box: HTMLElement | null | undefined,
+  name?: string,
+): void => {
   if (!box || !isLost()) return;
   box.setAttribute("tabindex", "-1");
   if (name !== undefined) {

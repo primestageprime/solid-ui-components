@@ -40,17 +40,25 @@ const isNamed = (field: Element, labelId: string): boolean => {
   if (by !== null) return !by.split(" ").includes(labelId);
   const labels = (field as HTMLInputElement).labels;
   return some(
-    (label: HTMLLabelElement) => label.id !== labelId && hasText(label.textContent),
+    (label: HTMLLabelElement) =>
+      label.id !== labelId && hasText(label.textContent),
     [...(labels ?? [])],
   );
 };
 
 /** `ids` without `id`. */
 const withoutId = (ids: string | null, id: string): readonly string[] =>
-  filter((other: string) => other !== "" && other !== id, (ids ?? "").split(" "));
+  filter(
+    (other: string) => other !== "" && other !== id,
+    (ids ?? "").split(" "),
+  );
 
 /** Add or remove `id` in the field's description, and keep the field's own. */
-export const describeField = (field: Element, id: string, on: boolean): void => {
+export const describeField = (
+  field: Element,
+  id: string,
+  on: boolean,
+): void => {
   const others = withoutId(field.getAttribute("aria-describedby"), id);
   const ids = on ? [...others, id] : others;
   if (ids.length === 0) field.removeAttribute("aria-describedby");

@@ -3,6 +3,17 @@
   margin: 14mm;
 }
 
+/* Only from `beforeprint` to `afterprint`. Between the text widths of A4 (182mm)
+   and US Letter (188mm), so a chart drawn for it fits both within 2%.
+   A chart also reads its line colors as it draws, so the accent comes along. */
+@media screen {
+  .sui-paper-sheet--fitted {
+    --sui-accent: var(--sui-paper-accent);
+    --sui-primary: var(--sui-paper-accent);
+    width: 185mm;
+  }
+}
+
 @media print {
   /* Only the sheet: what neither holds it nor is in it goes away. */
   body:has(.sui-paper-sheet)
