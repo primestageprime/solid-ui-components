@@ -2,9 +2,31 @@
 
 ## Unreleased
 
+## 0.314.0 — 2026-12-25
+
+### Added
+
+- Named parts for looks that apps made with a factory: **`PlainBox`** (a box for a mark, a ref or a pointer handler), **`FillScrollYBox`**, **`InsetScrollFillColumn`**, **`EasedHeightBox`** (a box at a measured height that eases to the next one), **`EarlyRegionGrid`** (a `RegionGrid` that is wide from 1200px), **`ShortProfitLossBar`** (340 × 112 px) and **`SentenceLink`** (a link that reads as part of its text).
+- **`LetterPages`** and the parts of a printed document: fixed US Letter pages with a head and a foot, white paper and dark ink in every theme. `LetterPage` holds cards and charts, `LetterTablePage` holds tables. On them go `LetterHeadline`, `LetterTitle`, `LetterSection`, `LetterFigureRow` of `LetterFigureCard`, `LetterPairRow`, `LetterLowPointCard`, `LetterMixPair`, `LetterReadingCard`, `LetterChangeTable` and `LetterAddUp`. Every part is text, borders, filled boxes and simple SVG marks, so that a program can read the pages and write a PDF. The parts measure their words, so a figure, a label or a name of any usual length stays in its card and off the chart's marks.
+- Two-line pay rows name the people in a role (`people`), and `RolePeopleDialog`
+  edits the names, one field for each head.
+- A role row can open to a row for each person (`onToggle`, `expanded`).
+- `PayRowList levels={n}`: one pay stands at one x at every indent.
+
 ### Changed
 
 - `AssetDetails`: `vendor` and `onVendor` are optional. The "Paid to" field draws only with `onVendor`.
+- The light Material 3 theme sets `--sui-cashflow-positive` and `--sui-cashflow-negative` to its own success and danger colors. Before, a cash flow chart on a light page drew the bright colors made for a dark page. An app that set the two tokens itself can remove that rule.
+- `catalog-index.md` leaves out a description that only repeats the depth, such as "Composite (Depth 2).". The index is about 2,400 characters shorter.
+- A two-line group's bar is as long as a role's slider, thinner and with no
+  handle, in place of the range's short span.
+- A two-line row always keeps the change badge's room, so the first move of a
+  slider shifts nothing.
+
+### Fixed
+
+- `PaySlider`: a press on the handle now counts as a drag, so the fill follows
+  the handle at once and the value pill shows.
 
 ## 0.313.0 — 2026-12-25
 
