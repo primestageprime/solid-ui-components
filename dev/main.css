@@ -3668,3 +3668,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 480px;
   padding: 16px;
 }
+
+/* SummaryStep showcase demo frame. */
+.summary-step-demo {
+  padding: 16px;
+}

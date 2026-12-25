@@ -3503,3 +3503,8 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## PrintReport
 - **PrintReport** — Composite (Depth 2). A saved record: a `back` link and one `action`, `title` and `source`, then `figures`, a `chart` in a box of 340px, tables and a `note`. `status` stands in for the figures (loading, no such report). Printing the window prints only the report, in ink on white, on all its pages; the page needs no print rule. For a page that answers questions use `ReportPage`.
 - **PrintReportTable** — one table of the report under its `title`.
+
+## SummaryStep
+- **SummaryStep** — Composite (Depth 3). The last step of a flow: `metrics` (MetricCards), the buckets, and `leftOut`. `empty` stands in for the buckets.
+- **CardBucket** — a `title`, its `total` and its cards.
+- **AmountCard** — one line of a bucket: `amount` is `{ words, way }`, where `way` is `in`, `out` or `none`. A click calls `onOpen`.
