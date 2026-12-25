@@ -1,1 +1,0 @@
-- `CashflowCompareCard`: a collapsed pair shows the last balance of its solid line, which the title names first. It showed the dashed line's balance before.

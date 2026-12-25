@@ -1,1 +1,0 @@
-- `AssemblyTree`: a long row name wraps in a narrow column. It pushed the last button of each row out of the card before. `NameButton` wraps for this, and `Button` takes `wraps`.

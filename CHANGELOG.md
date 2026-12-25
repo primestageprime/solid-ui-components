@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.309.0 — 2026-12-25
+
+### Added
+
+- `CashflowCompareCard`: a `pair` takes `range: "primary"`. The card then draws the primary's range under the shaded gap, and lists it in the hover card. Use it for a model beside what happened.
+- `PanelRegionGrid`: a list, its detail and short facts, at shares of the width. From 900px it is one row at 1:2:1. Narrower, the list keeps a full-height third, and the detail sits over the facts at 1.618:1. It is `RegionGrid` with the new curried `split: "shares"`. The default split, `"fixed"`, does not change.
+- `ShortReportChart` takes `folded`. The room is then only as tall as the header of its collapsed chart, not 320px.
+
+### Changed
+
+- `THEMES` is the one list of themes for every app. An app's theme picker offers all of it and keeps no list of its own (`CONSUMER_AGENT_GUIDE.md` § *Theming*).
+
+### Fixed
+
+- `CashflowCompareCard`: a collapsed pair shows the last balance of its solid line, which the title names first. It showed the dashed line's balance before.
+- `AssemblyTree`: a long row name wraps in a narrow column. It pushed the last button of each row out of the card before. `NameButton` wraps for this, and `Button` takes `wraps`.
+
 ## 0.308.0 — 2026-12-24
 
 ### Added

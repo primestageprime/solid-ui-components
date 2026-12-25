@@ -1,1 +1,0 @@
-- `CashflowCompareCard`: a `pair` takes `range: "primary"`. The card then draws the primary's range under the shaded gap, and lists it in the hover card. Use it for a model beside what happened.
