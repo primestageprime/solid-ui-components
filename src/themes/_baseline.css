@@ -14,6 +14,19 @@
   box-sizing: border-box;
 }
 
+/* Paper is white and ink is black in every theme. PaperSheet prints with these. */
+:root {
+  --sui-paper: #fff;
+  --sui-paper-shade: #f4f5f7;
+  --sui-paper-shade-deep: #eceef1;
+  --sui-paper-ink: #111;
+  --sui-paper-ink-soft: #333;
+  --sui-paper-ink-faint: #555;
+  --sui-paper-accent: #0b4f6c;
+  --sui-paper-line: #c8ccd2;
+  --sui-paper-line-strong: #9aa1ab;
+}
+
 /* Body defaults */
 body {
   font-family: var(--sui-font-family);

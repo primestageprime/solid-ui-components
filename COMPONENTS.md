@@ -3488,3 +3488,39 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.
+
+## OpenedCombobox
+- **OpenedCombobox** — Composite (Depth 2). A Combobox that a button or a key opens: it takes the focus as soon as it is on the page. Draw it only while it is open.
+
+## StepTables
+- **StepTables** — Composite (Depth 2). One step whose answer is a table: `note`, `hint` and `warning`, each on its own line, then the tables, which fill the height that is left. `empty` stands in for all of it. Give the tables `fill`.
+- **PairedTables** (two tables from 1100px) and **WidePairedTables** (from 1600px, for a tree or many columns) — `rows` of two `sides`. With room, each side has its own table under its title; with less room, one table holds both and `table` gets `together`.
+
+## PaperSheet
+- **PaperSheet** — Primitive (Depth 1). The part of a page that goes on paper. No look on the screen; printing the window prints only the sheet, in ink on white, on all its pages. `PrintReport` composes it; use it directly only for another printable page.
+- **PaperBar** — what belongs to the screen only, such as buttons. **PaperWhole** — what no page break may cut.
+
+## PrintReport
+- **PrintReport** — Composite (Depth 2). A saved record: a `back` link and one `action`, `title` and `source`, then `figures`, a `chart` in a box of 340px, tables and a `note`. `status` stands in for the figures (loading, no such report). Printing the window prints only the report, in ink on white, on all its pages; the page needs no print rule. For a page that answers questions use `ReportPage`.
+- **PrintReportTable** — one table of the report under its `title`.
+
+## SummaryStep
+- **SummaryStep** — Composite (Depth 3). The last step of a flow: `metrics` (MetricCards), the buckets, and `leftOut`. `empty` stands in for the buckets.
+- **CardBucket** — a `title`, its `total` and its cards.
+- **AmountCard** — one line of a bucket: `amount` is `{ words, way }`, where `way` is `in`, `out` or `none`. A click calls `onOpen`.
+
+## HeadedStep
+- **HeadedStep** — Composite (Depth 2). A `title` with a `count` at the end, then its parts at one even distance, in one scroll. For a step that is one table use `StepTables`.
+- **CheckQuestions** — questions a person may leave open. The options are checkboxes, so an answer can be taken back.
+- **ApproveRow** — what stands (`facts`) and one button to approve it.
+
+## QueueStep
+- **QueueStep** — Composite (Depth 2). A `queue` (BucketQueue) on the left and what is open on the right. `note` stands over the queue.
+- **QueueGroupRow**, **QueuePaymentRow** — the rows of the queue.
+- **PaymentToPlace** — the open payment on a card, its `actions` and its `picker` (OpenedCombobox).
+- **QueueEntries** — all the payments of one entry, under its `title`.
+
+## ProjectionBench
+- **ProjectionBench** — Composite (Depth 2). `groups` at 240px, the open group, `payments` at 300px. Each scrolls on its own. As tall as the window under two bars, at least 480px.
+- **BenchColumn** — the parts of the open group, one under the other.
+- **AskLine** — a question on the page before a small step that can be done again: `ask`, `action`, Cancel.

@@ -1,8 +1,8 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 1066 exports in 292 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 1089 exports in 299 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 344 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 348 KB.
 
 - **AccountSection** - shows panel, field, money, button; does type, select, submit. `AccountSection`
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
@@ -65,7 +65,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **CodeBlock** - shows code; does view. `CodeBlock`
 - **CollapsiblePanel** - shows panel; does collapse, toggle. `CollapsiblePanel`
 - **ColumnChart** - How the parts of each category compare. `GroupedColumnChart`, `StackedColumnChart`
-- **Combobox** - Unified single- and multi-combobox built on `@kobalte/core/combobox`. `Combobox`
+- **Combobox** - Unified single- and multi-combobox built on `@kobalte/core/combobox`. `Combobox`, `OpenedCombobox`
 - **CompletionTimeline** - shows chart, bar, timeline; does hover, view. `CompletionTimeline`
 - **ConfiguredViews** - shows card, log, status; does view. `ConfiguredCard`, `ConfiguredDetail`, `ConfiguredLog`
 - **ConfirmListDialog** - shows dialog, list, text; does submit, dismiss. `ConfirmListDialog`
@@ -124,6 +124,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **GroupedChipPicker** - shows chip, count, tabs; does multi-select, toggle. `GroupedChipPicker`
 - **GroupedMutationSliders** - shows field, number, diff; does drag, edit. `GroupedMutationSliders`
 - **GroupedSelector** - shows list, header, count; does select, collapse. `GroupedSelector`
+- **HeadedStep** - shows header, text, field, button; does scroll, layout, select, click. `HeadedStep`, `ApproveRow`, `CheckQuestions`
 - **HeartbeatSparkline** - shows sparkline, progress; does view. `HeartbeatSparkline`
 - **Heatmap** - Grid of status-colored cells (full/partial/missing/empty) with row and column labels. `Heatmap`, `HeatmapMulti`
 - **HeatStack** - Vertical stack of items with status cells per key (earliest at bottom). `HeatStack`
@@ -180,6 +181,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **PairedMutationSliders** - shows field, number, diff; does drag, edit. `PairedMutationSliders`
 - **PairwiseMatrix** - shows grid, table, number, status; does view. `PairwiseMatrix`
 - **Panel** - Default color, subtle glow, clipped corners. `InfoPanel`, `AccentPanel`, `DangerPanel`, `WarningPanel`, `SuccessPanel`, `CompactPanel`, `DecoratedPanel`, `SimplePanel`, `FillSimplePanel`, `SpaciousPanel`
+- **PaperSheet** - shows panel; does layout. `PaperBar`, `PaperSheet`, `PaperWhole`
 - **ParticipantAvatar** - shows avatar, icon; does view. `AssigneeIcon`, `SmAvatar`, `MdAvatar`, `LgAvatar`
 - **ParticipantNameLabel** - shows text, avatar; does view. `ParticipantNameLabel`
 - **ParticipantTimeLabel** - shows date, duration, text; does view. `ParticipantTimeLabel`
@@ -194,6 +196,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **PopoverField** - shows field, date; does click, dismiss, pick. `PopoverField`, `DayOfMonthField`
 - **PopoverMenu** - shows menu, button; does click, dismiss. `PopoverMenu`, `RightPopoverMenu`, `RowPopoverMenu`, `SubHeaderMenu`
 - **PreviewGrid** - shows table, text; does view. `PreviewGrid`
+- **PrintReport** - shows header, chart, table; does scroll, layout. `PrintReport`, `PrintReportTable`
 - **ProductGrid** - shows grid, card, progress; does select, view. `ProductGrid`
 - **ProductGridCard** - shows card, progress, text; does select, click. `ProductGridCard`
 - **ProfitLossBar** - One figure's profit or loss as a bar on $0. `ProfitLossBarBase`, `ProfitLossBar`
@@ -201,7 +204,9 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ProgressCard** - Step-based progress indicator with icons and connectors. `ProgressCard`, `CacheProgressCard`
 - **ProgressCheck** - Three-state progress indicator: empty checkbox (0%), partial fill (1-99%), green check (100%). `ProgressCheck`, `LargeProgressCheck`
 - **ProgressFlags** - shows chart, progress, mark; does view, hover. `ProgressFlags`
+- **ProjectionBench** - the parts of the open group, one under the other. `BenchColumn`, `ProjectionBench`, `AskLine`
 - **ProportionBar** - The headline split of a total: a 16px bar and a legend naming every part (net worth by class, an owed class. `HeadlineProportionBar`, `CompactProportionBar`
+- **QueueStep** - shows list, panel, text, kbd, count, card, money; does layout, scroll, view, truncate. `QueueStep`, `QueueGroupRow`, `QueuePaymentRow`, `PaymentToPlace`, `QueueEntries`
 - **QuickFilter** - Generic search input that filters a list of items on any text inside them. `QuickFilter`
 - **RangeAmountGroup** - shows field, money, number; does edit, type. `RangeAmountGroup`, `NameAmountGroup`, `SchedulePickerGroup`
 - **RangedSparkline** - shows sparkline, text; does view, select. `RangedSparkline`
@@ -251,10 +256,12 @@ Pick the families a screen needs from this list. Then read only their props file
 - **StatHeadline** - shows number, money, text; does view. `StatHeadline`
 - **StatusLight** - Small status dot — for dense rows / inline indicators. `SmallStatusLight`, `MdStatusLight`
 - **StepChain** - shows text, list; does hover, view, layout. `StepChain`
+- **StepTables** - shows table, text; does layout. `StepTables`, `PairedTables`, `WidePairedTables`
 - **StepTimeline** - shows timeline, chart, progress; does hover, view. `StepTimeline`
 - **Strips** - The name of a line. `LabelStrip`, `AmountStrip`, `SmallAmountStrip`, `LargeAmountStrip`, `SeatsAmountStrip`, `HoursAmountStrip`, `CadenceStrip`, `RecurringCadenceStrip`, `MonthlyOrAnnualCadenceStrip`, `PayCadenceStrip`, `WindowStrip`, `StartWindowStrip`, `EndWindowStrip`, `HourlyWageAmountStrip`, `PayrollTaxStrip`, `SeatsPriceAmountStrip`, `UnitsAmountStrip`, `GrowthStrip`, `SimpleGrowthStrip`, `UnitsGrowthStrip`
 - **SubHeader** - shows header; does layout. `SubHeader`
 - **SubmitFieldRow** - shows field, button; does type, submit. `SubmitFieldRow`
+- **SummaryStep** - one line of a bucket: `amount` is `{ words, way }`, where `way` is `in`, `out` or `none`. `AmountCard`, `CardBucket`, `SummaryStep`
 - **Surface** - Shape variants. `CardSurface`, `FillCardSurface`, `CompactSurface`, `FlushCardSurface`, `TabPanelSurface`, `InteractiveCard`, `InfoSurface`, `TierSurface`, `WarningSurface`, `SuccessSurface`, `DangerSurface`, `ItemTintSurface`, `CompactCard`, `NoteCard`, `WideCard`, `SquareCard`, `FormulaBlock`, `ContentSurface`, `CenteredSurface`, `PopoverSurface`, `InboxPopoverSurface`, `NoticeBar`, `SplitCard`, `DialCardSurface`, `SelectableDialCardSurface`, `StripDialCardSurface`
 - **SvgMarks** - a stroked ring standing off the box. `BoxRing`, `EndLabels`, `GlyphBadge`, `HatchPattern`, `SegmentBar`
 - **SwimlaneChart** - Public re-export of the base `SwimlaneChart` Primitive above (`export { SwimlaneChart as SwimlaneChartStati. `SwimlaneChartStatic`, `LinearFlowSwimlaneChart`

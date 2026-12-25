@@ -3656,3 +3656,37 @@ th:has(.tf-th-center) .hud-table__header-content {
 .attention-ring-demo {
   padding: 24px;
 }
+
+/* StepTables showcase demo frame. */
+.step-tables-demo {
+  height: 180px;
+  padding: 16px;
+}
+
+/* PrintReport showcase demo frame. */
+.print-report-demo {
+  height: 480px;
+  padding: 16px;
+}
+
+/* SummaryStep showcase demo frame. */
+.summary-step-demo {
+  padding: 16px;
+}
+
+/* HeadedStep showcase demo frame. */
+.headed-step-demo {
+  height: 320px;
+  padding: 16px;
+}
+
+/* QueueStep showcase demo frame. */
+.queue-step-demo {
+  height: 480px;
+  padding: 16px;
+}
+
+/* ProjectionBench showcase demo frame. */
+.projection-bench-demo {
+  padding: 16px;
+}

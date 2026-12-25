@@ -25,7 +25,9 @@ describe("assertModifierClass", () => {
 
   it("warns when the emitted class has no CSS rule — the goose `gap=md` case", async () => {
     addSheet(".row--gap-xs { gap: 4px } .row--gap-sm { gap: 8px }");
-    const { assertModifierClass: fresh } = await import("./assertModifierClass");
+    const { assertModifierClass: fresh } = await import(
+      "./assertModifierClass"
+    );
     fresh("Row", "gap", "md", "row--gap-md");
     expect(warn).toHaveBeenCalledTimes(1);
     const msg = String(warn.mock.calls[0][0]);
@@ -39,14 +41,18 @@ describe("assertModifierClass", () => {
 
   it("stays silent when the class is defined", async () => {
     addSheet(".row--gap-sm { gap: 8px }");
-    const { assertModifierClass: fresh } = await import("./assertModifierClass");
+    const { assertModifierClass: fresh } = await import(
+      "./assertModifierClass"
+    );
     fresh("Row", "gap", "sm", "row--gap-sm");
     expect(warn).not.toHaveBeenCalled();
   });
 
   it("warns once per class, not once per render", async () => {
     addSheet(".stack--gap-xs { gap: 4px }");
-    const { assertModifierClass: fresh } = await import("./assertModifierClass");
+    const { assertModifierClass: fresh } = await import(
+      "./assertModifierClass"
+    );
     fresh("Stack", "gap", "lg", "stack--gap-lg");
     fresh("Stack", "gap", "lg", "stack--gap-lg");
     fresh("Stack", "gap", "lg", "stack--gap-lg");
@@ -57,7 +63,9 @@ describe("assertModifierClass", () => {
     // First render can beat the stylesheet. Treating "nothing loaded" as
     // "nothing defined" would report every modifier in the app as missing,
     // which is the fastest way to get a warning ignored forever.
-    const { assertModifierClass: fresh } = await import("./assertModifierClass");
+    const { assertModifierClass: fresh } = await import(
+      "./assertModifierClass"
+    );
     fresh("Row", "gap", "sm", "row--gap-sm");
     expect(warn).not.toHaveBeenCalled();
   });
@@ -67,7 +75,9 @@ describe("assertModifierClass", () => {
     // some stylesheets had loaded, so a class that plainly exists was reported
     // missing. A miss must re-collect before warning.
     addSheet(".unrelated { color: red }");
-    const { assertModifierClass: fresh } = await import("./assertModifierClass");
+    const { assertModifierClass: fresh } = await import(
+      "./assertModifierClass"
+    );
     fresh("Row", "gap", "sm", "row--gap-sm"); // caches a set without Layout.css
     expect(warn).toHaveBeenCalledTimes(1); // genuinely absent at this point
     addSheet(".row--gap-xs { gap: 4px }"); // stylesheet lands late
@@ -77,7 +87,9 @@ describe("assertModifierClass", () => {
 
   it("finds classes in compound and descendant selectors", async () => {
     addSheet(".panel .row--gap-sm:hover { gap: 8px }");
-    const { assertModifierClass: fresh } = await import("./assertModifierClass");
+    const { assertModifierClass: fresh } = await import(
+      "./assertModifierClass"
+    );
     fresh("Row", "gap", "sm", "row--gap-sm");
     expect(warn).not.toHaveBeenCalled();
   });

@@ -1,0 +1,1 @@
+- `PaperSheet`: a chart prints at the width of the paper. Before, its screen drawing was squeezed, and its axis text with it. Parts that measure themselves now also measure at a print.

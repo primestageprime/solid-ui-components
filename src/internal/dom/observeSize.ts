@@ -127,6 +127,26 @@ export function observeSize(
       : (setTimeout(flush, 0) as unknown as number);
   });
 
+  // A print waits for no frame, so what is measured a frame later prints with
+  // the size of the screen. No observer is dispatching here, so (2) does not
+  // apply. After the print the box is back at a size the observer has already
+  // reported, so it says nothing, and the same step measures again.
+  const measureNow = () => {
+    // The border box, as the observer reports it: a transform does not count.
+    const size =
+      el instanceof HTMLElement
+        ? { width: el.offsetWidth, height: el.offsetHeight }
+        : null;
+    if (!size || !delivered) return;
+    if (delivered.width === size.width && delivered.height === size.height)
+      return;
+    cancelFrame();
+    pending = size;
+    flush();
+  };
+  window.addEventListener("beforeprint", measureNow);
+  window.addEventListener("afterprint", measureNow);
+
   // The guard and the rAF coalescing above are on the single dispatch path, so
   // they apply whatever box is observed — `options` changes only WHEN the
   // observer fires, never how the write is scheduled.
@@ -135,6 +155,8 @@ export function observeSize(
   return () => {
     cancelFrame();
     pending = null;
+    window.removeEventListener("beforeprint", measureNow);
+    window.removeEventListener("afterprint", measureNow);
     observer.disconnect();
   };
 }
