@@ -1,1 +1,0 @@
-- `StackedRolePayRow`, `RolePayRow` and the group rows: the name and a long badge share the line, and each has a limit. The badge gives up its room first, down to about 7 letters (3 on a one-line row), with an ellipsis and its whole text in `title`. Then the name is cut. A badge of 8 letters or fewer stays whole.

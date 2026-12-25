@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.315.0 — 2026-12-25
+
+### Added
+
+- `ActionPill`: a pill for something that a person made and can still take back. A press goes to it, and its cross takes it back.
+
+### Changed
+
+- `StackedRolePayRow`, `RolePayRow` and the group rows: the name and a long badge share the line, and each has a limit. The badge gives up its room first, down to about 7 letters (3 on a one-line row), with an ellipsis and its whole text in `title`. Then the name is cut. A badge of 8 letters or fewer stays whole.
+- `RegionGrid` and `EarlyRegionGrid`: under 575px of its own width, a grid with an `aside` puts its regions in one column, and scrolls to the aside. `side` gets the full width there, not 3/5 of it. Wider grids, grids with no aside and `PanelRegionGrid` do not change.
+
 ## 0.314.0 — 2026-12-25
 
 ### Added

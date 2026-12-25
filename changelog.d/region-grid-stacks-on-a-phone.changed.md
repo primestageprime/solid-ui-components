@@ -1,1 +1,0 @@
-- `RegionGrid` and `EarlyRegionGrid`: under 575px of its own width, a grid with an `aside` puts its regions in one column, and scrolls to the aside. `side` gets the full width there, not 3/5 of it. Wider grids, grids with no aside and `PanelRegionGrid` do not change.
