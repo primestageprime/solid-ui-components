@@ -38,7 +38,7 @@ const DescriptionText = createText({
 const AsksText = createText({
   variant: "sublabel",
   as: "div",
-  style: { "margin-top": "auto", "text-align": "center" },
+  style: { "margin-top": "auto" },
 });
 
 /** Cards side by side that wrap. */
