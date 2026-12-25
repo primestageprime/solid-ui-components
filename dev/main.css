@@ -3685,3 +3685,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 480px;
   padding: 16px;
 }
+
+/* ProjectionBench showcase demo frame. */
+.projection-bench-demo {
+  padding: 16px;
+}

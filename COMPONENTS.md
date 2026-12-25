@@ -3519,3 +3519,8 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 - **QueueGroupRow**, **QueuePaymentRow** — the rows of the queue.
 - **PaymentToPlace** — the open payment on a card, its `actions` and its `picker` (OpenedCombobox).
 - **QueueEntries** — all the payments of one entry, under its `title`.
+
+## ProjectionBench
+- **ProjectionBench** — Composite (Depth 2). `groups` at 240px, the open group, `payments` at 300px. Each scrolls on its own. As tall as the window under two bars, at least 480px.
+- **BenchColumn** — the parts of the open group, one under the other.
+- **AskLine** — a question on the page before a small step that can be done again: `ask`, `action`, Cancel.
