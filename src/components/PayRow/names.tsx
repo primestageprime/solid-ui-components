@@ -7,7 +7,6 @@ import { type Component, type JSX, Show, onMount } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { SmStatusBadge } from "../Badge";
 import {
-  PressableLabelButton,
   RoundDisclosureButton,
   RowNameButton,
   SmallGhostButton,
@@ -16,7 +15,7 @@ import { Icon } from "../Icon";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { RowNameLabel, StruckRowNameLabel } from "../Text";
 import type { PayRowProps } from "./PayRow";
-import { nameStyleOf, GroupNameColumn, NameColumn, BadgedNameEditorSlot, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameLine, StackedNameSlot, StackedNames } from "./columns";
+import { BadgeText, FITTED_BADGE, NameBadgeSlot, nameBadgeStyleOf, nameStyleOf, GroupNameColumn, NameColumn, BadgedNameEditorSlot, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameLine, StackedNameSlot, StackedNames } from "./columns";
 import { StackedDelta } from "./amounts";
 import { bindGrip } from "./createRoleLift";
 import { RowPeople } from "./RowPeople";
@@ -60,8 +59,16 @@ export const RowMenu: Component<
   </Show>
 );
 
-const NameBadge: Component<Pick<PayRowProps, "badge">> = (p) => (
-  <Show when={p.badge}>{(b) => <SmStatusBadge label={b()} />}</Show>
+const NameBadge: Component<Pick<PayRowProps, "badge" | "layout">> = (p) => (
+  <Show when={p.badge}>
+    {(b) => (
+      <NameBadgeSlot data-name-badge="" style={nameBadgeStyleOf(b(), p.layout)}>
+        <SmStatusBadge title={b()} style={FITTED_BADGE}>
+          <BadgeText>{b()}</BadgeText>
+        </SmStatusBadge>
+      </NameBadgeSlot>
+    )}
+  </Show>
 );
 
 const openLabel = (p: Pick<PayRowProps, "expanded" | "name">): string =>
@@ -81,13 +88,13 @@ export const LineName: Component<NameProps> = (p) => (
                 when={p.onRename !== undefined && !p.struck}
                 fallback={<RowNameLabel title={p.name}>{p.name}</RowNameLabel>}
               >
-                <PressableLabelButton
+                <RowNameButton
                   aria-label={`Rename ${p.name}`}
                   title={p.name}
                   onClick={() => p.onRename?.()}
                 >
                   <RowNameLabel>{p.name}</RowNameLabel>
-                </PressableLabelButton>
+                </RowNameButton>
               </Show>
             }
           >
@@ -171,7 +178,7 @@ export const StackedName: Component<NameProps> = (p) => {
             <Dynamic component={p.badge ? BadgedNameEditorSlot : NameEditorSlot}>{editor()}</Dynamic>
           )}
         </Show>
-        <NameBadge badge={p.badge} />
+        <NameBadge badge={p.badge} layout="stacked" />
         <StackedDelta delta={p.delta} />
       </StackedNameLine>
       <RowPeople people={p.people ?? []} heads={p.heads} />
