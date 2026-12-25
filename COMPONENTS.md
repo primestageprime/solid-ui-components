@@ -3456,3 +3456,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## ScenarioOutcomeRow
 - **ScenarioOutcomeRow** — Composite (Depth 3). Where one scenario ends up, to read and not to pick: `scenario` (`{ name, color }`), `facts` (`{ before, figure, after }`), an optional `verdict`, and `balances` as a small line with the `floor` and the `goal`. `GoalLine` over the rows says what they are held against. To pick forecasts to compare, use `OutcomeCards`.
+
+## Compact pickers and group widths
+- **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
+- **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.
