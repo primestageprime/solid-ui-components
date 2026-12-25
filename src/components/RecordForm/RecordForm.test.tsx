@@ -74,6 +74,20 @@ it("keeps the fields mounted while the state and the badges change", () => {
   expect(container.querySelector("[data-amount]")).toBe(field);
 });
 
+it("builds the side block once", () => {
+  const build = vi.fn();
+  const Side = () => {
+    build();
+    return <p>side</p>;
+  };
+  render(() => (
+    <RecordForm name="Rent" side={<Side />}>
+      fields
+    </RecordForm>
+  ));
+  expect(build).toHaveBeenCalledTimes(1);
+});
+
 it("CodeNote says why, then shows the code as written", () => {
   const code = '{\n  "a": 1\n}';
   const { container } = render(() => (

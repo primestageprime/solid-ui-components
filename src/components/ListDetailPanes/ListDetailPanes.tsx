@@ -11,7 +11,7 @@
 // For a list, a centre and a third panel use ListDetailThreePanel. For a chart
 // over the panes use RegionGrid.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, type JSX, Show, children } from "solid-js";
 import { GrowFillBox, createBox, createRow, createStack } from "../Layout";
 
 const PaneColumn = createStack({
@@ -55,17 +55,21 @@ export interface ListDetailPanesProps {
   detail: JSX.Element;
 }
 
-export const ListDetailPanes: Component<ListDetailPanesProps> = (props) => (
-  <PaneColumn>
-    {props.notices}
-    <PanesRow>
-      <ListColumn>
-        <GrowFillBox>{props.list}</GrowFillBox>
-        <Show when={props.note}>
-          <NoteBox>{props.note}</NoteBox>
-        </Show>
-      </ListColumn>
-      <DetailBox>{props.detail}</DetailBox>
-    </PanesRow>
-  </PaneColumn>
-);
+export const ListDetailPanes: Component<ListDetailPanesProps> = (props) => {
+  // Resolved once: each read of a JSX prop builds it again.
+  const note = children(() => props.note);
+  return (
+    <PaneColumn>
+      {props.notices}
+      <PanesRow>
+        <ListColumn>
+          <GrowFillBox>{props.list}</GrowFillBox>
+          <Show when={note()}>
+            <NoteBox>{note()}</NoteBox>
+          </Show>
+        </ListColumn>
+        <DetailBox>{props.detail}</DetailBox>
+      </PanesRow>
+    </PaneColumn>
+  );
+};
