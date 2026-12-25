@@ -57,8 +57,21 @@
   text-align: left;
   letter-spacing: 0;
 }
+/* The page does not grow. The lines that its cards add (0 to 3) come out of the
+   gaps between its blocks: 3 px of each of the 6 gaps for one line of 17 px. */
 .sui-letter .sui-letter__page--cards {
-  gap: 14px;
+  --added-by-figures: 0;
+  --added-by-low: 0;
+  gap: calc(14px - 3px * (var(--added-by-figures) + var(--added-by-low)));
+}
+.sui-letter .sui-letter__page--cards:has(.sui-letter__card--plus-1) {
+  --added-by-figures: 1;
+}
+.sui-letter .sui-letter__page--cards:has(.sui-letter__card--plus-2) {
+  --added-by-figures: 2;
+}
+.sui-letter .sui-letter__page--cards:has(.sui-letter__low--plus-1) {
+  --added-by-low: 1;
 }
 .sui-letter .sui-letter__page--tables {
   gap: 18px;
@@ -67,6 +80,10 @@
 .sui-letter .sui-letter__card *,
 .sui-letter .sui-letter__foot * {
   white-space: nowrap;
+}
+
+.sui-letter .sui-letter__card .sui-letter__wrap {
+  white-space: normal;
 }
 
 /* Head and foot */
@@ -206,6 +223,9 @@
 .sui-letter .sui-letter__figure--longer {
   font-size: 17px;
 }
+.sui-letter .sui-letter__figure--longest {
+  font-size: 13px;
+}
 .sui-letter .sui-letter__reading {
   display: flex;
   align-items: center;
@@ -274,7 +294,6 @@
 .sui-letter .sui-letter__axis {
   display: flex;
   justify-content: space-between;
-  width: 364px;
   padding-left: 4px;
   color: var(--sui-letter-soft);
 }
@@ -328,6 +347,21 @@
 .sui-letter .sui-letter__mix--tight .sui-letter__ring-total {
   font-size: 14px;
   line-height: 17px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--12 {
+  font-size: 12px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--11 {
+  font-size: 11px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--10 {
+  font-size: 10px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--9 {
+  font-size: 9px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--8 {
+  font-size: 8px;
 }
 .sui-letter .sui-letter__mix--tight .sui-letter__legend {
   row-gap: 0;

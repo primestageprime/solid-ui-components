@@ -9,10 +9,10 @@
 // both of them, so the page still holds them.
 // ============================================
 import { type Component, For, Show, createMemo } from "solid-js";
-import { filter, map } from "../../fn";
+import { filter, find, map } from "../../fn";
 import { LetterPairRow, LetterSection } from "./LetterPages";
-import { cutTo } from "./cutTo";
-import { RING, ringArcs } from "./geometry";
+import { RING, ringArcs, ringRoom } from "./geometry";
+import { cutToWidth, textWidth } from "./textWidth";
 
 export interface LetterMixSlice {
   readonly label: string;
@@ -50,18 +50,43 @@ const COLORS = 9;
 const inkOf = (side: Side, slice: LetterMixSlice, at: number): string =>
   slice.rest ? "rest" : `${side}-${(at % COLORS) + 1}`;
 
+/** How wide a ring is drawn, in px. */
+const ringOf = (tight: boolean): number => (tight ? 108 : 128);
+
 const LINES_AT_EASE = 8;
 const linesOf = (mix: LetterMix): number =>
   mix.slices.length +
   filter((s: LetterMixSlice) => s.detail !== undefined, mix.slices).length;
 
+/** The legend's room for a name and its amount together, in px. */
+const LEGEND_ROOM = 240;
+
+/** The room that the widest amount of a mix leaves for a name. */
+const nameRoomOf = (mix: LetterMix): number =>
+  LEGEND_ROOM -
+  Math.max(
+    0,
+    ...map((s: LetterMixSlice) => textWidth(s.amount, 12), mix.slices),
+  );
+
+/** Smaller steps of type for a total that is wider than the ring's hole. */
+const TOTAL_STEPS = [12, 11, 10, 9, 8] as const;
+const totalStep = (total: string, tight: boolean): string => {
+  const fits = (size: number) =>
+    textWidth(total, size, "figures") <= ringRoom(ringOf(tight), size);
+  return fits(tight ? 14 : 15)
+    ? ""
+    : `sui-letter__ring-total--${find(fits, TOTAL_STEPS) ?? 8}`;
+};
+
 const LegendLine: Component<{
   readonly slice: LetterMixSlice;
   readonly ink: string;
+  readonly room: number;
 }> = (props) => (
   <>
     <div class="sui-letter__swatch" data-ink={props.ink} />
-    <div>{cutTo(props.slice.label, props.slice.detail ? 26 : 30)}</div>
+    <div>{cutToWidth(props.slice.label, props.room, 12)}</div>
     <div class="sui-letter__number">{props.slice.amount}</div>
     <div class="sui-letter__number sui-letter__soft">{props.slice.share}</div>
     <Show when={props.slice.detail}>
@@ -83,7 +108,8 @@ const MixCard: Component<{
   const arcs = createMemo(() =>
     ringArcs(map((s: LetterMixSlice) => s.value, props.mix.slices)),
   );
-  const ring = () => (props.tight ? 108 : 128);
+  const ring = () => ringOf(props.tight);
+  const nameRoom = createMemo(() => nameRoomOf(props.mix));
   const ink = (at: number) => {
     const slice = props.mix.slices[at];
     return slice === undefined ? "rest" : inkOf(props.side, slice, at);
@@ -117,13 +143,20 @@ const MixCard: Component<{
             </For>
           </svg>
           <div class="sui-letter__ring-words">
-            <div class="sui-letter__ring-total">{props.mix.total}</div>
+            <div
+              class={`sui-letter__ring-total ${totalStep(props.mix.total, props.tight)}`.trimEnd()}
+              data-letter="ring-total"
+            >
+              {props.mix.total}
+            </div>
             <div class="sui-letter__soft">{props.mix.unit}</div>
           </div>
         </div>
         <div class="sui-letter__legend" data-letter={`legend-${props.side}`}>
           <For each={props.mix.slices}>
-            {(slice, at) => <LegendLine slice={slice} ink={ink(at())} />}
+            {(slice, at) => (
+              <LegendLine slice={slice} ink={ink(at())} room={nameRoom()} />
+            )}
           </For>
         </div>
         <div class="sui-letter__mix-note">{props.mix.note}</div>
