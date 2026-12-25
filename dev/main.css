@@ -3614,3 +3614,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .captioned-field-demo {
   padding: 16px;
 }
+
+/* ChipChoice showcase demo frame — scaffolded by npm run new:component. */
+.chip-choice-demo {
+  padding: 16px;
+}
