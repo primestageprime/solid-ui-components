@@ -495,3 +495,4 @@ export * from "./components/CaptionedField";
 export * from "./components/ChipChoice";
 export * from "./components/RecordForm";
 export * from "./components/ListDetailPanes";
+export * from "./components/EntryRow";
