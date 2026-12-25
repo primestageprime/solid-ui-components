@@ -3476,6 +3476,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## TrendList
 - **TrendList** — Composite (Depth 3). One thing in several scenarios: `rows` (`{ id, name, baseline, values, figure, total }`), each a small line from zero, all on the one `yDomain`. A row with no values says `absent`. For a scenario against its goal use `ScenarioOutcomeRow`.
 
+## DescribedChoiceCard
+- **DescribedChoiceCard** — Composite (Depth 2). One of a few kinds of thing to make: `name`, `description` (four lines), `asks` (what it will ask for) and `onPick`. `DescribedChoiceFlow` sets the cards side by side. For things to put in and take out use `ChoiceStacks`.
+
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.

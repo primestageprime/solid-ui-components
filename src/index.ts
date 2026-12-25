@@ -497,3 +497,4 @@ export * from "./components/RecordForm";
 export * from "./components/ListDetailPanes";
 export * from "./components/EntryRow";
 export * from "./components/TrendList";
+export * from "./components/DescribedChoiceCard";

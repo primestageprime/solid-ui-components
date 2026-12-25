@@ -3641,3 +3641,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .trend-list-demo {
   padding: 16px;
 }
+
+/* DescribedChoiceCard showcase demo frame — scaffolded by npm run new:component. */
+.described-choice-card-demo {
+  padding: 16px;
+}
