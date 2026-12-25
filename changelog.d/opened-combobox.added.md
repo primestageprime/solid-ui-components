@@ -1,0 +1,1 @@
+- `OpenedCombobox`: a Combobox that a button or a key opens; it takes the focus at once.

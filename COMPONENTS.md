@@ -3488,3 +3488,6 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.
+
+## OpenedCombobox
+- **OpenedCombobox** — Composite (Depth 2). A Combobox that a button or a key opens: it takes the focus as soon as it is on the page. Draw it only while it is open.
