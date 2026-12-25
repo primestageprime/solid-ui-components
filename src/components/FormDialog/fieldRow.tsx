@@ -26,6 +26,7 @@ import { DatePicker } from "../DatePicker";
 import { NameInput } from "../Inputs";
 import { Column, NarrowStack, SettingsStack, TightStack } from "../Layout";
 import { Picker } from "../Picker";
+import { RangeAmountGroup } from "../RangeAmountGroup";
 import { TextUnits } from "../Text";
 import { ThemedNumberInput } from "../ThemedNumberInput";
 import { FittingChoice } from "./fittingChoice";
@@ -34,8 +35,10 @@ import {
   type DateFormField,
   type FigureFormField,
   type FormField,
+  type MoneyRangeFormField,
   type PickFormField,
   type RawValue,
+  rangeEnds,
   type SeveralFormField,
   type TextFormField,
   tickedOf,
@@ -83,11 +86,21 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
    *  is an error in words: a figure that changes by itself is not what was typed. */
   const floor = (field: FigureFormField) => ((field.min ?? -1) >= 0 ? 0 : undefined);
 
+  const namesItself = () => props.field.kind === "several" || props.field.kind === "moneyRange";
+  const group = () => ({
+    role: "group" as const,
+    "aria-labelledby": labelId,
+    "aria-describedby": props.problem === undefined ? hintId : problemId,
+  });
+
   createEffect(() => {
     const el = slot();
-    // Ticks name themselves, and the box around them is the group.
-    if (el === undefined || props.field.kind === "several") return;
+    if (el === undefined) return;
     const wrong = props.problem !== undefined;
+    if (props.field.kind === "moneyRange")
+      for (const end of fieldsIn(el)) end.setAttribute("aria-invalid", String(wrong));
+    // Ticks and the ends of a range name themselves, in a group.
+    if (namesItself()) return;
     const names = { label: props.field.label, labelId };
     const named = nameField(el, {
       ...names,
@@ -110,7 +123,11 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
         props.onLeave();
       }}
     >
-      <FieldLabelText id={labelId} for={labelFor()}>
+      <FieldLabelText
+        id={labelId}
+        for={labelFor()}
+        class={props.field.kind === "moneyRange" ? "sui-sr-only" : undefined}
+      >
         {props.field.label}
       </FieldLabelText>
       <TightStack>
@@ -148,6 +165,33 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 />
               )}
             </Match>
+            <Match when={as<MoneyRangeFormField>(props.field, "moneyRange")}>
+              {(_) => {
+                const ends = () => rangeEnds(props.raw);
+                const dollars = (cents: number | undefined) =>
+                  cents === undefined ? undefined : cents / 100;
+                const cents = (typed: number | undefined) =>
+                  typed === undefined ? undefined : centsOf(typed);
+                return (
+                  <RangeAmountGroup {...group()}>
+                    <CurrencyInputByScale
+                      name={`${labelId}-min`}
+                      label="Min"
+                      readOnly={props.readOnly}
+                      value={() => dollars(ends()[0])}
+                      onChange={(typed) => props.onEdit([cents(typed), ends()[1]])}
+                    />
+                    <CurrencyInputByScale
+                      name={`${labelId}-max`}
+                      label="Max"
+                      readOnly={props.readOnly}
+                      value={() => dollars(ends()[1])}
+                      onChange={(typed) => props.onEdit([ends()[0], cents(typed)])}
+                    />
+                  </RangeAmountGroup>
+                );
+              }}
+            </Match>
             <Match when={as<FigureFormField>(props.field, "whole", "percent")}>
               {(field) => (
                 <ThemedNumberInput
@@ -179,9 +223,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 const ticked = () => tickedOf(field(), props.raw);
                 return (
                   <SettingsStack
-                    role="group"
-                    aria-labelledby={labelId}
-                    aria-describedby={props.problem === undefined ? hintId : problemId}
+                    {...group()}
                   >
                     <For each={field().options}>
                       {(option) => (
