@@ -99,6 +99,24 @@ describe("RolePayRow badge", () => {
     const text = container.textContent ?? "";
     expect(text.indexOf("New")).toBeGreaterThan(text.indexOf("Apprentice"));
   });
+
+  const slotOf = (badge: string) => {
+    const { container } = render(() => (
+      <StackedRolePayRow name="CEO" badge={badge} value={40_000} range={[35_000, 45_000]} format={k} amount="$40k" heads={1} />
+    ));
+    return container.querySelector<HTMLElement>("[data-name-badge]")!;
+  };
+
+  it("cuts a long badge before the name, but not to nothing, and says all of it on hover", () => {
+    const slot = slotOf("Maximiliana Featherstonehaugh");
+    expect(Number(slot.style.flexShrink)).toBeGreaterThan(1_000);
+    expect(parseFloat(slot.style.minWidth)).toBeGreaterThan(0);
+    expect(slot.firstElementChild?.getAttribute("title")).toBe("Maximiliana Featherstonehaugh");
+  });
+
+  it("keeps a short badge whole", () => {
+    expect(["New", "Selected"].map((b) => slotOf(b).style.flexShrink)).toEqual(["0", "0"]);
+  });
 });
 
 describe("StackedRolePayRow", () => {

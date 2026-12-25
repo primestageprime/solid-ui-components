@@ -150,6 +150,23 @@ export const StackedNames = createStack({ style: { flex: "1 1 0", "min-width": "
 export const StackedNameLine = createRow({ align: "center", gap: "xs", style: { "min-width": "0" } });
 /** The name inside it: its own width, ellipsised when there is less room. */
 export const StackedNameSlot = createBox({ style: { flex: "0 1 auto", "min-width": "0", overflow: "hidden" } });
+/** A badge of at most this many letters ("New", "Selected") is always whole. */
+const WHOLE_BADGE = 8;
+/** The least room of a longer one. A one-line row's name column is 120px, ⋯ included. */
+const BADGE_MIN = { line: "42px", stacked: "68px" } as const;
+/** THE NAME AND A LONG BADGE SHARE ONE LINE, AND BOTH HAVE A LIMIT (Adlai,
+ *  2026-12-25: "there probably should be a limit to both"). The badge gives up
+ *  its room first, down to about 7 of its letters (3 on a one-line row). Only then the name is cut.
+ *  So "CEO" stays whole beside a long badge, and a very long name still leaves
+ *  a part of the badge. */
+export const nameBadgeStyleOf = (label: string, layout?: "line" | "stacked"): JSX.CSSProperties =>
+  label.length <= WHOLE_BADGE
+    ? { flex: "none" }
+    : { flex: "0 1000000 auto", "min-width": BADGE_MIN[layout ?? "line"], overflow: "hidden" };
+export const NameBadgeSlot = createRow({ align: "center" });
+/** The badge in that slot, and its text: cut with an ellipsis. */
+export const FITTED_BADGE: JSX.CSSProperties = { "max-width": "100%", "box-sizing": "border-box" };
+export const BadgeText = createBox({ style: { "min-width": "0", overflow: "hidden", "text-overflow": "ellipsis" } });
 /** The name's editor inside it: all the room there is. */
 export const NameEditorSlot = createBox({ style: { flex: "1 1 0", "min-width": "0" } });
 /** The same when a badge follows: only the editor's own width, so the badge

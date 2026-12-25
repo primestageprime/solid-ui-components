@@ -13,5 +13,5 @@
 // When the part's page is settled (`prototypes/page-kit/settled.ts`), one
 // commit moves it to `src/components/` and exports it from the root barrel.
 // ============================================
-// Empty: LinkedRule moved to src/components/ when Timeline was settled.
+// Empty: ActionPill moved to src/components/ when its page was settled.
 export {};

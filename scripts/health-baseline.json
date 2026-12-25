@@ -17,8 +17,8 @@
   "catalogSummaryGaps": 0,
   "untaggedComponents": 0,
   "unknownTags": 0,
-  "compositesWithIntrinsicHtml": 45,
-  "compositesWithOwnCss": 38,
+  "compositesWithIntrinsicHtml": 46,
+  "compositesWithOwnCss": 39,
   "_raises": {
     "inlineStyleSrc": {
       "from": 73,
@@ -36,14 +36,19 @@
       "reason": "payroll-dial-strip bench: the panel height is a user choice (384/520/700 buttons), manifested as measured"
     },
     "compositesWithIntrinsicHtml": {
-      "from": 44,
-      "to": 45,
-      "reason": "873c8e1d (#358) changed Dropdown from Atomic (Depth 1) to Composite (Depth 2) by composing Tooltip. Its 8 spans, 6 divs and 2 buttons are PRE-EXISTING markup that the depth change brought into the intrinsic rule's scope — no raw element was added. This PR touches no src/ file, so the rise is main's. Dropdown's raw markup is real adherence debt and needs its own refactor."
+      "from": 45,
+      "to": 46,
+      "reason": "ActionPill is two buttons in one outline, and no Primitive or Atomic draws that. TagPill, its sibling with nothing to press, has the same exception."
     },
     "componentsNeverRendered": {
       "from": 15,
       "to": 17,
       "reason": "LinkedRule's two modules are mounted by LinkedRule.test.tsx through createLinkedRule's bound Rule and Facts; the scanner only sees PascalCase exports"
+    },
+    "compositesWithOwnCss": {
+      "from": 38,
+      "to": 39,
+      "reason": "ActionPill is two buttons in one outline, and no Primitive or Atomic draws that. TagPill, its sibling with nothing to press, has the same exception."
     }
   }
 }

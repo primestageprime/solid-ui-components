@@ -1,12 +1,13 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 1139 exports in 308 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 1140 exports in 309 families. Each line gives the family, what it is for, and its exports.
 
 Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 372 KB.
 
 - **AccountSection** - shows panel, field, money, button; does type, select, submit. `AccountSection`
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
 - **ActionListItem** - shows card, status, button; does select, hotkey. `ActionListItem`
+- **ActionPill** - shows chip; does click, dismiss. `ActionPill`
 - **ActionRow** - Default-tone action row. `PlainActionRow`, `DangerActionRow`, `AccentActionRow`
 - **ActualForecastChart** - **Deprecated: use `CashflowCompareCard`**, with what happened and the forecast as a pair of lines; the fore. `ActualForecastChart`
 - **Alarm** - pure SVG renderer of translucent red rectangles, one per pre-computed `Range`. `AlarmBands`, `AlarmHotZones`, `AlarmStripeDefs`, `AlarmOverlay`
