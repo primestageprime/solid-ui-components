@@ -3679,3 +3679,9 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 320px;
   padding: 16px;
 }
+
+/* QueueStep showcase demo frame. */
+.queue-step-demo {
+  height: 480px;
+  padding: 16px;
+}

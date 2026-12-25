@@ -3513,3 +3513,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 - **HeadedStep** — Composite (Depth 2). A `title` with a `count` at the end, then its parts at one even distance, in one scroll. For a step that is one table use `StepTables`.
 - **CheckQuestions** — questions a person may leave open. The options are checkboxes, so an answer can be taken back.
 - **ApproveRow** — what stands (`facts`) and one button to approve it.
+
+## QueueStep
+- **QueueStep** — Composite (Depth 2). A `queue` (BucketQueue) on the left and what is open on the right. `note` stands over the queue.
+- **QueueGroupRow**, **QueuePaymentRow** — the rows of the queue.
+- **PaymentToPlace** — the open payment on a card, its `actions` and its `picker` (OpenedCombobox).
+- **QueueEntries** — all the payments of one entry, under its `title`.
