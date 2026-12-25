@@ -3470,6 +3470,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## ListDetailPanes
 - **ListDetailPanes** — Composite (Depth 2). A 320px `list` and the `detail` it opens. It fills its height and does not scroll; the list and the detail each scroll inside. `note` stays under the list, `notices` over both. With a chart use `RegionGrid`, with a third panel `ListDetailThreePanel`.
 
+## EntryRow
+- **EntryRow** — Composite (Depth 2). One entry of a list that opens in a pane, for inside a `GroupedBucketQueue`: `kind` (`{ label, variant }`), `name`, `end` (a badge or a figure), `EntryLine`s, a `summary` and an `ask`. An `EntryLine` with `onOpen` opens something of its own, and its click does not reach the row. With a progress bar use `RowCard`, as a card `EntityCard`.
+
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.

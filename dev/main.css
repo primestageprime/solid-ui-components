@@ -3630,3 +3630,9 @@ th:has(.tf-th-center) .hud-table__header-content {
   height: 320px;
   padding: 16px;
 }
+
+/* EntryRow showcase demo frame — scaffolded by npm run new:component. */
+.entry-row-demo {
+  width: 320px;
+  padding: 16px;
+}
