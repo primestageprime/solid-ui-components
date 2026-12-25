@@ -43,6 +43,17 @@
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
+/* A name with a mark after it (a pencil): the name gives way, the mark stays. */
+.sui-editable-title__text--marked {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sui-editable-title__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 /* Fitted editor: a hidden replica of the draft text sizes the grid cell, so the
    input is exactly as wide as its content (same font, live per keystroke).
    Size the title's font on the HOST (.sui-editable-title), never on __input or

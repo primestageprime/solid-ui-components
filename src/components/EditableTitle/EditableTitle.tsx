@@ -21,6 +21,7 @@
 // ============================================
 import {
   type Component,
+  type JSX,
   Show,
   createEffect,
   createSignal,
@@ -70,6 +71,10 @@ export interface EditableTitleProps {
    *  2026-09-24); a list-row title keeps the default text-only target so the
    *  rest of the row stays free for drag. Default false. */
   fill?: boolean;
+  /** Drawn after the name and part of its click target: a pencil that says the
+   *  name can be changed (RecordForm). It keeps its size when a long name is
+   *  cut. Hidden while editing. Absent by default. */
+  mark?: JSX.Element;
 }
 
 /** How long a committed name is shown while the parent has not taken it. */
@@ -167,7 +172,12 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
                 cancelled = false;
               }}
               onKeyDown={(e) => {
-                if (e.key === "Enter") commit(e.currentTarget.value);
+                if (e.key === "Enter") {
+                  // The key is used here. A page whose Enter saves the form
+                  // reads `defaultPrevented` and leaves this one alone.
+                  e.preventDefault();
+                  commit(e.currentTarget.value);
+                }
                 if (e.key === "Escape") {
                   cancelled = true;
                   e.currentTarget.blur();
@@ -183,12 +193,19 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
           fallback={
             <button
               type="button"
-              class="sui-editable-title__text"
+              class={
+                props.mark
+                  ? "sui-editable-title__text sui-editable-title__text--marked"
+                  : "sui-editable-title__text"
+              }
               disabled={!props.onChange}
               aria-label={`Rename ${shown()}`}
               onClick={startEdit}
             >
-              {shown()}
+              <Show when={props.mark} fallback={shown()}>
+                <span class="sui-editable-title__name">{shown()}</span>
+                {props.mark}
+              </Show>
             </button>
           }
         >

@@ -30,6 +30,27 @@ describe("EditableTitle", () => {
     expect(onChange).toHaveBeenCalledWith("world");
   });
 
+  it("uses up the Enter that commits, so a page's Enter does not act as well", () => {
+    const { getByText, container } = render(() => (
+      <EditableTitle title="hello" onChange={vi.fn()} />
+    ));
+    fireEvent.click(getByText("hello"));
+    // fireEvent answers false when the handler prevented the default.
+    expect(
+      fireEvent.keyDown(container.querySelector("input")!, { key: "Enter" }),
+    ).toBe(false);
+  });
+
+  it("a mark sits in the click target, and the name is still the whole label", () => {
+    const { getByRole, container } = render(() => (
+      <EditableTitle title="hello" onChange={vi.fn()} mark={<i data-mark />} />
+    ));
+    const button = getByRole("button", { name: "Rename hello" });
+    expect(button.querySelector("[data-mark]")).not.toBeNull();
+    fireEvent.click(container.querySelector("[data-mark]")!);
+    expect(container.querySelector("input")!.value).toBe("hello");
+  });
+
   it("autoEdit opens the editor on mount; an inert title never does", () => {
     const onChange = vi.fn();
     const live = render(() => (
