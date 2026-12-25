@@ -15,7 +15,8 @@ import { BpLayouts } from "../page-kit/sizes";
 import { HorizonRange, HorizonDropdown, RangeShort, DetailComposed, ItemsComposed } from "./compositions";
 import { loadGreyTheme } from "../page-kit/greyTheme";
 import { syncAddress } from "./timelineStore";
-import { STATES, type StateName, setState, stateName } from "./sample";
+import { STATES, type StateName, page, setState, stateName } from "./sample";
+import { TimelinePage } from "timeline-page/timelinePage";
 
 // The live options in the modal render on M3 from a grey seed.
 loadGreyTheme();
@@ -200,4 +201,19 @@ const Page = () => (
   </BpViewport>
 );
 
-render(() => { syncAddress(); return <Page />; }, document.getElementById("root")!);
+/** `?view=app`: the app's whole page file (thorcasting-ui timelinePage.tsx)
+ *  under the header, on the same sample states, to compare with the settled
+ *  composition above before the app's staging (workflow step 8). */
+const AppPage = () => (
+  <BpViewport states={{ names: STATES, now: stateName, pick: (n) => setState(n as StateName) }}>
+    <div class="bp-page">
+      <ForecastingHeader page="#timeline" />
+      <div style={{ flex: "1 1 auto", "min-height": "0", display: "flex", "flex-direction": "column", background: "var(--sui-surface)", color: "var(--sui-on-surface)", "font-family": "var(--sui-font-family, system-ui, sans-serif)" }}>
+        <TimelinePage {...page()} />
+      </div>
+    </div>
+  </BpViewport>
+);
+const appView = new URLSearchParams(location.search).get("view") === "app";
+
+render(() => { syncAddress(); return appView ? <AppPage /> : <Page />; }, document.getElementById("root")!);
