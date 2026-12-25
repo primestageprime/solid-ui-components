@@ -61,6 +61,22 @@
     "side aside";
 }
 
+/* stacked (a phone): one column. main and side keep their narrow heights and
+   fill the grid; the aside is under them, and the grid scrolls to it. */
+.sui-region-grid[data-stacked][data-arrangement="narrow"] {
+  --sui-region-stack-room: calc(100% - var(--sui-space-2));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows:
+    calc(var(--sui-region-stack-room) * 0.55)
+    calc(var(--sui-region-stack-room) * 0.45)
+    calc(var(--sui-region-stack-room) * 0.45);
+  grid-template-areas:
+    "main"
+    "side"
+    "aside";
+  overflow-y: auto;
+}
+
 /* two regions (no aside): side takes the full height; narrow puts it under main */
 .sui-region-grid[data-aside="none"][data-arrangement="wide"],
 .sui-region-grid[data-aside="none"][data-arrangement="medium"] {
