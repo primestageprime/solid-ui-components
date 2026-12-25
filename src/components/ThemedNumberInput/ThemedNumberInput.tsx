@@ -9,8 +9,11 @@
 //
 // Zero-config default render: <ThemedNumberInput name="qty" /> produces an
 // unbounded field with step=1. All other `NumberFieldRootProps` (e.g.
-// `disabled`, `required`, `format`, `formatOptions`, `changeOnWheel`) are
-// forwarded via spread.
+// `disabled`, `required`, `format`, `formatOptions`) are forwarded via spread.
+//
+// The keyboard, paste and wheel rules of every number field are in
+// `typingRules.ts`: no letters, Home and End move the caret, Enter commits
+// before a form reads the value, and the wheel never changes it.
 //
 // Arrows: ↑/↓ and ▲▼ move one `step`; Shift+↑/↓, shift-click ▲▼ and
 // PageUp/PageDown move 10×. Kobalte snaps each move to the grid of the step
@@ -43,6 +46,7 @@ import {
 } from "../../internal/fieldWidth/fieldWidth";
 import "./ThemedNumberInput.css";
 import { noAutofillAttrs } from "../Inputs/noAutofill";
+import { type NumberText, keepKeys, refuseOtherText } from "./typingRules";
 
 /** Props owned by `ThemedNumberInput`; everything else is kobalte passthrough. */
 interface ThemedNumberInputOwnProps {
@@ -119,6 +123,12 @@ interface ThemedNumberInputOwnProps {
    * on focus only. Omitted, the framed field.
    */
   look?: "headcount";
+  /**
+   * The text the field takes from typing and pasting. Omitted: anything but a
+   * letter. The curried `WholeNumberInput`, `SignedWholeNumberInput`,
+   * `DecimalNumberInput` and `AmountInputByScale` set it; a call site does not.
+   */
+  takes?: NumberText;
 }
 
 /** A 12px mono digit's width, and the head-count field's frame: 1px border
@@ -144,6 +154,8 @@ export type ThemedNumberInputProps = ThemedNumberInputOwnProps &
     | "maxValue"
     | "step"
     | "name"
+    | "changeOnWheel"
+    | "allowedInput"
   >;
 
 const DEFAULT_STEP = 1;
@@ -208,6 +220,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     "stepper",
     "look",
     "size",
+    "takes",
   ]);
 
   // While the input has focus, the field keeps the text the user types.
@@ -291,25 +304,8 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     setFocused(false);
   };
 
-  // Kobalte merges a default `maxValue` of `Number.MAX_SAFE_INTEGER`, and its
-  // spin-button sends `End` straight to that bound, `Home` to the negative
-  // twin. Passing `maxValue={undefined}` does not remove the merged default,
-  // so an unbounded field answered `End` with 9007199254740991 where the user
-  // asked only for the caret (dside `sui`#36926).
   const max = (): number | undefined => local.max ?? local.maxValue;
-  const isUnboundedCaretKey = (key: string): boolean =>
-    (key === "End" && max() === undefined) ||
-    (key === "Home" && local.min === undefined);
-
-  // The guard cannot be an `onKeyDown` prop: kobalte reads that prop *instead
-  // of* its own spin-button handler, which would also kill the jump on a field
-  // that does declare bounds. Solid delegates `keydown` to the document, so a
-  // capture listener on the input runs first and can keep the key from ever
-  // reaching kobalte. `preventDefault` is never called — the browser still has
-  // to move the caret.
-  const suppressUnboundedJump = (event: KeyboardEvent): void => {
-    if (isUnboundedCaretKey(event.key)) event.stopPropagation();
-  };
+  const refuseText = refuseOtherText(() => local.takes ?? "any");
 
   // Focus selects the whole text, so the first keystroke REPLACES the shown
   // value. Left at the caret, typing "550" into a "$0.00" field produced
@@ -385,10 +381,6 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     event.stopPropagation();
     fieldContext.varyValue(dir * baseArrowStep(dir) * SHIFT_MULTIPLIER);
   };
-  const stepOnWheel = (event: WheelEvent): void => {
-    setMultiplier(1);
-    setDirection(event.deltaY < 0 ? 1 : -1);
-  };
   /** ▲▼ — kobalte calls this before it varies, so a shift-click is 10×. */
   const triggerClick =
     (dir: 1 | -1) =>
@@ -397,12 +389,14 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
       setMultiplier(event.shiftKey ? SHIFT_MULTIPLIER : 1);
     };
 
-  /** Ref callback — attaches the caret guard, the focus hold and
-   *  select-on-focus for the life of the input. */
+  /** Ref callback — attaches the typing rules, the focus hold and
+   *  select-on-focus for the life of the input. The key listeners are native
+   *  and in the capture phase: Solid delegates `keydown` to the document, so
+   *  they run before kobalte's own handler. */
   const wireInput = (input: HTMLInputElement): void => {
     input.addEventListener("keydown", stepOnArrowKey, true);
-    input.addEventListener("wheel", stepOnWheel, true);
-    input.addEventListener("keydown", suppressUnboundedJump, true);
+    input.addEventListener("keydown", keepKeys, true);
+    input.addEventListener("beforeinput", refuseText);
     input.addEventListener("mousedown", armClickFocus);
     input.addEventListener("focus", holdOnFocus);
     input.addEventListener("blur", releaseOnBlur);
@@ -410,8 +404,8 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
     input.addEventListener("mouseup", keepFocusSelection);
     onCleanup(() => {
       input.removeEventListener("keydown", stepOnArrowKey, true);
-      input.removeEventListener("wheel", stepOnWheel, true);
-      input.removeEventListener("keydown", suppressUnboundedJump, true);
+      input.removeEventListener("keydown", keepKeys, true);
+      input.removeEventListener("beforeinput", refuseText);
       input.removeEventListener("mousedown", armClickFocus);
       input.removeEventListener("focus", holdOnFocus);
       input.removeEventListener("blur", releaseOnBlur);
@@ -493,6 +487,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
       minValue={local.min}
       maxValue={max()}
       step={arrowStep()}
+      changeOnWheel={false}
       validationState={isInvalid() ? "invalid" : "valid"}
     >
       <Show when={local.label}>
