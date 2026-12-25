@@ -6610,6 +6610,17 @@ a.status-badge--link:hover {
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
+/* A name with a mark after it (a pencil): the name gives way, the mark stays. */
+.sui-editable-title__text--marked {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sui-editable-title__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 /* Fitted editor: a hidden replica of the draft text sizes the grid cell, so the
    input is exactly as wide as its content (same font, live per keystroke).
    Size the title's font on the HOST (.sui-editable-title), never on __input or
@@ -11457,6 +11468,113 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .async-progress__bar-fill--indeterminate {
   width: 30%;
   animation: async-progress-indeterminate 1.5s ease-in-out infinite;
+}
+/* ============================================
+   AttentionRing — Atomic Primitive (Depth 1)
+   Rings that grow out of a control and fade. The second starts when the first
+   is halfway out, so the effect reads as continuous and not as a blink.
+
+   They are ::before and ::after on a wrapper, so each has its own clock and
+   the control's own look stays as it is. They grow by `inset` and not by
+   `scale`: a scaled ring spreads a wide button further sideways than up.
+
+   The rings go 14px outside the wrapper. A parent that clips needs that room.
+   ============================================ */
+.sui-attention-ring {
+  position: relative;
+  display: inline-block;
+  /* Set from the wrapped control when it has a radius of its own. */
+  --sui-attention-radius: var(--sui-radius-md, 8px);
+  --sui-attention-spread: 14px;
+  --sui-attention-duration: 1.8s;
+}
+
+.sui-attention-ring--on::before,
+.sui-attention-ring--on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(var(--sui-accent-rgb));
+  /* Grows WITH the ring (see the keyframes), because a ring offset Npx from a
+   * corner of radius R is only concentric with it at radius R+N. Held constant
+   * it visibly mismatches the control it is supposed to be pointing at — most
+   * obviously on the Add Config button, whose corners are much squarer than a
+   * mid-travel compromise value. Interpolating it does mean re-rasterizing four
+   * rounded corners per frame; that is the price of the ring actually fitting. */
+  border-radius: var(--sui-attention-radius);
+  opacity: 0;
+  /* The rings sit OVER the control; without this they'd eat its clicks — which
+   * would be a cruel way to highlight something. */
+  pointer-events: none;
+  /* Two animations, not one, so growth and fade can be shaped independently.
+   * Both run LINEAR and carry their easing in the keyframes instead — under
+   * `ease-out` growth decelerates to a crawl over the last third, and 14px of
+   * travel spread that thin is where paint snapping to device pixels turns into
+   * visible stepping. Constant velocity keeps every frame's movement above that
+   * threshold. */
+  animation:
+    sui-attention-ring-grow var(--sui-attention-duration) linear infinite,
+    sui-attention-ring-fade var(--sui-attention-duration) linear infinite;
+}
+
+/* Half a cycle behind, so there is always a ring on its way out. One delay per
+ * animation — a single value would only reach the first. */
+.sui-attention-ring--on::after {
+  animation-delay: calc(var(--sui-attention-duration) / 2), calc(var(--sui-attention-duration) / 2);
+}
+
+@keyframes sui-attention-ring-grow {
+  from {
+    inset: 0;
+    border-radius: var(--sui-attention-radius);
+  }
+  to {
+    inset: calc(-1 * var(--sui-attention-spread));
+    /* +spread, exactly the offset — keeps every corner concentric with the
+     * control's, so the ring stays the same SHAPE as the thing it circles
+     * instead of rounding off as it grows. */
+    border-radius: calc(var(--sui-attention-radius) + var(--sui-attention-spread));
+  }
+}
+
+/* Zero at BOTH ends of the cycle, and the ring is gone well before it stops
+ * moving. That is the whole point of this curve rather than a plain 0.7 → 0:
+ *
+ *   - Ending at opacity 0 only AT the end of travel leaves the ring lingering
+ *     faintly at full extent, and whatever is still drawn when the growth
+ *     abruptly stops and restarts reads as a flash at the outer edge.
+ *   - Starting at 0.7 pops a fully-formed ring into existence on every
+ *     iteration. Fading in over the first sliver hides the loop seam.
+ *
+ * So it dies at 78% and the last fifth of the travel is invisible: nothing is
+ * on screen at the moment the animation wraps. */
+@keyframes sui-attention-ring-fade {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  78% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A repeating animation in the corner of the eye is exactly what this setting
+ * exists to stop. The ring still renders — statically, at rest — so the hint
+ * doesn't vanish for people who turn motion off; it just stops moving. */
+@media (prefers-reduced-motion: reduce) {
+  .sui-attention-ring--on::before,
+  .sui-attention-ring--on::after {
+    animation: none;
+    opacity: 0.5;
+  }
+  .sui-attention-ring--on::after {
+    display: none;
+  }
 }
 /* ============================================
    Cell Table
@@ -21733,6 +21851,76 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* ============================================
+   RangeAmountGroup Component — Structural
+   Responsive row of any number of slots: all on
+   one line, or each on its own line — never a
+   partial wrap such as 2+1. The "holy albatross":
+   below the break width the basis explodes past
+   100% (forcing one per line); above it the
+   negative basis lets flex-grow split the row.
+   ============================================ */
+/* The holy-albatross responsive container stays INTRINSIC. AutoStackRow /
+   AutoStackItem provide the same mechanic, BUT their albatross basis lives only
+   on `.auto-stack-item` children, whereas RangeAmountGroup applies it to `> *`
+   so its `children` passthrough API (arbitrary content, NOT wrapped in
+   AutoStackItem) stays responsive. Composing AutoStackRow would force callers to
+   wrap each child in AutoStackItem — a breaking change. Candidate to migrate if
+   the `children` API is dropped or AutoStackRow gains a raw-child mode.
+   The label|input SLOT column composes TightStack instead (see the .tsx). */
+
+/* The break width grows with the slot count: --rag-slot-min per slot, so a
+   pair breaks at 20rem and a trio at 30rem (the old fixed value). The count
+   comes from the component's data-slots attribute. A caller's --rag-break
+   (set through `style`) overrides the computed width. */
+.sui-range-amount-group {
+  --rag-slots: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sui-space-2, 8px);
+}
+
+.sui-range-amount-group[data-slots="1"] {
+  --rag-slots: 1;
+}
+.sui-range-amount-group[data-slots="2"] {
+  --rag-slots: 2;
+}
+.sui-range-amount-group[data-slots="3"] {
+  --rag-slots: 3;
+}
+.sui-range-amount-group[data-slots="4"] {
+  --rag-slots: 4;
+}
+.sui-range-amount-group[data-slots="5"] {
+  --rag-slots: 5;
+}
+.sui-range-amount-group[data-slots="6"] {
+  --rag-slots: 6;
+}
+.sui-range-amount-group[data-slots="7"] {
+  --rag-slots: 7;
+}
+.sui-range-amount-group[data-slots="8"] {
+  --rag-slots: 8;
+}
+
+.sui-range-amount-group > * {
+  flex-grow: 1;
+  flex-basis: calc(
+    (
+      var(--rag-break, calc(var(--rag-slot-min, 10rem) * var(--rag-slots))) -
+      100%
+    ) *
+    999
+  );
+  min-width: 0;
+}
+
+.sui-range-amount-group__label {
+  font-size: 0.75rem;
+  color: var(--sui-text-secondary, #94a3b8);
+}
 /* NotificationCenter — overlay-control chrome only.
  * Owns the static positioning of the trigger + its corner overlays (the overlay
  * carve-out that PopoverMenu/Dropdown/Toast also take), the trigger's
@@ -22564,76 +22752,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-quadrant-grid__content {
   flex: 1;
   min-height: 0;
-}
-/* ============================================
-   RangeAmountGroup Component — Structural
-   Responsive row of any number of slots: all on
-   one line, or each on its own line — never a
-   partial wrap such as 2+1. The "holy albatross":
-   below the break width the basis explodes past
-   100% (forcing one per line); above it the
-   negative basis lets flex-grow split the row.
-   ============================================ */
-/* The holy-albatross responsive container stays INTRINSIC. AutoStackRow /
-   AutoStackItem provide the same mechanic, BUT their albatross basis lives only
-   on `.auto-stack-item` children, whereas RangeAmountGroup applies it to `> *`
-   so its `children` passthrough API (arbitrary content, NOT wrapped in
-   AutoStackItem) stays responsive. Composing AutoStackRow would force callers to
-   wrap each child in AutoStackItem — a breaking change. Candidate to migrate if
-   the `children` API is dropped or AutoStackRow gains a raw-child mode.
-   The label|input SLOT column composes TightStack instead (see the .tsx). */
-
-/* The break width grows with the slot count: --rag-slot-min per slot, so a
-   pair breaks at 20rem and a trio at 30rem (the old fixed value). The count
-   comes from the component's data-slots attribute. A caller's --rag-break
-   (set through `style`) overrides the computed width. */
-.sui-range-amount-group {
-  --rag-slots: 3;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sui-space-2, 8px);
-}
-
-.sui-range-amount-group[data-slots="1"] {
-  --rag-slots: 1;
-}
-.sui-range-amount-group[data-slots="2"] {
-  --rag-slots: 2;
-}
-.sui-range-amount-group[data-slots="3"] {
-  --rag-slots: 3;
-}
-.sui-range-amount-group[data-slots="4"] {
-  --rag-slots: 4;
-}
-.sui-range-amount-group[data-slots="5"] {
-  --rag-slots: 5;
-}
-.sui-range-amount-group[data-slots="6"] {
-  --rag-slots: 6;
-}
-.sui-range-amount-group[data-slots="7"] {
-  --rag-slots: 7;
-}
-.sui-range-amount-group[data-slots="8"] {
-  --rag-slots: 8;
-}
-
-.sui-range-amount-group > * {
-  flex-grow: 1;
-  flex-basis: calc(
-    (
-      var(--rag-break, calc(var(--rag-slot-min, 10rem) * var(--rag-slots))) -
-      100%
-    ) *
-    999
-  );
-  min-width: 0;
-}
-
-.sui-range-amount-group__label {
-  font-size: 0.75rem;
-  color: var(--sui-text-secondary, #94a3b8);
 }
 /* RateGaugeCanvas — Structural Primitive (Depth 1). Owns this file.
 

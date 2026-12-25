@@ -13,3 +13,6 @@ export interface MonthOfYearPickerProps {
   onClick?: (event: MouseEvent) => void;
 }
 export declare const MonthOfYearPicker: (props: MonthOfYearPickerProps) => ReactElement;
+
+export type CompactMonthOfYearPickerProps = MonthOfYearPickerProps;
+export declare const CompactMonthOfYearPicker: (props: CompactMonthOfYearPickerProps) => ReactElement;

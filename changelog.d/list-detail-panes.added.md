@@ -1,0 +1,1 @@
+- `ListDetailPanes`: a list and what it opens, each with its own scroll.

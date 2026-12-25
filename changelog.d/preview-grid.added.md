@@ -1,0 +1,1 @@
+- `PreviewGrid`: what a form comes to, in a few rows of plain text.

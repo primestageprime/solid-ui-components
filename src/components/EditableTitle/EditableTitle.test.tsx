@@ -30,6 +30,27 @@ describe("EditableTitle", () => {
     expect(onChange).toHaveBeenCalledWith("world");
   });
 
+  it("uses up the Enter that commits, so a page's Enter does not act as well", () => {
+    const { getByText, container } = render(() => (
+      <EditableTitle title="hello" onChange={vi.fn()} />
+    ));
+    fireEvent.click(getByText("hello"));
+    // fireEvent answers false when the handler prevented the default.
+    expect(
+      fireEvent.keyDown(container.querySelector("input")!, { key: "Enter" }),
+    ).toBe(false);
+  });
+
+  it("a mark sits in the click target, and the name is still the whole label", () => {
+    const { getByRole, container } = render(() => (
+      <EditableTitle title="hello" onChange={vi.fn()} mark={<i data-mark />} />
+    ));
+    const button = getByRole("button", { name: "Rename hello" });
+    expect(button.querySelector("[data-mark]")).not.toBeNull();
+    fireEvent.click(container.querySelector("[data-mark]")!);
+    expect(container.querySelector("input")!.value).toBe("hello");
+  });
+
   it("autoEdit opens the editor on mount; an inert title never does", () => {
     const onChange = vi.fn();
     const live = render(() => (
@@ -72,7 +93,9 @@ describe("EditableTitle", () => {
       join(dirname(fileURLToPath(import.meta.url)), "EditableTitle.css"),
       "utf8",
     );
-    const at = css.indexOf(".sui-editable-title--fill .sui-editable-title__input {");
+    const at = css.indexOf(
+      ".sui-editable-title--fill .sui-editable-title__input {",
+    );
     expect(at).toBeGreaterThan(-1);
     const rule = css.slice(at, css.indexOf("}", at));
     // The base field now draws its border as an inset box-shadow (never clipped); fill keeps the inset field look.
@@ -100,15 +123,23 @@ describe("EditableTitle", () => {
       const text = root.querySelector(".sui-editable-title__text")?.textContent;
       if (text) seen.push(text);
     });
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
     fireEvent.keyDown(input, { key: "Enter" });
     // Same tick: already the new name.
-    expect(root.querySelector(".sui-editable-title__text")?.textContent).toBe("Lean 2028");
+    expect(root.querySelector(".sui-editable-title__text")?.textContent).toBe(
+      "Lean 2028",
+    );
     await new Promise((r) => setTimeout(r, 40));
     observer.disconnect();
     expect(title()).toBe("Lean 2028");
     expect(seen).not.toContain("Lean 2027");
-    expect(root.querySelector(".sui-editable-title__text")?.textContent).toBe("Lean 2028");
+    expect(root.querySelector(".sui-editable-title__text")?.textContent).toBe(
+      "Lean 2028",
+    );
   });
 
   it("a rename the parent never takes falls back to its title", async () => {
@@ -147,14 +178,22 @@ describe("EditableTitle", () => {
 
   it("doubleClick mode: renders a non-button title so a single click can fall through", () => {
     const { getByText } = render(() => (
-      <EditableTitle title="hello" onChange={vi.fn()} editTrigger="doubleClick" />
+      <EditableTitle
+        title="hello"
+        onChange={vi.fn()}
+        editTrigger="doubleClick"
+      />
     ));
     expect(getByText("hello").tagName).toBe("SPAN");
   });
 
   it("doubleClick mode: a single click does NOT open the editor", () => {
     const { getByText, container } = render(() => (
-      <EditableTitle title="hello" onChange={vi.fn()} editTrigger="doubleClick" />
+      <EditableTitle
+        title="hello"
+        onChange={vi.fn()}
+        editTrigger="doubleClick"
+      />
     ));
     fireEvent.click(getByText("hello"));
     expect(container.querySelector("input")).toBeNull();
@@ -163,7 +202,11 @@ describe("EditableTitle", () => {
   it("doubleClick mode: a double click opens the editor and commits on Enter", () => {
     const onChange = vi.fn();
     const { getByText, container } = render(() => (
-      <EditableTitle title="hello" onChange={onChange} editTrigger="doubleClick" />
+      <EditableTitle
+        title="hello"
+        onChange={onChange}
+        editTrigger="doubleClick"
+      />
     ));
     fireEvent.dblClick(getByText("hello"));
     const input = container.querySelector("input")! as HTMLInputElement;
@@ -223,14 +266,25 @@ describe("EditableTitle field border", () => {
     const { readFileSync } = await import("node:fs");
     const { dirname, join } = await import("node:path");
     const { fileURLToPath } = await import("node:url");
-    const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "EditableTitle.css"), "utf8");
+    const css = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), "EditableTitle.css"),
+      "utf8",
+    );
     const at = css.indexOf(".sui-editable-title__input {");
     const rule = css.slice(at, css.indexOf("}", at));
     expect(rule).toMatch(/box-shadow:\s*inset 0 0 0 1px/);
-    expect(rule).toMatch(/padding: var\(--sui-editable-pad-y\) var\(--sui-editable-pad-x\)/);
-    expect(rule).toMatch(/margin: calc\(-1 \* var\(--sui-editable-pad-y\)\) calc\(-1 \* var\(--sui-editable-pad-x\)\)/);
-    const { container } = render(() => <EditableTitle title="x" autoEdit onChange={() => {}} />);
-    expect(container.querySelector(".sui-editable-title--editing")).not.toBeNull();
+    expect(rule).toMatch(
+      /padding: var\(--sui-editable-pad-y\) var\(--sui-editable-pad-x\)/,
+    );
+    expect(rule).toMatch(
+      /margin: calc\(-1 \* var\(--sui-editable-pad-y\)\) calc\(-1 \* var\(--sui-editable-pad-x\)\)/,
+    );
+    const { container } = render(() => (
+      <EditableTitle title="x" autoEdit onChange={() => {}} />
+    ));
+    expect(
+      container.querySelector(".sui-editable-title--editing"),
+    ).not.toBeNull();
   });
 });
 
@@ -238,7 +292,9 @@ describe("EditableTitle onDraft", () => {
   it("reports every keystroke while editing, and onChange only on commit", () => {
     const onDraft = vi.fn();
     const onChange = vi.fn();
-    const { container } = render(() => <EditableTitle title="" autoEdit onChange={onChange} onDraft={onDraft} />);
+    const { container } = render(() => (
+      <EditableTitle title="" autoEdit onChange={onChange} onDraft={onDraft} />
+    ));
     const input = container.querySelector("input") as HTMLInputElement;
     fireEvent.input(input, { target: { value: "Th" } });
     fireEvent.input(input, { target: { value: "This" } });

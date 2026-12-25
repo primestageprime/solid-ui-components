@@ -3457,3 +3457,34 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## ScenarioOutcomeRow
 - **ScenarioOutcomeRow** — Composite (Depth 3). Where one scenario ends up, to read and not to pick: `scenario` (`{ name, color }`), `facts` (`{ before, figure, after }`), an optional `verdict`, and `balances` as a small line with the `floor` and the `goal`. `GoalLine` over the rows says what they are held against. To pick forecasts to compare, use `OutcomeCards`.
+
+## CaptionedField
+- **CaptionedField** — Composite (Depth 2). One field of a form: `caption`, the control, a `hint` and an `error`. `FieldFlow` sets fields side by side and wraps them; `FieldBlock` holds a field and the fields that depend on it. An input that shows its own error (`ThemedNumberInput`) gets it there. In a one-column form use `FormField`.
+
+## ChipChoice
+- **ChipChoice** — Composite (Depth 2). A short set of choices as chips that wrap, all in view: `options` (`{ id, label }`), `value`, `onChange`. `ChipMultiChoice` picks any number (`values`, in the order of the picks). For two to four short words use `SegmentedInput`, for a long list `Picker`, for groups `GroupedChipPicker`.
+
+## RecordForm
+- **RecordForm** — Composite (Depth 3). The editor of one stored thing: `name` with a pencil (`onRename`, `renameNow`), `badges` (`{ label, variant, tip }`), the `state` of the edits in words, `actions`, the fields, and a `side` block that sits beside them when the form is 900px or wider. Put in it a `ResultLine` (`lead`, `rest`: the record as one sentence), a `FormSection` for each group of fields, or a `CodeNote` (`note`, `code`) for a record with no form. In a dialog use `FormDialog`.
+
+## ListDetailPanes
+- **ListDetailPanes** — Composite (Depth 2). A 320px `list` and the `detail` it opens. It fills its height and does not scroll; the list and the detail each scroll inside. `note` stays under the list, `notices` over both. With a chart use `RegionGrid`, with a third panel `ListDetailThreePanel`.
+
+## EntryRow
+- **EntryRow** — Composite (Depth 2). One entry of a list that opens in a pane, for inside a `GroupedBucketQueue`: `kind` (`{ label, variant }`), `name`, `end` (a badge or a figure), `EntryLine`s, a `summary` and an `ask`. An `EntryLine` with `onOpen` opens something of its own, and its click does not reach the row. With a progress bar use `RowCard`, as a card `EntityCard`.
+
+## TrendList
+- **TrendList** — Composite (Depth 3). One thing in several scenarios: `rows` (`{ id, name, baseline, values, figure, total }`), each a small line from zero, all on the one `yDomain`. A row with no values says `absent`. For a scenario against its goal use `ScenarioOutcomeRow`.
+
+## DescribedChoiceCard
+- **DescribedChoiceCard** — Composite (Depth 2). One of a few kinds of thing to make: `name`, `description` (four lines), `asks` (what it will ask for) and `onPick`. `DescribedChoiceFlow` sets the cards side by side. For things to put in and take out use `ChoiceStacks`.
+
+## PreviewGrid
+- **PreviewGrid** — Composite (Depth 2). What a form comes to, in a few rows of plain text under its fields: `columns` and `rows` of words. For data to read or sort use `DenseTable`.
+
+## AttentionRing
+- **AttentionRing** — Atomic Primitive (Depth 1). Rings around the one control a person needs next, while `active`. Give it a live condition, so the rings stop when the thing is done. With reduced motion it is one still ring.
+
+## Compact pickers and group widths
+- **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
+- **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.

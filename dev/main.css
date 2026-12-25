@@ -3609,3 +3609,50 @@ th:has(.tf-th-center) .hud-table__header-content {
 .scenario-outcome-row-demo {
   padding: 16px;
 }
+
+/* CaptionedField showcase demo frame — scaffolded by npm run new:component. */
+.captioned-field-demo {
+  padding: 16px;
+}
+
+/* ChipChoice showcase demo frame — scaffolded by npm run new:component. */
+.chip-choice-demo {
+  padding: 16px;
+}
+
+/* RecordForm showcase demo frame — scaffolded by npm run new:component. */
+.record-form-demo {
+  padding: 16px;
+}
+
+/* ListDetailPanes showcase demo frame — scaffolded by npm run new:component. */
+.list-detail-panes-demo {
+  height: 320px;
+  padding: 16px;
+}
+
+/* EntryRow showcase demo frame — scaffolded by npm run new:component. */
+.entry-row-demo {
+  width: 320px;
+  padding: 16px;
+}
+
+/* TrendList showcase demo frame — scaffolded by npm run new:component. */
+.trend-list-demo {
+  padding: 16px;
+}
+
+/* DescribedChoiceCard showcase demo frame — scaffolded by npm run new:component. */
+.described-choice-card-demo {
+  padding: 16px;
+}
+
+/* PreviewGrid showcase demo frame — scaffolded by npm run new:component. */
+.preview-grid-demo {
+  padding: 16px;
+}
+
+/* AttentionRing showcase demo frame — scaffolded by npm run new:component. */
+.attention-ring-demo {
+  padding: 24px;
+}

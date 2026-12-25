@@ -5618,6 +5618,9 @@ export interface DayOfWeekPickerProps {
 }
 export declare const DayOfWeekPicker: (props: DayOfWeekPickerProps) => ReactElement;
 
+export type CompactDayOfWeekPickerProps = DayOfWeekPickerProps;
+export declare const CompactDayOfWeekPicker: (props: CompactDayOfWeekPickerProps) => ReactElement;
+
 export interface DatePickerProps {
   value: string;
   onChange: (iso: string) => void;
@@ -5660,6 +5663,12 @@ export interface RangeAmountGroupProps {
   onClick?: (event: MouseEvent) => void;
 }
 export declare const RangeAmountGroup: (props: RangeAmountGroupProps) => ReactElement;
+
+export type NameAmountGroupProps = RangeAmountGroupProps;
+export declare const NameAmountGroup: (props: NameAmountGroupProps) => ReactElement;
+
+export type SchedulePickerGroupProps = RangeAmountGroupProps;
+export declare const SchedulePickerGroup: (props: SchedulePickerGroupProps) => ReactElement;
 
 export interface RoleDetailsDialogProps {
   open: boolean;
@@ -5711,6 +5720,9 @@ export interface MonthOfYearPickerProps {
   onClick?: (event: MouseEvent) => void;
 }
 export declare const MonthOfYearPicker: (props: MonthOfYearPickerProps) => ReactElement;
+
+export type CompactMonthOfYearPickerProps = MonthOfYearPickerProps;
+export declare const CompactMonthOfYearPicker: (props: CompactMonthOfYearPickerProps) => ReactElement;
 
 export interface BigNumberInputProps {
   value: number;
@@ -6336,6 +6348,7 @@ export interface EditableTitleProps {
   rowSelected?: boolean;
   autoEdit?: boolean;
   fill?: boolean;
+  mark?: ReactNode;
 }
 export declare const EditableTitle: (props: EditableTitleProps) => ReactElement;
 
@@ -7959,3 +7972,127 @@ export interface ScenarioOutcomeRowProps {
   goal?: number;
 }
 export declare const ScenarioOutcomeRow: (props: ScenarioOutcomeRowProps) => ReactElement;
+
+export interface CaptionedFieldProps {
+  caption: string;
+  hint?: string;
+  error?: string;
+  children: ReactNode;
+  title?: string;
+  id?: string;
+  onClick?: (event: MouseEvent) => void;
+}
+export declare const CaptionedField: (props: CaptionedFieldProps) => ReactElement;
+
+export type FieldBlockProps = CardSurfaceProps;
+export declare const FieldBlock: (props: FieldBlockProps) => ReactElement;
+
+export type FieldFlowProps = StripNameRowProps;
+export declare const FieldFlow: (props: FieldFlowProps) => ReactElement;
+
+export interface ChipChoiceProps {
+  options: { id: string; label: string }[];
+  value: string;
+  onChange: (id: string) => void;
+  "aria-label"?: string;
+}
+export declare const ChipChoice: (props: ChipChoiceProps) => ReactElement;
+
+export interface ChipMultiChoiceProps {
+  options: { id: string; label: string }[];
+  values: string[];
+  onChange: (ids: string[]) => void;
+  "aria-label"?: string;
+}
+export declare const ChipMultiChoice: (props: ChipMultiChoiceProps) => ReactElement;
+
+export interface RecordFormProps {
+  name: string;
+  onRename?: (name: string) => void;
+  renameNow?: boolean;
+  badges?: readonly RecordBadge[];
+  state?: string;
+  actions?: ReactNode;
+  side?: ReactNode;
+  children: ReactNode;
+}
+export declare const RecordForm: (props: RecordFormProps) => ReactElement;
+
+export interface CodeNoteProps {
+  note: string;
+  code: string;
+}
+export declare const CodeNote: (props: CodeNoteProps) => ReactElement;
+
+export interface FormSectionProps {
+  title?: string;
+  children: ReactNode;
+}
+export declare const FormSection: (props: FormSectionProps) => ReactElement;
+
+export interface ResultLineProps {
+  lead: string;
+  rest: string;
+  title?: string;
+  id?: string;
+  onClick?: (event: MouseEvent) => void;
+}
+export declare const ResultLine: (props: ResultLineProps) => ReactElement;
+
+export interface ListDetailPanesProps {
+  notices?: ReactNode;
+  list: ReactNode;
+  note?: ReactNode;
+  detail: ReactNode;
+}
+export declare const ListDetailPanes: (props: ListDetailPanesProps) => ReactElement;
+
+export interface EntryLineProps {
+  label: string;
+  onOpen?: () => void;
+  title?: string;
+  id?: string;
+  disabled?: boolean;
+}
+export declare const EntryLine: (props: EntryLineProps) => ReactElement;
+
+export interface EntryRowProps {
+  kind?: { readonly label: string; readonly variant?: "default" | "error" | "warning" | "success" | "high" | undefined; };
+  name: string;
+  end?: ReactNode;
+  children?: ReactNode;
+  summary?: string;
+  ask?: string;
+}
+export declare const EntryRow: (props: EntryRowProps) => ReactElement;
+
+export interface TrendListProps {
+  title: string;
+  rows: { id: string; name?: string; baseline?: boolean; values: number[]; figure?: string; total?: string }[];
+  yDomain: [number, number];
+  absent: string;
+}
+export declare const TrendList: (props: TrendListProps) => ReactElement;
+
+export interface DescribedChoiceCardProps {
+  name: string;
+  description: string;
+  asks: string[];
+  onPick: () => void;
+}
+export declare const DescribedChoiceCard: (props: DescribedChoiceCardProps) => ReactElement;
+
+export type DescribedChoiceFlowProps = StripNameRowProps;
+export declare const DescribedChoiceFlow: (props: DescribedChoiceFlowProps) => ReactElement;
+
+export interface PreviewGridProps {
+  columns: string[];
+  rows: string[][];
+}
+export declare const PreviewGrid: (props: PreviewGridProps) => ReactElement;
+
+export interface AttentionRingProps {
+  active: boolean;
+  children: ReactNode;
+}
+export declare const AttentionRing: (props: AttentionRingProps) => ReactElement;

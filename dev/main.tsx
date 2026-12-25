@@ -226,6 +226,15 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { AttentionRingShowcase } from "./showcases/attention-ring";
+import { PreviewGridShowcase } from "./showcases/preview-grid";
+import { DescribedChoiceCardShowcase } from "./showcases/described-choice-card";
+import { TrendListShowcase } from "./showcases/trend-list";
+import { EntryRowShowcase } from "./showcases/entry-row";
+import { ListDetailPanesShowcase } from "./showcases/list-detail-panes";
+import { RecordFormShowcase } from "./showcases/record-form";
+import { ChipChoiceShowcase } from "./showcases/chip-choice";
+import { CaptionedFieldShowcase } from "./showcases/captioned-field";
 import { ScenarioOutcomeRowShowcase } from "./showcases/scenario-outcome-row";
 import { ShareBarListShowcase } from "./showcases/share-bar-list";
 import { ReportPageShowcase } from "./showcases/report-page";
@@ -2115,6 +2124,60 @@ const items: Item[] = [
     label: "ScenarioOutcomeRow",
     component: ScenarioOutcomeRowShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "captioned-field",
+    label: "CaptionedField",
+    component: CaptionedFieldShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "chip-choice",
+    label: "ChipChoice",
+    component: ChipChoiceShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "record-form",
+    label: "RecordForm",
+    component: RecordFormShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "list-detail-panes",
+    label: "ListDetailPanes",
+    component: ListDetailPanesShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "entry-row",
+    label: "EntryRow",
+    component: EntryRowShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "trend-list",
+    label: "TrendList",
+    component: TrendListShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "described-choice-card",
+    label: "DescribedChoiceCard",
+    component: DescribedChoiceCardShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "preview-grid",
+    label: "PreviewGrid",
+    component: PreviewGridShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "attention-ring",
+    label: "AttentionRing",
+    component: AttentionRingShowcase,
+    tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

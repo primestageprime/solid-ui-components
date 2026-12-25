@@ -1,6 +1,10 @@
 import { type Component, createSignal } from "solid-js";
 import { NarrowStack } from "../../src/components/Layout";
-import { RangeAmountGroup } from "../../src/components/RangeAmountGroup";
+import {
+  NameAmountGroup,
+  RangeAmountGroup,
+  SchedulePickerGroup,
+} from "../../src/components/RangeAmountGroup";
 
 /**
  * RangeAmountGroup showcase — a responsive row of labeled amount inputs,
@@ -80,6 +84,20 @@ export const RangeAmountGroupShowcase: Component = () => {
         </div>
         <div class="range-amount-group-demo__mid">
           <RangeAmountGroup slots={four()} name="four-mid" />
+        </div>
+      </div>
+
+      <div class="example-group">
+        <h3>NameAmountGroup (from 26rem), SchedulePickerGroup (from 34rem)</h3>
+        <div class="range-amount-group-demo__wide">
+          <NameAmountGroup>
+            <div>Name</div>
+            <div>Amount</div>
+          </NameAmountGroup>
+          <SchedulePickerGroup>
+            <div>Month</div>
+            <div>Day</div>
+          </SchedulePickerGroup>
         </div>
       </div>
     </div>

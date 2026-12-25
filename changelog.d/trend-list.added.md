@@ -1,0 +1,1 @@
+- `TrendList`: one thing in several scenarios, as small lines on one scale.

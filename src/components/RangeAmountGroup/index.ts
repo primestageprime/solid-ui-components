@@ -3,3 +3,4 @@ export type {
   RangeAmountGroupProps,
   RangeAmountSlot,
 } from "./RangeAmountGroup";
+export * from "./variants";

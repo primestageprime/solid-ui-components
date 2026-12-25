@@ -21,7 +21,9 @@
 // ============================================
 import {
   type Component,
+  type JSX,
   Show,
+  children,
   createEffect,
   createSignal,
   on,
@@ -70,6 +72,10 @@ export interface EditableTitleProps {
    *  2026-09-24); a list-row title keeps the default text-only target so the
    *  rest of the row stays free for drag. Default false. */
   fill?: boolean;
+  /** Drawn after the name and part of its click target: a pencil that says the
+   *  name can be changed (RecordForm). It keeps its size when a long name is
+   *  cut. Hidden while editing. Absent by default. */
+  mark?: JSX.Element;
 }
 
 /** How long a committed name is shown while the parent has not taken it. */
@@ -122,7 +128,8 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
   // non-button element so a plain single click can reach the enclosing row
   // (selection) instead of editing. Only meaningful when editable.
   const fallsThrough = () =>
-    (props.editTrigger === "doubleClick" || props.editTrigger === "clickSelected") &&
+    (props.editTrigger === "doubleClick" ||
+      props.editTrigger === "clickSelected") &&
     !!props.onChange;
   // "clickSelected": edit only when the row is already selected, and only for a
   // plain click (a modifier click is a selection gesture). stopPropagation keeps
@@ -138,13 +145,17 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
   const onTextDblClick = () => {
     if (props.editTrigger === "doubleClick") startEdit();
   };
+  // Resolved once: each read of a JSX prop builds it again.
+  const mark = children(() => props.mark);
   return (
     <span
       class={[
         "sui-editable-title",
         props.fill ? "sui-editable-title--fill" : "",
         editing() ? "sui-editable-title--editing" : "",
-      ].join(" ").trim()}
+      ]
+        .join(" ")
+        .trim()}
     >
       <Show
         when={!editing()}
@@ -157,7 +168,12 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
               class="sui-editable-title__input"
               value={props.title}
               size={1}
-              ref={(el) => queueMicrotask(() => { el.focus(); el.select(); })}
+              ref={(el) =>
+                queueMicrotask(() => {
+                  el.focus();
+                  el.select();
+                })
+              }
               onInput={(e) => {
                 setDraft(e.currentTarget.value);
                 props.onDraft?.(e.currentTarget.value);
@@ -167,7 +183,12 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
                 cancelled = false;
               }}
               onKeyDown={(e) => {
-                if (e.key === "Enter") commit(e.currentTarget.value);
+                if (e.key === "Enter") {
+                  // The key is used here. A page whose Enter saves the form
+                  // reads `defaultPrevented` and leaves this one alone.
+                  e.preventDefault();
+                  commit(e.currentTarget.value);
+                }
                 if (e.key === "Escape") {
                   cancelled = true;
                   e.currentTarget.blur();
@@ -183,12 +204,19 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
           fallback={
             <button
               type="button"
-              class="sui-editable-title__text"
+              class={
+                mark()
+                  ? "sui-editable-title__text sui-editable-title__text--marked"
+                  : "sui-editable-title__text"
+              }
               disabled={!props.onChange}
               aria-label={`Rename ${shown()}`}
               onClick={startEdit}
             >
-              {shown()}
+              <Show when={mark()} fallback={shown()}>
+                <span class="sui-editable-title__name">{shown()}</span>
+                {mark()}
+              </Show>
             </button>
           }
         >

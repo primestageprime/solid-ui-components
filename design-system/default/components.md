@@ -1,8 +1,8 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 1045 exports in 283 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 1066 exports in 292 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 340 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 344 KB.
 
 - **AccountSection** - shows panel, field, money, button; does type, select, submit. `AccountSection`
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
@@ -19,6 +19,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **AssemblyTree** - shows tree, table, button; does expand, drag, select. `AssemblyTree`
 - **AssetCard** - shows card, money, count, field; does drag, toggle, edit, multi-select. `AssetCard`, `AssetDetails`
 - **AssigneeChips** - Default (small) assignee chips. `Assignees`, `MdAssigneeChips`
+- **AttentionRing** - shows mark; does animate. `AttentionRing`
 - **Auth** - shows notice, button, list, field; does dismiss, edit, submit. `DismissibleNoticeBanner`, `ManagedListSection`
 - **Badge** - shows chip, count, status, badge, icon; does view, animate, dismiss, select, edit. `CountChip`, `CountBadge`, `BaselineDot`, `ScenarioDot`, `ScenarioGlyph`, `ScenarioBadge`, `TagPill`, `StatusChip`, `StatusChipDisplay`, `SmStatusBadge`, `CompliantBadge`, `ViolationBadge`, `WarningBadge`, `PendingBadge`, `InfoBadge`, `DoingBadge`, `TodoBadge`
 - **BalanceEditRow** - shows field, money, date; does type, pick, submit. `BalanceEditRow`
@@ -40,6 +41,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Button** - Default button — standard, no-emphasis action (the no-variant baseline). `DefaultButton`, `PrimaryButton`, `SecondaryButton`, `DangerButton`, `WarningButton`, `GhostButton`, `OutlinedButton`, `TextButton`, `IconOnlyButton`, `BarIconButton`, `SmallPrimaryButton`, `SmallButton`, `SmallDangerButton`, `SmallGhostButton`, `SmallOutlinedButton`, `SmallQuietButton`, `QuietDangerButton`, `SmallQuietDangerButton`, `SmallWarningButton`, `LargePrimaryButton`, `PressableLabelButton`, `RowNameButton`, `NameButton`, `RoundDisclosureButton`, `GlyphSlotGhostButton`, `CountSlotGhostButton`, `ReservedGlyphSlotButton`, `DisclosureButton`, `ReservedDisclosureButton`, `FieldHeightGhostButton`, `RoundIconButton`, `TonalStepButton`, `ReservedRoundIconButton`, `EdgeRoundButton`, `ColumnToggleButton`, `OpenColumnToggleButton`, `CardSelectButton`, `DialAddButton`, `LinkIconButton`, `RowToggleButton`, `SideCountButton`
 - **ButtonGroup** - shows button; does click. `HUDButtonGroup`, `ButtonGroup`, `VerticalButtonGroup`, `BorderedButtonGroup`
 - **CandlestickRenderer** - shows mark; does view. `CandlestickRenderer`
+- **CaptionedField** - shows field, text; does edit. `CaptionedField`, `FieldBlock`, `FieldFlow`
 - **Card** - shows card, button, status, text, progress; does select, dismiss, click, view. `RemovableItemCard`, `StatusCard`, `RowCard`
 - **CashflowChart** - shows chart, bar, money; does hover, view. `WeeklyCashflowChart`
 - **CashflowChartCard** - shows chart, header, axis, money; does toggle, drag, hover. `CashflowChartCard`
@@ -56,6 +58,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ChartFrame** - shows chart, header, button, dialog, field; does collapse, toggle, zoom, edit, submit. `ChartFrame`, `FillChartFrame`, `FillAutoGrowChartFrame`, `ContentChartFrame`, `ContentAutoGrowChartFrame`, `YAxisLockDialog`, `YAxisLockDialogNumber`
 - **ChartHeader** - shows header, count, text; does view. `ChartHeader`
 - **Checkbox** - Atomic boolean control: a native `input[type=checkbox]` (visually hidden) behind a themed box + checkmark,. `Checkbox`, `CheckboxField`, `SmallCheckbox`, `DoneCheckbox`
+- **ChipChoice** - shows button; does select. `ChipChoice`, `ChipMultiChoice`
 - **ChoiceCards** - **DEPRECATED (Adlai, 2026-12-23): use `ChoiceStacks`**, which keeps a long list short. `ChoiceCards`
 - **ChoiceStacks** - shows card, grid, button; does select, expand, filter, sort, drag. `ChoiceStacks`
 - **ClampedText** - shows text; does truncate. `ClampedText`
@@ -80,7 +83,8 @@ Pick the families a screen needs from this list. Then read only their props file
 - **DatePicker** - shows field, date, calendar; does pick. `DatePicker`
 - **DateRangePicker** - shows field, date, calendar; does pick. `DateRangePicker`
 - **DayOfMonthPicker** - shows field, date; does pick, multi-select. `DayOfMonthPicker`, `CompactDayOfMonthPicker`
-- **DayOfWeekPicker** - shows field, date; does pick, multi-select. `DayOfWeekPicker`
+- **DayOfWeekPicker** - shows field, date; does pick, multi-select. `DayOfWeekPicker`, `CompactDayOfWeekPicker`
+- **DescribedChoiceCard** - shows card, text; does pick. `DescribedChoiceCard`, `DescribedChoiceFlow`
 - **DialCardStrip** - shows panel, axis; does reveal, animate. `DialCardStrip`
 - **DiffPair** - shows diff; does view. `DiffPair`, `BoldArrowDiffPair`, `FlowDiffPair`
 - **DirtyComboBox** - Thorcasting's payroll scenario strip: `[Baseline] vs [scenario ▾ │ ✓] ↺`. `ScenarioComboBox`
@@ -94,6 +98,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Duration** - shows duration, text; does view. `Duration`
 - **EditableTitle** - shows text, field; does edit, type. `EditableTitle`
 - **EntityCard** - shows card, status, text, date, progress; does select, click. `EntityCard`
+- **EntryRow** - One line under the name. `EntryLine`, `EntryRow`
 - **ExtractionBoard** - shows list, progress, status, card; does view, animate. `ExtractionBoard`
 - **Fab** - shows button, icon; does click. `Fab`, `AddFab`
 - **Feedback** - Absolute-positioned overlay for chart error states. `InlineChartErrorOverlay`, `InfoAlert`, `WarningAlert`, `SuccessAlert`, `DangerAlert`, `EmptyState`, `MutedEmptyState`
@@ -139,6 +144,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Legend** - shows legend, text; does view, toggle. `Legend`
 - **LevelsTimeline** - shows timeline, bar, chart; does hover, view. `LevelsTimeline`, `LevelsRailChart`
 - **List** - shows list, status; does select, click. `HUDListItem`, `ListItem`, `ScrollList`
+- **ListDetailPanes** - shows list, panel; does scroll, layout. `ListDetailPanes`
 - **ListHeader** - shows header, text, button; does click. `ListHeader`
 - **LiveHeartbeatTrace** - shows sparkline, status; does animate. `LiveHeartbeatTrace`
 - **LogLineList** - shows log, table, date; does view, scroll. `LogLineList`
@@ -151,7 +157,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **MonthDayGrid** - shows calendar, grid, count; does multi-select, toggle, hotkey. `MonthDayGrid`, `MondayMonthDayGrid`, `MonthHeatGrid`
 - **MonthFitGrid** - shows calendar, grid; does layout. `MonthFitGrid`
 - **MonthHeatCalendar** - shows calendar, heatmap, progress; does view. `MonthHeatCalendar`
-- **MonthOfYearPicker** - shows field, date; does pick, multi-select. `MonthOfYearPicker`
+- **MonthOfYearPicker** - shows field, date; does pick, multi-select. `MonthOfYearPicker`, `CompactMonthOfYearPicker`
 - **MultiSelectFilter** - shows field, chip; does filter, multi-select. `MultiSelectFilter`
 - **MutableList** - shows list, card, field; does edit, reorder, drag, dismiss. `MutableList`
 - **MutationSliders** - shows field, number, diff, axis; does drag, edit. `MutationSliders`, `CompactCurrencyMutationSliders`, `NumberMutationSliders`, `MutationDial`, `DialScale`
@@ -187,6 +193,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Placeholder** - shows placeholder; does view. `Placeholder`, `FitPlaceholder`, `FillPlaceholder`, `BlockPlaceholder`, `SmallPlaceholder`, `MediumPlaceholder`, `LargePlaceholder`
 - **PopoverField** - shows field, date; does click, dismiss, pick. `PopoverField`, `DayOfMonthField`
 - **PopoverMenu** - shows menu, button; does click, dismiss. `PopoverMenu`, `RightPopoverMenu`, `RowPopoverMenu`, `SubHeaderMenu`
+- **PreviewGrid** - shows table, text; does view. `PreviewGrid`
 - **ProductGrid** - shows grid, card, progress; does select, view. `ProductGrid`
 - **ProductGridCard** - shows card, progress, text; does select, click. `ProductGridCard`
 - **ProfitLossBar** - One figure's profit or loss as a bar on $0. `ProfitLossBarBase`, `ProfitLossBar`
@@ -196,10 +203,11 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ProgressFlags** - shows chart, progress, mark; does view, hover. `ProgressFlags`
 - **ProportionBar** - The headline split of a total: a 16px bar and a legend naming every part (net worth by class, an owed class. `HeadlineProportionBar`, `CompactProportionBar`
 - **QuickFilter** - Generic search input that filters a list of items on any text inside them. `QuickFilter`
-- **RangeAmountGroup** - shows field, money, number; does edit, type. `RangeAmountGroup`
+- **RangeAmountGroup** - shows field, money, number; does edit, type. `RangeAmountGroup`, `NameAmountGroup`, `SchedulePickerGroup`
 - **RangedSparkline** - shows sparkline, text; does view, select. `RangedSparkline`
 - **RateGauge** - shows gauge, number, progress; does view. `RateGauge`, `RateDial`
 - **RecentStarred** - a 5-point star `<button>` that fills when the item is starred; click flips state via `store.toggleStar`. `StarToggle`, `RecentStarredSidebar`
+- **RecordForm** - shows panel, text, badge, code; does edit, view. `RecordForm`, `CodeNote`, `FormSection`, `ResultLine`
 - **RedactedRow** - A locked row standing in for content the viewer may not see yet. `LockedRow`
 - **RegionGrid** - does layout. `RegionGrid`, `PanelRegionGrid`
 - **ReportPage** - The report's name and subject at the start, its date and a note at the end. `ReportHeader`, `ReportPage`, `ReportChart`, `ShortReportChart`, `AnswerText`, `Figure`, `QuestionSection`
@@ -274,6 +282,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **TreeDiffChart** - shows tree, diff, chart; does view, hover. `TreeDiffChart`, `ScenarioTreeDiff`
 - **Treemap** - shows treemap, chart; does hover, click. `Treemap`, `SelectableTreemap`
 - **TreeTable** - A table with expandable sub-rows: each parent row expands or collapses the smaller rows it is made of, at a. `TreeTable`
+- **TrendList** - shows sparkline, text, money; does view. `TrendList`
 - **TrendSparkline** - shows sparkline, number; does view. `TrendSparkline`
 - **TruthIndicator** - shows status, icon; does view. `TruthIndicator`, `SmallTruthIndicator`, `LargeTruthIndicator`
 - **TypeToConfirm** - shows panel, field; does type, submit. `TypeToConfirm`
