@@ -3646,3 +3646,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .described-choice-card-demo {
   padding: 16px;
 }
+
+/* PreviewGrid showcase demo frame — scaffolded by npm run new:component. */
+.preview-grid-demo {
+  padding: 16px;
+}

@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { PreviewGridShowcase } from "./showcases/preview-grid";
 import { DescribedChoiceCardShowcase } from "./showcases/described-choice-card";
 import { TrendListShowcase } from "./showcases/trend-list";
 import { EntryRowShowcase } from "./showcases/entry-row";
@@ -2163,6 +2164,12 @@ const items: Item[] = [
     id: "described-choice-card",
     label: "DescribedChoiceCard",
     component: DescribedChoiceCardShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "preview-grid",
+    label: "PreviewGrid",
+    component: PreviewGridShowcase,
     tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
