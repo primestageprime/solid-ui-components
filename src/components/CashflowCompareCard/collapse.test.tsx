@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { dailyCells } from "../DateAxis";
 import { HEIGHT_REVEAL_MS } from "../HeightReveal";
 import { CashflowCompareCard } from "./CashflowCompareCard";
+import type { ForecastLine } from "./comparedLines";
 
 const DAYS = dailyCells(
   new Date("2026-05-01T00:00:00Z"),
@@ -61,6 +62,21 @@ describe("CashflowCompareCard collapse", () => {
     card.press("Expand chart");
     expect(card.chart()).toBeTruthy();
     expect(card.box()?.style.height).toBe("");
+  });
+
+  it("gives a pair's solid line, which the title names first", () => {
+    const summaryOf = (secondary: ForecastLine) =>
+      render(() => (
+        <CashflowCompareCard
+          days={DAYS}
+          shown={{ kind: "pair", primary: LINE, secondary }}
+          collapse={{ collapsed: true, onChange: () => {} }}
+        />
+      )).container.querySelector("[data-chart-summary]")?.textContent;
+    const solid = { id: "b", name: "Plan B", balancesCents: [700_000, 800_000] };
+    expect(summaryOf(solid)).toBe("$8,000 · May 1 – May 10");
+    // The other line does not stand in for one that has no balance yet.
+    expect(summaryOf({ ...solid, balancesCents: [] })).toBeUndefined();
   });
 
   it("opens for full screen, and leaves full screen on a collapse", () => {
