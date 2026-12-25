@@ -244,6 +244,10 @@ const PNL: Readonly<Record<"dark" | "light", Readonly<Record<string, string>>>> 
     "--sui-category-6": "#b8c2d6",
   },
   light: {
+    // The charts' own fallbacks are bright, for a dark page: on white the goal's label
+    // had a contrast of 1.9 and the floor's had 3.0. Dark keeps those fallbacks.
+    "--sui-cashflow-positive": "var(--sui-success)",
+    "--sui-cashflow-negative": "var(--sui-danger)",
     "--sui-pnl-bar": "var(--sui-text-muted)",
     "--sui-pnl-profit": "var(--sui-success)",
     "--sui-pnl-on-profit": "var(--sui-on-accent)",
@@ -328,7 +332,7 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
       ],
     },
     {
-      title: "Profit and loss, and categories",
+      title: "Profit and loss, cash flow, and categories",
       note: "ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger.",
       decls: map(([n, v]) => decl(n, v), Object.entries(PNL[spec.mode])),
     },

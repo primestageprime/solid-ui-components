@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { render } from "@solidjs/testing-library";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { installFakeSizer } from "../../test-utils";
-import { PanelRegionGrid, RegionGrid, arrangementAt } from "./index";
+import { EarlyRegionGrid, PanelRegionGrid, RegionGrid, arrangementAt } from "./index";
 
 describe("arrangementAt", () => {
   it("is narrow below mediumAt, medium below wideAt, wide from wideAt", () => {
@@ -41,6 +41,26 @@ describe("RegionGrid", () => {
     expect(
       container.querySelector("[data-region-grid]")?.getAttribute("data-split"),
     ).toBe("fixed");
+  });
+});
+
+describe("EarlyRegionGrid", () => {
+  let sizer: ReturnType<typeof installFakeSizer>;
+  beforeEach(() => {
+    sizer = installFakeSizer();
+  });
+  afterEach(() => sizer.restore());
+
+  it("is wide from 1200px, with the fixed columns", async () => {
+    const { container } = render(() => (
+      <EarlyRegionGrid side="S" main="M" aside="A" />
+    ));
+    const grid = container.querySelector("[data-region-grid]") as HTMLElement;
+    expect(grid.getAttribute("data-split")).toBe("fixed");
+    await sizer.resize(grid, { width: 1199, height: 600 });
+    expect(grid.getAttribute("data-arrangement")).toBe("medium");
+    await sizer.resize(grid, { width: 1200, height: 600 });
+    expect(grid.getAttribute("data-arrangement")).toBe("wide");
   });
 });
 

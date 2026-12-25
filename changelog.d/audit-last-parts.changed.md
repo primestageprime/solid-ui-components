@@ -1,0 +1,1 @@
+- The light Material 3 theme sets `--sui-cashflow-positive` and `--sui-cashflow-negative` to its own success and danger colors. Before, a cash flow chart on a light page drew the bright colors made for a dark page. An app that set the two tokens itself can remove that rule.

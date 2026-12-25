@@ -53,6 +53,8 @@ import {
   GrowCenterColumn,
   MajorPaneBox,
   ClipFillColumnFlush,
+  InsetScrollFillColumn,
+  PlainBox,
   ScrollFillColumn,
   // boxes
   AnchorBox,
@@ -64,6 +66,7 @@ import {
   ScrollBox,
   ScrollXBox,
   ScrollYBox,
+  FillScrollYBox,
   ScrollFillBox,
   ScrollPanel,
   NoShrinkScrollBox,
@@ -343,6 +346,13 @@ const COLUMNS: VariantSpec[] = [
     bounded: true,
   },
   {
+    name: "InsetScrollFillColumn",
+    note: "ScrollFillColumn with 8px of room inside its edges",
+    Variant: InsetScrollFillColumn,
+    kind: "tall",
+    bounded: true,
+  },
+  {
     name: "ViewportColumn",
     note: "fills a parent of DEFINITE height (height:100%) â the bridge from a CSS-sized block frame into Layout; FillColumn's flex:1 does nothing in a block parent",
     Variant: ViewportColumn,
@@ -352,6 +362,12 @@ const COLUMNS: VariantSpec[] = [
 ];
 
 const BOXES: VariantSpec[] = [
+  {
+    name: "PlainBox",
+    note: "no look of its own: it holds a data mark, a ref or a pointer handler",
+    Variant: PlainBox,
+    kind: "blocks",
+  },
   {
     name: "FillMinHeightBox",
     note: "fills its parent and never goes below 160px: a definite height for a self-measuring chart",
@@ -431,6 +447,13 @@ const BOXES: VariantSpec[] = [
     note: "scrolls horizontally only â a wide table or timeline",
     Variant: ScrollXBox,
     kind: "wide",
+    bounded: true,
+  },
+  {
+    name: "FillScrollYBox",
+    note: "as tall as its parent, then scrolls vertically",
+    Variant: FillScrollYBox,
+    kind: "tall",
     bounded: true,
   },
   {

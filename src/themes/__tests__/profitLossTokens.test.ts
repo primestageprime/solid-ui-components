@@ -73,6 +73,12 @@ describe.each(
     expect(new Set(series).size).toBe(5);
     expect(series).not.toContain("var(--sui-series-6)");
   });
+  it("a cash flow chart's green and red are the theme's success and danger colours", () => {
+    expect(t).toMatchObject({
+      "--sui-cashflow-positive": "var(--sui-success)",
+      "--sui-cashflow-negative": "var(--sui-danger)",
+    });
+  });
   it("profit is the theme's success colour and loss its danger colour, never a numbered series", () => {
     expect(t).toMatchObject({
       "--sui-pnl-profit": "var(--sui-success)",

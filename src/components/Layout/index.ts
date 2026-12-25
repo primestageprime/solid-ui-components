@@ -50,4 +50,6 @@ export type { SidebarPanelProps } from "./SidebarPanel";
 export { Sidebar } from "./Sidebar";
 export type { SidebarProps } from "./Sidebar";
 // Re-export every curried variant so adding a new one in variants.ts is automatically public.
+export { EasedHeightBox } from "./EasedHeightBox";
+export type { EasedHeightBoxProps } from "./EasedHeightBox";
 export * from "./variants";

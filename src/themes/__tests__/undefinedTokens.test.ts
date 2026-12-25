@@ -49,8 +49,6 @@ const OPTIONAL: readonly string[] = [
   "--sui-cashflow-cell-neutral-bg",
   "--sui-cashflow-cell-positive-bg",
   "--sui-cashflow-marker",
-  "--sui-cashflow-negative",
-  "--sui-cashflow-positive",
   "--sui-chart-faint-line",
   "--sui-chart-surface",
   "--sui-chart-title-color",

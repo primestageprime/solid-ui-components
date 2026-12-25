@@ -238,7 +238,7 @@ html {
   --sui-change: #d0bcff;
   --sui-on-change: #3b0091;
 
-  /* ---- Profit and loss, and categories ---- */
+  /* ---- Profit and loss, cash flow, and categories ---- */
   /* ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger. */
   --sui-pnl-bar: #3a4456;
   --sui-pnl-profit: #2f8f55;
