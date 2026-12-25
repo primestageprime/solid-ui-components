@@ -1775,10 +1775,15 @@ export const calloutModeFor = (
 };
 
 /**
- * The layout `callouts: "fit"` draws: leaders where the box holds the leader
- * dial at its full height beside the widest words of the scale, else corners.
- * It never reads the words shown now, so the dial is one size whatever the
- * reading says. An unmeasured gauge draws corners.
+ * The layout `callouts: "fit"` draws: leaders where the box has clear room for
+ * the leader dial beside the widest words of the scale, else corners. It never
+ * reads the words shown now, so the dial is one size whatever the reading says.
+ * An unmeasured gauge draws corners.
+ *
+ * THE LIMIT IS CAREFUL: it asks about the box less half its height. The leader
+ * ring is about 6% smaller than the corner ring in the same box, so a gauge
+ * near the limit keeps the larger ring. For the exact limit, call
+ * `calloutModeFor(box, widestLabels, undefined, { holdDial: true, textScale })`.
  */
 export const fittingCalloutMode = (
   box: Box | undefined,
@@ -1787,10 +1792,7 @@ export const fittingCalloutMode = (
 ): BreakpointCalloutMode =>
   box === undefined
     ? "corners"
-    : calloutModeFor(box, widestLabels, undefined, {
-        holdDial: true,
-        textScale,
-      });
+    : calloutModeFor({ ...box, width: box.width - box.height / 2 }, widestLabels, undefined, { textScale });
 
 /** The optional fourth argument of `calloutModeFor`. Both default off. */
 export interface CalloutModeOptions {
