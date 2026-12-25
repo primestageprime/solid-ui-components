@@ -57,7 +57,7 @@ import {
 	lockedXTicks,
 } from "../Chart/lockedTimeAxis";
 import type { PlotLock } from "../Chart/plotLock";
-import { seriesPaint } from "../Chart/StackedAreaSeries";
+import { stackSeriesColor } from "../Chart/seriesColor";
 import { stackBuckets } from "../Chart/stackedArea";
 import { createBox } from "../Layout";
 import {
@@ -438,7 +438,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 							map(
 								(value: number, index: number) => ({
 									value,
-									fill: seriesPaint(index),
+									fill: stackSeriesColor(index),
 									key: index,
 								}),
 								bucket.values,

@@ -73,6 +73,7 @@ export type {
   GapBracketTickAlign,
 } from "./gapBracketGeometry";
 export type { ChartLabelsProps } from "./ChartLabels";
+export { barSeriesColor, stackSeriesColor } from "./seriesColor";
 export { ChartTooltip } from "./Tooltip";
 export type { ChartTooltipProps } from "./Tooltip";
 export { useChart } from "./context";
