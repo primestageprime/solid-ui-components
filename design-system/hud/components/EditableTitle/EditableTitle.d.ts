@@ -10,5 +10,6 @@ export interface EditableTitleProps {
   rowSelected?: boolean;
   autoEdit?: boolean;
   fill?: boolean;
+  mark?: ReactNode;
 }
 export declare const EditableTitle: (props: EditableTitleProps) => ReactElement;

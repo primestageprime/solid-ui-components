@@ -14,3 +14,9 @@ export interface RangeAmountGroupProps {
   onClick?: (event: MouseEvent) => void;
 }
 export declare const RangeAmountGroup: (props: RangeAmountGroupProps) => ReactElement;
+
+export type NameAmountGroupProps = RangeAmountGroupProps;
+export declare const NameAmountGroup: (props: NameAmountGroupProps) => ReactElement;
+
+export type SchedulePickerGroupProps = RangeAmountGroupProps;
+export declare const SchedulePickerGroup: (props: SchedulePickerGroupProps) => ReactElement;

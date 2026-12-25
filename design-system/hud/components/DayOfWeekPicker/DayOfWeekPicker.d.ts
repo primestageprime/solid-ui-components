@@ -13,3 +13,6 @@ export interface DayOfWeekPickerProps {
   onClick?: (event: MouseEvent) => void;
 }
 export declare const DayOfWeekPicker: (props: DayOfWeekPickerProps) => ReactElement;
+
+export type CompactDayOfWeekPickerProps = DayOfWeekPickerProps;
+export declare const CompactDayOfWeekPicker: (props: CompactDayOfWeekPickerProps) => ReactElement;
