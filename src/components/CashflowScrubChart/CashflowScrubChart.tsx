@@ -254,6 +254,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   //
   // ONE known limit: a theme swap alone does not recolour a label. The map is
   // read again when the chart re-renders for another reason.
+  /** ScrubChart's own measurement of its frame. 0 until it lands. */
+  const [frameWidth, setFrameWidth] = createSignal(0);
   let chartSvgEl: SVGSVGElement | undefined;
   let markersSvgEl: SVGSVGElement | undefined;
 
@@ -265,6 +267,9 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     void props.cells;
     // An emphasised line can take another colour, and its name follows it.
     void emphasisId();
+    // A print draws the chart again at the width of the paper, and in the
+    // colours of the paper (PaperSheet). The names must follow the lines.
+    void frameWidth();
     emphasis.refreshColors([
       // The primary line carries its own attribute, not a `data-series-id`:
       // it is not a series, and its label id takes no `series:` prefix.
@@ -330,9 +335,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   //
   // CAPPED (G14): past `MAX_RIGHT_GUTTER_SHARE` of the plot the gutter would
   // leave, every "right" label falls back to "below" — in the reservation
-  // AND the placement, so the frame and the ladder agree. The frame width is
-  // ScrubChart's measurement; 0 until it lands, which keeps the gutter.
-  const [frameWidth, setFrameWidth] = createSignal(0);
+  // AND the placement, so the frame and the ladder agree. `frameWidth` is 0
+  // until ScrubChart has measured, which keeps the gutter.
   const reservations = createMemo(() =>
     labelReservations(
       primaryLabel(),
