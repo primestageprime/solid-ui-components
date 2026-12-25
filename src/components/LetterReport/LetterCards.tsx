@@ -2,7 +2,8 @@
 // LetterFigureCard, LetterReadingCard, LetterLowPointCard — Atomic (Depth 1)
 // Tags: shows:card, shows:chart, does:view, data:scalar, role:section
 // Drawn by LetterReport.css; composes no public component. The cards of a LetterPage.
-// Every word is the app's. A card has one line for each and cuts a longer one.
+// Every word is the app's. A longer figure is smaller, and a longer line under it
+// wraps once. The page gives way by the lines that its cards add (`--plus-…`).
 // ============================================
 import { type Component, Show, createMemo } from "solid-js";
 import { Placed } from "../CashflowCompareCard/Placed";
@@ -15,41 +16,77 @@ import {
   floorLabelAt,
   lowLabelAt,
 } from "./geometry";
+import { textWidth, wrapTo } from "./textWidth";
 import "./LetterReport.css";
 
 export interface LetterFigureCardProps {
   readonly label: string;
-  /** A longer figure is smaller: from 9 characters, and again from 11. */
+  /** A longer figure is smaller, so it stays in its card. */
   readonly value: string;
   readonly note: string;
   /** The same figure of another record, when it differs. */
   readonly compare?: string;
 }
 
-const NOTE_ROOM = 30;
+/** The words of a figure card, in px: its width between the paddings, and how
+ *  far one line may go into the right one. */
+const FIGURE_ROOM = 141;
+const FIGURE_LINE = 148;
 
-export const LetterFigureCard: Component<LetterFigureCardProps> = (props) => (
-  <div class="sui-letter__card" data-letter="card">
-    <div class="sui-letter__label" data-letter="card-label">
-      {props.label}
-    </div>
-    <div
-      class="sui-letter__figure"
-      classList={{
-        "sui-letter__figure--long":
-          props.value.length > 8 && props.value.length <= 10,
-        "sui-letter__figure--longer": props.value.length > 10,
-      }}
-      data-letter="card-value"
-    >
-      {props.value}
-    </div>
-    <div class="sui-letter__soft">{cutTo(props.note, NOTE_ROOM)}</div>
-    <Show when={props.compare}>
-      {(words) => <div class="sui-letter__soft">{words()}</div>}
-    </Show>
+const wrappedIn = (words: string) =>
+  wrapTo(words, FIGURE_ROOM, FIGURE_LINE, 12);
+
+/** A soft line of a card, which wraps when `line` says so. */
+const SoftLine: Component<{
+  readonly line: { readonly text: string; readonly wraps: boolean };
+}> = (props) => (
+  <div
+    class="sui-letter__soft"
+    classList={{ "sui-letter__wrap": props.line.wraps }}
+  >
+    {props.line.text}
   </div>
 );
+
+/** The step of type of a figure, by its length. */
+const figureStep = (value: string): string =>
+  value.length <= 8
+    ? ""
+    : value.length <= 10
+      ? "sui-letter__figure--long"
+      : textWidth(value, 17, "figures") <= FIGURE_LINE
+        ? "sui-letter__figure--longer"
+        : "sui-letter__figure--longest";
+
+export const LetterFigureCard: Component<LetterFigureCardProps> = (props) => {
+  const note = createMemo(() => wrappedIn(props.note));
+  const compare = createMemo(() =>
+    props.compare === undefined ? undefined : wrappedIn(props.compare),
+  );
+  const added = () => (note().wraps ? 1 : 0) + (compare()?.wraps ? 1 : 0);
+  return (
+    <div
+      class="sui-letter__card"
+      classList={{
+        "sui-letter__card--plus-1": added() === 1,
+        "sui-letter__card--plus-2": added() === 2,
+      }}
+      data-letter="card"
+    >
+      <div class="sui-letter__label" data-letter="card-label">
+        {props.label}
+      </div>
+      <div
+        class={`sui-letter__figure ${figureStep(props.value)}`.trimEnd()}
+        data-letter="card-value"
+      >
+        {props.value}
+      </div>
+      <SoftLine line={note()} />
+      <Show when={compare()}>{(line) => <SoftLine line={line()} />}</Show>
+    </div>
+  );
+};
 
 export type LetterTone = "good" | "warn" | "bad" | "none";
 
@@ -122,19 +159,32 @@ export interface LetterLowPointCardProps {
   readonly axis: readonly [string, string, string];
 }
 
+/** The width of the words beside the line, and how far one line may go into the
+ *  gap between them. */
+const LOW_ROOM = 250;
+const LOW_LINE = 256;
+
 /** The lowest point of a line, in words beside the line itself. */
 export const LetterLowPointCard: Component<LetterLowPointCardProps> = (
   props,
 ) => {
   const line = createMemo(() =>
-    balanceLine(props.points, props.floor, props.lowDate),
+    balanceLine(props.points, props.floor, props.lowDate, [
+      props.endLabel,
+      props.floorLabel,
+    ]),
   );
+  const note = createMemo(() => wrapTo(props.note, LOW_ROOM, LOW_LINE, 12));
   return (
-    <div class="sui-letter__card sui-letter__low">
+    <div
+      class="sui-letter__card sui-letter__low"
+      classList={{ "sui-letter__low--plus-1": note().wraps }}
+      data-letter="low-point"
+    >
       <div class="sui-letter__low-words">
         <div class="sui-letter__low-value">{props.value}</div>
         <div class="sui-letter__strong">{props.day}</div>
-        <div class="sui-letter__soft">{props.note}</div>
+        <SoftLine line={note()} />
         <Show when={props.compare}>
           {(words) => <div class="sui-letter__soft">{words()}</div>}
         </Show>
@@ -181,13 +231,13 @@ export const LetterLowPointCard: Component<LetterLowPointCardProps> = (
           </svg>
           <Placed
             class="sui-letter__at sui-letter__strong"
-            {...lowLabelAt(line())}
+            {...lowLabelAt(line(), props.lowLabel)}
           >
             {props.lowLabel}
           </Placed>
           <Placed
-            class="sui-letter__at sui-letter__number"
-            {...endLabelAt(line(), props.endLabel)}
+            class="sui-letter__at"
+            {...endLabelAt(line())}
           >
             {props.endLabel}
           </Placed>
@@ -198,11 +248,11 @@ export const LetterLowPointCard: Component<LetterLowPointCardProps> = (
             {props.floorLabel}
           </Placed>
         </div>
-        <div class="sui-letter__axis">
+        <Placed class="sui-letter__axis" x={0} y={0} width={line().plotRight}>
           <span>{props.axis[0]}</span>
           <span>{props.axis[1]}</span>
           <span>{props.axis[2]}</span>
-        </div>
+        </Placed>
       </div>
     </div>
   );

@@ -3587,8 +3587,8 @@ A printed document of fixed US Letter pages, the same in every theme. Use for: a
 - **LetterPage** / **LetterTablePage** — one page with its head (`kind`, `name`, `facts`) and its foot (`note`, `count`). `LetterTablePage` has more air between its blocks. A page does not grow: the app puts on it what fits.
 - **LetterHeadline** (`text`), **LetterTitle** (`title`, `intro`), **LetterSection** (`title`, `aside`) — the blocks of a page.
 - **LetterFigureRow** — four `LetterFigureCard`s side by side. **LetterPairRow** — two `LetterSection`s side by side.
-- **LetterFigureCard** — A figure and its comparison. `label`, `value`, `note` and `compare`, the same figure of another record. A long figure is smaller.
+- **LetterFigureCard** — A figure and its comparison. `label`, `value`, `note` and `compare`, the same figure of another record. A long figure is smaller, and a long line under it wraps once.
 - **LetterReadingCard** — A reading with a tone mark. `label`, a `value` in a word or two, a `tone` ("good", "warn", "bad", "none") that picks its mark, and a `note`.
-- **LetterLowPointCard** — A line's lowest point. It stands in words, beside the line (`points`, `floor`, `lowDate`) with its low, its end and its floor named on it.
-- **LetterMixPair** — Two rings with legends. `income` and `expense`, each a `LetterMix`: a ring with its total, and a legend that names every slice. More than 8 legend lines make both rings smaller.
+- **LetterLowPointCard** — A line's lowest point. It stands in words, beside the line (`points`, `floor`, `lowDate`) with its low, its end and its floor named on it. The line gives way to long labels, and no label stands on it.
+- **LetterMixPair** — Two rings with legends. `income` and `expense`, each a `LetterMix`: a ring with its total, and a legend that names every slice. More than 8 legend lines make both rings smaller. A long total takes a smaller type, and a long name is cut at a letter.
 - **LetterChangeTable** — Changes by group. `columns` and `lines` (`LetterChangeLine`: a group with its total, a change, or the words for an empty group). **LetterAddUp** — `steps`, `total` and a quiet line `after` it. The app states every figure.

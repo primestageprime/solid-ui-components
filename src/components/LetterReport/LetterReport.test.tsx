@@ -115,13 +115,44 @@ describe("the cards", () => {
     ));
     expect(words(part(container, "section-aside"))).toBe("Two plans");
     expect(words(container)).toContain(
-      "Ending$1,000,000on 2027-11-16, which is a yea…Plan A: $900",
+      "Ending$1,000,000on 2027-11-16, which is a year from nowPlan A: $900",
     );
     const [long, longer] = [
       ...container.querySelectorAll('[data-letter="card-value"]'),
     ];
     expect(long?.className).toContain("figure--long");
     expect(longer?.className).toContain("figure--longer");
+  });
+
+  it("wraps a note and a comparison that are wider than the card, and says how many lines it adds", () => {
+    const card = (note: string, compare?: string) =>
+      render(() => (
+        <LetterFigureCard
+          label="Share"
+          value="4.2%"
+          note={note}
+          compare={compare}
+        />
+      )).container.querySelector('[data-letter="card"]');
+    const short = card("on 2027-11-16", "Plan A: $900");
+    expect(short?.className).not.toContain("--plus");
+    const amounts = "$144,037,700 of $3,417,591,200";
+    const one = card(amounts, "Plan A: $900");
+    expect(one?.className).toContain("--plus-1");
+    expect(words(one)).toContain(amounts);
+    expect(one?.querySelectorAll(".sui-letter__wrap")).toHaveLength(1);
+    expect(card(amounts, "Baseline: -$3,417,591,200")?.className).toContain(
+      "--plus-2",
+    );
+  });
+
+  it("makes a figure of any length fit its card", () => {
+    const { container } = render(() => (
+      <LetterFigureCard label="End" value="-$133,417,591,200" note="up" />
+    ));
+    expect(part(container, "card-value")?.className).toContain(
+      "figure--longest",
+    );
   });
 
   it("marks a good reading with a tick and any other with a bar", () => {
@@ -214,6 +245,39 @@ describe("LetterMixPair", () => {
     };
     expect(sizes(mix(4, true))).toEqual(["128", "128"]);
     expect(sizes(mix(5, true))).toEqual(["108", "108"]);
+  });
+});
+
+describe("long words in a mix", () => {
+  const total = (words: string) => {
+    const { container } = render(() => (
+      <LetterMixPair income={{ ...mix(9), total: words }} expense={mix(2)} />
+    ));
+    return container.querySelector(".sui-letter__ring-total")?.className;
+  };
+  it("takes a smaller step of type for a longer total, and none for a usual one", () => {
+    expect(total("$341,759")).toBe("sui-letter__ring-total");
+    expect(total("$1,341,759")).toContain("ring-total--12");
+    expect(total("$3,417,591,200")).toContain("ring-total--9");
+  });
+
+  it("cuts a name at the room that the amounts leave", () => {
+    const named = (amount: string) => {
+      const base = mix(2);
+      const label = "Kitchen remodels with custom cabinets";
+      const { container } = render(() => (
+        <LetterMixPair
+          income={mix(2)}
+          expense={{
+            ...base,
+            slices: base.slices.map((s) => ({ ...s, label, amount })),
+          }}
+        />
+      ));
+      return part(container, "legend-expense")?.children[1]?.textContent ?? "";
+    };
+    expect(named("$654,710,700")).toMatch(/^Kitchen remodels with.*…$/);
+    expect(named("$5").length).toBeGreaterThan(named("$654,710,700").length);
   });
 });
 
