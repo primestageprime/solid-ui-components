@@ -259,6 +259,7 @@ import { ScatterChartShowcase } from "./showcases/scatter-chart";
 import { CategoryMarkShowcase } from "./showcases/category-mark";
 import { DatedChoiceCardsShowcase } from "./showcases/dated-choice-cards";
 import { ChoiceStacksShowcase } from "./showcases/choice-stacks";
+import { ActionPillShowcase } from "./showcases/action-pill";
 import { FilterBoxShowcase } from "./showcases/filter-box";
 import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
 import { ChoiceCardsShowcase } from "./showcases/choice-cards";
@@ -2065,6 +2066,12 @@ const items: Item[] = [
     label: "CashflowCompareCard",
     component: CashflowCompareCardShowcase,
     tags: ["depth:4"],
+  },
+  {
+    id: "action-pill",
+    label: "ActionPill",
+    component: ActionPillShowcase,
+    tags: ["depth:2"],
   },
   {
     id: "filter-box",

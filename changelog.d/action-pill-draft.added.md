@@ -1,1 +1,0 @@
-- Draft `ActionPill` (`src/draft/`, not exported yet): a pill for something that a person made and can still take back. A press goes to it, and its cross takes it back.

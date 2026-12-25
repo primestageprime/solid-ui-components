@@ -17,16 +17,16 @@
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
 import { type Component, Show } from "solid-js";
-import { Icon } from "../../components/Icon/Icon";
-import { ScenarioGlyph } from "../../components/Badge/ScenarioGlyph";
+import { Icon } from "../Icon/Icon";
+import { ScenarioGlyph, type ScenarioGlyphProps } from "../Badge/ScenarioGlyph";
 import "./ActionPill.css";
 
 export interface ActionPillProps {
   text: string;
   /** A short second part that is never cut: "2027-01-01". */
   detail?: string;
-  /** Any CSS colour: a small square before the text, for what kind of thing it is. */
-  color?: string;
+  /** The colour of a small square before the text, for what kind of thing it is. */
+  color?: ScenarioGlyphProps["color"];
   /** Tinted, such as for one that is new. */
   active?: boolean;
   /** What a press does, for a screen reader: "Go to Bob Tanaka at $128k". */
