@@ -16,6 +16,15 @@ describe("theme loader order", () => {
     expect(lastTwoIds()).toEqual(["sui-baseline", "sui-theme"]);
   });
 
+  it("keeps every @import out of the theme's tag, and the web font in its own", () => {
+    loadTheme("m3-light");
+    loadTheme("m3-dark");
+    const text = (id: string) => document.getElementById(id)?.textContent ?? "";
+    expect(text("sui-theme")).toContain("--sui-accent:");
+    expect(text("sui-theme")).not.toMatch(/^@import/m);
+    expect(text("sui-theme-fonts")).toMatch(/^@import url\("https:/);
+  });
+
   it("moves them back to the end when another sheet lands after them", async () => {
     loadTheme("m3-light");
     const late = document.createElement("style");
