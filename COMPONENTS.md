@@ -3472,6 +3472,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## EntryRow
 - **EntryRow** — Composite (Depth 2). One entry of a list that opens in a pane, for inside a `GroupedBucketQueue`: `kind` (`{ label, variant }`), `name`, `end` (a badge or a figure), `EntryLine`s, a `summary` and an `ask`. An `EntryLine` with `onOpen` opens something of its own, and its click does not reach the row. With a progress bar use `RowCard`, as a card `EntityCard`.
 
+## TrendList
+- **TrendList** — Composite (Depth 3). One thing in several scenarios: `rows` (`{ id, name, baseline, values, figure, total }`), each a small line from zero, all on the one `yDomain`. A row with no values says `absent`. For a scenario against its goal use `ScenarioOutcomeRow`.
+
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.

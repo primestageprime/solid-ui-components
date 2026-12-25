@@ -3635,3 +3635,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   width: 320px;
   padding: 16px;
 }
+
+/* TrendList showcase demo frame — scaffolded by npm run new:component. */
+.trend-list-demo {
+  padding: 16px;
+}
