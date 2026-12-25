@@ -909,21 +909,33 @@ const STOPWORDS = new Set([
 // stripping). The edge only fires when C ALSO matched the query (`matched`
 // below, built from every record scoring > 0 before this pass) — a P whose
 // pointed-to C is irrelevant to the query keeps its earned position.
+//
+// The edge is a pass AFTER the sort, not a rule inside its comparator. As a
+// rule there it was not transitive (P under C by the edge, C under X and X
+// under P by score), so the order hung on the engine's sort steps, and one new
+// record anywhere could put a part back above the composite it points at.
 const applyPreferEdges = (scored) => {
-  const matched = new Set(scored.map((r) => r.record.name));
-  const prefersOver = (a, b) =>
-    Array.isArray(a.record.preferFirst) &&
-    a.record.preferFirst.includes(b.record.name) &&
-    matched.has(b.record.name);
-  return [...scored].sort((a, b) => {
-    if (prefersOver(a, b) && !prefersOver(b, a)) return 1; // a points at b -> b first
-    if (prefersOver(b, a) && !prefersOver(a, b)) return -1;
-    return (
+  const byName = new Map(scored.map((r) => [r.record.name, r]));
+  const targetsOf = (r) =>
+    Array.isArray(r.record.preferFirst) ? r.record.preferFirst : [];
+  const ranked = [...scored].sort(
+    (a, b) =>
       b.score - a.score ||
       (b.record.depth ?? -1) - (a.record.depth ?? -1) ||
-      a.record.name.localeCompare(b.record.name)
-    );
-  });
+      a.record.name.localeCompare(b.record.name),
+  );
+  const placed = new Set();
+  // Each record in order of score, with what it points at just before it. Two
+  // records that point at each other keep the order of their scores.
+  const place = (r) => {
+    if (placed.has(r)) return [];
+    placed.add(r);
+    const first = targetsOf(r)
+      .map((name) => byName.get(name))
+      .filter((c) => c && !targetsOf(c).includes(r.record.name));
+    return [...first.flatMap(place), r];
+  };
+  return ranked.flatMap(place);
 };
 
 export function rankCatalog(records, query, topN = 10) {

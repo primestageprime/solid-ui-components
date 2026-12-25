@@ -267,6 +267,25 @@ describe("scoreRecord / rankCatalog", () => {
 // block below for why the brief's own "table with typed cells and a quick
 // filter" example can't be pinned as a LIVE test right now. ─────────────────
 describe("scoreRecord / rankCatalog — depth as a tiebreak-and-boost", () => {
+  it("puts what a record points at above it, whatever stands between them", () => {
+    const rec = (name: string, hits: string, preferFirst: string[] | null = null) => ({
+      name,
+      useFor: hits,
+      notToBeConfusedWith: null,
+      summary: null,
+      notes: null,
+      depth: 1,
+      preferFirst,
+    });
+    const between = Array.from({ length: 40 }, (_, i) => rec(`Between${i}`, "alpha beta"));
+    const all = [rec("Part", "alpha beta gamma", ["Whole"]), ...between, rec("Whole", "alpha")];
+    for (const cut of [0, 1, 2, 9, 10, 11, 25, 40]) {
+      const names = rankCatalog([all[0], ...between.slice(0, cut), all[41]] as never, "alpha beta gamma", 99).map((r) => r.record.name);
+      expect(names.slice(0, 2)).toEqual(["Whole", "Part"]);
+      expect(names).toHaveLength(cut + 2);
+    }
+  });
+
   it("with EQUAL text relevance, the higher-depth (more finished) record ranks first", () => {
     const fixture = [
       {
