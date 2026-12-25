@@ -1,0 +1,1 @@
+- `EditableTitle` takes a `mark`, drawn after the name inside its click target.
