@@ -1,1 +1,0 @@
-- `AttentionRing`: rings around the one control a person needs next.

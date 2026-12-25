@@ -1,1 +1,0 @@
-- `EntryRow` and `EntryLine`: one entry of a list that opens in a pane.

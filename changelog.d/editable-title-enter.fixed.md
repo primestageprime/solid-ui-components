@@ -1,1 +1,0 @@
-- `EditableTitle`: the Enter that commits a name is used up (`preventDefault`), so a page whose Enter saves does not save as well.

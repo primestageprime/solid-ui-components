@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## 0.310.0 — 2026-12-25
+
+### Added
+
+- `AttentionRing`: rings around the one control a person needs next.
+- `CaptionedField`, `FieldFlow` and `FieldBlock`: the fields of a form side by side, each with its caption, hint and error.
+- `ChipChoice` and `ChipMultiChoice`: a short set of choices as chips that wrap.
+- `CompactDayOfWeekPicker`, `CompactMonthOfYearPicker`, `NameAmountGroup` and `SchedulePickerGroup`: sizes and break widths baked in.
+- `DescribedChoiceCard` and `DescribedChoiceFlow`: one of a few kinds of thing to make.
+- `EditableTitle` takes a `mark`, drawn after the name inside its click target.
+- `EntryRow` and `EntryLine`: one entry of a list that opens in a pane.
+- `ListDetailPanes`: a list and what it opens, each with its own scroll.
+- `PreviewGrid`: what a form comes to, in a few rows of plain text.
+- `RecordForm`, `ResultLine`, `FormSection` and `CodeNote`: the editor of one stored thing.
+- `TrendList`: one thing in several scenarios, as small lines on one scale.
+
+### Fixed
+
+- `EditableTitle`: the Enter that commits a name is used up (`preventDefault`), so a page whose Enter saves does not save as well.
+- `loadTheme`: a switch between themes goes straight from one to the other. In Firefox the look under the theme showed for a moment, because the theme waited for its `@import`s. The web font now loads from a tag of its own, `#sui-theme-fonts`.
+
 ## 0.309.0 — 2026-12-25
 
 ### Added

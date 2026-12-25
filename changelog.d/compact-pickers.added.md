@@ -1,1 +1,0 @@
-- `CompactDayOfWeekPicker`, `CompactMonthOfYearPicker`, `NameAmountGroup` and `SchedulePickerGroup`: sizes and break widths baked in.
