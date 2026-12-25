@@ -1,0 +1,1 @@
+- `loadTheme`: a switch between themes goes straight from one to the other. In Firefox the look under the theme showed for a moment, because the theme waited for its `@import`s. The web font now loads from a tag of its own, `#sui-theme-fonts`.

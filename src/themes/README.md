@@ -6,10 +6,12 @@ and loaded by `dev/load-theme.ts`.
 
 ## Architecture
 
-Two `<style>` tags on the page:
+Three `<style>` tags on the page:
 
 - `#sui-baseline` — `_baseline.css`. All component visual treatment, written
   purely against `--sui-*` tokens. Loaded once on app boot. Never swapped.
+- `#sui-theme-fonts` — the web fonts that a theme imports. They load apart from
+  the theme, so a switch never waits for them.
 - `#sui-theme` — the active theme's CSS. Declares tokens; optionally overrides
   baseline rules. Swapped when the user changes theme.
 
