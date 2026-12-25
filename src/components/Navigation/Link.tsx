@@ -42,3 +42,12 @@ export const NewTabLink: Component<LinkProps> = (props) => {
 export const StandaloneLink: Component<LinkProps> = (props) => (
   <Link {...props} class="link--standalone" />
 );
+
+/**
+ * SentenceLink — a link that reads as part of its text: the page's main text color,
+ * underlined, at the size and weight of the line it stands in. For a link that is the message
+ * itself ("Import your books or set your starting balance"), where Link is an action beside it.
+ */
+export const SentenceLink: Component<LinkProps> = (props) => (
+  <Link {...props} class="link--sentence" />
+);

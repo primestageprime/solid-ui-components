@@ -26,7 +26,7 @@ import { PlainActionRow, AccentActionRow, DangerActionRow } from "../../src/comp
 import { DiffPair, BoldArrowDiffPair, FlowDiffPair } from "../../src/components/DiffPair";
 import { BorderedButtonGroup, VerticalButtonGroup } from "../../src/components/ButtonGroup";
 import { SmallCheckbox, DoneCheckbox } from "../../src/components/Checkbox";
-import { Link, NewTabLink } from "../../src/components/Navigation";
+import { Link, NewTabLink, SentenceLink } from "../../src/components/Navigation";
 import { UnderlineTabs } from "../../src/components/Tabs";
 import { VerticalDivider } from "../../src/components/Divider";
 import { LabeledDivider, DateDivider } from "../../src/components/LabeledDivider";
@@ -189,6 +189,7 @@ export const VariantCoverageShowcase: Component = () => {
         <ClusterRow>
           <Link href="#/variant-coverage">Link</Link>
           <NewTabLink href="#/variant-coverage">NewTabLink</NewTabLink>
+          <SentenceLink href="#/variant-coverage">SentenceLink</SentenceLink>
         </ClusterRow>
       </Family>
 

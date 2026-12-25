@@ -339,6 +339,12 @@ export const TallStripScaleTrackStack: Component<StackDataProps> = createStack({
   }),
 });
 
+/** PlainBox — a box with no look and no flex behavior of its own. It holds what
+ *  a page must put on an element: a data mark, a ref, or a pointer handler
+ *  around controls that take none. In a stack that stretches its children, it
+ *  also lets a button keep its own width. */
+export const PlainBox: Component<BoxDataProps> = createBox({});
+
 // ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover
 // reveals (MutationDial `countAction`): the same box, visible or
 // `visibility: hidden`, so revealing it moves nothing, and a hidden one is
@@ -1473,6 +1479,17 @@ export const ClipFillColumnFlush: Component<StackDataProps> = createStack({
   },
 });
 
+/** InsetScrollFillColumn — a `ScrollFillColumn` with 8px of room inside its
+ *  edges, for a list or form that would otherwise touch the panel's border. */
+export const InsetScrollFillColumn: Component<StackDataProps> = createStack({
+  style: {
+    flex: "1 1 auto",
+    "min-height": "0",
+    overflow: "auto",
+    padding: "8px",
+  },
+});
+
 /** ClipFillBox — a (non-flex) block that grows to fill its flex parent's
  *  leftover column height and clips its overflow: `flex:1 1 auto (grow);
  *  min-height:0; overflow:hidden`. Unlike ClipFillColumn it lays its children
@@ -1572,6 +1589,14 @@ export const ShrinkCardRow: Component<RowDataProps> = createRow({
 
 /** The least height of a `FillMinHeightBox`, in px. */
 export const FILL_MIN_HEIGHT_BOX_PX = 160;
+
+/** FillScrollYBox — a box as tall as its parent (`height:100%; min-height:0`)
+ *  that scrolls its own content vertically. For a page region under a fixed
+ *  chart, where the parent has a height and is not a flex column; in a flex
+ *  column use `ScrollFillBox`. */
+export const FillScrollYBox: Component<BoxDataProps> = createBox({
+  style: { height: "100%", "min-height": "0", "overflow-y": "auto" },
+});
 
 /** FillMinHeightBox — a box that fills its parent (`height:100%;
  *  min-width:0`) and never goes below 160px. It gives a self-measuring chart

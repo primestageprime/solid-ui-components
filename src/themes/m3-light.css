@@ -238,8 +238,10 @@ html {
   --sui-change: #6b44c5;
   --sui-on-change: #ffffff;
 
-  /* ---- Profit and loss, and categories ---- */
+  /* ---- Profit and loss, cash flow, and categories ---- */
   /* ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger. */
+  --sui-cashflow-positive: var(--sui-success);
+  --sui-cashflow-negative: var(--sui-danger);
   --sui-pnl-bar: var(--sui-text-muted);
   --sui-pnl-profit: var(--sui-success);
   --sui-pnl-on-profit: var(--sui-on-accent);
