@@ -9,3 +9,6 @@ export interface RegionGridProps {
   onArrangement?: (arrangement: RegionArrangement) => void;
 }
 export declare const RegionGrid: (props: RegionGridProps) => ReactElement;
+
+export type PanelRegionGridProps = RegionGridProps;
+export declare const PanelRegionGrid: (props: PanelRegionGridProps) => ReactElement;

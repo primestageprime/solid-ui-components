@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { render } from "@solidjs/testing-library";
-import { describe, expect, it } from "vitest";
-import { RegionGrid, arrangementAt } from "./index";
+import { afterEach, describe, expect, it } from "vitest";
+import { installFakeSizer } from "../../test-utils";
+import { PanelRegionGrid, RegionGrid, arrangementAt } from "./index";
 
 describe("arrangementAt", () => {
   it("is narrow below mediumAt, medium below wideAt, wide from wideAt", () => {
@@ -31,5 +34,52 @@ describe("RegionGrid", () => {
         .querySelector("[data-region-grid]")
         ?.getAttribute("data-aside"),
     ).toBe("none");
+  });
+
+  it("keeps the fixed split by default", () => {
+    const { container } = render(() => <RegionGrid side="S" main="M" />);
+    expect(
+      container.querySelector("[data-region-grid]")?.getAttribute("data-split"),
+    ).toBe("fixed");
+  });
+});
+
+describe("PanelRegionGrid", () => {
+  const sizer = installFakeSizer();
+  afterEach(() => sizer.restore());
+
+  it("shares the width, and changes arrangement at the same widths", async () => {
+    const { container } = render(() => (
+      <PanelRegionGrid side="S" main="M" aside="A" />
+    ));
+    const grid = container.querySelector("[data-region-grid]") as HTMLElement;
+    expect(grid.getAttribute("data-split")).toBe("shares");
+    await sizer.resize(grid, { width: 768, height: 600 });
+    expect(grid.getAttribute("data-arrangement")).toBe("narrow");
+    await sizer.resize(grid, { width: 1200, height: 600 });
+    expect(grid.getAttribute("data-arrangement")).toBe("medium");
+  });
+});
+
+describe("the tracks of the shares split", () => {
+  // jsdom does no layout, so read the rules themselves.
+  const css = readFileSync(resolve(__dirname, "RegionGrid.css"), "utf8");
+  const rule = (selector: string) => {
+    const start = css.indexOf(`${selector} {`);
+    expect(start).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf("}", start)).replace(/\s+/g, " ");
+  };
+
+  it("is side | main | aside at 1:2:1 in one row", () => {
+    const wide = rule('[data-split="shares"][data-arrangement]');
+    expect(wide).toContain("minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);");
+    expect(wide).toContain('"side main aside"');
+  });
+
+  it("puts main over aside at 1.618:1, beside a full-height side, when narrow", () => {
+    const narrow = rule('[data-split="shares"][data-arrangement="narrow"]');
+    expect(narrow).toContain("columns: minmax(0, 1fr) minmax(0, 2fr);");
+    expect(narrow).toContain("rows: minmax(0, 1.618fr) minmax(0, 1fr);");
+    expect(narrow).toContain('"side main" "side aside"');
   });
 });

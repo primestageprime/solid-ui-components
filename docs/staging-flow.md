@@ -87,6 +87,13 @@ One standing **draft** pull request goes from `staging` to `main`. It is the
 release pull request. Merge it only when Adlai asks. Merge it with a merge commit,
 not a squash, so that `staging` and `main` keep one history.
 
+Batch the releases. Cut one when an app page needs something in it, with every
+change on `staging` listed for one yes from Adlai. A small fix is not a reason for
+a release of its own: it goes out with the next one. The checks in this repo cost
+nothing, because it is public and uses GitHub's standard runners. What costs money
+is the app side: each release leads to a version bump, and the app repos are
+private, so their checks are billed.
+
 A merge to `main` does not publish. `release.yml` runs only when someone
 dispatches it on `main`, and `publish.yml` runs only after a green CI run on
 `main`. A push to `staging` starts neither.

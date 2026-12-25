@@ -1,0 +1,1 @@
+- `THEMES` is the one list of themes for every app. An app's theme picker offers all of it and keeps no list of its own (`CONSUMER_AGENT_GUIDE.md` § *Theming*).

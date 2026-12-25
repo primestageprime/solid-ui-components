@@ -3277,6 +3277,7 @@ th:has(.tf-th-center) .hud-table__header-content {
 .layout-frame[data-width="1700"] { width: 1700px; }
 .layout-frame[data-width="1200"] { width: 1200px; }
 .layout-frame[data-width="800"] { width: 800px; }
+.layout-frame[data-width="768"] { width: 768px; }
 .layout-frame > .app-shell { height: 100%; flex: 1 1 auto; min-height: 0; }
 .layout-box {
   flex: 1 1 0;

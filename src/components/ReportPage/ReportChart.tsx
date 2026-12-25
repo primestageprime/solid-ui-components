@@ -39,7 +39,17 @@ export const ReportChart: Component<ReportChartProps> = (props) => (
   </GrownRoom>
 );
 
-/** Room for a chart that shares its section with more text: 320px. */
-export const ShortReportChart: Component<Omit<ReportChartProps, "strip">> = (
-  props,
-) => <ShortRoom>{props.children}</ShortRoom>;
+export interface ShortReportChartProps {
+  /** The chart in it is folded to its header (its `collapse`), so the room is only
+   *  as tall as that header. */
+  folded?: boolean;
+  children: JSX.Element;
+}
+
+/** Room for a chart that shares its section with more text: 320px, or as
+ *  tall as its content while `folded`. */
+export const ShortReportChart: Component<ShortReportChartProps> = (props) => (
+  <ShortRoom style={props.folded ? { height: "auto" } : undefined}>
+    {props.children}
+  </ShortRoom>
+);

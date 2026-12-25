@@ -7,12 +7,14 @@ import { GaugePanel } from "../../src/components/GaugeTilesPanel";
 import { AppTopBar, PageShell, ScrollingPageShell } from "../../src/components/PageShell";
 import {
   type RegionArrangement,
+  PanelRegionGrid,
   RegionGrid,
 } from "../../src/components/RegionGrid";
 import { SidePanel } from "../../src/components/TabTray";
 import { TimeChartStack } from "../../src/components/TimeChartStack";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 import { SmallOutlinedButton } from "../../src/components/Button";
+import { ProportionalItem, ProportionalStack } from "../../src/components/Layout";
 import {
   ActionSlot,
   CardGrid,
@@ -22,7 +24,6 @@ import {
   NarrowStack,
   PageBodyBox,
   PageFillChartBox,
-  PaneRow,
   ScrollFillColumn,
   TwoUpGrid,
 } from "../../src/components/Layout/variants";
@@ -82,7 +83,7 @@ const RECIPES: Record<string, string> = {
   briefing:
     "PageShell › ScrollFillColumn › text and chart sections. A document that scrolls inside the shell. Gap: none.",
   timeline:
-    "PageShell › FillColumn › HalfFillColumn (TimeChartStack, 1 chart) over HalfFillColumn (PaneRow: list / detail / facts). Gap: a chart-over-body split with stated shares (today 50/50 only), and a 1:2:1 row (PaneRow gives equal shares).",
+    "PageShell › ProportionalStack › TimeChartStack (weight 1, 1 chart) over PanelRegionGrid (weight 1.618: list / detail / facts). Gap: none.",
   stacked:
     "ScrollingPageShell › ActionSlot (a chart with a stated height) over PageBodyBox (360px or more). A frame too short for both scrolls under the bars.",
   filling:
@@ -192,16 +193,19 @@ export const LayoutStructureShowcase: Component = () => {
     timeline: () =>
       shell(
         controls("subject picker", "actions"),
-        <FillColumn>
-          <HalfFillColumn>{oneChart("chart with scrub")}</HalfFillColumn>
-          <HalfFillColumn>
-            <PaneRow>
-              <Box label="list" note="searchable" />
-              <Box label="detail" note="should be 2 shares wide" gap />
-              <Box label="facts" />
-            </PaneRow>
-          </HalfFillColumn>
-        </FillColumn>,
+        <ProportionalStack direction="column">
+          <ProportionalItem weight={1}>
+            {oneChart("chart with scrub")}
+          </ProportionalItem>
+          <ProportionalItem weight={1.618}>
+            <PanelRegionGrid
+              onArrangement={setArrangement}
+              side={<Box label="list" note="searchable" />}
+              main={<Box label="detail" note="2 shares wide" />}
+              aside={<Box label="facts" />}
+            />
+          </ProportionalItem>
+        </ProportionalStack>,
       ),
     stacked: () => (
       <ScrollingPageShell

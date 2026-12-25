@@ -114,6 +114,27 @@ export const WHERE_WE_ARE: CashflowCompareCardProps = {
   })),
 };
 
+/** What happened, against a model of the same days with its range. */
+export const MODEL_AND_ACTUAL: CashflowCompareCardProps = {
+  days: PAST,
+  shown: {
+    kind: "pair",
+    primary: {
+      id: "model",
+      name: "Modelled",
+      color: "var(--sui-series-2)",
+      balancesCents: EXPECTED,
+      rangeCents: EXPECTED.map((cents, day) => ({
+        low: cents - day * 60_000,
+        high: cents + day * 70_000,
+      })),
+    },
+    secondary: ACTUAL,
+    range: "primary",
+  },
+  floorCents: FLOOR_CENTS,
+};
+
 const YEAR = dailyCells(utc("2026-09-23"), utc("2027-06-22"));
 const TODAY = "2026-12-23";
 const TODAY_AT = dayOf(YEAR, TODAY);

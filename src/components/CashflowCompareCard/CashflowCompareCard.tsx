@@ -22,7 +22,7 @@
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
 import { type Component, createMemo } from "solid-js";
-import { flatMap, map } from "../../fn";
+import { findLast, flatMap, map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
 import { type PlotLock, createPlotLock } from "../Chart/plotLock";
@@ -65,7 +65,7 @@ type SharedPanel = Omit<StackedLower, "height"> & { readonly height: "share" };
 type LowerPanel =
   | {
       /** A chevron that folds the card to its header, with the last balance of the
-       *  chart's line and the dates. The page holds the state, and gives back the
+       *  line that the title names first, and the dates. The page holds the state, and gives back the
        *  height: a collapsed card is only as tall as its header. */
       collapse: ChartCollapse;
       lower?: undefined;
@@ -176,6 +176,15 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       props.days,
     ),
   );
+  // Folded, the card gives the line that its title names first: a pair's solid
+  // line, which is not the chart's own.
+  const foldedCents = createMemo(() => {
+    const { line } = drawn().selected[0] ?? drawn().main;
+    return (
+      findLast((cents: number | null) => cents !== null, line.balancesCents) ??
+      null
+    );
+  });
   const series = createMemo(() => [
     ...drawn().beside,
     ...levelSeries(levelsOf(props)),
@@ -227,6 +236,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       split={props.split}
       weights={props.weights}
       collapse={props.collapse}
+      foldedCents={foldedCents()}
       plotLock={lock}
       subject={drawn().subject}
       datasetId={drawn().key}

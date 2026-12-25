@@ -18,6 +18,7 @@ export interface DefaultButtonProps {
   once?: boolean;
   action?: SubmitAction;
   casing?: "normal" | "theme";
+  wraps?: boolean;
   hit?: boolean;
   disabled?: boolean;
 }

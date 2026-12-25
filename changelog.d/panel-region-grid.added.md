@@ -1,0 +1,1 @@
+- `PanelRegionGrid`: a list, its detail and short facts, at shares of the width. From 900px it is one row at 1:2:1. Narrower, the list keeps a full-height third, and the detail sits over the facts at 1.618:1. It is `RegionGrid` with the new curried `split: "shares"`. The default split, `"fixed"`, does not change.

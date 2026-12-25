@@ -1,12 +1,19 @@
 // The Cash Flow card with another chart of the page on its days: in a card of
 // its own, and as a second panel that shares the card's height.
-import { type Component, createSignal } from "solid-js";
+import { type Component, For, createSignal } from "solid-js";
 import { createPlotLock } from "../../src/components/Chart/plotLock";
 import { CashflowCompareCard } from "../../src/components/CashflowCompareCard";
 import { type Level, LevelsTimeline } from "../../src/components/LevelsTimeline";
 import { FillCardSurface } from "../../src/components/Surface";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
-import { BASELINE, BUSY, DAYS, FLOOR_CENTS, withRange } from "./forecastSample";
+import {
+  BASELINE,
+  BUSY,
+  DAYS,
+  FLOOR_CENTS,
+  QUIET,
+  withRange,
+} from "./forecastSample";
 
 const FIRST = DAYS[0].start;
 const LAST = DAYS[DAYS.length - 1].start;
@@ -83,6 +90,14 @@ export const SharedHeight: Component = () => {
   );
 };
 
+const COLLAPSING = [
+  { id: "collapse", shown: SHOWN },
+  {
+    id: "collapse-pair",
+    shown: { kind: "pair", primary: QUIET, secondary: BUSY },
+  },
+] as const;
+
 export const Collapsing: Component = () => {
   const [collapsed, setCollapsed] = createSignal(false);
   return (
@@ -90,20 +105,25 @@ export const Collapsing: Component = () => {
       <SectionTitle>With a collapse</SectionTitle>
       <MutedBody>
         The chevron folds the card to its header, with the last balance and the
-        dates. The page holds the state and gives back the height.
+        dates. The balance of a pair is its solid line's. The page holds the
+        state and gives back the height.
       </MutedBody>
-      <div
-        class={collapsed() ? undefined : "cashflow-compare-card-demo"}
-        data-demo="collapse"
-      >
-        <CashflowCompareCard
-          days={DAYS}
-          shown={SHOWN}
-          baseline={BASELINE}
-          floorCents={FLOOR_CENTS}
-          collapse={{ collapsed: collapsed(), onChange: setCollapsed }}
-        />
-      </div>
+      <For each={COLLAPSING}>
+        {({ id, shown }) => (
+          <div
+            class={collapsed() ? undefined : "cashflow-compare-card-demo"}
+            data-demo={id}
+          >
+            <CashflowCompareCard
+              days={DAYS}
+              shown={shown}
+              baseline={BASELINE}
+              floorCents={FLOOR_CENTS}
+              collapse={{ collapsed: collapsed(), onChange: setCollapsed }}
+            />
+          </div>
+        )}
+      </For>
     </div>
   );
 };
