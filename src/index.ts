@@ -411,6 +411,7 @@ export * from "./components/UndoRedoControl";
 export * from "./components/PageShortcuts";
 export * from "./components/ContractTypeCard";
 export * from "./components/ContractTypeDetails";
+export * from "./components/ChartsTrayLayout";
 export * from "./components/ControlCard";
 export * from "./components/DatedJumpRow";
 export * from "./components/MonthBadgeTable";

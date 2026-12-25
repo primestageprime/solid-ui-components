@@ -32,6 +32,7 @@ export { leadersFitWidth as rateGaugeLeadersFitWidth } from "./geometry";
 export type {
   Box as RateGaugeBox,
   CalloutAlign as RateGaugeAlign,
+  CalloutChoice as RateGaugeCalloutChoice,
   CalloutMode as RateGaugeCalloutMode,
   CalloutModeOptions as RateGaugeCalloutModeOptions,
 } from "./geometry";

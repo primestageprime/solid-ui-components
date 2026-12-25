@@ -280,6 +280,7 @@ import { ProfitLossBarShowcase } from "./showcases/profit-loss-bar";
 import { AssetCardShowcase } from "./showcases/asset-card";
 import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
 import { ContractTypeDetailsShowcase } from "./showcases/contract-type-details";
+import { ChartsTrayLayoutShowcase } from "./showcases/charts-tray-layout";
 import { MonthBadgeTableShowcase } from "./showcases/month-badge-table";
 import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
 import { UndoRedoControlShowcase } from "./showcases/undo-redo-control";
@@ -1954,6 +1955,12 @@ const items: Item[] = [
     id: "contract-type-details",
     label: "ContractTypeDetails",
     component: ContractTypeDetailsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "charts-tray-layout",
+    label: "ChartsTrayLayout",
+    component: ChartsTrayLayoutShowcase,
     tags: ["depth:3"],
   },
   {
