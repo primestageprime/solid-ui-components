@@ -9,7 +9,9 @@
 import { type Component, createSignal } from "solid-js";
 import {
   createStackedTimelineChart,
+  MonthlyMoneyChart,
   type StackedTimelineEvent,
+  WeeklyHoursChart,
 } from "../../src/components/StackedTimelineChart";
 import { CardSurface } from "../../src/components/Surface";
 import { map } from "../../src/fn";
@@ -88,6 +90,36 @@ const MutationsExample: Component = () => {
   );
 };
 
+const MONTHS = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2025, i, 1)));
+const MONEY = [
+  { id: "monthly", label: "Monthly", points: map((at) => ({ at, value: 500_000 }), MONTHS) },
+  { id: "yearly", label: "Yearly", points: map((at) => ({ at, value: at.getUTCMonth() === 3 ? 900_000 : 0 }), MONTHS) },
+];
+
+/** The two shipped variants. The second one reads a line per series. */
+const ShippedExample: Component = () => (
+  <CardSurface>
+    <div class="stacked-timeline-chart-demo">
+      <WeeklyHoursChart series={SERIES} xDomain={[START, END]} yDomain={[0, 60]} />
+    </div>
+    <div class="stacked-timeline-chart-demo">
+      <MonthlyMoneyChart
+        series={MONEY}
+        xDomain={[START, END]}
+        yDomain={[0, 1_500_000]}
+        columns={MONTHS}
+        hoverLabel={(at) => ({
+          title: isoDate(at).slice(0, 7),
+          lines: [
+            { label: "Yearly", value: new Date(at).getUTCMonth() === 3 ? "$9,000" : "$0" },
+            { label: "Monthly", value: "$5,000" },
+          ],
+        })}
+      />
+    </div>
+  </CardSurface>
+);
+
 export const StackedTimelineChartShowcase: Component = () => {
   const [events, setEvents] = createSignal<readonly StackedTimelineEvent[]>([
     { at: new Date("2025-06-02T00:00:00Z"), label: "1" },
@@ -130,7 +162,8 @@ export const StackedTimelineChartShowcase: Component = () => {
       </div>
       <div class="example-group">
         <h3>mutations — numbered flags: click selects, drag or ←/→ moves (clamped)</h3>
-        <MutationsExample />
+        <ShippedExample />
+      <MutationsExample />
       </div>
       <div class="example-group">
         <h3>In a FillChartFrame, inside a fixed-height box — thorcasting's Work Mix</h3>
