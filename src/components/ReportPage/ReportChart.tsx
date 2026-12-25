@@ -46,8 +46,8 @@ export interface ShortReportChartProps {
   children: JSX.Element;
 }
 
-/** Room for a chart that shares its section with more text: 320px, and no stated
- *  height while the chart is folded. */
+/** Room for a chart that shares its section with more text: 320px, or as
+ *  tall as its content while `folded`. */
 export const ShortReportChart: Component<ShortReportChartProps> = (props) => (
   <ShortRoom style={props.folded ? { height: "auto" } : undefined}>
     {props.children}
