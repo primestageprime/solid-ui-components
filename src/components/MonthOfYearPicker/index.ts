@@ -3,3 +3,4 @@ export {
   createMonthOfYearPicker,
 } from "./MonthOfYearPicker";
 export type { MonthOfYearPickerProps } from "./MonthOfYearPicker";
+export * from "./variants";
