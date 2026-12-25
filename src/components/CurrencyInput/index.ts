@@ -15,6 +15,7 @@ export {
   CurrencyInputByHundreds,
   CurrencyInputByThousands,
   CurrencyInputByScale,
+  AmountInputByScale,
 } from "./stepped";
 export type { CurrencyInputByScaleProps } from "./stepped";
 export {
