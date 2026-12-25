@@ -3624,3 +3624,9 @@ th:has(.tf-th-center) .hud-table__header-content {
 .record-form-demo {
   padding: 16px;
 }
+
+/* ListDetailPanes showcase demo frame — scaffolded by npm run new:component. */
+.list-detail-panes-demo {
+  height: 320px;
+  padding: 16px;
+}
