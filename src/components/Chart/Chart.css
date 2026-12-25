@@ -323,6 +323,12 @@
   max-width: var(--sui-chart-tooltip-max-width);
 }
 
+/* Several lines of a readout: each on its own line, figures of one width. */
+.sui-chart__readout {
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Bars show a pointer only when a click handler is wired. */
 .sui-chart__bar--interactive {
   cursor: pointer;
