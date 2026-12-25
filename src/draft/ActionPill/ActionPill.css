@@ -1,0 +1,93 @@
+/* ============================================
+   ActionPill — two buttons in one pill outline. Colours only on hover, focus
+   and active, so its size never changes.
+   ============================================ */
+
+.sui-action-pill {
+  display: inline-flex;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  height: 28px;
+  border: 1px solid var(--sui-border-strong, var(--sui-border));
+  border-radius: 999px;
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-family, inherit);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.sui-action-pill--active {
+  border-color: var(--sui-accent);
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+.sui-action-pill__press,
+.sui-action-pill__remove {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sui-action-pill__press {
+  gap: 8px;
+  min-width: 0;
+  padding: 0 4px 0 10px;
+  border-radius: 999px 0 0 999px;
+}
+
+.sui-action-pill__text {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sui-action-pill__detail {
+  flex: none;
+  color: var(--sui-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sui-action-pill__remove {
+  flex: none;
+  justify-content: center;
+  width: 28px;
+  border-radius: 0 999px 999px 0;
+  color: var(--sui-text-secondary);
+}
+
+.sui-action-pill__press:hover,
+.sui-action-pill__remove:hover {
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+.sui-action-pill__remove:hover {
+  color: var(--sui-text-primary);
+}
+
+.sui-action-pill__press:focus-visible,
+.sui-action-pill__remove:focus-visible {
+  outline: 2px solid var(--sui-border-focus, var(--sui-accent));
+  outline-offset: -2px;
+}
+
+/* A finger needs more height than the pill has. The two areas never overlap. */
+@media (pointer: coarse) {
+  .sui-action-pill__press,
+  .sui-action-pill__remove {
+    position: relative;
+  }
+  .sui-action-pill__press::before,
+  .sui-action-pill__remove::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+}
