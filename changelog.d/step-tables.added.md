@@ -1,2 +1,0 @@
-- `StepTables`: a step whose answer is a table, with its note, hint, warning and empty line.
-- `PairedTables` and `WidePairedTables`: rows of two sides, in two tables side by side or in one.

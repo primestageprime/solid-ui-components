@@ -1,2 +1,0 @@
-- `PrintReport` and `PrintReportTable`: a saved record to read on the screen and to print, with every rule for the paper.
-- `PaperSheet`, `PaperBar` and `PaperWhole`: the part of a page that goes on paper. `PrintReport` uses them.

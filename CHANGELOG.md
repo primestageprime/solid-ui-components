@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+## 0.311.0 — 2026-12-25
+
+### Added
+
+- `HeadedStep`, `CheckQuestions` and `ApproveRow`: a step that scrolls as a whole, and what it asks.
+- `OpenedCombobox`: a Combobox that a button or a key opens; it takes the focus at once.
+- `PrintReport` and `PrintReportTable`: a saved record to read on the screen and to print, with every rule for the paper.
+- `PaperSheet`, `PaperBar` and `PaperWhole`: the part of a page that goes on paper. `PrintReport` uses them.
+- `ProjectionBench` and `BenchColumn`: the groups, the open group and its payments.
+- `AskLine`: a question on the page before a small step that can be done again.
+- `QueueStep`, `QueueGroupRow`, `QueuePaymentRow`, `PaymentToPlace` and `QueueEntries`: a step that works through a queue.
+- `StepTables`: a step whose answer is a table, with its note, hint, warning and empty line.
+- `PairedTables` and `WidePairedTables`: rows of two sides, in two tables side by side or in one.
+- `SummaryStep`, `CardBucket` and `AmountCard`: what a flow comes to, in groups of cards.
+
+### Changed
+
+- `PaperSheet`: table headings and chart lines print in one dark accent, `--sui-paper-accent`, in every theme.
+- `PaperSheet`: buttons and fields inside the sheet stay out of the print.
+
+### Fixed
+
+- `PaperSheet`: a chart prints at the width of the paper. Before, its screen drawing was squeezed, and its axis text with it. Parts that measure themselves now also measure at a print.
+
 ## 0.310.0 — 2026-12-25
 
 ### Added

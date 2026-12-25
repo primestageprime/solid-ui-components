@@ -1,1 +1,0 @@
-- `PaperSheet`: table headings and chart lines print in one dark accent, `--sui-paper-accent`, in every theme.
