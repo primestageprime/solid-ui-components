@@ -1,0 +1,1 @@
+- `RecordForm`, `ResultLine`, `FormSection` and `CodeNote`: the editor of one stored thing.

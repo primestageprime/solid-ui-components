@@ -3618,3 +3618,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .chip-choice-demo {
   padding: 16px;
 }
+
+/* RecordForm showcase demo frame — scaffolded by npm run new:component. */
+.record-form-demo {
+  padding: 16px;
+}
