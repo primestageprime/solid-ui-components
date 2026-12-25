@@ -3482,6 +3482,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## PreviewGrid
 - **PreviewGrid** — Composite (Depth 2). What a form comes to, in a few rows of plain text under its fields: `columns` and `rows` of words. For data to read or sort use `DenseTable`.
 
+## AttentionRing
+- **AttentionRing** — Atomic Primitive (Depth 1). Rings around the one control a person needs next, while `active`. Give it a live condition, so the rings stop when the thing is done. With reduced motion it is one still ring.
+
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.

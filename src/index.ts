@@ -499,3 +499,4 @@ export * from "./components/EntryRow";
 export * from "./components/TrendList";
 export * from "./components/DescribedChoiceCard";
 export * from "./components/PreviewGrid";
+export * from "./components/AttentionRing";

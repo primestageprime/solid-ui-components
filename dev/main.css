@@ -3651,3 +3651,8 @@ th:has(.tf-th-center) .hud-table__header-content {
 .preview-grid-demo {
   padding: 16px;
 }
+
+/* AttentionRing showcase demo frame — scaffolded by npm run new:component. */
+.attention-ring-demo {
+  padding: 24px;
+}
