@@ -3656,3 +3656,9 @@ th:has(.tf-th-center) .hud-table__header-content {
 .attention-ring-demo {
   padding: 24px;
 }
+
+/* StepTables showcase demo frame. */
+.step-tables-demo {
+  height: 180px;
+  padding: 16px;
+}

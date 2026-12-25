@@ -3491,3 +3491,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## OpenedCombobox
 - **OpenedCombobox** — Composite (Depth 2). A Combobox that a button or a key opens: it takes the focus as soon as it is on the page. Draw it only while it is open.
+
+## StepTables
+- **StepTables** — Composite (Depth 2). One step whose answer is a table: `note`, `hint` and `warning`, each on its own line, then the tables, which fill the height that is left. `empty` stands in for all of it. Give the tables `fill`.
+- **PairedTables** (two tables from 1100px) and **WidePairedTables** (from 1600px, for a tree or many columns) — `rows` of two `sides`. With room, each side has its own table under its title; with less room, one table holds both and `table` gets `together`.

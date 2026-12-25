@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { StepTablesShowcase } from "./showcases/step-tables";
 import { AttentionRingShowcase } from "./showcases/attention-ring";
 import { PreviewGridShowcase } from "./showcases/preview-grid";
 import { DescribedChoiceCardShowcase } from "./showcases/described-choice-card";
@@ -2178,6 +2179,12 @@ const items: Item[] = [
     label: "AttentionRing",
     component: AttentionRingShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "step-tables",
+    label: "StepTables",
+    component: StepTablesShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
