@@ -504,3 +504,4 @@ export * from "./components/StepTables";
 export * from "./components/PaperSheet";
 export * from "./components/PrintReport";
 export * from "./components/SummaryStep";
+export * from "./components/HeadedStep";

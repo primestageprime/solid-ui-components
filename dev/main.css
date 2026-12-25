@@ -3673,3 +3673,9 @@ th:has(.tf-th-center) .hud-table__header-content {
 .summary-step-demo {
   padding: 16px;
 }
+
+/* HeadedStep showcase demo frame. */
+.headed-step-demo {
+  height: 320px;
+  padding: 16px;
+}

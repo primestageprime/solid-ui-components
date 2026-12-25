@@ -1,0 +1,1 @@
+- `HeadedStep`, `CheckQuestions` and `ApproveRow`: a step that scrolls as a whole, and what it asks.

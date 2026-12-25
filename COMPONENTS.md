@@ -3508,3 +3508,8 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 - **SummaryStep** — Composite (Depth 3). The last step of a flow: `metrics` (MetricCards), the buckets, and `leftOut`. `empty` stands in for the buckets.
 - **CardBucket** — a `title`, its `total` and its cards.
 - **AmountCard** — one line of a bucket: `amount` is `{ words, way }`, where `way` is `in`, `out` or `none`. A click calls `onOpen`.
+
+## HeadedStep
+- **HeadedStep** — Composite (Depth 2). A `title` with a `count` at the end, then its parts at one even distance, in one scroll. For a step that is one table use `StepTables`.
+- **CheckQuestions** — questions a person may leave open. The options are checkboxes, so an answer can be taken back.
+- **ApproveRow** — what stands (`facts`) and one button to approve it.
