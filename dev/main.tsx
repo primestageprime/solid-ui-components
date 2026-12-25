@@ -498,7 +498,7 @@ const items: Item[] = [
   },
   {
     id: "actual-forecast-chart",
-    label: "ActualForecastChart",
+    label: "ActualForecastChart (deprecated)",
     component: ActualForecastChartShowcase,
     tags: ["depth:4", "chart", "time", "data"],
   },
@@ -1388,7 +1388,7 @@ const items: Item[] = [
   },
   {
     id: "operating-week",
-    label: "Operating week — WeekCalendar + WeeklyCashflowChart",
+    label: "Operating week — WeekCalendar + WeeklyCashflowChart (deprecated)",
     component: OperatingWeekShowcase,
     tags: ["depth:2", "chart", "time", "data"],
   },
@@ -1535,7 +1535,7 @@ const items: Item[] = [
   },
   {
     id: "balance-review-chart",
-    label: "BalanceReviewChart",
+    label: "BalanceReviewChart (deprecated)",
     component: BalanceReviewChartShowcase,
     tags: ["depth:1"],
   },

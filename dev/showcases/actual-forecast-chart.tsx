@@ -43,7 +43,11 @@ export const ActualForecastChartShowcase: Component = () => {
 
   return (
     <div class="component-section component-section--full">
-      <SectionTitle>ActualForecastChart</SectionTitle>
+      <SectionTitle>ActualForecastChart, deprecated</SectionTitle>
+      <MutedBody>
+        Deprecated: use <a href="#/cashflow-compare-card">CashflowCompareCard</a>, with
+        what happened and the forecast as a pair of lines.
+      </MutedBody>
       <MutedBody>
         One balance, past and future. Solid actuals run to the anchor rule; the
         forecast runs dashed after it with its range cone. The opening balance

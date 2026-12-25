@@ -1,6 +1,6 @@
 // ============================================
 // CashflowCompareCard — Composite (Depth 4)
-// Tags: shows:chart, shows:money, does:hover, data:time-series, data:multi-series, role:panel
+// Tags: shows:chart, shows:money, does:hover, does:view, data:time-series, data:multi-series, role:panel
 // Owns zero CSS files and zero inline style={} (STYLE_GUIDE Layout Purity —
 // composes curried Primitives only).
 //
