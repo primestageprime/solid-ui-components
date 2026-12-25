@@ -3458,6 +3458,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## ScenarioOutcomeRow
 - **ScenarioOutcomeRow** — Composite (Depth 3). Where one scenario ends up, to read and not to pick: `scenario` (`{ name, color }`), `facts` (`{ before, figure, after }`), an optional `verdict`, and `balances` as a small line with the `floor` and the `goal`. `GoalLine` over the rows says what they are held against. To pick forecasts to compare, use `OutcomeCards`.
 
+## CaptionedField
+- **CaptionedField** — Composite (Depth 2). One field of a form: `caption`, the control, a `hint` and an `error`. `FieldFlow` sets fields side by side and wraps them; `FieldBlock` holds a field and the fields that depend on it. An input that shows its own error (`ThemedNumberInput`) gets it there. In a one-column form use `FormField`.
+
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.

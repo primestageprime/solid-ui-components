@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { CaptionedFieldShowcase } from "./showcases/captioned-field";
 import { ScenarioOutcomeRowShowcase } from "./showcases/scenario-outcome-row";
 import { ShareBarListShowcase } from "./showcases/share-bar-list";
 import { ReportPageShowcase } from "./showcases/report-page";
@@ -2115,6 +2116,12 @@ const items: Item[] = [
     label: "ScenarioOutcomeRow",
     component: ScenarioOutcomeRowShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "captioned-field",
+    label: "CaptionedField",
+    component: CaptionedFieldShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
