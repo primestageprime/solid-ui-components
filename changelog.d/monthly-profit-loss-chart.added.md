@@ -1,0 +1,1 @@
+- **`MonthlyProfitLossChart`**: revenue, expense and profit or loss per category and month, on the page's plot lock, with averages, season lines, a spotlight and segment pins that drag. With it: `createHeldProfitLossDomain` and `ProfitLossSwatch`.

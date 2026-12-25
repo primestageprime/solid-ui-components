@@ -3696,3 +3696,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   width: 640px;
   height: 220px;
 }
+
+/* MonthlyProfitLossChart showcase: a page's chart height. */
+.monthly-profit-loss-chart-demo {
+  height: 360px;
+}
