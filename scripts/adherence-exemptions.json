@@ -1,6 +1,6 @@
 {
   "_why": "Every exemption carries its own reason string, in the repo, next to the rule it suspends. scripts/prop-rubric.json exists for exactly this purpose, and health-baseline._raises exists because a justification that lives only in a commit message is effectively lost. An entry here suspends the NAMED rules for that component and nothing else; the item still appears in OPEN_ITEMS.md under 'Exempted' with this reason attached, so a suspension is visible rather than invisible.",
-  "_source": "The component lists are quoted from STYLE_GUIDE.md § Layout Purity § Exemptions and from docs/BEST_PRACTICES.md §8. Adding a component here without a matching sentence in one of those documents is a policy change, not an exemption — take it to Peter.",
+  "_source": "The component lists are quoted from STYLE_GUIDE.md § Layout Purity § Exemptions and from docs/BEST_PRACTICES.md §8. Adding a component here without a matching sentence in one of those documents is a policy change, not an exemption — take it to the owner.",
 
   "thirdPartyPrimitives": ["@kobalte/", "@ark-ui/", "@corvu/", "katex"],
   "_thirdPartyPrimitives": "UI-primitive packages only. d3-* is deliberately absent: BEST_PRACTICES §8 makes d3 math-only ('d3 is math only, Solid owns the DOM'), and math inside a Composite breaks nothing. @solid-primitives/* is absent for the same reason — those are reactive hooks, not DOM primitives.",

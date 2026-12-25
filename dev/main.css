@@ -109,8 +109,8 @@
 }
 /* JSON syntax colors mapped to semantic tokens so they track the active
    theme. Each theme's accent/success/warning/danger naturally lands in
-   that theme's palette (cyan/green/amber/coral for HUD, rust/moss/amber/
-   brick for Bronze, blue/green/amber/red for Default). */
+   that theme's palette (cyan/green/amber/coral for HUD,
+   blue/green/amber/red for Default). */
 .json-panel .json-key {
   color: var(--sui-accent);
 }
@@ -229,7 +229,7 @@
 }
 
 /* Stages — theme-aware: nodes paint as elevated surfaces on the canvas
-   (bg-secondary), so they read as light cards on Bronze and dark cards on
+   (bg-secondary), so they read as light cards on Material 3 and dark cards on
    HUD without any extra work. */
 .dts-stage-rect {
   fill: var(--sui-bg-elevated);
@@ -299,7 +299,7 @@
 }
 /* Current stage paints a subtle accent tint (StatusBadge pattern) — labels
    take the accent color directly so contrast tracks the theme in both
-   light Bronze and dark Bronze without flipping to a fixed surface color. */
+   light and dark themes without flipping to a fixed surface color. */
 .dts-stage-group--current .dts-stage-label {
   fill: var(--sui-accent);
 }
@@ -632,7 +632,7 @@
 }
 
 /* Card — stacked: label / owner / count, shrink-wrapped. Theme-aware so
-   Bronze renders bone cards on parchment, HUD renders dark cards on void. */
+   each theme paints the card from its own surface colours. */
 .dtb-card {
   display: flex;
   flex-direction: column;
@@ -1609,6 +1609,10 @@
 .range-amount-group-demo__narrow {
   width: 260px;
 }
+.range-amount-group-demo__mid {
+  width: 360px;
+  margin-bottom: var(--sui-space-3, 12px);
+}
 .cell-renderers-demo__cell {
   max-width: 320px;
 }
@@ -2578,6 +2582,9 @@
   background: var(--sui-cashflow-band-negative, rgba(230, 70, 70, 0.18));
   border: 1px solid var(--sui-cashflow-negative, rgba(230, 70, 70, 0.85));
 }
+.cashflow-scrub-chart-demo__fill-box {
+  height: 480px;
+}
 .cashflow-scrub-chart-demo__token-list {
   padding-left: 20px;
 }
@@ -2700,6 +2707,13 @@ th:has(.tf-th-center) .hud-table__header-content {
   display: flex;
   flex-direction: column;
   height: 420px;
+}
+
+/* PairedMutationSliders — a frame lower than the pair's least height. */
+.mutation-sliders-demo__short-frame {
+  display: flex;
+  flex-direction: column;
+  height: 214px;
 }
 
 /* GroupedMutationSliders — the same sized frame, sized ABOVE the ~325px a
@@ -2887,6 +2901,18 @@ th:has(.tf-th-center) .hud-table__header-content {
   max-width: 390px;
 }
 
+/* AppTopBar showcase: two apps' headers in a container of a stated width. */
+.app-top-bar-demo {
+  width: 1280px;
+}
+.app-top-bar-demo[data-room="820"] { width: 820px; }
+.app-top-bar-demo[data-room="390"] { width: 390px; }
+/* jtf's own link around its brand, copied from its nav.css. */
+.app-top-bar-demo__brand {
+  color: inherit;
+  text-decoration: none;
+}
+
 /* StepTimeline showcase demo frame — a column as wide as the canon's centre pane. */
 .step-timeline-demo {
   max-width: 760px;
@@ -3027,7 +3053,651 @@ th:has(.tf-th-center) .hud-table__header-content {
    `align: "center"` and `textScale` specimens (thorcasting #4517). */
 .rate-gauge-demo--wide { width: 100%; height: 320px; }
 
+/* WeightedGroupCard showcase demo frame — scaffolded by npm run new:component. */
+.weighted-group-card-demo {
+  padding: 16px;
+}
+
 /* FixedCard showcase demo frame — scaffolded by npm run new:component. */
 .fixed-card-demo {
   padding: 16px;
+}
+
+/* SignedText showcase demo frame — scaffolded by npm run new:component. */
+.signed-text-demo {
+  padding: 16px;
+}
+
+/* ProportionBar showcase demo frame — scaffolded by npm run new:component. */
+.proportion-bar-demo {
+  padding: 16px;
+}
+
+/* StatHeadline showcase demo frame — scaffolded by npm run new:component. */
+.stat-headline-demo {
+  padding: 16px;
+}
+
+/* BalanceTile showcase demo frame — scaffolded by npm run new:component. */
+.balance-tile-demo {
+  padding: 16px;
+}
+
+/* RangedSparkline showcase demo frame — scaffolded by npm run new:component. */
+.ranged-sparkline-demo {
+  padding: 16px;
+}
+
+/* BreakdownRow showcase demo frame — scaffolded by npm run new:component. */
+.breakdown-row-demo {
+  padding: 16px;
+}
+
+/* SubHeader showcase demo frame — scaffolded by npm run new:component. */
+.sub-header-demo {
+  padding: 16px;
+}
+
+/* StackedChartFrame showcase demo frame — scaffolded by npm run new:component. */
+.stacked-chart-frame-demo {
+  padding: 16px;
+  height: 360px;
+}
+
+/* FoldingSegmentedControl showcase demo frame — scaffolded by npm run new:component. */
+.folding-segmented-control-demo {
+  padding: 16px;
+}
+
+/* FolderTab showcase demo frame — scaffolded by npm run new:component. */
+.folder-tab-demo {
+  padding: 16px;
+}
+
+/* TabTray showcase demo frame: a stated height, so the tray has room to fill. */
+.phone-builder-page-demo {
+  display: flex;
+  flex-direction: column;
+  height: 844px;
+  background: var(--sui-bg-primary);
+}
+.phone-builder-page-demo > main {
+  overflow-y: auto;
+}
+
+.tab-tray-demo {
+  display: flex;
+  flex-direction: column;
+  height: 280px;
+  padding: 16px;
+}
+
+/* TooltipIconButton showcase demo frame — scaffolded by npm run new:component. */
+.tooltip-icon-button-demo {
+  padding: 16px;
+}
+
+/* TooltipTable showcase demo frame — scaffolded by npm run new:component. */
+.tooltip-table-demo {
+  padding: 16px;
+}
+
+/* MonthFitGrid showcase demo frame — scaffolded by npm run new:component. */
+.month-fit-grid-demo {
+  padding: 16px;
+}
+.month-fit-grid-demo--narrow,
+.month-heat-calendar-demo--narrow {
+  width: 360px;
+  border: 1px dashed var(--sui-border);
+}
+
+/* MonthHeatCalendar showcase demo frame — scaffolded by npm run new:component. */
+.month-heat-calendar-demo {
+  padding: 16px;
+}
+
+/* BoardGrid showcase demo frame: a fixed height, as the page would give it. */
+.board-grid-demo {
+  display: flex;
+  height: 480px;
+  padding: 16px;
+}
+
+/* GaugeTilesPanel showcase demo frame — scaffolded by npm run new:component. */
+.gauge-tiles-panel-demo {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+}
+.gauge-tiles-panel-demo__tall {
+  display: flex;
+  width: 240px;
+  height: 460px;
+}
+.gauge-tiles-panel-demo__wide {
+  display: flex;
+  width: 400px;
+  height: 230px;
+}
+
+/* GaugeTilesLayout showcase demo frame — scaffolded by npm run new:component. */
+.gauge-tiles-layout-demo {
+  display: flex;
+  width: 400px;
+  height: 230px;
+  padding: 16px;
+}
+
+/* PaySlider showcase demo frame — scaffolded by npm run new:component. */
+.pay-slider-demo {
+  width: 220px;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* PayRow showcase demo frame — scaffolded by npm run new:component. */
+.pay-row-demo {
+  width: 410px;
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+}
+
+/* The two-line rows at a phone's width. */
+.pay-row-phone {
+  width: 100%;
+  max-width: 390px;
+}
+
+/* Scenarios prototype parts (review page, dev/showcases/proto-gaps.tsx). */
+.proto-gaps-row { display: flex; align-items: center; gap: 24px; }
+.proto-gaps-levels { height: 240px; max-width: 1240px; }
+/* The chart and its key stay in view while the rows under them scroll. */
+.proto-gaps-pinned { position: sticky; top: 0; z-index: 5; padding-bottom: 12px; background: var(--sui-bg-primary); }
+.proto-gaps-gauge { width: 140px; height: 180px; }
+/* The prototype's 410px column. */
+.proto-gaps-rows { width: 410px; flex: none; }
+.proto-gaps-top { align-items: flex-start; }
+/* UndoRedoControl showcase demo frame: the +1 button beside the control. */
+.undo-redo-control-demo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+/* PageShortcuts showcase demo frame. */
+.page-shortcuts-demo {
+  padding: 16px;
+}
+
+/* ContractTypeCard showcase: the cards in a row at the builder's height. */
+.contract-type-card-demo {
+  padding: 16px;
+  height: 452px;
+}
+
+.contract-type-dials-demo {
+  padding: 16px;
+  width: 320px;
+  height: 300px;
+}
+
+/* AssetCard showcase: a row of cards at the builder panel's height. */
+.asset-card-demo {
+  padding: 16px;
+  height: 340px;
+  display: flex;
+}
+
+/* DivisionCard showcase: a wrapping row of fixed cards. */
+.division-card-demo {
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Page structure showcase (layout-structure.tsx): a resizable frame and labelled boxes. Dev only. */
+.layout-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.layout-frame {
+  height: 720px;
+  max-width: 100%;
+  min-width: 360px;
+  resize: both;
+  overflow: hidden;
+  border: 1px solid var(--sui-outline, #888);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.layout-frame[data-width="1700"] { width: 1700px; }
+.layout-frame[data-width="1200"] { width: 1200px; }
+.layout-frame[data-width="800"] { width: 800px; }
+.layout-frame[data-width="768"] { width: 768px; }
+.layout-frame > .app-shell { height: 100%; flex: 1 1 auto; min-height: 0; }
+.layout-box {
+  flex: 1 1 0;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px dashed var(--sui-primary, #6750a4);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sui-primary, #6750a4) 8%, transparent);
+  font-size: 13px;
+  text-align: center;
+  padding: 6px;
+}
+.layout-chip {
+  border: 1px dashed var(--sui-primary, #6750a4);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.layout-box[data-tall] { flex: 0 0 auto; height: 220px; }
+.layout-box[data-gap] {
+  border-color: var(--sui-error, #b3261e);
+  background: color-mix(in srgb, var(--sui-error, #b3261e) 8%, transparent);
+}
+.layout-frame > .stack { flex: 1 1 auto; justify-content: center; align-items: center; }
+.layout-head { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.layout-frame > .stack .layout-box:not([data-tall]) { flex: 0 0 auto; height: 48px; }
+
+/* NavTabs showcase demo frame — scaffolded by npm run new:component. */
+.nav-tabs-demo {
+  box-sizing: border-box;
+  margin-block: 8px;
+  padding: 8px;
+  border: 1px dashed var(--sui-border);
+  border-radius: 8px;
+}
+.nav-tabs-demo[data-room="520"] { width: 520px; }
+.nav-tabs-demo[data-room="300"] { width: 300px; }
+
+/* TopBarActions showcase: a 56px bar. The outline marks the component's own
+   box and takes no room from it. */
+.top-bar-actions-demo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  margin-bottom: 16px;
+  background: var(--sui-bg-secondary);
+}
+.top-bar-actions-demo [data-slot="end"] > * {
+  outline: 1px dashed var(--sui-text-muted);
+}
+.top-bar-actions-demo--narrow {
+  width: 200px;
+  margin-inline-start: auto;
+}
+
+/* CashflowChartCard showcase demo frame: a definite height for the card to fill. */
+.cashflow-chart-card-demo {
+  height: 480px;
+}
+
+/* Picker showcase — scaffolded by npm run new:component. One frame per place. */
+.picker-demo {
+  box-sizing: border-box;
+  margin-block: 8px 16px;
+  border: 1px dashed var(--sui-border);
+}
+.picker-demo[data-place="form"] { width: 360px; padding: 16px; }
+.picker-demo[data-place="toolbar"] { padding: 8px; }
+/* The modal's body is taller than its room, so it scrolls. */
+.picker-demo-tall { height: 700px; }
+
+/* HorizonPicker showcase: a phone's width, and a plain block. */
+.horizon-picker-demo {
+  box-sizing: border-box;
+  margin-block: 8px 16px;
+  outline: 1px dashed var(--sui-border);
+}
+.horizon-picker-demo[data-place="phone"] { width: 390px; }
+/* The gallery's sidebar takes width that a page has: give the row a small
+   screen's whole width. */
+.horizon-picker-demo[data-place="lens"] { min-width: min(100vw, 768px); }
+
+/* Fixed-Option Variants showcase: two cells of one height, and two tables side by side. */
+.fixed-option-cells-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  height: 120px;
+}
+.fixed-option-cells-demo > * {
+  height: 120px;
+  outline: 1px dashed var(--sui-border);
+}
+.fixed-option-cells-demo--overflow {
+  margin-bottom: 120px;
+}
+.fixed-option-tables-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ShortDateRange showcase: one block per range. */
+.short-date-range-demo {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* Confirm dialogs and Changes header showcase: a phone's width. */
+.changes-phone-demo {
+  max-width: 390px;
+}
+
+/* Settings section and rows showcase: the width of the app's page, and a phone's. */
+.settings-demo {
+  max-width: 920px;
+}
+.settings-demo--phone {
+  max-width: 390px;
+}
+
+/* ListHeader showcase demo frame — scaffolded by npm run new:component. */
+.list-header-demo {
+  padding: 16px;
+}
+
+/* AlsoHere showcase: the bar at full width, then in a phone's 390px. */
+.also-here-demo {
+  padding: 16px;
+}
+.also-here-demo[data-room="phone"] {
+  width: 390px;
+  padding: 16px 0;
+}
+
+/* AssemblyTree showcase demo frame — scaffolded by npm run new:component. */
+.assembly-tree-demo {
+  padding: 16px;
+}
+.assembly-tree-demo[data-room="phone"] {
+  width: 390px;
+}
+
+/* NamedPair showcase demo frame — scaffolded by npm run new:component. */
+.named-pair-demo {
+  padding: 16px;
+}
+
+/* OutcomeCards showcase demo frame — scaffolded by npm run new:component. */
+.outcome-cards-demo {
+  padding: 16px;
+}
+.outcome-cards-demo[data-room="phone"] {
+  width: 390px;
+}
+
+/* ChoiceCards showcase demo frame — scaffolded by npm run new:component. */
+.choice-cards-demo {
+  padding: 16px;
+}
+.choice-cards-demo[data-room="phone"] {
+  width: 390px;
+}
+
+/* CashflowCompareCard showcase demo frame — scaffolded by npm run new:component. */
+.cashflow-compare-card-demo {
+  height: 460px;
+  padding: 16px;
+}
+.cashflow-compare-card-demo--medium {
+  width: 592px;
+}
+.cashflow-compare-card-demo--narrow {
+  width: 422px;
+}
+
+/* FilterBox showcase demo frame — scaffolded by npm run new:component. */
+.filter-box-demo {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  align-items: start;
+  gap: 8px;
+  padding: 16px;
+}
+.filter-box-demo[data-room="phone"] {
+  width: 390px;
+}
+
+/* ChoiceStacks showcase demo frame — scaffolded by npm run new:component. */
+.choice-stacks-demo {
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 16px;
+  height: 560px;
+  padding: 16px 0;
+}
+.choice-stacks-demo > * {
+  min-height: 0;
+  overflow: auto;
+}
+.choice-stacks-demo[data-room="phone"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 200px minmax(0, 1fr);
+  width: 390px;
+  height: 760px;
+}
+
+/* DatedChoiceCards showcase demo frame — scaffolded by npm run new:component. */
+.dated-choice-cards-demo {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+  height: 680px;
+  padding: 16px 0;
+}
+.dated-choice-cards-demo > * {
+  min-height: 0;
+  overflow: auto;
+}
+
+/* CategoryMark showcase demo frame — scaffolded by npm run new:component. */
+.category-mark-demo {
+  padding: 16px;
+}
+
+/* ScatterChart showcase demo frame — scaffolded by npm run new:component. */
+.scatter-chart-demo {
+  padding: 16px;
+}
+
+/* ColumnChart showcase demo frame — scaffolded by npm run new:component. */
+.column-chart-demo {
+  padding: 16px;
+}
+
+/* NotedCard showcase demo frame — scaffolded by npm run new:component. */
+.noted-card-demo {
+  padding: 16px;
+}
+
+/* SliderBeside showcase demo frame — scaffolded by npm run new:component. */
+.slider-beside-demo {
+  padding: 16px;
+}
+
+/* FilePickerButton showcase demo frame — scaffolded by npm run new:component. */
+.file-picker-button-demo {
+  padding: 16px;
+}
+
+/* ── Small windows (a Claude page, a phone) ─────────────────
+   The frozen head is about 750px tall. In a shorter window it left the list
+   no height at all, so the whole sidebar scrolls there instead. */
+
+@media (max-height: 1000px) {
+  .showcase__sidebar {
+    overflow-y: auto;
+  }
+
+  .showcase__sidebar-list {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* On a phone the sidebar sits above the component, not beside it, and the tag
+   filters go: finding by name is enough there. */
+@media (max-width: 700px) {
+  .showcase {
+    flex-direction: column;
+  }
+
+  .showcase__sidebar {
+    width: 100%;
+    height: 40vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--sui-border);
+  }
+
+  .showcase__tags {
+    display: none;
+  }
+
+  .showcase__content {
+    --showcase-pad: 16px;
+    min-height: 0;
+  }
+}
+
+/* CenteredPage showcase demo frame — scaffolded by npm run new:component. */
+.centered-page-demo {
+  height: 560px;
+  border: 1px solid var(--sui-border);
+}
+
+/* AnswerLine showcase demo frame — scaffolded by npm run new:component. */
+.answer-line-demo {
+  padding: 16px;
+}
+
+/* ArticlePage showcase demo frame — scaffolded by npm run new:component. */
+.article-page-demo {
+  height: 560px;
+  border: 1px solid var(--sui-border);
+}
+
+/* ReportPage showcase demo frame — scaffolded by npm run new:component. */
+.report-page-demo {
+  height: 560px;
+  border: 1px solid var(--sui-border);
+}
+
+/* ShareBarList showcase demo frame — scaffolded by npm run new:component. */
+.share-bar-list-demo {
+  padding: 16px;
+}
+
+/* ScenarioOutcomeRow showcase demo frame — scaffolded by npm run new:component. */
+.scenario-outcome-row-demo {
+  padding: 16px;
+}
+
+/* CaptionedField showcase demo frame — scaffolded by npm run new:component. */
+.captioned-field-demo {
+  padding: 16px;
+}
+
+/* ChipChoice showcase demo frame — scaffolded by npm run new:component. */
+.chip-choice-demo {
+  padding: 16px;
+}
+
+/* RecordForm showcase demo frame — scaffolded by npm run new:component. */
+.record-form-demo {
+  padding: 16px;
+}
+
+/* ListDetailPanes showcase demo frame — scaffolded by npm run new:component. */
+.list-detail-panes-demo {
+  height: 320px;
+  padding: 16px;
+}
+
+/* EntryRow showcase demo frame — scaffolded by npm run new:component. */
+.entry-row-demo {
+  width: 320px;
+  padding: 16px;
+}
+
+/* TrendList showcase demo frame — scaffolded by npm run new:component. */
+.trend-list-demo {
+  padding: 16px;
+}
+
+/* DescribedChoiceCard showcase demo frame — scaffolded by npm run new:component. */
+.described-choice-card-demo {
+  padding: 16px;
+}
+
+/* PreviewGrid showcase demo frame — scaffolded by npm run new:component. */
+.preview-grid-demo {
+  padding: 16px;
+}
+
+/* AttentionRing showcase demo frame — scaffolded by npm run new:component. */
+.attention-ring-demo {
+  padding: 24px;
+}
+
+/* StepTables showcase demo frame. */
+.step-tables-demo {
+  height: 180px;
+  padding: 16px;
+}
+
+/* PrintReport showcase demo frame. */
+.print-report-demo {
+  height: 480px;
+  padding: 16px;
+}
+
+/* SummaryStep showcase demo frame. */
+.summary-step-demo {
+  padding: 16px;
+}
+
+/* HeadedStep showcase demo frame. */
+.headed-step-demo {
+  height: 320px;
+  padding: 16px;
+}
+
+/* QueueStep showcase demo frame. */
+.queue-step-demo {
+  height: 480px;
+  padding: 16px;
+}
+
+/* ProjectionBench showcase demo frame. */
+.projection-bench-demo {
+  padding: 16px;
+}
+
+/* KeepClearPopover showcase: the box that plays the chart. */
+.keep-clear-popover-demo {
+  width: 640px;
+  height: 220px;
+}
+
+/* MonthlyProfitLossChart showcase: a page's chart height. */
+.monthly-profit-loss-chart-demo {
+  height: 360px;
 }

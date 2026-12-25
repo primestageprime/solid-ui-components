@@ -81,4 +81,18 @@ describe("TitledTimeRangeHeader", () => {
         .textContent,
     ).toBe("(2d 5h)");
   });
+
+  it("shows the range with only what the end does not share with the start", () => {
+    const at = (d: number, h: number, m: number) => new Date(2026, 10, d, h, m).toISOString();
+    const stamp = (start: string, end: string | null) => {
+      const { container, unmount } = render(() => <TitledTimeRangeHeader title="Call" start={start} end={end} />);
+      const text = container.querySelector(".sui-titled-time-range-header__timestamp")!.textContent;
+      unmount();
+      return text;
+    };
+    expect(stamp(at(29, 4, 51), at(29, 17, 56))).toBe("Nov 29 04:51 → 17:56");
+    expect(stamp(at(24, 7, 7), at(25, 19, 0))).toBe("Nov 24 07:07 → 25 19:00");
+    expect(stamp(at(28, 6, 20), new Date(2026, 11, 1, 19, 27).toISOString())).toBe("Nov 28 06:20 → Dec 01 19:27");
+    expect(stamp(at(30, 12, 18), null)).toBe("Nov 30 12:18 → ongoing");
+  });
 });

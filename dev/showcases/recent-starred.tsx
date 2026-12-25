@@ -6,6 +6,7 @@ import {
 } from "../../src/components/RecentStarred";
 import { NarrowStack, ClusterRow } from "../../src/components/Layout";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
+import { Tooltip } from "../../src/components/Tooltip/Tooltip";
 
 // ── Seeded demo store ───────────────────────────────────────────────────────
 // A dedicated storageKey so the showcase never collides with a consuming app's
@@ -57,7 +58,10 @@ export const RecentStarredShowcase: Component = () => {
       <section>
         <h3>StarToggle</h3>
         <ClusterRow>
-          <StarToggle store={store} item={SEED[1]} title="Star R12046" />
+          {/* No title prop: the browser's tooltip is slow. Wrap the star in Tooltip. */}
+          <Tooltip triggerAs="span" content="Star R12046">
+            <StarToggle store={store} item={SEED[1]} />
+          </Tooltip>
           <span class="text-meta">Click to toggle the star fill.</span>
         </ClusterRow>
       </section>

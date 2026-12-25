@@ -113,9 +113,11 @@ export const createDialRenderer = ({
         props.onRestore ? () => props.onRestore?.(entity().id) : undefined
       }
       onType={
-        props.precision === undefined
-          ? undefined
-          : (text) => moves.typeIn(entity(), text)
+        props.onType !== undefined
+          ? (text) => props.onType?.(entity().id, text)
+          : props.precision === undefined
+            ? undefined
+            : (text) => moves.typeIn(entity(), text)
       }
       onReset={props.onReset ? () => moves.resetDial(entity()) : undefined}
       onLink={

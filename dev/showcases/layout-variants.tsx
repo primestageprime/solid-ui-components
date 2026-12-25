@@ -5,7 +5,7 @@
 // names the arrangement it wants. That only works if the names are legible, and
 // a name is legible once you have seen what it does. This gallery is that
 // reference â one frame per variant, each holding the same neutral children.
-import { type Component, type JSX, For } from "solid-js";
+import { type Component, type JSX, For, createSignal } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
   // rows
@@ -15,6 +15,9 @@ import {
   BaselineWrapRow,
   LooseWrapRow,
   IconClusterRow,
+  SpacedClusterRow,
+  EndSpacedClusterRow,
+  DialogFixRow,
   GrowClusterRow,
   GrowCenterRow,
   GrowWrapRow,
@@ -22,12 +25,23 @@ import {
   TightNoShrinkClusterRow,
   ChipCluster,
   PaneRow,
+  ChartTitleRow,
+  FloorStretchRow,
+  GrowStretchRow,
+  ShrinkCardRow,
   // columns
+  FillCenteredColumn,
   CenteredColumn,
   SmallTightStack,
   SpacedStack,
+  DialogFootStack,
+  DialogReasonBox,
+  DialogNoteBox,
   ConversationStack,
   PaddedStack,
+  DividedHeaderStack,
+  StickyPaneHeader,
+  FrostedStickyPaneHeader,
   GrowColumn,
   GrowStack,
   WrapItemStack,
@@ -53,6 +67,7 @@ import {
   ScrollFillBox,
   ScrollPanel,
   NoShrinkScrollBox,
+  FillMinHeightBox,
   // grids
   CardGrid,
   LooseCardGrid,
@@ -60,6 +75,8 @@ import {
   WideCardGrid,
   TwoUpGrid,
   ChipGrid,
+  CellGrid,
+  FullRowCell,
   LabelValueGrid,
   FillPaneRailGrid,
   // app chrome
@@ -76,7 +93,12 @@ import {
   LargePlaceholder,
   Placeholder,
 } from "../../src/components/Placeholder";
-import { ContentStack, ClusterRow } from "../../src/components/Layout";
+import {
+  ContentStack,
+  ClusterRow,
+  MatchedWidthItem,
+  ProportionalStack,
+} from "../../src/components/Layout";
 import {
   SubsectionTitle,
   TextSublabel,
@@ -92,13 +114,39 @@ interface VariantSpec {
   note: string;
   Variant: Slot;
   /** Children shape. Defaults to three fit-width chips. */
-  kind?: "chips" | "blocks" | "tall" | "wide" | "pairs" | "paneRail" | "anchored";
+  kind?: "chips" | "cells" | "blocks" | "tall" | "wide" | "pairs" | "paneRail" | "anchored";
   /** Demo inside a definite-height frame â only the clip/scroll families need
    *  one, and a plain stack looks broken in it. */
   bounded?: boolean;
 }
 
 const ROWS: VariantSpec[] = [
+  {
+    name: "ChartTitleRow",
+    note: "a chart card's title bar: title left, actions right, always 30px tall; stamps data-chart-title-row",
+    Variant: ChartTitleRow,
+  },
+  {
+    name: "FloorStretchRow",
+    note: "a full-height stretch row that never goes below its content (min-height:min-content): a pair of filling dials with a line under it",
+    Variant: FloorStretchRow,
+    kind: "tall",
+    bounded: true,
+  },
+  {
+    name: "GrowStretchRow",
+    note: "a stretch row that GROWS into what its column leaves (flex:1 1 0): the dial row under a header in a fill chain",
+    Variant: GrowStretchRow,
+    kind: "tall",
+    bounded: true,
+  },
+  {
+    name: "ShrinkCardRow",
+    note: "full-height row of ShrinkFixedCards: the cards share its width down to 200px, then it scrolls sideways",
+    Variant: ShrinkCardRow,
+    kind: "blocks",
+    bounded: true,
+  },
   {
     name: "StretchRow",
     note: "children stretch to equal height â a swimlane of cards",
@@ -124,6 +172,21 @@ const ROWS: VariantSpec[] = [
     name: "LooseWrapRow",
     note: "WrapRow at the sm (8px) step â align left UNSET so tiles sharing a line stretch to equal height",
     Variant: LooseWrapRow,
+  },
+  {
+    name: "EndSpacedClusterRow",
+    note: "the main buttons of a dialog, at the right, 12px apart",
+    Variant: EndSpacedClusterRow,
+  },
+  {
+    name: "DialogFixRow",
+    note: "the buttons that end a wait, 16px clear of the main buttons",
+    Variant: DialogFixRow,
+  },
+  {
+    name: "SpacedClusterRow",
+    note: "a centred cluster at the md (12px) gap: between ClusterRow (sm) and LooseClusterRow (lg)",
+    Variant: SpacedClusterRow,
   },
   {
     name: "IconClusterRow",
@@ -170,6 +233,13 @@ const ROWS: VariantSpec[] = [
 
 const COLUMNS: VariantSpec[] = [
   {
+    name: "FillCenteredColumn",
+    note: "a tight centred column that takes its parent's whole height: one entity's dials when GroupedMutationSliders fills",
+    Variant: FillCenteredColumn,
+    kind: "tall",
+    bounded: true,
+  },
+  {
     name: "CenteredColumn",
     note: "children centred on the cross axis â a stat cell",
     Variant: CenteredColumn,
@@ -178,6 +248,21 @@ const COLUMNS: VariantSpec[] = [
     name: "SmallTightStack",
     note: "dense start-aligned column for indicator rows",
     Variant: SmallTightStack,
+  },
+  {
+    name: "DialogNoteBox",
+    note: "two lines of small text held open for a note that follows the answer",
+    Variant: DialogNoteBox,
+  },
+  {
+    name: "DialogReasonBox",
+    note: "two lines of small text held open above a dialog's buttons",
+    Variant: DialogReasonBox,
+  },
+  {
+    name: "DialogFootStack",
+    note: "a dialog's foot that says something above its buttons",
+    Variant: DialogFootStack,
   },
   {
     name: "SpacedStack",
@@ -193,6 +278,21 @@ const COLUMNS: VariantSpec[] = [
     name: "PaddedStack",
     note: "a stack with its own inset",
     Variant: PaddedStack,
+  },
+  {
+    name: "DividedHeaderStack",
+    note: "a side pane's header: 12px inset and a faint line under it",
+    Variant: DividedHeaderStack,
+  },
+  {
+    name: "StickyPaneHeader",
+    note: "sticks to the top of a centre pane over its padding (solid)",
+    Variant: StickyPaneHeader,
+  },
+  {
+    name: "FrostedStickyPaneHeader",
+    note: "the same in the frame colour with a blur, for a transparent layout",
+    Variant: FrostedStickyPaneHeader,
   },
   {
     name: "GrowColumn",
@@ -252,6 +352,13 @@ const COLUMNS: VariantSpec[] = [
 ];
 
 const BOXES: VariantSpec[] = [
+  {
+    name: "FillMinHeightBox",
+    note: "fills its parent and never goes below 160px: a definite height for a self-measuring chart",
+    Variant: FillMinHeightBox,
+    kind: "tall",
+    bounded: true,
+  },
   {
     name: "AnchorBox",
     note: "the CONTAINING BLOCK for an absolutely-positioned affordance (position:relative), no size of its own â the corner chip below is a TopRightOverlayBox",
@@ -387,6 +494,12 @@ const GRIDS: VariantSpec[] = [
     kind: "chips",
   },
   {
+    name: "CellGrid",
+    note: "small equal cells (100px or wider), three across on a phone; the FullRowCell after cell two opens under its row, and cell three still fills that row",
+    Variant: CellGrid,
+    kind: "cells",
+  },
+  {
     name: "LabelValueGrid",
     note: "a label column sized to its content beside a value column",
     Variant: LabelValueGrid,
@@ -407,6 +520,19 @@ const CHILDREN: Record<NonNullable<VariantSpec["kind"]>, () => JSX.Element> = {
       <FitPlaceholder label="one" />
       <FitPlaceholder label="two" />
       <FitPlaceholder label="three" />
+    </>
+  ),
+  // The FullRowCell is the THIRD child on purpose: dense flow puts cell three
+  // back in the first row, so the opened detail sits under the whole row.
+  cells: () => (
+    <>
+      <FitPlaceholder label="one" />
+      <FitPlaceholder label="two" />
+      <FullRowCell>
+        <FillPlaceholder label="FullRowCell: the detail cell two opens" />
+      </FullRowCell>
+      <FitPlaceholder label="three" />
+      <FitPlaceholder label="four" />
     </>
   ),
   blocks: () => (
@@ -475,6 +601,21 @@ const Group: Component<{ title: string; specs: VariantSpec[] }> = (props) => (
   </ContentStack>
 );
 
+const AppNavLinks: Component = () => {
+  const [page, setPage] = createSignal("Vessel Calls");
+  return (
+    <ClusterRow>
+      <For each={["Vessel Calls", "Reports", "Tools"]}>
+        {(name) => (
+          <AppNavLink active={page() === name} onClick={() => setPage(name)}>
+            {name}
+          </AppNavLink>
+        )}
+      </For>
+    </ClusterRow>
+  );
+};
+
 export const LayoutVariantsShowcase: Component = () => (
   <div class="component-section component-section--full">
     <h2>Layout Variants â Primitive (Depth 0)</h2>
@@ -491,6 +632,24 @@ export const LayoutVariantsShowcase: Component = () => (
     <Group title="Grids" specs={GRIDS} />
 
     <ContentStack>
+      <SubsectionTitle>MatchedWidthItem</SubsectionTitle>
+      <TextSublabel>
+        A ProportionalItem at a measured px width, capped at its parent with
+        max-width 100%. The width is data; undefined leaves it natural.
+      </TextSublabel>
+      <div class="layout-demo-frame">
+        <ProportionalStack>
+          <MatchedWidthItem width={240}>
+            <Placeholder label="width={240}" />
+          </MatchedWidthItem>
+          <MatchedWidthItem width={undefined}>
+            <Placeholder label="width={undefined}" />
+          </MatchedWidthItem>
+        </ProportionalStack>
+      </div>
+    </ContentStack>
+
+    <ContentStack>
       <SubsectionTitle>App chrome</SubsectionTitle>
       <TextSublabel>
         CompactAppHeader is the dense page-top bar; InlineAppHeader is the same
@@ -499,11 +658,7 @@ export const LayoutVariantsShowcase: Component = () => (
       </TextSublabel>
       <div class="layout-demo-frame">
         <CompactAppHeader>
-          <ClusterRow>
-            <AppNavLink active>Vessel Calls</AppNavLink>
-            <AppNavLink>Reports</AppNavLink>
-            <AppNavLink>Tools</AppNavLink>
-          </ClusterRow>
+          <AppNavLinks />
         </CompactAppHeader>
       </div>
       <div class="layout-demo-frame">

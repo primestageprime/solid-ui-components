@@ -25,6 +25,9 @@
 // surface that wants it reaches `./geometry` directly, as the scenario board
 // does.
 export { LevelsTimeline, createLevelsTimeline } from "./LevelsTimeline";
+// The key and colours of a `railColors: "series"` chart (2026-12-21): a page
+// that draws the chart's key needs the same index the rails use.
+export { levelColorAt, levelColors, levelKeyItems } from "./LevelsTimeline";
 export type {
   LevelsTimelineDataProps,
   LevelsTimelineOverrides,

@@ -47,11 +47,13 @@ import { existsSync, readFileSync } from "node:fs";
 import {
   root,
   isPascalName,
+  pascalToKebab,
   fileWrite,
   runPlan,
   runHealth,
   printHealthDelta,
 } from "./generator-lib.mjs";
+import { FRAGMENT_DIR } from "./changelog-fragments.mjs";
 
 // ── args ─────────────────────────────────────────────────────────────────
 
@@ -313,26 +315,18 @@ edits.push({
   apply: (text) => `${text.replace(/\n+$/, "\n")}\n${componentsMdLine()}\n`,
 });
 
-const changelogPath = join(root, "CHANGELOG.md");
-edits.push({
-  path: changelogPath,
-  check: (text) => {
-    if (text.includes(changelogLine()))
-      return "CHANGELOG.md already lists this variant under [Unreleased]";
-    if (!/^## Unreleased$/m.test(text))
-      return "anchor not found — CHANGELOG.md's ## Unreleased heading moved";
-    return null;
-  },
-  apply: (text) => {
-    const unreleasedIdx = text.indexOf("## Unreleased");
-    const nextHeadingIdx = text.indexOf("\n## ", unreleasedIdx + 1);
-    const section = text.slice(unreleasedIdx, nextHeadingIdx);
-    const newSection = /^### Added$/m.test(section)
-      ? section.replace(/^### Added$/m, `### Added\n\n${changelogLine()}`)
-      : `${section.replace(/\n+$/, "")}\n\n### Added\n\n${changelogLine()}\n`;
-    return text.slice(0, unreleasedIdx) + newSection + text.slice(nextHeadingIdx);
-  },
-});
+// The changelog entry is a FRAGMENT, not an edit to CHANGELOG.md: one file per
+// change, so two branches never contend for the `## Unreleased` anchor and a
+// release that rolls that anchor cannot fold a branch's entry into itself.
+// scripts/changelog-fragments.mjs has the reasoning; `release.yml` collates
+// the fragments and deletes them when it cuts. A collision is impossible
+// rather than merely unlikely: validatePlan already refuses an existing path.
+writes.push(
+  fileWrite(
+    join(root, FRAGMENT_DIR, `${pascalToKebab(variantName)}.added.md`),
+    `${changelogLine()}\n`,
+  ),
+);
 
 const plan = { writes, edits };
 
@@ -343,5 +337,5 @@ runPlan(plan, { name: "new:variant" });
 const after = runHealth();
 printHealthDelta(before.metrics, after.metrics);
 console.log(
-  "\nnote: scripts/health-history.json changed — commit it alongside this variant.",
+  "\nnote: scripts/health-history.json changed. It is git-ignored telemetry — nothing to commit.",
 );

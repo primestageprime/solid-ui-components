@@ -14,6 +14,13 @@
   transition: all 0.2s ease;
 }
 
+/* size="compact": a strip above dense content. Two classes, so it wins over
+   the themes' one-class `.sui-tab` font size. */
+.sui-tabs--compact .sui-tab {
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
 /* ============================================
    Horizontal folding strip
    The strip takes the full width it is given — that width is what decides
@@ -43,9 +50,25 @@
 }
 
 .sui-tabs__more {
+  /* The tabs end at its left edge: a finger's area stops there. */
+  --sui-touch-left: 0px;
   display: inline-flex;
   flex: 0 0 auto;
   align-self: center;
+}
+
+/* On a touch screen a tab and the "more" button are 44px tall to a finger. The
+   area is 3px to 4px past the strip, above and below. Nothing drawn changes. */
+@media (pointer: coarse) {
+  .sui-tabs:not(.sui-tabs--vertical) .sui-tab::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) 0;
+  }
+  .sui-tabs__more {
+    --sui-touch-top: 10px;
+    --sui-touch-bottom: 10px;
+  }
 }
 
 /* Default tab style - underline indicator */
@@ -75,6 +98,21 @@
 }
 
 /* Tab icon */
+/* A muted tab (e.g. a group with nothing chosen) reads dimmer until it is
+   active; the active tab keeps its own colour. */
+.sui-tabs .sui-tab.sui-tab--muted {
+  color: var(--sui-text-muted);
+}
+.sui-tabs .sui-tab.sui-tab--muted:hover {
+  color: var(--sui-text-secondary);
+}
+
+/* An icon after the label sits off it by the same gap as a leading icon. */
+.sui-tab__icon.sui-tab__icon--end {
+  margin-left: 6px;
+  margin-right: 0;
+}
+
 .sui-tab__icon {
   margin-right: 6px;
 }

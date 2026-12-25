@@ -22,6 +22,7 @@ import {
   type GroupedMeasureAxes,
   type GroupedMutationEntity,
   GroupedMutationSliders,
+  createFillFramedGroupedMutationSliders,
   createGroupedMutationSliders,
 } from "../../src/components/GroupedMutationSliders";
 import {
@@ -324,6 +325,11 @@ const FramedGroupedSliders = createGroupedMutationSliders({
   entityFrame: ItemTintSurface,
 });
 
+/** Framed and filling, both baked: the consumer states only axes and words. */
+const FillFramedGroupedSliders = createFillFramedGroupedMutationSliders({
+  axes: THREE_AXES,
+});
+
 export const GroupedMutationSlidersShowcase: Component = () => {
   const [two, setTwo] = createSignal<readonly GroupedMutationEntity[]>(TWO);
   const [three, setThree] =
@@ -337,6 +343,8 @@ export const GroupedMutationSlidersShowcase: Component = () => {
     createSignal<readonly GroupedMutationEntity[]>(FOUR);
   const [selected, setSelected] = createSignal<readonly string[]>([]);
   const [tall, setTall] = createSignal<readonly GroupedMutationEntity[]>(THREE);
+  const [filled, setFilled] =
+    createSignal<readonly GroupedMutationEntity[]>(THREE);
   const [framed, setFramed] =
     createSignal<readonly GroupedMutationEntity[]>(THREE);
   const [curried, setCurried] =
@@ -473,6 +481,24 @@ export const GroupedMutationSlidersShowcase: Component = () => {
               summary={product}
               onChange={(id, measure, value) =>
                 setTall((current) => withMeasure(current, id, measure, value))
+              }
+            />
+          </FillCardSurface>
+        </div>
+      </div>
+
+      <div class="example-group">
+        <h3>
+          createFillFramedGroupedMutationSliders — framed, and each dial takes
+          its column's height, down to 96px
+        </h3>
+        <div class="grouped-mutation-sliders-demo">
+          <FillCardSurface>
+            <FillFramedGroupedSliders
+              entities={filled()}
+              summary={product}
+              onChange={(id, measure, value) =>
+                setFilled((current) => withMeasure(current, id, measure, value))
               }
             />
           </FillCardSurface>

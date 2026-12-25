@@ -25,7 +25,9 @@
 //
 // ── Ranking ──────────────────────────────────────────────────────────────────
 //   score = tag score (facet-weighted hits on the inferred tags, scaled by
-//           how much of the need the record covers)
+//           how much of the need the record covers; when the need names an
+//           interaction in its own words, the interactions the lexicon only
+//           guesses from other words count at `guessDiscount`)
 //         + prose score (query words found in useFor / summary / notes / name,
 //           "reach for X first" clauses stripped, as the legacy ranker does)
 //         + name bonus (the need names the component)
@@ -45,6 +47,7 @@
 //   node scripts/find.mjs "<need>" --no-lexicon # vocabulary words only (the pre-tuning ranker)
 // ============================================
 import { readFileSync, existsSync } from "node:fs";
+import { ensureCatalog } from "./catalog-ensure.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { length } from "./fn.mjs";
@@ -61,6 +64,7 @@ export const WEIGHTS = {
   proseCap: 6, // prose can refine a tag match, never replace it
   nameBonus: 5,
   headBoost: 2, // the need's first `shows:` tag counts double
+  guessDiscount: 0.5, // a lexicon-guessed interaction, when the need names one in its own words
   factoryPenalty: 1.5,
   overriddenVariantPenalty: 0.75,
   deprecatedPenalty: 4,
@@ -207,12 +211,13 @@ export function inferTags(query, { vocab, lexicon = {}, v2 = true }) {
   const tokens = tokenize(readNeed(query, { v2 }));
   const stems = tokens.map(stem);
   let stemText = ` ${stems.join(" ")} `;
-  const found = new Map(); // tag -> { why: Set, at: number }
-  const add = (tag, why, at) => {
-    if (!found.has(tag)) found.set(tag, { why: new Set(), at });
+  const found = new Map(); // tag -> { why: Set, at: number, stated: boolean }
+  const add = (tag, why, at, stated) => {
+    if (!found.has(tag)) found.set(tag, { why: new Set(), at, stated });
     const f = found.get(tag);
     f.why.add(why);
     f.at = Math.min(f.at, at);
+    f.stated = f.stated || stated;
   };
   const phrases = Object.keys(lexicon)
     .filter((k) => !k.startsWith("$"))
@@ -222,7 +227,7 @@ export function inferTags(query, { vocab, lexicon = {}, v2 = true }) {
   for (const { phrase, p } of phrases) {
     const idx = stemText.indexOf(` ${p} `);
     if (idx === -1) continue;
-    for (const t of lexicon[phrase]) add(t, phrase, idx);
+    for (const t of lexicon[phrase]) add(t, phrase, idx, false);
     // consume: blank the phrase so shorter phrases and bare words skip it
     stemText =
       stemText.slice(0, idx + 1) +
@@ -233,10 +238,10 @@ export function inferTags(query, { vocab, lexicon = {}, v2 = true }) {
   for (const [value, tags] of values) {
     const v = value.replace(/-/g, " ").split(" ").map(stem).join(" ");
     const idx = stemText.indexOf(` ${v} `);
-    if (idx !== -1) for (const t of tags) add(t, value, idx);
+    if (idx !== -1) for (const t of tags) add(t, value, idx, true);
   }
   const tags = [...found.entries()]
-    .map(([tag, { why, at }]) => ({ tag, why: [...why], at }))
+    .map(([tag, { why, at, stated }]) => ({ tag, why: [...why], at, stated }))
     .sort((a, b) => a.at - b.at);
   // "panel" and "text" are too generic to be the thing a need is about
   // ("a panel lists the log lines" is about the log, not the panel).
@@ -244,6 +249,23 @@ export function inferTags(query, { vocab, lexicon = {}, v2 = true }) {
     (t) => t.tag.startsWith("shows:") && !HEAD_EXCLUDE.has(t.tag),
   );
   if (head) head.head = true;
+  // An interaction the need names in its own words ("collapses" →
+  // does:collapse) is what it asks for. Beside it, an interaction the lexicon
+  // only guesses from some other word ("review" → does:multi-select,
+  // does:hotkey) is weaker evidence and counts at `guessDiscount`. A phrase
+  // that also names the thing ("selector" → shows:field, does:pick) is not a
+  // guess: what the thing does is part of what was named.
+  const things = new Set(
+    tags.filter((t) => t.tag.startsWith("shows:")).flatMap((t) => t.why),
+  );
+  if (tags.some((t) => t.stated && t.tag.startsWith("does:")))
+    for (const t of tags)
+      if (
+        !t.stated &&
+        t.tag.startsWith("does:") &&
+        !t.why.some((w) => things.has(w))
+      )
+        t.guess = true;
   if (!tags.some((t) => t.tag.startsWith("does:")) && length(tags) > 0)
     tags.push({
       tag: "does:view",
@@ -262,6 +284,40 @@ const proseText = (record, field) => {
   ).toLowerCase();
 };
 
+// A record's prose and its stem set do not change between queries, but
+// scoreRecord used to rebuild them for every record on every query: one
+// rank() call re-tokenized and re-stemmed ~930 records, about 140 ms, and the
+// find.test.ts benchmark splits (one rank() per need) ran into vitest's 5 s
+// timeout on a loaded machine. Cached per record object, so a record must not
+// be mutated after it is first scored (catalog records never are).
+const proseCache = new WeakMap();
+const proseOf = (record, field) => {
+  let byField = proseCache.get(record);
+  if (!byField) {
+    byField = new Map();
+    proseCache.set(record, byField);
+  }
+  let entry = byField.get(field);
+  if (!entry) {
+    const hay =
+      field === "name" ? record.name.toLowerCase() : proseText(record, field);
+    entry = { hay, stems: hay ? new Set(tokenize(hay).map(stem)) : null };
+    byField.set(field, entry);
+  }
+  return entry;
+};
+
+// The need's stems, once per need rather than once per record.
+const needStemCache = new WeakMap();
+const needStems = (need) => {
+  let s = needStemCache.get(need);
+  if (!s) {
+    s = new Set(need.tokens.map(stem));
+    needStemCache.set(need, s);
+  }
+  return s;
+};
+
 const isDeprecated = (r) =>
   /deprecated/i.test(`${r.summary ?? ""} ${r.notes ?? ""}`.slice(0, 200));
 
@@ -271,9 +327,12 @@ export function scoreRecord(record, need, W = WEIGHTS) {
   let tagScore = 0;
   let weightTotal = 0;
   const own = new Set(record.tags ?? []);
-  for (const { tag, head } of need.tags) {
+  for (const { tag, head, guess } of need.tags) {
     const facet = tag.split(":")[0];
-    const w = (W.facet[facet] ?? 1) * (head ? W.headBoost : 1);
+    const w =
+      (W.facet[facet] ?? 1) *
+      (head ? W.headBoost : 1) *
+      (guess ? W.guessDiscount : 1);
     weightTotal += w;
     if (own.has(tag)) {
       tagScore += w;
@@ -286,12 +345,10 @@ export function scoreRecord(record, need, W = WEIGHTS) {
   tagScore = tagScore * (0.5 + coverage);
 
   let prose = 0;
-  const stems = new Set(need.tokens.map(stem));
+  const stems = needStems(need);
   for (const [field, w] of Object.entries(W.prose)) {
-    const hay =
-      field === "name" ? record.name.toLowerCase() : proseText(record, field);
+    const { hay, stems: hayStems } = proseOf(record, field);
     if (!hay) continue;
-    const hayStems = new Set(tokenize(hay).map(stem));
     for (const s of stems)
       if (hayStems.has(s) || (field === "name" && hay.includes(s))) {
         prose += w;
@@ -472,8 +529,22 @@ export function find(
   };
 }
 
-export const loadRecords = (path = CATALOG_PATH) =>
-  JSON.parse(readFileSync(path, "utf8"));
+// THE data access point for the catalog, which is why the ensure lives here
+// and not at the call sites. Everything reaching the catalog comes through
+// this: find.mjs, find-outcome, dup-guard, find-walk, find-bench,
+// find-promote, find-recall, find-embed and scripts/find.test.ts. Putting it
+// at the callers covered four of twelve and CI caught the rest.
+//
+// A stale catalog ranked silently is worse than a missing one: the agent then
+// does not find a component that exists and builds it again, breaking
+// AGENT_GUIDE.md § The #1 Rule with no gate firing.
+//
+// Only the DEFAULT path is ensured. A caller passing its own path means it —
+// a fixture must not be overwritten by a build of the live tree.
+export const loadRecords = (path = CATALOG_PATH) => {
+  if (path === CATALOG_PATH) ensureCatalog(root);
+  return JSON.parse(readFileSync(path, "utf8"));
+};
 
 const isMain =
   process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
@@ -495,10 +566,6 @@ if (isMain) {
     );
     process.exit(2);
   }
-  if (!existsSync(CATALOG_PATH)) {
-    console.error("catalog.json does not exist — run `npm run catalog` first.");
-    process.exit(1);
-  }
   const out = find(query, {
     records: loadRecords(),
     vocab: loadTagVocabulary(root),
@@ -518,7 +585,7 @@ if (isMain) {
     if (!v1 && readNeed(out.query) !== out.query)
       console.log(`Read after stripping: "${readNeed(out.query)}"`);
     console.log(
-      `Read as: ${out.inferred.map((t) => `${t.tag}${t.head ? " [head]" : ""} (${t.why.join("/")})`).join(", ") || "(no tags inferred — prose only)"}\n`,
+      `Read as: ${out.inferred.map((t) => `${t.tag}${t.head ? " [head]" : ""}${t.guess ? " [guess]" : ""} (${t.why.join("/")})`).join(", ") || "(no tags inferred — prose only)"}\n`,
     );
     for (const [i, r] of out.results.entries()) {
       console.log(

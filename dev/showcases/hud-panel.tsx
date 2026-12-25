@@ -41,6 +41,16 @@ export const PanelShowcase: Component = () => {
             </Panel>
           </div>
 
+          <h3>frame=&#123;false&#125; — no border, background or padding</h3>
+          <div class="example-row">
+            <Panel title="Framed" corners="bracket">
+              <MutedBody>The default frame.</MutedBody>
+            </Panel>
+            <Panel title="Frameless" corners="bracket" frame={false}>
+              <MutedBody>Same panel, frame dropped: the content runs to the edges.</MutedBody>
+            </Panel>
+          </div>
+
           <h3>Composed — Color Variants</h3>
           <div class="example-row">
             <Panel title="Primary" variant="primary" corners="clip" size="sm">

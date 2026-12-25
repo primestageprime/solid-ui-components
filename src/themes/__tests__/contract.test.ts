@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { THEMES } from "../manifest";
+import { TREATMENT_TOKENS } from "../treatment";
 
 // The contract: every theme MUST declare these. Custom properties not in this
 // list are theme-specific and not required of every theme.
@@ -65,6 +66,27 @@ const REQUIRED_TOKENS: readonly string[] = [
   "--status-missing",
   // Chart chrome (in-plot axis/tick/label colour, distinct from --sui-text-muted)
   "--sui-chart-tick-color",
+  // Profit and loss (ProfitLossBar, MonthlyProfitLossChart)
+  "--sui-pnl-bar",
+  "--sui-pnl-profit",
+  "--sui-pnl-on-profit",
+  "--sui-pnl-loss",
+  "--sui-pnl-on-loss",
+  "--sui-pnl-loss-hatch",
+  "--sui-pnl-chart-label",
+  "--sui-pnl-chart-rule-opacity",
+  "--sui-pnl-chart-season-opacity",
+  "--sui-pnl-chart-rest-line-opacity",
+  "--sui-pnl-chart-rest-label-opacity",
+  // A list of categories, by place (categoryLookOf)
+  "--sui-category-1",
+  "--sui-category-2",
+  "--sui-category-3",
+  "--sui-category-4",
+  "--sui-category-5",
+  "--sui-category-6",
+  // Treatment: how surfaces are drawn (treatment.ts)
+  ...TREATMENT_TOKENS,
 ];
 
 // Themes to validate — derived from the manifest so a newly registered theme

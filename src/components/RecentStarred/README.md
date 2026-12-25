@@ -107,7 +107,9 @@ a fresh lookup.
 ### `<StarToggle>`
 
 ```tsx
-<StarToggle store={store} item={item} ariaLabel={(starred) => ...} title="..." />
+<Tooltip triggerAs="span" content="Pin this call">
+  <StarToggle store={store} item={item} ariaLabel={(starred) => ...} />
+</Tooltip>
 ```
 
 A 5-point SVG star that fills when `store.isStarred(item.id)` is true.

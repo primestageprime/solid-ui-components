@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
 import { Sparkline } from "./Sparkline";
+import { AreaSparkline } from "./variants";
 
 describe("Sparkline", () => {
   it("line mode: one point per value, endpoints span the width", () => {
@@ -91,5 +92,84 @@ describe("Sparkline", () => {
     ));
     expect(container.querySelectorAll(".sui-sparkline__rule").length).toBe(0);
     expect(container.querySelectorAll(".sui-sparkline__end").length).toBe(0);
+  });
+
+  it('width="fill": the svg takes the container width and draws on a 100-unit viewBox', () => {
+    const { container } = render(() => <Sparkline values={[1, 3, 2]} width="fill" height={24} />);
+    const root = container.querySelector(".sui-sparkline")!;
+    expect(root.classList.contains("sui-sparkline--fill")).toBe(true);
+    const svg = root.querySelector("svg")!;
+    expect(svg.getAttribute("width")).toBe("100%");
+    expect(svg.getAttribute("viewBox")).toBe("0 0 100 24");
+    const pts = root.querySelector(".sui-sparkline__line")!.getAttribute("points")!.split(" ");
+    expect(pts[pts.length - 1].startsWith("100.0,")).toBe(true);
+  });
+
+  it("area fills under the line, closed to the baseline", () => {
+    const { container } = render(() => (
+      <Sparkline values={[1, 3]} width={100} height={20} area />
+    ));
+    const poly = container.querySelector("polygon.sui-sparkline__area");
+    expect(poly?.getAttribute("points")?.startsWith("0,20 ")).toBe(true);
+    expect(poly?.getAttribute("points")?.endsWith(" 100,20")).toBe(true);
+  });
+
+  it("draws no area without the flag", () => {
+    const { container } = render(() => <Sparkline values={[1, 3]} />);
+    expect(container.querySelector("polygon")).toBeNull();
+  });
+
+  it("AreaSparkline is a fill-width 80px area strip", () => {
+    const { container } = render(() => <AreaSparkline values={[1, 3, 2]} />);
+    expect(container.querySelector("svg")?.getAttribute("height")).toBe("80");
+    expect(container.querySelector(".sui-sparkline--fill")).not.toBeNull();
+    expect(container.querySelector("polygon.sui-sparkline__area")).not.toBeNull();
+  });
+
+  describe("derivedCount", () => {
+    const lines = (c: HTMLElement) => ({
+      derived: c.querySelector(".sui-sparkline__line--derived"),
+      solid: c.querySelector(".sui-sparkline__line:not(.sui-sparkline__line--derived)"),
+    });
+    const pts = (e: Element | null) => e!.getAttribute("points")!.split(" ");
+
+    it("splits into a dashed lead and a solid rest that share a joint point", () => {
+      const { container } = render(() => (
+        <Sparkline values={[1, 2, 3, 4, 5]} width={100} height={20} derivedCount={2} />
+      ));
+      const { derived, solid } = lines(container);
+      expect(pts(derived)).toHaveLength(2);
+      expect(pts(solid)).toHaveLength(4);
+      expect(pts(derived)[1]).toBe(pts(solid)[0]);
+    });
+
+    it("draws all solid at 0 and when unset", () => {
+      const { container } = render(() => (
+        <>
+          <Sparkline values={[1, 2, 3]} derivedCount={0} />
+          <Sparkline values={[1, 2, 3]} />
+        </>
+      ));
+      expect(container.querySelectorAll(".sui-sparkline__line--derived").length).toBe(0);
+      expect(container.querySelectorAll(".sui-sparkline__line").length).toBe(2);
+    });
+
+    it("draws all dashed at or above values.length", () => {
+      const { container } = render(() => (
+        <>
+          <Sparkline values={[1, 2, 3]} derivedCount={3} />
+          <Sparkline values={[1, 2, 3]} derivedCount={9} />
+        </>
+      ));
+      expect(container.querySelectorAll(".sui-sparkline__line--derived").length).toBe(2);
+      expect(container.querySelectorAll(".sui-sparkline__line:not(.sui-sparkline__line--derived)").length).toBe(0);
+    });
+
+    it("one derived value leaves a solid line with no dashed part", () => {
+      const { container } = render(() => <Sparkline values={[1, 2, 3]} derivedCount={1} />);
+      const { derived, solid } = lines(container);
+      expect(derived).toBeNull();
+      expect(pts(solid)).toHaveLength(3);
+    });
   });
 });

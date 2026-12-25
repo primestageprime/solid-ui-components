@@ -35,6 +35,7 @@
 // what the pre-move `ChartLabelLayer` painted.
 // ============================================
 import { For, Show, createMemo } from "solid-js";
+import { find, map } from "../../fn";
 import type { Cell } from "../DateAxis";
 import {
   type ChartLabel,
@@ -69,10 +70,29 @@ export interface ScrubChartLabelsProps<C extends Cell> {
   onHoverLabel?: (id: string | null) => void;
   /** Colour of the line a label names, or `undefined` when none resolves. */
   colorOf?: (id: string) => string | undefined;
+  /** The room, in px, for a leader from each line's end to its name at the
+   *  right. The names move right by it. `reservedSpace` must include it. 0 or
+   *  absent draws no leader. */
+  leaderRoom?: number;
 }
 
 /** Clear space added around a label's text box to make it easy to point at. */
 const LABEL_HIT_PAD = 3;
+
+/** A leader's flat part past the plot, its gap from the name, and its flat part
+ *  before the name. */
+const LEADER = { pastPlot: 3, toName: 4, flatEnd: 4 } as const;
+
+/** Flat, a slant, flat: from the line's last point to its name, so that the two
+ *  read as one stroke. */
+const leaderPath = (
+  plotRight: number,
+  end: { readonly x: number; readonly endY: number },
+  name: { readonly x: number; readonly y: number },
+): string =>
+  `M${end.x} ${end.endY}H${plotRight + LEADER.pastPlot}L${
+    name.x - LEADER.toName - LEADER.flatEnd
+  } ${name.y}h${LEADER.flatEnd}`;
 
 /**
  * The left edge of a label's text box.
@@ -121,16 +141,29 @@ export function ScrubChartLabels<C extends Cell>(
       props.polylines,
       props.reservedSpace,
     );
-    return drawnLabels(props.labels, results);
+    const room = props.leaderRoom ?? 0;
+    return map(
+      (label: DrawnLabel) =>
+        room > 0 && label.placed.zone === "right"
+          ? { ...label, placed: { ...label.placed, x: label.placed.x + room } }
+          : label,
+      drawnLabels(props.labels, results),
+    );
   });
+  /** The leader of a name at the right, or undefined when it has none. */
+  const leaderOf = ({ placed: name }: DrawnLabel): string | undefined => {
+    if (!props.leaderRoom || name.zone !== "right") return undefined;
+    const source = find((l: ChartLabel) => l.id === name.id, props.labels);
+    return source && leaderPath(props.ctx.plotRight, source, name);
+  };
 
   // Delegates to the shared pure core (`./emphasis.ts`) rather than
   // classifying highlighted/muted by hand — the same core
   // `createScrubChartEmphasis`'s `classFor` calls, so a label and the line it
   // names always agree on which state wins.
-  const emphasis = (id: string): string =>
+  const emphasis = (part: "label" | "leader", id: string): string =>
     emphasisClassName(
-      `${props.classPrefix}__label`,
+      `${props.classPrefix}__${part}`,
       props.highlightedId ?? null,
       id,
     );
@@ -148,6 +181,18 @@ export function ScrubChartLabels<C extends Cell>(
             onPointerEnter={() => props.onHoverLabel?.(label.placed.id)}
             onPointerLeave={() => props.onHoverLabel?.(null)}
           >
+            <Show when={leaderOf(label)}>
+              {(path) => (
+                <path
+                  class={`${props.classPrefix}__leader${emphasis("leader", label.placed.id)}`}
+                  d={path()}
+                  stroke={
+                    props.colorOf?.(label.placed.id) ??
+                    "var(--sui-text-secondary)"
+                  }
+                />
+              )}
+            </Show>
             <Show when={props.onHoverLabel}>
               <rect
                 class={`${props.classPrefix}__label-hit`}
@@ -158,7 +203,7 @@ export function ScrubChartLabels<C extends Cell>(
               />
             </Show>
             <text
-              class={`${props.classPrefix}__label ${props.classPrefix}__label--${label.placed.zone}${emphasis(label.placed.id)}`}
+              class={`${props.classPrefix}__label ${props.classPrefix}__label--${label.placed.zone}${emphasis("label", label.placed.id)}`}
               x={label.placed.x}
               y={label.placed.y}
               text-anchor={label.placed.anchor}

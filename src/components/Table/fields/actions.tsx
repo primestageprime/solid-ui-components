@@ -32,6 +32,10 @@ export const geoFor = (n: number): FieldGeo => {
   return { minCh: Number((rem * 2.22).toFixed(1)), maxCh: Number((rem * 2.22).toFixed(1)), css: `${rem.toFixed(1)}rem` };
 };
 
+/** The actions that delete: faint until their row is hovered
+ *  (internal/style/rowDelete.css, which BaseTable imports). */
+const DELETES: ReadonlySet<string> = new Set(["delete", "remove"]);
+
 /** A single action cell: an icon button that runs `run(row)`. aria-label and
  *  title are the humanized id so the icon-only affordance stays accessible. */
 export const actionCol = <T,>(
@@ -43,6 +47,7 @@ export const actionCol = <T,>(
   geo: geoFor(1),
   accessor: (row) => (
     <IconOnlyButton
+      class={DELETES.has(id) ? "sui-delete-mark" : undefined}
       aria-label={humanize(id)}
       title={humanize(id)}
       onClick={() => run(row)}

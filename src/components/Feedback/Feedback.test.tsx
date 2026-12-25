@@ -50,6 +50,57 @@ describe("AlertBox variants", () => {
   });
 });
 
+describe("EmptyState with a title and actions", () => {
+  it("draws no title and no button unless asked", () => {
+    const { container } = render(() => <EmptyState message="Nothing yet" />);
+    expect(container.querySelector("button")).toBeNull();
+    expect(container.textContent).toBe("Nothing yet");
+  });
+
+  it("puts the title first and the main action before the second", () => {
+    const add = vi.fn();
+    const sample = vi.fn();
+    const { container, getAllByRole } = render(() => (
+      <EmptyState
+        title="No assets yet"
+        message="Add one."
+        actions={[
+          { label: "Add asset", onPress: add },
+          { label: "Add sample assets", onPress: sample },
+        ]}
+      />
+    ));
+    expect(container.textContent).toBe("No assets yetAdd one.Add assetAdd sample assets");
+    const [first, second] = getAllByRole("button");
+    expect(first.className).toContain("primary");
+    expect(second.className).not.toContain("primary");
+    fireEvent.click(first);
+    expect([add.mock.calls.length, sample.mock.calls.length]).toEqual([1, 0]);
+    fireEvent.click(second);
+    expect(sample).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives up its own room, not its buttons, in a short container", () => {
+    const { container } = render(() => (
+      <EmptyState message="Add one." actions={[{ label: "Add asset", onPress: () => {} }]} />
+    ));
+    const frame = container.firstElementChild as HTMLElement;
+    const [above, words, below] = [...frame.children] as HTMLElement[];
+    expect(frame.style.maxHeight).toBe("100%");
+    expect([above.style.flex, below.style.flex]).toEqual(["1 1 32px", "1 1 32px"]);
+    expect(words.textContent).toBe("Add one.Add asset");
+  });
+
+  it("takes one or two actions, and no more", () => {
+    const go = { label: "Go", onPress: () => {} };
+    // @ts-expect-error An empty list is no action: leave the prop out.
+    const none: EmptyStateDataProps["actions"] = [];
+    // @ts-expect-error Three ways out are a menu, not an empty board.
+    const three: EmptyStateDataProps["actions"] = [go, go, go];
+    expect([none, three]).toHaveLength(2);
+  });
+});
+
 describe("EmptyState variants", () => {
   it("renders the message and an optional icon", () => {
     const { getByText } = render(() => (

@@ -20,6 +20,7 @@ import {
 } from "solid-js";
 import "./Tooltip.css";
 import { pipe, filter, join } from "../../fn";
+import { TOOLTIP_ARROW_STYLE } from "./arrowStyle";
 
 /** Content accepted by `Tooltip.content` — a primitive, JSX, or an accessor of either. */
 export type TooltipContent = string | JSX.Element;
@@ -82,10 +83,24 @@ export const Tooltip: Component<TooltipProps> = (props) => {
       </KobalteTooltip.Trigger>
       <KobalteTooltip.Portal>
         <KobalteTooltip.Content class="sui-tooltip__content">
-          <KobalteTooltip.Arrow class="sui-tooltip__arrow" />
+          <KobalteTooltip.Arrow class="sui-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
           {resolveContent(local.content)}
         </KobalteTooltip.Content>
       </KobalteTooltip.Portal>
     </KobalteTooltip>
   );
 };
+
+/** Props of `SpanTooltip`: every Tooltip prop but `triggerAs`. */
+export type SpanTooltipProps = Omit<TooltipProps, "triggerAs">;
+
+/**
+ * A `Tooltip` whose trigger is a `<span>`: the one to wrap around a button, a
+ * link or any other control. The default trigger is a `<button>`, and a button
+ * inside a button stops the inner one from answering clicks.
+ *
+ * The span takes no focus. Give the inner control its own `aria-label`.
+ */
+export const SpanTooltip: Component<SpanTooltipProps> = (props) => (
+  <Tooltip {...mergeProps(props, { triggerAs: "span" as const })} />
+);

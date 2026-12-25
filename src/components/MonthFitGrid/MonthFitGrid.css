@@ -1,0 +1,24 @@
+/* MonthFitGrid — three month columns whose day squares fit the width.
+   The outer box is the size container; the inner grid derives
+   --sui-month-day-size from it (cqi never resolves against the element that
+   declares the container). */
+.sui-month-fit-grid {
+  container-type: inline-size;
+  min-width: 0;
+}
+.sui-month-fit-grid__grid {
+  --sui-month-day-size: clamp(5px, calc((100cqi - 40px) / 21 - 1px), 50px);
+  display: grid;
+  /* Each column is exactly one square month wide (7 days + 6 one-pixel
+     gaps), so every year's grid puts its columns in the same places and a
+     long caption cannot widen a column past the fit. */
+  grid-template-columns: repeat(3, calc(var(--sui-month-day-size) * 7 + 6px));
+  justify-content: center;
+  align-items: start;
+  gap: calc(var(--sui-month-day-size) * 1.2) 10px;
+}
+/* A tile's caption wraps inside its column rather than widening it. */
+.sui-month-fit-grid__grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

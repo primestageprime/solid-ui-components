@@ -124,4 +124,32 @@ describe("Legend", () => {
     expect(rows[1].querySelector(".sui-legend__swatch")).toBeTruthy();
     expect(rows[1].querySelector(".sui-legend__mark")).toBeNull();
   });
+
+  it("a danger item is danger text with no swatch", () => {
+    const { container } = render(() => (
+      <Legend items={[{ label: "Card owed $12.00", color: "red", tone: "danger" }]} />
+    ));
+    const item = container.querySelector(".sui-legend__item")!;
+    expect(item.classList.contains("sui-legend__item--danger")).toBe(true);
+    expect(item.querySelector(".sui-legend__swatch")).toBeNull();
+    expect(item.textContent).toBe("Card owed $12.00");
+  });
+});
+
+describe("Legend markers", () => {
+  it("draws a marker in the item colour, one shape per item", () => {
+    const { container } = render(() => (
+      <Legend
+        items={[
+          { color: "#f00", label: "a", marker: "circle" },
+          { color: "#0f0", label: "b", marker: "triangle", line: true },
+        ]}
+      />
+    ));
+    const markers = container.querySelectorAll(".sui-legend__marker");
+    expect(markers.length).toBe(2);
+    expect(markers[1]!.getAttribute("data-marker")).toBe("triangle");
+    expect(markers[0]!.querySelector("path")!.getAttribute("fill")).toBe("#f00");
+    expect(container.querySelector(".sui-legend__line")).toBeNull();
+  });
 });

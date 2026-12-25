@@ -2,6 +2,1175 @@
 
 ## Unreleased
 
+## 0.313.0 — 2026-12-25
+
+### Added
+
+- `ChartsTrayLayout`: charts and a dial over a tray of controls, and
+  `NeutralFillCardSurface`, a full-height card with the plain border.
+- `ContractTypeDetails` with `SplitInput` and `RoleHoursFields`: a field for
+  every figure of one contract type.
+- `DatedJumpRow`: quiet buttons that go to the day each thing starts, with the
+  reason on a day that is out of reach.
+- `FormDialog`: a `moneyRange` field that can follow the other answers, an
+  `optional` figure, a field asked only `when` the answers call for it, and
+  `blank`, the field's own words when it is empty.
+- `MonthBadgeTable`, `MonthBadgeCards`, `HintedTitle` and `HintedBadges`: one
+  badge per row per month, as a table or as cards for a narrow column.
+- `ControlCard` and `SeriesMark`: one group of controls in a narrow column.
+- `PressableMetricCard`: a `MetricCard` to press, with an edit button in the
+  corner on hover, on focus and on touch.
+- `RateGauge`: `callouts: "fit"` picks flyouts or corners from the box, and
+  `settling` and `pending` draw the gauge between two answers and before the
+  first one.
+- `WholeNumberInput`, `SignedWholeNumberInput`, `DecimalNumberInput` and
+  `AmountInputByScale`: number fields that bake what they take. `DigitsInput`:
+  a whole figure that may be absent.
+
+### Changed
+
+- `FormDialog`: the words of an error stand right under their field in the error
+  colour, also for a field with no hint. The line above the buttons does not
+  repeat them.
+- Every number and money field refuses a typed or pasted letter, commits its
+  text on Enter before a form reads it, moves only the caret on Home and End
+  (also with bounds), and never changes on a mouse-wheel tick.
+- **Breaking:** the `changeOnWheel` and `allowedInput` props are removed from the
+  number and money fields. Delete `changeOnWheel`: the wheel never changes a value
+  now. In place of `allowedInput`, use the field that takes those characters:
+  `WholeNumberInput` (digits), `SignedWholeNumberInput` (digits and a minus),
+  `DecimalNumberInput` (digits and a point), or `AmountInputByScale` (money).
+
+### Deprecated
+
+- **ActualForecastChart** (with `createActualForecastChart`) and **BalanceReviewChart** are deprecated: use `CashflowCompareCard`, with what happened and the forecast as a pair of lines. **WeeklyCashflowChart** is deprecated too: use `CashflowCompareCard` for its balance. The card does not draw its weekly revenue and expense bars. Nothing is removed and nothing draws differently.
+
+## 0.312.0 — 2026-12-25
+
+### Added
+
+- **`categoryLookOf`** and the theme tokens `--sui-category-1` to `--sui-category-6`: the shape and colour of each category in a list, by place.
+- `StackedTimelineChart`: `hoverLabel` may give a `ChartReadout`, a title with a line per series.
+- **`KeepClearPopover`**: a hover card that takes the nearest spot that covers none of the boxes a chart names.
+- `DenseLabelTable` and `StripedLabelTable`: `DenseTable` and `StripedTable` whose first column is a name, so it keeps the body font.
+- `LegendItem.mark`: a `Legend` draws a named mark as the charts draw it (`outline`, `solid`, `translucent`, `lighter`, `hatched`, `missing`, `now`), in the color of a series or in neutral grey.
+- `WeeklyHoursChart` (hours a week as bands) and `MonthlyMoneyChart` (cents by month as columns): `StackedTimelineChart` with its mark and units fixed.
+- **`MonthlyProfitLossChart`**: revenue, expense and profit or loss per category and month, on the page's plot lock, with averages, season lines, a spotlight and segment pins that drag. With it: `createHeldProfitLossDomain` and `ProfitLossSwatch`.
+- `barSeriesColor` and `stackSeriesColor`: the color a chart draws a series in, for a page that marks a name with it.
+- `TrendFigureRow`: a name, a small trend line and the figure now, or a quiet word when there is none.
+
+### Fixed
+
+- `CashflowScrubChart`: the name of a line takes the color of the line again when the width of the chart changes. On paper (`PaperSheet`) the name and its leader print in the color of the paper, not of the screen.
+- `npm run find`: a composite always ranks above the parts that point at it. One new component could change that order.
+
+## 0.311.0 — 2026-12-25
+
+### Added
+
+- `HeadedStep`, `CheckQuestions` and `ApproveRow`: a step that scrolls as a whole, and what it asks.
+- `OpenedCombobox`: a Combobox that a button or a key opens; it takes the focus at once.
+- `PrintReport` and `PrintReportTable`: a saved record to read on the screen and to print, with every rule for the paper.
+- `PaperSheet`, `PaperBar` and `PaperWhole`: the part of a page that goes on paper. `PrintReport` uses them.
+- `ProjectionBench` and `BenchColumn`: the groups, the open group and its payments.
+- `AskLine`: a question on the page before a small step that can be done again.
+- `QueueStep`, `QueueGroupRow`, `QueuePaymentRow`, `PaymentToPlace` and `QueueEntries`: a step that works through a queue.
+- `StepTables`: a step whose answer is a table, with its note, hint, warning and empty line.
+- `PairedTables` and `WidePairedTables`: rows of two sides, in two tables side by side or in one.
+- `SummaryStep`, `CardBucket` and `AmountCard`: what a flow comes to, in groups of cards.
+
+### Changed
+
+- `PaperSheet`: table headings and chart lines print in one dark accent, `--sui-paper-accent`, in every theme.
+- `PaperSheet`: buttons and fields inside the sheet stay out of the print.
+
+### Fixed
+
+- `PaperSheet`: a chart prints at the width of the paper. Before, its screen drawing was squeezed, and its axis text with it. Parts that measure themselves now also measure at a print.
+
+## 0.310.0 — 2026-12-25
+
+### Added
+
+- `AttentionRing`: rings around the one control a person needs next.
+- `CaptionedField`, `FieldFlow` and `FieldBlock`: the fields of a form side by side, each with its caption, hint and error.
+- `ChipChoice` and `ChipMultiChoice`: a short set of choices as chips that wrap.
+- `CompactDayOfWeekPicker`, `CompactMonthOfYearPicker`, `NameAmountGroup` and `SchedulePickerGroup`: sizes and break widths baked in.
+- `DescribedChoiceCard` and `DescribedChoiceFlow`: one of a few kinds of thing to make.
+- `EditableTitle` takes a `mark`, drawn after the name inside its click target.
+- `EntryRow` and `EntryLine`: one entry of a list that opens in a pane.
+- `ListDetailPanes`: a list and what it opens, each with its own scroll.
+- `PreviewGrid`: what a form comes to, in a few rows of plain text.
+- `RecordForm`, `ResultLine`, `FormSection` and `CodeNote`: the editor of one stored thing.
+- `TrendList`: one thing in several scenarios, as small lines on one scale.
+
+### Fixed
+
+- `EditableTitle`: the Enter that commits a name is used up (`preventDefault`), so a page whose Enter saves does not save as well.
+- `loadTheme`: a switch between themes goes straight from one to the other. In Firefox the look under the theme showed for a moment, because the theme waited for its `@import`s. The web font now loads from a tag of its own, `#sui-theme-fonts`.
+
+## 0.309.0 — 2026-12-25
+
+### Added
+
+- `CashflowCompareCard`: a `pair` takes `range: "primary"`. The card then draws the primary's range under the shaded gap, and lists it in the hover card. Use it for a model beside what happened.
+- `PanelRegionGrid`: a list, its detail and short facts, at shares of the width. From 900px it is one row at 1:2:1. Narrower, the list keeps a full-height third, and the detail sits over the facts at 1.618:1. It is `RegionGrid` with the new curried `split: "shares"`. The default split, `"fixed"`, does not change.
+- `ShortReportChart` takes `folded`. The room is then only as tall as the header of its collapsed chart, not 320px.
+
+### Changed
+
+- `THEMES` is the one list of themes for every app. An app's theme picker offers all of it and keeps no list of its own (`CONSUMER_AGENT_GUIDE.md` § *Theming*).
+
+### Fixed
+
+- `CashflowCompareCard`: a collapsed pair shows the last balance of its solid line, which the title names first. It showed the dashed line's balance before.
+- `AssemblyTree`: a long row name wraps in a narrow column. It pushed the last button of each row out of the card before. `NameButton` wraps for this, and `Button` takes `wraps`.
+
+## 0.308.0 — 2026-12-24
+
+### Added
+
+- `createLinkedRule`: a rule's clauses and a day's facts, each in its own panel, linked so hovering or focusing one lights the other; each clause marked met, not met or can't tell, beside the day's value (from the engine, never worked out in the page). Out of drafts now that the Timeline page is settled.
+
+### Changed
+
+- `GroupedBucketQueue` draws only the rows near the visible part when more than
+  100 rows are open. With 1,341 rows, a toggle or a selection takes about a
+  fifth of the time. Callers change nothing. The browser's own find sees only
+  the drawn rows, so put a filter above a long list.
+- **HUD has square corners, and cuts two corners of its panels, cards, tiles and modals, as it cuts its table. No line runs along a cut.** Board panels, gauge tiles, figure tiles and card-level `Surface`s (`radius="md"`, the status surfaces among them) have the top left and bottom right corners cut: 12px on a panel or a card, 8px on a tile or a card with no padding. The straight edges stop at the cut and no line runs along it, as on the table. The other corners, and every other box corner (buttons, inputs, segmented controls, folder tabs), are square, also when an app loads `colorblind.css` after `hud.css`. The older cuts look the same: `corners="clip"` and `"notch"` on `Panel` and `Modal` (`ConfirmationModal` among them) and the modal's close button keep their size and place, and lose the line that HUD drew along the cut. They now also show in an app that loads `colorblind.css` after `hud.css`, where they were square, and in HUD they no longer cut the glow or a menu that opens past the modal. New treatment tokens: `--sui-corner-scale` (HUD `0`, every other theme `1`) squares the corners that a component sizes in px; `--sui-cut-shape`, `--sui-panel-cut` and `--sui-tile-cut` state the cut (`initial` in every other theme). The cut uses CSS `corner-shape`, so it clips no menu, tooltip or focus ring; a browser without it shows square corners. In HUD, `::before` of a cut panel or card (`::after` of a `Panel`, a `Modal` and its close button) draws its border, so a card with an inline `overflow` keeps square corners, and a card that clips in its CSS needs `overflow: clip` and `overflow-clip-margin: border-box`. A `TabTray` card keeps its corner whole where the open tab reaches it. `colorblind.css` now yields its corners to the theme it is loaded with; on its own it looks as before. Pills, dots, avatars, switch tracks and thin bars stay round. The other themes do not change.
+
+## 0.307.0 — 2026-12-24
+
+### Added
+
+- `AnswerLine`: what came of the one thing a page does (busy, done or failed), for a page with no notification bell.
+- `ArticlePage`: one long text to read, with a notice over it and a link out at the end.
+- `StandaloneLink`: a link on a line of its own, with 44px to tap.
+- `CenteredPage`: a page with one short job, such as sign in or connect an account. Its title stands at one height, so it does not move when the content changes.
+- **`CashflowCompareCard` `collapse`**: a chevron that folds a card with one chart to its header, with the last balance of its line and the dates. The page holds the state (`collapsed`, `onChange`). `StackedChartFrame` takes the same prop.
+- **`src/draft/`**: SUI parts whose page is not settled yet. Its barrel is not published (no `./draft` export, never re-exported from the root or `/unstable`; `draft.test.ts` enforces it), so a release leaves out another page's unfinished parts. Page prototypes import it from source; a settled page's parts move to `src/components/` in one commit.
+- **`createLinkedRule`** (draft, not exported from the package): a rule beside the day it is read on, as two halves for two panels. Each clause is marked met or not next to the day's own value, and a clause and the facts it reads light each other on hover, focus and tap.
+- `ReportPage`, `ReportHeader`, `QuestionSection`, `AnswerText`, `Figure`, `ReportChart` and `ShortReportChart`: a report a person presents, as numbered questions with their answers.
+- `ScenarioOutcomeRow` and `GoalLine`: where each scenario ends up against one goal, to read and not to pick.
+- `StrongShareBarList`, `QuietShareBarList` and `ShareBarColumns`: what a total is made of, as a bar for each part with its figure and share.
+
+## 0.306.0 — 2026-12-24
+
+### Added
+
+- **`CategoryMark`** and **`CategoryGlyph`**: one category's shape and colour, the same beside a name and in a chart. `outline` draws it hollow. `categoryDescriptor` gives the mark to the parts that draw a chart `Descriptor`.
+- **`ChartTooltip`** takes `active`: the datum to describe when the caller chooses it, not the hovered x. The box then stays inside the chart, above and below too.
+- **`StackedColumnChart`** and **`GroupedColumnChart`**: columns over ordered categories, split by the same few parts. Hover, a tap or the arrow keys read a whole category with its total.
+- `CashflowCompareCard` can say that a scenario changes: a line takes a `state`, such as "unsaved", for the card's title only. `awaited` names the selected scenario while its figures are not known: only the baseline is drawn, and the plot and the y-axis stay in place.
+- `CashflowCompareCard` takes an optional `plotLock`: the time scale of the page, for a chart in another card on the same days. A day is then at the same x on both charts. Without it the card keeps its own.
+- `CashflowCompareCard` can share its height with a second chart: `lower` takes `height: "share"`, with optional `weights` and `split`, as `StackedChartFrame` does. A panel without `height` still takes the height it needs. `CashflowChartCard` takes `split` and `weights` too.
+- **`FilePickerButton`**, **`FilesPickerButton`** and **`FilesPickerCard`**: a control that opens the file dialog, owns the hidden input and checks each file against `accept`. `FileDropZone` uses the same check, and so also takes a type such as `text/csv`.
+- **`NotedCard`**: a card with a title, a one-line note and its content.
+- **`PercentScatterChart`** and **`AmountScatterChart`**: one mark per item in its category's shape and colour, with reference lines, quarter names, a trend line and faded marks. Hover, a tap or the arrow keys read a mark, and a hidden list has the same words.
+- **`PercentSliderBeside`**: content that takes the width, with one vertical percent slider beside it in a column of fixed width.
+- `TabTrayBar`: the bottom bar of a `TabTray` by itself, for a page whose tabs run
+  along the bottom and whose body is not one tray card. `TabTray` draws the same
+  part, so the tabs stand in the same place on both kinds of page. `TabTray` looks
+  as before.
+
+### Fixed
+
+- **`ChartTooltip`**: the hover box is opaque in every theme. Bars, marks and labels no longer show through it in the HUD theme.
+- `DirtyComboBox`: the caret's tip does not show while the list is open. It covered
+  part of the first row.
+- `FolderTab` with `opens="up"` (the bar under a card): the open tab stays in line
+  with the other tabs. It stood 1px higher, and 5px higher in Material 3 light.
+- `LevelsTimeline` draws at the exact size of its box. In a box with a fraction of a pixel it was a little too small, so a day was up to 1.5 px away from the same day on the other charts of its plot lock.
+- `LevelsTimeline` on a plot lock picks the day whose cell is under the pointer,
+  the same day as the lead chart. The left half of each day's cell picked the day
+  before, for a hover and for a click. A `pickAt` strategy now receives that day.
+  A chart without a lock behaves as before.
+- `ScrubChart`, and so `CashflowScrubChart` and `CashflowCompareCard`, draws at the exact width of its frame, and reads the pointer in the drawing's own units. In a frame with a fraction of a pixel, the last day was up to 0.5 px from the same day on the other charts of a plot lock, and a pointer near the edge of a day could read the day beside it.
+`StackedChartFrame` keeps its charts on the page when its props change. New figures replaced the upper chart's card, so a chart that follows a slider was built again on each step.
+- The dev gallery's component list can be reached in a window shorter than about
+  800px, and the gallery works on a phone.
+
+## 0.305.0 — 2026-12-24
+
+### Added
+
+- **`DatedChoiceCards`**: a card for each thing that has choices, with the choices by the day they start. A press on a choice reports it, a circle marks a choice that replaces another one, and the filter and sort bar is the one of `ChoiceStacks`.
+
+### Changed
+
+- **`OutcomeCards`** showcase: a live row that works as the Compose page does,
+  and a fixed row for each state.
+
+## 0.304.0 — 2026-12-24
+
+### Added
+
+- `StepNote`: the note under a step's header, such as "12 of 14 checked". It owns the gap above it.
+- `TabbedCard`: a card with a tab strip, a rule from border to border and the open tab's body. A
+  `ThreePanelLayout` in it takes no background of its own.
+
+### Changed
+
+- `CheckboxCell`: Material 3 light and dark draw round corners and a complete border, and no glow. HUD
+  keeps its cut corners. In every theme the box edge is now at least 3:1 on the row, the box shows a
+  focus ring, a finger gets a 44px tap area, and a check does not change the row's height.
+- `Checkbox`, its variants and `CheckboxField`, `CheckboxCell` and `SelectableTable` share one look for
+  the box: corners by theme (HUD cuts two, Material 3 rounds all four), an edge of at least 3:1, one
+  focus ring and one check mark. Each box keeps its size. A finger gets a larger tap area: 44px high in
+  a table, 4px more above and below elsewhere. On a touch screen, a table row with a checkbox is at
+  least 44px high.
+- Tables: in a right-aligned sortable column, the sort mark stands in the header cell's side padding.
+  The label ends where the numbers end, and the mark no longer makes the column wider.
+
+### Fixed
+
+- `BaseTable`: Tab reaches a sortable header, and Enter or Space sorts it. The label and the arrow are
+  now a real button. The look, the click and `aria-sort` do not change.
+
+## 0.303.0 — 2026-12-24
+
+### Added
+
+- `CashflowCompareCard`: `baseline` (`ForecastLine`) is a line that is always drawn, solid and in a look
+  of its own, whatever is selected. `shown` can be `null` with it. The lines that are not selected are
+  now dashed.
+- `CashflowCompareCard`: `pointMarks` (`PointMark[]`) puts a dot and a caption on some days of a
+  selected line, such as "Truck repair −$12,500". The captions cover no line and no other label.
+
+### Fixed
+
+- `CashflowCompareCard`: on paper the day marks, the captions, the reading and the strip's bars stay
+  on their days when the paper is narrower than the screen.
+
+## 0.302.0 — 2026-12-24
+
+### Added
+
+- **`BrandLink`** — the app's name as a real link to its first page, for the `title` of an `AppTopBar`.
+- **`ChoiceStacks`**: `onCardSize` adds a "Per card" list right of the sort, where
+  the reader picks how many choices a card shows, from 1 to 4. `cardSize` is now a
+  `StackCardSize`, one of `STACK_CARD_SIZES`.
+- **`PageShell`** — `alerts` holds messages about the page, between the controls bar and the body.
+- **`ScrollingPageShell`**, **`PageBodyBox`** and **`PageFillChartBox`** — a `PageShell` whose body scrolls when the window is too short for the least heights of the chart and the body.
+- **`TopBarActions`** — `notifications` also takes `busy`, `open`, `arriving` and `emptyLabel`, as `NotificationCenter` names them.
+- **`TopBarActions`** — `menuPages` lists extra pages in the account menu under a heading, as real links. `currentPage` marks the open one.
+- **`UserMenu`** — after a group of the caller's items, Sign in / Sign out gets the heading "Account".
+
+### Changed
+
+- **`OutcomeCards`**: a card is one column wide, also when there are only one or
+  two. The cards no longer stretch across the page.
+- **`UserMenu`** — a signed-in user with an empty email reads "Signed in" in the menu, not an empty line.
+
+### Fixed
+
+- **`EntityCard`**: buttons in the bottom line keep their own width, so they no
+  longer cover the counts beside a long date. The date line wraps instead.
+- **`PageShell`** — each part of `controls` is built once. It was built twice, and the second one was thrown away.
+- **`PopoverMenu`** — the open menu is solid in every theme. In HUD the page showed through the account menu and the "More" menu.
+- **`AppTopBar`** — a narrow bar shows `beforeActions` (who else is here) in the account menu, under the email. It covered the end of the navigation.
+
+## 0.301.0 — 2026-12-23
+
+### Added
+
+- `AssemblyTree` rows take an `only` action, first in the row: a filter button that
+  shows only what is in the row, in another part of the page. It is amber while it is
+  on. The buttons' column is 28px wider.
+- `TooltipIconButton` takes `pressed`, for a button that stays on or off.
+- **`ChoiceStacks`**: a card for each group of choices, and a stack for a group with
+  many. A stack opens in place with a card for each choice. It has a `FilterBox` and a
+  "Sort by" `Picker`, and the page does the filtering and the sorting.
+- **`FilterBox`**: one box that filters by words and by tags. A press lists every
+  filter. Typing narrows the page, and offers the filters that the words name at the
+  right end of the box. It is as high as a `SearchInput` and a `Picker` beside it.
+- `CashflowCompareCard`: `startingBalanceName` names the starting balance line, such as
+  "Current balance". The default is "Starting balance".
+- `CashflowCompareCard`: `dayMarks` (`{ date, label }`, type `DayMark`) draws a thin upright
+  line with its name on a day, such as "Today" or "Forecast made". The name keeps clear of
+  the lines, of the plot's edges and of the reading's labels.
+- `CashflowCompareCard`: `dayRows` (`DayRow[]`) adds rows to the hover card on some days, such as a
+  difference and its reason.
+- `CashflowCompareCard`: `differences` (`DayDifferences`) draws a strip under the chart with a
+  bar for each day's difference and a legend. The strip has the chart's own days, and a
+  pointer on either one reads the day on both.
+- `VarianceStrip`: `litX` lights one bar.
+- `createPlotLock`: `fullScreen: "together"` keeps the charts of one card in line in full screen.
+- `ScrubChart`: the render context has `liveReadoutIndex`, the cell under the pointer or the day
+  that another chart on the plot lock hovers.
+- `CashflowCompareCard`: the days on which two or more selected lines have the same cash are one line in blocks of their colors. Pointing at a name shows that line whole.
+- `CashflowScrubChart`: `sharedRuns` (`CashflowSharedRun[]`) draws such a stretch.
+- `CashflowCompareCard`: a balance in `ForecastLine.balancesCents` can be `null`, for a day
+  without one, such as each day before a forecast was made. The line is not drawn there,
+  and the y-axis, the readings, the gap and the hover card leave the day out. Where one
+  line of a pair has no balance, the pointer reads the other one alone.
+- `CashflowScrubChart`: a `null` in `balanceLineCells` breaks the chart's own line.
+
+### Changed
+
+- `CashflowScrubChart`, `CashflowCompareCard`: the goal, the starting balance and the cash
+  floor (tones `goal`, `opening`, `floor`) all have one look: 1px with 4-3 dashes. The
+  color and the name tell them apart.
+
+### Deprecated
+
+- `ChoiceCards`: use `ChoiceStacks`. `ChoiceCards` still works, unchanged. `ItemAction`
+  and `ItemRemove` are not deprecated.
+- `FilterBar`: use `FilterBox`. `FilterBar` still works, unchanged.
+
+### Fixed
+
+- `CashflowChartCard`, `CashflowCompareCard`: the fitted y-axis goes 4% past the highest line, so that
+  line no longer touches the top edge.
+- `ChartFrame`, `StackedChartFrame`: a title of words stays on one line. In a narrow card it ends in
+  an ellipsis, with the full title in a tooltip, and it no longer covers the chart.
+- **`PairedMutationSliders`**: in a card that is too short, the unit under each
+  slider no longer runs into the summary line. The pair keeps the height of its
+  content, and the card scrolls. The new `FloorStretchRow` in `Layout` does this.
+- **`AssemblyTree`**: a row keeps room only for the buttons it has, so its name
+  gets the rest of the line. A date in a name never breaks over two lines.
+- `CashflowCompareCard`: the amount labels keep off the lines, at rest and on a hovered day. A label
+  goes to the nearest free place, and it stays near there while the pointer moves.
+- `CashflowCompareCard`: in a pair, the dashed line's edge is under the solid line and no longer hides
+  it where the two nearly touch.
+- `ScrubChart`: the two axis lines are under the plot, in the layer of the gridlines, so a
+  data line that lies on an axis shows on top of it. `CashflowScrubChart` draws a level at
+  its full thickness on the edge of the plot.
+- `VarianceStrip`: an `other` bar is half as strong, so it differs from a revenue bar in Material 3 too.
+
+## 0.300.0 — 2026-12-23
+
+### Added
+
+- **`ContractTypeCardRow`** and **`RemovedContractTypesCard`** — the row the contract type cards stand in, and the card that offers a removed type back.
+- `CashflowCompareCard` has a hover card: the day, then a swatch, a name and a balance
+  for each selected line. The card builds the rows from the records it draws the lines
+  from. A page passes no tooltip.
+- The hover card of `CashflowCompareCard` stays inside the chart with any number of
+  lines. When the rows do not fit, it keeps the line nearest the pointer and the lines
+  next to it. It ends with "and N more". It keeps one width while the pointer moves.
+- New variants: `WidthKeeperBox` and `NoWrapFigureSublabel`.
+- `CashflowCompareCard` writes the name of each level at the right edge of the chart:
+  "Cash goal", "Starting balance" and "Cash floor".
+- `CashflowCompareCard` draws two more levels: `goalCents` and `startingBalanceCents`,
+  beside `floorCents`. `CashflowLineTone` gains `"goal"` and `"opening"`.
+- A `ForecastLine` can carry its own `color`. The line and its swatch take it, and keep
+  the width and the dash that say what the line is. `CashflowScrubChart` takes the same
+  as `lineColor`, and as `color` on a balance series.
+- `CashflowCompareCard` names its lines by its width: with a leader from each line to its
+  name, with the names alone, or, on a narrow chart, in a panel under the chart while the
+  pointer is on it. The panel lists every line and takes the place of the hover card.
+- `CashflowScrubChart` takes `namesByWidth`. `renderReadout` gets the case as its second
+  argument (`LineNames`).
+- `CashflowCompareCard` takes `onLit`, and `OutcomeCards` takes `litId`: a pointer on a name
+  on the chart lights that scenario's card, and a faded card comes to full strength.
+- `EntityCard` takes `lit`.
+- `CashflowCompareCard`: a pointer on a name at the right edge lights its line and its
+  leader, and the others fade. A grey line takes its own color while it is lit.
+  `litId` does the same for a scenario whose card is under the pointer.
+- `CashflowScrubChart` takes `emphasizeByNameOnly` and `lineLitColor`, and a balance series
+  takes `litColor`.
+- `CashflowBalanceSeries.partOf` names the line a series belongs to. A range no longer
+  fades while the reader points at its own line.
+- A `ForecastLine` can carry `rangeCents`: a low and a high for each day. For
+  `{ kind: "one" }` the card draws it as a band round the line that leads, and the hover
+  card states it. The other kinds draw no range.
+- `CashflowScrubChart` takes `renderReadout`, which draws over the chart at all times in
+  place of the hover rule, dots and tooltip. It takes `gutterNames`, the names that the
+  right gutter keeps room for.
+- `CashflowCompareCard` compares any number of lines. `ComparedLines` gains `none` (every
+  line grey) and `many` (three or more, each in its color), and a pair can carry `others`.
+  `compareSelected` and `toggleSelected` make it from the selected ids. `all` is
+  deprecated and is drawn as `none`.
+- `CashflowCompareCard` reads the chart for the reader: the highest and the lowest line and
+  how far apart they are, the place of the one that is selected, or the gap of a pair. It
+  reads the last day, or the hovered one.
+- `OutcomeCards`: `place` can be `"selected"`, for one of any number of selected cards.
+  `placeAmong` gives each card its place, and the badges show only for a pair.
+- **`ProfitLossBar`** — one figure's profit or loss as a bar on $0: revenue above, expenses below, a named Profit or Loss slice, and the caller's mark at the net. Every theme states its colours (`--sui-pnl-*`).
+
+### Changed
+
+- **`AssetCard`** shows the total the page gives it (`totalOf(quantity)`) and no longer multiplies price by quantity. Null shows "—". `formatExact` words the hover, and `quantityHint` replaces the dial's.
+- **`AssetDetails`** takes `terms={null}` when nothing is in use at the month, and then says nothing of payment. A term's field stays in place while the page rebuilds its terms. New hover words: `monthHint`, `usedByHint`, `acquisitionHint`.
+- **`ContractTypeCard`** gives each of its `notes` a line of its own.
+- **`DivisionCard`** draws its profit bar (`ProfitLossBar`) where a placeholder stood. The page now states `expenseCents` and `netCents`; `divisionBarOf` is gone. A division that is off keeps its name's size and its solid mark, because a hollow mark means a loss. `splitHint` replaces the hover words of the cost split.
+- A chart line with the tone `context` is thinner and has shorter dashes in every theme: 1.25px,
+  dash 3, space 2 (before: 1.6px, and 5 4 or, in Material 3, 6 4). This changes every
+  `CashflowScrubChart`, `CashflowChartCard` and `CashflowCompareCard` that draws such a line.
+  The new token `--sui-chart-context-line` sets the thickness, as `--sui-chart-context-dash`
+  sets the dashes.
+- `CashflowCompareCard`: a line that is not selected is solid, 1px and at half strength, in
+  place of dashed. A dash now only means "compared with". Every selected line has an edge in
+  the card's background color, and a light shade runs from each day's lowest to its highest
+  unselected line.
+- `CashflowScrubChart` has the line tone `faint` (token `--sui-chart-faint-line`), `outlined` on
+  a series, `lineOutlined` and `spreadCents`.
+
+### Fixed
+
+- `CashflowScrubChart`: the hover rule takes the text colour of the theme. It was white
+  in every theme, so it did not show in Material 3 light.
+- `CashflowCompareCard`: a line with fewer balances than days stops on its last day.
+  The leading line fell to $0 there, and the gap was shaded down to it.
+
+## 0.299.0 — 2026-12-23
+
+### Added
+
+- `npm run visual-qa` also measures a showcase that marks a page with `data-phone-page`, at 390px and 600px in real Chrome: the stack, the tab bar, the sideways slide and the note of the changes bar.
+
+### Changed
+
+- **`FillPaneRailGrid` in a `ProportionalStack`, below 600px:** the rail goes under the pane, both at the full width, and the page scrolls. The pane is 320px high, or 640px for a split `StackedChartFrame`. The layout switches by itself, with no prop. At 600px and wider nothing changes, and `BuilderBoard` keeps its own single column.
+- **`TabTray` `placement="bottom"` under a `FillPaneRailGrid`, below 600px:** the tab bar stays at the bottom of the screen while the page scrolls. The last card can scroll clear of it, and the bar keeps the phone's safe area.
+- **Tables in Material 3:** a table is a filled block with round corners and a thin line around it, under its header and between its rows. HUD's cut corners and glow are gone from the two Material 3 themes, for `BaseTable`, `TreeTable`, `AssemblyTree`, `SelectableTable`, `FilterableTable` and `TableQuickFilter`. The look is new theme values, `--sui-table-*`. A plain action button on `SelectableTable`'s selection bar is now readable there; it had the bar's own colour. The other themes look the same.
+
+### Fixed
+
+- **`ChangesToolbar` and `MutationToolbar`, below 600px:** `emptyNote` has its own line under the title and the buttons, and the bar grows to show all of it. A long note was cut at the top and the bottom.
+- **A bar of `FolderTab` `opens="up"` (`TabTray` `placement="bottom"`), below 600px:** a bar that is wider than the phone scrolls sideways inside itself, so the page no longer slides. The open tab scrolls into view.
+- **`SelectableTable`:** in Material 3, a danger action on the selection bar has a light ground (near-black in the dark theme), so its red label is readable on the accent bar. In the other themes the label stays readable on hover too. In every theme, a row's checkbox shows a ring while the keyboard is on it.
+- **`SelectableTable`:** a click on a row's checkbox left the box showing the opposite of the selection. It now shows what is selected.
+- `SelectableTable`: Space on a row's checkbox selects the row. Before, only a
+  press with the pointer did.
+
+## 0.298.0 — 2026-12-23
+
+### Changed
+
+- `ConfirmationModal` and `ConfirmListDialog` draw no ×. Cancel, Escape and a click outside still give up, and still do nothing while an answer runs. The header keeps its height. A test that pressed `Close modal` in one of them must press Cancel.
+- `ConfirmationModal` with `alternatives` is wide enough for its buttons on one line: 520px for three, 720px for four or more, whatever smaller `size` it was given. On a phone the buttons fill their lines, four stand two by two, and each has a 44px tap area.
+- `FormDialog` is 520px wide, and on a phone it keeps the page margin. Every label is regular weight, 8px over its field; a hint is larger and close under its field; fields are 12px apart. The reason it can't be sent stands under the fields, on a line that is held. Seven fields and a note fit a window 844px high. A field with no hint holds no line for an error: its frame turns red, and the error is read aloud and shows under the fields.
+- The main button of `FormDialog`, `NameDialog` and `ConfirmListDialog` is as wide as its word, shows dots while it runs, and is an outline while it is off.
+- **`SegmentedControl` in Material 3:** the picked answer is a solid accent chip in a frame, as in `SegmentedInput`, at every size (`HorizonPicker`, `HorizonRangePicker` and `FormDialog`'s choices too). The check mark, the space each segment kept for it and the lines between segments are gone, so a row is narrower. New theme values `--sui-segment-end-corner` and `--sui-segment-corner` set a segment's corners. The other themes look the same.
+
+### Fixed
+
+- Confirm dialogs, and panels, sections and boxed tabs with cut corners, no longer keep HUD's cut corners when an app imports `hud.css` and loads another theme over it: the four corners are round and the border is whole. In HUD the border now follows each cut of a dialog and a panel.
+- `EmptyState` fits a short panel: the room above and below its message gives way first, so the buttons stay in view. The title and the message are 4px apart.
+- `FormDialog`: a pick in a `choice` or `pick` field no longer leaves a
+  computation behind. Solid warned that it "will never be disposed".
+- `LabeledDivider`: a long label wraps, and a short piece of the line stays at
+  each side. Before, it was cut off at the edge. This covers the group labels
+  of `ChoiceCards`.
+
+## 0.297.0 — 2026-12-23
+
+### Fixed
+
+- `OutcomeCards`, `ChoiceCards` and `AssemblyTree` keep each item by its `id`.
+  A page that passes a new list no longer replaces the card or button that has
+  the keyboard.
+- `TreeTable`: a row keeps its element when it opens, closes or gets new data,
+  so its chevron keeps the keyboard. `BaseTable` reads `rowDrag` and `rowDrop`
+  live.
+- `EntityCard`: a long `timing` wraps inside the card. It ran over the next
+  card, for example with a long `source` in `ChoiceCards`. A card
+  beside a taller one keeps its lines together at the top.
+- `EntityCard`: when a text `timing` wraps, each ISO date in it stays on one
+  line. This covers the `source` of a `ChoiceCards` card.
+
+## 0.296.0 — 2026-12-23
+
+### Added
+
+- `CashflowChartCard`: `subject` names what is on the chart, after the title.
+  `createCashflowChartCard` takes `zeroOnAxis: false` for a y-axis that fits the
+  drawn lines alone.
+- `NotificationCenter` takes `arriving`. A notification that arrives while a `Modal` is open then shows over the dialog, where a person can read and dismiss it. It takes no focus, stays clear of the dialog's header, its action buttons and the field in use, and takes the first Escape. The bell's own list stays behind a dialog.
+- `OutcomeCards`: an outcome with figures takes an optional `foldId`, the id of
+  the calculation the figures came from. The card carries it as `data-fold-id`,
+  so a test can prove that a page reads one calculation.
+- `NumberSettingRow`: a settings row with a number that saves on Enter or on leaving the field. A number that cannot be saved is never sent, and the line under it says why. Escape puts the saved number back. `ThemedNumberInput` takes `fit`, a range that sizes the field and limits nothing.
+- `SubmitFieldRow`: a text field with its button directly after it. The button is off while a send would fail, and the field keeps its text after a refusal.
+- `AccountSection` takes `title`, so several accounts can have their own names.
+
+### Changed
+
+- `CashflowCompareCard`: its title names what is compared: "Cash Flow · All
+  pinned", "Cash Flow · Busy summer", or "Cash Flow · Busy summer against Quiet
+  winter". Its y-axis fits the lines and the floor instead of zero.
+- **Breaking:** `OutcomeCards`: an outcome with figures needs `monthlyCents`, its
+  net change a month. The card shows it at the bottom left ("+$23.2k/mo"). The
+  "Solvent", "Out", "Loading" and "No result" badges move to the top right,
+  beside "Primary" or "Secondary". Money reads "$708k", with a small k.
+- **Breaking:** `ManagedListSection` no longer takes `class` and `style`. It draws as a `SettingsSection`, with the same heading as the rest of a settings page.
+- `SettingsPageStack` stops at 900px in a wide window. A narrow window is filled as before.
+- `NumberSettingRow`, `BalanceEditRow`, `AccountSection` and `SubmitFieldRow` no longer show "Saved.", "Added.", "Deleted …", "Changes dropped." or "Done.". Tell the person in a notification when `onSave`, `onDelete` or `onSubmit` succeeds. Problems and refusals still show at the field. `NumberSettingRow` says "Saving…" while a save runs, in room that it holds from the start.
+
+### Fixed
+
+- `AccountSection`: the form for a new account works after a delete whose row was gone before the answer came. It stayed locked before.
+- `AccountSection`: Escape in its question keeps the account and leaves the dialog around it open.
+- Tabs, the more button, HUD's dialog close button and the link in a settings row have 44px tap areas on a touch screen. Nothing drawn changes.
+
+## 0.295.0 — 2026-12-23
+
+### Added
+
+- `CashflowCompareCard` and `CashflowChartCard` take `lower`, a panel under the chart in the same card, also in full screen. `StackedChartFrame`'s `lower` takes `height: "content"`, for a row of cards.
+- `ChoiceCards`: a choice takes a `remove` button (a trash can, or a minus with `deletes: false`), and `effect` is optional.
+- `WrapSublabel`: a sublabel that wraps, also inside a parent that cuts text to one line.
+
+### Changed
+
+- `CashflowChartCard` and `CashflowCompareCard`: the title is "Cash Flow".
+- `OutcomeCards`: each outcome takes a `kind`: `"figures"`, `"failed"` with its `reasons`, or `"loading"`. `runsOut` is a day as text ("2027-03-04"), not a `Date`. Add `kind: "figures"` to the outcomes you have.
+
+## 0.294.0 — 2026-12-23
+
+### Added
+
+- **`AccountSection`** — the one account of a company on its settings page: name and kind to edit, source and balances to read, and a delete that asks first. `onSave` and `onDelete` answer done or refused with a reason.
+- `AlsoHere`: who else has the page open, as up to three circles with initials and a "+2" for the rest. A hover or the keyboard shows the full names.
+- `AppTopBar` takes `beforeActions`, a place left of the bell.
+AppMain: `belowSubHeader` sets the top padding of a padded body under a SubHeader to 8px, the gap between cards. `PageShell` sets it.
+- `AssemblyTree`: a tree of things built from other things, with put-in, edit, delete, pin and open buttons on its rows, an add button on the label line, and drag and drop.
+- **`AssetCard`** / **`AssetDetails`** — new composites, ported from the Thorcasting CapEx builder: an asset card with an in-use switch, a whole-unit quantity dial against the month before and the total (cents), and the full editor its More opens.
+- **`BalanceEditRow`** — a balance and the day it is true for, saved as one fact, with an optional offer from a bank.
+- `BarCountButton`: a top-bar button with a count on its corner, for background work such as a job queue. It draws the same badge as `NotificationCenter`'s bell, and the badge pulses while work is running.
+- `BoardGrid` (`ScenarioBoardGrid`): side, charts and rail regions on one page; the rail moves from top-left to the right edge at 1600px.
+- `CashflowChartCard`: the cash flow chart in its card, with the y-axis button, full screen and the lock dialog. The card owns the y-axis state. A call site passes data and callbacks only; `datasetId` fits the axis to a new scenario. Factory `createCashflowChartCard`.
+- `createCentsYAxis(fitCents, resetOn?)`: the y-axis strategy for a money chart. It runs in dollars and returns the domain in whole cents. A new `resetOn` value drops the held marks to the current fit.
+- `CashflowCompareCard`: the cash flow card for comparing forecasts. The page passes the lines and what is compared, and sets no tone or fill.
+- `CashflowSeriesFill.tone: "gap"`: the space between two lines on `CashflowScrubChart`, solid green where the series is above and striped red where it is below.
+- `CashflowScrubChart`: line tones. `lineTone` and `CashflowBalanceSeries.tone` (`"focus" | "context" | "edge" | "floor"`) take colour, width and dash from the theme; `CashflowSeriesFill.tone: "focus"` washes a range band in the primary colour. Exported type `CashflowLineTone`.
+- Design-system live bundle: `SUI.lib` (the package's functions, e.g. `createPlotLock`, `dirtyComboModel`, `dailyCells`) and `SUI.wrap(component)`; React elements inside a plain-object prop (`lower={{ body: <X/> }}`) now render, and each keeps one React root across renders, so the parts inside keep their state.
+- **`ChangesToolbar`** — `MutationToolbar` with `A` on Add. `MutationToolbar` also takes `addLabel`, `addDisabled`, `resetLabel` and `resetDisabled`, and `emptyNote` is optional.
+- `ChoiceCards`: draggable cards under a labelled divider for each group, with an edit button and an open button.
+- **`ConfirmationModal`** and its variants — `alternatives` adds more answers between Cancel and Confirm, as data. `onConfirm` can return a promise: the pressed button spins, the others are off, and the dialog stays open until it settles. New: **`SmallDangerConfirmationModal`** and **`SmallConfirmationModal`** (360px).
+- **`ConfirmListDialog`** — a small dialog for one step that takes other things with it: what goes, in groups, then yes or no.
+- **`ConnectionBar`** — the state of the connection, pinned to the bottom of the window with a solid fill while it is not healthy.
+- **`ContractTypeCard`** / **`NewContractTypeCard`** / **`ContractTypeDials`** — new composites (Depth 4), ported from the Thorcasting Contracts builder: a contract type as a card of vertical dials (Avg amount in cents, Avg duration, Cost share) with reset, remove and Details, and the "+ New type" card.
+- **`CopyField`** — a read-only value with a Copy button. It says "Copied" only after the browser confirms the write, and otherwise selects the value and says to copy it by hand.
+- **`DenseTable`** — `BaseTable` with `compact` baked and no height cap.
+- **`DivisionCard`** — new composite (Depth 3), ported from the Thorcasting Divisions builder: a fixed card with the division mark and name, an Enabled switch or "Signed work only", the chart bar (a GapBox until SUI has a Primitive for it) and the cost split.
+- `createDragTransfer`: drag one thing onto another. It gives a source its handlers, and a target its handlers and its state (ready, over, refuses).
+- `TreeTable` and `BaseTable` take `rowDrag` and `rowDrop`: rows that can be picked up, and rows that take a drop. A row that refuses the load fades.
+- `DropdownHorizonPicker`: `HorizonPicker` as a drop-down, for touch widths. It is a curried `Picker` with the same lengths, and it is as wide as its longest option wherever it is put. `createDropdownHorizonPicker({ label, options })` locks other words or lengths.
+- **`EmptyState`** — an optional `title` and up to two `actions` (`{ label, onPress }`), the first one primary. Without them it draws as before. `CenteredClusterRow` comes with it.
+- `EntityCard` takes `drag`, a source from `createDragTransfer`: the card can be dragged onto a table row or any other target.
+- `EntityCard` takes `drop`, a target from `createDragTransfer`. A line marks the card while a load it takes is over it, and the card keeps its size.
+- `EntityCard` takes `muted`: the card fades while others are chosen and this one is not. It keeps its size and still takes a click.
+- **`FieldWrapRow`** — new curried `Row` variant: form fields 8px apart on one bottom line, wrapping.
+- `FillCashflowScrubChart`: the cashflow chart that grows to its container's height, with `chartHeight: "fill"` curried in. It takes data and callbacks only. Exported type `FillCashflowScrubChartDataProps`.
+- **`FillSimplePanel`** — `SimplePanel` that fills the height of its cell.
+- **`FormDialog`** — a `choice` stacks its answers where a row does not fit, and can start with nothing picked. The new field kind `several` ticks any of a few options and gives their ids. `cancel` names the button that gives up, and `elsewhere` adds a button that leads to another place. `SegmentedControl` takes `stacked`.
+- **`FormDialog`** — a few questions in a small dialog and one typed answer: `fields` says what to ask, and `onSubmit` gets a value for each key (money as integer cents) and answers done or refused. While a send would fail the main button is off, and a line above it says why. `NameDialog` says why too.
+- `GaugeTilesLayout` (`CardGaugeTilesLayout`): the head, gauge and two tile regions of a gauge card, laid out by the card's own shape.
+- `GaugeTilesPanel` (`SlopeTilesPanel`): a gauge card with two tiles, above and below the gauge when tall, stacked beside it when wide.
+- `HorizonPicker`: how far ahead a page projects. It shows the label "Horizon", then 3m, 6m, 1y and 2y. `createHorizonPicker({ label, options })` locks other words or lengths. Moved from thorcasting-ui.
+- `HorizonRangePicker`: `HorizonPicker` and the dates it covers, in one control: 3m, 6m, 1y and 2y, then "2027-01-01 – 2027-12-31". It takes `start` and derives the last day from the horizon, so the two cannot disagree. It keeps room for its widest dates, so a pick moves nothing. On a screen under 768px wide, the word "Horizon" goes. Under 600px, it is one drop-down, "1y · 2027-01-01 – 2027-12-31". Under 380px, the drop-down shows "1y" and no dates. `createHorizonRangePicker({ label, options })` locks other words or lengths.
+- `Icon`: `light-mode` (sun) and `dark-mode` (moon), after M3's light_mode / dark_mode, for a theme switch.
+**`LaterRolesRow`** (PayRow family): the last row of a `PayRowList`, "2 roles start later", in a dashed outline. It opens a menu of the roles with their start days; `onPick` gets the role's id. New curried `RowPopoverMenu` (`triggerStyle="row"`) draws it.
+- `ListHeader`: the line above a list of cards, with its label at the left and an add button at the far right.
+- `TreeTable` takes `add`, and `BaseTable` takes `headerAction`: a button at the far right of the header row. The header row then stays when the table is empty.
+- Treatment tokens `--sui-chart-focus-dash` and `--sui-chart-context-dash`: Material 3 draws the focused scenario line solid and the baseline dashed; other themes keep the consumer's dashes.
+- `RolePayRow` / `GroupPayRow`: the prototype's column widths (name 120px, amount 84px, heads 64px), so the slider gets more of the row.
+- M3 theme generator: `M3ThemeSpec.scheme` (`"tonalSpot" | "monochrome"`). `"monochrome"` makes every role a pure grey except the error roles. The default is `"tonalSpot"`, so the shipped themes do not change.
+- **`NameDialog`** — a small dialog that asks for one name. `onSubmit` answers done or refused with a reason. `FieldMessageBox` comes with it, and `NameInput` now takes `readOnly`.
+- `NamedPair`: the names being edited or compared, with their badges, the state of the work, Save and Undo, for `SubHeader`.
+- `NavTabs`: one strip of tabs for moving around. `to="pages"` is a nav of real links; `to="panels"` is a keyboard tablist. The theme decides the look through the `--sui-nav-*` tokens: an underline in the hand-written themes, a filled pill in Material 3. Tabs that do not fit fold into a menu, the current tab always shows, and the order never changes. Curried `CompactNavTabs` and `CenteredNavTabs`. `Tabs` and `OverflowNav` are unchanged.
+- `OutcomeCards`: a card for each forecast in a row that fills the width, with its sparkline, last balance, a "Solvent" or "Out" badge, and its side of a comparison.
+- **`PageShortcuts`** — new composite (Depth 3): single-key shortcuts for a page or panel (`{ key, label, run, group? }[]`) on the hotkey registry, ignored in text fields, with ⌘/Ctrl/Alt held, and while a dialog is open; the same list feeds ShortcutHelp. Also `usePageShortcuts` (Solid) and the pure `pageShortcutRows`.
+- **`PageStatus`** — what stands in for a page that loads, is slow or failed, as one `status` value. `TechnicalDetailText` and its layout parts come with it.
+- **`RolePayRow` / `GroupPayRow`** — new `badges` prop (strings): short tags such as "New" drawn as `TagPill`s after the name; the name shrinks first.
+`StackedRolePayRow`: a struck row with `onHeads` keeps its stepper, at 0. − is off, and + ("Bring Ana back with one head") calls `onHeads(1)`. The rest of the row fades, and the name has a line through it. New text variant `StruckRowNameLabel`.
+**`createRoleLift`**: hold a role's name for 500ms on a two-line row to lift the row and drop it on another group. `StackedRolePayRow` takes `lift`, `StackedGroupPayRow` takes `drop`; a row without them behaves as before. It works with touch, Escape cancels, and the row and its slider stay in place while a copy follows the pointer.
+**`RowNameField`**: the rename field for a two-line pay row's `nameEditor`. It lies on the name in the same place and type, so a rename moves nothing in the row. `onSave` gets a new, trimmed name on Enter or blur; `onCancel` is called for Escape, an empty name or the same name.
+RolePayRow and GroupPayRow (PayRow, Depth 2): one row of the payroll list, name · PaySlider · amount · heads. A role row renames, drags, types and steps heads, with a ⋯ menu; a group row toggles open over a read-only bar at its mean.
+PaySlider (Depth 1): one pay on a horizontal Material 3 gapped track over the role's own range, with the change from a saved pay drawn on the track (a lighter stretch for a raise, a dashed outline for a cut, a caret at the saved pay) and a read-only bar for a group. `createPaySlider`, `payDomainOf`, `payPercentOf`.
+- `Picker`: pick one item from a drop-down list. The theme decides the look through the `--sui-page-control-*`, `--sui-bar-control-*` and `--sui-nav-active-*` tokens, and the place decides the size: it fills a form field, hugs its longest label in a row, and takes the small control height in a `SubHeader` or an `AppHeader`. Picking never changes its size. An option that can't be picked carries its reason. In an `AppHeader` it is plain text until hover, keyboard focus or open. Every theme declares the six new control tokens, one look for each place (`ControlPlace`: `page`, `bar`). `Dropdown` and `Select` are unchanged.
+- `createPlotLock({ labels: "shared" })`: the stacked charts name their lines one way together, in one right gutter (same plot width) or, without room, in a key in each head (`labelMode`, `lockLabelMode`).
+- `CashflowScrubChart` and `LevelsTimeline`: `emphasis` and `onEmphasis` link a head legend and the lines both ways; `LevelsTimeline` labels its rails in the shared gutter.
+- `StackedChartFrame`: `legend` and `lower.legend` put a chart's key under its title row.
+- `PopoverMenu`: an item with `href` draws a real link (`<a role="menuitem">`), so a middle-click opens a new tab and a client-side router sees a plain click. Choosing it closes the menu and skips `onSelect`. An item with no `href` is unchanged.
+`RateGauge`: `callouts: "dial"` draws the dial alone (no words, no brace), centred and as tall as its box allows. `GaugeTilesPanel` and `GaugeTilesLayout` gain `reading` (`GaugeReading`: a headline figure and a note), set beside the dial when the card is wide and under it when tall.
+
+RateGauge's dial mode words the scale's ends when the curry gives `formatScale`. Its bands take the treatment's `--sui-gauge-band-gap`: in Material 3 a stroke of the panel's fill thins the ring, opens a gap between bands and rounds their corners.
+- `RowDeleteButton`: the delete button of a table row or a list card. It is faint until its row is hovered or the keyboard is in it, and shows in full on a touch screen.
+- **`SettingsSection`**, **`SettingRow`** — a titled group of settings, and one setting with its label, its hint and any control. The row names and describes its control from the label and the hint. Controls start on one edge, and go under their labels where the row is narrow.
+- **`SettingsPageStack`** — the column that holds the sections of a settings page. `FlushDivider` and `SettingLabelText` come with them.
+- `ShortDateRange`: a range of calendar days on one short line: "Jan–Dec 2027", "Jan 1 – Apr 1 ’27". It takes `start` and `end`, both inclusive, and reads them in UTC, so the days are the same in every time zone. A screen reader gets the full dates.
+- `IsoDateRange`: the same range as two full dates, "2026-12-22 – 2027-12-21".
+- **`SmallIcon`** — `Icon` with `size: "sm"` baked.
+- **`SmallModal`** — `Modal` with `size: "sm"` baked, for a dialog with one field or one short list.
+- **`SpanTooltip`** — `Tooltip` with `triggerAs: "span"` baked, for a tooltip around a button or a link.
+- `StackedChartFrame`: `panelControls` gives each split card its own full-screen and minimize buttons.
+- `StackedChartFrame`: `yAxis` / `lower.yAxis` (SUI's y-axis mode split button, shared with `ChartFrame`; type `ChartYAxisControl`) and `readout` / `lower.readout` (the hover readout: date, value, change; type `StackedReadout`), so a stacked chart's header needs no consumer-built controls.
+- Design-system live bundle: `SUI.solid` (`createRoot`, `createSignal`, `createEffect`, `createMemo`, `batch`, `untrack`) — the same Solid the components run on, for state SUI's hooks keep (e.g. `createYAxisStrategy`).
+- `TabTray`: `overflow` keeps the bar on one line; tabs that do not fit go into a "+N" menu and the open tab always shows.
+The treatment contract covers the app shell: the page ground and the headers (`--sui-page-bg`, `--sui-header-bg`, `--sui-header-rule`), the header's icon buttons and avatar (`--sui-header-icon-*`, `--sui-avatar-*`), the brand (`--sui-brand-*`), primary nav links (`--sui-nav-*`: underline or tonal pill), segmented controls (`--sui-segment-*`: the selected segment's fill, ink and check mark; the small control's chips or outlined segments) and the plain button at rest (`--sui-btn-*`). A hand-written theme may declare a token `initial`, which keeps the component's own value. In Material 3 the page is one surface, the nav and the horizon are pills, and a plain button is outlined with primary ink. DirtyComboBox at the title size draws an "Unsaved changes" badge, then Reset and Save as labelled buttons; "New" moves to the name menu's footer (labels `resetButton`, `unsaved`).
+Themes gain a treatment contract (`src/themes/treatment.ts`, exported as `TREATMENT_TOKENS`, `LEGACY_TREATMENT`, `M3_TREATMENT`): tokens for how surfaces are drawn, beside the colour roles. Panels (`--sui-panel-*`), figure tiles (`--sui-tile-*`), labels and headline figures, TabTray tabs and tray (`--sui-tab-*`, `--sui-tray-*`) and RateGauge bands (`--sui-gauge-*`). Every hand-written theme declares today's look (`LEGACY_TREATMENT`, unchanged); m3-light and m3-dark declare Material 3's filled tonal containers, chip tabs and extra-large corners. Surface gains `panel` and `scope`; StackedChartFrame's split cards use them, so `split` colours become each card's scope.
+- `TopBarActions`: the actions at the end of an app's top bar (bell, light/dark switch, Settings, account menu), from data and callbacks only. It shrink-wraps its buttons, the bar places it, and every button has the same box, radius and ink.
+- `BarIconButton`, `BarTooltipIconButton`, `BarUserMenu` and `PopoverMenu` `triggerStyle="bar"`: the shared 32px top-bar button. `NotificationCenter`'s bell takes the same rule and looks as before.
+- `HugClusterRow`: a row whose box is exactly its children, on both axes.
+- **`TypeToConfirm`** — a danger card that runs an action after the person types an exact phrase. `onConfirm` answers done or refused with a reason, and the card shows the reason. `PrimaryEmphasisBody` comes with it.
+- **`UnclippedProportionalItem`** — `ProportionalItem` with `scrollWhenSmall: false` baked.
+- **`UndoRedoControl`** — new composite (Depth 3): undo and redo icon buttons, disabled when there is nothing to step to, with ⌘Z / Ctrl+Z and ⇧⌘Z / Ctrl+Shift+Z. Ships the pure history helper `createUndoHistory` / `pushHistory` / `undoHistory` / `redoHistory` / `canUndo` / `canRedo` (cap `UNDO_HISTORY_CAP` = 80), and the `redo` icon.
+- **`UpperFixedAxisFramedCashflowScrubChart`**, the fixed-axis cash flow chart for
+  the upper place of two charts on one `plotLock`. It draws its tick marks and no
+  month labels, and the plot takes the 18px that frees. The chart below draws the
+  month labels for both. It bakes the new `hideXLabels` of `createCashflowScrubChart`
+  and `createScrubChart`.
+
+### Changed
+
+- `AppTopBar`: one header for every app, with one rule for a narrow bar. The nav keeps at least 160px and folds into its own menu, and the switcher ends its name in an ellipsis. In a bar under 600px the switcher stands in for the title, the bar's padding is one step smaller, and `TopBarActions` moves the mode switch and Settings into the account menu.
+- `BarNavBox`: the nav's place in a top bar.
+- In a Material 3 `AppHeader`, `NotificationCenter`'s bell is now 32px, like the bar buttons beside it. It was 40px with a fill.
+- **`MutationToolbar`**, **`ChangesToolbar`** — when the row has no room for every change chip, the chips become a `Picker` with the same changes and a × on each row. Before, the chips that did not fit were cut off. `Picker` takes its 28px height in a chart's title row, and its rows with an action are 44px tall on a touch screen.
+- **`ConfirmationModal`** and its variants — Escape, the overlay and × do nothing while `loading` is true or an answer is pending. Before, they closed the dialog under the running work.
+- **`DangerConfirmationModal`** — opens with focus on Cancel when its body has no field. Before, it opened on the confirm button, so a second Enter deleted.
+- **`GroupedChipPicker` always shows a group's count.** A group chip reads
+  `label (n/total)` before you select it too, as the `single` and `sections`
+  layouts already do. Its figures all have one width. Selecting a group, or
+  picking one of its members, no longer changes the chip's width.
+- `Icon`: `settings` now draws the gear, the same drawing as `gear`. It drew a hub with eight rays, which reads as a sun. For a sun, use `light-mode`.
+- M3 themes: the focused chart line (`--sui-chart-focus-line`) is 2px, down from 3.5px.
+- **`LevelsTimeline`** — `railColors: "series"` paints each level in its series colour (`levelColorAt`), keyed by `levelKeyItems(levels)` for a `Legend`; `formatFlag` names flags by day on a pill; `today` draws a dotted "Today" rule (`todayLabel`). Defaults unchanged.
+- **`Legend`** — `marker` on an item draws a point marker (circle, triangle, square, diamond, triangle-down, star, plus, pentagon; `legendMarkerAt`).
+- **`RateGauge`** — `ring: "thin"`: a hairline ring drawn as one pill, its zones meeting at straight seams, round only at the two outer ends; needles keep their clearance from the ring's inner edge.
+- **`GroupPayRow`** — the group's name takes its own width (up to 60% of the row) instead of the role rows' 120px column, so it no longer truncates.
+- **`PayRow`** — `badge`: a status badge after the name ("New").
+- **`StackedRolePayRow`**, **`StackedGroupPayRow`** — new: the pay slider on its own line, the row's whole width. The ⋯ menu stands last on the top line in a fixed column (empty on a row with no menu); a group's bar is the range's span with a tick at the mean.
+- **`PaySlider`** — `bar: "span"` for a read-only bar (`createPaySlider`); the handle's hit area is 32px wide, drawn at 4px.
+- **`PaySlider`** — fixed: a pointer press or drag on the track moved nothing (the track's `ref` replaced Kobalte's own); keys still worked.
+- **`Button`** — `hit`: a 32px hit area round a smaller button. `TonalStepButton` takes it.
+PayRow: the change badge has a fixed 40px slot and the amount its own, in tabular figures, so badges line up on every row and keep clear of the track.
+PayRow: a row without `onHeads` or `onType` (a group row) shows its bare count and amount in columns only as wide as their text, so its bar gets the room.
+`StackedGroupPayRow`: a round tinted button before the name opens the group (new `RoundDisclosureButton`: 24px, 32px on touch, its chevron turns down when open). A tap on the bar or an empty part of the row toggles too. With `onRename`, a tap on the group's name renames it; `nameEditor` works on a group.
+`StackedRolePayRow` / `StackedGroupPayRow`: the head count is the same 14px bold figure as the pay amount, and so is an amount nobody can type. New `savedHeads` prop: a count that differs from it is underlined. The stepper column is 76px, so two digits fit without a move.
+`PaySlider` follows the payroll sliders prototype of 2026-12-18: rows share an `axis`; the range ends are brackets ("[" and "]") and `range: null` draws none; the track is 16px and lighter outside the range; a drag clamps to the range while the pay is inside it and runs the whole axis once a typed pay sits outside; off the range the fill turns tertiary; a cut is a dashed outline of the whole old fill; a value pill floats over the handle while dragging and names a range end (`edgeLabels`); positions glide when the axis changes. New pure rules `paySideOf` and `payDragRangeOf`. `PayRow` passes `axis` through and takes `range: null`.
+PaySlider: no gap round the handle (`--sui-pay-slider-gap` 0); the light gap hid the whisker and caret. A stated departure from Material 3.
+PaySlider: the range is drawn as a sideways whisker (a tick at each end joined by a thin line) instead of brackets.
+- `Picker` in an `AppHeader` is as wide as the picked name, so a pick can move the items after it. Everywhere else it still holds the width of its longest option.
+`PopoverMenu` (and every menu built on it) opens upward when it does not fit below its trigger and there is more room above. It stays inside the viewport, and scrolls inside itself when neither side has the room. A menu that fits below stands where it did.
+- **BREAKING: the Bronze and Bronze (dark) themes are gone.** `themes/bronze.css`,
+  `themes/bronze-dark.css` and the theme ids `bronze` and `bronze-dark` no longer
+  exist. Use `m3-light` or `m3-dark`. A browser that saved one of the old ids
+  falls back to the app's own default. Before an app takes this version it must
+  drop its own references: bookclub-ui imports `bronze.css`, thorcasting-ui and
+  dside-ui offer both in their theme pickers, and thorcasting-ui's theme tuner
+  checks itself against `bronze.css`.
+- Every list with a delete button follows one rule: the button is faint at rest, full on row hover or keyboard focus, and full on a touch screen. `MutableList`, `ActionListItem`, `EntityCard`, `SlotCard` and table `rowActions` hid it before. `RemovableItemCard`, `ManualConfigCards`, `ContractTypeCard` and the `delete` / `remove` table actions showed it in full.
+- `EntityCard`: the remove button has its own place at the end of the top row. It no longer covers the status.
+- `ScenarioComboBox`: the none row reads "Baseline" (was "None"). The baseline is no scenario, so picking it is the none choice; the menu no longer shows both.
+- **Selecting something no longer changes its size.** `NavLink`, `AppNavLink`,
+  `SegmentedInput`, `ValueMatrix`, `MultiSelectFilter`, `HeatStreamGrid`
+  labels, `PressableLabelButton` and the nav drop-down keep one weight in both
+  states. A selected `ValueMatrix` cell takes a tint and a ring, a full
+  `HeatStreamGrid` row or column takes a line, an active `AppNavLink` takes an
+  accent outline, and a selected `ListItem` draws its accent edge without
+  moving its text. In Material 3, every `SegmentedControl` segment holds the
+  room for the check mark (about 16px wider), and `ScrubChart`'s y-axis switch
+  drops the mark for a full accent fill.
+- **A selected `MultiSelectFilter` chip is readable in every theme.** Its text
+  used a colour name that no theme defines, so Material 3 light showed dark
+  text on dark purple (2.92:1). It now takes `--sui-on-accent`, and its hover
+  fill takes `--sui-accent-dim`.
+- **A theme can set the fill behind selected text.** Selected `MultiSelectFilter`
+  chips, `SegmentedControl` and `SegmentedInput` segments, `FilterBar`
+  lozenges and the `ScrubChart` y-axis switch fill with the new optional token
+  `--sui-accent-fill`.
+- **`FilterBar` is readable in every theme.** Its lozenges, search box and menu
+  hover used names that no theme defines, so light themes showed near-black
+  boxes under dark text. The `MultiSelectFilter` menu hover had the same fault.
+- **A test rejects a new undefined `--sui-*` name in component CSS**
+  (`src/themes/__tests__/undefinedTokens.test.ts`). It lists the wrong names
+  that remain.
+- `SubHeader` takes the thickness of its bottom rule from its own token, `--sui-subheader-rule`. It used `--sui-header-rule`, the app header's token. A custom theme that sets `--sui-header-rule` to `0px` must also set `--sui-subheader-rule` to `0px` to hide both rules.
+- Material 3 light and dark now draw a 1px rule under the app header and under the sub-header (both tokens are `1px`). They drew neither.
+TabTray: the bar is as tall as one tab (`--sui-tab-height`, 32px in Material 3) and the tray top padding is 8px, so the strip sits tighter.
+- On a touch screen, a small icon button, a small primary button, a bar button, and
+  the triggers of PopoverMenu and Picker take a tap over up to 44x44px. The drawn
+  size and the layout do not change, and a mouse sees no change. An area never
+  takes a tap that another control had: it grows at most 8px sideways and stops at
+  the next control. A container that knows its room states it with
+  `--sui-touch-height` or `--sui-touch-left/right/top/bottom`.
+- `TreeTable`: names show in the body font and colour. They were small, muted and monospace, the style of a row index.
+
+### Deprecated
+
+- `AppBar` and its types and helpers: use `AppTopBar`, the one header of every app. `AppBar` works as before.
+- **OverflowNav, UnderlineTabs, PillTabs, BoxedTabs, FoldingSegmentedControl** are deprecated: use `NavTabs` (for values, `SegmentedControl`). `Tabs` stays for the vertical strip. **Dropdown and its variants** (`InlineSubtleDropdown`, `CompactDropdown`, `TitleDropdown`, `EllipsizedSubtleDropdown`, `DropdownFitLabel`) are deprecated: use `Picker`. Nothing is removed; `npm run find` now ranks them last.
+
+### Fixed
+
+- `InboxPopoverSurface`: `NotificationCenter`'s panel fits a window under 416px. Its 400px minimum width put the left edge outside a phone's screen.
+- **A picked accent button keeps its width in Material 3.** `Button`'s accent and
+  danger tones had a fixed weight of 500, but a Material 3 button at rest has 600,
+  so a picked chip in `GroupedChipPicker` got narrower and its row moved about
+  1px. Both tones now take the theme's `--sui-btn-weight`. The other themes do not
+  change.
+- **Selecting a day in `DateAxis` no longer moves the days after it.** The
+  selected label keeps its resting weight, because the bolder label made the
+  cell about 0.6px wider. The wash, the accent colour and the line under the
+  day still mark it.
+- `DateTimeRange` and `formatDateTimeRange`: `mode="date"` shows each calendar day as written, the leading YYYY-MM-DD of the ISO string, in every time zone. Before, a UTC-midnight day showed one day early in the US: the year 2027 read "2026-12-31 — 2027-12-30". A point in time in `date` mode now shows its written day, not its local day. A value without a leading ISO day shows "—". `datetime` mode is unchanged.
+- `CashflowScrubChart` and `Chart` bands: two lines that meet exactly on a day and then change sides now change colour there. The band kept the first colour before.
+- `EntityCard`: Enter or Space on a button inside the card presses that button, and no longer the card.
+- **`Modal`** — a dialog with a `title` now has it as its accessible name, so a screen reader says which dialog opened. On a touch screen its × has a 44px tap area, except in HUD, which clips it to 32px.
+- **The month labels of `ScrubChart` never run into each other.** Every tick mark
+  stays. When the labels do not fit, the chart keeps the labels of the smallest
+  calendar stride that clears (every 2nd, 3rd, 6th or 12th month, counted from
+  January), so January and its year always keep their label and a pan does not
+  reshuffle them. Weeks, quarters and years follow the same rule. Every chart on
+  the same plot lock draws the same labels. Where all labels fit, nothing changes.
+- `NavTabs`: a strip too narrow for the current tab and the menu keeps in its box. The current tab's label ends in an ellipsis, and the whole name shows on hover. This covers a page, a group and a panel tab.
+- `RolePayRow` / `GroupPayRow`: one frame whose fill follows the row's state, in place of three frames swapped in and out. The swap re-parented the slider, which dropped a drag on its first move off the saved pay.
+`StackedRolePayRow` / `StackedGroupPayRow`: the name takes the room that is left, so the amount, heads and ⋯ no longer run past a narrow row, and they line up between a group and its roles. The change badge takes room only while there is one, so a group's name reads whole.
+PaySlider: the focus ring shows only after keyboard input, not after a drag, so it no longer covers the row.
+- `Picker` with short names is no wider than its longest name needs. Before, it was never less than 96px. With longer names, 96px is still the least width in a crowded row.
+Plot lock: a member opened full screen (inside `data-fullscreen="true"`) stands apart: it draws with its own insets and no longer holds the other members to its width, nor they it (`PlotLockReport.apart`).
+- **`RoleDetailsDialog`** — the add mode (no `onToggleRemoved`) now says "Add a role" and its submit button says "Add". It said "Edit the role" and "Save". `RoleDetailsDialogLabels` gains `addTitle` and `add`; `ROLE_DETAILS_LABELS` carries both, so a caller that spreads it needs no change.
+- **`MutationToolbar`**, **`ChangesToolbar`**, **`FoldingSegmentedControl`** — the page no longer freezes in a row that takes its width from its content. The row's width was read as a whole number, so a bar that fits exactly read as too wide. It folded, the menu made the row wider, and it unfolded, without end. The width now keeps its fraction, and a folded control tries the bar again only when it has more room or a narrower bar.
+- **`SegmentedControl`** — an arrow key, Home or End now moves the focus with the selection. Before, the focus ring stayed on the segment where the person entered. On the selected segment the ring takes the colour of the label, so it shows on an accent fill.
+- **`SegmentedControl`** — the selected segment's check mark (Material 3) stays hidden when the control's parent is hidden.
+- **`SegmentedControl`** — Tab now reaches the control while nothing is selected: it lands on the first segment.
+- **A checked `SelectableTable` row keeps its height.** The tick gave the
+  checkbox a text baseline of its own, so a checked row was 2 to 3px shorter
+  and the rows below it moved up. The partly checked header had the same fault.
+- **`SettingRow`** — on a touch screen a `DatePicker` in the row now has a 44px tap area, and each segment of a `SegmentedControl` one of 42px.
+- **`Tooltip`, `PopoverTooltip`** — the arrow always has the border of the tooltip's box. It lost the border on screens with a fractional pixel density, such as many phones, and when the theme changed while the tooltip was open.
+
+## 0.293.0 — 2026-12-17
+
+### Added
+
+- **`MonthFitGrid`**: new Layout primitive (Depth 1). Three month columns whose `MonthHeatGrid` day squares fit the container's width through a container query (5px to 50px). Diddit #4978.
+- **`MonthHeatCalendar`**: new composite (Depth 2). Months as heat calendars, three to a row, fitted to the width, with year rows when the run spans years; each day's `fill` (0..1) is its density. Pure helpers `monthsByYear`, `shortMonth`, `heatCalendarTable`. Diddit #4978.
+- **`MonthDayState.fill`** (0..1) on `MonthDayGrid`: an accent wash at that strength over the day, and a **`dimmed`** prop that fades the whole month. Additive; absent keeps today's look (diddit #4978).
+- **`MonthHeatGrid`**: a new curried `MonthDayGrid` variant (`cell: "square"`) with square day cells, no numbers or weekday heads, sized by `--sui-month-day-size`: a heat calendar month.
+
+## 0.292.0 — 2026-12-16
+
+### Added
+
+- `TabTray` takes `placement="bottom"`: the tray is a card bordered in the open
+  tab's colour, and the tab bar sits under it. `FolderTab` takes `opens="up"`,
+  so the open tab hangs from that card.
+- `StackedChartFrame` takes `split` (type `StackedSplit`): the two charts draw
+  as two cards with the layout's gap between them, each in its own border
+  colour, and keep one frame.
+- `StackedTimelineChart` takes `plotLock`, and `SlotStackChart` takes
+  `lockedTime`: both draw on a plot lock's day cells and ticks, so they line up
+  under a `CashflowScrubChart` on the same lock. New helpers `dayCellDomain`,
+  `lockedXTicks`, `periodCalendar` and `joinLockedAxis`.
+- A plot lock carries a shared hover: `joinHover()` gives a chart `publish(day)`
+  and `echo()`, and `hoverDayOf` names the day an x falls in. `Chart` takes
+  `hoverLock` and draws a dashed line at the hovered day; `ScrubChart` and
+  `LevelsTimeline` show their readout at a day another chart hovers.
+
+## 0.291.0 — 2026-12-12
+
+### Added
+
+- `LaneChart`: a mark in `previewKeys` gets the same accent edge as the hot mark, so a hover preview and a hover on a payment look the same.
+- `Lane.ghost`: a lane that does not exist yet. Its name draws faint. A consumer keeps it as a spare row that ghost slots fill on hover, so the chart height does not change under the pointer.
+
+## 0.290.0 — 2026-12-11
+
+### Added
+
+- `BucketQueue` takes `followSelection` (default `true`). Pass `false` and the
+  queue never moves the selection by itself; `ManualProjectionCardRail` passes
+  it through.
+- `ManualConfigCards` takes `onPreview(configKey | null)`, called with the card key on pointer or focus enter and with `null` on leave. The consumer lights the payments that config holds.
+- Hover preview for the Manual step. `LaneChart` takes `previewKeys` (marks
+  outside the set dim) and `ghostSlots` (dashed empty outlines that take no
+  room). `ManualPaymentsPane` takes `previewKeys` (rows outside the set dim).
+  `ManualSuggestionCards` takes `onPreview`, called on pointer or focus
+  enter, on a chip, and on leave.
+
+## 0.289.0 — 2026-12-11
+
+### Added
+
+- **`Markdown` renders links, images, GFM tables, fenced code and strikethrough** (diddit #4861). Links take `http`, `https` or a relative URL (`/`, `#`, `./`); any other scheme or a protocol-relative URL stays text, and absolute links open in a new tab with `rel="noopener noreferrer"`. Images render from a relative path, or from an absolute URL whose origin is in the new optional **`imageOrigins`** prop (also `renderMarkdownHtml(source, { imageOrigins })`); `alt` is kept and `loading="lazy"` set. Tables honour alignment colons through `data-align`, and a separator needs only one dash per column (`|-|`, `|--:|`); fenced code keeps its contents verbatim with a `language-x` class; `~~x~~` is `<del>`. The source is still escaped first, so raw HTML is always text. Additive: existing output is unchanged, no new dependency.
+
+## 0.288.0 — 2026-12-10
+
+### Added
+
+- **`DirtyComboBox`** — `hideReference` leaves out the `[reference] versus` lead, so the picker stands alone in a row that already names its purpose (e.g. "Payroll for"). Opt-in.
+- **`DirtyComboBox` `hug`** — holds no invisible room for the dirty-state buttons, so what follows the combo sits against it.
+- **`Dropdown` `size="title"`** and the curried **`TitleDropdown`** (`size: "title"`, `subtle`): a 44px trigger frame with 8px corners that holds a page-title name. The frame shows on hover. **`DirtyComboBox` `size="title"`** uses it to show the selected name as the page title.
+- **`EllipsizedSubtleDropdown`**: a subtle `Dropdown` whose trigger stops at 360px, shrinks inside a row and ends its label in an ellipsis. It replaces consumer CSS that reached into `.sui-dropdown__trigger` and `.sui-dropdown__label`.
+- **`createFillFramedGroupedMutationSliders`** — new `GroupedMutationSliders` factory with `entityFrame: ItemTintSurface` and `fill: true` baked. The consumer states only its axes and words.
+- **`ShrinkCardRow`** and **`FillMinHeightBox`** — new Layout variants. `ShrinkCardRow` is a full-height row of `ShrinkFixedCard`s that scrolls sideways past the cards' 200px floor. `FillMinHeightBox` fills its parent and never goes below 160px.
+- **`ChartTitleRow`** stamps `data-chart-title-row`, so a test finds a chart title bar by the marker. `ChartTitleRow`, `GrowStretchRow` and `FillCenteredColumn` now have catalog entries and mount tests.
+- **`FixedAxisFramedCashflowScrubChart`** — new `CashflowScrubChart` variant: the framed chart with its y-axis column fixed at 56px (`CASHFLOW_FIXED_Y_AXIS_WIDTH`), so the axis never moves between pages.
+- **`FolderTab`** — new atomic (Depth 1): one tab of a `TabTray`, a coloured dot and a label; the active one is a folder tab that opens into the tray.
+- **`FoldingSegmentedControl`** — new composite (Depth 2). A segmented bar that folds to a drop-down (`PopoverMenu`) when its parent row has no room for the whole bar. It reads the room from the row (fixed siblings and gaps out, a growing spacer counts as free), so its siblings stay beside it in `SubHeader`'s `start` slot.
+- **`GroupedMutationSliders`** `fill`: each dial takes the height its column leaves, down to 96px. **`TabTray`** exports `trayTint(color)`, the tray fill for a tab colour. **`FolderTab`**: the active tab is 40px, the bar's height; it paints over the bar's bottom line, and its side lines end on it.
+- **`highlightXAxis`** on `ScrubChart`, `CashflowScrubChart` and `LevelsTimeline`: the x-axis tick labels draw in the accent at weight 700. A page uses it to show that a control (its horizon buttons) drives this axis. The y axis never changes. Default false.
+- **Icon `arrows-left-right`** (⇄): right on top, left below. It is the transpose of `arrows-up-down` and joins the navigation group.
+- **`MatchedWidthItem`** (Layout): a `ProportionalItem` that takes a measured `width: number | undefined` as data. A number sets `width: <n>px; max-width: 100%`; `undefined` or 0 sets nothing. It replaces a call-site `style` that matched a chart to a measured column.
+`NavLink` takes `disabled`: it draws grayed, drops its `href` and ignores a click. `PopoverMenuItem` takes `disabled` and `description` (a muted second line). `OverflowNavItem` takes `disabled` and `disabledReason`: inline, the reason is a tooltip on the grayed tab; in the overflow menu, it is the grayed row's second line.
+- **`OverflowNav`** — `overflowLabel` draws a text + caret trigger ("More") in place of the ⋮ kebab, with a wider fold reserve; `closeOnHover` hides a closable item's × until hover or focus-within. Both opt-in.
+- **`PopoverMenu` `triggerStyle="outlined"`** — the trigger with the border and face of a plain `SmallButton`.
+- **`ScenarioBadge`** (Badge): a scenario as a 22px round outline pill with a hollow `ScenarioGlyph` and its name. It is a badge, not a control. Props: `color`, `shape`, `label`.
+- **`SegmentedControl` `size="sm"`** — a 28px toolbar pill with an even 2px inset, centred in its row.
+- **`ShrinkFixedCard`** — new `FixedCard` variant (`size: "shrink"`). In a `ShrinkCardRow` it takes the row's height and shares the row's width, from 320px down to 200px.
+- **`SmallSegmentedControl`** — new curried `SegmentedControl` with `size: "sm"` baked and `options` left as data. `MutationToolbar` now uses it, so it passes no size at render time.
+- **`SmallThemedNumberInput`** — new `ThemedNumberInput` variant with `size: "sm"` baked, so a call site never passes the size. The `ThemedNumberInput` JSDoc example now uses it.
+- **`SpacedClusterRow`** (Layout): a centred `Row` at the md (12px) gap, between `ClusterRow` (sm) and `LooseClusterRow` (lg). It replaces a call-site `<Row align="center" gap="md">`.
+- **`StackedChartFrame`** — one card, two charts on one time axis (`lower`, `weights`, `height`), 14px titles, fills its parent by default.
+- **`SubHeaderMenu`**: a curried `PopoverMenu` for a page sub-header. It bakes the outlined small trigger and `align="left"`. The trigger text is a `label` string.
+- **`SubHeader`** — the 48px page-controls row under the top bar: `start`, a spacer, `end`, then a rule and `lens` when given.
+- **`TabTray`** — new composite (Depth 2): a 40px tab bar (lead tabs, rule, label, tabs, summary) over a tray tinted in the active tab's colour. `bleed` spans it edge to edge inside `AppMain padded`.
+- **`TooltipIconButton`**: an icon-only button that names itself in a SUI Tooltip. Props: `icon`, `label` (the tooltip text and the accessible name), `onClick`, `disabled?`. Use it in place of an `IconOnlyButton` with a native `title`. StackedChartFrame's fullscreen button and DirtyComboBox's reset, create and delete buttons now use it.
+- **`TooltipTable`**: the content of a wide Tooltip. It draws a title, one sentence and a table whose first column is a name. A value cell can take a colour as data. Props: `title`, `sentence`, `columns`, `rows` (`{ name, cells }`, a cell is a string or `{ text, color? }`).
+- **`TrayPinnedBox`** — new curried Box in the `TabTray` family: a sticky cell that paints `trayTint(color)`. The caller passes only the tab colour.
+
+### Changed
+
+- **Chart titles**: every chart card title is `TextTitle` (18px/600), and every chart title bar is a `ChartTitleRow` (30px). `StackedChartFrame` titles were 14px. **`ChartTitleRow`** is a new Layout variant.
+With OverflowNav closeOnHover on a device that can hover, the close button no longer takes room in the row. It sits over the link's right padding, so the gaps between tabs stay even.
+- **`DirtyComboBox`** `size="title"`: the title is plain text. The frame and the accent tint show only on hover (`TitleDropdown` is now `subtle`). ✓ ↺ + stand beside the title as three separate 28px buttons, ✓ the primary one.
+- **`Dropdown` trigger** — rounded with `--sui-radius-sm`, like a button and an outlined `PopoverMenu` trigger.
+- **`ScrubChart` under `chrome: "frame"`** draws no background or border of its own; the frame is the card.
+In a SubHeader, a StatusBadge is no longer forced to the 28px control height and 8px corner. It is a shorter, fully round pill, centred on the row, so it does not look like a button that a user can click.
+- **Controls in a `SubHeader`** — popover triggers, dropdown triggers, status badges and segmented controls share one height (`--sui-small-control-height`, 28px) and the button corner (`--sui-radius-md`).
+- **`TabTray`** draws its `label` with `SectionLabel` (10.5px, weight 600, letter-spacing 0.06em, opacity 0.85) in place of its own 11px / 700 / 0.08em text. Its 10px and 12px spacings use the `--sui-space-*` tokens.
+
+### Fixed
+
+With OverflowNav closeOnHover, the close button stays visible on a device that cannot hover, such as a touch screen.
+- **`DirtyComboBox`** `size="title"`: the swatch beside the title is a plain 12px dot in the item's colour; the md size and the menu rows keep the shaped mark. The chart `pin` shape now fills y −7..7 centred on its origin, like the other shapes.
+A hugging DirtyComboBox with no onCreate no longer draws an empty slot when only canCreate is true.
+`PairedMutationSliders`: each dial now fills its column (MarkedSlider `fill`, 96px floor) and draws at its own measured height, as `MutationSliders` does for payroll. With the 180px floor, a short card shrank the row below its content and the readouts drew over the summary line.
+StackedChartFrame now follows its height, weights and lower props after mount. Before, a lower chart that arrived after the first render kept the upper body at weight 1 with no gap.
+In a SubHeader, a plain Dropdown (not a combo) is now 28px tall with 12px side padding. Before, an md trigger stayed 43px tall, and an sm trigger lost its padding.
+A browser without field-sizing support keeps the full-width rename field in a SubHeader, so the field no longer covers the combo's caret.
+In a SubHeader, a hugging combo's rename field now sizes to its text plus its padding, and grows while you type. Before, the field was exactly as wide as the shown name, so its padding cut the name off.
+In a SubHeader, an md SegmentedControl now centres on the row and keeps its own corner radii. Only the sm size takes the tighter inset radii.
+- **Themes**: the baseline and theme tags stay last in `<head>`. A stylesheet that lands after them moves them back to the end, so a late sheet cannot override the theme. A `<script>` or `<meta>` does not move them.
+
+## 0.287.0 — 2026-12-04
+
+### Fixed
+
+An opened `Modal` or `BottomSheet` focuses the field INSIDE a `data-autofocus` wrapper (a number or currency field takes the mark on its wrapper), so `RoleDetailsDialog` `focus="min"`/`"max"` now lands in Min or Max. The focused text field has its text selected, so typing replaces the value (owner, 2026-12-04).
+
+## 0.286.0 — 2026-12-04
+
+### Added
+
+`MutationDial` takes `footerAction`: a third footer control after ✎ Details, drawn only with `onDetails` on an entity that is not removed (owner, 2026-12-04: the payroll prototype's role change button). `Icon` gains `arrow-up-right` (↗).
+
+### Changed
+
+`HeadCountInput` hugs its digits (22px for one, 29px for two), with the ones digit on the dial line; its ▲▼ stand outside the field on focus only, and a heads badge moves with the field (owner, 2026-12-03 prototype; 2026-12-04).
+
+## 0.285.0 — 2026-12-04
+
+### Fixed
+
+- `PopoverMenu` opens its panel above a `Modal` overlay. The panel's z-index
+  goes from 100 to 1100, the value the other popovers use, so a menu inside a
+  modal no longer opens under the overlay.
+
+## 0.284.0 — 2026-12-04
+
+### Added
+
+- `TitleAssetMarks` takes an optional `status` badge in its bottom-right corner,
+  after the marks (e.g. "No data" on a vessel call). The SlotCard `status` slot
+  takes a `neutral` tone, drawn with the new grey `StatusBadge` variant
+  `neutral` (muted text colour, theme border).
+- `DialMark.reshaped` (`{ tip }`): the card border in the change colour with no "+" badge, for an entity whose shape changed at the change date (a role card that a split turned into a group). The tip is the column's `aria-description`. Approved by Adlai, 2026-12-04 ("B, then build the seed command").
+
+### Changed
+
+- The Table status field draws the `muted` tone as the grey `neutral` badge.
+  Before, it drew the orange `pending` badge, which read as a warning.
+
+### Fixed
+
+- `SlotCard` rows other than the name row wrap whole groups. When a card's
+  "date · duration" line and a trailing chip do not fit, the chip moves to its
+  own line at the right, and the date no longer breaks in the middle.
+- New Layout variant `SpreadWrapRow`: a spread row that wraps.
+- `SlotCard` reads each slot value reactively. Before, it read the value once
+  at mount, so a slot that got its value later (e.g. a status that loads after
+  the card) never showed, and a changed value never updated.
+
+## 0.283.0 — 2026-12-03
+
+### Added
+
+- `MutationDial` takes `mark?: DialMark`, the payroll change marks (owner, 2026-12-03). Every mark says what changed AT the change date in view, and every mark comes from the shared column, so it works on a role card, a closed group card and a role inside an open group. `mark.fresh: { tip, frame }` marks a new role, promotion or group: a "+" badge centred on the card's top border with `tip` as its hover text (a SUI `Tooltip`), and the card's own border in the change colour (`frame: "card"`), or a square frame down that column only (`frame: "strip"`, a role inside an open group; two framed neighbours share one 2px line). `mark.heads: { delta, tip }` marks a head-count change: the count's frame in the change colour and a filled "+", "−", "+n" or "−n" badge, on the count's top-left corner for an increase and its bottom-left corner for a decrease, its right edge pinned 7px right of the corner so it grows to the left. A removed name's strike is now drawn per line, 1px and muted, 3px past each end of every line (`StruckNameText`). New exports: `DialMark`, `ChangeTabText`, `HeadsGainTabText`, `HeadsLossTabText`, `StruckNameText`, `SLIDE_REVEAL_MS`.
+- Group look 9 (owner, 2026-12-03) on a `MutationDial` group column (`onToggle`): the card's front border is brighter than a role card's, a closed group shows a dim second card edge behind it (5px right, 5px up), and the roll-out chevron sits in a 15 × 30px folder tab on the column's right side, the hinge: on the card's outer right edge when closed, on the dashed line when open. The group column's hover fill reaches the card's border, as a role card's does: the whole card when closed, the card's top, bottom and left up to the dashed line when open. A change mark's border replaces the bright border. New exports: `OpenColumnToggleButton`, `ClosedFolderTabBox`, `OpenFolderTabBox`.
+- Theme tokens `--sui-change` and `--sui-on-change` in every theme: the change-mark colour (the prototype's `#b392ff`; `#7048c8` on light bronze) and the text on a filled mark. Rule #2 expansion: the owner settled the change-mark design and its purple in the "Change marks" prototype, 2026-12-03, for thorcasting's payroll strip. The owner confirmed this record on 2026-12-03: "Yes, record it".
+- `catalog-variants.md` ships next to `catalog-index.md` and lists every variant on its own line with its factory, for example `CompactLabel → createText`. The index line folds most variants into a count such as `+49`, so a search by a variant's name found nothing.
+- `catalog-index.md` lines give a factory's variant count, not six of its names. The index budget is now 80,000 characters, and `npm run build` fails when the index goes over it. `CONSUMER_AGENT_GUIDE.md` tells agents to read the whole index, not to grep it.
+- `changelog.d/`: one file per change, so two branches never contend for the `## Unreleased` anchor. `release.yml` groups the fragments under the dated heading when it cuts, then deletes them. `scripts/changelog-fragments.mjs` composes them into a synthetic `## Unreleased` for every reader, so `catalog.mjs` still reads `Unreleased` as a version token and `release.mjs` keeps its pure functions unchanged. `npm run new:component` and `npm run new:variant` write their own fragment instead of editing `CHANGELOG.md`.
+- `DialCardStrip` side count strips: while a card is open, a 28px strip on each side shows how many top-level cards are hidden there, in the mono font (removed cards count, because they still show). No strip shows when its count is 0. A press on a strip closes the open card once it is fully open (a press during a step is ignored), then moves keyboard focus to the card's own toggle and scrolls it into view. Each strip is in a `SlideReveal`, so it is inert and hidden while closed, and it keeps its last count while it shrinks. New prop `sideLabel?: (count, side) => string` (English default `defaultSideLabel`), shown through the SUI tooltip, never a native `title`. New Button variant `SideCountButton`; new type `DialStripSide`. Owner approval (Rule #2), 2026-12-03, for the Button variant and `sideLabel`: "Approve all four". No new colour tokens.
+- MutationDial `strip?: "first" | "next"`, for the role columns of an open group card (the group open animation). Each role column is a darker strip (`--sui-bg-deep`) that reaches the inner edge of the card border top and bottom: its own fill plus a 4px shadow above and below (`STRIP_CARD_PADDING`). Every strip after the first has a faint dashed rule on its left (`--sui-border`); the column keeps its width. A strip makes no stacking context, so a name's hover box still draws over the next strip. The open group card is a step lighter (`--surface-bg: var(--sui-bg-elevated)`), and draws its border again above the fills (a `::after`, z 2, under a strip's change frame at z 3; not on a card whose border is a change mark). A consumer passes `order={i}` to each role column's `SlideReveal` and `strip={i === 0 ? "first" : "next"}` to its `MutationDial`. No new colour tokens. Owner approval (Rule #2), 2026-12-03, for MutationDial `strip`: "Approve all four".
+- Two ratcheted health metrics for the composition axiom: `compositesWithIntrinsicHtml` (45) counts Composites rendering a raw HTML element instead of a Primitive, and `compositesWithOwnCss` (38) counts Composites owning a CSS file. They are the two HIGH rules `scripts/adherence.mjs` has computed since 2026-09-17 while gating nothing, because `githooks/post-commit` discards its exit code. The owner's call, 2026-12-02; `docs/adr/0013-the-high-adherence-rules-are-ratcheted.md` records it, and `docs/adr/0008` already required that a human make it. They may only fall; this is NOT a drive-to-zero.
+- `SlideReveal` `order`: sibling reveals that each carry an `order` open one after another. Each waits `order × staggerStepMs(n)` (80ms, or less so the last starts at most 400ms after the first) and slides its children in from 28px to the left; it closes with no wait. Reduced motion turns off the wait and the slide. The `settled` timer waits for the wait plus the slide, so the box does not stop clipping while it still slides. New exports `staggerStepMs` and `openStaggerMs(root)` (how long the open run takes, for a parent's next step). The 180ms ease-out timing is unchanged. Owner approval (Rule #2), 2026-12-03, asked "Approve these?" for SlideReveal `order`, MutationDial `strip`, the count-strip Button variant and DialCardStrip `sideLabel`: "Approve all four". On timing: "Keep SUI's 180ms".
+
+### Changed
+
+- A group column's hover and keyboard focus fill nothing (group look 9, prototype v179, owner 2026-12-03). Only the folder tab round the chevron lights up: a lighter fill and a brighter border (`--sui-folder-tab-bg`, `--sui-folder-tab-border`, set by `.sui-btn--column-toggle`). A press anywhere on the column still opens the group. This replaces the hover fill that reached the card's border.
+- The group card's stacked edge is a role card's own border colour (accent at 0.3, was 0.2, which read as almost nothing on a dark strip). The group card's front border and its folder tab are accent at 0.7 (was 0.55), so the front reads clearly brighter than a role card's border.
+- A removed `MutationDial` column fades as a whole (opacity 0.4, `data-dial-removed`), and its slider does not fade a second time. Its name is struck per line (`StruckNameText`) also when the name is a toggle button; that button then draws no line-through of its own.
+- `SlideReveal` clips only while it slides: `SLIDE_REVEAL_MS` after it opens, the box takes `--settled` and its children may draw past its sides, so a change mark on a rolled-out column is not cut off.
+- `FillScrollXBox` keeps 8px clear above the cards (`STRIP_MARK_ROOM`), so a badge on a card's top border is not cut off. The cards in a `DialCardStrip` are 8px shorter.
+
+
+- `ci.yml` answers the `merge_group` event, so a merge queue has checks to run. It is inert until the queue is turned on in branch protection, which makes enabling it a settings-only change. Branch protection's strict checks require a branch to be level with `main`, and `main` moved ten times between 18:24 and 21:12 on 2026-12-02 against a 5-to-7-minute CI run.
+- Coverage runs on `main`, not on every pull request. Jobs run in parallel, so a pull request waits for the slowest, and that is the test job: measured on this tree, 121.5s plain against 151.7s with coverage. `execution-coverage` moves with it, so a `componentsNeverExecuted` regression now fails on `main` rather than on the pull request. The `test` gate stage runs the plain suite; a new `coverage` stage holds both coverage commands and is skipped on the push tier.
+
+
+- `catalog.json` and `catalog-index.md` are generated, not committed. Every reader builds the catalog when it is missing or older than its inputs (`scripts/catalog-ensure.mjs`, a 36ms mtime scan). A stale committed copy was the single largest cause of CI failures — 22 of the 43 failed runs between 2026-09-30 and 2026-12-02, nine on `main` — and `npm run find` could rank a stale one silently, so an agent would not find a component that exists and would build it again. The `catalog` gate stage retires with it: there is no committed copy to be stale. `catalog-index.md` still ships in the npm package, produced by `npm run build`; `publish.yml` builds before it publishes. Recorded in `docs/adr/0014-the-catalog-is-generated-not-committed.md`.
+- `FillScrollXBox` draws no scrollbar (new `box--no-scrollbar` class in `Layout.css`: `scrollbar-width: none` and a hidden `::-webkit-scrollbar`). The `DialCardStrip` still scrolls sideways by wheel, trackpad and keyboard (the group open animation, owner 2026-12-03).
+- The health ratchet runs on push. It was the PR gate only, on the stated grounds that it `needs a full coverage run` — it does not: `health.mjs` calls the static analysers and reads no coverage artefact, so a full run is 6.3s. It was the second cause of CI failures (13 of 43 runs since 2026-09-30). `gate.mjs` already routed the push tier to `healthStepPrePush`, which auto-commits a baseline the push only failed to lock in and still blocks a real regression.
+- `npm run new:component` takes a required `--tags <facet:value,…>` and writes the `Tags:` header line, validated against the closed vocabulary in `scripts/tags-vocabulary.json`. Without it the finder cannot return the new component, so the next agent builds it again, and the ratchet counts it (`untaggedComponents`, baselined 0).
+- `npm run new:component` regenerates `catalog.json` and `catalog-index.md`. Both are generated and git-ignored (`docs/adr/0014-the-catalog-is-generated-not-committed.md`), so the scaffold pays the one 8s build and the agent's next `npm run find` answers at once instead of building it.
+- The `npm run new:component` Primitive template builds its class list with a conditional template instead of `["sui-x", local.class].filter(Boolean).join(" ")`. The chain raised `collectionMethodCalls` and `dotChains` by one each, so every scaffolded Primitive broke the ratchet at birth. A scaffold now reports `health: no metric moved`.
+- The SessionStart adherence banner leads with the HIGH count and then disowns the rest: `82 HIGH — ratcheted in health.mjs, may only fall (intrinsic 44, css 38).` The 641 total follows with the note that the medium and info items gate nothing, naming `unused-variants` (256) and `missing-factory` (102) as the owner's call per BEST_PRACTICES §4. Before, the banner opened with the 641 and read like a worklist, 40% of which is one info rule nobody acts on. `report.summary` gains `byRule`.
+- Releases are cut on demand, not after every merge. `release.yml` drops its `workflow_run` trigger and keeps `workflow_dispatch`; the job is guarded to `refs/heads/main`, which the old trigger's branch filter used to provide. Ask `npm run release:decide` whether one is owed, then dispatch. Firing on every green CI meant one merge moved `main` twice — the merge, then `chore(release)` — so every other open pull request went stale twice and had to be brought level and re-tested twice.
+- `scripts/health-history.json` is git-ignored. It is telemetry: `npm run health` appends a snapshot on every run that moves a metric, so a tracked copy is dirty after every run in a shared checkout, and two branches that both ran health conflict on it. `docs/adherence/README.md` already made this argument, naming the file as the cautionary example it chose not to follow. `scripts/kpi-table.mjs` already handled the file being absent, and `gate.mjs` no longer tries to `git add` it. The ratchet's contract, `scripts/health-baseline.json`, stays tracked.
+- The new-prop / new-component gate names **the owner**, not Peter, in 13 files and 46 places. Any human owner clears it, which the repo already ruled: `docs/superpowers/plans/2026-07-24-bucket-queue-merge.md` records "Rule #2 expansion approved by Adlai, 2026-07-24 … Peter's separate blessing was offered and not taken." Naming one person made a dispatched subagent stop at `AskUserQuestion` with no reader. Dated attributions and anecdotes are untouched: they are the provenance of the rules.
+- `/promote` leads with **The normal path — do nothing**: leave a `changelog.d/` fragment, merge, ask `npm run release:decide`, dispatch `release.yml` if a release is owed. The manual bump-and-tag steps move under *Manual fallback — a patch or a major ONLY*, since `scripts/release.mjs` only ever calls `bumpMinor`. Its *Done when* demanded a tag on every promotion, which ordered the one step with no cheap undo on a routine minor.
+- `/sui-build` Step 4 opens with `npm run new:component` and states that the ten items below are what the generator cannot decide. It described hand-building the folder, the barrel, the test, the showcase, the catalog entry, the manifest and the changelog — all of which the generator writes.
+- `CLAUDE.md` opens with a router: one skill per request, plus the four rules a table cannot hold (`/promote` needs an existing folder, never hand-build a component, never bump or tag, splice `sui-agent-brief` into any UI subagent).
+- The release path reads the same in every doc that states it. `/ship`, `/promote`, `/sui-build` step 10 and `AGENT_GUIDE.md` each said the entry goes under `## Unreleased` and that a green CI run on `main` cuts the version. Fragments ended the first (`changelog.d/`), and the on-demand trigger ended the second. `/ship` also dropped `--delete-branch` from its merge command: the merge queue sets the strategy and refuses that flag.
+- `AGENT_GUIDE.md` § *Scaffold generators* prints `npm run new:component` with its required `--tags <facet:value,…>`, and counts eleven artefacts, not ten: #347 made the tags a required argument and the `Tags:` header line an artefact.
+
+### Removed
+
+- The finished workshop benches whose components have shipped: the import kit (all eight `Import*` components are in `src/unstable.ts`, and their real showcases live in `dev/showcases/import-kit/`, a separate surviving directory), the manual-group kit (`SlotTrack`, `PointCaptions` and `OutOfRangeMarkers` are in `src/components/Chart/`) and the cash-hindcast bench (`ActualForecastChart` is promoted). 26 files. `CONTEXT.md` says a workshop surface is deleted as components are promoted out of it, and `/promote` step 7 does that — these were left behind when it did not run.
+- `dev/showcases/workshop/import-kit/benches.test.tsx` goes with them: 9 tests that were 31.7% of the suite's summed test-body time, mounting three throwaway bench pages against 360 KB of generated board fixtures. Every component it exercised has its own test in `src/`.
+
+### Fixed
+
+- `DialCardStrip`: a hidden card leaves no gap. `DialCardStripRow` has no gap now, because a card that slides shut is a 0-wide item and a row gap stays beside it. Each card holds its 12px in the new `DialCardSlotBox`, inside its own `SlideReveal`, so the space closes with the card and the open group sits next to the scale.
+- `DialCardStrip` keeps one cancellable step timer. Every act that changes the open or the rolled card clears the pending step and the busy mark first, so a late step cannot undo a newer act. A card that leaves `cards` while it is open closes at once. The roll-out step lasts until the open card's last `SlideReveal order` column has slid in (180ms + 60ms + the last column's wait, never less than `STRIP_STEP_MS`), so a press cannot close a group while its columns still slide in.
+
+## 0.282.0 — 2026-12-03
+
+### Fixed
+
+- `MutationDial`: the count row takes the pointer (`data-takes-pointer`). In a solo card inside a `data-pass-through` card, the pointer no longer leaves the column when it moves from the count field to the `countAction` button. The button stays shown and the user can click it.
+- `MutationDial`: the reveal of `countAction` and the link button now follows the real state. Before, the buttons could stay shown after the pointer left, or after the focused button unmounted, because the browser sent no leave or blur event. Now a pointer move, a press, or a focus change anywhere in the page re-checks `:hover` and the focus while the buttons show.
+
+## 0.281.0 — 2026-12-02
+
+### Changed
+
+- `Dropdown`: a row's `reason` shows in a SUI `Tooltip` that opens at once on hover and on keyboard focus, on a disabled row too. The row no longer carries the reason as a native `title`, because the browser's title delay is too slow. The `aria-describedby` screen-reader text stays. `Dropdown` now composes `Tooltip`, so it is Composite (Depth 2). `DirtyComboBox` rows get the same tooltip.
+
+## 0.280.0 — 2026-12-02
+
+### Fixed
+
+- `AddDialStack` takes its card's full height (`height: 100%`, `align-self: stretch`). In a rolled-out strip card, the dashed rule now runs from the card's top to the bottom edge of the dials beside it at any strip height, and the plus sits at its vertical middle. Before, the column stopped short of the card's bottom.
+- `HeadCountInput` and `HeadCountText` are 20px tall (were 18px), and the ▲▼ draw their chevrons at the stepper's own 12px, so both arrows show whole and take a click. The strip's head-count row (`STRIP_COUNT_ROW`, `StripCountRow`) is 20px, so a dial in a `DialCardStrip` starts 2px lower; `StripCountActionBox` centres an 18px button in the row. `BuilderBoard` keeps its 384px bottom-half floor: the dial it keeps there is 156px (was 158px).
+
+### Added
+
+- `MutationDial` `nameEditor`: an editor in place of the name text, in the same name row, so the head count never moves or hides. Pass it while a rename is open, `null` otherwise. New curried `NameInput` variants for it: `DialNameInput` (16px tall, 13px, weight 600, centred, accent border; it takes focus with its text selected) and `StrongDialNameInput` (the same at weight 700, for a group). `NameInput` gains `look` and `autoSelect`, and now passes its field to a `ref`. Enter, Escape, blur and an empty name stay the consumer's logic.
+- `MarkedSlider` `priorLine` (and so `MutationDial` `readout="line"`): a 10px band on the track from the dashed previous-value line to the value. Green (`--sui-success-rgb` at 0.55) when the value is above the previous one, red (`--sui-danger-rgb` at 0.55) when below, none when they are equal or there is no previous value. It shows at either end of the range too. The geometry is the pure `priorBandFor` (`MarkedSlider/priorBand.ts`).
+
+## 0.279.0 — 2026-12-02
+
+### Added
+
+- `ExcursionMarks`, a Chart slot: a small triangle just outside the plot where a line leaves a held y domain and where it comes back. Two triangles that would overlap draw as one in the middle. The pure steps are `excursions` and `mergeOverlapping`.
+- `ExactPlotClip`, a Chart slot wrapper that clips its children to the plot exactly. The Chart's own plot clip is inflated above and below the plot.
+- `ReferenceLine` takes `labelSeat` (`"inside"` default | `"above"`). With `"above"`, a vertical rule's caption sits in the margin above the plot, clear of the data.
+- `BandedSeriesChart` (and its four curried sizes) takes `offScaleMarks` and `markerCaptions`. `offScaleMarks` draws `ExcursionMarks` for the first series and clips the series and envelope exactly to the plot. `markerCaptions: "above"` seats marker labels above the plot.
+- `PopoverMenu` and `UserMenu` take `footer?: JSX.Element`, a non-interactive line below the items (below Sign in / Sign out in `UserMenu`). It has `role="presentation"`, takes no focus, and a top border separates it from the items. Use it for low-priority facts, such as the app's version, that must not take room in the app bar.
+
+## 0.278.0 — 2026-12-02
+
+### Added
+
+- `Sparkline` and `RangedSparkline`: `derivedCount?: number` (default 0). The first `derivedCount` values are derived, not measured, and draw as a dashed muted line that joins the solid line with no gap. Line mode only. The area wash still follows the full line.
+
+### Changed
+
+- `RoleDetailsDialog`: `onToggleRemoved` is optional. Without it the dialog shows no Remove/Restore button, so a caller can use it to add a role (for example with the title "Add a role" and the save word "Add") and make the role only on confirm.
+
+## 0.277.0 — 2026-12-02
+
+### Added
+
+- `DialCardStrip` fills the height its parent gives it (the approved payroll prototype, version 82). No card has a fixed height, the dials take the spare height, and the strip scrolls sideways only. New optional `namesOf(card)`: every card gets one name-row height, as `view.nameLines`: two lines when any name is drawn wider than the name row (measured in the page with the name label's font, again when the strip's size changes), else one. Before the strip is laid out, a name longer than 14 characters counts as two lines. The shared axis starts and ends where the dials do. `height` is now optional and not read.
+- `MutationDial` `fill` lays out the card in stated rows (`MutationSliders/stripRows.ts`): the name row (`nameLines`, new, 1 or 2 lines of 16px), an 18px head-count row with the ones digit on the dial's line, the dial (at least 96px), ONE 16px readout line, an 18px total and a 36px button row. A `flag` (OFF RANGE) replaces the readout line, so there is no separate flag row.
+- `DialTotalText`: the 14px bold total of a dial card, the same on a role card and a group card. `SliderField` `size="total"` is its typed twin, 18px tall.
+- `StripReadoutText`, `CountSlotGhostButton` (18×18, for a split button), `FillDialStripFrame`, `DialScale` `fill` and `nameLines`, `MarkedSlider` `fill` (no basis, a 96px floor), and the strip row Layout variants (`StripNameRow`, `TallStripNameRow`, `StripCountRow`, `StripCountFieldBox`, `StripCountActionBox`, `StripReadoutRow`, `StripTotalRow`, `StripFooterRow`, `StripScaleBox`, `StripScaleTrackStack`).
+
+### Changed
+
+- `BuilderBoard`: the bottom half (C changes + D rail) is now max(384px, 46% of the board less the gutter); the top half takes the rest. Before, the halves were equal. This changes every builder tab.
+- `MarkedSlider`: the track inset at each end is 9px, not 12px.
+- The strip card surfaces (`StripDialCardSurface`, `SelectableDialCardSurface`) have 4px padding.
+- `HeadCountInput` and `HeadCountText` are 18px tall.
+
+## 0.276.0 — 2026-12-02
+
+### Fixed
+
+- `Button` `fill`: the content's child now grows to the button's width (`flex: 1 1 auto; min-width: 0`). In 0.275.0 the child stayed a shrinking flex item, so the `BreakdownRow` parts bar still had 0px width.
+
+## 0.275.0 — 2026-12-02
+
+### Fixed
+
+- `BreakdownRow`: the parts bar had 0px width, and the value and share sat right after the name. `RowToggleButton` now bakes the new `Button` `fill` override: the content span fills the button, left-aligned, so the row's grid gets the whole width.
+
+## 0.274.0 — 2026-12-02
+
+### Added
+
+- Six composites for a page of balances, all data + handlers only: `SignedText` (`SignedChangeLine`, `SignedShare`, `toneOfSign`), `ProportionBar` (`HeadlineProportionBar`, `CompactProportionBar`), `StatHeadline`, `BalanceTile`, `RangedSparkline`, and `BreakdownRow`.
+- `Sparkline` `area`: a light wash of the line's colour under the line. New factory `createSparkline` and curried variant `AreaSparkline` (fill width, 80px, area).
+- `Surface` `edgeColor` (data): a 4px left edge in that colour.
+- `Legend` item `tone: "danger"`: an owed item, drawn as danger text with no swatch.
+- `StackedProgressBar` factory `createStackedProgressBar` and curried variants `ProportionStrip` (16px) and `ThinProportionStrip` (10px).
+- Text variants `HeadlineFigure`, `BalanceFigure`, `ChangeLine`, `TabularBody`; Layout variants `BreakdownRowGrid`, `BreakdownLinesStack`; Surface variant `FlushCardSurface`; Button variant `RowToggleButton`.
+
+## 0.273.0 — 2026-12-02
+
+### Added
+
+- `BottomSheet` `fill`: the sheet opens to its full height and its body does not scroll, so one child fills it and scrolls its own parts (two lists side by side).
+
+## 0.272.0 — 2026-12-02
+
+### Added
+
+- `AppBar` `nav.menuQuery`: while that media query matches, the nav is a hamburger menu at the bar's right end, each group's pages under its heading.
+- `GroupedChipPicker` `sections` (and `allLabel`): every group as its own headed section with its box and count, no group row. For a picker in a bottom sheet.
+- `Panel` `frame={false}`: no border, background, padding or corner decoration. The content runs to the panel's edges.
+- `Sparkline` `width="fill"`: the strip is as wide as its container, with non-scaling strokes.
+
+## 0.271.0 — 2026-12-02
+
+### Added
+
+- `CellGrid` (small equal cells, three across on a phone, dense flow) and `FullRowCell` (a grid child that spans every column).
+- SlotCard cards take `maxWidth="none"`: no width cap, so a card fills its container (a bottom sheet).
+- `BottomSheet` `initialFocus`: `"container"` focuses the sheet itself, so a picker on a phone does not open the keyboard.
+
+### Fixed
+
+- A closed `BottomSheet` is `visibility: hidden`. In a container that does not clip, its grabber showed under the bottom edge and took keyboard focus.
+
+### Removed
+
+- `ThreePanelLayout` `rightOverlay` (added in 0.267.0). Its one consumer, CEMS Explorer, now uses a bottom sheet below 1200px.
+
+## 0.270.0 — 2026-12-02
+
+### Fixed
+
+- **`RangeAmountGroup`** — children mode reads its children once. It no longer mounts a hidden second copy, so a child that writes its parent's state on mount (a number field, for example) no longer loops without end (regression from 0.266).
+
+## 0.269.0 — 2026-12-02
+
+### Added
+
+- **`DialCardStrip`** — new composite (Depth 3): a no-wrap strip of dial cards with one card open at a time. Opening a card slides the others out, rolls its columns out and zooms the shared axis (#329).
+- **`RoleDetailsDialog`** — new composite (Depth 3): one role's name, group and min/max range, with Remove and Restore (#329).
+- **`MarkedSlider`** — `priorLine` (opt-in dashed start line with an always-visible delta), `onRangeEdge` (pressable caps on the range box), and a 260ms glide to a new domain (#329).
+- **`MutationDial`** — `fill`, `amount`, `countAction`, `onDetails`, `onToggle` + `expanded` and `nameWrap`; **`DialScale`** — `mid` (#329).
+- **Variants** — `DialCardStripRow`, `SelectableDialCardSurface`, `WrapDialNameLabel`, `HeadCountInput` (`ThemedNumberInput look="headcount"`), `HeadCountText`, `AmountSlotRow` (#329).
+
+### Changed
+
+- **`Surface`** — a row-direction surface now gives its inner row the full height; a surface with no stated height is unchanged (#329).
+
+## 0.268.0 — 2026-12-02
+
+### Added
+
+- Nav groups. `AppBar` and `OverflowNav` items take `children`: a drop-down in the bar, and a headed section in the kebab.
+- `PopoverMenu` items take `group` (a heading over each run of one group). `PopoverMenu` takes `triggerStyle="nav"` and `triggerActive`.
+
+## 0.267.0 — 2026-12-02
+
+### Added
+
+- `Tabs` `size="compact"` (8px × 12px padding, 11px text). `GroupedChipPicker`'s group tabs use it.
+- SlotCard cards take `onIntent`: it fires when the pointer rests on the card for 60ms, or when focus enters it.
+- `ThreePanelLayout` `rightOverlay`: the open right panel is a drawer over the center pane.
+
+## 0.266.0 — 2026-12-02
+
+### Changed
+
+- **`RangeAmountGroup`** — takes any number of slots, not only a trio: a min / max pair falls back to `Min` / `Max` labels, and four or more slots lay out the same way. The one-line/stacked break width now grows with the slot count (`--rag-slot-min`, default `10rem`, per slot), so a pair breaks at `20rem`; a trio still breaks at `30rem`, and a caller's `--rag-break` still wins.
+
+## 0.265.0 — 2026-12-01
+
+### Added
+
+- **`MutationSliders` `onType`** — `(id, text) => void`: the consumer gets the figure the user typed in a dial's amount, unclamped, so a value outside the dial's range can be set (Thorcasting payroll role cards, #318).
+- **`BandedSeriesChart`** — new composite (Depth 2): a series against an expected band, with variants `BandedSparkline`, `BandedDetailChart` and `BandedMultipleChart` (#313).
+- **`SeriesTile`** and **`GroupedChipPicker`** — new composites (Depth 2) (#313).
+- **`SlotCard` `TitleNoteMetaRemovable`** — a three-line template with remove and action slots; **`TitleAssetMarks`** takes an optional caption `label` as a third line (#313).
+- **`leftCollapsed` / `rightCollapsed`** on every three-panel variant, and the token `--sui-collapsed-strip` (24px, shared with `CollapsiblePanel`) (#313).
+- **Text variants** `CompactMonoValue` and `RecordTitle` (#313).
+
+### Changed
+
+- **Dial card parts** — `DialFooterRow` is removed: a dial's Reset and Remove sit in an `IconClusterRow`. `ReservedDialMathText` now has tabular figures, as `DialMathText` does. The dial card gaps use the spacing scale (`DialCardRow` lg, `AddDialStack` sm, `DialFigureStack` xs). `PickCountPopover` lays out its rows with `IconClusterRow` and `EndClusterRow` (#318).
+
+### Fixed
+
+- **`Button`** — the filled accent tone is no longer painted over by the theme's `.sui-btn` rule, and it stays filled on hover (#313).
+
+## 0.264.0 — 2026-12-01
+
+### Added
+
+- **`MutationDial` `flag`** — a small status mark (an "Off range" badge) on a line of its own under the amount. `null` holds the line empty, so every dial in a card keeps one height whether or not its badge shows.
+- **`FlagLineRow`** — new curried `Row` variant: one centred 20px line for a status badge that comes and goes, held when empty.
+- **`DialScale`** — new composite: a shared scale's high and low figures level with the tracks of a row of `MutationDial`s.
+- **`PickCountPopover`** (`clampPick`) — new primitive: an icon button whose popover asks how many of a whole to take ("Split out [− n +] of N").
+- **Dial card parts** — new curried variants for composing a dial card: `DialCardRow`, `DialCardSurface`, `RuledDialStack`, `AddDialStack`, `NameSlotRow`, `CountSlotBox`, `DialMathStack`, `DialFigureStack`, `DialFooterRow`, `DialEmptyBox`, `DialScaleStack`, `DialScaleTrackStack`, `DialNameLabel`, `AnonymousDialNameLabel`, `DashedCountText`, `DialMathText`, `ReservedDialMathText`, `DialEmptyText`, `DialScaleText`, `RoundIconButton`, `ReservedRoundIconButton`, `EdgeRoundButton`, `DialAddButton`, `LinkIconButton`. `dev/showcases/dial-cards.tsx` shows them as the payroll role-card mockup (2026-11-30).
+- **`MutationDial`** — `headerAction`, `edgeAction`, `nameTone`, `empty` and `ruled` props; `labels.started` names the start marker's figure on hover.
+- **`ThemedNumberInput` `stepper: "sides"`** — − before the number and + after it in a 28px box. **`SliderField`** takes `tone` and `size`.
+
+### Changed
+
+- **`MutationDial`** (and so `MutationSliders` and its grouped, paired and weighted users) is laid out as the payroll role-card mockup: a 128px column; the muted figures (`footnote`, one line per `\n`) sit ABOVE the amount; Reset and Remove are round outlined icon buttons, Reset greyed until changed. In `readout="hover"` nothing says "New": a new entity just has no start marker.
+- **`CountInput100` / `CountInput10K`** use the sides stepper (− n +).
+- **`MarkedSlider`** — the start and now markers, the allowed band and a value off its range drawn as the mockup's dial; a drag stays inside the range, typing goes outside it.
+
+### Fixed
+
+- **`MutationDial`** — the header (the name and a chevron or badge beside it) stays inside the dial's column: the name is cut short with "…" instead of running into the next column. `PressableLabelButton` may now shrink below its text (`min-width: 0; max-width: 100%`).
+
+## 0.263.0 — 2026-11-30
+
+### Added
+
+- **`Icon`** — added a `split` glyph (actions group): one stem forking into two legs, for taking part of a group off into a group of its own (Thorcasting payroll role cards).
+
+## 0.262.0 — 2026-11-26
+
+### Added
+
+- **`MutationDial`** is now public (`MutationDialProps`, `MutationDialLabels`, `resolveMutationSliderLabels`, `MUTATION_SLIDER_DEFAULT_LABELS`): one entity's column of `MutationSliders`, for a consumer that composes its own card from dials. SUI exports its components; none stays internal.
+
+- **`FieldHeightGhostButton`** — new curried `Button` variant: a small ghost button pinned to the small number field's 29px.
+
+- **`WeightedGroupCard`** (`createWeightedGroupCard`, `CompactCurrencyWeightedGroupCard`) — new composite (Depth 3): a role and its counted members. The role's dial is read-only at the members' count-weighted mean, its count expands the card, its name opens a min/max range dialog, its Reset resets the set and each member's resets only that member. Every dial shares one height and one scale.
+- **`MarkedSlider` `readOnly`** — a dial that shows a value and cannot be moved: keys and drags move nothing, the thumb carries `aria-readonly`, and there is no grab cursor or hover ring.
+
+### Fixed
+
+- **`MutationSliders`** — a dial unmounted before its first frame no longer reads the style of a name that has left the page.
+
 ## 0.261.0 — 2026-11-23
 
 ### Added

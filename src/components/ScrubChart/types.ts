@@ -159,6 +159,14 @@ export interface ScrubChartContext<C extends Cell> {
    * pointer movement without ScrubChart re-invoking the whole slot.
    */
   liveHoverIndex: () => number | null;
+  /** The pointer's y over the frame (px from its top) while it hovers, else
+   *  null: with `yToPlot`, which line the pointer is on. Same accessor in
+   *  every slot, like `liveHoverIndex`. */
+  liveHoverY: () => number | null;
+  /** The cell to read out: the one under this chart's pointer, else the day that
+   *  another chart on the plot lock hovers, else null. Same accessor in every
+   *  slot, like `liveHoverIndex`. */
+  liveReadoutIndex: () => number | null;
   /**
    * Clip references ScrubChart owns, so a consumer never hand-rolls one.
    *
@@ -546,6 +554,11 @@ export interface ScrubChartProps<C extends Cell> {
    *  right-zone labels) — the caller states the width it needs. Default 0,
    *  so no existing chart's plot narrows until a caller asks for the room. */
   rightGutter?: number;
+  /** On a lock made with `{ labels: "shared" }`: the right gutter this
+   *  chart's line labels want, reported apart from `rightGutter`. The lock
+   *  adds it to the plot's right inset only while its `labelMode` is
+   *  "right". Ignored with no lock. */
+  labelGutter?: number;
   /** Join a `createPlotLock()` so this chart's plot box, day→x rule and x ticks
    *  agree with every other chart holding the same lock (thorcasting #4395).
    *  The chart still reports its OWN natural insets (y-label column and
@@ -553,6 +566,15 @@ export interface ScrubChartProps<C extends Cell> {
    *  an inset, never narrow it below what this chart needs. Optional: with no
    *  lock the chart draws exactly as before. */
   plotLock?: PlotLock;
+  /** Draw the x-axis tick labels in the accent at weight 700 — a page shows
+   *  that a control (its horizon buttons) drives this axis. The y axis never
+   *  changes. No motion. Default false. */
+  highlightXAxis?: boolean;
+  /** Draw no x-axis labels, and give the height of their row to the plot. The
+   *  tick marks stay, and the chart still publishes its labelled ticks to
+   *  `plotLock`, so the chart below on the same lock names the days for both.
+   *  Default false. */
+  hideXLabels?: boolean;
   /** Fires with the frame's measured width in px whenever it changes (after
    *  the first real measurement). For a caller whose `rightGutter` depends on
    *  the room there is — `CashflowScrubChart` caps its right-zone labels at a
@@ -604,7 +626,9 @@ export type ScrubChartOverrides<C extends Cell> = Pick<
   | "cellWidth"
   | "yAxisWidth"
   | "xAxisHeight"
+  | "hideXLabels"
   | "rightGutter"
+  | "labelGutter"
   | "xAxisExtraHeight"
 >;
 

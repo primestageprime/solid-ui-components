@@ -70,11 +70,12 @@
 //
 // One size, one geometry — expand only when a caller demands it.
 // ============================================
-import { type Component, type JSX, mergeProps } from "solid-js";
+import { type Component, type JSX, Show, mergeProps } from "solid-js";
 import {
   type Callout,
   type CalloutAlign,
-  type CalloutMode,
+  type CalloutChoice,
+  type RingStyle,
   type CornerId,
   type CornerLabels,
   clampedValue,
@@ -89,6 +90,7 @@ import {
   type RateGaugeLine,
 } from "./RateGaugeCanvas";
 import { flatMap, map } from "../../fn";
+import { MetricCard } from "../DataDisplay/MetricCard";
 import { EllipsizedHudCaption } from "../Text";
 import { Tooltip } from "../Tooltip";
 
@@ -97,6 +99,9 @@ export interface RateGaugeProps {
   domain: Domain;
   /** The value to compare against, drawn as the dashed needle. */
   baseline: number;
+  /** Under `callouts: "dial"`, the words for the scale's two ends (the
+   *  domain's), drawn by the ring's ends. Absent: no scale words. */
+  formatScale?: (value: number) => string;
   /** The value right now, drawn as the solid needle. Clamped to the domain. */
   value: number;
   /** What the current value IS — its name, shown beside its needle. */
@@ -144,9 +149,29 @@ export interface RateGaugeProps {
    * reference's name and where it stands below (Peter, 2026-09-24).
    *
    * Presentational, so it curries: a product ships one gauge of each and its
-   * LAYOUT picks between them at one breakpoint. The gauge never picks.
+   * LAYOUT picks between them at one breakpoint.
+   *
+   * `fit`: the gauge picks between the two itself, from its own box and the
+   * scale, and never from the words shown. So the dial is one size whatever
+   * the reading says.
    */
-  callouts?: CalloutMode;
+  callouts?: CalloutChoice;
+  /**
+   * What the gauge shows, e.g. "Net change". It names the placeholder that
+   * stands in for the dial while `pending`. Default: `label`.
+   */
+  title?: string;
+  /** There are no figures yet: a placeholder card stands in for the dial. */
+  pending?: boolean;
+  /** The figures answer an older question, and newer ones are on their way: the
+   *  gauge stays, dimmed. */
+  settling?: boolean;
+  /**
+   * How the ring is drawn: `band` (default), the wide annulus, or `thin`, a
+   * hairline pill ring (straight seams between zones, round outer ends) whose needles reach nearer the edge (the
+   * Material 3 Scenarios prototype, 2026-12-18). Presentational: curries.
+   */
+  ring?: RingStyle;
   /**
    * The WHOLE difference line of the corner layout, given the signed delta
    * (value minus baseline) and the baseline — so the consumer can say it as a
@@ -319,7 +344,8 @@ export const RateGauge: Component<RateGaugeProps> = (props) => {
    * of breathing with the width of its own labels.
    */
   const cornerLabels = (): CornerLabels | undefined => {
-    if (props.callouts !== "corners") return undefined;
+    if (props.callouts !== "corners" && props.callouts !== "fit")
+      return undefined;
     const baseline = clampedValue(props.domain, props.baseline);
     const texts = (block: readonly RateGaugeCornerLine[]) =>
       map((line: RateGaugeCornerLine) => line.text, block);
@@ -350,6 +376,26 @@ export const RateGauge: Component<RateGaugeProps> = (props) => {
           [props.domain[0], props.domain[1], props.baseline, props.value],
         )
       : undefined;
+
+  /**
+   * The widest words the leader column can carry on this scale: the needles at
+   * its two ends, either way round, and both at either end. From the scale
+   * alone, so `fit` picks one layout for every reading.
+   */
+  const widestLabels = (): readonly string[] | undefined => {
+    if (props.callouts !== "fit") return undefined;
+    const [low, high] = props.domain;
+    return flatMap(
+      ([value, baseline]: readonly [number, number]) =>
+        rateGaugeCalloutLabels({ ...props, value, baseline }),
+      [
+        [high, low],
+        [low, high],
+        [low, low],
+        [high, high],
+      ] as const,
+    );
+  };
 
   const cornerLines = (id: CornerId, geometry: GaugeGeometry) =>
     cornerLinesOf(geometry.drawnValue, geometry.drawnBaseline)[id];
@@ -425,23 +471,45 @@ export const RateGauge: Component<RateGaugeProps> = (props) => {
   );
 
   return (
-    <RateGaugeCanvas
-      domain={props.domain}
-      baseline={props.baseline}
-      value={props.value}
-      caution={props.caution}
-      labels={columnTexts()}
-      lines={linesFor}
-      valueText={valueText}
-      ariaLabel={props.label}
-      renderLabel={renderLabel}
-      callouts={props.callouts}
-      cornerLabels={cornerLabels()}
-      cornerLines={cornerLines}
-      align={props.align}
-      alignLabels={alignLabels()}
-      textScale={props.textScale}
-    />
+    <Show
+      when={!props.pending}
+      fallback={
+        <MetricCard
+          data-gauge-pending=""
+          label={props.title ?? props.label}
+          value="—"
+        />
+      }
+    >
+      <RateGaugeCanvas
+        domain={props.domain}
+        baseline={props.baseline}
+        value={props.value}
+        caution={props.caution}
+        labels={columnTexts()}
+        lines={linesFor}
+        valueText={valueText}
+        ariaLabel={props.label}
+        renderLabel={renderLabel}
+        callouts={props.callouts}
+        ring={props.ring}
+        {...(props.formatScale === undefined
+          ? {}
+          : {
+              scaleLabels: [
+                props.formatScale(props.domain[0]),
+                props.formatScale(props.domain[1]),
+              ] as const,
+            })}
+        cornerLabels={cornerLabels()}
+        cornerLines={cornerLines}
+        align={props.align}
+        alignLabels={alignLabels()}
+        textScale={props.textScale}
+        widestLabels={widestLabels()}
+        settling={props.settling}
+      />
+    </Show>
   );
 };
 
@@ -459,8 +527,11 @@ export type RateGaugeOverrides = Pick<
   | "formatAgainst"
   | "formatDelta"
   | "callouts"
+  | "ring"
   | "formatCornerDelta"
   | "align"
+  | "formatScale"
+  | "title"
 >;
 
 /**

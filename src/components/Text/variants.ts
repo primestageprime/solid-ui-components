@@ -2,7 +2,10 @@
 // Text Curried Variants — Depth 1 (zero CSS)
 // Pre-configured Text via createText() factory.
 // ============================================
-import { createText } from "./Text";
+import type { Component } from "solid-js";
+import { corner } from "../../internal/style/corner";
+import { type TextDataProps, createText } from "./Text";
+import { withStyle } from "./withStyle";
 
 // Base text variants
 export const TextValue = createText({ variant: "value" });
@@ -11,6 +14,22 @@ export const TextTitle = createText({ variant: "title" });
 export const TextBody = createText({ variant: "body" });
 export const TextUnits = createText({ variant: "units" });
 export const TextSublabel = createText({ variant: "sublabel" });
+
+/** A sublabel that keeps all its words: it wraps, also inside a parent that
+ *  cuts its text to one line (an `EntityCard` detail). */
+export const WrapSublabel = createText({
+  variant: "sublabel",
+  style: { "white-space": "normal", "overflow-wrap": "anywhere" },
+});
+
+/** The note under a step's header and above its content ("12 of 14 checked"):
+ *  a sublabel on a line of its own, with a 12px gap that keeps it off the
+ *  header. */
+export const StepNote = createText({
+  variant: "sublabel",
+  as: "div",
+  style: { "padding-top": "var(--sui-space-3)" },
+});
 
 /** A row name in a dense list (CompactBucketQueue): the label colour at
  *  12px, weight 500, on a 16px line. TextLabel is 16px bold, too big for a
@@ -31,6 +50,13 @@ export const EndSublabel = createText({
 export const NoWrapSublabel = createText({
   variant: "sublabel",
   style: { "white-space": "nowrap" },
+});
+
+/** `NoWrapSublabel` for figures: every digit has one width, so a figure that
+ *  changes keeps its size (the hover card's range). */
+export const NoWrapFigureSublabel = createText({
+  variant: "sublabel",
+  style: { "white-space": "nowrap", "font-variant-numeric": "tabular-nums" },
 });
 
 // Flex-filling label — title text that grows to fill available space
@@ -151,6 +177,20 @@ export const CountText = createText({
 export const MonoValue = createText({
   variant: "value",
   style: { "font-family": '"JetBrains Mono", "Fira Code", monospace' },
+});
+
+/** `MonoValue` sized down to sit beside a muted label in a dense row: a
+ *  tile's foot of stats, a facts grid. The primary colour at 0.85rem, weight
+ *  500, tabular figures, one line. `MonoValue` is a 1.5rem readout. */
+export const CompactMonoValue = createText({
+  variant: "value",
+  style: {
+    "font-family": '"JetBrains Mono", "Fira Code", monospace',
+    "font-size": "0.85rem",
+    "font-weight": "500",
+    "font-variant-numeric": "tabular-nums",
+    "white-space": "nowrap",
+  },
 });
 
 // Preformatted mono dump — for JSON/debug output beneath cards
@@ -377,6 +417,26 @@ export const InlineUnits = createText({
 // Semantic headings — h1/h2/h3, all use the `title` variant for typography
 // and let the consumer pick the right semantic level for their document tree.
 export const PageTitle = createText({ variant: "title", as: "h1" });
+/** The name of the one record a detail view is about (a vessel call, a run):
+ *  `variant="title"` as an `<h2>` at 1.25rem on a 1.2 line. The title
+ *  variant is 0.875rem, a section heading's size, too small to lead a view. */
+export const RecordTitle = createText({
+  variant: "title",
+  as: "h2",
+  style: { "font-size": "1.25rem", "line-height": "1.2" },
+});
+/** A name shown AS the page title inside a control (a title-size picker's
+ *  selected name): 26px, weight 800, letter-spacing -0.01em. A `<span>`, so it
+ *  can sit in a button. EditableTitle inside it takes the same type. */
+export const DisplayTitleText = createText({
+  variant: "title",
+  style: {
+    "font-size": "26px",
+    "font-weight": "800",
+    "letter-spacing": "-0.01em",
+    "line-height": "1.15",
+  },
+});
 export const SectionTitle = createText({ variant: "title", as: "h2" });
 export const SubsectionTitle = createText({ variant: "title", as: "h3" });
 export const TopicTitle = createText({ variant: "title", as: "h4" });
@@ -472,6 +532,23 @@ export const EllipsisLabel = createText({
   style: { ...ELLIPSIS, display: "inline-block", "vertical-align": "bottom" },
 });
 
+/** A row's name in a dense list (PayRow): 13px semibold on one line,
+ *  ellipsised inside whatever width its slot leaves it. */
+const ROW_NAME = /* @__PURE__ */ withStyle(ELLIPSIS, {
+  display: "block",
+  "font-size": "13px",
+  "font-weight": "600",
+  "line-height": "18px",
+} as const);
+export const RowNameLabel = createText({ variant: "label", as: "span", style: ROW_NAME });
+
+/** `RowNameLabel` with a line through it: a removed row's name. */
+export const StruckRowNameLabel = createText({
+  variant: "label",
+  as: "span",
+  style: /* @__PURE__ */ withStyle(ROW_NAME, { "text-decoration": "line-through" } as const),
+});
+
 export const EllipsisMonoValue = createText({
   variant: "value",
   style: {
@@ -501,4 +578,236 @@ export const ReservedEllipsisMonoMeta = createText({
     "line-height": "1.35",
     visibility: "hidden",
   },
+});
+
+/**
+ * A read-only count in a dashed 28px box: the figure a reader cannot type
+ * because it is the sum of others (a role's head count, the sum of its
+ * groups). Muted mono, the same box as the count field's − N + so the two
+ * line up, with the dashed border saying "not editable" (the payroll
+ * role-card mockup, 2026-11-30).
+ */
+export const DashedCountText = createText({
+  variant: "sublabel",
+  as: "span",
+  style: {
+    display: "inline-flex",
+    "align-items": "center",
+    height: "28px",
+    padding: "0 10px",
+    border: "1px dashed var(--sui-border)",
+    "border-radius": corner(6),
+    "box-sizing": "border-box",
+    "font-family": "var(--sui-font-mono)",
+    "font-size": "14px",
+    "font-variant-numeric": "tabular-nums",
+  },
+});
+
+/**
+ * A dial's name: `EllipsisLabel` held to 88px, so a long name ends in "…"
+ * and leaves room in its 128px column for an icon after it (the payroll
+ * role-card mockup, 2026-11-30).
+ */
+export const DialNameLabel = createText({
+  variant: "label",
+  as: "span",
+  style: {
+    ...ELLIPSIS,
+    display: "inline-block",
+    "vertical-align": "bottom",
+    "max-width": "88px",
+  },
+});
+
+/**
+ * A DERIVED head count, read-only: a group's sum of its roles' heads (the
+ * approved payroll prototype, owner 2026-12-02). Plain text in the box and
+ * the typography of `HeadCountInput`'s figure (79×20, mono 12px, its last
+ * digit where the field's last digit sits), with no frame, no arrows and no
+ * tab stop. Pass `data-lone` while the count is 1: the figure then hides
+ * until its `data-reveal-host` ancestor (the dial column) is hovered or
+ * holds focus, as `HeadCountInput`'s does (Text.css).
+ */
+export const HeadCountText = createText({
+  variant: "sublabel",
+  as: "span",
+  class: "sui-headcount-text",
+  style: {
+    display: "inline-block",
+    height: "20px",
+    // Hugs its digits as `HeadCountInput` does (owner, 2026-12-03): the ones
+    // digit 6 + 3.6px in from the right edge.
+    padding: "2px 6px",
+    "white-space": "nowrap",
+    "box-sizing": "border-box",
+    "text-align": "right",
+    "font-family": "var(--sui-font-mono)",
+    "font-size": "12px",
+    "line-height": "16px",
+    color: "var(--sui-text-secondary)",
+  },
+});
+
+/**
+ * A dial's name on TWO lines: centred, as typed, broken at spaces, cut with
+ * "…" after the second line (the approved payroll prototype, owner 2026-12-02). Pair it
+ * with a `Tooltip` holding the whole name, and a `TallNameSlotRow`.
+ */
+export const WrapDialNameLabel = createText({
+  variant: "label",
+  as: "span",
+  style: {
+    display: "-webkit-box",
+    "-webkit-line-clamp": "2",
+    "-webkit-box-orient": "vertical",
+    overflow: "hidden",
+    "white-space": "normal",
+    // Break at spaces; inside a word only when that word alone is wider
+    // than the column (`anywhere` broke "Apprentices" mid-word).
+    "overflow-wrap": "break-word",
+    // As typed: a pressable name sits in a button, whose uppercase,
+    // tracking and size it would otherwise inherit (owner, 2026-12-02).
+    "text-transform": "none",
+    "letter-spacing": "normal",
+    "font-size": "13px",
+    "text-align": "center",
+    "line-height": "16px",
+    "max-width": "100%",
+    "min-width": "0",
+  },
+});
+
+/**
+ * A muted dial name: an unnamed group's "unnamed", in italic and the
+ * secondary colour so it reads as a placeholder, not a name (the payroll
+ * role-card mockup, 2026-11-30). Same 88px ellipsis as `DialNameLabel`.
+ */
+export const AnonymousDialNameLabel = createText({
+  variant: "sublabel",
+  as: "span",
+  style: {
+    ...ELLIPSIS,
+    display: "inline-block",
+    "vertical-align": "bottom",
+    "max-width": "88px",
+    "font-style": "italic",
+  },
+});
+
+/**
+ * A dial's muted line of figures over its amount ("3 × $72k" over "$216k"):
+ * 13px mono, tabular, cut with "…" in its column (the payroll role-card
+ * mockup, 2026-11-30).
+ */
+const DIAL_MATH_STYLE = {
+  ...ELLIPSIS,
+  "max-width": "100%",
+  "font-size": "13px",
+  "font-family": "var(--sui-font-mono)",
+  "font-variant-numeric": "tabular-nums",
+  "line-height": "1.35",
+} as const;
+
+export const DialMathText = createText({ variant: "sublabel", style: DIAL_MATH_STYLE });
+
+/** `DialMathText` that holds its line and says nothing. */
+export const ReservedDialMathText = createText({
+  variant: "sublabel",
+  style: /* @__PURE__ */ withStyle(DIAL_MATH_STYLE, { visibility: "hidden" } as const),
+});
+
+/**
+ * The words a dial shows in place of its track when it has nothing to draw
+ * ("No one yet"): 13px, muted, centred (the payroll role-card mockup's empty
+ * role, 2026-11-30).
+ */
+export const DialEmptyText = createText({
+  variant: "sublabel",
+  style: { "font-size": "13px", "text-align": "center" },
+});
+
+/**
+ * The ONE muted line under a filling dial ("2 × $71k"): 11px mono on a 15px
+ * line, cut with "…" in its column (the approved payroll prototype, version
+ * 82, owner 2026-12-02). Sits in a `StripReadoutRow`.
+ */
+export const StripReadoutText = createText({
+  variant: "sublabel",
+  style: {
+    ...ELLIPSIS,
+    "font-size": "11px",
+    "font-family": "var(--sui-font-mono)",
+    "line-height": "15px",
+  },
+});
+
+/**
+ * A dial card's total ("$142k"): 14px bold mono on an 18px line, 6px in from
+ * each side, in the primary colour (the approved payroll prototype, version
+ * 82, owner 2026-12-02). The SAME figure on a role card and a group card;
+ * pass `tone="warning"` when the role is off range. `SliderField
+ * size="total"` is its typed twin.
+ */
+export const DialTotalText = createText({
+  variant: "value",
+  style: {
+    ...ELLIPSIS,
+    "font-size": "14px",
+    "font-weight": "700",
+    "font-family": "var(--sui-font-mono)",
+    "line-height": "18px",
+    padding: "0 6px",
+  },
+});
+
+/** A pay scale's figure ("$160k") beside a row of dials: 12px muted mono. */
+export const DialScaleText = createText({
+  variant: "sublabel",
+  as: "span",
+  style: {
+    "font-size": "12px",
+    "font-family": "var(--sui-font-mono)",
+    "font-variant-numeric": "tabular-nums",
+    "line-height": "16px",
+    "white-space": "nowrap",
+  },
+});
+
+/** A setting's label (`SettingRow`): body text in the primary colour, on a real
+ *  `<label>`, so a press on it reaches the control that `for` names. */
+export const SettingLabelText: Component<TextDataProps & { for?: string }> =
+  createText({
+    variant: "body",
+    as: "label",
+    color: "var(--sui-text-primary)",
+  });
+
+/** `EmphasisBody` in the primary colour, for words that must stand out of the
+ *  line around them. A word longer than its line breaks. */
+export const PrimaryEmphasisBody = createText({
+  variant: "body",
+  as: "span",
+  color: "var(--sui-text-primary)",
+  style: { "font-weight": "600", "overflow-wrap": "anywhere" },
+});
+
+/** Technical details for a developer (`PageStatus`): small monospace that keeps
+ *  its line breaks and wraps, also inside a long word. */
+export const TechnicalDetailText = createText({
+  variant: "body",
+  as: "pre",
+  style: {
+    margin: "0",
+    "font-family": "var(--sui-font-mono)",
+    "font-size": "12px",
+    "white-space": "pre-wrap",
+    "overflow-wrap": "anywhere",
+  },
+});
+
+/** The words of a `ConnectionBar`: body text in the primary colour. */
+export const ConnectionMessageText = createText({
+  variant: "body",
+  color: "var(--sui-text-primary)",
 });

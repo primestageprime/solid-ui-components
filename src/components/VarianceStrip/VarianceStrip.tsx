@@ -25,10 +25,12 @@
 // `useChart()` and draws.
 // ============================================
 import { For, Show, createMemo, createUniqueId } from "solid-js";
-import { map } from "../../fn";
+import { map, some } from "../../fn";
 import { useChart } from "../Chart/context";
+import { VarianceHatch, barFill } from "./VarianceHatch";
 import {
   type VarianceBand,
+  type VarianceBar,
   type VarianceKind,
   varianceStripGeometry,
 } from "./varianceStripGeometry";
@@ -60,6 +62,9 @@ export interface VarianceStripProps<T> {
   readonly title?: string;
   /** Extend the chart's crosshair across the strip. Default true. */
   readonly guide?: boolean;
+  /** The x of a bar to light, such as the hovered day's: the others step back.
+   *  An x without a bar changes nothing. */
+  readonly litX?: number;
   readonly class?: string;
 }
 
@@ -87,21 +92,13 @@ export function VarianceStrip<T>(props: VarianceStripProps<T>) {
   );
   const clip = () =>
     props.placement === "plot" ? ctx.clip.plotPathUrl() : ctx.clip.axisStripPathUrl();
+  const hasLit = createMemo(() =>
+    some((b: VarianceBar) => b.at === props.litX, g().bars),
+  );
   const rootClass = () => (props.class ? `sui-variance-strip ${props.class}` : "sui-variance-strip");
   return (
-    <g class={rootClass()}>
-      <defs>
-        <pattern
-          id={hatchId}
-          class="sui-variance-strip__hatch"
-          width="4"
-          height="4"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(45)"
-        >
-          <line x1="0" y1="0" x2="0" y2="4" />
-        </pattern>
-      </defs>
+    <g class={rootClass()} classList={{ "sui-variance-strip--lit": hasLit() }}>
+      <VarianceHatch id={hatchId} />
       <Show when={props.format}>
         {(f) => (
           <>
@@ -125,11 +122,12 @@ export function VarianceStrip<T>(props: VarianceStripProps<T>) {
           {(b) => (
             <rect
               class={`sui-variance-strip__bar sui-variance-strip__bar--${b.kind}`}
+              classList={{ "sui-variance-strip__bar--lit": b.at === props.litX }}
               x={b.x.toFixed(1)}
               y={b.y.toFixed(1)}
               width={b.width.toFixed(1)}
               height={b.height.toFixed(1)}
-              fill={b.kind === "costs" ? `url(#${hatchId})` : undefined}
+              fill={barFill(b.kind, hatchId)}
             />
           )}
         </For>

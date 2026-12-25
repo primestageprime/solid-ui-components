@@ -30,8 +30,11 @@ export const DEFAULT_GLYPH_SIZE = 12;
 const CHEVRON_PATH = "M-6,4 L6,4 L0,-6 Z";
 // Filled triangle pointing down (▼): base at top (-y), apex at bottom (+y).
 const CHEVRON_DOWN_PATH = "M-6,-4 L6,-4 L0,6 Z";
+// It fills y -7..7 like the other shapes, centred on the origin (owner,
+// 2026-12-09: the title swatch "scale it with the title" showed the old
+// path drawing about half size and 2.5 units high).
 const PIN_PATH =
-  "M0,-7 C-4,-7 -4,-3 0,2 C4,-3 4,-7 0,-7 Z M-1.5,-5 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0";
+  "M0,-7 C-6.2,-7 -6.2,-0.8 0,7 C6.2,-0.8 6.2,-7 0,-7 Z M-2.3,-3.9 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0";
 // Filled diamond (◆): vertices at top/right/bottom/left.
 const DIAMOND_PATH = "M0,-7 L7,0 L0,7 L-7,0 Z";
 // Filled square (■), centered.

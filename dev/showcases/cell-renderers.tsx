@@ -246,7 +246,7 @@ export const CellRendererShowcase: Component = () => {
             <CheckboxCell value={true} disabled />
           </ClusterRow>
           <div class="text-meta">
-            CheckboxCell — HUD-styled checkbox, clipped corners
+            CheckboxCell — cut corners in HUD, round corners in Material 3
           </div>
         </Stack>
       </div>

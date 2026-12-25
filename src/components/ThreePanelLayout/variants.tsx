@@ -27,28 +27,32 @@ export const StandardThreePanel: Component<ThreePanelLayoutDataProps> =
   });
 
 /** How wide the right panel of `ListDetailThreePanel` is: `narrow` is the 240 context pane, `wide` a
- *  time + text log column (`clamp(320px, 28vw, 440px)`, panel padding dropped, stacked asides uncapped). */
-export type ListDetailRightWidth = "narrow" | "wide";
+ *  time + text log column (`clamp(320px, 28vw, 440px)`, panel padding dropped, stacked asides uncapped),
+ *  `list` a rail of SlotCard cards that squeezes with the window (`clamp(240px, 21vw, 320px)`, padded,
+ *  stacked asides uncapped): its cards fill it and shed low-priority slots as it narrows. */
+export type ListDetailRightWidth = "narrow" | "wide" | "list";
 
 export interface ListDetailThreePanelProps extends ThreePanelLayoutDataProps {
-  /** Right panel width as configuration, not a new variant: `narrow` (default, 240) or `wide` (a log column). */
+  /** Right panel width as configuration, not a new variant: `narrow` (default, 240), `wide` (a log column) or `list` (a card rail, 320 down to 240). */
   rightWidth?: ListDetailRightWidth;
 }
 
 /** List-and-detail page with a wide left column: 320 left, right 240 (`rightWidth="narrow"`, the default)
- *  or a wide log column (`rightWidth="wide"`: `clamp(320px, 28vw, 440px)`, right panel flush, stacked asides uncapped).
+ *  or a wide log column (`rightWidth="wide"`: `clamp(320px, 28vw, 440px)`, right panel flush, stacked asides uncapped),
+ *  or a card rail that squeezes with the window (`rightWidth="list"`: 320 down to 240, padded, stacked asides uncapped).
  *  Replaces jtf silver-explorer, metric-sleuth; dside TriageView (left only). */
 export const ListDetailThreePanel: Component<ListDetailThreePanelProps> = (props) => {
   const [own, rest] = splitProps(props, ["rightWidth"]);
   const wide = () => own.rightWidth === "wide";
+  const list = () => own.rightWidth === "list";
   return (
     <ThreePanelLayout
       {...mergeProps(rest, {
         height: "100%",
         leftPanelWidth: W.wideList,
-        get rightPanelWidth() { return wide() ? W.logContext : W.context; },
+        get rightPanelWidth() { return wide() ? W.logContext : list() ? W.cardRail : W.context; },
         get rightPanelFlush() { return wide(); },
-        get asideMaxHeight() { return wide() ? "none" : undefined; },
+        get asideMaxHeight() { return wide() || list() ? "none" : undefined; },
       })}
     />
   );

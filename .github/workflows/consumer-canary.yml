@@ -1,0 +1,91 @@
+name: Consumer canary
+
+# Does this SUI change still compile in jtf-ui? jtf-ui CI and both jtf-ui prod
+# deploys build SUI `main` HEAD, not a released version. So a SUI change that
+# breaks jtf-ui's types breaks every jtf-ui build the moment it merges. On
+# 2026-12-03, #366 added a `StatusBadgeVariant` member, and jtf-ui's exhaustive
+# badge map failed `tsc` (TS7053). Nothing in SUI CI could see it.
+#
+# WHEN IT RUNS
+# ------------
+# Only in the merge queue (`merge_group`): once per PR, at merge time, not on
+# each push. On `pull_request` the job passes in seconds, so the check can be
+# required without making every PR wait for it.
+#
+# WHAT IT NEEDS
+# -------------
+# jtf-ui is private. `JTF_UI_READ_PAT` is a fine-grained PAT with Contents:Read
+# on primestageprime/jtf-ui. Without the secret, the job passes with a warning,
+# so this file is safe to land before the secret exists. To block merges, add
+# the `jtf-ui typecheck` check to the `main` ruleset's required checks.
+
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jtf-ui:
+    name: jtf-ui typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS_TOKEN: ${{ secrets.JTF_UI_READ_PAT != '' }}
+      RUN_CANARY: ${{ github.event_name != 'pull_request' }}
+    steps:
+      - name: Skip on pull requests
+        if: env.RUN_CANARY != 'true'
+        run: echo "The canary runs in the merge queue only."
+
+      - name: Skip without the token
+        if: env.RUN_CANARY == 'true' && env.HAS_TOKEN != 'true'
+        run: echo "::warning::JTF_UI_READ_PAT is not set, so the jtf-ui canary did not run."
+
+      # Both repos side by side, as jtf-ui's `link:../solid-ui-components` dep expects.
+      - name: Checkout solid-ui-components
+        if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v5
+        with:
+          path: solid-ui-components
+
+      - name: Checkout jtf-ui main
+        if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: primestageprime/jtf-ui
+          ref: main
+          path: jtf-ui
+          token: ${{ secrets.JTF_UI_READ_PAT }}
+
+      # Node 20 and pnpm 9.15.9: the versions jtf-ui's CI and Dockerfile use.
+      - name: Set up Node
+        if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Activate pnpm
+        if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
+        run: |
+          corepack enable
+          for i in 1 2 3; do corepack prepare pnpm@9.15.9 --activate && break; sleep 5; done
+
+      # `npm ci` runs SUI's `prepare`, which builds dist/ and its .d.ts files.
+      - name: Build solid-ui-components
+        if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
+        working-directory: solid-ui-components
+        run: npm ci
+
+      - name: Install jtf-ui dependencies
+        if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
+        working-directory: jtf-ui
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck jtf-ui against this SUI
+        if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
+        working-directory: jtf-ui
+        run: pnpm typecheck

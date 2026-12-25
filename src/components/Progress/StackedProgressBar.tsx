@@ -6,7 +6,7 @@
 // Owns CSS (StackedProgressBar.css), no component imports.
 // Multi-segment progress bar with horizontal/vertical orientation.
 // ============================================
-import { type Component, type JSX, splitProps, For, Show } from "solid-js";
+import { type Component, type JSX, splitProps, For, Show, mergeProps } from "solid-js";
 import { pipe, filter, map } from "../../fn";
 import "./StackedProgressBar.css";
 
@@ -97,3 +97,21 @@ export const StackedProgressBar: Component<StackedProgressBarProps> = (
     </div>
   );
 };
+
+/** Props that are visual/static overrides — locked at variant-definition time. */
+export type StackedProgressBarOverrides = Pick<
+  StackedProgressBarProps,
+  "direction" | "background" | "style"
+>;
+
+/** Props that remain available to consumers of a curried StackedProgressBar variant. */
+export type StackedProgressBarDataProps = Omit<
+  StackedProgressBarProps,
+  keyof StackedProgressBarOverrides
+>;
+
+export function createStackedProgressBar(
+  defaults: Partial<StackedProgressBarOverrides>,
+): Component<StackedProgressBarDataProps> {
+  return (props) => <StackedProgressBar {...mergeProps(defaults, props)} />;
+}

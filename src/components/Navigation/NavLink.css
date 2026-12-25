@@ -2,9 +2,12 @@
   color: var(--sui-text-secondary);
   text-decoration: none;
   font-size: 0.9rem;
-  font-weight: 400;
+  /* Weight, corner, underline and the open page's fill are treatment tokens:
+     an underline in the old themes, a tonal pill in Material 3. */
+  font-weight: var(--sui-nav-weight, 400);
   padding: 0.5rem 1rem;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--sui-nav-radius, 0);
+  border-bottom: var(--sui-nav-line, 2px) solid transparent;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
@@ -13,10 +16,11 @@
   color: var(--sui-accent);
 }
 
-/* Active state */
+/* Active state. The weight stays the theme's, so the link keeps its size: the
+   line, the fill and the ink mark it. */
 .nav-link--active {
-  color: var(--sui-accent);
-  font-weight: 600;
+  color: var(--sui-nav-active-ink, var(--sui-accent));
+  background: var(--sui-nav-active-bg, transparent);
   border-bottom-color: var(--sui-accent);
 }
 
@@ -50,4 +54,48 @@
   margin-left: 4px;
   font-size: 0.8em;
   opacity: 0.8;
+}
+
+/* OverflowNav `closeOnHover`: a closable item's × is invisible until the item
+   is hovered or holds focus. Opacity (not display) keeps it focusable, so Tab
+   reaches it and :focus-within shows it. Only on a device that can hover: a touch screen has no hover, so there the ×
+   stays visible. */
+@media (hover: hover) {
+  /* The × takes no room in the row: it sits over the link's own 16px right
+     padding, centred on the text line, so the gaps between tabs stay even and
+     nothing moves on hover. */
+  [data-close-on-hover] [data-closable-item] {
+    position: relative;
+  }
+
+  [data-close-on-hover] [data-closable-item] > button.sui-btn {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    width: 16px;
+    min-width: 0;
+    height: 16px;
+    min-height: 0;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1;
+    opacity: 0;
+  }
+
+  [data-close-on-hover] [data-closable-item]:hover > button,
+  [data-close-on-hover] [data-closable-item]:focus-within > button {
+    opacity: 1;
+  }
+}
+
+/* A link the reader cannot follow now (`disabled`): grayed, no hover colour,
+   no hand cursor. The active underline does not apply. */
+.nav-link--disabled,
+.nav-link--disabled:hover {
+  color: var(--sui-text-muted);
+  opacity: 0.5;
+  cursor: default;
+  border-bottom-color: transparent;
 }

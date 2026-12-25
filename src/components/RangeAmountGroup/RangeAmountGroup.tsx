@@ -1,19 +1,23 @@
 // ============================================
-// RangeAmountGroup — Atomic (Depth 2)
+// RangeAmountGroup — Composite (Depth 2)
 // Tags: shows:field, shows:money, shows:number, does:edit, does:type, data:range, role:section
 // Owns CSS (RangeAmountGroup.css). Composes ThemedNumberInput.
-// A responsive TRIO of labeled amount inputs (min / standard / max):
-// all three on ONE line when there's room, otherwise each on its OWN
-// line — never the awkward 2+1 wrap (holy-albatross flex basis).
+// A responsive ROW of labeled amount inputs, any number of them — a
+// min / max pair, a min / standard / max trio, or four and more: all on
+// ONE line when there's room, otherwise each on its OWN line — never a
+// partial wrap such as 2+1 (holy-albatross flex basis).
 //   <RangeAmountGroup
 //     slots={[
 //       { label: "Min", value: 2000, onChange: setMin },
-//       { label: "p95", value: 5000, onChange: setTypical },
 //       { label: "Max", value: 40000, onChange: setMax },
 //     ]}
 //   />
+// The row breaks to one-per-line below a width that grows with the slot
+// count: --rag-slot-min (10rem) per slot, so a pair breaks at 20rem and a
+// trio at 30rem. A caller's own --rag-break (via `style`) still wins.
+// The count travels as `data-slots`, not an inline style.
 // Pass `children` instead of `slots` to reuse the responsive container
-// for arbitrary triple inputs (e.g. three date pickers).
+// for arbitrary inputs (e.g. three date pickers); each child is one slot.
 // Factory: createRangeAmountGroup() for curried variants.
 // ============================================
 import {
@@ -21,6 +25,7 @@ import {
   Index,
   type JSX,
   Show,
+  children as resolveChildren,
   mergeProps,
   splitProps,
 } from "solid-js";
@@ -37,19 +42,31 @@ export interface RangeAmountSlot {
 
 export interface RangeAmountGroupProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> {
-  /** The three amount slots. Defaults labels are Min / Standard / Max when
-   *  a slot label is empty. Ignored when `children` is provided. */
+  /** The amount slots, any number of them. An empty label falls back to
+   *  Min / Max for a pair and Min / Standard / Max for a trio; other counts
+   *  have no fallback. Ignored when `children` is provided. */
   slots?: RangeAmountSlot[];
   /** Increment step forwarded to each ThemedNumberInput. Default 0.01. */
   step?: number;
-  /** Name prefix for the inputs (name-0, name-1, name-2). */
+  /** Name prefix for the inputs (name-0, name-1, …). */
   name?: string;
-  /** Arbitrary triple content — rendered in the responsive container
-   *  instead of the built-in number inputs. */
+  /** Arbitrary content — rendered in the responsive container instead of
+   *  the built-in number inputs. Each top-level child is one slot. */
   children?: JSX.Element;
 }
 
-const DEFAULT_LABELS = ["Min", "Standard", "Max"];
+/** Fallback labels by slot count. */
+const DEFAULT_LABELS: Readonly<Record<number, readonly string[]>> = {
+  2: ["Min", "Max"],
+  3: ["Min", "Standard", "Max"],
+};
+
+/** The largest count the CSS sizes a breakpoint for (RangeAmountGroup.css). */
+const MAX_SIZED_SLOTS = 8;
+
+/** The `data-slots` value: the count, held to 1…MAX_SIZED_SLOTS. */
+const slotsAttr = (count: number): string =>
+  String(Math.min(Math.max(count, 1), MAX_SIZED_SLOTS));
 
 export const RangeAmountGroup: Component<RangeAmountGroupProps> = (props) => {
   const [local, others] = splitProps(props, [
@@ -59,16 +76,21 @@ export const RangeAmountGroup: Component<RangeAmountGroupProps> = (props) => {
     "children",
     "class",
   ]);
+  // Read `local.children` ONLY here. The prop is a getter that builds the
+  // children on each read, so a second read mounts a hidden second copy.
+  const resolved = resolveChildren(() => local.children);
+  const items = () => resolved.toArray();
+  const hasChildren = () => items().length > 0;
+  const count = (): number =>
+    hasChildren() ? items().length : (local.slots ?? []).length;
   const rootClass = () =>
     local.class
       ? `sui-range-amount-group ${local.class}`
       : "sui-range-amount-group";
-  // The stack/side breakpoint is the frozen --rag-break fallback (30rem) baked
-  // into the flex-basis calc in CSS — no per-instance override.
   return (
-    <div class={rootClass()} {...others}>
+    <div class={rootClass()} data-slots={slotsAttr(count())} {...others}>
       <Show
-        when={local.children}
+        when={hasChildren()}
         fallback={
           // Index (not For): slots are recreated by callers on every value
           // change — position keying keeps the focused input mounted.
@@ -76,7 +98,9 @@ export const RangeAmountGroup: Component<RangeAmountGroupProps> = (props) => {
             {(slot, i) => (
               <TightStack class="sui-range-amount-group__slot">
                 <span class="sui-range-amount-group__label">
-                  {slot().label || DEFAULT_LABELS[i] || ""}
+                  {slot().label ||
+                    DEFAULT_LABELS[(local.slots ?? []).length]?.[i] ||
+                    ""}
                 </span>
                 <ThemedNumberInput
                   name={`${local.name ?? "range-amount"}-${i}`}
@@ -89,7 +113,7 @@ export const RangeAmountGroup: Component<RangeAmountGroupProps> = (props) => {
           </Index>
         }
       >
-        {local.children}
+        {resolved()}
       </Show>
     </div>
   );

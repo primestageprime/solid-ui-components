@@ -7,9 +7,15 @@
  * cells stay intrinsic (each centers its own label).
  */
 import { type Component, createSignal } from "solid-js";
-import { DayOfWeekPicker } from "../../src/components/DayOfWeekPicker";
+import {
+  CompactDayOfWeekPicker,
+  DayOfWeekPicker,
+} from "../../src/components/DayOfWeekPicker";
 import { DayOfMonthPicker } from "../../src/components/DayOfMonthPicker";
-import { MonthOfYearPicker } from "../../src/components/MonthOfYearPicker";
+import {
+  CompactMonthOfYearPicker,
+  MonthOfYearPicker,
+} from "../../src/components/MonthOfYearPicker";
 import { NarrowStack } from "../../src/components/Layout";
 
 export const PickersShowcase: Component = () => {
@@ -51,6 +57,14 @@ export const PickersShowcase: Component = () => {
         <NarrowStack>
           <MonthOfYearPicker value={moy()} onChange={setMoy} />
           <div class="text-meta">selected: {String(moy())}</div>
+        </NarrowStack>
+      </div>
+
+      <div class="example-group">
+        <h3>In small cells, for a form column</h3>
+        <NarrowStack>
+          <CompactDayOfWeekPicker value={dow()} onChange={setDow} />
+          <CompactMonthOfYearPicker value={moy()} onChange={setMoy} />
         </NarrowStack>
       </div>
     </div>

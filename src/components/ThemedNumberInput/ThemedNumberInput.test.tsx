@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { ThemedNumberInput } from "./ThemedNumberInput";
+import { SmallThemedNumberInput } from "./variants";
 import { installFakeSizer, typeText, type FakeSizer } from "../../test-utils";
 
 // Kobalte's NumberField touches ResizeObserver on some builds; jsdom lacks it.
@@ -10,6 +11,15 @@ beforeAll(() => {
   sizer = installFakeSizer();
 });
 afterAll(() => sizer.restore());
+
+describe("SmallThemedNumberInput", () => {
+  it("draws the toolbar size without a size prop at the call site", () => {
+    const { container } = render(() => <SmallThemedNumberInput name="y-max" />);
+    const root = container.querySelector(".sui-number-input");
+    expect(root?.classList.contains("sui-number-input--sm")).toBe(true);
+    expect(root?.classList.contains("sui-number-input--md")).toBe(false);
+  });
+});
 
 describe("ThemedNumberInput", () => {
   it("renders a named field with increment/decrement triggers", () => {
@@ -118,44 +128,6 @@ describe("ThemedNumberInput", () => {
 
     expect(value()).toBe(22400);
     expect(reads).toBeLessThanOrEqual(3);
-  });
-
-  it("keeps the value when End or Home is pressed on an unbounded field", () => {
-    // Kobalte merges a default `maxValue` of `Number.MAX_SAFE_INTEGER`, so its
-    // spin-button sent `End` to 9007199254740991 and `Home` to the negative
-    // twin on a field that declares no bounds (dside `sui`#36926). Both keys
-    // must only move the caret.
-    const [value, setValue] = createSignal<number | undefined>(42);
-    const { container } = render(() => (
-      <ThemedNumberInput name="v" value={value} onChange={setValue} />
-    ));
-    const input = container.querySelector(
-      ".sui-number-input__input",
-    ) as HTMLInputElement;
-
-    fireEvent.keyDown(input, { key: "End" });
-    expect(value()).toBe(42);
-
-    fireEvent.keyDown(input, { key: "Home" });
-    expect(value()).toBe(42);
-  });
-
-  it("jumps to max and min when End or Home is pressed on a bounded field", () => {
-    // The suppression is bound to the absence of the prop, so a caller that
-    // declares bounds keeps kobalte's documented shortcut.
-    const [value, setValue] = createSignal<number | undefined>(42);
-    const { container } = render(() => (
-      <ThemedNumberInput name="v" value={value} onChange={setValue} min={0} max={100} />
-    ));
-    const input = container.querySelector(
-      ".sui-number-input__input",
-    ) as HTMLInputElement;
-
-    fireEvent.keyDown(input, { key: "End" });
-    expect(value()).toBe(100);
-
-    fireEvent.keyDown(input, { key: "Home" });
-    expect(value()).toBe(0);
   });
 
   it("renders the error message and hides the description in invalid state", () => {

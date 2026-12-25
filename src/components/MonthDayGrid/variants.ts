@@ -11,3 +11,8 @@ export const MonthDayGrid: Component<MonthDayGridDataProps> =
 /** The same month with Monday as the first column. */
 export const MondayMonthDayGrid: Component<MonthDayGridDataProps> =
   createMonthDayGrid({ weekStart: 1 });
+
+// MonthHeatGrid — scaffolded by `npm run new:variant -- MonthDayGrid MonthHeatGrid --cell=square`.
+export const MonthHeatGrid: Component<MonthDayGridDataProps> = createMonthDayGrid({
+  cell: "square",
+});

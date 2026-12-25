@@ -1551,6 +1551,43 @@ describe("CashflowScrubChart gridlines", () => {
     />
   );
 
+  it("emphasises the line the page names (a legend item), as for a label hover", () => {
+    paint(PAINT_LINES);
+    const { container } = render(() => (
+      <CashflowScrubChart
+        cells={makeCells(16)}
+        selected={3}
+        onScrub={() => {}}
+        emphasis="series:upside"
+        balanceSeries={[
+          { id: "upside", label: "Up", class: "up-line", balanceCents: stoppingAt(6, 60_000) },
+          { id: "downside", label: "Down", class: "down-line", balanceCents: stoppingAt(11, -60_000) },
+        ]}
+      />
+    ));
+    expect(hasClass(container, ".up-line", HIGHLIGHTED)).toBe(true);
+    expect(hasClass(container, ".down-line", MUTED)).toBe(true);
+  });
+
+  it("reports the line whose label the pointer is on", () => {
+    paint(PAINT_LINES);
+    const seen: (string | null)[] = [];
+    const { container } = render(() => (
+      <CashflowScrubChart
+        cells={makeCells(16)}
+        selected={3}
+        onScrub={() => {}}
+        onEmphasis={(id) => seen.push(id)}
+        balanceSeries={[
+          { id: "upside", label: "Up", class: "up-line", balanceCents: stoppingAt(6, 60_000) },
+          { id: "downside", label: "Down", class: "down-line", balanceCents: stoppingAt(11, -60_000) },
+        ]}
+      />
+    ));
+    hover(labelGroup(container, "Up"), "pointerenter");
+    expect(seen).toEqual(["series:upside"]);
+  });
+
   it("highlights the hovered label's line and mutes every other line", () => {
     paint(PAINT_LINES);
     const { container } = render(twoLabelledLines);
@@ -1677,6 +1714,40 @@ describe("CashflowScrubChart gridlines", () => {
     expect(labelText(container, "Up").hasAttribute("fill")).toBe(false);
     // The other line resolves no colour, so its label keeps the CSS default.
     expect(labelText(container, "Down").style.fill).toBe("");
+  });
+
+  it("reads the line colours again when the chart is measured again, as before a print", () => {
+    paint(".up-line { stroke: rgb(1, 2, 3); }");
+    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get");
+    const original = globalThis.ResizeObserver;
+    const resizes: (() => void)[] = [];
+    vi.stubGlobal("requestAnimationFrame", (run: () => void) => {
+      run();
+      return 0;
+    });
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(cb: (entries: unknown[]) => void) {
+          resizes.push(() => cb([{ contentRect: { width: 900, height: 200 } }]));
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    try {
+      const { container } = render(twoLabelledLines);
+      for (const run of resizes) run();
+      expect(labelText(container, "Up").style.fill).toBe("rgb(1, 2, 3)");
+      paint(".up-line { stroke: rgb(4, 5, 6); }");
+      width.mockReturnValue(700);
+      window.dispatchEvent(new Event("beforeprint"));
+      expect(labelText(container, "Up").style.fill).toBe("rgb(4, 5, 6)");
+    } finally {
+      width.mockRestore();
+      vi.unstubAllGlobals();
+      globalThis.ResizeObserver = original;
+    }
   });
 
   it("keeps the label colour under a plain label rule from a stale stylesheet", () => {

@@ -13,7 +13,7 @@
 import { type Component, type JSX, createUniqueId } from "solid-js";
 import { map } from "../../fn";
 import { Chart } from "../Chart";
-import { seriesPaint } from "../Chart/StackedAreaSeries";
+import { stackSeriesColor } from "../Chart/seriesColor";
 import { Legend, type LegendItem } from "../Legend";
 import { SLOT_STACK_TOTAL_PAINT, SlotStackMarks } from "./SlotStackMarks";
 import {
@@ -119,7 +119,7 @@ export const slotStackLegendItems = (
     ...map(
       (one: { readonly label: string }, i: number): LegendItem => ({
         label: one.label,
-        color: seriesPaint(i),
+        color: stackSeriesColor(i),
       }),
       props.series,
     ),

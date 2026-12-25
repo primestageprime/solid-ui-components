@@ -23,6 +23,9 @@ import {
   ledgerCalls,
   mainPushCommits,
   planStages,
+  pushTierFor,
+  pushedRefs,
+  receiptCovers,
   receiptStages,
   resolveProfile,
 } from "./gate-stages.mjs";
@@ -66,8 +69,10 @@ describe("gate stages cover CI", () => {
   const ci = ciRunLines();
 
   it("finds ci.yml's checks (parser sanity)", () => {
-    expect(ci.length).toBeGreaterThanOrEqual(9);
-    expect(ci).toContainEqual({ job: "health", line: "npm run catalog -- --check" });
+    // 8 since the catalog freshness check retired on 2026-12-02 with
+    // catalog.json leaving git.
+    expect(ci.length).toBeGreaterThanOrEqual(8);
+    expect(ci).toContainEqual({ job: "health", line: "npm run health" });
   });
 
   it("every `run:` line in ci.yml is a stage command, under the same job", () => {
@@ -122,23 +127,32 @@ describe("planStages tiers", () => {
     }
   });
 
-  it("--pre-push: lint, typecheck, affected tests, catalog, usage-manifest", () => {
+  it("--pre-push: lint, typecheck, affected tests, health, usage-manifest", () => {
     const plan = planStages({ prePush: true });
-    expect(names(plan, "run")).toEqual(["test", "lint", "typecheck", "catalog", "usage-manifest"]);
-    expect(names(plan, "skip")).toEqual(["health", "build", "bundle-budget"]);
+    expect(names(plan, "run")).toEqual([
+      "test",
+      "lint",
+      "typecheck",
+      "health",
+      "usage-manifest",
+    ]);
+    expect(names(plan, "skip")).toEqual(["coverage", "build", "bundle-budget"]);
     expect(plan.find((p) => p.stage.name === "test")?.mode).toBe("affected");
     for (const p of plan.filter((x) => x.action === "skip")) expect(p.why).toMatch(/^--pre-push: /);
   });
 
-  it("--fast skips only the two builds", () => {
-    expect(names(planStages({ fast: true }), "skip")).toEqual(["build", "bundle-budget"]);
+  it("--fast skips coverage and the two builds", () => {
+    expect(names(planStages({ fast: true }), "skip")).toEqual([
+      "coverage",
+      "build",
+      "bundle-budget",
+    ]);
   });
 
-  it("catalog freshness runs in every tier and blocks", () => {
-    for (const opts of [{}, { fast: true }, { prePush: true }]) {
-      expect(names(planStages(opts), "run")).toContain("catalog");
-    }
-    expect(STAGES.find((s) => s.name === "catalog")?.warnOnly).toBeFalsy();
+  it("has no catalog stage: the file is generated, not committed", () => {
+    // Retired 2026-12-02 with catalog.json leaving git. A stale committed
+    // copy was 22 of 43 CI failures; there is now no committed copy.
+    expect(STAGES.find((s) => s.name === "catalog")).toBeUndefined();
   });
 
   it("usage-manifest is the only warn-only stage", () => {
@@ -165,7 +179,7 @@ describe("profiles are compositions of stages", () => {
     const push = planStages({ prePush: true });
     expect(names(speed, (p) => p.action === "run")).toEqual(names(push, (p) => p.action === "run"));
     expect(speed.map((p) => p.mode)).toEqual(push.map((p) => p.mode));
-    expect(names(speed, (p) => p.deferred === true)).toEqual(["health", "build", "bundle-budget"]);
+    expect(names(speed, (p) => p.deferred === true)).toEqual(["coverage", "build", "bundle-budget"]);
   });
 
   it("a named stage runs alone and in full, whatever the profile", () => {
@@ -225,8 +239,8 @@ describe("ledgerCalls", () => {
 
   it("a passing speed run defers the full test suite and every stage it left out", () => {
     const calls = ledgerCalls(rows(planStages({ profile: "speed" })), { profile: "speed", passed: true });
-    expect(calls.defer).toEqual(["test", "health", "build", "bundle-budget"]);
-    expect(calls.settle).toEqual(["lint", "typecheck", "catalog", "usage-manifest"]);
+    expect(calls.defer).toEqual(["test", "coverage", "build", "bundle-budget"]);
+    expect(calls.settle).toEqual(["lint", "typecheck", "health", "usage-manifest"]);
   });
 
   it("a failing speed run defers nothing", () => {
@@ -243,7 +257,7 @@ describe("ledgerCalls", () => {
 
   it("the push tier never settles its affected-only test run", () => {
     const calls = ledgerCalls(rows(planStages({ prePush: true })), { profile: null, passed: true });
-    expect(calls.settle).toEqual(["lint", "typecheck", "catalog", "usage-manifest"]);
+    expect(calls.settle).toEqual(["lint", "typecheck", "health", "usage-manifest"]);
     expect(calls.defer).toEqual([]);
   });
 
@@ -258,7 +272,15 @@ describe("a push to main needs a quality receipt", () => {
   const zero = "0".repeat(40);
 
   it("asks for every stage that can block, and no warn-only stage", () => {
-    expect(receiptStages()).toEqual(["test", "lint", "typecheck", "health", "catalog", "build", "bundle-budget"]);
+    expect(receiptStages()).toEqual([
+      "test",
+      "coverage",
+      "lint",
+      "typecheck",
+      "health",
+      "build",
+      "bundle-budget",
+    ]);
   });
 
   it("picks out the commits headed for main or master, whatever the local branch is called", () => {
@@ -280,5 +302,53 @@ describe("a push to main needs a quality receipt", () => {
     expect(mainPushCommits(`(delete) ${zero} refs/heads/main ${sha}`)).toEqual([]);
     expect(mainPushCommits("")).toEqual([]);
     expect(mainPushCommits(null as never)).toEqual([]);
+  });
+});
+
+describe("the staging push tier", () => {
+  const sha = "1b6e6666aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+  const base = "2c7f7777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+  const zero = "0".repeat(40);
+  const toStaging = `HEAD ${sha} refs/heads/staging ${base}`;
+  const names = (action: string) =>
+    planStages({ prePush: true, pushTier: "staging" })
+      .filter((p) => p.action === action)
+      .map((p) => p.stage.name);
+
+  it("is picked only when every updated ref is staging", () => {
+    expect(pushTierFor(toStaging)).toBe("staging");
+    expect(pushTierFor(`${toStaging}\n(delete) ${zero} refs/heads/old ${sha}`)).toBe("staging");
+    expect(pushTierFor(`${toStaging}\nHEAD ${sha} refs/heads/main ${base}`)).toBe("push");
+    expect(pushTierFor(`HEAD ${sha} refs/heads/staging-2 ${base}`)).toBe("push");
+    expect(pushTierFor(`refs/heads/staging ${sha} refs/heads/feat/x ${zero}`)).toBe("push");
+    expect(pushTierFor(`refs/tags/staging ${sha} refs/tags/staging ${zero}`)).toBe("push");
+    expect(pushTierFor(`(delete) ${zero} refs/heads/staging ${sha}`)).toBe("push");
+    expect(pushTierFor("")).toBe("push");
+  });
+
+  it("gives the remote commit, and null for a new ref", () => {
+    expect(pushedRefs(toStaging)[0].remoteSha).toBe(base);
+    expect(pushedRefs(`HEAD ${sha} refs/heads/staging ${zero}`)[0].remoteSha).toBeNull();
+  });
+
+  it("runs the typechecks and the affected tests, and gives a reason for the rest", () => {
+    expect(names("run")).toEqual(["test", "typecheck"]);
+    const plan = planStages({ prePush: true, pushTier: "staging" });
+    expect(plan.map((p) => p.stage.name)).toEqual(STAGES.map((s) => s.name));
+    expect(plan.find((p) => p.stage.name === "test")?.mode).toBe("affected");
+    for (const p of plan.filter((x) => x.action === "skip")) expect(p.why).toMatch(/^staging push: /);
+  });
+
+  it("does not change the normal push tier", () => {
+    expect(planStages({ prePush: true, pushTier: "push" })).toEqual(planStages({ prePush: true }));
+  });
+
+  it("accepts a receipt only for the same commit on the same staging commit", () => {
+    expect(receiptCovers({ commit: sha, base }, toStaging)).toBe(true);
+    expect(receiptCovers({ commit: base, base }, toStaging)).toBe(false);
+    expect(receiptCovers({ commit: sha, base: sha }, toStaging)).toBe(false);
+    expect(receiptCovers(null, toStaging)).toBe(false);
+    expect(receiptCovers({}, `HEAD ${sha} refs/heads/staging ${zero}`)).toBe(false);
+    expect(receiptCovers({ commit: sha, base }, `HEAD ${sha} refs/heads/main ${base}`)).toBe(false);
   });
 });

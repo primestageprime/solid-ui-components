@@ -242,6 +242,31 @@ describe("BaseTable controlled sort", () => {
     expect(names(container)).toEqual(["b", "a", "c"]);
   });
 
+  it("puts a sortable label on a button that sorts once, and no button on a plain column", () => {
+    const onSortChange = vi.fn();
+    const { container } = render(() => (
+      <BaseTable
+        data={CDATA}
+        columns={CCOLUMNS}
+        sort={null}
+        onSortChange={onSortChange}
+      />
+    ));
+    const button = th(container, "Score").querySelector("button");
+    if (!button) throw new Error("the sortable header has no button");
+    // A key press on a button is a click: jsdom does not make it, a browser does.
+    button.focus();
+    expect(document.activeElement).toBe(button);
+    fireEvent.click(button);
+    expect(onSortChange).toHaveBeenCalledTimes(1);
+    expect(onSortChange).toHaveBeenLastCalledWith({
+      columnId: "score",
+      direction: "asc",
+    });
+    expect(button.querySelector("[aria-hidden]")?.textContent).toBe("⇅");
+    expect(th(container, "Plain").querySelector("button")).toBeNull();
+  });
+
   it("cycles asc to desc for the sorted column", () => {
     const onSortChange = vi.fn();
     const { container } = render(() => (

@@ -26,6 +26,13 @@
   stroke-dasharray: 2 3;
 }
 
+/* derivedCount: the leading derived values draw dashed in the muted text
+   colour; this rule wins over the stroke attribute the prop sets. */
+.sui-sparkline__line--derived {
+  stroke: var(--sui-text-muted);
+  stroke-dasharray: 3 3;
+}
+
 /* The end dot: the last value, in the line's colour. It overhangs the rect's
    right edge by its radius, so the svg must not clip. */
 .sui-sparkline svg {
@@ -33,4 +40,21 @@
 }
 .sui-sparkline__end {
   r: 3;
+}
+
+/* width="fill": the strip is a block as wide as its container, and the line
+   keeps its stroke width while the svg stretches its viewBox. */
+.sui-sparkline--fill {
+  width: 100%;
+}
+.sui-sparkline--fill .sui-sparkline__line,
+.sui-sparkline--fill .sui-sparkline__rule {
+  vector-effect: non-scaling-stroke;
+}
+
+/* area: a light wash of the line's colour under the line. Fill colour comes
+   from the prop, as the stroke does; only the opacity lives here. */
+.sui-sparkline__area {
+  fill-opacity: 0.14;
+  stroke: none;
 }

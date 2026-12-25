@@ -71,8 +71,8 @@ export const MutableListShowcase: Component = () => {
         specialized into editable, deletable cards: it COMPOSES{" "}
         <code>SortableList</code> and supplies a <code>renderItem</code> whose
         card shows an inline-editable NAME on the left and a DELETE button
-        (curried <code>IconOnlyButton</code>) on the right that is hidden until
-        you hover the row. All drag-reorder mechanics — grip, placeholder gap,
+        (curried <code>IconOnlyButton</code>) on the right that is faint until
+        you hover the row or the keyboard is in it. All drag-reorder mechanics — grip, placeholder gap,
         live reflow — are inherited from <code>SortableList</code> (the headless{" "}
         <code>createDnDReorder</code> hook). Click a name to rename inline
         (Enter / blur commits, Escape reverts); the delete button fires{" "}
@@ -91,8 +91,8 @@ export const MutableListShowcase: Component = () => {
         <h3>Edit a list of tags — reorder, rename, delete</h3>
         <p class="text-meta">
           Drag a row to reorder. Click a tag name to rename it inline (Enter or
-          click away to save, Escape to cancel). Hover a row to reveal its{" "}
-          <code>×</code> button, then click to delete. Every action updates the
+          click away to save, Escape to cancel). Hover a row to bring its{" "}
+          <code>×</code> button to full strength, then click to delete. Every action updates the
           live state below.
         </p>
         <div class="demo-state-readout">

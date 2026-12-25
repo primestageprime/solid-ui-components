@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
-import { UserMenu, userInitials, userMenuItems, userMenuLabel } from "./UserMenu";
+import { UserMenu, userInitials, userMenuHeader, userMenuItems, userMenuLabel } from "./UserMenu";
 
 // The panel portals to document.body, so panel queries go to the body.
 afterEach(cleanup);
@@ -33,6 +33,14 @@ describe("userInitials", () => {
   });
 });
 
+describe("userMenuHeader", () => {
+  it("names the address, a user with none, and no user", () => {
+    expect(userMenuHeader(ADA)).toBe("ada@example.com");
+    expect(userMenuHeader({ name: "", email: " " })).toBe("Signed in");
+    expect(userMenuHeader(undefined)).toBe("Not signed in");
+  });
+});
+
 describe("userMenuItems", () => {
   it("appends exactly one of Sign in / Sign out after the caller's items", () => {
     const settings = { id: "settings", label: "Settings" };
@@ -41,6 +49,12 @@ describe("userMenuItems", () => {
       "Sign out",
     ]);
     expect(userMenuItems([], false).map((i) => i.label)).toEqual(["Sign in"]);
+  });
+  it("gives the pair its own heading only after a group of the caller's", () => {
+    const groups = (group?: string) =>
+      userMenuItems([{ id: "x", label: "X", group }], true).map((i) => i.group);
+    expect(groups("Dev")).toEqual(["Dev", "Account"]);
+    expect(groups()).toEqual([undefined, undefined]);
   });
 });
 
@@ -58,6 +72,24 @@ describe("UserMenu", () => {
     open(container);
     expect(document.body.textContent).toContain("ada@example.com");
     expect(itemLabels()).toEqual(["Settings", "Sign out"]);
+  });
+
+  it("footer: a non-interactive line below Sign out", () => {
+    const { container } = render(() => (
+      <UserMenu
+        user={ADA}
+        footer={<span>ui v1.2.3</span>}
+        onSignIn={() => {}}
+        onSignOut={() => {}}
+      />
+    ));
+    open(container);
+    const footer = document.body.querySelector(".sui-popover-menu__footer") as HTMLElement;
+    expect(footer.textContent).toBe("ui v1.2.3");
+    expect(footer.getAttribute("role")).toBe("presentation");
+    const panel = document.body.querySelector(".sui-popover-menu__panel")!;
+    expect(panel.lastElementChild).toBe(footer);
+    expect(itemLabels()).toEqual(["Sign out"]);
   });
 
   it("signed out: ? avatar, 'Not signed in', and Sign in fires onSignIn", () => {

@@ -71,13 +71,13 @@
 .sui-cashflow-cell__bar--up {
   bottom: 50%;
   background: var(--sui-cashflow-positive, rgba(0, 200, 120, 0.85));
-  border-radius: 1px 1px 0 0;
+  border-radius: calc(1px * var(--sui-corner-scale, 1)) calc(1px * var(--sui-corner-scale, 1)) 0 0;
 }
 
 .sui-cashflow-cell__bar--down {
   top: 50%;
   background: var(--sui-cashflow-negative, rgba(230, 70, 70, 0.85));
-  border-radius: 0 0 1px 1px;
+  border-radius: 0 0 calc(1px * var(--sui-corner-scale, 1)) calc(1px * var(--sui-corner-scale, 1));
 }
 
 .sui-cashflow-cell__amount {
@@ -291,7 +291,7 @@
 }
 
 .sui-cashflow-scrub-chart__hover-rule {
-  stroke: var(--sui-text, #fff);
+  stroke: var(--sui-text-primary, #fff);
   stroke-width: 1;
   opacity: 0.45;
 }
@@ -336,6 +336,22 @@
   cursor: default;
 }
 
+/* From a line's end to its name. The stroke is the line's own colour. */
+.sui-cashflow-scrub-chart__leader {
+  fill: none;
+  stroke-width: 1;
+  transition:
+    opacity 120ms ease,
+    stroke-width 120ms ease;
+}
+.sui-cashflow-scrub-chart__leader--muted {
+  opacity: 0.18;
+}
+.sui-cashflow-scrub-chart__leader--highlighted {
+  stroke-width: 1.5;
+  opacity: 1;
+}
+
 .sui-cashflow-scrub-chart__label-hit {
   fill: transparent;
   stroke: none;
@@ -347,6 +363,7 @@
 .sui-cashflow-scrub-chart__label {
   transition:
     opacity 120ms ease,
+    stroke-opacity 120ms ease,
     stroke-width 120ms ease;
 }
 
@@ -373,6 +390,52 @@
   stroke-width: 3;
   stroke-opacity: 1;
   opacity: 1;
+}
+
+/* A context line follows its own thickness, so a thin line is only a little
+   thicker when lit. */
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--highlighted[data-tone="context"] {
+  stroke-width: calc(var(--sui-chart-context-line, 1.25px) + 1.4px);
+}
+/* A faint line is at half strength already, so its fade is half as strong: both
+   together come to the same 0.18 as the others. */
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--highlighted[data-tone="faint"] {
+  stroke-width: calc(var(--sui-chart-faint-line, 1px) + 1px);
+}
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--muted[data-tone="faint"] {
+  opacity: 0.36;
+}
+/* The baseline is at three quarters already. */
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--highlighted[data-tone="baseline"] {
+  stroke-width: 2.65px;
+}
+.sui-cashflow-scrub-chart__line.sui-cashflow-scrub-chart__line--muted[data-tone="baseline"] {
+  opacity: 0.24;
+}
+
+/* The edge around an outlined line: a wider line under it, in the card's
+   background, 1.5px on each side. HUD's background lets some light through, and
+   the edge must hide what is under it, so it takes that colour without its
+   alpha. A faded line has no edge, or it would cut the lit one. */
+.sui-cashflow-scrub-chart__outline {
+  fill: none;
+  stroke: var(--sui-panel-bg, transparent);
+  stroke-width: calc(var(--sui-chart-focus-line, 2.6px) + 3px);
+  stroke-linejoin: round;
+}
+@supports (color: rgb(from red r g b)) {
+  .sui-cashflow-scrub-chart__outline {
+    stroke: rgb(from var(--sui-panel-bg, transparent) r g b / 1);
+  }
+}
+.sui-cashflow-scrub-chart__outline[data-tone="context"] {
+  stroke-width: calc(var(--sui-chart-context-line, 1.25px) + 3px);
+}
+.sui-cashflow-scrub-chart__outline--highlighted {
+  stroke-width: 6px;
+}
+.sui-cashflow-scrub-chart__outline--muted {
+  opacity: 0;
 }
 
 /* A highlighted BAND takes no rule at all, and that is the difference between

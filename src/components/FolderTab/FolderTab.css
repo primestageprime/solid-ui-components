@@ -1,0 +1,126 @@
+/* FolderTab — one tab of a TabTray. The dot and the label sit centred in the
+   tab's own box (intrinsic element styling: STYLE_GUIDE Layout Purity,
+   "Child arrangement vs intrinsic element styling"). No transitions. */
+.sui-folder-tab {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  /* The theme's tab treatment (treatment.ts): a folder tab, or a chip centred
+     on the 40px bar. */
+  height: var(--sui-tab-height);
+  margin: calc((40px - var(--sui-tab-height)) / 2) 2px
+    calc((40px - var(--sui-tab-height)) / 2) 0;
+  padding: 0 12px;
+  border: 0 solid transparent;
+  border-left-width: var(--sui-tab-border-width);
+  border-right-width: var(--sui-tab-border-width);
+  border-radius: var(--sui-tab-radius) var(--sui-tab-radius)
+    var(--sui-tab-foot-radius) var(--sui-tab-foot-radius);
+  background: transparent;
+  color: var(--sui-text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sui-folder-tab:hover {
+  color: var(--sui-text-primary);
+}
+
+.sui-folder-tab:focus-visible {
+  outline: 2px solid var(--sui-accent);
+  outline-offset: -2px;
+}
+
+/* The active tab: the tray tint, a 2px top line and 1px side lines in its
+   colour, no bottom line. The tab is the bar's 40px, so it paints over the
+   bar's bottom line (its last pixel row) and opens into the tray, and its side
+   lines END ON that line, the top of the tray (owner, 2026-12-09). */
+.sui-folder-tab--active {
+  position: relative;
+  border-color: var(--sui-folder-tab-color);
+  background: color-mix(
+    in srgb,
+    var(--sui-folder-tab-color) var(--sui-tab-scope-share),
+    var(--sui-tab-scope-ground)
+  );
+  box-shadow: inset 0 var(--sui-tab-line) 0 var(--sui-folder-tab-color);
+  color: var(--sui-text-primary);
+  cursor: default;
+}
+
+/* OPENS UP: the bar sits under its tray, and the open tab hangs from the tray's
+   card. Rounded bottom corners; side and bottom lines in its colour; no top
+   line; the card's ground as its fill. The card's bottom border breaks where the
+   tab opens (owner, 2026-12-16). The tab stays where it rests: only the join
+   above it covers that border. A theme whose tabs have no border draws a chip,
+   and a chip has no join. */
+.sui-folder-tab--opens-up {
+  border-radius: var(--sui-tab-foot-radius) var(--sui-tab-foot-radius)
+    var(--sui-tab-radius) var(--sui-tab-radius);
+}
+
+.sui-folder-tab--opens-up.sui-folder-tab--active {
+  z-index: 1;
+  border-bottom: var(--sui-tab-border-width) solid var(--sui-folder-tab-color);
+  background: var(--sui-bg-secondary);
+  box-shadow: none;
+}
+
+.sui-folder-tab--opens-up.sui-folder-tab--active::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--sui-tab-border-width));
+  right: calc(-1 * var(--sui-tab-border-width));
+  left: calc(-1 * var(--sui-tab-border-width));
+  height: var(--sui-tab-border-width);
+  /* The tab's two side lines, with the card's ground between them. */
+  background: linear-gradient(
+    to right,
+    var(--sui-folder-tab-color) var(--sui-tab-border-width),
+    var(--sui-bg-secondary) var(--sui-tab-border-width)
+      calc(100% - var(--sui-tab-border-width)),
+    var(--sui-folder-tab-color) calc(100% - var(--sui-tab-border-width))
+  );
+}
+
+.sui-folder-tab__dot {
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: var(--sui-tab-dot-radius);
+  background: var(--sui-folder-tab-color);
+}
+
+/* ON A PHONE a bar UNDER its card scrolls sideways inside itself, so it does not
+   make the page slide. A box that scrolls cuts what stands above it, and the open
+   tab's join is 1px over its card: a 1px top line keeps that pixel, and the negative
+   margin gives it back. FolderTab scrolls the open tab into view. */
+@media (max-width: 599.98px) {
+  [role="tablist"]:has(.sui-folder-tab--opens-up) {
+    max-width: 100%;
+    /* biome-ignore lint/complexity/noImportantStyles: TabTray's bar states its height inline; here it is as tall as its tabs. */
+    height: auto !important;
+    /* biome-ignore lint/complexity/noImportantStyles: TabTray's bar states its lines inline. */
+    border-top: 1px solid transparent !important;
+    margin-top: -1px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  /* Room after the last tab. The tabs run over the end of their row, so the bar's
+     own end padding does not follow them. */
+  [role="tablist"] .row:has(> .sui-folder-tab--opens-up)::after {
+    content: "";
+    flex: 0 0 var(--sui-space-5, 20px);
+    /* A box with no height adds nothing to what a bar can scroll. */
+    height: 1px;
+  }
+  [role="tablist"]:has(.sui-folder-tab--opens-up)::-webkit-scrollbar {
+    display: none;
+  }
+}

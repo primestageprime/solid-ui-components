@@ -9,10 +9,16 @@ import {
   ProportionalItem,
   TightStack,
   ClusterRow,
+  SpacedClusterRow,
   DelineatedSidebar,
   PageCanvas,
   ScrollPanel,
   PaddedStack,
+  DividedHeaderStack,
+  CellGrid,
+  FullRowCell,
+  StickyPaneHeader,
+  FrostedStickyPaneHeader,
   WrapItemStack,
   GrowTightStack,
   WrapRow,
@@ -62,6 +68,13 @@ describe("Layout curried variants", () => {
     expect(style).toMatch(new RegExp(`height: ?${DEFAULT_CHART_HEIGHT}px`));
     expect(style).toMatch(/min-height: ?0/);
     expect(style).toMatch(/overflow: ?hidden/);
+  });
+
+  it("SpacedClusterRow uses gap-md + align-center", () => {
+    const { container } = render(() => <SpacedClusterRow>x</SpacedClusterRow>);
+    const cls = container.firstElementChild!.className;
+    expect(cls).toMatch(/row--gap-md/);
+    expect(cls).toMatch(/row--align-center/);
   });
 
   it("ClusterRow uses gap-sm + align-center", () => {
@@ -162,6 +175,38 @@ describe("Layout curried variants", () => {
     expect(style).toMatch(/max-height/);
   });
 
+  it("CellGrid packs 100px-or-wider cells, filling the row", () => {
+    const el = render(() => <CellGrid>x</CellGrid>).container.firstElementChild as HTMLElement;
+    expect(el.getAttribute("style") ?? el.className).toMatch(/minmax\(100px, 1fr\)|auto-fill/);
+  });
+
+  it("CellGrid flows dense, so a full row opens under the row it follows", () => {
+    const el = render(() => <CellGrid>x</CellGrid>).container.firstElementChild as HTMLElement;
+    expect(el.style.gridAutoFlow).toBe("row dense");
+  });
+
+  it("FullRowCell spans every column of its grid", () => {
+    const el = render(() => <FullRowCell>x</FullRowCell>).container.firstElementChild as HTMLElement;
+    expect(el.style.gridColumn).toBe("1 / -1");
+  });
+
+  it("DividedHeaderStack pads 12px and draws a line under itself", () => {
+    const { container } = render(() => <DividedHeaderStack>x</DividedHeaderStack>);
+    const el = container.firstElementChild as HTMLElement;
+    expect(el.style.padding).toBe("12px");
+    expect(el.style.borderBottom).toContain("1px solid");
+  });
+
+  it("StickyPaneHeader sticks over the pane padding; the frosted one blurs on the frame colour", () => {
+    const solid = render(() => <StickyPaneHeader>x</StickyPaneHeader>).container.firstElementChild as HTMLElement;
+    expect(solid.style.position).toBe("sticky");
+    expect(solid.style.top).toContain("--sui-dense-panel-pad");
+    expect(solid.style.background).toContain("--sui-bg-primary");
+    const frosted = render(() => <FrostedStickyPaneHeader>x</FrostedStickyPaneHeader>).container.firstElementChild as HTMLElement;
+    expect(frosted.style.background).toContain("--sui-bg-secondary");
+    expect(frosted.getAttribute("style")).toContain("blur(8px)");
+  });
+
   it("PaddedStack applies gap-sm and inline padding", () => {
     const { container } = render(() => <PaddedStack>x</PaddedStack>);
     const el = container.firstElementChild!;
@@ -189,7 +234,7 @@ describe("Layout curried variants", () => {
       </FillPaneRailGrid>
     ));
     const el = container.firstElementChild as HTMLElement;
-    expect(el.className).toBe("grid grid--gap-sm");
+    expect(el.className).toBe("grid grid--gap-sm sui-pane-rail");
     expect(el.style.gridTemplateColumns).toBe(
       `minmax(0, 1fr) ${NATURAL_GAUGE_WIDTH}px`,
     );

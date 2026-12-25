@@ -103,3 +103,17 @@ export const ProportionalItem: Component<ProportionalItemProps> = (
     </div>
   );
 };
+
+/** Props of `UnclippedProportionalItem`: every ProportionalItem prop but `scrollWhenSmall`. */
+export type UnclippedProportionalItemProps = Omit<
+  ProportionalItemProps,
+  "scrollWhenSmall"
+>;
+
+/** A `ProportionalItem` that never scrolls or clips: its child owns the scroll
+ *  (a chart card, a tab tray), or paints past the box (a sliding card). */
+export const UnclippedProportionalItem: Component<
+  UnclippedProportionalItemProps
+> = (props) => (
+  <ProportionalItem {...mergeProps(props, { scrollWhenSmall: false })} />
+);

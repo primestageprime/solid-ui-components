@@ -1,8 +1,8 @@
 /* ============================================
    MutableList — Composite (Depth 3). Editable/deletable card content for a
    SortableList row. Owns ONLY the card visuals: the name-left / delete-right
-   layout, the inline-edit input styling (consistent with SUI inputs), and the
-   hover-reveal of the delete button. The row wrapper, drag grip, spacing and
+   layout and the inline-edit input styling (consistent with SUI inputs). The
+   delete button follows internal/style/rowDelete.css. The row wrapper, drag grip, spacing and
    placeholder gap are all inherited from SortableList. No sibling component
    imports beyond composing SortableList + the curried IconOnlyButton.
    ============================================ */
@@ -70,20 +70,4 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/* Delete button — hidden by default, revealed on row hover or keyboard focus.
-   Keyed off the card so MutableList stays self-contained (no reach into
-   SortableList's internal row class). */
-.sui-mutable-list__delete {
-  /* no-shrink comes from the wrapping ActionSlot; hidden until row hover/focus */
-  opacity: 0;
-  transition: opacity 0.12s ease;
-  pointer-events: none;
-}
-
-.sui-mutable-list__card:hover .sui-mutable-list__delete,
-.sui-mutable-list__delete:focus-visible {
-  opacity: 1;
-  pointer-events: auto;
 }

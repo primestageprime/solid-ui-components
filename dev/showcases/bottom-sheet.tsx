@@ -16,7 +16,10 @@ export const BottomSheetShowcase: Component = () => {
         sheet are <code>position: absolute</code> inside a{" "}
         <code>position: relative</code> parent, so the sheet is bounded to that
         container and can never cover a sibling region above it. Open state is
-        controlled via <code>open</code> + <code>onClose</code>.
+        controlled via <code>open</code> + <code>onClose</code>. With{" "}
+        <code>fill</code> the sheet opens to its full 60% and its body does not
+        scroll: one child (a <code>PaneRow</code> of two{" "}
+        <code>ScrollColumn</code>s) fills it, and each column scrolls on its own.
       </p>
 
       <div class="example-group">

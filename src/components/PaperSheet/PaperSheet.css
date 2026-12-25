@@ -1,0 +1,83 @@
+/* Rules for paper only. On the screen a PaperSheet has no rule of its own. */
+@page sui-paper-sheet {
+  margin: 14mm;
+}
+
+/* Only from `beforeprint` to `afterprint`. Between the text widths of A4 (182mm)
+   and US Letter (188mm), so a chart drawn for it fits both within 2%.
+   A chart also reads its line colors as it draws, so the accent comes along. */
+@media screen {
+  .sui-paper-sheet--fitted {
+    --sui-accent: var(--sui-paper-accent);
+    --sui-primary: var(--sui-paper-accent);
+    width: 185mm;
+  }
+}
+
+@media print {
+  /* Only the sheet: what neither holds it nor is in it goes away. */
+  body:has(.sui-paper-sheet)
+  *:not(:has(.sui-paper-sheet), .sui-paper-sheet, .sui-paper-sheet *),
+  .sui-paper-sheet .sui-paper-sheet__bar {
+    display: none;
+  }
+
+  /* Nobody can press paper. A table heading that sorts keeps its words. */
+  .sui-paper-sheet
+  :is(
+    button,
+    input,
+    select,
+    textarea,
+    [role="button"],
+    [role="switch"],
+    [role="slider"]
+  ):not(th *) {
+    display: none;
+  }
+
+  /* An app frame is as tall as the window and clips, so a print would show one
+     screen. All that holds the sheet lets go of its height. */
+  /* biome-ignore-start lint/complexity/noImportantStyles: the heights of the layout parts are inline styles, so only !important can release them. */
+  html:has(.sui-paper-sheet),
+  body:has(.sui-paper-sheet),
+  *:has(.sui-paper-sheet) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    display: block !important;
+    background: var(--sui-paper) !important;
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: the heights of the layout parts are inline styles. */
+
+  /* Ink on white. A browser drops backgrounds on paper, and a dark theme's text
+     is light. The root sets the panel from the dark background, so the panel
+     needs its own value here. */
+  .sui-paper-sheet {
+    --sui-bg-primary: var(--sui-paper);
+    --sui-bg-secondary: var(--sui-paper-shade);
+    --sui-bg-tertiary: var(--sui-paper-shade-deep);
+    --sui-bg-elevated: var(--sui-paper);
+    --sui-bg-deep: var(--sui-paper);
+    --sui-panel-bg: var(--sui-bg-primary);
+    --sui-text-primary: var(--sui-paper-ink);
+    --sui-text-secondary: var(--sui-paper-ink-soft);
+    --sui-text-muted: var(--sui-paper-ink-faint);
+    --sui-accent: var(--sui-paper-accent);
+    --sui-primary: var(--sui-paper-accent);
+    --sui-table-head-ink: var(--sui-paper-accent);
+    --sui-border: var(--sui-paper-line);
+    --sui-border-bright: var(--sui-paper-line-strong);
+    --sui-chart-tick-color: var(--sui-paper-ink-faint);
+    page: sui-paper-sheet;
+    color: var(--sui-paper-ink);
+    background: var(--sui-paper);
+  }
+
+  .sui-paper-sheet__whole,
+  .sui-paper-sheet tr {
+    break-inside: avoid;
+  }
+}

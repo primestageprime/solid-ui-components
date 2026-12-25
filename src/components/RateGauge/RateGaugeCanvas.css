@@ -20,6 +20,15 @@
      from its width exactly as it always did. That is why there is no `fill`
      prop — there is nothing for a caller to choose between. */
   height: 100%;
+  transition: opacity 100ms ease;
+}
+
+/* The figures answer an older question, and a newer answer is on its way. The
+   wait keeps an answer that comes within a frame or two from blinking the
+   gauge on each step of a drag. */
+.sui-rate-gauge[data-settling] {
+  opacity: 0.55;
+  transition: opacity 200ms ease 150ms;
 }
 
 .sui-rate-gauge__canvas {
@@ -44,31 +53,46 @@
    colour-dependent. A dimmed band stays visible — it is where the value could
    swing to, and hiding it would lose the scale. */
 
+/* Bands drawn apart (treatment `--sui-gauge-band-gap`): a stroke of the
+   panel's fill around each band thins the ring, opens a gap between bands
+   and rounds their corners. 0px in the old themes draws nothing. */
+.sui-rate-gauge__band {
+  stroke: var(--sui-gauge-band-gap-color, transparent);
+  stroke-width: var(--sui-gauge-band-gap, 0px);
+  stroke-linejoin: round;
+}
+
 .sui-rate-gauge__band--success.sui-rate-gauge__band--lit {
-  fill: rgba(var(--sui-success-rgb), 0.85);
+  fill: rgba(var(--sui-success-rgb), var(--sui-gauge-lit-alpha));
 }
 
 .sui-rate-gauge__band--success.sui-rate-gauge__band--dim {
-  fill: rgba(var(--sui-success-rgb), 0.14);
+  fill: rgba(var(--sui-success-rgb), var(--sui-gauge-dim-alpha));
 }
 
 .sui-rate-gauge__band--warning.sui-rate-gauge__band--lit {
-  fill: rgba(var(--sui-warning-rgb), 0.85);
+  fill: rgba(var(--sui-warning-rgb), var(--sui-gauge-lit-alpha));
 }
 
 /* Yellow is the lowest-contrast tone on a light surface: at the 0.14 the other
    dim bands use, a caution band the needle is not in all but vanished (thorcasting
    4389/4398), so it is dimmed less. */
 .sui-rate-gauge__band--warning.sui-rate-gauge__band--dim {
-  fill: rgba(var(--sui-warning-rgb), 0.4);
+  fill: rgba(var(--sui-warning-rgb), var(--sui-gauge-caution-dim-alpha));
 }
 
 .sui-rate-gauge__band--danger.sui-rate-gauge__band--lit {
-  fill: rgba(var(--sui-danger-rgb), 0.85);
+  fill: rgba(var(--sui-danger-rgb), var(--sui-gauge-lit-alpha));
 }
 
 .sui-rate-gauge__band--danger.sui-rate-gauge__band--dim {
-  fill: rgba(var(--sui-danger-rgb), 0.14);
+  fill: rgba(var(--sui-danger-rgb), var(--sui-gauge-dim-alpha));
+}
+
+/* The scale's ends in dial mode: small muted words by the ring's ends. */
+.sui-rate-gauge__scale {
+  font-size: 10px;
+  fill: var(--sui-text-secondary);
 }
 
 /* ---- The reference marks ---- */
@@ -331,3 +355,12 @@
 .sui-rate-gauge__label-box--end .sui-tooltip__trigger {
   text-align: right;
 }
+
+/* ---- The thin ring (`ring="thin"`, Scenarios prototype 2026-12-18) ----
+
+   A hairline ring, one pill: zones meet at straight seams, round only at
+   the two outer ends (`ringPillPath`), so no gap stroke. */
+.sui-rate-gauge__canvas[data-ring="thin"] .sui-rate-gauge__band {
+  stroke-width: 0;
+}
+

@@ -14,6 +14,19 @@
   box-sizing: border-box;
 }
 
+/* Paper is white and ink is black in every theme. PaperSheet prints with these. */
+:root {
+  --sui-paper: #fff;
+  --sui-paper-shade: #f4f5f7;
+  --sui-paper-shade-deep: #eceef1;
+  --sui-paper-ink: #111;
+  --sui-paper-ink-soft: #333;
+  --sui-paper-ink-faint: #555;
+  --sui-paper-accent: #0b4f6c;
+  --sui-paper-line: #c8ccd2;
+  --sui-paper-line-strong: #9aa1ab;
+}
+
 /* Body defaults */
 body {
   font-family: var(--sui-font-family);
@@ -130,9 +143,13 @@ body {
   border-color: var(--sui-accent);
 }
 
-/* Baseline: corners-clip → rounded. Themes may override (e.g. HUD uses clip-path). */
+/* Baseline: corners-clip → rounded. HUD cuts the corner with a clip-path.
+   Every rule here that HUD cuts also says `clip-path: none`. An app can import
+   hud.css and load another theme over it: that theme's rounding wins, but a cut
+   that nothing takes back stays, and slices the round corner and its border. */
 .sui-section--corners-clip {
   border-radius: var(--sui-radius-lg);
+  clip-path: none;
 }
 
 .sui-section--corners-round {
@@ -275,14 +292,17 @@ body {
 }
 
 /* ---- Button ---- */
+/* The rest look is the theme's treatment (src/themes/treatment.ts): a filled
+   chip in the old themes (which declare `initial`, so these fallbacks hold),
+   an outlined pill with primary ink in Material 3. */
 .sui-btn {
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md);
-  color: var(--sui-text-primary);
+  background: var(--sui-btn-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-btn-border, var(--sui-border));
+  border-radius: var(--sui-btn-radius, var(--sui-radius-md));
+  color: var(--sui-btn-ink, var(--sui-text-primary));
   font-family: var(--sui-font-utility, var(--sui-font-family));
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--sui-btn-weight, 500);
   text-transform: none;
   letter-spacing: normal;
 }
@@ -810,6 +830,7 @@ body {
 }
 
 .sui-tabs--boxed .sui-tab {
+  clip-path: none;
   border-radius: var(--sui-radius-sm);
 }
 
@@ -899,7 +920,8 @@ body {
 
 .sui-list-item--selected {
   background: rgba(var(--sui-accent-rgb), 0.08);
-  border-left: 2px solid var(--sui-accent);
+  /* A shadow, not a border: a border moves the row's text 2px. */
+  box-shadow: inset 2px 0 0 var(--sui-accent);
 }
 
 .sui-list-item__status {

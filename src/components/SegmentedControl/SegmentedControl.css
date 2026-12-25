@@ -2,26 +2,27 @@
    SegmentedControl Component — visual states (selected colors, hover, divider, disabled)
    ============================================ */
 .sui-segmented {
-  /* Corner radii for the segment fills. The container draws a 1px border and no
-     padding, so a segment starts one pixel inside the container edge. An end
-     segment therefore follows a curve one pixel tighter than the container's
-     own radius. Both values come from --sui-radius-md, so a theme change moves
-     the container and the fills together. */
-  --sui-segmented-radius-outer: calc(var(--sui-radius-md) - 1px);
-  /* A corner that does not touch a container corner takes this small radius.
-     Keep it small. A large value cuts a visible notch out of the groove seam
-     between two segments. */
-  --sui-segmented-radius-inner: calc(var(--sui-radius-md) / 4);
+  /* Corner radii for the segment fills, from the theme: the outer corners of
+     an end segment, and every other corner. In a grooved strip keep the second
+     one small: a large value cuts a visible notch out of the groove seam. */
+  --sui-segmented-radius-outer: var(--sui-segment-end-corner, calc(var(--sui-radius-md) - 1px));
+  --sui-segmented-radius-inner: var(--sui-segment-corner, calc(var(--sui-radius-md) / 4));
+  /* The corner, outline, seam and the selected segment's fill, ink and mark
+     are treatment tokens (src/themes/treatment.ts). */
   display: inline-flex;
   align-items: stretch;
   /* Always content-width: don't get stretched by an align-items:stretch flex parent. */
   align-self: start;
   width: fit-content;
-  border: 1px solid var(--sui-border-bright);
-  border-radius: var(--sui-radius-md);
+  border: 1px solid var(--sui-segment-outline, var(--sui-border-bright));
+  border-radius: var(--sui-segment-radius, var(--sui-radius-md));
   overflow: hidden;
   user-select: none;
-  background: transparent;
+  /* The frame stands 2px off its segments. SegmentedInput.css has the same class
+     name and the same values, so the two files agree in any order. */
+  padding: 2px;
+  gap: 2px;
+  background: var(--sui-bg-deep);
   /* md is a form control: the form control height (`--sui-control-height`,
      global.css), level with the inputs and Select in a form row. Was 35px
      (8px padding + a 13px line + 8px + the 1px borders). `xs` sets its own. */
@@ -39,6 +40,8 @@
   font: inherit;
   font-size: var(--sui-control-font-size, 0.875rem);
   line-height: 1;
+  /* One line: the mark must not wrap away from its label. */
+  white-space: nowrap;
   padding: 8px 16px;
   cursor: pointer;
   transition:
@@ -69,8 +72,8 @@
    boundary between adjacent segments reads as a tactile groove. */
 .sui-segmented > .sui-segmented__seg:not(:first-child),
 .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
-  border-left: 1px solid var(--sui-bg-deep, #001018);
-  box-shadow: inset 1px 0 0 var(--sui-border-bright);
+  border-left: 1px solid var(--sui-segment-seam, var(--sui-bg-deep, #001018));
+  box-shadow: inset 1px 0 0 var(--sui-segment-ridge, var(--sui-border-bright));
 }
 
 .sui-segmented__seg:hover:not(.sui-segmented__seg--disabled):not(
@@ -87,18 +90,35 @@
 
 /* Selected — default accent */
 .sui-segmented__seg--selected {
-  background: var(--sui-accent);
+  background: var(--sui-segment-selected-bg, var(--sui-accent-fill, var(--sui-accent)));
   /* The label on an accent FILL is the theme's --sui-on-accent (see
      _baseline.css .sui-btn--primary). --sui-bg-deep only works on dark themes:
      on a light theme with a lime accent it put a pale grey label on lime at 1.5:1. Dark
      themes define --sui-on-accent as --sui-bg-deep, so they are unchanged. */
-  color: var(--sui-on-accent, var(--sui-bg-deep));
+  color: var(--sui-segment-selected-ink, var(--sui-on-accent, var(--sui-bg-deep)));
+}
+/* The ring is drawn inside the fill, and an accent ring on an accent fill cannot
+   be seen. The label's colour can, with the fill on both sides of the line. */
+.sui-segmented__seg--selected:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+/* A theme's mark, if it has one, is laid out in EVERY segment and shown
+   in the selected one, so a selection moves nothing. `inherit`, not `visible`:
+   `visible` shows the mark of a bar whose parent is hidden. */
+.sui-segmented__seg::before {
+  content: var(--sui-segment-mark, none);
+  font-weight: 800;
+  visibility: hidden;
+}
+.sui-segmented__seg--selected::before {
+  visibility: inherit;
 }
 
 /* Selected — color modifiers (primary maps to accent) */
 /* primary is an explicit alias for the default accent fill */
 .sui-segmented__seg--selected.sui-segmented__seg--primary {
-  background: var(--sui-accent);
+  background: var(--sui-accent-fill, var(--sui-accent));
   color: var(--sui-on-accent, var(--sui-bg-deep));
 }
 .sui-segmented__seg--selected.sui-segmented__seg--danger {
@@ -112,7 +132,7 @@
 }
 .sui-segmented__seg--selected.sui-segmented__seg--success {
   background: var(--sui-success);
-  color: var(--sui-bg-deep, #001018);
+  color: var(--sui-on-success, var(--sui-bg-deep, #001018));
 }
 
 /* Group divider — heavier than the inter-segment border */
@@ -206,8 +226,8 @@
 .sui-segmented__cell:has(.sui-segmented__seg--selected) > .sui-segmented__remove,
 .sui-segmented__cell:has(.sui-segmented__seg--selected.sui-segmented__seg--primary)
   > .sui-segmented__remove {
-  background: var(--sui-accent);
-  color: var(--sui-bg-deep, #001018);
+  background: var(--sui-accent-fill, var(--sui-accent));
+  color: var(--sui-on-accent, var(--sui-bg-deep, #001018));
 }
 .sui-segmented__cell:has(.sui-segmented__seg--selected.sui-segmented__seg--danger)
   > .sui-segmented__remove {
@@ -222,7 +242,7 @@
 .sui-segmented__cell:has(.sui-segmented__seg--selected.sui-segmented__seg--success)
   > .sui-segmented__remove {
   background: var(--sui-success);
-  color: var(--sui-bg-deep, #001018);
+  color: var(--sui-on-success, var(--sui-bg-deep, #001018));
 }
 
 /* An unselected chip's hover wash covers its × too, so the two halves of the
@@ -270,4 +290,85 @@
 .sui-segmented--xs .sui-segmented__seg {
   font-size: 10px;
   padding: 3px 6px;
+}
+
+/* `size="sm"` — the toolbar lens (a page's sub-header horizon). A 28px pill
+   with an even 2px inset on every side: each segment is its own rounded chip
+   inside it, so the selected fill never touches the border. Centred in its
+   row, where the other sizes sit at the start. */
+.sui-segmented.sui-segmented--sm {
+  --sui-segmented-radius-outer: calc(4px * var(--sui-corner-scale, 1));
+  --sui-segmented-radius-inner: calc(4px * var(--sui-corner-scale, 1));
+  align-self: center;
+  box-sizing: border-box;
+  height: 28px;
+  padding: var(--sui-segment-inset, 2px);
+  gap: var(--sui-segment-inset, 2px);
+  border-color: var(--sui-segment-chip-outline, var(--sui-border));
+  border-radius: calc(6px * var(--sui-corner-scale, 1));
+  background: var(--sui-segment-chip-bg, var(--sui-bg-elevated));
+}
+.sui-segmented--sm .sui-segmented__seg {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 9px;
+}
+/* Chips, not a grooved strip: no seam between segments. */
+.sui-segmented--sm > .sui-segmented__seg:not(:first-child),
+.sui-segmented--sm .sui-segmented__cell:not(:first-child) > .sui-segmented__seg {
+  border-left: var(--sui-segment-chip-seam, none);
+  box-shadow: none;
+}
+
+/* `stacked` — one segment under the other, at the full width. The seam runs
+   between the rows. A pill frame cannot hold a tall stack, so the frame's
+   corner is the plain one in every theme. A label wraps beside its mark, not under it. */
+.sui-segmented.sui-segmented--stacked {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border-radius: var(--sui-radius-md);
+}
+.sui-segmented--stacked > .sui-segmented__seg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--sui-control-height, 43px);
+  line-height: 1.3;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sui-segmented--stacked > .sui-segmented__seg:not(:first-child) {
+  border-left: none;
+  border-top: 1px solid var(--sui-segment-seam, var(--sui-bg-deep, #001018));
+  box-shadow: inset 0 1px 0 var(--sui-segment-ridge, var(--sui-border-bright));
+}
+.sui-segmented--stacked > .sui-segmented__seg:first-child {
+  border-radius: var(--sui-segmented-radius-outer) var(--sui-segmented-radius-outer)
+    var(--sui-segmented-radius-inner) var(--sui-segmented-radius-inner);
+}
+.sui-segmented--stacked > .sui-segmented__seg:last-child {
+  border-radius: var(--sui-segmented-radius-inner) var(--sui-segmented-radius-inner)
+    var(--sui-segmented-radius-outer) var(--sui-segmented-radius-outer);
+}
+
+/* ── In a SubHeader (`[data-sub-header]`) ─────────────────────────────
+   Every control in the page-controls row has ONE height, the small button's
+   (--sui-small-control-height, 28px), and the button's corner (--sui-radius-md).
+   Width stays each control's own. SubHeader owns no CSS, so each component
+   states its own rule here. Outside a sub-header nothing changes. */
+[data-sub-header] .sui-segmented {
+  box-sizing: border-box;
+  align-self: center;
+  height: var(--sui-small-control-height, 28px);
+  border-radius: var(--sui-segment-chip-frame-radius, var(--sui-radius-md, 8px));
+}
+/* The sm chips inset 2px, so their corners follow 2px tighter. An md strip
+   keeps its own radii: a large inner radius notches its groove seams. */
+[data-sub-header] .sui-segmented--sm {
+  --sui-segmented-radius-outer: var(--sui-segment-chip-end-radius, calc(var(--sui-radius-md, 8px) - 2px));
+  --sui-segmented-radius-inner: var(--sui-segment-chip-radius, calc(var(--sui-radius-md, 8px) - 2px));
 }

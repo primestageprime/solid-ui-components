@@ -1,8 +1,11 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 import { fireEvent, render, waitFor } from "@solidjs/testing-library";
 import { Button, createButton } from "./Button";
 import {
   DisclosureButton,
+  NameButton,
   ReservedDisclosureButton,
   TextButton,
 } from "./variants";
@@ -159,5 +162,33 @@ describe("Button onAction", () => {
     ));
     fireEvent.click(container.querySelector("button")!);
     expect(clicked).toBe(1);
+  });
+
+  it("fill adds the fill modifier so the content spans the button", () => {
+    const { container } = render(() => <Button fill>x</Button>);
+    expect(container.querySelector("button")?.classList.contains("sui-btn--fill")).toBe(true);
+  });
+
+  it("fill lets the content's child grow to the button's width", () => {
+    // jsdom has no layout: assert the rule itself. Without it a grid inside a
+    // fill button stays a shrinking flex item and its 1fr track is 0px.
+    const css = readFileSync(join(__dirname, "Button.css"), "utf8").replace(/\s+/g, " ");
+    expect(css).toContain(".sui-btn--fill > .sui-btn__content > * { flex: 1 1 auto; min-width: 0; }");
+  });
+});
+
+describe("wraps", () => {
+  it("is off unless asked for, and on for the name in a tree's row", () => {
+    const { container } = render(() => (
+      <>
+        <Button>One line</Button>
+        <NameButton>A long name that goes on over two lines</NameButton>
+      </>
+    ));
+    expect(
+      [...container.querySelectorAll("button")].map((b) =>
+        b.classList.contains("sui-btn--wraps"),
+      ),
+    ).toEqual([false, true]);
   });
 });

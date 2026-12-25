@@ -1,0 +1,2 @@
+/* The embed frame needs a fixed height: the prototype fills its window. */
+.nb-embed { height: 75vh; }

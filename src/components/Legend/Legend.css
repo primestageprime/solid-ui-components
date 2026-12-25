@@ -24,7 +24,7 @@
   align-items: center;
   gap: 6px;
   line-height: 1;
-  border-radius: 3px;
+  border-radius: calc(3px * var(--sui-corner-scale, 1));
 }
 
 .sui-legend__item--highlighted {
@@ -33,11 +33,15 @@
   filter: brightness(1.2);
 }
 
+.sui-legend__item--danger {
+  color: var(--sui-danger);
+}
+
 .sui-legend__swatch {
   display: inline-block;
   width: var(--sui-legend-swatch-size);
   height: var(--sui-legend-swatch-size);
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   border: 1px solid var(--sui-border);
   flex-shrink: 0;
 }
@@ -54,10 +58,24 @@
   stroke-width: 2;
 }
 
+/* A point marker: the box's size, the series' own colour (set as fill). */
+.sui-legend__marker {
+  width: calc(var(--sui-legend-swatch-size) * 0.85);
+  height: calc(var(--sui-legend-swatch-size) * 0.85);
+  flex-shrink: 0;
+}
+
 .sui-legend__mark {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+}
+
+/* A named mark, one unit per pixel. */
+.sui-legend__sample {
+  display: block;
+  width: 22px;
+  height: 14px;
 }
 
 .sui-legend__label {

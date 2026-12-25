@@ -25,6 +25,7 @@
 //   fast      runs under `--fast`?
 //   prePush   runs under `--pre-push`?  true | false | "affected" (tests only:
 //             the stage runs, narrowed to the tests that reach the diff)
+//   staging   runs in the staging push tier?  true | "affected" | absent (no)
 //   isolate   run inside a throwaway detached worktree (the steps that build)
 //   warnOnly  a failure is reported and listed, but never fails the gate
 //   remedy    printed under a failure: the command that fixes it
@@ -38,12 +39,28 @@ export const STAGES = [
   {
     name: "test",
     ciJob: "test",
+    commands: [["npm", "test"]],
+    fast: true,
+    prePush: "affected",
+    staging: "affected",
+  },
+  {
+    // Split out of `test` on 2026-12-02. Coverage is the only thing that can
+    // measure `componentsNeverExecuted`, and it is also the whole reason the
+    // `test` job was the slowest in the file — 84-102s plain against 151s with
+    // it. So it runs on `main`, not on the path a pull request waits on.
+    // ci.yml guards both commands with `github.ref == 'refs/heads/main'`.
+    //
+    // Same ciJob as `test`: it is the same job, later steps.
+    name: "coverage",
+    ciJob: "test",
     commands: [
       ["npm", "run", "test:coverage"],
       ["npm", "run", "execution-coverage"],
     ],
-    fast: true,
-    prePush: "affected",
+    fast: false,
+    prePush: false,
+    skipWhy: "runs on `main`; the pull-request gate runs the plain suite",
   },
   {
     name: "lint",
@@ -62,32 +79,22 @@ export const STAGES = [
     ],
     fast: true,
     prePush: true,
+    staging: true,
   },
   {
     name: "health",
     ciJob: "health",
     commands: [["npm", "run", "health"]],
     fast: true,
-    // The ratchet needs a full coverage run; `--pre-push --only health` still
-    // reaches gate.mjs's healthStepPrePush.
-    prePush: false,
-    skipWhy: "needs a full coverage run; runs at the PR gate",
-  },
-  {
-    name: "catalog",
-    // Second command of ci.yml's `health` job. Cheap (no build, no tests), so
-    // it runs in EVERY tier.
-    ciJob: "health",
-    commands: [["npm", "run", "catalog", "--", "--check"]],
-    fast: true,
+    // RUNS ON PUSH (2026-12-02). It was prePush:false with skipWhy "needs a
+    // full coverage run" — measured false: health.mjs imports the static
+    // analysers (showcase-coverage, render-coverage, doc-coverage) and reads no
+    // coverage artefact, so a full run is 6.3s on 8 cores. The cost of leaving
+    // it to the PR gate was 13 of the 43 CI failures between 2026-09-30 and
+    // 2026-12-02, second only to a stale catalog. gate.mjs routes the push tier
+    // to healthStepPrePush, which auto-commits a baseline the push only failed
+    // to lock in and still blocks a real regression.
     prePush: true,
-    remedy: [
-      "catalog.json is stale — COMPONENTS.md, CHANGELOG.md, dev/main.tsx or src/",
-      "changed without regenerating it. CI's health job and the pre-push hook",
-      "both refuse this.",
-      "",
-      "  npm run catalog     # regenerate, then commit catalog.json",
-    ],
   },
   {
     name: "build",
@@ -216,6 +223,12 @@ export function resolveProfile({ flag = null, fast = false, prePush = false, onl
   return { profile: "quality", source: "default (workmode not available)" };
 }
 
+/** Why the staging tier leaves a stage out, where the release PR does not run it. */
+const STAGING_SKIP_WHY = {
+  coverage: "runs on `main`",
+  "usage-manifest": "a local report that never blocks",
+};
+
 /**
  * Which stages a run executes. Returns one row per stage, in STAGES order —
  * skipped stages are IN the list, so a summary built from it can never imply a
@@ -227,10 +240,13 @@ export function resolveProfile({ flag = null, fast = false, prePush = false, onl
  *   why:      for a skip, the reason
  *   deferred: true for a stage the speed profile leaves for later
  *
+ * `pushTier: "staging"` (see `pushTierFor`) narrows `prePush` to the stages with
+ * a `staging` field.
+ *
  * `only` (`--only` / `--stage`) wins over everything and runs the named stages
  * in FULL unless `prePush` is also set. Throws on an unknown name.
  */
-export function planStages({ fast = false, prePush = false, only = null, profile = null } = {}) {
+export function planStages({ fast = false, prePush = false, only = null, profile = null, pushTier = "push" } = {}) {
   if (only) {
     const known = new Set(STAGES.map((s) => s.name));
     const unknown = only.filter((n) => !known.has(n));
@@ -254,6 +270,11 @@ export function planStages({ fast = false, prePush = false, only = null, profile
       return stage.prePush !== false
         ? { stage, action: "run", mode }
         : { stage, action: "skip", mode, deferred: true, why: `speed profile: ${stage.skipWhy ?? "left for later"}` };
+    }
+    if (prePush && pushTier === "staging") {
+      return stage.staging
+        ? { stage, action: "run", mode }
+        : { stage, action: "skip", mode, why: `staging push: ${STAGING_SKIP_WHY[stage.name] ?? "runs on the release pull request"}` };
     }
     const inTier = prePush ? stage.prePush !== false : fast ? stage.fast : true;
     return inTier
@@ -305,18 +326,64 @@ export const receiptStages = () => STAGES.filter((s) => !s.warnOnly).map((s) => 
 
 const PROTECTED_REFS = new Set(["refs/heads/main", "refs/heads/master"]);
 
+const isZeroSha = (sha) => /^0+$/.test(sha);
+
 /**
- * The commits a push would put on main/master, from the pre-push hook's stdin
+ * The refs a push updates, from the pre-push hook's stdin
  * (`<local ref> <local sha> <remote ref> <remote sha>` per line). Deletes
- * (local sha all zeros) are skipped. Pure.
+ * (local sha all zeros) are left out. `remoteSha` is null for a new ref. Pure.
  */
-export function mainPushCommits(stdinText) {
-  const out = [];
-  for (const line of (stdinText ?? "").split("\n")) {
-    const [localRef, localSha, remoteRef] = line.trim().split(/\s+/);
-    if (!remoteRef || !PROTECTED_REFS.has(remoteRef)) continue;
-    if (/^0+$/.test(localSha)) continue;
-    out.push({ localRef, sha: localSha, remoteRef });
-  }
-  return out;
+export function pushedRefs(stdinText) {
+  return (stdinText ?? "")
+    .split("\n")
+    .map((line) => line.trim().split(/\s+/))
+    .filter(([, localSha, remoteRef]) => remoteRef && !isZeroSha(localSha))
+    .map(([localRef, sha, remoteRef, remoteSha]) => ({
+      localRef,
+      sha,
+      remoteRef,
+      remoteSha: !remoteSha || isZeroSha(remoteSha) ? null : remoteSha,
+    }));
+}
+
+/** The commits a push would put on main/master. Pure. */
+export const mainPushCommits = (stdinText) =>
+  pushedRefs(stdinText)
+    .filter((r) => PROTECTED_REFS.has(r.remoteRef))
+    .map(({ localRef, sha, remoteRef }) => ({ localRef, sha, remoteRef }));
+
+// ── the staging push tier ───────────────────────────────────────────────
+//
+// `staging` is the shared branch that holds unreleased work. Threads push one
+// commit per change to it with no pull request, so its push runs only what
+// finds a broken commit fast: the typechecks and the affected tests. The
+// release pull request (staging → main) runs all of ci.yml on every push.
+// See docs/staging-flow.md.
+
+export const STAGING_REF = "refs/heads/staging";
+
+/**
+ * Which push tier a push gets: "staging" only when every ref it updates is
+ * `staging`. One other ref in the same push gives the normal tier. Pure.
+ */
+export function pushTierFor(stdinText) {
+  const refs = pushedRefs(stdinText);
+  return refs.length > 0 && refs.every((r) => r.remoteRef === STAGING_REF) ? "staging" : "push";
+}
+
+/**
+ * Whether a receipt covers a staging push, so the hook has nothing left to run.
+ * `npm run push:staging` runs the tier BEFORE it opens the connection and writes
+ * the receipt; GitHub drops a connection that stays idle while a hook runs. The
+ * receipt names one commit and the staging commit it was checked against, and
+ * both must be the ones in this push. Pure.
+ */
+export function receiptCovers(receipt, stdinText) {
+  const refs = pushedRefs(stdinText);
+  return (
+    pushTierFor(stdinText) === "staging" &&
+    typeof receipt?.commit === "string" &&
+    typeof receipt?.base === "string" &&
+    refs.every((r) => r.sha === receipt.commit && r.remoteSha === receipt.base)
+  );
 }

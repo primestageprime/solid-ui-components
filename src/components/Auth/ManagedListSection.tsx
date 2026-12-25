@@ -14,8 +14,8 @@
 // caller, threaded into linkAnotherMethod so the secondary's data is merged
 // BEFORE the Auth0 link (the ordering is load-bearing; see the core package).
 // ============================================
-import { For, Show, createSignal, onMount, type JSX } from "solid-js";
-import { BorderedSection } from "../Section/variants";
+import { For, Show, createSignal, onMount } from "solid-js";
+import { SettingsSection } from "../SettingsSection";
 import { NarrowStack, ClusterRow } from "../Layout/variants";
 import { DTable, DRow, DT, DD } from "../DataList";
 import { TextSublabel, TextBody, NoteText } from "../Text/variants";
@@ -27,8 +27,6 @@ export interface ManagedListSectionProps {
   auth: AuthApi;
   /** The app's server-side merge caller — runs BEFORE the Auth0 link. */
   mergeBeforeLink: (secondaryAccessToken: string) => Promise<void>;
-  class?: string;
-  style?: JSX.CSSProperties | string;
 }
 
 export function ManagedListSection(props: ManagedListSectionProps) {
@@ -150,8 +148,8 @@ export function ManagedListSection(props: ManagedListSectionProps) {
   };
 
   return (
-    <BorderedSection title="Login methods" class={props.class} style={props.style}>
-      <NarrowStack>
+    <SettingsSection title="Login methods">
+      <NarrowStack data-touch-room="">
         <Show
           when={identities()}
           fallback={
@@ -234,6 +232,6 @@ export function ManagedListSection(props: ManagedListSectionProps) {
           <NoteText>{msg()}</NoteText>
         </Show>
       </NarrowStack>
-    </BorderedSection>
+    </SettingsSection>
   );
 }

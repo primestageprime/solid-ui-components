@@ -107,6 +107,13 @@ export interface BucketQueueProps<T> {
    *  simply ignore the `null`. */
   onSelect?: (key: string | null) => void;
 
+  /** Whether the selection follows the triage advance. Default `true`: when the
+   *  selected row moves to another bucket, the queue calls `onSelect` with the
+   *  next row still waiting (or `null`). Pass `false` and the queue never calls
+   *  `onSelect` by itself: the selected row stays selected in its new bucket,
+   *  and `onSelect` fires only for a click or Enter/Space. */
+  followSelection?: boolean;
+
   /** Key of the keyboard-focused row (controlled roving focus). When omitted or
    *  stale, no row is painted focused, but the single tab stop still lands on a
    *  sensible row. */

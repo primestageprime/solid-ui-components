@@ -2,5 +2,5 @@
 export { createModal } from "./Modal";
 export type { ModalDataProps } from "./Modal";
 export { createConfirmationModal } from "./ConfirmationModal";
-export type { ConfirmationModalDataProps } from "./ConfirmationModal";
+export type { ConfirmationAlternative, ConfirmationModalDataProps } from "./ConfirmationModal";
 export * from "./variants";

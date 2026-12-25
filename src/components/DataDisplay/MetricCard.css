@@ -32,23 +32,25 @@
      by its `th`'s text-align only because the trigger shrink-wraps). */
   height: 100%;
   padding: 1rem;
-  background: rgba(var(--sui-accent-rgb), 0.05);
-  border: 1px solid var(--sui-border);
-  border-radius: 6px;
+  /* The theme's tile treatment (treatment.ts). */
+  background: var(--sui-tile-bg);
+  border: var(--sui-tile-border-width) solid var(--sui-border);
+  border-radius: var(--sui-tile-radius);
   text-align: center;
 }
 
 .sui-metric-card__label {
   color: var(--sui-text-muted);
   font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  text-transform: var(--sui-label-transform);
+  letter-spacing: var(--sui-label-tracking);
   margin-bottom: 0.25rem;
 }
 
 .sui-metric-card__value {
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: var(--sui-display-weight);
+  font-stretch: var(--sui-display-stretch);
   color: var(--sui-text-primary);
 }
 

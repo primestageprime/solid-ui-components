@@ -36,6 +36,7 @@
  * enumerated set and stay plain SVG `<text>`.
  */
 import { createMemo, For, type JSX, Show } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import { filter, join, map } from "../../fn";
 import { DagArrowMarker, DagSvgEdge } from "../../internal/dag-svg";
 import { edgeKey, type Highlight } from "./highlight";
@@ -206,7 +207,7 @@ export function TreeDiffCanvas(props: TreeDiffCanvasProps): JSX.Element {
         y={bodyProps.node.y - bodyProps.node.height / 2}
         width={bodyProps.node.width}
         height={bodyProps.node.height}
-        rx={bodyProps.node.kind === "head" ? HEAD_RADIUS : BOX_RADIUS}
+        {...(bodyProps.node.kind === "head" ? { rx: HEAD_RADIUS } : rectCorner(BOX_RADIUS))}
       />
       <NodeLabel node={bodyProps.node} />
       <text

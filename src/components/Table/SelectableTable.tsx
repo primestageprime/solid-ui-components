@@ -18,6 +18,7 @@
 // ============================================
 import { splitProps, For, createMemo, Show, createEffect } from "solid-js";
 import { Dynamic } from "solid-js/web";
+import "../../internal/style/checkBox.css";
 import { clickableCursor } from "../../internal/style/clickable";
 import {
   type SelectableTableProps,
@@ -284,12 +285,20 @@ export function SelectableTable<T extends TableRow>(
                           e.preventDefault();
                           toggleRow(row, rowIndex(), e.shiftKey);
                         }}
+                        // Space on the focused box. The key can't change the box natively, because the click below is cancelled.
+                        onKeyDown={(e) => {
+                          if (e.key !== " ") return;
+                          e.preventDefault();
+                          if (!e.repeat) toggleRow(row, rowIndex(), e.shiftKey);
+                        }}
+                        // The press or the key has set the box. The click that follows would flip it back.
+                        onClick={(e) => e.preventDefault()}
                       >
                         <input
                           type="checkbox"
                           checked={isRowSelected(row)}
                           onChange={() => {
-                            /* handled by mousedown on label */
+                            /* handled by mousedown and keydown on label */
                           }}
                         />
                         <span class="hud-table__checkbox-indicator" />

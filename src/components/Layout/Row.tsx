@@ -10,6 +10,7 @@ import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
 import { mergeStyle } from "./mergeStyle";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./Layout.css";
+import "./phoneRow.css";
 
 export interface RowProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** 4/8/12/16px. Matches Grid and AutoStack, which have carried `md` all along. */

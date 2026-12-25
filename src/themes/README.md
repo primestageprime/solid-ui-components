@@ -6,10 +6,12 @@ and loaded by `dev/load-theme.ts`.
 
 ## Architecture
 
-Two `<style>` tags on the page:
+Three `<style>` tags on the page:
 
 - `#sui-baseline` — `_baseline.css`. All component visual treatment, written
   purely against `--sui-*` tokens. Loaded once on app boot. Never swapped.
+- `#sui-theme-fonts` — the web fonts that a theme imports. They load apart from
+  the theme, so a switch never waits for them.
 - `#sui-theme` — the active theme's CSS. Declares tokens; optionally overrides
   baseline rules. Swapped when the user changes theme.
 
@@ -34,6 +36,37 @@ needs to.
    ```
 
 The dev `ThemeSwitcher` picks the new entry up automatically.
+
+## Material 3 themes: the role contract
+
+`m3-light.css` and `m3-dark.css` are generated, not written. Each comes from
+a seed record in `m3/specs.ts` (seed colour, mode, contrast level and a few
+named source colours), through `m3/generate.ts` and Google's
+`@material/material-color-utilities` (`SchemeTonalSpot`). To change one, edit
+its record and run:
+
+```bash
+M3_WRITE=1 npx vitest run src/themes/__tests__/m3.test.ts
+```
+
+A record's optional `scheme` picks the M3 scheme: `"tonalSpot"` (the default)
+tints the roles toward the seed's hue, and `"monochrome"` (`SchemeMonochrome`)
+makes every role a pure grey except the error roles. The source colours
+(success, warning, series and the rest) keep their hues in both.
+
+Without `M3_WRITE`, that test fails when a checked-in file differs from its
+record, so a hand edit cannot land.
+
+An M3 theme declares every Material 3 colour role as `--sui-<role>`
+(`--sui-primary`, `--sui-on-primary-container`, `--sui-surface-container-high`,
+… the list is `M3_ROLE_TOKENS` in `m3/roles.ts`) and the shape scale
+`--sui-radius-xs` to `--sui-radius-full`. These roles are the token contract
+going forward. The legacy names below are declared too, as aliases of the
+roles where M3 has one (`--sui-accent: var(--sui-primary)`,
+`--sui-bg-elevated: var(--sui-surface-container-high)`), and as custom
+colours fitted to the same surfaces where it has none (success, warning,
+highlight, series). The plan is to port the older themes onto the roles,
+move components to the role names, then drop the aliases.
 
 ## Token contract
 
@@ -68,15 +101,35 @@ Each color comes paired with an `-rgb` triplet for `rgba()` use.
 | Token | Purpose |
 |---|---|
 | `--sui-accent`, `--sui-accent-rgb`, `--sui-accent-dim` | Brand accent |
+| `--sui-accent-fill`, `--sui-accent-fill-hover` | Optional. The accent as a ground under an `--sui-on-accent` label (a selected chip or segment). Declare it only when that label is under 4.5:1 on `--sui-accent`; components fall back to `--sui-accent` and `--sui-accent-dim`. Do not declare it as `var(--sui-accent)`: at `:root` that would ignore a panel that sets its own accent. |
+| `--sui-on-success` | Optional. The label on a success fill. Falls back to `--sui-bg-deep`. |
 | `--sui-danger`, `--sui-danger-rgb` | Errors, destructive actions |
 | `--sui-warning`, `--sui-warning-rgb` | Caution states |
 | `--sui-success`, `--sui-success-rgb` | Confirmations |
 | `--sui-highlight`, `--sui-highlight-rgb` | Flag a value as notable (Tone `"highlight"`) — distinct from accent (brand/interactive), not part of the danger/warning/success severity ramp. Not part of the required contract test yet (added 2026-08-26); every shipped theme declares it. |
 
+### Navigation
+How `NavTabs` and `NavLink` mark the open page or panel.
+| Token | Purpose |
+|---|---|
+| `--sui-nav-radius` | Corner of a tab |
+| `--sui-nav-line` | Height of the underline |
+| `--sui-nav-weight` | Font weight, the same for every tab so a selection moves nothing |
+| `--sui-nav-active-bg`, `--sui-nav-active-ink` | Fill and text of the open tab |
+
 ### Radii, clip sizes, spacing
 | Token | Notes |
 |---|---|
-| `--sui-radius-sm`, `--sui-radius-md`, `--sui-radius-lg` | Rounded-corner sizes |
+| `--sui-radius-sm`, `--sui-radius-md`, `--sui-radius-lg` | Rounded-corner sizes. HUD declares `0px`. |
+| `--sui-corner-scale` | `1`, or `0` for square corners (HUD). A box corner that a component sizes itself in px is `calc(<n>px * var(--sui-corner-scale, 1))`; in TSX use `corner(n)` or `rectCorner(n)` from `src/internal/style/corner.ts`. Pills, dots, thumbs and thin bars do not read it. |
+| `--sui-cut-shape`, `--sui-panel-cut`, `--sui-tile-cut` | The cut corners of a panel or a card (12px) and of a tile (8px) in HUD: the `corner-shape` and the two sizes. `initial` in a theme that cuts none. `src/internal/style/cutCorner.css` is the one reader. No line runs along a cut. A browser without `corner-shape` shows the plain radius. A card with an inline `overflow` keeps square corners. A card that clips in its CSS needs `overflow: clip` and `overflow-clip-margin: border-box`, or HUD loses its border. |
+
+`colorblind.css` declares its corners in `:where(:root)`, so a theme loaded
+before or after it keeps its own corners (thorcasting loads `hud.css`, then
+`colorblind.css`).
+
+| Token | Notes |
+|---|---|
 | `--sui-clip-sm`..`--sui-clip-xl` | Clip-path sizes (HUD-style themes) |
 | `--sui-space-0` through `--sui-space-6` plus `-px`, `-0-5`, `-1-5`, `-2-5` | Spacing scale, identical across themes |
 
@@ -85,8 +138,8 @@ Component density (list and bucket spacing, header heights, cell and panel
 padding) is a theme choice since 0.223.0. Every consuming rule is written
 `var(--sui-dense-<x>, <legacy px>)`, so a theme that declares **none** of these
 renders exactly as it did before the group existed. `default.css` and `hud.css`
-declare the dense values below; `bronze*` and `colorblind` declare
-nothing and keep the legacy spacing. Declare a subset to move only part of the
+declare the dense values below; `colorblind` declares
+nothing and keeps the legacy spacing. Declare a subset to move only part of the
 UI. `BucketQueue`'s water-fill reads the gap, the bucket overlap and the bucket
 borders back out of the live DOM, so these three can change per theme without
 a JS change.
@@ -126,6 +179,38 @@ NOT declare `--sui-font-utility`, baseline rules fall back to
 `--sui-font-family` via CSS var fallback — so dark themes that don't
 distinguish prose vs utility fonts can simply omit it.
 
+### Optional: colorblind modifier hooks
+`colorblind-modifier.css` (and the modifier block in `colorblind.css`)
+replaces success, danger and warning with a blue/vermilion/amber set when
+`data-colorblind="true"` is set. The modifier cannot see the base theme, so
+a base theme whose accent sits near one of those hues, or whose surfaces
+give them too little contrast, declares its own replacement at `:root`. The
+modifier uses it and falls back to its own value when the theme declares
+nothing.
+
+| Token | Modifier fallback | Declare it when |
+|---|---|---|
+| `--sui-cb-success`, `--sui-cb-success-rgb` | `#3b82f6` / `59, 130, 246` | the theme's accent is blue, or the fallback lacks contrast |
+| `--sui-cb-danger`, `--sui-cb-danger-rgb` | `#ea7723` / `234, 119, 35` | the theme's accent is orange or vermilion, or the fallback lacks contrast |
+| `--sui-cb-warning`, `--sui-cb-warning-rgb` | `#e6a700` / `230, 167, 0` | the fallback lacks contrast (any light theme) |
+
+The fallbacks are tuned for dark surfaces. A light theme needs all three.
+
+**The hard rule:** each value keeps 4.6:1 as text on `bg-primary`,
+`bg-secondary`, `bg-elevated`, `bg-tertiary` and their 5–10% washes.
+
+**The target:** each value sits at least OKLab ΔE 15 from the theme's
+`--sui-accent`, `--sui-accent-dim`, `--sui-highlight`, `--sui-text-primary`
+and the other two colours, measured as the minimum over normal, protan and
+deutan vision. A warm theme cannot always reach it; then maximise the
+weakest pair and record it in the theme's comment. Always declare the
+`-rgb` twin with the same colour.
+
+| Theme | Declares | Weakest pair |
+|---|---|---|
+| default | success `#38bdf8` | ΔE 11.3 (success vs highlight) |
+| hud, colorblind | nothing | — |
+
 ### Chart status colors
 | Token | Purpose |
 |---|---|
@@ -139,11 +224,6 @@ distinguish prose vs utility fonts can simply omit it.
 Beyond tokens, a theme may need to override specific component rules when
 pure-token theming is insufficient. Examples:
 
-- `bronze.css` overrides `.sui-btn--secondary` because `_baseline.css`
-  inherits a Bootstrap-grey background from default that clashes with the
-  warm palette.
-- `bronze.css` softens `.sui-panel--glow-*` shadows because the baseline
-  uses `rgba(0,0,0,...)` opacities that read too heavy on bone bg.
 - `hud.css` overrides corner treatment everywhere because HUD uses
   `clip-path` instead of `border-radius`.
 
@@ -154,8 +234,7 @@ drift from baseline as components evolve.
 
 Themes that depend on a specific font face may either:
 
-- `@import` the font at the top of the theme CSS (Bronze does this with
-  Google Fonts), OR
+- `@import` the font at the top of the theme CSS, OR
 - Document the font load as a consumer responsibility in this README.
 
 There is no bundled font-self-hosting today.

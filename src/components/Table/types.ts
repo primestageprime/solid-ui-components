@@ -1,3 +1,4 @@
+import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import type { JSX, Accessor, Setter } from "solid-js";
 
 /**
@@ -102,13 +103,24 @@ export interface BaseTableProps<T>
    */
   onRowHover?: (row: T | null, index: number) => void;
   emptyMessage?: string;
+  /** What picking up a row carries, or `undefined` for a row that stays put.
+   *  From `createDragTransfer`'s `source`. */
+  rowDrag?: (row: T) => DragSource | undefined;
+  /** What a drop on a row does, or `undefined` for a row that takes none. From
+   *  `createDragTransfer`'s `target`. A row that refuses the load fades. */
+  rowDrop?: (row: T) => DropTarget | undefined;
+  /**
+   * An action at the far right of the header row, such as a list's add button.
+   * The header row then stays when there are no rows. A click on it never sorts.
+   */
+  headerAction?: JSX.Element;
   /**
    * Optional per-row trailing action slot. When provided, an extra cell is
    * rendered at the right end of every body row containing `rowActions(row, i)`,
    * plus a matching empty trailing header cell to keep columns aligned.
    *
-   * The action cell is hover-revealed (hidden by default, fades in on row hover
-   * or keyboard focus-within — see `.hud-table__actions-cell` in Table.css) and
+   * The action cell is faint until the row is hovered or the keyboard is in it
+   * (internal/style/rowDelete.css), shows in full on a touch screen, and
    * stops click propagation so action clicks never trigger `onRowClick`.
    */
   rowActions?: (row: T, rowIndex: number) => JSX.Element;
@@ -191,6 +203,7 @@ export interface SelectionAction<T> {
  * - `spanRow` / `rowActions` — extra cells that must stay aligned with the
  *   checkbox column's colspan.
  * - `onRowHover` — no hover wiring on the body at all.
+ * - `rowDrag` / `rowDrop` — no drag wiring on its rows.
  * - `sort` / `onSortChange` — SelectableTable keeps its own sort state and
  *   reorders rows itself; a controlled mode needs that renderer rewired.
  *
@@ -206,6 +219,9 @@ type SelectableTableOmitted =
   | "fit"
   | "spanRow"
   | "rowActions"
+  | "headerAction"
+  | "rowDrag"
+  | "rowDrop"
   | "onRowHover"
   | "sort"
   | "onSortChange";

@@ -72,6 +72,38 @@ describe("Modal — focus on open", () => {
     );
   });
 
+  // Owner, 2026-12-04: "if I click the top of the whisker, the max range
+  // should be default focus". A number field takes `data-autofocus` on its
+  // wrapper, which cannot take focus: the field inside it must.
+  it("a data-autofocus number field gets focus in its own input, text selected", async () => {
+    mountOpener(() => (
+      <>
+        <ThemedInput label="Name" value="Carpenter" />
+        <CurrencyInput name="min" label="Min" value={() => 50_000} onChange={() => {}} />
+        <CurrencyInput
+          name="max"
+          label="Max"
+          value={() => 75_000}
+          onChange={() => {}}
+          data-autofocus=""
+        />
+      </>
+    ));
+    const inputs = document.querySelectorAll<HTMLInputElement>(".sui-modal input:not([type=hidden])");
+    const max = inputs[inputs.length - 1];
+    await waitFor(() => expect(active()).toBe(max));
+    expect(max?.selectionStart).toBe(0);
+    expect(max?.selectionEnd).toBe(max?.value.length);
+  });
+
+  it("selects the text of the first field it focuses", async () => {
+    mountOpener(() => <ThemedInput label="Name" value="Carpenter" />);
+    const first = document.querySelector<HTMLInputElement>(".sui-modal input");
+    await waitFor(() => expect(active()).toBe(first));
+    expect(first?.selectionStart).toBe(0);
+    expect(first?.selectionEnd).toBe("Carpenter".length);
+  });
+
   it("skips a disabled first field", async () => {
     mountOpener(() => (
       <>

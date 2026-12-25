@@ -14,6 +14,7 @@
  * Title lines only. Every card is wired to a working callback, so dragging,
  * removing, restoring, adding and pinning all do something.
  */
+import { ScrollFillColumn } from "../../src/components/Layout";
 import { type Component, createSignal } from "solid-js";
 import { map } from "../../src/fn";
 import { GhostButton } from "../../src/components/Button";
@@ -324,6 +325,22 @@ export const PairedMutationSlidersShowcase: Component = () => {
               }
             />
           </FillCardSurface>
+        </div>
+      </div>
+
+      <div class="example-group">
+        <h3>In a card too short for it, the card scrolls</h3>
+        <div class="mutation-sliders-demo__short-frame" data-short-card>
+          <ScrollFillColumn>
+            <PairedMutationSliders
+              entities={tall()}
+              axes={AXES}
+              summary={product}
+              onChange={(id, measure, value) =>
+                setTall((current) => withMeasure(current, id, measure, value))
+              }
+            />
+          </ScrollFillColumn>
         </div>
       </div>
 

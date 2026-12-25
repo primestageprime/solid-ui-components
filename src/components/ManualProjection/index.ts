@@ -36,4 +36,5 @@ export type {
 	ManualRailItem,
 	ManualRailSection,
 	ManualSuggestion,
+	ManualSuggestionOption,
 } from "./types";

@@ -78,6 +78,8 @@ export interface PrimaryLineLabel {
   readonly text: string;
   /** Zone the caller prefers. */
   readonly placement: CashflowLabelZone;
+  /** The line is the baseline, whose name always stays. */
+  readonly kept: boolean;
 }
 
 /** Pixel geometry the candidate builder needs, taken from the chart context. */
@@ -124,13 +126,15 @@ const ladderMarkers = (
  * @param primary The primary line's own label, or `undefined` for none.
  * @param series  The chart's overlay balance series.
  * @param markers The chart's plotline markers.
+ * @param names   Names the right gutter keeps room for (`gutterNames`).
  * @returns One reservation per label — the primary line first, then the
- *          series, then the markers.
+ *          series, then the markers, then the names.
  */
 export const labelReservations = (
   primary: PrimaryLineLabel | undefined,
   series: readonly CashflowBalanceSeries[],
   markers: readonly CashflowChartMarker[],
+  names: readonly string[] = [],
 ): readonly LabelReservation[] => [
   ...(primary === undefined
     ? []
@@ -153,6 +157,13 @@ export const labelReservations = (
       placement: m.labelPlacement ?? ("auto" as const),
     }),
     ladderMarkers(markers),
+  ),
+  ...map(
+    (name: string) => ({
+      width: measureLabelWidth(name),
+      placement: "right" as const,
+    }),
+    names,
   ),
 ];
 
@@ -192,6 +203,7 @@ const primaryCandidates = (
       width: measureLabelWidth(primary.text),
       height: LABEL_ROW_HEIGHT,
       placement: primary.placement,
+      kept: primary.kept,
       x: geometry.cellToX(last),
       y,
       endY: y,
@@ -223,6 +235,7 @@ const seriesCandidates = (
         width: measureLabelWidth(s.label ?? ""),
         height: LABEL_ROW_HEIGHT,
         placement: s.labelPlacement ?? ("auto" as const),
+        kept: s.tone === "baseline",
         x: geometry.cellToX(last),
         y,
         endY: y,

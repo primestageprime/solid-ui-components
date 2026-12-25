@@ -55,6 +55,8 @@ export type {
 } from "./types";
 import { observeSize } from "../../internal/dom/observeSize";
 
+/** @deprecated Use CashflowCompareCard for the balance. It does not draw the
+ *  weekly revenue and expense bars. */
 export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
   props,
 ) => {

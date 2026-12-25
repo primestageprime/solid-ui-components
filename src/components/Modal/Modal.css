@@ -60,6 +60,14 @@
   max-height: 60vh;
 }
 
+/* A form or a question with three or more answers is wider than a phone. It keeps
+   the page margin there that a 360px dialog has. */
+.sui-modal:has([data-page-margin]) {
+  max-width: calc(100vw - 30px);
+  /* The same margin above and below: seven fields fit a window 844px high. */
+  max-height: calc(100dvh - 30px);
+}
+
 /* Modal header */
 .sui-modal__header {
   display: flex;
@@ -75,6 +83,9 @@
 .sui-modal__title-group {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  /* The height of the ×, so a dialog without one has the same header. */
+  min-height: 32px;
   gap: 2px;
 }
 
@@ -103,6 +114,23 @@
   transition: all 0.2s ease;
 }
 
+/* The room around the × takes a finger too. The header's padding is wider. */
+@media (pointer: coarse) {
+  .sui-modal__close {
+    position: relative;
+    overflow: visible;
+  }
+  .sui-modal__close::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--sui-touch-target);
+    height: var(--sui-touch-target);
+    transform: translate(-50%, -50%);
+  }
+}
+
 .sui-modal__body {
   padding: var(--sui-dense-modal-body-pad, 20px);
   overflow-y: auto;
@@ -116,6 +144,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  /* Three or four answers do not fit one line of a 360px dialog. */
+  flex-wrap: wrap;
   gap: var(--sui-dense-modal-footer-gap, 12px);
   padding: var(--sui-dense-modal-pad, 16px 20px);
 }
@@ -133,4 +163,26 @@
   margin: 0 0 16px;
   color: var(--sui-text-secondary);
   font-size: 0.875rem;
+}
+
+/* Three or more answers. They stand on one line where the dialog is wide enough
+   (ConfirmationModal picks its width from their number). On a phone they fill
+   the lines they need: four are two by two, so no answer stands alone at one
+   side. The lines are 16px apart, so the 44px tap areas of two do not overlap. */
+.sui-confirmation-modal__answers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px var(--sui-dense-modal-footer-gap, 12px);
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .sui-confirmation-modal__answers > .sui-btn {
+    flex-grow: 1;
+  }
+  .sui-confirmation-modal__answers:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: stretch;
+  }
 }

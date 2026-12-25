@@ -19,6 +19,7 @@ import {
   createUniqueId,
   mergeProps,
 } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import { type SegmentSpec, type SvgBox, segmentRects } from "./geometry";
 import "./SvgMarks.css";
 
@@ -49,7 +50,7 @@ export const SegmentBar: Component<SegmentBarProps> = (raw) => {
           y={props.box.y}
           width={props.box.width}
           height={props.box.height}
-          rx={props.radius}
+          {...rectCorner(props.radius)}
         />
       </clipPath>
       <g clip-path={`url(#${clip})`}>
@@ -84,7 +85,7 @@ export const SegmentBar: Component<SegmentBarProps> = (raw) => {
         y={props.box.y - 1}
         width={props.box.width + 2}
         height={props.box.height + 2}
-        rx={props.radius + 1}
+        {...rectCorner(props.radius + 1)}
       />
     </g>
   );

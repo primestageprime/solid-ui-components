@@ -16,6 +16,12 @@ export interface NavLinkProps
   active?: boolean;
   color?: NavLinkColor;
   badge?: string | number;
+  /**
+   * A link the reader cannot follow now. It draws grayed, drops its `href`
+   * and ignores a click. It keeps its focus stop, so a tooltip around it
+   * (the reason it is off) still shows on keyboard focus.
+   */
+  disabled?: boolean;
 }
 
 export const NavLink: Component<NavLinkProps> = (props) => {
@@ -23,6 +29,10 @@ export const NavLink: Component<NavLinkProps> = (props) => {
     "active",
     "color",
     "badge",
+    "disabled",
+    "href",
+    "onClick",
+    "tabIndex",
     "class",
     "children",
   ]);
@@ -31,12 +41,20 @@ export const NavLink: Component<NavLinkProps> = (props) => {
     const classList = ["nav-link"];
     if (local.active) classList.push("nav-link--active");
     if (local.color) classList.push(`nav-link--${local.color}`);
+    if (local.disabled) classList.push("nav-link--disabled");
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };
 
   return (
-    <a class={classes()} {...others}>
+    <a
+      class={classes()}
+      {...others}
+      href={local.disabled ? undefined : local.href}
+      aria-disabled={local.disabled ? "true" : undefined}
+      tabIndex={local.disabled ? 0 : local.tabIndex}
+      onClick={local.disabled ? (e: MouseEvent) => e.preventDefault() : local.onClick}
+    >
       {local.children}
       {local.badge !== undefined && (
         <span class="nav-link__badge">{local.badge}</span>

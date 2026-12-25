@@ -2,7 +2,7 @@
 // TreeTable — Composite (Depth 2)
 // Tags: shows:table, shows:tree, does:expand, does:collapse, does:sort, data:tree, data:table, role:panel
 // No CSS. Composes BaseTable, IndentRail, ClusterRow, DisclosureButton,
-// ReservedDisclosureButton, Icon, SmallCheckbox and Tooltip.
+// ReservedDisclosureButton, Icon, ListAddButton, SmallCheckbox and Tooltip.
 //
 // A table whose parent rows expand to show the smaller rows they are made of.
 // The caller passes a tree (`data` + `childrenOf`); TreeTable flattens the
@@ -19,14 +19,19 @@
 // TreeTable sorts SIBLINGS inside each parent, so a child never leaves its
 // parent. Parents sort by their own `sortValue`, i.e. their aggregates.
 //
+// The tree column holds names, so it reads in the body font, not in BaseTable's
+// row-index style (`firstColumn="label"`).
+//
 // A11y: a plain table, with the disclosure on a real <button aria-expanded>.
 // Not role="treegrid" — nothing here provides its arrow-key contract (the
 // same reasoning as NestedList's list-not-tree note in COMPONENTS.md).
 // ============================================
-import { type JSX, Show, createMemo, createSignal } from "solid-js";
+import { type Accessor, type JSX, Show, createMemo, createSignal } from "solid-js";
+import { liveById } from "../../internal/liveById";
 import { DisclosureButton, ReservedDisclosureButton } from "../Button";
 import { SmallCheckbox } from "../Checkbox";
 import { Icon } from "../Icon";
+import { type ListAdd, ListAddButton } from "../ListHeader/ListHeader";
 import { Tooltip } from "../Tooltip";
 import { ClusterRow, IndentRail } from "../Layout";
 import { BaseTable } from "../Table/BaseTable";
@@ -38,6 +43,7 @@ import {
   getCellValue,
 } from "../Table/types";
 import { find, map } from "../../fn";
+import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import { type FlatTreeRow, flattenTree } from "./flattenTree";
 import {
   type CheckState,
@@ -101,6 +107,24 @@ export interface TreeTableProps<T extends TableRow>
   expanded: ReadonlySet<string>;
   /** Called with a parent's id when its chevron or its row is clicked. */
   onToggle: (id: string) => void;
+  /**
+   * Adds an add button at the far right of the header row. The first column's
+   * header is then the list's label ("Scenarios"), on the same line. The row
+   * stays when the list is empty. For a list of cards, use `ListHeader`.
+   */
+  add?: ListAdd;
+  /**
+   * Rows that can be picked up: `(row) => drag.source(row, row.name)`, with
+   * `drag` from `createDragTransfer`. Return `undefined` for a row that can't.
+   */
+  rowDrag?: (row: T) => DragSource | undefined;
+  /**
+   * Rows that take a drop: `(row) => drag.target({ takes, onDrop })`. While
+   * something is in the air, a row that refuses it fades, and the row under
+   * the pointer gets a line around it. Give the drop a button too, for the
+   * keyboard and a touch screen.
+   */
+  rowDrop?: (row: T) => DropTarget | undefined;
   /** Turns on the checkbox column. Omit for a table with no checkboxes. */
   selection?: TreeTableSelection;
   /**
@@ -130,6 +154,30 @@ const sortValueOf = <T,>(column: TableColumn<T>, row: T): unknown =>
       ? undefined
       : row[column.accessor];
 
+/** One row object for each id. A field tells its readers only when its own value
+ *  changes, so an opened row draws its chevron again and not its cells. */
+const liveFlatRow = <T,>(flat: Accessor<FlatTreeRow<T>>): FlatTreeRow<T> => {
+  const row = createMemo(() => flat().row);
+  const depth = createMemo(() => flat().depth);
+  const hasChildren = createMemo(() => flat().hasChildren);
+  const expanded = createMemo(() => flat().expanded);
+  return {
+    id: flat().id,
+    get row() {
+      return row();
+    },
+    get depth() {
+      return depth();
+    },
+    get hasChildren() {
+      return hasChildren();
+    },
+    get expanded() {
+      return expanded();
+    },
+  };
+};
+
 export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
   const shape: TreeShape<T> = {
     childrenOf: (row) => props.childrenOf(row),
@@ -154,19 +202,24 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
     };
   });
 
-  const rows = createMemo(() =>
-    flattenTree(props.data, {
-      ...shape,
-      expanded: props.expanded,
-      compare: compare(),
-    }),
+  // By id: a row that opens, or gets new data, keeps its <tr>, so the button
+  // with the keyboard keeps it.
+  const rows = liveById(
+    () =>
+      flattenTree(props.data, {
+        ...shape,
+        expanded: props.expanded,
+        compare: compare(),
+      }),
+    (flat) => flat.id,
+    liveFlatRow,
   );
 
   // Reads `props.selection` inside the reactive state, never a captured copy:
   // the caller hands a new selection object each time the set changes.
   const box = (
     leaves: () => readonly string[],
-    label: string,
+    label: () => string,
     leafId?: string,
   ): JSX.Element => {
     const selected = (): ReadonlySet<string> =>
@@ -181,7 +234,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
         : undefined;
     const checkbox = (
       <SmallCheckbox
-        aria-label={label}
+        aria-label={label()}
         checked={state() === "checked"}
         indeterminate={state() === "indeterminate"}
         disabled={allLocked(leaves(), locked())}
@@ -212,14 +265,14 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
     flat: FlatTreeRow<T>,
     content: JSX.Element,
   ): JSX.Element => {
-    const label = props.getRowLabel(flat.row);
+    const label = () => props.getRowLabel(flat.row);
     return (
       <IndentRail level={flat.depth + 1}>
         <ClusterRow>
           {flat.hasChildren ? (
             <DisclosureButton
               aria-expanded={flat.expanded}
-              aria-label={`${flat.expanded ? "Collapse" : "Expand"} ${label}`}
+              aria-label={`${flat.expanded ? "Collapse" : "Expand"} ${label()}`}
               onClick={(e) => {
                 // The row click toggles too; one click is one toggle.
                 e.stopPropagation();
@@ -240,7 +293,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
           {props.selection
             ? box(
                 () => leafIds(flat.row, shape),
-                `Select ${label}`,
+                () => `Select ${label()}`,
                 flat.hasChildren ? undefined : flat.id,
               )
             : null}
@@ -261,7 +314,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
           header:
             isTree && props.selection ? (
               <ClusterRow>
-                {box(() => leafIdsOf(props.data, shape), "Select all")}
+                {box(() => leafIdsOf(props.data, shape), () => "Select all")}
                 {column.header}
               </ClusterRow>
             ) : (
@@ -285,6 +338,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
     <BaseTable
       data={rows()}
       columns={columns()}
+      firstColumn="label"
       maxHeight={props.maxHeight}
       fill={props.fill}
       stickyHeader={props.stickyHeader}
@@ -295,6 +349,11 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
       fit={props.fit}
       flush={props.flush}
       emptyMessage={props.emptyMessage}
+      headerAction={
+        props.add ? <ListAddButton add={props.add} /> : undefined
+      }
+      rowDrag={(flat) => props.rowDrag?.(flat.row)}
+      rowDrop={(flat) => props.rowDrop?.(flat.row)}
       class={props.class}
       sort={sort()}
       onSortChange={setSort}

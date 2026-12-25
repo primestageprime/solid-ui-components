@@ -7,6 +7,7 @@
 //   node scripts/affected-tests.mjs --json         # machine-readable
 //   node scripts/affected-tests.mjs --base <ref>   # diff against <ref> instead
 //                                                  # of merge-base(HEAD, origin/main)
+//   node scripts/affected-tests.mjs --staging      # what a push to `staging` runs
 //
 // This is the single source of truth for scripts/gate.mjs --pre-push: the gate
 // imports `planTests` and runs exactly the files it returns, so what this
@@ -18,6 +19,11 @@
 //   2. If a changed file affects everything — vitest/vite config, package.json,
 //      the lockfile, any tsconfig*.json, src/styles/**, src/themes/**,
 //      src/test-setup.ts — the plan is the FULL suite.
+//      A push to `staging` is narrower: a change in src/styles/ or src/themes/
+//      runs that area's own tests, plus what 3 and 4 pick. The full suite runs
+//      on the release pull request after each push. Its base is the commit that
+//      `staging` has on the remote, not main, so work that is already on
+//      `staging` does not count as changed.
 //   3. Otherwise `vitest list --filesOnly --changed <base>` gives the test files
 //      whose import graph reaches a changed file (committed, staged, unstaged
 //      and untracked all count).
@@ -37,15 +43,29 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const defaultRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Changing any of these can change the outcome of any test.
-const FULL_RUN_PATTERNS = [
+const CONFIG_PATTERNS = [
   /^vitest\.config\.[cm]?[jt]s$/,
   /^vite\.config\.[cm]?[jt]s$/,
   /^package(-lock)?\.json$/,
   /^tsconfig[^/]*\.json$/,
-  /^src\/styles\//,
-  /^src\/themes\//,
   /^src\/test-setup\.[jt]s$/,
 ];
+// Areas that style everything. The staging tier runs only their own tests.
+const STYLE_AREAS = ["src/styles/", "src/themes/"];
+
+/** The first changed file that makes a tier run the full suite, or undefined. Pure. */
+export const fullRunTrigger = (changed, tier = "push") =>
+  changed.find(
+    (f) =>
+      CONFIG_PATTERNS.some((p) => p.test(f)) ||
+      (tier !== "staging" && STYLE_AREAS.some((a) => f.startsWith(a))),
+  );
+
+/** The tests that live in a style area with a changed file. Pure. */
+export const styleAreaTests = (changed, universe) => {
+  const areas = STYLE_AREAS.filter((a) => changed.some((f) => f.startsWith(a)));
+  return universe.filter((t) => areas.some((a) => t.startsWith(a)));
+};
 
 const SCRIPT_EXT = /\.(?:[cm]?[jt]sx?)$/;
 const isTestFile = (f) => /\.(?:test|spec)\.[jt]sx?$/.test(f);
@@ -80,8 +100,21 @@ export function mergeBase(root, ref = "origin/main") {
   return r.status === 0 ? r.stdout.trim() : null;
 }
 
+const isCommit = (root, sha) =>
+  Boolean(sha) && git(root, ["cat-file", "-e", `${sha}^{commit}`]).status === 0;
+
+/**
+ * What a staging push diffs against: the commit `staging` has on the remote (the
+ * hook gets it from git), else origin/staging, else the merge-base with main.
+ */
+export function stagingBase(root, remoteSha = null) {
+  if (isCommit(root, remoteSha)) return remoteSha;
+  const tracked = git(root, ["rev-parse", "--verify", "--quiet", "origin/staging"]);
+  return tracked.status === 0 ? tracked.stdout.trim() : mergeBase(root);
+}
+
 /** @returns {{mode:"full"|"affected", reason:string, base:string|null, changed:string[], files:string[], total:number}} */
-export function planTests({ root = defaultRoot, base: baseOverride } = {}) {
+export function planTests({ root = defaultRoot, base: baseOverride, tier = "push" } = {}) {
   const universe = vitestList(root, []) ?? [];
   const full = (reason, base, changed = []) => ({
     mode: "full", reason, base, changed, files: universe, total: universe.length,
@@ -92,7 +125,7 @@ export function planTests({ root = defaultRoot, base: baseOverride } = {}) {
   const changed = changedFiles(root, base);
   if (!changed) return full(`git diff against ${base} failed`, base);
 
-  const trigger = changed.find((f) => FULL_RUN_PATTERNS.some((p) => p.test(f)));
+  const trigger = fullRunTrigger(changed, tier);
   if (trigger) return full(`${trigger} affects every test`, base, changed);
 
   const fromGraph = vitestList(root, ["--changed", base]);
@@ -111,6 +144,7 @@ export function planTests({ root = defaultRoot, base: baseOverride } = {}) {
       }
     }
   }
+  for (const t of styleAreaTests(changed, universe)) picked.add(t);
   // A changed test file always runs (vitest's own rule, kept explicit).
   for (const f of changed) if (isTestFile(f) && universe.includes(f)) picked.add(f);
 
@@ -125,7 +159,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const argv = process.argv.slice(2);
   const bi = argv.indexOf("--base");
   const t0 = Date.now();
-  const plan = planTests({ base: bi !== -1 ? argv[bi + 1] : undefined });
+  const tier = argv.includes("--staging") ? "staging" : "push";
+  const given = bi !== -1 ? argv[bi + 1] : undefined;
+  const plan = planTests({
+    base: given ?? (tier === "staging" ? stagingBase(defaultRoot) : undefined),
+    tier,
+  });
   const ms = Date.now() - t0;
   if (argv.includes("--json")) {
     console.log(JSON.stringify({ ...plan, planMs: ms }, null, 2));

@@ -21,10 +21,15 @@
 //
 // Every region is optional except `identifier`; unused rows collapse. Selection
 // uses the standard accent affordance (3px left border + accent wash) baked
-// here so call sites never hand-roll it. `onRemove` is a hover-revealed ✕
-// overlay — it never occupies the status region.
-import { Show, type JSX } from "solid-js";
+// here so call sites never hand-roll it. `onRemove` adds a ✕ at the end of the
+// top row, right of the status. It is faint until the card is hovered
+// (internal/style/rowDelete.css).
+import { type JSX, Show, createMemo } from "solid-js";
+import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
+import { WholeDates } from "../../internal/WholeDates";
 import "./EntityCard.css";
+import "../../internal/style/dropTarget.css";
+import "../../internal/style/rowDelete.css";
 
 export interface EntityCardProps {
   /** Top-left — name / asset / abbreviated range. Required. */
@@ -40,13 +45,33 @@ export interface EntityCardProps {
   /** Bottom-right — optional terse count. */
   counts?: JSX.Element | string;
   selected?: boolean;
+  /** Fades the card while others are chosen and this one isn't. It stays
+   *  readable, it still takes a click, and it keeps its size. */
+  muted?: boolean;
+  /** The page points at this card, such as from its name on a chart. It gets a
+   *  stronger wash and full strength, also while `muted`, and keeps its size. */
+  lit?: boolean;
   onClick?: () => void;
-  /** Optional hover-revealed remove control (✕). */
+  /** Adds a remove control (✕), faint until the card is hovered. */
   onRemove?: () => void;
+  /** Lets the card be picked up: `drag.source(item, item.name)`, with `drag`
+   *  from `createDragTransfer`. Give the drop's action a button too. */
+  drag?: DragSource;
+  /** Lets the card take a drop: `drag.target({ takes, onDrop })`. While the
+   *  pointer carries something it takes, the card gets a line around it and
+   *  keeps its size. A card that refuses the load fades. */
+  drop?: DropTarget;
   class?: string;
 }
 
 export function EntityCard(props: EntityCardProps): JSX.Element {
+  // Held once: `drop={drag.target(…)}` makes a new target on each read, and a
+  // new target doesn't know that the pointer is over the old one.
+  const drop = createMemo(() => props.drop);
+  const timing = createMemo(() => {
+    const given = props.timing;
+    return typeof given === "string" ? <WholeDates text={given} /> : given;
+  });
   const hasBottom = () =>
     props.timing !== undefined ||
     props.progress !== undefined ||
@@ -65,13 +90,27 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
     // biome-ignore lint/a11y/noStaticElementInteractions: see above — the click handler ships together with role="button", tabIndex and an Enter/Space keydown handler; the div is interactive exactly when the handlers exist.
     // biome-ignore lint/a11y/useAriaPropsSupportedByRole: see above — `aria-pressed` is only ever emitted on the same condition that emits role="button", where it is a supported attribute.
     <div
-      class={`sui-entity-card${props.class ? ` ${props.class}` : ""}`}
-      classList={{ "sui-entity-card--selected": !!props.selected }}
+      class={`sui-entity-card sui-delete-row${props.class ? ` ${props.class}` : ""}`}
+      classList={{
+        "sui-entity-card--selected": !!props.selected,
+        "sui-entity-card--muted": !!props.muted,
+        "sui-entity-card--lit": !!props.lit,
+        "sui-entity-card--removable": !!props.onRemove,
+      }}
       role={props.onClick ? "button" : undefined}
       tabIndex={props.onClick ? 0 : undefined}
       aria-pressed={props.onClick ? !!props.selected : undefined}
+      draggable={props.drag ? true : undefined}
+      onDragStart={(e) => props.drag?.onDragStart(e)}
+      onDragEnd={(e) => props.drag?.onDragEnd(e)}
+      data-drop={drop()?.state()}
+      onDragOver={(e) => drop()?.onDragOver(e)}
+      onDragLeave={(e) => drop()?.onDragLeave(e)}
+      onDrop={(e) => drop()?.onDrop(e)}
       onClick={() => props.onClick?.()}
       onKeyDown={(e) => {
+        // A button inside the card keeps its own keys.
+        if (e.target !== e.currentTarget) return;
         if (props.onClick && (e.key === "Enter" || e.key === " ")) {
           e.preventDefault();
           props.onClick();
@@ -87,7 +126,7 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
       </Show>
       <Show when={hasBottom()}>
         <div class="sui-entity-card__bottom">
-          <div class="sui-entity-card__timing">{props.timing}</div>
+          <div class="sui-entity-card__timing">{timing()}</div>
           <div class="sui-entity-card__progress">{props.progress}</div>
           <div class="sui-entity-card__counts">{props.counts}</div>
         </div>
@@ -95,7 +134,7 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
       <Show when={props.onRemove}>
         <button
           type="button"
-          class="sui-entity-card__remove"
+          class="sui-entity-card__remove sui-delete-mark"
           title="Remove"
           aria-label="Remove"
           onClick={(e) => {

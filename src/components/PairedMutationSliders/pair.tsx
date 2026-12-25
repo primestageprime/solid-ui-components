@@ -13,7 +13,7 @@
 //   • the readouts         → `SteadyMonoValue`, `SteadyMonoMeta` /
 //                            `ReservedMonoMeta`
 //   • the footer slot      → `GlyphSlotGhostButton` / `ReservedGlyphSlotButton`
-//   • the two columns      → `FillStretchRow` over `TightCenteredColumn`
+//   • the two columns      → `FloorStretchRow` over `TightCenteredColumn`
 //
 // Lowercase filename ON PURPOSE, the same disposition as MutationSliders'
 // dial.tsx: `isEntryPath` in scripts/render-coverage.mjs matches any
@@ -41,7 +41,7 @@
 // would be the bug this whole component is a defence against: two dollars-per
 // -hour dials moving because somebody dragged an hours-per-week one.
 // ============================================
-import { type Component, type JSX, Index, Show } from "solid-js";
+import { type Component, type JSX, Index, Show, createSignal } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import {
   GlyphSlotGhostButton,
@@ -49,7 +49,7 @@ import {
   ReservedGlyphSlotButton,
 } from "../Button";
 import { Icon } from "../Icon";
-import { FillStretchRow, TightCenteredColumn } from "../Layout";
+import { FloorStretchRow, TightCenteredColumn } from "../Layout";
 import { MarkedSlider } from "../MarkedSlider";
 import {
   type DialGeometry,
@@ -126,12 +126,27 @@ export interface PairedDialProps {
 export const PairedDial: Component<PairedDialProps> = (props) => {
   const removed = (): boolean => isRemoved(props.entity);
 
+  /**
+   * THE DIALS FILL THEIR COLUMN (owner 2026-12-06), as payroll's do
+   * (MutationDial `fill`). With the fixed 180px floor, a short card shrank
+   * the row below its content, and the readouts drew over the summary line.
+   * A filling dial takes what the column leaves, down to 96px, and draws at
+   * its own measured height. Below that, the pair keeps the height of its
+   * content and the card around it scrolls.
+   */
+  const [measured, setMeasured] = createSignal<number | null>(null);
+  const height = (): number => measured() ?? props.height;
+  const measure = (h: number): void => {
+    if (h > 0) setMeasured(h);
+    props.onMeasure(h);
+  };
+
   /** One measure's geometry, on that measure's own scale. */
   const dial = (index: MeasureIndex): DialGeometry =>
     dialGeometry(
       props.axes[index].domain,
       measureEntity(props.entity, index),
-      props.height,
+      height(),
     );
 
   /** The required line under one dial: what this measure will be. */
@@ -205,10 +220,9 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
       >
         <NowrapLabel>{props.entity.label}</NowrapLabel>
       </PressableLabelButton>
-      {/* The pair. `FillStretchRow` is the same `sm`-gap (8px) fill chain the
-          ROW uses, which is why `PAIR_SLOT` is exactly two dial slots and not
-          a third constant that can drift out of step with it. */}
-      <FillStretchRow role="group" aria-label={props.entity.label}>
+      {/* The pair. `FloorStretchRow` has the `sm` gap (8px) of the ROW, which
+          is why `PAIR_SLOT` is exactly two dial slots and not a third constant that can drift out of step with it. */}
+      <FloorStretchRow role="group" aria-label={props.entity.label}>
         <Index each={MEASURE_INDICES}>
           {(index) => (
             <TightCenteredColumn>
@@ -225,7 +239,8 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
                 range={dial(index()).range}
                 value={props.entity.measures[index()].value}
                 prior={props.entity.measures[index()].prior}
-                height={props.height}
+                height={height()}
+                fill
                 snap={props.axes[index()].snap}
                 dragStep={props.axes[index()].dragStep}
                 keyStep={props.axes[index()].keyStep}
@@ -240,7 +255,7 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
                   dial(index()).delta,
                 )}
                 active={props.selected}
-                onMeasure={props.onMeasure}
+                onMeasure={measure}
                 onChange={(value) => props.onMove(index(), value)}
                 onChangeEnd={(value) => props.onCommit(index(), value)}
               />
@@ -261,7 +276,7 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
             </TightCenteredColumn>
           )}
         </Index>
-      </FillStretchRow>
+      </FloorStretchRow>
       {/* The consumer's own reading of the PAIR — `$15k` for 20 hours a week
           at $75 an hour. This component runs no arithmetic across the two
           measures and could not: their units are unrelated by construction, so

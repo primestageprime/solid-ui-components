@@ -56,6 +56,7 @@ import {
   YAxis,
   useChart,
 } from "../Chart";
+import { barSeriesColor } from "../Chart/seriesColor";
 import { SpreadRow, TightStack, createBox } from "../Layout";
 import { createHatchPattern } from "../SvgMarks";
 import { SteadyMonoMeta, TextSublabel } from "../Text";
@@ -156,8 +157,6 @@ const MissingPatternB = createHatchPattern({
 });
 
 const MISSING_COLOR = "var(--sui-danger)";
-const SERIES_TOKENS = 8;
-const seriesColor = (i: number): string => `var(--sui-series-${(i % SERIES_TOKENS) + 1})`;
 
 const STANDING_LABEL: Record<TargetBarStanding, string> = {
   above: "Over the projection",
@@ -212,9 +211,9 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
         <Index each={props.series}>
           {(_s, i) => (
             <>
-              <HatchedPattern id={paint("hatch", i)} color={seriesColor(i)} />
-              <TranslucentPattern id={paint("tint", i)} color={seriesColor(i)} />
-              <LighterPattern id={paint("light", i)} color={seriesColor(i)} />
+              <HatchedPattern id={paint("hatch", i)} color={barSeriesColor(i)} />
+              <TranslucentPattern id={paint("tint", i)} color={barSeriesColor(i)} />
+              <LighterPattern id={paint("light", i)} color={barSeriesColor(i)} />
             </>
           )}
         </Index>
@@ -232,7 +231,7 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
                 step={TARGET_BAR_STEP}
                 bandWidth={TARGET_BAR_BAND}
                 segments={(b) => [
-                  { value: b.invoiced, fill: seriesColor(i), key: "invoiced" },
+                  { value: b.invoiced, fill: barSeriesColor(i), key: "invoiced" },
                   { value: b.confirmed, fill: `url(#${paint("tint", i)})`, key: "confirmed" },
                   { value: b.planned, fill: `url(#${paint("light", i)})`, key: "planned" },
                   { value: b.missing, fill: `url(#${missA})`, key: "missing" },
@@ -257,7 +256,7 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
                 data={outlineOf(s().bars, offsetOf(i))}
                 x={(p) => p.x}
                 y={(p) => p.y}
-                stroke={seriesColor(i)}
+                stroke={barSeriesColor(i)}
                 strokeWidth={1.5}
               />
               <ValueHandle<TargetBar>
@@ -265,7 +264,7 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
                 x={(b) => b.period + offsetOf(i)}
                 width={TARGET_BAR_STEP * TARGET_BAR_BAND}
                 value={(b) => b.projected}
-                color={() => seriesColor(i)}
+                color={() => barSeriesColor(i)}
                 label={(b) => `${s().label}, ${props.periodLabel(b.period)}: projected`}
                 step={() => s().step}
                 onDragStart={() => setFrozen(liveAxis())}

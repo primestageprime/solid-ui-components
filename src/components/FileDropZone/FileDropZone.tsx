@@ -28,7 +28,8 @@ import {
 import { Icon } from "../Icon/Icon";
 import { MutedBody, DangerSublabel } from "../Text/variants";
 import { TightStack, ClusterRow } from "../Layout/variants";
-import { pipe, map, filter, join, length } from "../../fn";
+import { pipe, map, join } from "../../fn";
+import { isAccepted } from "../../internal/acceptedFile";
 import "./FileDropZone.css";
 
 export interface FileDropZoneProps
@@ -77,15 +78,9 @@ export const FileDropZone: Component<FileDropZoneProps> = (rawProps) => {
     return `${names} only — drop a ${join(" or ", local.accept)} file`;
   };
 
-  const accepted = (file: File): boolean => {
-    const name = file.name.toLowerCase();
-    const matches = (ext: string): boolean => name.endsWith(ext);
-    return length(filter(matches, local.accept)) > 0;
-  };
-
   const take = (file: File | undefined | null) => {
     if (local.disabled || !file) return;
-    if (!accepted(file)) {
+    if (!isAccepted(local.accept, file)) {
       setNotice(rejectNotice());
       clearTimeout(noticeTimer);
       noticeTimer = setTimeout(() => setNotice(null), NOTICE_MS);

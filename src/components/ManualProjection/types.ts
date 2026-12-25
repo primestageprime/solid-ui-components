@@ -66,12 +66,26 @@ export interface ManualPaneRow {
 	readonly tone?: Tone;
 }
 
+/** One guess of a suggestion's amount, e.g. "Latest" $7,000. */
+export interface ManualSuggestionOption {
+	readonly key: string;
+	readonly label: string;
+	/** Money-formatted, e.g. "$7,000". */
+	readonly amount: string;
+}
+
 /** A new config the consumer suggests. */
 export interface ManualSuggestion {
 	readonly key: string;
 	readonly title: string;
 	readonly amount: string;
 	readonly sub: string;
+	/** The amount guesses, drawn as chips under the amount. Absent or empty: no chips. */
+	readonly options?: readonly ManualSuggestionOption[];
+	/** The key of the picked option; that chip is drawn pressed. */
+	readonly picked?: string;
+	/** Why the card guesses this amount, drawn as a muted line. */
+	readonly reason?: string;
 }
 
 /** A config of the open group. */

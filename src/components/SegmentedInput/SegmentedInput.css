@@ -47,10 +47,9 @@
 
 .sui-segmented__segment--selected,
 .sui-segmented__segment--selected:hover {
-  background: var(--sui-accent, #3b82f6);
-  border-color: var(--sui-accent, #3b82f6);
+  background: var(--sui-accent-fill, var(--sui-accent, #3b82f6));
+  border-color: var(--sui-accent-fill, var(--sui-accent, #3b82f6));
   color: var(--sui-bg-deep, #0d0d1a);
-  font-weight: 600;
 }
 
 /* ============================================

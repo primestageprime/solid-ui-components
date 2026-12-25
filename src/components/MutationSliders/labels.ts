@@ -13,7 +13,7 @@
 // ============================================
 
 /**
- * The three words the dial says on the consumer's behalf.
+ * The words the dial says on the consumer's behalf.
  *
  * Every field is optional and falls back to a neutral default. A consumer
  * whose entities are people supplies "Terminate"/"Reinstate"/"new hire"; one
@@ -36,6 +36,11 @@ export interface MutationSliderLabels {
    * `was <prior>` would otherwise go. Default `"New"`.
    */
   readonly new?: string;
+  /**
+   * The hover title on the start marker, before the starting amount:
+   * `Started at $72K`. Default `"Started at"`.
+   */
+  readonly started?: string;
 }
 
 /** Every field present — what the component actually reads. */
@@ -52,6 +57,7 @@ export const DEFAULT_LABELS: ResolvedLabels = {
   remove: "Remove",
   restore: "Restore",
   new: "New",
+  started: "Started at",
 };
 
 /** Fill the gaps in a caller's partial `labels` from the defaults. */

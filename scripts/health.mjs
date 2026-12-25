@@ -43,6 +43,8 @@ import {
 import { run as runShowcaseCoverage } from "./showcase-coverage.mjs";
 import { run as runRenderCoverage } from "./render-coverage.mjs";
 import { run as runDocCoverage } from "./doc-coverage.mjs";
+import { run as runAdherence } from "./adherence.mjs";
+import { readChangelogWithFragments } from "./changelog-fragments.mjs";
 import { run as runPropRubric } from "./prop-rubric.mjs";
 import { buildExportSurface } from "./export-surface.mjs";
 import { buildCatalog, loadTagVocabulary } from "./catalog.mjs";
@@ -228,7 +230,7 @@ const catalogRecords = buildCatalog({
   surface: exportSurface,
   readSrc: (file) => readFileSync(join(root, file), "utf8"),
   componentsMd: readFileSync(join(root, "COMPONENTS.md"), "utf8"),
-  changelogSrc: readFileSync(join(root, "CHANGELOG.md"), "utf8"),
+  changelogSrc: readChangelogWithFragments(root),
   mainTsxSrc: readFileSync(join(root, "dev/main.tsx"), "utf8"),
 });
 const catalogSummaryGaps = catalogRecords
@@ -328,6 +330,33 @@ const showcaseRubricHits = showcaseRubric.violations.map(
 // which is how override props and hand-rolled geometry come back. Expected 0.
 const { missing: componentsWithoutShowcase } = runShowcaseCoverage();
 
+// The composition axiom, ratcheted (the owner's call, 2026-12-02 —
+// docs/adr/0013-the-high-adherence-rules-are-ratcheted.md). These are the two
+// HIGH rules of scripts/adherence.mjs: a Composite rendering a raw HTML element
+// instead of a Primitive, and a Composite owning a CSS file. The report has
+// computed them since 2026-09-17 and gated nothing, because githooks/post-commit
+// discards its exit code — so SUI's two most-stated rules could not fail a build
+// while a missing catalog regeneration could.
+//
+// It is a SECOND walk of src/ and a second export-surface collection: adherence
+// takes its own `publicNames`, so it cannot reuse `exportSurface` above. Measured
+// cost is about 1s on a 6s run, which is the price of the two rules being
+// enforceable at all.
+//
+// NOT a drive-to-zero. docs/adr/0008 is the standing warning, and 82 items
+// across 368 components looks far more like a task list than it is.
+const adherence = runAdherence(root);
+const highOf = (rule) =>
+  adherence.items
+    .filter((i) => i.severity === "high" && i.rule === rule)
+    .map((i) => {
+      // Lead with a repo-relative path where the finding has one, so the
+      // regression printer can promote an offender in a file this diff touched
+      // (it matches with `offender.startsWith(changedFile)`).
+      const path = i.detail.find((d) => d.startsWith("src/"));
+      return `${path ?? `src/components/${i.folder}`} — ${i.title}`;
+    });
+
 // ONE source of truth: metric name → offending-item list. `hits` spreads in
 // wholesale (every collector pushes to a named key); the rubric and coverage
 // sources merge alongside. Counts derive from it by iteration — adding a
@@ -345,6 +374,8 @@ const detail = {
   catalogSummaryGaps,
   untaggedComponents,
   unknownTags: unknownTagsUnique,
+  compositesWithIntrinsicHtml: highOf("intrinsic"),
+  compositesWithOwnCss: highOf("css"),
 };
 
 const metrics = mapValues(length, detail);

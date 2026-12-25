@@ -67,6 +67,14 @@ export interface ChartTooltipProps<T> {
    * the pointer merely crosses the chart.
    */
   openDelay?: number;
+  /**
+   * The datum to describe, when the CALLER chooses it: a scatter picks by
+   * distance in x and y, and a keyboard steps from mark to mark. `null` shows
+   * nothing. The hovered x and `openDelay` then have no effect, and with `y`
+   * the box sits beside its mark, centred on it, and stays inside the chart's
+   * own box. Omitted, the tooltip finds the datum nearest the hovered x.
+   */
+  active?: T | null;
 }
 
 const nearest = <T,>(
@@ -141,10 +149,15 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
   // not. Zero until measured, which places the first frame at the preferred
   // spot — exactly where a zero-width tooltip belongs.
   const [tipWidth, setTipWidth] = createSignal(0);
+  // Rendered height, for the caller-chosen datum's clamp only.
+  const [tipHeight, setTipHeight] = createSignal(0);
 
   // `p` is null only when `data` is empty — `nearest` has no distance cutoff,
   // so any non-empty series always yields a point however far the cursor is.
   const point = createMemo(() => {
+    const active = props.active;
+    if (active !== undefined)
+      return active === null ? null : { p: active as T | null, hx: props.x(active) };
     const hx = ctx.hoverX();
     if (hx == null || !open()) return null;
     const p = nearest(props.data, props.x, hx);
@@ -156,7 +169,10 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
     <Show when={point()}>
       {(pt) => {
         let el: HTMLDivElement | undefined;
-        const measure = () => setTipWidth(el?.offsetWidth ?? 0);
+        const measure = () => {
+          setTipWidth(el?.offsetWidth ?? 0);
+          setTipHeight(el?.offsetHeight ?? 0);
+        };
         onMount(() => {
           measure();
           // Content can change without the anchor point changing (a consumer
@@ -197,6 +213,12 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
           const baseTop = t().offsetY + ctx.margin().top * t().scale;
           const p = pt().p;
           if (!props.y || p == null) return baseTop + offset().y;
+          if (props.active !== undefined) {
+            const centred =
+              baseTop + ctx.yScale()(props.y(p)) * t().scale - tipHeight() / 2;
+            const lowest = t().offsetY + ctx.height() * t().scale - tipHeight();
+            return Math.max(t().offsetY, Math.min(lowest, centred));
+          }
           // Anchor near the hovered point, then clamp to keep the tooltip inside
           // the plot region — never into the annotation lane (above plot) nor
           // below the x-axis baseline.

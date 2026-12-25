@@ -42,9 +42,9 @@ describe("itemRuns — which dials are one item", () => {
 describe("itemLayout — pages by whole items, never splitting one", () => {
   it("prints which dials each width shows", () => {
     const runs = itemRuns(ITEMS);
-    const slot = GUTTERED_DIAL_SLOT; // 112
+    const slot = GUTTERED_DIAL_SLOT; // 152
     const cases: readonly [string, number, number][] = [
-      ["everything fits (6×112)", 672, 0],
+      ["everything fits (6×152)", 6 * slot, 0],
       ["room for 3 dials, from 0", 3 * slot + 2 * 48, 0],
       ["room for 3 dials, from P2", 3 * slot + 2 * 48, 1],
       ["room for 3 dials, from P3", 3 * slot + 2 * 48, 2],

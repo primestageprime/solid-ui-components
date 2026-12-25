@@ -1,0 +1,78 @@
+/* ============================================
+   A pane and its rail on a phone: FillPaneRailGrid in a ProportionalStack.
+   ============================================
+   Wide:   [ pane (charts) | rail 292px ]     Below 600px:   [ pane ]
+           [ the stack's other items    ]                    [ rail ]
+                                                             [ the other items ]
+
+   A 292px rail leaves a chart about 50px of a phone. So below 600px the rail
+   goes under the pane. Three stacked cards do not fit one screen, so the stack
+   no longer shares out the height: each item states its own and the page
+   scrolls. The two charts of a split StackedChartFrame are both as wide as the
+   pane, so they keep one time scale.
+
+   `!important` stands only where the wide layout is an inline style (tracks and
+   weights are data). At 600px and wider this file has no rule. */
+@media (max-width: 599.98px) {
+  .proportional-item:has(> .sui-pane-rail) {
+    --sui-phone-pane-height: 320px;
+    /* The rail: a gauge card with a metric above it and one below. */
+    --sui-phone-rail-height: 420px;
+    min-height: calc(var(--sui-phone-pane-height) + 8px + var(--sui-phone-rail-height));
+  }
+  /* Two charts, one above the other: 336px and 296px. */
+  .proportional-item:has(> .sui-pane-rail [data-stacked-split]) {
+    --sui-phone-pane-height: 640px;
+  }
+  .proportional-item > .sui-pane-rail {
+    /* biome-ignore lint/complexity/noImportantStyles: the wide tracks are an inline style. */
+    grid-template-columns: minmax(0, 1fr) !important;
+    /* biome-ignore lint/complexity/noImportantStyles: the wide tracks are an inline style. */
+    grid-template-rows: var(--sui-phone-pane-height) var(--sui-phone-rail-height) !important;
+  }
+  .sui-pane-rail [data-stacked-split] > [data-stacked-card]:not([data-stacked-minimized]) {
+    /* biome-ignore lint/complexity/noImportantStyles: a card's weight is an inline style. */
+    min-height: 296px !important;
+  }
+
+  /* The stack is as tall as its items. */
+  .proportional-stack--column:has(> .proportional-item > .sui-pane-rail) {
+    height: auto;
+    flex: none;
+  }
+  /* What is under the rail fills its item and scrolls in it, so the item needs a
+     height: most of a screen, so that a scroll shows it whole. */
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item {
+    height: max(420px, 100dvh - 260px);
+    min-height: max(420px, 100dvh - 260px);
+  }
+
+  /* A TabTray under the rail: its bar stays at the bottom of the screen while the
+     page scrolls. A sticky box stays inside its parent, so the item and the tray
+     column step out of the layout (`display: contents`), and the bar's parent is
+     then the whole stack. At the end of the page the bar stands under its card. */
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item:has(> [data-tab-tray-placement="bottom"]),
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item > [data-tab-tray-placement="bottom"] {
+    display: contents;
+  }
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item > [data-tab-tray-placement="bottom"] > [role="tabpanel"] {
+    height: max(420px, 100dvh - 260px);
+    /* biome-ignore lint/complexity/noImportantStyles: the tray's flex is an inline style. */
+    flex: none !important;
+  }
+  .proportional-item:has(> .sui-pane-rail) ~ .proportional-item > [data-tab-tray-placement="bottom"] > [role="tablist"] {
+    position: sticky;
+    /* The scroller counts its own padding, so -16px is the edge of the screen. */
+    bottom: -16px;
+    z-index: 3;
+    /* The stack's 8px gap goes (and the bar's 1px top line), so the open tab hangs from its card. The sides and
+       the bottom cover AppMain's padding (16px 20px), and the bottom keeps the
+       phone's safe area. */
+    margin: -9px -20px -16px;
+    max-width: none;
+    /* biome-ignore lint/complexity/noImportantStyles: the bar's padding is an inline style. */
+    padding: 0 28px max(16px, env(safe-area-inset-bottom)) !important;
+    /* biome-ignore lint/complexity/noImportantStyles: the bar's ground is an inline style. */
+    background: var(--sui-bg-primary) !important;
+  }
+}

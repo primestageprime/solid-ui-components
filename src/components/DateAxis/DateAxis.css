@@ -34,7 +34,7 @@
     var(--sui-bg-elevated, rgba(0, 0, 0, 0.7)) 78%,
     transparent
   );
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   font-family: var(--sui-font-family, inherit);
   white-space: nowrap;
 }
@@ -78,7 +78,7 @@
 
 .sui-date-axis::-webkit-scrollbar-thumb {
   background: var(--sui-border);
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
 }
 
 /* Track — single flex row; min-width keeps cells from collapsing when the
@@ -184,8 +184,10 @@
 }
 
 /* ── Selected cell (linked-view position) ─────────────────────────── */
-/* Distinct from `today`: a solid accent underline bar + brighter label,
-   marking where a linked view (e.g. a graph) is currently scrubbed to. */
+/* Distinct from `today`: a solid accent underline bar, a wash and an accent
+   label, marking where a linked view (e.g. a graph) is currently scrubbed to.
+   The label keeps its resting weight, as NavTabs does: a bolder one is wider,
+   and the cell is as wide as its label, so the days after it would move. */
 .sui-date-axis__cell--selected {
   background: color-mix(in srgb, var(--sui-accent, #00a8cc) 22%, transparent);
 }
@@ -202,7 +204,6 @@
 
 .sui-date-axis__cell--selected .sui-date-axis__label {
   color: var(--sui-accent, #00a8cc);
-  font-weight: 600;
 }
 
 /* ── Clickable cells ──────────────────────────────────────────────── */

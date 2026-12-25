@@ -17,6 +17,9 @@ import {
   ARROW_GAP,
   ARROW_HALF,
   ARROW_LENGTH,
+  PRIOR_ARROW_HALF,
+  PRIOR_ARROW_LENGTH,
+  reachOf,
   type Domain,
   type Entity,
   TRACK_BOTTOM,
@@ -29,6 +32,7 @@ import {
   arrowPath,
   bandFor,
   MIN_DIAL_HEIGHT,
+  MIN_FILL_DIAL_HEIGHT,
   deltaLabelOf,
   deltaOf,
   dialHeightFor,
@@ -265,18 +269,24 @@ describe("arrowPath", () => {
     expect(Math.abs(apexX("future") - TRACK_X)).toBe(nearest("future"));
   });
 
-  it("is the SAME shape on both sides, mirrored — so the eye pairs them", () => {
-    const mirror = map(
-      ([x, y]) => [TRACK_X * 2 - x, y] as [number, number],
-      pointsOf(arrowPath(DOMAIN, 100_000, "future")),
-    );
-    expect(mirror).toEqual(pointsOf(arrowPath(DOMAIN, 100_000, "prior")));
+  it("points both arrows at the track from opposite sides, the value one larger", () => {
+    // The mockup: a solid ◁ (the value) right of the track, an outline ▷
+    // (the prior) left of it, both apexes on the track.
+    const future = pointsOf(arrowPath(DOMAIN, 100_000, "future"));
+    const prior = pointsOf(arrowPath(DOMAIN, 100_000, "prior"));
+    expect(future[0][0]).toBe(TRACK_X + ARROW_GAP);
+    expect(prior[0][0]).toBe(TRACK_X - ARROW_GAP);
+    expect(Math.min(...map(([x]) => x, future))).toBe(TRACK_X + ARROW_GAP);
+    expect(Math.max(...map(([x]) => x, prior))).toBe(TRACK_X - ARROW_GAP);
+    expect(future[1][0] - future[0][0]).toBe(ARROW_LENGTH);
+    expect(prior[0][0] - prior[1][0]).toBe(PRIOR_ARROW_LENGTH);
+    expect(ARROW_LENGTH).toBeGreaterThan(PRIOR_ARROW_LENGTH);
   });
 
-  it("sits at the same height when prior and future are equal", () => {
-    const at = (side: "prior" | "future") =>
-      map(([, y]) => y, pointsOf(arrowPath(DOMAIN, 80_000, side)));
-    expect(at("prior")).toEqual(at("future"));
+  it("puts both apexes at the same height when prior and future are equal", () => {
+    const apex = (side: "prior" | "future") =>
+      pointsOf(arrowPath(DOMAIN, 80_000, side))[0][1];
+    expect(apex("prior")).toBe(apex("future"));
   });
 
   it("stays inside the canvas at either end of the domain", () => {
@@ -293,9 +303,9 @@ describe("arrowPath", () => {
 });
 
 describe("dialGeometry", () => {
-  it("clamps BOTH amounts onto the role's band before placing them", () => {
-    // Elaina's fixture value sits ON her ceiling; push it past and the dial
-    // must draw at the ceiling and report the clamped figure, not the raw one.
+  it("draws an amount past its range where it IS, and flags it off range", () => {
+    // The range bounds a drag, not the drawing (owner, 2026-12-01): a figure
+    // typed past the ceiling sits above the box, in the warning colour.
     const over = dialGeometry(DOMAIN, {
       id: "over",
       label: "Over",
@@ -303,24 +313,38 @@ describe("dialGeometry", () => {
       value: 150_000,
       range: [55_000, 80_000],
     });
-    expect(over.clampedOld).toBe(80_000);
-    expect(over.clampedValue).toBe(80_000);
-    expect(over.valueY).toBe(yFor(DOMAIN, 80_000));
-    // Clamped to the same place, so there is no change to colour.
-    expect(over.changeTone).toBe("none");
-    expect(over.changeLine).toBeNull();
+    expect(over.clampedOld).toBe(120_000);
+    expect(over.clampedValue).toBe(150_000);
+    expect(over.valueY).toBe(yFor(DOMAIN, 150_000));
+    expect(over.offRange).toBe(true);
+    expect(over.changeTone).toBe("raise");
   });
 
-  it("clamps a value below the band up to the floor", () => {
+  it("pulls an amount onto the shared DOMAIN, never past the track", () => {
     const under = dialGeometry(DOMAIN, {
       id: "under",
       label: "Under",
       old: 58_000,
-      value: 10_000,
+      value: -10_000,
       range: [55_000, 80_000],
     });
-    expect(under.clampedValue).toBe(55_000);
+    expect(under.clampedValue).toBe(DOMAIN[0]);
+    expect(under.offRange).toBe(true);
     expect(under.changeTone).toBe("cut");
+  });
+
+  it("is on range anywhere inside the box, edges included", () => {
+    const at = (value: number) =>
+      dialGeometry(DOMAIN, {
+        id: "a",
+        label: "A",
+        old: 60_000,
+        value,
+        range: [55_000, 80_000],
+      }).offRange;
+    expect(at(55_000)).toBe(false);
+    expect(at(80_000)).toBe(false);
+    expect(at(80_001)).toBe(true);
   });
 
   it("keeps the raw amounts beside the clamped ones, so nothing is lost", () => {
@@ -562,9 +586,10 @@ describe("a new hire — no prior amount at all", () => {
     expect(dial.changeLine).toBeNull();
   });
 
-  it("still clamps its future amount onto the band", () => {
+  it("draws its future amount where it is, off range when past the box", () => {
     const dial = dialGeometry(DOMAIN, { ...HIRE, value: 99_000 });
-    expect(dial.clampedValue).toBe(60_000);
+    expect(dial.clampedValue).toBe(99_000);
+    expect(dial.offRange).toBe(true);
   });
 
   it("is not the same thing as an unchanged entity", () => {
@@ -576,7 +601,11 @@ describe("a new hire — no prior amount at all", () => {
       range: [40_000, 60_000],
     });
     expect(still.isNew).toBe(false);
-    expect(still.priorArrow).toBeTruthy();
+    // Unmoved: one arrow, the value's. The prior shows once it moves.
+    expect(still.priorArrow).toBeNull();
+    expect(
+      dialGeometry(DOMAIN, { ...still, value: 50_000 }).priorArrow,
+    ).toBeTruthy();
   });
 
   it("survives being removed as well — an arrival that never landed", () => {
@@ -713,8 +742,8 @@ describe("filling the container's height", () => {
   });
 
   it("lengthens the TRACK with the height", () => {
-    expect(trackBottomOf(260)).toBe(248);
-    expect(trackBottomOf(600)).toBe(588);
+    expect(trackBottomOf(260)).toBe(251);
+    expect(trackBottomOf(600)).toBe(591);
     // The inset at each end is fixed, so the track grows by the whole gain.
     expect(trackBottomOf(600) - trackBottomOf(260)).toBe(340);
   });
@@ -742,7 +771,7 @@ describe("filling the container's height", () => {
       return Math.max(...ys) - Math.min(...ys);
     };
     expect(heightOf(600)).toBe(heightOf(260));
-    expect(heightOf(600)).toBe(ARROW_HALF * 2);
+    expect(heightOf(600)).toBe(PRIOR_ARROW_HALF * 2);
   });
 
   it("draws the end caps at the ends, whatever the height", () => {
@@ -845,6 +874,13 @@ describe("the CSS mirrors the canvas", () => {
     expect(dialHeightFor(50)).toBe(cssFloor);
   });
 
+  it("floors a FILLING slider at the same height in the CSS and here", () => {
+    const fillFloor = Number(
+      /--sui-marked-slider-fill-min-height:\s*(\d+)px/.exec(css)?.[1],
+    );
+    expect(fillFloor).toBe(MIN_FILL_DIAL_HEIGHT);
+  });
+
   // THE TOP OF THE FILL CHAIN now belongs to a LAYOUT VARIANT, because the row
   // that claims the parent's height is a Composite and a Composite owns no
   // CSS. `FillStretchRow` is where the two declarations live, and this reads
@@ -909,5 +945,29 @@ describe("the CSS mirrors the canvas", () => {
     // accent-only ruling. The arrows stay as the non-hue cue beside it.
     expect(css).toContain("--sui-success");
     expect(css).toContain("--sui-danger");
+  });
+});
+
+describe("reachOf — how far a drag may go", () => {
+  const range = [55_000, 80_000] as const;
+
+  it("is the range while the value is inside it", () => {
+    expect(reachOf(DOMAIN, range, 60_000)).toEqual(range);
+    expect(reachOf(DOMAIN, range, 80_000)).toEqual(range);
+  });
+
+  it("is the whole domain while the value is outside it (typed there)", () => {
+    expect(reachOf(DOMAIN, range, 90_000)).toEqual(DOMAIN);
+    expect(reachOf(DOMAIN, range, 10_000)).toEqual(DOMAIN);
+  });
+
+  it("is the range again once a drag brings the value back in", () => {
+    // A pure function of where the value stands: no mode to leave.
+    const back = 79_000;
+    expect(reachOf(DOMAIN, range, back)).toEqual(range);
+  });
+
+  it("treats nothing there yet as inside", () => {
+    expect(reachOf(DOMAIN, range, null)).toEqual(range);
   });
 });

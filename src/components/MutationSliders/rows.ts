@@ -25,7 +25,7 @@ import { filter, find, map } from "../../fn";
 import {
   type Domain,
   type Entity,
-  VIEW_WIDTH,
+  DIAL_COLUMN_WIDTH,
   clampToRange,
 } from "../MarkedSlider/geometry";
 
@@ -35,8 +35,8 @@ import {
 
 /** The gap the row puts between dials — `ClusterRow`'s `sm` step, in px. */
 export const ROW_GAP = 8;
-/** What one dial costs the row: its own canvas plus the gap after it. */
-export const DIAL_SLOT = VIEW_WIDTH + ROW_GAP;
+/** What one dial costs the row: its column plus the gap after it. */
+export const DIAL_SLOT = DIAL_COLUMN_WIDTH + ROW_GAP;
 /**
  * The WIDER gap of the `"beside"` readout — `GutteredFillStretchRow`'s `xl`
  * step — whose change figure runs right of each bar into the gap (Peter,
@@ -55,7 +55,7 @@ export const GUTTER_GAP = 24;
  */
 export const CARD_OVERHEAD = 2 * 16 + 2 + (GUTTER_GAP - ROW_GAP);
 /** What one dial costs a guttered row. */
-export const GUTTERED_DIAL_SLOT = VIEW_WIDTH + GUTTER_GAP;
+export const GUTTERED_DIAL_SLOT = DIAL_COLUMN_WIDTH + GUTTER_GAP;
 /** What one chevron button costs, including its gap. */
 export const ARROW_SLOT = 32;
 /** What the `+` costs, including its gap. */

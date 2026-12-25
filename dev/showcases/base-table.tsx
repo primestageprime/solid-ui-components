@@ -3,6 +3,8 @@ import { BaseTable } from "../../src/components/Table";
 import {
   CompactTable,
   CompactLabelTable,
+  DenseLabelTable,
+  StripedLabelTable,
   StripedTable,
   StickyTable,
   DataTable,
@@ -382,6 +384,14 @@ export const BaseTableShowcase: Component = () => {
               <div class="text-meta">
                 CompactLabelTable — CompactTable whose first column is a name, so it keeps the body font
               </div>
+            </div>
+            <div>
+              <DenseLabelTable data={sampleData} columns={columns} />
+              <div class="text-meta">DenseLabelTable — DenseTable whose first column is a name</div>
+            </div>
+            <div>
+              <StripedLabelTable data={sampleData} columns={columns} />
+              <div class="text-meta">StripedLabelTable — StripedTable whose first column is a name</div>
             </div>
             <div>
               <StripedTable data={sampleData} columns={columns} />

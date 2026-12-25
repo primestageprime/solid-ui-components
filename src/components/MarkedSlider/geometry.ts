@@ -36,11 +36,13 @@
 //     on `TRACK_TOP` — the same two numbers this file maps the domain onto.
 //     MarkedSlider.css declares that inset, and geometry.test.ts pins the
 //     two together rather than trusting a comment.
-//   • THE RANGE IS THE CLAMP. Both amounts are pulled onto the allowed range
-//     before they are placed, and the clamped figures are what the dial draws
-//     AND what it announces. The raw figures are carried through beside them
-//     so nothing is silently lost — a value outside its band is usually a fact
-//     about the data, not a rounding error, and the caller may want to say so.
+//   • THE RANGE BOUNDS A DRAG, NOT THE DRAWING (owner, 2026-12-01, after the
+//     payroll role-card mockup of 2026-11-30). Both amounts are drawn where
+//     they ARE, pulled only onto the shared domain, so a figure typed outside
+//     its range shows outside the shaded box. What the range bounds is a
+//     DRAG: `reachOf` is the range while the value sits inside it, and the
+//     whole domain while it sits outside, so a value already off range moves
+//     freely until it comes back in and is then held there again.
 //   • The range itself is clamped into the domain, so an entity whose ceiling is
 //     off the top of the shared scale draws a box that stops at the top rather
 //     than one that runs off the dial.
@@ -123,15 +125,15 @@ export interface DialGeometry {
   /** The prior amount as the caller gave it, or `null` for a new entity. */
   readonly old: number | null;
   /**
-   * The prior amount, pulled onto the range, or `null` for a new entity. This is
-   * what is drawn and said.
+   * The prior amount, pulled onto the domain, or `null` for a new entity. This
+   * is what is drawn and said.
    */
   readonly clampedOld: number | null;
   /** Whether this entity had no prior amount at all. */
   readonly isNew: boolean;
   /** The future amount as the caller gave it, or `null` when removed. */
   readonly value: number | null;
-  /** The future amount, pulled onto the range, or `null` when removed. */
+  /** The future amount, pulled onto the domain, or `null` when removed. */
   readonly clampedValue: number | null;
   readonly removed: boolean;
   /** y of the PRIOR arrow, or `null` for a new entity. A removal still has one. */
@@ -147,10 +149,15 @@ export interface DialGeometry {
   /** y of the delta label — the change line's midpoint. `null` with no delta. */
   readonly deltaY: number | null;
   readonly changeTone: ChangeTone;
-  /** `d` for the muted prior arrowhead, or `null` for a new entity. */
+  /**
+   * `d` for the muted prior arrowhead, or `null` for a new entity and for one
+   * whose value has not moved off it.
+   */
   readonly priorArrow: string | null;
   /** `d` for the accent future arrowhead, or `null` when removed. */
   readonly futureArrow: string | null;
+  /** Whether the value lies outside the allowed range (typed there). */
+  readonly offRange: boolean;
 }
 
 // ── the canvas ───────────────────────────────────────────────────────────────
@@ -164,6 +171,14 @@ export interface DialGeometry {
  * track PLUS its label, which is what the reader's eye takes in as one unit.
  */
 export const VIEW_WIDTH = 88;
+/**
+ * The COLUMN a dial stands in: its canvas plus room either side, wide enough
+ * for a name of about 88px with an icon after it and for the count stepper
+ * and readouts under the dial (the payroll role-card mockup, 2026-11-30). The
+ * canvas centres in it, so each side keeps `(DIAL_COLUMN_WIDTH − VIEW_WIDTH)
+ * / 2` px of margin that a label running past the canvas may use.
+ */
+export const DIAL_COLUMN_WIDTH = 128;
 /**
  * Tall, and deliberately so. It was 160 when the domain was ten integer
  * levels; a wide scale puts several ranges on one track and Peter's note of
@@ -194,9 +209,11 @@ export const TRACK_X = VIEW_WIDTH / 2;
 /**
  * The track's inset at BOTH ends. It is the room an arrowhead needs beside the
  * domain's own extremes, so an amount sitting on `max` still draws its arrow
- * inside the canvas.
+ * inside the canvas. 9px: the value arrow's half-height (`ARROW_HALF`), so an
+ * arrow on `max` just fits (the approved payroll prototype, owner 2026-12-02,
+ * changed it from 12px).
  */
-export const TRACK_TOP = 12;
+export const TRACK_TOP = 9;
 export const TRACK_BOTTOM = VIEW_HEIGHT - TRACK_TOP;
 
 /**
@@ -212,6 +229,14 @@ export const TRACK_BOTTOM = VIEW_HEIGHT - TRACK_TOP;
  */
 export const MIN_DIAL_HEIGHT = 180;
 
+/**
+ * The floor of a FILLING dial (MarkedSlider `fill`, the approved payroll
+ * prototype, owner 2026-12-02): the dial takes the height its column leaves,
+ * and never less than this. `--sui-marked-slider-fill-min-height` in
+ * MarkedSlider.css mirrors it; geometry.test.ts pins the pair.
+ */
+export const MIN_FILL_DIAL_HEIGHT = 96;
+
 /** The bottom of the track on a dial of `height` px. */
 export const trackBottomOf = (height: number): number => height - TRACK_TOP;
 
@@ -221,27 +246,41 @@ export const trackBottomOf = (height: number): number => height - TRACK_TOP;
  * `0` means nothing was measured — no ResizeObserver, or not yet — and that
  * falls back to the fixed `VIEW_HEIGHT` the dial had before it could fill.
  * Unknown is not short, exactly as unknown is not narrow in `rowLayout`.
+ * `floor` is the least height drawn: `MIN_DIAL_HEIGHT` by default, and
+ * `MIN_FILL_DIAL_HEIGHT` for a filling dial.
  */
-export const dialHeightFor = (measured: number): number => {
+export const dialHeightFor = (
+  measured: number,
+  floor: number = MIN_DIAL_HEIGHT,
+): number => {
   if (!Number.isFinite(measured) || measured <= 0) return VIEW_HEIGHT;
-  return Math.max(Math.round(measured), MIN_DIAL_HEIGHT);
+  return Math.max(Math.round(measured), floor);
 };
 
-/** Half-width of the short caps that mark the shared domain's two ends. */
-export const CAP_HALF = 6;
-/** Half-width of the shaded allowed range — the widest mark on the dial. */
-export const BAND_HALF = 5;
+/** Half-width of the ticks that mark the shared domain's two ends. */
+export const CAP_HALF = 11;
+/** Half-width of the shaded allowed range (16px wide, as the mockup draws it). */
+export const BAND_HALF = 8;
+/** Corner radius of the shaded allowed range. */
+export const BAND_RADIUS = 3;
 /**
  * Half-width of the coloured change line. Wider than the track line it covers,
  * narrower than the range box it sits inside, so the three read as three marks.
  */
 export const CHANGE_HALF = 3;
 /** How far an arrow's apex stops short of the centre line. */
-export const ARROW_GAP = 4;
-/** How far back from its apex an arrow runs. */
-export const ARROW_LENGTH = 7;
-/** Half-height of an arrowhead's base. */
-export const ARROW_HALF = 5;
+export const ARROW_GAP = 1;
+/**
+ * How far back from its apex the VALUE arrow runs: the solid ◁ on the right
+ * of the track, the one a reader grabs, so it is the larger of the two.
+ */
+export const ARROW_LENGTH = 22;
+/** Half-height of the value arrow's base. */
+export const ARROW_HALF = 9;
+/** How far back from its apex the PRIOR arrow runs: the outline ▷ on the left. */
+export const PRIOR_ARROW_LENGTH = 18;
+/** Half-height of the prior arrow's base. */
+export const PRIOR_ARROW_HALF = 8;
 
 /**
  * Where the signed delta label starts, just clear of the future arrowhead's
@@ -256,16 +295,42 @@ export const DELTA_X = TRACK_X + ARROW_GAP + ARROW_LENGTH + 5;
  * previous column's right half leaves. A row drawing it drops the delta label
  * beside the change line, so the two never meet across the gap.
  */
-export const PRIOR_LABEL_X = TRACK_X - ARROW_GAP - ARROW_LENGTH - 5;
+export const PRIOR_LABEL_X = TRACK_X - ARROW_GAP - PRIOR_ARROW_LENGTH - 5;
+
+/**
+ * Half the width of the DASHED prior line (`priorLine`, owner 2026-12-02): a
+ * 22px dash across the track at the prior value, wider than the range box so
+ * it reads over it.
+ */
+export const PRIOR_LINE_HALF = 11;
+
+/**
+ * Where the signed delta ENDS when it sits LEFT of the track, level with the
+ * value (`priorLine`): just clear of the range box. Right-anchored, it runs
+ * left past the canvas edge like the prior label.
+ */
+export const DELTA_LEFT_X = TRACK_X - BAND_HALF - 3;
+
+/** `d` for the dashed prior line: one horizontal dash across the track. */
+export const priorLinePath = (y: number): string =>
+  `M ${TRACK_X - PRIOR_LINE_HALF} ${y} L ${TRACK_X + PRIOR_LINE_HALF} ${y}`;
 
 /** A REAL minus sign (U+2212), not a hyphen — this is a number, not a dash. */
 export const MINUS = "\u2212";
 
 /** `d` for the track: one vertical line with a short cap at each end. */
-export const trackPath = (height: number = VIEW_HEIGHT): string => {
+export const trackPath = (height: number = VIEW_HEIGHT): string =>
+  `M ${TRACK_X} ${TRACK_TOP} L ${TRACK_X} ${trackBottomOf(height)}`;
+
+/**
+ * `d` for the two end ticks: a short bar across the track at each end of the
+ * shared domain. Their own path, apart from the track, because they are drawn
+ * a shade darker: they mark where the SCALE stops, which the eye needs to
+ * find, while the track itself is only the line the marks sit on.
+ */
+export const ticksPath = (height: number = VIEW_HEIGHT): string => {
   const bottom = trackBottomOf(height);
   return [
-    `M ${TRACK_X} ${TRACK_TOP} L ${TRACK_X} ${bottom}`,
     `M ${TRACK_X - CAP_HALF} ${TRACK_TOP} L ${TRACK_X + CAP_HALF} ${TRACK_TOP}`,
     `M ${TRACK_X - CAP_HALF} ${bottom} L ${TRACK_X + CAP_HALF} ${bottom}`,
   ].join(" ");
@@ -334,6 +399,27 @@ export const rangeOf = (domain: Domain, entity: Entity): Domain => {
 /** Pull an amount onto the entity's allowed range. */
 export const clampToRange = (range: Domain, value: number): number =>
   clamp(value, range[0], range[1]);
+
+/** Whether an amount lies outside the allowed range. */
+export const isOffRange = (range: Domain, value: number): boolean =>
+  value < range[0] || value > range[1];
+
+/**
+ * How far a DRAG or an arrow key may take a value that stands at `current`:
+ * the allowed range while it is inside it, the whole domain while it is not.
+ *
+ * A pure function of where the value is, so there is no "outside mode" to
+ * enter or leave: a figure TYPED past the range drags freely, and the moment a
+ * drag brings it back inside, the next move is held by the range again (the
+ * payroll role-card mockup, 2026-11-30). `null` — nothing there yet — is
+ * inside.
+ */
+export const reachOf = (
+  domain: Domain,
+  range: Domain,
+  current: number | null,
+): Domain =>
+  current !== null && isOffRange(range, current) ? domain : range;
 
 /**
  * Round a value onto a grid of `snap`. A non-positive or non-finite `snap`
@@ -418,12 +504,14 @@ export const arrowPath = (
 ): string => {
   const y = yFor(domain, value, height);
   const direction = side === "prior" ? -1 : 1;
+  const length = side === "prior" ? PRIOR_ARROW_LENGTH : ARROW_LENGTH;
+  const half = side === "prior" ? PRIOR_ARROW_HALF : ARROW_HALF;
   const apexX = TRACK_X + direction * ARROW_GAP;
-  const baseX = apexX + direction * ARROW_LENGTH;
+  const baseX = apexX + direction * length;
   return [
     `M ${apexX} ${y}`,
-    `L ${baseX} ${y - ARROW_HALF}`,
-    `L ${baseX} ${y + ARROW_HALF}`,
+    `L ${baseX} ${y - half}`,
+    `L ${baseX} ${y + half}`,
     "Z",
   ].join(" ");
 };
@@ -536,10 +624,11 @@ export const dialGeometry = (
   height: number = VIEW_HEIGHT,
 ): DialGeometry => {
   const range = rangeOf(domain, entity);
-  const clampedOld =
-    entity.old === null ? null : clampToRange(range, entity.old);
+  // Pulled onto the DOMAIN, not the range: a figure outside its range is
+  // drawn outside the box (see "THE RANGE BOUNDS A DRAG" above).
+  const clampedOld = entity.old === null ? null : clampToRange(domain, entity.old);
   const clampedValue =
-    entity.value === null ? null : clampToRange(range, entity.value);
+    entity.value === null ? null : clampToRange(domain, entity.value);
   const line = changeLineFor(domain, clampedOld, clampedValue, height);
   const delta = deltaOf(clampedOld, clampedValue);
   return {
@@ -559,10 +648,14 @@ export const dialGeometry = (
     delta,
     deltaY: line === null ? null : line.y + line.height / 2,
     changeTone: toneOf(clampedOld, clampedValue),
+    // The prior arrow marks where a value STARTED, so it is drawn only once
+    // the value has moved off it (or the entity was removed). An unmoved dial
+    // shows the one arrow (the payroll role-card mockup, 2026-11-30).
     priorArrow:
-      clampedOld === null
+      clampedOld === null || clampedOld === clampedValue
         ? null
         : arrowPath(domain, clampedOld, "prior", height),
+    offRange: clampedValue !== null && isOffRange(range, clampedValue),
     futureArrow:
       clampedValue === null
         ? null

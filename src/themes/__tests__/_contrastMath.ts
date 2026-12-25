@@ -62,8 +62,14 @@ export function parseColor(
   // var(--name) or var(--name, fallback)
   const varMatch = v.match(/^var\((--[\w-]+)(?:\s*,\s*(.+))?\)$/);
   if (varMatch) {
-    return parseColor(tokens[varMatch[1]] ?? varMatch[2], tokens, depth + 1);
+    // A token declared `initial` is the guaranteed-invalid value: CSS then
+    // takes the fallback (the treatment contract's "keep your own value").
+    const declared = tokens[varMatch[1]];
+    const value = declared === undefined || declared.trim() === "initial" ? varMatch[2] : declared;
+    return parseColor(value, tokens, depth + 1);
   }
+
+  if (v.toLowerCase() === "transparent") return [0, 0, 0, 0];
 
   // #rrggbb
   let m = v.match(/^#([0-9a-f]{6})$/i);

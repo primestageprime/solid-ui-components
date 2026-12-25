@@ -12,9 +12,13 @@
 // that container and can never cover a sibling region above it.
 //
 // Controlled: open state is managed externally via `open` + `onClose`.
+//
+// `fill`: the sheet opens to its full height (60% of the container) and the
+// body is a flex column that does not scroll, so one child fills it and
+// owns its scroll: two lists side by side, each scrolling on its own.
 // ============================================
 import { type Component, type JSX, Show } from "solid-js";
-import { focusOnOpen } from "../../hooks/initialFocus";
+import { type InitialFocus, focusOnOpen } from "../../hooks/initialFocus";
 import "./BottomSheet.css";
 
 export interface BottomSheetProps {
@@ -26,6 +30,18 @@ export interface BottomSheetProps {
   children?: JSX.Element;
   /** Accessible label for the sheet dialog region. */
   label?: string;
+  /**
+   * What gets focus on open. `"field"` (default): the body's first field,
+   * as in every SUI form. `"container"`: the sheet body itself, for a picker
+   * on a phone, where a focused field opens the keyboard over the list.
+   */
+  initialFocus?: InitialFocus;
+  /**
+   * The sheet opens to its full height and the body does not scroll: its one
+   * child fills it (a `FillColumn` or `PaneRow`) and scrolls its own parts.
+   * Default false: the sheet fits its content and the body scrolls.
+   */
+  fill?: boolean;
 }
 
 /** True when the click landed directly on the scrim (not a child). */
@@ -34,7 +50,7 @@ const isDirectScrimClick = (e: MouseEvent): boolean =>
 
 export const BottomSheet: Component<BottomSheetProps> = (props) => {
   const sheetClass = () =>
-    props.open ? "sui-bottom-sheet sui-bottom-sheet--open" : "sui-bottom-sheet";
+    `sui-bottom-sheet${props.open ? " sui-bottom-sheet--open" : ""}${props.fill ? " sui-bottom-sheet--fill" : ""}`;
 
   const handleScrimClick = (e: MouseEvent) => {
     if (isDirectScrimClick(e)) {
@@ -68,9 +84,10 @@ export const BottomSheet: Component<BottomSheetProps> = (props) => {
 
         {/* Sheet body — scrollable if content overflows */}
         <Show when={props.open}>
-          {/* On open, focus goes to the body's first field, and back to the
-              opener on close (hooks/initialFocus). */}
-          <div class="sui-bottom-sheet__body" ref={focusOnOpen}>
+          {/* On open, focus goes to the body's first field (or the body,
+              with initialFocus="container"), and back to the opener on
+              close (hooks/initialFocus). */}
+          <div class="sui-bottom-sheet__body" ref={(el) => focusOnOpen(el, props.initialFocus)}>
             {props.children}
           </div>
         </Show>

@@ -54,6 +54,7 @@ import {
   Show,
   type Component,
   createEffect,
+  on,
   createMemo,
   createSignal,
   createUniqueId,
@@ -61,6 +62,7 @@ import {
   onCleanup,
   onMount,
 } from "solid-js";
+import { rectCorner } from "../../internal/style/corner";
 import {
   DAY_MS,
   DRAG_THRESHOLD_PX,
@@ -69,6 +71,7 @@ import {
   Y_LABEL_GAP,
   Y_TICK_LENGTH,
   type Flag,
+  type Rail,
   type Level,
   type Mutation,
   type TimeValue,
@@ -83,14 +86,22 @@ import {
   type PickStrategy,
   hoverAt,
   isoDayOf,
+  levelsAt,
+  timeAtX,
+  xScaleFor,
   levelsRailGeometry,
   monthLabelOf,
   mutationNumbers,
   timeOf,
 } from "./geometry";
 import { placeTooltipX } from "../Chart/tooltipPlacement";
-import type { PlotLock } from "../Chart/plotLock";
-import { find, join, map, sortBy } from "../../fn";
+import { hoverDayOf, type PlotLock, standsApart } from "../Chart/plotLock";
+import { LABEL_GUTTER_GAP } from "../Chart/labelPlacement";
+import { measureLabelWidth } from "../ScrubChart/helpers";
+import { nearestLineAt } from "../CashflowScrubChart/lineAt";
+import { railLabelYs } from "./railLabels";
+import { legendMarkerAt, type LegendMarker } from "../Legend/markers";
+import { filter, find, flatMap, join, map, sortBy } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import "./LevelsTimeline.css";
 
@@ -127,6 +138,10 @@ export interface LevelsTimelineProps {
    * Read once at mount. Omitted, the axis is the dated one and nothing moves.
    */
   plotLock?: PlotLock;
+  /** Draw the x-axis tick labels in the accent at weight 700 — a page shows
+   *  that a control (its horizon buttons) drives this axis. The y axis never
+   *  changes. No motion. Default false. */
+  highlightXAxis?: boolean;
   /** Which mutation is lit. Its flag and rule take the accent; the rest mute. */
   selectedMutationId?: string;
   /** Provided => the flags become buttons. Omitted => the chart is a readout. */
@@ -159,6 +174,17 @@ export interface LevelsTimelineProps {
    */
   onMoveMutationEnd?: () => void;
   /**
+   * The level the PAGE emphasises (its legend item under the pointer), by
+   * `Level.id`: that rail keeps full strength and the others step back.
+   * null or absent: the chart's own hover decides.
+   */
+  emphasis?: string | null;
+  /**
+   * The level the reader points at on THIS chart (its rail, or its label in
+   * the right gutter), or null: what a page legend lights up.
+   */
+  onEmphasis?: (id: string | null) => void;
+  /**
    * Formatter for a level's value in the hover readout. The chart never
    * invents a format — without this the raw number is shown, which is honest
    * but rarely what a consumer wants.
@@ -184,7 +210,74 @@ export interface LevelsTimelineProps {
    * strategies existed. @deprecated as a default: pass a pick strategy.
    */
   pickAt?: PickStrategy;
+  /**
+   * How the rails are coloured. `"accent"` (default): the whole chart in one
+   * colour, told apart by height (Peter, 2026-09-16: a colour per PAY LEVEL
+   * reads as a judgement). `"series"`: each level takes the categorical
+   * series colour of its place in `levels` (`levelColorAt`), for a chart
+   * whose levels are IDENTITIES (a role, a person) rather than ranks, keyed
+   * by `levelKeyItems` in the frame's head (Adlai's Scenarios prototype,
+   * 2026-12-18). Presentational: curried.
+   */
+  railColors?: LevelsRailColors;
+  /**
+   * Name each flag by its day ("Jan 27") on a pill instead of its number.
+   * Presentational: curried. The tooltip, the announcement and the order are
+   * unchanged.
+   */
+  formatFlag?: (at: number) => string;
+  /**
+   * Today: a dotted rule through the plot with `todayLabel` at its foot, when
+   * it falls inside the domain. Data.
+   */
+  today?: TimeValue;
+  /** The word under the today rule. Default "Today". Curried. */
+  todayLabel?: string;
 }
+
+/** How a levels chart colours its rails. */
+export type LevelsRailColors = "accent" | "series";
+
+/** The series colour of the level at `index` in `levels` (cycles past 8). */
+export const levelColorAt = (index: number): string =>
+  `var(--sui-series-${(index % 8) + 1})`;
+
+/**
+ * A key for a `railColors: "series"` chart: one Legend item per named level,
+ * in the chart's own colour, with a point marker per place so the key reads
+ * without colour too. Built from the same index as the rails, so the key and
+ * the chart cannot drift apart.
+ */
+export const levelKeyItems = (
+  levels: readonly Level[],
+): readonly { label: string; color: string; marker: LegendMarker }[] =>
+  map(
+    (level: Level, index: number) => ({
+      label: level.label,
+      color: levelColorAt(index),
+      marker: legendMarkerAt(index),
+    }),
+    colouredLevels(levels),
+  );
+
+/** The levels that take a colour of their own, in order: every level that
+ *  borrows none (`colorOf`) and has a name. Their place is their colour. */
+const colouredLevels = (levels: readonly Level[]): readonly Level[] =>
+  filter((level: Level) => level.colorOf === undefined && level.label !== "", levels);
+
+/** Each level's series colour, by id: its own place, or the place of the
+ *  level it borrows from. A level with neither keeps the accent. */
+export const levelColors = (levels: readonly Level[]): ReadonlyMap<string, string> => {
+  const own = new Map(
+    map((level: Level, index: number) => [level.id, levelColorAt(index)] as const, colouredLevels(levels)),
+  );
+  return new Map(
+    flatMap((level: Level) => {
+      const color = own.get(level.colorOf ?? level.id);
+      return color === undefined ? [] : [[level.id, color] as const];
+    }, levels),
+  );
+};
 
 const EMPTY_TRANSFERS: readonly Transfer[] = [];
 
@@ -295,7 +388,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     measureHost();
     const stop = observeSize(host, (measured) => {
       if (measured.width > 0 && measured.height > 0) {
-        setBox(measured);
+        // Not `measured`: it is in whole pixels. A viewBox larger than the box
+        // by a part of a pixel shrinks the drawing, and each day moves.
+        measureHost();
         return;
       }
       // Not laid out yet. Look again once this frame's layout has settled
@@ -307,6 +402,18 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
 
   const lockMember = props.plotLock?.join();
   if (lockMember) onCleanup(() => lockMember.leave());
+  // RAIL LABELS (owner, 2026-12-18). On a lock made with `{ labels: "shared" }`
+  // each rail is named at its right end, in the gutter the lock shares with
+  // the chart above, while the lock's mode is "right"; in "legend" mode the
+  // page names them in the chart's head instead. With no shared lock the
+  // chart names nothing, as before: a level is told apart by where it sits.
+  const sharedLabels = (): boolean => props.plotLock?.sharesLabels === true;
+  const railLabelsShown = (): boolean =>
+    sharedLabels() && props.plotLock?.labelMode() === "right";
+  const wantedGutter = createMemo((): number => {
+    const widest = Math.max(0, ...map((l: Level) => (l.label === "" ? 0 : measureLabelWidth(l.label)), props.levels));
+    return widest === 0 ? 0 : widest + LABEL_GUTTER_GAP;
+  });
   const geometry = createMemo(() =>
     levelsRailGeometry({
       levels: props.levels,
@@ -318,6 +425,8 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
       // The axis labels and the hover readout share one formatter, so the
       // gutter is sized in the same units the reader is shown.
       formatValue: props.formatValue,
+      formatFlag: props.formatFlag,
+      today: props.today,
       // The lock answers once any member (this one included) has reported.
       locked: (() => {
         const insets = lockMember?.insets();
@@ -339,6 +448,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
         natural,
         origin: host?.getBoundingClientRect().left ?? 0,
         width: measured.width,
+        ...(sharedLabels() ? { gutter: wantedGutter() } : {}),
+        // Opening full screen resizes the chart, so this re-reports then.
+        apart: standsApart(host),
       });
     });
   const frame = () => geometry().frame;
@@ -625,10 +737,36 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
    * instead of leaving the pre-click counts on screen until it moves.
    */
   const [hoverX, setHoverX] = createSignal<number | undefined>();
+  // SHARED HOVER (owner, 2026-12-16): publish the DAY under the pointer (not
+  // the picked month, so the other charts follow the pointer), and read out
+  // at the day another chart on the lock hovers when this one has no pointer.
+  const hoverMember = props.plotLock?.joinHover();
+  if (hoverMember) {
+    onCleanup(() => hoverMember.leave());
+    createEffect(() => {
+      const x = hoverX();
+      hoverMember.publish(
+        x === undefined
+          ? undefined
+          : hoverDayOf(timeAtX(props.domain, x, frame())),
+      );
+    });
+  }
+  const echoHover = (): Hover | undefined => {
+    const at = hoverMember?.echo();
+    if (at === undefined) return undefined;
+    if (at < timeOf(props.domain[0]) || at > timeOf(props.domain[1]))
+      return undefined;
+    return {
+      at,
+      x: xScaleFor(props.domain, frame())(at),
+      rows: levelsAt(props.levels, at),
+    };
+  };
   const hover = createMemo((): Hover | undefined => {
     const x = hoverX();
     return x === undefined
-      ? undefined
+      ? echoHover()
       : hoverAt(props.levels, props.domain, x, frame(), props.pickAt);
   });
   const [panelWidth, setPanelWidth] = createSignal(PANEL_MIN_WIDTH);
@@ -645,7 +783,56 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     const x = pointerX(event);
     if (x === undefined) return;
     setHoverX(x);
+    setHoverY(pointerY(event));
   };
+
+  // ── emphasis: a rail under the pointer, or the page's legend item ────────
+  const [hoverY, setHoverY] = createSignal<number | undefined>();
+  const [labelHover, setLabelHover] = createSignal<string | null>(null);
+  const pointerY = (event: PointerEvent): number | undefined => {
+    const svg = (event.currentTarget as SVGGraphicsElement).ownerSVGElement;
+    const rect = svg?.getBoundingClientRect();
+    if (rect === undefined || rect.height === 0) return undefined;
+    return ((event.clientY - rect.top) / rect.height) * frame().viewHeight;
+  };
+  /** The rail the pointer is on: the nearest drawn at the hovered x. */
+  const railHover = createMemo((): string | null => {
+    const y = hoverY();
+    const h = hover();
+    if (y === undefined || hoverX() === undefined || h === undefined) return null;
+    const held = new Set(map((row: { readonly levelId: string; readonly count: number }) => (row.count > 0 ? row.levelId : ""), h.rows));
+    const rails = filter((r: Rail) => held.has(r.id), geometry().rails);
+    return nearestLineAt(map((r: Rail) => ({ id: r.id, y: r.y }), rails), y);
+  });
+  const pointedAt = (): string | null => labelHover() ?? railHover();
+  createEffect(on(pointedAt, (id) => props.onEmphasis?.(id), { defer: true }));
+  const emphasised = (): string | null => props.emphasis ?? pointedAt();
+  /** Each level's colour under `railColors: "series"`; empty = the accent. */
+  const colorOf = createMemo((): ReadonlyMap<string, string> =>
+    props.railColors === "series" ? levelColors(props.levels) : new Map(),
+  );
+  /** A rail's or a flow's own colour (a flow takes its destination's, else its source's). */
+  const inkOf = (id: string | undefined): { color: string } | undefined => {
+    const color = id === undefined ? undefined : colorOf().get(id);
+    return color === undefined ? undefined : { color };
+  };
+  const railClass = (id: string): string => {
+    const e = emphasised();
+    return e === null
+      ? "sui-levels-timeline__rail-group"
+      : e === id
+        ? "sui-levels-timeline__rail-group sui-levels-timeline__rail-group--highlighted"
+        : "sui-levels-timeline__rail-group sui-levels-timeline__rail-group--muted";
+  };
+  /** Each named rail's label y, spread so no two overlap. */
+  const labelYs = createMemo(() =>
+    railLabelYs(
+      map((r: Rail) => ({ id: r.id, y: r.y }), filter((r: Rail) => r.label !== "" && r.runs.length > 0, geometry().rails)),
+      12 * (frame().viewWidth / Math.max(1, box()?.width ?? frame().viewWidth)),
+      frame().plotTop,
+      frame().plotBottom,
+    ),
+  );
 
   const onPlotClick = (event: MouseEvent): void => {
     if (props.onPick === undefined) return;
@@ -780,6 +967,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     <div
       ref={host}
       class="sui-levels-timeline"
+      data-flag-shape={props.formatFlag === undefined ? undefined : "pill"}
       data-selected-mutation={props.selectedMutationId}
       data-dragging-mutation={draggingId()}
     >
@@ -793,6 +981,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
       <svg
         class="sui-levels-timeline__canvas"
         viewBox={`0 0 ${frame().viewWidth} ${frame().viewHeight}`}
+        // The viewBox is the box's own size. A resize of less than a pixel is not
+        // observed, and it must not shrink the drawing.
+        preserveAspectRatio={box() === undefined ? undefined : "none"}
         aria-label={SVG_TITLE}
       >
         <desc>{description()}</desc>
@@ -880,6 +1071,11 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 <Show when={tick().showLabel}>
                   <text
                     class="sui-levels-timeline__tick-label"
+                    classList={{
+                      "sui-levels-timeline__tick-label--highlight":
+                        props.highlightXAxis === true,
+                    }}
+                    data-highlight={props.highlightXAxis ? "" : undefined}
                     x={tick().labelX}
                     y={tick().labelY}
                     text-anchor={tick().labelAnchor}
@@ -905,6 +1101,28 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
               />
             )}
           </Index>
+
+          {/* TODAY: a dotted rule through the plot, its word at the foot. */}
+          <Show when={geometry().todayX}>
+            {(x) => (
+              <g class="sui-levels-timeline__today" data-today="">
+                <line
+                  class="sui-levels-timeline__today-rule"
+                  x1={x()}
+                  x2={x()}
+                  y1={frame().plotTop}
+                  y2={frame().plotBottom}
+                />
+                <text
+                  class="sui-levels-timeline__today-label"
+                  x={x() + 3}
+                  y={frame().plotBottom - 3}
+                >
+                  {props.todayLabel ?? "Today"}
+                </text>
+              </g>
+            )}
+          </Show>
 
           {/* The flags' rules, under everything: a rule locates a change, it
               does not compete with one. A flag whose box was nudged clear of
@@ -939,6 +1157,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
             {(flow) => (
               <path
                 class={flowClass(flow())}
+                style={inkOf(flow().toId ?? flow().fromId)}
                 d={flow().path}
                 fill={
                   isOpen(flow()) ? `url(#${gradientId(flow())})` : undefined
@@ -949,13 +1168,35 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
 
           <Index each={geometry().rails}>
             {(rail) => (
-              <g class="sui-levels-timeline__rail-group">
+              <g class={railClass(rail().id)} style={inkOf(rail().id)} data-level={rail().id}>
                 <Index each={rail().runs}>
                   {(run) => <path class={RAIL_CLASS} d={run().path} />}
                 </Index>
               </g>
             )}
           </Index>
+
+          {/* The rails' names, at their right ends in the shared gutter. */}
+          <Show when={railLabelsShown()}>
+            <Index each={geometry().rails}>
+              {(rail) => (
+                <Show when={labelYs().get(rail().id)}>
+                  {(y) => (
+                    <text
+                      class={`sui-levels-timeline__rail-label ${railClass(rail().id).replace(/rail-group/g, "rail-label")}`}
+                      x={frame().plotRight + LABEL_GUTTER_GAP * (frame().viewWidth / Math.max(1, box()?.width ?? frame().viewWidth))}
+                      y={y()}
+                      dominant-baseline="central"
+                      onPointerEnter={() => setLabelHover(rail().id)}
+                      onPointerLeave={() => setLabelHover(null)}
+                    >
+                      {rail().label}
+                    </text>
+                  )}
+                </Show>
+              )}
+            </Index>
+          </Show>
         </g>
 
         {/* The hover surface. It covers the PLOT only, so it can never
@@ -975,7 +1216,10 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
           width={frame().plotRight - frame().plotLeft}
           height={frame().plotBottom - frame().plotTop}
           onPointerMove={onPlotMove}
-          onPointerLeave={() => setHoverX(undefined)}
+          onPointerLeave={() => {
+            setHoverX(undefined);
+            setHoverY(undefined);
+          }}
           onClick={onPlotClick}
         />
 
@@ -1004,7 +1248,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                     y={0}
                     width={panelWidth()}
                     height={panelHeight(at().rows.length)}
-                    rx="3"
+                    {...rectCorner(3)}
                   />
                   <text
                     class="sui-levels-timeline__panel-date"
@@ -1082,7 +1326,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 y={flag().boxY}
                 width={flag().boxWidth}
                 height={flag().boxHeight}
-                rx="3"
+                {...(props.formatFlag === undefined ? rectCorner(3) : { rx: flag().boxHeight / 2 })}
               />
               <text
                 class="sui-levels-timeline__flag-label"
@@ -1112,7 +1356,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 y={0}
                 width={tipWidth()}
                 height={panelHeight(flag().details.length)}
-                rx="3"
+                {...rectCorner(3)}
               />
               <text
                 class="sui-levels-timeline__panel-date"
@@ -1157,7 +1401,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
  */
 export type LevelsTimelineOverrides = Pick<
   LevelsTimelineProps,
-  "formatValue" | "pickAt"
+  "formatValue" | "pickAt" | "railColors" | "formatFlag" | "todayLabel"
 >;
 
 /** What a curried variant's call site still supplies: data and callbacks. */

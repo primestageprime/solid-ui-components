@@ -44,6 +44,7 @@ import { SectionTitle, TextTitle } from "../../src/components/Text";
 import { SpacedStack, TightStack, createBox } from "../../src/components/Layout";
 import { filter, map, sortBy } from "../../src/fn";
 import { DatedEvents } from "./levels-timeline/dated-events";
+import { MonthLabels } from "./levels-timeline/month-labels";
 
 /**
  * The curried variant this showcase draws with. `formatValue` is the one
@@ -517,6 +518,10 @@ export const LevelsTimelineShowcase: Component = () => (
 
       <CardSurface>
         <DatedEvents />
+      </CardSurface>
+
+      <CardSurface>
+        <MonthLabels />
       </CardSurface>
 
       <CardSurface>

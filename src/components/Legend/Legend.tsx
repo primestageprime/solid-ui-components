@@ -3,7 +3,7 @@
 // ============================================
 // Legend — Atomic (Depth 1)
 // Tags: shows:legend, shows:text, does:view, does:toggle, data:list, role:inline
-// Owns CSS (Legend.css), no component imports.
+// Owns CSS (Legend.css). Its named marks paint with the SVG mark HatchPattern.
 //
 // A row (or column) of color-swatch + label pairs. Data-driven: the caller
 // supplies any { color, label } list and we render it. Use to explain which
@@ -25,6 +25,8 @@ import {
 } from "solid-js";
 import "./Legend.css";
 import { pipe, filter, join } from "../../fn";
+import { type LegendMark, LegendMarkSwatch } from "./LegendMarkSwatch";
+import { LEGEND_MARKER_PATHS, type LegendMarker } from "./markers";
 
 export interface LegendItem {
   /** CSS color string applied to the swatch (any valid CSS color). Ignored when `swatch` is given. */
@@ -36,6 +38,13 @@ export interface LegendItem {
    */
   swatch?: JSX.Element;
   /**
+   * Draw the swatch as one bar the way a chart draws it: an outline, a hatch,
+   * the red cross of what is missing, or the rule of today. In `color`, or in
+   * a neutral grey without one. Ignored when `swatch` is given; wins over
+   * `marker` and `line`.
+   */
+  mark?: LegendMark;
+  /**
    * Draw the swatch as a LINE in `color` instead of a colour box: a legend
    * for a line chart names its series by the stroke they draw. `true` is a
    * solid line; `{ dash }` carries the series' own `stroke-dasharray`, so a
@@ -43,8 +52,21 @@ export interface LegendItem {
    * `swatch` is given.
    */
   line?: boolean | { readonly dash?: string };
+  /**
+   * Draw the swatch as a point MARKER in `color` (a circle, a triangle, …):
+   * a key for a chart whose series are told apart by shape as well as by
+   * colour. Ignored when `swatch` is given; wins over `line`.
+   */
+  marker?: LegendMarker;
   /** Human-readable label rendered next to the swatch. */
   label: string;
+  /**
+   * `"danger"`: the item names something OWED, not a share — a class whose
+   * total is negative ("Card owed $12.00"). Drawn as danger text with no
+   * swatch, since it has no stretch of the paired bar to point at. Data, not
+   * presentation: the sign of the row decides it.
+   */
+  tone?: "danger";
 }
 
 /** The `stroke-dasharray` a line swatch draws with, or undefined for solid. */
@@ -123,14 +145,24 @@ export const Legend: Component<LegendProps> = (rawProps) => {
             classList={{
               "sui-legend__item--highlighted":
                 local.highlightedLabel === item.label,
+              "sui-legend__item--danger": item.tone === "danger",
             }}
             role="listitem"
             onMouseEnter={() => local.onItemHover?.(item.label)}
             onMouseLeave={() => local.onItemHover?.(null)}
           >
+            <Show when={item.tone !== "danger"}>
             <Show
-              when={item.swatch}
+              when={
+                item.swatch ??
+                (item.mark && (
+                  <LegendMarkSwatch mark={item.mark} color={item.color} />
+                ))
+              }
               fallback={
+                <Show
+                  when={item.marker}
+                  fallback={
                 <Show
                   when={item.line}
                   fallback={
@@ -152,11 +184,27 @@ export const Legend: Component<LegendProps> = (rawProps) => {
                     />
                   </svg>
                 </Show>
+                  }
+                >
+                  {(marker) => (
+                    <svg
+                      class="sui-legend__marker"
+                      viewBox="0 0 10 10"
+                      data-marker={marker()}
+                      aria-hidden="true"
+                    >
+                      <path d={LEGEND_MARKER_PATHS[marker()]} fill={item.color} />
+                    </svg>
+                  )}
+                </Show>
               }
             >
+              {(drawn) => (
               <span class="sui-legend__mark" aria-hidden="true">
-                {item.swatch}
+                {drawn()}
               </span>
+              )}
+            </Show>
             </Show>
             <span class="sui-legend__label">{item.label}</span>
           </div>

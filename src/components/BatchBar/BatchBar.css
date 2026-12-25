@@ -1,7 +1,7 @@
 .sui-batch-bar {
   position: relative;
   width: 100%;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--sui-corner-scale, 1));
   overflow: hidden;
   display: flex;
   flex-direction: row;

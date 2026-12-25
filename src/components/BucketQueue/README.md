@@ -71,6 +71,7 @@ function Categorize(props: { initial: Txn[] }) {
 | `keyOf` | `(item: T) => string` | Stable identity (selection, list keys, transfer tracking). |
 | `renderItem` | `(item: T) => JSX.Element` | Your row content — **bare**, unpadded; see [Row content](#row-content). |
 | `selectedKey?` | `string` | Selected item (controlled) — its row gets the accent bar, no fill. |
+| `followSelection?` | `boolean` (default `true`) | `false` stops the triage advance: the queue never calls `onSelect` by itself, and the selected row stays selected in its new bucket. |
 | `onSelect?` | `(key: string \| null) => void` | Fires on click / Enter-Space outside select mode, **and when the triage advance moves the selection**. `null` means the queue being worked just drained — see [Working a queue](#working-a-queue). |
 | `focusedKey?` | `string` | Roving keyboard focus (controlled). |
 | `onFocusChange?` | `(key: string \| null) => void` | Fires when keyboard focus moves. |

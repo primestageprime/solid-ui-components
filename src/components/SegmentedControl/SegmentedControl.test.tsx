@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { render, fireEvent } from "@solidjs/testing-library";
-import { SegmentedControl, createSegmentedControl } from "./index";
+import { SegmentedControl, SmallSegmentedControl, createSegmentedControl } from "./index";
 import type { SegmentOption } from "./index";
 
 const OPTS: SegmentOption[] = [
@@ -501,5 +501,87 @@ describe("SegmentedControl size", () => {
     const Xs = createSegmentedControl({ options: OPTS, size: "xs" });
     const xs = render(() => <Xs value="auto" />);
     expect(xs.container.querySelector(".sui-segmented.sui-segmented--xs")).toBeTruthy();
+  });
+
+  it("adds the sm modifier for the toolbar size", () => {
+    const sm = render(() => <SegmentedControl options={OPTS} value="auto" size="sm" />);
+    expect(sm.container.querySelector(".sui-segmented.sui-segmented--sm")).toBeTruthy();
+    expect(sm.container.querySelector(".sui-segmented--xs")).toBeNull();
+  });
+
+  it("SmallSegmentedControl bakes the sm size and keeps options as data", () => {
+    const sm = render(() => <SmallSegmentedControl options={OPTS} value="auto" aria-label="Mode" />);
+    expect(sm.container.querySelector(".sui-segmented.sui-segmented--sm")).toBeTruthy();
+    expect(sm.container.querySelectorAll('[role="radio"]').length).toBe(OPTS.length);
+  });
+
+  it("gives Tab one way in: the selected segment, or the first when none is", () => {
+    const [value, setValue] = createSignal("");
+    const { container } = render(() => (
+      <SegmentedControl options={OPTS} value={value()} onValueChange={setValue} />
+    ));
+    const stops = () =>
+      [...container.querySelectorAll<HTMLElement>('[role="radio"][tabindex="0"]')].map((s) => s.textContent);
+    expect(stops()).toEqual(["Auto"]);
+    setValue("off");
+    expect(stops()).toEqual(["Off"]);
+  });
+});
+
+describe("SegmentedControl focus", () => {
+  const WITH_OFF: SegmentOption[] = [
+    { value: "a", label: "A" },
+    { value: "b", label: "B", disabled: true },
+    { value: "c", label: "C" },
+  ];
+  const setup = (start: string, take: (next: string, set: (v: string) => void) => void = (n, set) => set(n)) => {
+    const [value, setValue] = createSignal(start);
+    const { container } = render(() => (
+      <SegmentedControl
+        // New objects on each pick, as a caller that maps its data gives them.
+        options={WITH_OFF.map((o) => ({ ...o, group: value() && undefined }))}
+        value={value()}
+        onValueChange={(next) => take(next, setValue)}
+      />
+    ));
+    const stop = () => container.querySelectorAll<HTMLElement>('[role="radio"][tabindex="0"]');
+    const press = (key: string) => fireEvent.keyDown(document.activeElement ?? document.body, { key });
+    const focused = () => document.activeElement?.textContent;
+    return { container, setValue, stop, press, focused };
+  };
+
+  it("moves the focus with the selection, past a disabled segment and around the ends", () => {
+    const { stop, press, focused } = setup("a");
+    stop()[0].focus();
+    const seen = ["ArrowRight", "ArrowDown", "ArrowLeft", "Home", "End"].map((key) => {
+      press(key);
+      expect(stop()).toHaveLength(1);
+      expect(document.activeElement).toBe(stop()[0]);
+      return focused();
+    });
+    expect(seen).toEqual(["C", "A", "C", "A", "C"]);
+  });
+
+  it("stays on the selected segment when the owner refuses the key", () => {
+    const { stop, press, focused } = setup("a", () => {});
+    stop()[0].focus();
+    press("ArrowRight");
+    expect(focused()).toBe("A");
+    expect(document.activeElement).toBe(stop()[0]);
+  });
+
+  it("follows when the owner changes the value later", async () => {
+    const { stop, press, focused } = setup("a", (next, set) => queueMicrotask(() => set(next)));
+    stop()[0].focus();
+    press("ArrowRight");
+    expect(focused()).toBe("A");
+    await Promise.resolve();
+    expect(focused()).toBe("C");
+  });
+
+  it("takes no focus that it did not have", () => {
+    const { setValue } = setup("a");
+    setValue("c");
+    expect(document.activeElement).toBe(document.body);
   });
 });

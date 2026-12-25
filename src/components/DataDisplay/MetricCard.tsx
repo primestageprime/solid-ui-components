@@ -11,6 +11,7 @@
 // `size="xl"` grows the label, value and padding too, for a full-screen view.
 // ============================================
 import { type Component, type JSX, Show, splitProps } from "solid-js";
+import "../../internal/style/cutCorner.css";
 import "./MetricCard.css";
 
 export type MetricCardColor = "default" | "success" | "warning" | "danger";

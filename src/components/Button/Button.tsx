@@ -13,6 +13,7 @@ import {
   type SubmitAction,
   type SubmitWork,
 } from "../../hooks/createSubmitAction";
+import "../../internal/style/touchTarget.css";
 import "./Button.css";
 
 export interface ButtonProps
@@ -84,6 +85,22 @@ export interface ButtonProps
   /** Label casing: `theme` (default; the hud theme sets small caps) or `normal`, the label as written
    *  (a sketch's "Oldest", "Create"). Additive: no theme changes. */
   casing?: "theme" | "normal";
+  /** A label that is wider than its place goes on over more lines. Without it a label stays on one. */
+  wraps?: boolean;
+  /**
+   * The label content FILLS the button, left-aligned, instead of hugging its
+   * own width: for a whole-row button whose child is a grid or a growing bar
+   * (`RowToggleButton`). Without it the content span shrink-wraps, so a
+   * `1fr` grid track inside it resolves to 0px. A presentational override.
+   */
+  fill?: boolean;
+  /**
+   * A HIT AREA OF AT LEAST 32px: a small button (a 24px stepper) takes
+   * pointer events over a 32px square round its centre, and draws at its own
+   * size. A presentational override. It is for a mouse: on a touch screen
+   * the area grows toward 44px (internal/style/touchTarget.css).
+   */
+  hit?: boolean;
 }
 
 export const Button: Component<ButtonProps> = (props) => {
@@ -94,6 +111,9 @@ export const Button: Component<ButtonProps> = (props) => {
     "active",
     "tone",
     "casing",
+    "wraps",
+    "fill",
+    "hit",
     "class",
     "children",
     "disabled",
@@ -128,6 +148,9 @@ export const Button: Component<ButtonProps> = (props) => {
     if (loading()) classList.push("sui-btn--loading");
     if (local.active) classList.push("sui-btn--active");
     if (local.casing === "normal") classList.push("sui-btn--normal-case");
+    if (local.wraps) classList.push("sui-btn--wraps");
+    if (local.fill) classList.push("sui-btn--fill");
+    if (local.hit) classList.push("sui-btn--hit");
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };

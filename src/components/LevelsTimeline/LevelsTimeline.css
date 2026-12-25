@@ -63,6 +63,12 @@
   stroke: none;
   font-size: 9px;
 }
+/* `highlightXAxis`: the x labels take the accent (the selected horizon
+   segment's colour) at weight 700. No transition. */
+.sui-levels-timeline__tick-label--highlight {
+  fill: var(--sui-accent);
+  font-weight: 700;
+}
 
 /* ---- The flags' rules ----
 
@@ -296,4 +302,68 @@
   fill: var(--sui-text-muted);
   stroke: none;
   font-size: 9px;
+}
+
+/* ---- Rail names and emphasis (shared labels, owner 2026-12-18) ---- */
+
+.sui-levels-timeline__rail-label {
+  fill: var(--sui-text-secondary);
+  stroke: none;
+  font-size: 11px;
+  cursor: default;
+}
+.sui-levels-timeline__rail-label--highlighted {
+  fill: var(--sui-text-primary);
+  font-weight: 600;
+}
+.sui-levels-timeline__rail-group,
+.sui-levels-timeline__rail-label {
+  transition: opacity 120ms ease;
+}
+.sui-levels-timeline__rail-group--muted,
+.sui-levels-timeline__rail-label--muted {
+  opacity: 0.3;
+}
+
+/* ---- Dated flags: pills (`formatFlag`, Scenarios prototype 2026-12-18) ----
+
+   A pill names its day, so it reads as a chip, not a boxed number: the
+   secondary container at rest, the primary when selected (M3's filled vs
+   tonal chip). Falls back to the boxed flag's colours on a theme without
+   the M3 roles. */
+.sui-levels-timeline[data-flag-shape="pill"] .sui-levels-timeline__flag-box {
+  fill: var(--sui-secondary-container, var(--sui-bg-elevated));
+  stroke: none;
+}
+.sui-levels-timeline[data-flag-shape="pill"] .sui-levels-timeline__flag-label {
+  fill: var(--sui-on-secondary-container, var(--sui-text-primary));
+  font-size: 9px;
+}
+.sui-levels-timeline[data-flag-shape="pill"]
+  .sui-levels-timeline__flag--selected
+  .sui-levels-timeline__flag-box {
+  fill: var(--sui-primary, var(--sui-text-primary));
+}
+.sui-levels-timeline[data-flag-shape="pill"]
+  .sui-levels-timeline__flag--selected
+  .sui-levels-timeline__flag-label {
+  fill: var(--sui-on-primary, var(--sui-bg-elevated));
+}
+.sui-levels-timeline[data-flag-shape="pill"] .sui-levels-timeline__rule--selected {
+  stroke: var(--sui-primary, var(--sui-text-primary));
+}
+
+/* ---- Today ---- */
+.sui-levels-timeline__today {
+  pointer-events: none;
+}
+.sui-levels-timeline__today-rule {
+  stroke: var(--sui-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 1 3;
+}
+.sui-levels-timeline__today-label {
+  fill: var(--sui-text-muted);
+  stroke: none;
+  font-size: 8px;
 }

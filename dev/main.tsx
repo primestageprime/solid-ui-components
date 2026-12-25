@@ -12,6 +12,7 @@ import {
 } from "solid-js";
 import "../src/styles/global.css";
 import "./main.css";
+import { THEMES } from "./load-theme";
 import { ThemeSwitcher } from "./theme-switcher";
 import { Sandbox } from "./sandbox";
 import { LayoutsGallery } from "./layouts-gallery";
@@ -67,6 +68,7 @@ import { ProgressBarShowcase } from "./showcases/progress-bar";
 import { AsyncProgressShowcase } from "./showcases/async-progress";
 import { MarkdownEditorShowcase } from "./showcases/markdown-editor";
 import { RangeAmountGroupShowcase } from "./showcases/range-amount-group";
+import { RoleDetailsDialogShowcase } from "./showcases/role-details-dialog";
 import { InlineChartErrorOverlayShowcase } from "./showcases/inline-chart-error-overlay";
 import { ScrollRegionShowcase } from "./showcases/scroll-region";
 import { SectionShowcase } from "./showcases/section";
@@ -93,6 +95,7 @@ import { LegendShowcase } from "./showcases/legend";
 import { StatusLightShowcase } from "./showcases/status-light";
 import { DropdownShowcase } from "./showcases/dropdown";
 import { PopoverMenuShowcase } from "./showcases/popover-menu";
+import { NotificationOverDialogDemo } from "./showcases/notification-over-dialog";
 import { NotificationCenterShowcase } from "./showcases/notification-center";
 import { ProgressCheckShowcase } from "./showcases/progress-check";
 import { SprintSelectorShowcase } from "./showcases/sprint-selector";
@@ -109,6 +112,7 @@ import { SortableListShowcase } from "./showcases/sortable-list";
 import { ActionListShowcase } from "./showcases/action-list";
 import { MutableListShowcase } from "./showcases/mutable-list";
 import { RecentStarredShowcase } from "./showcases/recent-starred";
+import { IconLabelShowcase } from "./showcases/icon-label";
 import { QuadrantGridShowcase } from "./showcases/quadrant-grid";
 import { RingChartShowcase } from "./showcases/ring-chart";
 import { ChartHeaderShowcase } from "./showcases/chart-header";
@@ -130,7 +134,9 @@ import { ThroughputChartShowcase } from "./showcases/throughput-chart";
 import { BandRailShowcase } from "./showcases/band-rail";
 import { MarkedSliderShowcase } from "./showcases/marked-slider";
 import { MutationSlidersShowcase } from "./showcases/mutation-sliders";
+import { DialCardStripShowcase } from "./showcases/dial-card-strip";
 import { GroupedMutationSlidersShowcase } from "./showcases/grouped-mutation-sliders";
+import { DialCardsShowcase } from "./showcases/dial-cards";
 import { PairedMutationSlidersShowcase } from "./showcases/paired-mutation-sliders";
 import { SliderShowcase } from "./showcases/slider";
 import { ExtractionBoardShowcase } from "./showcases/extraction-board";
@@ -172,6 +178,16 @@ import { FormsAndInputsShowcase } from "./showcases/forms-and-inputs";
 import { OperatingWeekShowcase } from "./showcases/operating-week";
 import { EntityCardShowcase } from "./showcases/entity-card";
 import { HeatStreamGridShowcase } from "./showcases/heatstream-grid";
+import { ConfirmAndChangesShowcase } from "./showcases/confirm-and-changes";
+import { SettingsRowsShowcase } from "./showcases/settings-rows";
+import { SettingsFitShowcase } from "./showcases/settings-fit";
+import { CopyAndConfirmShowcase } from "./showcases/copy-and-confirm";
+import { ComposeDialogsShowcase } from "./showcases/compose-dialogs";
+import { SegmentFocusShowcase } from "./showcases/segment-focus";
+import { FormDialogShowcase } from "./showcases/form-dialog";
+import { EmptyBoardShowcase } from "./showcases/empty-board";
+import { PageStatusShowcase } from "./showcases/page-status";
+import { AccountPartsShowcase } from "./showcases/account-parts";
 import { ConfirmationModalShowcase } from "./showcases/hud-confirmation-modal";
 import { NavBarShowcase } from "./showcases/nav-bar";
 import { NumberWithUnitsShowcase } from "./showcases/number-with-units";
@@ -207,8 +223,91 @@ import { RouterDemoShowcase } from "./showcases/router-demo";
 import { SwimlaneNodeCardShowcase } from "./showcases/swimlane-node-card";
 import { buildWorkshopItems, type BenchModule } from "./workshop-benches";
 import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
+import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { MonthlyProfitLossChartShowcase } from "./showcases/monthly-profit-loss-chart";
+import { KeepClearPopoverShowcase } from "./showcases/keep-clear-popover";
+import { ProjectionBenchShowcase } from "./showcases/projection-bench";
+import { QueueStepShowcase } from "./showcases/queue-step";
+import { TrendFigureRowShowcase } from "./showcases/trend-figure-row";
+import { HeadedStepShowcase } from "./showcases/headed-step";
+import { SummaryStepShowcase } from "./showcases/summary-step";
+import { PrintReportShowcase } from "./showcases/print-report";
+import { StepTablesShowcase } from "./showcases/step-tables";
+import { AttentionRingShowcase } from "./showcases/attention-ring";
+import { PreviewGridShowcase } from "./showcases/preview-grid";
+import { DescribedChoiceCardShowcase } from "./showcases/described-choice-card";
+import { TrendListShowcase } from "./showcases/trend-list";
+import { EntryRowShowcase } from "./showcases/entry-row";
+import { ListDetailPanesShowcase } from "./showcases/list-detail-panes";
+import { RecordFormShowcase } from "./showcases/record-form";
+import { ChipChoiceShowcase } from "./showcases/chip-choice";
+import { CaptionedFieldShowcase } from "./showcases/captioned-field";
+import { ScenarioOutcomeRowShowcase } from "./showcases/scenario-outcome-row";
+import { ShareBarListShowcase } from "./showcases/share-bar-list";
+import { ReportPageShowcase } from "./showcases/report-page";
+import { ArticlePageShowcase } from "./showcases/article-page";
+import { AnswerLineShowcase } from "./showcases/answer-line";
+import { CenteredPageShowcase } from "./showcases/centered-page";
+import { FilePickerButtonShowcase } from "./showcases/file-picker-button";
+import { SliderBesideShowcase } from "./showcases/slider-beside";
+import { NotedCardShowcase } from "./showcases/noted-card";
+import { ColumnChartShowcase } from "./showcases/column-chart";
+import { ScatterChartShowcase } from "./showcases/scatter-chart";
+import { CategoryMarkShowcase } from "./showcases/category-mark";
+import { DatedChoiceCardsShowcase } from "./showcases/dated-choice-cards";
+import { ChoiceStacksShowcase } from "./showcases/choice-stacks";
+import { FilterBoxShowcase } from "./showcases/filter-box";
+import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
+import { ChoiceCardsShowcase } from "./showcases/choice-cards";
+import { OutcomeCardsShowcase } from "./showcases/outcome-cards";
+import { NamedPairShowcase } from "./showcases/named-pair";
+import { AssemblyTreeShowcase } from "./showcases/assembly-tree";
+import { AlsoHereShowcase } from "./showcases/also-here";
+import { ListHeaderShowcase } from "./showcases/list-header";
+import { ShortDateRangeShowcase } from "./showcases/short-date-range";
+import { CashflowChartCardShowcase } from "./showcases/cashflow-chart-card";
+import { HorizonPickerShowcase } from "./showcases/horizon-picker";
+import { PickerShowcase } from "./showcases/picker";
+import { NavTabsShowcase } from "./showcases/nav-tabs";
+import { TopBarActionsShowcase } from "./showcases/top-bar-actions";
+import { ProtoGapsShowcase } from "./showcases/proto-gaps";
+import { LayoutStructureShowcase } from "./showcases/layout-structure";
+import { PanelRegionGridShowcase } from "./showcases/panel-region-grid";
+import { DivisionCardShowcase } from "./showcases/division-card";
+import { ProfitLossBarShowcase } from "./showcases/profit-loss-bar";
+import { AssetCardShowcase } from "./showcases/asset-card";
+import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
+import { ContractTypeDetailsShowcase } from "./showcases/contract-type-details";
+import { ChartsTrayLayoutShowcase } from "./showcases/charts-tray-layout";
+import { MonthBadgeTableShowcase } from "./showcases/month-badge-table";
+import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
+import { UndoRedoControlShowcase } from "./showcases/undo-redo-control";
+import { PayRowShowcase } from "./showcases/pay-row";
+import { PayRowStackedShowcase } from "./showcases/pay-row-stacked";
+import { PaySliderShowcase } from "./showcases/pay-slider";
+import { GaugeTilesLayoutShowcase } from "./showcases/gauge-tiles-layout";
+import { GaugeTilesPanelShowcase } from "./showcases/gauge-tiles-panel";
+import { BoardGridShowcase } from "./showcases/board-grid";
+import { MonthHeatCalendarShowcase } from "./showcases/month-heat-calendar";
+import { MonthFitGridShowcase } from "./showcases/month-fit-grid";
+import { TooltipTableShowcase } from "./showcases/tooltip-table";
+import { TooltipIconButtonShowcase } from "./showcases/tooltip-icon-button";
+import { TabTrayShowcase } from "./showcases/tab-tray";
+import { PhoneBuilderPageShowcase } from "./showcases/phone-builder-page";
+import { FolderTabShowcase } from "./showcases/folder-tab";
+import { FoldingSegmentedControlShowcase } from "./showcases/folding-segmented-control";
+import { StackedChartFrameShowcase } from "./showcases/stacked-chart-frame";
+import { TabbedCardShowcase } from "./showcases/tabbed-card";
+import { SubHeaderShowcase } from "./showcases/sub-header";
+import { BreakdownRowShowcase } from "./showcases/breakdown-row";
+import { RangedSparklineShowcase } from "./showcases/ranged-sparkline";
+import { BalanceTileShowcase } from "./showcases/balance-tile";
+import { StatHeadlineShowcase } from "./showcases/stat-headline";
+import { ProportionBarShowcase } from "./showcases/proportion-bar";
+import { SignedTextShowcase } from "./showcases/signed-text";
+import { WeightedGroupCardShowcase } from "./showcases/weighted-group-card";
 import { FixedCardShowcase } from "./showcases/fixed-card";
 import { SlotStackChartShowcase } from "./showcases/slot-stack-chart";
 import { MonthDayGridShowcase } from "./showcases/month-day-grid";
@@ -229,12 +328,16 @@ import { PinnedFillColumnShowcase } from "./showcases/pinned-fill-column";
 import { GapBoxShowcase } from "./showcases/gap-box";
 import { StepTimelineShowcase } from "./showcases/step-timeline";
 import { AppBarShowcase } from "./showcases/app-bar";
+import { AppTopBarShowcase } from "./showcases/app-top-bar";
 import { UserMenuShowcase } from "./showcases/user-menu";
 import { ThreeSlotRowShowcase } from "./showcases/three-slot-row";
 import { VarianceStripChartShowcase } from "./showcases/variance-strip-chart";
 import { VarianceStripShowcase } from "./showcases/variance-strip";
 import { BalanceReviewChartShowcase } from "./showcases/balance-review-chart";
 import { ChannelChartShowcase } from "./showcases/channel-chart";
+import { BandedSeriesChartShowcase } from "./showcases/banded-series-chart";
+import { SeriesTileShowcase } from "./showcases/series-tile";
+import { GroupedChipPickerShowcase } from "./showcases/grouped-chip-picker";
 import {
   ImportAutoStepShowcase,
   ImportStepShellShowcase,
@@ -278,6 +381,12 @@ const items: Item[] = [
     label: "Generated Variants",
     component: GeneratedVariantsShowcase,
     tags: ["workshop"],
+  },
+  {
+    id: "fixed-option-variants",
+    label: "Fixed-Option Variants",
+    component: FixedOptionVariantsShowcase,
+    tags: ["depth:1", "layout"],
   },
   // Workshop: standalone entry, surfaced via the dedicated sidebar link.
   // Tagged "workshop" so the depth-grouped list filters it out.
@@ -392,7 +501,7 @@ const items: Item[] = [
   },
   {
     id: "actual-forecast-chart",
-    label: "ActualForecastChart",
+    label: "ActualForecastChart (deprecated)",
     component: ActualForecastChartShowcase,
     tags: ["depth:4", "chart", "time", "data"],
   },
@@ -551,6 +660,12 @@ const items: Item[] = [
     label: "RangeAmountGroup",
     component: RangeAmountGroupShowcase,
     tags: ["depth:2", "input"],
+  },
+  {
+    id: "role-details-dialog",
+    label: "RoleDetailsDialog",
+    component: RoleDetailsDialogShowcase,
+    tags: ["depth:3", "form"],
   },
   {
     id: "inline-chart-error-overlay",
@@ -727,6 +842,12 @@ const items: Item[] = [
     tags: ["depth:3", "feedback", "navigation"],
   },
   {
+    id: "notification-over-dialog",
+    label: "Notifications over a dialog",
+    component: NotificationOverDialogDemo,
+    tags: ["depth:3", "feedback", "navigation"],
+  },
+  {
     id: "progress-check",
     label: "ProgressCheck",
     component: ProgressCheckShowcase,
@@ -871,6 +992,12 @@ const items: Item[] = [
     tags: ["depth:3", "form", "data"],
   },
   {
+    id: "dial-card-strip",
+    label: "DialCardStrip",
+    component: DialCardStripShowcase,
+    tags: ["depth:3", "layout"],
+  },
+  {
     id: "paired-mutation-sliders",
     label: "PairedMutationSliders",
     component: PairedMutationSlidersShowcase,
@@ -880,6 +1007,12 @@ const items: Item[] = [
     id: "grouped-mutation-sliders",
     label: "GroupedMutationSliders",
     component: GroupedMutationSlidersShowcase,
+    tags: ["depth:3", "form", "data"],
+  },
+  {
+    id: "dial-cards",
+    label: "Dial cards (payroll role mockup)",
+    component: DialCardsShowcase,
     tags: ["depth:3", "form", "data"],
   },
   {
@@ -983,6 +1116,12 @@ const items: Item[] = [
     label: "MutableList",
     component: MutableListShowcase,
     tags: ["depth:2", "list", "form", "container"],
+  },
+  {
+    id: "icon-label",
+    label: "IconLabel",
+    component: IconLabelShowcase,
+    tags: ["depth:2", "text", "icon"],
   },
   {
     id: "recent-starred",
@@ -1113,6 +1252,66 @@ const items: Item[] = [
     tags: ["depth:1", "data", "indicator"],
   },
   {
+    id: "confirm-and-changes",
+    label: "Confirm dialogs and Changes header",
+    component: ConfirmAndChangesShowcase,
+    tags: ["depth:2", "feedback"],
+  },
+  {
+    id: "settings-rows",
+    label: "Settings section and rows",
+    component: SettingsRowsShowcase,
+    tags: ["depth:2", "form"],
+  },
+  {
+    id: "settings-fit",
+    label: "Settings page: numbers, a field with its button",
+    component: SettingsFitShowcase,
+    tags: ["depth:3", "form"],
+  },
+  {
+    id: "copy-and-confirm",
+    label: "Copy field and type-to-confirm",
+    component: CopyAndConfirmShowcase,
+    tags: ["depth:2", "form", "feedback"],
+  },
+  {
+    id: "account-parts",
+    label: "Accounts and starting balance",
+    component: AccountPartsShowcase,
+    tags: ["depth:3", "form", "list"],
+  },
+  {
+    id: "compose-dialogs",
+    label: "Compose dialogs",
+    component: ComposeDialogsShowcase,
+    tags: ["depth:3", "form", "overlay"],
+  },
+  {
+    id: "segment-focus",
+    label: "Segment focus",
+    component: SegmentFocusShowcase,
+    tags: ["depth:1", "form"],
+  },
+  {
+    id: "form-dialog",
+    label: "Form dialog",
+    component: FormDialogShowcase,
+    tags: ["depth:3", "form", "overlay"],
+  },
+  {
+    id: "empty-board",
+    label: "Empty boards",
+    component: EmptyBoardShowcase,
+    tags: ["depth:2", "feedback"],
+  },
+  {
+    id: "page-status",
+    label: "Page status, connection bar and name dialog",
+    component: PageStatusShowcase,
+    tags: ["depth:2", "feedback", "form"],
+  },
+  {
     id: "hud-confirmation-modal",
     label: "ConfirmationModal",
     component: ConfirmationModalShowcase,
@@ -1192,7 +1391,7 @@ const items: Item[] = [
   },
   {
     id: "operating-week",
-    label: "Operating week — WeekCalendar + WeeklyCashflowChart",
+    label: "Operating week — WeekCalendar + WeeklyCashflowChart (deprecated)",
     component: OperatingWeekShowcase,
     tags: ["depth:2", "chart", "time", "data"],
   },
@@ -1339,7 +1538,7 @@ const items: Item[] = [
   },
   {
     id: "balance-review-chart",
-    label: "BalanceReviewChart",
+    label: "BalanceReviewChart (deprecated)",
     component: BalanceReviewChartShowcase,
     tags: ["depth:1"],
   },
@@ -1402,6 +1601,12 @@ const items: Item[] = [
     label: "AppBar",
     component: AppBarShowcase,
     tags: ["depth:3"],
+  },
+  {
+    id: "app-top-bar",
+    label: "AppTopBar",
+    component: AppTopBarShowcase,
+    tags: ["depth:2"],
   },
   {
     id: "step-timeline",
@@ -1561,10 +1766,502 @@ const items: Item[] = [
     tags: ["depth:2", "chart", "time", "data"],
   },
   {
+    id: "weighted-group-card",
+    label: "WeightedGroupCard",
+    component: WeightedGroupCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
     id: "fixed-card",
     label: "FixedCard",
     component: FixedCardShowcase,
     tags: ["depth:2", "card", "modal"],
+  },
+  {
+    id: "signed-text",
+    label: "SignedText",
+    component: SignedTextShowcase,
+    tags: ["depth:2", "data"],
+  },
+  {
+    id: "proportion-bar",
+    label: "ProportionBar",
+    component: ProportionBarShowcase,
+    tags: ["depth:2", "chart"],
+  },
+  {
+    id: "stat-headline",
+    label: "StatHeadline",
+    component: StatHeadlineShowcase,
+    tags: ["depth:3", "data"],
+  },
+  {
+    id: "balance-tile",
+    label: "BalanceTile",
+    component: BalanceTileShowcase,
+    tags: ["depth:3", "card"],
+  },
+  {
+    id: "ranged-sparkline",
+    label: "RangedSparkline",
+    component: RangedSparklineShowcase,
+    tags: ["depth:2", "chart"],
+  },
+  {
+    id: "breakdown-row",
+    label: "BreakdownRow",
+    component: BreakdownRowShowcase,
+    tags: ["depth:3", "data"],
+  },
+  {
+    id: "sub-header",
+    label: "SubHeader",
+    component: SubHeaderShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tabbed-card",
+    label: "TabbedCard",
+    component: TabbedCardShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "stacked-chart-frame",
+    label: "StackedChartFrame",
+    component: StackedChartFrameShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "folding-segmented-control",
+    label: "FoldingSegmentedControl",
+    component: FoldingSegmentedControlShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "folder-tab",
+    label: "FolderTab",
+    component: FolderTabShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "tab-tray",
+    label: "TabTray",
+    component: TabTrayShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "phone-builder-page",
+    label: "Phone builder page",
+    component: PhoneBuilderPageShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tooltip-icon-button",
+    label: "TooltipIconButton",
+    component: TooltipIconButtonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "tooltip-table",
+    label: "TooltipTable",
+    component: TooltipTableShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "month-fit-grid",
+    label: "MonthFitGrid",
+    component: MonthFitGridShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "month-heat-calendar",
+    label: "MonthHeatCalendar",
+    component: MonthHeatCalendarShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "board-grid",
+    label: "BoardGrid",
+    component: BoardGridShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "gauge-tiles-panel",
+    label: "GaugeTilesPanel",
+    component: GaugeTilesPanelShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "gauge-tiles-layout",
+    label: "GaugeTilesLayout",
+    component: GaugeTilesLayoutShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "pay-slider",
+    label: "PaySlider",
+    component: PaySliderShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "pay-row",
+    label: "PayRow",
+    component: PayRowShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "pay-row-stacked",
+    label: "PayRow (two lines)",
+    component: PayRowStackedShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "layout-structure",
+    label: "Page structure (boxes)",
+    component: LayoutStructureShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "panel-region-grid",
+    label: "PanelRegionGrid",
+    component: PanelRegionGridShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "proto-gaps",
+    label: "Scenarios prototype parts (review)",
+    component: ProtoGapsShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "undo-redo-control",
+    label: "UndoRedoControl",
+    component: UndoRedoControlShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "page-shortcuts",
+    label: "PageShortcuts",
+    component: PageShortcutsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "contract-type-card",
+    label: "ContractTypeCard",
+    component: ContractTypeCardShowcase,
+    tags: ["depth:4"],
+  },
+  {
+    id: "contract-type-details",
+    label: "ContractTypeDetails",
+    component: ContractTypeDetailsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "charts-tray-layout",
+    label: "ChartsTrayLayout",
+    component: ChartsTrayLayoutShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "month-badge-table",
+    label: "MonthBadgeTable",
+    component: MonthBadgeTableShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "asset-card",
+    label: "AssetCard",
+    component: AssetCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "division-card",
+    label: "DivisionCard",
+    component: DivisionCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "profit-loss-bar",
+    label: "ProfitLossBar",
+    component: ProfitLossBarShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "horizon-picker",
+    label: "HorizonPicker",
+    component: HorizonPickerShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "nav-tabs",
+    label: "NavTabs",
+    component: NavTabsShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "top-bar-actions",
+    label: "TopBarActions",
+    component: TopBarActionsShowcase,
+    tags: ["depth:4"],
+  },
+  {
+    id: "cashflow-chart-card",
+    label: "CashflowChartCard",
+    component: CashflowChartCardShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "picker",
+    label: "Picker",
+    component: PickerShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "short-date-range",
+    label: "ShortDateRange",
+    component: ShortDateRangeShowcase,
+    tags: ["depth:2", "time"],
+  },
+  {
+    id: "list-header",
+    label: "ListHeader",
+    component: ListHeaderShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "also-here",
+    label: "AlsoHere",
+    component: AlsoHereShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "assembly-tree",
+    label: "AssemblyTree",
+    component: AssemblyTreeShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "named-pair",
+    label: "NamedPair",
+    component: NamedPairShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "outcome-cards",
+    label: "OutcomeCards",
+    component: OutcomeCardsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "choice-cards",
+    label: "ChoiceCards",
+    component: ChoiceCardsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "cashflow-compare-card",
+    label: "CashflowCompareCard",
+    component: CashflowCompareCardShowcase,
+    tags: ["depth:4"],
+  },
+  {
+    id: "filter-box",
+    label: "FilterBox",
+    component: FilterBoxShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "choice-stacks",
+    label: "ChoiceStacks",
+    component: ChoiceStacksShowcase,
+    tags: ["depth:5"],
+  },
+  {
+    id: "dated-choice-cards",
+    label: "DatedChoiceCards",
+    component: DatedChoiceCardsShowcase,
+    tags: ["depth:5"],
+  },
+  {
+    id: "category-mark",
+    label: "CategoryMark",
+    component: CategoryMarkShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "scatter-chart",
+    label: "ScatterChart",
+    component: ScatterChartShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "column-chart",
+    label: "ColumnChart",
+    component: ColumnChartShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "noted-card",
+    label: "NotedCard",
+    component: NotedCardShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "slider-beside",
+    label: "SliderBeside",
+    component: SliderBesideShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "file-picker-button",
+    label: "FilePickerButton",
+    component: FilePickerButtonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "centered-page",
+    label: "CenteredPage",
+    component: CenteredPageShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "answer-line",
+    label: "AnswerLine",
+    component: AnswerLineShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "article-page",
+    label: "ArticlePage",
+    component: ArticlePageShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "report-page",
+    label: "ReportPage",
+    component: ReportPageShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "share-bar-list",
+    label: "ShareBarList",
+    component: ShareBarListShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "scenario-outcome-row",
+    label: "ScenarioOutcomeRow",
+    component: ScenarioOutcomeRowShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "captioned-field",
+    label: "CaptionedField",
+    component: CaptionedFieldShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "chip-choice",
+    label: "ChipChoice",
+    component: ChipChoiceShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "record-form",
+    label: "RecordForm",
+    component: RecordFormShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "list-detail-panes",
+    label: "ListDetailPanes",
+    component: ListDetailPanesShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "entry-row",
+    label: "EntryRow",
+    component: EntryRowShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "trend-list",
+    label: "TrendList",
+    component: TrendListShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "described-choice-card",
+    label: "DescribedChoiceCard",
+    component: DescribedChoiceCardShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "preview-grid",
+    label: "PreviewGrid",
+    component: PreviewGridShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "attention-ring",
+    label: "AttentionRing",
+    component: AttentionRingShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "step-tables",
+    label: "StepTables",
+    component: StepTablesShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "print-report",
+    label: "PrintReport",
+    component: PrintReportShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "summary-step",
+    label: "SummaryStep",
+    component: SummaryStepShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "headed-step",
+    label: "HeadedStep",
+    component: HeadedStepShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "queue-step",
+    label: "QueueStep",
+    component: QueueStepShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "projection-bench",
+    label: "ProjectionBench",
+    component: ProjectionBenchShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "trend-figure-row",
+    label: "TrendFigureRow",
+    component: TrendFigureRowShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "keep-clear-popover",
+    label: "KeepClearPopover",
+    component: KeepClearPopoverShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "monthly-profit-loss-chart",
+    label: "MonthlyProfitLossChart",
+    component: MonthlyProfitLossChartShowcase,
+    tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
@@ -1572,6 +2269,24 @@ const items: Item[] = [
     label: "ChannelChart",
     component: ChannelChartShowcase,
     tags: ["depth:2", "chart", "data"],
+  },
+  {
+    id: "banded-series-chart",
+    label: "BandedSeriesChart",
+    component: BandedSeriesChartShowcase,
+    tags: ["depth:2", "chart", "data"],
+  },
+  {
+    id: "series-tile",
+    label: "SeriesTile",
+    component: SeriesTileShowcase,
+    tags: ["depth:2", "card", "chart"],
+  },
+  {
+    id: "grouped-chip-picker",
+    label: "GroupedChipPicker",
+    component: GroupedChipPickerShowcase,
+    tags: ["depth:2", "chip", "form"],
   },
   {
     id: "fullscreen-box",
@@ -1607,6 +2322,14 @@ const TAG_CATEGORIES: { label: string; tags: string[] }[] = [
 const itemById = new Map(items.map((i) => [i.id, i]));
 
 const TOTAL_ITEMS = items.length;
+
+// scripts/visual-qa.mjs opens each of these showcases in each theme.
+Object.assign(window, {
+  __SUI_GALLERY__: {
+    showcases: items.map((i) => i.id),
+    themes: Object.keys(THEMES),
+  },
+});
 
 type Route = { id: string | null; tags: Set<string>; query: string };
 

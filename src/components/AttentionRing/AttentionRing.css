@@ -1,0 +1,107 @@
+/* ============================================
+   AttentionRing — Atomic Primitive (Depth 1)
+   Rings that grow out of a control and fade. The second starts when the first
+   is halfway out, so the effect reads as continuous and not as a blink.
+
+   They are ::before and ::after on a wrapper, so each has its own clock and
+   the control's own look stays as it is. They grow by `inset` and not by
+   `scale`: a scaled ring spreads a wide button further sideways than up.
+
+   The rings go 14px outside the wrapper. A parent that clips needs that room.
+   ============================================ */
+.sui-attention-ring {
+  position: relative;
+  display: inline-block;
+  /* Set from the wrapped control when it has a radius of its own. */
+  --sui-attention-radius: var(--sui-radius-md, 8px);
+  --sui-attention-spread: 14px;
+  --sui-attention-duration: 1.8s;
+}
+
+.sui-attention-ring--on::before,
+.sui-attention-ring--on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(var(--sui-accent-rgb));
+  /* Grows WITH the ring (see the keyframes), because a ring offset Npx from a
+   * corner of radius R is only concentric with it at radius R+N. Held constant
+   * it visibly mismatches the control it is supposed to be pointing at — most
+   * obviously on the Add Config button, whose corners are much squarer than a
+   * mid-travel compromise value. Interpolating it does mean re-rasterizing four
+   * rounded corners per frame; that is the price of the ring actually fitting. */
+  border-radius: var(--sui-attention-radius);
+  opacity: 0;
+  /* The rings sit OVER the control; without this they'd eat its clicks — which
+   * would be a cruel way to highlight something. */
+  pointer-events: none;
+  /* Two animations, not one, so growth and fade can be shaped independently.
+   * Both run LINEAR and carry their easing in the keyframes instead — under
+   * `ease-out` growth decelerates to a crawl over the last third, and 14px of
+   * travel spread that thin is where paint snapping to device pixels turns into
+   * visible stepping. Constant velocity keeps every frame's movement above that
+   * threshold. */
+  animation:
+    sui-attention-ring-grow var(--sui-attention-duration) linear infinite,
+    sui-attention-ring-fade var(--sui-attention-duration) linear infinite;
+}
+
+/* Half a cycle behind, so there is always a ring on its way out. One delay per
+ * animation — a single value would only reach the first. */
+.sui-attention-ring--on::after {
+  animation-delay: calc(var(--sui-attention-duration) / 2), calc(var(--sui-attention-duration) / 2);
+}
+
+@keyframes sui-attention-ring-grow {
+  from {
+    inset: 0;
+    border-radius: var(--sui-attention-radius);
+  }
+  to {
+    inset: calc(-1 * var(--sui-attention-spread));
+    /* +spread, exactly the offset — keeps every corner concentric with the
+     * control's, so the ring stays the same SHAPE as the thing it circles
+     * instead of rounding off as it grows. */
+    border-radius: calc(var(--sui-attention-radius) + var(--sui-attention-spread));
+  }
+}
+
+/* Zero at BOTH ends of the cycle, and the ring is gone well before it stops
+ * moving. That is the whole point of this curve rather than a plain 0.7 → 0:
+ *
+ *   - Ending at opacity 0 only AT the end of travel leaves the ring lingering
+ *     faintly at full extent, and whatever is still drawn when the growth
+ *     abruptly stops and restarts reads as a flash at the outer edge.
+ *   - Starting at 0.7 pops a fully-formed ring into existence on every
+ *     iteration. Fading in over the first sliver hides the loop seam.
+ *
+ * So it dies at 78% and the last fifth of the travel is invisible: nothing is
+ * on screen at the moment the animation wraps. */
+@keyframes sui-attention-ring-fade {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  78% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A repeating animation in the corner of the eye is exactly what this setting
+ * exists to stop. The ring still renders — statically, at rest — so the hint
+ * doesn't vanish for people who turn motion off; it just stops moving. */
+@media (prefers-reduced-motion: reduce) {
+  .sui-attention-ring--on::before,
+  .sui-attention-ring--on::after {
+    animation: none;
+    opacity: 0.5;
+  }
+  .sui-attention-ring--on::after {
+    display: none;
+  }
+}

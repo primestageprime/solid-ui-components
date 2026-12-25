@@ -27,14 +27,7 @@ import { For, createMemo } from "solid-js";
 import { map } from "../../fn";
 import { useChart } from "./context";
 import { type StackedAreaCurve, buildStackedArea } from "./stackedArea";
-
-/** ADR 0003: eight series slots, and a ninth category is a redesign. */
-const PALETTE_SLOTS = 8;
-
-export const seriesPaint = (index: number): string =>
-  index < PALETTE_SLOTS
-    ? `var(--sui-series-${index + 1}, currentColor)`
-    : "currentColor";
+import { stackSeriesColor } from "./seriesColor";
 
 /**
  * One step point at the call site. `at` takes `number | Date` — the same
@@ -128,14 +121,14 @@ export function StackedAreaSeries(props: StackedAreaSeriesProps) {
             <path
               class="sui-chart__stacked-area-band"
               d={band.path}
-              fill={seriesPaint(band.index)}
+              fill={stackSeriesColor(band.index)}
             >
               <title>{band.label ?? band.id}</title>
             </path>
             <path
               class="sui-chart__stacked-area-edge"
               d={band.edge}
-              stroke={seriesPaint(band.index)}
+              stroke={stackSeriesColor(band.index)}
             />
           </>
         )}

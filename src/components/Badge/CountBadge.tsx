@@ -14,6 +14,7 @@
 import { type Component, type JSX, splitProps } from "solid-js";
 import { DigitRoller } from "../DataDisplay/DigitRoller";
 import "./CountBadge.css";
+import "../../internal/style/barButton.css";
 
 export interface CountBadgeProps extends JSX.HTMLAttributes<HTMLSpanElement> {
   count: number;
@@ -29,3 +30,16 @@ export const CountBadge: Component<CountBadgeProps> = (props) => {
     </span>
   );
 };
+
+/** The badge on the corner of a top bar's button, one look for the bell and for
+ *  `BarCountButton`. The button's own name says the count, so the badge is
+ *  hidden from a screen reader. Internal: a caller uses one of those buttons. */
+export const BarCountBadge: Component<{ count: number; running?: boolean }> = (
+  props,
+) => (
+  <CountBadge
+    count={props.count}
+    class={`sui-bar-badge${props.running ? " sui-bar-badge--running" : ""}`}
+    aria-hidden="true"
+  />
+);

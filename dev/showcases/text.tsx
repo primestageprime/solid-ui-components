@@ -21,6 +21,7 @@ import {
   DangerBody,
   DangerSublabel,
   EmphasisBody,
+  EllipsisLabel,
   EllipsizedNodeLabel,
   EndSublabel,
   FormulaVar,
@@ -32,6 +33,8 @@ import {
   SuccessBody,
   TextValueHighlightSm,
   TopicTitle,
+  RecordTitle,
+  CompactMonoValue,
   VerticalAxisTitle,
   WarningBody,
 } from "../../src/components/Text";
@@ -40,6 +43,8 @@ import { Stack } from "../../src/components/Layout/Stack";
 // Every remaining curried variant, rendered as its own name.
 const REMAINING: Array<[string, Component<{ children: JSX.Element }>]> = [
   ["TopicTitle", TopicTitle],
+  ["RecordTitle", RecordTitle],
+  ["CompactMonoValue", CompactMonoValue],
   ["EmphasisBody", EmphasisBody],
   ["AccentEmphasisBody", AccentEmphasisBody],
   ["SuccessBody", SuccessBody],
@@ -52,6 +57,7 @@ const REMAINING: Array<[string, Component<{ children: JSX.Element }>]> = [
   ["MultiplierLabel", MultiplierLabel],
   ["NowrapLabel", NowrapLabel],
   ["EllipsizedNodeLabel", EllipsizedNodeLabel],
+  ["EllipsisLabel", EllipsisLabel],
   ["EndSublabel", EndSublabel],
   ["DangerSublabel", DangerSublabel],
   ["ScoreValue", ScoreValue],

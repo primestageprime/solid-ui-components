@@ -147,6 +147,8 @@ export interface LabelCandidate {
   /** Pixel y at the series' last point — where the right zone parks the text.
    *  A label with no series of its own passes its own `y`. */
   readonly endY: number;
+  /** In the right zone, a label beside this one goes before this one does. */
+  readonly kept?: boolean;
 }
 
 // ── Output ──────────────────────────────────────────────────────────────────
@@ -245,6 +247,35 @@ export const rightGutterFits = (
     chartWidth <= 0 ||
     gutter <= MAX_RIGHT_GUTTER_SHARE * (chartWidth - gutter)
   );
+};
+
+// ── Names by width ─────────────────────────────────────────────────────────
+
+/**
+ * How a chart names its lines, from its width (Adlai, 2026-12-23).
+ *  - `leaders`: a short line joins each line's end to its name at the right.
+ *  - `names`: the names alone, at the right.
+ *  - `panel`: no names. The chart's owner lists the lines elsewhere.
+ */
+export type LineNames = "leaders" | "names" | "panel";
+
+/** The width that a leader adds to the right gutter, in px. */
+export const LEADER_ROOM = 16;
+
+/** The widest share of the plot that names with leaders may take. */
+export const MAX_LEADER_GUTTER_SHARE = 0.2;
+
+/** The case for a chart of `chartWidth`. An unmeasured chart (0) has `names`. */
+export const lineNamesFor = (
+  labels: readonly LabelReservation[],
+  chartWidth: number,
+): LineNames => {
+  if (chartWidth <= 0) return "names";
+  const names = reserveLabelSpace(labels).rightGutter;
+  const withLeaders = names === 0 ? 0 : names + LEADER_ROOM;
+  if (withLeaders <= MAX_LEADER_GUTTER_SHARE * (chartWidth - withLeaders))
+    return "leaders";
+  return rightGutterFits(labels, chartWidth) ? "names" : "panel";
 };
 
 /** Every "right" preference becomes "below" — the gutter's fallback. */

@@ -80,6 +80,23 @@ describe("inferTags", () => {
     expect(tags.find((t) => t.head)?.tag).toBe("shows:sparkline");
     expect(tags.find((t) => t.tag === "does:view")?.implied).toBe(true);
   });
+  it("an interaction the lexicon guesses from another word is a guess beside one the need names; one that comes with a named thing is not", () => {
+    const lex = {
+      review: ["does:multi-select"],
+      selector: ["shows:field", "does:pick"],
+    };
+    const guessed = (q: string) =>
+      inferTags(q, { vocab, lexicon: lex })
+        .tags.filter((t) => t.guess)
+        .map((t) => t.tag);
+    expect(guessed("a group emptied by review collapses")).toEqual([
+      "does:multi-select",
+    ]);
+    // no interaction named in the need's own words: nothing to weigh it against
+    expect(guessed("a group emptied by review")).toEqual([]);
+    // "selector" names the thing, so picking is part of it
+    expect(guessed("a range selector that can be zoomed")).toEqual([]);
+  });
   it("stems meet: charts/chart, dragging/drag, grouped/group", () => {
     expect(stem("charts")).toBe("chart");
     expect(stem("dragging")).toBe("drag");

@@ -4,14 +4,15 @@
 // TitledTimeRangeHeader — Atomic Primitive (Depth 1)
 // Tags: shows:header, shows:text, shows:date, shows:duration, does:view, data:range, role:header
 // Owns CSS (TitledTimeRangeHeader.css), no library Primitive imports.
-// Title + optional badge + ISO date range + duration + optional asset
+// Title + optional badge + compact date range + duration + optional asset
 // chip + optional action slot, optionally wrapped in a link. The pure
-// date-range formatter comes from `../DataDisplay/formatDateTimeRange`
-// — sharing the rule with the sibling `DateTimeRange` Composite
-// without forcing this Primitive to import a library component.
+// date-range formatter is `formatCompactSpan` from
+// `../Duration/formatCompactRange` (the end drops what it shares with the
+// start: "Nov 24 07:07 → 25 19:00"), a pure module, so this Primitive still
+// imports no library component.
 // ============================================
 import { type Component, type JSX, splitProps, Show } from "solid-js";
-import { formatDateTimeRange } from "../DataDisplay/formatDateTimeRange";
+import { formatCompactSpan } from "../Duration/formatCompactRange";
 import { ActionSlot, SpreadRow } from "../Layout/variants";
 import "./TitledTimeRangeHeader.css";
 
@@ -80,7 +81,7 @@ export const TitledTimeRangeHeader: Component<TitledTimeRangeHeaderProps> = (
       </Show>
       <span class="sui-titled-time-range-header__separator">·</span>
       <span class="sui-titled-time-range-header__timestamp">
-        {formatDateTimeRange(local.start, local.end)}
+        {formatCompactSpan(new Date(local.start), local.end ? new Date(local.end) : null)}
       </span>
       <span class="sui-titled-time-range-header__duration">
         ({formatElapsed(local.start, local.end)})

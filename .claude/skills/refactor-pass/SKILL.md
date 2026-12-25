@@ -12,7 +12,7 @@ turns ONE of those ids into a merged PR.
 The whole point is the constraint: **the public API does not move.** An
 adherence item is about the inside of a component. If a fix needs a prop added,
 a prop removed, or a render to change, it is not this skill's job — it is a
-conversation with Peter (BEST_PRACTICES §4 gates the variant surface in both
+conversation with the owner (BEST_PRACTICES §4 gates the variant surface in both
 directions).
 
 ## Pick the item
@@ -27,7 +27,7 @@ Take the first `HIGH` item. The list is sorted severity → smallest job first,
 so the head of it is the cheapest real win. Never take:
 
 - `unused-variants` or `missing-factory` — both `info`, both change the public
-  surface, both Peter's call (§4). Report them, don't act on them.
+  surface, both the owner's call (§4). Report them, don't act on them.
 - `intrinsic-svg` — `info`; §8 exempts chart interiors. If you believe a
   specific one is not a chart, say so and stop.
 - anything listed under `## Exempted` — the reason is printed with it.

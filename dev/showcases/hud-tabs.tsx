@@ -6,6 +6,8 @@ import { BoxedTabs, PillTabs, Tabs } from "../../src/components/Tabs/variants";
 // axis, which no shipped variant bakes. Factory-curried at module top so the
 // visual config still lives in one place, not at the call site.
 const VerticalTabs = createTabs({ orientation: "vertical" });
+/** size="compact" — as GroupedChipPicker's group tabs use it. */
+const CompactUnderlineTabs = createTabs({ variant: "underline", size: "compact" });
 const VerticalBoxedTabs = createTabs({
   orientation: "vertical",
   variant: "boxed",
@@ -50,6 +52,9 @@ export const TabsShowcase: Component = () => {
 
           <h3 class="showcase-heading-gap">Composed — Pill</h3>
           <PillTabs tabs={tabs} activeTab={active()} onTabChange={setActive} />
+
+          <h3 class="showcase-heading-gap">Composed — Compact (size="compact", underline)</h3>
+          <CompactUnderlineTabs tabs={tabs} activeTab={active()} onTabChange={setActive} />
 
           <h3 class="showcase-heading-gap">
             Composed — Responsive (drag the corner to narrow it)

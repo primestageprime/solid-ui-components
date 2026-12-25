@@ -20,3 +20,5 @@ export {
   chartYAxisModeInfo,
 } from "./yAxisModes";
 export type { ChartYAxisMode, ChartYAxisModeInfo } from "./yAxisModes";
+export type { ChartYAxisControl } from "./yAxisButton";
+export type { ChartCollapse } from "./collapse";

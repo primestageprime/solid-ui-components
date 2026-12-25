@@ -5,3 +5,4 @@ export type {
   SingleComboboxProps,
   MultiComboboxProps,
 } from "./Combobox";
+export { OpenedCombobox, type OpenedComboboxProps } from "./OpenedCombobox";

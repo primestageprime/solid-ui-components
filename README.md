@@ -1,7 +1,7 @@
 # solid-ui-components
 
 PrimeStage's SolidJS UI component library. Atomic + composed components,
-curried-variant pattern, themes (Default + HUD dark, Bronze light).
+curried-variant pattern, themes (Default + HUD dark, Material 3 light and dark).
 
 ## Quick start
 
@@ -53,7 +53,7 @@ API, and a query that names a part specifically still finds it.
 ```
 src/components/        — public components, one folder per component
 src/components/Layout  — Stack/Row/Box primitives + curried variants
-src/themes/            — _baseline.css + per-theme tokens (default, hud, bronze); registered in manifest.ts
+src/themes/            — _baseline.css + per-theme tokens (default, hud, colorblind, m3-light, m3-dark); registered in manifest.ts
 dev/                   — local Vite app: showcase nav + #/sandbox harness
 dev/showcases/*.tsx    — one showcase per component
 dev/sandbox.tsx        — ephemeral page-mockup harness
@@ -72,7 +72,7 @@ import "solid-ui-components/themes/default.css"; // theme tokens + global baseli
 ```
 
 The theme file is **not just tokens** — each shipped theme
-(`default.css`, `hud.css`, `bronze.css`, `bronze-dark.css`) begins with
+(`default.css`, `hud.css`, `colorblind.css`, `m3-light.css`, `m3-dark.css`) begins with
 `@import "./_baseline.css";`, so importing one theme also pulls in the global
 baseline layer. The baseline supplies page-level rules that are NOT in
 `index.css`:
@@ -84,7 +84,7 @@ baseline layer. The baseline supplies page-level rules that are NOT in
 
 So `index.css` alone is **not** enough — without a theme import the page
 `<body>` stays unstyled (white background, unstyled native controls). Switch
-themes by swapping the second import (`themes/hud.css`, `themes/bronze.css`, …).
+themes by swapping the second import (`themes/hud.css`, `themes/m3-light.css`, …).
 
 If you need the baseline on its own (e.g. you supply your own token file),
 it is also exported directly:

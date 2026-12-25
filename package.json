@@ -1,6 +1,6 @@
 {
   "name": "@primestageprime/solid-ui-components",
-  "version": "0.261.0",
+  "version": "0.313.0",
   "description": "SolidJS UI Components Library",
   "repository": {
     "type": "git",
@@ -46,13 +46,13 @@
       "source": "./src/themes/hud.css",
       "default": "./dist/themes/hud.css"
     },
-    "./themes/bronze.css": {
-      "source": "./src/themes/bronze.css",
-      "default": "./dist/themes/bronze.css"
+    "./themes/m3-light.css": {
+      "source": "./src/themes/m3-light.css",
+      "default": "./dist/themes/m3-light.css"
     },
-    "./themes/bronze-dark.css": {
-      "source": "./src/themes/bronze-dark.css",
-      "default": "./dist/themes/bronze-dark.css"
+    "./themes/m3-dark.css": {
+      "source": "./src/themes/m3-dark.css",
+      "default": "./dist/themes/m3-dark.css"
     },
     "./themes/colorblind.css": {
       "source": "./src/themes/colorblind.css",
@@ -72,9 +72,16 @@
     },
     "./index.css": "./dist/index.css"
   },
+  "bin": {
+    "sui-check-styling": "bin/sui-check-styling.mjs"
+  },
   "files": [
     "dist",
-    "src"
+    "src",
+    "bin",
+    "CONSUMER_AGENT_GUIDE.md",
+    "catalog-index.md",
+    "catalog-variants.md"
   ],
   "_sideEffects": "PAIRED with output.preserveModules in vite.config.ts — see docs/adr/0005-per-module-dist-and-sideeffects.md. Neither setting does anything alone; together they let a consumer's bundler delete unused SUI modules AND the heavyweight deps they import (katex, d3-dag). Removing either silently re-adds ~318 KB to every consumer bundle. Guarded by scripts/build-config.test.ts.",
   "sideEffects": [
@@ -82,7 +89,7 @@
   ],
   "scripts": {
     "dev": "vite --port 6006",
-    "build": "npm run build:client && npm run build:server",
+    "build": "npm run build:client && npm run build:server && node scripts/catalog-index.mjs",
     "build:client": "SUI_BUILD_TARGET=client vite build --mode production",
     "build:server": "SUI_BUILD_TARGET=server vite build --mode production --ssr src/index.ts",
     "watch": "vite build --mode production --watch",
@@ -99,6 +106,7 @@
     "execution-coverage": "node scripts/execution-coverage.mjs",
     "kpi": "node scripts/kpi-table.mjs",
     "catalog": "node scripts/catalog.mjs",
+    "design-system": "npm run build:client && node scripts/design-system/build.mjs",
     "find": "node scripts/find.mjs",
     "find:legacy": "node scripts/catalog.mjs --find",
     "find:bench": "node scripts/find-bench.mjs",
@@ -123,8 +131,10 @@
     "format:write": "biome format --write",
     "check": "node scripts/lint-ci.mjs lint src && tsc --noEmit",
     "gate": "node scripts/gate.mjs",
+    "push:staging": "node scripts/push-staging.mjs",
+    "visual-qa": "node scripts/visual-qa.mjs",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vitest run --coverage --pool=forks",
     "test:watch": "vitest"
   },
   "keywords": [
@@ -145,12 +155,14 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.2",
     "@huggingface/transformers": "^4.3.1",
+    "@material/material-color-utilities": "^0.3.0",
     "@solidjs/testing-library": "^0.8.10",
     "@types/d3-scale": "^4.0.8",
     "@types/node": "^26.1.0",
     "@vitest/coverage-v8": "^4.1.10",
     "d3-scale": "^4.0.2",
     "jsdom": "^30.0.1",
+    "playwright-core": "^1.66.1",
     "solid-devtools": "^0.34.5",
     "solid-js": "^1.9.14",
     "typescript": "^6.0.3",

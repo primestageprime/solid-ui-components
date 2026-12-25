@@ -1,16 +1,18 @@
 /* EntityCard — the unified sidebar/list card (see EntityCard.tsx). Pure layout:
-   grid, region placement, selection affordance, and the hover-remove control.
+   grid, region placement, selection affordance, and the remove control.
    The content of each region is the client's; this file styles only the frame. */
 
 .sui-entity-card {
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
+  /* In a row with a taller card, the lines stay together at the top. */
+  align-content: start;
   gap: 2px 8px;
   padding: 6px 10px;
   border-left: 3px solid transparent;
   cursor: pointer;
-  transition: background 0.12s ease, border-left-color 0.12s ease;
+  transition: background 0.12s ease, border-left-color 0.12s ease, opacity 0.12s ease;
 }
 
 .sui-entity-card:hover {
@@ -22,11 +24,26 @@
   background: rgba(var(--sui-accent-rgb), 0.08);
 }
 
+/* Others are chosen and this one isn't. Under a load it takes, it shows in full. */
+.sui-entity-card--muted:not([data-drop="over"]) {
+  opacity: 0.5;
+}
+
+/* The page points at this card from another place, such as its name on a chart.
+   Doubled class: it wins over the hover wash and the fade. */
+.sui-entity-card.sui-entity-card--lit {
+  background: rgba(var(--sui-accent-rgb), 0.14);
+  opacity: 1;
+}
+
 /* Top-left identifier */
 .sui-entity-card__id {
   grid-column: 1;
   grid-row: 1;
   min-width: 0;
+  /* Room for the ring of a ScenarioGlyph, which the overflow would cut. */
+  margin-left: -2px;
+  padding-left: 2px;
   font-weight: 500;
   color: var(--sui-text-primary);
   overflow: hidden;
@@ -67,14 +84,18 @@
   color: var(--sui-text-muted);
 }
 
+/* It wraps when it is too long for the card. The counts keep one line. */
 .sui-entity-card__timing {
   justify-self: start;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
+/* Buttons here keep their own width, so they never cover the counts. The timing
+   wraps instead. */
 .sui-entity-card__progress {
   justify-self: center;
-  min-width: 0;
+  min-width: min-content;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -85,24 +106,24 @@
   white-space: nowrap;
 }
 
-/* Hover-revealed remove control — overlays the top-right, above the status. */
+/* The remove control, in its own column right of the status. Its strength is
+   internal/style/rowDelete.css. */
+.sui-entity-card--removable {
+  grid-template-columns: 1fr auto auto;
+}
+
 .sui-entity-card__remove {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  display: none;
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
   border: none;
-  background: var(--sui-bg-elevated, #142535);
+  background: none;
   color: var(--sui-text-muted);
-  border-radius: 3px;
+  border-radius: calc(3px * var(--sui-corner-scale, 1));
   cursor: pointer;
   line-height: 1;
   padding: 2px 5px;
   font-size: 0.8em;
-}
-
-.sui-entity-card:hover .sui-entity-card__remove {
-  display: block;
 }
 
 .sui-entity-card__remove:hover {

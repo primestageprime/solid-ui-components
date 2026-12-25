@@ -112,4 +112,10 @@ describe("Surface shadow", () => {
     expect(el.style.minWidth).toBe("280px");
     expect(el.style.maxWidth).toBe("360px");
   });
+
+  it("edgeColor draws a 4px left edge in the given colour", () => {
+    const { container } = render(() => <Surface edgeColor="red">x</Surface>);
+    const el = container.firstElementChild as HTMLElement;
+    expect(el.style.borderLeft).toBe("4px solid red");
+  });
 });

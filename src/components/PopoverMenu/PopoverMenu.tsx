@@ -16,8 +16,12 @@ import {
   mergeProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
+import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
+import { type MenuPlacement, placeMenu } from "./placement";
+import "../../internal/style/barButton.css";
+import "../../internal/style/touchTarget.css";
 import "./PopoverMenu.css";
 
 export interface PopoverMenuItem<Id extends string = string> {
@@ -30,6 +34,27 @@ export interface PopoverMenuItem<Id extends string = string> {
    * stays `menuitem`, so this is a "you are here" mark, not a checkbox.
    */
   active?: boolean;
+  /**
+   * The item's group. A heading with this text goes above the first item of
+   * each run of items that share a group (e.g. "Reports" over its pages in a
+   * nav's overflow menu). The heading is not a menu item: no focus, no select.
+   */
+  group?: string;
+  /**
+   * A row the reader cannot choose now. It draws grayed, sets
+   * `aria-disabled`, and a click or Enter does nothing. It keeps its focus
+   * stop, so the keyboard still reaches it and reads its `description`.
+   */
+  disabled?: boolean;
+  /** A muted second line under the label, e.g. the reason a row is off. */
+  description?: string;
+  /**
+   * The row is a real link to this address (`<a href role="menuitem">`), so a
+   * middle-click or "open in new tab" works, and a client-side router's link
+   * delegation sees a plain click. Following the link IS the choice: the menu
+   * closes and `onSelect` does not run. A disabled row carries no `href`.
+   */
+  href?: string;
 }
 
 export interface PopoverMenuProps<Id extends string = string> {
@@ -43,6 +68,13 @@ export interface PopoverMenuProps<Id extends string = string> {
    * to before.
    */
   header?: JSX.Element;
+  /**
+   * Optional non-interactive footer rendered below the items (e.g. an app's
+   * version line in an account menu). Like `header`, it has
+   * `role="presentation"` and takes no focus. A top border separates it from
+   * the items.
+   */
+  footer?: JSX.Element;
   /** Menu items (at least one required) */
   items: [PopoverMenuItem<Id>, ...PopoverMenuItem<Id>[]];
   /** Called when an item is selected */
@@ -63,13 +95,56 @@ export interface PopoverMenuProps<Id extends string = string> {
    * Omit it and the trigger carries no `aria-label`, exactly as before.
    */
   triggerLabel?: string;
+  /**
+   * How the trigger looks. `"button"` (default): a small ghost button.
+   * `"nav"`: a nav link, as `NavLink` draws it, for a drop-down in a nav bar.
+   * `"outlined"`: the small button with a border, as a plain `SmallButton`
+   * draws it, for a drop-down that sits among bordered buttons.
+   * `"bar"`: the shared button of an app's top bar, as tall as the bell and
+   * the icon buttons beside it (src/internal/style/barButton.css).
+   * `"row"`: a whole row of a list, with a dashed outline and muted text.
+   */
+  triggerStyle?: "button" | "nav" | "outlined" | "bar" | "row";
+  /** With `triggerStyle="nav"`: draw the trigger as the active link (one of its items is the current page). */
+  triggerActive?: boolean;
 }
 
+/** The items with the group heading each one opens, if any: a heading where the group changes. */
+export const groupHeadings = <Id extends string>(
+  items: readonly PopoverMenuItem<Id>[],
+): { item: PopoverMenuItem<Id>; heading: string | undefined }[] =>
+  map(
+    (item: PopoverMenuItem<Id>, i: number) => ({
+      item,
+      heading: item.group !== undefined && item.group !== items[i - 1]?.group ? item.group : undefined,
+    }),
+    items,
+  );
+
 /** Class list for one menu item — adds the modifier when the item is current. */
-const itemClass = (active: boolean | undefined): string =>
-  active === true
-    ? "sui-popover-menu__item sui-popover-menu__item--active"
-    : "sui-popover-menu__item";
+const itemClass = (active: boolean | undefined, disabled?: boolean): string =>
+  join(" ", [
+    "sui-popover-menu__item",
+    ...(active === true ? ["sui-popover-menu__item--active"] : []),
+    ...(disabled === true ? ["sui-popover-menu__item--disabled"] : []),
+  ]);
+
+/** What a row shows: its icon, its label, its muted second line. */
+const ItemFace = <Id extends string>(props: { item: PopoverMenuItem<Id> }) => (
+  <>
+    <Show when={props.item.icon}>
+      <span class="sui-popover-menu__item-icon">
+        <InlineIcon name={props.item.icon!} size="sm" />
+      </span>
+    </Show>
+    <span class="sui-popover-menu__item-label">
+      {props.item.label}
+      <Show when={props.item.description}>
+        <span class="sui-popover-menu__item-description">{props.item.description}</span>
+      </Show>
+    </span>
+  </>
+);
 
 /** Pixel size matching the matching Icon size class. */
 const ICON_SIZE_PX: Record<"xs" | "sm" | "md" | "lg" | "xl", number> = {
@@ -110,13 +185,8 @@ export const PopoverMenu = <Id extends string = string>(
     props,
   );
   const [open, setOpen] = createSignal(false);
-  // Position of the portaled panel, in viewport (fixed) coordinates. Only one
-  // of left/right is set, per the alignment.
-  const [pos, setPos] = createSignal<{
-    top: number;
-    left?: number;
-    right?: number;
-  }>();
+  // Where the portaled panel stands, in viewport (fixed) coordinates.
+  const [pos, setPos] = createSignal<MenuPlacement>();
   let containerRef: HTMLDivElement | undefined;
   let triggerRef: HTMLButtonElement | undefined;
   // The panel is portaled to document.body, so it is NOT inside containerRef;
@@ -127,28 +197,39 @@ export const PopoverMenu = <Id extends string = string>(
   // `overflow: clip/hidden/auto` can never clip it. That means it can't be
   // positioned relative to the trigger via CSS `position: absolute` on a shared
   // ancestor — we measure the trigger and position the panel with
-  // `position: fixed` in viewport coordinates instead. Right alignment anchors
-  // the panel's right edge to the trigger's right (no panel-width measurement
-  // needed); left alignment anchors its left edge to the trigger's left.
-  const computePosition = () => {
+  // `position: fixed` in viewport coordinates instead. `placeMenu` picks the
+  // side and keeps the panel inside the viewport.
+  const placeAs = (menu: { width: number; height: number }) => {
     if (!triggerRef) return;
-    const rect = triggerRef.getBoundingClientRect();
-    const top = rect.bottom + 4;
-    if (merged.align === "right") {
-      setPos({ top, right: window.innerWidth - rect.right });
-    } else {
-      setPos({ top, left: rect.left });
-    }
+    setPos(
+      placeMenu({
+        trigger: triggerRef.getBoundingClientRect(),
+        menu,
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        align: merged.align,
+      }),
+    );
+  };
+  /** The panel's size with nothing cut off: its content and its border. */
+  const computePosition = () => {
+    if (!panelRef) return;
+    const border = panelRef.offsetHeight - panelRef.clientHeight;
+    placeAs({ width: panelRef.offsetWidth, height: panelRef.scrollHeight + border });
   };
 
+  const px = (n: number | undefined) => (n === undefined ? undefined : `${n}px`);
   const panelStyle = (): JSX.CSSProperties => {
     const p = pos();
     if (!p) return { position: "fixed" };
     return {
       position: "fixed",
-      top: `${p.top}px`,
-      left: p.left !== undefined ? `${p.left}px` : undefined,
-      right: p.right !== undefined ? `${p.right}px` : undefined,
+      top: p.side === "below" ? px(p.top) : undefined,
+      bottom: p.side === "above" ? px(p.bottom) : undefined,
+      left: "left" in p ? px(p.left) : undefined,
+      right: "right" in p ? px(p.right) : undefined,
+      ...(p.maxHeight === undefined
+        ? {}
+        : { "max-height": px(p.maxHeight), "box-sizing": "border-box", "overflow-y": "auto", "overscroll-behavior": "contain" }),
     };
   };
 
@@ -196,7 +277,11 @@ export const PopoverMenu = <Id extends string = string>(
 
   // Keep the fixed-positioned panel pinned to the trigger as the page scrolls
   // or resizes (capture phase catches scrolling in any ancestor container).
-  const handleReposition = () => computePosition();
+  // The panel's own scroll moves nothing.
+  const handleReposition = (e: Event) => {
+    if (e.target instanceof Node && panelRef?.contains(e.target)) return;
+    computePosition();
+  };
 
   const setupListeners = () => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -228,8 +313,12 @@ export const PopoverMenu = <Id extends string = string>(
     if (open()) {
       close();
     } else {
-      computePosition();
       setOpen(true);
+      // The panel is in the page now, so its size is known before the first
+      // paint. It stands at its trigger's edge first, because its labels wrap
+      // to the room that is there.
+      placeAs({ width: 0, height: 0 });
+      computePosition();
       setupListeners();
       requestAnimationFrame(() => menuItems()[0]?.focus());
     }
@@ -246,6 +335,7 @@ export const PopoverMenu = <Id extends string = string>(
   const containerClass = () => {
     const classes = ["sui-popover-menu"];
     classes.push(`sui-popover-menu--align-${merged.align}`);
+    if (merged.triggerStyle === "row") classes.push("sui-popover-menu--row");
     if (open()) classes.push("sui-popover-menu--open");
     return classes.join(" ");
   };
@@ -257,7 +347,15 @@ export const PopoverMenu = <Id extends string = string>(
       : "sui-popover-menu__caret sui-popover-menu__caret--still";
 
   const triggerClass = () =>
-    `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}`;
+    merged.triggerStyle === "nav"
+      ? `sui-popover-menu__trigger sui-popover-menu__trigger--nav${merged.triggerActive ? " sui-popover-menu__trigger--active" : ""}`
+      : merged.triggerStyle === "bar"
+        ? "sui-popover-menu__trigger sui-bar-button"
+        : merged.triggerStyle === "row"
+          ? "sui-popover-menu__trigger sui-popover-menu__trigger--row"
+          : `sui-popover-menu__trigger sui-popover-menu__trigger--${merged.size}${
+              merged.triggerStyle === "outlined" ? " sui-popover-menu__trigger--outlined" : ""
+            }`;
 
   return (
     <div class={containerClass()} ref={containerRef}>
@@ -294,45 +392,71 @@ export const PopoverMenu = <Id extends string = string>(
                 {merged.header}
               </li>
             </Show>
-            <For each={merged.items}>
-              {(item) => (
+            <For each={groupHeadings(merged.items)}>
+              {({ item, heading }) => (
+                <>
+                <Show when={heading}>
+                  <li class="sui-popover-menu__group" role="presentation">
+                    {heading}
+                  </li>
+                </Show>
+                <Show
+                  when={item.disabled !== true && item.href}
+                  fallback={
                 <li
-                  class={itemClass(item.active)}
+                  class={itemClass(item.active, item.disabled)}
                   aria-current={item.active === true ? "true" : undefined}
+                  aria-disabled={item.disabled === true ? "true" : undefined}
                   // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: intentional ARIA menu composite — <ul> panel with role="menuitem" <li>s; full keyboard support (tabIndex + Enter/Space onKeyDown) provided below
                   role="menuitem"
                   tabIndex={0}
-                  onClick={() => select(item.id)}
+                  onClick={() => {
+                    if (item.disabled !== true) select(item.id);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      select(item.id);
+                      if (item.disabled !== true) select(item.id);
                     } else handleItemNav(e);
                   }}
                 >
-                  <Show when={item.icon}>
-                    <span class="sui-popover-menu__item-icon">
-                      <InlineIcon name={item.icon!} size="sm" />
-                    </span>
-                  </Show>
-                  <span class="sui-popover-menu__item-label">{item.label}</span>
+                  <ItemFace item={item} />
                 </li>
+                  }
+                >
+                  {(href) => (
+                    <li role="none">
+                      <a
+                        class={`${itemClass(item.active)} sui-popover-menu__item--link`}
+                        href={href()}
+                        aria-current={item.active === true ? "page" : undefined}
+                        role="menuitem"
+                        tabIndex={0}
+                        onClick={closeToTrigger}
+                        onKeyDown={(e) => {
+                          // Enter follows a link by itself; Space does not.
+                          if (e.key === " ") {
+                            e.preventDefault();
+                            e.currentTarget.click();
+                          } else handleItemNav(e);
+                        }}
+                      >
+                        <ItemFace item={item} />
+                      </a>
+                    </li>
+                  )}
+                </Show>
+                </>
               )}
             </For>
+            <Show when={merged.footer}>
+              <li class="sui-popover-menu__footer" role="presentation">
+                {merged.footer}
+              </li>
+            </Show>
           </ul>
         </Portal>
       </Show>
     </div>
   );
-};
-
-/** Right-aligned, small trigger — common header use case. */
-export const RightPopoverMenu = <Id extends string = string>(
-  props: Omit<PopoverMenuProps<Id>, "align" | "size">,
-) => {
-  const merged = mergeProps(
-    { align: "right" as const, size: "sm" as const },
-    props,
-  );
-  return <PopoverMenu {...merged} />;
 };

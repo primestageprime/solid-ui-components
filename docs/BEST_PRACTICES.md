@@ -103,7 +103,8 @@ must keep working forever; unused ones are pure cost.
 - Showcase-only or test-only usage is **not** demand. Only a consumer app
   that renders the variant in product justifies it.
 - Expanding the set of variants, sizes, tokens, or props **requires
-  confirming with Peter first** — why, and why it matters. This is a hard
+  confirming with the owner first** — why, and why it matters. ANY human owner
+  of the repo clears it, not Peter specifically. This is a hard
   gate. Creating a whole new component or variant carries the same gate:
   **name the existing component that covers it, or justify in three lines why
   none can** — see the push-back protocol in
@@ -114,7 +115,7 @@ must keep working forever; unused ones are pure cost.
 
 All visual primitives — colors, spacing (the `--sui-space-*` 4px-base
 scale), radii, typography — are `--sui-*` **Tokens** defined in a **Theme**
-(`src/themes/default.css`, `hud.css`, `bronze.css`, …). Components reference
+(`src/themes/default.css`, `hud.css`, `m3-light.css`, …). Components reference
 Tokens only; never hardcode a color or an off-scale pixel value. Consumer
 apps import exactly one theme (which pulls in `_baseline.css`) plus
 `index.css` — the full import contract is in the
@@ -196,7 +197,7 @@ After every change:
 | No variant exists, app-specific | Local Curried Variant in the app's `variants.ts` |
 | Tempted to pass `padding`/`bg`/`gap` inline | Stop — that's a new variant |
 | Data-driven visual value | Data Prop into a Primitive that owns the rule |
-| Adding sizes/tokens/props | Confirm with Peter first; real consumer required |
+| Adding sizes/tokens/props | Confirm with the owner first; real consumer required |
 | Rendering a data table | `FilterableTable` by default, not `BaseTable` |
 | Naming a component | The shape, never the domain |
 | New component | Workshop → Promotion → Showcase + Manifest |

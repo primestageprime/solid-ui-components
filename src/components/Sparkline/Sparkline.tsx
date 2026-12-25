@@ -12,8 +12,8 @@
 // connection-health strips see HeartbeatSparkline. For a series whose range
 // and typical band matter as well as its shape, see DistributionSparkline.
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
-import { filter } from "../../fn";
+import { type Component, type JSX, Show, mergeProps, splitProps } from "solid-js";
+import { filter, join } from "../../fn";
 import "./Sparkline.css";
 
 export type SparklineMode = "line" | "sawtooth";
@@ -27,8 +27,13 @@ export interface SparklineProps
   /** Explicit CSS color string — e.g. "var(--sui-accent)" or "#6fcf97".
    *  Defaults to var(--sui-accent). */
   color?: string;
-  /** Pixel width of the sparkline rect. Default 80. */
-  width?: number;
+  /**
+   * Pixel width of the sparkline rect. Default 80. `"fill"`: the strip takes
+   * its container's width (a block that grows with a card or a grid track).
+   * The line keeps its stroke width while it stretches; an `endDot` stretches
+   * with the strip, so leave it off a `"fill"` strip.
+   */
+  width?: number | "fill";
   /** Pixel height of the sparkline rect. Default 20. */
   height?: number;
   /**
@@ -46,6 +51,21 @@ export interface SparklineProps
   floorColor?: string;
   /** The goal rule's stroke. Default `var(--sui-success)`. */
   goalColor?: string;
+  /**
+   * Fill the space under the line with a light wash of the line's colour, so
+   * the strip reads as an AREA (a balance over time). Line mode only. A
+   * presentational override: curry it (`AreaSparkline`).
+   */
+  area?: boolean;
+  /**
+   * The number of LEADING values that are derived (computed, not measured).
+   * Line mode only. Default 0. Those values draw as a dashed line in the
+   * muted text colour; the rest draw solid. The two parts join where value
+   * `derivedCount - 1` meets value `derivedCount`, so the line has no gap.
+   * A count of 0 or less draws all solid; a count of `values.length` or more
+   * draws all dashed.
+   */
+  derivedCount?: number;
 }
 
 /** The values and the levels, so the scale holds every rule on the rect. */
@@ -109,6 +129,18 @@ function sawtoothPoints(v: number[], w: number, h: number): string {
   return pts.join(" ");
 }
 
+/** `n` as a whole count in 0..max. */
+const clampCount = (n: number, max: number): number => Math.min(Math.max(Math.trunc(n), 0), max);
+
+/** The points string cut to point indexes [from, to). */
+const pointsBetween = (pts: string, from: number, to?: number): string => {
+  const all = pts.split(" ");
+  return join(" ", all.slice(from, to));
+};
+
+/** The viewBox width of a `width="fill"` strip; the svg stretches it to the container. */
+const FILL_VIEW_WIDTH = 100;
+
 export const Sparkline: Component<SparklineProps> = (props) => {
   const [local, others] = splitProps(props, [
     "values",
@@ -122,9 +154,13 @@ export const Sparkline: Component<SparklineProps> = (props) => {
     "endDot",
     "floorColor",
     "goalColor",
+    "area",
+    "derivedCount",
   ]);
 
-  const w = () => local.width ?? 80;
+  /** A "fill" strip draws on a 100-unit viewBox that the svg stretches to its box. */
+  const fill = () => local.width === "fill";
+  const w = (): number => (typeof local.width === "number" ? local.width : fill() ? FILL_VIEW_WIDTH : 80);
   const h = () => local.height ?? 20;
   const mode = () => local.mode ?? "line";
 
@@ -141,7 +177,27 @@ export const Sparkline: Component<SparklineProps> = (props) => {
       : linePoints(v, w(), h(), levels());
   };
 
+  /** How many leading values are derived, clamped to 0..values.length. */
+  const derived = (): number =>
+    mode() === "line" ? clampCount(local.derivedCount ?? 0, (local.values ?? []).length) : 0;
+  /** The dashed part: values 0..derived-1. Null when it holds under two points. */
+  const derivedPoints = (): string | null =>
+    derived() > 1 ? pointsBetween(points(), 0, derived()) : null;
+  /** The solid part: from the last derived value on, so it meets the dashed part. Null when all derived. */
+  const solidPoints = (): string | null => {
+    const d = derived();
+    if (d === 0) return points();
+    return d >= (local.values ?? []).length ? null : pointsBetween(points(), d - 1);
+  };
+
   const stroke = () => local.color ?? "var(--sui-accent)";
+
+  /** The area under the line: the line's points closed down to the baseline. */
+  const areaPoints = (): string | null => {
+    const v = local.values ?? [];
+    if (!local.area || mode() !== "line" || v.length === 0) return null;
+    return `0,${h()} ${points()} ${w()},${h()}`;
+  };
 
   /** y of a level, on the same scale as the line. Null with no values. */
   const levelY = (level: number): number | null => {
@@ -159,6 +215,7 @@ export const Sparkline: Component<SparklineProps> = (props) => {
 
   const rootClass = () => {
     const parts = ["sui-sparkline", `sui-sparkline--${mode()}`];
+    if (fill()) parts.push("sui-sparkline--fill");
     if (local.class) parts.push(local.class);
     return parts.join(" ");
   };
@@ -166,7 +223,7 @@ export const Sparkline: Component<SparklineProps> = (props) => {
   return (
     <span class={rootClass()} {...others}>
       <svg
-        width={w()}
+        width={fill() ? "100%" : w()}
         height={h()}
         viewBox={`0 0 ${w()} ${h()}`}
         preserveAspectRatio="none"
@@ -196,11 +253,27 @@ export const Sparkline: Component<SparklineProps> = (props) => {
             />
           )}
         </Show>
-        <polyline
-          class="sui-sparkline__line"
-          points={points()}
-          stroke={stroke()}
-        />
+        <Show when={areaPoints()}>
+          {(pts) => (
+            <polygon class="sui-sparkline__area" points={pts()} fill={stroke()} />
+          )}
+        </Show>
+        <Show when={derivedPoints()}>
+          {(pts) => (
+            <polyline
+              class="sui-sparkline__line sui-sparkline__line--derived"
+              points={pts()}
+              stroke={stroke()}
+            />
+          )}
+        </Show>
+        <Show when={solidPoints() !== null}>
+          <polyline
+            class="sui-sparkline__line"
+            points={solidPoints() ?? ""}
+            stroke={stroke()}
+          />
+        </Show>
         <Show when={endDot()}>
           {(d) => (
             <circle
@@ -215,3 +288,18 @@ export const Sparkline: Component<SparklineProps> = (props) => {
     </span>
   );
 };
+
+/** Props that are visual/static overrides — locked at variant-definition time. */
+export type SparklineOverrides = Pick<
+  SparklineProps,
+  "mode" | "color" | "width" | "height" | "area" | "endDot" | "floorColor" | "goalColor"
+>;
+
+/** Props that remain available to consumers of a curried Sparkline variant. */
+export type SparklineDataProps = Omit<SparklineProps, keyof SparklineOverrides>;
+
+export function createSparkline(
+  defaults: Partial<SparklineOverrides>,
+): Component<SparklineDataProps> {
+  return (props) => <Sparkline {...mergeProps(defaults, props)} />;
+}

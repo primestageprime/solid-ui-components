@@ -92,8 +92,24 @@ const ITEMS: ConfigRow[] = [
   { id: "7", bucket: "exp-salary-biweekly", name: "Payroll" },
 ];
 
+// A long list, some names long enough to wrap: only the rows near the visible
+// part are in the DOM.
+const LONG_GROUPS: GroupNode[] = [
+  { key: "receivable", label: "Receivable", bucketKey: "in" },
+  { key: "payable", label: "Payable", bucketKey: "out" },
+];
+const LONG_ITEMS: ConfigRow[] = Array.from({ length: 1500 }, (_, i) => ({
+  id: `long-${i}`,
+  bucket: i % 3 === 0 ? "in" : "out",
+  name:
+    i % 7 === 0
+      ? `Sample line ${i + 1}, with a name long enough to wrap onto a second line of the list`
+      : `Sample line ${i + 1}`,
+}));
+
 export const GroupedBucketQueueShowcase: Component = () => {
   const [selectedKey, setSelectedKey] = createSignal<string | undefined>("1");
+  const [longKey, setLongKey] = createSignal<string | undefined>("long-0");
 
   return (
     <div class="component-section">
@@ -133,6 +149,27 @@ export const GroupedBucketQueueShowcase: Component = () => {
           renderItem={(row) => <span>{row.name}</span>}
           selectedKey={selectedKey()}
           onSelect={(key) => setSelectedKey(key ?? undefined)}
+        />
+      </div>
+
+      <SubsectionTitle>
+        1,500 rows: only the rows near the visible part are drawn
+      </SubsectionTitle>
+      <p class="text-meta">
+        A list of more than 100 rows draws the visible rows and one view more on
+        each side. Counts, the scrollbar, the arrow keys, Home and End cover
+        every row. The browser's own find (Cmd+F) sees only the drawn rows, so
+        put a filter above a long list.
+      </p>
+      <div class="grouped-bucket-queue-demo">
+        <GroupedBucketQueue<ConfigRow>
+          groups={LONG_GROUPS}
+          items={LONG_ITEMS}
+          bucketOf={(row) => row.bucket}
+          keyOf={(row) => row.id}
+          renderItem={(row) => <span>{row.name}</span>}
+          selectedKey={longKey()}
+          onSelect={(key) => setLongKey(key ?? undefined)}
         />
       </div>
     </div>

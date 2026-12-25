@@ -1,5 +1,5 @@
 import type { Component } from "solid-js";
-import { MetricCard } from "../../src/components/DataDisplay";
+import { MetricCard, PressableMetricCard } from "../../src/components/DataDisplay";
 import { Row } from "../../src/components/Layout/Row";
 
 export const MetricCardShowcase: Component = () => {
@@ -16,6 +16,7 @@ export const MetricCardShowcase: Component = () => {
       <h3>Color variants</h3>
       <Row gap="sm" wrap>
         <MetricCard label="Default" value={42} />
+        <PressableMetricCard label="Runway goal" value="6 months" hint="Change the runway goal" onPress={() => {}} />
         <MetricCard label="Success" value={0} color="success" />
         <MetricCard label="Warning" value={3} color="warning" />
         <MetricCard label="Danger" value={12} color="danger" />

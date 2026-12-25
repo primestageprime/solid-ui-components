@@ -9,6 +9,7 @@
 import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
 import { Stack } from "../Layout/Stack";
 import { Row } from "../Layout/Row";
+import "../../internal/style/cutCorner.css";
 import "./Surface.css";
 
 export interface SurfaceProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -16,6 +17,23 @@ export interface SurfaceProps extends JSX.HTMLAttributes<HTMLDivElement> {
   radius?: "none" | "sm" | "md";
   bg?: string;
   borderColor?: string;
+  /**
+   * A board panel: the theme's panel fill, corner and outline
+   * (`--sui-panel-*`), in place of the `radius` scale.
+   */
+  panel?: boolean;
+  /**
+   * The colour of the scope this panel belongs to (an open tab's colour):
+   * its outline, and a share of its fill (`--sui-panel-scope-share`, 0% in a
+   * theme that does not tint). DATA: the colour comes from the tab.
+   */
+  scope?: string;
+  /**
+   * A 4px edge down the left side in this colour: it marks which kind a card
+   * belongs to (an account's class, a series). DATA, not presentation — the
+   * colour comes from the row — so it stays live on every curried variant.
+   */
+  edgeColor?: string;
   interactive?: boolean;
   active?: boolean;
   shadow?: boolean;
@@ -39,6 +57,9 @@ export const Surface: Component<SurfaceProps> = (rawProps) => {
     "radius",
     "bg",
     "borderColor",
+    "panel",
+    "scope",
+    "edgeColor",
     "interactive",
     "active",
     "shadow",
@@ -56,6 +77,9 @@ export const Surface: Component<SurfaceProps> = (rawProps) => {
     const classList = ["surface"];
     if (local.padding) classList.push(`surface--padding-${local.padding}`);
     if (local.radius) classList.push(`surface--radius-${local.radius}`);
+    if (local.panel) classList.push("surface--panel");
+    if (local.scope) classList.push("surface--scoped");
+    if (local.edgeColor) classList.push("surface--edge");
     if (local.direction) classList.push(`surface--dir-${local.direction}`);
     if (local.align) classList.push(`surface--align-${local.align}`);
     if (local.gap) classList.push(`surface--gap-${local.gap}`);
@@ -73,6 +97,9 @@ export const Surface: Component<SurfaceProps> = (rawProps) => {
     if (local.bg && !local.active) custom.background = local.bg;
     if (local.borderColor && !local.active)
       custom["border-color"] = local.borderColor;
+    if (local.scope) (custom as Record<string, string>)["--surface-scope"] = local.scope;
+    if (local.edgeColor)
+      custom["border-left"] = `4px solid ${local.edgeColor}`;
     if (local.minWidth) custom["min-width"] = local.minWidth;
     if (local.maxWidth) custom["max-width"] = local.maxWidth;
     if (Object.keys(custom).length === 0)
@@ -124,6 +151,7 @@ export type SurfaceOverrides = Pick<
   | "radius"
   | "bg"
   | "borderColor"
+  | "panel"
   | "interactive"
   | "shadow"
   | "direction"

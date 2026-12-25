@@ -1,3 +1,4 @@
+import { splitImports } from "../src/themes/imports";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   getPersistedTheme,
@@ -36,11 +37,15 @@ describe("load-theme", () => {
     expect(tags.length).toBe(1);
   });
 
-  it("loadTheme sets #sui-theme content to the requested theme's CSS", () => {
+  it("loadTheme sets #sui-theme content to the requested theme's rules", () => {
     loadTheme("default");
-    expect(getStyle(THEME_ID)!.textContent).toBe(THEMES.default.css);
+    expect(getStyle(THEME_ID)!.textContent).toBe(
+      splitImports(THEMES.default.css).rules,
+    );
     loadTheme("hud");
-    expect(getStyle(THEME_ID)!.textContent).toBe(THEMES.hud.css);
+    expect(getStyle(THEME_ID)!.textContent).toBe(
+      splitImports(THEMES.hud.css).rules,
+    );
   });
 
   it("loadTheme also ensures baseline is present", () => {
@@ -61,13 +66,13 @@ describe("load-theme", () => {
     });
 
     it("persistTheme writes the theme id to localStorage", () => {
-      persistTheme("bronze");
-      expect(window.localStorage.getItem(STORAGE_KEY)).toBe("bronze");
+      persistTheme("m3-light");
+      expect(window.localStorage.getItem(STORAGE_KEY)).toBe("m3-light");
     });
 
     it("getPersistedTheme round-trips through persistTheme", () => {
-      persistTheme("bronze");
-      expect(getPersistedTheme()).toBe("bronze");
+      persistTheme("m3-light");
+      expect(getPersistedTheme()).toBe("m3-light");
       persistTheme("default");
       expect(getPersistedTheme()).toBe("default");
     });

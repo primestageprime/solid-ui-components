@@ -81,6 +81,35 @@ body {
      doesn't read as any of those. */
   --sui-highlight: #c084fc;
   --sui-highlight-rgb: 192, 132, 252;
+  /* "Change" mark tone (added 2026-12-03, the payroll change marks):
+     a role, promotion or group that is new at the change date, and a
+     head-count change. Distinct from the success/danger band of a
+     raise or cut. --sui-on-change is the text on a filled mark. */
+  --sui-change: #b392ff;
+  --sui-on-change: #0b0f16;
+  /* Profit and loss bar (ProfitLossBar): the quiet fill of revenue and
+     expenses, the Profit and Loss slices, and the text laid on each slice. */
+  --sui-pnl-bar: #3a4456;
+  --sui-pnl-profit: #2f8f55;
+  --sui-pnl-on-profit: #ffffff;
+  --sui-pnl-loss: #ff8b7b;
+  --sui-pnl-on-loss: #0b111b;
+  /* MonthlyProfitLossChart: the loss slice's hatch, the axis words, and how
+     loud its rules, season lines, average lines and their names stand. */
+  --sui-pnl-loss-hatch: rgba(11, 17, 27, 0.45);
+  --sui-pnl-chart-label: var(--sui-text-muted);
+  --sui-pnl-chart-rule-opacity: 0.6;
+  --sui-pnl-chart-season-opacity: 0.28;
+  --sui-pnl-chart-rest-line-opacity: 0.4;
+  --sui-pnl-chart-rest-label-opacity: 0.8;
+  /* A list of categories (categoryLookOf), by place: each stands beside the
+     profit green and the loss coral, with its own shape. */
+  --sui-category-1: #4ea3e8;
+  --sui-category-2: #d27ef2;
+  --sui-category-3: #f2d35a;
+  --sui-category-4: #5fd0c5;
+  --sui-category-5: #f29a4e;
+  --sui-category-6: #b8c2d6;
 
   /* ---- Backgrounds ---- */
   --sui-bg-deep: #030810;
@@ -100,15 +129,15 @@ body {
   --sui-border-focus: #00d4ff;
 
   /* ---- Radii (0 for sharp HUD edges) ---- */
-  --sui-radius-sm: 0;
-  --sui-radius-md: 0;
-  --sui-radius-lg: 0;
+  --sui-radius-sm: 0px;
+  --sui-radius-md: 0px;
+  --sui-radius-lg: 0px;
 
   /* ---- Density (optional --sui-dense-* group, see README.md) ----
      The dense defaults Peter ruled on 2026-10-15: flush buckets with one
      shared 1px divider, no gaps between sections or list rows, 28px group
      headers, a 4px selected bar, emphasis from edges rather than spacing.
-     Declared here and in default.css only; bronze and colorblind keep the
+     Declared here and in default.css only; colorblind keeps the
      legacy spacing by declaring none of these. */
   --sui-dense-section-gap: 0px;
   --sui-dense-item-gap: 0px;
@@ -317,7 +346,9 @@ body {
   border-top: none;
 }
 
-/* ---- Panel ---- */
+/* ---- Panel ----
+   internal/style/cutCorner.css cuts the clip and notch corners of a panel and a
+   modal, and the modal's close button. */
 .sui-panel {
   background: var(--sui-bg-secondary);
   border: 1px solid var(--sui-border);
@@ -339,28 +370,6 @@ body {
   content: "//";
   margin-right: 6px;
   opacity: 0.5;
-}
-
-.sui-panel--corners-clip {
-  clip-path: polygon(
-    var(--sui-clip-sm) 0,
-    100% 0,
-    100% calc(100% - var(--sui-clip-sm)),
-    calc(100% - var(--sui-clip-sm)) 100%,
-    0 100%,
-    0 var(--sui-clip-sm)
-  );
-}
-
-.sui-panel--corners-notch {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--sui-clip-md)) 0,
-    100% var(--sui-clip-md),
-    100% 100%,
-    var(--sui-clip-md) 100%,
-    0 calc(100% - var(--sui-clip-md))
-  );
 }
 
 .sui-panel--corners-round {
@@ -786,28 +795,6 @@ body {
     0 0 100px rgba(var(--sui-accent-rgb), 0.1);
 }
 
-.sui-modal--corners-clip {
-  clip-path: polygon(
-    var(--sui-clip-lg) 0,
-    100% 0,
-    100% calc(100% - var(--sui-clip-lg)),
-    calc(100% - var(--sui-clip-lg)) 100%,
-    0 100%,
-    0 var(--sui-clip-lg)
-  );
-}
-
-.sui-modal--corners-notch {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--sui-clip-xl)) 0,
-    100% var(--sui-clip-xl),
-    100% 100%,
-    var(--sui-clip-xl) 100%,
-    0 calc(100% - var(--sui-clip-xl))
-  );
-}
-
 .sui-modal--corners-round {
   border-radius: var(--sui-radius-lg);
 }
@@ -841,19 +828,11 @@ body {
   border: 1px solid var(--sui-border);
   color: var(--sui-text-secondary);
   font-size: 18px;
-  clip-path: polygon(
-    4px 0,
-    100% 0,
-    100% calc(100% - 4px),
-    calc(100% - 4px) 100%,
-    0 100%,
-    0 4px
-  );
 }
 
 .sui-modal__close:hover {
-  background: rgba(var(--sui-danger-rgb), 0.2);
   border-color: var(--sui-danger);
+  background-color: rgba(var(--sui-danger-rgb), 0.2);
   color: var(--sui-danger);
 }
 
@@ -953,11 +932,11 @@ body {
 
 .sui-tabs--pill {
   background: var(--sui-bg-secondary);
-  border-radius: 4px;
+  border-radius: var(--sui-radius-md);
 }
 
 .sui-tabs--pill .sui-tab {
-  border-radius: 2px;
+  border-radius: var(--sui-radius-sm);
 }
 
 .sui-tabs--pill .sui-tab--active {
@@ -1034,7 +1013,8 @@ body {
 
 .sui-list-item--selected {
   background: rgba(var(--sui-accent-rgb), 0.1);
-  border-left: 2px solid var(--sui-accent);
+  /* A shadow, not a border: a border moves the row's text 2px. */
+  box-shadow: inset 2px 0 0 var(--sui-accent);
 }
 
 .sui-list-item__status {
@@ -1197,4 +1177,106 @@ body {
 .sui-dag__node-border--pending {
   fill: var(--sui-accent);
   filter: drop-shadow(0 0 4px rgba(var(--sui-accent-rgb), 0.4));
+}
+
+/* ---- Treatment: how surfaces are drawn (src/themes/treatment.ts, HUD_TREATMENT) ---- */
+:root {
+  --sui-corner-scale: 0;
+  --sui-cut-shape: bevel;
+  --sui-panel-cut: var(--sui-clip-md);
+  --sui-tile-cut: var(--sui-clip-sm);
+  --sui-page-bg: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
+  --sui-header-bg: var(--sui-bg-primary);
+  --sui-header-rule: 1px;
+  --sui-subheader-rule: 1px;
+  --sui-header-icon-size: initial;
+  --sui-header-icon-bg: initial;
+  --sui-header-icon-radius: initial;
+  --sui-header-icon-ink: initial;
+  --sui-page-control-bg: var(--sui-bg-elevated);
+  --sui-page-control-border: var(--sui-border);
+  --sui-page-control-arrow: 1;
+  --sui-bar-control-bg: transparent;
+  --sui-bar-control-border: transparent;
+  --sui-bar-control-arrow: 0;
+  --sui-avatar-size: 24px;
+  --sui-avatar-bg: var(--sui-bg-elevated);
+  --sui-avatar-ink: var(--sui-text-primary);
+  --sui-avatar-radius: 50%;
+  --sui-avatar-border: 1px solid var(--sui-border);
+  --sui-brand-size: 13px;
+  --sui-brand-weight: 600;
+  --sui-brand-stretch: 100%;
+  --sui-btn-bg: initial;
+  --sui-btn-border: initial;
+  --sui-btn-ink: initial;
+  --sui-btn-radius: initial;
+  --sui-btn-weight: initial;
+  --sui-nav-radius: 0px;
+  --sui-nav-line: 2px;
+  --sui-nav-weight: 400;
+  --sui-nav-active-bg: transparent;
+  --sui-nav-active-ink: var(--sui-accent);
+  --sui-segment-radius: var(--sui-radius-md);
+  --sui-segment-outline: var(--sui-border-bright);
+  --sui-segment-seam: var(--sui-bg-deep, #001018);
+  --sui-segment-ridge: var(--sui-border-bright);
+  --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
+  --sui-segment-selected-ink: var(--sui-on-accent, var(--sui-bg-deep));
+  --sui-segment-mark: none;
+  --sui-segment-end-corner: calc(var(--sui-radius-md) - 1px);
+  --sui-segment-corner: calc(var(--sui-radius-md) / 4);
+  --sui-segment-inset: 2px;
+  --sui-segment-chip-bg: var(--sui-bg-elevated);
+  --sui-segment-chip-outline: var(--sui-border);
+  --sui-segment-chip-seam: none;
+  --sui-segment-chip-frame-radius: var(--sui-radius-md, 8px);
+  --sui-segment-chip-end-radius: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-segment-chip-radius: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-panel-bg: var(--sui-bg-secondary);
+  --sui-panel-radius: 0px;
+  --sui-panel-border-width: 1px;
+  --sui-panel-scope-share: 0%;
+  --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
+  --sui-tile-radius: 0px;
+  --sui-tile-border-width: 1px;
+  --sui-label-transform: uppercase;
+  --sui-label-tracking: 0.5px;
+  --sui-display-weight: 600;
+  --sui-display-stretch: 100%;
+  --sui-tab-radius: 0px;
+  --sui-tab-foot-radius: 0px;
+  --sui-tab-height: 40px;
+  --sui-tab-border-width: 1px;
+  --sui-tab-line: 2px;
+  --sui-tab-dot-radius: 0px;
+  --sui-tab-scope-share: 13%;
+  --sui-tab-scope-ground: var(--sui-bg-primary);
+  --sui-tray-radius: 0px;
+  --sui-tray-scope-share: 13%;
+  --sui-tray-scope-ground: var(--sui-bg-primary);
+  --sui-gauge-lit-alpha: 0.85;
+  --sui-gauge-dim-alpha: 0.14;
+  --sui-gauge-caution-dim-alpha: 0.4;
+  --sui-gauge-band-gap: 0px;
+  --sui-gauge-band-gap-color: transparent;
+  --sui-chart-focus-line: initial;
+  --sui-chart-focus-dash: initial;
+  --sui-chart-context-dash: initial;
+  --sui-table-radius: initial;
+  --sui-table-clip: initial;
+  --sui-table-clip-top: initial;
+  --sui-table-clip-bottom: initial;
+  --sui-table-ring: initial;
+  --sui-table-toolbar-foot: initial;
+  --sui-table-control-radius: initial;
+  --sui-table-check-radius: initial;
+  --sui-table-check-clip: initial;
+  --sui-table-head-bg: initial;
+  --sui-table-head-ink: initial;
+  --sui-table-rule: initial;
+  --sui-table-bar-ink: initial;
+  --sui-table-bar-danger-fill: initial;
+  --sui-table-bar-danger-fill-hover: linear-gradient(color-mix(in srgb, var(--sui-danger) 20%, var(--sui-bg-elevated)) 0 0);
+  --sui-table-glow: initial;
 }

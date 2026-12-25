@@ -4,7 +4,7 @@
 // A SortableList specialized into editable, deletable cards. It IS a
 // SortableList: it COMPOSES `<SortableList>` (Depth 2) and supplies a
 // `renderItem` whose card shows an inline-editable NAME on the left and a
-// hover-revealed DELETE button on the right. All drag-reorder mechanics —
+// DELETE button on the right, faint until the row is hovered. All drag-reorder mechanics —
 // the grip, the placeholder gap, the live reflow — are inherited from
 // SortableList (built on the headless `createDnDReorder` hook); MutableList
 // adds only the per-card rename + delete affordances.
@@ -37,6 +37,7 @@ import { SortableList } from "../SortableList";
 import { IconOnlyButton } from "../Button";
 import { ActionSlot, ClusterRow, ContentStack } from "../Layout/variants";
 import "./MutableList.css";
+import "../../internal/style/rowDelete.css";
 import { noAutofillTextAttrs } from "../Inputs/noAutofill";
 
 // ── Types ─────────────────────────────────────────────────────────────────
@@ -129,7 +130,7 @@ function MutableListCard(props: CardProps): JSX.Element {
   };
 
   return (
-    <ClusterRow class="sui-mutable-list__card" ref={wrapperRef}>
+    <ClusterRow class="sui-mutable-list__card sui-delete-row" ref={wrapperRef}>
       <ContentStack class="sui-mutable-list__main" draggable={false}>
         <Show
           when={editing()}
@@ -163,7 +164,7 @@ function MutableListCard(props: CardProps): JSX.Element {
       </ContentStack>
       <ActionSlot>
         <IconOnlyButton
-          class="sui-mutable-list__delete"
+          class="sui-delete-mark"
           aria-label={`Delete ${props.name}`}
           title="Delete"
           draggable={false}

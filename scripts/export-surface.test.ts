@@ -142,11 +142,14 @@ describe("export surface — props", () => {
       "action",
       "active",
       "casing",
+      "fill",
+      "hit",
       "loading",
       "onAction",
       "once",
       "tone",
       "type",
+      "wraps",
     ]);
     expect(button.inherited).toBeGreaterThan(400);
     for (const prop of button.props ?? [])
@@ -173,11 +176,14 @@ describe("export surface — props", () => {
       "action",
       "active",
       "casing",
+      "fill",
+      "hit",
       "loading",
       "onAction",
       "once",
       "tone",
       "type",
+      "wraps",
     ]);
   });
 

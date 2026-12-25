@@ -7,7 +7,7 @@
 
 .sui-message-bubble {
   background: var(--sui-bg-secondary);
-  border-radius: 8px;
+  border-radius: calc(8px * var(--sui-corner-scale, 1));
   padding: 6px 10px;
   white-space: pre-wrap;
   word-break: break-word;
@@ -19,20 +19,20 @@
 
 .sui-message-bubble + .sui-message-bubble {
   /* Tighten stacked bubbles within the same author group. */
-  border-top-left-radius: 2px;
-  border-top-right-radius: 2px;
+  border-top-left-radius: calc(2px * var(--sui-corner-scale, 1));
+  border-top-right-radius: calc(2px * var(--sui-corner-scale, 1));
 }
 
 .sui-message-bubble--self {
   /* `self` keeps full corner radius on the leading edge — only the trailing
      stacked sibling tightens (see selector below). */
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+  border-top-left-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-top-right-radius: calc(8px * var(--sui-corner-scale, 1));
 }
 
 .sui-message-bubble--self + .sui-message-bubble--self {
-  border-top-left-radius: 8px;
-  border-top-right-radius: 2px;
+  border-top-left-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-top-right-radius: calc(2px * var(--sui-corner-scale, 1));
 }
 
 .sui-message-bubble__text {
@@ -58,7 +58,7 @@
 }
 .sui-message-bubble__text--expanded::-webkit-scrollbar-thumb {
   background: var(--sui-bg-elevated);
-  border-radius: 3px;
+  border-radius: calc(3px * var(--sui-corner-scale, 1));
 }
 
 .sui-message-bubble__more {

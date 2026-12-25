@@ -12,6 +12,7 @@ import {
   createMemo,
   createSignal,
   createUniqueId,
+  createEffect,
   onCleanup,
   onMount,
   splitProps,
@@ -28,6 +29,7 @@ import {
 import { linearScale, scaleTime, type Scale } from "./scales";
 import { DEFAULT_GLYPH_SIZE } from "./shapes";
 import type { Id } from "./slot-types";
+import { hoverDayOf, type PlotLock } from "./plotLock";
 import "./Chart.css";
 
 /** What a pick carries besides the x value: where on the SCREEN it happened,
@@ -82,9 +84,18 @@ export interface ChartProps {
   fill?: boolean;
   /** Where the title sits: `center` (default) or `start`, flush left over the plot like a tile heading. Additive. */
   titleAlign?: "center" | "start";
+  /** The title's size: `md` (default) heads a chart; `sm` is a muted caption for a chart inside a tile that has its own heading. Additive. */
+  titleSize?: "md" | "sm";
   class?: string;
   style?: JSX.CSSProperties | string;
   children?: JSX.Element;
+  /**
+   * SHARED HOVER (owner, 2026-12-16). On a time axis, the chart publishes the
+   * day under its pointer to this lock, and draws a rule at the day another
+   * chart on the lock hovers. Its own slots still read only its own `hoverX`.
+   * Insets are not touched: a chart joins those itself (`joinLockedAxis`).
+   */
+  hoverLock?: PlotLock;
   /**
    * Provided => clicking inside the PLOT AREA reports the x under the pointer.
    * Omitted => no click listener and no cursor change at all, so a readout
@@ -148,11 +159,13 @@ export const Chart: Component<ChartProps> = (props) => {
     "annotationLaneHeight",
     "title",
     "titleAlign",
+    "titleSize",
     "responsive",
     "fill",
     "class",
     "style",
     "children",
+    "hoverLock",
     "onPick",
     "onPointerMove",
     "onPointerDown",
@@ -172,13 +185,18 @@ export const Chart: Component<ChartProps> = (props) => {
   // measurement (display: none, first frame) keeps the stated size, so the
   // scales never divide by nothing.
   let rootEl: HTMLDivElement | undefined;
+  // The title is an HTML <div> above the SVG, inside the measured box, so the
+  // SVG gets the box's height less the title's: else it overflows the box.
+  let titleEl: HTMLDivElement | undefined;
   const [box, setBox] = createSignal<{ width: number; height: number } | null>(
     null,
   );
   onMount(() => {
     if (!local.fill || !rootEl) return;
     onCleanup(
-      observeSize(rootEl, (s) => setBox({ width: s.width, height: s.height })),
+      observeSize(rootEl, (s) =>
+        setBox({ width: s.width, height: s.height - (titleEl?.offsetHeight ?? 0) }),
+      ),
     );
   });
   const fillBox = () => (local.fill ? box() : null);
@@ -208,7 +226,29 @@ export const Chart: Component<ChartProps> = (props) => {
     linearScale(local.yDomain, [innerHeight(), 0]),
   );
 
+  // SHARED HOVER: only a time axis has days to share.
+  const hoverMember = isDateDomain(local.xDomain)
+    ? local.hoverLock?.joinHover()
+    : undefined;
+  if (hoverMember) onCleanup(() => hoverMember.leave());
+
   const [hoverX, setHoverX] = createSignal<number | null>(null);
+  // The line marks the hovered DAY on every chart of the lock, this one too: its
+  // own pointer first, else another chart's (owner, 2026-12-16: one hover line
+  // must cross the whole stack).
+  const sharedHoverX = createMemo((): number | undefined => {
+    if (!hoverMember) return undefined;
+    const own = hoverX();
+    const at = own === null ? hoverMember.echo() : hoverDayOf(own);
+    if (at === undefined) return undefined;
+    const x = xScale()(at);
+    return x >= 0 && x <= innerWidth() ? x : undefined;
+  });
+  if (hoverMember)
+    createEffect(() => {
+      const x = hoverX();
+      hoverMember.publish(x === null ? undefined : hoverDayOf(x));
+    });
   const [dragRange, setDragRange] = createSignal<DragRange | null>(null);
   const [committedDragRange, setCommittedDragRange] =
     createSignal<DragRange | null>(null);
@@ -402,7 +442,8 @@ export const Chart: Component<ChartProps> = (props) => {
       >
         <Show when={local.title}>
           <div
-            class={`sui-chart__title${local.titleAlign === "start" ? " sui-chart__title--start" : ""}`}
+            ref={titleEl}
+            class={`sui-chart__title${local.titleAlign === "start" ? " sui-chart__title--start" : ""}${local.titleSize === "sm" ? " sui-chart__title--sm" : ""}`}
           >
             {local.title}
           </div>
@@ -494,6 +535,20 @@ export const Chart: Component<ChartProps> = (props) => {
               />
             </Show>
             {local.children}
+            {/* The hovered day (this chart's or another's), last so it paints
+                over the marks. No pointer events: it must never take a hover. */}
+            <Show when={sharedHoverX()}>
+              {(x) => (
+                <line
+                  class="sui-chart__shared-hover"
+                  data-shared-hover=""
+                  x1={x()}
+                  x2={x()}
+                  y1={0}
+                  y2={innerHeight()}
+                />
+              )}
+            </Show>
           </g>
         </svg>
         <div ref={(el) => setTooltipMount(el)} class="sui-chart__overlay" />

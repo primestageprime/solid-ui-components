@@ -1,0 +1,80 @@
+/* ============================================
+   Settings on a touch screen: every control has a 44px tap area.
+   ============================================
+   A `SettingRow` holds any control and a `SettingsSection` any `CheckboxField`,
+   so the room is stated here, once, by the container (see touchTarget.css). A
+   part that also stands outside a row (a `CopyField`, a dialog's field) asks for the
+   same room with `data-touch-room`. A mouse changes nothing. */
+@media (pointer: coarse) {
+  /* Controls with a frame of their own are 37px to 43px tall: they grow. */
+  :is([data-setting-row], [data-touch-room]) :is(.sui-number-input__group, .sui-dropdown__trigger, .sui-segmented, .sui-date-picker, .themed-input) {
+    min-height: var(--sui-touch-target);
+  }
+  /* This frame clips what is in it, so it is a border taller on each side. */
+  :is([data-setting-row], [data-touch-room]) .sui-segmented {
+    min-height: calc(var(--sui-touch-target) + 2px);
+  }
+
+  /* A frame's border is not a part of the control in it: the control reaches
+     over it. */
+  :is([data-setting-row], [data-touch-room]) .sui-date-picker__native {
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+  }
+  :is([data-setting-row], [data-touch-room]) .sui-segmented__seg {
+    position: relative;
+  }
+  :is([data-setting-row], [data-touch-room]) .sui-segmented__seg::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) 0;
+  }
+
+  /* A small button keeps its drawn size. Two lines of them are 16px apart, so
+     the 44px areas of a 28px button meet and do not overlap. */
+  [data-setting-row] .row--wrap .row--wrap {
+    row-gap: 16px;
+  }
+  :is([data-setting-row], [data-touch-room]) .sui-btn {
+    position: relative;
+  }
+  :is([data-setting-row], [data-touch-room]) .sui-btn::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) -4px;
+  }
+
+  /* A link that is the row's control. A link in running text is as it was. */
+  [data-setting-row] .row > .link {
+    position: relative;
+  }
+  [data-setting-row] .row > .link::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - var(--sui-touch-target)) / 2)) -4px;
+  }
+
+  /* The switch and its word are two labels of one input. */
+  [data-setting-row] .sui-toggle__label {
+    padding-block: 12px;
+  }
+  [data-setting-row] .sui-toggle__slider::before {
+    content: "";
+    position: absolute;
+    inset: -11px -5px;
+  }
+
+  /* The label covers the whole field: the box, the words and the hint. The
+     padding takes 6px of the gap on each side, so two areas meet halfway. */
+  :is([data-settings-section], [data-form-field]) .sui-checkbox-field {
+    position: relative;
+    padding-block: 13px;
+    margin-block: -6px;
+  }
+  :is([data-settings-section], [data-form-field]) .sui-checkbox-field__label::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}

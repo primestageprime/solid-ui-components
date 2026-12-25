@@ -35,6 +35,20 @@ describe("Panel", () => {
     expect(root.classList.contains("sui-panel--fill")).toBe(true);
   });
 
+  it("frame={false} adds the frameless class and keeps the scroll region; the default adds none", () => {
+    const Panel = createPanel({ corners: "bracket" });
+    const { container } = render(() => (
+      <>
+        <Panel frame={false}>a</Panel>
+        <Panel>b</Panel>
+      </>
+    ));
+    const [bare, framed] = Array.from(container.querySelectorAll(".sui-panel"));
+    expect(bare.classList.contains("sui-panel--frameless")).toBe(true);
+    expect(bare.querySelector(".sui-panel__content")!.textContent).toBe("a");
+    expect(framed.classList.contains("sui-panel--frameless")).toBe(false);
+  });
+
   it("glow='none' does not add a glow class; bracket corners add decorations", () => {
     const Panel = createPanel({ glow: "none", corners: "bracket" });
     const { container } = render(() => <Panel>x</Panel>);

@@ -8,6 +8,26 @@ const NAV_ITEMS = [
   { id: "tasks", label: "Tasks" },
   { id: "retro", label: "Retrospective" },
 ];
+/** Groups: a drop-down in the bar, a headed section in the kebab. */
+const GROUPED_NAV = [
+  { id: "calls", label: "Vessel Calls" },
+  {
+    id: "reports",
+    label: "Reports",
+    children: [
+      { id: "fortnight", label: "Fortnight" },
+      { id: "nox", label: "NOx Report" },
+    ],
+  },
+  {
+    id: "tools",
+    label: "Tools",
+    children: [
+      { id: "triage", label: "Triage by Asset" },
+      { id: "cems", label: "CEMS Explorer" },
+    ],
+  },
+];
 const SETTINGS = [{ id: "settings", label: "Settings", icon: "gear" as const }];
 
 export const AppBarShowcase: Component = () => {
@@ -22,7 +42,11 @@ export const AppBarShowcase: Component = () => {
 
   return (
     <div class="component-section component-section--full">
-      <h2>AppBar — Composite (Depth 3)</h2>
+      <h2>AppBar — Composite (Depth 3), deprecated</h2>
+      <p class="text-meta">
+        Deprecated: use <a href="#/app-top-bar">AppTopBar</a>, the one header of
+        every app.
+      </p>
       <p class="text-meta">
         <code>AppHeader</code> around a <code>ThreeSlotRow</code> curried at a
         160px start: logo | <code>CenteredOverflowNav</code> centred in the
@@ -43,6 +67,40 @@ export const AppBarShowcase: Component = () => {
           />
         </div>
         <p class="text-meta">Active view: {active()}</p>
+      </div>
+
+      <div class="example-group">
+        <h3>Nav groups — Reports and Tools are drop-downs</h3>
+        <div class="app-bar-demo">
+          <AppBar
+            logo={<PageTitle>JTF</PageTitle>}
+            nav={{ items: GROUPED_NAV, activeId: active(), onSelect: setActive }}
+            user={user()}
+          />
+        </div>
+        <div class="app-bar-demo app-bar-demo--phone">
+          <AppBar
+            logo={<PageTitle>JTF</PageTitle>}
+            nav={{ items: GROUPED_NAV, activeId: active(), onSelect: setActive }}
+            user={user()}
+          />
+        </div>
+        <p class="text-meta">In the 390px box the groups fold into the kebab under their headings. Active view: {active()}</p>
+      </div>
+
+      <div class="example-group">
+        <h3>nav.menuQuery — a hamburger at the right end below 1200px</h3>
+        <p class="text-meta">
+          Narrow the window below 1200px: the links leave the centre and list in
+          the hamburger menu, each group's pages under its heading.
+        </p>
+        <div class="app-bar-demo">
+          <AppBar
+            logo={<PageTitle>JTF</PageTitle>}
+            nav={{ items: GROUPED_NAV, activeId: active(), onSelect: setActive, menuQuery: "(max-width: 1199px)" }}
+            user={user()}
+          />
+        </div>
       </div>
 
       <div class="example-group">

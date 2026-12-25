@@ -2,12 +2,12 @@
 // lastReviewedBy: adlai.arnold
 // ============================================
 // ScrubChartAxes — Structural (Depth 1). SVG chart-chrome render fragments; composes no library components.
-// ScrubChart — chart-chrome render fragments: <ScrubChartAxes> (y-axis line +
-// ticks + labels, x-axis line + ticks + labels), <ScrubChartGrid> (opt-in
+// ScrubChart — chart-chrome render fragments: <ScrubChartAxes> (the
+// ticks + labels of both axes), <ScrubChartAxisLines> (their two lines), <ScrubChartGrid> (opt-in
 // horizontal rules at the same y-ticks) and <ScrubChartHighlights> (opt-in
-// shaded bands over cell ranges). The first two share the tick geometry; the
-// third takes band geometry instead, and lives here because it is the same
-// KIND of thing — presentation the parent hands finished numbers to. All three
+// shaded bands over cell ranges). The first three share the tick geometry; the
+// last takes band geometry instead, and lives here because it is the same
+// KIND of thing — presentation the parent hands finished numbers to. They
 // render in DIFFERENT layers (see each fragment's doc).
 //
 // Split out of ScrubChart.tsx verbatim so the parent's render body stays
@@ -27,6 +27,7 @@
 import { For, type JSX, Show } from "solid-js";
 import {
   X_LABEL_BASELINE_GAP,
+  X_TICK_LENGTH,
   clampLabelBaseline,
   yLabelFloor,
 } from "./helpers";
@@ -62,6 +63,11 @@ export interface ScrubChartAxesProps {
   yTicks: () => ScrubChartYTick[];
   xTicks: () => ScrubChartXTick[];
   formatY: () => (value: number) => string;
+  /** Draw the x labels in the accent at weight 700 (`highlightXAxis`). The
+   *  y labels never take it. */
+  highlightX: () => boolean;
+  /** Draw the x tick marks without their labels (`hideXLabels`). */
+  hideXLabels: () => boolean;
 }
 
 /**
@@ -165,11 +171,27 @@ export const ScrubChartHighlights = (
   </svg>
 );
 
-export const ScrubChartAxes = (props: ScrubChartAxesProps): JSX.Element => (
+/**
+ * The two axis lines, in the layer of the gridlines: under the plot. A data line
+ * that lies on an axis then paints over it, as it does over a gridline. The ticks
+ * and the labels stay in <ScrubChartAxes>, above the plot.
+ */
+export const ScrubChartAxisLines = (
+  props: Pick<
+    ScrubChartAxesProps,
+    | "chartWidth"
+    | "chartHeight"
+    | "plotLeft"
+    | "plotTop"
+    | "plotRight"
+    | "plotBottom"
+    | "yScaleActive"
+    | "xTicks"
+  >,
+): JSX.Element => (
   <svg
-    class="sui-scrub-chart__axes"
-    role="img"
-    aria-label="Chart axes"
+    class="sui-scrub-chart__axis-lines"
+    aria-hidden="true"
     viewBox={`0 0 ${props.chartWidth()} ${props.chartHeight()}`}
     preserveAspectRatio="none"
   >
@@ -181,6 +203,28 @@ export const ScrubChartAxes = (props: ScrubChartAxesProps): JSX.Element => (
         y1={props.plotTop()}
         y2={props.plotBottom()}
       />
+    </Show>
+    <Show when={props.xTicks().length > 0}>
+      <line
+        class="sui-scrub-chart__axis-line"
+        x1={props.plotLeft()}
+        x2={props.plotRight()}
+        y1={props.plotBottom()}
+        y2={props.plotBottom()}
+      />
+    </Show>
+  </svg>
+);
+
+export const ScrubChartAxes = (props: ScrubChartAxesProps): JSX.Element => (
+  <svg
+    class="sui-scrub-chart__axes"
+    role="img"
+    aria-label="Chart axes"
+    viewBox={`0 0 ${props.chartWidth()} ${props.chartHeight()}`}
+    preserveAspectRatio="none"
+  >
+    <Show when={props.yScaleActive()}>
       <For each={props.yTicks()}>
         {(tick) => (
           <>
@@ -218,13 +262,6 @@ export const ScrubChartAxes = (props: ScrubChartAxesProps): JSX.Element => (
       </For>
     </Show>
     <Show when={props.xTicks().length > 0}>
-      <line
-        class="sui-scrub-chart__axis-line"
-        x1={props.plotLeft()}
-        x2={props.plotRight()}
-        y1={props.plotBottom()}
-        y2={props.plotBottom()}
-      />
       <For each={props.xTicks()}>
         {(tick) => (
           <>
@@ -233,17 +270,21 @@ export const ScrubChartAxes = (props: ScrubChartAxesProps): JSX.Element => (
               x1={tick.x}
               x2={tick.x}
               y1={props.plotBottom()}
-              y2={props.plotBottom() + 4}
+              y2={props.plotBottom() + X_TICK_LENGTH}
             />
-            <text
-              class="sui-scrub-chart__label sui-scrub-chart__label--x"
-              x={tick.x}
-              y={props.plotBottom() + X_LABEL_BASELINE_GAP}
-              text-anchor="middle"
-              dominant-baseline="hanging"
-            >
-              {tick.label}
-            </text>
+            <Show when={!props.hideXLabels()}>
+              <text
+                class="sui-scrub-chart__label sui-scrub-chart__label--x"
+                classList={{ "sui-scrub-chart__label--highlight": props.highlightX() }}
+                data-highlight={props.highlightX() ? "" : undefined}
+                x={tick.x}
+                y={props.plotBottom() + X_LABEL_BASELINE_GAP}
+                text-anchor="middle"
+                dominant-baseline="hanging"
+              >
+                {tick.label}
+              </text>
+            </Show>
           </>
         )}
       </For>

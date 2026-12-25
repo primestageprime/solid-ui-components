@@ -70,5 +70,5 @@ console.log(`  nav id: workshop:${slug}`);
 const after = runHealth();
 printHealthDelta(before.metrics, after.metrics);
 console.log(
-  "\nnote: scripts/health-history.json changed — commit it alongside this bench.",
+  "\nnote: scripts/health-history.json changed. It is git-ignored telemetry — nothing to commit.",
 );

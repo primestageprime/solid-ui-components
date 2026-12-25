@@ -4,11 +4,11 @@ name: Auto-release
 #
 # The chain this joins, end to end:
 #
-#   PR merged to main
-#     → CI (ci.yml) runs on the merge commit
-#       → THIS WORKFLOW (workflow_run, CI succeeded, branch main)
+#   someone dispatches THIS WORKFLOW on main (see `on:` below for why it is
+#   no longer automatic)
 #         → scripts/release.mjs decides; if it says release it bumps the minor
-#           in package.json + package-lock.json and rolls CHANGELOG.md
+#           in package.json + package-lock.json, rolls changelog.d/ into
+#           CHANGELOG.md and deletes the fragments
 #         → commit `chore(release): X.Y.0`, tag vX.Y.0 AT THAT COMMIT'S SHA,
 #           atomic push of both to main
 #           → CI runs again on the release commit
@@ -39,8 +39,10 @@ name: Auto-release
 #
 # GUARDS AGAINST RELEASING ITSELF, AND THERE ARE THREE
 # ----------------------------------------------------
-#   • The release commit empties `## Unreleased`, and an empty `## Unreleased`
-#     is a hard "no release" in scripts/release.mjs.
+#   • The release commit rolls the `changelog.d/` fragments into a dated
+#     heading and deletes them, which leaves the composed `## Unreleased`
+#     empty — and an empty `## Unreleased` is a hard "no release" in
+#     scripts/release.mjs.
 #   • The script diffs against the most recent release commit REACHABLE FROM
 #     HEAD, head included. On the release commit, base == head, so the change
 #     set is empty and no path is shippable.
@@ -60,10 +62,21 @@ name: Auto-release
 # Unreleased content simply waits for the next merge that ships something.
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
-    branches: [main]
+  # MANUAL ONLY as of 2026-12-02 (the owner's call). This used to fire on
+  # every green CI run on `main`, which meant ONE MERGE MOVED `main` TWICE —
+  # the merge, then `chore(release)` — so every other open pull request went
+  # stale twice, and branch protection's strict checks made each of them
+  # merge `main` again and re-run CI. On 2026-12-02 `main` moved ten times
+  # between 18:24 and 21:12, about every nine minutes at its fastest, against
+  # a 5-to-7-minute CI run; four open PRs each needed the same mechanical
+  # resolution three times.
+  #
+  # Releases are a decision now, not a reflex. Ask whether one is owed:
+  #
+  #   npm run release:decide      # scripts/release.mjs --json, writes nothing
+  #
+  # then dispatch this workflow. `release.mjs` still refuses on its own terms:
+  # no shippable path changed, or nothing pending to release.
   workflow_dispatch:
 
 # One release at a time. Two concurrent runs would both read version N and both
@@ -75,11 +88,11 @@ concurrency:
 
 jobs:
   release:
-    # Same shape as publish.yml: a manual dispatch is deliberate and trusted, an
-    # automatic run must follow a CI run that actually passed.
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
+    # A dispatch can be fired from ANY ref. The `workflow_run` trigger's
+    # `branches: [main]` was what stopped a release being cut from a feature
+    # branch, so now that the dispatch is the only way in, say it outright.
+    # Cutting 0.N+1.0 from a feature branch would tag code `main` never had.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -104,14 +117,17 @@ jobs:
           fi
           echo "REPO_ACCESS_TOKEN is present."
 
-      - name: Checkout the sha CI validated
+      - name: Checkout main
         uses: actions/checkout@v5
         with:
-          # workflow_run defaults to the default branch's HEAD, not the commit
-          # CI actually validated — the same pin publish.yml makes, for the same
-          # reason. fetch-depth 0 because scripts/release.mjs walks history to
-          # find the previous release commit.
-          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
+          # The dispatch ref, which the job guard above pins to main. The old
+          # `workflow_run` trigger needed `github.event.workflow_run.head_sha`
+          # to reach the commit CI validated rather than the branch tip; a
+          # dispatch carries no such event, so that expression always fell
+          # through to `github.ref` and is gone. fetch-depth 0 because
+          # scripts/release.mjs walks history to find the previous release
+          # commit.
+          ref: ${{ github.ref }}
           fetch-depth: 0
           token: ${{ secrets.REPO_ACCESS_TOKEN }}
           persist-credentials: true
@@ -193,7 +209,12 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Only the four files the script writes. Never `git add -A`: a stray
           # file from a previous step would ride into the release commit.
-          git add package.json package-lock.json CHANGELOG.md catalog.json
+          # -A so the DELETED changelog.d fragments are staged too:
+          # scripts/release.mjs rolls their text into the dated section and
+          # removes the files, and a release commit that kept them would
+          # publish the same note twice at the next cut.
+          # No catalog.json: it is generated and git-ignored as of 2026-12-02.
+          git add -A package.json package-lock.json CHANGELOG.md changelog.d
           git commit -m "chore(release): ${NEXT}"
 
           # TAG THE SHA, NOT THE BRANCH. `git tag vX.Y.0` with no argument tags

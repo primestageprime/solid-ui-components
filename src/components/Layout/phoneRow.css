@@ -1,0 +1,23 @@
+/* A title row that holds a sentence, on a phone (below 600px): the title and the
+   buttons keep the first line, the sentence takes the next one at the full width,
+   and the row is as tall as both. ChartTitleRow states 30px, which cut a sentence
+   of three lines at the top and the bottom.
+
+     [ Changes ················ [Add] [↺] ]
+     [ To change a service, click the …   ]   */
+@media (max-width: 599.98px) {
+  [data-chart-title-row][data-note-row] {
+    flex-wrap: wrap;
+    /* biome-ignore lint/complexity/noImportantStyles: ChartTitleRow states its height inline. */
+    height: auto !important;
+    /* biome-ignore lint/complexity/noImportantStyles: ChartTitleRow states no shrink inline; beside a page's own buttons it must give them room. */
+    flex-shrink: 1 !important;
+    row-gap: 4px;
+  }
+  [data-note-row] > [data-row-note] {
+    order: 1;
+    flex: 1 0 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+}

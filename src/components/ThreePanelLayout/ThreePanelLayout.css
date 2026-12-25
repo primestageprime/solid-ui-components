@@ -17,10 +17,17 @@
 .sui-three-panel {
   display: flex;
   flex-direction: column;
-  background: var(--sui-bg-primary);
+  /* A card that holds the layout can set `--sui-three-panel-bg` (TabbedCard). */
+  background: var(--sui-three-panel-bg, var(--sui-bg-primary));
   color: var(--sui-text-primary);
   overflow: hidden;
   /* `height` is set inline via the `height` / `fullHeight` props. */
+}
+
+/* `transparent`: no background of its own, so a translucent frame and the
+   page texture behind it show through the panes. */
+.sui-three-panel.sui-three-panel--transparent {
+  background: transparent;
 }
 
 .sui-three-panel__top-bar {
@@ -86,6 +93,12 @@
   padding: 0;
 }
 
+/* leftCollapsed: the strip of a shut CollapsiblePanel fills the column. */
+.sui-three-panel__left--flush {
+  padding: 0;
+}
+
+
 /* Mobile collapse — single column, side panels capped and borderless.
    The 900px breakpoint matches the downstream $mobile-width. No
    --sui-breakpoint-* tokens exist in the library yet, so the value is
@@ -134,6 +147,10 @@
   /* A flush right panel stays flush stacked: this rule comes after the one
      above at the same specificity, so it wins. */
   .sui-three-panel__right--flush {
+    padding: 0;
+  }
+
+  .sui-three-panel__left--flush {
     padding: 0;
   }
 }

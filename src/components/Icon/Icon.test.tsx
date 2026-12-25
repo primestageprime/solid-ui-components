@@ -12,6 +12,31 @@ describe("Icon download glyph", () => {
   });
 });
 
+// Payroll role cards (Thorcasting, 2026-11-30): split some heads off a group.
+// A stem that forks into two open legs, drawn apart from `dependency`'s boxes.
+describe("Icon split glyph", () => {
+  it("renders in both variants, and is reachable from the gallery's actions group", () => {
+    expect(ICON_GROUPS.actions).toContain("split");
+    for (const variant of ["outline", "solid"] as const) {
+      const { container } = render(() => (
+        <Icon name="split" variant={variant} />
+      ));
+      const el = container.querySelector('[role="img"]');
+      expect(el?.getAttribute("aria-label")).toBe("split");
+      expect(el?.querySelector("svg path")?.getAttribute("d")).toBeTruthy();
+    }
+  });
+
+  it("draws a fork with no boxes, apart from dependency", () => {
+    for (const variant of ["outline", "solid"] as const) {
+      expect(ICON_PATHS.split[variant]).toContain(
+        "M8 2V6.5M8 6.5L4 10.5V14M8 6.5L12 10.5V14",
+      );
+      expect(ICON_PATHS.split[variant]).not.toContain("<rect");
+    }
+  });
+});
+
 describe("Icon bell glyph", () => {
   it("is registered in ICON_PATHS with outline + solid", () => {
     expect(ICON_PATHS.bell).toBeDefined();
@@ -100,10 +125,7 @@ describe("Icon refresh glyph keeps its drawing", () => {
   });
 });
 
-// `settings` draws eight rays from a hub, which reads as a sun. `gear` draws
-// teeth on a rim, which is how a reader finds a gear. The two glyphs stay
-// separate: `gear` is a new name, so every existing `settings` call site keeps
-// the drawing it already has.
+// A reader finds a gear by the teeth on its rim. Rays from a hub read as a sun.
 describe("Icon gear glyph", () => {
   it("is registered in ICON_PATHS with outline + solid", () => {
     expect(ICON_PATHS.gear).toBeDefined();
@@ -136,22 +158,12 @@ describe("Icon gear glyph", () => {
   });
 });
 
-// `gear` must not redraw `settings`. This locks the ray path both variants
-// carried before `gear` was added.
-describe("Icon settings glyph keeps its drawing", () => {
-  const RAYS =
-    "M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5l1.5 1.5M3 13l1.5-1.5M11.5 4.5l1.5-1.5";
-
-  it("still draws a 2.5-radius hub with eight rays in outline", () => {
-    expect(ICON_PATHS.settings.outline).toContain(
-      `<circle cx="8" cy="8" r="2.5"`,
-    );
-    expect(ICON_PATHS.settings.outline).toContain(RAYS);
-  });
-
-  it("still draws a 3-radius hub with eight rays in solid", () => {
-    expect(ICON_PATHS.settings.solid).toContain(`<circle cx="8" cy="8" r="3"`);
-    expect(ICON_PATHS.settings.solid).toContain(RAYS);
+// A Settings control draws a gear (owner, 2026-12-21: "The settings icon should
+// look like a gear instead of a sun"). The sun has its own name, `light-mode`.
+describe("Icon settings glyph", () => {
+  it("draws the gear, and never the sun", () => {
+    expect(ICON_PATHS.settings).toEqual(ICON_PATHS.gear);
+    expect(ICON_PATHS.settings).not.toEqual(ICON_PATHS["light-mode"]);
   });
 });
 
@@ -224,6 +236,7 @@ describe("Icon chart-strategy and link glyphs", () => {
   const added = [
     "lock",
     "arrows-up-down",
+    "arrow-up-right",
     "fit",
     "link",
     "fullscreen",
@@ -304,8 +317,8 @@ describe("Icon flipped", () => {
 });
 
 // A light/dark switch shows a sun for light and a moon for dark (thorcasting,
-// Peter 2026-11-25). The sun must not read as `settings`, which is a small hub
-// with long rays: the sun is a big disc with short rays clear of it.
+// Peter 2026-11-25). The sun must not read as `settings`, which is a gear with
+// a small hub: the sun is a big disc with short rays clear of it.
 describe("Icon sun and moon glyphs", () => {
   it.each(["sun", "moon"] as const)("%s is registered with outline + solid", (name) => {
     expect(ICON_PATHS[name].outline).toMatch(/<(path|circle)/);
@@ -331,5 +344,13 @@ describe("Icon sun and moon glyphs", () => {
     const els = container.querySelectorAll('[role="img"]');
     expect(els[0]?.getAttribute("aria-label")).toBe("moon");
     expect(els[1]?.getAttribute("aria-label")).toBe("Light theme");
+  });
+});
+
+describe("arrows-left-right", () => {
+  it("is a navigation icon with both variants, like arrows-up-down", () => {
+    expect(ICON_GROUPS.navigation).toContain("arrows-left-right");
+    expect(ICON_PATHS["arrows-left-right"].outline).toContain("M2 5h12");
+    expect(ICON_PATHS["arrows-left-right"].solid).toContain("M2 5h12");
   });
 });

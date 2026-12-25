@@ -1,0 +1,50 @@
+/* ============================================
+   DatedChoiceCardsParts — Atomic (Depth 1)
+   The circle and the square in front of a choice, and the room for its effect.
+   ============================================ */
+
+/* As high as the first line of the choice's name, so the mark stays on it when
+   the name wraps. */
+.sui-choice-mark-slot {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 20px;
+}
+
+/* The square is the box of a checkbox (internal/style/checkBox.css), at the
+   size of the small one. The circle is the same box with round corners and a
+   dot. */
+.sui-choice-mark {
+  --check-w: 4px;
+  --check-h: 8px;
+  width: 14px;
+  height: 14px;
+}
+
+.sui-choice-mark.sui-choice-mark--circle {
+  border-radius: 50%;
+  clip-path: none;
+}
+
+.sui-choice-mark.sui-choice-mark--circle::after {
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: none;
+  border-radius: 50%;
+  background: var(--sui-bg-deep);
+}
+
+/* The words that stand in for a figure keep their width, unseen, under it. */
+.sui-choice-effect {
+  display: inline-grid;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sui-choice-effect::after {
+  content: attr(data-waiting) / "";
+  height: 0;
+  visibility: hidden;
+}

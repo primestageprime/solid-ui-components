@@ -12,8 +12,22 @@
   stroke: var(--sui-text-primary);
   stroke-width: 1;
 }
+/* Material 3's muted text is close to its main text, so the bar is also half
+   as strong. */
 .sui-variance-strip__bar--other {
   fill: var(--sui-text-muted);
+  fill-opacity: 0.5;
+}
+/* The hovered day's bar keeps its strength and the others step back. */
+.sui-variance-strip__bar {
+  transition: opacity 120ms ease;
+}
+.sui-variance-strip--lit
+  .sui-variance-strip__bar:not(.sui-variance-strip__bar--lit) {
+  opacity: 0.3;
+}
+.sui-variance-strip__mark {
+  display: block;
 }
 .sui-variance-strip__hatch line {
   stroke: var(--sui-text-primary);

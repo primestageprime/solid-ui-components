@@ -17,7 +17,13 @@ import {
   formatCompactNumber,
   formatGroupedNumber,
 } from "../../internal/format/number";
-import type { CashflowCell, CashflowChartMarker } from "./types";
+import { filter, flatMap, map } from "../../fn";
+import type { FitDomain } from "../../hooks/createAxisWaterMarks";
+import type {
+  CashflowBalanceSeries,
+  CashflowCell,
+  CashflowChartMarker,
+} from "./types";
 
 /**
  * The marker's y value in cents, from whichever field the caller filled.
@@ -98,10 +104,11 @@ export const barFraction = (cents: number, maxAbsCents: number): number => {
 // statement of the boundary lives in `Chart/Series.tsx`, above
 // `isMissingPoint`.
 export const buildLineSegments = (
-  cells: CashflowCell[],
+  cells: readonly CashflowCell[],
   cellToX: (i: number) => number,
   yToPlot: (cents: number) => number,
   value: (cell: CashflowCell, index: number) => number | null,
+  yDigits = 1,
 ): string[] => {
   const segments: string[] = [];
   let current: string[] = [];
@@ -117,7 +124,7 @@ export const buildLineSegments = (
       }
       continue;
     }
-    current.push(`${cellToX(i).toFixed(1)},${yToPlot(v).toFixed(1)}`);
+    current.push(`${cellToX(i).toFixed(1)},${yToPlot(v).toFixed(yDigits)}`);
   }
   if (current.length > 0) segments.push(current.join(" "));
   return segments;
@@ -205,6 +212,63 @@ export const chartYDomain = (
   return [bounds.yMin ?? autoLo, bounds.yMax ?? autoHi];
 };
 
+/** What the chart draws as lines: the props that decide the y extent. */
+export interface DrawnLines {
+  readonly cells: CashflowCell[];
+  readonly balanceLineCells?: readonly (CashflowCell | null)[];
+  readonly balanceSeries?: CashflowBalanceSeries[];
+}
+
+const onLine = (cell: CashflowCell | null | undefined): readonly number[] =>
+  cell ? [cell.balanceCents] : [];
+
+/**
+ * Every balance the chart draws as a line, in cents: the primary line
+ * (`balanceLineCells`, else `cells`) and each balance series. The chart's own
+ * y-domain and `cashflowFitCents` read this one function, so a held axis and
+ * the chart never disagree about what is on the plot.
+ */
+export const drawnBalances = (lines: DrawnLines): number[] => {
+  const line = lines.balanceLineCells ?? lines.cells;
+  const series = lines.balanceSeries ?? [];
+  return flatMap(
+    (c, i) => [
+      ...onLine(line[i]),
+      ...filter(
+        (v): v is number => v != null,
+        map((s) => s.balanceCents(c, i), series),
+      ),
+    ],
+    lines.cells,
+  );
+};
+
+/** How far the fitted axis goes past the highest line, as a share of what the
+ *  axis spans. The highest line then stands clear of the plot's top edge, which
+ *  would cut half its width. */
+const HEADROOM = 0.04;
+
+/** `max` and the headroom, in whole dollars, which the axis lock dialog shows. */
+const withHeadroom = (min: number, max: number): number =>
+  Math.ceil((max + (max - min) * HEADROOM) / 100) * 100;
+
+/** The y extent that fits every drawn line, in cents, with zero in it unless
+ *  `withZero` is false. Lines that are all one flat level keep zero, so the
+ *  extent has a height. There is headroom above the highest line, and none above
+ *  a zero that no line reaches. Null when there are no cells: nothing is drawn,
+ *  so nothing is fitted. */
+export const cashflowFitCents = (
+  lines: DrawnLines,
+  withZero = true,
+): FitDomain | null => {
+  if (lines.cells.length === 0) return null;
+  const drawn = drawnBalances(lines);
+  const [low, high] = extentOf(drawn);
+  const [min, max] =
+    withZero || low === high ? chartYDomain(drawn, {}) : [low, high];
+  return { min, max: max > high ? max : withHeadroom(min, max) };
+};
+
 /**
  * A BALANCE in full dollars — `$148,204` / `−$1,234`.
  *
@@ -213,7 +277,7 @@ export const chartYDomain = (
  * either: the bar holds one number and has the room to state it in full,
  * while an axis label has 40px.
  */
-const fmtBalanceDollars = (cents: number): string => {
+export const fmtBalanceDollars = (cents: number): string => {
   const grouped = formatGroupedNumber(Math.abs(cents) / 100);
   return cents < 0 ? `−$${grouped}` : `$${grouped}`;
 };

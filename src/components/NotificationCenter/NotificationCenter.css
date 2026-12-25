@@ -16,46 +16,15 @@
 /* ============================================
    Trigger — the bell
    ============================================
-   Transparent until hover, tinted well + accent border while open. The open
-   skin matches `.sui-dropdown--subtle.sui-dropdown--open` so every subtle
-   overlay trigger in SUI marks "my panel is showing" the same way; the glyph
-   also swaps outline→solid in the component, giving a second signal that does
-   not depend on colour. */
+   Its box and its rest, hover and open looks are the shared bar button's
+   (src/internal/style/barButton.css). The glyph also swaps outline→solid in
+   the component while open, a second signal that does not depend on colour. */
 .sui-notification-center__trigger {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* Sized so the corner badge clears the glyph instead of sitting on it. */
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--sui-radius-sm, 4px);
-  cursor: pointer;
-  color: var(--sui-text-secondary);
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
 }
 
-.sui-notification-center__trigger:hover {
-  background: rgba(var(--sui-accent-rgb), 0.06);
-  color: var(--sui-text-primary);
-}
-
-.sui-notification-center__trigger--open,
-.sui-notification-center__trigger--open:hover {
-  background: rgba(var(--sui-accent-rgb), 0.14);
-  border-color: var(--sui-accent);
-  color: var(--sui-accent);
-}
-
-/* Badge / spinner overlays anchored to the trigger's top-right corner. The
- * badge carries a background-coloured ring so it punches out of the trigger's
- * own tint when open. */
+/* The spinner, on the trigger's top-right corner. The badge is the shared
+ * BarCountBadge (src/internal/style/barButton.css). */
 .sui-notification-center__corner {
   position: absolute;
 }
@@ -63,13 +32,6 @@
 .sui-notification-center__corner--busy {
   top: 0;
   right: 0;
-}
-
-.sui-notification-center__corner--badge {
-  top: -3px;
-  right: -5px;
-  border-radius: 999px;
-  box-shadow: 0 0 0 2px var(--sui-bg-primary);
 }
 
 /* ============================================
@@ -164,4 +126,15 @@
 .sui-notification-center__when {
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+/* ============================================
+   A notification over a dialog (DialogNotice.tsx)
+   ============================================
+   The number counts inside the dialog's own layer: over its sticky headers (20
+   at most) and its text, under a menu that opens in the dialog (50 and up). A
+   menu or a tooltip on the page's body is over the whole dialog (1100). */
+.sui-notification-center__over-dialog {
+  position: fixed;
+  z-index: 40;
 }

@@ -167,46 +167,8 @@
   height: 0;
 }
 
+/* The rest of the look is the shared one (internal/style/checkBox.css). */
 .sui-value-checkbox__indicator {
   width: 18px;
   height: 18px;
-  border: 1.5px solid var(--sui-border);
-  background-color: var(--sui-bg-primary);
-  transition: all 0.15s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  clip-path: polygon(
-    3px 0,
-    100% 0,
-    100% calc(100% - 3px),
-    calc(100% - 3px) 100%,
-    0 100%,
-    0 3px
-  );
-}
-
-.sui-value-checkbox input:checked + .sui-value-checkbox__indicator {
-  background-color: var(--sui-accent);
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 10px var(--sui-accent);
-}
-
-.sui-value-checkbox input:checked + .sui-value-checkbox__indicator::after {
-  content: "";
-  width: 5px;
-  height: 9px;
-  border: solid var(--sui-bg-deep);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg) translateY(-1px);
-}
-
-.sui-value-checkbox:hover .sui-value-checkbox__indicator {
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 6px rgba(var(--sui-accent-rgb), 0.3);
-}
-
-.sui-value-checkbox input:disabled + .sui-value-checkbox__indicator {
-  opacity: 0.5;
-  cursor: not-allowed;
 }

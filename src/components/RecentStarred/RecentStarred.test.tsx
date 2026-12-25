@@ -93,4 +93,13 @@ describe("RecentStarredSidebar", () => {
       container.querySelectorAll(".sui-recent-starred__empty").length,
     ).toBe(2);
   });
+
+  it("StarToggle draws no browser title tooltip, and takes no title prop", () => {
+    const store = createRecentStarredStore({ storageKey: "test.star-no-title" });
+    // @ts-expect-error -- title was dropped: wrap the star in Tooltip instead.
+    const bad = () => <StarToggle store={store} item={{ id: "x", label: "X" }} title="slow" />;
+    void bad;
+    const { getByRole } = render(() => <StarToggle store={store} item={{ id: "x", label: "X" }} />);
+    expect(getByRole("button").hasAttribute("title")).toBe(false);
+  });
 });

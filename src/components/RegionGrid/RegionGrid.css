@@ -1,0 +1,104 @@
+/* RegionGrid: three named regions, arranged by the grid's own width (see RegionGrid.tsx). */
+.sui-region-grid {
+  display: grid;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  gap: var(--sui-space-2);
+  --sui-region-side-min: 340px;
+  --sui-region-side-max: 410px;
+  --sui-region-aside-min: 220px;
+  --sui-region-aside-max: 250px;
+}
+
+.sui-region-grid__cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sui-region-grid__cell[data-region="side"] {
+  grid-area: side;
+}
+.sui-region-grid__cell[data-region="main"] {
+  grid-area: main;
+}
+.sui-region-grid__cell[data-region="aside"] {
+  grid-area: aside;
+}
+
+/* wide: side | main | aside, each full height */
+.sui-region-grid[data-arrangement="wide"] {
+  grid-template-columns:
+    minmax(var(--sui-region-side-min), var(--sui-region-side-max))
+    minmax(0, 1fr)
+    minmax(var(--sui-region-aside-min), var(--sui-region-aside-max));
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "side main aside";
+}
+
+/* medium: aside over side on the left, main full height on the right */
+.sui-region-grid[data-arrangement="medium"] {
+  grid-template-columns: minmax(
+      var(--sui-region-side-min),
+      var(--sui-region-side-max)
+    ) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 36fr) minmax(0, 64fr);
+  grid-template-areas:
+    "aside main"
+    "side main";
+}
+
+/* narrow: main on top; side and aside share the row under it */
+.sui-region-grid[data-arrangement="narrow"] {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 55fr) minmax(0, 45fr);
+  grid-template-areas:
+    "main main"
+    "side aside";
+}
+
+/* two regions (no aside): side takes the full height; narrow puts it under main */
+.sui-region-grid[data-aside="none"][data-arrangement="wide"],
+.sui-region-grid[data-aside="none"][data-arrangement="medium"] {
+  grid-template-columns: minmax(
+      var(--sui-region-side-min),
+      var(--sui-region-side-max)
+    ) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "side main";
+}
+
+.sui-region-grid[data-aside="none"][data-arrangement="narrow"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "main"
+    "side";
+}
+
+/* split "shares": the columns share the width, with no fixed column.
+   wide and medium: side | main | aside at 1:2:1 */
+.sui-region-grid[data-split="shares"][data-arrangement] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "side main aside";
+}
+
+/* narrow: side keeps a full-height column; main over aside at 1.618:1 */
+.sui-region-grid[data-split="shares"][data-arrangement="narrow"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1.618fr) minmax(0, 1fr);
+  grid-template-areas:
+    "side main"
+    "side aside";
+}
+
+/* two regions (no aside): side | main at 1:2, at every width */
+.sui-region-grid[data-split="shares"][data-aside="none"][data-arrangement] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "side main";
+}

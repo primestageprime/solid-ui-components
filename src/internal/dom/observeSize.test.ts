@@ -192,4 +192,25 @@ describe("observeSize", () => {
     expect(seen).toEqual([]);
     expect(() => dispose()).not.toThrow();
   });
+
+  it("measures at once around a print, and not after it is disposed", () => {
+    const el = document.createElement("div");
+    let now = 1380;
+    Object.defineProperty(el, "offsetWidth", { get: () => now });
+    Object.defineProperty(el, "offsetHeight", { get: () => 286 });
+    const widths: number[] = [];
+    const dispose = observeSize(el, (size) => widths.push(size.width));
+    dispatch?.([entryFor(1380, 286)]);
+    pump();
+    now = 650;
+    window.dispatchEvent(new Event("beforeprint"));
+    now = 1380;
+    window.dispatchEvent(new Event("afterprint"));
+    window.dispatchEvent(new Event("afterprint"));
+    expect(widths).toEqual([1380, 650, 1380]);
+    dispose();
+    now = 1;
+    window.dispatchEvent(new Event("beforeprint"));
+    expect(widths).toEqual([1380, 650, 1380]);
+  });
 });

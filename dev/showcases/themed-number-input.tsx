@@ -1,8 +1,16 @@
 import { type Component, createSignal } from "solid-js";
-import { ThemedNumberInput } from "../../src/components/ThemedNumberInput";
+import {
+  DecimalNumberInput,
+  SignedWholeNumberInput,
+  SmallThemedNumberInput,
+  ThemedNumberInput,
+  WholeNumberInput,
+} from "../../src/components/ThemedNumberInput";
+import { AmountInputByScale } from "../../src/components/CurrencyInput";
+import { DigitsInput } from "../../src/components/Inputs";
 import { Stack } from "../../src/components/Layout/Stack";
 import { Row } from "../../src/components/Layout/Row";
-import { NarrowStack } from "../../src/components/Layout";
+import { ClusterRow, NarrowStack } from "../../src/components/Layout";
 import { Text } from "../../src/components/Text/Text";
 import { Button } from "../../src/components/Button/Button";
 import { Dropdown } from "../../src/components/Dropdown/Dropdown";
@@ -22,6 +30,7 @@ export const ThemedNumberInputShowcase: Component = () => {
   const [bounded, setBounded] = createSignal<number | undefined>(500);
   const [locked] = createSignal<number | undefined>(99);
   const [compact, setCompact] = createSignal<number | undefined>(120);
+  const [share, setShare] = createSignal("60");
   const [scale, setScale] = createSignal("linear");
 
   const errorMessage = () =>
@@ -129,7 +138,7 @@ export const ThemedNumberInputShowcase: Component = () => {
       </div>
 
       <div class="example-group">
-        <h3>Toolbar size (`size="sm"`)</h3>
+        <h3>Toolbar size (`SmallThemedNumberInput`, `size="sm"`)</h3>
         <NarrowStack>
           <div class="text-meta">
             29px tall, so it lines up with `Button size="sm"` and `Dropdown
@@ -140,9 +149,8 @@ export const ThemedNumberInputShowcase: Component = () => {
           </div>
           <Row gap="sm" align="center">
             <div class="demo-maxw-240">
-              <ThemedNumberInput
+              <SmallThemedNumberInput
                 name="y-max-sm"
-                size="sm"
                 value={compact}
                 onChange={setCompact}
               />
@@ -171,6 +179,24 @@ export const ThemedNumberInputShowcase: Component = () => {
             />
             <Button size="sm">Apply</Button>
           </Row>
+        </NarrowStack>
+      </div>
+
+      <div class="example-group">
+        <h3>What a field takes</h3>
+        <NarrowStack>
+          <div class="text-meta">
+            No number field takes a letter. The curried fields take less: digits,
+            digits and a minus, digits and a point, or an amount without a minus.
+            DigitsInput holds a figure that may be absent: empty means none.
+          </div>
+          <ClusterRow>
+            <WholeNumberInput name="days" label="Days" value={compact} onChange={setCompact} />
+            <SignedWholeNumberInput name="seats" label="Seats added" value={withError} onChange={setWithError} />
+            <DecimalNumberInput name="hours" label="Hours" value={labeled} onChange={setLabeled} />
+            <AmountInputByScale name="amount" label="Amount" value={described} onChange={setDescribed} />
+            <DigitsInput label="Cost share %" text={share()} onText={setShare} />
+          </ClusterRow>
         </NarrowStack>
       </div>
 

@@ -16,12 +16,16 @@ import {
   type JSX,
   Show,
   createEffect,
+  createSignal,
+  createUniqueId,
   onCleanup,
   mergeProps,
+  untrack,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import type { ColorVariant, CornerStyle } from "../../types";
 import { focusOnOpen } from "../../hooks/initialFocus";
+import { type HeldNotice, offerNoticeHost } from "../../internal/dialogNotice";
 import { submitHandler, submitOnEnter } from "../../hooks/submitOnEnter";
 import {
   allocateHotkeyLayer,
@@ -29,6 +33,7 @@ import {
   registerHotkey,
 } from "../../hooks/hotkeys/hotkeyRegistry";
 import { HotkeyLayerContext } from "../../hooks/hotkeys/useHotkey";
+import "../../internal/style/cutCorner.css";
 import "./Modal.css";
 
 export interface ModalProps {
@@ -76,19 +81,26 @@ export const Modal: Component<ModalProps> = (props) => {
   // is the layer's own claim, so one Escape closes one modal (the top one),
   // even from a field in the modal.
   const layer = allocateHotkeyLayer();
+  const titleId = `modal-title-${createUniqueId()}`;
+  // A notification that arrives now shows in this layer (internal/dialogNotice).
+  // The dialog says it, owns it, and hands it the first Escape.
+  const [notice, setNotice] = createSignal<HeldNotice>();
+  let overlay: HTMLDivElement | undefined;
   createEffect(() => {
     if (props.open) {
+      const leaveHosts = overlay && offerNoticeHost({ layer: overlay, hold: setNotice });
       const closeLayer = openHotkeyLayer(layer);
       const offEscape = registerHotkey({
         keys: ["Escape"],
         rank: "modal",
         layer,
         inFields: true,
-        run: () => props.onClose(),
+        run: () => (untrack(notice)?.dismiss ?? props.onClose)(),
       });
       document.body.style.overflow = "hidden";
 
       onCleanup(() => {
+        leaveHosts?.();
         offEscape();
         closeLayer();
         document.body.style.overflow = "";
@@ -126,11 +138,19 @@ export const Modal: Component<ModalProps> = (props) => {
         <HotkeyLayerContext.Provider value={layer}>
         {/* biome-ignore lint/a11y/noStaticElementInteractions: overlay backdrop click-to-dismiss; Escape key handles keyboard dismissal (see createEffect above) */}
         {/* biome-ignore lint/a11y/useKeyWithClickEvents: overlay backdrop click-to-dismiss; Escape key handles keyboard dismissal (see createEffect above) */}
-        <div class="sui-modal-overlay" onClick={handleOverlayClick}>
+        <div
+          class="sui-modal-overlay"
+          ref={(el) => {
+            overlay = el;
+          }}
+          onClick={handleOverlayClick}
+        >
           <div
             class={modalClasses()}
             role="dialog"
             aria-modal="true"
+            aria-owns={notice()?.id}
+            aria-labelledby={props.title && !props.header ? titleId : undefined}
             ref={focusOnOpen}
           >
             <Show
@@ -142,7 +162,7 @@ export const Modal: Component<ModalProps> = (props) => {
                   fallback={
                     <div class="sui-modal__title-group">
                       <Show when={props.title}>
-                        <h2 class="sui-modal__title">{props.title}</h2>
+                        <h2 id={titleId} class="sui-modal__title">{props.title}</h2>
                       </Show>
                       <Show when={props.subtitle}>
                         <p class="sui-modal__subtitle">{props.subtitle}</p>
@@ -175,6 +195,9 @@ export const Modal: Component<ModalProps> = (props) => {
                 {content()}
               </form>
             </Show>
+            <span class="sui-sr-only" aria-live="polite">
+              {notice()?.words()}
+            </span>
           </div>
         </div>
         </HotkeyLayerContext.Provider>

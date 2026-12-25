@@ -16,6 +16,7 @@ export {
   TitleDotsMeta,
   TitleAssetMarks,
   TitleMetaCount,
+  TitleNoteMetaRemovable,
   // Overlay + tile
   PickCard,
   StatTile,

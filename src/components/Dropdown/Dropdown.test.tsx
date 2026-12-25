@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import {
   Dropdown,
   DropdownFitLabel,
+  EllipsizedSubtleDropdown,
   type DropdownItem,
   type DropdownItemActionProps,
   type DropdownProps,
@@ -467,11 +468,54 @@ describe("Dropdown — a reason on a row", () => {
     return { container, trigger, options };
   };
 
-  it("renders the reason as the row's native title", async () => {
+  // The owner's rule (2026-12-02): hover text is always a SUI Tooltip, never a
+  // native `title` — the browser's title delay is too slow.
+  const tooltipText = () =>
+    [...document.querySelectorAll(".sui-tooltip__content")].map(
+      (el) => el.textContent,
+    );
+
+  it("carries no native title on any row", async () => {
     const { options } = await mountExplained();
-    expect(options[2].getAttribute("title")).toBe("Sold out");
+    for (const option of options)
+      expect(option.hasAttribute("title")).toBe(false);
+  });
+
+  it("shows the reason in a Tooltip at once on hover, disabled row included", async () => {
+    const { options } = await mountExplained();
+    expect(tooltipText()).toEqual([]);
+    // No timer advances: the tooltip opens in the same task as the hover.
+    options[2].dispatchEvent(new MouseEvent("pointerenter"));
+    expect(tooltipText()).toEqual(["Sold out"]);
+    options[2].dispatchEvent(new MouseEvent("pointerleave"));
+    await new Promise((r) => setTimeout(r, 150));
     // An available row carries its reason the same way.
-    expect(options[1].getAttribute("title")).toBe("Billed per seat");
+    options[1].dispatchEvent(new MouseEvent("pointerenter"));
+    expect(tooltipText()).toEqual(["Billed per seat"]);
+  });
+
+  it("shows the reason in a Tooltip when the keyboard focuses the row", async () => {
+    const { options } = await mountExplained();
+    key(options[0], "ArrowDown");
+    expect(document.activeElement).toBe(options[1]);
+    expect(tooltipText()).toEqual(["Billed per seat"]);
+  });
+
+  it("opens no Tooltip for a row without a reason", async () => {
+    const { options } = await mountExplained();
+    options[0].dispatchEvent(new MouseEvent("pointerenter"));
+    options[0].focus();
+    expect(tooltipText()).toEqual([]);
+  });
+
+  it("closes the menu on Escape while a row's Tooltip is open", async () => {
+    const { container, trigger, options } = await mountExplained();
+    key(options[0], "ArrowDown");
+    expect(tooltipText()).toEqual(["Billed per seat"]);
+    key(document.activeElement!, "Escape");
+    await tick();
+    expect(container.querySelector('[role="listbox"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
   });
 
   it("describes the row with an element that holds the reason", async () => {
@@ -670,5 +714,32 @@ describe("Dropdown — onItemDelete (Delete/Backspace on a focused option)", () 
       press(container.querySelector('[role="option"]')!, "Delete"),
     ).not.toThrow();
     expect(picked).toEqual([]);
+  });
+});
+
+describe("EllipsizedSubtleDropdown", () => {
+  it("is subtle and carries the ellipsized modifier beside the caller's class", () => {
+    const { container } = render(() => (
+      <EllipsizedSubtleDropdown
+        items={items}
+        value="a"
+        onChange={() => {}}
+        class="company-switcher"
+      />
+    ));
+    const root = container.querySelector(".sui-dropdown")!;
+    expect(root.classList.contains("sui-dropdown--subtle")).toBe(true);
+    expect(root.classList.contains("sui-dropdown--ellipsized")).toBe(true);
+    expect(root.classList.contains("company-switcher")).toBe(true);
+    expect(container.querySelector(".sui-dropdown__label")!.textContent).toBe("Apple");
+  });
+
+  it("states the 360px cap, the shrink and the ellipsis in Dropdown.css", () => {
+    const css = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), "Dropdown.css"),
+      "utf8",
+    );
+    expect(css).toMatch(/\.sui-dropdown--ellipsized \{[^}]*max-width: 360px;[^}]*min-width: 0;[^}]*flex-shrink: 1;/);
+    expect(css).toMatch(/\.sui-dropdown--ellipsized \.sui-dropdown__label \{[^}]*text-overflow: ellipsis;/);
   });
 });

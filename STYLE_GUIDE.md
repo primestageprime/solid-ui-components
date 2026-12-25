@@ -110,7 +110,7 @@ missing variant is the finding, not an excuse for an inline style. Each new
 variant gets a role-named export and a comment on when to use it (see the
 existing `FillColumn` / `ScrollColumn` / `PaneRow` entries for the idiom). Note
 the usual guardrail: expanding the underlying `Stack`/`Row` *scales* (new `gap`
-token, new `align` value) still requires Peter's sign-off per
+token, new `align` value) still requires the owner's sign-off per
 [The #2 Rule](AGENT_GUIDE.md) — a new *composed variant* over the existing scale
 does not.
 
@@ -330,7 +330,7 @@ the states you must preserve).
 
 **Expansion is gated.** This is the same principle as *The #2 Rule* in
 `AGENT_GUIDE.md`: start with one variant and expand only on real demand. Growing
-the set of variants/sizes/tokens/props requires confirming with Peter first
+the set of variants/sizes/tokens/props requires confirming with the owner first
 (why + why important), and **test-only / showcase-only usage does not count as
 demand** — only a shipped consumer does. This is why `Surface`
 `padding`/`radius` are `none`/`sm`/`md`, and why `OverflowNav.gap` stays
@@ -385,6 +385,45 @@ After every commit, verify:
 1. **TypeScript** — `npx tsc --noEmit` passes with zero errors
 2. **Build** — `npx vite build` succeeds
 3. If either check fails, fix the issue and create a new commit
+
+### A small button takes a 44px tap on a touch screen
+
+`src/internal/style/touchTarget.css` gives a small icon button, a small primary
+button, a bar button, and the triggers of PopoverMenu and Picker an invisible tap
+area of up to `--sui-touch-target` (44px) on `pointer: coarse`. The drawn size and
+the layout do not change. An area never takes a tap that another control had: it
+grows at most 8px sideways and stops at the next control. Ghost, outlined, text
+and full-size buttons get no area. In a tight composite, state the room there is
+with `--sui-touch-height` or one side (`--sui-touch-left`), in the curried variant.
+Do not write a second `::before` for a tap area.
+
+### Selecting something must not change its size
+
+Adlai, 2026-12-21: "unless there's a specific reason why it should, selecting
+something should not change its dimensions." Selected, current, checked and
+pressed states mark an item with colour, fill, or a line whose room is already
+there. If a state must change the size, say why in the component's header.
+
+One exception: a `Picker` in an `AppHeader` is as wide as the name it shows, so a
+pick can move the items after it. Adlai, 2026-12-22: "it's ok if it moves the
+later items in the header when it switches between long and short options. but
+most instances of the picker should maintain the size of the largest option".
+Everywhere else a `Picker` holds the width of its longest option.
+
+**Make this the final pass on every visual component**, in a real browser, in
+HUD and in Material 3 light and dark (`npm run visual-qa` does this):
+
+1. Read each item's `getBoundingClientRect()`, with transitions off.
+2. Select each other item in turn, and read again.
+3. Width, height and position must agree within 0.1px. When items fold into a
+   menu, a selection can change which items show. Each item's own size must
+   still hold.
+
+The usual causes are a bolder selected label, a border that only the selected
+item has, and a mark drawn beside the label. jsdom has no layout, so no unit
+test can measure this. `src/themes/__tests__/selectionSize.test.ts` reads the
+stylesheets and refuses a new size property on a selected state. It does not
+replace the pass: it cannot see a mark that a component adds in its markup.
 
 ## Showcase Conventions
 

@@ -153,6 +153,14 @@
 .box--no-shrink {
   flex-shrink: 0;
 }
+/* A scroll box that draws no scrollbar (FillScrollXBox): it still scrolls
+   by wheel, trackpad and keyboard. */
+.box--no-scrollbar {
+  scrollbar-width: none;
+}
+.box--no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 
 /* ProportionalStack — children share the container by weight when over-budget,
    shrink-wrap when under-budget. Always fills its parent on both axes. */
@@ -265,7 +273,9 @@
   flex-direction: column;
   height: 100vh;
   min-height: 0;
-  background: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
+  /* The page ground (treatment token): bg-deep in the old themes, the
+     surface in Material 3. */
+  background: var(--sui-page-bg, var(--sui-bg-deep, var(--sui-bg-primary, transparent)));
   color: var(--sui-text-primary, inherit);
 }
 
@@ -283,7 +293,25 @@
   justify-content: space-between;
   gap: 12px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--sui-border);
+  background: var(--sui-header-bg, transparent);
+  border-bottom: var(--sui-header-rule, 1px) solid var(--sui-border);
+  /* The header marks its place: a control in it rests as the theme draws
+     controls in a bar (`ControlPlace` in src/themes/treatment.ts). */
+  --sui-here-control-bg: var(--sui-bar-control-bg);
+  --sui-here-control-border: var(--sui-bar-control-border);
+  --sui-here-control-arrow: var(--sui-bar-control-arrow);
+}
+/* The header's icon buttons take the theme's treatment (src/themes/treatment.ts).
+   A theme that declares the token `initial` keeps each button's own value. */
+.app-header .sui-btn--icon-only {
+  width: var(--sui-header-icon-size, 1.4rem);
+  height: var(--sui-header-icon-size, 1.4rem);
+  min-width: var(--sui-header-icon-size, 1.4rem);
+  border-radius: var(--sui-header-icon-radius, var(--sui-radius-md));
+  color: var(--sui-header-icon-ink, var(--sui-accent-dim));
+}
+.app-header .sui-btn--icon-only:not(:hover) {
+  background: var(--sui-header-icon-bg, transparent);
 }
 .app-header--sm {
   padding: 8px 12px;
@@ -308,6 +336,12 @@
 .app-main--padded {
   padding: 16px 20px;
 }
+.app-main--below-sub-header {
+  padding-top: var(--sui-space-2, 8px);
+}
+.app-main--scrolls {
+  overflow-y: auto;
+}
 
 /* AppNavLink — top-bar router nav button. */
 .app-nav-link {
@@ -315,7 +349,7 @@
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--sui-border);
-  border-radius: 4px;
+  border-radius: calc(4px * var(--sui-corner-scale, 1));
   color: var(--sui-text-muted);
   font: inherit;
   font-weight: 400;
@@ -326,10 +360,11 @@
   background: var(--sui-bg-secondary);
 }
 
+/* Marked by its outline, fill and ink. The weight stays, so its size does. */
 .app-nav-link--active {
   background: var(--sui-bg-elevated);
+  border-color: var(--sui-accent);
   color: var(--sui-text-primary, inherit);
-  font-weight: 500;
 }
 
 /* SidebarPanel — flexible-width sidebar with edge delineation + internal scroll. */
@@ -346,4 +381,12 @@
 }
 .app-sidebar--right {
   border-left: 1px solid var(--sui-border);
+}
+
+/* A REMOVED dial column (MutationDial sets `data-dial-removed`, the payroll
+   change marks, owner 2026-12-03): the whole column fades, its name, its
+   figures and its buttons with it. The slider inside it does not fade a
+   second time (MarkedSlider.css). */
+.stack[data-dial-removed] {
+  opacity: 0.4;
 }

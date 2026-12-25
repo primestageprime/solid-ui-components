@@ -1,4 +1,4 @@
-import { createSignal, type Component, type JSX } from "solid-js";
+import { createSignal, For, type Component, type JSX } from "solid-js";
 import { Button } from "../../src/components/Button/Button";
 import {
   DefaultButton,
@@ -17,6 +17,7 @@ import {
   SmallDangerButton,
   QuietDangerButton,
   SmallQuietDangerButton,
+  PressableLabelButton,
 } from "../../src/components/Button";
 import { Stack } from "../../src/components/Layout/Stack";
 import {
@@ -59,6 +60,7 @@ const Example: Component<{
 
 export const ButtonShowcase: Component = () => {
   const [saving, setSaving] = createSignal(false);
+  const [name, setName] = createSignal("Ana Whitfield");
 
   const handleSave = () => {
     setSaving(true);
@@ -74,6 +76,24 @@ export const ButtonShowcase: Component = () => {
         GhostButton, …) at call sites so emphasis is chosen by name, not by a
         `variant` prop.
       </p>
+
+      <div class="example-group">
+        <h3>PressableLabelButton — a name that is the select control</h3>
+        <ClusterRow>
+          <For each={["Ana Whitfield", "Bo Garrity", "Cy Pagett"]}>
+            {(n) => (
+              <PressableLabelButton
+                active={name() === n}
+                aria-pressed={name() === n}
+                data-struck={n === "Cy Pagett" ? "" : undefined}
+                onClick={() => setName(n)}
+              >
+                {n}
+              </PressableLabelButton>
+            )}
+          </For>
+        </ClusterRow>
+      </div>
 
       {/* ============================================================ */}
       {/* WHEN TO USE EACH STYLE                                        */}

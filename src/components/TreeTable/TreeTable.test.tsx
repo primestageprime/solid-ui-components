@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { render, fireEvent } from "@solidjs/testing-library";
 import type { TableColumn } from "../Table/types";
+import { createDragTransfer } from "../../hooks/createDragTransfer";
 import { TreeTable } from "./TreeTable";
 
 interface Part {
@@ -354,5 +355,102 @@ describe("TreeTable disabledReason", () => {
     fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
     await new Promise((r) => setTimeout(r, 300));
     expect(document.querySelector(".sui-tooltip__content")?.textContent).toContain("Seal is on back order");
+  });
+});
+
+describe("TreeTable — add", () => {
+  const add = (onAdd: () => void) => ({ label: "New part", onAdd });
+
+  it("puts a named button in the last header cell, and a click never sorts", () => {
+    const onAdd = vi.fn();
+    const { container, getByRole } = render(() => (
+      <TreeTable
+        {...base}
+        data={DATA}
+        add={add(onAdd)}
+        expanded={new Set<string>()}
+        onToggle={() => {}}
+      />
+    ));
+    const button = getByRole("button", { name: "New part" });
+    expect(header(container, "Cost").contains(button)).toBe(true);
+    fireEvent.click(button);
+    expect(onAdd).toHaveBeenCalledTimes(1);
+    expect(header(container, "Cost").hasAttribute("aria-sort")).toBe(false);
+  });
+
+  it("keeps the label line of an empty table, with the message under it", () => {
+    const { container, getByRole, getByText } = render(() => (
+      <TreeTable
+        {...base}
+        data={[]}
+        add={add(() => {})}
+        emptyMessage="No parts yet"
+        expanded={new Set<string>()}
+        onToggle={() => {}}
+      />
+    ));
+    expect(header(container, "Name")).toBeTruthy();
+    expect(getByRole("button", { name: "New part" })).toBeTruthy();
+    expect(getByText("No parts yet")).toBeTruthy();
+  });
+});
+
+it("TreeTable sets its names in the body font, not as row indexes", () => {
+  const { container } = render(() => (
+    <TreeTable
+      {...base}
+      data={DATA}
+      expanded={new Set<string>()}
+      onToggle={() => {}}
+    />
+  ));
+  expect(container.querySelector(".hud-table--label-first")).not.toBeNull();
+});
+
+describe("TreeTable rows that drag and take a drop", () => {
+  const mount = () => {
+    const drag = createDragTransfer<Part>();
+    const dropped = vi.fn();
+    const view = render(() => (
+      <TreeTable
+        {...base}
+        data={DATA}
+        expanded={new Set(["pump"])}
+        onToggle={() => {}}
+        rowDrag={(p) => (p.parts ? undefined : drag.source(p, p.name))}
+        rowDrop={(p) =>
+          p.id === "impeller"
+            ? undefined
+            : drag.target({
+                takes: (load) => p.parts !== undefined && load.id !== p.id,
+                onDrop: (load) => dropped(load.id, p.id),
+              })
+        }
+      />
+    ));
+    return { ...view, dropped };
+  };
+  const states = (c: HTMLElement) => bodyRows(c).map((r) => r.getAttribute("data-drop"));
+
+  it("lets only the rows with a source be picked up", () => {
+    const { container } = mount();
+    expect(rowOf(container, "Hose").getAttribute("draggable")).toBe("true");
+    expect(rowOf(container, "Pump").hasAttribute("draggable")).toBe(false);
+  });
+
+  it("fades the rows that refuse, marks the row under the pointer, and drops once", async () => {
+    const { container, dropped } = mount();
+    // Pump, Motor, Seal, Impeller, Hose
+    expect(states(container)).toEqual(["idle", "idle", "idle", null, "idle"]);
+    fireEvent.dragStart(rowOf(container, "Hose"));
+    await vi.waitFor(() =>
+      expect(states(container)).toEqual(["ready", "ready", "refuses", null, "refuses"]),
+    );
+    fireEvent.dragOver(rowOf(container, "Motor"));
+    expect(states(container)[1]).toBe("over");
+    fireEvent.drop(rowOf(container, "Motor"));
+    expect(dropped.mock.calls).toEqual([["hose", "motor"]]);
+    expect(states(container)[1]).toBe("idle");
   });
 });
