@@ -125,7 +125,11 @@ The generator leaves these out. It never invents a value.
   - `--sui-warning-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-highlight-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
-- **Component families.** 7 of 301 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
+  - `--sui-pnl-chart-rule-opacity`: value has no place in the token format.
+  - `--sui-pnl-chart-season-opacity`: value has no place in the token format.
+  - `--sui-pnl-chart-rest-line-opacity`: value has no place in the token format.
+  - `--sui-pnl-chart-rest-label-opacity`: value has no place in the token format.
+- **Component families.** 7 of 304 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
 - **Live previews.** The previews are static server-rendered markup. They show appearance, not behaviour. The components in `bundle.js` are live; a design built from them is clickable.
 - **Compound parts across plain markup.** A SUI part (`XAxis`, a tab) shares its SUI parent's context only when it sits straight inside that parent. A plain HTML element between them breaks the link.
 - **Rule overrides.** `tokens.json` holds tokens only. The HUD rule overrides live in `components/bundle.css` and show in the previews.

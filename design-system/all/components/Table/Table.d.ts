@@ -320,11 +320,17 @@ export declare const CompactTable: (props: CompactTableProps) => ReactElement;
 export type DenseTableProps = BaseTableProps;
 export declare const DenseTable: (props: DenseTableProps) => ReactElement;
 
+export type DenseLabelTableProps = BaseTableProps;
+export declare const DenseLabelTable: (props: DenseLabelTableProps) => ReactElement;
+
 export type CompactLabelTableProps = BaseTableProps;
 export declare const CompactLabelTable: (props: CompactLabelTableProps) => ReactElement;
 
 export type StripedTableProps = BaseTableProps;
 export declare const StripedTable: (props: StripedTableProps) => ReactElement;
+
+export type StripedLabelTableProps = BaseTableProps;
+export declare const StripedLabelTable: (props: StripedLabelTableProps) => ReactElement;
 
 export type StickyTableProps = BaseTableProps;
 export declare const StickyTable: (props: StickyTableProps) => ReactElement;

@@ -9269,6 +9269,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   max-width: var(--sui-chart-tooltip-max-width);
 }
 
+/* Several lines of a readout: each on its own line, figures of one width. */
+.sui-chart__readout {
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Bars show a pointer only when a click handler is wired. */
 .sui-chart__bar--interactive {
   cursor: pointer;
@@ -12028,6 +12034,13 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+}
+
+/* A named mark, one unit per pixel. */
+.sui-legend__sample {
+  display: block;
+  width: 22px;
+  height: 14px;
 }
 
 .sui-legend__label {
@@ -21104,6 +21117,27 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-kbd__rest {
   /* inherits */
 }
+/* KeepClearPopover: a hover card fixed to the screen, hidden until it has a spot. */
+.sui-keep-clear-popover {
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 50;
+  min-width: 180px;
+  display: grid;
+  gap: 6px;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: var(--sui-text-primary);
+  background: var(--sui-bg-elevated, var(--sui-bg-primary));
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md, 6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sui-keep-clear-popover[data-placed] {
+  visibility: visible;
+}
 .sui-progress-check {
   display: inline-flex;
   align-items: center;
@@ -21790,6 +21824,257 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-month-fit-grid__grid > * {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+/* MonthlyProfitLossChart: its ink. Every colour is a theme variable. A theme
+   sets how loud the quiet marks are: a hairline at 0.6 reads on a dark ground
+   and disappears on a pale one, so a light theme draws them at full strength. */
+.sui-pnl-chart {
+  width: 100%;
+  height: 100%;
+  min-height: 96px;
+  cursor: crosshair;
+}
+
+.sui-pnl-chart__svg {
+  overflow: visible;
+}
+
+/* ---- What stands behind the marks ---- */
+.sui-pnl-chart__selected {
+  fill: var(--sui-accent);
+  fill-opacity: 0.08;
+}
+
+.sui-pnl-chart__grid {
+  stroke: var(--sui-border);
+  stroke-opacity: var(--sui-pnl-chart-rule-opacity);
+}
+
+.sui-pnl-chart__grid[data-zero] {
+  stroke: var(--sui-text-secondary);
+  stroke-opacity: 1;
+}
+
+.sui-pnl-chart__season {
+  stroke: var(--sui-text-secondary);
+  stroke-opacity: var(--sui-pnl-chart-season-opacity);
+}
+
+.sui-pnl-chart__tick {
+  stroke: var(--sui-text-muted);
+  stroke-opacity: var(--sui-pnl-chart-rule-opacity);
+}
+
+.sui-pnl-chart__money {
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  text-anchor: end;
+  fill: var(--sui-pnl-chart-label);
+}
+
+.sui-pnl-chart__month {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--sui-pnl-chart-label);
+}
+
+.sui-pnl-chart__season-name {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  fill: var(--sui-pnl-chart-label);
+}
+
+/* ---- The marks ---- */
+.sui-pnl-chart__slice {
+  fill: var(--sui-pnl-bar);
+  stroke: var(--sui-bg-secondary);
+}
+
+.sui-pnl-chart__slice[data-seg="profit"] {
+  fill: var(--sui-pnl-profit);
+}
+
+.sui-pnl-chart__slice[data-seg="loss"] {
+  fill: var(--sui-pnl-loss);
+}
+
+.sui-pnl-hatch {
+  stroke: var(--sui-pnl-loss-hatch);
+}
+
+.sui-pnl-chart__average,
+.sui-pnl-chart__series {
+  stroke-opacity: var(--sui-pnl-chart-rest-line-opacity);
+}
+
+.sui-pnl-chart__series {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sui-pnl-chart__average[data-emphasis="lit"],
+.sui-pnl-chart__series[data-emphasis="lit"] {
+  stroke-opacity: 1;
+}
+
+.sui-pnl-chart__average[data-emphasis="dim"] {
+  stroke-opacity: 0.2;
+}
+
+.sui-pnl-chart__series[data-emphasis="dim"] {
+  stroke-opacity: 0.16;
+}
+
+.sui-pnl-chart__leader {
+  stroke-linecap: round;
+}
+
+.sui-pnl-chart__average-name {
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  fill: var(--sui-text-secondary);
+  stroke: var(--sui-bg-secondary);
+  stroke-width: 3;
+  paint-order: stroke;
+  opacity: var(--sui-pnl-chart-rest-label-opacity);
+}
+
+.sui-pnl-chart__average-name[data-emphasis="lit"] {
+  opacity: 1;
+}
+
+.sui-pnl-chart__leader[data-emphasis="dim"],
+.sui-pnl-chart__average-name[data-emphasis="dim"] {
+  opacity: 0.25;
+}
+
+.sui-pnl-chart__average-hit {
+  stroke: transparent;
+}
+
+.sui-pnl-chart__bar-hit {
+  fill: transparent;
+}
+
+/* ---- The pins ---- */
+.sui-pnl-chart__ghost {
+  pointer-events: none;
+  opacity: 0.75;
+  stroke: var(--sui-text-secondary);
+}
+
+.sui-pnl-chart__ghost circle {
+  fill: var(--sui-bg-secondary);
+}
+
+.sui-pnl-chart__ghost text {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--sui-text-secondary);
+  stroke: none;
+}
+
+/* The browser's focus outline boxes the whole line; the head wears a ring. */
+.sui-pnl-chart__pin {
+  cursor: ew-resize;
+  outline: none;
+}
+
+.sui-pnl-chart__pin[data-pin-held] {
+  cursor: grabbing;
+}
+
+.sui-pnl-chart__pin-focus {
+  fill: none;
+  stroke: var(--sui-accent);
+}
+
+/* A finger that rests on a pin does not scroll the page. */
+.sui-pnl-chart__pin-grab {
+  stroke: transparent;
+  touch-action: none;
+}
+
+.sui-pnl-chart__pin-line {
+  stroke: var(--sui-text-muted);
+}
+
+.sui-pnl-chart__pin-head {
+  fill: var(--sui-text-muted);
+}
+
+.sui-pnl-chart__pin[data-on] .sui-pnl-chart__pin-line {
+  stroke: var(--sui-accent);
+}
+
+.sui-pnl-chart__pin[data-on] .sui-pnl-chart__pin-head {
+  fill: var(--sui-accent);
+}
+
+.sui-pnl-chart__pin-number {
+  font-size: 10px;
+  text-anchor: middle;
+  fill: var(--sui-bg-secondary);
+  pointer-events: none;
+}
+
+/* ---- The readout in the popover ---- */
+.sui-pnl-readout__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.sui-pnl-readout__figures {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3px 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sui-pnl-readout__name {
+  color: var(--sui-text-secondary);
+}
+
+.sui-pnl-readout__figure {
+  text-align: right;
+  font-family: var(--sui-font-mono, ui-monospace, monospace);
+}
+
+.sui-pnl-readout__quiet {
+  color: var(--sui-text-muted);
+}
+
+.sui-pnl-readout__total {
+  border-top: 1px solid var(--sui-border);
+  padding-top: 4px;
+}
+
+/* One ink for both chips: the text on a loss slice. */
+.sui-pnl-readout__chip {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: var(--sui-pnl-on-loss);
+  background: var(--sui-pnl-loss);
+}
+
+.sui-pnl-readout__chip[data-kind="profit"] {
+  background: var(--sui-pnl-profit);
+}
+
+/* ---- The legend's samples (ProfitLossSwatch) ---- */
+.sui-pnl-swatch__slice {
+  fill: var(--sui-pnl-profit);
+}
+
+.sui-pnl-swatch__slice[data-seg="loss"] {
+  fill: var(--sui-pnl-loss);
 }
 /* ============================================
    MutableList — Composite (Depth 3). Editable/deletable card content for a
@@ -25891,13 +26176,25 @@ html {
   --sui-change: #6b44c5;
   --sui-on-change: #ffffff;
 
-  /* ---- Profit and loss bar ---- */
-  /* ProfitLossBar. Dark keeps the owner's design; light takes the theme's own success and danger. */
+  /* ---- Profit and loss, and categories ---- */
+  /* ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger. */
   --sui-pnl-bar: var(--sui-text-muted);
   --sui-pnl-profit: var(--sui-success);
   --sui-pnl-on-profit: var(--sui-on-accent);
   --sui-pnl-loss: var(--sui-danger);
   --sui-pnl-on-loss: var(--sui-on-accent);
+  --sui-pnl-loss-hatch: rgba(11, 17, 27, 0.45);
+  --sui-pnl-chart-label: var(--sui-chart-tick-color);
+  --sui-pnl-chart-rule-opacity: 1;
+  --sui-pnl-chart-season-opacity: 1;
+  --sui-pnl-chart-rest-line-opacity: 0.85;
+  --sui-pnl-chart-rest-label-opacity: 1;
+  --sui-category-1: var(--sui-series-1);
+  --sui-category-2: var(--sui-series-5);
+  --sui-category-3: var(--sui-series-2);
+  --sui-category-4: var(--sui-series-3);
+  --sui-category-5: var(--sui-series-4);
+  --sui-category-6: var(--sui-text-muted);
 
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */

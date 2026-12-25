@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 export interface CensusViewProps {
-  tables: ({ key: string; entity: string; subtitle?: null | string; version?: null | string; fieldCount: null | number; fieldCountByType?: null | { [x: string]: number; }; sourceRows: null | number; localRows: null | number; targetRows?: null | number; status: "error" | "done" | "pending" | "todo" | "doing" | "skipped" | "partial" | "empty" | "missing" | "short" | "overfetch" | "noaccess"; rawStatus?: null | string; truncated?: boolean | null; approx?: boolean | null; note?: null | string; error?: null | string; columns?: null | CensusColumn[]; keyLabel?: null | string; keyTitle?: null | string; pkColumns?: null | string[]; detail?: ReactNode })[];
+  tables: ({ key: string; entity: string; subtitle?: null | string; version?: null | string; fieldCount: null | number; fieldCountByType?: null | { [x: string]: number; }; sourceRows: null | number; localRows: null | number; targetRows?: null | number; status: "error" | "done" | "pending" | "todo" | "doing" | "skipped" | "missing" | "partial" | "empty" | "short" | "overfetch" | "noaccess"; rawStatus?: null | string; truncated?: boolean | null; approx?: boolean | null; note?: null | string; error?: null | string; columns?: null | CensusColumn[]; keyLabel?: null | string; keyTitle?: null | string; pkColumns?: null | string[]; detail?: ReactNode })[];
   onSelect?: (t: CensusTable | null) => void;
   selectedKey?: null | string;
   actions?: (t: CensusTable) => Element;
