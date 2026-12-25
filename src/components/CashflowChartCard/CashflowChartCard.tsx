@@ -103,6 +103,10 @@ export type CashflowChartCardDataProps = Omit<
   /** The collapse chevron, for a card with no second panel. Collapsed, the header
    *  shows the line's last balance and the dates. */
   collapse?: ChartCollapse;
+  /** The balance that the collapsed header shows, for a chart whose own line is
+   *  not the one to name. Null: that line has none. Default: the last balance of
+   *  the chart's own line. */
+  foldedCents?: number | null;
 };
 
 export type CashflowChartCardProps = CashflowChartCardOverrides &
@@ -117,6 +121,7 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
     "split",
     "weights",
     "collapse",
+    "foldedCents",
     "zeroOnAxis",
   ]);
   // Held once: each read of the prop would build its panel again.
@@ -126,13 +131,15 @@ const CashflowChartCardBase: Component<CashflowChartCardProps> = (props) => {
   // On its own line under the title: beside the buttons it has no room on a phone.
   const summary = createMemo((): string | undefined => {
     if (card.lower !== undefined || card.collapse?.collapsed !== true) return;
-    const last = findLast(
-      (cell: CashflowCell | null): cell is CashflowCell => cell !== null,
-      chart.balanceLineCells ?? chart.cells,
-    );
-    return last
-      ? `${fmtBalanceDollars(last.balanceCents)} · ${minimizedSummary(chart.cells)}`
-      : undefined;
+    const own = () =>
+      findLast(
+        (cell: CashflowCell | null): cell is CashflowCell => cell !== null,
+        chart.balanceLineCells ?? chart.cells,
+      )?.balanceCents;
+    const cents = card.foldedCents === undefined ? own() : card.foldedCents;
+    return cents == null
+      ? undefined
+      : `${fmtBalanceDollars(cents)} · ${minimizedSummary(chart.cells)}`;
   });
   return (
     <>
