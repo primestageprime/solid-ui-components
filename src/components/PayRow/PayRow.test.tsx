@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { render, fireEvent, screen } from "@solidjs/testing-library";
-import { RolePayRow, GroupPayRow, StackedRolePayRow, StackedGroupPayRow } from "./index";
+import { RolePayRow, GroupPayRow, PayRowIndent, PayRowList, StackedRolePayRow, StackedGroupPayRow } from "./index";
 
 const k = (v: number) => `$${Math.round(v / 1000)}k`;
 
@@ -146,11 +146,12 @@ describe("stacked rows' ⋯ menu", () => {
     expect(column).not.toBeNull();
     expect(column?.childElementCount).toBe(0);
   });
-  it("draws a stacked group's bar as the range's span", () => {
+  it("draws a stacked group's bar as long as a role's, not as the range's span", () => {
     const { container } = render(() => (
       <StackedGroupPayRow name="Office" value={66_000} range={[55_000, 80_000]} format={k} amount="$65k" heads={1} />
     ));
-    expect(container.querySelector(".sui-pay-slider--span")).not.toBeNull();
+    expect(container.querySelector(".sui-pay-slider--span")).toBeNull();
+    expect(container.querySelector(".sui-pay-slider--bar .sui-pay-slider__track")).not.toBeNull();
   });
 });
 
@@ -304,13 +305,37 @@ describe("a two-line row's widths", () => {
     expect(nameColumn(group).style.cssText).toBe(nameColumn(role).style.cssText);
   });
 
-  it("keeps the badge's slot only while there is a badge", () => {
+  it("always keeps the change badge's room, so the name's width does not change with it", () => {
     const [delta, setDelta] = createSignal("");
     const { container } = render(() => <StackedRolePayRow name="Ana" {...base} delta={delta()} onType={() => {}} />);
-    const amount = container.querySelector("[data-row-amount]")!;
-    expect(amount.childElementCount).toBe(1);
+    const slot = () => container.querySelector("[data-row-delta]")!;
+    const before = slot();
+    expect(before.textContent).toBe("");
     setDelta("+4k");
-    expect(amount.childElementCount).toBe(2);
-    expect(amount.firstElementChild?.textContent).toBe("+4k");
+    expect(slot()).toBe(before);
+    expect(before.textContent).toBe("+4k");
+  });
+});
+
+describe("stacked rows' track before the scale", () => {
+  const row = (name: string) => <StackedRolePayRow name={name} value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={1} />;
+  const leads = (c: HTMLElement) =>
+    [...c.querySelectorAll<HTMLElement>(".sui-pay-slider")].map((el) => el.style.getPropertyValue("--sui-pay-slider-lead"));
+
+  it("is as long as the indents that a row does not have", () => {
+    const { container } = render(() => (
+      <PayRowList levels={2}>
+        {row("CEO")}
+        <PayRowIndent>
+          {row("Lead")}
+          <PayRowIndent>{row("Ann")}</PayRowIndent>
+        </PayRowIndent>
+      </PayRowList>
+    ));
+    expect(leads(container)).toEqual(["28px", "14px", "0px"]);
+  });
+  it("is none in a list that states no levels", () => {
+    const { container } = render(() => <PayRowList>{row("CEO")}<PayRowIndent>{row("Lead")}</PayRowIndent></PayRowList>);
+    expect(leads(container)).toEqual(["0px", "0px"]);
   });
 });

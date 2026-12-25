@@ -59,6 +59,9 @@ export interface PaySliderProps {
   range: PayRange | null;
   /** The axis the rows around this one share. Absent: the row's own. */
   axis?: PayRange;
+  /** Track before the axis starts, in px: an outer row's is as long as the indent of the innermost
+   *  one, so a pay stands at the same x on both. It is no part of the scale and cannot be dragged. */
+  lead?: number;
   /** The pay before this change. Given and different, the change shows. */
   saved?: number;
   /** Accessible name of the handle. */
@@ -117,6 +120,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
     "value",
     "range",
     "axis",
+    "lead",
     "saved",
     "label",
     "format",
@@ -145,6 +149,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
       `--w: ${pct(at(local.saved ?? local.value))}`,
       `--lo: ${pct(lo())}`,
       `--hi: ${pct(hi())}`,
+      `--sui-pay-slider-lead: ${local.lead ?? 0}px`,
       `--amb: ${pct(side() === "above" ? hi() : 100)}`,
     ].join("; ");
   /** The range end a drag rests on, if any. */
@@ -188,12 +193,16 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
       fallback={
         <div
           class={`sui-pay-slider sui-pay-slider--bar${local.bar === "span" && local.range !== null ? " sui-pay-slider--span" : ""}`}
+          data-lead={local.lead ? "" : undefined}
           style={vars()}
           aria-hidden="true"
         >
-          <span class="sui-pay-slider__active" />
-          <span class="sui-pay-slider__rest" />
-          <span class="sui-pay-slider__tick" />
+          <div class="sui-pay-slider__track">
+            <span class="sui-pay-slider__lead" />
+            <span class="sui-pay-slider__active" />
+            <span class="sui-pay-slider__rest" />
+            <span class="sui-pay-slider__tick" />
+          </div>
         </div>
       }
     >
@@ -203,6 +212,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
         data-side={side() ?? undefined}
         data-free={local.range === null ? "" : undefined}
         data-dragging={dragging() ? "" : undefined}
+        data-lead={local.lead ? "" : undefined}
         data-pointed={pointed() ? "" : undefined}
         style={vars()}
         value={[local.value]}
@@ -221,6 +231,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
             drops its track registration, and every pointer drag then fails
             (2026-12-19). */}
         <KobalteSlider.Track class="sui-pay-slider__track">
+          <span class="sui-pay-slider__lead" />
           <span class="sui-pay-slider__active" />
           <span class="sui-pay-slider__rest" />
           <span class="sui-pay-slider__lost">
@@ -236,16 +247,20 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
             class="sui-pay-slider__handle"
             aria-label={local.label}
             aria-valuetext={local.format(local.value)}
+            // Kobalte's thumb stops the event, so the root does not hear a press on the handle.
+            onPointerDown={() => {
+              if (!local.disabled) setDragging(true);
+            }}
           >
             <KobalteSlider.Input />
           </KobalteSlider.Thumb>
+          <span class="sui-pay-slider__value" data-edge={edge() === null ? undefined : ""} aria-hidden="true">
+            {(() => {
+              const e = edge();
+              return e === null ? local.format(local.value) : e === "top" ? local.edgeLabels.top : local.edgeLabels.bottom;
+            })()}
+          </span>
         </KobalteSlider.Track>
-        <span class="sui-pay-slider__value" data-edge={edge() === null ? undefined : ""} aria-hidden="true">
-          {(() => {
-            const e = edge();
-            return e === null ? local.format(local.value) : e === "top" ? local.edgeLabels.top : local.edgeLabels.bottom;
-          })()}
-        </span>
       </KobalteSlider>
     </Show>
   );

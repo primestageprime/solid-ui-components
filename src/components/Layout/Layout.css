@@ -162,6 +162,19 @@
   display: none;
 }
 
+/* A box that eases between measured heights, and to and from `auto`, at the
+   pace of `.stack--size-motion` (EasedHeightBox). */
+.box--eased-height {
+  min-height: 0;
+  interpolate-size: allow-keywords;
+  transition: height 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .box--eased-height {
+    transition: none;
+  }
+}
+
 /* ProportionalStack — children share the container by weight when over-budget,
    shrink-wrap when under-budget. Always fills its parent on both axes. */
 .proportional-stack {

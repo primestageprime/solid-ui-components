@@ -35,3 +35,11 @@
     min-height: var(--sui-touch-target, 44px);
   }
 }
+
+/* Part of its text: the line's own size and weight, and always underlined. */
+.link--sentence {
+  color: var(--sui-text-primary);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+}

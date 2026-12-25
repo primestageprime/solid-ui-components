@@ -5,4 +5,4 @@ export type {
 	ProfitLossBarProps,
 } from "./ProfitLossBar";
 export { createProfitLossBar, ProfitLossBarBase } from "./ProfitLossBar";
-export { ProfitLossBar } from "./variants";
+export { ProfitLossBar, ShortProfitLossBar } from "./variants";

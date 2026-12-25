@@ -515,3 +515,4 @@ export * from "./components/TrendFigureRow";
 export * from "./components/ProjectionBench";
 export * from "./components/KeepClearPopover";
 export * from "./components/MonthlyProfitLossChart";
+export * from "./components/LetterReport";

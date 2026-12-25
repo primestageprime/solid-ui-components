@@ -1,7 +1,7 @@
 import { cleanup, render } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it } from "vitest";
 import { type ProfitLossBox, type ProfitLossLayout, profitLossLayoutOf } from "./geometry";
-import { ProfitLossBar } from "./index";
+import { ProfitLossBar, ShortProfitLossBar } from "./index";
 
 afterEach(cleanup);
 
@@ -114,6 +114,20 @@ describe("ProfitLossBar", () => {
 				{...figures(rev, exp)}
 			/>
 		)).container;
+
+	it("ShortProfitLossBar draws the same bar at 340 x 112", () => {
+		const { container } = render(() => (
+			<ShortProfitLossBar
+				name="Decks"
+				mark={{ shape: "diamond", color: "var(--sui-series-1)" }}
+				format={usd}
+				enabled
+				{...figures(90_000, 40_000)}
+			/>
+		));
+		const svg = container.querySelector("svg");
+		expect([svg?.getAttribute("width"), svg?.getAttribute("height")]).toEqual(["340", "112"]);
+	});
 
 	it("says the whole bar in words", () => {
 		expect(draw(40_000, 90_000, false).querySelector("svg")?.getAttribute("aria-label")).toBe(

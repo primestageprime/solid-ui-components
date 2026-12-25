@@ -145,6 +145,9 @@ export const StackedNameColumn = createRow({
   gap: "xs",
   style: { flex: "1 1 0", "min-width": "0", "--sui-touch-right": "4px" },
 });
+/** The name's line, and who is in the role under it. */
+export const StackedNames = createStack({ style: { flex: "1 1 0", "min-width": "0", gap: "0" } });
+export const StackedNameLine = createRow({ align: "center", gap: "xs", style: { "min-width": "0" } });
 /** The name inside it: its own width, ellipsised when there is less room. */
 export const StackedNameSlot = createBox({ style: { flex: "0 1 auto", "min-width": "0", overflow: "hidden" } });
 /** The name's editor inside it: all the room there is. */
@@ -176,9 +179,9 @@ export const AmountColumn = createRow({
   },
 });
 export const BadgeSlot = createRow({ align: "center", justify: "end", style: { width: "40px", flex: "none" } });
-/** A two-line row's amount: at the right of its column, so a change badge that
- *  comes or goes before it does not move it. With no badge the name has the
- *  badge's room (Adlai: group names read whole). */
+/** A two-line row's change badge: at the end of the name's line. */
+export const StackedDeltaSlot = createRow({ align: "center", justify: "end", style: { width: "40px", flex: "none", "margin-left": "auto", "white-space": "nowrap" } });
+/** A two-line row's amount: at the right of its column. */
 export const StackedAmountColumn = createRow({
   align: "center",
   justify: "end",
@@ -241,9 +244,11 @@ export const StepperGhost = createBox({ style: { visibility: "hidden" } });
 export const MenuColumn = createRow({ align: "center", justify: "center", style: { width: "38px", flex: "none" } });
 
 /** The list of rows: 4px apart, scrolling inside its own frame when it must. */
-export const PayRowList = createStack({
+export const ListStack = createStack({
   gap: "xs",
   style: { "min-height": "0", "overflow-y": "auto", flex: "1 1 auto" },
 });
 /** An open group's roles: the same 4px apart, set in 14px under the group row. */
-export const PayRowIndent = createStack({ gap: "xs", style: { "padding-left": "14px" } });
+export const IndentStack = createStack({ gap: "xs", style: { "padding-left": "14px" } });
+/** Who is in a role: the width that the names have. */
+export const PeopleSlot = createBox({ style: { width: "100%", "min-width": "0", overflow: "hidden" } });

@@ -6,12 +6,15 @@ import {
   DRow,
   DT,
   DTable,
+  EarlyRegionGrid,
+  EasedHeightBox,
   GroupedBucketQueue,
   MutedBody,
   PanelRegionGrid,
   ProportionalItem,
   ProportionalStack,
   ScrollFillColumn,
+  SmallOutlinedButton,
   SectionTitle,
   SubsectionTitle,
   TextBody,
@@ -98,6 +101,20 @@ const Page: Component = () => (
   </ProportionalStack>
 );
 
+const EasedHeightDemo: Component = () => {
+  const [open, setOpen] = createSignal(false);
+  return (
+    <>
+      <SmallOutlinedButton onClick={() => setOpen(!open())}>
+        {open() ? "Close the form" : "Open a form: the chart gives room"}
+      </SmallOutlinedButton>
+      <EasedHeightBox heightPx={open() ? 90 : 220}>
+        <Panels />
+      </EasedHeightBox>
+    </>
+  );
+};
+
 export const PanelRegionGridShowcase: Component = () => (
   <div class="component-section component-section--full">
     <div class="example-group">
@@ -115,6 +132,13 @@ export const PanelRegionGridShowcase: Component = () => (
       <div class="layout-frame" data-width="768">
         <Page />
       </div>
+      <SectionTitle>EarlyRegionGrid</SectionTitle>
+      <MutedBody>A RegionGrid that is wide from 1200px, not from 1400px.</MutedBody>
+      <div class="layout-frame" data-width="1200">
+        <EarlyRegionGrid side="side" main="main" aside="aside" />
+      </div>
+      <SectionTitle>EasedHeightBox</SectionTitle>
+      <EasedHeightDemo />
     </div>
   </div>
 );

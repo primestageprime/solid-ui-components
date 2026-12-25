@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render } from "@solidjs/testing-library";
+import { fireEvent, render } from "@solidjs/testing-library";
 import { PaySlider, createPaySlider, payDomainOf, payDragRangeOf, payPercentOf, paySideOf } from "./PaySlider";
 
 describe("payDomainOf", () => {
@@ -111,5 +111,17 @@ describe("pointer drags", () => {
     track.setPointerCapture = () => {};
     fireEvent.pointerDown(track, { clientX: 75, clientY: 12, pointerId: 1 });
     expect(onChange).toHaveBeenCalledWith(55_000);
+  });
+});
+
+describe("a press on the handle", () => {
+  it("marks the slider as dragged until the press ends", () => {
+    HTMLElement.prototype.setPointerCapture ??= () => {};
+    const { container } = render(() => <PaySlider label="Pay" value={70} range={[60, 80]} />);
+    const root = container.querySelector(".sui-pay-slider")!;
+    fireEvent.pointerDown(container.querySelector(".sui-pay-slider__handle")!, { pointerId: 1 });
+    expect(root.hasAttribute("data-dragging")).toBe(true);
+    fireEvent.pointerUp(window);
+    expect(root.hasAttribute("data-dragging")).toBe(false);
   });
 });

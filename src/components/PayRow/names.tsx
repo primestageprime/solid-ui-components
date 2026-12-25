@@ -16,8 +16,10 @@ import { Icon } from "../Icon";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { RowNameLabel, StruckRowNameLabel } from "../Text";
 import type { PayRowProps } from "./PayRow";
-import { nameStyleOf, GroupNameColumn, NameColumn, BadgedNameEditorSlot, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameSlot } from "./columns";
+import { nameStyleOf, GroupNameColumn, NameColumn, BadgedNameEditorSlot, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameLine, StackedNameSlot, StackedNames } from "./columns";
+import { StackedDelta } from "./amounts";
 import { bindGrip } from "./createRoleLift";
+import { RowPeople } from "./RowPeople";
 
 type NameProps = Pick<
   PayRowProps,
@@ -31,6 +33,9 @@ type NameProps = Pick<
   | "struck"
   | "menu"
   | "onMenu" | "lift"
+  | "delta"
+  | "people"
+  | "heads"
 >;
 
 /** The ⋯ menu, when the row has one. */
@@ -147,24 +152,30 @@ export const StackedName: Component<NameProps> = (p) => {
     data-group-name={p.group ? "" : undefined}
     style={nameStyleOf(p.struck, grip())}
   >
-    <Show when={p.group && p.onToggle !== undefined}>
+    <Show when={p.onToggle !== undefined}>
       <RoundDisclosureButton aria-expanded={p.expanded ?? false} aria-label={openLabel(p)} onClick={() => p.onToggle?.()}>
         <Icon name="chevron-right" variant="solid" size="sm" />
       </RoundDisclosureButton>
     </Show>
-    <Show
-      when={p.nameEditor}
-      fallback={
-        <StackedNameSlot>
-          <StackedNameText {...p} />
-        </StackedNameSlot>
-      }
-    >
-      {(editor) => (
-        <Dynamic component={p.badge ? BadgedNameEditorSlot : NameEditorSlot}>{editor()}</Dynamic>
-      )}
-    </Show>
-    <NameBadge badge={p.badge} />
+    <StackedNames>
+      <StackedNameLine>
+        <Show
+          when={p.nameEditor}
+          fallback={
+            <StackedNameSlot>
+              <StackedNameText {...p} />
+            </StackedNameSlot>
+          }
+        >
+          {(editor) => (
+            <Dynamic component={p.badge ? BadgedNameEditorSlot : NameEditorSlot}>{editor()}</Dynamic>
+          )}
+        </Show>
+        <NameBadge badge={p.badge} />
+        <StackedDelta delta={p.delta} />
+      </StackedNameLine>
+      <RowPeople people={p.people ?? []} heads={p.heads} />
+    </StackedNames>
   </StackedNameColumn>
   );
 };

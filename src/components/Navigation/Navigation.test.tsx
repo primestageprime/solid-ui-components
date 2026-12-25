@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
 import { NavLink } from "./NavLink";
-import { Link, NewTabLink, StandaloneLink } from "./Link";
+import { Link, NewTabLink, SentenceLink, StandaloneLink } from "./Link";
 
 describe("NavLink", () => {
   it("renders a base nav-link anchor with its label", () => {
@@ -53,6 +53,15 @@ describe("Link", () => {
     const a = container.querySelector("a.link")!;
     expect(a.getAttribute("target")).toBe("_blank");
     expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+  });
+
+  it("SentenceLink is a link to its address, with its own look", () => {
+    const { getByRole } = render(() => (
+      <SentenceLink href="/import">Import your books</SentenceLink>
+    ));
+    const link = getByRole("link", { name: "Import your books" });
+    expect(link.getAttribute("href")).toBe("/import");
+    expect(link.classList.contains("link--sentence")).toBe(true);
   });
 
   it("StandaloneLink is a link to its address", () => {

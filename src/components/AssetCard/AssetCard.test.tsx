@@ -129,6 +129,20 @@ describe("AssetDetails", () => {
 		expect(onRemove).toHaveBeenCalled();
 	});
 
+	it("draws no Paid to field for a page that edits no payee", () => {
+		const { container } = render(() => (
+			<AssetDetails
+				id="exc" name="Excavator" inUse monthLabel="Mar 2027" priceCents={0} quantity={0}
+				totalCents={null} format={usd} usedByOptions={[]} usedBy={[]}
+				acquisitions={[{ value: "buy", label: "Buy" }]} acquisition="buy" terms={[]}
+				onName={() => {}} onInUse={() => {}} onPrice={() => {}} onQuantity={() => {}}
+				onUsedBy={() => {}} onAcquisition={() => {}} onTerm={() => {}} onRemove={() => {}}
+			/>
+		));
+		expect(container.textContent).toContain("Asset");
+		expect(container.textContent).not.toContain("Paid to");
+	});
+
 	it("says paid in full when the way has no terms", () => {
 		const { container } = render(() => (
 			<AssetDetails

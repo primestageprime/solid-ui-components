@@ -24,7 +24,7 @@ export declare const AssetCard: (props: AssetCardProps) => ReactElement;
 export interface AssetDetailsProps {
   id: string;
   name: string;
-  vendor: string;
+  vendor?: string;
   inUse: boolean;
   monthLabel: string;
   priceCents: number;
@@ -40,7 +40,7 @@ export interface AssetDetailsProps {
   usedByHint?: string;
   acquisitionHint?: string;
   onName: (name: string) => void;
-  onVendor: (vendor: string) => void;
+  onVendor?: (vendor: string) => void;
   onInUse: (on: boolean) => void;
   onPrice: (cents: number) => void;
   onQuantity: (quantity: number) => void;

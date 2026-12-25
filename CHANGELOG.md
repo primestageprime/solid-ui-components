@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- `AssetDetails`: `vendor` and `onVendor` are optional. The "Paid to" field draws only with `onVendor`.
+
 ## 0.313.0 — 2026-12-25
 
 ### Added

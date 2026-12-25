@@ -199,6 +199,9 @@ export declare const EllipsisLabel: (props: EllipsisLabelProps) => ReactElement;
 export type RowNameLabelProps = TextValueProps;
 export declare const RowNameLabel: (props: RowNameLabelProps) => ReactElement;
 
+export type RowPersonLabelProps = TextValueProps;
+export declare const RowPersonLabel: (props: RowPersonLabelProps) => ReactElement;
+
 export type StruckRowNameLabelProps = TextValueProps;
 export declare const StruckRowNameLabel: (props: StruckRowNameLabelProps) => ReactElement;
 

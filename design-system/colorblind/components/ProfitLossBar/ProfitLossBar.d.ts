@@ -31,3 +31,6 @@ export interface ProfitLossBarProps {
   netCents: number;
 }
 export declare const ProfitLossBar: (props: ProfitLossBarProps) => ReactElement;
+
+export type ShortProfitLossBarProps = ProfitLossBarProps;
+export declare const ShortProfitLossBar: (props: ShortProfitLossBarProps) => ReactElement;

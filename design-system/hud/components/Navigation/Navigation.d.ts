@@ -29,5 +29,8 @@ export declare const Link: (props: LinkProps) => ReactElement;
 export type NewTabLinkProps = LinkProps;
 export declare const NewTabLink: (props: NewTabLinkProps) => ReactElement;
 
+export type SentenceLinkProps = LinkProps;
+export declare const SentenceLink: (props: SentenceLinkProps) => ReactElement;
+
 export type StandaloneLinkProps = LinkProps;
 export declare const StandaloneLink: (props: StandaloneLinkProps) => ReactElement;

@@ -27,6 +27,38 @@
   --sui-paper-line-strong: #9aa1ab;
 }
 
+/* A LetterPages document has its own ink in every theme. The two rings of a
+   LetterMixPair take their colors in slice order. */
+:root {
+  --sui-letter-paper: #ffffff;
+  --sui-letter-ink: #141414;
+  --sui-letter-soft: #55534e;
+  --sui-letter-rule: #c9c7c0;
+  --sui-letter-floor: #a3a19a;
+  --sui-letter-good: #006300;
+  --sui-letter-warn: #8a5a00;
+  --sui-letter-bad: #a4161a;
+  --sui-letter-rest: #8a8882;
+  --sui-letter-income-1: #1baf7a;
+  --sui-letter-income-2: #eb6834;
+  --sui-letter-income-3: #2a78d6;
+  --sui-letter-income-4: #6250d6;
+  --sui-letter-income-5: #eda100;
+  --sui-letter-income-6: #e87ba4;
+  --sui-letter-income-7: #008300;
+  --sui-letter-income-8: #e34948;
+  --sui-letter-income-9: #0a9396;
+  --sui-letter-expense-1: #6250d6;
+  --sui-letter-expense-2: #e87ba4;
+  --sui-letter-expense-3: #008300;
+  --sui-letter-expense-4: #eda100;
+  --sui-letter-expense-5: #e34948;
+  --sui-letter-expense-6: #2a78d6;
+  --sui-letter-expense-7: #0a9396;
+  --sui-letter-expense-8: #bc6c25;
+  --sui-letter-expense-9: #1baf7a;
+}
+
 /* Body defaults */
 body {
   font-family: var(--sui-font-family);
