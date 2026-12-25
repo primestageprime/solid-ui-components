@@ -38,7 +38,7 @@ export const MonthBadgeTableShowcase: Component = () => (
     <MutedBody>The same rows in a narrow column.</MutedBody>
     <div class="demo-maxw-420">
       <MonthBadgeCards months={MONTHS} rows={ROWS} />
-      <ControlCard id="roof" name="Roofing" seriesColor="var(--sui-cat-2)" badge="Changed" note="12 contracts a year" />
+      <ControlCard id="roof" name="Roofing" mark={{ color: "var(--sui-cat-2)" }} badge="Changed" note="12 contracts a year" />
     </div>
   </div>
 );

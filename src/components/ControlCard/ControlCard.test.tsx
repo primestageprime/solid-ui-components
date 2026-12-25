@@ -5,7 +5,7 @@ import { ControlCard, SeriesMark } from "./ControlCard";
 describe("ControlCard", () => {
   it("shows the name, the badge, the actions, the controls and the note", () => {
     const { container, getByText } = render(() => (
-      <ControlCard id="roof" name="Roofing" nameHint="All roofs" seriesColor="red" badge="Changed" actions={<button type="button">Reset</button>} note="12 a year" noteHint="Every year">
+      <ControlCard id="roof" name="Roofing" nameHint="All roofs" mark={{ color: "red" }} badge="Changed" actions={<button type="button">Reset</button>} note="12 a year" noteHint="Every year">
         <p>dial</p>
       </ControlCard>
     ));

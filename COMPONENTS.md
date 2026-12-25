@@ -3294,10 +3294,10 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   Use for: every figure of one contract type in a panel. Not for the card's dials: use ContractTypeCard.
 
 ## ControlCard
-- **ControlCard** — Composite (Depth 2). One group of controls in a narrow column: a mark in the chart's colour (`seriesColor`; null draws an outline, omitted draws none), the name, a `badge` ("Changed"), the `actions` at the row's end, the controls, and a faint `note`. It keeps its height, so the list scrolls.
+- **ControlCard** — Composite (Depth 2). One group of controls in a narrow column: a mark in the chart's colour (`mark`: a `color`, null for an outline, and a `shape`, a square by default; omitted draws none), the name, a `badge` ("Changed"), the `actions` at the row's end, the controls, and a faint `note`. It keeps its height, so the list scrolls.
 - **SeriesMark** — Atomic (Depth 1). The square before a name: the `color` a chart draws the thing in, or an outline when the chart draws none (null).
   ```tsx
-  <ControlCard id="roof" name="Roofing" seriesColor="var(--sui-cat-1)" badge="Changed"><Slider … /></ControlCard>
+  <ControlCard id="roof" name="Roofing" mark={{ color: "var(--sui-cat-1)" }} badge="Changed"><Slider … /></ControlCard>
   ```
   Use for: a builder's controls in the left column. Not for a wide card row: use FixedCard.
 

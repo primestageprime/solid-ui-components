@@ -14,15 +14,22 @@
 // ============================================
 import { type Component, type JSX, Show } from "solid-js";
 import { ScenarioGlyph, SmStatusBadge } from "../Badge";
+import type { Shape } from "../Chart/shapes";
 import { ActionSlot, ClusterRow, NarrowStack, SpreadRow } from "../Layout";
 import { CompactSurface } from "../Surface";
 import { TextLabel, TextSublabel } from "../Text";
 
-export const SeriesMark: Component<{ readonly color: string | null }> = (
-  props,
-) => (
+export interface SeriesMarkValue {
+  /** The colour of the thing in its chart; null when the chart does not draw
+   *  it. */
+  readonly color: string | null;
+  /** The thing's own shape. Default: a square. */
+  readonly shape?: Shape;
+}
+
+export const SeriesMark: Component<SeriesMarkValue> = (props) => (
   <ScenarioGlyph
-    shape="square"
+    shape={props.shape ?? "square"}
     color={props.color ?? "var(--sui-text-muted)"}
     filled={props.color !== null}
   />
@@ -32,9 +39,8 @@ export interface ControlCardProps {
   readonly id: string;
   readonly name: string;
   readonly nameHint?: string;
-  /** The colour of the thing in its chart; null when the chart does not draw
-   *  it. Omitted, the card has no mark. */
-  readonly seriesColor?: string | null;
+  /** How a chart draws the thing. Omitted, the card has no mark. */
+  readonly mark?: SeriesMarkValue;
   /** "Changed", "New" or "Removed"; empty for none. */
   readonly badge?: string;
   /** The buttons or the switch at the end of the name's row. */
@@ -51,8 +57,8 @@ export const ControlCard: Component<ControlCardProps> = (props) => (
       <NarrowStack>
         <SpreadRow>
           <ClusterRow>
-            <Show when={props.seriesColor !== undefined}>
-              <SeriesMark color={props.seriesColor ?? null} />
+            <Show when={props.mark}>
+              {(mark) => <SeriesMark {...mark()} />}
             </Show>
             <TextLabel title={props.nameHint}>{props.name}</TextLabel>
             <Show when={props.badge}>
