@@ -1,6 +1,6 @@
 // ============================================
 // LetterPages — Primitive (Depth 1)
-// Tags: shows:panel, shows:header, does:layout, data:scalar, role:page
+// Tags: shows:panel, does:layout, data:scalar, role:page
 // Owns LetterReport.css; no component imports.
 //
 // A document of fixed US Letter pages (816 by 1056 px): white paper, dark ink
@@ -136,17 +136,17 @@ const pageOf =
 
 /** A page of cards and charts. */
 export const LetterPage = pageOf("sui-letter__page--cards");
-/** A page of tables, with more air between its blocks. */
+/** A page of tables. It has more air between its blocks. */
 export const LetterTablePage = pageOf("sui-letter__page--tables");
 
-/** The one sentence that sums the document up, on one line. */
+/** The document in one line. */
 export const LetterHeadline: Component<{ readonly text: string }> = (props) => (
   <p class="sui-letter__headline" data-letter="headline">
     {props.text}
   </p>
 );
 
-/** The title of a table page and the paragraph under it. */
+/** A table page's title. A paragraph stands under it. */
 export const LetterTitle: Component<{
   readonly title: string;
   readonly intro: string;
@@ -164,7 +164,7 @@ export interface LetterSectionProps {
   children?: JSX.Element;
 }
 
-/** A block of a page under its title. */
+/** A block with a title. */
 export const LetterSection: Component<LetterSectionProps> = (props) => {
   const aside = createMemo(() => props.aside);
   return (
@@ -190,7 +190,7 @@ const rowOf =
   (look: string): Component<{ children?: JSX.Element }> =>
   (props) => <div class={look}>{props.children}</div>;
 
-/** Four LetterFigureCards side by side. */
+/** Four figure cards. */
 export const LetterFigureRow = rowOf("sui-letter__four");
-/** Two LetterSections side by side. */
+/** Two sections side by side. */
 export const LetterPairRow = rowOf("sui-letter__two");

@@ -1,6 +1,6 @@
 // ============================================
 // LetterFigureCard, LetterReadingCard, LetterLowPointCard — Atomic (Depth 1)
-// Tags: shows:card, shows:chart, does:view, data:scalar, data:time-series, role:section
+// Tags: shows:card, shows:chart, does:view, data:scalar, role:section
 // Drawn by LetterReport.css; composes no public component. The cards of a LetterPage.
 // Every word is the app's. A card has one line for each and cuts a longer one.
 // ============================================

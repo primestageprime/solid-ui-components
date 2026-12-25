@@ -109,7 +109,7 @@ export interface LetterAddUpProps {
   readonly after?: LetterAddUpLine;
 }
 
-/** How a start and its steps come to a total. The app states every figure. */
+/** A sum, step by step. The app states every figure. */
 export const LetterAddUp: Component<LetterAddUpProps> = (props) => (
   <div class="sui-letter__add-up" data-letter="add-up">
     <For each={props.steps}>

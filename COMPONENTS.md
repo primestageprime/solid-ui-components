@@ -1840,7 +1840,7 @@ New fixed-width fields (fixed codes, capped numerics) should derive their cap fr
 - **PlainBox** — Curried `Box` with no look and no flex behavior. It holds a data mark, a ref or a pointer handler around parts that take none, and it lets a button keep its own width in a stretching stack.
 - **FillScrollYBox** — Curried `Box` (`height:100%; min-height:0; overflow-y:auto`): as tall as its parent, and it scrolls its own content. For a parent with a height that is not a flex column; in a flex column use `ScrollFillBox`.
 - **InsetScrollFillColumn** — `ScrollFillColumn` with 8px of room inside its edges.
-- **EasedHeightBox** — Primitive (Depth 0). A box at a height that the page measured (`heightPx?`). It eases to the next height in 180ms, and to its content's height when `heightPx` is absent. Instant under reduced motion. For a chart that gives its room to a form.
+- **EasedHeightBox** — A box at a measured height. The page states it (`heightPx?`). It eases to the next height in 180ms, and to its content's height when `heightPx` is absent. Instant under reduced motion. For a chart that gives its room to a form.
 - **FillMinHeightBox** — Curried `Box` (`height:100%; min-height:160px; min-width:0`): fills its parent and never goes below 160px (`FILL_MIN_HEIGHT_BOX_PX`). It gives a self-measuring chart (a `TargetBarChart` that sizes its SVG 1:1 to its box) a definite height. Use for: a fill chart that must keep a readable floor (the Projections chart, owner 2026-12-09).
 - **Box** — Flex child with grow/shrink control. Key props: `grow`, `shrink`. Use for: controlling flex item sizing.
 - **HalfFillColumn** — Curried `Stack` taking an EQUAL share of a proportional split (`flex:1 1 0; min-height:0`). Two halve their parent, three third it. The `0` basis is the load-bearing part and the reason this is not `ClipFillColumn`: a basis of `auto` measures each child's CONTENT first, so a tall chart beside a short one takes the lion's share and "equal halves" silently becomes "proportional to content". Use for: two stacked charts that must get the same room whatever they contain.
@@ -2205,7 +2205,7 @@ Where the constituents live (design decision — prefer siblings of existing fam
 ## Navigation
 - **NavLink** — Anchor link with active state, color variants, and optional badge. Key props: `active`, `color` (`accent`|`warning`|`danger`|`success`), `badge`. Use for: navigation menus, sidebar links.
 - **Link** — Minimal themed anchor wrapper. Use for: inline text links.
-- **SentenceLink** — A `Link` that reads as part of its text: the main text color, underlined, at the size and weight of its line. Use for: a link that is the message itself ("Import your books or set your starting balance").
+- **SentenceLink** — A `Link` that reads as part of its text: the main text color, underlined, at the size and weight of its line. Use for: a link that is the message. Example: "Import your books or set your starting balance".
 - **NewTabLink** — Link that always opens in a new tab (`target="_blank"`). Use for: external links.
 
 ## OverflowNav
@@ -3583,12 +3583,12 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 
 ## LetterReport
 A printed document of fixed US Letter pages, the same in every theme. Use for: a report that a person downloads as a PDF or prints, where the app decides what stands on which page. For a page of the app that a person also prints, use `PrintReport`: it takes the app's font, and the browser breaks the pages.
-- **LetterPages** — Primitive (Depth 1). The document. `fonts` names the font files (`LetterFontFace`: `use` "text" or "figures", `weight`, `src`); the pages draw with them under the names in `LETTER_FAMILY`. On the screen the pages stack; in print each one is a page. `data-` marks pass through, here and on each page.
+- **LetterPages** — The document. `fonts` names the font files (`LetterFontFace`: `use` "text" or "figures", `weight`, `src`); the pages draw with them under the names in `LETTER_FAMILY`. On the screen the pages stack; in print each one is a page. `data-` marks pass through, here and on each page.
 - **LetterPage** / **LetterTablePage** — one page with its head (`kind`, `name`, `facts`) and its foot (`note`, `count`). `LetterTablePage` has more air between its blocks. A page does not grow: the app puts on it what fits.
 - **LetterHeadline** (`text`), **LetterTitle** (`title`, `intro`), **LetterSection** (`title`, `aside`) — the blocks of a page.
 - **LetterFigureRow** — four `LetterFigureCard`s side by side. **LetterPairRow** — two `LetterSection`s side by side.
-- **LetterFigureCard** — `label`, `value`, `note` and `compare`, the same figure of another record. A long figure is smaller.
-- **LetterReadingCard** — `label`, a `value` in a word or two, a `tone` ("good", "warn", "bad", "none") that picks its mark, and a `note`.
-- **LetterLowPointCard** — the lowest point of a line in words, beside the line (`points`, `floor`, `lowDate`) with its low, its end and its floor named on it.
-- **LetterMixPair** — `income` and `expense`, each a `LetterMix`: a ring with its total, and a legend that names every slice. More than 8 legend lines make both rings smaller.
-- **LetterChangeTable** — `columns` and `lines` (`LetterChangeLine`: a group with its total, a change, or the words for an empty group). **LetterAddUp** — `steps`, `total` and a quiet line `after` it. The app states every figure.
+- **LetterFigureCard** — A figure and its comparison. `label`, `value`, `note` and `compare`, the same figure of another record. A long figure is smaller.
+- **LetterReadingCard** — A reading with a tone mark. `label`, a `value` in a word or two, a `tone` ("good", "warn", "bad", "none") that picks its mark, and a `note`.
+- **LetterLowPointCard** — A line's lowest point. It stands in words, beside the line (`points`, `floor`, `lowDate`) with its low, its end and its floor named on it.
+- **LetterMixPair** — Two rings with legends. `income` and `expense`, each a `LetterMix`: a ring with its total, and a legend that names every slice. More than 8 legend lines make both rings smaller.
+- **LetterChangeTable** — Changes by group. `columns` and `lines` (`LetterChangeLine`: a group with its total, a change, or the words for an empty group). **LetterAddUp** — `steps`, `total` and a quiet line `after` it. The app states every figure.
