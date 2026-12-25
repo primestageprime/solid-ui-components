@@ -38,6 +38,9 @@
 
 .sui-pay-slider {
   --sui-pay-slider-height: 24px;
+  /* Track before the scale starts (`lead`), and the round left end of what follows it. */
+  --sui-pay-slider-lead: 0px;
+  --sui-pay-slider-cap: calc(var(--sui-pay-slider-track) / 2);
   --sui-pay-slider-track: 16px;
   /* The gap each side of the handle. 0: the owner dropped Material 3's
      gapped track (2026-12-18: the light gap round the handle covered the
@@ -81,7 +84,7 @@
 
 .sui-pay-slider__track {
   position: absolute;
-  inset: 0 2px;
+  inset: 0 2px 0 calc(2px + var(--sui-pay-slider-lead));
   cursor: ew-resize;
 }
 
@@ -99,6 +102,27 @@
   height: var(--sui-pay-slider-track);
   transform: translateY(-50%);
   pointer-events: none;
+}
+
+/* The track before the scale: always full, as the fill starts at its left end. */
+.sui-pay-slider__lead {
+  position: absolute;
+  left: calc(-1 * var(--sui-pay-slider-lead));
+  /* 1px under what follows, so no seam shows at a fractional pixel. */
+  width: calc(var(--sui-pay-slider-lead) + 1px);
+  top: 50%;
+  height: var(--sui-pay-slider-track);
+  transform: translateY(-50%);
+  border-radius: 8px 0 0 8px;
+  background: var(--sui-pay-slider-fill);
+  pointer-events: none;
+}
+.sui-pay-slider:not([data-lead]) .sui-pay-slider__lead,
+.sui-pay-slider--bar .sui-pay-slider__lead {
+  display: none;
+}
+.sui-pay-slider[data-lead] {
+  --sui-pay-slider-cap: 0px;
 }
 
 /* The inactive part, past the handle and its gap: lighter outside the range,
@@ -132,7 +156,7 @@
     var(--sui-pay-slider-raise) min(var(--w), var(--amb)) var(--amb),
     var(--sui-pay-slider-off) var(--amb)
   );
-  clip-path: inset(0 max(0px, calc(100% - var(--at) + var(--sui-pay-slider-gap))) 0 0 round 8px 2px 2px 8px);
+  clip-path: inset(0 max(0px, calc(100% - var(--at) + var(--sui-pay-slider-gap))) 0 0 round var(--sui-pay-slider-cap) 2px 2px var(--sui-pay-slider-cap));
 }
 
 /* A cut: the whole old fill as a dashed outline, fixed in place and only
@@ -147,7 +171,7 @@
   width: var(--w);
   box-sizing: border-box;
   border: 1.5px dashed var(--sui-pay-slider-fill);
-  border-radius: 8px 2px 2px 8px;
+  border-radius: var(--sui-pay-slider-cap) 2px 2px var(--sui-pay-slider-cap);
 }
 .sui-pay-slider[data-direction="down"] .sui-pay-slider__lost {
   display: block;
@@ -291,16 +315,22 @@
 
 /* A group's bar: thinner, no handle, a tick at the value. It is not a control. */
 .sui-pay-slider--bar {
-  --sui-pay-slider-height: 16px;
   --sui-pay-slider-track: 8px;
   --sui-pay-slider-gap: 0px;
 }
 .sui-pay-slider--bar .sui-pay-slider__active {
+  /* One flat fill, so it is one box from the lead's start to the value. */
+  left: calc(-1 * var(--sui-pay-slider-lead));
+  right: calc(100% - var(--at));
+  clip-path: none;
+  border-radius: 4px 1px 1px 4px;
   background: color-mix(in srgb, var(--sui-pay-slider-fill) 70%, var(--sui-pay-slider-rest));
-  clip-path: inset(0 calc(100% - var(--at)) 0 0 round 4px 1px 1px 4px);
 }
 .sui-pay-slider--bar .sui-pay-slider__rest {
   clip-path: inset(0 0 0 var(--at) round 1px 4px 4px 1px);
+}
+.sui-pay-slider--bar .sui-pay-slider__track {
+  cursor: inherit;
 }
 /* A group's bar as a span (`bar="span"`): the range only, no fill from the
    axis's start, so it does not read as a slider; the tick marks the mean. */

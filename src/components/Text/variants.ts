@@ -542,6 +542,14 @@ const ROW_NAME = /* @__PURE__ */ withStyle(ELLIPSIS, {
 } as const);
 export const RowNameLabel = createText({ variant: "label", as: "span", style: ROW_NAME });
 
+/** The person under or after a `RowNameLabel`: smaller and quieter than the name. */
+export const RowPersonLabel = createText({
+  variant: "label",
+  as: "span",
+  color: "var(--sui-text-secondary)",
+  style: /* @__PURE__ */ withStyle(ROW_NAME, { "font-size": "12px", "font-weight": "400", "line-height": "16px" } as const),
+});
+
 /** `RowNameLabel` with a line through it: a removed row's name. */
 export const StruckRowNameLabel = createText({
   variant: "label",

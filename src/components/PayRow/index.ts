@@ -6,7 +6,7 @@ export {
   StackedGroupPayRow,
   createPayRow,
 } from "./PayRow";
-export { PayRowList, PayRowIndent } from "./columns";
+export { PayRowList, PayRowIndent } from "./indent";
 export type { PayRowDataProps } from "./PayRow";
 export { LaterRolesRow } from "./LaterRolesRow";
 export type { LaterRole, LaterRolesRowProps } from "./LaterRolesRow";
@@ -15,3 +15,4 @@ export type { RowNameFieldProps } from "./RowNameField";
 export { createRoleLift } from "./createRoleLift";
 export type { GroupDropHandle, RoleLift, RoleLiftHandle, RoleLiftOptions } from "./createRoleLift";
 export type { DropState, LiftedRole } from "./liftState";
+export { RolePeopleDialog, type RolePeopleDialogProps } from "./RolePeopleDialog";

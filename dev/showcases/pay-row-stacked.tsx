@@ -6,6 +6,7 @@ import {
   LaterRolesRow,
   PayRowIndent,
   PayRowList,
+  RolePeopleDialog,
   RowNameField,
   StackedGroupPayRow,
   StackedRolePayRow,
@@ -26,6 +27,49 @@ import {
   SAMPLE_GROUPS,
   SAMPLE_ROLES,
 } from "./pay-row-stacked.data";
+
+/** One role with three people. The ⋮ menu opens their names. */
+const PeopleDemo: Component = () => {
+  const [names, setNames] = createSignal<readonly string[]>(["Alice Novak", "Bob Tanaka", ""]);
+  const [open, setOpen] = createSignal(true);
+  const [naming, setNaming] = createSignal(false);
+  const pays = [134_000, 122_000, 118_000];
+  const range = [105_000, 150_000] as const;
+  const shared = { range, axis: AXIS, format: k };
+  const mean = pays.reduce((sum, pay) => sum + pay, 0) / pays.length;
+  return (
+    <PayRowList class="pay-row-phone" levels={1}>
+      <StackedGroupPayRow
+        {...shared}
+        name="Engineer"
+        value={mean}
+        amount={k(mean)}
+        heads={pays.length}
+        people={open() ? [] : names().filter((name) => name !== "")}
+        expanded={open()}
+        onToggle={() => setOpen(!open())}
+        menu={[{ id: "names", label: "People's names…" }]}
+        onMenu={() => setNaming(true)}
+      />
+      <Show when={open()}>
+        <PayRowIndent>
+          <For each={pays}>{(pay, i) => <StackedRolePayRow {...shared} name={names()[i()] || "No name"} value={pay} amount={k(pay)} heads={1} />}</For>
+        </PayRowIndent>
+      </Show>
+      <RolePeopleDialog
+        open={naming()}
+        role="Engineer"
+        names={names()}
+        onClose={() => setNaming(false)}
+        onSubmit={async (next) => {
+          setNames(next);
+          setNaming(false);
+          return { kind: "done" };
+        }}
+      />
+    </PayRowList>
+  );
+};
 
 /** What to try, one line each. */
 const TRY = [
@@ -161,6 +205,8 @@ export const PayRowStackedShowcase: Component = () => {
             <For each={SAMPLE_GROUPS}>{(g) => <Group group={g} />}</For>
             <LaterRolesRow roles={later()} onPick={startNow} />
           </PayRowList>
+          <SectionTitle>The people in a role, each with their own pay</SectionTitle>
+          <PeopleDemo />
         </Stack>
       </div>
     </div>

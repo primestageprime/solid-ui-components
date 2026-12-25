@@ -49,17 +49,18 @@ import type { GroupDropHandle, RoleLiftHandle } from "./createRoleLift";
 import { type HeadsProps, LineHeads, StackedHeads } from "./heads";
 import { LiftCopy } from "./liftCopy";
 import type { Point } from "./liftState";
+import { useTrackLead } from "./indent";
 import { LineName, RowMenu, StackedName, togglesRow } from "./names";
 
 const RoleSlider = createPaySlider({});
 const GroupBar = createPaySlider({ readOnly: true });
-/** A stacked group's bar: the range's span and a tick at the mean, no fill,
- *  so a full-width bar does not read as a slider. */
-const GroupSpanBar = createPaySlider({ readOnly: true, bar: "span" });
 
 export interface PayRowProps {
   /** The role's or the group's name. */
   name: string;
+  /** Two-line role row: the names of the heads that have one, under the role's name. As many as fit
+   *  are shown, then "+2" for the heads that are not. With no name the row keeps its height. */
+  people?: readonly string[];
   /** The pay a head now (a group: the mean). */
   value: number;
   /** The pay before this change. */
@@ -94,6 +95,7 @@ export interface PayRowProps {
   layout?: "line" | "stacked";
   /** A group row is open. */
   expanded?: boolean;
+  /** Opens and closes the row. On a two-line role row too: its people, each with their own pay. */
   onToggle?: () => void;
   /** Rename: the name is a button that calls this. On a two-line group row
    *  too, which then toggles from its round button and its empty parts. */
@@ -126,6 +128,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
   const props = mergeProps({ step: 1 }, raw);
   const state = (): PayRowFrameState => payRowFrameStateOf(props);
   const stacked = props.layout === "stacked";
+  const lead = useTrackLead();
   /** Fades one part of a struck two-line row (`fadeOf`). */
   const faded = (): JSX.CSSProperties => fadeOf(stacked && props.struck);
   /** A two-line group row toggles from its bar and its empty parts too. */
@@ -170,6 +173,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
                 value={props.value}
                 range={props.range}
                 {...(props.axis === undefined ? {} : { axis: props.axis })}
+                {...(stacked ? { lead: lead() } : {})}
                 format={props.format}
                 step={props.step}
                 disabled={props.struck ?? false}
@@ -191,8 +195,9 @@ export const PayRow: Component<PayRowProps> = (raw) => {
                 />
               }
             >
-              <GroupSpanBar
+              <GroupBar
                 label={props.name}
+                lead={lead()}
                 value={props.value}
                 range={props.range}
                 {...(props.axis === undefined ? {} : { axis: props.axis })}

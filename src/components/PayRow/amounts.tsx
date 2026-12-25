@@ -10,6 +10,7 @@ import { CountText, RowFigureText } from "../Text";
 import {
   AmountColumn,
   BadgeSlot,
+  StackedDeltaSlot,
   FigureColumn,
   FigureSlot,
   PlainFigureSlot,
@@ -64,13 +65,16 @@ export const LineAmount: Component<AmountProps> = (p) => (
 );
 
 /** The two-line row's amount. The badge's slot is there only with a badge. */
+/** A two-line row's change, at the end of the name's line. Its room is always there, so nothing moves when
+ *  a drag starts, and the people's line under it keeps the whole width (Adlai, 2026-12-25). */
+export const StackedDelta: Component<Pick<AmountProps, "delta">> = (p) => (
+  <StackedDeltaSlot data-row-delta="">
+    <DeltaBadge delta={p.delta} />
+  </StackedDeltaSlot>
+);
+
 export const StackedAmount: Component<AmountProps> = (p) => (
   <StackedAmountColumn data-row-amount="" style={fadeOf(p.struck)}>
-    <Show when={p.delta}>
-      <BadgeSlot>
-        <DeltaBadge delta={p.delta} />
-      </BadgeSlot>
-    </Show>
     <Show
       when={p.onType !== undefined && !p.struck}
       fallback={
