@@ -5149,6 +5149,15 @@ export interface ComboboxProps {
 }
 export declare const Combobox: (props: ComboboxProps) => ReactElement;
 
+export interface OpenedComboboxProps {
+  onChange?: (value: ComboboxOption | null) => void;
+  value?: () => ComboboxOption | null;
+  placeholder?: string;
+  options: () => ComboboxOption[];
+  onCreate?: (input: string) => void;
+}
+export declare const OpenedCombobox: (props: OpenedComboboxProps) => ReactElement;
+
 export interface ThemedNumberInputProps {
   value?: () => number | undefined;
   onChange?: (value: number | undefined) => void;
@@ -8096,3 +8105,161 @@ export interface AttentionRingProps {
   children: ReactNode;
 }
 export declare const AttentionRing: (props: AttentionRingProps) => ReactElement;
+
+export interface StepTablesProps {
+  empty?: string;
+  note?: string;
+  hint?: string;
+  warning?: string;
+  children: ReactNode;
+}
+export declare const StepTables: (props: StepTablesProps) => ReactElement;
+
+export interface PairedTablesProps {
+  rows: T[];
+  sides: readonly [TableSide<S>, TableSide<S>];
+  sideOf: (row: T) => S;
+  table: (rows: Accessor<readonly T[]>, together: boolean) => Element;
+}
+export declare const PairedTables: (props: PairedTablesProps) => ReactElement;
+
+export type WidePairedTablesProps = PairedTablesProps;
+export declare const WidePairedTables: (props: WidePairedTablesProps) => ReactElement;
+
+export type PaperBarProps = DHeaderProps;
+export declare const PaperBar: (props: PaperBarProps) => ReactElement;
+
+export type PaperSheetProps = DHeaderProps;
+export declare const PaperSheet: (props: PaperSheetProps) => ReactElement;
+
+export type PaperWholeProps = DHeaderProps;
+export declare const PaperWhole: (props: PaperWholeProps) => ReactElement;
+
+export interface PrintReportProps {
+  back: { label: string; href: string };
+  action: { label: string; onAct: () => void; disabled?: boolean };
+  title?: string;
+  source?: string;
+  status?: string;
+  figures?: ReactNode;
+  span?: string;
+  chart?: ReactNode;
+  children?: ReactNode;
+  note?: string;
+}
+export declare const PrintReport: (props: PrintReportProps) => ReactElement;
+
+export interface PrintReportTableProps {
+  title: string;
+  children: ReactNode;
+}
+export declare const PrintReportTable: (props: PrintReportTableProps) => ReactElement;
+
+export interface AmountCardProps {
+  name: string;
+  status: ReactNode;
+  description?: string;
+  reason?: string;
+  amount: { words: string; way: "none" | "in" | "out" };
+  warning?: string;
+  foot?: string;
+  count: string;
+  onOpen: () => void;
+}
+export declare const AmountCard: (props: AmountCardProps) => ReactElement;
+
+export interface CardBucketProps {
+  title: string;
+  total: string;
+  children: ReactNode;
+}
+export declare const CardBucket: (props: CardBucketProps) => ReactElement;
+
+export interface SummaryStepProps {
+  lead?: string;
+  metrics: ReactNode;
+  empty?: string;
+  children: ReactNode;
+  leftOut: string;
+}
+export declare const SummaryStep: (props: SummaryStepProps) => ReactElement;
+
+export interface HeadedStepProps {
+  title: string;
+  count: string;
+  children: ReactNode;
+}
+export declare const HeadedStep: (props: HeadedStepProps) => ReactElement;
+
+export interface ApproveRowProps {
+  facts: string[];
+  action: string;
+  onApprove: () => void;
+}
+export declare const ApproveRow: (props: ApproveRowProps) => ReactElement;
+
+export interface CheckQuestionsProps {
+  title: string;
+  questions: { label: string; facts: string[]; note?: string; options: CheckQuestionOption[] }[];
+}
+export declare const CheckQuestions: (props: CheckQuestionsProps) => ReactElement;
+
+export interface QueueStepProps {
+  note?: string;
+  queue: ReactNode;
+  children: ReactNode;
+}
+export declare const QueueStep: (props: QueueStepProps) => ReactElement;
+
+export interface QueueGroupRowProps {
+  hotkey?: string;
+  name: string;
+  reason?: string;
+  count: string;
+}
+export declare const QueueGroupRow: (props: QueueGroupRowProps) => ReactElement;
+
+export interface QueuePaymentRowProps {
+  name: string;
+  reason?: string;
+  end?: ReactNode;
+  history?: string;
+  category?: string;
+  date: ReactNode;
+  amount: string;
+}
+export declare const QueuePaymentRow: (props: QueuePaymentRowProps) => ReactElement;
+
+export interface PaymentToPlaceProps {
+  date: ReactNode;
+  account: string;
+  category: string;
+  mark?: ReactNode;
+  name: string;
+  amount: string;
+  notes: string[];
+  actions: ReactNode;
+  picker?: ReactNode;
+}
+export declare const PaymentToPlace: (props: PaymentToPlaceProps) => ReactElement;
+
+export type QueueEntriesProps = FormSectionProps;
+export declare const QueueEntries: (props: QueueEntriesProps) => ReactElement;
+
+export type BenchColumnProps = ExactPlotClipProps;
+export declare const BenchColumn: (props: BenchColumnProps) => ReactElement;
+
+export interface ProjectionBenchProps {
+  groups: ReactNode;
+  children: ReactNode;
+  payments: ReactNode;
+}
+export declare const ProjectionBench: (props: ProjectionBenchProps) => ReactElement;
+
+export interface AskLineProps {
+  ask: string;
+  action: string;
+  onAct: () => void;
+  onCancel: () => void;
+}
+export declare const AskLine: (props: AskLineProps) => ReactElement;

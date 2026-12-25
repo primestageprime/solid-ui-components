@@ -16,3 +16,12 @@ export interface ComboboxProps {
   onCreate?: (input: string) => void;
 }
 export declare const Combobox: (props: ComboboxProps) => ReactElement;
+
+export interface OpenedComboboxProps {
+  onChange?: (value: ComboboxOption | null) => void;
+  value?: () => ComboboxOption | null;
+  placeholder?: string;
+  options: () => ComboboxOption[];
+  onCreate?: (input: string) => void;
+}
+export declare const OpenedCombobox: (props: OpenedComboboxProps) => ReactElement;
