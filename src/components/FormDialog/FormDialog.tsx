@@ -7,12 +7,17 @@
 // integer cents, a choice is one of its ids. TypeScript infers that type from
 // `fields`, so no caller reads a blank or a dollar float.
 //
-// THE MAIN BUTTON IS OFF WHILE A SEND WOULD FAIL, and one line under the fields says why:
-// what the caller waits for, else the first field that is wrong, else `check`,
-// the rule between fields. Enter then puts the cursor in that field.
+// THE MAIN BUTTON IS OFF WHILE A SEND WOULD FAIL, and the words that say why stand
+// ONCE. What the caller waits for, `check` (the rule between fields) and a wrong
+// field that the person has not left yet stand on the line above the buttons, in
+// the quiet colour. Enter puts the cursor in the first wrong field.
 //
-// AN ERROR ALSO MARKS ITS FIELD, once the person has left the field: a red frame,
-// and the words in place of the field's hint if it has one.
+// AN ERROR STANDS AT ITS FIELD once the person has left it or pressed Enter: a red
+// frame, and the words right under it in the error colour (Adlai, 2026-12-25:
+// "it's closer to the inputs, and the color indicates it's an error"). They take
+// the place of the field's hint, or else the room of the empty line above the
+// buttons, so one error does not change the dialog's height. An error waits until
+// a press is over, so nothing moves under the pointer.
 //
 // `onSubmit` ANSWERS: done, or refused with a reason. The reason stands on the
 // same line until the next edit, and what was typed stays.
@@ -20,8 +25,9 @@
 // The frame and the wait are `SubmitDialog`'s. For one name, use `NameDialog`.
 // ============================================
 import { For, type JSX, Show, createMemo, createSignal, createUniqueId, untrack } from "solid-js";
-import { filter, find, map } from "../../fn";
+import { filter, find, map, some } from "../../fn";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
+import { createAfterPress } from "../../internal/dom/afterPress";
 import { fieldsIn } from "../../internal/dom/nameField";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 import { SmallGhostButton, SmallOutlinedButton } from "../Button";
@@ -91,6 +97,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
   /** The fields whose error may show. */
   const [left, setLeft] = createSignal<ReadonlySet<string>>(new Set());
   const slots = new Map<string, HTMLElement>();
+  const afterPress = createAfterPress();
   const submission = createSubmission("FormDialog", FAILED);
 
   const busy = () => submission.running() || submission.done();
@@ -105,6 +112,12 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
     { equals: (a, b) => a.join() === b.join() },
   );
   const wrong = () => find((key: string) => problem(key) !== undefined, asked());
+  /** The error shows at the field. */
+  const atField = (key: string) => left().has(key) && problem(key) !== undefined;
+  const problemIdOf = (key: string) => `${reasonId}-${key}`;
+  const leave = (key: string): void => {
+    setLeft(new Set([...left(), key]));
+  };
   const draft = () => {
     const answers = answersIn(raw());
     return Object.fromEntries(
@@ -121,6 +134,19 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
     // Every field has a value now, which the type of `draft` cannot say.
     return props.check?.(draft() as FormValues<FormFields>);
   });
+
+  /** The wrong field that says itself why nothing can be sent. */
+  const speaker = () => {
+    const key = props.waitingFor === undefined ? wrong() : undefined;
+    return key !== undefined && atField(key) ? key : undefined;
+  };
+  /** The words of the line above the buttons: only what no field says. */
+  const lineWords = () => (busy() || speaker() !== undefined ? undefined : held());
+  /** A field without a hint took the room of the empty line. */
+  const lineGone = () =>
+    lineWords() === undefined &&
+    submission.reason() === undefined &&
+    some((key: string) => atField(key) && !props.fields[key].hint, asked());
 
   /** The fields the person changed: a range stops following the others then. */
   const typed = new Set<string>();
@@ -146,7 +172,8 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
   const goToFault = (): void => {
     const key = props.waitingFor === undefined ? wrong() : undefined;
     const slot = key === undefined ? undefined : slots.get(key);
-    if (slot === undefined) return;
+    if (key === undefined || slot === undefined) return;
+    leave(key);
     // A choice is a group, and the way into it is its tab stop.
     const stop = slot.querySelector<HTMLElement>('[role="radio"][tabindex="0"]');
     (stop ?? fieldsIn(slot)[0])?.focus();
@@ -165,7 +192,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
       action={props.action}
       cancel={props.cancel}
       held={held()}
-      reasonId={reasonId}
+      reasonId={speaker() === undefined ? reasonId : problemIdOf(speaker() as string)}
       submission={submission}
       onClose={props.onClose}
       onSubmit={submit}
@@ -179,10 +206,11 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
               field={props.fields[key]}
               raw={raw()[key]}
               problem={left().has(key) ? problem(key) : undefined}
+              problemId={problemIdOf(key)}
               first={at() === 0}
               readOnly={busy()}
               onEdit={(next) => edit(key, next)}
-              onLeave={() => setLeft(new Set([...left(), key]))}
+              onLeave={() => afterPress(() => leave(key))}
             />
           )}
         </For>
@@ -207,14 +235,11 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
             </ClusterRow>
           )}
         </Show>
-        <FieldMessageBox>
-          <SubmitReason
-            asHint
-            id={reasonId}
-            held={busy() ? undefined : held()}
-            submission={submission}
-          />
-        </FieldMessageBox>
+        <Show when={!lineGone()}>
+          <FieldMessageBox data-form-reason="">
+            <SubmitReason asHint id={reasonId} held={lineWords()} submission={submission} />
+          </FieldMessageBox>
+        </Show>
         <Show when={props.waitingFor !== undefined && props.fixes}>
           {(fixes) => (
             <DialogFixRow data-touch-room="">
