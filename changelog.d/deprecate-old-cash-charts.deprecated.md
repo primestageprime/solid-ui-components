@@ -1,1 +1,0 @@
-- **ActualForecastChart** (with `createActualForecastChart`) and **BalanceReviewChart** are deprecated: use `CashflowCompareCard`, with what happened and the forecast as a pair of lines. **WeeklyCashflowChart** is deprecated too: use `CashflowCompareCard` for its balance. The card does not draw its weekly revenue and expense bars. Nothing is removed and nothing draws differently.

@@ -2,6 +2,49 @@
 
 ## Unreleased
 
+## 0.313.0 — 2026-12-25
+
+### Added
+
+- `ChartsTrayLayout`: charts and a dial over a tray of controls, and
+  `NeutralFillCardSurface`, a full-height card with the plain border.
+- `ContractTypeDetails` with `SplitInput` and `RoleHoursFields`: a field for
+  every figure of one contract type.
+- `DatedJumpRow`: quiet buttons that go to the day each thing starts, with the
+  reason on a day that is out of reach.
+- `FormDialog`: a `moneyRange` field that can follow the other answers, an
+  `optional` figure, a field asked only `when` the answers call for it, and
+  `blank`, the field's own words when it is empty.
+- `MonthBadgeTable`, `MonthBadgeCards`, `HintedTitle` and `HintedBadges`: one
+  badge per row per month, as a table or as cards for a narrow column.
+- `ControlCard` and `SeriesMark`: one group of controls in a narrow column.
+- `PressableMetricCard`: a `MetricCard` to press, with an edit button in the
+  corner on hover, on focus and on touch.
+- `RateGauge`: `callouts: "fit"` picks flyouts or corners from the box, and
+  `settling` and `pending` draw the gauge between two answers and before the
+  first one.
+- `WholeNumberInput`, `SignedWholeNumberInput`, `DecimalNumberInput` and
+  `AmountInputByScale`: number fields that bake what they take. `DigitsInput`:
+  a whole figure that may be absent.
+
+### Changed
+
+- `FormDialog`: the words of an error stand right under their field in the error
+  colour, also for a field with no hint. The line above the buttons does not
+  repeat them.
+- Every number and money field refuses a typed or pasted letter, commits its
+  text on Enter before a form reads it, moves only the caret on Home and End
+  (also with bounds), and never changes on a mouse-wheel tick.
+- **Breaking:** the `changeOnWheel` and `allowedInput` props are removed from the
+  number and money fields. Delete `changeOnWheel`: the wheel never changes a value
+  now. In place of `allowedInput`, use the field that takes those characters:
+  `WholeNumberInput` (digits), `SignedWholeNumberInput` (digits and a minus),
+  `DecimalNumberInput` (digits and a point), or `AmountInputByScale` (money).
+
+### Deprecated
+
+- **ActualForecastChart** (with `createActualForecastChart`) and **BalanceReviewChart** are deprecated: use `CashflowCompareCard`, with what happened and the forecast as a pair of lines. **WeeklyCashflowChart** is deprecated too: use `CashflowCompareCard` for its balance. The card does not draw its weekly revenue and expense bars. Nothing is removed and nothing draws differently.
+
 ## 0.312.0 — 2026-12-25
 
 ### Added
