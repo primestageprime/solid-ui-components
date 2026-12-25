@@ -27,7 +27,7 @@ export interface ForecastLine extends LineName {
    *  stops at its last one. */
   readonly balancesCents: readonly (number | null)[];
   /** Its range on each day of the chart, `null` for a day without one. Drawn
-   *  only when the line leads (`one`). */
+   *  only when the line leads (`one`), or when a `pair` asks for it. */
   readonly rangeCents?: readonly (CentsRange | null)[];
   /** Its own colour (any CSS colour). Without one the theme's colour is used. */
   readonly color?: string;
@@ -66,6 +66,9 @@ export type ComparedLines =
       readonly kind: "pair";
       readonly primary: ForecastLine;
       readonly secondary: ForecastLine;
+      /** Draw the primary's range too, under the shaded gap, such as the range of
+       *  a model beside what happened. Without it a pair has no range. */
+      readonly range?: "primary";
       readonly others?: readonly ForecastLine[];
     }
   | {
@@ -235,7 +238,7 @@ const rangeSeries = (drawn: DrawnLine): readonly CashflowBalanceSeries[] => {
   const { id, color } = drawn.line;
   const low = (_: unknown, i: number) => rangeOn(drawn, i)?.low ?? null;
   const high = (_: unknown, i: number) => rangeOn(drawn, i)?.high ?? null;
-  // `one` leads with the chart's own line, so the range is part of that line.
+  // The range is always of the chart's own line, so it is part of that line.
   const partOf = "primary";
   return [
     { id: `${id}:low`, partOf, tone: "edge", color, balanceCents: low },
@@ -364,13 +367,19 @@ export const drawComparison = (
       // A dash is for a line that the reader compares with. The baseline is always
       // that, so a pair with it has none: both lines are solid.
       const hasBaseline = some(isBaseline, [shown.primary, shown.secondary]);
-      const main = drawnAs(hasBaseline ? "focus" : "context")(shown.primary);
+      const main: DrawnLine = {
+        line: shown.primary,
+        tone: hasBaseline ? "focus" : "context",
+        withRange: shown.range === "primary",
+      };
       const lead = drawnAs("focus")(shown.secondary);
       const always = besideSelected([shown.primary, shown.secondary]);
       return {
         subject: `${titleOf(shown.secondary)} against ${titleOf(shown.primary)}`,
         main,
         beside: [
+          // First, so that the gap's shade is over the range.
+          ...rangeSeries(main),
           ...seriesOfBaseline(always),
           {
             ...seriesOf(lead),
