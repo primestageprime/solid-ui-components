@@ -169,6 +169,16 @@ export interface SidebarProps {
 }
 export declare const Sidebar: (props: SidebarProps) => ReactElement;
 
+export interface EasedHeightBoxProps {
+  heightPx?: number;
+  title?: string;
+  children?: ReactNode;
+  className?: string;
+  id?: string;
+  onClick?: (event: MouseEvent) => void;
+}
+export declare const EasedHeightBox: (props: EasedHeightBoxProps) => ReactElement;
+
 export interface ColumnProps {
   title?: string;
   children?: ReactNode;
@@ -261,6 +271,9 @@ export declare const StripScaleTrackStack: (props: StripScaleTrackStackProps) =>
 
 export type TallStripScaleTrackStackProps = ColumnProps;
 export declare const TallStripScaleTrackStack: (props: TallStripScaleTrackStackProps) => ReactElement;
+
+export type PlainBoxProps = ColumnProps;
+export declare const PlainBox: (props: PlainBoxProps) => ReactElement;
 
 export type ShownSlotBoxProps = ColumnProps;
 export declare const ShownSlotBox: (props: ShownSlotBoxProps) => ReactElement;
@@ -577,6 +590,9 @@ export declare const ClipFillColumn: (props: ClipFillColumnProps) => ReactElemen
 export type ClipFillColumnFlushProps = ColumnProps;
 export declare const ClipFillColumnFlush: (props: ClipFillColumnFlushProps) => ReactElement;
 
+export type InsetScrollFillColumnProps = ColumnProps;
+export declare const InsetScrollFillColumn: (props: InsetScrollFillColumnProps) => ReactElement;
+
 export type ClipFillBoxProps = ColumnProps;
 export declare const ClipFillBox: (props: ClipFillBoxProps) => ReactElement;
 
@@ -597,6 +613,9 @@ export declare const GrowStretchRow: (props: GrowStretchRowProps) => ReactElemen
 
 export type ShrinkCardRowProps = StripNameRowProps;
 export declare const ShrinkCardRow: (props: ShrinkCardRowProps) => ReactElement;
+
+export type FillScrollYBoxProps = ColumnProps;
+export declare const FillScrollYBox: (props: FillScrollYBoxProps) => ReactElement;
 
 export type FillMinHeightBoxProps = ColumnProps;
 export declare const FillMinHeightBox: (props: FillMinHeightBoxProps) => ReactElement;

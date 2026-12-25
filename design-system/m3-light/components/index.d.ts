@@ -362,6 +362,16 @@ export interface SidebarProps {
 }
 export declare const Sidebar: (props: SidebarProps) => ReactElement;
 
+export interface EasedHeightBoxProps {
+  heightPx?: number;
+  title?: string;
+  children?: ReactNode;
+  className?: string;
+  id?: string;
+  onClick?: (event: MouseEvent) => void;
+}
+export declare const EasedHeightBox: (props: EasedHeightBoxProps) => ReactElement;
+
 export type ColumnProps = HUDButtonGroupProps;
 export declare const Column: (props: ColumnProps) => ReactElement;
 
@@ -447,6 +457,9 @@ export declare const StripScaleTrackStack: (props: StripScaleTrackStackProps) =>
 
 export type TallStripScaleTrackStackProps = HUDButtonGroupProps;
 export declare const TallStripScaleTrackStack: (props: TallStripScaleTrackStackProps) => ReactElement;
+
+export type PlainBoxProps = HUDButtonGroupProps;
+export declare const PlainBox: (props: PlainBoxProps) => ReactElement;
 
 export type ShownSlotBoxProps = HUDButtonGroupProps;
 export declare const ShownSlotBox: (props: ShownSlotBoxProps) => ReactElement;
@@ -763,6 +776,9 @@ export declare const ClipFillColumn: (props: ClipFillColumnProps) => ReactElemen
 export type ClipFillColumnFlushProps = HUDButtonGroupProps;
 export declare const ClipFillColumnFlush: (props: ClipFillColumnFlushProps) => ReactElement;
 
+export type InsetScrollFillColumnProps = HUDButtonGroupProps;
+export declare const InsetScrollFillColumn: (props: InsetScrollFillColumnProps) => ReactElement;
+
 export type ClipFillBoxProps = HUDButtonGroupProps;
 export declare const ClipFillBox: (props: ClipFillBoxProps) => ReactElement;
 
@@ -783,6 +799,9 @@ export declare const GrowStretchRow: (props: GrowStretchRowProps) => ReactElemen
 
 export type ShrinkCardRowProps = StripNameRowProps;
 export declare const ShrinkCardRow: (props: ShrinkCardRowProps) => ReactElement;
+
+export type FillScrollYBoxProps = HUDButtonGroupProps;
+export declare const FillScrollYBox: (props: FillScrollYBoxProps) => ReactElement;
 
 export type FillMinHeightBoxProps = HUDButtonGroupProps;
 export declare const FillMinHeightBox: (props: FillMinHeightBoxProps) => ReactElement;
@@ -1134,6 +1153,9 @@ export declare const EllipsisLabel: (props: EllipsisLabelProps) => ReactElement;
 
 export type RowNameLabelProps = TextValueProps;
 export declare const RowNameLabel: (props: RowNameLabelProps) => ReactElement;
+
+export type RowPersonLabelProps = TextValueProps;
+export declare const RowPersonLabel: (props: RowPersonLabelProps) => ReactElement;
 
 export type StruckRowNameLabelProps = TextValueProps;
 export declare const StruckRowNameLabel: (props: StruckRowNameLabelProps) => ReactElement;
@@ -3804,6 +3826,9 @@ export declare const Link: (props: LinkProps) => ReactElement;
 
 export type NewTabLinkProps = NestedListProps;
 export declare const NewTabLink: (props: NewTabLinkProps) => ReactElement;
+
+export type SentenceLinkProps = NestedListProps;
+export declare const SentenceLink: (props: SentenceLinkProps) => ReactElement;
 
 export type StandaloneLinkProps = NestedListProps;
 export declare const StandaloneLink: (props: StandaloneLinkProps) => ReactElement;
@@ -7422,6 +7447,7 @@ export interface RolePayRowProps {
   onRename?: () => void;
   amount: string;
   expanded?: boolean;
+  people?: readonly string[];
   saved?: number;
   axis?: readonly [number, number];
   delta?: string;
@@ -7449,7 +7475,15 @@ export declare const StackedRolePayRow: (props: StackedRolePayRowProps) => React
 export type StackedGroupPayRowProps = RolePayRowProps;
 export declare const StackedGroupPayRow: (props: StackedGroupPayRowProps) => ReactElement;
 
-export type PayRowListProps = HUDButtonGroupProps;
+export interface PayRowListProps {
+  title?: string;
+  children?: ReactNode;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  onClick?: (event: MouseEvent) => void;
+  levels?: number;
+}
 export declare const PayRowList: (props: PayRowListProps) => ReactElement;
 
 export type PayRowIndentProps = HUDButtonGroupProps;
@@ -7467,6 +7501,15 @@ export interface RowNameFieldProps {
   onCancel: () => void;
 }
 export declare const RowNameField: (props: RowNameFieldProps) => ReactElement;
+
+export interface RolePeopleDialogProps {
+  open: boolean;
+  role: string;
+  names: string[];
+  onClose: () => void;
+  onSubmit: (names: readonly string[]) => Promise<SubmitOutcome>;
+}
+export declare const RolePeopleDialog: (props: RolePeopleDialogProps) => ReactElement;
 
 export interface UndoRedoControlProps {
   canUndo: boolean;
@@ -7662,7 +7705,7 @@ export declare const AssetCard: (props: AssetCardProps) => ReactElement;
 export interface AssetDetailsProps {
   id: string;
   name: string;
-  vendor: string;
+  vendor?: string;
   inUse: boolean;
   monthLabel: string;
   priceCents: number;
@@ -7678,7 +7721,7 @@ export interface AssetDetailsProps {
   usedByHint?: string;
   acquisitionHint?: string;
   onName: (name: string) => void;
-  onVendor: (vendor: string) => void;
+  onVendor?: (vendor: string) => void;
   onInUse: (on: boolean) => void;
   onPrice: (cents: number) => void;
   onQuantity: (quantity: number) => void;
@@ -7738,6 +7781,9 @@ export interface ProfitLossBarProps {
 }
 export declare const ProfitLossBar: (props: ProfitLossBarProps) => ReactElement;
 
+export type ShortProfitLossBarProps = ProfitLossBarProps;
+export declare const ShortProfitLossBar: (props: ShortProfitLossBarProps) => ReactElement;
+
 export interface RegionGridProps {
   side: ReactNode;
   main: ReactNode;
@@ -7745,6 +7791,9 @@ export interface RegionGridProps {
   onArrangement?: (arrangement: RegionArrangement) => void;
 }
 export declare const RegionGrid: (props: RegionGridProps) => ReactElement;
+
+export type EarlyRegionGridProps = RegionGridProps;
+export declare const EarlyRegionGrid: (props: EarlyRegionGridProps) => ReactElement;
 
 export type PanelRegionGridProps = RegionGridProps;
 export declare const PanelRegionGrid: (props: PanelRegionGridProps) => ReactElement;
@@ -8523,3 +8572,97 @@ export interface ProfitLossSwatchProps {
   kind: "profit" | "loss";
 }
 export declare const ProfitLossSwatch: (props: ProfitLossSwatchProps) => ReactElement;
+
+export type LetterFigureRowProps = DHeaderProps;
+export declare const LetterFigureRow: (props: LetterFigureRowProps) => ReactElement;
+
+export interface LetterHeadlineProps {
+  text: string;
+}
+export declare const LetterHeadline: (props: LetterHeadlineProps) => ReactElement;
+
+export interface LetterPageProps {
+  kind: string;
+  name: string;
+  facts: { label: string; value: string }[];
+  note: string;
+  count: string;
+  children?: ReactNode;
+}
+export declare const LetterPage: (props: LetterPageProps) => ReactElement;
+
+export interface LetterPagesProps {
+  fonts: ({ use: "text" | "figures"; weight: 600 | 400 | 500; src: string })[];
+  children?: ReactNode;
+}
+export declare const LetterPages: (props: LetterPagesProps) => ReactElement;
+
+export type LetterPairRowProps = DHeaderProps;
+export declare const LetterPairRow: (props: LetterPairRowProps) => ReactElement;
+
+export interface LetterSectionProps {
+  title: string;
+  aside?: string;
+  children?: ReactNode;
+}
+export declare const LetterSection: (props: LetterSectionProps) => ReactElement;
+
+export type LetterTablePageProps = LetterPageProps;
+export declare const LetterTablePage: (props: LetterTablePageProps) => ReactElement;
+
+export interface LetterTitleProps {
+  title: string;
+  intro: string;
+}
+export declare const LetterTitle: (props: LetterTitleProps) => ReactElement;
+
+export interface LetterFigureCardProps {
+  label: string;
+  value: string;
+  note: string;
+  compare?: string;
+}
+export declare const LetterFigureCard: (props: LetterFigureCardProps) => ReactElement;
+
+export interface LetterLowPointCardProps {
+  value: string;
+  day: string;
+  note: string;
+  compare?: string;
+  points: ({ 0: string; 1: number; length: 2; toString: () => string; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; concat: { (...items: ConcatArray<string | number>[]): (string | number)[]; (...items: (string | number | ConcatArray<string | number>)[]): (string | number)[]; }; join: (separator?: string | undefined) => string; slice: (start?: number | undefined, end?: number | undefined) => (string | number)[]; indexOf: (searchElement: string | number, fromIndex?: number | undefined) => number; lastIndexOf: (searchElement: string | number, fromIndex?: number | undefined) => number; every: { <S extends string | number>(predicate: (value: string | number, index: number, array: readonly (string | number)[]) => value is S, thisArg?: any): this is readonly S[]; (predicate: (value: string | number, index: number, array: readonly (string | number)[]) => unknown, thisArg?: any): boolean; }; some: (predicate: (value: string | number, index: number, array: readonly (string | number)[]) => unknown, thisArg?: any) => boolean; forEach: (callbackfn: (value: string | number, index: number, array: readonly (string | number)[]) => void, thisArg?: any) => void; map: <U>(callbackfn: (value: string | number, index: number, array: readonly (string | number)[]) => U, thisArg?: any) => U[]; filter: { <S extends string | number>(predicate: (value: string | number, index: number, array: readonly (string | number)[]) => value is S, thisArg?: any): S[]; (predicate: (value: string | number, index: number, array: readonly (string | number)[]) => unknown, thisArg?: any): (string | number)[]; }; reduce: { (callbackfn: (previousValue: string | number, currentValue: string | number, currentIndex: number, array: readonly (string | number)[]) => string | number): string | number; (callbackfn: (previousValue: string | number, currentValue: string | number, currentIndex: number, array: readonly (string | number)[]) => string | number, initialValue: string | number): string | number; <U>(callbackfn: (previousValue: U, currentValue: string | number, currentIndex: number, array: readonly (string | number)[]) => U, initialValue: U): U; }; reduceRight: { (callbackfn: (previousValue: string | number, currentValue: string | number, currentIndex: number, array: readonly (string | number)[]) => string | number): string | number; (callbackfn: (previousValue: string | number, currentValue: string | number, currentIndex: number, array: readonly (string | number)[]) => string | number, initialValue: string | number): string | number; <U>(callbackfn: (previousValue: U, currentValue: string | number, currentIndex: number, array: readonly (string | number)[]) => U, initialValue: U): U; }; find: { <S extends string | number>(predicate: (value: string | number, index: number, obj: readonly (string | number)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: string | number, index: number, obj: readonly (string | number)[]) => unknown, thisArg?: any): string | number | undefined; }; findIndex: (predicate: (value: string | number, index: number, obj: readonly (string | number)[]) => unknown, thisArg?: any) => number; entries: () => ArrayIterator<[number, string | number]>; keys: () => ArrayIterator<number>; values: () => ArrayIterator<string | number>; includes: (searchElement: string | number, fromIndex?: number | undefined) => boolean; flatMap: <U, This = undefined>(callback: (this: This, value: string | number, index: number, array: (string | number)[]) => U | readonly U[], thisArg?: This | undefined) => U[]; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; at: (index: number) => string | number | undefined; __@iterator@905: () => ArrayIterator<string | number>; __@unscopables@907: { readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; } })[];
+  floor: number;
+  lowDate: string;
+  chartLabel: string;
+  lowLabel: string;
+  endLabel: string;
+  floorLabel: string;
+  axis: readonly [string, string, string];
+}
+export declare const LetterLowPointCard: (props: LetterLowPointCardProps) => ReactElement;
+
+export interface LetterReadingCardProps {
+  label: string;
+  value: string;
+  tone: "none" | "good" | "warn" | "bad";
+  note: string;
+}
+export declare const LetterReadingCard: (props: LetterReadingCardProps) => ReactElement;
+
+export interface LetterMixPairProps {
+  income: { title: string; aside?: string; total: string; unit: string; slices: LetterMixSlice[]; note: string; ringLabel: string };
+  expense: { title: string; aside?: string; total: string; unit: string; slices: LetterMixSlice[]; note: string; ringLabel: string };
+}
+export declare const LetterMixPair: (props: LetterMixPairProps) => ReactElement;
+
+export interface LetterAddUpProps {
+  steps: { label: string; value: string }[];
+  total: { label: string; value: string };
+  after?: LetterAddUpLine;
+}
+export declare const LetterAddUp: (props: LetterAddUpProps) => ReactElement;
+
+export interface LetterChangeTableProps {
+  columns: readonly [string, string, string];
+  lines: ({ readonly kind: "group"; readonly title: string; readonly total: string; readonly first: boolean; } | { readonly kind: "change"; readonly title: string; readonly detail: string; readonly from: string; readonly effect: string; } | { readonly kind: "empty"; readonly text: string; })[];
+}
+export declare const LetterChangeTable: (props: LetterChangeTableProps) => ReactElement;

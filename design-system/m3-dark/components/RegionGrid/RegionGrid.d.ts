@@ -10,5 +10,8 @@ export interface RegionGridProps {
 }
 export declare const RegionGrid: (props: RegionGridProps) => ReactElement;
 
+export type EarlyRegionGridProps = RegionGridProps;
+export declare const EarlyRegionGrid: (props: EarlyRegionGridProps) => ReactElement;
+
 export type PanelRegionGridProps = RegionGridProps;
 export declare const PanelRegionGrid: (props: PanelRegionGridProps) => ReactElement;

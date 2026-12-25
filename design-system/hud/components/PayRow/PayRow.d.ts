@@ -15,6 +15,7 @@ export interface RolePayRowProps {
   onRename?: () => void;
   amount: string;
   expanded?: boolean;
+  people?: readonly string[];
   saved?: number;
   axis?: readonly [number, number];
   delta?: string;
@@ -49,10 +50,18 @@ export interface PayRowListProps {
   id?: string;
   style?: CSSProperties;
   onClick?: (event: MouseEvent) => void;
+  levels?: number;
 }
 export declare const PayRowList: (props: PayRowListProps) => ReactElement;
 
-export type PayRowIndentProps = PayRowListProps;
+export interface PayRowIndentProps {
+  title?: string;
+  children?: ReactNode;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  onClick?: (event: MouseEvent) => void;
+}
 export declare const PayRowIndent: (props: PayRowIndentProps) => ReactElement;
 
 export interface LaterRolesRowProps {
@@ -67,3 +76,12 @@ export interface RowNameFieldProps {
   onCancel: () => void;
 }
 export declare const RowNameField: (props: RowNameFieldProps) => ReactElement;
+
+export interface RolePeopleDialogProps {
+  open: boolean;
+  role: string;
+  names: string[];
+  onClose: () => void;
+  onSubmit: (names: readonly string[]) => Promise<SubmitOutcome>;
+}
+export declare const RolePeopleDialog: (props: RolePeopleDialogProps) => ReactElement;

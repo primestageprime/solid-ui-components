@@ -29,6 +29,38 @@
   --sui-paper-line-strong: #9aa1ab;
 }
 
+/* A LetterPages document has its own ink in every theme. The two rings of a
+   LetterMixPair take their colors in slice order. */
+:root {
+  --sui-letter-paper: #ffffff;
+  --sui-letter-ink: #141414;
+  --sui-letter-soft: #55534e;
+  --sui-letter-rule: #c9c7c0;
+  --sui-letter-floor: #a3a19a;
+  --sui-letter-good: #006300;
+  --sui-letter-warn: #8a5a00;
+  --sui-letter-bad: #a4161a;
+  --sui-letter-rest: #8a8882;
+  --sui-letter-income-1: #1baf7a;
+  --sui-letter-income-2: #eb6834;
+  --sui-letter-income-3: #2a78d6;
+  --sui-letter-income-4: #6250d6;
+  --sui-letter-income-5: #eda100;
+  --sui-letter-income-6: #e87ba4;
+  --sui-letter-income-7: #008300;
+  --sui-letter-income-8: #e34948;
+  --sui-letter-income-9: #0a9396;
+  --sui-letter-expense-1: #6250d6;
+  --sui-letter-expense-2: #e87ba4;
+  --sui-letter-expense-3: #008300;
+  --sui-letter-expense-4: #eda100;
+  --sui-letter-expense-5: #e34948;
+  --sui-letter-expense-6: #2a78d6;
+  --sui-letter-expense-7: #0a9396;
+  --sui-letter-expense-8: #bc6c25;
+  --sui-letter-expense-9: #1baf7a;
+}
+
 /* Body defaults */
 body {
   font-family: var(--sui-font-family);
@@ -1475,6 +1507,19 @@ span[class*="sui-field-tone--"] :is(.sui-value-longtext, .sui-value-longtext.sui
 }
 .box--no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* A box that eases between measured heights, and to and from `auto`, at the
+   pace of `.stack--size-motion` (EasedHeightBox). */
+.box--eased-height {
+  min-height: 0;
+  interpolate-size: allow-keywords;
+  transition: height 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .box--eased-height {
+    transition: none;
+  }
 }
 
 /* ProportionalStack — children share the container by weight when over-budget,
@@ -10558,6 +10603,14 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     min-height: var(--sui-touch-target, 44px);
   }
 }
+
+/* Part of its text: the line's own size and weight, and always underlined. */
+.link--sentence {
+  color: var(--sui-text-primary);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+}
 .sui-whole-date {
   white-space: nowrap;
 }
@@ -19177,6 +19230,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-pay-slider {
   --sui-pay-slider-height: 24px;
+  /* Track before the scale starts (`lead`), and the round left end of what follows it. */
+  --sui-pay-slider-lead: 0px;
+  --sui-pay-slider-cap: calc(var(--sui-pay-slider-track) / 2);
   --sui-pay-slider-track: 16px;
   /* The gap each side of the handle. 0: the owner dropped Material 3's
      gapped track (2026-12-18: the light gap round the handle covered the
@@ -19220,7 +19276,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-pay-slider__track {
   position: absolute;
-  inset: 0 2px;
+  inset: 0 2px 0 calc(2px + var(--sui-pay-slider-lead));
   cursor: ew-resize;
 }
 
@@ -19238,6 +19294,27 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: var(--sui-pay-slider-track);
   transform: translateY(-50%);
   pointer-events: none;
+}
+
+/* The track before the scale: always full, as the fill starts at its left end. */
+.sui-pay-slider__lead {
+  position: absolute;
+  left: calc(-1 * var(--sui-pay-slider-lead));
+  /* 1px under what follows, so no seam shows at a fractional pixel. */
+  width: calc(var(--sui-pay-slider-lead) + 1px);
+  top: 50%;
+  height: var(--sui-pay-slider-track);
+  transform: translateY(-50%);
+  border-radius: 8px 0 0 8px;
+  background: var(--sui-pay-slider-fill);
+  pointer-events: none;
+}
+.sui-pay-slider:not([data-lead]) .sui-pay-slider__lead,
+.sui-pay-slider--bar .sui-pay-slider__lead {
+  display: none;
+}
+.sui-pay-slider[data-lead] {
+  --sui-pay-slider-cap: 0px;
 }
 
 /* The inactive part, past the handle and its gap: lighter outside the range,
@@ -19271,7 +19348,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     var(--sui-pay-slider-raise) min(var(--w), var(--amb)) var(--amb),
     var(--sui-pay-slider-off) var(--amb)
   );
-  clip-path: inset(0 max(0px, calc(100% - var(--at) + var(--sui-pay-slider-gap))) 0 0 round 8px 2px 2px 8px);
+  clip-path: inset(0 max(0px, calc(100% - var(--at) + var(--sui-pay-slider-gap))) 0 0 round var(--sui-pay-slider-cap) 2px 2px var(--sui-pay-slider-cap));
 }
 
 /* A cut: the whole old fill as a dashed outline, fixed in place and only
@@ -19286,7 +19363,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   width: var(--w);
   box-sizing: border-box;
   border: 1.5px dashed var(--sui-pay-slider-fill);
-  border-radius: 8px 2px 2px 8px;
+  border-radius: var(--sui-pay-slider-cap) 2px 2px var(--sui-pay-slider-cap);
 }
 .sui-pay-slider[data-direction="down"] .sui-pay-slider__lost {
   display: block;
@@ -19430,16 +19507,22 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 /* A group's bar: thinner, no handle, a tick at the value. It is not a control. */
 .sui-pay-slider--bar {
-  --sui-pay-slider-height: 16px;
   --sui-pay-slider-track: 8px;
   --sui-pay-slider-gap: 0px;
 }
 .sui-pay-slider--bar .sui-pay-slider__active {
+  /* One flat fill, so it is one box from the lead's start to the value. */
+  left: calc(-1 * var(--sui-pay-slider-lead));
+  right: calc(100% - var(--at));
+  clip-path: none;
+  border-radius: 4px 1px 1px 4px;
   background: color-mix(in srgb, var(--sui-pay-slider-fill) 70%, var(--sui-pay-slider-rest));
-  clip-path: inset(0 calc(100% - var(--at)) 0 0 round 4px 1px 1px 4px);
 }
 .sui-pay-slider--bar .sui-pay-slider__rest {
   clip-path: inset(0 0 0 var(--at) round 1px 4px 4px 1px);
+}
+.sui-pay-slider--bar .sui-pay-slider__track {
+  cursor: inherit;
 }
 /* A group's bar as a span (`bar="span"`): the range only, no fill from the
    axis's start, so it does not read as a slider; the tick marks the mean. */
@@ -21206,6 +21289,546 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-keep-clear-popover[data-placed] {
   visibility: visible;
+}
+/* A printed document: fixed US Letter pages, 96 px an inch. Nothing here reads
+   the app's theme. The reset under the page keeps an app's own rules for h1, p
+   and b, and what the page inherits, off the paper. */
+.sui-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+.sui-letter,
+.sui-letter * {
+  box-sizing: border-box;
+}
+.sui-letter .sui-letter__page * {
+  margin: 0;
+  padding: 0;
+  border: 0 solid transparent;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  text-transform: none;
+  word-spacing: 0;
+  text-indent: 0;
+  text-shadow: none;
+  text-decoration: none;
+  float: none;
+  opacity: 1;
+  transform: none;
+}
+.sui-letter .sui-letter__page {
+  width: 816px;
+  height: 1056px;
+  padding: 52px 56px 44px 56px;
+  background: var(--sui-letter-paper);
+  color: var(--sui-letter-ink);
+  font-family: "SUI Letter Text", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 400;
+  font-style: normal;
+  font-variant: normal;
+  font-stretch: normal;
+  font-kerning: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0;
+  text-transform: none;
+  word-spacing: 0;
+  text-indent: 0;
+  text-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  letter-spacing: 0;
+}
+/* The page does not grow. The lines that its cards add (0 to 3) come out of the
+   gaps between its blocks: 3 px of each of the 6 gaps for one line of 17 px. */
+.sui-letter .sui-letter__page--cards {
+  --added-by-figures: 0;
+  --added-by-low: 0;
+  gap: calc(14px - 3px * (var(--added-by-figures) + var(--added-by-low)));
+}
+.sui-letter .sui-letter__page--cards:has(.sui-letter__card--plus-1) {
+  --added-by-figures: 1;
+}
+.sui-letter .sui-letter__page--cards:has(.sui-letter__card--plus-2) {
+  --added-by-figures: 2;
+}
+.sui-letter .sui-letter__page--cards:has(.sui-letter__low--plus-1) {
+  --added-by-low: 1;
+}
+.sui-letter .sui-letter__page--tables {
+  gap: 18px;
+}
+.sui-letter .sui-letter__head *,
+.sui-letter .sui-letter__card *,
+.sui-letter .sui-letter__foot * {
+  white-space: nowrap;
+}
+
+.sui-letter .sui-letter__card .sui-letter__wrap {
+  white-space: normal;
+}
+
+/* Head and foot */
+.sui-letter .sui-letter__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--sui-letter-ink);
+}
+.sui-letter .sui-letter__head > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.sui-letter .sui-letter__kicker {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sui-letter-soft);
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__name {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32px;
+  margin-top: 2px;
+}
+.sui-letter .sui-letter__name--long {
+  font-size: 20px;
+}
+.sui-letter .sui-letter__facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, auto);
+  column-gap: 10px;
+  color: var(--sui-letter-soft);
+  flex: 0 0 auto;
+  max-width: 400px;
+  margin-left: 16px;
+}
+.sui-letter .sui-letter__facts b {
+  overflow: hidden;
+  color: var(--sui-letter-ink);
+  font-weight: 500;
+}
+.sui-letter .sui-letter__foot {
+  margin-top: auto;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 8px;
+  border-top: 1px solid var(--sui-letter-rule);
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__foot > div:first-child {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Blocks */
+.sui-letter .sui-letter__headline {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__title {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 26px;
+}
+.sui-letter .sui-letter__intro {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sui-letter .sui-letter__section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.sui-letter .sui-letter__two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sui-letter .sui-letter__soft {
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__strong {
+  font-weight: 600;
+}
+.sui-letter .sui-letter__number {
+  text-align: right;
+}
+
+/* Cards */
+.sui-letter .sui-letter__card {
+  border: 1px solid var(--sui-letter-rule);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sui-letter .sui-letter__label {
+  font-weight: 600;
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__figure {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+}
+.sui-letter .sui-letter__figure--long {
+  font-size: 22px;
+}
+.sui-letter .sui-letter__figure--longer {
+  font-size: 17px;
+}
+.sui-letter .sui-letter__figure--longest {
+  font-size: 13px;
+}
+.sui-letter .sui-letter__reading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sui-letter .sui-letter__mark {
+  flex: 0 0 auto;
+  display: block;
+  stroke: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__mark--good {
+  stroke: var(--sui-letter-good);
+}
+.sui-letter .sui-letter__mark--warn {
+  stroke: var(--sui-letter-warn);
+}
+.sui-letter .sui-letter__mark--bad {
+  stroke: var(--sui-letter-bad);
+}
+
+/* The lowest point and its line */
+.sui-letter .sui-letter__low {
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+.sui-letter .sui-letter__low-words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 0 0 250px;
+}
+.sui-letter .sui-letter__low-value {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 40px;
+}
+.sui-letter .sui-letter__chart {
+  position: relative;
+  width: 420px;
+  height: 76px;
+  flex: 0 0 auto;
+}
+.sui-letter .sui-letter__chart svg {
+  display: block;
+  overflow: visible;
+}
+.sui-letter .sui-letter__floor {
+  stroke: var(--sui-letter-floor);
+}
+.sui-letter .sui-letter__line {
+  stroke: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__dot {
+  fill: var(--sui-letter-soft);
+  stroke: var(--sui-letter-paper);
+}
+.sui-letter .sui-letter__dot--low {
+  fill: var(--sui-letter-ink);
+}
+.sui-letter .sui-letter__at {
+  position: absolute;
+  line-height: 14px;
+}
+.sui-letter .sui-letter__axis {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 4px;
+  color: var(--sui-letter-soft);
+}
+
+/* A mix: the ring and its legend */
+.sui-letter .sui-letter__mix {
+  flex: 1 1 auto;
+  padding: 12px;
+  gap: 10px;
+}
+.sui-letter .sui-letter__ring {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 128px;
+}
+.sui-letter .sui-letter__ring svg {
+  display: block;
+}
+.sui-letter .sui-letter__arc {
+  stroke: var(--sui-letter-slice);
+}
+.sui-letter .sui-letter__ring-words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sui-letter .sui-letter__ring-total {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.sui-letter .sui-letter__legend {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 44px;
+  column-gap: 8px;
+  row-gap: 3px;
+  align-items: center;
+}
+.sui-letter .sui-letter__legend > div {
+  min-width: 0;
+  overflow: hidden;
+}
+.sui-letter .sui-letter__mix--tight .sui-letter__ring {
+  height: 108px;
+}
+.sui-letter .sui-letter__mix--tight .sui-letter__ring-total {
+  font-size: 14px;
+  line-height: 17px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--12 {
+  font-size: 12px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--11 {
+  font-size: 11px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--10 {
+  font-size: 10px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--9 {
+  font-size: 9px;
+}
+.sui-letter .sui-letter__mix .sui-letter__ring-total--8 {
+  font-size: 8px;
+}
+.sui-letter .sui-letter__mix--tight .sui-letter__legend {
+  row-gap: 0;
+}
+.sui-letter .sui-letter__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--sui-letter-slice);
+}
+.sui-letter .sui-letter__detail {
+  grid-column: 2 / 5;
+  color: var(--sui-letter-soft);
+  padding-bottom: 3px;
+}
+.sui-letter .sui-letter__mix-note {
+  margin-top: auto;
+  color: var(--sui-letter-soft);
+  border-top: 1px solid var(--sui-letter-rule);
+  padding-top: 8px;
+  overflow: hidden;
+}
+.sui-letter [data-ink="rest"] {
+  --sui-letter-slice: var(--sui-letter-rest);
+}
+.sui-letter [data-ink="income-1"] {
+  --sui-letter-slice: var(--sui-letter-income-1);
+}
+.sui-letter [data-ink="income-2"] {
+  --sui-letter-slice: var(--sui-letter-income-2);
+}
+.sui-letter [data-ink="income-3"] {
+  --sui-letter-slice: var(--sui-letter-income-3);
+}
+.sui-letter [data-ink="income-4"] {
+  --sui-letter-slice: var(--sui-letter-income-4);
+}
+.sui-letter [data-ink="income-5"] {
+  --sui-letter-slice: var(--sui-letter-income-5);
+}
+.sui-letter [data-ink="income-6"] {
+  --sui-letter-slice: var(--sui-letter-income-6);
+}
+.sui-letter [data-ink="income-7"] {
+  --sui-letter-slice: var(--sui-letter-income-7);
+}
+.sui-letter [data-ink="income-8"] {
+  --sui-letter-slice: var(--sui-letter-income-8);
+}
+.sui-letter [data-ink="income-9"] {
+  --sui-letter-slice: var(--sui-letter-income-9);
+}
+.sui-letter [data-ink="expense-1"] {
+  --sui-letter-slice: var(--sui-letter-expense-1);
+}
+.sui-letter [data-ink="expense-2"] {
+  --sui-letter-slice: var(--sui-letter-expense-2);
+}
+.sui-letter [data-ink="expense-3"] {
+  --sui-letter-slice: var(--sui-letter-expense-3);
+}
+.sui-letter [data-ink="expense-4"] {
+  --sui-letter-slice: var(--sui-letter-expense-4);
+}
+.sui-letter [data-ink="expense-5"] {
+  --sui-letter-slice: var(--sui-letter-expense-5);
+}
+.sui-letter [data-ink="expense-6"] {
+  --sui-letter-slice: var(--sui-letter-expense-6);
+}
+.sui-letter [data-ink="expense-7"] {
+  --sui-letter-slice: var(--sui-letter-expense-7);
+}
+.sui-letter [data-ink="expense-8"] {
+  --sui-letter-slice: var(--sui-letter-expense-8);
+}
+.sui-letter [data-ink="expense-9"] {
+  --sui-letter-slice: var(--sui-letter-expense-9);
+}
+
+/* Tables */
+.sui-letter .sui-letter__table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 150px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.sui-letter .sui-letter__column {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--sui-letter-soft);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sui-letter-ink);
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__group {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--sui-letter-soft);
+  padding: 16px 0 6px 0;
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__group--name {
+  grid-column: 1 / 3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sui-letter .sui-letter__group--ruled {
+  border-top: 1px solid var(--sui-letter-rule);
+}
+.sui-letter .sui-letter__cell {
+  padding: 9px 0;
+  border-top: 1px solid var(--sui-letter-rule);
+  white-space: nowrap;
+  min-width: 0;
+}
+.sui-letter .sui-letter__change-title {
+  font-weight: 500;
+  overflow: hidden;
+}
+.sui-letter .sui-letter__change-detail {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__empty {
+  grid-column: 1 / 4;
+  padding: 9px 0;
+  border-top: 1px solid var(--sui-letter-rule);
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__add-up {
+  border: 1px solid var(--sui-letter-rule);
+  border-radius: 8px;
+  padding: 6px 14px;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 20px;
+}
+.sui-letter .sui-letter__step {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px solid var(--sui-letter-rule);
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__step:first-child {
+  border-top: 0;
+}
+.sui-letter .sui-letter__step--total {
+  border-top: 2px solid var(--sui-letter-ink);
+  font-weight: 600;
+  padding: 9px 0 7px 0;
+}
+.sui-letter .sui-letter__total {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 20px;
+  line-height: 22px;
+}
+
+@media print {
+  .sui-letter {
+    gap: 0;
+  }
+  .sui-letter .sui-letter__page {
+    break-after: page;
+    break-inside: avoid;
+  }
+  .sui-letter .sui-letter__page:last-child {
+    break-after: auto;
+  }
 }
 .sui-progress-check {
   display: inline-flex;
