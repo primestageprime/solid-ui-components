@@ -1,7 +1,7 @@
 // FormFieldRow — one question of a `FormDialog`: its label, its control and its
-// hint. What is wrong takes the place of the hint, so it moves nothing. A field
-// with no hint holds no empty line for it: its frame turns red, a screen reader
-// gets the words, and the line under the fields shows them.
+// hint. What is wrong stands right under the control, in the error colour. It
+// takes the place of the hint. A field with no hint holds no empty line for it:
+// the line above the buttons gives up its room then (`FormDialog`).
 // (Not exported from the package.)
 import {
   type Component,
@@ -14,7 +14,7 @@ import {
   For,
 } from "solid-js";
 import { filter, some } from "../../fn";
-import { DangerUnits, FieldLabelText } from "../../internal/dialogText";
+import { DangerUnits, FaultLine, FieldLabelText } from "../../internal/dialogText";
 import { Swap } from "../../internal/Swap";
 import { fieldsIn, nameField } from "../../internal/dom/nameField";
 import { centsOf } from "../../internal/format/cents";
@@ -55,6 +55,8 @@ export interface FormFieldRowProps {
   raw: RawValue;
   /** What is wrong, once it is time to say so. */
   problem?: string;
+  /** The id of those words. The main button names them as its reason. */
+  problemId: string;
   /** The first field takes the focus when the dialog opens. */
   first: boolean;
   readOnly: boolean;
@@ -72,7 +74,6 @@ const as = <F extends FormField>(field: FormField, ...kinds: readonly F["kind"][
 export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
   const labelId = `form-${createUniqueId()}`;
   const hintId = `${labelId}-hint`;
-  const problemId = `${labelId}-problem`;
   const [slot, setSlot] = createSignal<HTMLElement>();
   const [labelFor, setLabelFor] = createSignal<string>();
 
@@ -90,7 +91,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
   const group = () => ({
     role: "group" as const,
     "aria-labelledby": labelId,
-    "aria-describedby": props.problem === undefined ? hintId : problemId,
+    "aria-describedby": props.problem === undefined ? hintId : props.problemId,
   });
 
   createEffect(() => {
@@ -107,7 +108,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
       hintId,
       hasHint: !wrong && Boolean(props.field.hint),
     });
-    nameField(el, { ...names, hintId: problemId, hasHint: wrong });
+    nameField(el, { ...names, hintId: props.problemId, hasHint: wrong });
     setLabelFor(named?.labelFor);
     fieldsIn(el)[0]?.setAttribute("aria-invalid", String(wrong));
   });
@@ -261,9 +262,13 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
         <Show
           when={props.field.hint}
           fallback={
-            <DangerUnits class="sui-sr-only" id={problemId} aria-live="polite">
+            <FaultLine
+              class={props.problem === undefined ? "sui-sr-only" : undefined}
+              id={props.problemId}
+              aria-live="polite"
+            >
               {props.problem}
-            </DangerUnits>
+            </FaultLine>
           }
         >
           {(hint) => (
@@ -271,7 +276,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
               showing={props.problem === undefined ? "first" : "second"}
               first={<TextUnits id={hintId}>{hint()}</TextUnits>}
               second={
-                <DangerUnits id={problemId} aria-live="polite">
+                <DangerUnits id={props.problemId} aria-live="polite">
                   {props.problem}
                 </DangerUnits>
               }

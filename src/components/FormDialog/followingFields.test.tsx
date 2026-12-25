@@ -98,7 +98,10 @@ describe("FormDialog's dependent fields", () => {
     vi.spyOn(document, "hasFocus").mockReturnValue(true);
     fireEvent.focusOut(figure("Max"), { relatedTarget: figure("Days") });
     expect(send().disabled).toBe(true);
-    expect(screen.getAllByText("Max must be greater than min").length).toBeGreaterThan(0);
+    // Once, and under the pair.
+    const words = screen.getByText("Max must be greater than min");
+    expect(figure("Max").closest("[data-form-field]")?.contains(words)).toBe(true);
+    expect(words.classList.contains("sui-sr-only")).toBe(false);
     expect([figure("Min"), figure("Max")].map((el) => el.getAttribute("aria-invalid"))).toEqual(["true", "true"]);
     type(figure("Max"), "");
     expect(screen.getAllByText("Enter a number").length).toBeGreaterThan(0);
