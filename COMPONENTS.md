@@ -3478,6 +3478,9 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
 ## DescribedChoiceCard
 - **DescribedChoiceCard** — Composite (Depth 2). One of a few kinds of thing to make: `name`, `description` (four lines), `asks` (what it will ask for) and `onPick`. `DescribedChoiceFlow` sets the cards side by side. For things to put in and take out use `ChoiceStacks`.
 
+## PreviewGrid
+- **PreviewGrid** — Composite (Depth 2). What a form comes to, in a few rows of plain text under its fields: `columns` and `rows` of words. For data to read or sort use `DenseTable`.
+
 ## Compact pickers and group widths
 - **CompactDayOfWeekPicker**, **CompactMonthOfYearPicker** — the pickers in the small cells of `CompactDayOfMonthPicker`.
 - **NameAmountGroup** (side by side from 26rem) and **SchedulePickerGroup** (from 34rem) — `RangeAmountGroup` with its break width baked in.
