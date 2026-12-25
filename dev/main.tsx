@@ -226,6 +226,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { LetterReportShowcase } from "./showcases/letter-report";
 import { MonthlyProfitLossChartShowcase } from "./showcases/monthly-profit-loss-chart";
 import { KeepClearPopoverShowcase } from "./showcases/keep-clear-popover";
 import { ProjectionBenchShowcase } from "./showcases/projection-bench";
@@ -2261,6 +2262,12 @@ const items: Item[] = [
     id: "monthly-profit-loss-chart",
     label: "MonthlyProfitLossChart",
     component: MonthlyProfitLossChartShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "letter-report",
+    label: "LetterReport",
+    component: LetterReportShowcase,
     tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

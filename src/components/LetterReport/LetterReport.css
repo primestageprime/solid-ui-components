@@ -1,0 +1,506 @@
+/* A printed document: fixed US Letter pages, 96 px an inch. Nothing here reads
+   the app's theme. The reset under the page keeps an app's own rules for h1, p
+   and b, and what the page inherits, off the paper. */
+.sui-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+.sui-letter,
+.sui-letter * {
+  box-sizing: border-box;
+}
+.sui-letter .sui-letter__page * {
+  margin: 0;
+  padding: 0;
+  border: 0 solid transparent;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  text-transform: none;
+  word-spacing: 0;
+  text-indent: 0;
+  text-shadow: none;
+  text-decoration: none;
+  float: none;
+  opacity: 1;
+  transform: none;
+}
+.sui-letter .sui-letter__page {
+  width: 816px;
+  height: 1056px;
+  padding: 52px 56px 44px 56px;
+  background: var(--sui-letter-paper);
+  color: var(--sui-letter-ink);
+  font-family: "SUI Letter Text", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 400;
+  font-style: normal;
+  font-variant: normal;
+  font-stretch: normal;
+  font-kerning: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0;
+  text-transform: none;
+  word-spacing: 0;
+  text-indent: 0;
+  text-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  letter-spacing: 0;
+}
+.sui-letter .sui-letter__page--cards {
+  gap: 14px;
+}
+.sui-letter .sui-letter__page--tables {
+  gap: 18px;
+}
+.sui-letter .sui-letter__head *,
+.sui-letter .sui-letter__card *,
+.sui-letter .sui-letter__foot * {
+  white-space: nowrap;
+}
+
+/* Head and foot */
+.sui-letter .sui-letter__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--sui-letter-ink);
+}
+.sui-letter .sui-letter__head > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.sui-letter .sui-letter__kicker {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sui-letter-soft);
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__name {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32px;
+  margin-top: 2px;
+}
+.sui-letter .sui-letter__name--long {
+  font-size: 20px;
+}
+.sui-letter .sui-letter__facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, auto);
+  column-gap: 10px;
+  color: var(--sui-letter-soft);
+  flex: 0 0 auto;
+  max-width: 400px;
+  margin-left: 16px;
+}
+.sui-letter .sui-letter__facts b {
+  overflow: hidden;
+  color: var(--sui-letter-ink);
+  font-weight: 500;
+}
+.sui-letter .sui-letter__foot {
+  margin-top: auto;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 8px;
+  border-top: 1px solid var(--sui-letter-rule);
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__foot > div:first-child {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Blocks */
+.sui-letter .sui-letter__headline {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__title {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 26px;
+}
+.sui-letter .sui-letter__intro {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sui-letter .sui-letter__section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.sui-letter .sui-letter__two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sui-letter .sui-letter__soft {
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__strong {
+  font-weight: 600;
+}
+.sui-letter .sui-letter__number {
+  text-align: right;
+}
+
+/* Cards */
+.sui-letter .sui-letter__card {
+  border: 1px solid var(--sui-letter-rule);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sui-letter .sui-letter__label {
+  font-weight: 600;
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__figure {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+}
+.sui-letter .sui-letter__figure--long {
+  font-size: 22px;
+}
+.sui-letter .sui-letter__figure--longer {
+  font-size: 17px;
+}
+.sui-letter .sui-letter__reading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sui-letter .sui-letter__mark {
+  flex: 0 0 auto;
+  display: block;
+  stroke: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__mark--good {
+  stroke: var(--sui-letter-good);
+}
+.sui-letter .sui-letter__mark--warn {
+  stroke: var(--sui-letter-warn);
+}
+.sui-letter .sui-letter__mark--bad {
+  stroke: var(--sui-letter-bad);
+}
+
+/* The lowest point and its line */
+.sui-letter .sui-letter__low {
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+.sui-letter .sui-letter__low-words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 0 0 250px;
+}
+.sui-letter .sui-letter__low-value {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 40px;
+}
+.sui-letter .sui-letter__chart {
+  position: relative;
+  width: 420px;
+  height: 76px;
+  flex: 0 0 auto;
+}
+.sui-letter .sui-letter__chart svg {
+  display: block;
+  overflow: visible;
+}
+.sui-letter .sui-letter__floor {
+  stroke: var(--sui-letter-floor);
+}
+.sui-letter .sui-letter__line {
+  stroke: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__dot {
+  fill: var(--sui-letter-soft);
+  stroke: var(--sui-letter-paper);
+}
+.sui-letter .sui-letter__dot--low {
+  fill: var(--sui-letter-ink);
+}
+.sui-letter .sui-letter__at {
+  position: absolute;
+  line-height: 14px;
+}
+.sui-letter .sui-letter__axis {
+  display: flex;
+  justify-content: space-between;
+  width: 364px;
+  padding-left: 4px;
+  color: var(--sui-letter-soft);
+}
+
+/* A mix: the ring and its legend */
+.sui-letter .sui-letter__mix {
+  flex: 1 1 auto;
+  padding: 12px;
+  gap: 10px;
+}
+.sui-letter .sui-letter__ring {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 128px;
+}
+.sui-letter .sui-letter__ring svg {
+  display: block;
+}
+.sui-letter .sui-letter__arc {
+  stroke: var(--sui-letter-slice);
+}
+.sui-letter .sui-letter__ring-words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sui-letter .sui-letter__ring-total {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.sui-letter .sui-letter__legend {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 44px;
+  column-gap: 8px;
+  row-gap: 3px;
+  align-items: center;
+}
+.sui-letter .sui-letter__legend > div {
+  min-width: 0;
+  overflow: hidden;
+}
+.sui-letter .sui-letter__mix--tight .sui-letter__ring {
+  height: 108px;
+}
+.sui-letter .sui-letter__mix--tight .sui-letter__ring-total {
+  font-size: 14px;
+  line-height: 17px;
+}
+.sui-letter .sui-letter__mix--tight .sui-letter__legend {
+  row-gap: 0;
+}
+.sui-letter .sui-letter__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--sui-letter-slice);
+}
+.sui-letter .sui-letter__detail {
+  grid-column: 2 / 5;
+  color: var(--sui-letter-soft);
+  padding-bottom: 3px;
+}
+.sui-letter .sui-letter__mix-note {
+  margin-top: auto;
+  color: var(--sui-letter-soft);
+  border-top: 1px solid var(--sui-letter-rule);
+  padding-top: 8px;
+  overflow: hidden;
+}
+.sui-letter [data-ink="rest"] {
+  --sui-letter-slice: var(--sui-letter-rest);
+}
+.sui-letter [data-ink="income-1"] {
+  --sui-letter-slice: var(--sui-letter-income-1);
+}
+.sui-letter [data-ink="income-2"] {
+  --sui-letter-slice: var(--sui-letter-income-2);
+}
+.sui-letter [data-ink="income-3"] {
+  --sui-letter-slice: var(--sui-letter-income-3);
+}
+.sui-letter [data-ink="income-4"] {
+  --sui-letter-slice: var(--sui-letter-income-4);
+}
+.sui-letter [data-ink="income-5"] {
+  --sui-letter-slice: var(--sui-letter-income-5);
+}
+.sui-letter [data-ink="income-6"] {
+  --sui-letter-slice: var(--sui-letter-income-6);
+}
+.sui-letter [data-ink="income-7"] {
+  --sui-letter-slice: var(--sui-letter-income-7);
+}
+.sui-letter [data-ink="income-8"] {
+  --sui-letter-slice: var(--sui-letter-income-8);
+}
+.sui-letter [data-ink="income-9"] {
+  --sui-letter-slice: var(--sui-letter-income-9);
+}
+.sui-letter [data-ink="expense-1"] {
+  --sui-letter-slice: var(--sui-letter-expense-1);
+}
+.sui-letter [data-ink="expense-2"] {
+  --sui-letter-slice: var(--sui-letter-expense-2);
+}
+.sui-letter [data-ink="expense-3"] {
+  --sui-letter-slice: var(--sui-letter-expense-3);
+}
+.sui-letter [data-ink="expense-4"] {
+  --sui-letter-slice: var(--sui-letter-expense-4);
+}
+.sui-letter [data-ink="expense-5"] {
+  --sui-letter-slice: var(--sui-letter-expense-5);
+}
+.sui-letter [data-ink="expense-6"] {
+  --sui-letter-slice: var(--sui-letter-expense-6);
+}
+.sui-letter [data-ink="expense-7"] {
+  --sui-letter-slice: var(--sui-letter-expense-7);
+}
+.sui-letter [data-ink="expense-8"] {
+  --sui-letter-slice: var(--sui-letter-expense-8);
+}
+.sui-letter [data-ink="expense-9"] {
+  --sui-letter-slice: var(--sui-letter-expense-9);
+}
+
+/* Tables */
+.sui-letter .sui-letter__table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 150px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.sui-letter .sui-letter__column {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--sui-letter-soft);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sui-letter-ink);
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__group {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--sui-letter-soft);
+  padding: 16px 0 6px 0;
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__group--name {
+  grid-column: 1 / 3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sui-letter .sui-letter__group--ruled {
+  border-top: 1px solid var(--sui-letter-rule);
+}
+.sui-letter .sui-letter__cell {
+  padding: 9px 0;
+  border-top: 1px solid var(--sui-letter-rule);
+  white-space: nowrap;
+  min-width: 0;
+}
+.sui-letter .sui-letter__change-title {
+  font-weight: 500;
+  overflow: hidden;
+}
+.sui-letter .sui-letter__change-detail {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__empty {
+  grid-column: 1 / 4;
+  padding: 9px 0;
+  border-top: 1px solid var(--sui-letter-rule);
+  color: var(--sui-letter-soft);
+}
+.sui-letter .sui-letter__add-up {
+  border: 1px solid var(--sui-letter-rule);
+  border-radius: 8px;
+  padding: 6px 14px;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 20px;
+}
+.sui-letter .sui-letter__step {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px solid var(--sui-letter-rule);
+  white-space: nowrap;
+}
+.sui-letter .sui-letter__step:first-child {
+  border-top: 0;
+}
+.sui-letter .sui-letter__step--total {
+  border-top: 2px solid var(--sui-letter-ink);
+  font-weight: 600;
+  padding: 9px 0 7px 0;
+}
+.sui-letter .sui-letter__total {
+  font-family: "SUI Letter Figures", "SUI Letter Text", sans-serif;
+  font-size: 20px;
+  line-height: 22px;
+}
+
+@media print {
+  .sui-letter {
+    gap: 0;
+  }
+  .sui-letter .sui-letter__page {
+    break-after: page;
+    break-inside: avoid;
+  }
+  .sui-letter .sui-letter__page:last-child {
+    break-after: auto;
+  }
+}
