@@ -18,7 +18,7 @@ const PickSurface = createSurface({
   padding: "sm",
   radius: "sm",
   interactive: true,
-  bg: "rgba(var(--sui-accent-rgb), 0.05)",
+  bg: "rgba(var(--sui-accent-rgb), 0.02)",
   borderColor: "rgba(var(--sui-accent-rgb), 0.3)",
   style: { width: "16rem", "box-sizing": "border-box" },
 });
