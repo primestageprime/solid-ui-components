@@ -1,14 +1,14 @@
 # Components
 
-Every SUI component in `components/bundle.js`: 1098 exports in 302 families. Each line gives the family, what it is for, and its exports.
+Every SUI component in `components/bundle.js`: 1116 exports in 307 families. Each line gives the family, what it is for, and its exports.
 
-Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 357 KB.
+Pick the families a screen needs from this list. Then read only their props files, `components/<Family>/<Family>.d.ts`. Do not read `components/index.d.ts` whole: it holds every family and is 362 KB.
 
 - **AccountSection** - shows panel, field, money, button; does type, select, submit. `AccountSection`
 - **ActionList** - shows list, card, button; does select, multi-select, hotkey, bulk. `ActionList`
 - **ActionListItem** - shows card, status, button; does select, hotkey. `ActionListItem`
 - **ActionRow** - Default-tone action row. `PlainActionRow`, `DangerActionRow`, `AccentActionRow`
-- **ActualForecastChart** - shows chart; does hover, view. `ActualForecastChart`
+- **ActualForecastChart** - **Deprecated: use `CashflowCompareCard`**, with what happened and the forecast as a pair of lines; the fore. `ActualForecastChart`
 - **Alarm** - pure SVG renderer of translucent red rectangles, one per pre-computed `Range`. `AlarmBands`, `AlarmHotZones`, `AlarmStripeDefs`, `AlarmOverlay`
 - **AlsoHere** - shows avatar, tooltip; does hover. `AlsoHere`
 - **AnimatedSwimlaneChart** - shows flow, graph, card; does animate, click, pan, zoom. `SwimlaneChart`, `AnimatedSwimlaneChart`
@@ -23,7 +23,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Auth** - shows notice, button, list, field; does dismiss, edit, submit. `DismissibleNoticeBanner`, `ManagedListSection`
 - **Badge** - shows chip, count, status, badge, icon; does view, animate, dismiss, select, edit. `CountChip`, `CountBadge`, `BaselineDot`, `ScenarioDot`, `ScenarioGlyph`, `ScenarioBadge`, `TagPill`, `StatusChip`, `StatusChipDisplay`, `SmStatusBadge`, `CompliantBadge`, `ViolationBadge`, `WarningBadge`, `PendingBadge`, `InfoBadge`, `DoingBadge`, `TodoBadge`
 - **BalanceEditRow** - shows field, money, date; does type, pick, submit. `BalanceEditRow`
-- **BalanceReviewChart** - shows chart, bar; does hover, view. `BalanceReviewChart`
+- **BalanceReviewChart** - **Deprecated: use `CashflowCompareCard`**, with what happened and the forecast as a pair of lines, and its. `BalanceReviewChart`
 - **BalanceTile** - shows card, money, bar, legend; does view. `BalanceTile`
 - **BandedSeriesChart** - A sparkline in a tile: no axes, 64px tall, filling its row. `BandedSparkline`, `BandedDetailChart`, `BandedMultipleChart`, `BandedCompactChart`
 - **BandRail** - shows gauge, bar; does drag, select. `BandRail`, `ThresholdRail`
@@ -43,9 +43,9 @@ Pick the families a screen needs from this list. Then read only their props file
 - **CandlestickRenderer** - shows mark; does view. `CandlestickRenderer`
 - **CaptionedField** - shows field, text; does edit. `CaptionedField`, `FieldBlock`, `FieldFlow`
 - **Card** - shows card, button, status, text, progress; does select, dismiss, click, view. `RemovableItemCard`, `StatusCard`, `RowCard`
-- **CashflowChart** - shows chart, bar, money; does hover, view. `WeeklyCashflowChart`
+- **CashflowChart** - **Deprecated: use `CashflowCompareCard`** for the balance. `WeeklyCashflowChart`
 - **CashflowChartCard** - shows chart, header, axis, money; does toggle, drag, hover. `CashflowChartCard`
-- **CashflowCompareCard** - shows chart, money; does hover. `CashflowCompareCard`
+- **CashflowCompareCard** - shows chart, money; does hover, view. `CashflowCompareCard`
 - **CashflowScrubChart** - shows chart, axis, money; does zoom, drag, hover. `CashflowScrubChart`, `FillCashflowScrubChart`, `FramedCashflowScrubChart`, `StillCashflowScrubChart`, `FixedAxisFramedCashflowScrubChart`, `UpperFixedAxisFramedCashflowScrubChart`
 - **CategoryMark** - the same mark inside an SVG, at `cx`, `cy` and half-size `s`. `CategoryGlyph`, `CategoryMark`
 - **Cell** - Table cell primitive (`<td>` or `<th>`) with alignment, color, and weight. `Cell`, `CellTable`, `CellRow`, `KVTable`, `BorderRow`, `DataTerm`, `DataTermMuted`, `DataValue`, `DataValueHighlight`, `DataValueSuccess`, `DataValuePrimary`, `DataValueMuted`, `DataHeader`, `DataHeaderRight`, `DataHeaderCenter`
@@ -57,6 +57,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ChartCanvas** - Explicit Component<ChartCanvasDataProps> annotations keep the shipped .d.ts portable across pnpm/github-dep. `ChartCanvasMd`, `ChartCanvasLg`, `ChartCanvasMlg`, `ChartCanvasXl`
 - **ChartFrame** - shows chart, header, button, dialog, field; does collapse, toggle, zoom, edit, submit. `ChartFrame`, `FillChartFrame`, `FillAutoGrowChartFrame`, `ContentChartFrame`, `ContentAutoGrowChartFrame`, `YAxisLockDialog`, `YAxisLockDialogNumber`
 - **ChartHeader** - shows header, count, text; does view. `ChartHeader`
+- **ChartsTrayLayout** - shows card; does view. `ChartsTrayLayout`
 - **Checkbox** - Atomic boolean control: a native `input[type=checkbox]` (visually hidden) behind a themed box + checkmark,. `Checkbox`, `CheckboxField`, `SmallCheckbox`, `DoneCheckbox`
 - **ChipChoice** - shows button; does select. `ChipChoice`, `ChipMultiChoice`
 - **ChoiceCards** - **DEPRECATED (Adlai, 2026-12-23): use `ChoiceStacks`**, which keeps a long list short. `ChoiceCards`
@@ -72,14 +73,17 @@ Pick the families a screen needs from this list. Then read only their props file
 - **ConnectionBar** - shows notice, status, button; does view, click. `ConnectionBar`
 - **ConnectionStatus** - shows status, sparkline, text; does view. `ConnectionStatus`
 - **ContractTypeCard** - shows card, money, diff; does drag, edit. `ContractTypeCard`, `ContractTypeDials`, `ContractTypeCardRow`, `NewContractTypeCard`, `RemovedContractTypesCard`
+- **ContractTypeDetails** - shows field, money, number, button; does edit, select. `ContractTypeDetails`, `RoleHoursFields`, `SplitInput`
+- **ControlCard** - shows card, text, badge; does view. `ControlCard`, `SeriesMark`
 - **ConversationTree** - shows thread, tree, avatar; does view, collapse. `ConversationTree`
 - **CopyField** - shows field, text; does click. `CopyField`
-- **CurrencyInput** - shows field, money, number; does type, edit. `CurrencyInput`, `CountInput100`, `HeadCountInput`, `CountInput10K`, `CurrencyInput10K`, `CurrencyInput1M`, `CurrencyInput100M`, `CurrencyInput1B`, `CurrencyInputByOnes`, `CurrencyInputByTens`, `CurrencyInputByHundreds`, `CurrencyInputByThousands`, `CurrencyInputByScale`
+- **CurrencyInput** - shows field, money, number; does type, edit. `CurrencyInput`, `CountInput100`, `HeadCountInput`, `CountInput10K`, `CurrencyInput10K`, `CurrencyInput1M`, `CurrencyInput100M`, `CurrencyInput1B`, `CurrencyInputByOnes`, `CurrencyInputByTens`, `CurrencyInputByHundreds`, `CurrencyInputByThousands`, `CurrencyInputByScale`, `AmountInputByScale`
 - **DagChart** - SVG directed acyclic graph with dagre-computed layout. `DagChart`
-- **DataDisplay** - shows text, date, number, card, formula, table; does truncate, hover, view, animate. `EllipsisText`, `DateTimeRange`, `DigitRoller`, `MetricCard`, `ResultDisplay`, `ResultPanel`, `StatsTable`, `NumberWithUnits`
+- **DataDisplay** - shows text, date, number, card, formula, table; does truncate, hover, view, animate, edit. `EllipsisText`, `DateTimeRange`, `DigitRoller`, `MetricCard`, `PressableMetricCard`, `ResultDisplay`, `ResultPanel`, `StatsTable`, `NumberWithUnits`
 - **DataList** - Compact key-value data table wrapper. `DTable`, `DTableWithHeader`, `DHeader`, `DH`, `DRow`, `DT`, `DD`, `Units`, `Badge`, `Val`, `SigFig`
 - **DateAxis** - shows axis, date, heatmap; does select, drag. `DateAxis`, `DailyDateAxis`
 - **DatedChoiceCards** - shows card, date, button; does select, filter, expand, drag. `DatedChoiceCards`
+- **DatedJumpRow** - shows text; does navigate. `DatedJumpRow`
 - **DatePicker** - shows field, date, calendar; does pick. `DatePicker`
 - **DateRangePicker** - shows field, date, calendar; does pick. `DateRangePicker`
 - **DayOfMonthPicker** - shows field, date; does pick, multi-select. `DayOfMonthPicker`, `CompactDayOfMonthPicker`
@@ -137,7 +141,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **Icon** - SVG icon component with 47 named icons across 8 groups (status, navigation, data, time, actions, UI, auth,. `Icon`, `InlineMetaIcon`, `SmallIcon`
 - **IconLabel** - shows icon, text; does hover. `IconLabel`
 - **InlineText** - shows text, number; does view. `InlineText`
-- **Inputs** - Styled text input with optional label. `ThemedInput`, `NameInput`, `DialNameInput`, `StrongDialNameInput`, `ThemedTextarea`, `FillTextArea`
+- **Inputs** - Styled text input with optional label. `ThemedInput`, `DigitsInput`, `NameInput`, `DialNameInput`, `StrongDialNameInput`, `ThemedTextarea`, `FillTextArea`
 - **IntervalInput** - shows field, number, duration; does edit, select. `IntervalInput`
 - **Kbd** - shows kbd, text; does view. `Kbd`
 - **KeepClearPopover** - shows tooltip; does hover. `KeepClearPopover`
@@ -156,6 +160,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **MessageBubble** - Right-aligned, accented bubble for the current viewer's messages. `SelfBubble`, `OtherBubble`
 - **Modal** - shows dialog, button; does dismiss, submit. `HUDModal`, `HUDConfirmationModal`, `Modal`, `SmallModal`, `LargeModal`, `FullscreenModal`, `ConfirmationModal`, `DangerConfirmationModal`, `SmallDangerConfirmationModal`, `SmallConfirmationModal`, `PrimaryConfirmationModal`, `LargePrimaryConfirmationModal`
 - **ModeSplitButton** - shows button, menu; does click, select. `ModeSplitButton`
+- **MonthBadgeTable** - shows table, badge, tooltip; does view, hover. `HintedBadges`, `HintedTitle`, `MonthBadgeCards`, `MonthBadgeTable`
 - **MonthDayGrid** - shows calendar, grid, count; does multi-select, toggle, hotkey. `MonthDayGrid`, `MondayMonthDayGrid`, `MonthHeatGrid`
 - **MonthFitGrid** - shows calendar, grid; does layout. `MonthFitGrid`
 - **MonthHeatCalendar** - shows calendar, heatmap, progress; does view. `MonthHeatCalendar`
@@ -264,7 +269,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **SubHeader** - shows header; does layout. `SubHeader`
 - **SubmitFieldRow** - shows field, button; does type, submit. `SubmitFieldRow`
 - **SummaryStep** - one line of a bucket: `amount` is `{ words, way }`, where `way` is `in`, `out` or `none`. `AmountCard`, `CardBucket`, `SummaryStep`
-- **Surface** - Shape variants. `CardSurface`, `FillCardSurface`, `CompactSurface`, `FlushCardSurface`, `TabPanelSurface`, `InteractiveCard`, `InfoSurface`, `TierSurface`, `WarningSurface`, `SuccessSurface`, `DangerSurface`, `ItemTintSurface`, `CompactCard`, `NoteCard`, `WideCard`, `SquareCard`, `FormulaBlock`, `ContentSurface`, `CenteredSurface`, `PopoverSurface`, `InboxPopoverSurface`, `NoticeBar`, `SplitCard`, `DialCardSurface`, `SelectableDialCardSurface`, `StripDialCardSurface`
+- **Surface** - Shape variants. `CardSurface`, `FillCardSurface`, `NeutralFillCardSurface`, `CompactSurface`, `FlushCardSurface`, `TabPanelSurface`, `InteractiveCard`, `InfoSurface`, `TierSurface`, `WarningSurface`, `SuccessSurface`, `DangerSurface`, `ItemTintSurface`, `CompactCard`, `NoteCard`, `WideCard`, `SquareCard`, `FormulaBlock`, `ContentSurface`, `CenteredSurface`, `PopoverSurface`, `InboxPopoverSurface`, `NoticeBar`, `SplitCard`, `DialCardSurface`, `SelectableDialCardSurface`, `StripDialCardSurface`
 - **SvgMarks** - a stroked ring standing off the box. `BoxRing`, `EndLabels`, `GlyphBadge`, `HatchPattern`, `SegmentBar`
 - **SwimlaneChart** - Public re-export of the base `SwimlaneChart` Primitive above (`export { SwimlaneChart as SwimlaneChartStati. `SwimlaneChartStatic`, `LinearFlowSwimlaneChart`
 - **TabbedCard** - shows panel, tabs; does layout. `TabbedCard`
@@ -274,7 +279,7 @@ Pick the families a screen needs from this list. Then read only their props file
 - **TabTray** - A sticky box that paints the tray tint of `color` (the data-driven paint bridge: the only style it sets at. `TabTray`, `SidePanel`, `TabTrayBar`, `TrayPinnedBox`
 - **TargetBarChart** - shows chart, bar; does hover, view. `TargetBarChart`
 - **Text** - `variant="value"`. `TextValue`, `TextLabel`, `TextTitle`, `TextBody`, `TextUnits`, `TextSublabel`, `WrapSublabel`, `StepNote`, `CompactLabel`, `EndSublabel`, `NoWrapSublabel`, `NoWrapFigureSublabel`, `FlexLabel`, `EllipsizedTitle`, `NowrapBody`, `NowrapLabel`, `FadedNowrapSublabel`, `MutedBody`, `AccentBody`, `ChipLabel`, `EllipsizedChipLabel`, `EllipsizedNodeLabel`, `CountText`, `MonoValue`, `CompactMonoValue`, `MonoDump`, `MonoMeta`, `SteadyMonoValue`, `SteadyMonoMeta`, `ReservedMonoMeta`, `DangerBody`, `WarningBody`, `SuccessBody`, `HighlightBody`, `EmphasisBody`, `AccentEmphasisBody`, `NoteText`, `VerticalAxisTitle`, `DangerSublabel`, `CaptionLabel`, `EllipsizedHudCaption`, `AccentCaptionLabel`, `SuccessTag`, `InlineUnits`, `PageTitle`, `RecordTitle`, `DisplayTitleText`, `SectionTitle`, `SubsectionTitle`, `TopicTitle`, `InfoTitle`, `WarningTitle`, `SuccessTitle`, `DangerTitle`, `TextValueSuccessSm`, `TextValueDangerSm`, `TextValueHighlightSm`, `ScoreValue`, `MultiplierLabel`, `FormulaVar`, `HintText`, `EllipsisLabel`, `RowNameLabel`, `StruckRowNameLabel`, `EllipsisMonoValue`, `EllipsisMonoMeta`, `ReservedEllipsisMonoMeta`, `DashedCountText`, `DialNameLabel`, `HeadCountText`, `WrapDialNameLabel`, `AnonymousDialNameLabel`, `DialMathText`, `ReservedDialMathText`, `DialEmptyText`, `StripReadoutText`, `DialTotalText`, `DialScaleText`, `SettingLabelText`, `PrimaryEmphasisBody`, `TechnicalDetailText`, `ConnectionMessageText`, `HeadlineFigure`, `BalanceFigure`, `ChangeLine`, `TabularBody`, `RowFigureText`, `ChangedRowFigureText`, `ChangeTabText`, `HeadsGainTabText`, `HeadsLossTabText`, `StruckNameText`
-- **ThemedNumberInput** - Themed numeric field built on `@kobalte/core/number-field` with stacked increment/decrement triggers. `ThemedNumberInput`, `SmallThemedNumberInput`
+- **ThemedNumberInput** - Themed numeric field built on `@kobalte/core/number-field` with stacked increment/decrement triggers. `ThemedNumberInput`, `DecimalNumberInput`, `SignedWholeNumberInput`, `SmallThemedNumberInput`, `WholeNumberInput`
 - **ThreadGroup** - Indented thread group — the default for conversation trees with replies. `IndentedThreadGroup`, `FlatThreadGroup`
 - **ThreePanelLayout** - **@deprecated at the root** (phase 2 of add/deprecate/delete; removed in phase 3): internal primitive, use. `ThreePanelLayout`, `StandardThreePanel`, `ListDetailThreePanel`, `InspectorThreePanel`, `SplitThreePanel`, `FluidListDetailThreePanel`, `ListDetailLogThreePanel`
 - **ThreeSlotRow** - shows text, status; does view, layout. `ThreeSlotRow`

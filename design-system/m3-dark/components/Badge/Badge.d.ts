@@ -95,7 +95,7 @@ export interface StatusChipDisplayProps {
 export declare const StatusChipDisplay: (props: StatusChipDisplayProps) => ReactElement;
 
 export interface SmStatusBadgeProps {
-  variant?: "warning" | "info" | "neutral" | "compliant" | "violation" | "pending";
+  variant?: "pending" | "warning" | "info" | "neutral" | "compliant" | "violation";
   title?: string;
   children?: ReactNode;
   label?: string;

@@ -49,6 +49,16 @@ export interface MetricCardProps {
 }
 export declare const MetricCard: (props: MetricCardProps) => ReactElement;
 
+export interface PressableMetricCardProps {
+  label: string;
+  value: string | number;
+  tone?: "default" | "warning" | "success" | "danger";
+  hint: string;
+  spokenHint?: string;
+  onPress: () => void;
+}
+export declare const PressableMetricCard: (props: PressableMetricCardProps) => ReactElement;
+
 export interface ResultDisplayProps {
   value: ReactNode;
   units?: string;

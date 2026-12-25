@@ -48,8 +48,8 @@ export interface LinkPivotGridProps {
   columns: ColKey[];
   className?: string;
   compact?: boolean;
-  getCellHeat?: (cell: Cell, row: RowKey, col: ColKey) => number | null;
   rows: RowKey[];
+  getCellHeat?: (cell: Cell, row: RowKey, col: ColKey) => number | null;
   rowLabel: (row: RowKey) => string | Element;
   colLabel: (col: ColKey) => string | Element;
   cell: (row: RowKey, col: ColKey) => Cell | null;
