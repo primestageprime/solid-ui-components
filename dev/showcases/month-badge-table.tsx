@@ -1,7 +1,8 @@
 // MonthBadgeTable — one word per row per month, as a table and as the narrow
 // column's cards (ControlCard), with HintedTitle and HintedBadges over them.
 import type { Component } from "solid-js";
-import { ControlCard, DatedJumpRow, SeriesMark } from "../../src/components/ControlCard";
+import { ControlCard, SeriesMark } from "../../src/components/ControlCard";
+import { DatedJumpRow } from "../../src/components/DatedJumpRow";
 import {
   HintedBadges,
   HintedTitle,
