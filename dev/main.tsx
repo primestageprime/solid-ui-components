@@ -279,6 +279,8 @@ import { DivisionCardShowcase } from "./showcases/division-card";
 import { ProfitLossBarShowcase } from "./showcases/profit-loss-bar";
 import { AssetCardShowcase } from "./showcases/asset-card";
 import { ContractTypeCardShowcase } from "./showcases/contract-type-card";
+import { ContractTypeDetailsShowcase } from "./showcases/contract-type-details";
+import { MonthBadgeTableShowcase } from "./showcases/month-badge-table";
 import { PageShortcutsShowcase } from "./showcases/page-shortcuts";
 import { UndoRedoControlShowcase } from "./showcases/undo-redo-control";
 import { PayRowShowcase } from "./showcases/pay-row";
@@ -1947,6 +1949,18 @@ const items: Item[] = [
     label: "ContractTypeCard",
     component: ContractTypeCardShowcase,
     tags: ["depth:4"],
+  },
+  {
+    id: "contract-type-details",
+    label: "ContractTypeDetails",
+    component: ContractTypeDetailsShowcase,
+    tags: ["depth:3"],
+  },
+  {
+    id: "month-badge-table",
+    label: "MonthBadgeTable",
+    component: MonthBadgeTableShowcase,
+    tags: ["depth:3"],
   },
   {
     id: "asset-card",
