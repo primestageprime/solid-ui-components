@@ -391,6 +391,35 @@
     "line": 290
   },
   {
+    "name": "ActivityChip",
+    "depth": 1,
+    "kind": "primitive",
+    "family": "ActivityChip",
+    "tags": [
+      "shows:chip",
+      "shows:sparkline",
+      "shows:status",
+      "data:series",
+      "role:inline",
+      "role:header",
+      "does:view"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Atomic (Depth 1), composes `Sparkline`.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": "#/activity-chip",
+    "since": null,
+    "file": "src/components/ActivityChip/ActivityChip.tsx",
+    "line": 43
+  },
+  {
     "name": "ActualForecastChart",
     "depth": 4,
     "kind": "variant",
@@ -3601,7 +3630,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/CodeBlock/CodeBlock.tsx",
-    "line": 18
+    "line": 22
   },
   {
     "name": "Collapsible",
@@ -5147,7 +5176,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/Accordion/Accordion.tsx",
-    "line": 241
+    "line": 252
   },
   {
     "name": "createActionList",
@@ -6143,7 +6172,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/CodeBlock/CodeBlock.tsx",
-    "line": 35
+    "line": 58
   },
   {
     "name": "createCollapsiblePanel",
@@ -7491,7 +7520,7 @@
     "showcase": null,
     "since": "0.25.0",
     "file": "src/components/Markdown/Markdown.tsx",
-    "line": 88
+    "line": 297
   },
   {
     "name": "createMarkdownEditor",
@@ -8326,7 +8355,7 @@
     "showcase": null,
     "since": null,
     "file": "src/components/ReplyComposer/ReplyComposer.tsx",
-    "line": 245
+    "line": 251
   },
   {
     "name": "createRow",
@@ -14387,6 +14416,33 @@
     "line": 18
   },
   {
+    "name": "GroupAccordion",
+    "depth": null,
+    "kind": "primitive",
+    "family": "Accordion",
+    "tags": [
+      "shows:panel",
+      "does:collapse",
+      "does:select",
+      "data:list",
+      "role:container"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": null,
+    "summarySource": null,
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/Accordion/GroupAccordion.tsx",
+    "line": 21
+  },
+  {
     "name": "GroupBracket",
     "depth": 0,
     "kind": "primitive",
@@ -17980,7 +18036,7 @@
     "showcase": null,
     "since": "0.25.0",
     "file": "src/components/Markdown/Markdown.tsx",
-    "line": 79
+    "line": 271
   },
   {
     "name": "MarkdownEditor",
@@ -21294,7 +21350,7 @@
     "showcase": "#/ranked-table",
     "since": "Unreleased",
     "file": "src/components/RankedTable/RankedTable.tsx",
-    "line": 101
+    "line": 119
   },
   {
     "name": "RateDial",
@@ -26069,7 +26125,7 @@
     "showcase": null,
     "since": "0.87.0",
     "file": "src/components/Badge/TagPill.tsx",
-    "line": 59
+    "line": 68
   },
   {
     "name": "TagRow",
