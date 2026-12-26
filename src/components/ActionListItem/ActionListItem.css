@@ -186,3 +186,9 @@
   color: var(--sui-danger);
   background: color-mix(in srgb, var(--sui-danger) 14%, transparent);
 }
+
+/* A title nothing can rename is a disabled button, which swallows the click.
+   Let it through, so a tap on the title selects the row like a tap beside it. */
+.sui-action-list-item--selectable .sui-editable-title__text:disabled {
+  pointer-events: none;
+}
