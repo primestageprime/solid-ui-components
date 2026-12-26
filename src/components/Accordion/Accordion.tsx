@@ -112,6 +112,10 @@ export interface AccordionProps {
   /** Rendered once above the sections, inset like the content (a lane header row the sections share). */
   lead?: JSX.Element;
   class?: string;
+  /** Several bodies open at once (GroupAccordion): these ids, in place of `open`. */
+  openIds?: readonly string[];
+  /** With `openIds`: a press on an openable section's header. */
+  onPress?: (id: string) => void;
 }
 
 const BASE = "sui-accordion";
@@ -122,7 +126,10 @@ export const Accordion: Component<AccordionProps> = (props) => {
   const headerId = (id: string) => `${BASE}-${uid}-${id}-header`;
   const bodyId = (id: string) => `${BASE}-${uid}-${id}-body`;
   const current = () => normalizeOpen(props.sections, props.open);
-  const isOpen = (section: AccordionSection) => current() === section.id;
+  const isOpen = (section: AccordionSection) =>
+    props.openIds
+      ? isOpenable(section) && props.openIds.includes(section.id)
+      : current() === section.id;
 
   const classes = () => {
     const list = [BASE];
@@ -145,6 +152,10 @@ export const Accordion: Component<AccordionProps> = (props) => {
   };
 
   const activate = (section: AccordionSection) => {
+    if (props.openIds) {
+      if (isOpenable(section)) props.onPress?.(section.id);
+      return;
+    }
     const next = openSection(props.sections, props.open, section.id);
     if (next !== props.open) props.onOpen(next);
   };

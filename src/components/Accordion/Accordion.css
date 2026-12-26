@@ -360,3 +360,26 @@
 .sui-accordion--compact-calendar .sui-accordion__section--muted .sui-accordion__content {
   opacity: 1;
 }
+
+/* GroupAccordion, one group showing: its body is a flex column, so a child can
+   take exactly the body's height and pin its own foot. Taller content still
+   scrolls the body. */
+.sui-accordion--group .sui-accordion__content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* GroupAccordion, the selected group shut: every other group is content-sized
+   and the list scrolls as one. */
+.sui-accordion--overview {
+  flex: 1 1 auto;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sui-accordion--overview .sui-accordion__section,
+.sui-accordion--overview .sui-accordion__body,
+.sui-accordion--overview .sui-accordion__content {
+  flex: 0 0 auto;
+  overflow: visible;
+}

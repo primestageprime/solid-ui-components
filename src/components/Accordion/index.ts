@@ -16,3 +16,7 @@ export {
 } from "./singleOpen";
 export type { OpenId, SingleOpenSection, SplitSections } from "./singleOpen";
 export * from "./variants";
+export { GroupAccordion } from "./GroupAccordion";
+export type { GroupAccordionProps } from "./GroupAccordion";
+export { openGroups, pressGroup } from "./groupOpen";
+export type { GroupOpen } from "./groupOpen";
