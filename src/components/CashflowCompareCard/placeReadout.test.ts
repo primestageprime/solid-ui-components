@@ -22,6 +22,7 @@ const label = (at: ReadoutLabel["at"]): ReadoutLabel => ({
   before: "",
   amount: at,
   after: "",
+  terse: "",
 });
 const ALL = [label("high"), label("low"), label("middle")];
 const span = (

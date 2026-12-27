@@ -52,10 +52,10 @@ describe("hoverReadout", () => {
     });
   });
 
-  it("gives signed differences from the one that is selected", () => {
+  it("says how far the selected one is below or above the others", () => {
     const readout = hover({ kind: "one", line: VAN, others: [RENT, HIRE] }, 0);
     expect(wordsOf(readout)).toEqual([
-      ["high: +$1,000 Rent", "low: −$1,000 Hire"],
+      ["high: $1,000 below Rent", "low: $1,000 above Hire"],
     ]);
     expect(readout.dots).toEqual([{ x: 100, y: 80 }]);
     expect(readout.amount).toEqual({
@@ -68,7 +68,7 @@ describe("hoverReadout", () => {
   it("reaches the selected line when both others are above it", () => {
     const readout = hover({ kind: "one", line: HIRE, others: [RENT, VAN] }, 0);
     expect(wordsOf(readout)).toEqual([
-      ["high: +$2,000 Rent", "low: +$1,000 Van"],
+      ["high: $2,000 below Rent", "low: $1,000 below Van"],
     ]);
     expect(readout.spans[0]).toMatchObject({ top: 70, bottom: 90 });
   });
@@ -76,8 +76,8 @@ describe("hoverReadout", () => {
   it("names a single other once, at its own end", () => {
     const against = (other: ForecastLine) =>
       wordsOf(hover({ kind: "one", line: VAN, others: [other] }, 0));
-    expect(against(RENT)).toEqual([["high: +$1,000 Rent"]]);
-    expect(against(HIRE)).toEqual([["low: −$1,000 Hire"]]);
+    expect(against(RENT)).toEqual([["high: $1,000 below Rent"]]);
+    expect(against(HIRE)).toEqual([["low: $1,000 above Hire"]]);
     expect(wordsOf(hover({ kind: "one", line: VAN, others: [] }, 0))).toEqual([
       [],
     ]);
@@ -134,10 +134,35 @@ describe("restReadout", () => {
 
 describe("terseReadout", () => {
   it("keeps the amounts and leaves out the names and the dates", () => {
-    const readout = terseReadout(rest({ kind: "none", lines: [RENT, HIRE, VAN] }));
+    const readout = terseReadout(
+      rest({ kind: "none", lines: [RENT, HIRE, VAN] }),
+    );
     expect(wordsOf(readout)).toEqual([
       ["high: $5,000", "low: $2,000", "middle: $3,000 apart"],
       ["high: Highest $5,000", "low: Lowest $1,000", "middle: $4,000 apart"],
+    ]);
+  });
+
+  it("says which side of the only other line the selected one is on", () => {
+    const against = (other: ForecastLine, day: number) =>
+      wordsOf(
+        terseReadout(hover({ kind: "one", line: HIRE, others: [other] }, day)),
+      );
+    expect(against(RENT, 0)).toEqual([["high: $2,000 below Rent"]]);
+    expect(against(line("Baseline", 400), 0)).toEqual([
+      ["low: $600 above Baseline"],
+    ]);
+    expect(against(RENT, 1)).toEqual([["high: $0 from Rent"]]);
+  });
+
+  it("places the selected line from the highest and the lowest of the others", () => {
+    const place = (own: ForecastLine, ...others: ForecastLine[]) =>
+      wordsOf(terseReadout(hover({ kind: "one", line: own, others }, 0)));
+    expect(place(VAN, RENT, HIRE)).toEqual([
+      ["high: $1,000 below highest", "low: $1,000 above lowest"],
+    ]);
+    expect(place(HIRE, RENT, VAN)).toEqual([
+      ["high: $2,000 below highest", "low: $1,000 below lowest"],
     ]);
   });
 });
