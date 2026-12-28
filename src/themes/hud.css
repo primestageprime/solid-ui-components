@@ -1236,6 +1236,20 @@ body {
   --sui-panel-bg: var(--sui-bg-secondary);
   --sui-panel-radius: 0px;
   --sui-panel-border-width: 1px;
+  --sui-card-radius: initial;
+  --sui-card-line: initial;
+  --sui-card-bg: initial;
+  --sui-card-pad: initial;
+  --sui-item-radius: initial;
+  --sui-item-line: initial;
+  --sui-item-glow: initial;
+  --sui-item-edge: initial;
+  --sui-selected-bg: initial;
+  --sui-selected-line: initial;
+  --sui-field-radius: initial;
+  --sui-badge-radius: initial;
+  --sui-small-frame-radius: initial;
+  --sui-small-chip-radius: initial;
   --sui-panel-scope-share: 0%;
   --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
   --sui-tile-radius: 0px;
@@ -1264,6 +1278,7 @@ body {
   --sui-chart-focus-dash: initial;
   --sui-chart-context-dash: initial;
   --sui-table-radius: initial;
+  --sui-table-line: initial;
   --sui-table-clip: initial;
   --sui-table-clip-top: initial;
   --sui-table-clip-bottom: initial;

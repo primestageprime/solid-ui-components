@@ -1,5 +1,5 @@
 /* ============================================
-   Material 3 (dark) Theme — M3 colour roles from seed #6750a4
+   Material 3 (dark) Theme — M3 colour roles from seed #2f6690
    ============================================
    GENERATED, do not edit. Written by src/themes/m3/generate.ts
    from the "m3-dark" record in src/themes/m3/specs.ts
@@ -55,43 +55,43 @@ html {
 :root {
   /* ---- M3 colour roles ---- */
   /* The contract. Names: m3.material.io/styles/color/roles. */
-  --sui-primary: #cfbdfe;
-  --sui-on-primary: #36275d;
-  --sui-primary-container: #4d3d75;
-  --sui-on-primary-container: #e9ddff;
-  --sui-inverse-primary: #65558f;
-  --sui-secondary: #cbc2db;
-  --sui-on-secondary: #332d41;
-  --sui-secondary-container: #4a4458;
-  --sui-on-secondary-container: #e8def8;
-  --sui-tertiary: #efb8c8;
-  --sui-on-tertiary: #4a2532;
-  --sui-tertiary-container: #633b48;
-  --sui-on-tertiary-container: #ffd9e3;
+  --sui-primary: #99ccfa;
+  --sui-on-primary: #003352;
+  --sui-primary-container: #094a72;
+  --sui-on-primary-container: #cde5ff;
+  --sui-inverse-primary: #2d628b;
+  --sui-secondary: #b8c8da;
+  --sui-on-secondary: #233240;
+  --sui-secondary-container: #394857;
+  --sui-on-secondary-container: #d4e4f6;
+  --sui-tertiary: #d2bfe7;
+  --sui-on-tertiary: #382a4a;
+  --sui-tertiary-container: #4f4061;
+  --sui-on-tertiary-container: #eddcff;
   --sui-error: #ffb4ab;
   --sui-on-error: #690005;
   --sui-error-container: #93000a;
   --sui-on-error-container: #ffdad6;
-  --sui-background: #141218;
-  --sui-on-background: #e6e0e9;
-  --sui-surface: #141218;
-  --sui-on-surface: #e6e0e9;
-  --sui-surface-variant: #49454e;
-  --sui-on-surface-variant: #cac4cf;
-  --sui-surface-dim: #141218;
-  --sui-surface-bright: #3b383e;
-  --sui-surface-container-lowest: #0f0d13;
-  --sui-surface-container-low: #1d1b20;
-  --sui-surface-container: #211f24;
-  --sui-surface-container-high: #2b292f;
-  --sui-surface-container-highest: #36343a;
-  --sui-inverse-surface: #e6e0e9;
-  --sui-inverse-on-surface: #322f35;
-  --sui-outline: #948f99;
-  --sui-outline-variant: #49454e;
+  --sui-background: #101418;
+  --sui-on-background: #e0e2e8;
+  --sui-surface: #101418;
+  --sui-on-surface: #e0e2e8;
+  --sui-surface-variant: #42474e;
+  --sui-on-surface-variant: #c2c7ce;
+  --sui-surface-dim: #101418;
+  --sui-surface-bright: #36393e;
+  --sui-surface-container-lowest: #0b0f12;
+  --sui-surface-container-low: #181c20;
+  --sui-surface-container: #1c2024;
+  --sui-surface-container-high: #272a2e;
+  --sui-surface-container-highest: #313539;
+  --sui-inverse-surface: #e0e2e8;
+  --sui-inverse-on-surface: #2d3135;
+  --sui-outline: #8c9198;
+  --sui-outline-variant: #42474e;
   --sui-shadow: #000000;
   --sui-scrim: #000000;
-  --sui-surface-tint: #cfbdfe;
+  --sui-surface-tint: #99ccfa;
 
   /* ---- M3 shape scale ---- */
   --sui-radius-xs: 4px;
@@ -102,7 +102,31 @@ html {
   --sui-radius-full: 9999px;
 
   /* ---- Treatment: how surfaces are drawn ---- */
-  /* src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines. */
+  /* src/themes/treatment.ts, m3Treatment: filled tonal containers, no outlines. */
+  --sui-card-line: transparent;
+  --sui-item-line: transparent;
+  --sui-table-line: transparent;
+  --sui-card-radius: 20px;
+  --sui-card-pad: 12px;
+  --sui-panel-radius: 20px;
+  --sui-tray-radius: 20px;
+  --sui-table-radius: 20px;
+  --sui-table-clip: inset(0 round 20px);
+  --sui-table-clip-top: inset(0 round 20px 20px 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 20px 20px);
+  --sui-item-radius: 8px;
+  --sui-tile-radius: 8px;
+  --sui-btn-radius: var(--sui-radius-full);
+  --sui-nav-radius: var(--sui-radius-full);
+  --sui-tab-radius: var(--sui-radius-full);
+  --sui-tab-foot-radius: var(--sui-radius-full);
+  --sui-field-radius: var(--sui-radius-full);
+  --sui-badge-radius: var(--sui-radius-full);
+  --sui-small-frame-radius: var(--sui-radius-full);
+  --sui-small-chip-radius: var(--sui-radius-full);
+  --sui-segment-chip-frame-radius: var(--sui-radius-full);
+  --sui-segment-chip-end-radius: var(--sui-radius-full);
+  --sui-segment-chip-radius: var(--sui-radius-full);
   --sui-corner-scale: 1;
   --sui-cut-shape: initial;
   --sui-panel-cut: initial;
@@ -132,9 +156,7 @@ html {
   --sui-btn-bg: transparent;
   --sui-btn-border: var(--sui-outline);
   --sui-btn-ink: var(--sui-primary);
-  --sui-btn-radius: var(--sui-radius-full);
   --sui-btn-weight: 600;
-  --sui-nav-radius: var(--sui-radius-full);
   --sui-nav-line: 0px;
   --sui-nav-weight: 600;
   --sui-nav-active-bg: var(--sui-secondary-container);
@@ -152,29 +174,26 @@ html {
   --sui-segment-chip-bg: var(--sui-bg-deep);
   --sui-segment-chip-outline: var(--sui-border);
   --sui-segment-chip-seam: none;
-  --sui-segment-chip-frame-radius: var(--sui-radius-md);
-  --sui-segment-chip-end-radius: var(--sui-radius-sm);
-  --sui-segment-chip-radius: var(--sui-radius-sm);
   --sui-panel-bg: var(--sui-surface-container);
-  --sui-panel-radius: var(--sui-radius-xl);
-  --sui-panel-border-width: 0px;
+  --sui-panel-border-width: 1px;
+  --sui-card-bg: var(--sui-surface-container);
+  --sui-item-glow: none;
+  --sui-item-edge: transparent;
+  --sui-selected-bg: var(--sui-secondary-container);
+  --sui-selected-line: transparent;
   --sui-panel-scope-share: 7%;
   --sui-tile-bg: var(--sui-surface-container-lowest);
-  --sui-tile-radius: 20px;
   --sui-tile-border-width: 0px;
   --sui-label-transform: uppercase;
   --sui-label-tracking: 0.06em;
   --sui-display-weight: 800;
   --sui-display-stretch: 112%;
-  --sui-tab-radius: var(--sui-radius-full);
-  --sui-tab-foot-radius: var(--sui-radius-full);
   --sui-tab-height: 32px;
   --sui-tab-border-width: 0px;
   --sui-tab-line: 0px;
   --sui-tab-dot-radius: 50%;
   --sui-tab-scope-share: 18%;
   --sui-tab-scope-ground: var(--sui-surface);
-  --sui-tray-radius: var(--sui-radius-xl);
   --sui-tray-scope-share: 7%;
   --sui-tray-scope-ground: var(--sui-surface-container);
   --sui-gauge-lit-alpha: 0.55;
@@ -185,10 +204,6 @@ html {
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
   --sui-chart-context-dash: 3 2;
-  --sui-table-radius: var(--sui-radius-lg);
-  --sui-table-clip: inset(0 round var(--sui-radius-lg));
-  --sui-table-clip-top: inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0);
-  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-radius-lg) var(--sui-radius-lg));
   --sui-table-ring: "";
   --sui-table-toolbar-foot: 1px;
   --sui-table-control-radius: var(--sui-radius-sm);
@@ -220,8 +235,8 @@ html {
   /* ---- Legacy names: accent and danger, as roles ---- */
   /* --sui-accent-dim: primary's palette, fitted as text on a 12% primary wash. */
   --sui-accent: var(--sui-primary);
-  --sui-accent-rgb: 207, 189, 254;
-  --sui-accent-dim: #dccdff;
+  --sui-accent-rgb: 153, 204, 250;
+  --sui-accent-dim: #b2d9ff;
   --sui-on-accent: var(--sui-on-primary);
   --sui-danger: var(--sui-error);
   --sui-danger-rgb: 255, 180, 171;
@@ -230,13 +245,13 @@ html {
   /* Sources harmonized to the seed; tone fitted to clear 4.6:1 on every surface. */
   --sui-success: #76daa1;
   --sui-success-rgb: 118, 218, 161;
-  --sui-warning: #ffb77f;
-  --sui-warning-rgb: 255, 183, 127;
-  --sui-on-warning: #4e2600;
+  --sui-warning: #f4bf2a;
+  --sui-warning-rgb: 244, 191, 42;
+  --sui-on-warning: #3f2e00;
   --sui-highlight: #72d6da;
   --sui-highlight-rgb: 114, 214, 218;
-  --sui-change: #d0bcff;
-  --sui-on-change: #3b0091;
+  --sui-change: #c1c1ff;
+  --sui-on-change: #190ca0;
 
   /* ---- Profit and loss, cash flow, and categories ---- */
   /* ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger. */
@@ -288,10 +303,10 @@ html {
   --chart-violation-band: rgba(255, 180, 171, 0.12);
   --chart-violation-band-border: rgba(255, 180, 171, 0.4);
   --chart-threshold: var(--sui-error);
-  --chart-warmup: rgba(148, 143, 153, 0.14);
-  --chart-warmup-border: rgba(148, 143, 153, 0.35);
-  --chart-shutdown: rgba(148, 143, 153, 0.14);
-  --chart-shutdown-border: rgba(148, 143, 153, 0.35);
+  --chart-warmup: rgba(140, 145, 152, 0.14);
+  --chart-warmup-border: rgba(140, 145, 152, 0.35);
+  --chart-shutdown: rgba(140, 145, 152, 0.14);
+  --chart-shutdown-border: rgba(140, 145, 152, 0.35);
   --chart-series-1: var(--sui-series-1);
   --chart-series-2: var(--sui-series-2);
   --chart-series-3: var(--sui-series-3);

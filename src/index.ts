@@ -460,7 +460,7 @@ export type { ThemeId, ThemeEntry } from "./themes/manifest";
 // that writes a theme file (a consumer's theme tuner) states LEGACY_TREATMENT.
 export {
   LEGACY_TREATMENT,
-  M3_TREATMENT,
+  m3Treatment,
   TREATMENT_TOKENS,
 } from "./themes/treatment";
 export type { Treatment, TreatmentToken } from "./themes/treatment";

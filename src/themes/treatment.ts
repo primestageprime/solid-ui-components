@@ -12,9 +12,11 @@
 //
 // `LEGACY_TREATMENT` is the value the hand-written themes declare (today's
 // look, unchanged), `HUD_TREATMENT` is the same look with square corners, and
-// `M3_TREATMENT` is what the M3 generator writes. Each is total over
+// `m3Treatment` is what the M3 generator writes. Each is total over
 // `TreatmentToken`, so a theme cannot leave one out.
 // ============================================
+
+import { type Shape, shapeTokens } from "./m3/shape";
 
 export const TREATMENT_TOKENS = [
   // How much of a box corner that a component sizes itself (in px) shows: 1
@@ -101,6 +103,27 @@ export const TREATMENT_TOKENS = [
   "--sui-panel-bg",
   "--sui-panel-radius",
   "--sui-panel-border-width",
+  // A card (Surface), a box inside a card or a row that is picked (an item), and
+  // what a picked one wears. A card: corner, line, fill, space inside. An item:
+  // corner, line, the glow of a picked one, the mark on its left edge. Picked:
+  // fill, line. A line keeps its width and only changes colour, so nothing
+  // moves. `initial` keeps each component's own value.
+  "--sui-card-radius",
+  "--sui-card-line",
+  "--sui-card-bg",
+  "--sui-card-pad",
+  "--sui-item-radius",
+  "--sui-item-line",
+  "--sui-item-glow",
+  "--sui-item-edge",
+  "--sui-selected-bg",
+  "--sui-selected-line",
+  // The corner of a field or a list control, of a badge, and of a small control
+  // (a frame, and a chip in it). `initial` keeps the component's own value.
+  "--sui-field-radius",
+  "--sui-badge-radius",
+  "--sui-small-frame-radius",
+  "--sui-small-chip-radius",
   // How much of a scope colour (an open tab's colour) a panel of that scope
   // mixes into its fill. 0% keeps the plain panel fill.
   "--sui-panel-scope-share",
@@ -157,6 +180,7 @@ export const TREATMENT_TOKENS = [
   // on hover), and the glow of its frame, header, checkboxes and money.
   // `initial` keeps the table's own value: HUD's cut corners and glow.
   "--sui-table-radius",
+  "--sui-table-line",
   "--sui-table-clip",
   "--sui-table-clip-top",
   "--sui-table-clip-bottom",
@@ -264,6 +288,20 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-panel-bg": "var(--sui-bg-secondary)",
   "--sui-panel-radius": "8px",
   "--sui-panel-border-width": "1px",
+  "--sui-card-radius": "initial",
+  "--sui-card-line": "initial",
+  "--sui-card-bg": "initial",
+  "--sui-card-pad": "initial",
+  "--sui-item-radius": "initial",
+  "--sui-item-line": "initial",
+  "--sui-item-glow": "initial",
+  "--sui-item-edge": "initial",
+  "--sui-selected-bg": "initial",
+  "--sui-selected-line": "initial",
+  "--sui-field-radius": "initial",
+  "--sui-badge-radius": "initial",
+  "--sui-small-frame-radius": "initial",
+  "--sui-small-chip-radius": "initial",
   "--sui-panel-scope-share": "0%",
   "--sui-tile-bg": "rgba(var(--sui-accent-rgb), 0.05)",
   "--sui-tile-radius": "6px",
@@ -292,6 +330,7 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-chart-focus-dash": "initial",
   "--sui-chart-context-dash": "initial",
   "--sui-table-radius": "initial",
+  "--sui-table-line": "initial",
   "--sui-table-clip": "initial",
   "--sui-table-clip-top": "initial",
   "--sui-table-clip-bottom": "initial",
@@ -338,7 +377,8 @@ export const HUD_TREATMENT: Treatment = {
  * over the page; its tray and its chart card a faint 7% over the container
  * fill (the Material 3 prototype's values, 2026-12-17).
  */
-export const M3_TREATMENT: Treatment = {
+export const m3Treatment = (shape: Shape): Treatment => ({
+  ...shapeTokens(shape),
   "--sui-corner-scale": "1",
   "--sui-cut-shape": "initial",
   "--sui-panel-cut": "initial",
@@ -366,9 +406,7 @@ export const M3_TREATMENT: Treatment = {
   "--sui-btn-bg": "transparent",
   "--sui-btn-border": "var(--sui-outline)",
   "--sui-btn-ink": "var(--sui-primary)",
-  "--sui-btn-radius": "var(--sui-radius-full)",
   "--sui-btn-weight": "600",
-  "--sui-nav-radius": "var(--sui-radius-full)",
   "--sui-nav-line": "0px",
   "--sui-nav-weight": "600",
   "--sui-nav-active-bg": "var(--sui-secondary-container)",
@@ -388,29 +426,27 @@ export const M3_TREATMENT: Treatment = {
   "--sui-segment-chip-bg": "var(--sui-bg-deep)",
   "--sui-segment-chip-outline": "var(--sui-border)",
   "--sui-segment-chip-seam": "none",
-  "--sui-segment-chip-frame-radius": "var(--sui-radius-md)",
-  "--sui-segment-chip-end-radius": "var(--sui-radius-sm)",
-  "--sui-segment-chip-radius": "var(--sui-radius-sm)",
   "--sui-panel-bg": "var(--sui-surface-container)",
-  "--sui-panel-radius": "var(--sui-radius-xl)",
-  "--sui-panel-border-width": "0px",
+  // The shape says whether the line shows; its width stays.
+  "--sui-panel-border-width": "1px",
+  "--sui-card-bg": "var(--sui-surface-container)",
+  "--sui-item-glow": "none",
+  "--sui-item-edge": "transparent",
+  "--sui-selected-bg": "var(--sui-secondary-container)",
+  "--sui-selected-line": "transparent",
   "--sui-panel-scope-share": "7%",
   "--sui-tile-bg": "var(--sui-surface-container-lowest)",
-  "--sui-tile-radius": "20px",
   "--sui-tile-border-width": "0px",
   "--sui-label-transform": "uppercase",
   "--sui-label-tracking": "0.06em",
   "--sui-display-weight": "800",
   "--sui-display-stretch": "112%",
-  "--sui-tab-radius": "var(--sui-radius-full)",
-  "--sui-tab-foot-radius": "var(--sui-radius-full)",
   "--sui-tab-height": "32px",
   "--sui-tab-border-width": "0px",
   "--sui-tab-line": "0px",
   "--sui-tab-dot-radius": "50%",
   "--sui-tab-scope-share": "18%",
   "--sui-tab-scope-ground": "var(--sui-surface)",
-  "--sui-tray-radius": "var(--sui-radius-xl)",
   "--sui-tray-scope-share": "7%",
   "--sui-tray-scope-ground": "var(--sui-surface-container)",
   "--sui-gauge-lit-alpha": "0.55",
@@ -421,12 +457,8 @@ export const M3_TREATMENT: Treatment = {
   "--sui-chart-focus-line": "2px",
   "--sui-chart-focus-dash": "none",
   "--sui-chart-context-dash": "3 2",
-  // Adlai, 2026-12-23: a filled block, round, with a thin line around it, under
-  // its header and between its rows. The outline and the header line are --sui-border.
-  "--sui-table-radius": "var(--sui-radius-lg)",
-  "--sui-table-clip": "inset(0 round var(--sui-radius-lg))",
-  "--sui-table-clip-top": "inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0)",
-  "--sui-table-clip-bottom": "inset(0 round 0 0 var(--sui-radius-lg) var(--sui-radius-lg))",
+  // A filled block with a line under its header and between its rows (Adlai,
+  // 2026-12-23). Its corner and the line around it follow from the shape.
   "--sui-table-ring": '""',
   "--sui-table-toolbar-foot": "1px",
   "--sui-table-control-radius": "var(--sui-radius-sm)",
@@ -440,4 +472,4 @@ export const M3_TREATMENT: Treatment = {
   "--sui-table-bar-danger-fill-hover":
     "linear-gradient(color-mix(in srgb, var(--sui-error) 12%, var(--sui-surface-container-lowest)) 0 0)",
   "--sui-table-glow": "none",
-};
+});
