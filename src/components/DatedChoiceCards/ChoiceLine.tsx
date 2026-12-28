@@ -70,7 +70,7 @@ const COVER = {
   "z-index": "-1",
   padding: "0",
   "border-width": "0",
-  "border-radius": corner(3),
+  "border-radius": `var(--sui-item-radius, ${corner(3)})`,
   "min-width": "0",
 } as const;
 const LineCover = createButton({

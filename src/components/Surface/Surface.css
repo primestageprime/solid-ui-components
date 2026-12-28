@@ -1,6 +1,6 @@
 .surface {
-  border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
-  background: var(--surface-bg, var(--sui-bg-secondary, #0d1a2a));
+  border: 1px solid var(--surface-border, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3)));
+  background: var(--surface-bg, var(--sui-card-bg, var(--sui-bg-secondary, #0d1a2a)));
 }
 
 .surface--padding-none {
@@ -9,24 +9,35 @@
 .surface--padding-sm {
   padding: 8px;
 }
+/* Every card keeps the same space inside, where the theme sets one. */
+.surface--padding-sm:is(.surface--panel, .surface--radius-md) {
+  padding: var(--sui-card-pad, 8px);
+}
 .surface--padding-md {
-  padding: var(--sui-dense-panel-pad, 16px);
+  padding: var(--sui-card-pad, var(--sui-dense-panel-pad, 16px));
 }
 
 .surface--radius-none {
   border-radius: 0;
 }
 .surface--radius-sm {
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 .surface--radius-md {
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-card-radius, calc(8px * var(--sui-corner-scale, 1)));
+}
+/* A box inside a card is an item of it: the item's corner and line, not a
+   second card's. */
+.surface :where(.surface--radius-md) {
+  border-color: var(--surface-border, var(--sui-item-line, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3))));
+  border-radius: var(--sui-item-radius, calc(8px * var(--sui-corner-scale, 1)));
 }
 
 /* A board panel: the theme's treatment (treatment.ts) in place of the radius
    scale. After the radius rules, so it wins on source order. */
 .surface--panel {
   border-width: var(--sui-panel-border-width);
+  border-color: var(--surface-border, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3)));
   border-radius: var(--sui-panel-radius);
   background: var(--surface-bg, var(--sui-panel-bg));
 }
@@ -62,9 +73,9 @@
 }
 
 .surface--active {
-  background: rgba(var(--sui-accent-rgb), 0.15);
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 15px rgba(var(--sui-accent-rgb), 0.3);
+  background: var(--sui-selected-bg, rgba(var(--sui-accent-rgb), 0.15));
+  border-color: var(--sui-selected-line, var(--sui-accent));
+  box-shadow: var(--sui-item-glow, 0 0 15px rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* Drop shadow for elevated/floating surfaces (popover/menu panels).

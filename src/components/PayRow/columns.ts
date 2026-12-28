@@ -13,7 +13,7 @@ const FRAME = {
   "min-height": "30px",
   padding: "2px 6px 2px 10px",
   "box-sizing": "border-box",
-  "border-radius": corner(12),
+  "border-radius": `var(--sui-item-radius, ${corner(12)})`,
   "min-width": "0",
 } as const;
 
@@ -101,7 +101,7 @@ export const LiftCopyBox = createBox({
     position: "fixed",
     "z-index": "1100",
     "pointer-events": "none",
-    "border-radius": corner(12),
+    "border-radius": `var(--sui-item-radius, ${corner(12)})`,
     background: "var(--sui-bg-primary)",
     "box-shadow": "0 8px 24px rgba(0, 0, 0, 0.35)",
   },

@@ -23,6 +23,7 @@ import {
   type DynamicScheme,
   Hct,
   SchemeMonochrome,
+  SchemeNeutral,
   SchemeTonalSpot,
   TonalPalette,
   argbFromHex,
@@ -115,6 +116,7 @@ const fitTone = (
 
 const SCHEMES = {
   tonalSpot: SchemeTonalSpot,
+  neutral: SchemeNeutral,
   monochrome: SchemeMonochrome,
 } as const;
 
