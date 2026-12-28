@@ -1,0 +1,1 @@
+- `InfoAlert`, `WarningAlert`, `SuccessAlert`, `DangerAlert`: a description longer than 6 lines scrolls inside the alert. It pushed the buttons of the alert and the page below it out of view.
