@@ -1,0 +1,1 @@
+- Material 3: a panel of an open tab (Surface `scope`, a bottom `TabTray`, a closed group's dial card) shows the tab's colour as a tint, with no outline. A `MetricCard` outside a card is drawn as a card.

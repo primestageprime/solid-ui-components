@@ -775,7 +775,7 @@ body {
 .sui-modal__close {
   background: none;
   border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-sm);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm));
   color: var(--sui-text-secondary);
   font-size: 18px;
 }
@@ -4442,9 +4442,10 @@ a.status-badge--link:hover {
 }
 
 /* A panel of a scope (an open tab): the scope's colour is its outline, and a
-   share of its fill. A theme with a 0% share keeps the plain panel fill. */
+   share of its fill. A theme with a 0% share keeps the plain panel fill, and one
+   whose cards have no line shows the scope by the fill alone. */
 .surface--panel.surface--scoped {
-  border-color: var(--surface-scope);
+  border-color: var(--sui-card-line, var(--surface-scope));
   background: color-mix(
     in srgb,
     var(--surface-scope) var(--sui-panel-scope-share),
@@ -22445,11 +22446,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
      by its `th`'s text-align only because the trigger shrink-wraps). */
   height: 100%;
   padding: 1rem;
-  /* The theme's tile treatment (treatment.ts). */
-  background: var(--sui-tile-bg);
+  /* The theme's tile treatment (treatment.ts). On the page, outside any card, it
+     is a card of its own where the theme draws one. */
+  background: var(--sui-card-bg, var(--sui-tile-bg));
   border: var(--sui-tile-border-width) solid var(--sui-border);
-  border-radius: var(--sui-tile-radius);
+  border-radius: var(--sui-card-radius, var(--sui-tile-radius));
   text-align: center;
+}
+:where(.surface, .sui-panel) .sui-metric-card {
+  background: var(--sui-tile-bg);
+  border-radius: var(--sui-tile-radius);
 }
 
 .sui-metric-card__label {

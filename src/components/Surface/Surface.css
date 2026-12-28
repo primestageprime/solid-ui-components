@@ -48,9 +48,10 @@
 }
 
 /* A panel of a scope (an open tab): the scope's colour is its outline, and a
-   share of its fill. A theme with a 0% share keeps the plain panel fill. */
+   share of its fill. A theme with a 0% share keeps the plain panel fill, and one
+   whose cards have no line shows the scope by the fill alone. */
 .surface--panel.surface--scoped {
-  border-color: var(--surface-scope);
+  border-color: var(--sui-card-line, var(--surface-scope));
   background: color-mix(
     in srgb,
     var(--surface-scope) var(--sui-panel-scope-share),

@@ -771,7 +771,7 @@ body {
 .sui-modal__close {
   background: none;
   border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-sm);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm));
   color: var(--sui-text-secondary);
   font-size: 18px;
 }
