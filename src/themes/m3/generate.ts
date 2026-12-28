@@ -22,6 +22,7 @@ import {
   Contrast,
   type DynamicScheme,
   Hct,
+  SchemeFidelity,
   SchemeMonochrome,
   SchemeNeutral,
   SchemeTonalSpot,
@@ -117,6 +118,7 @@ const fitTone = (
 const SCHEMES = {
   tonalSpot: SchemeTonalSpot,
   neutral: SchemeNeutral,
+  fidelity: SchemeFidelity,
   monochrome: SchemeMonochrome,
 } as const;
 
