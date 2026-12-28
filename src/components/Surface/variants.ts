@@ -35,7 +35,7 @@ export const NeutralFillCardSurface = createSurface({
   radius: "md",
   direction: "column",
   gap: "xs",
-  borderColor: "var(--sui-border)",
+  borderColor: "var(--sui-card-line, var(--sui-border))",
   style: { height: "100%" },
 });
 

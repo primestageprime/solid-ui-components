@@ -8,8 +8,8 @@
   min-width: 0;
   min-height: 0;
   box-sizing: border-box;
-  padding: var(--sui-space-2);
-  border: var(--sui-panel-border-width) solid var(--sui-border);
+  padding: var(--sui-card-pad, var(--sui-space-2));
+  border: var(--sui-panel-border-width) solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-panel-radius);
   background: var(--sui-panel-bg);
 }

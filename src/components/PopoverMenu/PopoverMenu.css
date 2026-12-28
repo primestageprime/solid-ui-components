@@ -259,5 +259,5 @@
   height: var(--sui-small-control-height, 28px);
   padding-block: 0;
   font-size: 12px;
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-small-frame-radius, var(--sui-radius-md, 8px));
 }
