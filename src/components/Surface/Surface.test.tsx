@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
 import { Surface, createSurface } from "./Surface";
 import {
+  FillCardSurface,
   CompactCard,
   CardSurface,
   ContentSurface,
@@ -117,5 +118,12 @@ describe("Surface shadow", () => {
     const { container } = render(() => <Surface edgeColor="red">x</Surface>);
     const el = container.firstElementChild as HTMLElement;
     expect(el.style.borderLeft).toBe("4px solid red");
+  });
+
+  it("a filled card carries a scope's colour, as a panel does", () => {
+    const { container } = render(() => <FillCardSurface scope="red">x</FillCardSurface>);
+    const el = container.firstElementChild as HTMLElement;
+    expect(el.classList.contains("surface--scoped")).toBe(true);
+    expect(el.style.getPropertyValue("--surface-scope")).toBe("red");
   });
 });

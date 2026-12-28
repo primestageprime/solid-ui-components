@@ -1,0 +1,1 @@
+- `Surface` and its card variants (`FillCardSurface`) show a `scope` as a panel does: the outline in the scope's colour, and a tint in a theme that tints a scope.

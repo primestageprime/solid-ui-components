@@ -4439,6 +4439,16 @@ a.status-badge--link:hover {
   background: var(--surface-bg, var(--sui-panel-bg));
 }
 
+/* A card of a scope: as a panel of it (below), over the card's own fill. */
+.surface--scoped {
+  border-color: var(--sui-card-line, var(--surface-scope));
+  background: color-mix(
+    in srgb,
+    var(--surface-scope) var(--sui-panel-scope-share),
+    var(--sui-card-bg, var(--sui-bg-secondary, #0d1a2a))
+  );
+}
+
 /* A panel of a scope (an open tab): the scope's colour is its outline, and a
    share of its fill. A theme with a 0% share keeps the plain panel fill, and one
    whose cards have no line shows the scope by the fill alone. */
