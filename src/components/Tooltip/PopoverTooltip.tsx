@@ -46,13 +46,17 @@ import {
 import "./PopoverTooltip.css";
 import { pipe, filter, join } from "../../fn";
 import { TOOLTIP_ARROW_STYLE } from "./arrowStyle";
+import { WhenFilled } from "../../internal/WhenFilled";
 
 /** Content accepted by `PopoverTooltip.content` — a primitive, JSX, or an accessor of either. */
 export type PopoverTooltipContent = string | JSX.Element;
 
 export interface PopoverTooltipProps
   extends Omit<PopoverRootProps, "children" | "open" | "onOpenChange"> {
-  /** Rendered inside the floating popover body. May be a value or an accessor. */
+  /**
+   * Rendered inside the floating popover body. May be a value or an accessor.
+   * With nothing in it (`undefined`, `null`, `false`, `""`) no popover shows.
+   */
   content: PopoverTooltipContent | Accessor<PopoverTooltipContent>;
   /** Element(s) that hover/focus/tap activates the popover. */
   children: JSX.Element;
@@ -75,13 +79,6 @@ export interface PopoverTooltipProps
 }
 
 const DEFAULT_CLOSE_DELAY = 100;
-
-const resolveContent = (
-  content: PopoverTooltipContent | Accessor<PopoverTooltipContent>,
-): PopoverTooltipContent =>
-  typeof content === "function"
-    ? (content as Accessor<PopoverTooltipContent>)()
-    : content;
 
 export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
   const withDefaults = mergeProps({ closeDelay: DEFAULT_CLOSE_DELAY }, props);
@@ -185,18 +182,22 @@ export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
         {local.children}
       </KobaltePopover.Trigger>
       <KobaltePopover.Portal>
-        <KobaltePopover.Content
-          class={pipe(
-            ["sui-popover-tooltip__content", local.contentClass],
-            filter(Boolean),
-            join(" "),
+        <WhenFilled content={local.content}>
+          {(content) => (
+            <KobaltePopover.Content
+              class={pipe(
+                ["sui-popover-tooltip__content", local.contentClass],
+                filter(Boolean),
+                join(" "),
+              )}
+              onPointerEnter={onContentPointerEnter}
+              onPointerLeave={onContentPointerLeave}
+            >
+              <KobaltePopover.Arrow class="sui-popover-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
+              {content()}
+            </KobaltePopover.Content>
           )}
-          onPointerEnter={onContentPointerEnter}
-          onPointerLeave={onContentPointerLeave}
-        >
-          <KobaltePopover.Arrow class="sui-popover-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
-          {resolveContent(local.content)}
-        </KobaltePopover.Content>
+        </WhenFilled>
       </KobaltePopover.Portal>
     </KobaltePopover>
   );
