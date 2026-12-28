@@ -27,6 +27,15 @@
   ));
 }
 
+/* A table inside a card is an item of it. In a theme that sets no item corner,
+   each of these is invalid, so the table keeps its own. */
+:is(.surface, .sui-panel) :is(.hud-table, .hud-table-quickfilter) {
+  --sui-table-radius: var(--sui-item-radius);
+  --sui-table-clip: inset(0 round var(--sui-item-radius));
+  --sui-table-clip-top: inset(0 round var(--sui-item-radius) var(--sui-item-radius) 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-item-radius) var(--sui-item-radius));
+}
+
 /* A round outline, over the cells: their square fills would cover its curve. A
    theme that cuts the corner draws none. */
 .hud-table::after {

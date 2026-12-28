@@ -50,6 +50,7 @@ export const shapeTokens = (shape: Shape) => {
     "--sui-card-line": EDGE[shape.edge],
     "--sui-item-line": EDGE[shape.edge],
     "--sui-table-line": EDGE[shape.tableEdge],
+    "--sui-overlay-line": EDGE[shape.edge],
     "--sui-card-radius": card,
     "--sui-card-pad": px(shape.space),
     "--sui-panel-radius": card,
@@ -68,8 +69,23 @@ export const shapeTokens = (shape: Shape) => {
     "--sui-badge-radius": frame,
     "--sui-small-frame-radius": frame,
     "--sui-small-chip-radius": chip,
+    "--sui-segment-radius": frame,
+    "--sui-segment-end-corner": chip,
+    "--sui-segment-corner": chip,
     "--sui-segment-chip-frame-radius": frame,
     "--sui-segment-chip-end-radius": chip,
     "--sui-segment-chip-radius": chip,
   } as const satisfies Partial<Treatment>;
 };
+
+/** The corner scale (`--sui-radius-*`) of a shape. A component that reads a step
+ *  of the scale follows the shape too: `sm` is an item, `md` and up a card. */
+export const radiusScale = (shape: Shape) =>
+  ({
+    "--sui-radius-xs": px(Math.min(4, shape.corner)),
+    "--sui-radius-sm": px(nestedCorner(shape)),
+    "--sui-radius-md": px(shape.corner),
+    "--sui-radius-lg": px(shape.corner),
+    "--sui-radius-xl": px(shape.corner),
+    "--sui-radius-full": "9999px",
+  }) as const;

@@ -36,11 +36,11 @@ import {
 import { every, filter, find, flatMap, join, map, pipe } from "../../fn";
 import {
   M3_ROLE_KEYS,
-  M3_SHAPE,
   type M3RoleKey,
   dynamicColorOf,
   roleToken,
 } from "./roles";
+import { radiusScale } from "./shape";
 import type { Hex, M3ThemeSpec } from "./specs";
 import { m3Treatment } from "../treatment";
 
@@ -283,7 +283,7 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
     },
     {
       title: "M3 shape scale",
-      decls: map(([n, v]) => decl(n, v), Object.entries(M3_SHAPE)),
+      decls: map(([n, v]) => decl(n, v), Object.entries(radiusScale(spec.shape))),
     },
     {
       title: "Treatment: how surfaces are drawn",

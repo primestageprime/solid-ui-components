@@ -210,8 +210,8 @@ body {
 
 /* ---- Panel ---- */
 .sui-panel {
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, var(--sui-bg-secondary));
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-radius-lg);
 }
 
@@ -245,47 +245,47 @@ body {
 }
 
 .sui-panel--corners-bracket::before {
-  border-top: 1px solid var(--sui-border-bright);
-  border-left: 1px solid var(--sui-border-bright);
+  border-top: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-left: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-top-left-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket::after {
-  border-top: 1px solid var(--sui-border-bright);
-  border-right: 1px solid var(--sui-border-bright);
+  border-top: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-right: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-top-right-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket .sui-panel__corner-bl {
-  border-bottom: 1px solid var(--sui-border-bright);
-  border-left: 1px solid var(--sui-border-bright);
+  border-bottom: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-left: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-bottom-left-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket .sui-panel__corner-br {
-  border-bottom: 1px solid var(--sui-border-bright);
-  border-right: 1px solid var(--sui-border-bright);
+  border-bottom: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-right: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-bottom-right-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--glow-subtle {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--sui-panel-glow, 0 1px 3px rgba(0, 0, 0, 0.2));
 }
 
 .sui-panel--glow-medium {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--sui-panel-glow, 0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
 .sui-panel--glow-strong {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--sui-panel-glow, 0 4px 16px rgba(0, 0, 0, 0.3));
 }
 
 .sui-panel--edge-accents::before {
-  background: var(--sui-border-bright);
+  background: var(--sui-card-line, var(--sui-border-bright));
 }
 
 .sui-panel--primary {
-  border-color: var(--sui-accent);
+  border-color: var(--sui-card-line, var(--sui-accent));
 }
 .sui-panel--danger {
   border-color: var(--sui-danger);
@@ -730,7 +730,7 @@ body {
 
 .sui-modal {
   background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright));
   border-radius: var(--sui-radius-lg);
   animation: sui-modal-scale-in 0.3s ease;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -876,16 +876,16 @@ body {
 
 .sui-tabs--pill {
   background: var(--sui-bg-secondary);
-  border-radius: var(--sui-radius-md);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md));
 }
 
 .sui-tabs--pill .sui-tab {
-  border-radius: var(--sui-radius-sm);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm));
 }
 
 .sui-tabs--pill .sui-tab--active {
   background: var(--sui-accent);
-  color: #ffffff;
+  color: var(--sui-on-primary, #ffffff);
 }
 
 .sui-tab__status {
@@ -2413,7 +2413,7 @@ input:disabled
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-badge-radius, calc(4px * var(--sui-corner-scale, 1)));
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -3056,8 +3056,8 @@ a.status-badge--link:hover {
    non-geometry chrome (bg/border/clip-path corners) remains here. */
 .hud-table {
   position: relative;
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, var(--sui-bg-secondary));
+  border: 1px solid var(--sui-table-line, var(--sui-border));
   border-radius: var(--sui-table-radius, 0);
   /* The corner is a treatment (themes/treatment.ts): cut at the top left and
      bottom right, or round. A round one is a clip-path too: `overflow` would
@@ -3072,6 +3072,15 @@ a.status-badge--link:hover {
   ));
 }
 
+/* A table inside a card is an item of it. In a theme that sets no item corner,
+   each of these is invalid, so the table keeps its own. */
+:is(.surface, .sui-panel) :is(.hud-table, .hud-table-quickfilter) {
+  --sui-table-radius: var(--sui-item-radius);
+  --sui-table-clip: inset(0 round var(--sui-item-radius));
+  --sui-table-clip-top: inset(0 round var(--sui-item-radius) var(--sui-item-radius) 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-item-radius) var(--sui-item-radius));
+}
+
 /* A round outline, over the cells: their square fills would cover its curve. A
    theme that cuts the corner draws none. */
 .hud-table::after {
@@ -3079,7 +3088,7 @@ a.status-badge--link:hover {
   position: absolute;
   inset: -1px;
   z-index: 11;
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-table-line, var(--sui-border));
   border-radius: inherit;
   pointer-events: none;
 }
@@ -3265,7 +3274,7 @@ a.status-badge--link:hover {
 
 /* Body */
 .hud-table__body {
-  background-color: var(--sui-bg-secondary);
+  background-color: var(--sui-card-bg, var(--sui-bg-secondary));
 }
 
 .hud-table__row {
@@ -4383,8 +4392,8 @@ a.status-badge--link:hover {
   }
 }
 .surface {
-  border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
-  background: var(--surface-bg, var(--sui-bg-secondary, #0d1a2a));
+  border: 1px solid var(--surface-border, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3)));
+  background: var(--surface-bg, var(--sui-card-bg, var(--sui-bg-secondary, #0d1a2a)));
 }
 
 .surface--padding-none {
@@ -4393,24 +4402,40 @@ a.status-badge--link:hover {
 .surface--padding-sm {
   padding: 8px;
 }
+/* Every card keeps the same space inside, where the theme sets one. */
+.surface--padding-sm:is(.surface--panel, .surface--radius-md) {
+  padding: var(--sui-card-pad, 8px);
+}
 .surface--padding-md {
-  padding: var(--sui-dense-panel-pad, 16px);
+  padding: var(--sui-card-pad, var(--sui-dense-panel-pad, 16px));
 }
 
 .surface--radius-none {
   border-radius: 0;
 }
 .surface--radius-sm {
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-card-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 .surface--radius-md {
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-card-radius, calc(8px * var(--sui-corner-scale, 1)));
+}
+/* A box inside a card is an item of it: the item's corner and line, not a
+   second card's. */
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-sm, .surface--radius-md) {
+  border-color: var(--surface-border, var(--sui-item-line, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3))));
+}
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-sm) {
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
+}
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-md) {
+  border-radius: var(--sui-item-radius, calc(8px * var(--sui-corner-scale, 1)));
 }
 
 /* A board panel: the theme's treatment (treatment.ts) in place of the radius
    scale. After the radius rules, so it wins on source order. */
 .surface--panel {
   border-width: var(--sui-panel-border-width);
+  border-color: var(--surface-border, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3)));
   border-radius: var(--sui-panel-radius);
   background: var(--surface-bg, var(--sui-panel-bg));
 }
@@ -4446,9 +4471,9 @@ a.status-badge--link:hover {
 }
 
 .surface--active {
-  background: rgba(var(--sui-accent-rgb), 0.15);
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 15px rgba(var(--sui-accent-rgb), 0.3);
+  background: var(--sui-selected-bg, rgba(var(--sui-accent-rgb), 0.15));
+  border-color: var(--sui-selected-line, var(--sui-accent));
+  box-shadow: var(--sui-item-glow, 0 0 15px rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* Drop shadow for elevated/floating surfaces (popover/menu panels).
@@ -4473,16 +4498,17 @@ a.status-badge--link:hover {
    right and 5px up, with the same corner radius. The edge behind is a role
    card's own border colour (`--surface-border`'s default), so it reads as
    clearly as a role card does; the front border is brighter. An open group
-   shows no edge behind it. A change mark's border (below) replaces the bright front
+   shows no edge behind it. A theme whose cards have no line draws neither: the
+   card behind is a deeper fill (`--sui-stack-bg`). A change mark's border (below) replaces the bright front
    border; the edge behind stays. */
 .surface:has(> .row > [data-group-column]) {
-  border-color: rgba(var(--sui-accent-rgb), 0.7);
+  border-color: var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.7));
 }
 
 .surface:has(> .row > [data-group-column="closed"]) {
   box-shadow:
-    5px -5px 0 -1px var(--surface-bg, var(--sui-bg-secondary)),
-    5px -5px 0 0 rgba(var(--sui-accent-rgb), 0.3);
+    5px -5px 0 -1px var(--sui-stack-bg, var(--surface-bg, var(--sui-bg-secondary))),
+    5px -5px 0 0 var(--sui-stack-bg, rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* ── Change marks (the payroll change marks, owner 2026-12-03) ──────────────
@@ -4569,7 +4595,7 @@ a.status-badge--link:hover {
   padding: 8px 16px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family);
   font-size: 13px;
@@ -4598,7 +4624,7 @@ a.status-badge--link:hover {
 .sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
   background: var(--sui-bg-elevated);
   border-color: var(--sui-border);
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
 }
 
 .sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
@@ -4641,7 +4667,7 @@ a.status-badge--link:hover {
   min-height: 36px;
   padding: 6px 10px;
   border: 1px dashed var(--sui-border-strong, var(--sui-text-muted));
-  border-radius: calc(12px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(12px * var(--sui-corner-scale, 1)));
   color: var(--sui-text-muted);
   white-space: normal;
 }
@@ -4695,10 +4721,10 @@ a.status-badge--link:hover {
   /* The menu covers the page, so nothing may show through it. A theme may make
      --sui-bg-secondary partly transparent (HUD does), so it is painted over
      the solid page color. A solid --sui-bg-secondary looks the same as before. */
-  background:
+  background: var(--sui-overlay-bg,
     linear-gradient(var(--sui-bg-secondary), var(--sui-bg-secondary)),
-    var(--sui-bg-primary);
-  border: 1px solid var(--sui-border);
+    var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 4px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
@@ -4812,7 +4838,7 @@ a.status-badge--link:hover {
   height: var(--sui-small-control-height, 28px);
   padding-block: 0;
   font-size: 12px;
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-small-frame-radius, var(--sui-radius-md, 8px));
 }
 .sui-sticky-group-header {
   position: sticky;
@@ -4970,8 +4996,8 @@ a.status-badge--link:hover {
   min-width: 0;
   min-height: 0;
   box-sizing: border-box;
-  padding: var(--sui-space-2);
-  border: var(--sui-panel-border-width) solid var(--sui-border);
+  padding: var(--sui-card-pad, var(--sui-space-2));
+  border: var(--sui-panel-border-width) solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-panel-radius);
   background: var(--sui-panel-bg);
 }
@@ -5605,9 +5631,9 @@ a.status-badge--link:hover {
    ============================================ */
 .sui-action-row {
   padding: 6px 10px;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
-  border: 1px solid var(--sui-border);
-  background: transparent;
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
+  border: 1px solid var(--sui-item-line, var(--sui-border));
+  background: var(--sui-item-bg, transparent);
   color: var(--sui-text-primary);
   font-size: 12px;
 }
@@ -5636,7 +5662,7 @@ a.status-badge--link:hover {
 .sui-action-row__btn {
   font-size: 10px;
   padding: 2px 8px;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(4px * var(--sui-corner-scale, 1)));
   border: 1px solid var(--sui-border);
   background: transparent;
   color: var(--sui-text-primary);
@@ -5911,12 +5937,17 @@ a.status-badge--link:hover {
   padding: 12px;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, system-ui, sans-serif);
   font-size: 0.875rem;
   transition: border-color 0.15s ease;
   box-sizing: border-box;
+}
+
+/* More than one line of text is a box, not a control. */
+.themed-textarea {
+  border-radius: var(--sui-item-radius, var(--sui-radius-sm, 6px));
 }
 
 .themed-input {
@@ -6323,15 +6354,15 @@ a.status-badge--link:hover {
    inside it, so the selected fill never touches the border. Centred in its
    row, where the other sizes sit at the start. */
 .sui-segmented.sui-segmented--sm {
-  --sui-segmented-radius-outer: calc(4px * var(--sui-corner-scale, 1));
-  --sui-segmented-radius-inner: calc(4px * var(--sui-corner-scale, 1));
+  --sui-segmented-radius-outer: var(--sui-small-chip-radius, calc(4px * var(--sui-corner-scale, 1)));
+  --sui-segmented-radius-inner: var(--sui-small-chip-radius, calc(4px * var(--sui-corner-scale, 1)));
   align-self: center;
   box-sizing: border-box;
   height: 28px;
   padding: var(--sui-segment-inset, 2px);
   gap: var(--sui-segment-inset, 2px);
   border-color: var(--sui-segment-chip-outline, var(--sui-border));
-  border-radius: calc(6px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-small-frame-radius, calc(6px * var(--sui-corner-scale, 1)));
   background: var(--sui-segment-chip-bg, var(--sui-bg-elevated));
 }
 .sui-segmented--sm .sui-segmented__seg {
@@ -6480,7 +6511,10 @@ a.status-badge--link:hover {
    the placeholder's captured (border-box) height yields the SAME footprint. */
 .sui-sortable-list .sui-sortable-list__row {
   box-sizing: border-box;
-  border-color: var(--sui-border);
+  border-color: var(--sui-item-line, var(--sui-border));
+  /* A row is an item, so Surface gives it an item's corner. Unset in a theme that
+     sets no item corner. */
+  --sui-card-radius: var(--sui-item-radius);
   color: var(--sui-text-primary);
   cursor: grab;
   user-select: none;
@@ -6608,8 +6642,8 @@ a.status-badge--link:hover {
   min-width: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border-bright, var(--sui-border));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, var(--sui-border)));
   border-radius: var(--sui-radius-sm, 4px);
   padding: 2px;
 }
@@ -7167,8 +7201,8 @@ a.status-badge--link:hover {
   overflow: visible;
 }
 /* ============================================
-   ActionPill — two buttons in one pill outline. Colours only on hover, focus
-   and active, so its size never changes.
+   ActionPill — two buttons in one pill outline. Colours only on hover, focus,
+   active and mark, so its size never changes.
    ============================================ */
 
 .sui-action-pill {
@@ -7188,6 +7222,14 @@ a.status-badge--link:hover {
 .sui-action-pill--active {
   border-color: var(--sui-accent);
   background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+.sui-action-pill--leaves {
+  outline: 2px solid var(--sui-danger);
+}
+
+.sui-action-pill--stays {
+  opacity: 0.4;
 }
 
 .sui-action-pill__press,
@@ -7814,7 +7856,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   width: 100%;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   transition: border-color 0.15s ease;
   box-sizing: border-box;
 }
@@ -8128,8 +8170,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   flex-direction: column;
   width: 100%;
   background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md);
+  border: 1px solid var(--sui-card-line, var(--sui-border));
+  /* The plot runs to its edges, so a card's large corner would cut its labels. */
+  border-radius: var(--sui-item-radius, var(--sui-radius-md));
   overflow: hidden;
 }
 
@@ -8864,8 +8907,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    overridden by these class rules). Padding (8px 10px) and radius (md) sit off
    Surface's scale and are supplied inline at the composition site. */
 .sui-status-card {
-  --surface-bg: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
-  --surface-border: var(--sui-border);
+  --surface-bg: var(--sui-item-bg, var(--sui-bg-secondary, rgba(0, 20, 30, 0.4)));
+  --surface-border: var(--sui-item-line, var(--sui-border));
   position: relative;
   color: var(--sui-text-primary);
 }
@@ -8879,8 +8922,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-status-card--active {
-  --surface-border: var(--sui-accent, #00d4ff);
-  --surface-bg: color-mix(in srgb, var(--sui-accent, #00d4ff) 12%, transparent);
+  --surface-border: var(--sui-selected-line, var(--sui-accent, #00d4ff));
+  --surface-bg: var(--sui-selected-bg, color-mix(in srgb, var(--sui-accent, #00d4ff) 12%, transparent));
 }
 
 /* Row 1 — name + status. The baseline/space-between arrangement is composed
@@ -8971,8 +9014,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   overflow-y: auto;
   padding: 10px 12px;
   border-radius: var(--sui-radius-md, 6px);
-  border: 1px solid var(--sui-border);
-  background: var(--sui-bg-elevated, #1e2a3e);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated, #1e2a3e));
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 
@@ -9056,6 +9099,35 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-placeholder--lg {
   min-height: 200px;
+}
+/* ============================================
+   ClampedText — Atomic Primitive (Depth 1). Body text that is `min` lines
+   tall when short, grows with its content up to `max` lines, then scrolls
+   inside. The counts arrive as --sui-clamped-min / --sui-clamped-max and are
+   multiplied by `1lh` (one line of the block's own line-height), so the box is
+   exactly N lines at any type size. The em-based declarations are the fallback for a
+   browser without the `lh` unit (the @supports block below upgrades them):
+   same 1.5 line height, so it still clamps, just against the em box.
+   Type matches Text's `body` variant (0.875rem, secondary colour).
+   ============================================ */
+
+.sui-clamped-text {
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sui-text-secondary);
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  min-height: calc(var(--sui-clamped-min, 1) * 1.5em);
+  max-height: calc(var(--sui-clamped-max, 6) * 1.5em);
+}
+
+@supports (min-height: 1lh) {
+  .sui-clamped-text {
+    min-height: calc(var(--sui-clamped-min, 1) * 1lh);
+    max-height: calc(var(--sui-clamped-max, 6) * 1lh);
+  }
 }
 /* A mark keeps its size beside a long name in a row. */
 .sui-category-mark {
@@ -9797,7 +9869,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: var(--sui-space-0-5, 2px);
   gap: var(--sui-space-0-5, 2px);
   border: 1px solid var(--sui-border, #334155);
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 8px));
   background: var(--sui-bg-deep, #0d0d1a);
   width: fit-content;
 }
@@ -9813,7 +9885,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   line-height: 1;
   cursor: pointer;
   border: 1px solid transparent;
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   background: transparent;
   color: var(--sui-text-secondary, #94a3b8);
   transition:
@@ -9851,7 +9923,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: var(--sui-space-0-5, 2px);
   gap: var(--sui-space-0-5, 2px);
   border: 1px solid var(--sui-border, #334155);
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 8px));
   background: var(--sui-bg-deep, #0d0d1a);
   width: fit-content;
   user-select: none;
@@ -9878,7 +9950,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   line-height: 1;
   cursor: pointer;
   border: 1px solid transparent;
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   background: transparent;
   color: var(--sui-text-secondary, #94a3b8);
   transition:
@@ -10056,7 +10128,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   line-height: 1;
   padding: var(--sui-space-2, 8px) var(--sui-space-3, 12px);
   border: 1px solid var(--sui-border, #334155);
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   background: var(--sui-bg-elevated, #1e2a3e);
   color: var(--sui-text-primary, #f1f5f9);
   transition:
@@ -11753,9 +11825,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   min-width: 180px;
   max-height: 60vh;
   overflow-y: auto;
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   padding: 4px 0;
   display: flex;
@@ -13221,7 +13293,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   gap: 6px;
   padding: 2px 8px;
   border: 1px solid var(--sui-border);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-badge-radius, calc(4px * var(--sui-corner-scale, 1)));
   background: transparent;
   color: var(--sui-text-muted);
   font-size: 12px;
@@ -13279,7 +13351,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   display: flex;
   flex-direction: column;
   flex: none; /* height is set inline from the water-fill allocation */
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, transparent);
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   /* A dense theme sets `1px 0` (top/bottom only, flush sides). */
   border-width: var(--sui-dense-bucket-border, 1px);
   border-radius: var(--sui-dense-item-radius, var(--sui-radius-md, 4px));
@@ -14489,7 +14562,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-readout__chip {
   position: absolute;
   white-space: nowrap;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-badge-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 .sui-readout__label {
   padding: 0 5px;
@@ -14554,9 +14627,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 1100;
   box-sizing: border-box;
   padding: 8px 12px;
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 8px);
-  background: var(--sui-bg-elevated);
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated));
   color: var(--sui-text-primary);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
   font-family: var(--sui-font-family, inherit);
@@ -14680,7 +14753,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-size: 12px;
   /* keep the dense 4px corners (the primitive's var(--sui-radius-sm) is 0 in
      the HUD theme); drop the form field's 80ch readability cap. */
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(4px * var(--sui-corner-scale, 1)));
   max-width: none;
 }
 
@@ -15097,7 +15170,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 0 12px;
   background: var(--sui-here-control-bg, var(--sui-page-control-bg));
   border: 1px solid var(--sui-here-control-border, var(--sui-page-control-border));
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
   font-size: var(--sui-control-font-size, 0.875rem);
@@ -15694,6 +15767,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   gap: 2px 8px;
   padding: 6px 10px;
   border-left: 3px solid transparent;
+  border-radius: var(--sui-item-radius, 0);
   cursor: pointer;
   transition: background 0.12s ease, border-left-color 0.12s ease, opacity 0.12s ease;
 }
@@ -15703,8 +15777,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-entity-card--selected {
-  border-left-color: var(--sui-accent);
-  background: rgba(var(--sui-accent-rgb), 0.08);
+  border-left-color: var(--sui-item-edge, var(--sui-accent));
+  background: var(--sui-selected-bg, rgba(var(--sui-accent-rgb), 0.08));
 }
 
 /* Others are chosen and this one isn't. Under a load it takes, it shows in full. */
@@ -15824,7 +15898,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   min-width: 0;
   overflow: hidden;
   background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 8px);
   color: inherit;
 }
@@ -16130,7 +16204,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 0 8px;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   color: var(--sui-text-primary);
   transition: border-color 0.15s ease;
 }
@@ -16189,35 +16263,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-search-field__clear:hover,
 .sui-search-field__clear:focus-visible {
   color: var(--sui-text-primary);
-}
-/* ============================================
-   ClampedText — Atomic Primitive (Depth 1). Body text that is `min` lines
-   tall when short, grows with its content up to `max` lines, then scrolls
-   inside. The counts arrive as --sui-clamped-min / --sui-clamped-max and are
-   multiplied by `1lh` (one line of the block's own line-height), so the box is
-   exactly N lines at any type size. The em-based declarations are the fallback for a
-   browser without the `lh` unit (the @supports block below upgrades them):
-   same 1.5 line height, so it still clamps, just against the em box.
-   Type matches Text's `body` variant (0.875rem, secondary colour).
-   ============================================ */
-
-.sui-clamped-text {
-  box-sizing: border-box;
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--sui-text-secondary);
-  overflow-wrap: anywhere;
-  overflow-y: auto;
-  min-height: calc(var(--sui-clamped-min, 1) * 1.5em);
-  max-height: calc(var(--sui-clamped-max, 6) * 1.5em);
-}
-
-@supports (min-height: 1lh) {
-  .sui-clamped-text {
-    min-height: calc(var(--sui-clamped-min, 1) * 1lh);
-    max-height: calc(var(--sui-clamped-max, 6) * 1lh);
-  }
 }
 /* ============================================
    CodeBlock Component — Structural
@@ -16290,7 +16335,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--sui-dense-item-radius, 4px);
+  border-radius: var(--sui-item-radius, var(--sui-dense-item-radius, 4px));
   border: 1px solid var(--sui-border);
   background: transparent;
   color: var(--sui-text-muted);
@@ -16390,7 +16435,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: 32px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;
@@ -16402,6 +16447,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-combobox__control--multi {
+  /* It holds rows of chips, so it is a box and not a pill. */
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
@@ -16445,7 +16492,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 4px;
   color: var(--sui-text-secondary);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   transition:
     color 120ms ease,
     background 120ms ease;
@@ -16482,7 +16529,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 6px;
   background: var(--sui-bg-secondary, rgba(13, 26, 42, 0.8));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
 }
 
 /* Spread arrangement composed from SpreadRow (gap 8=sm); only the type styling
@@ -16508,7 +16555,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-combobox__chips-clear:hover {
@@ -16526,7 +16573,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 2px 4px 2px 8px;
   background: rgba(var(--sui-accent-rgb, 0, 212, 255), 0.12);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-badge-radius, var(--sui-radius-sm, 0));
   font-size: 12px;
   color: var(--sui-text-primary);
   max-width: 100%;
@@ -16560,7 +16607,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 2px;
   color: var(--sui-text-secondary);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-combobox__chip-remove:hover {
@@ -16580,9 +16627,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 1100;
   min-width: var(--kb-combobox-anchor-width, 200px);
   max-width: min(calc(100vw - 32px), 480px);
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);
@@ -16895,7 +16942,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   border: 1px solid var(--sui-border);
   /* The same corners as a button and an outlined PopoverMenu trigger, so a
      combo and a drop-down menu side by side match. */
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
   font-weight: 500;
@@ -16923,8 +16970,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-dropdown__menu {
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright));
   border-radius: var(--sui-radius-md, 4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
@@ -16932,7 +16979,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-dropdown__item {
   background: transparent;
   color: var(--sui-text-primary);
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-item-radius, var(--sui-radius-md, 4px));
 }
 
 .sui-dropdown__item:hover {
@@ -16982,7 +17029,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   box-sizing: border-box;
   height: var(--sui-small-control-height, 28px);
   padding: 0 12px;
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 8px));
 }
 
 /* A slot trigger (a combo) has no padding of its own: the slot's button pads
@@ -17032,7 +17079,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 [data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger {
   box-sizing: border-box;
   height: 44px;
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(8px * var(--sui-corner-scale, 1)));
 }
 
 /* ============================================
@@ -17811,7 +17858,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 6px 12px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, system-ui, sans-serif);
   font-size: 13px;
@@ -17838,9 +17885,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 50;
   min-width: 280px;
   padding: 12px;
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);
@@ -17864,7 +17911,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 4px 10px;
   background: transparent;
   border: 1px solid var(--sui-accent);
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 4px));
   color: var(--sui-accent);
   font-family: inherit;
   font-size: 11px;
@@ -18048,7 +18095,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-drp__time-input {
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: var(--sui-text-primary);
   padding: 4px 8px;
   font-size: 12px;
@@ -18129,7 +18176,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: var(--sui-control-height, 43px);
   padding: 4px 10px;
   border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   background: transparent;
   color: var(--sui-text-primary);
   font: inherit;
@@ -18165,9 +18212,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 1100;
   max-width: calc(100vw - 32px);
   padding: 8px;
-  border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
-  background: var(--sui-bg-secondary, hsl(214, 55%, 20%));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border, hsl(240 5% 84%)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 6px));
+  background: var(--sui-overlay-bg, var(--sui-bg-secondary, hsl(214, 55%, 20%)));
   color: var(--sui-text-primary, white);
   box-shadow:
     0 10px 15px -3px rgb(0 0 0 / 0.1),
@@ -18672,7 +18719,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 40;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 
 .sui-filter-bar__row {
@@ -21161,7 +21208,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 0 10px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: inherit;
   font: inherit;
   font-size: var(--sui-control-font-size, 0.875rem);
@@ -21229,7 +21276,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   margin: 0;
   color: var(--sui-text-muted);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-select__clear:hover {
@@ -21254,9 +21301,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 1100;
   min-width: var(--kb-select-trigger-width, 160px);
   max-width: min(calc(100vw - 32px), 480px);
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);
@@ -21391,8 +21438,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 9px 11px;
   font-size: 12px;
   color: var(--sui-text-primary);
-  background: var(--sui-bg-elevated, var(--sui-bg-primary));
-  border: 1px solid var(--sui-border);
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated, var(--sui-bg-primary)));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 6px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
@@ -23602,9 +23649,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   width: 188px;
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
-  background: var(--sui-bg-primary, hsl(214, 55%, 14%));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border, hsl(240 5% 84%)));
+  border-radius: var(--sui-card-radius, calc(8px * var(--sui-corner-scale, 1)));
+  background: var(--sui-overlay-bg, var(--sui-bg-primary, hsl(214, 55%, 14%)));
   color: var(--sui-text-primary, white);
   font-size: 13px;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
@@ -25566,7 +25613,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   align-items: stretch;
   gap: 6px;
   border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 6px));
   padding: 10px 12px;
   background-color: var(--sui-bg-elevated);
   color: var(--sui-text-primary);
@@ -26679,7 +26726,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 /* 3. src/themes/m3-light.css (every --sui-* variable and the theme's rule overrides) */
 /* ============================================
-   Material 3 Theme — M3 colour roles from seed #6750a4
+   Material 3 Theme — M3 colour roles from seed #2f6690
    ============================================
    GENERATED, do not edit. Written by src/themes/m3/generate.ts
    from the "m3-light" record in src/themes/m3/specs.ts
@@ -26734,54 +26781,82 @@ html {
 :root {
   /* ---- M3 colour roles ---- */
   /* The contract. Names: m3.material.io/styles/color/roles. */
-  --sui-primary: #65558f;
+  --sui-primary: #2d628b;
   --sui-on-primary: #ffffff;
-  --sui-primary-container: #e9ddff;
-  --sui-on-primary-container: #4d3d75;
-  --sui-inverse-primary: #cfbdfe;
-  --sui-secondary: #625b71;
+  --sui-primary-container: #cde5ff;
+  --sui-on-primary-container: #094a72;
+  --sui-inverse-primary: #99ccfa;
+  --sui-secondary: #51606f;
   --sui-on-secondary: #ffffff;
-  --sui-secondary-container: #e8def8;
-  --sui-on-secondary-container: #4a4458;
-  --sui-tertiary: #7e5260;
+  --sui-secondary-container: #d4e4f6;
+  --sui-on-secondary-container: #394857;
+  --sui-tertiary: #67587a;
   --sui-on-tertiary: #ffffff;
-  --sui-tertiary-container: #ffd9e3;
-  --sui-on-tertiary-container: #633b48;
+  --sui-tertiary-container: #eddcff;
+  --sui-on-tertiary-container: #4f4061;
   --sui-error: #ba1a1a;
   --sui-on-error: #ffffff;
   --sui-error-container: #ffdad6;
   --sui-on-error-container: #93000a;
-  --sui-background: #fdf7ff;
-  --sui-on-background: #1d1b20;
-  --sui-surface: #fdf7ff;
-  --sui-on-surface: #1d1b20;
-  --sui-surface-variant: #e7e0eb;
-  --sui-on-surface-variant: #49454e;
-  --sui-surface-dim: #ded8e0;
-  --sui-surface-bright: #fdf7ff;
+  --sui-background: #f7f9ff;
+  --sui-on-background: #181c20;
+  --sui-surface: #f7f9ff;
+  --sui-on-surface: #181c20;
+  --sui-surface-variant: #dee3eb;
+  --sui-on-surface-variant: #42474e;
+  --sui-surface-dim: #d7dadf;
+  --sui-surface-bright: #f7f9ff;
   --sui-surface-container-lowest: #ffffff;
-  --sui-surface-container-low: #f8f2fa;
-  --sui-surface-container: #f2ecf4;
-  --sui-surface-container-high: #ece6ee;
-  --sui-surface-container-highest: #e6e0e9;
-  --sui-inverse-surface: #322f35;
-  --sui-inverse-on-surface: #f5eff7;
-  --sui-outline: #7a757f;
-  --sui-outline-variant: #cac4cf;
+  --sui-surface-container-low: #f1f4f9;
+  --sui-surface-container: #ebeef3;
+  --sui-surface-container-high: #e6e8ee;
+  --sui-surface-container-highest: #e0e2e8;
+  --sui-inverse-surface: #2d3135;
+  --sui-inverse-on-surface: #eef1f6;
+  --sui-outline: #72787e;
+  --sui-outline-variant: #c2c7ce;
   --sui-shadow: #000000;
   --sui-scrim: #000000;
-  --sui-surface-tint: #65558f;
+  --sui-surface-tint: #2d628b;
 
   /* ---- M3 shape scale ---- */
   --sui-radius-xs: 4px;
   --sui-radius-sm: 8px;
-  --sui-radius-md: 12px;
-  --sui-radius-lg: 16px;
-  --sui-radius-xl: 28px;
+  --sui-radius-md: 20px;
+  --sui-radius-lg: 20px;
+  --sui-radius-xl: 20px;
   --sui-radius-full: 9999px;
 
   /* ---- Treatment: how surfaces are drawn ---- */
-  /* src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines. */
+  /* src/themes/treatment.ts, m3Treatment: filled tonal containers, no outlines. */
+  --sui-card-line: transparent;
+  --sui-item-line: transparent;
+  --sui-table-line: transparent;
+  --sui-overlay-line: transparent;
+  --sui-card-radius: 20px;
+  --sui-card-pad: 12px;
+  --sui-panel-radius: 20px;
+  --sui-tray-radius: 20px;
+  --sui-table-radius: 20px;
+  --sui-table-clip: inset(0 round 20px);
+  --sui-table-clip-top: inset(0 round 20px 20px 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 20px 20px);
+  --sui-item-radius: 8px;
+  --sui-tile-radius: 8px;
+  --sui-btn-radius: var(--sui-radius-full);
+  --sui-nav-radius: var(--sui-radius-full);
+  --sui-tab-radius: var(--sui-radius-full);
+  --sui-tab-foot-radius: var(--sui-radius-full);
+  --sui-field-radius: var(--sui-radius-full);
+  --sui-badge-radius: var(--sui-radius-full);
+  --sui-small-frame-radius: var(--sui-radius-full);
+  --sui-small-chip-radius: var(--sui-radius-full);
+  --sui-segment-radius: var(--sui-radius-full);
+  --sui-segment-end-corner: var(--sui-radius-full);
+  --sui-segment-corner: var(--sui-radius-full);
+  --sui-segment-chip-frame-radius: var(--sui-radius-full);
+  --sui-segment-chip-end-radius: var(--sui-radius-full);
+  --sui-segment-chip-radius: var(--sui-radius-full);
   --sui-corner-scale: 1;
   --sui-cut-shape: initial;
   --sui-panel-cut: initial;
@@ -26811,49 +26886,45 @@ html {
   --sui-btn-bg: transparent;
   --sui-btn-border: var(--sui-outline);
   --sui-btn-ink: var(--sui-primary);
-  --sui-btn-radius: var(--sui-radius-full);
   --sui-btn-weight: 600;
-  --sui-nav-radius: var(--sui-radius-full);
   --sui-nav-line: 0px;
   --sui-nav-weight: 600;
   --sui-nav-active-bg: var(--sui-secondary-container);
   --sui-nav-active-ink: var(--sui-on-secondary-container);
-  --sui-segment-radius: var(--sui-radius-md);
   --sui-segment-outline: var(--sui-border);
   --sui-segment-seam: transparent;
   --sui-segment-ridge: transparent;
   --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
   --sui-segment-selected-ink: var(--sui-on-accent);
   --sui-segment-mark: none;
-  --sui-segment-end-corner: var(--sui-radius-sm);
-  --sui-segment-corner: var(--sui-radius-sm);
   --sui-segment-inset: 2px;
   --sui-segment-chip-bg: var(--sui-bg-deep);
   --sui-segment-chip-outline: var(--sui-border);
   --sui-segment-chip-seam: none;
-  --sui-segment-chip-frame-radius: var(--sui-radius-md);
-  --sui-segment-chip-end-radius: var(--sui-radius-sm);
-  --sui-segment-chip-radius: var(--sui-radius-sm);
   --sui-panel-bg: var(--sui-surface-container);
-  --sui-panel-radius: var(--sui-radius-xl);
-  --sui-panel-border-width: 0px;
+  --sui-panel-border-width: 1px;
+  --sui-panel-glow: none;
+  --sui-stack-bg: var(--sui-surface-container-highest);
+  --sui-card-bg: var(--sui-surface-container);
+  --sui-overlay-bg: var(--sui-surface-container-high);
+  --sui-item-bg: var(--sui-surface-container-high);
+  --sui-item-glow: none;
+  --sui-item-edge: transparent;
+  --sui-selected-bg: var(--sui-secondary-container);
+  --sui-selected-line: transparent;
   --sui-panel-scope-share: 7%;
   --sui-tile-bg: var(--sui-surface-container-lowest);
-  --sui-tile-radius: 20px;
   --sui-tile-border-width: 0px;
   --sui-label-transform: uppercase;
   --sui-label-tracking: 0.06em;
   --sui-display-weight: 800;
   --sui-display-stretch: 112%;
-  --sui-tab-radius: var(--sui-radius-full);
-  --sui-tab-foot-radius: var(--sui-radius-full);
   --sui-tab-height: 32px;
   --sui-tab-border-width: 0px;
   --sui-tab-line: 0px;
   --sui-tab-dot-radius: 50%;
   --sui-tab-scope-share: 18%;
   --sui-tab-scope-ground: var(--sui-surface);
-  --sui-tray-radius: var(--sui-radius-xl);
   --sui-tray-scope-share: 7%;
   --sui-tray-scope-ground: var(--sui-surface-container);
   --sui-gauge-lit-alpha: 0.55;
@@ -26864,10 +26935,6 @@ html {
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
   --sui-chart-context-dash: 3 2;
-  --sui-table-radius: var(--sui-radius-lg);
-  --sui-table-clip: inset(0 round var(--sui-radius-lg));
-  --sui-table-clip-top: inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0);
-  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-radius-lg) var(--sui-radius-lg));
   --sui-table-ring: "";
   --sui-table-toolbar-foot: 1px;
   --sui-table-control-radius: var(--sui-radius-sm);
@@ -26899,8 +26966,8 @@ html {
   /* ---- Legacy names: accent and danger, as roles ---- */
   /* --sui-accent-dim: primary's palette, fitted as text on a 12% primary wash. */
   --sui-accent: var(--sui-primary);
-  --sui-accent-rgb: 101, 85, 143;
-  --sui-accent-dim: #594982;
+  --sui-accent-rgb: 45, 98, 139;
+  --sui-accent-dim: #1d567e;
   --sui-on-accent: var(--sui-on-primary);
   --sui-danger: var(--sui-error);
   --sui-danger-rgb: 186, 26, 26;
@@ -26909,12 +26976,12 @@ html {
   /* Sources harmonized to the seed; tone fitted to clear 4.6:1 on every surface. */
   --sui-success: #006d43;
   --sui-success-rgb: 0, 109, 67;
-  --sui-warning: #914c00;
-  --sui-warning-rgb: 145, 76, 0;
+  --sui-warning: #775a00;
+  --sui-warning-rgb: 119, 90, 0;
   --sui-on-warning: #ffffff;
   --sui-highlight: #00696c;
   --sui-highlight-rgb: 0, 105, 108;
-  --sui-change: #6b44c5;
+  --sui-change: #4d4dcd;
   --sui-on-change: #ffffff;
 
   /* ---- Profit and loss, cash flow, and categories ---- */
@@ -26969,10 +27036,10 @@ html {
   --chart-violation-band: rgba(186, 26, 26, 0.12);
   --chart-violation-band-border: rgba(186, 26, 26, 0.4);
   --chart-threshold: var(--sui-error);
-  --chart-warmup: rgba(122, 117, 127, 0.14);
-  --chart-warmup-border: rgba(122, 117, 127, 0.35);
-  --chart-shutdown: rgba(122, 117, 127, 0.14);
-  --chart-shutdown-border: rgba(122, 117, 127, 0.35);
+  --chart-warmup: rgba(114, 120, 126, 0.14);
+  --chart-warmup-border: rgba(114, 120, 126, 0.35);
+  --chart-shutdown: rgba(114, 120, 126, 0.14);
+  --chart-shutdown-border: rgba(114, 120, 126, 0.35);
   --chart-series-1: var(--sui-series-1);
   --chart-series-2: var(--sui-series-2);
   --chart-series-3: var(--sui-series-3);

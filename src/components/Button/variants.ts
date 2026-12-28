@@ -22,6 +22,9 @@ import {
   STRIP_CARD_RADIUS,
 } from "../MutationSliders/stripRows";
 
+/** The corner of a cover inside a strip card: the card's own. */
+const STRIP_INNER_CORNER = `var(--sui-card-radius, ${corner(STRIP_CARD_RADIUS - STRIP_CARD_BORDER)})`;
+
 // Default button — standard, no-emphasis action (the no-variant baseline)
 export const DefaultButton: Component<ButtonDataProps> = createButton({
   variant: "default",
@@ -377,7 +380,7 @@ export const ColumnToggleButton: Component<ButtonDataProps> = createButton({
     "z-index": "-1",
     padding: "0",
     "border-width": "0",
-    "border-radius": corner(STRIP_CARD_RADIUS - STRIP_CARD_BORDER),
+    "border-radius": STRIP_INNER_CORNER,
     "min-width": "0",
   },
 });
@@ -398,7 +401,7 @@ export const OpenColumnToggleButton: Component<ButtonDataProps> = createButton({
     "z-index": "-1",
     padding: "0",
     "border-width": "0",
-    "border-radius": `${corner(STRIP_CARD_RADIUS - STRIP_CARD_BORDER)} 0 0 ${corner(STRIP_CARD_RADIUS - STRIP_CARD_BORDER)}`,
+    "border-radius": `${STRIP_INNER_CORNER} 0 0 ${STRIP_INNER_CORNER}`,
     "min-width": "0",
   },
 });
@@ -426,7 +429,8 @@ export const CardSelectButton: Component<ButtonDataProps> = createButton({
 /**
  * A full-width small outlined button in a narrow column: an add panel's
  * "Person", "Group", "Unnamed" (the payroll role-card mockup, 2026-11-30).
- * 11px, so a word fits a 40px column.
+ * 11px, so a word fits a 40px column. The column is too narrow for a pill, so
+ * it takes an item's corner.
  */
 export const DialAddButton: Component<ButtonDataProps> = createButton({
   variant: "outlined",
@@ -436,7 +440,7 @@ export const DialAddButton: Component<ButtonDataProps> = createButton({
     "font-size": "11px",
     "line-height": "1.2",
     padding: "4px 2px",
-    "border-radius": corner(6),
+    "border-radius": `var(--sui-item-radius, ${corner(6)})`,
     "min-width": "0",
   },
 });
@@ -494,7 +498,7 @@ export const SideCountButton: Component<ButtonDataProps> = createButton({
     padding: "0",
     "box-sizing": "border-box",
     border: `${STRIP_CARD_BORDER}px solid var(--sui-border)`,
-    "border-radius": corner(STRIP_CARD_RADIUS),
+    "border-radius": `var(--sui-item-radius, ${corner(STRIP_CARD_RADIUS)})`,
     "font-family": "var(--sui-font-mono)",
     color: "var(--sui-text-secondary)",
   },

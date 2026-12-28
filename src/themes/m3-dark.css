@@ -96,9 +96,9 @@ html {
   /* ---- M3 shape scale ---- */
   --sui-radius-xs: 4px;
   --sui-radius-sm: 8px;
-  --sui-radius-md: 12px;
-  --sui-radius-lg: 16px;
-  --sui-radius-xl: 28px;
+  --sui-radius-md: 20px;
+  --sui-radius-lg: 20px;
+  --sui-radius-xl: 20px;
   --sui-radius-full: 9999px;
 
   /* ---- Treatment: how surfaces are drawn ---- */
@@ -106,6 +106,7 @@ html {
   --sui-card-line: transparent;
   --sui-item-line: transparent;
   --sui-table-line: transparent;
+  --sui-overlay-line: transparent;
   --sui-card-radius: 20px;
   --sui-card-pad: 12px;
   --sui-panel-radius: 20px;
@@ -124,6 +125,9 @@ html {
   --sui-badge-radius: var(--sui-radius-full);
   --sui-small-frame-radius: var(--sui-radius-full);
   --sui-small-chip-radius: var(--sui-radius-full);
+  --sui-segment-radius: var(--sui-radius-full);
+  --sui-segment-end-corner: var(--sui-radius-full);
+  --sui-segment-corner: var(--sui-radius-full);
   --sui-segment-chip-frame-radius: var(--sui-radius-full);
   --sui-segment-chip-end-radius: var(--sui-radius-full);
   --sui-segment-chip-radius: var(--sui-radius-full);
@@ -161,22 +165,23 @@ html {
   --sui-nav-weight: 600;
   --sui-nav-active-bg: var(--sui-secondary-container);
   --sui-nav-active-ink: var(--sui-on-secondary-container);
-  --sui-segment-radius: var(--sui-radius-md);
   --sui-segment-outline: var(--sui-border);
   --sui-segment-seam: transparent;
   --sui-segment-ridge: transparent;
   --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
   --sui-segment-selected-ink: var(--sui-on-accent);
   --sui-segment-mark: none;
-  --sui-segment-end-corner: var(--sui-radius-sm);
-  --sui-segment-corner: var(--sui-radius-sm);
   --sui-segment-inset: 2px;
   --sui-segment-chip-bg: var(--sui-bg-deep);
   --sui-segment-chip-outline: var(--sui-border);
   --sui-segment-chip-seam: none;
   --sui-panel-bg: var(--sui-surface-container);
   --sui-panel-border-width: 1px;
+  --sui-panel-glow: none;
+  --sui-stack-bg: var(--sui-surface-container-highest);
   --sui-card-bg: var(--sui-surface-container);
+  --sui-overlay-bg: var(--sui-surface-container-high);
+  --sui-item-bg: var(--sui-surface-container-high);
   --sui-item-glow: none;
   --sui-item-edge: transparent;
   --sui-selected-bg: var(--sui-secondary-container);

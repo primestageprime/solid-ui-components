@@ -23,7 +23,7 @@
   line-height: 1;
   padding: var(--sui-space-2, 8px) var(--sui-space-3, 12px);
   border: 1px solid var(--sui-border, #334155);
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   background: var(--sui-bg-elevated, #1e2a3e);
   color: var(--sui-text-primary, #f1f5f9);
   transition:

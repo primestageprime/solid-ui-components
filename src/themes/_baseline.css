@@ -207,8 +207,8 @@ body {
 
 /* ---- Panel ---- */
 .sui-panel {
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, var(--sui-bg-secondary));
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-radius-lg);
 }
 
@@ -242,47 +242,47 @@ body {
 }
 
 .sui-panel--corners-bracket::before {
-  border-top: 1px solid var(--sui-border-bright);
-  border-left: 1px solid var(--sui-border-bright);
+  border-top: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-left: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-top-left-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket::after {
-  border-top: 1px solid var(--sui-border-bright);
-  border-right: 1px solid var(--sui-border-bright);
+  border-top: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-right: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-top-right-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket .sui-panel__corner-bl {
-  border-bottom: 1px solid var(--sui-border-bright);
-  border-left: 1px solid var(--sui-border-bright);
+  border-bottom: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-left: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-bottom-left-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket .sui-panel__corner-br {
-  border-bottom: 1px solid var(--sui-border-bright);
-  border-right: 1px solid var(--sui-border-bright);
+  border-bottom: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-right: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-bottom-right-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--glow-subtle {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--sui-panel-glow, 0 1px 3px rgba(0, 0, 0, 0.2));
 }
 
 .sui-panel--glow-medium {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--sui-panel-glow, 0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
 .sui-panel--glow-strong {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--sui-panel-glow, 0 4px 16px rgba(0, 0, 0, 0.3));
 }
 
 .sui-panel--edge-accents::before {
-  background: var(--sui-border-bright);
+  background: var(--sui-card-line, var(--sui-border-bright));
 }
 
 .sui-panel--primary {
-  border-color: var(--sui-accent);
+  border-color: var(--sui-card-line, var(--sui-accent));
 }
 .sui-panel--danger {
   border-color: var(--sui-danger);
@@ -727,7 +727,7 @@ body {
 
 .sui-modal {
   background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright));
   border-radius: var(--sui-radius-lg);
   animation: sui-modal-scale-in 0.3s ease;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -873,16 +873,16 @@ body {
 
 .sui-tabs--pill {
   background: var(--sui-bg-secondary);
-  border-radius: var(--sui-radius-md);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md));
 }
 
 .sui-tabs--pill .sui-tab {
-  border-radius: var(--sui-radius-sm);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm));
 }
 
 .sui-tabs--pill .sui-tab--active {
   background: var(--sui-accent);
-  color: #ffffff;
+  color: var(--sui-on-primary, #ffffff);
 }
 
 .sui-tab__status {

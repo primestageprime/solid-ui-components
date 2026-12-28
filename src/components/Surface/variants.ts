@@ -63,8 +63,8 @@ export const InteractiveCard = createSurface({
   padding: "sm",
   radius: "sm",
   interactive: true,
-  bg: "rgba(var(--sui-accent-rgb), 0.05)",
-  borderColor: "rgba(var(--sui-accent-rgb), 0.3)",
+  bg: "var(--sui-item-bg, rgba(var(--sui-accent-rgb), 0.05))",
+  borderColor: "var(--sui-item-line, rgba(var(--sui-accent-rgb), 0.3))",
 });
 
 // Status-colored surfaces (card shape + status colors)
@@ -72,7 +72,7 @@ export const InfoSurface = createSurface({
   padding: "md",
   radius: "md",
   bg: "rgba(var(--sui-accent-rgb), 0.05)",
-  borderColor: "rgba(var(--sui-accent-rgb), 0.3)",
+  borderColor: "var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3))",
 });
 /** TierSurface — a GROUP of items that count as one (a tie tier in
  *  TieableRankList): an accent wash and an accent border, so the joined group
@@ -87,19 +87,19 @@ export const WarningSurface = createSurface({
   padding: "md",
   radius: "md",
   bg: "rgba(255,204,0,0.1)",
-  borderColor: "rgba(255,204,0,0.3)",
+  borderColor: "var(--sui-card-line, rgba(255,204,0,0.3))",
 });
 export const SuccessSurface = createSurface({
   padding: "md",
   radius: "md",
   bg: "rgba(var(--sui-success-rgb), 0.1)",
-  borderColor: "rgba(var(--sui-success-rgb), 0.3)",
+  borderColor: "var(--sui-card-line, rgba(var(--sui-success-rgb), 0.3))",
 });
 export const DangerSurface = createSurface({
   padding: "md",
   radius: "md",
   bg: "rgba(var(--sui-danger-rgb), 0.1)",
-  borderColor: "rgba(var(--sui-danger-rgb), 0.3)",
+  borderColor: "var(--sui-card-line, rgba(var(--sui-danger-rgb), 0.3))",
 });
 
 /** ItemTintSurface — the subtle wash behind ONE ITEM's several dials (Peter,
@@ -190,8 +190,8 @@ export const CenteredSurface: Component<SurfaceDataProps> = createSurface({
 export const PopoverSurface = createSurface({
   padding: "sm",
   radius: "md",
-  bg: "var(--sui-bg-elevated)",
-  borderColor: "var(--sui-border)",
+  bg: "var(--sui-overlay-bg, var(--sui-bg-elevated))",
+  borderColor: "var(--sui-overlay-line, var(--sui-border))",
   shadow: true,
   minWidth: "280px",
   maxWidth: "360px",
@@ -213,8 +213,8 @@ export const PopoverSurface = createSurface({
 export const InboxPopoverSurface = createSurface({
   padding: "sm",
   radius: "md",
-  bg: "var(--sui-bg-elevated)",
-  borderColor: "var(--sui-border)",
+  bg: "var(--sui-overlay-bg, var(--sui-bg-elevated))",
+  borderColor: "var(--sui-overlay-line, var(--sui-border))",
   shadow: true,
   minWidth: "min(400px, calc(100vw - 16px))",
   maxWidth: "460px",

@@ -16,7 +16,7 @@
   padding: 8px 16px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family);
   font-size: 13px;
@@ -45,7 +45,7 @@
 .sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
   background: var(--sui-bg-elevated);
   border-color: var(--sui-border);
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
 }
 
 .sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
@@ -88,7 +88,7 @@
   min-height: 36px;
   padding: 6px 10px;
   border: 1px dashed var(--sui-border-strong, var(--sui-text-muted));
-  border-radius: calc(12px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(12px * var(--sui-corner-scale, 1)));
   color: var(--sui-text-muted);
   white-space: normal;
 }
@@ -142,10 +142,10 @@
   /* The menu covers the page, so nothing may show through it. A theme may make
      --sui-bg-secondary partly transparent (HUD does), so it is painted over
      the solid page color. A solid --sui-bg-secondary looks the same as before. */
-  background:
+  background: var(--sui-overlay-bg,
     linear-gradient(var(--sui-bg-secondary), var(--sui-bg-secondary)),
-    var(--sui-bg-primary);
-  border: 1px solid var(--sui-border);
+    var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 4px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }

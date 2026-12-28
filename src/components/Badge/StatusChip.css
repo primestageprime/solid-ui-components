@@ -86,8 +86,8 @@
   min-width: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border-bright, var(--sui-border));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, var(--sui-border)));
   border-radius: var(--sui-radius-sm, 4px);
   padding: 2px;
 }

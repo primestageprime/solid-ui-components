@@ -9,8 +9,9 @@
   flex-direction: column;
   width: 100%;
   background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md);
+  border: 1px solid var(--sui-card-line, var(--sui-border));
+  /* The plot runs to its edges, so a card's large corner would cut its labels. */
+  border-radius: var(--sui-item-radius, var(--sui-radius-md));
   overflow: hidden;
 }
 

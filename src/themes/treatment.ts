@@ -103,9 +103,13 @@ export const TREATMENT_TOKENS = [
   "--sui-panel-bg",
   "--sui-panel-radius",
   "--sui-panel-border-width",
+  // The glow around a panel that a variant asks for. `initial` draws it.
+  "--sui-panel-glow",
+  // The second card behind a closed group's card. `initial` draws its line.
+  "--sui-stack-bg",
   // A card (Surface), a box inside a card or a row that is picked (an item), and
   // what a picked one wears. A card: corner, line, fill, space inside. An item:
-  // corner, line, the glow of a picked one, the mark on its left edge. Picked:
+  // corner, line, fill, the glow of a picked one, the mark on its left edge. Picked:
   // fill, line. A line keeps its width and only changes colour, so nothing
   // moves. `initial` keeps each component's own value.
   "--sui-card-radius",
@@ -116,8 +120,12 @@ export const TREATMENT_TOKENS = [
   "--sui-item-line",
   "--sui-item-glow",
   "--sui-item-edge",
+  "--sui-item-bg",
   "--sui-selected-bg",
   "--sui-selected-line",
+  // What opens over the page (a menu, a popover): fill, line.
+  "--sui-overlay-bg",
+  "--sui-overlay-line",
   // The corner of a field or a list control, of a badge, and of a small control
   // (a frame, and a chip in it). `initial` keeps the component's own value.
   "--sui-field-radius",
@@ -288,16 +296,21 @@ export const LEGACY_TREATMENT: Treatment = {
   "--sui-panel-bg": "var(--sui-bg-secondary)",
   "--sui-panel-radius": "8px",
   "--sui-panel-border-width": "1px",
+  "--sui-panel-glow": "initial",
+  "--sui-stack-bg": "initial",
   "--sui-card-radius": "initial",
   "--sui-card-line": "initial",
   "--sui-card-bg": "initial",
   "--sui-card-pad": "initial",
   "--sui-item-radius": "initial",
   "--sui-item-line": "initial",
+  "--sui-item-bg": "initial",
   "--sui-item-glow": "initial",
   "--sui-item-edge": "initial",
   "--sui-selected-bg": "initial",
   "--sui-selected-line": "initial",
+  "--sui-overlay-bg": "initial",
+  "--sui-overlay-line": "initial",
   "--sui-field-radius": "initial",
   "--sui-badge-radius": "initial",
   "--sui-small-frame-radius": "initial",
@@ -413,15 +426,12 @@ export const m3Treatment = (shape: Shape): Treatment => ({
   "--sui-nav-active-ink": "var(--sui-on-secondary-container)",
   // ONE LOOK (Adlai, 2026-12-23): a frame with a solid accent chip in it, at
   // every size. No check, so no segment keeps a space for one.
-  "--sui-segment-radius": "var(--sui-radius-md)",
   "--sui-segment-outline": "var(--sui-border)",
   "--sui-segment-seam": "transparent",
   "--sui-segment-ridge": "transparent",
   "--sui-segment-selected-bg": "var(--sui-accent-fill, var(--sui-accent))",
   "--sui-segment-selected-ink": "var(--sui-on-accent)",
   "--sui-segment-mark": "none",
-  "--sui-segment-end-corner": "var(--sui-radius-sm)",
-  "--sui-segment-corner": "var(--sui-radius-sm)",
   "--sui-segment-inset": "2px",
   "--sui-segment-chip-bg": "var(--sui-bg-deep)",
   "--sui-segment-chip-outline": "var(--sui-border)",
@@ -429,7 +439,11 @@ export const m3Treatment = (shape: Shape): Treatment => ({
   "--sui-panel-bg": "var(--sui-surface-container)",
   // The shape says whether the line shows; its width stays.
   "--sui-panel-border-width": "1px",
+  "--sui-panel-glow": "none",
+  "--sui-stack-bg": "var(--sui-surface-container-highest)",
   "--sui-card-bg": "var(--sui-surface-container)",
+  "--sui-overlay-bg": "var(--sui-surface-container-high)",
+  "--sui-item-bg": "var(--sui-surface-container-high)",
   "--sui-item-glow": "none",
   "--sui-item-edge": "transparent",
   "--sui-selected-bg": "var(--sui-secondary-container)",
