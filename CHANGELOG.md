@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `WeekCalendar`: `clock="24h"` reads `7:30` as morning and labels hours `07:00`, `13:00`; `halfHourRows`, `shadeAlternateDays` and `pinnedHeader` props; `parseWeekCalendarClockTime`; variants `DayClockWeekCalendar`, `HalfHourWeekCalendar`, `ShadedDaysWeekCalendar`, `PinnedHeaderWeekCalendar`. Without `clock`, 1–8 are still PM
+
 ## 0.315.0 — 2026-12-25
 
 ### Added

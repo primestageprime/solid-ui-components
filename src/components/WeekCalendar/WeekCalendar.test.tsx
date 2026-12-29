@@ -5,7 +5,9 @@ import {
   type WeekCalendarBlock,
   createWeekCalendar,
   parseWeekCalendarTime,
-} from "./WeekCalendar";
+  parseWeekCalendarClockTime,
+  DayClockWeekCalendar,
+} from ".";
 
 describe("parseWeekCalendarTime (dside 1–8 = PM convention)", () => {
   it("keeps 9–12 as AM/noon hours", () => {
@@ -158,5 +160,74 @@ describe("WeekCalendar", () => {
     // top = (9 - 8) * 100 + TOP_INSET(8) = 108 (would be 68 at the default 60).
     expect(block.style.top).toBe("108px");
     expect(block.style.height).toBe("100px");
+  });
+});
+
+describe("24h clock and day options", () => {
+  const renderBlock = (b: WeekCalendarBlock) => <span>{b.startAt}</span>;
+  const all = <T extends Element>(c: Element, part: string) => [
+    ...c.querySelectorAll<T & HTMLElement>(`.sui-week-calendar__${part}`),
+  ];
+  const day = () =>
+    render(() => (
+      <DayClockWeekCalendar
+        days={["Mon", "Tue"]}
+        startHour={0}
+        endHour={24}
+        blocks={[
+          { day: "Mon", startAt: "7:30", durationInHrs: 1 },
+          { day: "Tue", startAt: "0:30", durationInHrs: 1 },
+        ]}
+        renderBlock={renderBlock}
+      />
+    )).container;
+
+  it("reads hours 1 to 8 as morning", () => {
+    expect(parseWeekCalendarClockTime("7:30")).toBe(7.5);
+    expect(parseWeekCalendarClockTime("0:30")).toBe(0.5);
+    expect(parseWeekCalendarClockTime("13")).toBe(13);
+    // top = hour * 96 + inset(8)
+    expect(all(day(), "block").map((b) => b.style.top)).toEqual([
+      "728px",
+      "56px",
+    ]);
+  });
+
+  it("labels hours so morning and afternoon differ", () => {
+    const labels = all(day(), "gutter-mark").map((m) => m.textContent);
+    expect([labels[0], labels[1], labels[13], labels[24]]).toEqual([
+      "00:00",
+      "01:00",
+      "13:00",
+      "24:00",
+    ]);
+  });
+
+  it("keeps the old labels without the 24h clock", () => {
+    const { container } = render(() => (
+      <WeekCalendar
+        days={["Mon"]}
+        startHour={12}
+        endHour={13}
+        blocks={[]}
+        renderBlock={renderBlock}
+      />
+    ));
+    expect(all(container, "gutter-mark").map((m) => m.textContent)).toEqual([
+      "12:00",
+      "1:00",
+    ]);
+    expect(all(container, "half-line")).toHaveLength(0);
+    expect(all(container, "column--shade")).toHaveLength(0);
+  });
+
+  it("draws half-hour lines, alternates shading and pins the header", () => {
+    const container = day();
+    expect(all(container, "half-line")).toHaveLength(48);
+    expect(all(container, "column--shade")).toHaveLength(1);
+    expect(all(container, "column--shade-strong")).toHaveLength(1);
+    expect(
+      container.querySelector(".sui-week-calendar--pinned-header"),
+    ).not.toBeNull();
   });
 });
