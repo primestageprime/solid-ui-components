@@ -84,6 +84,11 @@
   .hud-table--cards .hud-table__body .hud-table__cell[data-card="title"] {
     order: 1;
     flex: 1 1 0;
+    /* The title is the card's heading, not the row index a first column is. */
+    color: var(--sui-text-heading, var(--sui-text-primary));
+    font-family: var(--sui-font-family);
+    font-size: 14px;
+    font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap !important;
