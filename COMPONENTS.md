@@ -3068,3 +3068,7 @@ The renderers family is a set of small, composable components for displaying fie
     </Tooltip>
     ```
   Use for: a status-at-a-glance chip whose words sit in a tooltip. For a count with a label use `CountChip`; for a text status use `StatusChipDisplay`.
+
+## ThemePicker
+
+- **ThemePicker** — Composed (Depth 2), zero CSS. One `SmallButton` per entry of `THEMES` (by `displayName`), the current one pressed (`active` + `aria-pressed`), in a `WrappedClusterRow` so it wraps on a phone. Controlled and data only: `value` (`ThemeId`), `onChange(id)`. It never loads or stores a theme; the app calls `loadTheme` / `persistTheme`. Use for: the theme row on a settings screen.
