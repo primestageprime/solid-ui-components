@@ -23,6 +23,11 @@ describe("card form", () => {
     const title = titleColumn(columns);
     expect(columns.map((c) => cardRole(c, title))).toEqual(["title", "field", "actions"]);
   });
+  it("finds the title when the caller rebuilds its columns on each read", () => {
+    const build = () => [col("a"), col("b"), col("c")];
+    const title = titleColumn(build());
+    expect(build().map((c) => cardRole(c, title))).toEqual(["title", "field", "field"]);
+  });
   it("labels a field from a text header, with its group", () => {
     expect(cardLabel(col("a", { header: "Added" }))).toBe("Added");
     expect(cardLabel(col("a", { header: "Read", group: "Mail" }))).toBe("Mail Read");

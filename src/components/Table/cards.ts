@@ -22,7 +22,11 @@ export const cardRole = <T>(
   column: TableColumn<T>,
   title: TableColumn<T> | undefined,
 ): CardRole =>
-  column.card === "actions" ? "actions" : column === title ? "title" : "field";
+  column.card === "actions"
+    ? "actions"
+    : column.id === title?.id
+      ? "title"
+      : "field";
 
 /** The label beside a field's value; only a text header can be repeated per row. */
 export const cardLabel = <T>(column: TableColumn<T>): string | undefined => {
