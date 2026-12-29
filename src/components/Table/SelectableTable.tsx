@@ -28,6 +28,8 @@ import {
 } from "./types";
 import { Button } from "../Button/Button";
 import { map, filter } from "../../fn";
+import { cardLabel, cardRole, stacksToCards, titleColumn } from "./cards";
+import "./cards.css";
 import {
   Column,
   ClusterRow,
@@ -81,6 +83,9 @@ export function SelectableTable<T extends TableRow>(
     if (local.striped) classList.push("hud-table--striped");
     if (local.hoverable) classList.push("hud-table--hoverable");
     if (local.compact) classList.push("hud-table--compact");
+    // the checkbox column counts: it is drawn
+    if (stacksToCards(local.columns.length + 1))
+      classList.push("hud-table--cards");
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };
@@ -309,6 +314,8 @@ export function SelectableTable<T extends TableRow>(
                         <td
                           class="hud-table__cell"
                           style={{ "text-align": column.align || "left" }}
+                          data-label={cardLabel(column)}
+                          data-card={cardRole(column, titleColumn(local.columns))}
                         >
                           {getCellValue(row, column)}
                         </td>
