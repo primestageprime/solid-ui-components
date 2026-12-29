@@ -25,6 +25,12 @@ describe("parseWeekCalendarTime (dside 1–8 = PM convention)", () => {
     expect(parseWeekCalendarTime("4:15")).toBe(16.25); // 4 → 16 (PM) + 0.25
   });
 
+  it("applies the PM rule to the hour field, whatever the minutes", () => {
+    expect(parseWeekCalendarTime("0:450")).toBe(7.5);
+    expect(parseWeekCalendarTime("8:60")).toBe(21);
+    expect(parseWeekCalendarTime("8:30")).toBe(20.5);
+  });
+
   it("defaults missing minutes to zero", () => {
     expect(parseWeekCalendarTime("10")).toBe(10);
   });

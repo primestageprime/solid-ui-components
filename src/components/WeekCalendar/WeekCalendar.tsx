@@ -59,8 +59,12 @@ export interface WeekCalendarProps {
 
 /** dside "1-8 means PM" parser. Returns hour as a float (e.g. 13.5). */
 export function parseWeekCalendarTime(s: string): number {
-  const h = parseWeekCalendarClockTime(s);
-  return h >= 1 && h < 9 ? h + 12 : h;
+  // The PM rule tests the hour field alone, before the minutes are added.
+  const [hStr, mStr] = s.split(":");
+  let h = parseInt(hStr, 10);
+  const m = parseInt(mStr ?? "0", 10);
+  if (h >= 1 && h <= 8) h += 12;
+  return h + m / 60;
 }
 
 /** 24-hour parser: "7:30" is 7.5. Used by clock="24h". */
