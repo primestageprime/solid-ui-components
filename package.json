@@ -1,6 +1,6 @@
 {
   "name": "@primestageprime/solid-ui-components",
-  "version": "0.262.0-roundtuit.620.1",
+  "version": "0.262.0-roundtuit.620.2",
   "description": "SolidJS UI Components Library",
   "repository": {
     "type": "git",
@@ -69,6 +69,14 @@
     "./themes/colorblind-modifier.css": {
       "source": "./src/themes/colorblind-modifier.css",
       "default": "./dist/themes/colorblind-modifier.css"
+    },
+    "./themes/m3-light.css": {
+      "source": "./src/themes/m3-light.css",
+      "default": "./dist/themes/m3-light.css"
+    },
+    "./themes/m3-dark.css": {
+      "source": "./src/themes/m3-dark.css",
+      "default": "./dist/themes/m3-dark.css"
     },
     "./themes/*": {
       "source": "./src/themes/*",
