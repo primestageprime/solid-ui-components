@@ -31,7 +31,9 @@ import {
   tableContainerStyle,
 } from "./types";
 import { warnBareDateAccessor } from "./bareAccessorWarning";
+import { cardLabel, cardRole, stacksToCards, titleColumn } from "./cards";
 import "./Table.css";
+import "./cards.css";
 
 export type SortDirection = "asc" | "desc" | null;
 
@@ -206,9 +208,13 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
     if (local.fixedLayout) classList.push("hud-table--fixed");
     if (local.fit) classList.push("hud-table--fit");
     if (local.flush) classList.push("hud-table--flush");
+    if (stacksToCards(local.columns.length + (local.rowActions ? 1 : 0)))
+      classList.push("hud-table--cards");
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };
+
+  const title = createMemo(() => titleColumn(local.columns));
 
   /** Shared body-cell style — width clamp + alignment. */
   const cellStyle = (column: TableColumn<T>): JSX.CSSProperties => {
@@ -425,6 +431,8 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                                 <td
                                   class="hud-table__cell"
                                   style={cellStyle(column)}
+                                  data-label={cardLabel(column)}
+                                  data-card={cardRole(column, title())}
                                 >
                                   {cellContent(row, column)}
                                 </td>
@@ -435,6 +443,7 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                                 // biome-ignore lint/a11y/useKeyWithClickEvents: onClick only stops mouse-click propagation to the row; it triggers no action, so no keyboard equivalent applies (keyboard activation fires on the inner buttons directly)
                                 <td
                                   class="hud-table__cell hud-table__actions-cell"
+                                  data-card="actions"
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   <div class="hud-table__actions-content">
@@ -452,6 +461,8 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                             <td
                               class="hud-table__cell"
                               style={cellStyle(column)}
+                              data-label={cardLabel(column)}
+                              data-card={cardRole(column, title())}
                             >
                               {cellContent(row, column)}
                             </td>

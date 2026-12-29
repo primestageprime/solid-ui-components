@@ -4,6 +4,10 @@
 
 ### Changed
 
+- **Tables show as cards on a phone held upright** (roundtuit #612; Peter: "Unless it's a very brief one, or our orientation is sideways, prefer card layout for responsive phone"). `BaseTable`, `SelectableTable` and `Markdown` tables of three or more columns, at 640px or less in portrait, draw one card per row. New optional `TableColumn.card` (`"title"` | `"actions"`).
+
+### Changed
+
 - **No text strip under a sticky foot in an Accordion section** (diddit #4704): a `StickyFooterBox` (the `ReplyComposer`) covers the section's bottom padding, where a line of the scrolled text used to show through.
 - **`AppShell fixed` is `100dvh` tall** where the browser knows `dvh` (diddit #4704; first seen in bookclub, #4282). At `100vh` a phone browser's address bar covered the end of the pinned shell, so a bottom tab bar was out of reach. Desktop is the same height.
 - **Accordion section tones rest in the foreground** (diddit #4687). `accent`, `success`, `warning` and `danger` sections resolve `--sui-accordion-tone` through the ADR 0013 `--sui-tone-*` tokens, so at rest the open section's rail, icon and count are shades of the theme foreground (the HUD's Consent section was the brand green) and the hues return under `data-sui-color="on"`. `now` and the client slots are unchanged.

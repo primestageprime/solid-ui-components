@@ -1,0 +1,131 @@
+/* ============================================
+   Card form: a phone held upright
+   A table of three columns or more draws one card per row. The title is top
+   left on one line, actions are far right on that line, and the other fields
+   wrap below with their labels. Sideways, or wider, it stays a table.
+   `!important` answers the column widths BaseTable sets inline.
+   ============================================ */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hud-table--cards,
+  .hud-table--cards .hud-table__scroll {
+    min-width: 0;
+  }
+
+  .hud-table--cards .hud-table__table,
+  .hud-table--cards .hud-table__head,
+  .hud-table--cards .hud-table__body {
+    display: block;
+    width: 100%;
+  }
+
+  /* The header row keeps only what can be used: sort buttons, the select-all
+     box and the header action. */
+  .hud-table--cards .hud-table__head .hud-table__row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .hud-table--cards .hud-table__header-cell {
+    display: none;
+  }
+
+  .hud-table--cards .hud-table__header-cell--sortable,
+  .hud-table--cards .hud-table__header-cell--checkbox,
+  .hud-table--cards .hud-table__header-cell:has(.hud-table__header-action) {
+    display: block;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .hud-table--cards .hud-table__header-cell:has(.hud-table__header-action) {
+    margin-inline-start: auto;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 4px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--sui-table-rule, rgba(var(--sui-accent-rgb), 0.25));
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__row:last-child {
+    border-bottom: none;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell {
+    display: block;
+    order: 4;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0;
+    border: none;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .hud-table--cards .hud-table__cell[data-label]::before {
+    content: attr(data-label);
+    margin-inline-end: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sui-text-secondary);
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell--checkbox {
+    order: 0;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell[data-card="title"] {
+    order: 1;
+    flex: 1 1 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap !important;
+  }
+
+  .hud-table--cards .hud-table__cell[data-card="title"]::before,
+  .hud-table--cards .hud-table__cell[data-card="actions"]::before {
+    content: none;
+  }
+
+  /* The actions slot is held whether or not it has a button in it. */
+  .hud-table--cards .hud-table__body .hud-table__cell[data-card="actions"] {
+    order: 2;
+    flex: 0 0 auto;
+    min-width: 4rem !important;
+    margin-inline-start: auto;
+    text-align: right !important;
+  }
+
+  .hud-table--cards .hud-table__actions-content {
+    opacity: 1;
+  }
+
+  /* Ends the first line, so the fields start on the next one. */
+  .hud-table--cards .hud-table__body .hud-table__row::after {
+    content: "";
+    order: 3;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell--span {
+    order: 5;
+    flex-basis: 100%;
+  }
+
+  .hud-table--cards .hud-table__contained {
+    contain: none;
+    white-space: normal;
+  }
+
+  .hud-table--cards .hud-table__cell[data-card="title"] .hud-table__contained {
+    white-space: nowrap;
+  }
+}

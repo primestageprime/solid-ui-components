@@ -16,6 +16,7 @@ import {
   copySnippet,
   isInlineCommand,
 } from "../../internal/copyCode";
+import { stacksToCards } from "../Table/cards";
 import "./Markdown.css";
 
 export interface MarkdownProps {
@@ -161,21 +162,35 @@ const alignOf = (cell: string): Align => {
   return l && r ? "center" : r ? "right" : l ? "left" : null;
 };
 
+/** A header cell's words, for the label beside a value on a card. Already escaped. */
+const labelOf = (cell: string): string =>
+  renderInline(cell).replace(/<[^>]*>/g, "");
+
 function renderTable(rows: string[], opts: MarkdownOptions): string {
   const aligns: Align[] = [];
   for (const c of cellsOf(rows[1] ?? "")) aligns.push(alignOf(c));
+  const head = cellsOf(rows[0] ?? "");
+  // Three columns or more draw as cards on a phone held upright (Markdown.css).
+  const cards = stacksToCards(aligns.length) && rows.length > 2;
+  const cardAttr = (i: number): string => {
+    if (!cards) return "";
+    if (i === 0) return ' data-card="title"';
+    const label = labelOf(head[i] ?? "");
+    return label ? ` data-label="${label}"` : "";
+  };
   const row = (line: string, tag: "th" | "td"): string => {
     const cells = cellsOf(line);
     let html = "<tr>";
     for (let i = 0; i < aligns.length; i++) {
       const a = aligns[i];
-      html += `<${tag}${a ? ` data-align="${a}"` : ""}>${renderInline(cells[i] ?? "", opts)}</${tag}>`;
+      const attrs = `${a ? ` data-align="${a}"` : ""}${tag === "td" ? cardAttr(i) : ""}`;
+      html += `<${tag}${attrs}>${renderInline(cells[i] ?? "", opts)}</${tag}>`;
     }
     return `${html}</tr>`;
   };
   let body = "";
   for (let i = 2; i < rows.length; i++) body += row(rows[i] ?? "", "td");
-  return `<table><thead>${row(rows[0] ?? "", "th")}</thead>${body ? `<tbody>${body}</tbody>` : ""}</table>`;
+  return `<table${cards ? ' class="sui-markdown__cards"' : ""}><thead>${row(rows[0] ?? "", "th")}</thead>${body ? `<tbody>${body}</tbody>` : ""}</table>`;
 }
 
 export function renderMarkdownHtml(
