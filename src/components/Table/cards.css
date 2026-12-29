@@ -90,7 +90,8 @@
   }
 
   /* A link or button title is a box of its own, so it truncates itself. */
-  .hud-table--cards .hud-table__cell[data-card="title"] :is(a, button) {
+  .hud-table--cards .hud-table__cell[data-card="title"] :is(a, button),
+  .hud-table--cards .hud-table__cell[data-card="title"] :is(a, button) > span {
     display: block;
     max-width: 100%;
     overflow: hidden;
