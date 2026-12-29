@@ -3600,3 +3600,7 @@ A printed document of fixed US Letter pages, the same in every theme. Use for: a
 - **LetterLowPointCard** — A line's lowest point. It stands in words, beside the line (`points`, `floor`, `lowDate`) with its low, its end and its floor named on it. The line gives way to long labels, and no label stands on it.
 - **LetterMixPair** — Two rings with legends. `income` and `expense`, each a `LetterMix`: a ring with its total, and a legend that names every slice. More than 8 legend lines make both rings smaller. A long total takes a smaller type, and a long name is cut at a letter.
 - **LetterChangeTable** — Changes by group. `columns` and `lines` (`LetterChangeLine`: a group with its total, a change, or the words for an empty group). **LetterAddUp** — `steps`, `total` and a quiet line `after` it. The app states every figure.
+
+## ThemePicker
+
+- **ThemePicker** — Composed (Depth 2), zero CSS. One `SmallButton` per entry of `THEMES` (by `displayName`), the current one pressed (`active` + `aria-pressed`), in a `WrappedClusterRow` so it wraps on a phone. Controlled and data only: `value` (`ThemeId`), `onChange(id)`. It never loads or stores a theme; the app calls `loadTheme` / `persistTheme`. Use for: the theme row on a settings screen.

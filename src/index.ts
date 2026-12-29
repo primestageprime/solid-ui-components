@@ -77,6 +77,7 @@ export * from "./components/GroupBracket";
 export * from "./components/RecentStarred";
 export * from "./components/Cell";
 export * from "./components/Button";
+export * from "./components/ThemePicker";
 export * from "./components/HotkeyButton";
 export * from "./components/Fab";
 export * from "./components/Card";

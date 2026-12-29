@@ -78,6 +78,7 @@ import { StatsTableShowcase } from "./showcases/stats-table";
 import { StatusBadgeShowcase } from "./showcases/status-badge";
 import { TextShowcase } from "./showcases/text";
 import { ThemedNumberInputShowcase } from "./showcases/themed-number-input";
+import { ThemePickerShowcase } from "./showcases/theme-picker";
 import { CurrencyInputShowcase } from "./showcases/currency-input";
 import { StripsShowcase } from "./showcases/strips";
 import { PayrollStripsShowcase } from "./showcases/payroll-strips";
@@ -734,6 +735,12 @@ const items: Item[] = [
     label: "Text",
     component: TextShowcase,
     tags: ["depth:0", "text"],
+  },
+  {
+    id: "theme-picker",
+    label: "ThemePicker",
+    component: ThemePickerShowcase,
+    tags: ["depth:2", "form"],
   },
   {
     id: "themed-number-input",
