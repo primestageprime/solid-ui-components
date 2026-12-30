@@ -126,3 +126,8 @@
   fill: var(--sui-accent);
   opacity: 0.7;
 }
+
+/* Time runs down: the columns stretch the lanes, never the strokes. */
+.sui-lane-chart--down * {
+  vector-effect: non-scaling-stroke;
+}
