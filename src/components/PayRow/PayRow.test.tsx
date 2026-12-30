@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { render, fireEvent, screen } from "@solidjs/testing-library";
+import { cleanup, render, fireEvent, screen } from "@solidjs/testing-library";
 import { RolePayRow, GroupPayRow, PayRowIndent, PayRowList, StackedRolePayRow, StackedGroupPayRow } from "./index";
 
 const k = (v: number) => `$${Math.round(v / 1000)}k`;
@@ -130,6 +130,31 @@ describe("StackedRolePayRow", () => {
     // The slider's column is a direct child of the frame, after the top line.
     expect(slider?.closest("[data-layout='stacked'] > *")).toBe(frame?.lastElementChild);
     expect(frame?.firstElementChild?.textContent).toContain("Ana");
+  });
+});
+
+describe("more about a figure of a two-line row", () => {
+  const row = () => render(() => (
+    <StackedRolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={2} onHeads={() => {}} onType={() => {}}
+      aboutAmount={() => "Worked out"} aboutHeads={() => "Assumed"} />
+  ));
+  /** What opens from a figure once the pointer has rested on it. */
+  const opened = async (figure: Element | null): Promise<string> => {
+    fireEvent.pointerEnter(figure!);
+    await vi.waitFor(() => expect(document.querySelector(".sui-tooltip__content")).not.toBeNull());
+    return document.querySelector(".sui-tooltip__content")!.textContent ?? "";
+  };
+
+  it("opens from the count and from the amount, each with its own", async () => {
+    expect(await opened(row().container.querySelector("[data-heads-count] > .sui-tooltip__trigger"))).toContain("Assumed");
+    cleanup();
+    expect(await opened(row().container.querySelector("[data-row-amount] .sui-tooltip__trigger"))).toContain("Worked out");
+  });
+
+  it("opens nothing from the slider or the name, and the amount is still typed in place", () => {
+    const { container, getByLabelText } = row();
+    expect(container.querySelector(".sui-pay-slider")?.closest("[class*=tooltip]")).toBeNull();
+    expect(getByLabelText("Pay of Ana", { selector: "input" })).toBeTruthy();
   });
 });
 

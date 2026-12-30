@@ -45,6 +45,7 @@ import {
   stackedFrameStyleOf,
   type PayRowFrameState,
 } from "./columns";
+import type { About } from "./about";
 import type { GroupDropHandle, RoleLiftHandle } from "./createRoleLift";
 import { type HeadsProps, LineHeads, StackedHeads } from "./heads";
 import { LiftCopy } from "./liftCopy";
@@ -121,6 +122,11 @@ export interface PayRowProps {
   /** A step of the heads. Absent: the heads are plain text. − at 1 steps to 0,
    *  which is how a role is removed. On a struck two-line row, + steps to 1. */
   onHeads?: (heads: number) => void;
+  /** Two-line row: more about the amount, such as where it comes from, for a
+   *  reader who rests the pointer on it. It takes no room. */
+  aboutAmount?: About;
+  /** The same for the count of heads. */
+  aboutHeads?: About;
   /** Two-line role row: hold the name to lift the row onto another group
    *  (`createRoleLift().role(…)`). A short tap still renames. The ⋯ menu stays
    *  the keyboard's way to move a role. */
@@ -219,6 +225,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     get savedHeads() { return props.savedHeads; },
     get struck() { return props.struck; },
     get onHeads() { return props.onHeads; },
+    get about() { return props.aboutHeads; },
   };
   const amountProps: AmountProps = {
     get name() { return props.name; },
@@ -227,6 +234,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     get struck() { return props.struck; },
     get offRange() { return props.offRange; },
     get onType() { return props.onType; },
+    get about() { return props.aboutAmount; },
   };
   return props.layout === "stacked" ? (
     <Frame>
