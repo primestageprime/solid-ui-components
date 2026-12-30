@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppTopBar, PageShell, ScrollingPageShell } from "./index";
 import { PageBodyBox, PageFillChartBox } from "../Layout";
 import { TimeChartStack } from "../TimeChartStack";
-import { TopBarActions } from "../TopBarActions";
+import { SpreadTopBarActions, TopBarActions } from "../TopBarActions";
 
 describe("PageShell", () => {
   it("draws the top bar, the controls bar only when given, and the body", () => {
@@ -181,6 +181,23 @@ describe("AppTopBar", () => {
     expect(onOpenSettings).not.toHaveBeenCalled();
     choose("Settings");
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it("folds the spread actions into the account menu when narrow", async () => {
+    setBarWidth(390);
+    render(() => (
+      <AppTopBar
+        title="Brand"
+        actions={
+          <SpreadTopBarActions mode="light" onModeChange={() => {}} onOpenSettings={() => {}}
+            onSignIn={() => {}} onSignOut={() => {}} />
+        }
+      />
+    ));
+    await waitFor(() => expect(buttons()).toEqual(["Account menu"]));
+    fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+    expect(screen.getByText("Settings")).toBeTruthy();
+    expect(screen.getByText("Dark")).toBeTruthy();
   });
 
   it("lets the switcher stand in for the title when narrow", async () => {

@@ -2,6 +2,7 @@
 // 56px bar. The dashed outline is the component itself.
 import { type Component, createSignal, type JSX, Show } from "solid-js";
 import {
+  SpreadTopBarActions,
   TopBarActions,
   type ColorMode,
 } from "../../src/components/TopBarActions";
@@ -150,6 +151,23 @@ export const TopBarActionsShowcase: Component = () => {
         </Bar>
         <Bar id="dark">
           <TopBarActions user={USER} mode="dark" onModeChange={changeMode} {...events} />
+        </Bar>
+      </div>
+
+      <div class="example-group">
+        <SectionTitle>Spread, while there is room</SectionTitle>
+        <MutedBody>
+          Thorcasting only. In an AppTopBar the two buttons go into the account
+          menu before the first page tab folds.
+        </MutedBody>
+        <Bar id="spread">
+          <SpreadTopBarActions
+            notifications={notifications()}
+            user={USER}
+            mode="light"
+            onModeChange={changeMode}
+            {...events}
+          />
         </Bar>
       </div>
 

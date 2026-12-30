@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import {
+  SpreadTopBarActions,
   TopBarActions,
   modeOfRow,
   modeRows,
@@ -235,5 +236,25 @@ describe("TopBarActions", () => {
     expect(screen.getByText("Second")).toBeTruthy();
     fireEvent.click(screen.getByText("Mark all as read"));
     expect(onMarkAllRead).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("SpreadTopBarActions", () => {
+  it("draws the switch and Settings in the bar, and neither in the menu", () => {
+    const onModeChange = vi.fn();
+    const onOpenSettings = vi.fn();
+    render(() => (
+      <SpreadTopBarActions user={USER} mode="light" onModeChange={onModeChange}
+        onOpenSettings={onOpenSettings} onSignIn={() => {}} onSignOut={() => {}} />
+    ));
+    expect(names()).toEqual(["Switch to dark mode", "Settings", "Account menu for Sam Rivera"]);
+    fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
+    expect(onModeChange).toHaveBeenCalledExactlyOnceWith("dark");
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(onOpenSettings).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
+    expect(screen.queryByText("Settings")).toBeNull();
+    expect(screen.queryByText("Dark")).toBeNull();
+    expect(screen.getByText("Sign out")).toBeTruthy();
   });
 });

@@ -452,6 +452,12 @@ Two shapes keep the law:
 `TopBarActions` uses the first shape: it has no button for Settings or the theme.
 Its `mode` (Light and Dark only) is for an app that has not moved to `theme` yet.
 
+**One exception: Thorcasting's header.** Adlai, 2026-12-30: "Let's use the header
+bar space while we have it available. It's okay for it to shrink down into that
+thing if we're getting low on space". `SpreadTopBarActions` puts Settings and the
+light/dark switch in the bar while every page tab has its room too, and in the
+profile icon's menu when not. No other app uses it.
+
 ## Showcase Conventions
 
 Each component gets a showcase file in `dev/showcases/` following the depth layout:

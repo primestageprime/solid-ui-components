@@ -2,7 +2,8 @@
 // TopBarActions — Composite (Depth 4)
 // Tags: shows:button, shows:menu, shows:badge, shows:avatar, shows:icon, does:click, does:toggle, data:events, data:enum, role:header, role:toolbar
 // Owns zero CSS files and zero inline style={}. Composes HugClusterRow
-// (Layout), NotificationCenter and BarUserMenu.
+// (Layout), NotificationCenter and BarUserMenu, and in the spread look
+// BarTooltipIconButton twice.
 //
 // The actions at the end of an app's top bar: the bell and the account
 // menu, which holds Settings and the theme choice. The call site passes data and
@@ -23,6 +24,11 @@
 // stock themes. An app that has not adopted them gives `mode` instead and gets
 // Light and Dark. A pick reports the choice. The app owns the theme.
 //
+// `SpreadTopBarActions` is the one exception, for Thorcasting (Adlai, 2026-12-30:
+// "most of the time it should just spread out if there's room for it"): Settings
+// and the light/dark switch stand in the bar while there is room, and are the
+// same menu rows when there is not. AppTopBar measures the room.
+//
 // `menuPages` is one group of extra pages in the account menu, under its own
 // heading. Each row is a real link, so a new-tab click works.
 // ============================================
@@ -33,6 +39,8 @@ import {
   type NotificationCenterProps,
 } from "../NotificationCenter";
 import type { PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
+import { useBarExtras } from "../PageShell/barRoom";
+import { BarTooltipIconButton } from "../TooltipIconButton";
 import { BarUserMenu, type UserMenuProps } from "../UserMenu";
 import type { IconName } from "../Icon";
 import type { PageGroup, PageLink } from "../NavTabs";
@@ -99,7 +107,21 @@ export const modeRows = (current: ColorMode): PopoverMenuItem[] =>
     [...MODES],
   );
 
-export const TopBarActions: Component<TopBarActionsProps> = (props) => {
+/** What the bar's switch shows and does, by the mode the app is in now. */
+const MODE_SWITCH: Record<ColorMode, { next: ColorMode; icon: IconName; label: string }> = {
+  light: { next: "dark", icon: "dark-mode", label: "Switch to dark mode" },
+  dark: { next: "light", icon: "light-mode", label: "Switch to light mode" },
+};
+
+/** The static look, locked when a variant is defined. */
+interface TopBarActionsLook {
+  /** Settings and the light/dark switch stand in the bar while there is room. */
+  readonly spread: boolean;
+}
+
+const createTopBarActions = (look: TopBarActionsLook): Component<TopBarActionsProps> => (props) => {
+  const bar = useBarExtras();
+  const inBar = () => look.spread && bar.fit();
   const settingsRow: PopoverMenuItem = { id: "settings", label: "Settings", icon: "settings" };
   const select = (id: string) => {
     const mode = modeOfRow(id);
@@ -117,16 +139,38 @@ export const TopBarActions: Component<TopBarActionsProps> = (props) => {
       }),
       [...(props.menuPages?.children ?? [])],
     );
-  const lightDarkRows = (): PopoverMenuItem[] =>
-    props.mode && !props.theme ? modeRows(props.mode) : [];
+  /** The mode, for an app that offers Light and Dark only. */
+  const lightDark = () => (props.theme ? undefined : props.mode);
+  const lightDarkRows = (): PopoverMenuItem[] => {
+    const mode = lightDark();
+    return mode && !inBar() ? modeRows(mode) : [];
+  };
   return (
     <HugClusterRow>
       <Show when={props.notifications}>
         {(notifications) => <NotificationCenter {...notifications()} />}
       </Show>
+      <Show when={inBar()}>
+        <HugClusterRow ref={bar.extras}>
+          <Show when={lightDark()}>
+            {(mode) => (
+              <BarTooltipIconButton
+                icon={MODE_SWITCH[mode()].icon}
+                label={MODE_SWITCH[mode()].label}
+                onClick={() => props.onModeChange?.(MODE_SWITCH[mode()].next)}
+              />
+            )}
+          </Show>
+          <BarTooltipIconButton
+            icon="settings"
+            label="Settings"
+            onClick={() => props.onOpenSettings()}
+          />
+        </HugClusterRow>
+      </Show>
       <BarUserMenu
         user={props.user}
-        items={[settingsRow, ...pageRows(), ...lightDarkRows()]}
+        items={[...(inBar() ? [] : [settingsRow]), ...pageRows(), ...lightDarkRows()]}
         theme={props.theme}
         onSelect={select}
         onSignIn={() => props.onSignIn()}
@@ -135,3 +179,9 @@ export const TopBarActions: Component<TopBarActionsProps> = (props) => {
     </HugClusterRow>
   );
 };
+
+export const TopBarActions: Component<TopBarActionsProps> = createTopBarActions({ spread: false });
+
+/** Settings and the light/dark switch in the bar while there is room, else in the
+ *  account menu. For Thorcasting: see the header and STYLE_GUIDE.md. */
+export const SpreadTopBarActions: Component<TopBarActionsProps> = createTopBarActions({ spread: true });

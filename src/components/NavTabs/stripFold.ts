@@ -17,7 +17,8 @@ import {
 } from "solid-js";
 import { filter, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
-import { navFold } from "./fold";
+import { useBarExtras } from "../PageShell/barRoom";
+import { navFold, unfoldedPx } from "./fold";
 
 /** How many boxes around the strip are watched for a change of room. */
 const ANCESTORS_WATCHED = 3;
@@ -58,6 +59,7 @@ export function createStripFold(
   state: Accessor<StripState>,
   faces: () => unknown,
 ): StripFold {
+  const bar = useBarExtras();
   let strip: HTMLElement | undefined;
   let list: HTMLElement | undefined;
   const tabs = new Map<string, HTMLElement>();
@@ -95,12 +97,20 @@ export function createStripFold(
     if (!strip || !list) return;
     setInline(null);
     const box = getComputedStyle(strip);
-    const next = decide(
-      state(),
-      strip.clientWidth - px(box.paddingLeft) - px(box.paddingRight),
-      (key) => naturalWidth(tabs.get(key)),
-      px(getComputedStyle(list).columnGap),
+    const paddingPx = px(box.paddingLeft) + px(box.paddingRight);
+    const gapPx = px(getComputedStyle(list).columnGap);
+    const s = state();
+    const widths = new Map(
+      map((key: string) => [key, naturalWidth(tabs.get(key))] as const, [...s.keys]),
     );
+    const widthOf = (key: string) => widths.get(key) ?? 0;
+    const next = decide(s, strip.clientWidth - paddingPx, widthOf, gapPx);
+    const shown = filter(
+      (k: string) => k === s.current || !s.menuOnly.includes(k),
+      [...s.keys],
+    );
+    const menuPx = shown.length < s.keys.length ? s.reservePx : 0;
+    bar.tabsNeed(paddingPx + unfoldedPx(map(widthOf, shown), gapPx) + menuPx);
     setInline(next.inline);
     setOverflow(next.overflow);
   };

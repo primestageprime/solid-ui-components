@@ -15,6 +15,8 @@
 //   2. The nav takes what is left, and never less than 160px: the open tab and
 //      the menu. It stays in its place and folds into its own menu.
 //   3. The switcher ends its name in an ellipsis.
+// Buttons that also have a home in the account menu (SpreadTopBarActions) stand
+// in the bar only while every tab of the nav does (./barRoom.ts).
 // A bar under 600px is narrow (./barRoom.ts). There:
 //   • the switcher stands in for the title, when there is a switcher;
 //   • `beforeActions` moves into the account menu, under the email;
@@ -32,7 +34,9 @@ import { AppHeader } from "../Layout/AppShell";
 import { BarNavBox, ClusterRow, GrowClusterRow } from "../Layout/variants";
 import {
   BAR_NARROW_BELOW_PX,
+  BarExtrasContext,
   BarFoldedContext,
+  createBarExtras,
 } from "./barRoom";
 
 export interface AppTopBarProps {
@@ -56,22 +60,28 @@ export interface AppTopBarProps {
 export const AppTopBar: Component<AppTopBarProps> = (props) => {
   const [bar, setBar] = createSignal<HTMLElement>();
   const narrow = useContainerNarrow(bar, BAR_NARROW_BELOW_PX);
+  const [nav, setNav] = createSignal<HTMLElement>();
+  const extras = createBarExtras(nav);
   const switcher = children(() => props.switcher);
   return (
-    <BarFoldedContext.Provider
-      value={() => (narrow() ? props.beforeActions : undefined)}
+    <BarExtrasContext.Provider
+      value={{ ...extras, fit: () => !narrow() && extras.fit() }}
     >
-      <AppHeader ref={setBar} size={narrow() ? "sm" : "md"}>
-        <GrowClusterRow>
-          <Show when={!(narrow() && switcher())}>{props.title}</Show>
-          {switcher()}
-          <BarNavBox>{props.nav}</BarNavBox>
-        </GrowClusterRow>
-        <ClusterRow>
-          <Show when={!narrow()}>{props.beforeActions}</Show>
-          {props.actions}
-        </ClusterRow>
-      </AppHeader>
-    </BarFoldedContext.Provider>
+      <BarFoldedContext.Provider
+        value={() => (narrow() ? props.beforeActions : undefined)}
+      >
+        <AppHeader ref={setBar} size={narrow() ? "sm" : "md"}>
+          <GrowClusterRow>
+            <Show when={!(narrow() && switcher())}>{props.title}</Show>
+            {switcher()}
+            <BarNavBox ref={setNav}>{props.nav}</BarNavBox>
+          </GrowClusterRow>
+          <ClusterRow>
+            <Show when={!narrow()}>{props.beforeActions}</Show>
+            {props.actions}
+          </ClusterRow>
+        </AppHeader>
+      </BarFoldedContext.Provider>
+    </BarExtrasContext.Provider>
   );
 };

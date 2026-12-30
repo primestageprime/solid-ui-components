@@ -1,0 +1,1 @@
+- **`SpreadTopBarActions`**: `TopBarActions` with Settings and the light/dark switch in the bar while there is room, and in the account menu when there is not. For Thorcasting. `TopBarActions` does not change.
