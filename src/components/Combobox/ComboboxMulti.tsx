@@ -26,7 +26,7 @@
 // Combobox.tsx) covers all `sui-combobox__*` classes used here.
 // ============================================
 import { Combobox as KobalteCombobox } from "@kobalte/core/combobox";
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { type Accessor, createMemo, createSignal, For, Show } from "solid-js";
 import {
   NarrowStack,
@@ -252,7 +252,7 @@ export const renderMulti = (
     >
       <KobalteCombobox.Control<ComboboxOption>
         class="sui-combobox__control sui-combobox__control--multi"
-        aria-label={placeholder()}
+        aria-label={attrValue(placeholder())}
       >
         {(state) => (
           <>
@@ -278,9 +278,9 @@ export const renderMulti = (
                       <span
                         class={chipClass(option)}
                         aria-current={
-                          highlightedChipValue() === option.value
+                          attrValue(highlightedChipValue() === option.value
                             ? "true"
-                            : undefined
+                            : undefined)
                         }
                         onPointerDown={(e) => e.stopPropagation()}
                       >

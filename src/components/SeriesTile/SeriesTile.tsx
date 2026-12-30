@@ -11,6 +11,7 @@
 // stats. `onOpen` makes the whole tile open a closer look (click, or Enter /
 // Space with focus on it).
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { For, Match, Show, Switch, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { InfoBadge, ViolationBadge, WarningBadge } from "../Badge/variants";
@@ -64,7 +65,7 @@ export const SeriesTile: Component<SeriesTileProps> = (props) => {
 			interactive={props.onOpen !== undefined}
 			role={props.onOpen ? "button" : undefined}
 			tabindex={props.onOpen ? 0 : undefined}
-			aria-label={props.onOpen ? `Open ${props.title}` : undefined}
+			aria-label={attrValue(props.onOpen ? `Open ${props.title}` : undefined)}
 			onClick={open}
 			onKeyDown={key}
 		>

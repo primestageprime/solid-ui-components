@@ -50,9 +50,9 @@ import {
   Slider as KobalteSlider,
   type SliderRootProps as KobalteSliderRootProps,
 } from "@kobalte/core/slider";
+import { attrValue, splitProps } from "../../internal/solid-compat";
 import { type Component, For, Match, Switch, children } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
 import { SliderField } from "./SliderField";
 import { DEFAULT_STEP, commitTyped, resolveTicks } from "./logic";
 import "./Slider.css";
@@ -321,7 +321,7 @@ export const Slider: Component<SliderProps> = (props) => {
             <span
               class={["sui-slider__tick", { "sui-slider__tick--passed": tick <= local.value }]}
               style={notchLeft(tickPercent(tick, local.min, local.max))}
-              data-value={tick}
+              data-value={attrValue(tick)}
               aria-hidden="true"
             />
           )}
@@ -332,7 +332,7 @@ export const Slider: Component<SliderProps> = (props) => {
           // formatter, NOT from `getValueLabel` — that only feeds ValueLabel.
           // Left alone a screen reader reads "6" where the sighted user sees
           // "6 months". `others` is spread last on the thumb, so this wins.
-          aria-valuetext={format(local.value)}
+          aria-valuetext={attrValue(format(local.value))}
         >
           <KobalteSlider.Input />
         </KobalteSlider.Thumb>

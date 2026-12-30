@@ -1,6 +1,7 @@
 // TieableRankList — drag to rank, = to tie neighbours, ⊘ to veto. The
 // showcase plays a ballot: it owns order + ties in signals and applies the
 // exported pure ops for the "tie all" / "split all" helpers, as a store would.
+import { attrValue } from "../../src/internal/solid-compat";
 import { createSignal, For, Show, type Component } from "solid-js";
 import {
   TieableRankList,
@@ -66,7 +67,7 @@ export const TieableRankListShowcase: Component = () => {
               renderAction={(id) => (
                 <SmallGhostButton
                   aria-label={`Veto ${TITLES[id]}`}
-                  aria-pressed={vetoed() === id}
+                  aria-pressed={attrValue(vetoed() === id)}
                   onClick={() => setVetoed(vetoed() === id ? null : id)}
                 >
                   ⊘

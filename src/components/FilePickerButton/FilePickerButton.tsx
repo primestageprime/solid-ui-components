@@ -18,6 +18,7 @@
 // While `busy` the control is disabled and says `busyLabel`, in a width held
 // for both words. For a target that also takes a drop, use FileDropZone.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import { SmallPrimaryButton } from "../Button";
 import { TightStack } from "../Layout/variants";
@@ -72,7 +73,7 @@ const PickerButton: Component<
       {pick.input()}
       <SmallPrimaryButton
         disabled={inert()}
-        aria-busy={props.busy || undefined}
+        aria-busy={attrValue(props.busy || undefined)}
         onClick={pick.open}
       >
         <ReservedWidth
@@ -119,8 +120,8 @@ export const FilesPickerCard: Component<FilesPickerCardProps> = (props) => {
       <InteractiveCard
         role="button"
         tabindex={0}
-        aria-disabled={busy() || undefined}
-        aria-busy={busy() || undefined}
+        aria-disabled={attrValue(busy() || undefined)}
+        aria-busy={attrValue(busy() || undefined)}
         onClick={pick.open}
         onKeyDown={(e) => {
           if (e.key !== "Enter" && e.key !== " ") return;

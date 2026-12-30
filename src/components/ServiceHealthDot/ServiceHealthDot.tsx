@@ -17,6 +17,7 @@
 // mechanics). Colors ride tokens: --sui-success / --sui-danger / --sui-text-muted.
 // ============================================
 
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, createSignal, Show } from "solid-js";
 import { HeartbeatSparkline } from "../HeartbeatSparkline/HeartbeatSparkline";
 import "./ServiceHealthDot.css";
@@ -66,7 +67,7 @@ export const ServiceHealthDot: Component<ServiceHealthDotProps> = (props) => {
     <button
       type="button"
       class={rootClass()}
-      aria-expanded={hovered()}
+      aria-expanded={attrValue(hovered())}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}

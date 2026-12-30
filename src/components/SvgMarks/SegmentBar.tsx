@@ -12,8 +12,8 @@
 //
 // THE BOX CONTRACT (see ./geometry.ts): the mark never positions itself.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { For, type Component, Show, createUniqueId } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import { rectCorner } from "../../internal/style/corner";
 import { type SegmentSpec, type SvgBox, segmentRects } from "./geometry";
 import "./SvgMarks.css";
@@ -38,7 +38,7 @@ export const SegmentBar: Component<SegmentBarProps> = (raw) => {
   const clip = `sui-segment-bar-clip-${createUniqueId()}`;
   const rects = () => segmentRects(props.box, props.segments);
   return (
-    <g class="sui-segment-bar" data-hovered={props.hovered ? "" : undefined}>
+    <g class="sui-segment-bar" data-hovered={attrValue(props.hovered ? "" : undefined)}>
       <clipPath id={clip}>
         <rect
           x={props.box.x}

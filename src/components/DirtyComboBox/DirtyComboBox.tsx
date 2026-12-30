@@ -40,9 +40,9 @@
 //       item.color/shape → a swatch on the row and the selected value;
 //       item.disabled/reason → Dropdown's own refused row with its reason.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, createSignal, onCleanup, Show } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { find, map } from "../../fn";
 import { ScenarioGlyph, TagPill } from "../Badge";
 import { IconOnlyButton, SmallGhostButton } from "../Button";
@@ -326,7 +326,7 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 										onOpenChange={(open) => setCaretTip(open && !state.open)}
 									>
 										<IconOnlyButton
-											aria-label={props.labels.choose}
+											aria-label={attrValue(props.labels.choose)}
 											onClick={() => {
 												setCaretTip(false);
 												state.toggle();
@@ -347,8 +347,8 @@ const DirtyComboBoxBody: Component<DirtyComboBoxProps> = (props) => {
 									{/* Carries aria-busy, so not TooltipIconButton. */}
 									<Tooltip content={saveLabel()} triggerAs="span">
 										<IconOnlyButton
-											aria-label={saveLabel()}
-											aria-busy={saving() !== "idle"}
+											aria-label={attrValue(saveLabel())}
+											aria-busy={attrValue(saving() !== "idle")}
 											onClick={save}
 										>
 											<Icon name={saveIcon()} size="sm" />

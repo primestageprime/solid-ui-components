@@ -23,6 +23,7 @@
 //  - Dismiss is the flipped semicircle cap (border-radius 999px 0 0 999px) flush
 //    to the row's right edge via negative margins.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show, createSignal, onCleanup } from "solid-js";
 import {
   ClusterRow,
@@ -158,7 +159,7 @@ export const ActionListItem: Component<ActionListItemProps> = (props) => {
         "sui-action-list-item--selected": !!props.selected,
       }]}
       role="listitem"
-      aria-selected={props.onSelect ? !!props.selected : undefined}
+      aria-selected={attrValue(props.onSelect ? !!props.selected : undefined)}
       onClick={onRowClick}
       onMouseLeave={() => {
         if (armed()) disarm();
@@ -242,7 +243,7 @@ export const ActionListItem: Component<ActionListItemProps> = (props) => {
           <button
             type="button"
             class={["sui-action-list-item__dismiss sui-delete-mark", { "sui-action-list-item__dismiss--armed": armed() }]}
-            aria-label={armed() ? `Confirm delete ${props.title}` : `Dismiss ${props.title}`}
+            aria-label={attrValue(armed() ? `Confirm delete ${props.title}` : `Dismiss ${props.title}`)}
             title={armed() ? "Confirm delete" : undefined}
             onClick={(e) => {
               e.stopPropagation();

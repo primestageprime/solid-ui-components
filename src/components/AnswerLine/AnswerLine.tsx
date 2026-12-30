@@ -13,6 +13,7 @@
 //
 // Not `PageStatus`: that stands in for a page that is not there.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Match, Switch } from "solid-js";
 import { Icon } from "../Icon";
 import { ClusterRow, createBox } from "../Layout";
@@ -37,7 +38,7 @@ const Region = createBox({ style: { "overflow-wrap": "anywhere" } });
  *   <AnswerLine answer={{ kind: "failed", words: "The code expired. Connect again." }} />
  */
 export const AnswerLine: Component<AnswerLineProps> = (props) => (
-  <Region role="status" data-answer={props.answer?.kind}>
+  <Region role="status" data-answer={attrValue(props.answer?.kind)}>
     <Switch>
       <Match when={props.answer?.kind === "busy"}>
         <ClusterRow>

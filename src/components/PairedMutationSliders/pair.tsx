@@ -41,6 +41,7 @@
 // would be the bug this whole component is a defence against: two dollars-per
 // -hour dials moving because somebody dragged an hours-per-week one.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { For, type Component, Show, createSignal } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
 import {
@@ -214,15 +215,15 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
           colour. */}
       <PressableLabelButton
         active={props.selected}
-        aria-pressed={props.selected}
-        data-struck={removed() ? "" : undefined}
+        aria-pressed={attrValue(props.selected)}
+        data-struck={attrValue(removed() ? "" : undefined)}
         onClick={() => props.onSelect()}
       >
         <NowrapLabel>{props.entity.label}</NowrapLabel>
       </PressableLabelButton>
       {/* The pair. `FloorStretchRow` has the `sm` gap (8px) of the ROW, which
           is why `PAIR_SLOT` is exactly two dial slots and not a third constant that can drift out of step with it. */}
-      <FloorStretchRow role="group" aria-label={props.entity.label}>
+      <FloorStretchRow role="group" aria-label={attrValue(props.entity.label)}>
         <For keyed={false} each={MEASURE_INDICES}>
           {(index) => (
             <TightCenteredColumn>
@@ -303,7 +304,7 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
       >
         {(slot) => (
           <GlyphSlotGhostButton
-            aria-label={slot().label}
+            aria-label={attrValue(slot().label)}
             onClick={() => slot().act()}
           >
             {slot().glyph}

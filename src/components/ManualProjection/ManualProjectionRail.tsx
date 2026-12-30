@@ -19,6 +19,7 @@
 // No CSS. Composes BucketQueue, DateCell, EllipsisText, SpreadRow, TightStack
 // and Text variants.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { find, map } from "../../fn";
 import { type Bucket, BucketQueue } from "../BucketQueue";
@@ -186,7 +187,7 @@ export const ManualPaymentsPane: Component<ManualPaymentsPaneProps> = (
 		onFocusChange={(key) => props.onHover(key ?? null)}
 		renderItem={(r) => (
 			<SpreadRow
-				data-preview-dim={dimmed(r.key, props) || undefined}
+				data-preview-dim={attrValue(dimmed(r.key, props) || undefined)}
 				style={dimmed(r.key, props) ? { opacity: 0.4 } : undefined}
 			>
 				<DateCell value={r.date} format={props.dateFormat} timeZone="UTC" />

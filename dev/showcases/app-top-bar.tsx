@@ -5,8 +5,8 @@
 //
 // The showcase plays the app, as nav-tabs.tsx does: it listens on the document
 // for a plain click on a link and routes it. Sample data only.
+import { attrValue, onMount } from "../../src/internal/solid-compat";
 import { type Component, createSignal, For, onCleanup } from "solid-js";
-import { onMount } from "../../src/internal/solid-compat";
 import { EllipsizedSubtleDropdown } from "../../src/components/Dropdown";
 import { SmallButton } from "../../src/components/Button";
 import { HugClusterRow } from "../../src/components/Layout";
@@ -217,7 +217,7 @@ export const AppTopBarShowcase: Component = () => {
         {(room) => (
           <div class="example-group">
             <MutedBody>{room.label}</MutedBody>
-            <div class="app-top-bar-demo" data-room={room.id}>
+            <div class="app-top-bar-demo" data-room={attrValue(room.id)}>
               <JtfHeader
                 current={jtfPage()}
                 jobs={jobs()}

@@ -36,8 +36,8 @@
 // The value is in the CONSUMER'S UNITS; `format` only feeds aria-valuetext.
 // ============================================
 import { Slider as KobalteSlider } from "@kobalte/core/slider";
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./PaySlider.css";
 
 export type PayRange = readonly [number, number];
@@ -126,7 +126,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
     "label",
     "format",
     "step",
-    "readOnly",
+    "readonly",
     "bar",
     "disabled",
     "edgeLabels",
@@ -194,7 +194,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
       fallback={
         <div
           class={`sui-pay-slider sui-pay-slider--bar${local.bar === "span" && local.range !== null ? " sui-pay-slider--span" : ""}`}
-          data-lead={local.lead ? "" : undefined}
+          data-lead={attrValue(local.lead ? "" : undefined)}
           style={vars()}
           aria-hidden="true"
         >
@@ -209,12 +209,12 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
     >
       <KobalteSlider
         class="sui-pay-slider"
-        data-direction={direction()}
-        data-side={side() ?? undefined}
-        data-free={local.range === null ? "" : undefined}
-        data-dragging={dragging() ? "" : undefined}
-        data-lead={local.lead ? "" : undefined}
-        data-pointed={pointed() ? "" : undefined}
+        data-direction={attrValue(direction())}
+        data-side={attrValue(side() ?? undefined)}
+        data-free={attrValue(local.range === null ? "" : undefined)}
+        data-dragging={attrValue(dragging() ? "" : undefined)}
+        data-lead={attrValue(local.lead ? "" : undefined)}
+        data-pointed={attrValue(pointed() ? "" : undefined)}
         style={vars()}
         value={[local.value]}
         minValue={domain()[0]}
@@ -238,16 +238,16 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
           <span class="sui-pay-slider__lost">
             <span />
           </span>
-          <span class="sui-pay-slider__stop sui-pay-slider__stop--lo" data-in={lo() < at(local.value) ? "" : undefined} />
+          <span class="sui-pay-slider__stop sui-pay-slider__stop--lo" data-in={attrValue(lo() < at(local.value) ? "" : undefined)} />
           <span class="sui-pay-slider__whisker" />
-          <span class="sui-pay-slider__stop sui-pay-slider__stop--hi" data-in={hi() < at(local.value) ? "" : undefined} />
+          <span class="sui-pay-slider__stop sui-pay-slider__stop--hi" data-in={attrValue(hi() < at(local.value) ? "" : undefined)} />
           <Show when={direction() !== "flat"}>
             <span class="sui-pay-slider__caret" />
           </Show>
           <KobalteSlider.Thumb
             class="sui-pay-slider__handle"
-            aria-label={local.label}
-            aria-valuetext={local.format(local.value)}
+            aria-label={attrValue(local.label)}
+            aria-valuetext={attrValue(local.format(local.value))}
             // Kobalte's thumb stops the event, so the root does not hear a press on the handle.
             onPointerDown={() => {
               if (!local.disabled) setDragging(true);
@@ -255,7 +255,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
           >
             <KobalteSlider.Input />
           </KobalteSlider.Thumb>
-          <span class="sui-pay-slider__value" data-edge={edge() === null ? undefined : ""} aria-hidden="true">
+          <span class="sui-pay-slider__value" data-edge={attrValue(edge() === null ? undefined : "")} aria-hidden="true">
             {(() => {
               const e = edge();
               return e === null ? local.format(local.value) : e === "top" ? local.edgeLabels.top : local.edgeLabels.bottom;

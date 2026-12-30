@@ -17,9 +17,9 @@
 //   <SegmentedInput ... compact />
 // Factory: createSegmentedInput() for curried variants.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, For, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { findIndex } from "../../fn";
 import { GrowColumn } from "../Layout/variants";
 import "../Inputs/ThemedInputs.css";
@@ -132,8 +132,8 @@ export const SegmentedInput: Component<SegmentedInputProps> = (props) => {
         class={compactClass()}
         role="group"
         tabindex="0"
-        aria-label={local.label ? undefined : current()?.label}
-        aria-labelledby={local.label ? labelId : undefined}
+        aria-label={attrValue(local.label ? undefined : current()?.label)}
+        aria-labelledby={attrValue(local.label ? labelId : undefined)}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -171,7 +171,7 @@ export const SegmentedInput: Component<SegmentedInputProps> = (props) => {
     <div
       class={rootClass()}
       role="radiogroup"
-      aria-labelledby={local.label ? labelId : undefined}
+      aria-labelledby={attrValue(local.label ? labelId : undefined)}
       {...others}
     >
       <For each={local.options}>
@@ -182,7 +182,7 @@ export const SegmentedInput: Component<SegmentedInputProps> = (props) => {
             <button
               type="button"
               role="radio"
-              aria-checked={selected()}
+              aria-checked={attrValue(selected())}
               class={
                 selected()
                   ? "sui-segmented__segment sui-segmented__segment--selected"

@@ -7,6 +7,7 @@
 // `variant="plain"` (2026-10-20, the tasklist sketch): no table at all. The title is a plain
 // heading with no count, there are no column headers and no grid; each entry is the time at the
 // left and the text, wrapping, at the right, in airy rows. The default (table) look is unchanged.
+import { attrValue } from "../../internal/solid-compat";
 import { For, Show } from "solid-js";
 import { BaseTable } from "../Table/BaseTable";
 import { SectionTable } from "../Table/SectionTable";
@@ -108,7 +109,7 @@ export function LogLineList<T extends TableRow>(props: LogLineListProps<T>) {
         <Show when={props.rows.length > 0} fallback={<span class="sui-log-lines__empty">{props.emptyLabel ?? "No entries"}</span>}>
           <For each={props.rows}>
             {(row) => (
-              <div class="sui-log-lines__row" data-row-id={rowIdOf(row)}>
+              <div class="sui-log-lines__row" data-row-id={attrValue(rowIdOf(row))}>
                 <span class="sui-log-lines__time">{timeText(row)}</span>
                 <span class="sui-log-lines__text">{props.textOf(row)}</span>
               </div>

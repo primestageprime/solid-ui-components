@@ -4,6 +4,7 @@
 // layout keeps both in one column, so a group's count stands where a role's
 // does (Adlai, 2026-12-18).
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { TonalStepButton } from "../Button";
@@ -84,7 +85,7 @@ const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck">> = (
 ) => (
   <CountSlot
     data-heads-count=""
-    data-heads-changed={headsChanged(p.heads, p.savedHeads) ? "" : undefined}
+    data-heads-changed={attrValue(headsChanged(p.heads, p.savedHeads) ? "" : undefined)}
     style={fadeOf(p.struck)}
   >
     <Show
@@ -103,7 +104,7 @@ export const StackedHeads: Component<HeadsProps> = (p) => {
   const steps = (): boolean => p.onHeads !== undefined;
   const heads = (): number => (steps() && p.struck ? 0 : p.heads);
   return (
-    <StackedHeadsColumn data-heads="" data-aligned={steps() ? undefined : ""}>
+    <StackedHeadsColumn data-heads="" data-aligned={attrValue(steps() ? undefined : "")}>
       <Show when={steps()} fallback={<Ghost />}>
         <MinusSlot>
           <TonalStepButton
@@ -120,9 +121,9 @@ export const StackedHeads: Component<HeadsProps> = (p) => {
         <PlusSlot>
           <TonalStepButton
             aria-label={
-              p.struck
+              attrValue(p.struck
                 ? `Bring ${p.name} back with one head`
-                : `One more head in ${p.name}`
+                : `One more head in ${p.name}`)
             }
             onClick={() => p.onHeads?.(heads() + 1)}
           >

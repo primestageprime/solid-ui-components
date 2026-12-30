@@ -13,9 +13,9 @@
 //
 // Factory: createFocusLabelBand().
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./FocusLabelBand.css";
 
 export interface FocusLabelBandProps
@@ -75,7 +75,7 @@ export const FocusLabelBand: Component<FocusLabelBandProps> = (props) => {
             }
           : undefined
       }
-      data-selected={local.selected ? "" : undefined}
+      data-selected={attrValue(local.selected ? "" : undefined)}
       {...others}
     >
       <div class="sui-focus-label-band__bar" title={local.aboveBarTitle}>

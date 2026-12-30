@@ -2,6 +2,7 @@
 // the selected segment's tint, the money gridlines, the month and season
 // lines, the lead chart's ticks and the season labels.
 import { filter, map, pluck } from "../../fn";
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, createMemo, For, Show } from "solid-js";
 import type { ProfitLossChartLabels } from "./labels";
 import {
@@ -90,10 +91,10 @@ export const PlotFrame: Component<PlotFrameProps> = (props) => {
       {/* The money gridlines: $0 stands out, the rest are quiet. */}
       <For each={props.domain.ticks}>
         {(v) => (
-          <g data-tick={v}>
+          <g data-tick={attrValue(v)}>
             <line
               class="sui-pnl-chart__grid"
-              data-zero={v === 0 ? "" : undefined}
+              data-zero={attrValue(v === 0 ? "" : undefined)}
               x1={plot.left()}
               x2={plot.right()}
               y1={plot.y(v)}
@@ -133,8 +134,8 @@ export const PlotFrame: Component<PlotFrameProps> = (props) => {
                 class={
                   season() ? "sui-pnl-chart__season" : "sui-pnl-chart__grid"
                 }
-                data-month-line={month}
-                data-season-line={season() ? "" : undefined}
+                data-month-line={attrValue(month)}
+                data-season-line={attrValue(season() ? "" : undefined)}
                 x1={band().x0}
                 x2={band().x0}
                 y1={season() ? plot.top - 14 : plot.top}
@@ -149,7 +150,7 @@ export const PlotFrame: Component<PlotFrameProps> = (props) => {
       {/* The x ticks are the lock's: the lead chart's own days and words, each name centred on its tick. */}
       <For each={props.ticks}>
         {(tick, i) => (
-          <g data-time-tick={tick.iso}>
+          <g data-time-tick={attrValue(tick.iso)}>
             <line
               class="sui-pnl-chart__tick"
               x1={tick.x}
@@ -160,7 +161,7 @@ export const PlotFrame: Component<PlotFrameProps> = (props) => {
             <Show when={i() % labelStep() === 0}>
               <text
                 class="sui-pnl-chart__month"
-                data-month-label={tick.iso}
+                data-month-label={attrValue(tick.iso)}
                 x={tick.x}
                 y={bottom() + 16}
               >
@@ -174,7 +175,7 @@ export const PlotFrame: Component<PlotFrameProps> = (props) => {
         {(s) => (
           <text
             class="sui-pnl-chart__season-name"
-            data-season-label={s.month}
+            data-season-label={attrValue(s.month)}
             x={
               plot.monthX(s.month).x0 + (props.flags.includes(s.month) ? 13 : 5)
             }

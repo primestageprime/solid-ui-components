@@ -24,7 +24,7 @@
 // the picker should maintain the size of the largest option".
 // ============================================
 import { Select, useSelectContext } from "@kobalte/core/select";
-import { trackedEffect, effectOn, onMount, splitProps } from "../../internal/solid-compat";
+import { attrValue, trackedEffect, effectOn, onMount, splitProps } from "../../internal/solid-compat";
 import { type Component, For, Show, children, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, findIndex, findLast } from "../../fn";
@@ -124,7 +124,7 @@ const Names = (props: {
         <span
           class="sui-picker__face"
           data-sizer=""
-          data-picked={option.id === props.picked?.id ? "" : undefined}
+          data-picked={attrValue(option.id === props.picked?.id ? "" : undefined)}
           aria-hidden="true"
         >
           <Face option={option} />
@@ -134,7 +134,7 @@ const Names = (props: {
     <span
       class="sui-picker__face"
       data-sizer=""
-      data-picked={props.picked ? undefined : ""}
+      data-picked={attrValue(props.picked ? undefined : "")}
       aria-hidden="true"
     >
       <span class="sui-picker__label">{props.placeholder}</span>
@@ -162,8 +162,8 @@ const Option = (props: { item: ItemNode; option: AnyOption }) => {
         as="div"
         item={props.item}
         class="sui-picker__option sui-option-list__row"
-        data-refused={props.option.refused === undefined ? undefined : ""}
-        aria-disabled={props.option.refused === undefined ? undefined : true}
+        data-refused={attrValue(props.option.refused === undefined ? undefined : "")}
+        aria-disabled={attrValue(props.option.refused === undefined ? undefined : true)}
         onPointerUp={(e: PointerEvent) => {
           if (e.pointerType === "mouse" && e.button === 0) closeIfPicked();
         }}
@@ -352,7 +352,7 @@ const List = (props: {
               listbox = el;
             }}
             class="sui-picker__options sui-option-list__rows"
-            data-keys={props.byPointer ? undefined : ""}
+            data-keys={attrValue(props.byPointer ? undefined : "")}
             onPointerMove={() => props.onPointer(true)}
             onKeyDown={(e: KeyboardEvent) => {
               props.onPointer(false);
@@ -475,8 +475,8 @@ export const Picker = <Id extends string>(
     >
       <Select.Trigger
         class="sui-picker__trigger"
-        aria-label={props.label}
-        data-pointer={byPointer() ? "" : undefined}
+        aria-label={attrValue(props.label)}
+        data-pointer={attrValue(byPointer() ? "" : undefined)}
         onPointerDown={(e: PointerEvent) => {
           setByPointer(true);
           if (e.pointerType !== "touch" && e.button === 0) openOnFooter();

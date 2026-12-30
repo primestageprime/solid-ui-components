@@ -6,9 +6,9 @@
 // - Escape, its actions or its × close it, and the dialog stays open;
 // - Tab reaches it after the dialog's last control.
 // ============================================
+import { attrValue, onMount } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, createUniqueId, onCleanup } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
-import { onMount } from "../../internal/solid-compat";
 import { join, some } from "../../fn";
 import { type NoticeHost, placeNotice } from "../../internal/dialogNotice";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -92,7 +92,7 @@ export const DialogNotice: Component<DialogNoticeProps> = (props) => {
           box = el;
         }}
         id={id}
-        aria-label={props.label}
+        aria-label={attrValue(props.label)}
         class="sui-notification-center__over-dialog"
         style={placeStyle()}
         onMouseDown={(e) => e.preventDefault()}

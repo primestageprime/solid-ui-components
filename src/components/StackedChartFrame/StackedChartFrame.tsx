@@ -27,9 +27,9 @@
 // charts mounted), ButtonGroup + TooltipIconButton, and the ChartTitleRow /
 // ClusterRow header rows.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show, createMemo, createSignal } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { ButtonGroup } from "../ButtonGroup";
 import { createDivider } from "../Divider";
 import { FillFullscreenBox, FullscreenBox } from "../FullscreenBox";
@@ -323,19 +323,19 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
       <ButtonGroup>
         <IconOnlyButton
           onClick={() => setFull(isFull() ? null : p)}
-          aria-label={fullName()}
+          aria-label={attrValue(fullName())}
           title={fullName()}
-          data-stacked-panel-full={p}
+          data-stacked-panel-full={attrValue(p)}
         >
           <ButtonIcon name={isFull() ? "fullscreen-exit" : "fullscreen"} />
         </IconOnlyButton>
         <Show when={!isFull()}>
           <IconOnlyButton
             onClick={() => toggleMin(p)}
-            aria-expanded={!isMin(p)}
-            aria-label={minName()}
+            aria-expanded={attrValue(!isMin(p))}
+            aria-label={attrValue(minName())}
             title={minName()}
-            data-stacked-panel-min={p}
+            data-stacked-panel-min={attrValue(p)}
           >
             <ButtonIcon name="chevron-up" flipped={isMin(p)} />
           </IconOnlyButton>
@@ -488,7 +488,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
           scope={upperBorder()}
           data-stacked-card="upper"
           data-stacked-minimized={
-            upperMin() && full() === null ? "" : undefined
+            attrValue(upperMin() && full() === null ? "" : undefined)
           }
         >
           {upperHeader()}
@@ -505,7 +505,7 @@ const StackedChartFrameBase: Component<StackedChartFrameProps> = (rawProps) => {
           scope={lowerBorder()}
           data-stacked-card="lower"
           data-stacked-minimized={
-            lowerMin() && full() === null ? "" : undefined
+            attrValue(lowerMin() && full() === null ? "" : undefined)
           }
         >
           {lowerHeader(lower)}

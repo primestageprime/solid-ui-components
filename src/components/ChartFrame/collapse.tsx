@@ -1,6 +1,6 @@
 // THE COLLAPSE OF A CHART CARD, for ChartFrame and StackedChartFrame: the chevron, and the
 // size of a card that fills its parent while it opens and closes.
-import { effectOn } from "../../internal/solid-compat";
+import { effectOn, attrValue } from "../../internal/solid-compat";
 import { type Accessor, type Component, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -67,8 +67,8 @@ export const CollapseButton: Component<{
   return (
     <IconOnlyButton
       onClick={() => props.onPress()}
-      aria-expanded={!props.collapsed}
-      aria-label={name()}
+      aria-expanded={attrValue(!props.collapsed)}
+      aria-label={attrValue(name())}
       title={name()}
     >
       <ButtonIcon name="chevron-up" flipped={props.collapsed} />

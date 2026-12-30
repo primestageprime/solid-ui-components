@@ -26,6 +26,7 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Match, Show, Switch } from "solid-js";
 import { some } from "../../fn";
 import type { DropTarget } from "../../hooks/createDragTransfer";
@@ -213,7 +214,7 @@ export const OutcomeCards: Component<OutcomeCardsProps> = (props) => {
       <EachById each={props.outcomes}>
         {(outcome) => (
           <GrowBox
-            data-fold-id={figuresOf(outcome())?.foldId}
+            data-fold-id={attrValue(figuresOf(outcome())?.foldId)}
             onMouseEnter={() => props.onHover?.(outcome().id)}
             onMouseLeave={() => props.onHover?.(null)}
             onFocusIn={() => props.onHover?.(outcome().id)}

@@ -24,9 +24,9 @@
 // In a strip too narrow for the current tab and the menu, that tab's label
 // ends in an ellipsis, so the strip never leaves its box.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { find, flatMap, map, some } from "../../fn";
 import { createTruncationObserver } from "../../hooks/createTruncationObserver";
 import { overflowTriggerReservePx } from "../OverflowNav/fold";
@@ -148,7 +148,7 @@ const PageTabLink = (props: { page: PageTab; current: boolean }) => {
     <a
       class={["sui-nav-tab", { "sui-nav-tab--closable": props.page.onClose !== undefined }]}
       href={props.page.href}
-      aria-current={props.current ? "page" : undefined}
+      aria-current={attrValue(props.current ? "page" : undefined)}
     >
       <Label text={props.page.label} />
       <Hint text={props.page.hint} />
@@ -163,7 +163,7 @@ const PageTabLink = (props: { page: PageTab; current: boolean }) => {
       class="sui-nav-tab sui-nav-tab--disabled"
       role="link"
       aria-disabled="true"
-      aria-current={props.current ? "page" : undefined}
+      aria-current={attrValue(props.current ? "page" : undefined)}
       aria-label={`${props.page.label}. ${props.page.disabledReason}`}
       tabindex={0}
     />
@@ -244,7 +244,7 @@ const PageStrip = (props: PagesProps & { class: string }) => {
     );
 
   return (
-    <nav class={props.class} aria-label={props.label} ref={fold.strip}>
+    <nav class={props.class} aria-label={attrValue(props.label)} ref={fold.strip}>
       <div class="sui-nav-tabs__list" ref={fold.list}>
         <For each={fold.inline()}>
           {(key) => (
@@ -296,7 +296,7 @@ const PanelFace = (props: { tab: PanelTab }): JSX.Element => (
         <span
           class={`sui-nav-tab__status sui-nav-tab__status--${status()}`}
           role="img"
-          aria-label={STATUS_TITLE[status()]}
+          aria-label={attrValue(STATUS_TITLE[status()])}
           title={STATUS_TITLE[status()]}
         >
           !
@@ -345,7 +345,7 @@ const PanelStrip = (props: PanelsProps & { class: string }) => {
       <div
         class="sui-nav-tabs__list"
         role="tablist"
-        aria-label={props.label}
+        aria-label={attrValue(props.label)}
         ref={fold.list}
       >
         <For each={fold.inline()}>
@@ -357,7 +357,7 @@ const PanelStrip = (props: PanelsProps & { class: string }) => {
                   byId(id)?.muted === true && id !== props.current,
               }]}
               role="tab"
-              aria-selected={id === props.current}
+              aria-selected={attrValue(id === props.current)}
               tabindex={id === tabStop() ? 0 : -1}
               ref={(el) => {
                 buttons.set(id, el);

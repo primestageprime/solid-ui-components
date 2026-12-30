@@ -23,6 +23,7 @@
 //
 // Approved by the owner, 2026-12-10.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { BarCountBadge } from "../Badge/CountBadge";
 import { BarIconButton, IconOnlyButton, type ButtonDataProps } from "../Button";
@@ -59,8 +60,8 @@ const createTooltipIconButton =
     <Tooltip content={props.label} triggerAs="span">
       <look.Button
         class={look.class}
-        aria-label={props.label}
-        aria-pressed={props.pressed}
+        aria-label={attrValue(props.label)}
+        aria-pressed={attrValue(props.pressed)}
         disabled={props.disabled ?? false}
         onClick={() => props.onClick()}
       >
@@ -127,7 +128,7 @@ export const BarCountButton: Component<BarCountButtonProps> = (props) => {
   };
   return (
     <Tooltip content={name()} triggerAs="span">
-      <BarIconButton aria-label={name()} onClick={() => props.onClick()}>
+      <BarIconButton aria-label={attrValue(name())} onClick={() => props.onClick()}>
         <Icon name={props.icon} size="md" />
         <Show when={props.count > 0}>
           <BarCountBadge count={props.count} running={props.running} />

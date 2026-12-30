@@ -11,7 +11,7 @@
 // ergonomics, prefer the curried `DailyDateAxis` from ./DailyDateAxis.
 // ============================================
 
-import { trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./DateAxis.css";
@@ -403,8 +403,8 @@ export const DateAxis = <C extends Cell = Cell>(
                   )}
                   role={clickable() ? "button" : "columnheader"}
                   tabindex={clickable() ? 0 : undefined}
-                  aria-current={isToday() ? "date" : undefined}
-                  aria-pressed={clickable() ? isSelected() : undefined}
+                  aria-current={attrValue(isToday() ? "date" : undefined)}
+                  aria-pressed={attrValue(clickable() ? isSelected() : undefined)}
                   onClick={clickable() ? activate : undefined}
                   onKeyDown={
                     clickable()

@@ -1,6 +1,7 @@
 // DirtyComboBox's action clusters: the ✓ ↺ + beside a title-size name
 // (TitleActions) and the md reset/create slot after the combo
 // (ResetCreateSlot). Both read one ActionsProps that the body derives.
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { PendingBadge } from "../Badge";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
@@ -45,7 +46,7 @@ export const TitleActions: Component<ActionsProps> = (props) => (
 			<VerticalDivider />
 		</Show>
 		<SlideReveal when={props.view.canReset && !props.spinning}>
-			<SmallGhostButton aria-label={props.labels.reset} onClick={props.reset}>
+			<SmallGhostButton aria-label={attrValue(props.labels.reset)} onClick={props.reset}>
 				<TightClusterRow>
 					<Icon name="undo" size="sm" />
 					{props.labels.resetButton ?? props.labels.reset}
@@ -54,8 +55,8 @@ export const TitleActions: Component<ActionsProps> = (props) => (
 		</SlideReveal>
 		<SlideReveal when={props.view.canSave}>
 			<SmallPrimaryButton
-				aria-label={props.saveLabel}
-				aria-busy={props.busy}
+				aria-label={attrValue(props.saveLabel)}
+				aria-busy={attrValue(props.busy)}
 				onClick={props.save}
 			>
 				<Show when={props.spinning} fallback={props.labels.save}>
@@ -70,7 +71,7 @@ export const TitleActions: Component<ActionsProps> = (props) => (
  *  can create (`onCreate` given and `view.canCreate`). */
 export const NewItemFooter: Component<ActionsProps> = (props) => (
 	<Show when={props.hasCreate && props.view.canCreate && !props.spinning}>
-		<SmallGhostButton aria-label={props.labels.create} onClick={props.create}>
+		<SmallGhostButton aria-label={attrValue(props.labels.create)} onClick={props.create}>
 			<TightClusterRow>
 				<Icon name="plus" size="sm" />
 				{props.labels.create}

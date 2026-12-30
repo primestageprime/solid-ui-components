@@ -19,6 +19,7 @@
 //     previews the reordered state on every hover. Matches dside's reorder().
 // ============================================
 
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import { createDnDReorder } from "../../hooks/createDnDReorder";
 import { WrappedClusterRow } from "../Layout/variants";
@@ -74,7 +75,7 @@ export const DnDHierarchySortBar: Component<DnDHierarchySortBarProps> = (
     <WrappedClusterRow
       class="sui-dnd-hierarchy-sort-bar"
       role="list"
-      aria-label={label()}
+      aria-label={attrValue(label())}
       onDragOver={dnd.containerHandlers.onDragOver}
       onDrop={dnd.containerHandlers.onDrop}
     >
@@ -100,8 +101,8 @@ export const DnDHierarchySortBar: Component<DnDHierarchySortBarProps> = (
                 <span
                   class="sui-dnd-hierarchy-sort-bar__pill sui-dnd-hierarchy-sort-bar__placeholder"
                   aria-hidden="true"
-                  data-dnd-id={item.id}
-                  draggable={handlers().draggable}
+                  data-dnd-id={attrValue(item.id)}
+                  draggable={attrValue(handlers().draggable)}
                   onDragEnd={handlers().onDragEnd}
                   style={
                     dnd.dragSize()
@@ -119,10 +120,10 @@ export const DnDHierarchySortBar: Component<DnDHierarchySortBarProps> = (
               <span
                 class="sui-dnd-hierarchy-sort-bar__pill"
                 role="listitem"
-                aria-label={item.label}
+                aria-label={attrValue(item.label)}
                 title="drag to reorder"
-                data-dnd-id={item.id}
-                draggable={handlers().draggable}
+                data-dnd-id={attrValue(item.id)}
+                draggable={attrValue(handlers().draggable)}
                 onDragStart={handlers().onDragStart}
                 onDragEnd={handlers().onDragEnd}
               >

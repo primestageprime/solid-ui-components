@@ -2,6 +2,7 @@
 // candidates per need with how far the picks meet each, how the needs relate,
 // and the layouts that follow, drawn with the picked parts. A page gives only
 // data (needs.ts); every status here is derived from the picks.
+import { attrValue } from "../../../src/internal/solid-compat";
 import {
   type Accessor,
   type Component,
@@ -68,7 +69,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
   /** A need's id, ticked once checked or judged; the same mark wherever a need is named. */
   const sure = (id: Id): boolean => statusOf(id).kind === "checked" || statusOf(id).kind === "judged";
   const NeedChip: Component<{ id: Id }> = (p) => (
-    <span class="nd-chip" data-state={statusOf(p.id).kind} title={words(p.id)}>{sure(p.id) ? "✓ " : ""}{p.id}</span>
+    <span class="nd-chip" data-state={attrValue(statusOf(p.id).kind)} title={words(p.id)}>{sure(p.id) ? "✓ " : ""}{p.id}</span>
   );
   const StatusBadge: Component<{ id: Id }> = (p) => (
     <Switch>
@@ -82,7 +83,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
   const Tally: Component = () => (
     <b>{[`Of ${spec.needs.length} needs: ${count("checked")} checked`, `${count("judged")} judged`, `${count("unchecked")} not checked`, ...(count("partly") ? [`${count("partly")} partly`] : []), ...(count("open") ? [`${count("open")} open`] : [])].join(", ")}</b>
   );
-  const By: Component<{ by: string }> = (p) => <span class="nd-by" data-by={p.by}>{p.by === "Claude" ? "proposal, keep or cut" : p.by}</span>;
+  const By: Component<{ by: string }> = (p) => <span class="nd-by" data-by={attrValue(p.by)}>{p.by === "Claude" ? "proposal, keep or cut" : p.by}</span>;
   const Overrides: Component<{ n: Need<Id> }> = (p) => (
     <For each={p.n.overrides}>{(o) => <p class="nd-override">{`Overridden at ${o.level} by ${o.by}, because ${o.because}`}</p>}</For>
   );
@@ -131,7 +132,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
     const adds = () => p.c.covers.filter((n) => !claimed(statusOf(n)));
     const meets = () => p.c.covers.includes(p.need);
     return (
-      <div class="nd-card" data-chosen={isChosen() ? "" : undefined}>
+      <div class="nd-card" data-chosen={attrValue(isChosen() ? "" : undefined)}>
         <div class="nd-card-head">
           <b>{p.c.part}</b>
           <Show when={p.best}><span class="nd-best">largest fit</span></Show>
@@ -172,7 +173,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
           <For each={list()}>{(c, i) => <CandidateCard c={c} need={p.need} best={i() === 0 && c.covers.includes(p.need)} />}</For>
         </Show>
         <Show when={n().judged === "part"}>
-          <div class="nd-else" data-chosen={isElse(p.need) ? "" : undefined}>
+          <div class="nd-else" data-chosen={attrValue(isElse(p.need) ? "" : undefined)}>
             <Show when={isElse(p.need)} fallback={<OutlinedButton onClick={() => toggleElse(p.need)}>{list().length ? "None of these: build something else" : "Build something else"}</OutlinedButton>}>
               <PrimaryButton onClick={() => toggleElse(p.need)}>Build something else (chosen)</PrimaryButton>
               <span class="nd-muted"> Tell Claude in the thread what's wrong with these, and it drafts a new part.</span>
@@ -204,7 +205,7 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
         <div class="nd-two">
           <ol class="nd-index">
             <For each={spec.needs}>{(n) => (
-              <li><button type="button" aria-current={need() === n.id} data-state={statusOf(n.id).kind} onClick={() => goTo(n.id)}>
+              <li><button type="button" aria-current={attrValue(need() === n.id)} data-state={attrValue(statusOf(n.id).kind)} onClick={() => goTo(n.id)}>
                 <span class="nd-index-head"><NeedChip id={n.id} /><span class="nd-index-by">{words(n.id)}</span><StatusBadge id={n.id} /></span>
                 <span class="nd-index-text">{n.says.problem}</span>
               </button></li>
@@ -235,10 +236,10 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
     const [open, setOpen] = createSignal(0);
     const tabs = () => p.placed.region.oneAtATime && p.placed.parts.length > 1;
     return (
-      <div class="nd-slot" data-hug={p.placed.region.grow === 0 ? "" : undefined} style={{ "flex-grow": p.placed.region.grow }}>
+      <div class="nd-slot" data-hug={attrValue(p.placed.region.grow === 0 ? "" : undefined)} style={{ "flex-grow": p.placed.region.grow }}>
         <span class="nd-slot-tag">{p.placed.region.needs.join(" · ")}</span>
         <Show when={tabs()}><NavTabs to="panels" label="Panel" items={p.placed.parts.map((c, i) => ({ id: String(i), label: c.part }))} current={String(open())} onOpen={(id) => setOpen(Number(id))} /></Show>
-        <div class="nd-slot-body" data-stack={tabs() ? undefined : ""}>
+        <div class="nd-slot-body" data-stack={attrValue(tabs() ? undefined : "")}>
           <For each={p.placed.parts}>{(c, i) => <Show when={!tabs() || i() === open()}><div class="nd-slot-part"><c.demo /></div></Show>}</For>
         </div>
       </div>
@@ -264,8 +265,8 @@ export const createNeedsPage = <Id extends string>(spec: NeedsPageSpec<Id>) => {
           <div class="nd-frame">
             <For each={rows()}>{(row) => (
               <Switch fallback={
-                <div class="nd-row" data-hug={row.grow === 0 ? "" : undefined} style={{ flex: `${row.grow} 1 0` }}>
-                  <For each={row.columns}>{(c) => <div class="nd-col" data-hug={c.grow === 0 ? "" : undefined} style={{ "flex-grow": c.grow }}><For each={c.slots}>{(s) => <Slot placed={s} />}</For></div>}</For>
+                <div class="nd-row" data-hug={attrValue(row.grow === 0 ? "" : undefined)} style={{ flex: `${row.grow} 1 0` }}>
+                  <For each={row.columns}>{(c) => <div class="nd-col" data-hug={attrValue(c.grow === 0 ? "" : undefined)} style={{ "flex-grow": c.grow }}><For each={c.slots}>{(s) => <Slot placed={s} />}</For></div>}</For>
                 </div>
               }>
                 <Match when={row.place === "sub-header"}>

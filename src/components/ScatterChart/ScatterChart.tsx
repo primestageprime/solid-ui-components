@@ -20,6 +20,7 @@
 // The caller computes every figure: medians, caps, the trend's ends and the
 // words of a readout. This places marks.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo } from "solid-js";
 import { find, map, pipe } from "../../fn";
 import { sortWith } from "../../fn/sortWith";
@@ -209,7 +210,7 @@ const ScatterPlot: Component<PlotProps> = (p) => {
           </Show>
           <For each={placed()}>
             {(m) => (
-              <g opacity={m.point.faded ? 0.15 : 0.85} data-point={m.id}>
+              <g opacity={m.point.faded ? 0.15 : 0.85} data-point={attrValue(m.id)}>
                 <CategoryGlyph
                   look={m.point.look}
                   cx={box().x(m.x)}

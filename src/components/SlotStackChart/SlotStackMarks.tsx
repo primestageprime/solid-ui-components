@@ -24,6 +24,7 @@
 import type { PeriodCalendar } from "../Chart/lockedTimeAxis";
 import { rectCorner } from "../../internal/style/corner";
 import { For, type Component, Show, createMemo } from "solid-js";
+import { attrValue } from "../../internal/solid-compat";
 import { useChart } from "../Chart/context";
 import { stackSeriesColor } from "../Chart/seriesColor";
 import { createHatchPattern } from "../SvgMarks";
@@ -229,14 +230,14 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
           return (
             <g
               class="sui-slot-stack__slot"
-              data-slot={i === SLOT_STACK_TOTAL_INDEX ? "total" : "series"}
+              data-slot={attrValue(i === SLOT_STACK_TOTAL_INDEX ? "total" : "series")}
             >
               <For each={box.fills}>
                 {(fill) => (
                   <rect
                     class="sui-slot-stack__fill"
-                    data-part={fill.part}
-                    data-status={fill.status ?? undefined}
+                    data-part={attrValue(fill.part)}
+                    data-status={attrValue(fill.status ?? undefined)}
                     x={box.x}
                     y={fill.y}
                     width={box.width}
@@ -312,8 +313,8 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
               </Show>
               <text
                 class={`sui-slot-stack__label sui-slot-stack__label--${label.tone}`}
-                data-kind={label.kind}
-                data-side={label.side ?? undefined}
+                data-kind={attrValue(label.kind)}
+                data-side={attrValue(label.side ?? undefined)}
                 x={label.x}
                 y={label.y}
                 text-anchor={label.anchor}

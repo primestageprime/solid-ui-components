@@ -61,9 +61,9 @@
 // `createPairedMutationSliders` below, and the barrel for why this component
 // ships the FACTORY and no curried variant of its own.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { For, type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { filter } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { clamp } from "../../internal/math/clamp";
@@ -452,12 +452,12 @@ export const PairedMutationSliders: Component<PairedMutationSlidersProps> = (
       // "pairs 1\u20133 of 9", not "dials": the count is ENTITIES, and the dials
       // on screen number twice it. `windowLabel`'s noun is the last, optional
       // argument for exactly this (additive; every other caller keeps "dial").
-      aria-label={windowLabel(
+      aria-label={attrValue(windowLabel(
         layout().start,
         layout().end,
         props.entities.length,
         "pair",
-      )}
+      ))}
     >
       {/* The chevrons exist only when the row pages. A permanently-present
           pair, greyed out on a row that fits, would be two controls promising

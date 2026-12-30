@@ -7,6 +7,7 @@
 // the filters it offers at its right end, and the list under it. Icons arrive as
 // slots. Private to FilterBox, so the package does not export them.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "../../internal/style/optionList.css";
@@ -109,9 +110,9 @@ export const FilterOffer: Component<{
     class="sui-filter-box__offer"
     id={props.id}
     role="option"
-    aria-selected={false}
+    aria-selected={attrValue(false)}
     tabindex={-1}
-    data-highlighted={props.highlighted ? "" : undefined}
+    data-highlighted={attrValue(props.highlighted ? "" : undefined)}
     onClick={() => props.onPick()}
   >
     {/* An Icon has a name of its own, which isn't part of the filter's. */}
@@ -150,7 +151,7 @@ export const FilterListKind: Component<{
   children: JSX.Element;
 }> = (props) => (
   // biome-ignore lint/a11y/useSemanticElements: a fieldset can't sit in a listbox
-  <div role="group" aria-label={props.label}>
+  <div role="group" aria-label={attrValue(props.label)}>
     <div class="sui-filter-box__kind" aria-hidden="true">
       {props.label}
     </div>
@@ -173,9 +174,9 @@ export const FilterListRow: Component<{
     id={props.id}
     role="option"
     tabindex={-1}
-    aria-selected={props.picked}
-    data-selected={props.picked ? "" : undefined}
-    data-highlighted={props.highlighted ? "" : undefined}
+    aria-selected={attrValue(props.picked)}
+    data-selected={attrValue(props.picked ? "" : undefined)}
+    data-highlighted={attrValue(props.highlighted ? "" : undefined)}
     onMouseMove={() => props.onPoint()}
     onClick={() => props.onPick()}
   >

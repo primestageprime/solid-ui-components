@@ -24,6 +24,7 @@
 // and a consumer refused the feature on exactly that ground.
 // ============================================
 
+import { attrValue } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { ScrubChartContext } from "../ScrubChart";
 import { markerValueCents } from "./helpers";
@@ -96,7 +97,7 @@ export const RuleMarker: Component<RuleMarkerProps> = (props) => {
         class={`sui-cashflow-scrub-chart__rule-line${extraClass()}`}
         // The colour effect reads this rule's stroke back through this
         // attribute, and gives it to the marker label.
-        data-marker-index={marker().index}
+        data-marker-index={attrValue(marker().index)}
         x1={x()}
         x2={x()}
         y1={props.ctx.plotTop + (topCaption() ? CAPTION_HEIGHT : 0)}

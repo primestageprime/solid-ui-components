@@ -1,3 +1,4 @@
+import { attrValue } from "../../src/internal/solid-compat";
 import { createSignal, For, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../../src/components/Button/Button";
@@ -85,8 +86,8 @@ export const ButtonShowcase: Component = () => {
             {(n) => (
               <PressableLabelButton
                 active={name() === n}
-                aria-pressed={name() === n}
-                data-struck={n === "Cy Pagett" ? "" : undefined}
+                aria-pressed={attrValue(name() === n)}
+                data-struck={attrValue(n === "Cy Pagett" ? "" : undefined)}
                 onClick={() => setName(n)}
               >
                 {n}

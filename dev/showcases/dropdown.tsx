@@ -1,3 +1,4 @@
+import { attrValue } from "../../src/internal/solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
 import {
   Dropdown,
@@ -223,7 +224,7 @@ export const DropdownShowcase: Component = () => {
                 <button
                   type="button"
                   class="name-trigger__caret"
-                  aria-label={state.open ? "Close scenarios" : "Open scenarios"}
+                  aria-label={attrValue(state.open ? "Close scenarios" : "Open scenarios")}
                   onClick={state.toggle}
                 >
                   &#9660;
@@ -320,7 +321,7 @@ export const DropdownShowcase: Component = () => {
                 <button
                   type="button"
                   class="name-trigger__caret"
-                  aria-label={state.open ? "Close scenarios" : "Open scenarios"}
+                  aria-label={attrValue(state.open ? "Close scenarios" : "Open scenarios")}
                   onClick={state.toggle}
                 >
                   &#9660;

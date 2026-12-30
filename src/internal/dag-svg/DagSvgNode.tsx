@@ -1,3 +1,4 @@
+import { attrValue } from "../solid-compat";
 import type { JSX } from "@solidjs/web";
 import type { DAGNode, NodeRenderState } from "../../components/DagChart/types";
 
@@ -60,7 +61,7 @@ export function DagSvgNode<T>(props: DagSvgNodeProps<T>): JSX.Element {
       <div
         role="button"
         tabindex={props.leaving ? -1 : 0}
-        aria-label={props.node.id}
+        aria-label={attrValue(props.node.id)}
         onPointerDown={(e) => e.stopPropagation()}
         onClick={activate}
         onKeyDown={(e) => {
@@ -69,8 +70,8 @@ export function DagSvgNode<T>(props: DagSvgNodeProps<T>): JSX.Element {
             activate();
           }
         }}
-        data-leaving={props.leaving ? "true" : undefined}
-        data-entering={props.entering ? "true" : undefined}
+        data-leaving={attrValue(props.leaving ? "true" : undefined)}
+        data-entering={attrValue(props.entering ? "true" : undefined)}
         style={{
           width: "100%",
           height: "100%",

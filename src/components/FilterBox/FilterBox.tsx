@@ -24,7 +24,7 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
+import { effectOn, attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createMemo, createSignal, createUniqueId } from "solid-js";
 import { every, filter, find, findIndex, flatMap, map, some } from "../../fn";
 import { EachById } from "../../internal/liveById";
@@ -227,11 +227,11 @@ export const FilterBox: Component<FilterBoxProps> = (props) => {
             input = el;
           }}
           role="combobox"
-          aria-label={props.label}
+          aria-label={attrValue(props.label)}
           aria-autocomplete="list"
-          aria-expanded={isShown()}
-          aria-controls={isShown() ? listId : undefined}
-          aria-activedescendant={(isShown() && at()) || undefined}
+          aria-expanded={attrValue(isShown())}
+          aria-controls={attrValue(isShown() ? listId : undefined)}
+          aria-activedescendant={attrValue((isShown() && at()) || undefined)}
           placeholder={tags().length > 0 ? "" : props.placeholder}
           value={props.words}
           leading={lead}

@@ -25,7 +25,7 @@
 // a pin stands on a month, shows a ghost first, and drags.
 // ============================================
 import { find, map, pluck } from "../../fn";
-import { trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import { type Component, createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
 import type { PlotLock } from "../Chart/plotLock";
@@ -298,8 +298,8 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
         width={size().width}
         height={size().height}
         role="group"
-        aria-label={words().chart}
-        data-mode={props.mode}
+        aria-label={attrValue(words().chart)}
+        data-mode={attrValue(props.mode)}
         onPointerDown={pins.pinDown}
         onPointerMove={pins.pinMove}
         onPointerUp={pins.pinUp}

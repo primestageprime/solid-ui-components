@@ -11,6 +11,7 @@
 // The frame and the wait are `SubmitDialog`'s. For more than one question, use
 // `FormDialog`.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, createUniqueId } from "solid-js";
 import { NameInput } from "../Inputs";
 import { FieldMessageBox, NarrowStack } from "../Layout";
@@ -72,7 +73,7 @@ const OpenNameDialog: Component<NameDialogProps> = (props) => {
         <NameInput
           label={props.fieldLabel}
           autoSelect
-          aria-describedby={messageId}
+          aria-describedby={attrValue(messageId)}
           placeholder={props.placeholder}
           readonly={busy()}
           value={typed()}

@@ -5,9 +5,9 @@
 // the exported pieces (CellBox, ColHeading, the four cards, LozengeCell,
 // PlaceholderCard). Owns none of the board's data/derivation/motion.
 // ============================================
+import { attrValue, splitProps } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Show, For } from "solid-js";
-import { splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import { Surface } from "../Surface/Surface";
 import { Text } from "../Text/Text";
@@ -205,7 +205,7 @@ export function SummaryCard(props: { summary: CategorySummary } & StatProps) {
   const rowsPct = () =>
     s().totalRows > 0 ? (s().completedRows / s().totalRows) * 100 : 0;
   return (
-    <Card data-flip-anchor={s().category}>
+    <Card data-flip-anchor={attrValue(s().category)}>
       <TopSpreadRow class="sui-xb__card-head">
         <Show
           when={s().description}
@@ -260,7 +260,7 @@ export function DoneCard(props: { item: DoneItem | null } & StatProps) {
   return (
     <Show when={props.item} fallback={<PlaceholderCard />} keyed>
       {(item) => (
-        <Card data-flip-key={item.name} data-flip-cat={item.category}>
+        <Card data-flip-key={attrValue(item.name)} data-flip-cat={attrValue(item.category)}>
           <TopSpreadRow class="sui-xb__card-head">
             <Text variant="label" as="div">
               {item.name}
@@ -320,7 +320,7 @@ export function DoingCard(
         ];
 
   return (
-    <Card data-flip-key={d().name} data-flip-cat={d().category}>
+    <Card data-flip-key={attrValue(d().name)} data-flip-cat={attrValue(d().category)}>
       <TopSpreadRow class="sui-xb__card-head">
         <Text variant="label" as="div">
           {d().name}
@@ -364,7 +364,7 @@ export function TodoCard(props: { item: TodoItem | null } & StatProps) {
   return (
     <Show when={props.item} fallback={<PlaceholderCard />} keyed>
       {(item) => (
-        <Card data-flip-key={item.name} data-flip-cat={item.category}>
+        <Card data-flip-key={attrValue(item.name)} data-flip-cat={attrValue(item.category)}>
           <TopSpreadRow class="sui-xb__card-head">
             <Text variant="label" as="div">
               {item.name}

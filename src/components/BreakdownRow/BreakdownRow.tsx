@@ -13,6 +13,7 @@
 // part's value, and a signed change (success / danger, muted when unknown).
 // Controlled: the caller owns which row is open.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import { RowToggleButton } from "../Button";
 import { BreakdownLinesStack, BreakdownRowGrid, ClusterRow, SpreadRow, Column } from "../Layout";
@@ -57,7 +58,7 @@ export interface BreakdownRowProps {
 
 export const BreakdownRow: Component<BreakdownRowProps> = (props) => (
   <FlushCardSurface>
-    <RowToggleButton aria-expanded={props.open} onClick={() => props.onToggle()}>
+    <RowToggleButton aria-expanded={attrValue(props.open)} onClick={() => props.onToggle()}>
       <BreakdownRowGrid>
         <Column>
           <TextLabel>

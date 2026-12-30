@@ -17,6 +17,7 @@
 // Reset is DISABLED, not hidden, when there is nothing to undo, so the button
 // beside it never slides under the pointer.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { ReservedRoundIconButton, RoundIconButton } from "../Button";
@@ -96,7 +97,7 @@ export const DialFooter: Component<DialFooterProps> = (props) => {
 		>
 			{(s) => (
 				<RoundIconButton
-					aria-label={s().label}
+					aria-label={attrValue(s().label)}
 					title={s().label}
 					onClick={() => s().act()}
 				>

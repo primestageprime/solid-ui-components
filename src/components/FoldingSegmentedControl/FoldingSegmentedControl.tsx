@@ -23,7 +23,7 @@
 // To re-measure the bar's width while the menu shows, the control puts the
 // bar back for one microtask (before paint), reads it, then decides.
 // ============================================
-import { effectOn, mergeProps } from "../../internal/solid-compat";
+import { effectOn, attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { isServer } from "@solidjs/web";
 import { TightNoShrinkClusterRow } from "../Layout/variants";
@@ -115,7 +115,7 @@ const FoldingSegmentedControlBase: Component<FoldingSegmentedControlProps> = (
   };
 
   return (
-    <TightNoShrinkClusterRow ref={box} data-folding-form={form()}>
+    <TightNoShrinkClusterRow ref={box} data-folding-form={attrValue(form())}>
       <Show
         when={form() === "menu" && menuItems()}
         fallback={
@@ -130,7 +130,7 @@ const FoldingSegmentedControlBase: Component<FoldingSegmentedControlProps> = (
             )}
             value={props.value}
             onValueChange={pick}
-            aria-label={props["aria-label"]}
+            aria-label={attrValue(props["aria-label"])}
           />
         }
       >

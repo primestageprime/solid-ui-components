@@ -26,8 +26,8 @@
 // Geometry is `spanLanesGeometry.ts` (pure, tested); this file only draws it.
 // ============================================
 import { For, type Component, createMemo } from "solid-js";
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { SegmentBar } from "../SvgMarks/SegmentBar";
 import type { SvgBox } from "../SvgMarks/geometry";
@@ -96,13 +96,13 @@ export function SpanLanes<T extends SpanDatum>(
             // biome-ignore lint/a11y/useSemanticElements: a native <button> is not valid inside SVG; role="button" on the <g> is the accessible affordance for an SVG hit target
             <g
               class="sui-chart__span"
-              data-span-id={String(s().datum.id)}
+              data-span-id={attrValue(String(s().datum.id))}
               role="button"
               tabindex={0}
               aria-label={
-                props.describe
+                attrValue(props.describe
                   ? props.describe(s().datum)
-                  : String(s().datum.id)
+                  : String(s().datum.id))
               }
               onPointerEnter={(e) => props.onSpanHover?.(s().datum, e)}
               onPointerLeave={(e) => props.onSpanHover?.(null, e)}

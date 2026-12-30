@@ -24,9 +24,9 @@
 // a button; Alt+ArrowUp / Alt+ArrowDown moves the tier one place and focus
 // follows. The = and ≠ controls are ordinary buttons with `aria-pressed`.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { For, Show } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import { SmallPrimaryButton, SmallQuietButton } from "../Button";
 import { LabeledDivider } from "../LabeledDivider";
 import { CenteredWrapRow, ClusterRow, GrowBox, TightStack } from "../Layout";
@@ -128,7 +128,7 @@ export function TieableRankList<T>(
               >
                 <ClusterRow>
                   <SmallPrimaryButton
-                    data-rank-id={tier[0]}
+                    data-rank-id={attrValue(tier[0])}
                     aria-label={`Rank ${t() + 1}: ${tierName(tier)}. Alt+Up or Alt+Down moves it.`}
                     aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
                     onKeyDown={(e) => onRankKey(e, tier)}
@@ -145,7 +145,7 @@ export function TieableRankList<T>(
                                 aria-label={`${name(tier[i() - 1])} tied with ${name(id)}`}
                                 label={
                                   <SmallQuietButton
-                                    aria-pressed={true}
+                                    aria-pressed={attrValue(true)}
                                     aria-label={`Untie ${name(tier[i() - 1])} from ${name(id)}`}
                                     onClick={() => toggleAt(tier[i() - 1])}
                                   >
@@ -173,7 +173,7 @@ export function TieableRankList<T>(
                 {(nt) => (
                   <CenteredWrapRow>
                     <SmallQuietButton
-                      aria-pressed={false}
+                      aria-pressed={attrValue(false)}
                       aria-label={`Tie ${name(tier[tier.length - 1])} with ${name(nt()[0])}`}
                       onClick={() => toggleAt(tier[tier.length - 1])}
                     >

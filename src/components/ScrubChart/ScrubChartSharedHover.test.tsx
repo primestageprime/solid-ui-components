@@ -1,3 +1,4 @@
+import { attrValue } from "../../internal/solid-compat";
 // ScrubChart SHARED HOVER (owner, 2026-12-16): with `hover` and a `plotLock`, the
 // chart reads out at the day another chart on the lock hovers.
 import { render } from "@solidjs/testing-library";
@@ -19,7 +20,7 @@ const mount = (lock: ReturnType<typeof createPlotLock>) =>
       chartHeight={200}
       renderChart={() => <svg />}
       renderCell={() => <div />}
-      renderHoverOverlay={(c) => <span data-readout={String(c.hoverIndex)} />}
+      renderHoverOverlay={(c) => <span data-readout={attrValue(String(c.hoverIndex))} />}
     />
   ));
 

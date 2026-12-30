@@ -18,8 +18,8 @@
 // first). Arrows move focus a cell or a row, Home/End jump to the ends, and
 // Enter/Space pick — moving focus never picks, because a pick usually saves.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, createSignal } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import { gridMove, numberGridCells } from "./numberGrid";
 import "./NumberPickGrid.css";
 
@@ -87,7 +87,7 @@ export const NumberPickGrid: Component<
       ref={root}
       class={`sui-number-pick-grid sui-number-pick-grid--cols-${cols()}`}
       role="group"
-      aria-label={props.label ?? "Pick a number"}
+      aria-label={attrValue(props.label ?? "Pick a number")}
     >
       <For each={cells()}>
         {(c, i) => (
@@ -101,8 +101,8 @@ export const NumberPickGrid: Component<
               "sui-number-pick-grid__cell--muted": c.muted,
             }]}
             tabindex={i() === tabIndexOf() ? 0 : -1}
-            aria-pressed={c.picked}
-            aria-label={describe(c.n, c.isTarget, c.muted)}
+            aria-pressed={attrValue(c.picked)}
+            aria-label={attrValue(describe(c.n, c.isTarget, c.muted))}
             onClick={() => {
               setFocusIndex(i());
               props.onPick?.(c.n);

@@ -3,6 +3,7 @@
 // keeps one typed list beside its code. The page changes first and its entry
 // goes in with it, so the list never slows a change. A page with an entry still
 // "only here" is not ready to port.
+import { attrValue } from "../../src/internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import "./gaps.css";
 
@@ -29,7 +30,7 @@ export const readyToPort = (gaps: readonly Gap[]): boolean => gaps.every((g) => 
 export const onlyHere = (gaps: readonly Gap[]): readonly Gap[] => gaps.filter((g) => g.state === "only here");
 
 export const SuiGaps: Component<{ gaps: readonly Gap[] }> = (p) => (
-  <details class="bp-gaps" data-ready={readyToPort(p.gaps) ? "" : undefined}>
+  <details class="bp-gaps" data-ready={attrValue(readyToPort(p.gaps) ? "" : undefined)}>
     <summary>
       {readyToPort(p.gaps)
         ? `Ready to port: nothing here differs from SUI${p.gaps.length ? ` (${p.gaps.length} on its way or on staging)` : ""}`
@@ -38,7 +39,7 @@ export const SuiGaps: Component<{ gaps: readonly Gap[] }> = (p) => (
     <Show when={p.gaps.length} fallback={<p>Every part on this page is straight SUI.</p>}>
       <ul>
         <For each={p.gaps}>{(g) => (
-          <li data-state={g.state}><b>{g.state}</b> {g.what} <span>{`belongs in ${g.belongsIn}${g.sha ? `, staging ${g.sha}` : ""}`}</span></li>
+          <li data-state={attrValue(g.state)}><b>{g.state}</b> {g.what} <span>{`belongs in ${g.belongsIn}${g.sha ? `, staging ${g.sha}` : ""}`}</span></li>
         )}</For>
       </ul>
     </Show>

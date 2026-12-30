@@ -14,6 +14,7 @@
 // `SlotTrackSwatch` draws one lozenge with a dot at legend size, for a
 // `Legend` item's `swatch`.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import { useChart } from "./context";
 
@@ -56,7 +57,7 @@ export function SlotTrack<T>(props: SlotTrackProps<T>) {
           return (
             <g
               class={`sui-chart__slot sui-chart__slot--${props.state(d)}`}
-              data-state={props.state(d)}
+              data-state={attrValue(props.state(d))}
             >
               <rect
                 x={mid() - width() / 2}

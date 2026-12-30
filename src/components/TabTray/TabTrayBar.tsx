@@ -12,9 +12,9 @@
 // Keyboard: one tablist (lead + tabs). Arrow keys move the focus, Home/End go
 // to the ends, Enter/Space select.
 // ============================================
+import { attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import { type Component, createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, onMount } from "../../internal/solid-compat";
 import { filter, find, findIndex, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { createDivider } from "../Divider";
@@ -194,7 +194,7 @@ export const TrayBar: Component<TrayBarProps> = (props) => {
 			color={tab.color}
 			active={tab.id === props.value}
 			opens={props.placement === "bottom" ? "up" : "down"}
-			data-tab-tray-id={tab.id}
+			data-tab-tray-id={attrValue(tab.id)}
 			onClick={() => props.onChange(tab.id)}
 		/>
 	);
@@ -284,7 +284,7 @@ export const TrayBar: Component<TrayBarProps> = (props) => {
 			{measurer()}
 			<Surface
 				role="tablist"
-				aria-label={props["aria-label"] ?? "Tabs"}
+				aria-label={attrValue(props["aria-label"] ?? "Tabs")}
 				padding="none"
 				radius="none"
 				direction="row"

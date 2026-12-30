@@ -7,7 +7,7 @@
 // Generic single-select segmented control with grouped (divider-separated)
 // states, per-state color, and radio-group keyboard semantics.
 // ============================================
-import { effectOn, splitProps, mergeProps } from "../../internal/solid-compat";
+import { effectOn, attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, Show, createComputed, on } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
@@ -232,7 +232,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
       }}
       class={containerClasses()}
       role="radiogroup"
-      aria-disabled={local.disabled ? "true" : undefined}
+      aria-disabled={attrValue(local.disabled ? "true" : undefined)}
       onKeyDown={onKeyDown}
       {...others}
     >
@@ -258,9 +258,9 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
             <button
               type="button"
               role="radio"
-              aria-checked={selected() ? "true" : "false"}
-              aria-disabled={isDisabled(opt) ? "true" : undefined}
-              aria-keyshortcuts={isRemovable(opt) ? "Delete" : undefined}
+              aria-checked={attrValue(selected() ? "true" : "false")}
+              aria-disabled={attrValue(isDisabled(opt) ? "true" : undefined)}
+              aria-keyshortcuts={attrValue(isRemovable(opt) ? "Delete" : undefined)}
               disabled={isDisabled(opt)}
               tabindex={opt.value === tabStop() ? 0 : -1}
               class={segClasses(opt)}
@@ -281,7 +281,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
                   <button
                     type="button"
                     class="sui-segmented__remove"
-                    aria-label={removeLabel(opt)}
+                    aria-label={attrValue(removeLabel(opt))}
                     title={removeLabel(opt)}
                     tabindex={-1}
                     onClick={(e) => {

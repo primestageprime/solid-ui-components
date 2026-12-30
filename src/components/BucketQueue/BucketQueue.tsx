@@ -16,7 +16,7 @@
 // once made (see ./collapse). The bar fills its parent's height (or an explicit
 // `height`). Chrome is neutral — the only role color is a dot beside each
 // bucket label (a chevron, on a collapsible one).
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import {
   For,
   Show,
@@ -360,7 +360,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
           return (
             <div
               class="bucket-queue__bucket"
-              data-bq-bucket={bucket.key}
+              data-bq-bucket={attrValue(bucket.key)}
               style={{ height: `${Math.round(heights()[i()] ?? 0)}px` }}
             >
               <BucketHeader
@@ -396,7 +396,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                   class="bucket-queue__body"
                   id={bodyId}
                   role="listbox"
-                  aria-label={bucket.label}
+                  aria-label={attrValue(bucket.label)}
                 >
                   <For each={itemsIn(bucket.key)}>
                     {(it, ri) => {
@@ -420,8 +420,8 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                         // biome-ignore lint/a11y/useFocusableInteractive: option rows carry a roving tabindex (0/-1) driven by createRowKeyboard; they are focusable.
                         <div
                           ref={(el) => { if (ri() === 0) { myRow = el; trackRow(bucket.key, el); } }}
-                          data-bq-key={key}
-                          data-bq-interactive={focusable() ? "" : undefined}
+                          data-bq-key={attrValue(key)}
+                          data-bq-interactive={attrValue(focusable() ? "" : undefined)}
                           class={["bucket-queue__row" +
                             (activatable() ? " bucket-queue__row--interactive" : "") +
                             (selected() ? " bucket-queue__row--selected" : ""), {
@@ -430,8 +430,8 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                             "bucket-queue__row--uncheckable": blocked(),
                           }]}
                           role="option"
-                          aria-selected={selected()}
-                          aria-disabled={blocked() ? true : undefined}
+                          aria-selected={attrValue(selected())}
+                          aria-disabled={attrValue(blocked() ? true : undefined)}
                           title={blocked() ? props.uncheckableReason?.(it) : undefined}
                           tabindex={
                             focusable() && keyboard.tabbableKey() === key ? 0 : -1

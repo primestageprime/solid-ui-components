@@ -4,6 +4,7 @@
 // Zero CSS. Composes ClusterRow, TextSublabel and SmallSegmentedControl.
 // Moved here from thorcasting-ui's page sub-header (Adlai, 2026-12-21).
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, createMemo, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { map } from "../../fn";
@@ -56,7 +57,7 @@ export const HorizonButtons = <D extends number>(
   onCleanup(() => setHovered(false));
   return (
     <SmallSegmentedControl
-      aria-label={props.locked.label}
+      aria-label={attrValue(props.locked.label)}
       options={segments()}
       value={horizonId(props.value)}
       onValueChange={select}

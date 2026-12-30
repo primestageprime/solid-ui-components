@@ -7,6 +7,7 @@
 // Position 0 = outer, position 1 = inner, position 2+ = unused. Drag any
 // pill onto another to swap their slot positions.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, createSignal, For } from "solid-js";
 import "./PivotPills.css";
 
@@ -65,7 +66,7 @@ export function PivotPills<Dim extends string>(
               {/* biome-ignore lint/a11y/noStaticElementInteractions: drag-to-reorder affordance; no click activation, only native drag events */}
               <span
                 class={`sui-pivot-pills__pill${active() ? " sui-pivot-pills__pill--active" : ""}${isDragOver() ? " sui-pivot-pills__pill--drag-over" : ""}`}
-                draggable={true}
+                draggable={attrValue(true)}
                 onDragStart={(e) => {
                   setDragFrom(idx());
                   e.dataTransfer?.setData("text/plain", String(idx()));

@@ -26,8 +26,8 @@
 // a zero reading is never stored, so an unmeasured chart draws at
 // `CHANNEL_CHART_FALLBACK_SIZE` rather than blank.
 // ============================================
+import { attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import { type Component, createMemo, createSignal, onCleanup, Show } from "solid-js";
-import { mergeProps, onMount } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
@@ -267,7 +267,7 @@ export const ChannelChart: Component<ChannelChartProps> = (raw) => {
 	};
 
 	return (
-		<FillColumn role="img" aria-label={props.ariaLabel}>
+		<FillColumn role="img" aria-label={attrValue(props.ariaLabel)}>
 			<Show
 				when={props.periods.length > 0}
 				fallback={<MutedEmptyState message={props.emptyMessage} />}

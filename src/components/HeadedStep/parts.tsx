@@ -4,6 +4,7 @@
 // Zero CSS. The parts of a HeadedStep that ask the person something.
 // ============================================
 import { For, type Component, Show } from "solid-js";
+import { attrValue } from "../../internal/solid-compat";
 import { SmallPrimaryButton } from "../Button";
 import { CheckboxField } from "../Checkbox";
 import { SpacedStack, TightClusterRow, TightStack } from "../Layout";
@@ -40,7 +41,7 @@ export const CheckQuestions: Component<CheckQuestionsProps> = (props) => (
       <SectionTitle>{props.title}</SectionTitle>
       <For keyed={false} each={props.questions}>
         {(q) => (
-          <TightStack role="group" aria-label={q().label}>
+          <TightStack role="group" aria-label={attrValue(q().label)}>
             <For keyed={false} each={q().facts}>
               {(fact) => <TextBody>{fact()}</TextBody>}
             </For>

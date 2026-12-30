@@ -26,6 +26,7 @@
 // content), so these ship as no-config shells like AutoStackRow /
 // ProportionalStack rather than through a factory.
 // ============================================
+import { attrValue, splitProps } from "../../internal/solid-compat";
 import {
   type Accessor,
   type Component,
@@ -35,7 +36,6 @@ import {
   useContext,
 } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./NestedList.css";
 
@@ -149,10 +149,10 @@ export const NestedListItem: Component<NestedListItemProps> = (props) => {
       class={itemClass()}
       {...others}
       role="listitem"
-      aria-level={level()}
-      aria-setsize={local.setSize}
-      aria-posinset={local.posInSet}
-      data-capped={capped() ? "true" : undefined}
+      aria-level={attrValue(level())}
+      aria-setsize={attrValue(local.setSize)}
+      aria-posinset={attrValue(local.posInSet)}
+      data-capped={attrValue(capped() ? "true" : undefined)}
     >
       <div class={rowClass()}>{local.children}</div>
       {/* Provider OUTSIDE the Show, and the Show's callback form, so

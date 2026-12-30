@@ -2,6 +2,7 @@
 // lastReviewedBy: adlai.arnold
 // PivotGrid — Atomic (Depth 1). Owns PivotGrid.css; composes no library components.
 // Tags: shows:grid, shows:table, does:view, data:matrix, role:panel
+import { attrValue } from "../../internal/solid-compat";
 import { createMemo, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./PivotGrid.css";
@@ -174,7 +175,7 @@ export function PivotGrid<RowKey extends string, ColKey extends string, Cell>(
                                 type="button"
                                 class="sui-pivot-grid__cell-button"
                                 title={title()}
-                                aria-current={selected() ? "true" : undefined}
+                                aria-current={attrValue(selected() ? "true" : undefined)}
                                 onClick={() =>
                                   props.onCellClick?.(row, col, cellValue())
                                 }
@@ -188,7 +189,7 @@ export function PivotGrid<RowKey extends string, ColKey extends string, Cell>(
                             class="sui-pivot-grid__cell-link"
                             href={href()}
                             title={title()}
-                            aria-current={selected() ? "true" : undefined}
+                            aria-current={attrValue(selected() ? "true" : undefined)}
                           >
                             {renderInner()}
                           </a>

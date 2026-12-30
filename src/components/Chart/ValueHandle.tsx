@@ -31,6 +31,7 @@
 // Keyboard: the grip is a `slider`; ArrowUp/ArrowDown report `value ± step`
 // through `onDragEnd`, the same exit a drag takes.
 import { For, createSignal } from "solid-js";
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { useChart } from "./context";
 
@@ -158,10 +159,10 @@ export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
                 class="sui-chart__value-handle-grip"
                 role="slider"
                 tabindex={0}
-                aria-label={props.label(d(), i)}
-                aria-valuenow={props.value(d(), i)}
+                aria-label={attrValue(props.label(d(), i))}
+                aria-valuenow={attrValue(props.value(d(), i))}
                 aria-orientation="vertical"
-                data-armed={armed() ? "" : undefined}
+                data-armed={attrValue(armed() ? "" : undefined)}
                 x={g().left - (armed() ? GRIP_ARMED_OVERHANG : 0)}
                 y={g().top - (armed() ? GRIP_ARMED_PX : GRIP_PX) / 2}
                 width={g().w + (armed() ? GRIP_ARMED_OVERHANG * 2 : 0)}

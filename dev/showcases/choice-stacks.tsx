@@ -2,6 +2,7 @@
 // into. The filter button of a plan puts a tag in the box. A press on a plan
 // puts its options first, and that order holds until another plan or another
 // sort is picked.
+import { attrValue } from "../../src/internal/solid-compat";
 import { type Component, createSignal } from "solid-js";
 import { type AssemblyRow, AssemblyTree } from "../../src/components/AssemblyTree";
 import { type ChoiceStackGroup, type StackCardSize, ChoiceStacks, type StackedChoice } from "../../src/components/ChoiceStacks";
@@ -84,7 +85,7 @@ const Panel: Component<{ room?: string }> = (props) => {
   return (
     <>
       <MutedBody>Last action: {last()}.</MutedBody>
-      <div class="choice-stacks-demo" data-room={props.room}>
+      <div class="choice-stacks-demo" data-room={attrValue(props.room)}>
         <div class="choice-stacks-demo__tree">
           <AssemblyTree label="Plans" rows={rows()} expanded={expanded()} onToggle={(id) => setExpanded((ids) => flip(ids, id))} />
         </div>

@@ -1,3 +1,4 @@
+import { attrValue } from "../../internal/solid-compat";
 // ============================================
 // DialCardStrip side count strips — while a card is open, a thin strip on
 // each side counts the hidden cards there and closes the card when pressed
@@ -36,7 +37,7 @@ const mount = (
 			card={(card, view) => (
 				<button
 					type="button"
-					aria-expanded={view.rolled}
+					aria-expanded={attrValue(view.rolled)}
 					onClick={view.toggle}
 				>
 					{card().name}

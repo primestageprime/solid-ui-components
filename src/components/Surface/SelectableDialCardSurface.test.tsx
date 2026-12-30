@@ -4,6 +4,7 @@
 // 2026-12-02).
 // ============================================
 import { fireEvent, render } from "@solidjs/testing-library";
+import { attrValue } from "../../internal/solid-compat";
 import { createSignal } from "solid-js";
 import { describe, expect, it } from "vitest";
 import { CardSelectButton } from "../Button";
@@ -15,8 +16,8 @@ describe("SelectableDialCardSurface", () => {
     const { container, getByRole } = render(() => (
       <SelectableDialCardSurface active={selected()} data-pass-through="">
         <CardSelectButton
-          aria-pressed={selected()}
-          aria-label={selected() ? "Deselect Ana" : "Select Ana"}
+          aria-pressed={attrValue(selected())}
+          aria-label={attrValue(selected() ? "Deselect Ana" : "Select Ana")}
           onClick={() => setSelected(!selected())}
         />
       </SelectableDialCardSurface>

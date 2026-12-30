@@ -1,3 +1,4 @@
+import { attrValue } from "../../internal/solid-compat";
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { readFileSync } from "node:fs";
@@ -430,7 +431,7 @@ describe("ScrubChart hover plumbing", () => {
         renderChart={() => <svg />}
         renderCell={() => <div />}
         renderHoverOverlay={(ctx) => (
-          <div data-testid="hover" data-idx={String(ctx.hoverIndex)} />
+          <div data-testid="hover" data-idx={attrValue(String(ctx.hoverIndex))} />
         )}
       />
     ));
@@ -481,7 +482,7 @@ describe("ScrubChart hover plumbing", () => {
         renderChart={() => <svg />}
         renderCell={() => <div />}
         renderHoverOverlay={(ctx) => (
-          <div data-testid="hover" data-idx={String(ctx.hoverIndex)} />
+          <div data-testid="hover" data-idx={attrValue(String(ctx.hoverIndex))} />
         )}
       />
     ));
@@ -521,7 +522,7 @@ describe("ScrubChart hover plumbing", () => {
           return (
             <div
               data-testid="live-chart"
-              data-idx={String(ctx.liveHoverIndex())}
+              data-idx={attrValue(String(ctx.liveHoverIndex()))}
             />
           );
         }}
@@ -530,7 +531,7 @@ describe("ScrubChart hover plumbing", () => {
           return (
             <div
               data-testid="live-overlay"
-              data-idx={String(ctx.liveHoverIndex())}
+              data-idx={attrValue(String(ctx.liveHoverIndex()))}
             />
           );
         }}

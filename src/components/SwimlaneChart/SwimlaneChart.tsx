@@ -172,7 +172,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   // can interpolate between its old and new attribute values.
   const [itemsStore, setItemsStore] = createStore<Item[]>([]);
   trackedEffect(() => {
-    setItemsStore(reconcile(items(), { key: "id" }));
+    setItemsStore(reconcile(items(), "id"));
   });
 
   // Animation layer: items that just disappeared keep rendering with
@@ -265,7 +265,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   // identity across re-renders and CSS transitions on `d` can fire.
   const [edgesStore, setEdgesStore] = createStore<EdgeView[]>([]);
   trackedEffect(() => {
-    setEdgesStore(reconcile(edgeViews(), { key: "key" }));
+    setEdgesStore(reconcile(edgeViews(), "key"));
   });
 
   // Boundary badges: one short stub + count circle per summary group.
@@ -294,7 +294,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   // the simulation advances.
   const [badgesStore, setBadgesStore] = createStore<BoundaryBadge[]>([]);
   trackedEffect(() => {
-    setBadgesStore(reconcile(boundaryBadges(), { key: "key" }));
+    setBadgesStore(reconcile(boundaryBadges(), "key"));
   });
 
   // Bottom row-overflow placeholders: a "+N" pill beneath a column whose
@@ -317,7 +317,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
     [],
   );
   trackedEffect(() => {
-    setBottomBadgesStore(reconcile(bottomBadges(), { key: "key" }));
+    setBottomBadgesStore(reconcile(bottomBadges(), "key"));
   });
 
   // Bounding box of all positioned content (real nodes + boundary badges).

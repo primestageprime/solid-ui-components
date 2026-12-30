@@ -2,6 +2,7 @@
 // toolbar, a form field and a scrolling modal. Under each one, today's
 // Dropdown family and Select show the same options in the same place. All of
 // them share one state, so a pick in one shows in all.
+import { attrValue } from "../../src/internal/solid-compat";
 import { type Component, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { GhostButton, IconOnlyButton, SecondaryButton, SmallButton } from "../../src/components/Button";
@@ -92,11 +93,11 @@ const Place = (props: {
     <SectionTitle>{props.title}</SectionTitle>
     <MutedBody>{props.note}</MutedBody>
     <TextBlock>Picker</TextBlock>
-    <div class="picker-demo" data-place={props.place} data-build="picker">
+    <div class="picker-demo" data-place={attrValue(props.place)} data-build="picker">
       {props.picker}
     </div>
     <TextBlock>Today</TextBlock>
-    <div class="picker-demo" data-place={props.place} data-build="today">
+    <div class="picker-demo" data-place={attrValue(props.place)} data-build="today">
       {props.today}
     </div>
   </div>
@@ -138,7 +139,7 @@ const DemoModal = (props: { opener: string; build: string; children: JSX.Element
     <>
       <SecondaryButton onClick={() => setOpen(true)}>{props.opener}</SecondaryButton>
       <Modal open={open()} onClose={() => setOpen(false)} title="Plan" height="fixed-60">
-        <SpacedStack data-place="modal" data-build={props.build}>
+        <SpacedStack data-place="modal" data-build={attrValue(props.build)}>
           {props.children}
           <ThemedInput label="Owner" value="Rosa" />
           <div class="picker-demo-tall" />

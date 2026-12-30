@@ -15,7 +15,7 @@
 //
 // A yes/no setting is a `CheckboxField`, which has its own label and hint.
 // ============================================
-import { trackedEffect, onMount } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, onMount } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, createUniqueId, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { type NamedField, nameField } from "../../internal/dom/nameField";
@@ -72,8 +72,8 @@ export const SettingRow: Component<SettingRowProps> = (props) => {
   return (
     <TightStack
       role={isGroup() ? "group" : undefined}
-      aria-labelledby={isGroup() ? labelId : undefined}
-      aria-describedby={isGroup() && props.hint ? hintId : undefined}
+      aria-labelledby={attrValue(isGroup() ? labelId : undefined)}
+      aria-describedby={attrValue(isGroup() && props.hint ? hintId : undefined)}
       data-setting-row=""
     >
       <SettingWrapRow>

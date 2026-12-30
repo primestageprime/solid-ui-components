@@ -48,6 +48,7 @@
 // would be the bug this whole component is a defence against: four dials moving
 // because somebody dragged one.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { For, type Component, Show } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { some } from "../../fn";
@@ -232,8 +233,8 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
       <Show when={props.showName}>
         <PressableLabelButton
           active={props.selected}
-          aria-pressed={props.selected}
-          data-struck={removed() ? "" : undefined}
+          aria-pressed={attrValue(props.selected)}
+          data-struck={attrValue(removed() ? "" : undefined)}
           onClick={() => props.onSelect()}
         >
           <NowrapLabel>{props.entity.label}</NowrapLabel>
@@ -243,7 +244,7 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
           same `sm`-gap (8px) chain the ROW uses, which is why `slotFor` is
           exactly N dial slots and not a second constant that can drift out of
           step with the Layout variant. */}
-      <Dynamic component={runRow()} role="group" aria-label={props.entity.label}>
+      <Dynamic component={runRow()} role="group" aria-label={attrValue(props.entity.label)}>
         <For keyed={false} each={props.runs}>
           {(run) => (
             <Dynamic component={column()}>
@@ -265,9 +266,9 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
                 component={runRow()}
                 role="group"
                 aria-label={
-                  run().caption === ""
+                  attrValue(run().caption === ""
                     ? props.entity.label
-                    : `${props.entity.label} ${run().caption}`
+                    : `${props.entity.label} ${run().caption}`)
                 }
               >
                 <For keyed={false} each={run().indices}>
@@ -402,7 +403,7 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
       >
         {(slot) => (
           <GlyphSlotGhostButton
-            aria-label={slot().label}
+            aria-label={attrValue(slot().label)}
             onClick={() => slot().act()}
           >
             {slot().glyph}

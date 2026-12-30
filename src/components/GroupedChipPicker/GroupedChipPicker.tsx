@@ -42,6 +42,7 @@
 // (a press picks them all). One fixed-size box, so a press never shifts the
 // row.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { For, Show, createMemo, type Component } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { createButton } from "../Button/Button";
@@ -167,8 +168,8 @@ const MemberButton: Component<{ chip: MemberChip; props: GroupedChipPickerProps 
 	return (
 		<SmallButton
 			tone={memberTone(picked(), muted())}
-			aria-pressed={picked()}
-			aria-label={muted() ? `${p.chip.text}, ${p.props.mutedLabel ?? "no data"}` : undefined}
+			aria-pressed={attrValue(picked())}
+			aria-label={attrValue(muted() ? `${p.chip.text}, ${p.props.mutedLabel ?? "no data"}` : undefined)}
 			onClick={() => p.props.onMemberToggle(p.chip.value)}
 		>
 			{p.chip.text}
@@ -194,7 +195,7 @@ const SectionsPicker: Component<GroupedChipPickerProps> = (props) => {
 			</ClusterRow>
 			<For each={props.groups}>
 				{(g) => (
-					<NarrowStack role="group" aria-label={g.label}>
+					<NarrowStack role="group" aria-label={attrValue(g.label)}>
 						<ClusterRow>
 							<Show when={props.onMembersSet}>
 								{(set) => (
@@ -241,12 +242,12 @@ const RowsPicker: Component<GroupedChipPickerProps> = (props) => {
 				<Show
 					when={props.single}
 					fallback={
-						<WrapRow role="group" aria-label={props.groupsLabel ?? "Groups"}>
+						<WrapRow role="group" aria-label={attrValue(props.groupsLabel ?? "Groups")}>
 							<For each={props.groups}>
 								{(g) => (
 									<GroupButton
 										tone={isSelected(g.key) ? "accent" : undefined}
-										aria-pressed={isSelected(g.key)}
+										aria-pressed={attrValue(isSelected(g.key))}
 										onClick={() => props.onGroupToggle(g.key)}
 									>
 										{`${g.label} (${picked(g)}/${g.members.length})`}
@@ -290,7 +291,7 @@ const RowsPicker: Component<GroupedChipPickerProps> = (props) => {
 						/>
 					)}
 				</Show>
-				<WrapRow role="group" aria-label={props.membersLabel ?? "Members"}>
+				<WrapRow role="group" aria-label={attrValue(props.membersLabel ?? "Members")}>
 					<For each={chips()}>{(c) => <MemberButton chip={c} props={props} />}</For>
 				</WrapRow>
 				</ClusterRow>

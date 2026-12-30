@@ -26,9 +26,9 @@
 // selects its text when it mounts. The curried variants are in
 // nameInputs.tsx.
 // ============================================
+import { attrValue, splitProps, onMount } from "../../internal/solid-compat";
 import { type Component, createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, onMount } from "../../internal/solid-compat";
 import { GrowColumn } from "../Layout/variants";
 import "./ThemedInputs.css";
 import { pipe, filter, join } from "../../fn";
@@ -67,7 +67,7 @@ export const NameInput: Component<NameInputProps> = (props) => {
     "look",
     "autoSelect",
     "ref",
-    "readOnly",
+    "readonly",
   ]);
   const [readOnly, setReadOnly] = createSignal(true);
   const fieldName = `nm-${createUniqueId()}`;
@@ -118,7 +118,7 @@ export const NameInput: Component<NameInputProps> = (props) => {
         {...noAutofillTextAttrs({ type: others.type })}
         autocorrect="off"
         autocapitalize="off"
-        spellcheck={false}
+        spellcheck={attrValue(false)}
         readonly={readOnly() || local.readOnly === true}
         onFocus={() => setReadOnly(false)}
       />

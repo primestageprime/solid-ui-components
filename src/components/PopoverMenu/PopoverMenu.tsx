@@ -7,9 +7,9 @@
 // Only data/type imports from sibling Primitives (ICON_PATHS, IconName).
 // Trigger button with positioned action menu.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { For, Show, createSignal, onCleanup } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
@@ -358,9 +358,9 @@ export const PopoverMenu = <Id extends string = string>(
         class={triggerClass()}
         onClick={toggle}
         ref={triggerRef}
-        aria-label={merged.triggerLabel}
+        aria-label={attrValue(merged.triggerLabel)}
         aria-haspopup="menu"
-        aria-expanded={open()}
+        aria-expanded={attrValue(open())}
       >
         <span class="sui-popover-menu__trigger-content">
           {merged.trigger}
@@ -399,8 +399,8 @@ export const PopoverMenu = <Id extends string = string>(
                   fallback={
                 <li
                   class={itemClass(item.active, item.disabled)}
-                  aria-current={item.active === true ? "true" : undefined}
-                  aria-disabled={item.disabled === true ? "true" : undefined}
+                  aria-current={attrValue(item.active === true ? "true" : undefined)}
+                  aria-disabled={attrValue(item.disabled === true ? "true" : undefined)}
                   // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: intentional ARIA menu composite — <ul> panel with role="menuitem" <li>s; full keyboard support (tabIndex + Enter/Space onKeyDown) provided below
                   role="menuitem"
                   tabindex={0}
@@ -423,7 +423,7 @@ export const PopoverMenu = <Id extends string = string>(
                       <a
                         class={`${itemClass(item.active)} sui-popover-menu__item--link`}
                         href={href()}
-                        aria-current={item.active === true ? "page" : undefined}
+                        aria-current={attrValue(item.active === true ? "page" : undefined)}
                         role="menuitem"
                         tabindex={0}
                         onClick={closeToTrigger}

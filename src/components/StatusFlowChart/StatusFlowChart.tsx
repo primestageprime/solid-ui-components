@@ -2,8 +2,8 @@
 // lastReviewedBy: adlai.arnold
 // StatusFlowChart — Composite (Depth 2). Composes SwimlaneChart (Depth 1).
 // Tags: shows:flow, shows:chart, shows:count, does:view, does:hover, data:steps, data:grouped, role:panel
+import { attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import { createMemo, createSignal, onCleanup, type Component } from "solid-js";
-import { mergeProps, onMount } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { SwimlaneChart } from "../SwimlaneChart";
 import type { DAGNode, NodeRenderState } from "../DagChart/types";
@@ -121,8 +121,8 @@ const defaultRender = (
 ): JSX.Element => (
   <div
     class="sui-statusflow__card"
-    data-status={ctx.effectiveStatus}
-    data-parent={ctx.isParent ? "" : undefined}
+    data-status={attrValue(ctx.effectiveStatus)}
+    data-parent={attrValue(ctx.isParent ? "" : undefined)}
   >
     <div class="sui-statusflow__card-status">{ctx.effectiveStatus}</div>
     <div class="sui-statusflow__card-title">{node.title}</div>

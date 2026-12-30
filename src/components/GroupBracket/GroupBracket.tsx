@@ -8,9 +8,9 @@
 // same contiguous run of a group. Stack N members → one unbroken
 // `]`-shape. Optional badge on run leaders.
 // ============================================
+import { attrValue, splitProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
 import "./GroupBracket.css";
 
 /**
@@ -104,7 +104,7 @@ export const GroupBracket: Component<GroupBracketProps> = (props) => {
     <div
       class={cls()}
       style={inlineStyle()}
-      aria-hidden={!showBadge(local.position)}
+      aria-hidden={attrValue(!showBadge(local.position))}
       {...others}
     >
       <Show when={inGroup(local.position)}>

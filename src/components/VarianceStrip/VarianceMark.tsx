@@ -8,6 +8,7 @@
 // One kind of bar as a small square, for a legend's `swatch`: filled, hatched or
 // muted. It takes the classes of the bars, so the two can't differ.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { createUniqueId } from "solid-js";
 import { VarianceHatch, barFill } from "./VarianceHatch";
 import type { VarianceKind } from "./varianceStripGeometry";
@@ -21,7 +22,7 @@ export function VarianceMark(props: { readonly kind: VarianceKind }) {
       viewBox="0 0 12 12"
       width="12"
       height="12"
-      data-variance-mark={props.kind}
+      data-variance-mark={attrValue(props.kind)}
       aria-hidden="true"
     >
       <VarianceHatch id={hatchId} />

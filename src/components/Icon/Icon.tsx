@@ -6,9 +6,9 @@
 // Owns CSS (Icon.css), no component imports.
 // SVG icon set with outline/solid variants, 5 sizes.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Icon.css";
 
 // Icon groups for organization and documentation
@@ -631,7 +631,7 @@ export const Icon: Component<IconProps> = (props) => {
     <span
       class={classes()}
       role="img"
-      aria-label={local.name}
+      aria-label={attrValue(local.name)}
       innerHTML={`<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">${svgContent()}</svg>`}
       {...others}
     />

@@ -2,6 +2,7 @@
 // composed as a page would compose them, with labelled boxes in place of
 // content. Drag the frame's bottom-right corner (or pick a width) to watch
 // RegionGrid switch arrangement by its own width.
+import { attrValue } from "../../src/internal/solid-compat";
 import { type Component, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { GaugePanel } from "../../src/components/GaugeTilesPanel";
@@ -39,8 +40,8 @@ const Box: Component<{
 }> = (p) => (
   <div
     class="layout-box"
-    data-tall={p.tall ? "" : undefined}
-    data-gap={p.gap ? "" : undefined}
+    data-tall={attrValue(p.tall ? "" : undefined)}
+    data-gap={attrValue(p.gap ? "" : undefined)}
   >
     <strong>{p.label}</strong>
     {p.note ? <span>{p.note}</span> : null}
@@ -338,7 +339,7 @@ export const LayoutStructureShowcase: Component = () => {
             {aside() ? "Aside: on" : "Aside: off"}
           </SmallOutlinedButton>
         </div>
-        <div class="layout-frame" data-width={width()}>
+        <div class="layout-frame" data-width={attrValue(width())}>
           {pages[pageId()]()}
         </div>
         <MutedBody>

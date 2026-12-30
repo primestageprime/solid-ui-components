@@ -20,9 +20,9 @@
 // This is the library's first true slider: no other component carries
 // role="slider" or aria-valuenow.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { For, type Component, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { linearScale } from "../Chart/scales";
 import { clamp } from "../../internal/math/clamp";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
@@ -282,12 +282,12 @@ export const BandRail: Component<BandRailProps> = (rawProps) => {
       class={classes()}
       role="slider"
       tabindex={local.disabled ? -1 : 0}
-      aria-label={local.label}
-      aria-valuemin={local.domain[0]}
-      aria-valuemax={local.domain[1]}
-      aria-valuenow={shown()}
-      aria-valuetext={valueText()}
-      aria-disabled={local.disabled || undefined}
+      aria-label={attrValue(local.label)}
+      aria-valuemin={attrValue(local.domain[0])}
+      aria-valuemax={attrValue(local.domain[1])}
+      aria-valuenow={attrValue(shown())}
+      aria-valuetext={attrValue(valueText())}
+      aria-disabled={attrValue(local.disabled || undefined)}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}

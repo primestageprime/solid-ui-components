@@ -2,6 +2,7 @@
 // lastReviewedBy: adlai.arnold
 // StarToggle — Atomic (Depth 1). Owns RecentStarred.css; composes no library components.
 // Tags: shows:button, shows:icon, does:toggle, data:boolean, role:inline
+import { attrValue } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { RecentStarredItem, RecentStarredStore } from "./store";
 import "./RecentStarred.css";
@@ -38,10 +39,10 @@ export const StarToggle: Component<StarToggleProps> = (props) => {
     <button
       type="button"
       class="sui-star-toggle"
-      data-starred={isOn() ? "true" : "false"}
-      aria-pressed={isOn()}
+      data-starred={attrValue(isOn() ? "true" : "false")}
+      aria-pressed={attrValue(isOn())}
       aria-label={
-        props.ariaLabel?.(isOn()) ?? (isOn() ? "Starred" : "Not starred")
+        attrValue(props.ariaLabel?.(isOn()) ?? (isOn() ? "Starred" : "Not starred"))
       }
       onClick={onClick}
     >

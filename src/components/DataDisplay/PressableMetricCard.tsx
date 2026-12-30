@@ -13,8 +13,8 @@
 //
 // The card keeps its content height, also in a column that shares out height.
 // ============================================
+import { attrValue, splitProps } from "../../internal/solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
-import { splitProps } from "../../internal/solid-compat";
 import { GlyphSlotGhostButton } from "../Button";
 import { Icon } from "../Icon";
 import { AnchorBox, TopRightOverlayBox, createBox } from "../Layout";
@@ -71,7 +71,7 @@ export const PressableMetricCard: Component<PressableMetricCardProps> = (
           role="button"
           tabindex={0}
           title={local.hint}
-          aria-label={local.spokenHint ?? local.hint}
+          aria-label={attrValue(local.spokenHint ?? local.hint)}
           onClick={() => local.onPress()}
           onKeyDown={(event: KeyboardEvent) => {
             if (event.key !== "Enter" && event.key !== " ") return;

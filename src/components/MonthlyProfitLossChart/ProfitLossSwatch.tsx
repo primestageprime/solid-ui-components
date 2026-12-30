@@ -8,6 +8,7 @@
 // that goes with it, solid for a profit and an outline for a loss. In the
 // text's colour, because it stands for no category.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, createUniqueId, Show } from "solid-js";
 import { CategoryGlyph, type CategoryLook } from "../CategoryMark";
 import "./MonthlyProfitLossChart.css";
@@ -29,7 +30,7 @@ export const ProfitLossSwatch: Component<{
     <svg width="28" height="13" viewBox="0 0 28 13" aria-hidden="true">
       <rect
         class="sui-pnl-swatch__slice"
-        data-seg={props.kind}
+        data-seg={attrValue(props.kind)}
         y="0.5"
         width="12"
         height="12"

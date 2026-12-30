@@ -3,8 +3,8 @@
 // GhostPin — Structural (Depth 1). SVG chart slot (renders ShapeGlyph, a same-dir render helper).
 // Tags: shows:mark, does:hover, data:scalar, role:slot
 // Anchored to context.hoverX; `descriptor=null` hides the ghost.
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import { useChart } from "./context";
 import { ShapeGlyph, type Descriptor } from "./shapes";
 import type { AnnotationLane } from "./slot-types";
@@ -68,7 +68,7 @@ export const GhostPin: Component<GhostPinProps> = (props) => {
         aria-hidden="true"
         pointer-events="none"
         clip-path={clipPath()}
-        data-lane={merged.lane}
+        data-lane={attrValue(merged.lane)}
       >
         <ShapeGlyph
           descriptor={merged.descriptor!}

@@ -11,6 +11,7 @@
 // Not `EmptyState`: that says a list has nothing in it, which is an answer.
 // This says there is no answer yet.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, createUniqueId } from "solid-js";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { Icon } from "../Icon";
@@ -74,7 +75,7 @@ export const PageStatus: Component<PageStatusProps> = (props) => {
   const shownDetails = () => (open() ? details() : undefined);
 
   return (
-    <PageStatusStack data-page-status={props.status.kind}>
+    <PageStatusStack data-page-status={attrValue(props.status.kind)}>
       <PageStatusRoom />
       {/* The region stays while its words change, so each change is announced. */}
       <CenteredStack role="status">
@@ -105,8 +106,8 @@ export const PageStatus: Component<PageStatusProps> = (props) => {
           </Show>
           <Show when={details() !== undefined}>
             <SmallGhostButton
-              aria-expanded={open()}
-              aria-controls={open() ? detailsId : undefined}
+              aria-expanded={attrValue(open())}
+              aria-controls={attrValue(open() ? detailsId : undefined)}
               onClick={() => setOpen(!open())}
             >
               Technical details

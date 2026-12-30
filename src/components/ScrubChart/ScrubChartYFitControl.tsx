@@ -45,6 +45,7 @@
 // stays for every chart that sets `yFitDomain` alone; do not extend it.
 // ============================================
 
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../Icon";
 import { Tooltip } from "../Tooltip";
@@ -96,7 +97,7 @@ export const ScrubChartYFitControl = (
       <button
         type="button"
         class="sui-scrub-chart__corner-btn sui-scrub-chart__y-fit-btn"
-        aria-label={actionLabel(props.mode())}
+        aria-label={attrValue(actionLabel(props.mode()))}
         onClick={() => props.onSelect(otherMode(props.mode()))}
       >
         <Icon name={actionGlyph(props.mode())} size="sm" />

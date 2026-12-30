@@ -11,6 +11,7 @@
 // For a hatch, draw one `HatchPattern` in the Chart and pass its
 // `url(#id)` as `paint`. An optional `label` sits at the top centre.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { Show } from "solid-js";
 import type { Tone } from "../../types";
 import { useChart } from "./context";
@@ -36,7 +37,7 @@ export function XSpan(props: XSpanProps) {
   return (
     <g
       class={`sui-chart__x-span${props.class ? ` ${props.class}` : ""}`}
-      data-tone={props.paint ? undefined : (props.tone ?? "default")}
+      data-tone={attrValue(props.paint ? undefined : (props.tone ?? "default"))}
       pointer-events="none"
     >
       <rect

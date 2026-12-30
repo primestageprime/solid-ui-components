@@ -86,6 +86,7 @@
 // Everything else is data and callbacks. See `createGroupedMutationSliders`
 // (variants.tsx). The prop types live in props.ts.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { For, type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import { filter } from "../../fn";
@@ -385,12 +386,12 @@ export const GroupedMutationSliders: Component<GroupedMutationSlidersProps> = (
       // "products 1–3 of 9", not "dials": the count is ENTITIES, and the
       // dials on screen number N times it. `windowLabel`'s noun is the last,
       // optional argument for exactly this.
-      aria-label={windowLabel(
+      aria-label={attrValue(windowLabel(
         layout().start,
         layout().end,
         props.entities.length,
         "column",
-      )}
+      ))}
     >
       {/* The chevrons exist only when the row pages. A permanently-present pair,
           greyed out on a row that fits, would be two controls promising

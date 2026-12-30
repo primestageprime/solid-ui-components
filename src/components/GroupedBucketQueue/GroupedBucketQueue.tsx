@@ -17,7 +17,7 @@
 // nested headers have no fixed-height sizing problem to solve, so there is no
 // ./layout or ./measurement equivalent. `naturalHeights`/`allocateHeights`
 // stay BucketQueue-only.
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { For, Show, createMemo, createSignal, createUniqueId, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { every, filter, find, flatMap, map, pipe } from "../../fn";
@@ -102,7 +102,6 @@ export function GroupedBucketQueue<T>(
   // reads its current data through.
   const headerKeys = createMemo(
     () => map((h: FlatGroupHeader) => h.key, flat()),
-    [],
     {
       equals: (a, b) => a.length === b.length && every((k, i) => k === b[i], a),
     },
@@ -283,7 +282,7 @@ export function GroupedBucketQueue<T>(
           return (
             <div
               class={`grouped-bucket-queue__node${h().isLeaf ? " grouped-bucket-queue__node--leaf" : ""}`}
-              data-gbq-node={key}
+              data-gbq-node={attrValue(key)}
               style={{ "--gbq-depth": h().depth }}
             >
               <Show
@@ -303,8 +302,8 @@ export function GroupedBucketQueue<T>(
                 <button
                   type="button"
                   class="bucket-queue__header bucket-queue__header--toggle grouped-bucket-queue__header"
-                  aria-expanded={!h().collapsed}
-                  aria-controls={bodyId}
+                  aria-expanded={attrValue(!h().collapsed)}
+                  aria-controls={attrValue(bodyId)}
                   onClick={() =>
                     setOverrides((prev) =>
                       toggleGroupCollapse(prev, key, h().collapsed),
@@ -347,9 +346,9 @@ export function GroupedBucketQueue<T>(
                     class="bucket-queue__body grouped-bucket-queue__body"
                     ref={body}
                     id={bodyId}
-                    data-gbq-body={key}
+                    data-gbq-body={attrValue(key)}
                     role="listbox"
-                    aria-label={h().label}
+                    aria-label={attrValue(h().label)}
                   >
                     <RowsInOrder parent={() => body}>
                       <For each={map((r) => rowsHere()[r.index] as T, slots())}>
@@ -367,9 +366,9 @@ export function GroupedBucketQueue<T>(
                           return (
                             // biome-ignore lint/a11y/useFocusableInteractive: option rows carry a roving tabindex (0/-1) driven by createRowKeyboard; they are focusable.
                             <div
-                              data-gbq-key={key}
-                              data-bq-key={key}
-                              data-bq-interactive={focusable() ? "" : undefined}
+                              data-gbq-key={attrValue(key)}
+                              data-bq-key={attrValue(key)}
+                              data-bq-interactive={attrValue(focusable() ? "" : undefined)}
                               class={["bucket-queue__row" +
                                 (activatable()
                                   ? " bucket-queue__row--interactive"
@@ -387,17 +386,17 @@ export function GroupedBucketQueue<T>(
                               style={gapStyle(slot())}
                               // Some options are not in the DOM, so state the place.
                               aria-setsize={
-                                rowWindow.windowed()
+                                attrValue(rowWindow.windowed()
                                   ? rowsHere().length
-                                  : undefined
+                                  : undefined)
                               }
                               aria-posinset={
-                                rowWindow.windowed()
+                                attrValue(rowWindow.windowed()
                                   ? (slot()?.index ?? 0) + 1
-                                  : undefined
+                                  : undefined)
                               }
-                              aria-selected={selected()}
-                              aria-disabled={blocked() ? true : undefined}
+                              aria-selected={attrValue(selected())}
+                              aria-disabled={attrValue(blocked() ? true : undefined)}
                               title={
                                 blocked()
                                   ? props.uncheckableReason?.(it)

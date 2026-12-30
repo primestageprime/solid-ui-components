@@ -1,5 +1,6 @@
 // The ghost pin and every segment pin, drawn over the plot (Depth 0, a part of
 // MonthlyProfitLossChart). `./pinPointer` moves them.
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import { monthNameOf, type ProfitLossChartLabels } from "./labels";
 import type { MonthBand } from "./marks";
@@ -24,7 +25,7 @@ const GhostPin: Component<{
   top: number;
   plotH: number;
 }> = (props) => (
-  <g class="sui-pnl-chart__ghost" data-ghost-pin={props.month}>
+  <g class="sui-pnl-chart__ghost" data-ghost-pin={attrValue(props.month)}>
     <line
       x1={props.x}
       x2={props.x}
@@ -70,10 +71,10 @@ export const PinsLayer: Component<PinsLayerProps> = (props) => (
           // biome-ignore lint/a11y/useSemanticElements: a pin is a mark in an SVG, where no <button> can stand
           <g
             class="sui-pnl-chart__pin"
-            data-pin={flag}
-            data-pin-month={month()}
-            data-pin-held={held() ? "" : undefined}
-            data-on={on() || held() ? "" : undefined}
+            data-pin={attrValue(flag)}
+            data-pin-month={attrValue(month())}
+            data-pin-held={attrValue(held() ? "" : undefined)}
+            data-on={attrValue(on() || held() ? "" : undefined)}
             tabindex={0}
             role="button"
             aria-label={`${name()}. ${props.labels.movePin}`}

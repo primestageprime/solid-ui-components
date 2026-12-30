@@ -1,5 +1,6 @@
 // CashflowCompareCard showcase — any number of scenarios selected among 10 and
 // among 20, then a range, every level, and a panel. The figures are made up.
+import { attrValue } from "../../src/internal/solid-compat";
 import { type Component, For, createMemo, createSignal } from "solid-js";
 import {
   CashflowCompareCard,
@@ -123,7 +124,7 @@ const Selecting: Component<{
   const cards = createMemo(() => [BASELINE_SCENARIO, ...props.forecasts]);
   const shown = createMemo(() => compareSelected(cards(), selected()));
   return (
-    <div class="example-group" data-demo={props.id}>
+    <div class="example-group" data-demo={attrValue(props.id)}>
       <SectionTitle>{`${props.forecasts.length} scenarios`}</SectionTitle>
       <MutedBody>
         Press any number of cards, and press one again to let it go. Put the
@@ -190,7 +191,7 @@ export const CashflowCompareCardShowcase: Component = () => (
         <div class="example-group">
           <SectionTitle>{demo.title}</SectionTitle>
           <MutedBody>{demo.note}</MutedBody>
-          <div class="cashflow-compare-card-demo" data-demo={demo.id}>
+          <div class="cashflow-compare-card-demo" data-demo={attrValue(demo.id)}>
             <CashflowCompareCard
               days={DAYS}
               shown={demo.shown}
@@ -208,7 +209,7 @@ export const CashflowCompareCardShowcase: Component = () => (
         <div class="example-group">
           <SectionTitle>{demo.title}</SectionTitle>
           <MutedBody>{demo.note}</MutedBody>
-          <div class="cashflow-compare-card-demo" data-demo={demo.id}>
+          <div class="cashflow-compare-card-demo" data-demo={attrValue(demo.id)}>
             <CashflowCompareCard {...demo.card} />
           </div>
         </div>

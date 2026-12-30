@@ -20,8 +20,8 @@
 // Colours are theme tokens: `--sui-pnl-bar`, `--sui-pnl-profit`,
 // `--sui-pnl-loss`, and `--sui-pnl-on-profit` / `--sui-pnl-on-loss` for text.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, createMemo, createUniqueId, For, Show } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import { type Descriptor, ShapeGlyph } from "../Chart/shapes";
 import {
 	type ProfitLossFigures,
@@ -96,7 +96,7 @@ const NetMark: Component<{ mark: Descriptor; y: number; solid: boolean }> = (pro
 	);
 	const halo = (): number => (props.solid ? HALO_SOLID : HALO_HOLLOW);
 	return (
-		<g data-marker data-solid={props.solid ? "" : undefined}>
+		<g data-marker data-solid={attrValue(props.solid ? "" : undefined)}>
 			<Pass color={UNDER} width={halo()} />
 			<Pass color={GROUND} width={halo()} />
 			<Pass color={props.mark.color} width={props.solid ? 0 : OUTLINE} />
@@ -120,7 +120,7 @@ const SliceWords: Component<{
 	const at = (): number => mid() + (props.kind === "profit" ? -10 : 10);
 	const lines = (): readonly string[] => props.segment.label ?? [];
 	return (
-		<g data-slice-words={props.kind}>
+		<g data-slice-words={attrValue(props.kind)}>
 			<Show when={props.hint}>{(hint) => <title>{hint()}</title>}</Show>
 			<Show when={lines().length > 0}>
 				<text
@@ -146,7 +146,7 @@ const SliceWords: Component<{
 				{(words) => (
 					<>
 						<polyline
-							data-callout={props.kind}
+							data-callout={attrValue(props.kind)}
 							points={`${RIGHT},${px(mid())} ${RIGHT + 8},${px(mid())} ${RIGHT + 14},${px(at())} ${RIGHT + 18},${px(at())}`}
 							fill="none"
 							stroke={SECONDARY}
@@ -175,7 +175,7 @@ const Stretch: Component<{ segment: ProfitLossSegment; hatch: string; hint: stri
 	});
 	return (
 		<>
-			<rect data-seg={props.segment.kind} {...box()} fill={FILL[props.segment.kind]} stroke={GROUND} stroke-width="1" />
+			<rect data-seg={attrValue(props.segment.kind)} {...box()} fill={FILL[props.segment.kind]} stroke={GROUND} stroke-width="1" />
 			<Show when={props.segment.kind === "loss"}>
 				<rect {...box()} fill={`url(#${props.hatch})`} />
 			</Show>
@@ -195,7 +195,7 @@ export const ProfitLossBarBase: Component<ProfitLossBarProps> = (raw) => {
 		<svg
 			role="img"
 			class="sui-profit-loss-bar"
-			aria-label={profitLossWordsOf(props.name, props, props.format, props.enabled)}
+			aria-label={attrValue(profitLossWordsOf(props.name, props, props.format, props.enabled))}
 			width={props.width}
 			height={props.height}
 			viewBox={`0 0 ${props.width} ${props.height}`}
@@ -205,7 +205,7 @@ export const ProfitLossBarBase: Component<ProfitLossBarProps> = (raw) => {
 					<line x1="0" y1="0" x2="0" y2="5" stroke="var(--sui-pnl-on-loss)" stroke-opacity="0.3" stroke-width="1.5" />
 				</pattern>
 			</defs>
-			<g class="sui-profit-loss-bar__bar" data-bar data-off={props.enabled ? undefined : ""}>
+			<g class="sui-profit-loss-bar__bar" data-bar data-off={attrValue(props.enabled ? undefined : "")}>
 				<For each={layout().segments}>{(s) => <Stretch segment={s} hatch={hatch} hint={props.netHint} />}</For>
 				<line
 					data-zero

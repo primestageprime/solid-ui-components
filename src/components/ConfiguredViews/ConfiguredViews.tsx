@@ -3,6 +3,7 @@
 // LogLineList). The three panels of a list-and-detail app drawn from plain-data configs (see
 // listDetail/views.ts) and a defineListDetail kit: the card in the rail, the centre panel for the selected
 // item, and the right-hand log. The app writes the config; the structure is here. No app nouns.
+import { attrValue } from "../../internal/solid-compat";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, find, findIndex, map } from "../../fn";
@@ -85,7 +86,7 @@ export function ConfiguredCard<T>(props: ConfiguredCardProps<T>) {
               <span class="sui-configured-card__aside">
                 {c().who?.(props.item)}
                 <Show when={c().marker?.(props.item)}>
-                  {(m) => <Icon name={m()} size="sm" aria-label={c().markerLabel?.(props.item)} title={c().markerLabel?.(props.item)} />}
+                  {(m) => <Icon name={m()} size="sm" aria-label={attrValue(c().markerLabel?.(props.item))} title={c().markerLabel?.(props.item)} />}
                 </Show>
               </span>
             </Show>
@@ -218,7 +219,7 @@ function FlowNodeCard(props: {
 }) {
   const n = () => props.node;
   return (
-    <div class={`sui-flow-node sui-flow-node--${n().size}`} data-node-id={n().id} aria-current={props.selected ? "true" : undefined}>
+    <div class={`sui-flow-node sui-flow-node--${n().size}`} data-node-id={attrValue(n().id)} aria-current={attrValue(props.selected ? "true" : undefined)}>
       <TightStack>
         <span class="sui-flow-node__label" title={n().label}>
           {n().label}

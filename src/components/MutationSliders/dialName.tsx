@@ -8,9 +8,9 @@
 // text otherwise. Wrapped (`nameWrap`) it runs to two lines and shows whole
 // in a Tooltip; otherwise one line, shortened to its 88px (fitName.ts).
 // ============================================
+import { attrValue, onMount } from "../../internal/solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
-import { onMount } from "../../internal/solid-compat";
 import { PressableLabelButton } from "../Button";
 import {
   AnonymousDialNameLabel,
@@ -123,7 +123,7 @@ export const DialName: Component<DialNameProps> = (props) => {
     <Show when={P.nameAction} fallback={plainName()}>
       {(action) => (
         <PressableLabelButton
-          aria-label={action().label}
+          aria-label={attrValue(action().label)}
           aria-haspopup="dialog"
           title={action().label}
           onClick={() => action().act()}
@@ -139,8 +139,8 @@ export const DialName: Component<DialNameProps> = (props) => {
       {(onSelect) => (
         <PressableLabelButton
           active={P.selected}
-          aria-pressed={P.selected}
-          data-struck={props.removed ? "" : undefined}
+          aria-pressed={attrValue(P.selected)}
+          data-struck={attrValue(props.removed ? "" : undefined)}
           onClick={() => onSelect()()}
         >
           {nameLabel()}

@@ -13,7 +13,7 @@
 // mid-step. Generic: a step is a label and an optional span; PayChain words
 // pay steps into these.
 // ============================================
-import { effectOn, onMount } from "../../internal/solid-compat";
+import { attrValue, effectOn, onMount } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -44,7 +44,7 @@ const FALLBACK_GAP = 8;
 type Probe = Omit<ChainMeasure, "available">;
 
 const Arrow: Component<{ span?: string; probe?: number }> = (props) => (
-  <span class="step-chain__arrow" data-r={props.probe}>
+  <span class="step-chain__arrow" data-r={attrValue(props.probe)}>
     <small>{props.span ?? " "}</small>
     <span aria-hidden="true">→</span>
   </span>
@@ -109,13 +109,13 @@ export const StepChain: Component<StepChainProps> = (props) => {
   };
 
   const amount = (i: number, probeIt?: boolean) => (
-    <span class="step-chain__amt" data-a={probeIt ? i : undefined}>{props.steps[i]?.label}</span>
+    <span class="step-chain__amt" data-a={attrValue(probeIt ? i : undefined)}>{props.steps[i]?.label}</span>
   );
   const connector = (i: number, probeIt?: boolean) => {
     const isLast = i === n() - 1;
     if (!isLast) return <Arrow span={props.steps[i]?.span} probe={probeIt ? i : undefined} />;
     return (
-      <span class="step-chain__tail" data-r={probeIt ? i : undefined}>
+      <span class="step-chain__tail" data-r={attrValue(probeIt ? i : undefined)}>
         <Show when={!props.ends || props.steps[i]?.span !== undefined}>
           <Arrow span={props.steps[i]?.span} />
         </Show>
@@ -138,7 +138,7 @@ export const StepChain: Component<StepChainProps> = (props) => {
   );
 
   const head = (probeIt?: boolean) => (
-    <span class="step-chain__head" data-head={probeIt ? "" : undefined}>
+    <span class="step-chain__head" data-head={attrValue(probeIt ? "" : undefined)}>
       <span class="step-chain__name">{props.name}</span>
       <Show when={props.tag}>
         <small class="step-chain__tag">{props.tag}</small>
@@ -147,7 +147,7 @@ export const StepChain: Component<StepChainProps> = (props) => {
   );
 
   return (
-    <div ref={root} class={`step-chain step-chain--${fold().mode}`} data-mode={fold().mode}>
+    <div ref={root} class={`step-chain step-chain--${fold().mode}`} data-mode={attrValue(fold().mode)}>
       <div class="step-chain__line">
         {head()}
         <span class="step-chain__chain">

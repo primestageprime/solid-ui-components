@@ -18,8 +18,8 @@
 // clicking an active chip toggles it off, possibly returning to the
 // empty-as-all state.
 // ============================================
+import { attrValue, onMount } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
-import { onMount } from "../../internal/solid-compat";
 import {
   ActionSlot,
   GrowBox,
@@ -129,7 +129,7 @@ export const MultiSelectFilter: Component<MultiSelectFilterProps> = (props) => {
               type="button"
               class="sui-msf__menu-trigger"
               onClick={() => setMenuOpen((v) => !v)}
-              aria-expanded={menuOpen()}
+              aria-expanded={attrValue(menuOpen())}
             >
               <span>{summary()}</span>
               <span class="sui-msf__menu-caret">▾</span>
@@ -172,7 +172,7 @@ export const MultiSelectFilter: Component<MultiSelectFilterProps> = (props) => {
                   isSelected(opt.value) ? " sui-msf__chip--active" : ""
                 }`}
                 onClick={() => onChipClick(opt.value)}
-                aria-pressed={isSelected(opt.value)}
+                aria-pressed={attrValue(isSelected(opt.value))}
               >
                 {labelOf(opt)}
               </button>

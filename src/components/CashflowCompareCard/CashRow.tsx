@@ -6,6 +6,7 @@
 // One line on one day: its swatch, its name and its balance, with its range under
 // them when it has one. The hover card and the panel under the chart both list it.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { fmtBalanceDollars } from "../CashflowScrubChart/helpers";
 import { Column, EndClusterRow, SpreadRow } from "../Layout";
@@ -40,7 +41,7 @@ export const RangeLine: Component<{ text: string }> = (props) => (
 );
 
 export const CashRow: Component<{ row: HoverRow }> = (props) => (
-  <Column data-hover-row={props.row.id}>
+  <Column data-hover-row={attrValue(props.row.id)}>
     <NameAndAmount
       name={props.row.name}
       amount={fmtBalanceDollars(props.row.balanceCents)}

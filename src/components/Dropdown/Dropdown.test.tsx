@@ -1,3 +1,4 @@
+import { attrValue } from "../../internal/solid-compat";
 import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup } from "@solidjs/testing-library";
 import { readFileSync } from "node:fs";
@@ -599,7 +600,7 @@ describe("Dropdown — a reason on a row", () => {
 describe("Dropdown — itemAction (a per-row action beside the option)", () => {
   const Trash = (p: DropdownItemActionProps) =>
     p.selected ? null : (
-      <button type="button" class="trash" data-id={p.item.id}>
+      <button type="button" class="trash" data-id={attrValue(p.item.id)}>
         x
       </button>
     );

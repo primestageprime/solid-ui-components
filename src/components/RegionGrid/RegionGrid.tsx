@@ -37,9 +37,9 @@
 // The grid fills its parent, and scrolls only when stacked; each region is a
 // column that may shrink to zero, so its content must fit or scroll inside itself.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import "./RegionGrid.css";
 
@@ -107,10 +107,10 @@ export const RegionGrid: Component<RegionGridProps> = (raw) => {
       ref={ref}
       class="sui-region-grid"
       data-region-grid=""
-      data-arrangement={arrangement()}
-      data-split={props.split}
-      data-stacked={stacked() ? "" : undefined}
-      data-aside={props.aside === undefined ? "none" : "some"}
+      data-arrangement={attrValue(arrangement())}
+      data-split={attrValue(props.split)}
+      data-stacked={attrValue(stacked() ? "" : undefined)}
+      data-aside={attrValue(props.aside === undefined ? "none" : "some")}
     >
       <div class="sui-region-grid__cell" data-region="side">
         {props.side}

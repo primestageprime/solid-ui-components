@@ -25,6 +25,7 @@
 // callback (`status` / `options` / `onChange` / `highlight` / `title`), nothing
 // presentational to freeze. Same data-only exemption as SortableList.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show, createSignal } from "solid-js";
 import { pluck } from "../../fn";
 import "./StatusChip.css";
@@ -121,7 +122,7 @@ export const StatusChip: Component<StatusChipProps> = (props) => {
                 <button
                   type="button"
                   role="option"
-                  aria-selected={opt === props.status}
+                  aria-selected={attrValue(opt === props.status)}
                   class={["sui-status-chip__option", {
                     "sui-status-chip__option--current": opt === props.status,
                   }]}

@@ -122,8 +122,8 @@
 // variant locks; everything else is data and callbacks. See
 // `createMutationSliders` below and `variants.ts`.
 import { For, type Component, Show } from "solid-js";
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { SmallGhostButton } from "../Button";
 import { Icon } from "../Icon";
 import { VerticalDivider } from "../Divider";
@@ -236,7 +236,7 @@ export const MutationSliders: Component<MutationSlidersProps> = (props) => {
       // it a screen-reader user paging the row hears five dials change names
       // and nothing telling them where in the seven they now are.
       role="group"
-      aria-label={windowLabel(layout().start, layout().end, shown().length)}
+      aria-label={attrValue(windowLabel(layout().start, layout().end, shown().length))}
     >
       {/* The chevrons exist only when the row pages. A permanently-present
           pair, greyed out on a row that fits, would be two controls promising

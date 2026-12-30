@@ -35,6 +35,7 @@
  * Labels the CHART mints ("commit", "root tree", "[SAME]") are a known, short,
  * enumerated set and stay plain SVG `<text>`.
  */
+import { attrValue } from "../../internal/solid-compat";
 import { createMemo, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { rectCorner } from "../../internal/style/corner";
@@ -228,7 +229,7 @@ export function TreeDiffCanvas(props: TreeDiffCanvasProps): JSX.Element {
       viewBox={`0 0 ${props.layout.width} ${props.layout.height}`}
       preserveAspectRatio="xMidYMin meet"
       role="img"
-      aria-label={props.ariaLabel}
+      aria-label={attrValue(props.ariaLabel)}
     >
       <defs>
         <For each={SIDES}>
@@ -326,8 +327,8 @@ export function TreeDiffCanvas(props: TreeDiffCanvasProps): JSX.Element {
             fallback={
               <g
                 class={nodeClass(n, flagsFor(n, false))}
-                data-node-id={n.id}
-                data-kind={n.changeKind}
+                data-node-id={attrValue(n.id)}
+                data-kind={attrValue(n.changeKind)}
                 aria-label={`${n.label} ${n.hash}`}
               >
                 <NodeBody node={n} />
@@ -337,8 +338,8 @@ export function TreeDiffCanvas(props: TreeDiffCanvasProps): JSX.Element {
             {/* biome-ignore lint/a11y/useSemanticElements: a native <button> is not valid inside SVG; role="button" on the <g> is the accessible affordance for an SVG hit target */}
             <g
               class={nodeClass(n, flagsFor(n, true))}
-              data-node-id={n.id}
-              data-kind={n.changeKind}
+              data-node-id={attrValue(n.id)}
+              data-kind={attrValue(n.changeKind)}
               role="button"
               tabindex={0}
               aria-label={`${n.label} ${n.hash}`}

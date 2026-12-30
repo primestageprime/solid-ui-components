@@ -1,3 +1,4 @@
+import { attrValue } from "../../internal/solid-compat";
 // ============================================
 // DialCardStrip — one card open at a time, in two steps each way (the
 // approved payroll prototype, owner 2026-12-02).
@@ -31,7 +32,7 @@ const mount = () => {
 			card={(card, view) => (
 				<button
 					type="button"
-					data-rolled={view.rolled ? "" : undefined}
+					data-rolled={attrValue(view.rolled ? "" : undefined)}
 					onClick={view.toggle}
 				>
 					{card().name}

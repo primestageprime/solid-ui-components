@@ -14,7 +14,7 @@
 // `document.body` (so a parent's `overflow: hidden` or a Modal does not clip
 // it), placed below the span and kept inside the viewport.
 // ============================================
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { type Component, createUniqueId, Show } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
 
@@ -66,7 +66,7 @@ export const ButtonReason: Component<ButtonReasonProps> = (props) => {
 		<span
 			ref={trigger}
 			class="sui-btn-reason"
-			aria-describedby={props.open ? id : undefined}
+			aria-describedby={attrValue(props.open ? id : undefined)}
 			onPointerEnter={() => props.onHover(true)}
 			onPointerLeave={() => props.onHover(false)}
 		>

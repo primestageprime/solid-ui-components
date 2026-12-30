@@ -99,7 +99,7 @@ const SEGMENTS = RANGES.map((r, i) => ({
 
 const LAST = SERIES[SERIES.length - 1];
 
-const ChartFrame: Component<{ children: import("solid-js").JSX.Element }> = (props) => (
+const ChartFrame: Component<{ children: import("@solidjs/web").JSX.Element }> = (props) => (
   <div class="chart-slot-frame">
     <Chart
       width={720}
@@ -235,7 +235,7 @@ export const ChartSlotsShowcase: Component = () => {
               ["ChartCanvasMlg", ChartCanvasMlg],
               ["ChartCanvasLg", ChartCanvasLg],
               ["ChartCanvasXl", ChartCanvasXl],
-            ] as Array<[string, Component<{ children?: import("solid-js").JSX.Element }>]>}
+            ] as Array<[string, Component<{ children?: import("@solidjs/web").JSX.Element }>]>}
           >
             {([name, Canvas]) => (
               <ClusterRow>

@@ -18,8 +18,8 @@
 // module-scope items array carries no JSX (JSX built outside a reactive root
 // stops tracking).
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, For } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import "./BottomTabBar.css";
 
 export interface BottomTab {
@@ -38,13 +38,13 @@ export interface BottomTabBarProps {
 }
 
 export const BottomTabBar: Component<BottomTabBarProps> = (props) => (
-  <nav class="sui-bottom-tab-bar" aria-label={props.label ?? "Sections"}>
+  <nav class="sui-bottom-tab-bar" aria-label={attrValue(props.label ?? "Sections")}>
     <For each={props.items}>
       {(tab) => (
         <a
           class="sui-bottom-tab-bar__tab"
           href={tab.href}
-          aria-current={tab.href === props.active ? "page" : undefined}
+          aria-current={attrValue(tab.href === props.active ? "page" : undefined)}
         >
           {tab.icon ? (
             <svg

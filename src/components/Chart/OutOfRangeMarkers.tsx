@@ -11,6 +11,7 @@
 // (outOfRange.ts, pure); `CashflowScrubChart` draws the same marker on its
 // own cell axis.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createMemo } from "solid-js";
 import { map } from "../../fn";
 import type { Tone } from "../../types";
@@ -49,7 +50,7 @@ export const OutOfRangeMarkers: Component<OutOfRangeMarkersProps> = (props) => {
   return (
     <g
       class={`sui-chart__out-of-range${props.class ? ` ${props.class}` : ""}`}
-      data-tone={props.tone ?? "muted"}
+      data-tone={attrValue(props.tone ?? "muted")}
     >
       <Show when={edges().top}>
         {(m) => (

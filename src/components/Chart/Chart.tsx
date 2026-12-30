@@ -5,7 +5,7 @@
 // components (slots arrive as caller children). Owns the single pointer
 // listener on its <svg> (so per-slot listeners would clobber dispatch);
 // slots read scales + pointer state via context.
-import { trackedEffect, onMount, splitProps } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, onMount, splitProps } from "../../internal/solid-compat";
 import {
   type Component,
   Show,
@@ -462,8 +462,8 @@ export const Chart: Component<ChartProps> = (props) => {
           height={height()}
           viewBox={`0 0 ${width()} ${height()}`}
           role={local.title ? "img" : undefined}
-          aria-label={local.title}
-          aria-hidden={local.title ? undefined : "true"}
+          aria-label={attrValue(local.title)}
+          aria-hidden={attrValue(local.title ? undefined : "true")}
           onPointerMove={onPointerMove}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}

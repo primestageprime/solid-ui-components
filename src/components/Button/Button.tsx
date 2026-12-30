@@ -7,9 +7,9 @@
 // Multi-variant button with loading spinner.
 // Updated: absorbs HUDButton's active prop.
 // ============================================
+import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
 import {
   createSubmitAction,
   type SubmitAction,
@@ -166,7 +166,7 @@ export const Button: Component<ButtonProps> = (props) => {
       type={local.type ?? "button"}
       class={classes()}
       disabled={disabled()}
-      aria-busy={loading() || undefined}
+      aria-busy={attrValue(loading() || undefined)}
       onClick={onClick}
       {...others}
     >

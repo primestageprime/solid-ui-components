@@ -10,7 +10,7 @@
 // (`pointMarks.ts`). It measures its labels and
 // the hover card, and `placeReadout.ts` places them, so none covers another.
 // ============================================
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { For, Show, children, createMemo, createSignal, onCleanup } from "solid-js";
 import { flatMap, map } from "../../fn";
@@ -263,7 +263,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
         {(mark) => (
           <Placed
             class={["sui-readout__day-name", { "sui-readout__day-name--covered": isCovered(mark) }]}
-            data-side={mark.side}
+            data-side={attrValue(mark.side)}
             x={mark.side === "right" ? mark.box.left : mark.x - MARK_GAP}
             y={mark.box.top}
           >
@@ -284,7 +284,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
           {(label, i) => (
             <Placed
               class="sui-readout__label"
-              data-readout-label={label.at}
+              data-readout-label={attrValue(label.at)}
               x={placed()[i()]?.left ?? 0}
               y={placed()[i()]?.y ?? 0}
             >

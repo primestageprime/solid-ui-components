@@ -1,3 +1,4 @@
+import { attrValue } from "../../internal/solid-compat";
 // ============================================
 // DialCardStrip — the shared name lines come from a MEASURE once the strip
 // is laid out (nameFit.ts), and from the 14-character rule before that.
@@ -26,7 +27,7 @@ const mount = (names: readonly string[]) => {
 			card={(card, view) => {
 				const read = (): number => view.nameLines;
 				seen.push(read());
-				return <span data-lines={read()}>{card().name}</span>;
+				return <span data-lines={attrValue(read())}>{card().name}</span>;
 			}}
 		/>
 	));

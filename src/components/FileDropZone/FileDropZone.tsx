@@ -16,9 +16,9 @@
 // variants only when a real caller needs them (STYLE_GUIDE.md "Variant
 // surface: keep it minimal").
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { Icon } from "../Icon/Icon";
 import { MutedBody, DangerSublabel } from "../Text/variants";
 import { TightStack, ClusterRow } from "../Layout/variants";
@@ -106,7 +106,7 @@ export const FileDropZone: Component<FileDropZoneProps> = (rawProps) => {
     <div
       class={classes()}
       role="button"
-      aria-disabled={local.disabled}
+      aria-disabled={attrValue(local.disabled)}
       tabindex={local.disabled ? -1 : 0}
       onClick={browse}
       onKeyDown={(e) => {

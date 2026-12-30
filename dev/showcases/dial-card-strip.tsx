@@ -21,6 +21,7 @@
  * `SelectableDialCardSurface` + `CardSelectButton`, `StripDialCardSurface`,
  * `RoleDetailsDialog`, `Badge`. Nothing saves.
  */
+import { attrValue } from "../../src/internal/solid-compat";
 import { For, type Accessor, type Component, createMemo, createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import {
@@ -448,7 +449,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				subheader={
 					<HeadCountText
 						aria-label={`Heads in ${c().name}`}
-						data-lone={heads() === 1 ? "" : undefined}
+						data-lone={attrValue(heads() === 1 ? "" : undefined)}
 					>
 						{heads()}
 					</HeadCountText>
@@ -489,7 +490,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 					data-pass-through=""
 				>
 					<CardSelectButton
-						aria-pressed={selected().includes(c().id)}
+						aria-pressed={attrValue(selected().includes(c().id))}
 						aria-label={`${selected().includes(c().id) ? "Deselect" : "Select"} ${c().roles[0]?.name ?? "role"}`}
 						onClick={() =>
 							setSelected(

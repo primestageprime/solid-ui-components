@@ -9,9 +9,9 @@
 // value/d is 0=Sun .. 6=Sat. Factory:
 // createDayOfWeekPicker() for curried variants.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { Grid } from "../Layout/Grid";
 import "./DayOfWeekPicker.css";
 
@@ -54,8 +54,8 @@ export const DayOfWeekPicker: Component<DayOfWeekPickerProps> = (props) => {
             <button
               type="button"
               role="gridcell"
-              aria-selected={selected()}
-              aria-label={label}
+              aria-selected={attrValue(selected())}
+              aria-label={attrValue(label)}
               class={
                 selected()
                   ? "sui-dow-picker__cell sui-dow-picker__cell--selected"

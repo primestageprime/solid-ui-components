@@ -10,6 +10,7 @@
 // series and formats the caption. With fewer than two values there is no
 // line to draw, so the component shows `fallback` instead.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { ClusterRow, GrowBox, NarrowStack } from "../Layout";
 import { SegmentedControl, type SegmentOption } from "../SegmentedControl";
@@ -40,7 +41,7 @@ export const RangedSparkline: Component<RangedSparklineProps> = (props) => (
     <NarrowStack>
       <ClusterRow>
         <GrowBox>
-          <AreaSparkline values={props.values} derivedCount={props.derivedCount} role="img" aria-label={props.label} />
+          <AreaSparkline values={props.values} derivedCount={props.derivedCount} role="img" aria-label={attrValue(props.label)} />
         </GrowBox>
         <SegmentedControl
           options={props.ranges}

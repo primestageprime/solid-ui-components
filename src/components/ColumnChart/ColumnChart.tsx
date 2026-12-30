@@ -19,6 +19,7 @@
 //
 // The caller computes every figure, the total included.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo } from "solid-js";
 import { filter, map } from "../../fn";
 import {
@@ -95,7 +96,7 @@ const Stack: Component<{
   <For each={stackOf(p.of.parts)}>
     {(slice) => (
       <rect
-        data-part={slice.part.id}
+        data-part={attrValue(slice.part.id)}
         x={p.left + stackedColumn(p.band).offset}
         width={stackedColumn(p.band).width}
         y={p.box.y(slice.to)}
@@ -125,7 +126,7 @@ const Group: Component<{
           Math.max(HAIRLINE, p.box.height - p.box.y(part.value));
         return (
           <rect
-            data-part={part.id}
+            data-part={attrValue(part.id)}
             x={p.left + (columns().offsets[j()] ?? 0)}
             width={columns().width}
             y={p.box.height - tall()}

@@ -11,6 +11,7 @@
 // `mergeOverlapping` (excursions.ts, pure). Colour: the out-of-range tone
 // classes `OutOfRangeMarkers` uses.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, createMemo } from "solid-js";
 import { map } from "../../fn";
 import type { Tone } from "../../types";
@@ -61,13 +62,13 @@ export const ExcursionMarks: Component<ExcursionMarksProps> = (props) => {
   return (
     <g
       class="sui-chart__out-of-range sui-chart__excursions"
-      data-tone={props.tone ?? "accent"}
+      data-tone={attrValue(props.tone ?? "accent")}
     >
       <For each={marks()}>
         {(m) => (
           <path
             class="sui-chart__out-of-range-chevron"
-            data-edge={m.edge}
+            data-edge={attrValue(m.edge)}
             d={path(m.x, m.edge)}
           />
         )}

@@ -107,7 +107,7 @@ const whenMoved = <T,>(shown: T, next: T, state: (next: T) => void): void => {
 /** The term fields, KEYED BY ID: a page rebuilds its terms on every edit, and
  *  a row over the objects would remount the field that is being typed in. */
 const TermFields: Component<Pick<AssetDetailsProps, "id" | "onTerm"> & { terms: readonly AssetTerm[] }> = (props) => {
-	const ids = createMemo(() => pluck("id", props.terms), [], {
+	const ids = createMemo(() => pluck("id", props.terms), {
 		equals: (a: readonly string[], b: readonly string[]) => a.join("\n") === b.join("\n"),
 	});
 	const termOf = (id: string): AssetTerm | undefined => find((t) => t.id === id, props.terms);

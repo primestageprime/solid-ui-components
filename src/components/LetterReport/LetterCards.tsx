@@ -5,6 +5,7 @@
 // Every word is the app's. A longer figure is smaller, and a longer line under it
 // wraps once. The page gives way by the lines that its cards add (`--plus-…`).
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createMemo } from "solid-js";
 import { Placed } from "../CashflowCompareCard/Placed";
 import { cutTo } from "./cutTo";
@@ -193,7 +194,7 @@ export const LetterLowPointCard: Component<LetterLowPointCardProps> = (
             width={CHART.width}
             height={CHART.height}
             role="img"
-            aria-label={props.chartLabel}
+            aria-label={attrValue(props.chartLabel)}
           >
             <line
               class="sui-letter__floor"

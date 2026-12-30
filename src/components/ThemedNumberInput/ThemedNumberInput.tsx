@@ -26,7 +26,7 @@ import {
   type NumberFieldRootProps as KobalteNumberFieldRootProps,
   useNumberFieldContext,
 } from "@kobalte/core/number-field";
-import { trackedEffect, batch, splitProps } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, batch, splitProps } from "../../internal/solid-compat";
 import { type Accessor, type Component, Show, createSignal, onCleanup, untrack } from "solid-js";
 import { ICON_PATHS } from "../Icon/Icon";
 import {
@@ -467,7 +467,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
       {...(rest as KobalteNumberFieldRootProps)}
       class={rootClass()}
       data-lone={
-        local.look === "headcount" && local.value?.() === 1 ? "" : undefined
+        attrValue(local.look === "headcount" && local.value?.() === 1 ? "" : undefined)
       }
       style={local.look === "headcount" ? undefined : { "max-width": maxWidth() }}
       name={local.name}

@@ -37,6 +37,7 @@
 // Data-only: every prop is call-site data, so there is no factory and no
 // curried variant (the TooltipIconButton rule).
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { For, type Component, createMemo, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { GhostButton, IconOnlyButton, PrimaryButton } from "../Button";
@@ -235,7 +236,7 @@ export const contractTypeRemoveHint = (name: string): string =>
 
 /** One contract type: name, dials, reset, remove, details. */
 export const ContractTypeCard: Component<ContractTypeCardProps> = (props) => (
-	<AccentPanel fill class="sui-delete-row" data-contract-type-card={props.id}>
+	<AccentPanel fill class="sui-delete-row" data-contract-type-card={attrValue(props.id)}>
 		<ActionSlot>
 			<ThemedInput
 				label="Name"

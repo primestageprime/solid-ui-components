@@ -36,7 +36,7 @@
 // `prefers-reduced-motion` there is no wait and no slide. A reveal is
 // settled only after its wait AND its slide.
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
+import { effectOn, attrValue } from "../../internal/solid-compat";
 import { type Component, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, length, map } from "../../fn";
@@ -147,7 +147,7 @@ export const SlideReveal: Component<SlideRevealProps> = (props) => {
     <span
       ref={(el) => (root = el)}
       class={classes()}
-      data-slide-order={props.order}
+      data-slide-order={attrValue(props.order)}
       style={
         props.when && delay() > 0
           ? { "--sui-slide-reveal-delay": `${delay()}ms` }
@@ -155,7 +155,7 @@ export const SlideReveal: Component<SlideRevealProps> = (props) => {
       }
       // Solid sets `inert` as the DOM PROPERTY, so `false` genuinely un-inerts.
       inert={!props.when}
-      aria-hidden={props.when ? undefined : "true"}
+      aria-hidden={attrValue(props.when ? undefined : "true")}
     >
       <span class="sui-slide-reveal__inner">{props.children}</span>
     </span>

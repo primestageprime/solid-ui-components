@@ -32,6 +32,7 @@
 // single click never starts a drag; only the grip/row body does.
 // ============================================
 
+import { attrValue } from "../../internal/solid-compat";
 import { createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { SortableList } from "../SortableList";
@@ -132,7 +133,7 @@ function MutableListCard(props: CardProps): JSX.Element {
 
   return (
     <ClusterRow class="sui-mutable-list__card sui-delete-row" ref={wrapperRef}>
-      <ContentStack class="sui-mutable-list__main" draggable={false}>
+      <ContentStack class="sui-mutable-list__main" draggable={attrValue(false)}>
         <Show
           when={editing()}
           fallback={
@@ -140,7 +141,7 @@ function MutableListCard(props: CardProps): JSX.Element {
               type="button"
               class="sui-mutable-list__name"
               title="Click to rename"
-              draggable={false}
+              draggable={attrValue(false)}
               onClick={startEdit}
             >
               {props.name}
@@ -151,7 +152,7 @@ function MutableListCard(props: CardProps): JSX.Element {
             {...noAutofillTextAttrs()}
             ref={inputRef}
             class="sui-mutable-list__input"
-            draggable={false}
+            draggable={attrValue(false)}
             value={draft()}
             aria-label="Edit name"
             onInput={(e) => setDraft(e.currentTarget.value)}
@@ -168,7 +169,7 @@ function MutableListCard(props: CardProps): JSX.Element {
           class="sui-delete-mark"
           aria-label={`Delete ${props.name}`}
           title="Delete"
-          draggable={false}
+          draggable={attrValue(false)}
           onClick={() => props.onDelete(props.id)}
         >
           ×

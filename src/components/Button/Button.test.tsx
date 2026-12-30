@@ -1,3 +1,4 @@
+import { attrValue } from "../../internal/solid-compat";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it, expect } from "vitest";
@@ -94,7 +95,7 @@ describe("Button tone matrix", () => {
 describe("DisclosureButton", () => {
   it("is a ghost button with no padding, pinned to 24px, and passes ARIA through", () => {
     const { container } = render(() => (
-      <DisclosureButton aria-expanded={true} aria-label="Collapse Motor">
+      <DisclosureButton aria-expanded={attrValue(true)} aria-label="Collapse Motor">
         v
       </DisclosureButton>
     ));

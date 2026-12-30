@@ -8,9 +8,9 @@
 // content renders inboard only when isOpen=true.
 // Clicking the active tab toggles isOpen.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { Tabs, type Tab } from "../Tabs/Tabs";
 import { Row } from "../Layout/Row";
 import type { ColorVariant } from "../../types";
@@ -79,8 +79,8 @@ const PaddedBody: Component<{
   };
   return (
     <div
-      data-sui-content-padding={props.padding}
-      data-sui-content-side={props.side}
+      data-sui-content-padding={attrValue(props.padding)}
+      data-sui-content-side={attrValue(props.side)}
       style={style()}
     >
       {props.children}

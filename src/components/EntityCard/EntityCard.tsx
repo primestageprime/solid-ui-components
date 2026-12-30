@@ -24,6 +24,7 @@
 // here so call sites never hand-roll it. `onRemove` adds a ✕ at the end of the
 // top row, right of the status. It is faint until the card is hovered
 // (internal/style/rowDelete.css).
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Show, createMemo } from "solid-js";
 import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
@@ -99,11 +100,11 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
       }]}
       role={props.onClick ? "button" : undefined}
       tabindex={props.onClick ? 0 : undefined}
-      aria-pressed={props.onClick ? !!props.selected : undefined}
-      draggable={props.drag ? true : undefined}
+      aria-pressed={attrValue(props.onClick ? !!props.selected : undefined)}
+      draggable={attrValue(props.drag ? true : undefined)}
       onDragStart={(e) => props.drag?.onDragStart(e)}
       onDragEnd={(e) => props.drag?.onDragEnd(e)}
-      data-drop={drop()?.state()}
+      data-drop={attrValue(drop()?.state())}
       onDragOver={(e) => drop()?.onDragOver(e)}
       onDragLeave={(e) => drop()?.onDragLeave(e)}
       onDrop={(e) => drop()?.onDrop(e)}

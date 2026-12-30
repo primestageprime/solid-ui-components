@@ -11,6 +11,7 @@
 // starts on a cap.
 // ============================================
 import { For, type Component } from "solid-js";
+import { attrValue } from "../../internal/solid-compat";
 import { rectCorner } from "../../internal/style/corner";
 import { type Box, TRACK_X, VIEW_WIDTH } from "./geometry";
 
@@ -54,7 +55,7 @@ export const RangeCaps: Component<{
 						role="button"
 						tabindex={0}
 						class="sui-marked-slider__cap"
-						data-edge={edge()}
+						data-edge={attrValue(edge())}
 						aria-label={`Edit the ${edge()} of ${props.label}`}
 						// Kobalte listens on the TRACK, a sibling, but a parent that
 						// takes the pointer (a card that selects) must not see it either.

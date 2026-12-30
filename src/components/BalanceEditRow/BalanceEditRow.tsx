@@ -21,7 +21,7 @@
 // `onSave` ANSWERS: done, or refused with a reason that stands under the fields.
 // A success shows nothing here: the caller says it in a notification.
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
+import { effectOn, attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
 import { BusyWord } from "../../internal/BusyWord";
 import { restFocus } from "../../internal/dom/restFocus";
@@ -171,7 +171,7 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
           <SmallPrimaryButton
             type="submit"
             disabled={!ready()}
-            aria-busy={(busy() && from() === "fields") || undefined}
+            aria-busy={attrValue((busy() && from() === "fields") || undefined)}
           >
             <BusyWord word="Save" busy={busy() && from() === "fields"} />
           </SmallPrimaryButton>
@@ -187,7 +187,7 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
               <TextBody>{`${formatCents(offer().cents)} as of ${offer().asOf}`}</TextBody>
               <SmallOutlinedButton
                 disabled={busy() || offer().blocked !== undefined}
-                aria-busy={(busy() && from() === "offer") || undefined}
+                aria-busy={attrValue((busy() && from() === "offer") || undefined)}
                 onClick={() => void send("offer", { cents: offer().cents, day: offer().day })}
               >
                 <BusyWord word={`Use as ${props.label.toLowerCase()}`} busy={busy() && from() === "offer"} />

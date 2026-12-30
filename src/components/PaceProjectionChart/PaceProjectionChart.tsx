@@ -22,8 +22,8 @@
 // days, a deadline); the pure `projectionEnd` turns it into the dashed
 // segment's end, clipped to the window.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import { filter, find, flatMap, map } from "../../fn";
 import {
   Chart,
@@ -211,7 +211,7 @@ export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
   return (
     // The wrapper carries the accessible name: Chart's own `title` would also
     // print a visible heading, and the caller already has one.
-    <NarrowStack role="img" aria-label={summary()}>
+    <NarrowStack role="img" aria-label={attrValue(summary())}>
       <Chart
         width={WIDTH}
         height={HEIGHT}

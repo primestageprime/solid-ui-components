@@ -28,6 +28,7 @@
 // is the one they clicked to leave.
 // ============================================
 
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../Icon";
 import { createRow } from "../Layout/Row";
@@ -102,7 +103,7 @@ export const ScrubChartMinimizedBar = (
       <button
         type="button"
         class="sui-scrub-chart__corner-btn sui-scrub-chart__restore-btn"
-        aria-label={RESTORE_LABEL}
+        aria-label={attrValue(RESTORE_LABEL)}
         onClick={() => props.onRestore()}
       >
         <Icon name="plus" size="sm" />

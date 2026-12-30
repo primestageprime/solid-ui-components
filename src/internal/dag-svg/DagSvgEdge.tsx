@@ -1,3 +1,4 @@
+import { attrValue } from "../solid-compat";
 import type { JSX } from "@solidjs/web";
 
 export type DagSvgEdgeProps = {
@@ -31,7 +32,7 @@ export function DagSvgEdge(props: DagSvgEdgeProps): JSX.Element {
       marker-end={
         props.arrowMarkerId ? `url(#${props.arrowMarkerId})` : undefined
       }
-      data-kind={props.dataKind}
+      data-kind={attrValue(props.dataKind)}
       style={{ "pointer-events": "none" }}
     />
   );

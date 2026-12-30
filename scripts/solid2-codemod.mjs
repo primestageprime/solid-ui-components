@@ -44,6 +44,20 @@ export function transform(file, text) {
       else if (RENAMED[module]) replace(node.moduleSpecifier, `"${RENAMED[module]}"`);
       return;
     }
+    if (ts.isImportTypeNode(node) && node.qualifier?.getText(source).startsWith("JSX")) {
+      replace(node.argument, '"@solidjs/web"');
+      return;
+    }
+    if (ts.isCallExpression(node) && node.expression.getText(source) === "splitProps") {
+      for (const group of node.arguments.slice(1)) {
+        if (!ts.isArrayLiteralExpression(group)) continue;
+        for (const key of group.elements) {
+          if (ts.isStringLiteral(key) && LOWERCASE.has(key.text)) {
+            replace(key, `"${key.text.toLowerCase()}"`);
+          }
+        }
+      }
+    }
     if (ts.isStringLiteral(node) && RENAMED[node.text]) replace(node, `"${RENAMED[node.text]}"`);
     // createEffect(on(...)) -> effectOn(...)
     if (
@@ -65,7 +79,7 @@ export function transform(file, text) {
     if (
       ts.isCallExpression(node) &&
       node.expression.getText(source) === "createEffect" &&
-      node.arguments.length === 1
+      (node.arguments.length === 1 || !ts.isFunctionLike(node.arguments[1]))
     ) {
       replace(node.expression, "trackedEffect");
       add("compat", "trackedEffect", false);
@@ -75,6 +89,48 @@ export function transform(file, text) {
       if (call && ts.isCallExpression(call) && call.expression.getText(source) === "onCleanup") {
         edits.push([last.getStart(source), call.arguments[0].getStart(source), "return "]);
         edits.push([call.arguments[0].end, last.end, ";"]);
+      }
+    }
+    // Solid 2 writes boolean attributes differently; keep the 1.x strings.
+    if (
+      ts.isJsxAttribute(node) &&
+      /^(aria-|data-|draggable$|spellcheck$|contenteditable$)/.test(node.name.getText(source)) &&
+      node.initializer &&
+      ts.isJsxExpression(node.initializer) &&
+      node.initializer.expression &&
+      !ts.isStringLiteralLike(node.initializer.expression) &&
+      !ts.isTemplateExpression(node.initializer.expression) &&
+      !ts.isNumericLiteral(node.initializer.expression) &&
+      !node.initializer.expression.getText(source).startsWith("attrValue(")
+    ) {
+      const value = node.initializer.expression;
+      edits.push([value.getStart(source), value.getStart(source), "attrValue("]);
+      edits.push([value.end, value.end, ")"]);
+      add("compat", "attrValue", false);
+    }
+    // createMemo's second argument is now its options, not the first value.
+    if (ts.isCallExpression(node) && node.expression.getText(source) === "createMemo") {
+      const [fn, second, third] = node.arguments;
+      const isOptions =
+        second && ts.isObjectLiteralExpression(second) &&
+        second.properties.some((p) => /^(equals|name|lazy|defer)$/.test(p.name?.getText(source) ?? ""));
+      if (second && (third || !isOptions)) {
+        const value = second.getText(source);
+        const param = fn.parameters?.[0];
+        if (param && !param.initializer && value !== "undefined") {
+          edits.push([param.end, param.end, ` = ${value}`]);
+        }
+        edits.push(third
+          ? [second.getStart(source), third.getStart(source), ""]
+          : [fn.end, second.end, ""]);
+      }
+    }
+    // reconcile(value, { key }) -> reconcile(value, key)
+    if (ts.isCallExpression(node) && node.expression.getText(source) === "reconcile") {
+      const options = node.arguments[1];
+      if (options && ts.isObjectLiteralExpression(options)) {
+        const key = options.properties.find((p) => p.name?.getText(source) === "key");
+        if (key) replace(options, key.initializer.getText(source));
       }
     }
     // Solid 2 types only the HTML attribute spelling.
@@ -129,7 +185,7 @@ export function transform(file, text) {
           ts.isCallExpression(call) &&
           call.expression === node &&
           (name === "createEffect"
-            ? call.arguments.length === 1
+            ? call.arguments.length === 1 || !ts.isFunctionLike(call.arguments[1])
             : ts.isExpressionStatement(call.parent) && isTrailingInEffect(call.parent));
         if (!rewritten) used = true;
       }

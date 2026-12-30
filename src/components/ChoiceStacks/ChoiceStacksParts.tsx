@@ -8,6 +8,7 @@
 // room that a stack expands in. `data-choice-card` names each card for
 // expand.ts. Private to ChoiceStacks, so the package does not export them.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "../../internal/style/rowDelete.css";
@@ -78,7 +79,7 @@ export const ChoiceCardFrame: Component<{
   id: string;
   children: JSX.Element;
 }> = (props) => (
-  <div class="sui-choice-stacks__card" data-choice-card={props.id}>
+  <div class="sui-choice-stacks__card" data-choice-card={attrValue(props.id)}>
     {props.children}
   </div>
 );
@@ -93,8 +94,8 @@ export const ChoiceStackFrame: Component<{
   <button
     type="button"
     class="sui-choice-stacks__card sui-choice-stacks__stack"
-    data-choice-card={props.id}
-    aria-label={props.label}
+    data-choice-card={attrValue(props.id)}
+    aria-label={attrValue(props.label)}
     onClick={() => props.onOpen()}
   >
     {props.children}
@@ -116,7 +117,7 @@ export const ChoiceCardHead: Component<{
       <Show when={props.count}>
         <span
           class="sui-choice-stacks__count"
-          data-some={props.hasSome ? "" : undefined}
+          data-some={attrValue(props.hasSome ? "" : undefined)}
         >
           {props.count}
         </span>

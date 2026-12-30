@@ -6,9 +6,9 @@
 // Owns CSS (NavLink.css), no component imports.
 // Anchor link with active state, color variants, badge.
 // ============================================
+import { attrValue, splitProps } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
 import "./NavLink.css";
 
 export type NavLinkColor = "accent" | "warning" | "danger" | "success";
@@ -34,7 +34,7 @@ export const NavLink: Component<NavLinkProps> = (props) => {
     "disabled",
     "href",
     "onClick",
-    "tabIndex",
+    "tabindex",
     "class",
     "children",
   ]);
@@ -53,7 +53,7 @@ export const NavLink: Component<NavLinkProps> = (props) => {
       class={classes()}
       {...others}
       href={local.disabled ? undefined : local.href}
-      aria-disabled={local.disabled ? "true" : undefined}
+      aria-disabled={attrValue(local.disabled ? "true" : undefined)}
       tabindex={local.disabled ? 0 : local.tabIndex}
       onClick={local.disabled ? (e: MouseEvent) => e.preventDefault() : local.onClick}
     >

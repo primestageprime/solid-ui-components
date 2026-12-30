@@ -32,8 +32,8 @@
 // `<text>`, which is why the delta row and the reference needle's name never
 // reach the seam.
 // ============================================
+import { attrValue, onMount } from "../../internal/solid-compat";
 import { For, createMemo, createSignal, onCleanup, Show } from "solid-js";
-import { onMount } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import {
   type Band,
@@ -255,18 +255,18 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
     <div
       ref={host}
       class={`sui-rate-gauge sui-rate-gauge--${tone()}`}
-      data-callouts={geometry().calloutMode}
-      data-settling={props.settling ? "" : undefined}
+      data-callouts={attrValue(geometry().calloutMode)}
+      data-settling={attrValue(props.settling ? "" : undefined)}
       role="meter"
-      aria-label={props.ariaLabel}
-      aria-valuemin={props.domain[0]}
-      aria-valuemax={props.domain[1]}
-      aria-valuenow={geometry().drawnValue}
-      aria-valuetext={props.valueText(geometry())}
+      aria-label={attrValue(props.ariaLabel)}
+      aria-valuemin={attrValue(props.domain[0])}
+      aria-valuemax={attrValue(props.domain[1])}
+      aria-valuenow={attrValue(geometry().drawnValue)}
+      aria-valuetext={attrValue(props.valueText(geometry()))}
     >
       <svg
         class="sui-rate-gauge__canvas"
-        data-ring={geometry().ring}
+        data-ring={attrValue(geometry().ring)}
         viewBox={geometry().viewBox}
         aria-hidden="true"
       >

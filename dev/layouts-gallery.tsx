@@ -1,8 +1,8 @@
 // /layouts — a gallery of saved default layouts. Left panel shows each layout
 // as a live, scaled-down thumbnail; clicking one opens it in the main stage.
 // Reached via hash route #/layouts (and #/layouts/{id}).
+import { attrValue, onMount } from "../src/internal/solid-compat";
 import { type Component, For, createSignal, onCleanup } from "solid-js";
-import { onMount } from "../src/internal/solid-compat";
 import { Dynamic } from "@solidjs/web";
 import { layouts } from "./layouts/registry";
 import "./layouts-gallery.css";
@@ -67,7 +67,7 @@ export const LayoutsGallery: Component = () => {
           <button
             type="button"
             class="layouts-gallery__toggle"
-            aria-expanded={!collapsed()}
+            aria-expanded={attrValue(!collapsed())}
             aria-label="Collapse sidebar"
             onClick={toggleCollapsed}
           >
@@ -98,7 +98,7 @@ export const LayoutsGallery: Component = () => {
         <button
           type="button"
           class="layouts-gallery__expand"
-          aria-expanded={!collapsed()}
+          aria-expanded={attrValue(!collapsed())}
           aria-label="Expand sidebar"
           onClick={toggleCollapsed}
         >

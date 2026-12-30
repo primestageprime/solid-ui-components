@@ -26,6 +26,7 @@
 // Not role="treegrid" — nothing here provides its arrow-key contract (the
 // same reasoning as NestedList's list-not-tree note in COMPONENTS.md).
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Accessor, Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { liveById } from "../../internal/liveById";
@@ -235,11 +236,11 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
         : undefined;
     const checkbox = (
       <SmallCheckbox
-        aria-label={label()}
+        aria-label={attrValue(label())}
         checked={state() === "checked"}
         indeterminate={state() === "indeterminate"}
         disabled={allLocked(leaves(), locked())}
-        aria-description={reason()}
+        aria-description={attrValue(reason())}
         // A row click expands and collapses; a click on the box must not.
         onClick={(e) => e.stopPropagation()}
         onCheckedChange={(on) =>
@@ -272,7 +273,7 @@ export function TreeTable<T extends TableRow>(props: TreeTableProps<T>) {
         <ClusterRow>
           {flat.hasChildren ? (
             <DisclosureButton
-              aria-expanded={flat.expanded}
+              aria-expanded={attrValue(flat.expanded)}
               aria-label={`${flat.expanded ? "Collapse" : "Expand"} ${label()}`}
               onClick={(e) => {
                 // The row click toggles too; one click is one toggle.

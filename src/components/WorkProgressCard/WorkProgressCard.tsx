@@ -5,6 +5,7 @@
 // (status, estimate, actual) and never reasons about colors or proportions —
 // all styling comes from cardProgress.ts. It carries no visual/size overrides,
 // so per the curried-only convention it's re-exported directly (no factory).
+import { attrValue } from "../../internal/solid-compat";
 import { For, Show, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { corner } from "../../internal/style/corner";
@@ -50,7 +51,7 @@ export const WorkProgressCard: Component<WorkProgressCardProps> = (props) => {
   return (
     <Surface
       class="sui-wpc"
-      data-status={props.status}
+      data-status={attrValue(props.status)}
       direction="column"
       padding="none"
       radius="none"

@@ -60,7 +60,7 @@
 // move its peers instead of itself, and that decision cannot be made here
 // without this component knowing the row.
 // ============================================
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { type Component, Show, children, createSignal } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
 import {
@@ -263,13 +263,13 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
             : DialStack
       }
       ref={(el: HTMLElement) => (column = el)}
-      data-pass-through={props.onToggle ? "" : undefined}
+      data-pass-through={attrValue(props.onToggle ? "" : undefined)}
       data-reveal-host=""
-      data-change-mark={changeMarkOf(props.mark)}
-      aria-description={reshapedTipOf(props.mark)}
-      data-dial-removed={dial().removed ? "" : undefined}
-      data-group-column={groupColumnOf(props.onToggle, props.expanded)}
-      data-strip={props.strip}
+      data-change-mark={attrValue(changeMarkOf(props.mark))}
+      aria-description={attrValue(reshapedTipOf(props.mark))}
+      data-dial-removed={attrValue(dial().removed ? "" : undefined)}
+      data-group-column={attrValue(groupColumnOf(props.onToggle, props.expanded))}
+      data-strip={attrValue(props.strip)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onPointerLeave={sync}
@@ -306,7 +306,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
       </Show>
       <Dynamic
         component={nameRow()}
-        data-strip-name-row={props.fill === true ? "" : undefined}
+        data-strip-name-row={attrValue(props.fill === true ? "" : undefined)}
       >
         {/* A rename takes the name's place in the same row (`nameEditor`),
             so nothing under it moves. */}
@@ -351,7 +351,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           <StripCountRow
             data-takes-pointer=""
             data-strip-count=""
-            data-heads-change={headsChangeOf(props.mark)}
+            data-heads-change={attrValue(headsChangeOf(props.mark))}
           >
             {/* The badge sits in the field's box: it moves with the field
                 as more digits grow it to the left. */}
@@ -384,7 +384,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
           >
             <GlyphSlotGhostButton
               active={props.linked === true}
-              aria-pressed={props.linked === true}
+              aria-pressed={attrValue(props.linked === true)}
               aria-label={`${props.linked ? "Unlink" : "Link"} ${props.entity.label}`}
               title={props.linked ? "Unlink" : "Link"}
               onClick={() => onLink()()}

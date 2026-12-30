@@ -14,6 +14,7 @@
 // caller defines. A hover on a bar or a layer calls `onHover` with its key,
 // and with null on leave. The mark whose key is `hotKey` gets an accent edge.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import { rectCorner } from "../../internal/style/corner";
 import "./LaneChart.css";
@@ -87,7 +88,7 @@ const Bars: Component<{
 			// biome-ignore lint/a11y/noStaticElementInteractions: hover only mirrors the payments pane, which is the keyboard path; the mark is not a control.
 			<rect
 				class={`sui-lane-chart__bar sui-lane-chart__bar--${b.kind}${hotClass(b.key, props.hotKey, props.previewKeys)}${dimClass(b.key, props.previewKeys, props.hotKey)}`}
-				data-key={b.key}
+				data-key={attrValue(b.key)}
 				x={b.x}
 				y={laneY(props.row, b.bottom, b.height)}
 				width={b.width}
@@ -231,7 +232,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 											// biome-ignore lint/a11y/noStaticElementInteractions: hover only mirrors the payments pane, which is the keyboard path; the mark is not a control.
 											<rect
 												class={`sui-lane-chart__part sui-lane-chart__part--${p.kind}${hotClass(p.key, props.hotKey, props.previewKeys)}${dimClass(p.key, props.previewKeys, props.hotKey)}`}
-												data-key={p.key}
+												data-key={attrValue(p.key)}
 												x={s.x}
 												y={laneY(laneRow(i()), floorOf(s) + p.bottom, p.height)}
 												width={s.width}

@@ -8,6 +8,7 @@
 // both, bound to one private link, so a page can't pair a rule with another
 // rule's facts.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Accessor, type Component, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { DD, DRow, DT, DTable } from "../../components/DataList";
@@ -36,7 +37,7 @@ const Mark: Component<{ readonly met: boolean | null }> = (props) => {
 	const mark = () => MARK[verdictOf(props.met)];
 	return (
 		<TextBody tone={mark().tone}>
-			<Icon name={mark().icon} size="xs" aria-label={mark().label} />
+			<Icon name={mark().icon} size="xs" aria-label={attrValue(mark().label)} />
 		</TextBody>
 	);
 };

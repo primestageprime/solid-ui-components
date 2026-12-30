@@ -173,3 +173,29 @@ export function trackedEffect<T>(fn: (previous: T) => T, initial?: T): void {
     return typeof result === "function" ? (result as () => void) : undefined;
   });
 }
+
+/**
+ * The 1.x value of an `aria-*` or `data-*` attribute. Solid 2 writes `true` as
+ * an empty attribute and drops `false`, so `aria-pressed={false}` would vanish
+ * and `[data-on="true"]` would stop matching.
+ */
+export function attrValue<T>(value: T): Exclude<T, boolean> | "true" | "false" {
+  return (typeof value === "boolean" ? String(value) : value) as
+    | Exclude<T, boolean>
+    | "true"
+    | "false";
+}
+
+/** A `class` prop (string, array or toggle object) as one class string. */
+export function classText(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (typeof value === "number") return String(value);
+  if (Array.isArray(value)) return value.map(classText).filter(Boolean).join(" ");
+  if (value && typeof value === "object") {
+    return Object.entries(value)
+      .filter(([, on]) => on)
+      .map(([name]) => name)
+      .join(" ");
+  }
+  return "";
+}

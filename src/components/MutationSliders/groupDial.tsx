@@ -33,6 +33,7 @@
 // and it moves nothing; read as a target it would pull the members back
 // toward the mean on every tick.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { DisclosureButton } from "../Button";
@@ -110,7 +111,7 @@ export const GroupDial: Component<GroupDialProps> = (props) => {
 
   const chevron = (): JSX.Element => (
     <DisclosureButton
-      aria-expanded={props.open}
+      aria-expanded={attrValue(props.open)}
       aria-label={`${props.open ? "Collapse" : "Show each"} ${props.groupLabel}`}
       title={props.open ? "Collapse" : "Show each"}
       onClick={() => props.onToggle()}

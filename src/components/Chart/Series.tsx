@@ -2,7 +2,7 @@
 // lastReviewedBy: adlai.arnold
 // Series (LineSeries / etc.) — Structural (Depth 1). SVG chart slot; composes no library components.
 // Tags: shows:chart, shows:bar, shows:mark, does:view, data:series, data:time-series, role:slot
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { type Component, createMemo, createUniqueId, For, onCleanup, Show } from "solid-js";
 import { filter, map, sum } from "../../fn";
 import { useChart } from "./context";
@@ -275,7 +275,7 @@ export function PointSeries<T>(props: PointSeriesProps<T>) {
               fill={fill(d)}
               stroke={stroke(d)}
               stroke-width={props.strokeWidth}
-              data-emphasized={isEmphasized() ? "true" : undefined}
+              data-emphasized={attrValue(isEmphasized() ? "true" : undefined)}
             >
               {/* In the circle's own template, never behind a Show: Solid
 							    compiles a <title> that starts its own template as an

@@ -7,6 +7,7 @@
 //
 // Claude writes, with db_write on the page's artifact:
 //   set answers/<key>-said  { value: JSON.stringify(Said[]) }
+import { attrValue } from "../../../src/internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import { createKept } from "./kept";
 
@@ -24,7 +25,7 @@ export const BeingBuilt: Component<{ said: readonly Said[] }> = (p) => (
       <b>{`Answered, being built (${p.said.length})`}</b>
       <ul>
         <For each={p.said}>{(s) => (
-          <li><span class="nd-muted">{s.ask}</span> {s.answer} <span class="nd-by" data-by={s.by}>{`${s.by}, ${s.at}`}</span></li>
+          <li><span class="nd-muted">{s.ask}</span> {s.answer} <span class="nd-by" data-by={attrValue(s.by)}>{`${s.by}, ${s.at}`}</span></li>
         )}</For>
       </ul>
     </section>

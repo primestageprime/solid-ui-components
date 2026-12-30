@@ -11,7 +11,7 @@
 //
 // Internal: composed by StackedTimelineChart, not exported from the barrel.
 import { For, type Component, createMemo, createSignal, onCleanup } from "solid-js";
-import { onMount } from "../../internal/solid-compat";
+import { attrValue, onMount } from "../../internal/solid-compat";
 import { rectCorner } from "../../internal/style/corner";
 import { filter, findIndex, join, map } from "../../fn";
 
@@ -278,7 +278,7 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 					// biome-ignore lint/a11y/noStaticElementInteractions: role="button" + tabindex are set whenever a handler is wired (selectable or draggable); without handlers the flag is an inert mark and the listeners no-op.
 					<g
 						class={flagClass(flag().id)}
-						data-mutation-id={flag().id}
+						data-mutation-id={attrValue(flag().id)}
 						role={interactive() ? "button" : undefined}
 						tabindex={interactive() ? 0 : undefined}
 						aria-label={`Mutation ${flag().number}${

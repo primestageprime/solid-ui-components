@@ -8,9 +8,9 @@
 //   <DayOfMonthPicker value={9} onChange={(d) => ...} />
 // Factory: createDayOfMonthPicker() for curried variants.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { Grid } from "../Layout/Grid";
 import "./DayOfMonthPicker.css";
 
@@ -75,8 +75,8 @@ export const DayOfMonthPicker: Component<DayOfMonthPickerProps> = (props) => {
             <button
               type="button"
               role="gridcell"
-              aria-selected={selected()}
-              aria-label={String(day)}
+              aria-selected={attrValue(selected())}
+              aria-label={attrValue(String(day))}
               class={
                 selected()
                   ? "sui-dom-picker__cell sui-dom-picker__cell--selected"
@@ -94,7 +94,7 @@ export const DayOfMonthPicker: Component<DayOfMonthPickerProps> = (props) => {
         <button
           type="button"
           role="gridcell"
-          aria-selected={local.value === "last"}
+          aria-selected={attrValue(local.value === "last")}
           aria-label="Last of month"
           class={
             local.value === "last"

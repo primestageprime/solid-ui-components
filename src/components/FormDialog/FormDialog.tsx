@@ -109,7 +109,6 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
   /** The fields that are asked now. */
   const asked = createMemo(
     () => filter((key: string) => props.fields[key].when?.(answersIn(raw())) ?? true, keys),
-    [] as string[],
     { equals: (a, b) => a.join() === b.join() },
   );
   const wrong = () => find((key: string) => problem(key) !== undefined, asked());

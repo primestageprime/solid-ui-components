@@ -8,6 +8,7 @@
 // content such as a table. The title is a real heading, and it names the group,
 // so a screen reader says which section a field is in.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "../../internal/style/settingTouch.css";
@@ -41,8 +42,8 @@ export const SettingsSection: Component<SettingsSectionProps> = (props) => {
   return (
     <SettingsStack
       role="group"
-      aria-labelledby={titleId}
-      aria-describedby={props.note ? noteId : undefined}
+      aria-labelledby={attrValue(titleId)}
+      aria-describedby={attrValue(props.note ? noteId : undefined)}
       data-settings-section=""
     >
       <TightStack>

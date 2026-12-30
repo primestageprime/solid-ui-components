@@ -23,6 +23,7 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Accessor, type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
@@ -112,7 +113,7 @@ const Name: Component<{ row: AssemblyRow }> = (props) => (
         {(press) => (
           <NameButton
             active={props.row.selected === true}
-            aria-pressed={props.row.selected === true}
+            aria-pressed={attrValue(props.row.selected === true)}
             onClick={(e: MouseEvent) => {
               e.stopPropagation();
               press()();
@@ -147,7 +148,7 @@ const Actions: Component<{ actions: AssemblyActions }> = (props) => (
       {(pin) => (
         <SmallButton
           tone={pin().pinned ? "accent" : undefined}
-          aria-pressed={pin().pinned}
+          aria-pressed={attrValue(pin().pinned)}
           title={pin().label}
           disabled={pin().disabled}
           onClick={pin().onClick}

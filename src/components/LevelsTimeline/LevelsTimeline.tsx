@@ -48,7 +48,7 @@
 // is a level or a count OF; naming that is the consumer's job, through
 // `Level.label`, `formatValue` and whatever it puts around the chart.
 // ============================================
-import { trackedEffect, effectOn, mergeProps, onMount } from "../../internal/solid-compat";
+import { trackedEffect, effectOn, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import {
   For,
   Show,
@@ -963,9 +963,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     <div
       ref={host}
       class="sui-levels-timeline"
-      data-flag-shape={props.formatFlag === undefined ? undefined : "pill"}
-      data-selected-mutation={props.selectedMutationId}
-      data-dragging-mutation={draggingId()}
+      data-flag-shape={attrValue(props.formatFlag === undefined ? undefined : "pill")}
+      data-selected-mutation={attrValue(props.selectedMutationId)}
+      data-dragging-mutation={attrValue(draggingId())}
     >
       {/* The graphic's NAME is an aria-label, not a <title>: a browser paints
           a <title> as a NATIVE tooltip on every hover. The announcement lives
@@ -980,7 +980,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
         // The viewBox is the box's own size. A resize of less than a pixel is not
         // observed, and it must not shrink the drawing.
         preserveAspectRatio={box() === undefined ? undefined : "none"}
-        aria-label={SVG_TITLE}
+        aria-label={attrValue(SVG_TITLE)}
       >
         <desc>{description()}</desc>
         {/* One opacity gradient per OPEN-ended flow — nothing else needs one
@@ -1070,7 +1070,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                       "sui-levels-timeline__tick-label--highlight":
                         props.highlightXAxis === true,
                     }]}
-                    data-highlight={props.highlightXAxis ? "" : undefined}
+                    data-highlight={attrValue(props.highlightXAxis ? "" : undefined)}
                     x={tick().labelX}
                     y={tick().labelY}
                     text-anchor={tick().labelAnchor}
@@ -1163,7 +1163,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
 
           <For keyed={false} each={geometry().rails}>
             {(rail) => (
-              <g class={railClass(rail().id)} style={inkOf(rail().id)} data-level={rail().id}>
+              <g class={railClass(rail().id)} style={inkOf(rail().id)} data-level={attrValue(rail().id)}>
                 <For keyed={false} each={rail().runs}>
                   {(run) => <path class={RAIL_CLASS} d={run().path} />}
                 </For>
@@ -1294,9 +1294,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
               class={flagClass(flag(), "flag")}
               role={focusable() ? "button" : undefined}
               tabindex={focusable() ? 0 : undefined}
-              aria-label={focusable() ? flagLabel(flag()) : undefined}
-              data-selected={isSelected(flag()) ? "true" : undefined}
-              data-mutation-id={flag().id}
+              aria-label={attrValue(focusable() ? flagLabel(flag()) : undefined)}
+              data-selected={attrValue(isSelected(flag()) ? "true" : undefined)}
+              data-mutation-id={attrValue(flag().id)}
               onClick={focusable() ? () => onFlagClick(flag()) : undefined}
               onKeyDown={
                 focusable()

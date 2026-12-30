@@ -16,6 +16,7 @@
 // CompactSurface, LooseFillCardGrid, WrapRow, IconOnlyButton, Icon, SmallButton,
 // SmallOutlinedButton, MutedEmptyState, Layout variants and Text variants.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import { findIndex } from "../../fn";
 import { SmStatusBadge } from "../Badge";
@@ -128,10 +129,10 @@ const SuggestionOptions: Component<{
 					<SmallButton
 						casing="normal"
 						active={o.key === props.s.picked}
-						aria-pressed={o.key === props.s.picked}
+						aria-pressed={attrValue(o.key === props.s.picked)}
 						onPointerEnter={() => props.onChip?.(i())}
 						onPointerLeave={() => props.onChip?.(props.pickedIndex)}
-						data-option-index={i()}
+						data-option-index={attrValue(i())}
 						onClick={() => props.onPick?.(props.s.key, o.key)}
 					>
 						{o.label} <MonoMeta>{o.amount}</MonoMeta>
@@ -233,7 +234,7 @@ const ConfigCard: Component<{
 				<TextTitle>{props.cfg.name}</TextTitle>
 				<ClusterRow>
 					<IconOnlyButton
-						aria-label={props.cfg.editLabel}
+						aria-label={attrValue(props.cfg.editLabel)}
 						title={props.cfg.editLabel}
 						onClick={() => props.onEdit(props.cfg.key)}
 					>
@@ -241,7 +242,7 @@ const ConfigCard: Component<{
 					</IconOnlyButton>
 					<IconOnlyButton
 						class="sui-delete-mark"
-						aria-label={props.cfg.deleteLabel}
+						aria-label={attrValue(props.cfg.deleteLabel)}
 						title={props.cfg.deleteLabel}
 						onClick={() => props.onDelete(props.cfg.key)}
 					>

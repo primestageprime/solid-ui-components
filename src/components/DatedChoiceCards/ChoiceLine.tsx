@@ -8,6 +8,7 @@
 // stand on top of it, so a press on them, or between them, isn't a press on the
 // line. Private to DatedChoiceCards.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { corner } from "../../internal/style/corner";
 import { join } from "../../fn";
@@ -117,7 +118,7 @@ export const ChoiceLine: Component<ChoiceLineProps> = (props) => {
       class="sui-delete-row"
       data-pass-through
       active={isIn()}
-      draggable={props.choice.drag ? true : undefined}
+      draggable={attrValue(props.choice.drag ? true : undefined)}
       onDragStart={(e: DragEvent) => props.choice.drag?.onDragStart(e)}
       onDragEnd={(e: DragEvent) => props.choice.drag?.onDragEnd(e)}
     >
@@ -125,8 +126,8 @@ export const ChoiceLine: Component<ChoiceLineProps> = (props) => {
         when={hintOf(props.target)}
         fallback={
           <LineCover
-            aria-pressed={isIn()}
-            aria-label={pressWords()}
+            aria-pressed={attrValue(isIn())}
+            aria-label={attrValue(pressWords())}
             onClick={() => props.onPress()}
           />
         }
@@ -138,7 +139,7 @@ export const ChoiceLine: Component<ChoiceLineProps> = (props) => {
               <ClosedCover
                 {...trigger}
                 aria-disabled="true"
-                aria-label={props.words}
+                aria-label={attrValue(props.words)}
               />
             )}
           >

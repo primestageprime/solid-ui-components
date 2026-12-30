@@ -26,9 +26,9 @@
 // unsettled `onAction` / `action`) and SPENT: the key does nothing and
 // nothing shows. Inside a Modal the claim lives in the Modal's layer.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { Button, type ButtonProps } from "../Button/Button";
 import { Icon, type IconName } from "../Icon";
 import { useHotkey } from "../../hooks/hotkeys/useHotkey";
@@ -238,8 +238,8 @@ export const HotkeyButton: Component<HotkeyButtonProps> = (props) => {
       class={classes()}
       disabled={local.disabled}
       action={action}
-      aria-keyshortcuts={shortcuts()}
-      data-hotkey-flash={keys.flashing() ? "" : undefined}
+      aria-keyshortcuts={attrValue(shortcuts())}
+      data-hotkey-flash={attrValue(keys.flashing() ? "" : undefined)}
       onClick={onClick}
       ref={setRef}
     >

@@ -9,7 +9,7 @@
 // title left, a boxed count right, one hairline between rows, no +/- glyph (the header row
 // itself toggles) — and the selected item carries an accent bar that the group header shares.
 // The default variant (CollapsibleSection headers, padded items) is unchanged.
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { map, some, sum } from "../../fn";
@@ -115,8 +115,8 @@ export function GroupedSelector<T extends GroupedItem, G extends string>(
                         class="sui-grouped-selector__item"
                         role="option"
                         tabindex={-1}
-                        data-item-id={item.id}
-                        aria-selected={selectedId() === item.id}
+                        data-item-id={attrValue(item.id)}
+                        aria-selected={attrValue(selectedId() === item.id)}
                         onClick={() => select(item.id)}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {
@@ -151,13 +151,13 @@ export function GroupedSelector<T extends GroupedItem, G extends string>(
                 >
                   <section
                     class="sui-grouped-selector__group"
-                    data-group-id={group.id}
-                    data-holds-selection={holdsSelection() ? "true" : undefined}
+                    data-group-id={attrValue(group.id)}
+                    data-holds-selection={attrValue(holdsSelection() ? "true" : undefined)}
                   >
                     <button
                       type="button"
                       class="sui-grouped-selector__header"
-                      aria-expanded={!group.collapsed}
+                      aria-expanded={attrValue(!group.collapsed)}
                       onClick={() => toggle(group.id)}
                     >
                       <span class="sui-grouped-selector__title">{group.title}</span>

@@ -39,7 +39,7 @@
 // portaled popovers (`Tooltip`, `Combobox`: 1100), so a tooltip or a dialog
 // opened from inside a fullscreen chart still paints on top.
 // ============================================
-import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
+import { attrValue, trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { IconOnlyButton } from "../Button";
@@ -83,7 +83,7 @@ export interface FullscreenBoxProps
 
 const DefaultCorner = (ctx: FullscreenBoxCornerContext): JSX.Element => (
   <IconOnlyButton
-    aria-label={ctx.fullscreen ? "Exit full screen" : "Full screen"}
+    aria-label={attrValue(ctx.fullscreen ? "Exit full screen" : "Full screen")}
     onClick={ctx.toggle}
   >
     <Icon name={ctx.fullscreen ? "fullscreen-exit" : "fullscreen"} size="sm" />
@@ -128,7 +128,7 @@ const FullscreenBoxBase: Component<FullscreenBoxProps> = (rawProps) => {
       class={`sui-fullscreen-box${local.fill ? " sui-fullscreen-box--fill" : ""}${
         on() ? " sui-fullscreen-box--on" : ""
       }${local.class ? ` ${local.class}` : ""}`}
-      data-fullscreen={on() ? "true" : "false"}
+      data-fullscreen={attrValue(on() ? "true" : "false")}
       {...others}
     >
       {local.children}

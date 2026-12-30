@@ -30,7 +30,7 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
+import { effectOn, attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, flatMap, map } from "../../fn";
@@ -253,11 +253,11 @@ export const DatedChoiceCards = <SortId extends string = string>(
         </StartsStack>
         <Show when={its.card.fold.more + its.card.fold.fewer > 0}>
           <SmallQuietButton
-            aria-expanded={its.card.fold.fewer > 0}
+            aria-expanded={attrValue(its.card.fold.fewer > 0)}
             aria-label={
-              its.card.fold.fewer > 0
+              attrValue(its.card.fold.fewer > 0
                 ? `Show fewer of ${its.card.name}`
-                : `Show ${its.card.fold.more} more of ${its.card.name}`
+                : `Show ${its.card.fold.more} more of ${its.card.name}`)
             }
             onClick={(e: MouseEvent & { currentTarget: HTMLElement }) =>
               turn(its.card, e.currentTarget)

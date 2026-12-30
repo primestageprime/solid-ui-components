@@ -30,6 +30,7 @@
 // and SplitQueueList: a curried drop-in would add no value.
 // ============================================
 
+import { attrValue } from "../../internal/solid-compat";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { createDnDReorder } from "../../hooks/createDnDReorder";
@@ -103,7 +104,7 @@ export function SortableList<T>(props: SortableListProps<T>): JSX.Element {
         "sui-sortable-list--framed": props.rowChrome === "framed",
       }]}
       role="list"
-      aria-label={label()}
+      aria-label={attrValue(label())}
       style={{ "--sui-sortable-gap": `${props.gap ?? 8}px` }}
       onDragOver={dnd.containerHandlers.onDragOver}
       onDrop={dnd.containerHandlers.onDrop}
@@ -131,8 +132,8 @@ export function SortableList<T>(props: SortableListProps<T>): JSX.Element {
                 <Surface
                   class="sui-sortable-list__row sui-sortable-list__placeholder"
                   aria-label="Drop position"
-                  data-dnd-id={id()}
-                  draggable={handlers().draggable}
+                  data-dnd-id={attrValue(id())}
+                  draggable={attrValue(handlers().draggable)}
                   onDragEnd={handlers().onDragEnd}
                   padding="none"
                   radius="md"
@@ -158,8 +159,8 @@ export function SortableList<T>(props: SortableListProps<T>): JSX.Element {
                 class="sui-sortable-list__row"
                 role="listitem"
                 title="drag to reorder"
-                data-dnd-id={id()}
-                draggable={handlers().draggable}
+                data-dnd-id={attrValue(id())}
+                draggable={attrValue(handlers().draggable)}
                 onDragStart={handlers().onDragStart}
                 onDragEnd={handlers().onDragEnd}
                 padding="none"

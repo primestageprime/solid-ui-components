@@ -1,5 +1,6 @@
 // OutcomeCards showcase — a live row that works as the Compose page does, then
 // each state on its own. The fixed rows don't answer a press.
+import { attrValue } from "../../src/internal/solid-compat";
 import { type Component, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { toggleSelected } from "../../src/components/CashflowCompareCard";
@@ -58,7 +59,7 @@ const State: Component<{
 }> = (props) => (
   <>
     <MutedBody>{props.caption}</MutedBody>
-    <div class="outcome-cards-demo" data-room={props.room}>
+    <div class="outcome-cards-demo" data-room={attrValue(props.room)}>
       {props.children}
     </div>
   </>

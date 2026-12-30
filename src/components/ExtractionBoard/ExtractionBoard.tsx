@@ -28,7 +28,7 @@
 // columns are equal-width via ProportionalItem (flex 1 1 0) and each CellBox
 // uses scrollWhenSmall={false} so a sliding card isn't clipped.
 // ============================================
-import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import {
   For,
   Show,
@@ -242,7 +242,7 @@ export const ExtractionBoard: Component<ExtractionBoardProps> = (rawProps) => {
   // fine-grained); only add/remove on a real status change.
   const [doing, setDoing] = createStore<DoingItem[]>([]);
   trackedEffect(() =>
-    setDoing(reconcile(doingFlat(), { key: "name", merge: true })),
+    setDoing(reconcile(doingFlat(), "name")),
   );
   const doingByCategory = createMemo(() => {
     const out: Record<string, DoingItem[]> = {};
@@ -349,12 +349,10 @@ export const ExtractionBoard: Component<ExtractionBoardProps> = (rawProps) => {
           // recreate ONLY on a transition (firing the slide/slurp).
           const done = createMemo<DoneItem | null>(
             () => doneByCategory()[cat],
-            null,
             { equals: sameCard },
           );
           const todoNext = createMemo<TodoItem | null>(
             () => todoByCategory()[cat].next,
-            null,
             { equals: sameCard },
           );
           const remaining = () => todoByCategory()[cat].remaining;
@@ -402,7 +400,7 @@ export const ExtractionBoard: Component<ExtractionBoardProps> = (rawProps) => {
                   iconById={iconById()}
                 />
               </CellBox>
-              <CenteredStack class="sui-xb__lozenge" data-flip-lozenge={cat}>
+              <CenteredStack class="sui-xb__lozenge" data-flip-lozenge={attrValue(cat)}>
                 <LozengeCell remaining={remaining()} />
               </CenteredStack>
             </StretchRow>

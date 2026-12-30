@@ -6,6 +6,7 @@
  * the same days. A year of months does not fit in 302px, so the lead keeps
  * every tick mark and drops the labels that would collide.
  */
+import { attrValue } from "../../../src/internal/solid-compat";
 import { type Component, For, createMemo } from "solid-js";
 import type {
   CashflowCell,
@@ -82,7 +83,7 @@ const LockedPair: Component<{
   const cells = createMemo(() => cellsTo(last()));
   const Upper = props.upper;
   return (
-    <div data-month-labels={props.id}>
+    <div data-month-labels={attrValue(props.id)}>
       <PhoneChartBox>
         <Upper
           cells={cells()}

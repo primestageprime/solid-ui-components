@@ -30,8 +30,7 @@ export function liveById<T, R>(
       // An item that has just left the list keeps its last value, for the
       // reads that run before it is taken off the page.
       const item = createMemo(
-        (last: T): T => byId().get(id) ?? last,
-        byId().get(id) as T,
+        (last: T = byId().get(id) as T): T => byId().get(id) ?? last,
       );
       return draw(item);
     }),

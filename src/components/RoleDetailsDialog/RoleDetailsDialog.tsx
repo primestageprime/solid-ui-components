@@ -20,7 +20,7 @@
 // edit, else the role, so a number field that reads its value at mount
 // already has it. Closing drops the edits.
 // ============================================
-import { effectOn, mergeProps } from "../../internal/solid-compat";
+import { effectOn, attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, createMemo, createSignal, Show } from "solid-js";
 import { find, map } from "../../fn";
 import { checkLock } from "../../hooks/createYAxisStrategy";
@@ -196,7 +196,7 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 				<ThemedInput
 					label={props.labels.name}
 					value={name()}
-					data-autofocus={autofocus("name")}
+					data-autofocus={attrValue(autofocus("name"))}
 					onInput={(event) => setNameEdit({ value: event.currentTarget.value })}
 				/>
 				<Select
@@ -217,14 +217,14 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 						name="role-min"
 						label={props.labels.min}
 						value={min}
-						data-autofocus={autofocus("min")}
+						data-autofocus={attrValue(autofocus("min"))}
 						onChange={(value) => setMinEdit({ value })}
 					/>
 					<CurrencyInput
 						name="role-max"
 						label={props.labels.max}
 						value={max}
-						data-autofocus={autofocus("max")}
+						data-autofocus={attrValue(autofocus("max"))}
 						onChange={(value) => setMaxEdit({ value })}
 					/>
 				</RangeAmountGroup>

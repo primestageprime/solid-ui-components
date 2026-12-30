@@ -12,6 +12,7 @@
 // thing in, or an outline when the chart does not draw it, so the name keeps
 // its place.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { ScenarioGlyph, SmStatusBadge } from "../Badge";
@@ -53,7 +54,7 @@ export interface ControlCardProps {
 }
 
 export const ControlCard: Component<ControlCardProps> = (props) => (
-  <ActionSlot data-control-card={props.id}>
+  <ActionSlot data-control-card={attrValue(props.id)}>
     <CompactSurface>
       <NarrowStack>
         <SpreadRow>

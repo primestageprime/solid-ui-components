@@ -2,6 +2,7 @@
 // lastReviewedBy: adlai.arnold
 // RingChart — Structural (Depth 1). SVG chart; composes no library components.
 // Tags: shows:gauge, shows:chart, shows:progress, does:view, data:grouped, data:scalar, role:inline
+import { attrValue } from "../../internal/solid-compat";
 import { For, Show } from "solid-js";
 import { map } from "../../fn";
 import "./RingChart.css";
@@ -43,7 +44,7 @@ export function RingChart(props: RingChartProps) {
     >
       <svg
         role="img"
-        aria-label={props.label}
+        aria-label={attrValue(props.label)}
         width={size()}
         height={size()}
         viewBox={`0 0 ${size()} ${size()}`}

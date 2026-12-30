@@ -74,9 +74,9 @@
 // table (geometry.test.ts).
 // ============================================
 import { Slider as KobalteSlider } from "@kobalte/core/slider";
+import { attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import { type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
   type DialGeometry,
@@ -408,9 +408,9 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
       step={drag()}
       disabled={removed()}
       readonly={props.readOnly}
-      data-removed={removed() ? "" : undefined}
-      data-readonly={props.readOnly ? "" : undefined}
-      data-off-range={dial().offRange ? "" : undefined}
+      data-removed={attrValue(removed() ? "" : undefined)}
+      data-readonly={attrValue(props.readOnly ? "" : undefined)}
+      data-off-range={attrValue(dial().offRange ? "" : undefined)}
       getValueLabel={() => props.valueText ?? String(dial().clampedValue ?? "")}
     >
       <Marks
@@ -427,23 +427,23 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
           height(),
         )}
       />
-      <KobalteSlider.Track class="sui-marked-slider__track" data-takes-pointer={props.readOnly ? undefined : ""}>
+      <KobalteSlider.Track class="sui-marked-slider__track" data-takes-pointer={attrValue(props.readOnly ? undefined : "")}>
         <Show when={!dial().removed}>
           <KobalteSlider.Thumb
             class="sui-marked-slider__thumb"
-            aria-label={props.label}
-            aria-readonly={props.readOnly ? "true" : undefined}
+            aria-label={attrValue(props.label)}
+            aria-readonly={attrValue(props.readOnly ? "true" : undefined)}
             // What a reader can REACH from here is what the thumb announces:
             // the range while inside it, the domain while outside (reachOf).
             // Kobalte would otherwise read out the whole domain every time.
-            aria-valuemin={reach()[0]}
-            aria-valuemax={reach()[1]}
+            aria-valuemin={attrValue(reach()[0])}
+            aria-valuemax={attrValue(reach()[1])}
             // The figure, on hover (the mockup's tooltip on the value arrow).
             title={props.valueText}
             // Kobalte's own `aria-valuetext` comes from its internal number
             // formatter, NOT from `getValueLabel` — that only feeds its
             // ValueLabel, which this slider does not draw.
-            aria-valuetext={props.valueText}
+            aria-valuetext={attrValue(props.valueText)}
           >
             <KobalteSlider.Input />
           </KobalteSlider.Thumb>

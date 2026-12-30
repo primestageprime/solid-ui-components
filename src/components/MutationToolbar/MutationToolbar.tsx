@@ -29,7 +29,7 @@
 // being removed is the thing under the pointer, and the corner gets that much
 // quieter. Reset shrinks to an icon for the same reason — one destructive
 // word per row was already one too many.
-import { effectOn, mergeProps } from "../../internal/solid-compat";
+import { effectOn, attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
@@ -176,7 +176,7 @@ const ChangeChips: Component<ChangeChipsProps> = (props) => {
       value={props.selected ?? ""}
       onValueChange={props.onSelect}
       onRemove={props.onRemove}
-      aria-label={props.label}
+      aria-label={attrValue(props.label)}
     />
   );
 
@@ -248,7 +248,7 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
   const resetText = () => props.resetLabel ?? labels().reset;
   const noteShows = () => props.changes.length === 0 && Boolean(props.emptyNote);
   return (
-    <ChartTitleRow data-note-row={noteShows() ? "" : undefined}>
+    <ChartTitleRow data-note-row={attrValue(noteShows() ? "" : undefined)}>
       <TextTitle>{props.title}</TextTitle>
       <Show when={props.changes.length > 0} fallback={<Show when={props.emptyNote}><NoteText data-row-note="">{props.emptyNote}</NoteText></Show>}>
         <ChangeChips
@@ -296,7 +296,7 @@ export const MutationToolbar: Component<MutationToolbarProps> = (props) => {
           {(reset) => (
             <Tooltip content={resetText()} triggerAs="span">
               <IconOnlyButton
-                aria-label={resetText()}
+                aria-label={attrValue(resetText())}
                 disabled={props.resetDisabled ?? false}
                 onClick={() => reset()()}
               >

@@ -3,9 +3,9 @@
 // A payroll row's name column: the name (rename, or toggle a group), its badge
 // and, on a one-line row, the ⋯ menu.
 // ============================================
+import { attrValue, onMount } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
-import { onMount } from "../../internal/solid-compat";
 import { SmStatusBadge } from "../Badge";
 import {
   RoundDisclosureButton,
@@ -109,8 +109,8 @@ export const LineName: Component<NameProps> = (p) => (
   >
     <GroupNameColumn data-group-name="">
       <SmallGhostButton
-        aria-expanded={p.expanded ?? false}
-        aria-label={openLabel(p)}
+        aria-expanded={attrValue(p.expanded ?? false)}
+        aria-label={attrValue(openLabel(p))}
         onClick={() => p.onToggle?.()}
       >
         <Icon name={p.expanded ? "chevron-down" : "chevron-right"} size="xs" />
@@ -157,11 +157,11 @@ export const StackedName: Component<NameProps> = (p) => {
   return (
   <StackedNameColumn
     ref={(el: HTMLElement) => (column = el)}
-    data-group-name={p.group ? "" : undefined}
+    data-group-name={attrValue(p.group ? "" : undefined)}
     style={nameStyleOf(p.struck, grip())}
   >
     <Show when={p.onToggle !== undefined}>
-      <RoundDisclosureButton aria-expanded={p.expanded ?? false} aria-label={openLabel(p)} onClick={() => p.onToggle?.()}>
+      <RoundDisclosureButton aria-expanded={attrValue(p.expanded ?? false)} aria-label={attrValue(openLabel(p))} onClick={() => p.onToggle?.()}>
         <Icon name="chevron-right" variant="solid" size="sm" />
       </RoundDisclosureButton>
     </Show>

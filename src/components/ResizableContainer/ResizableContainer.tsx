@@ -6,7 +6,7 @@
 // Owns CSS (ResizableContainer.css), no component imports.
 // Container with draggable edge handles for manual resize.
 // ============================================
-import { trackedEffect, onMount } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, onMount } from "../../internal/solid-compat";
 import { type Accessor, type Component, For, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { clamp } from "../../internal/math/clamp";
@@ -196,12 +196,12 @@ export const ResizableContainer: Component<ResizableContainerProps> = (
               }`}
               role="separator"
               aria-orientation={
-                isHorizontal(direction) ? "vertical" : "horizontal"
+                attrValue(isHorizontal(direction) ? "vertical" : "horizontal")
               }
               aria-label={`Resize ${direction} edge`}
-              aria-valuenow={isHorizontal(direction) ? width() : height()}
-              aria-valuemin={isHorizontal(direction) ? minWidth() : minHeight()}
-              aria-valuemax={isHorizontal(direction) ? maxWidth() : maxHeight()}
+              aria-valuenow={attrValue(isHorizontal(direction) ? width() : height())}
+              aria-valuemin={attrValue(isHorizontal(direction) ? minWidth() : minHeight())}
+              aria-valuemax={attrValue(isHorizontal(direction) ? maxWidth() : maxHeight())}
               tabindex={0}
               onMouseDown={(e) => startResize(e, direction)}
               onKeyDown={(e) => onHandleKeyDown(e, direction)}

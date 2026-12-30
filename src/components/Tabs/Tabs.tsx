@@ -25,7 +25,7 @@
 // Vertical strips keep their old single-element shape (the root IS the
 // tablist) and never fold.
 // ============================================
-import { effectOn, trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
+import { attrValue, effectOn, trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
 import { type Component, For, Show, createSignal, onCleanup } from "solid-js";
 import { type JSX, isServer } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
@@ -122,7 +122,7 @@ const TabButton = (props: {
     type="button"
     class={`sui-tab ${props.active ? "sui-tab--active" : ""} ${props.tab.muted && !props.active ? "sui-tab--muted" : ""} ${props.tab.status ? `sui-tab--${props.tab.status}` : ""}`}
     role="tab"
-    aria-selected={props.active}
+    aria-selected={attrValue(props.active)}
     onClick={() => props.onSelect(props.tab.id)}
   >
     <Show when={props.tab.icon}>
@@ -237,7 +237,7 @@ const FoldingStrip = (props: TabsProps & { class: string }) => {
 
   return (
     <div class={`${props.class} sui-tabs--folding`} ref={strip}>
-      <div class="sui-tabs__list" role="tablist" aria-label={props.label} ref={list}>
+      <div class="sui-tabs__list" role="tablist" aria-label={attrValue(props.label)} ref={list}>
         <For each={idsOf(shown())}>
           {(id) => (
             <TabButton
@@ -295,7 +295,7 @@ export const Tabs: Component<TabsProps> = (props) => {
     <Show
       when={!vertical()}
       fallback={
-        <div class={classes()} role="tablist" aria-label={props.label}>
+        <div class={classes()} role="tablist" aria-label={attrValue(props.label)}>
           {buttons()}
         </div>
       }

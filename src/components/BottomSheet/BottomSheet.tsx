@@ -17,6 +17,7 @@
 // body is a flex column that does not scroll, so one child fills it and
 // owns its scroll: two lists side by side, each scrolling on its own.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { type InitialFocus, focusOnOpen } from "../../hooks/initialFocus";
@@ -64,14 +65,14 @@ export const BottomSheet: Component<BottomSheetProps> = (props) => {
     // behind the sheet but only within the container — not the whole page.
     <div
       class={`sui-bottom-sheet-scrim${props.open ? " sui-bottom-sheet-scrim--visible" : ""}`}
-      aria-hidden={!props.open}
+      aria-hidden={attrValue(!props.open)}
       onClick={handleScrimClick}
     >
       <div
         class={sheetClass()}
         role="dialog"
         aria-modal="true"
-        aria-label={props.label ?? "Bottom sheet"}
+        aria-label={attrValue(props.label ?? "Bottom sheet")}
       >
         {/* Grabber — tap to dismiss */}
         <button

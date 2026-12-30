@@ -19,7 +19,7 @@
 // callback (`title` / `onChange`), nothing presentational to freeze. Same
 // data-only exemption as SortableList.
 // ============================================
-import { effectOn, onMount } from "../../internal/solid-compat";
+import { effectOn, attrValue, onMount } from "../../internal/solid-compat";
 import { type Component, Show, children, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./EditableTitle.css";
@@ -154,7 +154,7 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
         fallback={
           /* inline-grid + hidden ::after replica of the draft — the input is
              fitted to the text's true rendered width, not a ch estimate. */
-          <span class="sui-editable-title__editor" data-value={draft()}>
+          <span class="sui-editable-title__editor" data-value={attrValue(draft())}>
             <input
               {...noAutofillTextAttrs()}
               class="sui-editable-title__input"

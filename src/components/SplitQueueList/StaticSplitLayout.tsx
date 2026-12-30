@@ -9,9 +9,9 @@
  * scroll-pin, no keyboard/selection. It's a genuinely separate concern, so it's
  * its own component; SplitQueueList delegates here when `static` is set, before
  * the flight engine ever spins up. */
+import { attrValue, onMount } from "../../internal/solid-compat";
 import { For, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { onMount } from "../../internal/solid-compat";
 import { Surface } from "../Surface/Surface";
 import type { StaticSplitLayoutProps } from "./types";
 import "./SplitQueueList.css";
@@ -77,7 +77,7 @@ export function StaticSplitLayout<T>(
       {/* TOP — read-only list, capped to topCapRows then scrolls. */}
       <ul
         class="sui-sql__list sui-sql__list--top"
-        aria-label={props.label ?? "Resolved"}
+        aria-label={attrValue(props.label ?? "Resolved")}
         style={{
           "max-height": `${headerHeight() + topCapRows() * rowHeight()}px`,
         }}

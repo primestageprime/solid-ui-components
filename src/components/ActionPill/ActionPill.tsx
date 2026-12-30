@@ -16,6 +16,7 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { Icon } from "../Icon/Icon";
 import { ScenarioGlyph, type ScenarioGlyphProps } from "../Badge/ScenarioGlyph";
@@ -39,12 +40,12 @@ export interface ActionPillProps {
 
 export const ActionPill: Component<ActionPillProps> = (props) => (
   <span class={["sui-action-pill", { "sui-action-pill--active": props.active }]}>
-    <button type="button" class="sui-action-pill__press" aria-label={props.pressLabel} onClick={() => props.onPress()}>
+    <button type="button" class="sui-action-pill__press" aria-label={attrValue(props.pressLabel)} onClick={() => props.onPress()}>
       <Show when={props.color}>{(color) => <ScenarioGlyph filled shape="square" color={color()} />}</Show>
       <span class="sui-action-pill__text">{props.text}</span>
       <Show when={props.detail}>{(detail) => <span class="sui-action-pill__detail">{detail()}</span>}</Show>
     </button>
-    <button type="button" class="sui-action-pill__remove" aria-label={props.removeLabel} onClick={() => props.onRemove()}>
+    <button type="button" class="sui-action-pill__remove" aria-label={attrValue(props.removeLabel)} onClick={() => props.onRemove()}>
       <Icon name="close" size="xs" />
     </button>
   </span>

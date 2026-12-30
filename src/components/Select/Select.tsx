@@ -14,9 +14,9 @@ import {
   Select as KobalteSelect,
   type SelectRootProps as KobalteSelectRootProps,
 } from "@kobalte/core/select";
+import { attrValue, splitProps } from "../../internal/solid-compat";
 import { type Accessor, type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
 import { ICON_PATHS } from "../Icon/Icon";
 import { pipe, pluck, join } from "../../fn";
 import "./Select.css";
@@ -132,7 +132,7 @@ export const Select: Component<SelectProps> = (props) => {
       </Show>
       <KobalteSelect.Trigger
         class="sui-select__trigger"
-        aria-label={local.label}
+        aria-label={attrValue(local.label)}
       >
         <KobalteSelect.Value<SelectOption> class="sui-select__value">
           {(state) =>

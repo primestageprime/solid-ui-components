@@ -27,9 +27,9 @@
 //   colour. A struck (removed) row is dimmed and still restorable through its
 //   menu.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import type { PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
 import { type AmountProps, LineAmount, StackedAmount } from "./amounts";
@@ -149,11 +149,11 @@ export const PayRow: Component<PayRowProps> = (raw) => {
       <Box
         ref={(el: HTMLElement) => (row = el)}
         data-pay-row=""
-        data-layout={stacked ? "stacked" : undefined}
-        data-changed={state() === "changed" ? "" : undefined}
-        data-struck={state() === "struck" ? "" : undefined}
-        data-lifted={lifted() === null ? undefined : ""}
-        data-drop={props.drop && props.drop.state() !== "none" ? props.drop.state() : undefined}
+        data-layout={attrValue(stacked ? "stacked" : undefined)}
+        data-changed={attrValue(state() === "changed" ? "" : undefined)}
+        data-struck={attrValue(state() === "struck" ? "" : undefined)}
+        data-lifted={attrValue(lifted() === null ? undefined : "")}
+        data-drop={attrValue(props.drop && props.drop.state() !== "none" ? props.drop.state() : undefined)}
         {...(stacked ? props.drop?.target : {})}
         style={stacked ? stackedStyle() : frameStyleOf(state())}
         onClick={(e: MouseEvent & { currentTarget: HTMLElement }) => {

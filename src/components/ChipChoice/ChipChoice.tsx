@@ -8,6 +8,7 @@
 // number. For two to four short words use SegmentedInput. For a long list use
 // Picker. For choices in groups use GroupedChipPicker.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For } from "solid-js";
 import { filter } from "../../fn";
 import { SmallButton } from "../Button";
@@ -26,12 +27,12 @@ interface ChipsProps {
 }
 
 const Chips: Component<ChipsProps> = (props) => (
-  <WrapRow role="group" aria-label={props["aria-label"]}>
+  <WrapRow role="group" aria-label={attrValue(props["aria-label"])}>
     <For each={props.chips}>
       {(chip) => (
         <SmallButton
           tone={props.isPicked(chip.id) ? "accent" : undefined}
-          aria-pressed={props.isPicked(chip.id)}
+          aria-pressed={attrValue(props.isPicked(chip.id))}
           onClick={() => props.onPress(chip.id)}
         >
           {chip.label}
@@ -54,7 +55,7 @@ export const ChipChoice: Component<ChipChoiceProps> = (props) => (
     chips={props.options}
     isPicked={(id) => props.value === id}
     onPress={(id) => props.onChange(id)}
-    aria-label={props["aria-label"]}
+    aria-label={attrValue(props["aria-label"])}
   />
 );
 
@@ -77,6 +78,6 @@ export const ChipMultiChoice: Component<ChipMultiChoiceProps> = (props) => (
     chips={props.options}
     isPicked={(id) => props.values.includes(id)}
     onPress={(id) => props.onChange(toggledIds(props.values, id))}
-    aria-label={props["aria-label"]}
+    aria-label={attrValue(props["aria-label"])}
   />
 );

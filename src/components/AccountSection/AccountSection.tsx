@@ -17,7 +17,7 @@
 // under the button. A refused save keeps what was typed. A success shows no words
 // here: the caller says it in a notification.
 // ============================================
-import { effectOn, batch } from "../../internal/solid-compat";
+import { effectOn, attrValue, batch } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, createUniqueId } from "solid-js";
 import { map } from "../../fn";
 import { BusyWord } from "../../internal/BusyWord";
@@ -238,7 +238,7 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
             <SmallPrimaryButton
               type="submit"
               disabled={!ready()}
-              aria-busy={saving.running() || undefined}
+              aria-busy={attrValue(saving.running() || undefined)}
             >
               <BusyWord word={props.account === null ? "Add" : "Save"} busy={saving.running()} />
             </SmallPrimaryButton>
@@ -295,7 +295,7 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
                       </SmallOutlinedButton>
                       <SmallDangerButton
                         aria-label={`Delete ${account().name} now`}
-                        aria-busy={deletingNow() || undefined}
+                        aria-busy={attrValue(deletingNow() || undefined)}
                         disabled={busy()}
                         onClick={() => void run()}
                       >

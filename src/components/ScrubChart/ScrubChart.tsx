@@ -24,7 +24,7 @@
 // overlay so the chart serves as a minimap.
 // ============================================
 
-import { trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import {
   type Component,
   Show,
@@ -1116,7 +1116,7 @@ export const ScrubChart = <C extends Cell>(
               type="button"
               class="sui-scrub-chart__y-axis-hit"
               aria-label="Edit y-axis range"
-              aria-expanded={rangeEditorOpen()}
+              aria-expanded={attrValue(rangeEditorOpen())}
               style={axisHitStyle()}
               onClick={() => setRangeEditorOpen(!rangeEditorOpen())}
             />

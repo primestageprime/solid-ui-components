@@ -12,6 +12,7 @@
 // so a layout class (a flex item's, a table cell's) lands on the element in
 // the parent's flow.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import { Tooltip } from "../Tooltip/Tooltip";
@@ -45,7 +46,7 @@ export const IconLabel = (props: IconLabelProps): JSX.Element => {
 				}
 			>
 				{(name) => (
-					<span class="sui-icon-label__icon" role="img" aria-label={name()}>
+					<span class="sui-icon-label__icon" role="img" aria-label={attrValue(name())}>
 						{props.icon}
 					</span>
 				)}

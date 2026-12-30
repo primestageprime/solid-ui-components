@@ -4,6 +4,7 @@
 // The sample a Legend draws for a named mark: one small bar as the charts draw
 // it, or the rule of today. Plain SVG in a 22x14 box, one unit per pixel.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, createUniqueId, Match, Switch } from "solid-js";
 import { createHatchPattern } from "../SvgMarks/HatchPattern";
 
@@ -38,7 +39,7 @@ export const LegendMarkSwatch: Component<{
   const color = () => props.color ?? NEUTRAL;
   const paint = `url(#${id})`;
   return (
-    <svg class="sui-legend__sample" viewBox="0 0 22 14" data-mark={props.mark} aria-hidden="true">
+    <svg class="sui-legend__sample" viewBox="0 0 22 14" data-mark={attrValue(props.mark)} aria-hidden="true">
       <g transform="translate(1,1)">
         <Switch>
           <Match when={props.mark === "outline"}>

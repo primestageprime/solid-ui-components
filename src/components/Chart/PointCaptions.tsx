@@ -10,6 +10,7 @@
 // finds each label a free seat and drops what fits nowhere, for captions that
 // must not collide. A one-word verdict beside its own mark needs no ladder.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { For } from "solid-js";
 import type { Tone } from "../../types";
 import { useChart } from "./context";
@@ -52,8 +53,8 @@ export function PointCaptions<T>(props: PointCaptionsProps<T>) {
               y={above() ? py() - offset() : py() + offset()}
               text-anchor="middle"
               dominant-baseline={above() ? "auto" : "hanging"}
-              data-side={side(d)}
-              data-tone={tone(d)}
+              data-side={attrValue(side(d))}
+              data-tone={attrValue(tone(d))}
             >
               {props.text(d)}
             </text>

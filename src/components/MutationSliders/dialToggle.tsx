@@ -9,6 +9,7 @@
 // in a folder tab on the column's right side, the hinge of the roll-out. The
 // chevron points right when closed and left when open.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import { ColumnToggleButton, OpenColumnToggleButton } from "../Button";
@@ -26,7 +27,7 @@ export interface GroupToggleProps {
 export const GroupToggle: Component<GroupToggleProps> = (props) => (
   <Dynamic
     component={props.expanded ? OpenColumnToggleButton : ColumnToggleButton}
-    aria-expanded={props.expanded}
+    aria-expanded={attrValue(props.expanded)}
     aria-label={`${props.expanded ? "Roll up" : "Roll out"} ${props.label}`}
     title={props.expanded ? "Roll up" : "Roll out"}
     onClick={() => props.onToggle()}

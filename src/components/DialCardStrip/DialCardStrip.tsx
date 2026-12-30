@@ -48,7 +48,7 @@
 // `null`), and the consumer hands the dials and `scale` the domain for it —
 // MarkedSlider glides its drawing to the new domain.
 // ============================================
-import { trackedEffect, onMount } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, onMount } from "../../internal/solid-compat";
 import {
   For,
   type Accessor,
@@ -263,8 +263,8 @@ export function DialCardStrip<T extends { readonly id: string }>(
 		const Trigger: Component<ButtonDataProps> = (p) => (
 			<SideCountButton
 				{...p}
-				aria-label={label()}
-				data-strip-side={side}
+				aria-label={attrValue(label())}
+				data-strip-side={attrValue(side)}
 				onClick={(e: MouseEvent & { currentTarget: HTMLButtonElement; target: Element }) => {
 					if (typeof p.onClick === "function") p.onClick(e);
 					closeFromSide();
@@ -356,7 +356,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 						const content = untrack(() => props.card(card, view));
 						return (
 							<SlideReveal when={view.shown}>
-								<DialCardSlotBox data-strip-card={card().id}>
+								<DialCardSlotBox data-strip-card={attrValue(card().id)}>
 									{content}
 								</DialCardSlotBox>
 							</SlideReveal>

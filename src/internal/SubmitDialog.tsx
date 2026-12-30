@@ -16,6 +16,7 @@
 //
 // AFTER "DONE" the button stays busy until the caller closes the dialog or the
 // page loads again, so one thing is never sent twice.
+import { attrValue } from "./solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { SmallGhostButton } from "../components/Button";
@@ -124,7 +125,7 @@ export const SubmitDialog: Component<SubmitDialogProps> = (props) => {
           {props.foot}
           <EndSpacedClusterRow data-touch-room="">
             <SmallGhostButton
-              data-autofocus-fallback={props.decision ? "" : undefined}
+              data-autofocus-fallback={attrValue(props.decision ? "" : undefined)}
               disabled={props.submission.running()}
               onClick={close}
             >
@@ -136,8 +137,8 @@ export const SubmitDialog: Component<SubmitDialogProps> = (props) => {
               variant={props.held === undefined ? "primary" : undefined}
               type="submit"
               disabled={busy() || props.held !== undefined}
-              aria-busy={busy() || undefined}
-              aria-describedby={props.held === undefined ? undefined : props.reasonId}
+              aria-busy={attrValue(busy() || undefined)}
+              aria-describedby={attrValue(props.held === undefined ? undefined : props.reasonId)}
             >
               <BusyDots word={props.action} busy={busy()} />
             </Button>
@@ -145,7 +146,7 @@ export const SubmitDialog: Component<SubmitDialogProps> = (props) => {
         </DialogFootStack>
       }
     >
-      <TightStack onKeyDown={takeHeldEnter} data-page-margin={props.wide ? "" : undefined}>{props.children}</TightStack>
+      <TightStack onKeyDown={takeHeldEnter} data-page-margin={attrValue(props.wide ? "" : undefined)}>{props.children}</TightStack>
       <span class="sui-sr-only" aria-live="assertive">
         {/* Never an old reason. */}
         {aloud() === props.held ? aloud() : ""}

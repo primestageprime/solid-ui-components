@@ -27,7 +27,7 @@
 // rather than hidden. Per-series, so one chart can hold both.
 // ============================================
 
-import { effectOn, trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { effectOn, trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
 import { createUniqueId, type Component, For, Show, createMemo, createSignal } from "solid-js";
 import {
   ScrubChart,
@@ -490,7 +490,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
           "sui-cashflow-scrub-chart__outline",
           id,
         )}`}
-        data-tone={tone}
+        data-tone={attrValue(tone)}
         points={points}
       />
     );
@@ -516,8 +516,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                 // `getComputedStyle(el).stroke`, which a presentation
                 // attribute feeds like any rule, so the defaults below stay
                 // visible to it.
-                data-series-id={series.id}
-                data-tone={series.tone}
+                data-series-id={attrValue(series.id)}
+                data-tone={attrValue(series.tone)}
                 points={drawnPoints(seg, series.tone)}
                 // Defaults as PRESENTATION ATTRIBUTES rather than a rule in
                 // CashflowScrubChart.css — the same move already made for the
@@ -778,8 +778,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                   )}`}
                   // The colour effect reads this line's stroke back through this
                   // attribute, and gives it to the `lineLabel` caption.
-                  data-primary-line={PRIMARY_LABEL_ID}
-                  data-tone={props.lineTone}
+                  data-primary-line={attrValue(PRIMARY_LABEL_ID)}
+                  data-tone={attrValue(props.lineTone)}
                   points={drawnPoints(points, props.lineTone)}
                   // Presentation attributes, so `lineClass` wins on a plain single
                   // class whatever the stylesheet order — see the series line above.
@@ -976,7 +976,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                   }`}
                   // The colour effect reads this line's stroke back through
                   // this attribute, and gives it to the marker label.
-                  data-marker-index={m.index}
+                  data-marker-index={attrValue(m.index)}
                   x1={x}
                   x2={x}
                   y1={ctx.plotTop}

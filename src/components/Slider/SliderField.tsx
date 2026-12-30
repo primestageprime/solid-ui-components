@@ -50,6 +50,7 @@
 // this widget's OWN parts, not caller children, and an Atomic may not import
 // Layout components. Same disposition as Slider itself.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
 import "./Slider.css";
 import { noAutofillAttrs } from "../Inputs/noAutofill";
@@ -185,9 +186,9 @@ export const SliderField: Component<SliderFieldProps> = (props) => {
     // The group is a `<label>`, so a press anywhere on it focuses the input.
     <label
       class="sui-slider__field"
-      data-disabled={props.disabled === true ? "" : undefined}
-      data-tone={props.tone}
-      data-size={props.size}
+      data-disabled={attrValue(props.disabled === true ? "" : undefined)}
+      data-tone={attrValue(props.tone)}
+      data-size={attrValue(props.size)}
     >
       <Show when={props.prefix}>
         <span class="sui-slider__field-affix" aria-hidden="true">
@@ -207,7 +208,7 @@ export const SliderField: Component<SliderFieldProps> = (props) => {
           class="sui-slider__value sui-slider__value--editable"
           type="text"
           inputmode="decimal"
-          aria-label={props.label}
+          aria-label={attrValue(props.label)}
           disabled={props.disabled}
           value={text()}
           // A floor, not a measurement. The mirror above sets the width.

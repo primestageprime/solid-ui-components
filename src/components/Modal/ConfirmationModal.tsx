@@ -10,9 +10,9 @@
 // dialog also stays open: Escape and the overlay do nothing until it settles.
 // It draws no ×: Cancel says the same in a word.
 // ============================================
+import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { Modal } from "./Modal";
 import { Button } from "../Button/Button";
 import type { ColorVariant, CornerStyle } from "../../types";
@@ -143,7 +143,7 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
         size="sm"
         onClick={close}
         disabled={busy()}
-        data-autofocus-fallback={local.initialFocus === "cancel" ? "" : undefined}
+        data-autofocus-fallback={attrValue(local.initialFocus === "cancel" ? "" : undefined)}
       >
         {local.cancelLabel ?? "Cancel"}
       </Button>
@@ -191,7 +191,7 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
         </Show>
       }
     >
-      <div class="sui-confirmation-modal__body" data-page-margin={manyAnswers() ? "" : undefined}>
+      <div class="sui-confirmation-modal__body" data-page-margin={attrValue(manyAnswers() ? "" : undefined)}>
         <Show when={local.description}>
           <p class="sui-confirmation-modal__description">{local.description}</p>
         </Show>

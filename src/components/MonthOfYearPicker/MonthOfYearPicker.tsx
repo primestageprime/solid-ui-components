@@ -9,9 +9,9 @@
 //   <MonthOfYearPicker value={4} onChange={(m) => ...} />
 // Factory: createMonthOfYearPicker() for curried variants.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { Grid } from "../Layout/Grid";
 import "./MonthOfYearPicker.css";
 
@@ -65,8 +65,8 @@ export const MonthOfYearPicker: Component<MonthOfYearPickerProps> = (props) => {
             <button
               type="button"
               role="gridcell"
-              aria-selected={selected()}
-              aria-label={abbr}
+              aria-selected={attrValue(selected())}
+              aria-label={attrValue(abbr)}
               class={
                 selected()
                   ? "sui-moy-picker__cell sui-moy-picker__cell--selected"

@@ -7,6 +7,7 @@
 // an aria-label so a screen reader says the same words. Not exported from the
 // package: the three glyphs are the call sites.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Tooltip } from "../Tooltip";
@@ -35,7 +36,7 @@ export const GlyphFrame: Component<GlyphFrameProps> = (props) => (
       stroke-linecap="round"
       stroke-linejoin="round"
       role="img"
-      aria-label={props.label}
+      aria-label={attrValue(props.label)}
     >
       {props.children}
     </svg>

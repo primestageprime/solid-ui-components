@@ -9,8 +9,8 @@
 // absent. `mode` limits it to a start or an end.
 // Factory: createWindowStrip({ mode }).
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import { SmallButton } from "../Button/variants";
 import { DatePicker } from "../DatePicker";
 import { ChipCluster } from "../Layout/variants";
@@ -43,7 +43,7 @@ const Side: Component<{
 }> = (props) => (
   <Anchor value={props.date ?? props.empty}>
     <DatePicker
-      aria-label={props.label}
+      aria-label={attrValue(props.label)}
       value={props.date ?? ""}
       onChange={(iso) => props.onChange(iso === "" ? undefined : iso)}
     />

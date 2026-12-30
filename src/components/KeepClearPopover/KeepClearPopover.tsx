@@ -11,7 +11,7 @@
 //
 // It is fixed to the screen, so a scroll calls `onClose`. It takes no pointer.
 // ============================================
-import { trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { type KeepClearRect, type Placed, placePopover } from "./placement";
@@ -70,8 +70,8 @@ export const KeepClearPopover: Component<KeepClearPopoverProps> = (props) => {
       ref={card}
       role="tooltip"
       class="sui-keep-clear-popover"
-      data-placed={spot() === null ? undefined : ""}
-      data-outside={spot()?.outside ? "" : undefined}
+      data-placed={attrValue(spot() === null ? undefined : "")}
+      data-outside={attrValue(spot()?.outside ? "" : undefined)}
       style={at()}
     >
       {props.children}

@@ -217,7 +217,6 @@ export const ChoiceStacks = <SortId extends string = string>(
         groups(),
       );
     },
-    [],
     { equals: isSameOrder },
   );
   let before: {

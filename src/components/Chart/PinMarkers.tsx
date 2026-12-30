@@ -4,7 +4,7 @@
 // Tags: shows:mark, shows:icon, does:click, does:hover, data:events, role:slot
 // `renderPin` is an escape hatch when the descriptor cannot express what
 // the consumer needs (otherwise the slot renders one ShapeGlyph per pin).
-import { trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo, createUniqueId, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { clickableCursor } from "../../internal/style/clickable";
@@ -145,7 +145,7 @@ export function PinMarkers<TPin extends Pin = Pin>(
     <g
       class={[`sui-chart__pin-markers${merged.class ? ` ${merged.class}` : ""}`, { "sui-chart__pin-markers--inert": !interactive() }]}
       clip-path={clipPath()}
-      data-lane={merged.lane}
+      data-lane={attrValue(merged.lane)}
     >
       <For each={merged.data}>
         {(pin, i) => {
@@ -180,9 +180,9 @@ export function PinMarkers<TPin extends Pin = Pin>(
               class="sui-chart__pin-marker"
               role={merged.onClick ? "button" : undefined}
               tabindex={merged.onClick ? 0 : undefined}
-              data-id={pin.id}
-              data-selected={selected() ? "true" : undefined}
-              data-emphasized={isEmphasized() ? "true" : undefined}
+              data-id={attrValue(pin.id)}
+              data-selected={attrValue(selected() ? "true" : undefined)}
+              data-emphasized={attrValue(isEmphasized() ? "true" : undefined)}
               onPointerDown={(e) => merged.onClick?.(pin, e)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {

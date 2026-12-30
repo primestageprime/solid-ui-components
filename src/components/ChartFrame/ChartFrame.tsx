@@ -64,9 +64,9 @@
 // mode to pick, and the face is `auto`'s — "shrink to fit" — reporting
 // `onYAxisPress`. The caller still owns the marks (`createAxisWaterMarks`).
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { IconOnlyButton } from "../Button";
 import { ButtonGroup } from "../ButtonGroup";
 import { FillFullscreenBox, FullscreenBox } from "../FullscreenBox";
@@ -225,7 +225,7 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
     <ButtonGroup>
       <IconOnlyButton
         onClick={() => setFullscreen(!fullscreen())}
-        aria-label={fullscreenName()}
+        aria-label={attrValue(fullscreenName())}
         title={fullscreenName()}
       >
         <ButtonIcon name={fullscreen() ? "fullscreen-exit" : "fullscreen"} />
@@ -236,7 +236,7 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
       <Show when={props.yAxisStrategy === "auto-grow-only"}>
         <IconOnlyButton
           onClick={() => props.onYAxisPress?.()}
-          aria-label={AUTO_GROW.action}
+          aria-label={attrValue(AUTO_GROW.action)}
           title={AUTO_GROW.action}
         >
           <ButtonIcon name={AUTO_GROW.icon} />

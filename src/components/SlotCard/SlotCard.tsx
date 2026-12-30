@@ -20,6 +20,7 @@
 // `createSlotCard` is the SUI-internal factory. It is NOT exported — the ONLY
 // public surface is the curried templates at the bottom, so there is no escape
 // hatch for minting unlisted layouts.
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { For, Show, onCleanup } from "solid-js";
 import { InteractiveCard, CompactSurface } from "../Surface/variants";
@@ -319,11 +320,11 @@ function createSlotCard(config: SlotCardConfig) {
                           return (
                             <Show when={val() !== undefined}>
                               <Show when={sep()}>
-                                <span data-prio={specPrio(spec)} aria-hidden="true">
+                                <span data-prio={attrValue(specPrio(spec))} aria-hidden="true">
                                   <TextSublabel>·</TextSublabel>
                                 </span>
                               </Show>
-                              <span data-prio={specPrio(spec)} class={slot === "name" ? "sui-slot-card__name" : undefined}>
+                              <span data-prio={attrValue(specPrio(spec))} class={slot === "name" ? "sui-slot-card__name" : undefined}>
                                 {(SLOT_RENDERERS[slot] as (x: unknown) => JSX.Element)(val())}
                               </span>
                             </Show>

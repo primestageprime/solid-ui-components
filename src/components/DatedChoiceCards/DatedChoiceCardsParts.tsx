@@ -9,6 +9,7 @@
 // a button already. Private to DatedChoiceCards, so the
 // package does not export it.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { ChoiceMarkShape } from "./rules";
 import type { ChoiceEffect } from "./types";
@@ -32,7 +33,7 @@ const WAITING = "Working out…";
 /** A figure is as wide as the words that stood in for it, or wider, so the line
  *  breaks at the same place when the figure arrives. */
 export const EffectRoom: Component<{ effect: ChoiceEffect }> = (props) => (
-  <span class="sui-choice-effect" data-waiting={WAITING}>
+  <span class="sui-choice-effect" data-waiting={attrValue(WAITING)}>
     {props.effect.kind === "known" ? props.effect.text : WAITING}
   </span>
 );

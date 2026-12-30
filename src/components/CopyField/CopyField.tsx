@@ -12,7 +12,7 @@
 // The value is always monospace: each use is an exact string, and the reader
 // may have to tell an l from a 1.
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
+import { effectOn, attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import { SmallOutlinedButton } from "../Button";
 import { CodeLineInput } from "../Inputs/lineInputs";
@@ -86,9 +86,9 @@ export const CopyField: Component<CopyFieldProps> = (props) => {
             ref={(el: HTMLInputElement) => {
               input = el;
             }}
-            aria-label={props.label}
+            aria-label={attrValue(props.label)}
             readonly
-            spellcheck={false}
+            spellcheck={attrValue(false)}
             value={props.value}
             onFocus={(e) => e.currentTarget.select()}
             onClick={(e) => e.currentTarget.select()}

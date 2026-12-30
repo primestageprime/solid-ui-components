@@ -17,6 +17,7 @@
 // or the confirm, and returns focus to the button.
 // ============================================
 import { Popover as KobaltePopover } from "@kobalte/core/popover";
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, createSignal } from "solid-js";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { CountInput100 } from "../CurrencyInput";
@@ -68,11 +69,11 @@ export const PickCountPopover: Component<PickCountPopoverProps> = (props) => {
   };
   return (
     <KobaltePopover open={open()} onOpenChange={openChange} placement="bottom" gutter={4}>
-      <KobaltePopover.Trigger class="sui-pick-count__trigger" aria-label={props.label} title={props.title}>
+      <KobaltePopover.Trigger class="sui-pick-count__trigger" aria-label={attrValue(props.label)} title={props.title}>
         <Icon name={props.icon} size="sm" />
       </KobaltePopover.Trigger>
       <KobaltePopover.Portal>
-        <KobaltePopover.Content class="sui-pick-count__content" aria-label={props.label}>
+        <KobaltePopover.Content class="sui-pick-count__content" aria-label={attrValue(props.label)}>
           <IconClusterRow>
             <span>{props.words.lead}</span>
             <CountInput100

@@ -4,8 +4,8 @@
 // Tags: shows:timeline, shows:bar, does:view, data:schedule, role:slot
 // Lanes are inferred from data in first-encounter order when `lanes` is
 // omitted (otherwise the caller-supplied order wins, top-to-bottom).
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import { useChart } from "./context";
 import type { ClickHandler, HoverHandler, Id } from "./slot-types";
 
@@ -243,11 +243,11 @@ export function TimelineBar<T extends TimelineBarDatum = TimelineBarDatum>(
                       merged.onBarClick || merged.onBarHover
                     ),
                   }]}
-                  data-id={bar.id}
-                  data-state={bar.state}
-                  data-selected={isSelected() ? "true" : undefined}
-                  data-hovered={isHovered() ? "true" : undefined}
-                  data-highlighted={isHighlighted() ? "true" : undefined}
+                  data-id={attrValue(bar.id)}
+                  data-state={attrValue(bar.state)}
+                  data-selected={attrValue(isSelected() ? "true" : undefined)}
+                  data-hovered={attrValue(isHovered() ? "true" : undefined)}
+                  data-highlighted={attrValue(isHighlighted() ? "true" : undefined)}
                   x={Math.min(x1(), x2())}
                   y={yTop()}
                   width={Math.abs(x2() - x1())}

@@ -9,7 +9,7 @@
 // it is the top hotkey layer, so page keys do not fire behind it.
 //   <ShortcutHelp shortcuts={[{ keys: "d", label: "Delete" }, { keys: "Mod+s", label: "Save" }]} />
 // ============================================
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo, createSignal } from "solid-js";
 import { Portal } from "@solidjs/web";
 import {
@@ -89,7 +89,7 @@ export const ShortcutHelp: Component<ShortcutHelpProps> = (props) => {
         class="sui-shortcut-help__trigger"
         aria-label="Keyboard shortcuts"
         aria-haspopup="dialog"
-        aria-expanded={open()}
+        aria-expanded={attrValue(open())}
         onClick={() => setOpen(true)}
       >
         ?

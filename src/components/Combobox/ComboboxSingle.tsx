@@ -21,7 +21,7 @@
 // Combobox.tsx) covers all `sui-combobox__*` classes used here.
 // ============================================
 import { Combobox as KobalteCombobox } from "@kobalte/core/combobox";
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { type Accessor, createMemo, createSignal, Show } from "solid-js";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { ComboboxOption, SingleComboboxProps } from "./Combobox";
@@ -162,7 +162,7 @@ export const renderSingle = (
     >
       <KobalteCombobox.Control<ComboboxOption>
         class="sui-combobox__control"
-        aria-label={placeholder()}
+        aria-label={attrValue(placeholder())}
       >
         {(state) => (
           <>

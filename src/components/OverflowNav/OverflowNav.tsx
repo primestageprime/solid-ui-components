@@ -36,7 +36,7 @@
 //   any width-spilled items; the kebab is shown whenever either list
 //   is non-empty. Kebab rows keep `active`.
 // ============================================
-import { trackedEffect, onMount, mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, onMount, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, Show, createSignal } from "solid-js";
 import { type JSX, isServer } from "@solidjs/web";
 import { Row } from "../Layout/Row";
@@ -331,7 +331,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
       justify={props.justify}
       class={props.class}
       style={props.style}
-      data-close-on-hover={props.closeOnHover ? "" : undefined}
+      data-close-on-hover={attrValue(props.closeOnHover ? "" : undefined)}
     >
       <For each={visibleItems()}>
         {(item, i) => {
@@ -376,7 +376,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
             >
               <TightNoShrinkClusterRow
                 ref={setRef}
-                data-closable-item={item.id}
+                data-closable-item={attrValue(item.id)}
               >
                 {link()}
                 <Button
@@ -426,7 +426,7 @@ const GroupMenu: Component<{
     props.item.active === true ||
     some((c: OverflowNavItem) => c.active === true, props.item.children);
   return (
-    <TightNoShrinkClusterRow ref={props.ref} data-nav-group={props.item.id}>
+    <TightNoShrinkClusterRow ref={props.ref} data-nav-group={attrValue(props.item.id)}>
       <PopoverMenu
         trigger={props.item.label}
         triggerStyle="nav"

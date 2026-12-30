@@ -27,6 +27,7 @@
 // height tween and the corner, which it states through `axisTop`.
 // ============================================
 
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../Icon";
 import { Tooltip } from "../Tooltip";
@@ -84,7 +85,7 @@ export const ScrubChartExpandControl = (
       <button
         type="button"
         class="sui-scrub-chart__corner-btn sui-scrub-chart__expand-btn"
-        aria-label={actionLabel(props.expanded())}
+        aria-label={attrValue(actionLabel(props.expanded()))}
         onClick={() => props.onToggle(!props.expanded())}
       >
         <Icon name={stateGlyph(props.expanded())} size="sm" />

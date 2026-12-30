@@ -26,7 +26,7 @@
 // pre-formatted `when` string — no date library in SUI) and navigates via
 // onAction. See docs/superpowers/plans/2026-07-24-sui-notification-center.md
 // ============================================
-import { trackedEffect } from "../../internal/solid-compat";
+import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import { For, type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
 import { Icon } from "../Icon/Icon";
@@ -218,10 +218,10 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
         ref={triggerRef}
         type="button"
         class={triggerClass()}
-        aria-label={label()}
+        aria-label={attrValue(label())}
         aria-haspopup="true"
-        aria-expanded={isOpen()}
-        aria-busy={props.busy ? "true" : undefined}
+        aria-expanded={attrValue(isOpen())}
+        aria-busy={attrValue(props.busy ? "true" : undefined)}
         onClick={toggle}
       >
         {/* The glyph FILLS while open — a second, colour-independent signal
@@ -258,7 +258,7 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
           {/* A named <section> is implicitly a region landmark — same semantics
               as role="region", without the explicit ARIA role. This raw
               positioned wrapper is the overlay carve-out (Portal + fixed anchor). */}
-          <section ref={panelRef} style={panelStyle()} aria-label={label()}>
+          <section ref={panelRef} style={panelStyle()} aria-label={attrValue(label())}>
             <InboxPopoverSurface>
               {/* Inbox shell: pinned header, scrolling body, pinned footer —
                   the FillColumn + ScrollColumn + last-child idiom the tree

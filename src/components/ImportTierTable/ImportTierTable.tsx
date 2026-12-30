@@ -15,6 +15,7 @@
 // InlineText, ScoreBadgeList, PaymentsPopover, ClusterRow, TightStack and
 // Text variants.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { filter, flatMap, map } from "../../fn";
 import { DisclosureButton } from "../Button";
@@ -105,7 +106,7 @@ const TierHead: Component<{
 	<ClusterRow>
 		<Show when={props.tier.folds}>
 			<DisclosureButton
-				aria-expanded={props.open}
+				aria-expanded={attrValue(props.open)}
 				aria-label={`${props.open ? "Collapse" : "Expand"} ${props.tier.title}`}
 				onClick={() => props.onFold(props.tier.key)}
 			>

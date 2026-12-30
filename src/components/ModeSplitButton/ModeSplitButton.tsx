@@ -17,6 +17,7 @@
 // prop, so the trigger's content is a screen-reader-only span beside
 // PopoverMenu's own aria-hidden caret.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
 import { IconOnlyButton } from "../Button";
@@ -90,7 +91,7 @@ export function ModeSplitButton<M extends string>(
       <IconOnlyButton
         onClick={() => props.onPress?.()}
         disabled={info().disabled}
-        aria-label={info().action}
+        aria-label={attrValue(info().action)}
         title={info().action}
       >
         <ButtonIcon name={info().icon} />

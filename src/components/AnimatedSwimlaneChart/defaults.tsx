@@ -1,6 +1,7 @@
 // lastReviewedAt: 2026-05-28
 // lastReviewedBy: adlai.arnold
 // src/components/AnimatedSwimlaneChart/defaults.tsx
+import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import type {
   StatusFlowNode,
@@ -86,8 +87,8 @@ export const defaultRenderNode = (
 ): JSX.Element => (
   <div
     class="sui-asc__card"
-    data-status={ctx.effectiveStatus}
-    data-parent={ctx.isParent ? "" : undefined}
+    data-status={attrValue(ctx.effectiveStatus)}
+    data-parent={attrValue(ctx.isParent ? "" : undefined)}
   >
     <div class="sui-asc__card-header">
       <span class="sui-asc__card-claimed">{node.claimedBy}</span>

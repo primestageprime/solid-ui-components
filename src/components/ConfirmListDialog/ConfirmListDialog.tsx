@@ -10,6 +10,7 @@
 // buttons. The frame and the wait are `SubmitDialog`'s. For a question with no
 // list, use `ConfirmationModal`.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show, createUniqueId } from "solid-js";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
@@ -46,7 +47,7 @@ const Group: Component<ConfirmListGroup> = (props) => {
   return (
     <TightStack>
       <PrimaryEmphasisBody id={titleId}>{props.title}</PrimaryEmphasisBody>
-      <TightStack role="list" aria-labelledby={titleId}>
+      <TightStack role="list" aria-labelledby={attrValue(titleId)}>
         <For each={props.lines}>{(line) => <TextBody role="listitem">{line}</TextBody>}</For>
       </TightStack>
     </TightStack>

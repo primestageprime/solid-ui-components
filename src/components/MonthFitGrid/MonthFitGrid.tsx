@@ -21,9 +21,9 @@
 // Not `Grid`: Grid's columns are fluid fractions of the width; these are
 // fixed-size calendars whose cell size is derived from the width.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import "./MonthFitGrid.css";
 
 export interface MonthFitGridProps {
@@ -39,7 +39,7 @@ export type MonthFitGridOverrides = Record<string, never>;
 export const MonthFitGrid: Component<MonthFitGridProps> = (props) => (
   <div class="sui-month-fit-grid">
     {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would add form semantics to a layout of calendars; a labelled group is the WAI-ARIA shape, as MonthDayGrid */}
-    <div class="sui-month-fit-grid__grid" role="group" aria-label={props.label}>
+    <div class="sui-month-fit-grid__grid" role="group" aria-label={attrValue(props.label)}>
       {props.children}
     </div>
   </div>

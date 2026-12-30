@@ -9,6 +9,7 @@
 // rule is about composition, not module boundaries.
 // Trigger button with popover listbox for single selection.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import {
   type Component,
   For,
@@ -19,7 +20,6 @@ import {
   untrack,
 } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import { find, findIndex } from "../../fn";
 import { ShapeGlyph, type Shape } from "../Chart/shapes";
@@ -473,8 +473,8 @@ export const Dropdown: Component<DropdownProps> = (props) => {
             class="sui-dropdown__trigger"
             type="button"
             aria-haspopup="listbox"
-            aria-expanded={open()}
-            aria-controls={open() ? menuId : undefined}
+            aria-expanded={attrValue(open())}
+            aria-controls={attrValue(open() ? menuId : undefined)}
             onClick={toggle}
             onKeyDown={onTriggerKeyDown}
           >
@@ -498,8 +498,8 @@ export const Dropdown: Component<DropdownProps> = (props) => {
             id={triggerId}
             role="combobox"
             aria-haspopup="listbox"
-            aria-expanded={open()}
-            aria-controls={open() ? menuId : undefined}
+            aria-expanded={attrValue(open())}
+            aria-controls={attrValue(open() ? menuId : undefined)}
             onKeyDown={onTriggerKeyDown}
           >
             {untrack(() => trigger()(triggerState()))}
@@ -517,7 +517,7 @@ export const Dropdown: Component<DropdownProps> = (props) => {
               : "sui-dropdown__menu"
           }
           role="listbox"
-          aria-labelledby={triggerId}
+          aria-labelledby={attrValue(triggerId)}
         >
           <For each={merged.items}>
             {(item, index) => {
@@ -542,12 +542,12 @@ export const Dropdown: Component<DropdownProps> = (props) => {
                     class={itemClass(item)}
                     type="button"
                     role="option"
-                    aria-selected={item.id === merged.value}
-                    aria-disabled={isSelectable(item) ? undefined : true}
+                    aria-selected={attrValue(item.id === merged.value)}
+                    aria-disabled={attrValue(isSelectable(item) ? undefined : true)}
                     aria-describedby={
-                      item.reason === undefined
+                      attrValue(item.reason === undefined
                         ? undefined
-                        : reasonElementId(menuId, item.id)
+                        : reasonElementId(menuId, item.id))
                     }
                     tabindex={index() === activeIndex() ? 0 : -1}
                     onClick={(e) => {

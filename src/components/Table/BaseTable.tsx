@@ -7,8 +7,8 @@
 // Sortable table with sticky header, striped rows.
 // Supports optional column groups (colspan headers).
 // ============================================
+import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
 import { children, For, Show, createSignal, createMemo } from "solid-js";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { clickableCursor } from "../../internal/style/clickable";
 import {
@@ -260,11 +260,11 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
       }}
       rowspan={rowspan}
       aria-sort={
-        sortColumn() === column.id
+        attrValue(sortColumn() === column.id
           ? sortDirection() === "asc"
             ? "ascending"
             : "descending"
-          : undefined
+          : undefined)
       }
       onClick={() => handleSort(column.id)}
     >
@@ -424,17 +424,17 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                         "hud-table__row--selected": selected(),
                       }]}
                       aria-selected={
-                        local.selectedId === undefined ? undefined : selected()
+                        attrValue(local.selectedId === undefined ? undefined : selected())
                       }
                       onClick={() => {
                         local.onSelect?.(id() as string);
                         local.onRowClick?.(row, rowIndex());
                       }}
                       onMouseEnter={() => local.onRowHover?.(row, rowIndex())}
-                      draggable={drag() ? true : undefined}
+                      draggable={attrValue(drag() ? true : undefined)}
                       onDragStart={(e) => drag()?.onDragStart(e)}
                       onDragEnd={(e) => drag()?.onDragEnd(e)}
-                      data-drop={drop()?.state()}
+                      data-drop={attrValue(drop()?.state())}
                       onDragOver={(e) => drop()?.onDragOver(e)}
                       onDragLeave={(e) => drop()?.onDragLeave(e)}
                       onDrop={(e) => drop()?.onDrop(e)}

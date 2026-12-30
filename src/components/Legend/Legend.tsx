@@ -15,9 +15,9 @@
 // is applied via inline style (on the swatch element's background-color).
 // All layout/spacing/typography is owned by the stylesheet.
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Legend.css";
 import { pipe, filter, join } from "../../fn";
 import { type LegendMark, LegendMarkSwatch } from "./LegendMarkSwatch";
@@ -184,7 +184,7 @@ export const Legend: Component<LegendProps> = (rawProps) => {
                     <svg
                       class="sui-legend__marker"
                       viewBox="0 0 10 10"
-                      data-marker={marker()}
+                      data-marker={attrValue(marker())}
                       aria-hidden="true"
                     >
                       <path d={LEGEND_MARKER_PATHS[marker()]} fill={item.color} />

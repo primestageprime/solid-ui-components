@@ -16,6 +16,7 @@
 // one current flag, planned flags hollow), ahead (the real trace), behind,
 // over and under (all three verdicts), and procrastinate (idle after the
 // claim).
+import { attrValue } from "../../src/internal/solid-compat";
 import { For, type Component, Show, createSignal } from "solid-js";
 import { Icon, type IconName } from "../../src/components/Icon";
 import { NarrowStack, SpacedStack, TightStack, ViewportColumn } from "../../src/components/Layout";
@@ -53,7 +54,7 @@ const KIND_ICON: Record<ProgressTraceReceiptKind, IconName> = {
 
 const kindCell = (row: ProgressReceiptRow) => (
   <Tooltip content={row.kind} triggerAs="span">
-    <Icon name={KIND_ICON[row.kind]} size="sm" aria-label={row.kind} />
+    <Icon name={KIND_ICON[row.kind]} size="sm" aria-label={attrValue(row.kind)} />
   </Tooltip>
 );
 

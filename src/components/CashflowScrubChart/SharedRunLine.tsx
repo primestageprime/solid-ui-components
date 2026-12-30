@@ -9,6 +9,7 @@
 // their colours, with no gaps: "both of these". A dash with gaps means "compared
 // with". It covers the lines under it with one edge.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { For, Show } from "solid-js";
 import { map } from "../../fn";
 import type { LineStroke } from "./lineTone";
@@ -48,7 +49,7 @@ export function SharedRunLine(props: SharedRunLineProps) {
       props.lit ? ` sui-cashflow-scrub-chart__${part}--highlighted` : ""
     }`;
   return (
-    <g data-shared-run={props.strokes.length}>
+    <g data-shared-run={attrValue(props.strokes.length)}>
       <polyline class={state("outline")} points={props.points} />
       <For each={props.strokes}>
         {(stroke, i) => (

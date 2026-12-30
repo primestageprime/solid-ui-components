@@ -30,8 +30,8 @@
 // KEYBOARD: one tab stop per month (roving tabindex); arrows move a day / a
 // week, Home/End the ends of the week row, Enter/Space toggle.
 // ============================================
+import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, Show, createSignal } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
 import {
   type MonthWeek,
   dayMove,
@@ -156,7 +156,7 @@ export const MonthDayGrid: Component<
         "sui-month-day-grid--dimmed": props.dimmed === true,
       }]}
       role="group"
-      aria-label={props.label ?? monthName.format(asDate(`${props.month}-01`))}
+      aria-label={attrValue(props.label ?? monthName.format(asDate(`${props.month}-01`)))}
     >
       <Show when={!square()}>
       <div class="sui-month-day-grid__row">
@@ -183,7 +183,7 @@ export const MonthDayGrid: Component<
                     {(day) => (
                       <button
                         type="button"
-                        data-day={day()}
+                        data-day={attrValue(day())}
                         class={["sui-month-day-grid__day", {
                           "sui-month-day-grid__day--selected":
                             state(day()).selected === true,
@@ -194,9 +194,9 @@ export const MonthDayGrid: Component<
                           "sui-month-day-grid__day--disabled": !enabled(day()),
                         }]}
                         tabindex={day() === tabStop() ? 0 : -1}
-                        aria-pressed={state(day()).selected === true}
-                        aria-disabled={enabled(day()) ? undefined : "true"}
-                        aria-label={describe(day())}
+                        aria-pressed={attrValue(state(day()).selected === true)}
+                        aria-disabled={attrValue(enabled(day()) ? undefined : "true")}
+                        aria-label={attrValue(describe(day()))}
                         onClick={() => activate(day())}
                         onKeyDown={(e) => onKeyDown(e, day())}
                       >

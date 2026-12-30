@@ -11,7 +11,7 @@
 // On open, focus goes to the first field (or a `data-autofocus` one, or the
 // submit button), and back to the opener on close (see hooks/initialFocus).
 // ============================================
-import { trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, createUniqueId, onCleanup, untrack } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
 import type { ColorVariant, CornerStyle } from "../../types";
@@ -140,8 +140,8 @@ export const Modal: Component<ModalProps> = (props) => {
             class={modalClasses()}
             role="dialog"
             aria-modal="true"
-            aria-owns={notice()?.id}
-            aria-labelledby={props.title && !props.header ? titleId : undefined}
+            aria-owns={attrValue(notice()?.id)}
+            aria-labelledby={attrValue(props.title && !props.header ? titleId : undefined)}
             ref={focusOnOpen}
           >
             <Show

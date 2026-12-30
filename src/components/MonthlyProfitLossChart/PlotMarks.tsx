@@ -1,6 +1,7 @@
 // The chart's marks and what the pointer reads (Depth 0, parts of
 // MonthlyProfitLossChart). Each draws what `./marks` laid out.
 import { filter, join, map } from "../../fn";
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, createUniqueId, For, Show } from "solid-js";
 import { CategoryGlyph } from "../CategoryMark";
 import type { AverageLine, Bar, Trace } from "./marks";
@@ -46,8 +47,8 @@ export const PlotMarks: Component<PlotMarksProps> = (props) => {
         {(a) => (
           <line
             class="sui-pnl-chart__average"
-            data-average={a.id}
-            data-emphasis={props.emphasis(a.id)}
+            data-average={attrValue(a.id)}
+            data-emphasis={attrValue(props.emphasis(a.id))}
             x1={props.plot.left()}
             x2={props.plot.right()}
             y1={a.y}
@@ -69,7 +70,7 @@ export const PlotMarks: Component<PlotMarksProps> = (props) => {
                 <>
                   <rect
                     class="sui-pnl-chart__slice"
-                    data-seg={s.kind}
+                    data-seg={attrValue(s.kind)}
                     x={b.x}
                     y={s.y}
                     width={b.w}
@@ -95,8 +96,8 @@ export const PlotMarks: Component<PlotMarksProps> = (props) => {
         {(t) => (
           <polyline
             class="sui-pnl-chart__series"
-            data-series-line={t.id}
-            data-emphasis={props.emphasis(t.id)}
+            data-series-line={attrValue(t.id)}
+            data-emphasis={attrValue(props.emphasis(t.id))}
             points={join(
               " ",
               map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`, t.pts),
@@ -110,7 +111,7 @@ export const PlotMarks: Component<PlotMarksProps> = (props) => {
         {(b) => (
           <g
             data-marker={`${b.category.id}|${b.month.month}`}
-            data-solid={b.month.netCents >= 0 ? "" : undefined}
+            data-solid={attrValue(b.month.netCents >= 0 ? "" : undefined)}
             opacity={dim(b.category.id)}
           >
             <CategoryGlyph
@@ -149,8 +150,8 @@ export const AverageLabels: Component<AverageLabelsProps> = (props) => {
         {(a) => (
           <line
             class="sui-pnl-chart__leader"
-            data-average-leader={a.id}
-            data-emphasis={props.emphasis(a.id)}
+            data-average-leader={attrValue(a.id)}
+            data-emphasis={attrValue(props.emphasis(a.id))}
             x1={props.outside ? right() : right() - 2}
             y1={a.y}
             x2={props.outside ? right() + 4.5 : right() - 2}
@@ -164,8 +165,8 @@ export const AverageLabels: Component<AverageLabelsProps> = (props) => {
         {(a) => (
           <g
             class="sui-pnl-chart__average-name"
-            data-average-label={a.id}
-            data-emphasis={props.emphasis(a.id)}
+            data-average-label={attrValue(a.id)}
+            data-emphasis={attrValue(props.emphasis(a.id))}
           >
             <For each={a.words}>
               {(line, i) => (

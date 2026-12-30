@@ -16,6 +16,7 @@
  * Everything is wired: drag, type a figure (press the amount), step a count,
  * split, reset, remove, roll out and back, add a group. Nothing saves.
  */
+import { attrValue } from "../../src/internal/solid-compat";
 import { type Component, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../../src/components/DataList";
@@ -173,7 +174,7 @@ const RoleCard: Component<CardProps> = (props) => {
         ruled={props.open}
         edgeAction={
           <EdgeRoundButton
-            aria-expanded={props.open}
+            aria-expanded={attrValue(props.open)}
             aria-label={`${props.open ? "Roll up" : "Roll out"} ${r().name}`}
             title={props.open ? "Roll up" : "Roll out"}
             onClick={() => props.onOpen(!props.open)}
@@ -261,7 +262,7 @@ const RoleCard: Component<CardProps> = (props) => {
   );
 
   return (
-    <DialCardSurface data-role-card={r().id}>
+    <DialCardSurface data-role-card={attrValue(r().id)}>
       {summary()}
       <Show when={props.open}>
         <For each={r().groups}>{(g) => member(g)}</For>
@@ -289,7 +290,7 @@ const Scene: Component<{ readonly roles: readonly Role[]; readonly open: readonl
   const startOf = (id: string): Role =>
     props.roles.find((r) => r.id === id) ?? { id, name: "", band: [LO, HI], groups: [] };
   return (
-    <DialCardRow data-scene={props.id}>
+    <DialCardRow data-scene={attrValue(props.id)}>
       <DialScale high={k(HI)} low={k(LO)} height={HEIGHT} />
       <For each={roles()}>
         {(role) => (

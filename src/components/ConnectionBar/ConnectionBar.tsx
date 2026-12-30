@@ -13,6 +13,7 @@
 //
 // Not `ConnectionStatus`: that is a service's heartbeat trace on a dashboard.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { Portal } from "@solidjs/web";
 import { SmallOutlinedButton } from "../Button";
@@ -54,7 +55,7 @@ const fillOf = (tone: ConnectionNotice["tone"]): string =>
  */
 export const ConnectionBar: Component<ConnectionBarProps> = (props) => (
   <Portal>
-    <WindowFootBox role="status" data-connection-bar={props.notice?.tone}>
+    <WindowFootBox role="status" data-connection-bar={attrValue(props.notice?.tone)}>
       {/* Not keyed: a new message changes the words and leaves the button, and
           the focus on it, where they are. */}
       <Show when={props.notice}>

@@ -12,9 +12,9 @@
 //   reloads and stays local to the machine (different screens keep their own
 //   preference). Double-click the handle to reset to the default.
 // ============================================
+import { attrValue, onMount, splitProps } from "../../internal/solid-compat";
 import { type Component, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { onMount, splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import { Stack } from "./Stack";
 import "./Sidebar.css";
@@ -153,9 +153,9 @@ export const Sidebar: Component<SidebarProps> = (props) => {
         class={`sidebar__handle sidebar__handle--${side()}`}
         role="separator"
         aria-orientation="vertical"
-        aria-valuenow={width()}
-        aria-valuemin={MIN_WIDTH}
-        aria-valuemax={MAX_WIDTH}
+        aria-valuenow={attrValue(width())}
+        aria-valuemin={attrValue(MIN_WIDTH)}
+        aria-valuemax={attrValue(MAX_WIDTH)}
         aria-label="Resize sidebar"
         tabindex={0}
         onPointerDown={onHandlePointerDown}

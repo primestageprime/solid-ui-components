@@ -167,7 +167,7 @@ describe("Modal onSubmit — fields where Enter has its own meaning", () => {
     { value: "b", label: "Bravo" },
   ];
 
-  function mountWith(field: () => import("solid-js").JSX.Element) {
+  function mountWith(field: () => import("@solidjs/web").JSX.Element) {
     const onSubmit = vi.fn();
     render(() => (
       <Modal

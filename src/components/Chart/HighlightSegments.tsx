@@ -4,8 +4,8 @@
 // Tags: shows:mark, does:view, data:range, role:slot
 // Optional `lanes` prop enables vertical lane-stacking; omitting it
 // renders full-height bands (mirrors TimelineBar).
-import { type Component, For, Show, createEffect, createMemo } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo } from "solid-js";
 import { clickableCursor } from "../../internal/style/clickable";
 import { useChart } from "./context";
 import type { ClickHandler, Id } from "./slot-types";
@@ -112,7 +112,7 @@ export function HighlightSegments<
   // rendering detail for the hovered segment lost it — while the band was
   // still painted as hovered, because that half had already been moved onto
   // `hoverX`. Half a fix reads as a flickering consumer.
-  createEffect<Id | null>((prev) => {
+  trackedEffect<Id | null>((prev) => {
     const id = hoveredId();
     if (prev === id) return id;
     const seg =
@@ -152,10 +152,10 @@ export function HighlightSegments<
             <Show when={!isUnknownLane()} fallback={warnUnknownLane(seg.lane!)}>
               <rect
                 class="sui-chart__highlight-segment"
-                data-id={seg.id}
-                data-selected={isSelected() ? "true" : undefined}
-                data-emphasized={isEmphasized() ? "true" : undefined}
-                data-hovered={hoveredId() === seg.id ? "true" : undefined}
+                data-id={attrValue(seg.id)}
+                data-selected={attrValue(isSelected() ? "true" : undefined)}
+                data-emphasized={attrValue(isEmphasized() ? "true" : undefined)}
+                data-hovered={attrValue(hoveredId() === seg.id ? "true" : undefined)}
                 x={Math.min(x1(), x2())}
                 y={y()}
                 width={Math.abs(x2() - x1())}

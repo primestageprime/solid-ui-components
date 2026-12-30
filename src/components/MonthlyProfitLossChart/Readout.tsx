@@ -1,5 +1,6 @@
 // One category's month in words, inside the chart's popover (Depth 0, a part
 // of MonthlyProfitLossChart).
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { CategoryMark } from "../CategoryMark";
 import { monthNameOf, type ProfitLossChartLabels } from "./labels";
@@ -36,7 +37,7 @@ export const Readout: Component<ReadoutProps> = (props) => {
           {`${props.labels.net} `}
           <span
             class="sui-pnl-readout__chip"
-            data-kind={month().netCents >= 0 ? "profit" : "loss"}
+            data-kind={attrValue(month().netCents >= 0 ? "profit" : "loss")}
           >
             {month().netCents >= 0 ? props.labels.profit : props.labels.loss}
           </span>

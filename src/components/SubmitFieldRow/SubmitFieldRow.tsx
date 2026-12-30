@@ -15,8 +15,8 @@
 // For a name in a dialog, use `NameDialog`. To type an exact word before
 // something is deleted, use `TypeToConfirm`.
 // ============================================
+import { attrValue, batch } from "../../internal/solid-compat";
 import { type Component, createSignal } from "solid-js";
-import { batch } from "../../internal/solid-compat";
 import { AnsweredRow } from "../../internal/AnsweredRow";
 import { BusyWord } from "../../internal/BusyWord";
 import { restFocus } from "../../internal/dom/restFocus";
@@ -102,7 +102,7 @@ export const SubmitFieldRow: Component<SubmitFieldRowProps> = (props) => {
         <SmallPrimaryButton
           type="submit"
           disabled={!ready()}
-          aria-busy={submission.running() || undefined}
+          aria-busy={attrValue(submission.running() || undefined)}
         >
           <BusyWord word={props.action} busy={submission.running()} />
         </SmallPrimaryButton>

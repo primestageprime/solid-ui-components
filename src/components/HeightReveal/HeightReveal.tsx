@@ -23,7 +23,7 @@
 // at it: a parent that shrinks in the same update (a fill ChartFrame drops
 // to its header's height) leaves a filling child no height to measure.
 // ============================================
-import { effectOn, onMount } from "../../internal/solid-compat";
+import { effectOn, attrValue, onMount } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -92,7 +92,7 @@ export const HeightReveal: Component<HeightRevealProps> = (props) => {
       }
       // Solid sets `inert` as the DOM PROPERTY, so `false` genuinely un-inerts.
       inert={!props.when}
-      aria-hidden={props.when ? undefined : "true"}
+      aria-hidden={attrValue(props.when ? undefined : "true")}
     >
       <div class="sui-height-reveal__inner">
         <div

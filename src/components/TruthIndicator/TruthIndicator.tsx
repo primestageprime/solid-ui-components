@@ -7,9 +7,9 @@
 // Boolean indicator: green check for true, red prohibition (circle-with-slash)
 // for false. Read-only by default; click handler optional.
 // ============================================
+import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
 import "./TruthIndicator.css";
 
 export type TruthIndicatorSize = "sm" | "md" | "lg";
@@ -93,7 +93,7 @@ export const TruthIndicator: Component<TruthIndicatorProps> = (rawProps) => {
         <span
           class={wrapperClass()}
           role="img"
-          aria-label={ariaLabel()}
+          aria-label={attrValue(ariaLabel())}
           {...others}
         >
           {icon()}
@@ -103,7 +103,7 @@ export const TruthIndicator: Component<TruthIndicatorProps> = (rawProps) => {
       <button
         type="button"
         class={wrapperClass()}
-        aria-label={ariaLabel()}
+        aria-label={attrValue(ariaLabel())}
         onClick={local.onClick}
         {...(others as JSX.ButtonHTMLAttributes<HTMLButtonElement>)}
       >

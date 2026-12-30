@@ -3,7 +3,7 @@
 // says how it sizes on each axis and whether it scrolls, so a glance tells
 // how the sections move and resize. Mirrors the SUI layout parts the page
 // will use (PageShell, FillColumn/HalfFillColumn, RegionGrid).
-import { trackedEffect, mergeProps, onMount } from "../../src/internal/solid-compat";
+import { attrValue, trackedEffect, mergeProps, onMount } from "../../src/internal/solid-compat";
 import {
   type Component,
   Show,
@@ -229,7 +229,7 @@ if (inFrame) {
 export const BpMarksToggle: Component = () => (
   <button
     class="bp-marks-toggle"
-    aria-pressed={marks()}
+    aria-pressed={attrValue(marks())}
     aria-label="Blueprint"
     title={marks() ? "Hide the blueprint and show the components only" : "Show the blueprint"}
     onClick={() => showMarks(!marks())}
@@ -303,8 +303,8 @@ export const BpViewport: Component<{ children: JSX.Element; states?: BpStates }>
       <Show when={onPhone() && !inFrame}>
         <button
           class="bp-marks-chip"
-          aria-pressed={marks()}
-          aria-label={marks() ? "Hide the blueprint" : "Show the blueprint"}
+          aria-pressed={attrValue(marks())}
+          aria-label={attrValue(marks() ? "Hide the blueprint" : "Show the blueprint")}
           onClick={() => showMarks(!marks())}
         >
           ◧
@@ -313,7 +313,7 @@ export const BpViewport: Component<{ children: JSX.Element; states?: BpStates }>
       <div class="bp-viewbar" role="toolbar" aria-label="Prototype viewport" hidden={onPhone() || inFrame}>
         <span class="bp-viewbar-label">Width</span>
         {WIDTHS.map((w) => (
-          <button class="bp-viewbar-btn" aria-pressed={chosenWidth() === w.px} onClick={() => chooseWidth(w.px)}>
+          <button class="bp-viewbar-btn" aria-pressed={attrValue(chosenWidth() === w.px)} onClick={() => chooseWidth(w.px)}>
             {w.label}
           </button>
         ))}
@@ -323,7 +323,7 @@ export const BpViewport: Component<{ children: JSX.Element; states?: BpStates }>
             <>
               <span class="bp-viewbar-label">State</span>
               {st().names.map((n) => (
-                <button class="bp-viewbar-btn" aria-pressed={st().now() === n} onClick={() => st().pick(n)}>
+                <button class="bp-viewbar-btn" aria-pressed={attrValue(st().now() === n)} onClick={() => st().pick(n)}>
                   {n}
                 </button>
               ))}
@@ -345,7 +345,7 @@ export const BpViewport: Component<{ children: JSX.Element; states?: BpStates }>
         </Show>
         <button
           class="bp-viewbar-btn"
-          aria-pressed={marks()}
+          aria-pressed={attrValue(marks())}
           title={marks() ? "Hide the blueprint and show the components only" : "Show the blueprint"}
           onClick={() => showMarks(!marks())}
         >
@@ -356,7 +356,7 @@ export const BpViewport: Component<{ children: JSX.Element; states?: BpStates }>
         <Show
           when={framed()}
           fallback={
-            <div ref={ref} class="bp-frame" data-phone={frameW() < PHONE_MAX ? "" : undefined} style={{ width: "100%" }}>
+            <div ref={ref} class="bp-frame" data-phone={attrValue(frameW() < PHONE_MAX ? "" : undefined)} style={{ width: "100%" }}>
               {p.children}
             </div>
           }
@@ -455,7 +455,7 @@ const PickStrip: Component<{ spec: BoxSpec; onOpen: (e: MouseEvent) => void }> =
   return (
     <div
       class="bp-strip"
-      data-picked={current() !== undefined ? "" : undefined}
+      data-picked={attrValue(current() !== undefined ? "" : undefined)}
       onClick={(e) => e.stopPropagation()}
     >
       <button class="bp-strip-name" title={`Open ${p.spec.id} ${p.spec.name}`} onClick={p.onOpen}>
@@ -464,7 +464,7 @@ const PickStrip: Component<{ spec: BoxSpec; onOpen: (e: MouseEvent) => void }> =
       {frames().map((part, i) => (
         <button
           title={part === null ? "Blueprint box" : label(part)}
-          data-on={at() === i ? "" : undefined}
+          data-on={attrValue(at() === i ? "" : undefined)}
           onClick={() => {
             go(i);
             setActive(p.spec.name);
@@ -514,7 +514,7 @@ export const useOnPage = (): boolean => useContext(OnPage);
 
 const Live: Component<{ render: Component; sizing: Sizing; place: Place }> = (p) => (
   <div class="bp-slot" style={{ "align-items": flexPos[p.place.x], "justify-content": flexPos[p.place.y] }}>
-    <div class="bp-wrap" data-w={p.sizing.w} data-h={p.sizing.h} title={`${sizingWords(p.sizing)} · ${placeWords(p.place)}`}>
+    <div class="bp-wrap" data-w={attrValue(p.sizing.w)} data-h={attrValue(p.sizing.h)} title={`${sizingWords(p.sizing)} · ${placeWords(p.place)}`}>
       <Dynamic component={p.render} />
     </div>
   </div>
@@ -573,7 +573,7 @@ const fitLong = (f: Fit): string =>
 const FitTag: Component<{ spec: BoxSpec; long?: boolean }> = (p) => (
   <Show when={fitOf(p.spec)}>
     {(f) => (
-      <div class="bp-fit-tag" data-fit={f().kind} title={fitLong(f())}>
+      <div class="bp-fit-tag" data-fit={attrValue(f().kind)} title={fitLong(f())}>
         <span class="bp-fit-glyph">{fitGlyph(f())}</span> <span class="bp-fit-text">{p.long ? fitLong(f()) : fitShort(f())}</span>
       </div>
     )}
@@ -691,11 +691,11 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
   return (
     <div
       class="bp-box"
-      data-bp-section={p.name}
-      data-overflow={p.overflow ?? "fits"}
+      data-bp-section={attrValue(p.name)}
+      data-overflow={attrValue(p.overflow ?? "fits")}
       style={flexOf(p.size)}
-      data-shrink-wrap={p.size.kind === "shrinkWrap" ? "" : undefined}
-      data-active={active() === p.name ? "" : undefined}
+      data-shrink-wrap={attrValue(p.size.kind === "shrinkWrap" ? "" : undefined)}
+      data-active={attrValue(active() === p.name ? "" : undefined)}
       onPointerDown={() => setActive(p.name)}
       onMouseEnter={(e) => {
         if (canHover && marks() && !pinned() && !picked()) enter(e);
@@ -705,7 +705,7 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
         if (!pinned()) setPop(null);
       }}
       ref={box}
-      data-picked={picked() ? "" : undefined}
+      data-picked={attrValue(picked() ? "" : undefined)}
       onClick={() => {
         // Touch: blueprint on picks (a tap opens the options, the component
         // is still); blueprint off uses the page.
@@ -751,7 +751,7 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
           <Portal>
             <div
               class="bp-pop"
-              data-pinned={pinned() ? "" : undefined}
+              data-pinned={attrValue(pinned() ? "" : undefined)}
               style={{ left: `${at().x}px`, top: `${at().y}px`, width: `${at().w}px`, height: `${at().h}px` }}
             >
               <BoxFace class="bp-zoom bp-pop-face" name={`${p.id} · ${p.name}`} w={w()} h={h()} overflow={p.overflow} features={p.features} />
@@ -778,7 +778,7 @@ const scaledTo = (w: number, h: number, minW: number, minH: number, maxW: number
 const placeSuffix = (pl: Place): string =>
   [pl.x !== "start" ? `x ${pl.x}` : "", pl.y !== "start" ? `y ${pl.y}` : ""].filter(Boolean).map((t) => ` · ${t}`).join("");
 const Dim: Component<{ axis: "x" | "y"; size: Size; place?: Place }> = (p) => (
-  <div class={`bp-dim bp-dim-${p.axis}`} data-short={p.size.kind === "fixed" && p.size.px < 90 ? "" : undefined}>
+  <div class={`bp-dim bp-dim-${p.axis}`} data-short={attrValue(p.size.kind === "fixed" && p.size.px < 90 ? "" : undefined)}>
     <span class="bp-arrow bp-arrow-start" />
     <span class="bp-line" />
     <span class="bp-dim-label">
@@ -794,7 +794,7 @@ const Dim: Component<{ axis: "x" | "y"; size: Size; place?: Place }> = (p) => (
  *  width rule on top, height rule on the left, a scrollbar on the right only
  *  when it scrolls, the title a third down and the feature list. */
 const BoxFace: Component<{ name: string; w: Size; h: Size; overflow?: Overflow; features?: readonly Feature[]; class: string; bodyRef?: (el: HTMLDivElement) => void }> = (p) => (
-  <div class={p.class} data-overflow={p.overflow ?? "fits"}>
+  <div class={p.class} data-overflow={attrValue(p.overflow ?? "fits")}>
     <Dim axis="x" size={p.w} />
     <Dim axis="y" size={p.h} />
     <div class="bp-zoom-body" ref={p.bodyRef}>
@@ -907,7 +907,7 @@ const BpModal: Component<BoxSpec & { w: Size; h: Size; ratio: number; px: { w: n
   onCleanup(() => window.removeEventListener("keydown", onKey));
   return (
     <div class="bp-backdrop" onClick={p.onClose}>
-      <div class="bp-modal bp-modal2" role="dialog" aria-label={p.name} onClick={(e) => e.stopPropagation()}>
+      <div class="bp-modal bp-modal2" role="dialog" aria-label={attrValue(p.name)} onClick={(e) => e.stopPropagation()}>
         <div class="bp-mhead">
           <span class="bp-mid">{p.id}</span>
           <span class="bp-mtitle">{p.name}</span>
@@ -916,7 +916,7 @@ const BpModal: Component<BoxSpec & { w: Size; h: Size; ratio: number; px: { w: n
           <Show when={frames.length > 1}>
           <button
             class="bp-use"
-            data-on={inUse() ? "" : undefined}
+            data-on={attrValue(inUse() ? "" : undefined)}
             onClick={() => {
               choose(p.name, staged().key);
               p.onClose();
@@ -948,7 +948,7 @@ const BpModal: Component<BoxSpec & { w: Size; h: Size; ratio: number; px: { w: n
         <Show when={frames.length > 1}>
         <div class="bp-thumbs">
           {frames.map((f, i) => (
-            <button class="bp-thumb" data-on={at() === i ? "" : undefined} title={f.label} onClick={() => setAt(i)}>
+            <button class="bp-thumb" data-on={attrValue(at() === i ? "" : undefined)} title={f.label} onClick={() => setAt(i)}>
               <span class="bp-thumb-n">{i}</span>
               <Show
                 when={f.render}
@@ -983,11 +983,11 @@ export const BpSplit: Component<{
 }> = (p) => (
   <div
     class={p.place === "app-header" ? "bp-split app-header" : "bp-split"}
-    data-sub-header={p.place === "sub-header" ? "" : undefined}
-    data-axis={p.axis}
+    data-sub-header={attrValue(p.place === "sub-header" ? "" : undefined)}
+    data-axis={attrValue(p.axis)}
     style={p.size ? flexOf(p.size) : { flex: "1 1 0" }}
   >
-    {p.label ? <div class="bp-split-label" data-corner={p.corner ?? "bottom"}>{p.label}</div> : null}
+    {p.label ? <div class="bp-split-label" data-corner={attrValue(p.corner ?? "bottom")}>{p.label}</div> : null}
     {p.children}
   </div>
 );
@@ -1058,7 +1058,7 @@ export type HoleScope = "every app" | "this app only" | "own set";
 /** One hole of a grouped component. It keeps the letter its section had
  *  before the group was found, and is drawn over the live component. */
 export const BpHole: Component<{ id: string; name: string; scope: HoleScope; w: Axis; children: JSX.Element }> = (p) => (
-  <div class="bp-hole" data-w={p.w} data-scope={p.scope}>
+  <div class="bp-hole" data-w={attrValue(p.w)} data-scope={attrValue(p.scope)}>
     {p.children}
     <span class="bp-hole-tag"><b>{p.id}</b> {p.name}{p.scope === "every app" ? "" : ` · ${p.scope}`}</span>
   </div>
@@ -1084,17 +1084,17 @@ export const BpGroup: Component<{ id: string; name: string; part: string; childr
   return (
     <div
       class="bp-group"
-      data-bp-section={p.name}
-      data-empty={on() ? undefined : ""}
-      data-active={active() === p.name ? "" : undefined}
+      data-bp-section={attrValue(p.name)}
+      data-empty={attrValue(on() ? undefined : "")}
+      data-active={attrValue(active() === p.name ? "" : undefined)}
       onPointerDown={() => setActive(p.name)}
     >
       <span class="bp-id" title={`Section ${p.id}`}>{p.id}</span>
       <div class="bp-group-body" inert={!on()}>{p.children}</div>
       <span class="bp-group-tag">{p.name} · {on() ? `SUI ${p.part} · filled once for the app` : "nothing picked"}</span>
-      <div class="bp-strip" data-picked={on() ? "" : undefined}>
+      <div class="bp-strip" data-picked={attrValue(on() ? "" : undefined)}>
         {([null, p.part] as const).map((part, i) => (
-          <button title={part === null ? "Blueprint box" : part} data-on={(part === null) !== on() ? "" : undefined} onClick={() => choose(p.name, part)}>
+          <button title={part === null ? "Blueprint box" : part} data-on={attrValue((part === null) !== on() ? "" : undefined)} onClick={() => choose(p.name, part)}>
             {i}
           </button>
         ))}

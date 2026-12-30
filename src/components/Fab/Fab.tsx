@@ -18,9 +18,9 @@
 // props only when a real use case needs them (see STYLE_GUIDE.md
 // "Variant surface: keep it minimal").
 // ============================================
+import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { Button } from "../Button/Button";
 import { Icon } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";
@@ -44,7 +44,7 @@ export const Fab: Component<FabProps> = (props) => {
   return (
     <Button
       class={classes()}
-      aria-label={local.label}
+      aria-label={attrValue(local.label)}
       title={local.label}
       {...others}
     >

@@ -70,7 +70,7 @@ const ROSTER: Record<string, string> = {
 };
 const nameOf = (id: string): string => ROSTER[id] ?? id;
 
-const Family: Component<{ title: string; note: string; children: import("solid-js").JSX.Element }> = (
+const Family: Component<{ title: string; note: string; children: import("@solidjs/web").JSX.Element }> = (
   props,
 ) => (
   <ContentStack>

@@ -44,7 +44,7 @@
 // Keyboard: one tablist (lead + tabs). Arrow keys move the focus, Home/End
 // go to the ends, Enter/Space select. No motion anywhere.
 // ============================================
-import { effectOn, mergeProps, onMount, splitProps } from "../../internal/solid-compat";
+import { effectOn, attrValue, mergeProps, onMount, splitProps } from "../../internal/solid-compat";
 import { type Component, createSignal, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -127,7 +127,7 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 	);
 
 	return (
-		<FillColumnFlush data-tab-tray="" data-tab-tray-placement={bottom() ? "bottom" : "top"}>
+		<FillColumnFlush data-tab-tray="" data-tab-tray-placement={attrValue(bottom() ? "bottom" : "top")}>
 			<Show
 				when={bottom()}
 				fallback={
@@ -149,7 +149,7 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 			>
 				<Surface
 					ref={watchCorner}
-					data-tab-at-corner={atCorner() ? "" : undefined}
+					data-tab-at-corner={attrValue(atCorner() ? "" : undefined)}
 					role="tabpanel"
 					padding="md"
 					radius="md"

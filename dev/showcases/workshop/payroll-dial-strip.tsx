@@ -4,6 +4,7 @@
 // state mounts a fresh screen. The strip FILLS the height it is given: the
 // dials take the spare height, and nothing scrolls down.
 import { For, type Component, createSignal } from "solid-js";
+import { attrValue } from "../../../src/internal/solid-compat";
 import { SmallButton } from "../../../src/components/Button";
 import {
 	ClusterRow,
@@ -29,7 +30,7 @@ const PayrollDialStripBench: Component = () => {
 					<For keyed={false} each={START_STATES}>
 						{(s, i) => (
 							<SmallButton
-								aria-pressed={state() === i}
+								aria-pressed={attrValue(state() === i)}
 								onClick={() => setState(i)}
 							>
 								{s().label}
@@ -41,7 +42,7 @@ const PayrollDialStripBench: Component = () => {
 					<For keyed={false} each={HEIGHTS}>
 						{(h) => (
 							<SmallButton
-								aria-pressed={height() === h()}
+								aria-pressed={attrValue(height() === h())}
 								onClick={() => setHeight(h())}
 							>
 								{h()}px

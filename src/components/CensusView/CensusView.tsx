@@ -146,7 +146,7 @@ const schemaColumns: TableColumn<CensusColumn>[] = [
 /** Detail panel content for the selected table. */
 const DetailContent: Component<{
   t: CensusTable;
-  actions?: (t: CensusTable) => import("solid-js").JSX.Element | null;
+  actions?: (t: CensusTable) => import("@solidjs/web").JSX.Element | null;
 }> = (props) => {
   const t = () => props.t;
   const fbt = () => t().fieldCountByType ?? {};

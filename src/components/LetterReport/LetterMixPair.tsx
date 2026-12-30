@@ -8,6 +8,7 @@
 // Two mixes with more than 8 legend lines get a smaller ring and tighter lines,
 // both of them, so the page still holds them.
 // ============================================
+import { attrValue } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo } from "solid-js";
 import { filter, find, map } from "../../fn";
 import { LetterPairRow, LetterSection } from "./LetterPages";
@@ -85,7 +86,7 @@ const LegendLine: Component<{
   readonly room: number;
 }> = (props) => (
   <>
-    <div class="sui-letter__swatch" data-ink={props.ink} />
+    <div class="sui-letter__swatch" data-ink={attrValue(props.ink)} />
     <div>{cutToWidth(props.slice.label, props.room, 12)}</div>
     <div class="sui-letter__number">{props.slice.amount}</div>
     <div class="sui-letter__number sui-letter__soft">{props.slice.share}</div>
@@ -126,13 +127,13 @@ const MixCard: Component<{
             width={ring()}
             height={ring()}
             role="img"
-            aria-label={props.mix.ringLabel}
+            aria-label={attrValue(props.mix.ringLabel)}
           >
             <For each={arcs()}>
               {(arc) => (
                 <path
                   class="sui-letter__arc"
-                  data-ink={ink(arc.slice)}
+                  data-ink={attrValue(ink(arc.slice))}
                   d={arc.d}
                   fill="none"
                   stroke-width={RING.width}

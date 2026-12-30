@@ -13,9 +13,9 @@
 //
 // Factory: createProductGridCard().
 // ============================================
+import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { CenteredColumn } from "../Layout/variants";
 import "./ProductGridCard.css";
 
@@ -77,8 +77,8 @@ export const ProductGridCard: Component<ProductGridCardProps> = (props) => {
       role={local.onClick ? "button" : undefined}
       tabindex={local.onClick ? 0 : undefined}
       onKeyDown={local.onClick ? onKeyDown : undefined}
-      data-selected={local.selected ? "" : undefined}
-      data-met={local.met ? "" : undefined}
+      data-selected={attrValue(local.selected ? "" : undefined)}
+      data-met={attrValue(local.met ? "" : undefined)}
       {...others}
     >
       <div>{local.children}</div>

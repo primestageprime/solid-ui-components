@@ -29,7 +29,7 @@ export interface CensusTable {
   keyLabel?: string | null;
   keyTitle?: string | null;
   pkColumns?: string[] | null;
-  detail?: import("solid-js").JSX.Element | null;
+  detail?: import("@solidjs/web").JSX.Element | null;
 }
 
 export type CensusBucketId =
@@ -65,7 +65,7 @@ export interface CensusViewProps {
   onSelect?: (t: CensusTable | null) => void;
   selectedKey?: string | null;
   /** Source-specific actions rendered at the detail panel foot. */
-  actions?: (t: CensusTable) => import("solid-js").JSX.Element | null;
+  actions?: (t: CensusTable) => import("@solidjs/web").JSX.Element | null;
   /** Max height for each bucket table; taller buckets scroll under the sticky header. */
   tableMaxHeight?: string;
   /**

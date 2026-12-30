@@ -12,7 +12,7 @@
 // The button changes its word while the action runs, in a width that is held
 // for both (`BusyWord`).
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
+import { effectOn, attrValue } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { SmallDangerButton } from "../Button";
@@ -100,7 +100,7 @@ export const TypeToConfirm: Component<TypeToConfirmProps> = (props) => {
                 id={`${id}-field`}
                 aria-describedby={`${id}-warning`}
                 autocapitalize="off"
-                spellcheck={false}
+                spellcheck={attrValue(false)}
                 readonly={running()}
                 value={typed()}
                 onInput={(e) => setTyped(e.currentTarget.value)}
@@ -113,7 +113,7 @@ export const TypeToConfirm: Component<TypeToConfirmProps> = (props) => {
             </SettingControlRow>
             <SmallDangerButton
               disabled={!armed()}
-              aria-busy={running() || undefined}
+              aria-busy={attrValue(running() || undefined)}
               onClick={() => void run()}
             >
               <BusyWord word={props.action} busy={running()} />

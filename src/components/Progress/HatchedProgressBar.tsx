@@ -9,9 +9,9 @@
 // fractions `done / total` and `active / total`.
 //   <HatchedProgressBar done={2} active={1} total={4} />
 // ============================================
+import { attrValue, splitProps } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
 import "./HatchedProgressBar.css";
 
 export interface HatchedProgressBarProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -37,10 +37,10 @@ export const HatchedProgressBar: Component<HatchedProgressBarProps> = (props) =>
     <div
       class={local.class ? `sui-hatched-bar ${local.class}` : "sui-hatched-bar"}
       role="progressbar"
-      aria-label={local.label}
+      aria-label={attrValue(local.label)}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={Math.round(donePct())}
+      aria-valuenow={attrValue(Math.round(donePct()))}
       {...others}
     >
       <div class="sui-hatched-bar__done" style={{ width: `${donePct()}%` }} />

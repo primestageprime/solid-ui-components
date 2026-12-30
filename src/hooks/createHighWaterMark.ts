@@ -89,9 +89,8 @@ export function createHighWaterMark(
 ): HighWaterMark {
   const [epoch, setEpoch] = createSignal(0);
   const state = createMemo(
-    (previous: { epoch: number; mark: number }) =>
+    (previous: { epoch: number; mark: number } = { epoch: 0, mark: Number.NEGATIVE_INFINITY }) =>
       nextHighWater(previous, epoch(), peak()),
-    { epoch: 0, mark: Number.NEGATIVE_INFINITY },
   );
   const mark = () => state().mark;
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
