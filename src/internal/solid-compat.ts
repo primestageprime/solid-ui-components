@@ -214,19 +214,19 @@ function later(create: () => void): void {
 }
 
 /**
- * Run mount work under its component, as 1.x did: it may render, and Solid 2
- * refuses that under the owner of `onSettled` or of an effect.
+ * Run mount work with no owner. Under the owner of `onSettled` or of an effect
+ * Solid 2 refuses to render, and under its component it refuses a write, a
+ * consumer's own setter included.
  */
-function asComponent(component: Owner, run: () => () => void): () => void {
-  if (!component || isDisposed(component)) return run();
-  return runWithOwner(component, run) as () => void;
+function unowned(run: () => () => void): () => void {
+  return runWithOwner(null, run) as () => void;
 }
 
 /** Runs once after the first render, also when called from a `ref`. */
 export function onMount(fn: () => void): void {
   const component = getOwner();
   if (!frame) {
-    onSettled(() => asComponent(component, () => framed(component, () => untrack(fn))));
+    onSettled(() => unowned(() => framed(component, () => untrack(fn))));
     return;
   }
   // Solid 2 cannot create anything inside a ref or effect callback.
@@ -238,7 +238,7 @@ export function onMount(fn: () => void): void {
   });
   const owner = frame.component;
   const work = () => {
-    if (!gone) dispose = asComponent(owner, () => framed(owner, () => untrack(fn)));
+    if (!gone) dispose = unowned(() => framed(owner, () => untrack(fn)));
   };
   if (frame.mount) frame.mount(work);
   else queueMicrotask(work);

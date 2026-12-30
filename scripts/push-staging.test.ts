@@ -99,7 +99,7 @@ describe("pushStaging", () => {
     expect(result).toMatchObject({ ok: false, checks: RETRIES + 1 });
     expect(stagingLog()).not.toContain("b.txt: mine");
     expect(stagingLog()).toContain("c.txt: race 1");
-  });
+  }, 30_000); // RETRIES+1 rounds of real git: about 6 s
 
   it("does not retry a push that the remote refuses for another reason", () => {
     commit("mine", "b.txt", "mine");
