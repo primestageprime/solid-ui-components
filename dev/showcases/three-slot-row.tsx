@@ -1,6 +1,6 @@
 // ThreeSlotRow — start | centre | end on one line, the centre centred in the
 // space the other two leave. Header layout A from the Taskmaster canon.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import {
   ThreeSlotRow,
   createThreeSlotRow,

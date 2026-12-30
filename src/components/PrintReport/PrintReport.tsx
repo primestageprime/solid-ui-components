@@ -13,7 +13,8 @@
 //
 // For a page that answers questions one by one use ReportPage.
 // ============================================
-import { type Component, type JSX, Show, children } from "solid-js";
+import { type Component, Show, children } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { SmallPrimaryButton } from "../Button";
 import {
   LooseWrapRow,

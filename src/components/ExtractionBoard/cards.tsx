@@ -5,7 +5,9 @@
 // the exported pieces (CellBox, ColHeading, the four cards, LozengeCell,
 // PlaceholderCard). Owns none of the board's data/derivation/motion.
 // ============================================
-import { type JSX, Show, For, splitProps } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Show, For } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import { Surface } from "../Surface/Surface";
 import { Text } from "../Text/Text";

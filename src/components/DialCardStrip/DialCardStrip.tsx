@@ -49,17 +49,17 @@
 // MarkedSlider glides its drawing to the new domain.
 // ============================================
 import {
-	type Accessor,
-	createEffect,
-	createMemo,
-	createSignal,
-	Index,
-	type Component,
-	type JSX,
-	onCleanup,
-	onMount,
-	untrack,
+  For,
+  type Accessor,
+  createEffect,
+  createMemo,
+  createSignal,
+  type Component,
+  onCleanup,
+  untrack,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { DialCardSlotBox, DialCardStripRow, FillScrollXBox } from "../Layout";
 import { type ButtonDataProps, SideCountButton } from "../Button";
 import { Tooltip } from "../Tooltip";
@@ -351,7 +351,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 					height={props.height ?? 0}
 				/>
 				{sideStrip("before")}
-				<Index each={props.cards}>
+				<For keyed={false} each={props.cards}>
 					{(card) => {
 						const view = viewOf(() => card().id);
 						const content = untrack(() => props.card(card, view));
@@ -363,7 +363,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 							</SlideReveal>
 						);
 					}}
-				</Index>
+				</For>
 				{sideStrip("after")}
 			</DialCardStripRow>
 		</FillScrollXBox>

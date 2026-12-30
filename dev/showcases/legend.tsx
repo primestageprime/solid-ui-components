@@ -62,10 +62,9 @@ const InteractiveLegendExample: Component = () => {
             <div
               onMouseEnter={() => setHovered(item.label)}
               onMouseLeave={() => setHovered(null)}
-              class="legend-demo__swatch"
-              classList={{
+              class={["legend-demo__swatch", {
                 "legend-demo__swatch--hovered": hovered() === item.label,
-              }}
+              }]}
               style={{ "background-color": item.color }}
             >
               {item.label}

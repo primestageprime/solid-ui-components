@@ -10,7 +10,8 @@
 // The color function is pluggable so callers can wire their own rules
 // (bullish/bearish defaults are green/red respectively).
 // ============================================
-import { type Component, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import "./CandlestickRenderer.css";
 import { pipe, filter, join } from "../../fn";
 

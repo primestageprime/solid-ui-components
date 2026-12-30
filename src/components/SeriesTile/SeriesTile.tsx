@@ -11,8 +11,8 @@
 // stats. `onOpen` makes the whole tile open a closer look (click, or Enter /
 // Space with focus on it).
 // ============================================
-import { For, type JSX, Match, Show, Switch } from "solid-js";
-import type { Component } from "solid-js";
+import { For, Match, Show, Switch, type Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { InfoBadge, ViolationBadge, WarningBadge } from "../Badge/variants";
 import { BaselineWrapRow, ClusterRow, SpreadRow } from "../Layout/variants";
 import { Surface } from "../Surface/Surface";

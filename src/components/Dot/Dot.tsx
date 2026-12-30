@@ -9,7 +9,9 @@
 // in `StatusLight` doesn't fit (e.g., severity palettes mapped to
 // arbitrary hex colors from a caller-supplied scheme).
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./Dot.css";
 
 export interface DotProps

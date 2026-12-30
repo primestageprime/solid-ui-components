@@ -9,7 +9,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render, screen } from "@solidjs/testing-library";
-import { Index, type JSX } from "solid-js";
+import { For } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";
 import { SlideReveal } from "../SlideReveal";
@@ -69,13 +70,13 @@ const column = (
 const openGroup = (roles: readonly string[]): JSX.Element => (
 	<StripDialCardSurface data-testid="card">
 		{column("Crew", { onToggle: () => {}, expanded: true, ruled: true })}
-		<Index each={roles}>
+		<For keyed={false} each={roles}>
 			{(role, i) => (
 				<SlideReveal when={true} order={i}>
 					{column(role(), { strip: i === 0 ? "first" : "next" })}
 				</SlideReveal>
 			)}
-		</Index>
+		</For>
 	</StripDialCardSurface>
 );
 

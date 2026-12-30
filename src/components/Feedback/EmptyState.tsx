@@ -10,14 +10,9 @@
 // EMPTY IS AN ANSWER: the data came, and there is nothing in it. A page that
 // loads or failed has no answer yet, and that is `PageStatus`.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  splitProps,
-  mergeProps,
-} from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, Show } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import {
   CenteredClusterRow,

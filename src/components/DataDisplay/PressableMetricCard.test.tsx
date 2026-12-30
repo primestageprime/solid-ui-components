@@ -1,6 +1,6 @@
 // The card is one button to a keyboard and a screen reader. The corner button is for the pointer.
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import { PressableMetricCard } from "./PressableMetricCard";
 
 let dispose: (() => void) | null = null;

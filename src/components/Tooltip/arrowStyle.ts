@@ -1,4 +1,4 @@
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 /**
  * The colours and the border width of a tooltip's arrow. The colours are the

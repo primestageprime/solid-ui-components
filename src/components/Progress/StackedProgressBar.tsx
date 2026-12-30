@@ -6,7 +6,9 @@
 // Owns CSS (StackedProgressBar.css), no component imports.
 // Multi-segment progress bar with horizontal/vertical orientation.
 // ============================================
-import { type Component, type JSX, splitProps, For, Show, mergeProps } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { pipe, filter, map } from "../../fn";
 import "./StackedProgressBar.css";
 

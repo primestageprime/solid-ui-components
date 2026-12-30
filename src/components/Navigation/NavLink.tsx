@@ -6,7 +6,9 @@
 // Owns CSS (NavLink.css), no component imports.
 // Anchor link with active state, color variants, badge.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./NavLink.css";
 
 export type NavLinkColor = "accent" | "warning" | "danger" | "success";

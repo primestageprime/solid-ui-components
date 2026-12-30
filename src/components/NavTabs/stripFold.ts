@@ -7,14 +7,8 @@
 // menu's list changes only when a fold settles, so the menu's trigger stays
 // mounted (and keeps focus) while the strip measures.
 // ============================================
-import {
-  type Accessor,
-  createEffect,
-  createSignal,
-  on,
-  onCleanup,
-  onMount,
-} from "solid-js";
+import { effectOn, onMount } from "../../internal/solid-compat";
+import { type Accessor, createEffect, createSignal, onCleanup } from "solid-js";
 import { filter, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { navFold } from "./fold";
@@ -121,16 +115,13 @@ export function createStripFold(
     gone = true;
   });
 
-  createEffect(
-    on(
-      [state, faces],
+  effectOn([state, faces],
       () => {
         setInline(null);
         schedule();
       },
       { defer: true },
-    ),
-  );
+    );
 
   onMount(() => {
     // Every tab is in the strip at mount, so the first fold can run now.

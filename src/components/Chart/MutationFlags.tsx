@@ -10,7 +10,8 @@
 // a flag's id mid-drag keeps the drag). Styles live in Chart.css.
 //
 // Internal: composed by StackedTimelineChart, not exported from the barrel.
-import { type Component, Index, createMemo, createSignal, onCleanup, onMount } from "solid-js";
+import { For, type Component, createMemo, createSignal, onCleanup } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { rectCorner } from "../../internal/style/corner";
 import { filter, findIndex, join, map } from "../../fn";
 
@@ -272,7 +273,7 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 
 	return (
 		<g class="sui-chart__mutations">
-			<Index each={flags()}>
+			<For keyed={false} each={flags()}>
 				{(flag) => (
 					// biome-ignore lint/a11y/noStaticElementInteractions: role="button" + tabindex are set whenever a handler is wired (selectable or draggable); without handlers the flag is an inert mark and the listeners no-op.
 					<g
@@ -319,7 +320,7 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 						</text>
 					</g>
 				)}
-			</Index>
+			</For>
 		</g>
 	);
 };

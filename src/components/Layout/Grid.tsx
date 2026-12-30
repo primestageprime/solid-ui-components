@@ -6,7 +6,9 @@
 // For genuine 2-D / label-value layouts that a flex Row/Stack can't express.
 // Factory: createGrid(); see the LabelValueGrid curried variant in variants.ts.
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./Layout.css";
 import "./phoneRail.css";

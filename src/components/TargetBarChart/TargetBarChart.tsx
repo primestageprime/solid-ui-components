@@ -34,15 +34,15 @@
 // The geometry is `targetBarGeometry.ts`; `targetBarRows` prints it.
 // ============================================
 import {
+  For,
   type Component,
-  Index,
   Show,
   createMemo,
   createSignal,
   createUniqueId,
   onCleanup,
-  onMount,
 } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
   BarSeries,
@@ -208,7 +208,7 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
         yDomain={[0, axis().top]}
         margin={MARGIN}
       >
-        <Index each={props.series}>
+        <For keyed={false} each={props.series}>
           {(_s, i) => (
             <>
               <HatchedPattern id={paint("hatch", i)} color={barSeriesColor(i)} />
@@ -216,13 +216,13 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
               <LighterPattern id={paint("light", i)} color={barSeriesColor(i)} />
             </>
           )}
-        </Index>
+        </For>
         <MissingPatternA id={missA} color={MISSING_COLOR} />
         <MissingPatternB id={missB} color={MISSING_COLOR} />
         <Grid tickCount={4} />
         <YAxis tickValues={[...axis().ticks]} tickFormat={props.valueFormat} />
         <XAxis tickValues={[...props.periods]} tickFormat={(p) => props.periodLabel(Math.round(p))} />
-        <Index each={props.series}>
+        <For keyed={false} each={props.series}>
           {(s, i) => (
             <>
               <BarSeries
@@ -277,7 +277,7 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
               />
             </>
           )}
-        </Index>
+        </For>
         <Show when={props.now >= first() - 0.5 && props.now <= last() + 0.5}>
           <ReferenceLine
             orientation="vertical"

@@ -3,8 +3,8 @@
 // a scrollbar only if it scrolls, and lists what it will hold.
 import type { RegionArrangement } from "../../src/index";
 import { Show } from "solid-js";
+import { render } from "@solidjs/web";
 import { createHeld } from "../page-kit/held";
-import { render } from "solid-js/web";
 import { NavTabs } from "../../src/index";
 import "../../src/styles/global.css";
 import { ForecastingHeader } from "../forecasting/header";

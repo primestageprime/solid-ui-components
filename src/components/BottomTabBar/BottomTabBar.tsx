@@ -18,7 +18,8 @@
 // module-scope items array carries no JSX (JSX built outside a reactive root
 // stops tracking).
 // ============================================
-import { type Component, For, mergeProps } from "solid-js";
+import { type Component, For } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import "./BottomTabBar.css";
 
 export interface BottomTab {

@@ -24,7 +24,7 @@
 // no runtime side effects, so importing it is cheap and cycle-free.
 // ============================================
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { Cell } from "../DateAxis";
 import type { LabelZone, LineNames } from "../Chart/labelPlacement";
 import type { PlotLock } from "../Chart/plotLock";

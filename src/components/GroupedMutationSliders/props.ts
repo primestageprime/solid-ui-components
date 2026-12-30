@@ -1,6 +1,7 @@
 // The public prop types of GroupedMutationSliders. Types only — the component
 // is in GroupedMutationSliders.tsx, which re-exports these names unchanged.
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { GroupedMeasureAxes } from "./axes";
 import type { GroupedMeasureIndex, GroupedMutationEntity } from "./groups";
 import type { GroupedMutationSliderLabels } from "./labels";

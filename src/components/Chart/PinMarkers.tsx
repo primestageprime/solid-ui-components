@@ -7,14 +7,14 @@
 import {
   type Component,
   For,
-  type JSX,
   Show,
   createEffect,
   createMemo,
   createUniqueId,
-  mergeProps,
   onCleanup,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import { useChart } from "./context";
 import { DEFAULT_GLYPH_SIZE, ShapeGlyph, type Descriptor } from "./shapes";
@@ -151,8 +151,7 @@ export function PinMarkers<TPin extends Pin = Pin>(
 
   return (
     <g
-      class={`sui-chart__pin-markers${merged.class ? ` ${merged.class}` : ""}`}
-      classList={{ "sui-chart__pin-markers--inert": !interactive() }}
+      class={[`sui-chart__pin-markers${merged.class ? ` ${merged.class}` : ""}`, { "sui-chart__pin-markers--inert": !interactive() }]}
       clip-path={clipPath()}
       data-lane={merged.lane}
     >

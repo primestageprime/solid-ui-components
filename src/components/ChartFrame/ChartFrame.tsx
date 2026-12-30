@@ -64,13 +64,9 @@
 // mode to pick, and the face is `auto`'s — "shrink to fit" — reporting
 // `onYAxisPress`. The caller still owns the marks (`createAxisWaterMarks`).
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createSignal,
-  mergeProps,
-} from "solid-js";
+import { type Component, Show, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { IconOnlyButton } from "../Button";
 import { ButtonGroup } from "../ButtonGroup";
 import { FillFullscreenBox, FullscreenBox } from "../FullscreenBox";

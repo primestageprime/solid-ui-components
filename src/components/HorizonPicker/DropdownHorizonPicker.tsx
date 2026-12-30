@@ -5,7 +5,8 @@
 // longest option in a block or a stretched column too.
 // The form of HorizonPicker for touch widths, where four buttons are too wide.
 // ============================================
-import { type Component, type JSX, createMemo } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { HugClusterRow } from "../Layout";
 import { Picker } from "../Picker";
 import type { HorizonPickerDataProps } from "./HorizonPicker";

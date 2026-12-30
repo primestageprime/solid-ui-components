@@ -20,15 +20,8 @@
 // edit, else the role, so a number field that reads its value at mount
 // already has it. Closing drops the edits.
 // ============================================
-import {
-	type Component,
-	createEffect,
-	createMemo,
-	createSignal,
-	mergeProps,
-	on,
-	Show,
-} from "solid-js";
+import { effectOn, mergeProps } from "../../internal/solid-compat";
+import { type Component, createEffect, createMemo, createSignal, Show } from "solid-js";
 import { find, map } from "../../fn";
 import { checkLock } from "../../hooks/createYAxisStrategy";
 import { SmallButton, SmallDangerButton, SmallPrimaryButton } from "../Button";
@@ -151,9 +144,7 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 		return code === undefined ? null : props.labels[code];
 	};
 
-	createEffect(
-		on(
-			() => props.open,
+	effectOn(() => props.open,
 			(open) => {
 				if (open) return;
 				setNameEdit(null);
@@ -162,8 +153,7 @@ const RoleDetailsDialogBase: Component<RoleDetailsDialogProps> = (props) => {
 				setMaxEdit(null);
 				setTried(false);
 			},
-		),
-	);
+		);
 
 	const save = (): void => {
 		setTried(true);

@@ -7,7 +7,9 @@
 // pure formatter lives in `formatDateTimeRange.ts` so Primitives
 // can reuse the rule without composing this Composite.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { NowrapBody } from "../Text";
 import {
   formatDateTimeRange,

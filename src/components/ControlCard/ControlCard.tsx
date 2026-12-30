@@ -12,7 +12,8 @@
 // thing in, or an outline when the chart does not draw it, so the name keeps
 // its place.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { ScenarioGlyph, SmStatusBadge } from "../Badge";
 import type { Shape } from "../Chart/shapes";
 import { ActionSlot, ClusterRow, NarrowStack, SpreadRow } from "../Layout";

@@ -29,7 +29,7 @@
 // 2026-10-16 the helpers set `sortable` without `sortValue`, so a sortable
 // helper column sorted its JSX — i.e. not at all.)
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   FloatCell,
   IntCell,

@@ -26,14 +26,7 @@
 // Combobox.tsx) covers all `sui-combobox__*` classes used here.
 // ============================================
 import { Combobox as KobalteCombobox } from "@kobalte/core/combobox";
-import {
-  type Accessor,
-  createEffect,
-  createMemo,
-  createSignal,
-  For,
-  Show,
-} from "solid-js";
+import { type Accessor, createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import {
   NarrowStack,
   SpreadRow,

@@ -15,7 +15,7 @@
 //     the dashed line, a band runs from it to the value: green up, red down
 //     (Peter, 2026-12-02; priorBand.ts).
 // ============================================
-import { type Component, Index, Show } from "solid-js";
+import { For, type Component, Show } from "solid-js";
 import { rectCorner } from "../../internal/style/corner";
 import {
   BAND_HALF,
@@ -143,8 +143,7 @@ export const Marks: Component<MarksProps> = (props) => {
       <Show when={props.dial.futureArrow}>
         {(arrow) => (
           <path
-            class="sui-marked-slider__arrow--future"
-            classList={{ "sui-marked-slider__arrow--off": props.dial.offRange }}
+            class={["sui-marked-slider__arrow--future", { "sui-marked-slider__arrow--off": props.dial.offRange }]}
             d={arrow()}
           />
         )}
@@ -156,12 +155,11 @@ export const Marks: Component<MarksProps> = (props) => {
           no-shift tests assert. It carries no `aria-hidden` of its own: the
           whole overlay is already hidden. */}
       <text
-        class="sui-marked-slider__delta"
-        classList={{
+        class={["sui-marked-slider__delta", {
           [`sui-marked-slider__delta--${props.dial.changeTone}`]: true,
           "sui-marked-slider__delta--left": props.priorLine,
           "sui-marked-slider__reserved": props.deltaLabel === null,
-        }}
+        }]}
         x={deltaX()}
         y={deltaY()}
       >
@@ -172,7 +170,7 @@ export const Marks: Component<MarksProps> = (props) => {
           when={deltaLines(props.deltaLabel).length > 1}
           fallback={props.deltaLabel ?? NBSP}
         >
-          <Index each={deltaLines(props.deltaLabel)}>
+          <For keyed={false} each={deltaLines(props.deltaLabel)}>
             {(line, index) => (
               <tspan
                 x={deltaX()}
@@ -185,7 +183,7 @@ export const Marks: Component<MarksProps> = (props) => {
                 {line()}
               </tspan>
             )}
-          </Index>
+          </For>
         </Show>
       </text>
       {/* The prior figure, level with the prior arrowhead and left of it.

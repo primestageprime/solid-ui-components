@@ -2,7 +2,8 @@
 // toolbar, a form field and a scrolling modal. Under each one, today's
 // Dropdown family and Select show the same options in the same place. All of
 // them share one state, so a pick in one shows in all.
-import { type Component, type JSX, createSignal } from "solid-js";
+import { type Component, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { GhostButton, IconOnlyButton, SecondaryButton, SmallButton } from "../../src/components/Button";
 import {
   CompactDropdown,

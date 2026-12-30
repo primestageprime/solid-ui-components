@@ -1,6 +1,7 @@
 // The public prop types of MutationSliders. Types only — the component is in
 // MutationSliders.tsx, which re-exports these names unchanged.
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { Domain, Entity } from "../MarkedSlider/geometry";
 import type { SliderGroup } from "./groups";
 import type { MutationSliderLabels } from "./labels";

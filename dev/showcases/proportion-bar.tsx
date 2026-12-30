@@ -1,5 +1,5 @@
 // ProportionBar — a whole cut into its parts: a rounded bar and a legend.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { CompactProportionBar, HeadlineProportionBar } from "../../src/components/ProportionBar";
 import { SectionTitle, SubsectionTitle, MutedBody } from "../../src/components/Text";
 

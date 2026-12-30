@@ -75,16 +75,9 @@
 // A pixel never crosses into a consumer: the token is resolved in
 // `geometry.ts` and the track is `FillPaneRailGrid`'s.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  onMount,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, onMount, splitProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
   FillPaneRailGrid,

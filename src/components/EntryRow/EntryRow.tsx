@@ -12,7 +12,9 @@
 //
 // For a name with a progress bar use RowCard. For a card use EntityCard.
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { Badge, type BadgeProps } from "../DataList";
 import { TextButton } from "../Button";
 import { TightClusterRow, createBox, createStack } from "../Layout";

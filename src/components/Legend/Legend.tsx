@@ -15,14 +15,9 @@
 // is applied via inline style (on the swatch element's background-color).
 // All layout/spacing/typography is owned by the stylesheet.
 // ============================================
-import {
-  type Component,
-  For,
-  Show,
-  type JSX,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Legend.css";
 import { pipe, filter, join } from "../../fn";
 import { type LegendMark, LegendMarkSwatch } from "./LegendMarkSwatch";
@@ -141,12 +136,11 @@ export const Legend: Component<LegendProps> = (rawProps) => {
         {(item) => (
           // biome-ignore lint/a11y/useSemanticElements: intentional ARIA listitem; native <li> would add a list marker and default spacing, breaking the inline-flex swatch/label row
           <div
-            class="sui-legend__item"
-            classList={{
+            class={["sui-legend__item", {
               "sui-legend__item--highlighted":
                 local.highlightedLabel === item.label,
               "sui-legend__item--danger": item.tone === "danger",
-            }}
+            }]}
             role="listitem"
             onMouseEnter={() => local.onItemHover?.(item.label)}
             onMouseLeave={() => local.onItemHover?.(null)}

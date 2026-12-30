@@ -11,7 +11,9 @@
 // every login's id_token, and nagging a user who has seen and understood
 // the hint helps nobody. Linking clears the claim at the next login anyway.
 // ============================================
-import { Show, createSignal, onMount, type JSX } from "solid-js";
+import { Show, createSignal } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
+import type { JSX } from "@solidjs/web";
 import { NoticeBar } from "../Surface/variants";
 import { GrowBox } from "../Layout/variants";
 import { TextBody } from "../Text/variants";

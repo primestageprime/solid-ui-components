@@ -7,7 +7,9 @@
 // FormulaProvider (from MathFormula, Atomic) + NarrowStack
 // (Layout Curried Variant).
 // ============================================
-import { type JSX, splitProps, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
+import { Show } from "solid-js";
 import { FormulaProvider } from "../MathFormula/MathFormula";
 import { ResultDisplay } from "./ResultDisplay";
 import { NarrowStack } from "../Layout/variants";

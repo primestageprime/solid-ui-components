@@ -13,7 +13,8 @@
 // No CSS. Composes Tabs, LeftTruthToggle, GhostButton, PrimaryButton,
 // ContentStack and SpreadRow.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { map } from "../../fn";
 import { useHotkeys } from "../../hooks";
 import { GhostButton, PrimaryButton } from "../Button";

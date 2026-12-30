@@ -11,7 +11,8 @@
 // The parts of the middle panel stand in a BenchColumn. For a list and what it
 // opens use ListDetailPanes.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { NarrowStack } from "../Layout";
 import { createThreePanelLayout } from "../ThreePanelLayout";
 

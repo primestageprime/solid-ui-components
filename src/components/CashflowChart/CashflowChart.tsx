@@ -15,15 +15,8 @@
 // Trimmed from the original: the monthly `CashflowChart` variant, ghost-line
 // snapshots, and goal overlays. The WEEKLY chart — bars, balance line, now
 // marker, bankruptcy annotation, and hover popover — is preserved.
-import {
-  type Component,
-  For,
-  Show,
-  createSignal,
-  createMemo,
-  onMount,
-  onCleanup,
-} from "solid-js";
+import { type Component, For, Show, createSignal, createMemo, onCleanup } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { scaleBand, scaleLinear } from "d3-scale";
 import { insetSpan } from "../../internal/geometry/insetSpan";
 import "./CashflowChart.css";

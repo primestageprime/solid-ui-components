@@ -1,6 +1,6 @@
 // lastReviewedAt: 2026-05-28
 // lastReviewedBy: adlai.arnold
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { Cell } from "./cells";
 
 /** Per-cell context for the day-flavored renderer. */

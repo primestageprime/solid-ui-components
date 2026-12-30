@@ -10,7 +10,9 @@
 // Time parsing follows the dside convention: 1..8 are PM hours.
 // Extracted from dside-ui DesignView (PerDayGrid + parseTime).
 // ============================================
-import { type Component, For, type JSX, mergeProps } from "solid-js";
+import { type Component, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "./WeekCalendar.css";
 
 export interface WeekCalendarBlock {

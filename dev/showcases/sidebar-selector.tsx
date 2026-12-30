@@ -154,10 +154,9 @@ export const SidebarSelectorShowcase: Component = () => {
             renderCard={(data, isSelected) => (
               <div>
                 <div
-                  class="sidebar-selector-demo__card-title"
-                  classList={{
+                  class={["sidebar-selector-demo__card-title", {
                     "sidebar-selector-demo__card-title--selected": isSelected,
-                  }}
+                  }]}
                 >
                   {data.title}
                 </div>
@@ -175,15 +174,14 @@ export const SidebarSelectorShowcase: Component = () => {
                     </h4>
                     <TextBody>{data.description}</TextBody>
                     <p
-                      class="sidebar-selector-demo__sel-status"
-                      classList={{
+                      class={["sidebar-selector-demo__sel-status", {
                         "sidebar-selector-demo__sel-status--online":
                           data.status === "Online",
                         "sidebar-selector-demo__sel-status--offline":
                           data.status === "Offline",
                         "sidebar-selector-demo__sel-status--other":
                           data.status !== "Online" && data.status !== "Offline",
-                      }}
+                      }]}
                     >
                       {data.status}
                     </p>

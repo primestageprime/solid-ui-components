@@ -1,5 +1,6 @@
 import { render, screen } from "@solidjs/testing-library";
-import { createSignal, onMount } from "solid-js";
+import { createSignal } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { describe, expect, it, vi } from "vitest";
 import {
   AnswerText,

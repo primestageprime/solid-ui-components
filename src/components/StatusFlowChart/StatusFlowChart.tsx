@@ -2,15 +2,9 @@
 // lastReviewedBy: adlai.arnold
 // StatusFlowChart — Composite (Depth 2). Composes SwimlaneChart (Depth 1).
 // Tags: shows:flow, shows:chart, shows:count, does:view, does:hover, data:steps, data:grouped, role:panel
-import {
-  createMemo,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  onMount,
-  type Component,
-  type JSX,
-} from "solid-js";
+import { createMemo, createSignal, onCleanup, type Component } from "solid-js";
+import { mergeProps, onMount } from "../../internal/solid-compat";
+import type { JSX } from "@solidjs/web";
 import { SwimlaneChart } from "../SwimlaneChart";
 import type { DAGNode, NodeRenderState } from "../DagChart/types";
 import {

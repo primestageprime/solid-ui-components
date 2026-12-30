@@ -2,7 +2,8 @@
 // lastReviewedBy: adlai.arnold
 // DailyDateAxis — Composed (Depth 2). Curried variant that renders DateAxis (Depth 1).
 // Tags: shows:axis, shows:date, shows:heatmap, does:select, does:drag, data:time-series, role:control
-import { type Component, type JSX, createMemo } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { DateAxis } from "./DateAxis";
 import { dailyCells, isSameCalendarDay, type Cell } from "./cells";
 import { findIndex } from "../../fn";

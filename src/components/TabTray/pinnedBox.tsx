@@ -10,7 +10,9 @@
 // only the tab colour, as data; the box paints `trayTint(color)`. Approved by
 // the owner 2026-12-09.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { type BoxDataProps, createBox } from "../Layout";
 import { trayTint } from "./TabTray";
 

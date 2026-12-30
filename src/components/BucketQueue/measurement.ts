@@ -11,7 +11,8 @@
 // `renderItem` alters row height without altering the root's size, so a
 // root-only observer never re-fired and left every bucket sized from whatever
 // was on screen at mount.
-import { createSignal, onMount, onCleanup } from "solid-js";
+import { createSignal, onCleanup } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { flatMap } from "../../fn";
 import { BORDERS_FALLBACK, retainRowHeights } from "./layout";
 import { observeSize } from "../../internal/dom/observeSize";

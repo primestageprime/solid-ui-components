@@ -14,11 +14,11 @@
 // inside a Modal and "page" outside one.
 // ============================================
 import {
-	type Accessor,
-	createContext,
-	createRenderEffect,
-	onCleanup,
-	useContext,
+  type Accessor,
+  createContext,
+  createRenderEffect,
+  onCleanup,
+  useContext,
 } from "solid-js";
 import type { HotkeyRank } from "../hotkeyDispatch";
 import { registerHotkey } from "./hotkeyRegistry";

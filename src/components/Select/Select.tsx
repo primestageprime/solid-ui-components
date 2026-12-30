@@ -14,13 +14,9 @@ import {
   Select as KobalteSelect,
   type SelectRootProps as KobalteSelectRootProps,
 } from "@kobalte/core/select";
-import {
-  type Accessor,
-  type Component,
-  type JSX,
-  Show,
-  splitProps,
-} from "solid-js";
+import { type Accessor, type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { ICON_PATHS } from "../Icon/Icon";
 import { pipe, pluck, join } from "../../fn";
 import "./Select.css";

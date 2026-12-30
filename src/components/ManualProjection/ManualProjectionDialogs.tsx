@@ -21,8 +21,8 @@
 // CurrencyInputByScale, ThemedNumberInput, BaseTable, GhostButton,
 // PrimaryButton, LooseWrapRow, TightStack and Text variants.
 // ============================================
-import type { Component, JSX } from "solid-js";
-import { Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { GhostButton, PrimaryButton } from "../Button";
 import { CurrencyInputByScale } from "../CurrencyInput";
 import { DayOfMonthField } from "../PopoverField";

@@ -1,11 +1,5 @@
-import {
-  type Component,
-  type JSX,
-  createSignal,
-  createMemo,
-  Show,
-  onCleanup,
-} from "solid-js";
+import { type Component, createSignal, createMemo, Show, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { SplitQueueList } from "../../src/components/SplitQueueList";
 import { SegmentedControl } from "../../src/components/SegmentedControl";
 import {

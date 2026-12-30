@@ -23,7 +23,8 @@
 // passed per render: `createThreeSlotRow({ startWidth: "160px" })`. Omitted,
 // the start track is `auto`.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { createGrid } from "../Layout/Grid";
 import { ClusterRow, EndClusterRow, GrowCenterRow } from "../Layout/variants";
 

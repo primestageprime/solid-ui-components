@@ -6,7 +6,8 @@
 // Owns CSS (SprintSelector.css), no component imports.
 // Horizontal row of mini stacked bars for week selection.
 // ============================================
-import { type Component, splitProps, For, createMemo } from "solid-js";
+import { type Component, For, createMemo } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import "./SprintSelector.css";
 
 export interface SprintSummary {

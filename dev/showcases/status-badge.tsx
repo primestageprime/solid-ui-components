@@ -1,5 +1,5 @@
 import { type Component, For } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { Dynamic } from "@solidjs/web";
 import { StatusBadge } from "../../src/components/Badge/StatusBadge";
 import {
   SmStatusBadge,

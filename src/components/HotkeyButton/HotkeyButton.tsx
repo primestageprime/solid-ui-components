@@ -26,15 +26,9 @@
 // unsettled `onAction` / `action`) and SPENT: the key does nothing and
 // nothing shows. Inside a Modal the claim lives in the Modal's layer.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createMemo,
-  createSignal,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, createMemo, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { Button, type ButtonProps } from "../Button/Button";
 import { Icon, type IconName } from "../Icon";
 import { useHotkey } from "../../hooks/hotkeys/useHotkey";
@@ -275,8 +269,7 @@ export const HotkeyButton: Component<HotkeyButtonProps> = (props) => {
       <Show when={modern() && local.hotkeys?.[0]}>
         {(k) => (
           <span
-            class="sui-btn__hotkey"
-            classList={{ "sui-btn__hotkey--letter": isLetterKey(k()) }}
+            class={["sui-btn__hotkey", { "sui-btn__hotkey--letter": isLetterKey(k()) }]}
             aria-hidden="true"
           >
             {keyGlyph(k(), mac)}

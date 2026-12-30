@@ -10,14 +10,8 @@
 // PairedTables needs 1100px for two. WidePairedTables, for a table with a tree
 // or many columns, needs 1600px.
 // ============================================
-import {
-  type Accessor,
-  For,
-  type JSX,
-  Show,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { type Accessor, For, Show, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { filter } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { FillColumn, FillStretchRow, GrowColumn } from "../Layout";

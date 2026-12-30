@@ -36,14 +36,9 @@
 // `prefers-reduced-motion` there is no wait and no slide. A reveal is
 // settled only after its wait AND its slide.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  createEffect,
-  createSignal,
-  on,
-  onCleanup,
-} from "solid-js";
+import { effectOn } from "../../internal/solid-compat";
+import { type Component, createEffect, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { filter, length, map } from "../../fn";
 import "./SlideReveal.css";
 
@@ -130,9 +125,7 @@ export const SlideReveal: Component<SlideRevealProps> = (props) => {
     props.order === undefined || root === undefined || reducedMotion()
       ? 0
       : staggerDelayMs(props.order, orderedSiblings(root));
-  createEffect(
-    on(
-      () => props.when,
+  effectOn(() => props.when,
       (when) => {
         setSettled(false);
         if (!when) return;
@@ -142,8 +135,7 @@ export const SlideReveal: Component<SlideRevealProps> = (props) => {
         onCleanup(() => clearTimeout(timer));
       },
       { defer: true },
-    ),
-  );
+    );
   const classes = (): string =>
     [
       "sui-slide-reveal",

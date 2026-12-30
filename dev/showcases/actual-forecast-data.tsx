@@ -3,7 +3,7 @@
 // band with payroll dips, today at $7,239, then a forecast that steps up
 // on the 1st of each month and bleeds $500 a day, with a widening range.
 // Same shape as the thorcasting briefing screenshot of 2026-10-27.
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { ActualForecastRange } from "../../src/components/ActualForecastChart";
 import type { CashflowCell } from "../../src/components/CashflowScrubChart";
 import { dailyCells } from "../../src/components/DateAxis";

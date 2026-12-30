@@ -82,8 +82,7 @@ export const TagPill: Component<TagPillProps> = (props) => {
       when={parts().split}
       fallback={
         <span
-          class="sui-tag-pill"
-          classList={{ "sui-tag-pill--active": parts().active }}
+          class={["sui-tag-pill", { "sui-tag-pill--active": parts().active }]}
         >
           <Show when={isNumericLabel(parts().label)} fallback={parts().label}>
             <DigitRoller value={parts().label} />
@@ -92,8 +91,7 @@ export const TagPill: Component<TagPillProps> = (props) => {
       }
     >
       <span
-        class="sui-tag-pill sui-tag-pill--split"
-        classList={{ "sui-tag-pill--active": parts().active }}
+        class={["sui-tag-pill sui-tag-pill--split", { "sui-tag-pill--active": parts().active }]}
       >
         <span class="sui-tag-pill__ns">{parts().ns}</span>
         <span class="sui-tag-pill__val">{parts().val}</span>

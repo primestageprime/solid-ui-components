@@ -7,8 +7,8 @@
 // StatusBadge (Atomic). Semantic data table
 // with DTable, DT, DD, DRow, Badge, Val, etc.
 // ============================================
-import type { Component, JSX, ParentComponent } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import type { Component, ParentComponent } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import {
   CellTable,
   CellRow,

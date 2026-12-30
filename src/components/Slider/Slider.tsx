@@ -50,15 +50,9 @@ import {
   Slider as KobalteSlider,
   type SliderRootProps as KobalteSliderRootProps,
 } from "@kobalte/core/slider";
-import {
-  type Component,
-  For,
-  type JSX,
-  Match,
-  Switch,
-  children,
-  splitProps,
-} from "solid-js";
+import { type Component, For, Match, Switch, children } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { SliderField } from "./SliderField";
 import { DEFAULT_STEP, commitTyped, resolveTicks } from "./logic";
 import "./Slider.css";
@@ -325,8 +319,7 @@ export const Slider: Component<SliderProps> = (props) => {
         <For each={notches()}>
           {(tick) => (
             <span
-              class="sui-slider__tick"
-              classList={{ "sui-slider__tick--passed": tick <= local.value }}
+              class={["sui-slider__tick", { "sui-slider__tick--passed": tick <= local.value }]}
               style={notchLeft(tickPercent(tick, local.min, local.max))}
               data-value={tick}
               aria-hidden="true"

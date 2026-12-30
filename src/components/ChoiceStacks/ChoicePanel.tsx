@@ -8,13 +8,9 @@
 // ChoiceStacks and DatedChoiceCards, so both look the same. The package does not
 // export it.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createEffect,
-  on,
-} from "solid-js";
+import { effectOn } from "../../internal/solid-compat";
+import { type Component, Show, createEffect } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
 import { MutedEmptyState } from "../Feedback";
 import { FilterBox } from "../FilterBox";
@@ -70,13 +66,10 @@ export const ChoicePanel = <SortId extends string>(
   },
 ): JSX.Element => {
   let top!: HTMLElement;
-  createEffect(
-    on(
-      () => props.topKey,
+  effectOn(() => props.topKey,
       () => scrollerOf(top)?.scrollTo?.({ top: 0 }),
       { defer: true },
-    ),
-  );
+    );
   return (
     <StacksFrame onKeyDown={(e) => props.onKeyDown?.(e)}>
       <StacksTop

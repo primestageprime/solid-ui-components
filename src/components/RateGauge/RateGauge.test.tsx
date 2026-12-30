@@ -14,7 +14,8 @@
 // default.
 // ============================================
 import { render } from "@solidjs/testing-library";
-import { type JSX, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createSignal } from "solid-js";
 import { describe, expect, it } from "vitest";
 import { RateGauge, createRateGauge } from "./RateGauge";
 import { RateDial } from "./variants";

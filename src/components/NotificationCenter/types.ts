@@ -3,7 +3,7 @@
 // The public data contract, extracted so the component, the row, and the
 // prefab action builders share one definition without an import cycle.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { IconName } from "../Icon/Icon";
 
 export type NotificationTone = "info" | "task" | "warning";

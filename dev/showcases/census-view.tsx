@@ -1,7 +1,6 @@
 // dev/showcases/census-view.tsx — CensusView showcase
 // Note: adapters (adaptNetSuite, etc.) stay app-side; SUI ships normalized types + view only.
-import type { Component } from "solid-js";
-import { createSignal } from "solid-js";
+import { type Component, createSignal } from "solid-js";
 import { CensusView, type CensusTable } from "../../src/components/CensusView";
 import { SmallGhostButton } from "../../src/components/Button";
 import { NarrowStack, WrappedClusterRow } from "../../src/components/Layout";

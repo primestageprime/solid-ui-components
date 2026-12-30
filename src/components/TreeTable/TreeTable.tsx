@@ -26,7 +26,8 @@
 // Not role="treegrid" — nothing here provides its arrow-key contract (the
 // same reasoning as NestedList's list-not-tree note in COMPONENTS.md).
 // ============================================
-import { type Accessor, type JSX, Show, createMemo, createSignal } from "solid-js";
+import { type Accessor, Show, createMemo, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { liveById } from "../../internal/liveById";
 import { DisclosureButton, ReservedDisclosureButton } from "../Button";
 import { SmallCheckbox } from "../Checkbox";

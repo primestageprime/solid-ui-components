@@ -7,14 +7,9 @@
 // Vertical stack of items with status cells per key.
 // Earliest items at bottom, latest on top.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  splitProps,
-  For,
-  Show,
-  createSignal,
-} from "solid-js";
+import { type Component, For, Show, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import "./HeatStack.css";
 

@@ -28,7 +28,9 @@
 // "P"), derive them once with `deriveInitials(names)` from ./initials and feed
 // the result in — this component does not disambiguate on its own.
 // ============================================
-import { type Component, type JSX, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "./AssigneeIcon.css";
 
 export interface AssigneeIconProps {
@@ -69,8 +71,7 @@ export const AssigneeIcon: Component<AssigneeIconProps> = (props) => {
       : undefined;
   return (
     <span
-      class="sui-assignee-icon"
-      classList={{ "sui-assignee-icon--active": props.active }}
+      class={["sui-assignee-icon", { "sui-assignee-icon--active": props.active }]}
       title={props.title ?? props.initials}
     >
       <Show

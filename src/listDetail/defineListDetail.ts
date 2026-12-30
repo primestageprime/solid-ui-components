@@ -4,8 +4,7 @@
 // and handlers, and a dump(). Everything entity-specific arrives as configuration; there are no
 // app nouns here. Named `define*` (not `create*`) on purpose: singularity canon C11 rejects any
 // `create*` factory imported from SUI.
-import { createSignal } from "solid-js";
-import { createStore, unwrap, type SetStoreFunction } from "solid-js/store";
+import { createSignal, createStore, unwrap, type SetStoreFunction } from "solid-js";
 import { filter, find, map } from "../fn";
 import { focusById, watchFocus } from "./focus";
 import {

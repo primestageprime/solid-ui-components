@@ -30,7 +30,8 @@
 // KEYBOARD: one tab stop per month (roving tabindex); arrows move a day / a
 // week, Home/End the ends of the week row, Enter/Space toggle.
 // ============================================
-import { type Component, For, Show, createSignal, mergeProps } from "solid-js";
+import { type Component, For, Show, createSignal } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import {
   type MonthWeek,
   dayMove,
@@ -150,11 +151,10 @@ export const MonthDayGrid: Component<
     // biome-ignore lint/a11y/useSemanticElements: a fieldset would add form semantics and a legend to a calendar of toggles; a labelled group is the WAI-ARIA shape here
     <div
       ref={root}
-      class="sui-month-day-grid"
-      classList={{
+      class={["sui-month-day-grid", {
         "sui-month-day-grid--square": square(),
         "sui-month-day-grid--dimmed": props.dimmed === true,
-      }}
+      }]}
       role="group"
       aria-label={props.label ?? monthName.format(asDate(`${props.month}-01`))}
     >
@@ -184,8 +184,7 @@ export const MonthDayGrid: Component<
                       <button
                         type="button"
                         data-day={day()}
-                        class="sui-month-day-grid__day"
-                        classList={{
+                        class={["sui-month-day-grid__day", {
                           "sui-month-day-grid__day--selected":
                             state(day()).selected === true,
                           "sui-month-day-grid__day--accent":
@@ -193,7 +192,7 @@ export const MonthDayGrid: Component<
                           "sui-month-day-grid__day--muted":
                             state(day()).tone === "muted",
                           "sui-month-day-grid__day--disabled": !enabled(day()),
-                        }}
+                        }]}
                         tabindex={day() === tabStop() ? 0 : -1}
                         aria-pressed={state(day()).selected === true}
                         aria-disabled={enabled(day()) ? undefined : "true"}

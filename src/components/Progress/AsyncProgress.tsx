@@ -6,14 +6,9 @@
 // Time-based progress bar that estimates completion
 // from historical max durations stored in localStorage.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  splitProps,
-  createSignal,
-  createEffect,
-  onCleanup,
-} from "solid-js";
+import { type Component, createSignal, createEffect, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { TightStack, BaselineSpreadRow } from "../Layout/variants";
 import "./AsyncProgress.css";
 

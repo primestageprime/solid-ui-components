@@ -10,7 +10,7 @@
 // two identically-labelled dials are still tellable apart).
 // ============================================
 import { fireEvent, render } from "@solidjs/testing-library";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { ItemTintSurface } from "../Surface";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";

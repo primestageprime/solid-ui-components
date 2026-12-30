@@ -3,7 +3,7 @@
 // focus / checking, and a transfer animation played whenever an item's bucket
 // changes. Supersedes SplitQueueList (see
 // docs/superpowers/specs/2026-07-24-bucket-queue-merge-design.md).
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { Tone } from "../../types";
 
 /** One bucket of the progression bar. */

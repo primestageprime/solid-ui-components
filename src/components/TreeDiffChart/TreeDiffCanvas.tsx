@@ -35,7 +35,8 @@
  * Labels the CHART mints ("commit", "root tree", "[SAME]") are a known, short,
  * enumerated set and stay plain SVG `<text>`.
  */
-import { createMemo, For, type JSX, Show } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { rectCorner } from "../../internal/style/corner";
 import { filter, join, map } from "../../fn";
 import { DagArrowMarker, DagSvgEdge } from "../../internal/dag-svg";

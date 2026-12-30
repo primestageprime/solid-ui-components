@@ -11,7 +11,8 @@
 // top to bottom: steps and answers have different heights, and the title would
 // jump each time the content changes. Long content runs down and scrolls.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { createBox, createStack } from "../Layout";
 import { TextBody, createText } from "../Text";
 

@@ -1,5 +1,6 @@
 // The hidden file input behind each picker, and the way to open it.
-import { type JSX, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onCleanup } from "solid-js";
 import { filter, join, map } from "../fn";
 import { acceptedNames, isAccepted } from "./acceptedFile";
 

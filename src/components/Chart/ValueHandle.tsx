@@ -30,7 +30,8 @@
 //
 // Keyboard: the grip is a `slider`; ArrowUp/ArrowDown report `value ± step`
 // through `onDragEnd`, the same exit a drag takes.
-import { Index, type JSX, createSignal } from "solid-js";
+import { For, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { useChart } from "./context";
 
 /** Grip thickness in px — thick enough to grab, thin enough to read as an edge. */
@@ -98,7 +99,7 @@ export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
 
   return (
     <g class="sui-chart__value-handles">
-      <Index each={props.data}>
+      <For keyed={false} each={props.data}>
         {(item, i) => {
           let dragging = false;
           const [hovered, setHovered] = createSignal(false);
@@ -181,7 +182,7 @@ export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
             </g>
           );
         }}
-      </Index>
+      </For>
     </g>
   );
 }

@@ -8,7 +8,8 @@
 // in integer cents; the rules live in `payroll.ts`. Overtime is not modelled.
 // Factory: createHourlyWageAmountStrip({}).
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { CountInput10K } from "../CurrencyInput";
 import { ChipCluster } from "../Layout/variants";
 import { NoteText } from "../Text/variants";

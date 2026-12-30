@@ -1,4 +1,5 @@
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { ValueRenderer } from "../../src/components/ValueRenderer";
 import { NarrowStack } from "../../src/components/Layout";
 import { Text } from "../../src/components/Text/Text";

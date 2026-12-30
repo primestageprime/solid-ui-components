@@ -11,7 +11,8 @@
 // every consumer. It is never a call-site prop. An agent asked to "make the
 // left column wider" asks which of the two before editing.
 // ============================================
-import { type Component, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { createThreePanelLayout, ThreePanelLayout } from "./ThreePanelLayout";
 import type { ThreePanelLayoutDataProps } from "./ThreePanelLayout";
 import { THREE_PANEL_ASIDE_WIDTH as W } from "./tokens";

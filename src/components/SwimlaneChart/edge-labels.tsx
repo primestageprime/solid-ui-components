@@ -1,7 +1,8 @@
 // SwimlaneChart — edge labels. One <text> per labelled edge at the midpoint of its routed path. The
 // midpoint is measured from a hidden twin of the path (getPointAtLength), so any routing style works;
 // a vertical edge takes its label to the right, any other above. Re-measured whenever `d` changes.
-import { createEffect, createSignal, For, type JSX, onCleanup, Show } from "solid-js";
+import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { EdgeView } from "./geometry";
 
 export type SwimlaneEdgeLabelsProps = {

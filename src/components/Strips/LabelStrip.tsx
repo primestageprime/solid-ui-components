@@ -5,7 +5,8 @@
 // writes that same string wherever its shape keeps a label.
 // Factory: createLabelStrip({ label }) for the caption.
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { NameInput } from "../Inputs";
 
 export interface LabelStripProps {

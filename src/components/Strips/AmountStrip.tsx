@@ -10,7 +10,8 @@
 // horizontally, wrapping when the row is full. The rules (`values.ts`) are pure.
 // Factory: createAmountStrip({ magnitude, precision, unit }).
 // ============================================
-import { type Component, Match, Show, Switch, mergeProps } from "solid-js";
+import { type Component, Match, Show, Switch } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { CountInput100, CountInput10K } from "../CurrencyInput";
 import { ChipCluster } from "../Layout/variants";
 import { SegmentedInput } from "../SegmentedInput";

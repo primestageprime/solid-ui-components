@@ -60,16 +60,8 @@
 // move its peers instead of itself, and that decision cannot be made here
 // without this component knowing the row.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createEffect,
-  children,
-  createSignal,
-  onCleanup,
-} from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, Show, createEffect, children, createSignal, onCleanup } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import {
   GlyphSlotGhostButton,
   ReservedGlyphSlotButton,

@@ -38,7 +38,7 @@ export interface ActionPillProps {
 }
 
 export const ActionPill: Component<ActionPillProps> = (props) => (
-  <span class="sui-action-pill" classList={{ "sui-action-pill--active": props.active }}>
+  <span class={["sui-action-pill", { "sui-action-pill--active": props.active }]}>
     <button type="button" class="sui-action-pill__press" aria-label={props.pressLabel} onClick={() => props.onPress()}>
       <Show when={props.color}>{(color) => <ScenarioGlyph filled shape="square" color={color()} />}</Show>
       <span class="sui-action-pill__text">{props.text}</span>

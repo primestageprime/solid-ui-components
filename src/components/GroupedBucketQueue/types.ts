@@ -6,7 +6,7 @@
 // component imports BucketQueue's internal ./keyboard and ./selection
 // modules by relative path, so BucketQueue's own public surface is
 // untouched).
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { GroupNode } from "./groupTree";
 
 export interface GroupedBucketQueueProps<T> {

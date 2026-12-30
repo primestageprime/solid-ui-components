@@ -23,13 +23,9 @@
 //   />
 // Factory: createFormComposite() for curried variants.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { AutoStackRow, AutoStackItem } from "../Layout/AutoStack";
 import { pipe, filter, join } from "../../fn";
 

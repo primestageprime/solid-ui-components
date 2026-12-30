@@ -1,4 +1,5 @@
-import { createSignal, For, type Component, type JSX } from "solid-js";
+import { createSignal, For, type Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Button } from "../../src/components/Button/Button";
 import {
   DefaultButton,

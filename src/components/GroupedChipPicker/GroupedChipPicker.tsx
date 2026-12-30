@@ -42,9 +42,8 @@
 // (a press picks them all). One fixed-size box, so a press never shifts the
 // row.
 // ============================================
-import { For, type JSX, Show, createMemo } from "solid-js";
-import { Dynamic } from "solid-js/web";
-import type { Component } from "solid-js";
+import { For, Show, createMemo, type Component } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import { createButton } from "../Button/Button";
 import { SmallButton } from "../Button/variants";
 import { SmallCheckbox } from "../Checkbox/variants";

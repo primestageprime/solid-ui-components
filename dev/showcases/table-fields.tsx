@@ -5,8 +5,7 @@
 // No width, no align, no style — field types own ALL geometry; data-driven
 // color is a configure-time tone function; selection ships select-all +
 // shift-click range for free.
-import { type Component, For, Show, createSignal } from "solid-js";
-import { createStore, produce } from "solid-js/store";
+import { type Component, For, Show, createSignal, createStore, produce } from "solid-js";
 import {
   type FieldCol,
   type FieldSpec,

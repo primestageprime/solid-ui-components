@@ -7,7 +7,8 @@
 // an aria-label so a screen reader says the same words. Not exported from the
 // package: the three glyphs are the call sites.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Tooltip } from "../Tooltip";
 import "./Glyphs.css";
 

@@ -6,13 +6,8 @@
 // Composes HeartbeatSparkline (Atomic). Owns the sample buffer + tick timer
 // and derives connection state from the most recent heartbeat timestamp.
 // ============================================
-import {
-  type Component,
-  createSignal,
-  onCleanup,
-  onMount,
-  createEffect,
-} from "solid-js";
+import { type Component, createSignal, onCleanup, createEffect } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import {
   HeartbeatSparkline,
   type ConnectionState,

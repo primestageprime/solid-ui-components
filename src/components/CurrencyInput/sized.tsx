@@ -22,7 +22,9 @@
 // Cents follow the `step` the caller gives (step 1 or 1000 reads as whole
 // dollars or thousands; the mask still shows ".00").
 // ============================================
-import { type Component, type JSX, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import {
   ThemedNumberInput,
   type ThemedNumberInputProps,

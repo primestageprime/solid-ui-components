@@ -10,7 +10,8 @@
 // Primitive owns the styling rule; this is the "truly dynamic
 // per-instance value" carve-out).
 // ============================================
-import { type Component, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import "./NumberWithUnits.css";
 
 export interface NumberWithUnitsProps {

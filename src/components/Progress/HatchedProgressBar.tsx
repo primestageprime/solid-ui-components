@@ -9,7 +9,9 @@
 // fractions `done / total` and `active / total`.
 //   <HatchedProgressBar done={2} active={1} total={4} />
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./HatchedProgressBar.css";
 
 export interface HatchedProgressBarProps extends JSX.HTMLAttributes<HTMLDivElement> {

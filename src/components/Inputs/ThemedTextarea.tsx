@@ -6,7 +6,9 @@
 // Owns CSS (ThemedInputs.css), no component imports.
 // Styled textarea with optional label.
 // ============================================
-import { type Component, type JSX, createUniqueId, splitProps } from "solid-js";
+import { type Component, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { GrowColumn } from "../Layout/variants";
 import "./ThemedInputs.css";
 import { type AutofillProps, noAutofillAttrs } from "./noAutofill";

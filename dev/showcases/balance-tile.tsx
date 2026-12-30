@@ -1,5 +1,5 @@
 // BalanceTile — one balance as a card, with an optional holdings strip.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { BalanceTile } from "../../src/components/BalanceTile";
 import { LooseFillCardGrid } from "../../src/components/Layout";
 import { SectionTitle, MutedBody } from "../../src/components/Text";

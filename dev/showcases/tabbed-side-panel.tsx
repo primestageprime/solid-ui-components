@@ -1,5 +1,5 @@
 import { type Component, createMemo, createSignal } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { Dynamic } from "@solidjs/web";
 import {
   TabbedSidePanel,
   createTabbedSidePanel,

@@ -1,7 +1,8 @@
 // SlotCard — the whole curried template family, each rendered at three widths
 // so the priority-based slot dropping is visible rather than described.
 // (Promoted out of the retired slot-cards workshop bench, 2026-07-27.)
-import { type Component, type JSX, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   SubsectionTitle,
   TextBody,

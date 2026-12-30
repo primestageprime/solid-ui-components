@@ -8,7 +8,9 @@
 // same contiguous run of a group. Stack N members → one unbroken
 // `]`-shape. Optional badge on run leaders.
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./GroupBracket.css";
 
 /**

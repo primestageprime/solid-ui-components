@@ -17,7 +17,7 @@
 // prop, so the trigger's content is a screen-reader-only span beside
 // PopoverMenu's own aria-hidden caret.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
 import { IconOnlyButton } from "../Button";
 import { type IconName, createIcon } from "../Icon";

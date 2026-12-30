@@ -6,7 +6,8 @@
 // CONTROLLED: the caller owns `collapsed` (thorcasting stores it as a sticky
 // user preference; the bench just keeps a signal).
 // ============================================
-import { type Component, type JSX, createSignal, createUniqueId } from "solid-js";
+import { type Component, createSignal, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   AreaSeries,
   BarSeries,

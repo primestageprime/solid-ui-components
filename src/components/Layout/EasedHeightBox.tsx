@@ -7,7 +7,9 @@
 // The style is a computed object, like MatchedWidthItem's: the height is a
 // runtime measure (style-rubric 'measured').
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { type BoxDataProps, createBox } from "./Box";
 
 export interface EasedHeightBoxProps extends Omit<BoxDataProps, "style"> {

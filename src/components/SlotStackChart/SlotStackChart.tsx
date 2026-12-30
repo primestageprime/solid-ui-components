@@ -52,10 +52,9 @@ import {
   createMemo,
   createSignal,
   createUniqueId,
-  mergeProps,
   onCleanup,
-  onMount,
 } from "solid-js";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Chart, Grid, ReferenceLine, XAxis, YAxis } from "../Chart";

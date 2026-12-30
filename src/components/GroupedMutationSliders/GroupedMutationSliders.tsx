@@ -86,15 +86,8 @@
 // Everything else is data and callbacks. See `createGroupedMutationSliders`
 // (variants.tsx). The prop types live in props.ts.
 // ============================================
-import {
-  type Component,
-  Index,
-  Show,
-  createMemo,
-  createSignal,
-  onCleanup,
-} from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { For, type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { Dynamic } from "@solidjs/web";
 import { filter } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { clamp } from "../../internal/math/clamp";
@@ -419,7 +412,7 @@ export const GroupedMutationSliders: Component<GroupedMutationSlidersProps> = (
           in place, so keying by item identity would replace the whole column —
           and the thumb's DOM node with it — on every step of a drag, which
           drops the pointer capture mid-gesture. */}
-      <Index each={visible()}>
+      <For keyed={false} each={visible()}>
         {(entity) => {
           const dial = () => (
             <GroupedDial
@@ -453,7 +446,7 @@ export const GroupedMutationSliders: Component<GroupedMutationSlidersProps> = (
             </Show>
           );
         }}
-      </Index>
+      </For>
       <Show when={layout().paging}>
         <CenteredStack>
           <SmallGhostButton

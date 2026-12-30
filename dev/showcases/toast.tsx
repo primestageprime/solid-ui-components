@@ -1,5 +1,6 @@
-import { type Component, Show, createSignal, onMount } from "solid-js";
-import { Portal } from "solid-js/web";
+import { type Component, Show, createSignal } from "solid-js";
+import { onMount } from "../../src/internal/solid-compat";
+import { Portal } from "@solidjs/web";
 import {
   ToastList,
   ToastRegion,

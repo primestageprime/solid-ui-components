@@ -7,7 +7,7 @@
 // A page tab with no address, or a panel strip nobody listens to, does not
 // type-check.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { TabStatus } from "../Tabs/Tabs";
 
 /** A page: the address IS its identity, as in `BottomTabBar`. */

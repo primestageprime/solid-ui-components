@@ -110,11 +110,10 @@ const renderTaskNode = (node: DAGNode<TaskNode>, state: NodeRenderState) => {
   const isAdjacent = state.kind === "adjacent";
   return (
     <div
-      class="dag-chart-demo__node"
-      classList={{
+      class={["dag-chart-demo__node", {
         "dag-chart-demo__node--focused": isFocused,
         "dag-chart-demo__node--adjacent": isAdjacent,
-      }}
+      }]}
       style={{ "--dag-node-status": STATUS_COLORS[node.data.status] }}
     >
       <ClusterRow>

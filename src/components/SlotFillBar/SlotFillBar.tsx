@@ -27,7 +27,9 @@
 //   to perceive as a recolouring rather than a movement.
 // * Honours `prefers-reduced-motion: reduce` — all transitions go to 0s.
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import "./SlotFillBar.css";
 

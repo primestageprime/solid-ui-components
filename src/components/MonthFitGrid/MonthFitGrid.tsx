@@ -21,7 +21,9 @@
 // Not `Grid`: Grid's columns are fluid fractions of the width; these are
 // fixed-size calendars whose cell size is derived from the width.
 // ============================================
-import { type Component, type JSX, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "./MonthFitGrid.css";
 
 export interface MonthFitGridProps {

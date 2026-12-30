@@ -3,7 +3,7 @@
 // The frames and columns of a payroll row: module-level curried Layout
 // variants, and the frame's fill for each state. No behaviour here.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { corner } from "../../internal/style/corner";
 import { createBox, createRow, createStack } from "../Layout";
 import type { DropState, Point } from "./liftState";

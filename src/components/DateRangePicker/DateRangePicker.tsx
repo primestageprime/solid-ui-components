@@ -14,13 +14,8 @@
 // dependency, no bundle cost beyond the browser's built-in i18n.
 // ============================================
 import { Popover } from "@kobalte/core/popover";
-import {
-  type Component,
-  Show,
-  batch,
-  createMemo,
-  createSignal,
-} from "solid-js";
+import { type Component, Show, createMemo, createSignal } from "solid-js";
+import { batch } from "../../internal/solid-compat";
 import { CalendarGrid } from "./CalendarGrid";
 import { CalendarHeader } from "./CalendarHeader";
 import { PresetButtons } from "./PresetButtons";

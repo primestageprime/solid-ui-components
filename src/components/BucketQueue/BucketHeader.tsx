@@ -15,7 +15,8 @@
 // types.ts) is the trailing CountChip, which carries the tone as a tinted box
 // (`bucket-queue__count--<tone>`, BucketQueue.css). The disclosure chevron of a
 // collapsible bucket FOLLOWS the label for the same reason.
-import { Show, type JSX } from "solid-js";
+import { Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { CountChip } from "../Badge/CountChip";
 import type { Bucket } from "./types";
 
@@ -56,8 +57,7 @@ export function BucketHeader(props: BucketHeaderProps): JSX.Element {
         {props.bucket.label}
         <Show when={props.toggleable}>
           <span
-            class="bucket-queue__chevron"
-            classList={{ "bucket-queue__chevron--expanded": !props.collapsed }}
+            class={["bucket-queue__chevron", { "bucket-queue__chevron--expanded": !props.collapsed }]}
             aria-hidden="true"
           >
             <Chevron />

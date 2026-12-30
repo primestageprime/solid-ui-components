@@ -9,7 +9,9 @@
 // its own, so a selector's accent bar and dividers draw the selection.
 //   <RowCard name="Load test" aside="Ana" bar={<HatchedProgressBar … />} />
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { BaselineSpreadRow, TightStack } from "../Layout/variants";
 import { Text } from "../Text/Text";
 import "./RowCard.css";

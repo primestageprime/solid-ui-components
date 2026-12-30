@@ -4,7 +4,8 @@
 // Tags: shows:timeline, shows:bar, does:view, data:schedule, role:slot
 // Lanes are inferred from data in first-encounter order when `lanes` is
 // omitted (otherwise the caller-supplied order wins, top-to-bottom).
-import { type Component, For, Show, createMemo, mergeProps } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { useChart } from "./context";
 import type { ClickHandler, HoverHandler, Id } from "./slot-types";
 
@@ -237,7 +238,11 @@ export function TimelineBar<T extends TimelineBarDatum = TimelineBarDatum>(
             return (
               <Show when={laneIdx() >= 0} fallback={warnUnknownLane(bar.lane)}>
                 <rect
-                  class="sui-chart__timeline-bar"
+                  class={["sui-chart__timeline-bar", {
+                    "sui-chart__timeline-bar--interactive": !!(
+                      merged.onBarClick || merged.onBarHover
+                    ),
+                  }]}
                   data-id={bar.id}
                   data-state={bar.state}
                   data-selected={isSelected() ? "true" : undefined}
@@ -253,11 +258,6 @@ export function TimelineBar<T extends TimelineBarDatum = TimelineBarDatum>(
                   onPointerDown={(e) => merged.onBarClick?.(bar, e)}
                   onPointerEnter={(e) => merged.onBarHover?.(bar, e)}
                   onPointerLeave={(e) => merged.onBarHover?.(null, e)}
-                  classList={{
-                    "sui-chart__timeline-bar--interactive": !!(
-                      merged.onBarClick || merged.onBarHover
-                    ),
-                  }}
                 />
               </Show>
             );

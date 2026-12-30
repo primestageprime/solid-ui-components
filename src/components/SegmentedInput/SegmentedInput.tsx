@@ -17,14 +17,9 @@
 //   <SegmentedInput ... compact />
 // Factory: createSegmentedInput() for curried variants.
 // ============================================
-import {
-  type Component,
-  For,
-  type JSX,
-  createUniqueId,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, For, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { findIndex } from "../../fn";
 import { GrowColumn } from "../Layout/variants";
 import "../Inputs/ThemedInputs.css";

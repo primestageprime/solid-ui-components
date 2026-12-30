@@ -1,6 +1,6 @@
 // GaugeTilesLayout: the four regions of a gauge card. GaugeTilesPanel's
 // showcase shows the card built on it.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { CardGaugeTilesLayout } from "../../src/components/GaugeTilesLayout";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 import { Placeholder } from "../../src/components/Placeholder";

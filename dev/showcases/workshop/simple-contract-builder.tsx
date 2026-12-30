@@ -25,14 +25,8 @@
  * Every number comes from `simple-contract-builder.model.ts` on top of
  * `contract-builder-model.ts`; the data is `simple-contract-builder.fixtures.ts`.
  */
-import {
-  type Component,
-  Show,
-  createMemo,
-  createSignal,
-  onCleanup,
-  onMount,
-} from "solid-js";
+import { type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { onMount } from "../../../src/internal/solid-compat";
 import { observeSize } from "../../../src/internal/dom/observeSize";
 import {
   AnchorFillBox,

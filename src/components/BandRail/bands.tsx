@@ -11,7 +11,7 @@
 // helpers.ts, where sideExtent reads the same functions, so a bar and the box
 // sized to hold it can never disagree.
 // ============================================
-import { For, Index, Show } from "solid-js";
+import { For, Show } from "solid-js";
 import type { Tone } from "../../types";
 import {
   ARC_STROKE,
@@ -153,7 +153,7 @@ export function ArcRing(props: {
       }
     >
       <g transform={`rotate(-90 ${props.cx} ${props.cy})`}>
-        <Index each={arcs()}>
+        <For keyed={false} each={arcs()}>
           {(arc, i) => (
             <circle
               class={`sui-band-rail__arc${toneModifier("arc", props.tones[i])}`}
@@ -165,7 +165,7 @@ export function ArcRing(props: {
               stroke-dashoffset={-i * (arc().arc + arc().gap)}
             />
           )}
-        </Index>
+        </For>
       </g>
     </Show>
   );

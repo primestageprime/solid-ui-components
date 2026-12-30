@@ -1,6 +1,6 @@
 /* SplitQueueList — public props. Shared by the animated queue (./SplitQueueList)
  * and the static layout (./StaticSplitLayout) so neither imports the other. */
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 /**
  * @deprecated Use `BucketQueueProps` — `SplitQueueList` is now a shim over

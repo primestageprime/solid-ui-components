@@ -1,6 +1,6 @@
 // STARTER: the constraints-first step for a page (sui-page-design, step 1).
 // Build: TARGET=needs npx vite build. Everything but the data is the kit's.
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import "../../../src/styles/global.css";
 import { loadGreyTheme } from "../../page-kit/greyTheme";
 import type { Search } from "../../page-kit/searched";

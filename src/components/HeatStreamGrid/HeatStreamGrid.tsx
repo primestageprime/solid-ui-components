@@ -8,14 +8,9 @@
 // columns (e.g. time windows), each cell containing
 // a compact HeatStream.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  splitProps,
-  For,
-  Show,
-  createMemo,
-} from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import { HeatStream, type HeatStreamItem } from "../HeatStream";
 import type { SelectionStore } from "../Table/types";
@@ -153,11 +148,10 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
             <For each={local.columns}>
               {(col) => (
                 <th
-                  class="jtf-heatstream-grid__header"
-                  classList={{
+                  class={["jtf-heatstream-grid__header", {
                     "jtf-heatstream-grid__header--all-selected":
                       selectable() && isColAllSelected(col),
-                  }}
+                  }]}
                   onClick={() => selectable() && toggleCol(col)}
                 >
                   {col}
@@ -171,11 +165,10 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
             {(row) => (
               <tr>
                 <td
-                  class="jtf-heatstream-grid__row-label"
-                  classList={{
+                  class={["jtf-heatstream-grid__row-label", {
                     "jtf-heatstream-grid__row-label--all-selected":
                       selectable() && isRowAllSelected(row),
-                  }}
+                  }]}
                   role={selectable() ? "button" : undefined}
                   tabIndex={selectable() ? 0 : undefined}
                   onClick={() => selectable() && toggleRow(row)}
@@ -201,11 +194,10 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
                     };
                     return (
                       <td
-                        class="jtf-heatstream-grid__cell"
-                        classList={{
+                        class={["jtf-heatstream-grid__cell", {
                           "jtf-heatstream-grid__cell--selected":
                             selectable() && isSelected(row, col),
-                        }}
+                        }]}
                         role={
                           items().length > 0 &&
                           (selectable() || local.onCellClick)

@@ -16,7 +16,9 @@
 // Zero-config call site: pass only data + callbacks. The verb, the noun, and
 // all visual decisions are the consumer's data, never presentational config.
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { CountChip } from "../Badge";
 import { PrimaryButton, GhostButton } from "../Button";
 import { SpreadRow, ClusterRow } from "../Layout/variants";

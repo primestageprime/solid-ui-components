@@ -37,14 +37,9 @@
 // The grid fills its parent, and scrolls only when stacked; each region is a
 // column that may shrink to zero, so its content must fit or scroll inside itself.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createSignal,
-  mergeProps,
-  onCleanup,
-} from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import "./RegionGrid.css";
 

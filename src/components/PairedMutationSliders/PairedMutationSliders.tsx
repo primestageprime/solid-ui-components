@@ -61,16 +61,9 @@
 // `createPairedMutationSliders` below, and the barrel for why this component
 // ships the FACTORY and no curried variant of its own.
 // ============================================
-import {
-  type Component,
-  Index,
-  type JSX,
-  Show,
-  createMemo,
-  createSignal,
-  mergeProps,
-  onCleanup,
-} from "solid-js";
+import { For, type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { filter } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { clamp } from "../../internal/math/clamp";
@@ -486,7 +479,7 @@ export const PairedMutationSliders: Component<PairedMutationSlidersProps> = (
           value in place, so keying by item identity would replace the whole
           column — and the thumb's DOM node with it — on every step of a drag,
           which drops the pointer capture mid-gesture. */}
-      <Index each={visible()}>
+      <For keyed={false} each={visible()}>
         {(entity) => (
           <PairedDial
             entity={entity()}
@@ -507,7 +500,7 @@ export const PairedMutationSliders: Component<PairedMutationSlidersProps> = (
             }
           />
         )}
-      </Index>
+      </For>
       <Show when={layout().paging}>
         <CenteredStack>
           <SmallGhostButton

@@ -199,8 +199,7 @@ const ScatterPlot: Component<PlotProps> = (p) => {
           <Show when={p.yLine}>
             {(line) => (
               <line
-                class="sui-readout-plot__rule"
-                classList={{ "sui-readout-plot__rule--dashed": !p.quarters }}
+                class={["sui-readout-plot__rule", { "sui-readout-plot__rule--dashed": !p.quarters }]}
                 x1={0}
                 x2={box().width}
                 y1={lineY(box(), line())}

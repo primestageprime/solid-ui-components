@@ -8,7 +8,8 @@
 // content such as a table. The title is a real heading, and it names the group,
 // so a screen reader says which section a field is in.
 // ============================================
-import { type Component, type JSX, Show, createUniqueId } from "solid-js";
+import { type Component, Show, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import "../../internal/style/settingTouch.css";
 import { FlushDivider } from "../Divider";
 import { SettingsStack, TightStack } from "../Layout";

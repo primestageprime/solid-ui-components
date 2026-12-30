@@ -12,7 +12,9 @@
 //
 // Lowercase filename ON PURPOSE: curried variants, not a component entry.
 // ============================================
-import { type Component, type JSX, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { NameInput, type NameInputProps } from "./NameInput";
 
 /** The props a dial-name input takes: everything but the look. */

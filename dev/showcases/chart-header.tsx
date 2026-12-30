@@ -1,5 +1,4 @@
-import type { Component } from "solid-js";
-import { createSignal } from "solid-js";
+import { type Component, createSignal } from "solid-js";
 import { ChartHeader } from "../../src/components/ChartHeader";
 import { Sparkline } from "../../src/components/Sparkline";
 

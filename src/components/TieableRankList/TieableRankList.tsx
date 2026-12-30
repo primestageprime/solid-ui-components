@@ -24,8 +24,9 @@
 // a button; Alt+ArrowUp / Alt+ArrowDown moves the tier one place and focus
 // follows. The = and ≠ controls are ordinary buttons with `aria-pressed`.
 // ============================================
-import { type JSX, For, Show, mergeProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { For, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { SmallPrimaryButton, SmallQuietButton } from "../Button";
 import { LabeledDivider } from "../LabeledDivider";
 import { CenteredWrapRow, ClusterRow, GrowBox, TightStack } from "../Layout";

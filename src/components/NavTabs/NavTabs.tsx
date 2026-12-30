@@ -24,14 +24,9 @@
 // In a strip too narrow for the current tab and the menu, that tab's label
 // ends in an ellipsis, so the strip never leaves its box.
 // ============================================
-import {
-  type Component,
-  createSignal,
-  For,
-  type JSX,
-  mergeProps,
-  Show,
-} from "solid-js";
+import { type Component, createSignal, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { find, flatMap, map, some } from "../../fn";
 import { createTruncationObserver } from "../../hooks/createTruncationObserver";
 import { overflowTriggerReservePx } from "../OverflowNav/fold";
@@ -151,8 +146,7 @@ const followed = () => {};
 const PageTabLink = (props: { page: PageTab; current: boolean }) => {
   const link = () => (
     <a
-      class="sui-nav-tab"
-      classList={{ "sui-nav-tab--closable": props.page.onClose !== undefined }}
+      class={["sui-nav-tab", { "sui-nav-tab--closable": props.page.onClose !== undefined }]}
       href={props.page.href}
       aria-current={props.current ? "page" : undefined}
     >
@@ -358,11 +352,10 @@ const PanelStrip = (props: PanelsProps & { class: string }) => {
           {(id) => (
             <button
               type="button"
-              class="sui-nav-tab"
-              classList={{
+              class={["sui-nav-tab", {
                 "sui-nav-tab--muted":
                   byId(id)?.muted === true && id !== props.current,
-              }}
+              }]}
               role="tab"
               aria-selected={id === props.current}
               tabIndex={id === tabStop() ? 0 : -1}

@@ -5,7 +5,7 @@
 // phone's layout).
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import { afterEach, describe, expect, it } from "vitest";
 import { categoryLookOf } from "../CategoryMark";
 import { createPlotLock } from "../Chart/plotLock";

@@ -9,14 +9,9 @@
  * scroll-pin, no keyboard/selection. It's a genuinely separate concern, so it's
  * its own component; SplitQueueList delegates here when `static` is set, before
  * the flight engine ever spins up. */
-import {
-  For,
-  type JSX,
-  Show,
-  createSignal,
-  onCleanup,
-  onMount,
-} from "solid-js";
+import { For, Show, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { Surface } from "../Surface/Surface";
 import type { StaticSplitLayoutProps } from "./types";
 import "./SplitQueueList.css";

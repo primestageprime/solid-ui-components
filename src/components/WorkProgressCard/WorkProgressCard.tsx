@@ -5,7 +5,8 @@
 // (status, estimate, actual) and never reasons about colors or proportions —
 // all styling comes from cardProgress.ts. It carries no visual/size overrides,
 // so per the curried-only convention it's re-exported directly (no factory).
-import { For, Show, type Component, type JSX } from "solid-js";
+import { For, Show, type Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { corner } from "../../internal/style/corner";
 import { Surface } from "../Surface/Surface";
 import { BaselineSpreadRow } from "../Layout/variants";

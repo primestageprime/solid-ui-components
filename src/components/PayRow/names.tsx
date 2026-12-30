@@ -3,8 +3,9 @@
 // A payroll row's name column: the name (rename, or toggle a group), its badge
 // and, on a one-line row, the ⋯ menu.
 // ============================================
-import { type Component, type JSX, Show, onMount } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, Show } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { SmStatusBadge } from "../Badge";
 import {
   RoundDisclosureButton,

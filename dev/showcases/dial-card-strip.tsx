@@ -21,15 +21,8 @@
  * `SelectableDialCardSurface` + `CardSelectButton`, `StripDialCardSurface`,
  * `RoleDetailsDialog`, `Badge`. Nothing saves.
  */
-import {
-	type Accessor,
-	type Component,
-	createMemo,
-	createSignal,
-	Index,
-	type JSX,
-	Show,
-} from "solid-js";
+import { For, type Accessor, type Component, createMemo, createSignal, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
 	CardSelectButton,
 	CountSlotGhostButton,
@@ -506,19 +499,19 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 							)
 						}
 					/>
-					<Index each={c().roles}>{(r) => roleColumn(c, r, view)}</Index>
+					<For keyed={false} each={c().roles}>{(r) => roleColumn(c, r, view)}</For>
 				</SelectableDialCardSurface>
 			}
 		>
 			<StripDialCardSurface>
 				{groupColumn(c, view)}
-				<Index each={c().roles}>
+				<For keyed={false} each={c().roles}>
 					{(r, i) => (
 						<SlideReveal when={view.rolled} order={i}>
 							{roleColumn(c, r, view, i === 0 ? "first" : "next")}
 						</SlideReveal>
 					)}
-				</Index>
+				</For>
 				<SlideReveal when={view.rolled}>
 					<AddDialStack>
 						<RoundIconButton

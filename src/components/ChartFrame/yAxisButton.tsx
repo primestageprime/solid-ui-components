@@ -3,7 +3,7 @@
 // both cards of StackedChartFrame draw this one button, so a chart's y-axis
 // control is SUI's in every frame (owner, 2026-12-18: the prototype lacked the
 // app's own copy of it).
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { ModeSplitButton } from "../ModeSplitButton";
 import { CHART_Y_AXIS_MODES, type ChartYAxisMode } from "./yAxisModes";
 

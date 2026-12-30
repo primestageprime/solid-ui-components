@@ -1,4 +1,4 @@
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export type DagSvgEdgeProps = {
   /** SVG path `d` attribute. */

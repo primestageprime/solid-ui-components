@@ -7,7 +7,8 @@
 // Renders a filled cyan pill per id, applying a caller-supplied
 // resolveName to display each label. Promoted from dside-ui.
 // ============================================
-import { type Component, For, Show, mergeProps } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { ChipCluster } from "../Layout/variants";
 import "./AssigneeChips.css";
 

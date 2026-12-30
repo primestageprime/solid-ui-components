@@ -45,7 +45,7 @@
 // stays for every chart that sets `yFitDomain` alone; do not extend it.
 // ============================================
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Icon } from "../Icon";
 import { Tooltip } from "../Tooltip";
 import { cornerStyle } from "./helpers";

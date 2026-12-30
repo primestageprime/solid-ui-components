@@ -27,16 +27,15 @@
 // onAction. See docs/superpowers/plans/2026-07-24-sui-notification-center.md
 // ============================================
 import {
+  For,
   type Component,
-  type JSX,
-  Index,
   Show,
   createEffect,
   createMemo,
   createSignal,
   onCleanup,
 } from "solid-js";
-import { Portal } from "solid-js/web";
+import { type JSX, Portal } from "@solidjs/web";
 import { Icon } from "../Icon/Icon";
 import { BarCountBadge } from "../Badge/CountBadge";
 import { TagPill } from "../Badge/TagPill";
@@ -291,7 +290,7 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
                   }
                 >
                   <ScrollColumn>
-                    <Index each={props.items}>
+                    <For keyed={false} each={props.items}>
                       {(item) => (
                         <NotificationRow
                           item={item()}
@@ -301,7 +300,7 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
                           }
                         />
                       )}
-                    </Index>
+                    </For>
                   </ScrollColumn>
                 </Show>
 

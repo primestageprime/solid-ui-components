@@ -3,7 +3,7 @@
 // window; each states its sizing (width on top, height on the left) and lists
 // what it will hold. Nothing on this page scrolls. I and K hold the open
 // builder tab's content: Payroll first, the other tabs later (Adlai 17:05 PT).
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import { BpBox, BpViewport, startPage, BpRegionGrid, BpSplit, fixed, grow, shrinkWrap } from "../page-kit/blueprint";
 import { BpLayouts } from "../page-kit/sizes";
 import type { Search } from "../page-kit/searched";

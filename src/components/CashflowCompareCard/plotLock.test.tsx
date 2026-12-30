@@ -1,6 +1,6 @@
 // The page's plot lock: a day is at one x on the card and on the charts beside it.
 import { render } from "@solidjs/testing-library";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type PlotLock, createPlotLock, dayCellX, dayCount } from "../Chart/plotLock";
 import { dailyCells } from "../DateAxis";

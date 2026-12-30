@@ -1,4 +1,5 @@
-import { type JSX, createSignal, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createSignal, For, Show } from "solid-js";
 import {
   BucketQueue,
   type Bucket,

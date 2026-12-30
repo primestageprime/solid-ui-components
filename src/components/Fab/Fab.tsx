@@ -18,7 +18,9 @@
 // props only when a real use case needs them (see STYLE_GUIDE.md
 // "Variant surface: keep it minimal").
 // ============================================
-import { type Component, type JSX, splitProps, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { Button } from "../Button/Button";
 import { Icon } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";

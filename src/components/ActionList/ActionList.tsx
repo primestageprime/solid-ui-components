@@ -48,11 +48,10 @@ import {
   Show,
   createEffect,
   createSignal,
-  mergeProps,
   onCleanup,
-  onMount,
   untrack,
 } from "solid-js";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import { NarrowStack, ClusterRow } from "../Layout/variants";
 import { SortableList } from "../SortableList/SortableList";
 import { ActionListItem, type ActionListItemTone } from "../ActionListItem/ActionListItem";

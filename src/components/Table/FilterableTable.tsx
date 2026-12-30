@@ -7,7 +7,7 @@
 // The filter module itself lives in ./TableQuickFilter and composes with ANY
 // table (ruled 2026-07-18) — reach for it directly with FieldTable etc.
 // ============================================
-import { splitProps } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import { BaseTable } from "./BaseTable";
 import { TableQuickFilter } from "./TableQuickFilter";
 import type { BaseTableProps, TableRow } from "./types";

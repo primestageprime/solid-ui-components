@@ -32,7 +32,8 @@
 // single click never starts a drag; only the grip/row body does.
 // ============================================
 
-import { createSignal, type JSX, Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { SortableList } from "../SortableList";
 import { IconOnlyButton } from "../Button";
 import { ActionSlot, ClusterRow, ContentStack } from "../Layout/variants";

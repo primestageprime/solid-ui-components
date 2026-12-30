@@ -1,4 +1,5 @@
-import { type Component, type JSX, createSignal } from "solid-js";
+import { type Component, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { SlideReveal } from "../../src/components/SlideReveal";
 import { ReservedWidth } from "../../src/components/ReservedWidth";
 import {

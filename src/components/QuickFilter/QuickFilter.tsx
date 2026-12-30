@@ -10,7 +10,9 @@
 // other collection — caller renders the filtered result via a render-prop
 // child, OR caller listens to onQueryChange and filters externally.
 // ============================================
-import { type JSX, createSignal, createMemo, splitProps } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createSignal, createMemo } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import { NarrowStack, ActionSlot } from "../Layout/variants";
 import { ThemedInput } from "../Inputs";
 import "./QuickFilter.css";

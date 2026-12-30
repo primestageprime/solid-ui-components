@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render, screen } from "@solidjs/testing-library";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";
 import { SlideReveal } from "../SlideReveal";

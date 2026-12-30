@@ -8,7 +8,9 @@
 //   <Kbd letter="C" rest="onfirm" /> — letter underlined, rest plain.
 //   <Kbd>Esc</Kbd> — literal children.
 // ============================================
-import { type Component, type JSX, mergeProps, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "./Kbd.css";
 
 export interface KbdProps {

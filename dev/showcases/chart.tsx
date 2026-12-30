@@ -1,10 +1,5 @@
-import {
-  type Component,
-  createSignal,
-  onCleanup,
-  onMount,
-  createMemo,
-} from "solid-js";
+import { type Component, createSignal, onCleanup, createMemo } from "solid-js";
+import { onMount } from "../../src/internal/solid-compat";
 import {
   Chart,
   Grid,

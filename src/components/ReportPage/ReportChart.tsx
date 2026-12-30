@@ -6,7 +6,8 @@
 // The room a chart gets in a report, for a chart that fills its box. The height
 // is stated, so the page does not move when the chart's data arrives.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { createBox } from "../Layout";
 
 const room = (height: number) =>

@@ -11,7 +11,9 @@
 // target chrome (cursor + padding + transition); `highlighted` paints the
 // active tint.
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { SpreadRow, WrappedClusterRow } from "../Layout/variants";
 import "./ResultDisplay.css";
 

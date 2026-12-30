@@ -6,7 +6,9 @@
 // Owns CSS (Icon.css), no component imports.
 // SVG icon set with outline/solid variants, 5 sizes.
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Icon.css";
 
 // Icon groups for organization and documentation

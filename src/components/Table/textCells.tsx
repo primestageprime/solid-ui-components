@@ -3,7 +3,8 @@
  * Text value renderers (Id, String, LongText). Container-agnostic — render
  * equally in a table cell, a definition-list <dd>, or a card slot; each owns
  * its styling via the co-located CSS below. */
-import { type Component, type JSX, Show, createSignal } from "solid-js";
+import { type Component, Show, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Tooltip } from "../Tooltip";
 import { EllipsisText } from "./EllipsisText";
 import { createTruncationObserver } from "../../hooks/createTruncationObserver";
@@ -141,8 +142,7 @@ export const LongTextCell: Component<LongTextCellProps> = (props) => {
   const renderText = () => (
     <span
       ref={setClampEl}
-      class="sui-value-longtext__text"
-      classList={{ "sui-value-longtext__text--clamped": isClampMode() }}
+      class={["sui-value-longtext__text", { "sui-value-longtext__text--clamped": isClampMode() }]}
       style={clampStyle()}
     >
       {displayText()}

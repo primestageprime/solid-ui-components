@@ -1,4 +1,4 @@
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export type DagArrowMarkerProps = {
   /** Element id to reference with marker-end="url(#<id>)". */

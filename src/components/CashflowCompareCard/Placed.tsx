@@ -6,7 +6,9 @@
 // A box at a point that the data gives, in px. The caller's class says which
 // point of the box is there, and what the px are measured from.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 
 export interface PlacedProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "style"> {

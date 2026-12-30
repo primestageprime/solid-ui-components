@@ -4,7 +4,8 @@
 // Tags: shows:mark, does:hover, data:pair, role:slot
 // pointer-events=none so the arc (a preview-only affordance) never
 // intercepts clicks intended for the slots beneath it.
-import { type Component, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { useChart } from "./context";
 
 export interface ArcPoint {

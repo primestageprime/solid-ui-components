@@ -70,7 +70,9 @@
 //
 // One size, one geometry — expand only when a caller demands it.
 // ============================================
-import { type Component, type JSX, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import {
   type Callout,
   type CalloutAlign,

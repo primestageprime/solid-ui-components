@@ -7,17 +7,9 @@
 // Sortable table with sticky header, striped rows.
 // Supports optional column groups (colspan headers).
 // ============================================
-import {
-  children,
-  splitProps,
-  For,
-  Show,
-  createSignal,
-  createMemo,
-  mergeProps,
-} from "solid-js";
-import type { JSX } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { children, For, Show, createSignal, createMemo } from "solid-js";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { type JSX, Dynamic } from "@solidjs/web";
 import { clickableCursor } from "../../internal/style/clickable";
 import {
   ClipBox,
@@ -426,12 +418,11 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                     local.selectedId != null && local.selectedId === id();
                   return (
                     <tr
-                      class={`hud-table__row ${local.getRowClass?.(row, rowIndex()) || ""}`}
-                      classList={{
+                      class={[`hud-table__row ${local.getRowClass?.(row, rowIndex()) || ""}`, {
                         "hud-table__row--highlighted":
                           local.highlighted?.(row, rowIndex()) ?? false,
                         "hud-table__row--selected": selected(),
-                      }}
+                      }]}
                       aria-selected={
                         local.selectedId === undefined ? undefined : selected()
                       }

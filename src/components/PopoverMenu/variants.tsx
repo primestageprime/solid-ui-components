@@ -2,7 +2,7 @@
 // PopoverMenu curried variants — Atomic Primitive (Depth 1)
 // Tags: shows:menu, shows:button, does:click, does:dismiss, data:list, role:overlay
 // ============================================
-import { mergeProps, splitProps } from "solid-js";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { PopoverMenu, type PopoverMenuProps } from "./PopoverMenu";
 
 /** Right-aligned, small trigger — common header use case. */

@@ -16,7 +16,7 @@
 // one current flag, planned flags hollow), ahead (the real trace), behind,
 // over and under (all three verdicts), and procrastinate (idle after the
 // claim).
-import { type Component, Index, Show, createSignal } from "solid-js";
+import { For, type Component, Show, createSignal } from "solid-js";
 import { Icon, type IconName } from "../../src/components/Icon";
 import { NarrowStack, SpacedStack, TightStack, ViewportColumn } from "../../src/components/Layout";
 import {
@@ -123,7 +123,7 @@ export const ProgressFlagsShowcase: Component = () => (
           </MutedBody>
         </TightStack>
         <NarrowStack>
-          <Index each={SCENARIOS}>{(sc) => <ScenarioSection scenario={sc()} />}</Index>
+          <For keyed={false} each={SCENARIOS}>{(sc) => <ScenarioSection scenario={sc()} />}</For>
         </NarrowStack>
       </SpacedStack>
     </ViewportColumn>

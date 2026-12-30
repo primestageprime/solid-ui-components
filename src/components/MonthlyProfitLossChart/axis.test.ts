@@ -2,12 +2,7 @@
 // shrink read as bars, not as an axis that moved. It holds one domain per
 // mode. The page owns where a held figure lives; `hold` here is the least one:
 // kept by name, it takes the first figure and then only rises.
-import {
-  createComputed,
-  createRoot,
-  createSignal,
-  type Signal,
-} from "solid-js";
+import { createComputed, createRoot, createSignal, type Signal } from "solid-js";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createHeldProfitLossDomain, type HoldReach } from "./axis";
 import type { ProfitLossMode, ProfitLossMonth } from "./types";

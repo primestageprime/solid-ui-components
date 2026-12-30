@@ -33,7 +33,9 @@
 // hide themselves (container query): four horizontal marks in that space is
 // mud, and the range box plus the line are the two that still read.
 // ============================================
-import { type Component, type JSX, Show, createUniqueId, splitProps } from "solid-js";
+import { type Component, Show, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { join, length, map, mean } from "../../fn";
 import { percentileOf } from "./domain";
 import "./DistributionSparkline.css";

@@ -5,7 +5,8 @@
 //
 // The showcase plays the app, as nav-tabs.tsx does: it listens on the document
 // for a plain click on a link and routes it. Sample data only.
-import { type Component, createSignal, For, onCleanup, onMount } from "solid-js";
+import { type Component, createSignal, For, onCleanup } from "solid-js";
+import { onMount } from "../../src/internal/solid-compat";
 import { EllipsizedSubtleDropdown } from "../../src/components/Dropdown";
 import { SmallButton } from "../../src/components/Button";
 import { HugClusterRow } from "../../src/components/Layout";

@@ -15,7 +15,9 @@
 //
 // Force the stacked arrangement at every width with `stacked`.
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Layout.css";
 
 export interface AutoStackRowProps extends JSX.HTMLAttributes<HTMLDivElement> {

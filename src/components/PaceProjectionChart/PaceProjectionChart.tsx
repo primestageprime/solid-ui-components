@@ -22,7 +22,8 @@
 // days, a deadline); the pure `projectionEnd` turns it into the dashed
 // segment's end, clipped to the window.
 // ============================================
-import { type Component, For, Show, createMemo, mergeProps } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { filter, find, flatMap, map } from "../../fn";
 import {
   Chart,

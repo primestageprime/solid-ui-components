@@ -18,7 +18,9 @@
 // No Override Props: `level` is per-instance data, so this ships as a
 // no-config shell like NestedListItem.
 // ============================================
-import { type Component, type JSX, createMemo, splitProps } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import { NESTED_LIST_MAX_INDENT_STEPS } from "./NestedList";
 import "./NestedList.css";

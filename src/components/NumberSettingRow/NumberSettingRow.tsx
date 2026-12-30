@@ -17,7 +17,8 @@
 // same line until the next edit, and Enter tries again. A success shows nothing
 // here: the caller says it in a notification.
 // ============================================
-import { type Component, Show, batch, createEffect, createSignal, on } from "solid-js";
+import { effectOn, batch } from "../../internal/solid-compat";
+import { type Component, Show, createEffect, createSignal } from "solid-js";
 import { AnsweredRow } from "../../internal/AnsweredRow";
 import { claimEscape } from "../../internal/claimEscape";
 import { fieldsIn } from "../../internal/dom/nameField";
@@ -81,7 +82,7 @@ export const NumberSettingRow: Component<NumberSettingRowProps> = (props) => {
   const submission = createSubmission("NumberSettingRow", FAILED);
   let row: HTMLElement | undefined;
 
-  createEffect(on(() => props.value, () => setSent(undefined), { defer: true }));
+  effectOn(() => props.value, () => setSent(undefined), { defer: true });
 
   const onFile = () => sent() ?? props.value;
   const shown = () => {

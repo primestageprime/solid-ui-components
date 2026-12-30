@@ -2,7 +2,7 @@
 // lastReviewedBy: adlai.arnold
 // LinkPivotGrid — Composed (Depth 2). Curried variant that renders PivotGrid (Depth 1).
 // Tags: shows:grid, shows:table, shows:link, does:navigate, does:click, data:matrix, role:panel
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { PivotGrid, type PivotGridProps } from "./PivotGrid";
 
 /**

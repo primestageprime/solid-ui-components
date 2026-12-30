@@ -6,7 +6,9 @@
 // Owns CSS (StatsTable.css), no component imports.
 // Simple stats table with typed columns and row classes.
 // ============================================
-import { type JSX, splitProps, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../../internal/solid-compat";
+import { For, Show } from "solid-js";
 import { Column, ScrollXBox } from "../../Layout/variants";
 import "./StatsTable.css";
 

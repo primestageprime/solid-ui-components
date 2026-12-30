@@ -11,7 +11,8 @@
 // It edits an engine-neutral `CadenceValue`; the rules (`values.ts`) are pure.
 // Factory: createCadenceStrip({ allowed }).
 // ============================================
-import { type Component, Match, Show, Switch, mergeProps } from "solid-js";
+import { type Component, Match, Show, Switch } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { SmallButton } from "../Button/variants";
 import { CompactDayOfMonthPicker } from "../DayOfMonthPicker";

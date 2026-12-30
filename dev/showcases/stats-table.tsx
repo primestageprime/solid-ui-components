@@ -1,4 +1,5 @@
-import { type Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import { JSX } from "@solidjs/web";
 import { StatsTable, type StatsColumn } from "../../src/components/DataDisplay";
 import { NumberWithUnits } from "../../src/components/DataDisplay";
 import { IntCell, StringCell } from "../../src/components/Table";

@@ -2,8 +2,8 @@
 // (the committed ceiling) and scripts/health-history.json (the local
 // iteration log appended by scripts/health.mjs) and renders them as a table.
 // Reached via hash route #/health (stethoscope in the sidebar brand header).
-import type { Component, JSX } from "solid-js";
-import { For, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import baselineJson from "../scripts/health-baseline.json";
 import { DataTable, type TableColumn } from "../src/components/Table";
 import { Icon } from "../src/components/Icon";

@@ -1,6 +1,6 @@
 // BalanceReviewChart — the month as it happened against the forecast made
 // when it began, with the variance strip under it.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { BalanceReviewChart } from "../../src/components/BalanceReviewChart";
 import { ChartFrame } from "../../src/components/ChartFrame";
 import { Legend } from "../../src/components/Legend";

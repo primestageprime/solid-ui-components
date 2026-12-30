@@ -26,8 +26,8 @@
 // holds the title, the y-axis title and the axis controls.
 // ============================================
 
-import type { Component } from "solid-js";
-import { createMemo, mergeProps } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { FramedCashflowScrubChart } from "../CashflowScrubChart";
 import {
   ACTUAL_FORECAST_CLASS,

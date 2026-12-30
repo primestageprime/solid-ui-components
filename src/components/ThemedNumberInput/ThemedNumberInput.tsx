@@ -31,12 +31,11 @@ import {
   type Component,
   Show,
   createEffect,
-  batch,
   createSignal,
   onCleanup,
-  splitProps,
   untrack,
 } from "solid-js";
+import { batch, splitProps } from "../../internal/solid-compat";
 import { ICON_PATHS } from "../Icon/Icon";
 import {
   INPUT_DEFAULT_WIDTH_MAX,

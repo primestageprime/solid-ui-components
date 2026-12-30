@@ -12,7 +12,9 @@
 // ShapeGlyph primitive in an inline <svg> so it drops into a text row exactly
 // like ScenarioDot. A sibling of ScenarioDot / BaselineDot.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { ShapeGlyph, type Shape } from "../Chart/shapes";
 import "./ScenarioGlyph.css";
 

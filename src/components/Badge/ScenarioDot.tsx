@@ -9,7 +9,9 @@
 // unselected one — both the same outer diameter (border-box).
 // A sibling of BaselineDot, which is the fixed-blue special case of this.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./ScenarioDot.css";
 
 export interface ScenarioDotProps

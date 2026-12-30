@@ -22,8 +22,7 @@ export const ChoiceMark: Component<{
 }> = (props) => (
   <span class="sui-choice-mark-slot" aria-hidden="true">
     <span
-      class={`sui-choice-mark sui-choice-mark--${props.shape}`}
-      classList={{ "sui-choice-mark--filled": props.filled }}
+      class={[`sui-choice-mark sui-choice-mark--${props.shape}`, { "sui-choice-mark--filled": props.filled }]}
     />
   </span>
 );

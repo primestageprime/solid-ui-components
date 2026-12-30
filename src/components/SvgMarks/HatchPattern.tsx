@@ -12,7 +12,8 @@
 // is what writes the `url(#…)` reference. Colour is data: any SVG paint,
 // `var(--sui-*)` tokens included.
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 
 export interface HatchPatternProps {
   /** The pattern's id — what `fill="url(#id)"` names. Unique per document. */

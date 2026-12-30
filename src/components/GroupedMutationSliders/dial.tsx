@@ -48,8 +48,8 @@
 // would be the bug this whole component is a defence against: four dials moving
 // because somebody dragged one.
 // ============================================
-import { type Component, type JSX, Index, Show } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { For, type Component, Show } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import { some } from "../../fn";
 import {
   GlyphSlotGhostButton,
@@ -244,7 +244,7 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
           exactly N dial slots and not a second constant that can drift out of
           step with the Layout variant. */}
       <Dynamic component={runRow()} role="group" aria-label={props.entity.label}>
-        <Index each={props.runs}>
+        <For keyed={false} each={props.runs}>
           {(run) => (
             <Dynamic component={column()}>
               {/* The caption, centred over exactly the dials it names because
@@ -270,7 +270,7 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
                     : `${props.entity.label} ${run().caption}`
                 }
               >
-                <Index each={run().indices}>
+                <For keyed={false} each={run().indices}>
                   {(index) => (
                     <Show when={props.axes[index()] !== undefined}>
                       <Dynamic component={column()}>
@@ -369,11 +369,11 @@ export const GroupedDial: Component<GroupedDialProps> = (props) => {
                       </Dynamic>
                     </Show>
                   )}
-                </Index>
+                </For>
               </Dynamic>
             </Dynamic>
           )}
-        </Index>
+        </For>
       </Dynamic>
       {/* The consumer's own reading of the WHOLE entity — `$5.9k/mo` for 120
           monthly seats at $15 plus 60 annual ones at 85% of that. This

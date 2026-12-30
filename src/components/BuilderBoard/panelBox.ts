@@ -10,13 +10,9 @@
 // card is measured (first paint, jsdom) the box is the board's STATED size
 // for D. A plain element renders exactly as before and nothing is measured.
 // ============================================
-import {
-  type Accessor,
-  type JSX,
-  createSignal,
-  onCleanup,
-  onMount,
-} from "solid-js";
+import { type Accessor, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 
 /** A panel's content box in px. */

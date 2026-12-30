@@ -151,13 +151,12 @@ export const ActionListItem: Component<ActionListItemProps> = (props) => {
   // moved to Layout classes; hover still changes colour/opacity only).
   return (
     <ClusterRow
-      class="sui-action-list-item sui-delete-row"
-      classList={{
+      class={["sui-action-list-item sui-delete-row", {
         "sui-action-list-item--dim": tone() === "dim",
         "sui-action-list-item--highlight": tone() === "highlight",
         "sui-action-list-item--selectable": !!props.onSelect,
         "sui-action-list-item--selected": !!props.selected,
-      }}
+      }]}
       role="listitem"
       aria-selected={props.onSelect ? !!props.selected : undefined}
       onClick={onRowClick}
@@ -242,8 +241,7 @@ export const ActionListItem: Component<ActionListItemProps> = (props) => {
         <Show when={props.onDismiss}>
           <button
             type="button"
-            class="sui-action-list-item__dismiss sui-delete-mark"
-            classList={{ "sui-action-list-item__dismiss--armed": armed() }}
+            class={["sui-action-list-item__dismiss sui-delete-mark", { "sui-action-list-item__dismiss--armed": armed() }]}
             aria-label={armed() ? `Confirm delete ${props.title}` : `Dismiss ${props.title}`}
             title={armed() ? "Confirm delete" : undefined}
             onClick={(e) => {

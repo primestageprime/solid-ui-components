@@ -1,6 +1,6 @@
 // VarianceStrip — the slot on its own terms: inside a Chart, in the bottom
 // margin under a plot (the default), and across the plot.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { Chart, LineSeries, XAxis, YAxis, Crosshair } from "../../src/components/Chart";
 import { VarianceStrip } from "../../src/components/VarianceStrip";
 import { SectionTitle, MutedBody } from "../../src/components/Text";

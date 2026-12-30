@@ -4,7 +4,8 @@
 // Zero CSS. Composes ClusterRow, TextSublabel and SmallSegmentedControl.
 // Moved here from thorcasting-ui's page sub-header (Adlai, 2026-12-21).
 // ============================================
-import { type Component, type JSX, createMemo, onCleanup } from "solid-js";
+import { type Component, createMemo, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { map } from "../../fn";
 import { ClusterRow } from "../Layout";
 import { SmallSegmentedControl } from "../SegmentedControl";

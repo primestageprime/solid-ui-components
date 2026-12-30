@@ -20,7 +20,8 @@
 // Colours are theme tokens: `--sui-pnl-bar`, `--sui-pnl-profit`,
 // `--sui-pnl-loss`, and `--sui-pnl-on-profit` / `--sui-pnl-on-loss` for text.
 // ============================================
-import { type Component, createMemo, createUniqueId, For, mergeProps, Show } from "solid-js";
+import { type Component, createMemo, createUniqueId, For, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { type Descriptor, ShapeGlyph } from "../Chart/shapes";
 import {
 	type ProfitLossFigures,

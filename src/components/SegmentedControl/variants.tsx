@@ -8,7 +8,8 @@
 // toolbar's chips (MutationToolbar's as-of changes) are data. Approved by the
 // owner 2026-12-10.
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import {
   SegmentedControl,
   type SegmentedControlProps,

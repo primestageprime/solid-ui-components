@@ -3,7 +3,9 @@
 // Tags: shows:text, shows:code, does:view, data:text, role:container
 // Zero CSS. What a page puts between the fields of a RecordForm.
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { createCodeBlock } from "../CodeBlock";
 import { NarrowStack } from "../Layout";
 import { InfoSurface } from "../Surface";

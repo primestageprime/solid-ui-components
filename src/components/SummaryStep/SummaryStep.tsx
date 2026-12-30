@@ -7,7 +7,8 @@
 // a CardBucket for each group, then a note about what was left out. An
 // AmountCard is one line of a bucket.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { StatusCard } from "../Card";
 import { MutedEmptyState } from "../Feedback";
 import {

@@ -7,14 +7,9 @@
 // with align/color/weight. Factories: createCell(),
 // createCellTable(), createCellRow().
 // ============================================
-import {
-  type Component,
-  type JSX,
-  mergeProps,
-  type ParentComponent,
-  splitProps,
-} from "solid-js";
-import { Dynamic } from "solid-js/web";
+import type { Component, ParentComponent } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Cell.css";
 
 // ── Cell (td / th) ──────────────────────────────────────────────────

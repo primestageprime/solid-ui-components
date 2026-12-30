@@ -32,16 +32,9 @@
 // `<text>`, which is why the delta row and the reference needle's name never
 // reach the seam.
 // ============================================
-import {
-  For,
-  Index,
-  createMemo,
-  createSignal,
-  onCleanup,
-  onMount,
-  Show,
-  type JSX,
-} from "solid-js";
+import { For, createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
+import type { JSX } from "@solidjs/web";
 import {
   type Band,
   type Box,
@@ -383,7 +376,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
                   against zero. Only an UNBOUNDED line needs a
                   <foreignObject> to ellipsize in and a tooltip to hand the
                   whole of itself back. */}
-              <Index each={props.lines(callout, geometry())}>
+              <For keyed={false} each={props.lines(callout, geometry())}>
                 {(line, index) => (
                   <Show
                     when={line().unbounded}
@@ -410,7 +403,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
                     </foreignObject>
                   </Show>
                 )}
-              </Index>
+              </For>
             </g>
           )}
         </For>
@@ -422,7 +415,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
           {(corners) => (
             <For each={corners()}>
               {(block) => (
-                <Index each={props.cornerLines?.(block.id, geometry()) ?? []}>
+                <For keyed={false} each={props.cornerLines?.(block.id, geometry()) ?? []}>
                   {(line, index) => (
                     <g class={cornerRowClass(block, line())}>
                       <Show
@@ -452,7 +445,7 @@ export function RateGaugeCanvas(props: RateGaugeCanvasProps): JSX.Element {
                       </Show>
                     </g>
                   )}
-                </Index>
+                </For>
               )}
             </For>
           )}

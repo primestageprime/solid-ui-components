@@ -10,7 +10,9 @@
 // `size="lg"` sets the value at 2.5rem for a page's headline figure;
 // `size="xl"` grows the label, value and padding too, for a full-screen view.
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "../../internal/style/cutCorner.css";
 import "./MetricCard.css";
 

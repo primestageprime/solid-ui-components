@@ -44,18 +44,9 @@
 // Keyboard: one tablist (lead + tabs). Arrow keys move the focus, Home/End
 // go to the ends, Enter/Space select. No motion anywhere.
 // ============================================
-import {
-	type Component,
-	createEffect,
-	createSignal,
-	type JSX,
-	mergeProps,
-	on,
-	onCleanup,
-	onMount,
-	Show,
-	splitProps,
-} from "solid-js";
+import { effectOn, mergeProps, onMount, splitProps } from "../../internal/solid-compat";
+import { type Component, createEffect, createSignal, onCleanup, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import { FillColumnFlush } from "../Layout";
 import { Surface } from "../Surface/Surface";
@@ -121,7 +112,7 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 	const [atCorner, setAtCorner] = createSignal(false);
 	const watchCorner = (card: HTMLElement): void => {
 		const measure = (): void => void setAtCorner(tabAtCorner(card));
-		createEffect(on(() => [barProps.value, barProps.tabs, barProps.lead], measure));
+		effectOn(() => [barProps.value, barProps.tabs, barProps.lead], measure);
 		onMount(() => {
 			onCleanup(observeSize(card, measure));
 			document.fonts?.ready.then(measure);

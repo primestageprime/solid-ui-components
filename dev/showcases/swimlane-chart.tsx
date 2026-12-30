@@ -1,11 +1,5 @@
-import {
-  type Component,
-  For,
-  type JSX,
-  createEffect,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { type Component, For, createEffect, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   SwimlaneChart,
   LinearFlowSwimlaneChart,

@@ -35,14 +35,13 @@ import {
 import {
   type Accessor,
   type Component,
-  type JSX,
   type ValidComponent,
   createSignal,
   createMemo,
-  mergeProps,
-  splitProps,
   onCleanup,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./PopoverTooltip.css";
 import { pipe, filter, join } from "../../fn";
 import { TOOLTIP_ARROW_STYLE } from "./arrowStyle";

@@ -7,7 +7,7 @@
 // client can never reach CSS. See docs/superpowers/plans/
 // 2026-07-16-semantic-props-metric.md §3a.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { TableColumn } from "../types";
 import "./shared.css";
 

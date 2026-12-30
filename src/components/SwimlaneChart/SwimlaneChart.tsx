@@ -10,18 +10,17 @@
  * `../DagChart` are data/type imports, permitted by the Primitive rule
  * (which forbids cross-Primitive *component* imports, not data/types).
  */
+import { effectOn, mergeProps, onMount } from "../../internal/solid-compat";
 import {
   createMemo,
   createEffect,
   createSignal,
-  mergeProps,
-  on,
   For,
-  onMount,
   onCleanup,
-  type JSX,
+  createStore,
+  reconcile,
 } from "solid-js";
-import { createStore, reconcile } from "solid-js/store";
+import type { JSX } from "@solidjs/web";
 import type { DAGEdge, DAGNode } from "../DagChart/types";
 import { createPanZoom } from "../DagChart/pan-zoom";
 import { DagArrowMarker, DagSvgEdge } from "../../internal/dag-svg";
@@ -196,8 +195,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   const [leavingItems, setLeavingItems] = createSignal<Item[]>([]);
   const [enteringIds, setEnteringIds] = createSignal<Set<string>>(new Set());
 
-  createEffect(
-    on(items, (current, prev) => {
+  effectOn(items, (current, prev) => {
       if (!prev) return;
       const currentIds = new Set(pluck("id", current));
       const prevIds = new Set(pluck("id", prev));
@@ -240,8 +238,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
           });
         }, NODE_ENTER_MS);
       }
-    }),
-  );
+    });
 
   // Side-aware badge positions. STUB_LENGTH / BADGE_RADIUS (imported from
   // ./types) place the boundary badge OUTSIDE the outermost visible node on
@@ -354,9 +351,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   // overflows the container (clipped by CSS overflow:hidden), or the user
   // pans interactively.
   void fitToView;
-  createEffect(
-    on(
-      () => [viewBounds(), containerWidth(), containerHeight()] as const,
+  effectOn(() => [viewBounds(), containerWidth(), containerHeight()] as const,
       ([bounds, cw, ch]) => {
         if (cw === 0 || ch === 0) return;
         if (props.align === "start") {
@@ -375,8 +370,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
         // they'd ever reach the viewport edge.
         centerOnPoint(0, bounds.centerY, cw, ch);
       },
-    ),
-  );
+    );
 
   const interactive = () => props.interactive !== false;
   const arrows = () => props.arrows !== false;

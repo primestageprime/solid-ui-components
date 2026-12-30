@@ -1,7 +1,8 @@
 /* Table cell renderers — the column-renderer factory.
  * Tags: shows:text, does:view, data:scalar, role:cell
  */
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { CellRendererProps } from "./cellStyle";
 
 // ============================================

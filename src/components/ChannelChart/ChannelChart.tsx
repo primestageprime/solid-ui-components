@@ -26,15 +26,8 @@
 // a zero reading is never stored, so an unmeasured chart draws at
 // `CHANNEL_CHART_FALLBACK_SIZE` rather than blank.
 // ============================================
-import {
-	type Component,
-	createMemo,
-	createSignal,
-	mergeProps,
-	onCleanup,
-	onMount,
-	Show,
-} from "solid-js";
+import { type Component, createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import {

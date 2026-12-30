@@ -10,7 +10,9 @@
 // inset, not recursive depth. For a real hierarchy (per-level indent +
 // aria-level) reach for Layout/NestedList instead.
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./GhostRow.css";
 
 export interface GhostRowProps extends JSX.HTMLAttributes<HTMLDivElement> {

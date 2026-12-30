@@ -16,13 +16,9 @@
 // One row, a stated height, no wrap: a control that does not fit is the
 // page's problem, never a second line here.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { createDivider } from "../Divider";
 import { GrowBox, createRow } from "../Layout";
 

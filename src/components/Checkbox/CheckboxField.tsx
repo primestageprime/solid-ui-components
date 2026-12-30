@@ -9,13 +9,9 @@
 // zero-config form-field role for checklists — the call site passes
 // only data (id, label, hint, checked) and a handler.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  splitProps,
-  createUniqueId,
-} from "solid-js";
+import { type Component, Show, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { Checkbox, type CheckboxSize } from "./Checkbox";
 import { TopClusterRow, TightStack } from "../Layout/variants";
 import type { ColorVariant } from "../../types";

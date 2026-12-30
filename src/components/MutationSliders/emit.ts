@@ -1,6 +1,6 @@
 // How a fan-out speaks to the consumer: which callbacks it calls, and in what
 // grouping. Pure of any signal — it only reads the callbacks off the props.
-import { batch } from "solid-js";
+import { batch } from "../../internal/solid-compat";
 import type { MutationSlidersProps } from "./props";
 
 /**

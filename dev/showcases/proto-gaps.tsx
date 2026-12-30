@@ -1,7 +1,8 @@
 // The Scenarios prototype's missing parts, side by side for review
 // (Adlai, 2026-12-18): each part as SUI draws it, with the sample data the
 // prototype uses. Pick the Material 3 theme in the top bar.
-import { type Component, For, type JSX, Show, createSignal } from "solid-js";
+import { type Component, For, Show, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { EllipsizedSubtleDropdown } from "../../src/components/Dropdown";
 import { Legend } from "../../src/components/Legend";
 import {

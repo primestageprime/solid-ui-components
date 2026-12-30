@@ -41,8 +41,7 @@ const SoftLine: Component<{
   readonly line: { readonly text: string; readonly wraps: boolean };
 }> = (props) => (
   <div
-    class="sui-letter__soft"
-    classList={{ "sui-letter__wrap": props.line.wraps }}
+    class={["sui-letter__soft", { "sui-letter__wrap": props.line.wraps }]}
   >
     {props.line.text}
   </div>
@@ -66,11 +65,10 @@ export const LetterFigureCard: Component<LetterFigureCardProps> = (props) => {
   const added = () => (note().wraps ? 1 : 0) + (compare()?.wraps ? 1 : 0);
   return (
     <div
-      class="sui-letter__card"
-      classList={{
+      class={["sui-letter__card", {
         "sui-letter__card--plus-1": added() === 1,
         "sui-letter__card--plus-2": added() === 2,
-      }}
+      }]}
       data-letter="card"
     >
       <div class="sui-letter__label" data-letter="card-label">
@@ -177,8 +175,7 @@ export const LetterLowPointCard: Component<LetterLowPointCardProps> = (
   const note = createMemo(() => wrapTo(props.note, LOW_ROOM, LOW_LINE, 12));
   return (
     <div
-      class="sui-letter__card sui-letter__low"
-      classList={{ "sui-letter__low--plus-1": note().wraps }}
+      class={["sui-letter__card sui-letter__low", { "sui-letter__low--plus-1": note().wraps }]}
       data-letter="low-point"
     >
       <div class="sui-letter__low-words">

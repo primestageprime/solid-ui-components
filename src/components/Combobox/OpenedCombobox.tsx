@@ -7,7 +7,8 @@
 // soon as it is there, so the person can type at once. Draw it only while it is
 // open. For a field that is always on the page use Combobox.
 // ============================================
-import { type Component, onMount } from "solid-js";
+import type { Component } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { createBox } from "../Layout";
 import { Combobox, type SingleComboboxProps } from "./Combobox";
 

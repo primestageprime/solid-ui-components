@@ -26,16 +26,15 @@
 
 import {
   type Component,
-  type JSX,
   Show,
   createEffect,
   createMemo,
   createSignal,
   createUniqueId,
-  mergeProps,
   onCleanup,
-  onMount,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import { corner } from "../../internal/style/corner";
 import { observeSize } from "../../internal/dom/observeSize";
 import { insetSpan } from "../../internal/geometry/insetSpan";
@@ -923,16 +922,10 @@ export const ScrubChart = <C extends Cell>(
 
   return (
     <div
-      class="sui-scrub-chart"
-      // FILL MODE GIVES WAY TO THE BAR. The modifier hands the root the
-      // container's whole height, which is right for a chart and wrong for one
-      // line — the bar would stretch down the container with the restore
-      // button floating in the middle of it. While the bar is up the root
-      // sizes from its content, like every other minimized chart.
-      classList={{
+      class={["sui-scrub-chart", {
         "sui-scrub-chart--fill": filling() && !minimized(),
         "sui-scrub-chart--framed": !ownChrome(),
-      }}
+      }]}
     >
       <Show
         when={!minimized()}

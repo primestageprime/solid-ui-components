@@ -5,7 +5,8 @@
 // Config-only consumer of context.drag.range — the root <Chart> owns the
 // pointer listener, so this slot deliberately attaches none of its own
 // (would clobber dispatch).
-import { type Component, Show, createEffect, mergeProps } from "solid-js";
+import { type Component, Show, createEffect } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { useChart } from "./context";
 import type { DragRange } from "./context";
 

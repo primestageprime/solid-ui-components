@@ -20,15 +20,9 @@
 // for arbitrary inputs (e.g. three date pickers); each child is one slot.
 // Factory: createRangeAmountGroup() for curried variants.
 // ============================================
-import {
-  type Component,
-  Index,
-  type JSX,
-  Show,
-  children as resolveChildren,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { For, type Component, Show, children as resolveChildren } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { TightStack } from "../Layout/variants";
 import { ThemedNumberInput } from "../ThemedNumberInput/ThemedNumberInput";
 import "./RangeAmountGroup.css";
@@ -94,7 +88,7 @@ export const RangeAmountGroup: Component<RangeAmountGroupProps> = (props) => {
         fallback={
           // Index (not For): slots are recreated by callers on every value
           // change — position keying keeps the focused input mounted.
-          <Index each={local.slots ?? []}>
+          <For keyed={false} each={local.slots ?? []}>
             {(slot, i) => (
               <TightStack class="sui-range-amount-group__slot">
                 <span class="sui-range-amount-group__label">
@@ -110,7 +104,7 @@ export const RangeAmountGroup: Component<RangeAmountGroupProps> = (props) => {
                 />
               </TightStack>
             )}
-          </Index>
+          </For>
         }
       >
         {resolved()}

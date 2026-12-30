@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
-import { createEffect, createSignal, Index, untrack } from "solid-js";
+import { For, createEffect, createSignal, untrack } from "solid-js";
 import { RangeAmountGroup, createRangeAmountGroup } from "./RangeAmountGroup";
 
 const slots = (labels: readonly string[]) =>
@@ -124,7 +124,7 @@ describe("RangeAmountGroup", () => {
     const keys = () => Object.keys(values());
     const { container } = render(() => (
       <RangeAmountGroup>
-        <Index each={keys()}>{(k) => <Field name={k()} />}</Index>
+        <For keyed={false} each={keys()}>{(k) => <Field name={k()} />}</For>
       </RangeAmountGroup>
     ));
     expect(container.querySelectorAll("input").length).toBe(2);

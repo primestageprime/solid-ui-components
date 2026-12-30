@@ -2,7 +2,7 @@
 // See ADR-0001: all visual/layout configuration is locked at variant
 // definition time — consumers only pass data + render callbacks.
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   createSwimlaneChart,
   type SwimlaneChartDataProps,

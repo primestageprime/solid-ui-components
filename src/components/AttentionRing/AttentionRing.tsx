@@ -9,7 +9,9 @@
 //
 //   <AttentionRing active={rows().length === 0}><SmallButton …/></AttentionRing>
 // ============================================
-import { type Component, type JSX, onMount } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import "./AttentionRing.css";
 
 export interface AttentionRingProps {
@@ -33,8 +35,7 @@ export const AttentionRing: Component<AttentionRingProps> = (props) => {
   return (
     <div
       ref={ring}
-      class="sui-attention-ring"
-      classList={{ "sui-attention-ring--on": props.active }}
+      class={["sui-attention-ring", { "sui-attention-ring--on": props.active }]}
     >
       {props.children}
     </div>

@@ -4,7 +4,8 @@
 // Zero CSS. The rows of a QueueStep's queue. The queue draws the selection, so
 // a row has no border of its own.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { EllipsisText } from "../DataDisplay";
 import { Kbd } from "../Kbd";
 import { GrowBox, SpreadRow, TightClusterRow, TightStack } from "../Layout";

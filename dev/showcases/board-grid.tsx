@@ -1,6 +1,6 @@
 // BoardGrid: the scenario page's three regions. Resize the window across
 // 1600px to see the rail move from top-left to the right edge.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { ScenarioBoardGrid } from "../../src/components/BoardGrid";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 import { Placeholder } from "../../src/components/Placeholder";

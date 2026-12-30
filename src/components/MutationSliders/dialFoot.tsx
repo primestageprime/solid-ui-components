@@ -15,8 +15,8 @@
 //     an 18px row, the same 14px bold figure on a role card and a group card;
 //     and the 30px buttons at the bottom of a 36px row.
 // ============================================
-import { type Component, Index, type JSX, Show } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { For, type Component, Show } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import {
 	AmountSlotRow,
 	DialFigureStack,
@@ -87,7 +87,7 @@ export const DialFoot: Component<DialFootProps> = (props) => {
 			{/* Each muted line is ALWAYS RENDERED and merely hidden when it has
           nothing to say (Peter, 2026-09-16), so the control never moves. */}
 			<DialMathStack>
-				<Index each={props.lines}>
+				<For keyed={false} each={props.lines}>
 					{(line) => (
 						<Dynamic
 							component={line() === "" ? ReservedDialMathText : DialMathText}
@@ -96,7 +96,7 @@ export const DialFoot: Component<DialFootProps> = (props) => {
 							{line() || NBSP}
 						</Dynamic>
 					)}
-				</Index>
+				</For>
 			</DialMathStack>
 			<DialFigureStack>
 				<AmountSlotRow>

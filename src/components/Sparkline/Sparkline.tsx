@@ -12,7 +12,9 @@
 // connection-health strips see HeartbeatSparkline. For a series whose range
 // and typical band matter as well as its shape, see DistributionSparkline.
 // ============================================
-import { type Component, type JSX, Show, mergeProps, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { filter, join } from "../../fn";
 import "./Sparkline.css";
 

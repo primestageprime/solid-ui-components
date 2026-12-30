@@ -4,7 +4,7 @@
 // core of the fields-as-functions system, split from the aggregator so
 // FieldTable can compose it without an import cycle.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { FieldCol, FieldGeo, FieldSpec, FieldType } from "./shared";
 import { centered, floorGeoAtLabel, isFieldGroup } from "./shared";
 import { geo as selectionGeo } from "./selection";

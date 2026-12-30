@@ -11,7 +11,9 @@
 // NOTE: the roll requires this instance to SURVIVE count changes — the host
 // must give it a stable position/key, not remount it.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { DigitRoller } from "../DataDisplay/DigitRoller";
 import "./CountBadge.css";
 import "../../internal/style/barButton.css";

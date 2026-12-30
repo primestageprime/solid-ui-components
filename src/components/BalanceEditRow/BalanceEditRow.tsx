@@ -21,13 +21,8 @@
 // `onSave` ANSWERS: done, or refused with a reason that stands under the fields.
 // A success shows nothing here: the caller says it in a notification.
 // ============================================
-import {
-  type Component,
-  Show,
-  createEffect,
-  createSignal,
-  on,
-} from "solid-js";
+import { effectOn } from "../../internal/solid-compat";
+import { type Component, Show, createEffect, createSignal } from "solid-js";
 import { BusyWord } from "../../internal/BusyWord";
 import { restFocus } from "../../internal/dom/restFocus";
 import { SubmitForm } from "../../internal/SubmitForm";
@@ -99,13 +94,10 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
   const submission = createSubmission("BalanceEditRow", FAILED);
   let row: HTMLElement | undefined;
 
-  createEffect(
-    on(
-      () => `${props.onFile?.cents} ${props.onFile?.day}`,
+  effectOn(() => `${props.onFile?.cents} ${props.onFile?.day}`,
       () => setSent(undefined),
       { defer: true },
-    ),
-  );
+    );
 
   const busy = submission.running;
   const onFile = () => sent() ?? props.onFile;

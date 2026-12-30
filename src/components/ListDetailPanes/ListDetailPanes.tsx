@@ -11,7 +11,8 @@
 // For a list, a centre and a third panel use ListDetailThreePanel. For a chart
 // over the panes use RegionGrid.
 // ============================================
-import { type Component, type JSX, Show, children } from "solid-js";
+import { type Component, Show, children } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { GrowFillBox, createBox, createRow, createStack } from "../Layout";
 
 const PaneColumn = createStack({

@@ -14,15 +14,14 @@
 import {
   type Component,
   For,
-  type JSX,
   Show,
   createEffect,
   createMemo,
   createSignal,
-  mergeProps,
   onCleanup,
-  onMount,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import "./DateAxis.css";
 import { observeSize } from "../../internal/dom/observeSize";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";

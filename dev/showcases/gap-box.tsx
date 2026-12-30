@@ -1,5 +1,5 @@
 // GapBox — the canon placeholder for a component SUI does not have yet.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { GapBox } from "../../src/components/GapBox";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 

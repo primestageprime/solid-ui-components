@@ -1,14 +1,8 @@
 // THE COLLAPSE OF A CHART CARD, for ChartFrame and StackedChartFrame: the chevron, and the
 // size of a card that fills its parent while it opens and closes.
-import {
-  type Accessor,
-  type Component,
-  type JSX,
-  createEffect,
-  createSignal,
-  on,
-  onCleanup,
-} from "solid-js";
+import { effectOn } from "../../internal/solid-compat";
+import { type Accessor, type Component, createEffect, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { IconOnlyButton } from "../Button";
 import { HEIGHT_REVEAL_MS } from "../HeightReveal";
@@ -48,9 +42,7 @@ export const createContentSized = (
 ): Accessor<boolean> => {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [contentSized, setContentSized] = createSignal(collapsed());
-  createEffect(
-    on(
-      collapsed,
+  effectOn(collapsed,
       (shut) => {
         if (shut || !fills() || reducedMotion()) {
           setContentSized(shut);
@@ -60,8 +52,7 @@ export const createContentSized = (
         onCleanup(() => clearTimeout(timer));
       },
       { defer: true },
-    ),
-  );
+    );
   return contentSized;
 };
 

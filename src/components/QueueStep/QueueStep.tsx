@@ -10,7 +10,8 @@
 // The rows of the queue are QueueGroupRow and QueuePaymentRow. The open
 // payment is a PaymentToPlace.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { GrowFillBox, ViewportColumn } from "../Layout";
 import { TextSublabel } from "../Text";
 import { ListDetailThreePanel } from "../ThreePanelLayout";

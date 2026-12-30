@@ -14,7 +14,7 @@
 // (spreading `undefined` is a no-op, so the omit-when-inactive semantics hold
 // in both positions).
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 /** Pointer cursor when `active`, otherwise nothing (property omitted). */
 export const clickableCursor = (

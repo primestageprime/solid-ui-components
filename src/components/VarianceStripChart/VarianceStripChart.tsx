@@ -12,7 +12,8 @@
 // `BalanceReviewChart`; this is the chart for a page that wants the strip
 // alone.
 // ============================================
-import { type Component, type JSX, createMemo } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Chart, Crosshair, ChartTooltip, XAxis } from "../Chart";
 import { VarianceStrip, type VarianceKind } from "../VarianceStrip";
 

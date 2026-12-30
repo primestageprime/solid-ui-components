@@ -20,7 +20,7 @@
 //
 // Pure types + constants only — no Solid reactivity, no DOM, no side effects.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { DAGNode, DAGEdge, NodeRenderState } from "../DagChart/types";
 
 export type SwimlaneChartProps<T> = {

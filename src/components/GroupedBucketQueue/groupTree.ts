@@ -8,7 +8,7 @@
 // naming the bucket its items are grouped under via the component's
 // `bucketOf`). Depth is unbounded — thorcasting's Direction → Category → Type
 // is 3 levels, but nothing here assumes exactly 3.
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { map, some, sum } from "../../fn";
 import type { Tone } from "../../types";
 

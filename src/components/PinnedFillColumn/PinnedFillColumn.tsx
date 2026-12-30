@@ -12,7 +12,8 @@
 // so it is exported directly, like CountChip. A pinned bar's own height comes
 // from what is put in it.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   FillColumnFlush,
   PinnedFooterBox,

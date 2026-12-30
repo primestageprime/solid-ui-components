@@ -10,7 +10,7 @@
 // never starts a drag — MarkedSlider's capture listeners skip any event that
 // starts on a cap.
 // ============================================
-import { type Component, Index } from "solid-js";
+import { For, type Component } from "solid-js";
 import { rectCorner } from "../../internal/style/corner";
 import { type Box, TRACK_X, VIEW_WIDTH } from "./geometry";
 
@@ -47,7 +47,7 @@ export const RangeCaps: Component<{
 			preserveAspectRatio="none"
 		>
 			<title>{`The range of ${props.label}`}</title>
-			<Index each={EDGES}>
+			<For keyed={false} each={EDGES}>
 				{(edge) => (
 					// biome-ignore lint/a11y/useSemanticElements: an SVG cap cannot be a <button>; the role and the keys make it one.
 					<g
@@ -81,7 +81,7 @@ export const RangeCaps: Component<{
 						/>
 					</g>
 				)}
-			</Index>
+			</For>
 		</svg>
 	);
 };

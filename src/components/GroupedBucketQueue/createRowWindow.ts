@@ -11,7 +11,7 @@ import {
   onCleanup,
   untrack,
 } from "solid-js";
-import { isServer } from "solid-js/web";
+import { isServer } from "@solidjs/web";
 import { filter, find, flatMap, map, sum } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import {

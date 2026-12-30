@@ -39,16 +39,9 @@
 // portaled popovers (`Tooltip`, `Combobox`: 1100), so a tooltip or a dialog
 // opened from inside a fullscreen chart still paints on top.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createEffect,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, createEffect, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { IconOnlyButton } from "../Button";
 import { Icon } from "../Icon";
 import "./FullscreenBox.css";

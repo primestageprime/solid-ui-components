@@ -7,7 +7,9 @@
 // Content separator with orientation variants.
 // Moved from Section.
 // ============================================
-import { type Component, type JSX, splitProps, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import "./Divider.css";
 
 export interface DividerProps extends JSX.HTMLAttributes<HTMLHRElement> {

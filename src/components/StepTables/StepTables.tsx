@@ -10,7 +10,8 @@
 // Give the tables `fill`, so each one scrolls inside its own frame. For two
 // kinds of row in two tables use PairedTables.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { MutedEmptyState } from "../Feedback";
 import { FillColumn } from "../Layout";
 import { MutedBody, StepNote, WarningBody } from "../Text";

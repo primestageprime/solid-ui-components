@@ -6,7 +6,9 @@
 // Owns CSS (Heatmap.css), no component imports.
 // Grid cells with status colors, legends, tooltips.
 // ============================================
-import { type Component, type JSX, splitProps, For, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import { some } from "../../fn";
 import "./Heatmap.css";

@@ -19,7 +19,6 @@
 import {
   For,
   Show,
-  type JSX,
   createEffect,
   createMemo,
   createSignal,
@@ -27,6 +26,7 @@ import {
   onCleanup,
   untrack,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { allocateHeights, naturalHeights } from "./layout";
 import { BucketHeader } from "./BucketHeader";
 import { bucketItems } from "./bucketing";
@@ -422,11 +422,13 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                           ref={(el) => { if (ri() === 0) { myRow = el; trackRow(bucket.key, el); } }}
                           data-bq-key={key}
                           data-bq-interactive={focusable() ? "" : undefined}
-                          class={
-                            "bucket-queue__row" +
+                          class={["bucket-queue__row" +
                             (activatable() ? " bucket-queue__row--interactive" : "") +
-                            (selected() ? " bucket-queue__row--selected" : "")
-                          }
+                            (selected() ? " bucket-queue__row--selected" : ""), {
+                            "bucket-queue__row--checked": checkableIn(bucket) && checked(),
+                            "bucket-queue__row--focused": props.focusedKey === key,
+                            "bucket-queue__row--uncheckable": blocked(),
+                          }]}
                           role="option"
                           aria-selected={selected()}
                           aria-disabled={blocked() ? true : undefined}
@@ -434,11 +436,6 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                           tabindex={
                             focusable() && keyboard.tabbableKey() === key ? 0 : -1
                           }
-                          classList={{
-                            "bucket-queue__row--checked": checkableIn(bucket) && checked(),
-                            "bucket-queue__row--focused": props.focusedKey === key,
-                            "bucket-queue__row--uncheckable": blocked(),
-                          }}
                           onClick={
                             activatable()
                               ? (e: MouseEvent) =>
@@ -460,11 +457,10 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                         >
                           <Show when={checkableIn(bucket)}>
                             <span
-                              class="bucket-queue__checkbox"
-                              classList={{
+                              class={["bucket-queue__checkbox", {
                                 "bucket-queue__checkbox--checked": checked(),
                                 "bucket-queue__checkbox--disabled": blocked(),
-                              }}
+                              }]}
                               aria-hidden="true"
                             >
                               {checked() ? "✓" : ""}

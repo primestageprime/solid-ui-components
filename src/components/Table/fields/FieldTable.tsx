@@ -10,7 +10,7 @@
 // Column config is static (resolved once at setup); reactivity stays
 // per-cell, inside the accessors.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { TableColumn } from "../types";
 import type { FieldCol, FieldSpec } from "./shared";
 import { resolveFields } from "./resolve";

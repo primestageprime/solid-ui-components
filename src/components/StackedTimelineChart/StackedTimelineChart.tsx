@@ -27,17 +27,9 @@
 // THE PICK IS NOT SNAPPED. The chart does not know whose calendar it is on, so
 // `onPick` reports the raw date and the caller snaps (to an ISO week, a month,
 // whatever its grid is) — the same contract `Chart.onPick` states.
-import {
-	type Component,
-	createMemo,
-	createSignal,
-	Index,
-	type JSX,
-	mergeProps,
-	onCleanup,
-	onMount,
-	Show,
-} from "solid-js";
+import { For, type Component, createMemo, createSignal, onCleanup, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import { find, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import type { StackedAreaCurve, StackedAreaSeriesData } from "../Chart";
@@ -464,7 +456,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 				</Show>
 				{/* `Index`, not `For`: callers rebuild the event list wholesale on
             every edit, so position IS the identity. */}
-				<Index each={props.events ?? []}>
+				<For keyed={false} each={props.events ?? []}>
 					{(event, index) => (
 						/* `Index` keeps a row's nodes, so the selection has to reach an
 						   ALREADY-DRAWN rule. It does: Solid compiles a JSX prop into a
@@ -488,7 +480,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 							opacity={index === props.selectedEvent ? 1 : undefined}
 						/>
 					)}
-				</Index>
+				</For>
 				<Show when={(props.mutations?.length ?? 0) > 0}>
 					<MutationFlags
 						mutations={props.mutations ?? []}

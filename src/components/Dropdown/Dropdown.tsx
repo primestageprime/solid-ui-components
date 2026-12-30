@@ -13,14 +13,13 @@ import {
   type Component,
   For,
   Show,
-  type JSX,
   createSignal,
   createUniqueId,
   onCleanup,
-  mergeProps,
-  splitProps,
   untrack,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import { find, findIndex } from "../../fn";
 import { ShapeGlyph, type Shape } from "../Chart/shapes";

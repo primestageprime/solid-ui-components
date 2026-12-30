@@ -8,16 +8,9 @@
 // (more…) toggle when the text overflows.
 // Factory: createMessageBubble().
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  onMount,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, onMount, splitProps } from "../../internal/solid-compat";
 import "./MessageBubble.css";
 import { pipe, filter, join } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";

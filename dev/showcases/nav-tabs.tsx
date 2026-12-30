@@ -6,7 +6,9 @@
 // does: it listens on the document for a plain click on a link and routes it.
 // NavTabs itself never handles the click. A middle-click or "open in new tab"
 // goes to the real address, which opens this page on that tab.
-import { type Component, For, type JSX, createSignal, onCleanup, onMount } from "solid-js";
+import { type Component, For, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount } from "../../src/internal/solid-compat";
 import {
   CenteredNavTabs,
   CompactNavTabs,

@@ -20,7 +20,8 @@
 // `createSlotCard` is the SUI-internal factory. It is NOT exported — the ONLY
 // public surface is the curried templates at the bottom, so there is no escape
 // hatch for minting unlisted layouts.
-import { type JSX, For, Show, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { For, Show, onCleanup } from "solid-js";
 import { InteractiveCard, CompactSurface } from "../Surface/variants";
 import { StarToggle, type StarToggleProps } from "../RecentStarred";
 import {

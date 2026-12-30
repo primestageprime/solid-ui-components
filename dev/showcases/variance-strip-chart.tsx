@@ -1,6 +1,6 @@
 // VarianceStripChart — the strip alone: a Chart that is nothing but the
 // variance bars, the x axis and a tooltip.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { VarianceStripChart } from "../../src/components/VarianceStripChart";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 import { DAYS, fmt } from "./balance-review-data";

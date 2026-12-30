@@ -10,7 +10,8 @@
 // escaped first, so raw HTML is always text. Extracted from the inline SimpleMarkdown in
 // dside-ui DesignView.
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import "./Markdown.css";
 
 export interface MarkdownProps {

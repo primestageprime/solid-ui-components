@@ -8,16 +8,9 @@
 // initials on a tinted disc.
 // Factory: createParticipantAvatar().
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createEffect,
-  createSignal,
-  mergeProps,
-  on,
-  splitProps,
-} from "solid-js";
+import { effectOn, mergeProps, splitProps } from "../../internal/solid-compat";
+import { type Component, Show, createEffect, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import "./ParticipantAvatar.css";
 import { pipe, filter, join } from "../../fn";
 
@@ -72,13 +65,10 @@ export const ParticipantAvatar: Component<ParticipantAvatarProps> = (props) => {
   // A broken image falls back to the initials disc. The flag resets whenever
   // the URL changes, so a corrected `imageSrc` is tried again.
   const [failed, setFailed] = createSignal(false);
-  createEffect(
-    on(
-      () => local.imageSrc,
+  effectOn(() => local.imageSrc,
       () => setFailed(false),
       { defer: true },
-    ),
-  );
+    );
 
   const sizeClass = () => `sui-participant-avatar--${local.size ?? "md"}`;
 

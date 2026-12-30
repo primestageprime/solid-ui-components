@@ -24,19 +24,17 @@
 // the picker should maintain the size of the largest option".
 // ============================================
 import { Select, useSelectContext } from "@kobalte/core/select";
+import { effectOn, onMount, splitProps } from "../../internal/solid-compat";
 import {
   type Component,
   For,
-  type JSX,
   Show,
   children,
   createEffect,
   createSignal,
-  on,
   onCleanup,
-  onMount,
-  splitProps,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { find, findIndex, findLast } from "../../fn";
 import { type Shape, ShapeGlyph } from "../Chart/shapes";
 import { ICON_PATHS } from "../Icon/Icon";
@@ -332,17 +330,14 @@ const List = (props: {
   });
 
   // A row's action can remove the row that has the focus. The list takes it.
-  createEffect(
-    on(
-      () => props.options,
+  effectOn(() => props.options,
       () =>
         queueMicrotask(() => {
           if (list.isOpen() && document.activeElement === document.body)
             listbox?.focus();
         }),
       { defer: true },
-    ),
-  );
+    );
 
   return (
     <Select.Portal>

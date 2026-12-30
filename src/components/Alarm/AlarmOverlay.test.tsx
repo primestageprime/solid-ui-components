@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@solidjs/testing-library";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Chart } from "../Chart";
 
 import { AlarmOverlay } from "./AlarmOverlay";

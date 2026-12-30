@@ -13,7 +13,8 @@
 //   </StackedChartFrame>
 //   <YAxisLockDialog open={y.axis.dialogOpen()} lock={y.axis.lock()} … />
 // ============================================
-import { type Accessor, createEffect, createMemo, on } from "solid-js";
+import { effectOn } from "../internal/solid-compat";
+import { type Accessor, createEffect, createMemo } from "solid-js";
 import {
   type AxisWaterMarks,
   type FitDomain,
@@ -53,7 +54,7 @@ export function createCentsYAxis(
   // runs on every data change, and only a changed id may drop the marks.
   if (resetOn) {
     const key = createMemo(resetOn);
-    createEffect(on(key, () => marks.reset(), { defer: true }));
+    effectOn(key, () => marks.reset(), { defer: true });
   }
   return {
     axis,

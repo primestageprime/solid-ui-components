@@ -5,7 +5,8 @@
 // keyboard focus, and on a tap, which focuses them. Words with nothing to
 // light are plain text, so the cue never promises a link that isn't there.
 // ============================================
-import { type JSX, Show, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Show, onCleanup } from "solid-js";
 import type { Link } from "./link";
 import "./LinkedText.css";
 
@@ -24,8 +25,7 @@ export const LinkedText = <K extends string>(props: {
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: it shows a link between words and does nothing, so no role fits. */}
 			{/* biome-ignore lint/a11y/useKeyWithClickEvents: a click only focuses it, which the Tab key does too. */}
 			<span
-				class="linked-text"
-				classList={{ "linked-text--lit": props.link.isLit(props.keys) }}
+				class={["linked-text", { "linked-text--lit": props.link.isLit(props.keys) }]}
 				tabindex="0"
 				onPointerEnter={(e) => e.pointerType === "mouse" && lighter.point()}
 				onPointerLeave={lighter.unpoint}

@@ -30,14 +30,9 @@
 // 2026-07-15 — unused by every production consumer; currency masking
 // supersedes them.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  createSignal,
-  createEffect,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, createSignal, createEffect } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./BigNumberInput.css";
 import { type AutofillProps, noAutofillAttrs } from "../Inputs/noAutofill";
 
@@ -210,10 +205,9 @@ export const BigNumberInput: Component<BigNumberInputProps> = (props) => {
         ref={inputEl}
         type="text"
         inputmode="decimal"
-        class="sui-big-number__input"
-        classList={{
+        class={["sui-big-number__input", {
           "sui-big-number__input--right": local.align === "right",
-        }}
+        }]}
         value={display()}
         onInput={handleInput}
         onFocus={handleFocus}

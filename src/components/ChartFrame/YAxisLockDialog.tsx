@@ -16,14 +16,8 @@
 // copied in on open. At mount it already reads the lock; edits are dropped
 // every time the dialog closes, so the next open starts from the lock again.
 // ============================================
-import {
-  type Accessor,
-  type Component,
-  createEffect,
-  createSignal,
-  mergeProps,
-  on,
-} from "solid-js";
+import { effectOn, mergeProps } from "../../internal/solid-compat";
+import { type Accessor, type Component, createEffect, createSignal } from "solid-js";
 import {
   type YAxisDomain,
   type YAxisLockError,
@@ -101,17 +95,14 @@ const YAxisLockDialogBase: Component<YAxisLockDialogProps> = (props) => {
   };
 
   // Closing drops the edits, so the next open reads the lock afresh.
-  createEffect(
-    on(
-      () => props.open,
+  effectOn(() => props.open,
       (open) => {
         if (open) return;
         setMinEdit(null);
         setMaxEdit(null);
         setTried(false);
       },
-    ),
-  );
+    );
 
   const confirm = (): void => {
     setTried(true);

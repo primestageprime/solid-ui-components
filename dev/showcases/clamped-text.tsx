@@ -1,5 +1,5 @@
 // ClampedText — body text that holds 1 to 6 lines, then scrolls inside.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { ClampedText } from "../../src/components/ClampedText";
 import { SectionTitle, MutedBody, TextSublabel } from "../../src/components/Text";
 

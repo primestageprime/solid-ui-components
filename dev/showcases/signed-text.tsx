@@ -1,6 +1,6 @@
 // SignedText — text coloured by the sign of a number. The caller formats the
 // text; the component picks success / danger / muted.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { SignedChangeLine, SignedShare } from "../../src/components/SignedText";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 import { NarrowStack } from "../../src/components/Layout";

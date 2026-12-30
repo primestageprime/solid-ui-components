@@ -30,8 +30,8 @@ import {
   createMemo,
   createSignal,
   onCleanup,
-  onMount,
 } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { filter as fnFilter, find as fnFind, map as fnMap } from "../../fn";
 import "./FilterBar.css";
@@ -396,8 +396,7 @@ export const FilterBar: Component<FilterBarProps> = (props) => {
                   fallback={
                     <button
                       type="button"
-                      class="sui-filter-bar__count"
-                      classList={{ "is-open": isGroupOpen(group.id) }}
+                      class={["sui-filter-bar__count", { "is-open": isGroupOpen(group.id) }]}
                       onClick={(e) => toggleAt(e, { kind: "group", id: group.id })}
                     >
                       {group.terms.length} ▾
@@ -407,8 +406,7 @@ export const FilterBar: Component<FilterBarProps> = (props) => {
                   <For each={group.terms}>{(term) => lozenge(group, term)}</For>
                   <button
                     type="button"
-                    class="sui-filter-bar__add-term"
-                    classList={{ "is-open": isGroupOpen(group.id) }}
+                    class={["sui-filter-bar__add-term", { "is-open": isGroupOpen(group.id) }]}
                     onClick={(e) => toggleAt(e, { kind: "group", id: group.id })}
                     aria-label={`Add a ${group.label} term`}
                   >
@@ -422,8 +420,7 @@ export const FilterBar: Component<FilterBarProps> = (props) => {
           <Show when={hiddenGroups().length > 0}>
             <button
               type="button"
-              class="sui-filter-bar__overflow"
-              classList={{ "is-open": openMenu()?.kind === "overflow" }}
+              class={["sui-filter-bar__overflow", { "is-open": openMenu()?.kind === "overflow" }]}
               onClick={(e) => toggleAt(e, { kind: "overflow" })}
               title={`${hiddenGroups().length} more filter${hiddenGroups().length === 1 ? "" : "s"}`}
             >

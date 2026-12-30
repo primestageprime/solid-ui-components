@@ -14,7 +14,8 @@
 // A ThreePanelLayout in the body takes no background: the card sets
 // `--sui-three-panel-bg`, and its own ground shows through the panes.
 // ============================================
-import { children, type Component, type JSX, Show } from "solid-js";
+import { children, type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { some } from "../../fn";
 import { FlushDivider } from "../Divider";
 import { createStack } from "../Layout";

@@ -7,7 +7,8 @@
 // needs attention" ring around a bar or a cell. Colour is data (a paint or a
 // `var(--sui-*)` token), so the same mark reads as danger, warning or focus.
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { rectCorner } from "../../internal/style/corner";
 import { type SvgBox, inflate } from "./geometry";
 import "./SvgMarks.css";

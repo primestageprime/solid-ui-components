@@ -5,7 +5,7 @@
 // ============================================
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, cleanup } from "@solidjs/testing-library";
-import { createSignal, Index } from "solid-js";
+import { For, createSignal } from "solid-js";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -33,13 +33,13 @@ const mountRun = (count: number) => {
   const [open, setOpen] = createSignal(false);
   const { container } = render(() => (
     <div>
-      <Index each={Array.from({ length: count }, (_, i) => i)}>
+      <For keyed={false} each={Array.from({ length: count }, (_, i) => i)}>
         {(i) => (
           <SlideReveal when={open()} order={i()}>
             <span>{`col ${i()}`}</span>
           </SlideReveal>
         )}
-      </Index>
+      </For>
       <SlideReveal when={open()}>
         <span>plus</span>
       </SlideReveal>

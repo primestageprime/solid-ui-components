@@ -17,7 +17,8 @@
 // Reset is DISABLED, not hidden, when there is nothing to undo, so the button
 // beside it never slides under the pointer.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { ReservedRoundIconButton, RoundIconButton } from "../Button";
 import { Icon } from "../Icon";
 import { IconClusterRow } from "../Layout";

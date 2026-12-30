@@ -9,7 +9,9 @@
 // Displays the status of an extraction worker with
 // animated expand/collapse for plan and progress rows.
 // ============================================
-import { type Component, type JSX, splitProps, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { Surface } from "../Surface/Surface";
 import { Text } from "../Text/Text";
 import { SpreadRow, ClusterRow, ClipBox } from "../Layout/variants";

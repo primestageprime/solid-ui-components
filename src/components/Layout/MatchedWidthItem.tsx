@@ -14,7 +14,9 @@
 //
 // Approved by the owner, 2026-12-10.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { mergeStyle } from "./mergeStyle";
 import { ProportionalItem, type ProportionalItemProps } from "./ProportionalStack";
 

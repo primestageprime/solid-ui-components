@@ -8,7 +8,9 @@
 // "full-page app" frame. Use AppShell as the root, AppHeader as the top bar,
 // AppMain (or any flex child with min-height: 0) as the body.
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Layout.css";
 
 export interface AppShellProps extends JSX.HTMLAttributes<HTMLDivElement> {

@@ -12,14 +12,8 @@
 // The value is always monospace: each use is an exact string, and the reader
 // may have to tell an l from a 1.
 // ============================================
-import {
-  type Component,
-  Show,
-  createEffect,
-  createSignal,
-  on,
-  onCleanup,
-} from "solid-js";
+import { effectOn } from "../../internal/solid-compat";
+import { type Component, Show, createEffect, createSignal, onCleanup } from "solid-js";
 import { SmallOutlinedButton } from "../Button";
 import { CodeLineInput } from "../Inputs/lineInputs";
 import { ClusterRow, GrowColumn, TightStack } from "../Layout";
@@ -64,7 +58,7 @@ export const CopyField: Component<CopyFieldProps> = (props) => {
     }
   };
 
-  createEffect(on(() => props.value, () => send({ kind: "value-changed" }), { defer: true }));
+  effectOn(() => props.value, () => send({ kind: "value-changed" }), { defer: true });
   onCleanup(() => {
     gone = true;
     clearTimeout(timer);

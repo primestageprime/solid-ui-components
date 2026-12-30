@@ -7,7 +7,9 @@
 // Rectangular sparkline showing % of heartbeat-timeout used over time.
 // 0 = fresh heartbeat, 1 = timeout reached.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { pipe, map, join } from "../../fn";
 import "./HeartbeatSparkline.css";
 

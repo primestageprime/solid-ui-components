@@ -1,12 +1,6 @@
-import {
-  type Component,
-  type JSX,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  onMount,
-  splitProps,
-} from "solid-js";
+import { type Component, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, onMount, splitProps } from "../../internal/solid-compat";
 import "./ScrollRegion.css";
 import { observeSize } from "../../internal/dom/observeSize";
 
@@ -117,12 +111,10 @@ export const ScrollRegion: Component<ScrollRegionProps> = (props) => {
         </div>
       </div>
       <div
-        class="sui-scroll-region__fade sui-scroll-region__fade--top"
-        classList={{ "is-visible": topVisible() }}
+        class={["sui-scroll-region__fade sui-scroll-region__fade--top", { "is-visible": topVisible() }]}
       />
       <div
-        class="sui-scroll-region__fade sui-scroll-region__fade--bottom"
-        classList={{ "is-visible": bottomVisible() }}
+        class={["sui-scroll-region__fade sui-scroll-region__fade--bottom", { "is-visible": bottomVisible() }]}
       />
     </div>
   );

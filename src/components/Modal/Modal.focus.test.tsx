@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, waitFor } from "@solidjs/testing-library";
-import { createSignal, type JSX } from "solid-js";
+import { createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { initialFocusTarget } from "../../hooks/initialFocus";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";

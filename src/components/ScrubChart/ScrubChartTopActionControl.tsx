@@ -32,7 +32,7 @@
 // decides whether a click minimizes or calls the caller's handler.
 // ============================================
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Icon, type IconName } from "../Icon";
 import { Tooltip } from "../Tooltip";
 

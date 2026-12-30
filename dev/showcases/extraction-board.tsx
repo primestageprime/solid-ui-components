@@ -1,5 +1,5 @@
-import { type Component, createSignal, onCleanup, onMount } from "solid-js";
-import { createStore, produce } from "solid-js/store";
+import { type Component, createSignal, onCleanup, createStore, produce } from "solid-js";
+import { onMount } from "../../src/internal/solid-compat";
 import {
   ExtractionBoard,
   type ExtractionBoardConfig,

@@ -6,13 +6,9 @@
 // Owns CSS (List.css), no component imports.
 // Status/menu list with dividers, icons, status dots.
 // ============================================
-import {
-  type Component,
-  splitProps,
-  Show,
-  type JSX,
-  mergeProps,
-} from "solid-js";
+import { type Component, Show } from "solid-js";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
+import type { JSX } from "@solidjs/web";
 import "./List.css";
 
 export interface ListProps extends JSX.HTMLAttributes<HTMLUListElement> {

@@ -11,7 +11,8 @@
 //
 // `static` mode is a separate concern (no queue, no animation) and still
 // delegates to StaticSplitLayout, which is NOT deprecated.
-import { type JSX, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createMemo } from "solid-js";
 import { map } from "../../fn";
 import { BucketQueue } from "../BucketQueue/BucketQueue";
 import type { Bucket } from "../BucketQueue/types";

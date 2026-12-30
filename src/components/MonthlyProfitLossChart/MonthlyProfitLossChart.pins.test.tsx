@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import { createPlotLock } from "../Chart/plotLock";
 import { domainOf, extentOf } from "./layout";
 import { MonthlyProfitLossChart } from "./MonthlyProfitLossChart";

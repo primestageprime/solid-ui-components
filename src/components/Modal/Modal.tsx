@@ -13,16 +13,15 @@
 // ============================================
 import {
   type Component,
-  type JSX,
   Show,
   createEffect,
   createSignal,
   createUniqueId,
   onCleanup,
-  mergeProps,
   untrack,
 } from "solid-js";
-import { Portal } from "solid-js/web";
+import { type JSX, Portal } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import type { ColorVariant, CornerStyle } from "../../types";
 import { focusOnOpen } from "../../hooks/initialFocus";
 import { type HeldNotice, offerNoticeHost } from "../../internal/dialogNotice";
@@ -135,7 +134,7 @@ export const Modal: Component<ModalProps> = (props) => {
   return (
     <Show when={props.open}>
       <Portal>
-        <HotkeyLayerContext.Provider value={layer}>
+        <HotkeyLayerContext value={layer}>
         {/* biome-ignore lint/a11y/noStaticElementInteractions: overlay backdrop click-to-dismiss; Escape key handles keyboard dismissal (see createEffect above) */}
         {/* biome-ignore lint/a11y/useKeyWithClickEvents: overlay backdrop click-to-dismiss; Escape key handles keyboard dismissal (see createEffect above) */}
         <div
@@ -200,7 +199,7 @@ export const Modal: Component<ModalProps> = (props) => {
             </span>
           </div>
         </div>
-        </HotkeyLayerContext.Provider>
+        </HotkeyLayerContext>
       </Portal>
     </Show>
   );

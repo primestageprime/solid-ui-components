@@ -49,8 +49,7 @@ export const PointCaptions: Component<PointCaptionsProps> = (props) => {
             <Show when={caption?.leader}>
               {(leader) => (
                 <line
-                  class="sui-point-captions__leader"
-                  classList={{ "sui-point-captions--away": props.hovered }}
+                  class={["sui-point-captions__leader", { "sui-point-captions--away": props.hovered }]}
                   x1={leader().from.x}
                   y1={leader().from.y}
                   x2={leader().to.x}
@@ -76,11 +75,10 @@ export const PointCaptions: Component<PointCaptionsProps> = (props) => {
         <For each={props.points}>
           {(point, i) => (
             <Placed
-              class="sui-point-captions__caption"
-              classList={{
+              class={["sui-point-captions__caption", {
                 "sui-point-captions--away": props.hovered,
                 "sui-point-captions__caption--no-room": !props.placed[i()],
-              }}
+              }]}
               x={props.placed[i()]?.box.left ?? 0}
               y={props.placed[i()]?.box.top ?? 0}
             >

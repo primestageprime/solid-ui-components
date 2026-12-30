@@ -7,15 +7,9 @@
 // Only data/type imports from sibling Primitives (ICON_PATHS, IconName).
 // Trigger button with positioned action menu.
 // ============================================
-import {
-  For,
-  Show,
-  type JSX,
-  createSignal,
-  onCleanup,
-  mergeProps,
-} from "solid-js";
-import { Portal } from "solid-js/web";
+import { For, Show, createSignal, onCleanup } from "solid-js";
+import { type JSX, Portal } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { IconName } from "../Icon/Icon";

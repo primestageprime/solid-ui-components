@@ -35,12 +35,12 @@ import {
   createEffect,
   createSignal,
   onCleanup,
-  mergeProps,
-  splitProps,
   type Component,
-  type JSX,
+  createStore,
+  reconcile,
 } from "solid-js";
-import { createStore, reconcile } from "solid-js/store";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
+import type { JSX } from "@solidjs/web";
 import { CenteredStack, NarrowStack, StretchRow } from "../Layout/variants";
 import "./ExtractionBoard.css";
 

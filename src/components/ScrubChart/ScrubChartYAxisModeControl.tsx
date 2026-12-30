@@ -18,7 +18,7 @@
 // ScrubChart owns the corner, which it states through `axisTop`.
 // ============================================
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { createSegmentedControl, type SegmentOption } from "../SegmentedControl";
 import { Tooltip } from "../Tooltip";
 import { cornerStyle } from "./helpers";

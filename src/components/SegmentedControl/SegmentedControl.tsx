@@ -7,17 +7,9 @@
 // Generic single-select segmented control with grouped (divider-separated)
 // states, per-state color, and radio-group keyboard semantics.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  For,
-  Show,
-  createComputed,
-  createEffect,
-  on,
-  splitProps,
-  mergeProps,
-} from "solid-js";
+import { effectOn, splitProps, mergeProps } from "../../internal/solid-compat";
+import { type Component, For, Show, createComputed, createEffect, on } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
 import { pipe, filter, pluck } from "../../fn";
 import "./SegmentedControl.css";
@@ -197,7 +189,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
   let focused = false;
   const value = () => local.value;
   createComputed(on(value, () => (focused = hasFocus()), { defer: true }));
-  createEffect(on(value, () => focused && focusTabStop(), { defer: true }));
+  effectOn(value, () => focused && focusTabStop(), { defer: true });
 
   const move = (dir: 1 | -1 | "home" | "end") => {
     if (local.disabled) return; // a fully-disabled control ignores keyboard nav

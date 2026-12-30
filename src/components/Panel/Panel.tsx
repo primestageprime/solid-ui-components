@@ -7,13 +7,9 @@
 // Container panel with title, corner brackets, glow.
 // Merged from HUDPanel + generic Panel.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  splitProps,
-  Show,
-  mergeProps,
-} from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import type { ColorVariant, CornerStyle } from "../../types";
 import { ClipColumn, ClusterRow, ScrollFillColumn } from "../Layout/variants";
 import "../../internal/style/cutCorner.css";

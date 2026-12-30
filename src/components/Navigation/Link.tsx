@@ -6,7 +6,9 @@
 // Owns CSS (Link.css), no component imports.
 // Minimal anchor wrapper with accent color.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./Link.css";
 
 export interface LinkProps

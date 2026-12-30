@@ -9,16 +9,9 @@
 // view-only — callers keep passing exact integer cents; this never rounds
 // the underlying value, only its display.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  onMount,
-  splitProps,
-} from "solid-js";
+import { type Component, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount, splitProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { formatMoneyLadder } from "../../internal/format/money";
 import { Text, type TextVariant } from "../Text/Text";

@@ -12,7 +12,9 @@
 // DistributionSparkline. This one answers direction and nothing else, on
 // purpose.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./TrendSparkline.css";
 
 export type SparklineTrend = "up" | "down" | "flat";

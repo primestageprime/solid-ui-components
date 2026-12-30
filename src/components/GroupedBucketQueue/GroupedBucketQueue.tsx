@@ -25,8 +25,8 @@ import {
   createSignal,
   createUniqueId,
   untrack,
-  type JSX,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { every, filter, find, flatMap, map, pipe } from "../../fn";
 import { CountChip } from "../Badge/CountChip";
 import { bucketItems } from "../BucketQueue/bucketing";
@@ -323,10 +323,9 @@ export function GroupedBucketQueue<T>(
                   <span class="bucket-queue__title">
                     {h().label}
                     <span
-                      class="bucket-queue__chevron"
-                      classList={{
+                      class={["bucket-queue__chevron", {
                         "bucket-queue__chevron--expanded": !h().collapsed,
-                      }}
+                      }]}
                       aria-hidden="true"
                     >
                       <Chevron />
@@ -378,15 +377,19 @@ export function GroupedBucketQueue<T>(
                               data-gbq-key={key}
                               data-bq-key={key}
                               data-bq-interactive={focusable() ? "" : undefined}
-                              class={
-                                "bucket-queue__row" +
+                              class={["bucket-queue__row" +
                                 (activatable()
                                   ? " bucket-queue__row--interactive"
                                   : "") +
                                 (selected()
                                   ? " bucket-queue__row--selected"
-                                  : "")
-                              }
+                                  : ""), {
+                                "bucket-queue__row--checked":
+                                  checkableIn(h()) && checked(),
+                                "bucket-queue__row--focused":
+                                  props.focusedKey === key,
+                                "bucket-queue__row--uncheckable": blocked(),
+                              }]}
                               role="option"
                               style={gapStyle(slot())}
                               // Some options are not in the DOM, so state the place.
@@ -412,13 +415,6 @@ export function GroupedBucketQueue<T>(
                                   ? 0
                                   : -1
                               }
-                              classList={{
-                                "bucket-queue__row--checked":
-                                  checkableIn(h()) && checked(),
-                                "bucket-queue__row--focused":
-                                  props.focusedKey === key,
-                                "bucket-queue__row--uncheckable": blocked(),
-                              }}
                               onClick={
                                 activatable()
                                   ? (e: MouseEvent) =>
@@ -442,13 +438,12 @@ export function GroupedBucketQueue<T>(
                             >
                               <Show when={checkableIn(h())}>
                                 <span
-                                  class="bucket-queue__checkbox"
-                                  classList={{
+                                  class={["bucket-queue__checkbox", {
                                     "bucket-queue__checkbox--checked":
                                       checked(),
                                     "bucket-queue__checkbox--disabled":
                                       blocked(),
-                                  }}
+                                  }]}
                                   aria-hidden="true"
                                 >
                                   {checked() ? "✓" : ""}

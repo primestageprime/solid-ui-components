@@ -36,18 +36,9 @@
 //   any width-spilled items; the kebab is shown whenever either list
 //   is non-empty. Kebab rows keep `active`.
 // ============================================
-import {
-  type Component,
-  For,
-  Show,
-  createSignal,
-  createEffect,
-  onCleanup,
-  onMount,
-  mergeProps,
-  type JSX,
-} from "solid-js";
-import { isServer } from "solid-js/web";
+import { type Component, For, Show, createSignal, createEffect, onCleanup } from "solid-js";
+import { onMount, mergeProps } from "../../internal/solid-compat";
+import { type JSX, isServer } from "@solidjs/web";
 import { Row } from "../Layout/Row";
 import { NavLink, type NavLinkColor } from "../Navigation/NavLink";
 import { TightNoShrinkClusterRow } from "../Layout/variants";

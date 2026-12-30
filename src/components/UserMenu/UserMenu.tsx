@@ -23,8 +23,8 @@
 // Initials come from the name's first two words ("Ada Lovelace" → "AL"), or
 // the email's first letter when the name is empty; signed out shows "?".
 // ============================================
-import type { Component, JSX } from "solid-js";
-import { children, Show } from "solid-js";
+import { type Component, children, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { PopoverMenuItem, PopoverMenuProps } from "../PopoverMenu/PopoverMenu";
 import { RightPopoverMenu } from "../PopoverMenu/variants";
 import { SmAvatar } from "../ParticipantAvatar/variants";

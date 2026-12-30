@@ -34,7 +34,8 @@
 // `CashflowScrubChart.css` reads, so the two families match on every theme.
 // `size="fill"` takes a `ChartFrame`'s box, as `ActualForecastChart` does.
 // ============================================
-import { type Component, type JSX, Show, createMemo } from "solid-js";
+import { type Component, Show, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { filter, find, map } from "../../fn";
 import {
   Chart,

@@ -24,7 +24,8 @@
 // SVG used, so this fragment always renders with a positive frame.
 // ============================================
 
-import { For, type JSX, Show } from "solid-js";
+import { For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   X_LABEL_BASELINE_GAP,
   X_TICK_LENGTH,
@@ -274,8 +275,7 @@ export const ScrubChartAxes = (props: ScrubChartAxesProps): JSX.Element => (
             />
             <Show when={!props.hideXLabels()}>
               <text
-                class="sui-scrub-chart__label sui-scrub-chart__label--x"
-                classList={{ "sui-scrub-chart__label--highlight": props.highlightX() }}
+                class={["sui-scrub-chart__label sui-scrub-chart__label--x", { "sui-scrub-chart__label--highlight": props.highlightX() }]}
                 data-highlight={props.highlightX() ? "" : undefined}
                 x={tick.x}
                 y={props.plotBottom() + X_LABEL_BASELINE_GAP}

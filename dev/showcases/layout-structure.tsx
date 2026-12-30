@@ -2,7 +2,8 @@
 // composed as a page would compose them, with labelled boxes in place of
 // content. Drag the frame's bottom-right corner (or pick a width) to watch
 // RegionGrid switch arrangement by its own width.
-import { type Component, type JSX, createSignal } from "solid-js";
+import { type Component, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { GaugePanel } from "../../src/components/GaugeTilesPanel";
 import { AppTopBar, PageShell, ScrollingPageShell } from "../../src/components/PageShell";
 import {

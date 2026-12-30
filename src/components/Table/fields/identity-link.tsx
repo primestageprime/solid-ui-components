@@ -5,7 +5,7 @@
 // optional glyph fn renders a leading type icon. Name geometry (expanding,
 // ellipsis + tooltip); renders a plain anchor — SPA routers (@solidjs/router)
 // intercept same-origin anchor clicks, so no router import is needed here.
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { LongTextCell } from "../textCells";
 import { geo as nameGeo, sizedNameGeo } from "./name";
 import { floorGeoAtLabel, humanize, type FieldCol, type FieldGeo } from "./shared";

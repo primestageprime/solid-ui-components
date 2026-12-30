@@ -2,7 +2,8 @@
 // Strips — shared parts (Composite, Depth 2, zero CSS)
 // Internal to the Strips folder; not exported from the barrel.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { CurrencyInput10K, CurrencyInput100M, CurrencyInput1B, CurrencyInput1M } from "../CurrencyInput";
 import { SpacedStack, TightStack } from "../Layout/variants";
 import { TextSublabel } from "../Text/variants";

@@ -3,7 +3,7 @@
 // Tags: shows:dialog, shows:field, does:type, does:submit, does:dismiss, data:text, role:overlay
 // Who is in a role: one name field for each head. A field may stay empty.
 // ============================================
-import { type Component, Index, Show, createSignal, createUniqueId, untrack } from "solid-js";
+import { For, type Component, Show, createSignal, createUniqueId, untrack } from "solid-js";
 import { map } from "../../fn";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
@@ -44,7 +44,7 @@ const OpenRolePeopleDialog: Component<RolePeopleDialogProps> = (props) => {
       onSubmit={() => void submission.send(() => props.onSubmit(map((name: string) => name.trim(), names())))}
     >
       <NarrowStack data-touch-room="">
-        <Index each={names()}>
+        <For keyed={false} each={names()}>
           {(name, at) => (
             <NameInput
               label={names().length === 1 ? "Name" : `Person ${at + 1}`}
@@ -55,7 +55,7 @@ const OpenRolePeopleDialog: Component<RolePeopleDialogProps> = (props) => {
               onInput={(e) => edit(at, e.currentTarget.value)}
             />
           )}
-        </Index>
+        </For>
         <TextSublabel>A name is only a label. It does not change the forecast.</TextSublabel>
         <FieldMessageBox>
           <SubmitReason id={reasonId} held={undefined} submission={submission} />

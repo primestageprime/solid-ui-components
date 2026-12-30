@@ -4,14 +4,8 @@
 // Tags: shows:mark, does:view, data:range, role:slot
 // Optional `lanes` prop enables vertical lane-stacking; omitting it
 // renders full-height bands (mirrors TimelineBar).
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  mergeProps,
-} from "solid-js";
+import { type Component, For, Show, createEffect, createMemo } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import { useChart } from "./context";
 import type { ClickHandler, Id } from "./slot-types";

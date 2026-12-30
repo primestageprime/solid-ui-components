@@ -21,7 +21,8 @@
 // Pair it with anything whose own box animates (SlideReveal): the animation
 // happens INSIDE the reservation. First caller: DirtyComboBox.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import "./ReservedWidth.css";
 
 export interface ReservedWidthProps {

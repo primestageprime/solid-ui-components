@@ -121,8 +121,9 @@
 // CURRIED. `format`, `labels` and `snap` are the presentational overrides a
 // variant locks; everything else is data and callbacks. See
 // `createMutationSliders` below and `variants.ts`.
-import { type Component, Index, type JSX, Show, mergeProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { For, type Component, Show } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { SmallGhostButton } from "../Button";
 import { Icon } from "../Icon";
 import { VerticalDivider } from "../Divider";
@@ -214,11 +215,11 @@ export const MutationSliders: Component<MutationSlidersProps> = (props) => {
         <FillStretchRow>
           <Show
             when={opened()}
-            fallback={<Index each={run()}>{renderDial}</Index>}
+            fallback={<For keyed={false} each={run()}>{renderDial}</For>}
           >
             {renderDial(() => run()[0] as Entity)}
             <VerticalDivider />
-            <Index each={rest()}>{renderDial}</Index>
+            <For keyed={false} each={rest()}>{renderDial}</For>
           </Show>
         </FillStretchRow>
       </CardSurface>
@@ -261,12 +262,12 @@ export const MutationSliders: Component<MutationSlidersProps> = (props) => {
           each dial's node and updates only what it draws. */}
       <Show
         when={itemized()}
-        fallback={<Index each={visible()}>{renderDial}</Index>}
+        fallback={<For keyed={false} each={visible()}>{renderDial}</For>}
       >
         {/* ITEMS: a run of two or more dials sharing an `item` sits inside
             the consumer's `itemFrame`, in a row with the row's own gap, so the
             pitch — and the paging — is the same as unframed dials. */}
-        <Index each={visibleRuns()}>
+        <For keyed={false} each={visibleRuns()}>
           {(run) => (
             <Show when={!grouped()} fallback={card(run)}>
               <Show
@@ -275,7 +276,7 @@ export const MutationSliders: Component<MutationSlidersProps> = (props) => {
                     slotById().get(run()[0]?.id ?? "")?.kind !== "plain") &&
                   props.itemFrame
                 }
-                fallback={<Index each={run()}>{renderDial}</Index>}
+                fallback={<For keyed={false} each={run()}>{renderDial}</For>}
               >
                 {(Frame) => (
                   <Dynamic component={Frame()}>
@@ -284,14 +285,14 @@ export const MutationSliders: Component<MutationSlidersProps> = (props) => {
                         guttered() ? GutteredFillStretchRow : FillStretchRow
                       }
                     >
-                      <Index each={run()}>{renderDial}</Index>
+                      <For keyed={false} each={run()}>{renderDial}</For>
                     </Dynamic>
                   </Dynamic>
                 )}
               </Show>
             </Show>
           )}
-        </Index>
+        </For>
       </Show>
       <Show when={layout().paging}>
         <CenteredStack>

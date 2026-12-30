@@ -4,7 +4,7 @@
 // owner 2026-12-03).
 // ============================================
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
-import { createSignal, Index } from "solid-js";
+import { For, createSignal } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SLIDE_REVEAL_MS, SlideReveal } from "../SlideReveal";
 import { DialCardStrip, STRIP_STEP_MS } from "./DialCardStrip";
@@ -32,13 +32,13 @@ const mount = (initial: readonly Card[]) => {
 					<button type="button" onClick={view.toggle}>
 						{card().name}
 					</button>
-					<Index each={card().roles}>
+					<For keyed={false} each={card().roles}>
 						{(role, i) => (
 							<SlideReveal when={view.rolled} order={i}>
 								<span>{role()}</span>
 							</SlideReveal>
 						)}
-					</Index>
+					</For>
 				</div>
 			)}
 		/>

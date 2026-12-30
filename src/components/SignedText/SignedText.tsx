@@ -9,7 +9,9 @@
 // "basis unknown"); this component only picks the colour, so every signed
 // figure on a page follows one rule.
 // ============================================
-import { type Component, type JSX, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import type { Tone } from "../../types";
 import { ChangeLine, TextSublabel } from "../Text";
 

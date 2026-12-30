@@ -10,8 +10,9 @@
 //
 // They are parts of those two components, so `Inputs` does not export them.
 // ============================================
-import type { Component, JSX } from "solid-js";
-import { mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { ThemedInput, type ThemedInputProps } from "./ThemedInput";
 
 type LineInputProps = Omit<ThemedInputProps, "class" | "style" | "label">;

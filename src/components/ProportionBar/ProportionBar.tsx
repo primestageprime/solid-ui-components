@@ -12,7 +12,8 @@
 // `named` caps the legend at the largest N parts and adds "+M more"; the bar
 // still draws every part.
 // ============================================
-import { type Component, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { Legend, type LegendItem } from "../Legend";
 import { NarrowStack, WrapRow } from "../Layout";
 import { ProportionStrip, ThinProportionStrip, type StackedSegment } from "../Progress";

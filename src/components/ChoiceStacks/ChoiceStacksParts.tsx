@@ -8,7 +8,8 @@
 // room that a stack expands in. `data-choice-card` names each card for
 // expand.ts. Private to ChoiceStacks, so the package does not export them.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import "../../internal/style/rowDelete.css";
 import "./ChoiceStacksParts.css";
 

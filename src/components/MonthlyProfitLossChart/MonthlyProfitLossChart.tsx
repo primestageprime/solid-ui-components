@@ -30,11 +30,10 @@ import {
   createEffect,
   createMemo,
   createSignal,
-  mergeProps,
   onCleanup,
-  onMount,
   Show,
 } from "solid-js";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import type { PlotLock } from "../Chart/plotLock";
 import { type KeepClearRect, KeepClearPopover } from "../KeepClearPopover";

@@ -14,14 +14,9 @@
 // part here is only text, borders, filled boxes and SVG lines, circles and
 // paths, and `data-letter` names the parts it looks for.
 // ============================================
-import {
-  type Component,
-  For,
-  type JSX,
-  Show,
-  createMemo,
-  splitProps,
-} from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { join, map } from "../../fn";
 import { cutTo } from "./cutTo";
 import "./LetterReport.css";
@@ -92,8 +87,7 @@ const Head: Component<Pick<LetterPageProps, "kind" | "name" | "facts">> = (
     <div>
       <div class="sui-letter__kicker">{props.kind}</div>
       <h1
-        class="sui-letter__name"
-        classList={{ "sui-letter__name--long": props.name.length > NAME_ROOM }}
+        class={["sui-letter__name", { "sui-letter__name--long": props.name.length > NAME_ROOM }]}
       >
         {cutTo(props.name, NAME_ROOM)}
       </h1>

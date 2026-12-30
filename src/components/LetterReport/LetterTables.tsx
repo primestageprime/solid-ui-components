@@ -48,14 +48,12 @@ const ChangeLine: Component<{ readonly line: LetterChangeLine }> = (props) => (
       {(line) => (
         <>
           <div
-            class="sui-letter__group sui-letter__group--name"
-            classList={{ "sui-letter__group--ruled": !line().first }}
+            class={["sui-letter__group sui-letter__group--name", { "sui-letter__group--ruled": !line().first }]}
           >
             {line().title}
           </div>
           <div
-            class="sui-letter__group sui-letter__number"
-            classList={{ "sui-letter__group--ruled": !line().first }}
+            class={["sui-letter__group sui-letter__number", { "sui-letter__group--ruled": !line().first }]}
           >
             {line().total}
           </div>

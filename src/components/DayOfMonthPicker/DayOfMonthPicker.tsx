@@ -8,13 +8,9 @@
 //   <DayOfMonthPicker value={9} onChange={(d) => ...} />
 // Factory: createDayOfMonthPicker() for curried variants.
 // ============================================
-import {
-  type Component,
-  For,
-  type JSX,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { Grid } from "../Layout/Grid";
 import "./DayOfMonthPicker.css";
 

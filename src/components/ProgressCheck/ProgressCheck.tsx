@@ -6,7 +6,9 @@
 // Owns CSS (ProgressCheck.css), imports Icon types.
 // Three-state progress indicator: empty, partial, complete.
 // ============================================
-import { type Component, type JSX, splitProps, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import type { IconSize } from "../Icon/Icon";
 import "./ProgressCheck.css";
 

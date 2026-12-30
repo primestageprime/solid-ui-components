@@ -7,13 +7,9 @@
 // Compliance-themed status badge with 6 variants.
 // When href is provided, renders as an anchor tag.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  splitProps,
-  mergeProps,
-} from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import "./StatusBadge.css";
 
 export type StatusBadgeVariant =

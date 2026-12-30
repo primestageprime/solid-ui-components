@@ -6,15 +6,8 @@
 // Owns CSS (DigitRoller.css), no component imports.
 // Animated digit-by-digit value transition.
 // ============================================
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  splitProps,
-} from "solid-js";
+import { type Component, For, Show, createEffect, createMemo, createSignal } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import { map, filter } from "../../fn";
 import "./DigitRoller.css";
 

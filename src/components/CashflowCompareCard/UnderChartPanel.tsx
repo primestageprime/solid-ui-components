@@ -7,8 +7,9 @@
 // the page (a portal), so it moves nothing. It follows the chart when the page
 // scrolls. `underChart.ts` holds the place.
 // ============================================
-import { type JSX, createSignal, onCleanup, onMount } from "solid-js";
-import { Portal } from "solid-js/web";
+import { type JSX, Portal } from "@solidjs/web";
+import { createSignal, onCleanup } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Placed } from "./Placed";
 import { underChart, underChartRoom } from "./underChart";

@@ -13,6 +13,7 @@
 // mid-step. Generic: a step is a label and an optional span; PayChain words
 // pay steps into these.
 // ============================================
+import { effectOn, onMount } from "../../internal/solid-compat";
 import {
   type Component,
   For,
@@ -20,9 +21,7 @@ import {
   createEffect,
   createMemo,
   createSignal,
-  on,
   onCleanup,
-  onMount,
 } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -98,7 +97,7 @@ export const StepChain: Component<StepChainProps> = (props) => {
     // Web fonts change glyph widths after first paint; re-measure when they land.
     void document.fonts?.ready.then(measure);
   });
-  createEffect(on(() => [props.name, props.tag, props.ends, props.steps], () => queueMicrotask(measure), { defer: true }));
+  effectOn(() => [props.name, props.tag, props.ends, props.steps], () => queueMicrotask(measure), { defer: true });
 
   const fold = createMemo<ChainFold>(() => {
     const p = probed();

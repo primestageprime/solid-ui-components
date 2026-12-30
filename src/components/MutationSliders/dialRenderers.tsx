@@ -1,7 +1,8 @@
 // One dial of the row, as JSX: an entity's own dial, a collapsed role group's
 // aggregate dial, or whichever the slot says. The row's state arrives as
 // accessors, so the dials stay as reactive as they were inline.
-import { type JSX, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Show } from "solid-js";
 import type { Entity } from "../MarkedSlider/geometry";
 import { MutationDial } from "./dial";
 import { GroupDial } from "./groupDial";

@@ -23,7 +23,8 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import { type Accessor, type Component, type JSX, Show } from "solid-js";
+import { type Accessor, type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import { liveById } from "../../internal/liveById";
 import { WholeDates } from "../../internal/WholeDates";

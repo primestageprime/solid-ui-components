@@ -6,8 +6,9 @@
 // - Escape, its actions or its × close it, and the dialog stays open;
 // - Tab reaches it after the dialog's last control.
 // ============================================
-import { type Component, type JSX, Show, createSignal, createUniqueId, onCleanup, onMount } from "solid-js";
-import { Portal } from "solid-js/web";
+import { type Component, Show, createSignal, createUniqueId, onCleanup } from "solid-js";
+import { type JSX, Portal } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { join, some } from "../../fn";
 import { type NoticeHost, placeNotice } from "../../internal/dialogNotice";
 import { observeSize } from "../../internal/dom/observeSize";

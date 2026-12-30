@@ -14,13 +14,9 @@
 // Factory: createDiffPair() — locks in label/arrow defaults for Curried
 // Variants (e.g. LabeledDiffPair, BulletDiffPair).
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { BaselineWrapRow, LabelValueGrid } from "../Layout/variants";
 import "./DiffPair.css";
 import { pipe, filter, join } from "../../fn";

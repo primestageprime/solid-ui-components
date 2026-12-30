@@ -1,5 +1,5 @@
 // StatHeadline — a page's headline figure with an optional signed change line.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { StatHeadline } from "../../src/components/StatHeadline";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 import { SpacedStack } from "../../src/components/Layout";

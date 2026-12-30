@@ -12,17 +12,9 @@
 // Keyboard: one tablist (lead + tabs). Arrow keys move the focus, Home/End go
 // to the ends, Enter/Space select.
 // ============================================
-import {
-	type Component,
-	createMemo,
-	createSignal,
-	For,
-	type JSX,
-	mergeProps,
-	onCleanup,
-	onMount,
-	Show,
-} from "solid-js";
+import { type Component, createMemo, createSignal, For, onCleanup, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import { filter, find, findIndex, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { createDivider } from "../Divider";

@@ -36,7 +36,8 @@
 // The value is in the CONSUMER'S UNITS; `format` only feeds aria-valuetext.
 // ============================================
 import { Slider as KobalteSlider } from "@kobalte/core/slider";
-import { type Component, Show, createSignal, mergeProps, onCleanup, splitProps } from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./PaySlider.css";
 
 export type PayRange = readonly [number, number];

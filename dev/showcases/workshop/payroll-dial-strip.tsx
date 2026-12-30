@@ -3,7 +3,7 @@
 // DialCardStrip showcase. Pick a starting state and a panel height; each
 // state mounts a fresh screen. The strip FILLS the height it is given: the
 // dials take the spare height, and nothing scrolls down.
-import { type Component, createSignal, Index } from "solid-js";
+import { For, type Component, createSignal } from "solid-js";
 import { SmallButton } from "../../../src/components/Button";
 import {
 	ClusterRow,
@@ -26,7 +26,7 @@ const PayrollDialStripBench: Component = () => {
 			<SectionTitle>Payroll dial strip</SectionTitle>
 			<NarrowStack>
 				<ClusterRow>
-					<Index each={START_STATES}>
+					<For keyed={false} each={START_STATES}>
 						{(s, i) => (
 							<SmallButton
 								aria-pressed={state() === i}
@@ -35,10 +35,10 @@ const PayrollDialStripBench: Component = () => {
 								{s().label}
 							</SmallButton>
 						)}
-					</Index>
+					</For>
 				</ClusterRow>
 				<ClusterRow>
-					<Index each={HEIGHTS}>
+					<For keyed={false} each={HEIGHTS}>
 						{(h) => (
 							<SmallButton
 								aria-pressed={height() === h()}
@@ -47,10 +47,10 @@ const PayrollDialStripBench: Component = () => {
 								{h()}px
 							</SmallButton>
 						)}
-					</Index>
+					</For>
 				</ClusterRow>
 				<FixedHeightBox style={{ height: `${height()}px` }}>
-					<Index each={START_STATES}>
+					<For keyed={false} each={START_STATES}>
 						{(s, i) => (
 							<>
 								{state() === i ? (
@@ -58,7 +58,7 @@ const PayrollDialStripBench: Component = () => {
 								) : null}
 							</>
 						)}
-					</Index>
+					</For>
 				</FixedHeightBox>
 			</NarrowStack>
 		</div>

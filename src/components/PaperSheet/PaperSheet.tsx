@@ -7,7 +7,9 @@
 // nothing else: ink on white, all its pages. PaperBar holds what belongs to the
 // screen only, such as buttons. PaperWhole holds what no page break may cut.
 // ============================================
-import { type Component, type JSX, onCleanup, onMount } from "solid-js";
+import { type Component, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { createBox } from "../Layout";
 import "./PaperSheet.css";
 

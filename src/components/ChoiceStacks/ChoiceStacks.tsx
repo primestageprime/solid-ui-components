@@ -30,9 +30,9 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
+import { effectOn } from "../../internal/solid-compat";
 import {
   type Component,
-  type JSX,
   Match,
   Show,
   Switch,
@@ -42,6 +42,7 @@ import {
   createSignal,
   on,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { every, filter, find, flatMap, map } from "../../fn";
 import { EachById } from "../../internal/liveById";
 import { EntityCard } from "../EntityCard";
@@ -232,9 +233,7 @@ export const ChoiceStacks = <SortId extends string = string>(
           : null;
     }),
   );
-  createEffect(
-    on(
-      order,
+  effectOn(order,
       () => {
         if (before === null) return;
         const { spots, focused } = before;
@@ -247,8 +246,7 @@ export const ChoiceStacks = <SortId extends string = string>(
         slide(spots, cards());
       },
       { defer: true },
-    ),
-  );
+    );
 
   /** Escape closes the group, but not from the filter and the sort: there it
    *  closes a list. The sort's list is outside the frame in the page. */

@@ -8,7 +8,9 @@
 // dispatches navigation through a router callback (onClick) rather than via
 // an <a href>.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./Layout.css";
 
 export interface AppNavLinkProps

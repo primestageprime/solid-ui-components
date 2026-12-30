@@ -35,7 +35,9 @@
 // unclipped one adds no tab stop. The bounded parent is still the host's
 // business — the `<td>`, a `min-width: 0` slot, a `<dd>`; this primitive only
 // requires that SOME ancestor caps the width.
-import { type Component, type JSX, Show, createSignal, splitProps } from "solid-js";
+import { type Component, Show, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { Tooltip, type TooltipContent } from "../Tooltip";
 import { createTruncationObserver } from "../../hooks/createTruncationObserver";
 import "./EllipsisText.css";

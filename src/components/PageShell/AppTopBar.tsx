@@ -21,13 +21,8 @@
 //   • `beforeActions` moves into the account menu, under the email;
 //   • the bar's own padding is one step smaller.
 // ============================================
-import {
-  children,
-  type Component,
-  createSignal,
-  type JSX,
-  Show,
-} from "solid-js";
+import { children, type Component, createSignal, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
 import { AppHeader } from "../Layout/AppShell";
 import { BarNavBox, ClusterRow, GrowClusterRow } from "../Layout/variants";
@@ -60,8 +55,8 @@ export const AppTopBar: Component<AppTopBarProps> = (props) => {
   const narrow = useContainerNarrow(bar, BAR_NARROW_BELOW_PX);
   const switcher = children(() => props.switcher);
   return (
-    <BarNarrowContext.Provider value={narrow}>
-      <BarFoldedContext.Provider
+    <BarNarrowContext value={narrow}>
+      <BarFoldedContext
         value={() => (narrow() ? props.beforeActions : undefined)}
       >
         <AppHeader ref={setBar} size={narrow() ? "sm" : "md"}>
@@ -75,7 +70,7 @@ export const AppTopBar: Component<AppTopBarProps> = (props) => {
             {props.actions}
           </ClusterRow>
         </AppHeader>
-      </BarFoldedContext.Provider>
-    </BarNarrowContext.Provider>
+      </BarFoldedContext>
+    </BarNarrowContext>
   );
 };

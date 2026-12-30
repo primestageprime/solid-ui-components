@@ -30,15 +30,9 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  on,
-} from "solid-js";
+import { effectOn } from "../../internal/solid-compat";
+import { type Component, Show, createEffect, createMemo, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { filter, flatMap, map } from "../../fn";
 import { EachById } from "../../internal/liveById";
 import { SmallQuietButton } from "../Button";
@@ -184,7 +178,7 @@ export const DatedChoiceCards = <SortId extends string = string>(
   // Another limit, or another state of the target, starts afresh.
   const kind = createMemo(() => props.target.kind);
   const limit = createMemo(() => props.cardSize);
-  createEffect(on([kind, limit], () => setHeld(NONE), { defer: true }));
+  effectOn([kind, limit], () => setHeld(NONE), { defer: true });
 
   const press = (id: string) => {
     setHeld(new Set(flatMap((card: CardView) => card.shown, views())));

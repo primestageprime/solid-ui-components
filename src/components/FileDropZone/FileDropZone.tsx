@@ -16,15 +16,9 @@
 // variants only when a real caller needs them (STYLE_GUIDE.md "Variant
 // surface: keep it minimal").
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { Icon } from "../Icon/Icon";
 import { MutedBody, DangerSublabel } from "../Text/variants";
 import { TightStack, ClusterRow } from "../Layout/variants";

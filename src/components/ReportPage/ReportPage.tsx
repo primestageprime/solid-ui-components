@@ -10,7 +10,8 @@
 // Its content is a `ReportHeader`, then `QuestionSection`s. A `ReportChart` holds
 // the room for a chart that fills its box.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   Column,
   TightStack,

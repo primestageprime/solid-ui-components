@@ -74,16 +74,9 @@
 // table (geometry.test.ts).
 // ============================================
 import { Slider as KobalteSlider } from "@kobalte/core/slider";
-import {
-  type Component,
-  type JSX,
-  Show,
-  createMemo,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  onMount,
-} from "solid-js";
+import { type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
   type DialGeometry,
@@ -402,11 +395,10 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
   return (
     <KobalteSlider
       ref={bind}
-      class={`sui-marked-slider${props.class ? ` ${props.class}` : ""}`}
-      classList={{
+      class={[`sui-marked-slider${props.class ? ` ${props.class}` : ""}`, {
         "sui-marked-slider--active": props.active,
         "sui-marked-slider--fill": props.fill === true,
-      }}
+      }]}
       orientation="vertical"
       value={[dial().clampedValue ?? dial().range[0]]}
       onChange={(values) => emit(values, false)}

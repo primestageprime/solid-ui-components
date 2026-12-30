@@ -37,16 +37,9 @@
  * (`frame.ts`). The canvas's viewBox is the measured width, so boxes render
  * 1:1 until the wide cap, then scale up with the container.
  */
-import {
-  type Component,
-  createMemo,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  onMount,
-  Show,
-  type JSX,
-} from "solid-js";
+import { type Component, createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { mergeProps, onMount } from "../../internal/solid-compat";
+import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import { TightStack } from "../Layout";
 import { Legend } from "../Legend/Legend";

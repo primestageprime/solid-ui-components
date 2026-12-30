@@ -24,7 +24,8 @@
 // Money is integer cents through the caller's `format`. The page owns every figure; the card holds only the
 // figure mid-drag and the slider's measured height.
 // ============================================
-import { type Component, createSignal, type JSX } from "solid-js";
+import { type Component, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { ShrinkFixedCard } from "../FixedCard";
 import { SpreadRow, ViewportColumn } from "../Layout";
 import { createMarkedSlider } from "../MarkedSlider";

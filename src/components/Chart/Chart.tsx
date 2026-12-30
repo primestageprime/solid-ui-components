@@ -7,16 +7,15 @@
 // slots read scales + pointer state via context.
 import {
   type Component,
-  type JSX,
   Show,
   createMemo,
   createSignal,
   createUniqueId,
   createEffect,
   onCleanup,
-  onMount,
-  splitProps,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount, splitProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { insetSpan } from "../../internal/geometry/insetSpan";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
@@ -434,7 +433,7 @@ export const Chart: Component<ChartProps> = (props) => {
   };
 
   return (
-    <ChartContext.Provider value={ctx}>
+    <ChartContext value={ctx}>
       <div
         ref={rootEl}
         class={`sui-chart${local.fill ? " sui-chart--fill" : local.responsive ? " sui-chart--responsive" : ""}${local.class ? ` ${local.class}` : ""}`}
@@ -553,6 +552,6 @@ export const Chart: Component<ChartProps> = (props) => {
         </svg>
         <div ref={(el) => setTooltipMount(el)} class="sui-chart__overlay" />
       </div>
-    </ChartContext.Provider>
+    </ChartContext>
   );
 };

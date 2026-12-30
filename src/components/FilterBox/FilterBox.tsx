@@ -24,6 +24,7 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
+import { effectOn } from "../../internal/solid-compat";
 import {
   type Component,
   Show,
@@ -31,7 +32,6 @@ import {
   createMemo,
   createSignal,
   createUniqueId,
-  on,
 } from "solid-js";
 import { every, filter, find, findIndex, flatMap, map, some } from "../../fn";
 import { EachById } from "../../internal/liveById";
@@ -157,12 +157,9 @@ export const FilterBox: Component<FilterBoxProps> = (props) => {
     setOpen(false);
     setAt(null);
   };
-  createEffect(
-    on(
-      () => props.words,
+  effectOn(() => props.words,
       () => setAt(null),
-    ),
-  );
+    );
 
   const pick = (row: Row) => {
     // The words that named the filter have done their work, so they go.

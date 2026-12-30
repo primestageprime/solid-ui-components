@@ -117,8 +117,7 @@ const MixCard: Component<{
   return (
     <LetterSection title={props.mix.title} aside={props.mix.aside}>
       <div
-        class="sui-letter__card sui-letter__mix"
-        classList={{ "sui-letter__mix--tight": props.tight }}
+        class={["sui-letter__card sui-letter__mix", { "sui-letter__mix--tight": props.tight }]}
         data-letter={`mix-${props.side}`}
       >
         <div class="sui-letter__ring">

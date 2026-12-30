@@ -20,8 +20,8 @@
 // same numbers the cards' rows are drawn from. `height` is then unused.
 //   <DialScale fill nameLines={2} high="$80k" mid="$60k" low="$40k" height={0} />
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, Show } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import {
   CountSlotBox,
   DialScaleStack,

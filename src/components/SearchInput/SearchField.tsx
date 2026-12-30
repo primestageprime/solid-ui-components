@@ -10,7 +10,9 @@
 // Slots and data only (nothing presentational to freeze), so it is exported
 // directly, like StatusChip.
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./SearchInput.css";
 import { type AutofillProps, noAutofillAttrs } from "../Inputs/noAutofill";
 

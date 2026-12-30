@@ -10,7 +10,8 @@
 // through `ValueRenderer`, so any `renderValue` override applies to both
 // sides and honors nested object rendering consistently.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { ValueRenderer, type RenderValueFn } from "../ValueRenderer";
 import { DiffPair } from "../DiffPair";
 

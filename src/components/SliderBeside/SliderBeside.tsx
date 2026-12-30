@@ -10,7 +10,8 @@
 //
 // Curried by the slider's scale: PercentSliderBeside runs 0 to 100 by 5.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { GrowBox, createBox, createRow, createStack } from "../Layout";
 import { MarkedSlider } from "../MarkedSlider";
 import { TextSublabel, TextTitle } from "../Text/variants";

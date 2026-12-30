@@ -6,7 +6,8 @@
 // guard in noAutofill.guard.test.ts.
 import { describe, expect, it } from "vitest";
 import { render } from "@solidjs/testing-library";
-import { For, type JSX } from "solid-js";
+import { For } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   NO_AUTOFILL_ATTRS,
   NO_AUTOFILL_TEXT_ATTRS,

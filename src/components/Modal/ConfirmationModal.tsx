@@ -10,15 +10,9 @@
 // dialog also stays open: Escape and the overlay do nothing until it settles.
 // It draws no ×: Cancel says the same in a word.
 // ============================================
-import {
-  type Component,
-  For,
-  type JSX,
-  createSignal,
-  splitProps,
-  Show,
-  mergeProps,
-} from "solid-js";
+import { type Component, For, createSignal, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { Modal } from "./Modal";
 import { Button } from "../Button/Button";
 import type { ColorVariant, CornerStyle } from "../../types";

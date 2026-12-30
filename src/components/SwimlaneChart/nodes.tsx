@@ -25,7 +25,7 @@
 // own side (sign follows item.x); a centered node (x === 0) does not slide.
 // ============================================
 import { For } from "solid-js";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { DAGNode, NodeRenderState } from "../DagChart/types";
 import { DagSvgNode } from "../../internal/dag-svg";
 import { STUB_LENGTH, BADGE_RADIUS, type SwimlaneItem } from "./types";

@@ -7,7 +7,9 @@
 // Top-bar + three-column (left / center / right) layout scaffold
 // for alarm-lab / analysis-style pages.
 // ============================================
-import { type Component, type JSX, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "./ThreePanelLayout.css";
 
 export interface ThreePanelLayoutProps {

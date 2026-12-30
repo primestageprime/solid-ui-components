@@ -3,17 +3,9 @@
 // AnimatedSwimlaneChart — Composite (Depth 2). Composes SwimlaneAnimatedLane (Depth 1).
 // Tags: shows:flow, shows:graph, shows:card, does:animate, does:click, does:pan, does:zoom, data:steps, data:graph, role:panel
 // src/components/AnimatedSwimlaneChart/AnimatedSwimlaneChart.tsx
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  onMount,
-  Index,
-  mergeProps,
-  type Component,
-  type JSX,
-} from "solid-js";
+import { For, createEffect, createMemo, createSignal, onCleanup, type Component } from "solid-js";
+import { onMount, mergeProps } from "../../internal/solid-compat";
+import type { JSX } from "@solidjs/web";
 import type {
   StatusFlowNode,
   StatusFlowColumn,
@@ -420,7 +412,7 @@ export const AnimatedSwimlaneChartBase: Component<
             position and forwards the new item via a reactive accessor,
             so SwimlaneAnimatedLane stays mounted and its createEffect
             sees `nodes` change → animation runs. */}
-        <Index each={lanesWithY().items}>
+        <For keyed={false} each={lanesWithY().items}>
           {(item) => (
             <SwimlaneAnimatedLane
               spec={item().spec}
@@ -440,7 +432,7 @@ export const AnimatedSwimlaneChartBase: Component<
               onCardClick={props.onNodeClick}
             />
           )}
-        </Index>
+        </For>
       </svg>
     </div>
   );

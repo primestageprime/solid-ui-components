@@ -8,7 +8,8 @@
 // `derivePayrollTax`; the rules live in `payroll.ts`).
 // Factory: createPayrollTaxStrip({}).
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { SpacedStack, SpreadRow } from "../Layout/variants";
 import { NoteText, TextSublabel, TextValue } from "../Text/variants";
 import { type PayrollTaxValue, rateText } from "./payroll";

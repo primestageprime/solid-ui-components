@@ -25,15 +25,9 @@
 //
 // Geometry is `spanLanesGeometry.ts` (pure, tested); this file only draws it.
 // ============================================
-import {
-  type Component,
-  For,
-  Index,
-  type JSX,
-  createMemo,
-  mergeProps,
-} from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { For, type Component, createMemo } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { SegmentBar } from "../SvgMarks/SegmentBar";
 import type { SvgBox } from "../SvgMarks/geometry";
@@ -94,7 +88,7 @@ export function SpanLanes<T extends SpanDatum>(
   );
   return (
     <g class="sui-chart__span-lanes">
-      <Index each={laid()}>
+      <For keyed={false} each={laid()}>
         {(s) => {
           const hovered = () =>
             props.hoveredId != null && props.hoveredId === s().datum.id;
@@ -155,7 +149,7 @@ export function SpanLanes<T extends SpanDatum>(
             </g>
           );
         }}
-      </Index>
+      </For>
     </g>
   );
 }

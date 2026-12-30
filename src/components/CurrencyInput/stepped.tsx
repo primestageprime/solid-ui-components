@@ -20,7 +20,9 @@
 //   <CurrencyInputByScale name="rent" value={rent} onChange={setRent} />
 //   <CurrencyInputByScale name="cap" scaleOf={40_000} … />  // always $1,000
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { CurrencyInput, type CurrencyInputProps } from "./CurrencyInput";
 import { moneyStepFor, stepForAmount } from "./moneyStep";
 

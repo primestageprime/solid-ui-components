@@ -20,15 +20,9 @@
 // This is the library's first true slider: no other component carries
 // role="slider" or aria-valuenow.
 // ============================================
-import {
-  type Component,
-  createMemo,
-  createSignal,
-  Index,
-  type JSX,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { For, type Component, createMemo, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { linearScale } from "../Chart/scales";
 import { clamp } from "../../internal/math/clamp";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
@@ -335,7 +329,7 @@ export const BandRail: Component<BandRailProps> = (rawProps) => {
           isActive={isActive}
         />
 
-        <Index each={layout().placed}>
+        <For keyed={false} each={layout().placed}>
           {(placed) => {
             const geometry = () =>
               laneGeometry(
@@ -383,7 +377,7 @@ export const BandRail: Component<BandRailProps> = (rawProps) => {
               </g>
             );
           }}
-        </Index>
+        </For>
 
         {active().length > 0 ? (
           <g>

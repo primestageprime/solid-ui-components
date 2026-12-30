@@ -1,5 +1,6 @@
 import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
-import type { JSX, Accessor, Setter } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import type { Accessor, Setter } from "solid-js";
 
 /**
  * Constraint for a table row. `object` admits any object shape — including

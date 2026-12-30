@@ -25,19 +25,9 @@
 // Vertical strips keep their old single-element shape (the root IS the
 // tablist) and never fold.
 // ============================================
-import {
-  type Component,
-  For,
-  type JSX,
-  Show,
-  createEffect,
-  createSignal,
-  mergeProps,
-  on,
-  onCleanup,
-  onMount,
-} from "solid-js";
-import { isServer } from "solid-js/web";
+import { effectOn, mergeProps, onMount } from "../../internal/solid-compat";
+import { type Component, For, Show, createEffect, createSignal, onCleanup } from "solid-js";
+import { type JSX, isServer } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
 import { findIndex, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -202,15 +192,12 @@ const FoldingStrip = (props: TabsProps & { class: string }) => {
   });
 
   // Anything that changes a tab's width, or which tab must stay in view.
-  createEffect(
-    on(
-      () => [
+  effectOn(() => [
         props.activeTab,
         map((t: Tab) => [t.id, t.label, t.hint, t.status, t.icon], props.tabs),
       ],
       schedule,
-    ),
-  );
+    );
 
   onMount(() => {
     if (isServer) return;

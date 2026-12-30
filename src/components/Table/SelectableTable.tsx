@@ -16,8 +16,9 @@
 // implementation is the bug fixed on 2026-08-04.
 // See `SelectableTableOmitted` in ./types.
 // ============================================
-import { splitProps, For, createMemo, Show, createEffect } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { splitProps } from "../../internal/solid-compat";
+import { For, createMemo, Show, createEffect } from "solid-js";
+import { Dynamic } from "@solidjs/web";
 import "../../internal/style/checkBox.css";
 import { clickableCursor } from "../../internal/style/clickable";
 import {

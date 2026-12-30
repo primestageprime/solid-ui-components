@@ -3,7 +3,7 @@
 // born (componentsWithoutShowcase is ratcheted at 0). Promote a variant into
 // its Primitive's own showcase by hand once its API has settled — this file
 // is not a destination.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { Sparkline } from "../../src/components/Sparkline";
 import { TightStack } from "../../src/components/Layout";
 import { SectionTitle, MutedBody, TextLabel, TextValue } from "../../src/components/Text";

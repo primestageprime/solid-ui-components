@@ -16,15 +16,8 @@
 // does the same for its options. HugClusterRow keeps that room in a tight row,
 // where a neighbour that can shrink gives way.
 // ============================================
-import {
-  type Accessor,
-  type Component,
-  type JSX,
-  Match,
-  Show,
-  Switch,
-  createMemo,
-} from "solid-js";
+import { type Accessor, type Component, Match, Show, Switch, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { findLast, map } from "../../fn";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { HugClusterRow } from "../Layout";

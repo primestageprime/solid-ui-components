@@ -6,8 +6,9 @@
 // Composes Surface (curried) + Layout (curried) +
 // Text (curried). Status-colored alert with action.
 // ============================================
-import { type Component, type JSX, splitProps, mergeProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import type { Component } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import {
   InfoSurface,
   WarningSurface,

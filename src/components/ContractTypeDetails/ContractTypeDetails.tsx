@@ -23,7 +23,7 @@
 // THE MONTHS SIT UNDER <Index>, so a month's field stays mounted while its
 // count moves.
 // ============================================
-import { type Component, Index, Show } from "solid-js";
+import { For, type Component, Show } from "solid-js";
 import { AmountInputByScale } from "../CurrencyInput";
 import { ThemedInput } from "../Inputs";
 import { DigitsInput } from "../Inputs/DigitsInput";
@@ -106,15 +106,15 @@ export const ContractTypeDetails: Component<ContractTypeDetailsProps> = (
         onText={(text) => props.onCostShare(text)}
       />
     </ClusterRow>
-    <Index each={props.notes}>{(note) => <NoteText>{note()}</NoteText>}</Index>
+    <For keyed={false} each={props.notes}>{(note) => <NoteText>{note()}</NoteText>}</For>
     <TextTitle>{CONTRACT_DETAILS_MONTHS_TITLE}</TextTitle>
     <Show when={props.monthsNote}>
       {(note) => <NoteText>{note()}</NoteText>}
     </Show>
-    <Index each={HALVES}>
+    <For keyed={false} each={HALVES}>
       {(first) => (
         <ClusterRow>
-          <Index each={props.months.slice(first(), first() + 6)}>
+          <For keyed={false} each={props.months.slice(first(), first() + 6)}>
             {(month, place) => (
               <WholeNumberInput
                 name={`type-month-${first() + place}`}
@@ -123,10 +123,10 @@ export const ContractTypeDetails: Component<ContractTypeDetailsProps> = (
                 onChange={(count) => props.onMonth(first() + place, count)}
               />
             )}
-          </Index>
+          </For>
         </ClusterRow>
       )}
-    </Index>
+    </For>
     <Show when={props.roleHours}>
       {(roleHours) => <RoleHoursFields {...roleHours()} />}
     </Show>

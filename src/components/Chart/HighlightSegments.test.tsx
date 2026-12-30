@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
 import { createSignal, type Component } from "solid-js";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Chart } from "./Chart";
 import { useChart, type ChartContextValue } from "./context";
 import { HighlightSegments, type HighlightSegment } from "./HighlightSegments";

@@ -11,7 +11,9 @@
 // start: "Nov 24 07:07 → 25 19:00"), a pure module, so this Primitive still
 // imports no library component.
 // ============================================
-import { type Component, type JSX, splitProps, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { formatCompactSpan } from "../Duration/formatCompactRange";
 import { ActionSlot, SpreadRow } from "../Layout/variants";
 import "./TitledTimeRangeHeader.css";

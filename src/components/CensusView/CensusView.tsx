@@ -259,10 +259,9 @@ export const CensusView: Component<CensusViewProps> = (props) => {
       >
         {(filtered) => (
           <div
-            class="sui-census-view__buckets"
-            classList={{
+            class={["sui-census-view__buckets", {
               "sui-census-view__buckets--grid": !!props.bucketMinWidth,
-            }}
+            }]}
             style={
               props.bucketMinWidth
                 ? { "--sui-census-bucket-min": props.bucketMinWidth }

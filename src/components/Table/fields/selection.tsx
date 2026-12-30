@@ -17,7 +17,7 @@
 // rolled flex CSS is needed. Vertical symmetry comes for free from BaseTable's
 // symmetric cell padding. The header checkbox centers via the standard
 // .sui-field-th-center wrapper.
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import type { FieldGeo, FieldCol } from "./shared";
 import { Checkbox } from "../../Checkbox";

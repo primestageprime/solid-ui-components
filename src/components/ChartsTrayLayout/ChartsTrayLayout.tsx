@@ -14,7 +14,8 @@
 // The charts and the tray bring their own cards; the dial's card is neutral,
 // because it is the same whatever the tray holds.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   FillPaneRailGrid,
   ProportionalItem,

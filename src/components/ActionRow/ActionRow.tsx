@@ -8,7 +8,9 @@
 // bar. Actions stay layout-stable via `visibility` toggling.
 // Extracted from dside-ui DesignView (CarryoverRow + focus-mode rows).
 // ============================================
-import { type Component, For, type JSX, Show, mergeProps } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import {
   NarrowStack,
   ClusterRow,

@@ -8,7 +8,7 @@
 // Exported from the module for direct testing, NOT from the package barrel —
 // the public surface stays `NotificationCenter` plus its types and builders.
 // ============================================
-import { type Component, Index, Show } from "solid-js";
+import { For, type Component, Show } from "solid-js";
 import { Icon, type IconName } from "../Icon/Icon";
 import {
   GrowTightStack,
@@ -125,7 +125,7 @@ export const NotificationRow: Component<NotificationRowProps> = (props) => {
               to mirror on the keyboard: the row's key handler already ignores
               events retargeted from a descendant. */}
           <ActionWrapRow onClick={(e) => e.stopPropagation()}>
-            <Index each={actions()}>
+            <For keyed={false} each={actions()}>
               {(action) => {
                 const a = () => action();
                 const isLink = () => !!a().href && !a().disabled;
@@ -173,7 +173,7 @@ export const NotificationRow: Component<NotificationRowProps> = (props) => {
                   </Show>
                 );
               }}
-            </Index>
+            </For>
           </ActionWrapRow>
         </Show>
       </GrowTightStack>

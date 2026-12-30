@@ -8,7 +8,8 @@
 // both, bound to one private link, so a page can't pair a rule with another
 // rule's facts.
 // ============================================
-import { type Accessor, type Component, For, type JSX, Show } from "solid-js";
+import { type Accessor, type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { DD, DRow, DT, DTable } from "../../components/DataList";
 import { Icon } from "../../components/Icon";
 import { TightClusterRow, TightStack } from "../../components/Layout";

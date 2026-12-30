@@ -7,7 +7,8 @@
 // wraps under it on a narrow card, then the content. For a chart whose title
 // alone does not say what it plots, and for a table with the same need.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { TightStack, WrapRow } from "../Layout/variants";
 import { CardSurface } from "../Surface/variants";
 import { TextSublabel, TextTitle } from "../Text/variants";

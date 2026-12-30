@@ -1,6 +1,6 @@
 // TooltipTable showcase — the content of a wide Tooltip: a title, a sentence
 // and a name-first table whose cells can take a colour as data.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { TooltipTable } from "../../src/components/TooltipTable";
 import { Tooltip } from "../../src/components/Tooltip";
 import { PendingBadge } from "../../src/components/Badge";

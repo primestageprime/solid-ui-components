@@ -19,17 +19,9 @@
 // callback (`title` / `onChange`), nothing presentational to freeze. Same
 // data-only exemption as SortableList.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  children,
-  createEffect,
-  createSignal,
-  on,
-  onCleanup,
-  onMount,
-} from "solid-js";
+import { effectOn, onMount } from "../../internal/solid-compat";
+import { type Component, Show, children, createEffect, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import "./EditableTitle.css";
 import { noAutofillTextAttrs } from "../Inputs/noAutofill";
 
@@ -101,7 +93,7 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
     pendingTimer = undefined;
     setPending(undefined);
   };
-  createEffect(on(() => props.title, clearPending, { defer: true }));
+  effectOn(() => props.title, clearPending, { defer: true });
   onCleanup(clearPending);
   const shown = () => pending() ?? props.title;
   const commit = (value: string) => {

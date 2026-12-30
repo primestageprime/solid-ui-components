@@ -23,15 +23,14 @@
 // No CSS of its own: LaneChart.css belongs to LaneMarks. Composes Chart
 // (Depth 1), HatchPattern (Depth 1) and LaneMarks (Depth 1).
 // ============================================
+import { effectOn, onMount } from "../../internal/solid-compat";
 import {
-	type Component,
-	createEffect,
-	createMemo,
-	createSignal,
-	createUniqueId,
-	on,
-	onCleanup,
-	onMount,
+  type Component,
+  createEffect,
+  createMemo,
+  createSignal,
+  createUniqueId,
+  onCleanup,
 } from "solid-js";
 import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -122,9 +121,7 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 	onCleanup(() => stop());
 	// Only a new `replay` starts one: the data, the scale and the history are
 	// read untracked, so a resize never replays.
-	createEffect(
-		on(
-			() => props.replay,
+	effectOn(() => props.replay,
 			(r) => {
 				stop();
 				if (!r) return;
@@ -143,8 +140,7 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 					laneReplayPlan(data(), rows(), r.focus, from),
 				);
 			},
-		),
-	);
+		);
 	return (
 		<Chart
 			class={boxClass}

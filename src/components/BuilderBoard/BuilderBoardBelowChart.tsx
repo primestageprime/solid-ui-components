@@ -31,7 +31,9 @@
 //
 // Panel D may be a render function given its box — see panelBox.ts.
 // ============================================
-import { type Component, type JSX, Show, mergeProps, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import {
   FillPaneRailGrid,
   HalfFillColumn,

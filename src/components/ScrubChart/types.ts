@@ -22,7 +22,7 @@
 // ScrubChart.tsx.
 // ============================================
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { Cell, DateAxisCellContext } from "../DateAxis";
 import type { IconName } from "../Icon";
 import type { PlotLock } from "../Chart/plotLock";

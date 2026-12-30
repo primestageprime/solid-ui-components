@@ -1,6 +1,6 @@
 // Shared sandbox-step contract. The harness in `dev/sandbox.tsx` only
 // touches these types; step files import from here.
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export interface SandboxRenderCtx {
   /** Imperatively navigate to another step by id. */

@@ -27,7 +27,9 @@
 //   colour. A struck (removed) row is dimmed and still restorable through its
 //   menu.
 // ============================================
-import { type Component, type JSX, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import type { PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
 import { type AmountProps, LineAmount, StackedAmount } from "./amounts";

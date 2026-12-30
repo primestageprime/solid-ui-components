@@ -6,17 +6,17 @@
 // Owns CSS (MathFormula.css), no component imports.
 // KaTeX renderer with interactive variable highlighting.
 // ============================================
+import { effectOn } from "../../internal/solid-compat";
 import {
   createContext,
   useContext,
   createSignal,
   createEffect,
-  on,
   type ParentComponent,
   type Component,
-  type JSX,
   type Accessor,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import katex from "katex";
 // Kept so dev/serve and source-linked consumers (SUI_SOURCE_LINKED) style
 // formulas correctly. The LIBRARY BUILD stubs this import to empty and ships
@@ -48,9 +48,9 @@ export const FormulaProvider: ParentComponent = (props) => {
   const [hoveredVar, setHoveredVar] = createSignal<string | null>(null);
 
   return (
-    <FormulaHighlightContext.Provider value={{ hoveredVar, setHoveredVar }}>
+    <FormulaHighlightContext value={{ hoveredVar, setHoveredVar }}>
       {props.children}
-    </FormulaHighlightContext.Provider>
+    </FormulaHighlightContext>
   );
 };
 
@@ -180,12 +180,9 @@ export const MathFormula: Component<MathFormulaProps> = (props) => {
   };
 
   // Render on mount and whenever the latex / wrap / displayMode inputs change.
-  createEffect(
-    on(
-      () => [props.latex, props.wrap, props.displayMode] as const,
+  effectOn(() => [props.latex, props.wrap, props.displayMode] as const,
       () => renderFormula(),
-    ),
-  );
+    );
 
   // Update highlighting when hoveredVar changes
   createEffect(() => {

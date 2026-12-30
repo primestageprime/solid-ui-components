@@ -26,14 +26,9 @@
 // selects its text when it mounts. The curried variants are in
 // nameInputs.tsx.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  splitProps,
-  createSignal,
-  createUniqueId,
-  onMount,
-} from "solid-js";
+import { type Component, createSignal, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, onMount } from "../../internal/solid-compat";
 import { GrowColumn } from "../Layout/variants";
 import "./ThemedInputs.css";
 import { pipe, filter, join } from "../../fn";

@@ -3,7 +3,8 @@
 // LogLineList). The three panels of a list-and-detail app drawn from plain-data configs (see
 // listDetail/views.ts) and a defineListDetail kit: the card in the rail, the centre panel for the selected
 // item, and the right-hand log. The app writes the config; the structure is here. No app nouns.
-import { For, type JSX, Show } from "solid-js";
+import { For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { filter, find, findIndex, map } from "../../fn";
 import { editKey } from "../../listDetail/focus";
 import type { ListItem } from "../../listDetail/listkit";

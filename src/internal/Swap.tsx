@@ -1,7 +1,8 @@
 // Swap — two states of one line in one place. Both are drawn, so the place has
 // the size of the larger one and nothing moves when they swap. The state that is
 // out is `inert`: it is not seen, not reachable and not read.
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import "./style/swap.css";
 
 export interface SwapProps {

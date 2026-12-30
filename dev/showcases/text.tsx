@@ -1,5 +1,5 @@
-import { type Component, type JSX, For } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, For } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import { Text } from "../../src/components/Text/Text";
 import {
   TextValue,

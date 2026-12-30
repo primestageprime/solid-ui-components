@@ -473,8 +473,7 @@ export function BarSeries<T>(props: BarSeriesProps<T>) {
               return (
                 // biome-ignore lint/a11y/noStaticElementInteractions: interactive role/tabIndex + Enter/Space keyboard parity are wired dynamically when a click handler is provided; the analyzer can't see the conditional role
                 <rect
-                  class="sui-chart__bar"
-                  classList={{ "sui-chart__bar--interactive": interactive() }}
+                  class={["sui-chart__bar", { "sui-chart__bar--interactive": interactive() }]}
                   role={interactive() ? "button" : undefined}
                   tabIndex={interactive() ? 0 : undefined}
                   x={bar.x}

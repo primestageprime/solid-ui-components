@@ -21,7 +21,8 @@
 // bakes the currency format + width discipline. Locale is the app's i18n
 // default (en-US); the currency CODE is configurable via `currency`.
 // ============================================
-import { type Component, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import {
   ThemedNumberInput,
   type ThemedNumberInputProps,

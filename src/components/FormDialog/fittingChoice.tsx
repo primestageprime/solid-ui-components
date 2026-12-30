@@ -3,7 +3,8 @@
 //
 // The row's own width decides, and a pick does not change it: every segment holds
 // the room of the picked one's mark. So the layout never changes on a pick.
-import { type Component, createEffect, createSignal, on, onCleanup } from "solid-js";
+import { effectOn } from "../../internal/solid-compat";
+import { type Component, createEffect, createSignal, onCleanup } from "solid-js";
 import { join, map } from "../../fn";
 import { Column } from "../Layout";
 import { SegmentedControl } from "../SegmentedControl";
@@ -33,7 +34,7 @@ export const FittingChoice: Component<FittingChoiceProps> = (props) => {
   };
 
   const labels = (): string => join("\n", map((o: FormOption) => o.label, [...props.options]));
-  createEffect(on(labels, fit));
+  effectOn(labels, fit);
   createEffect(() => {
     if (props.first) row.querySelector('[tabindex="0"]')?.setAttribute("data-autofocus", "");
     if (typeof ResizeObserver === "undefined") return;

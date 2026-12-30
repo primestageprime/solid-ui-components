@@ -7,13 +7,9 @@
 // Boolean indicator: green check for true, red prohibition (circle-with-slash)
 // for false. Read-only by default; click handler optional.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  splitProps,
-  mergeProps,
-} from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import "./TruthIndicator.css";
 
 export type TruthIndicatorSize = "sm" | "md" | "lg";

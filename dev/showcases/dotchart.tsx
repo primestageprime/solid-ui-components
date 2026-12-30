@@ -163,10 +163,9 @@ export const DotchartShowcase: Component = () => {
               onPointerLeave={() => setHighlightedState(null)}
               onFocus={() => setHighlightedState(status)}
               onBlur={() => setHighlightedState(null)}
-              class="dotchart-demo__chip"
-              classList={{
+              class={["dotchart-demo__chip", {
                 "dotchart-demo__chip--active": highlightedState() === status,
-              }}
+              }]}
             >
               {status}
             </button>
@@ -275,15 +274,13 @@ export const DotchartShowcase: Component = () => {
             {(range) => (
               <>
                 <span
-                  class="dotchart-demo__range"
-                  classList={{ "dotchart-demo__range--hit": hitDomainMin() }}
+                  class={["dotchart-demo__range", { "dotchart-demo__range--hit": hitDomainMin() }]}
                 >
                   {fmtClock(range().start)}
                 </span>
                 <span class="dotchart-demo__dim6">→</span>
                 <span
-                  class="dotchart-demo__range"
-                  classList={{ "dotchart-demo__range--hit": hitDomainMax() }}
+                  class={["dotchart-demo__range", { "dotchart-demo__range--hit": hitDomainMax() }]}
                 >
                   {fmtClock(range().end)}
                 </span>
@@ -350,8 +347,7 @@ export const DotchartShowcase: Component = () => {
                   <tr
                     onPointerEnter={() => setHoveredBarId(bar.id)}
                     onPointerLeave={() => setHoveredBarId(null)}
-                    class="dotchart-demo__row"
-                    classList={{ "dotchart-demo__row--hovered": isHovered() }}
+                    class={["dotchart-demo__row", { "dotchart-demo__row--hovered": isHovered() }]}
                     style={{ "--dotchart-row-color": bar.color }}
                   >
                     <td class="dotchart-demo__td">{bar.id}</td>

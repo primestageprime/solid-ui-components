@@ -1,6 +1,7 @@
 // DatedChoiceCards showcase — a live panel that works as a page would, then a
 // long card, and the lines without a figure and with one on its way.
-import { type Component, type JSX, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { type AssemblyRow, AssemblyTree } from "../../src/components/AssemblyTree";
 import {
   type ChoiceTarget,

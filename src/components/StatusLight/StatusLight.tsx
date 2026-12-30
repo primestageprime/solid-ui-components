@@ -7,7 +7,9 @@
 // Small colored indicator dot, optionally pulsing for liveness/keepalive.
 // Factory: createStatusLight().
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./StatusLight.css";
 
 export type StatusLightVariant =

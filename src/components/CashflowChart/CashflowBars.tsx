@@ -71,10 +71,9 @@ export const CashflowBars: Component<CashflowBarsProps> = (props) => (
               y={recurRevTop()}
               width={bw()}
               height={recurRevH()}
-              class="rc-cashflow__bar rc-cashflow__bar--rev-recurring"
-              classList={{
+              class={["rc-cashflow__bar rc-cashflow__bar--rev-recurring", {
                 "rc-cashflow__bar--projected": bar.isProjected,
-              }}
+              }]}
               onMouseEnter={(e) => props.onEnter(bar, "revenue", e)}
               onMouseMove={props.onMove}
               onMouseLeave={props.onLeave}
@@ -87,10 +86,9 @@ export const CashflowBars: Component<CashflowBarsProps> = (props) => (
               y={projRevTop()}
               width={bw()}
               height={projRevH()}
-              class="rc-cashflow__bar rc-cashflow__bar--rev-project"
-              classList={{
+              class={["rc-cashflow__bar rc-cashflow__bar--rev-project", {
                 "rc-cashflow__bar--projected": bar.isProjected,
-              }}
+              }]}
               onMouseEnter={(e) => props.onEnter(bar, "revenue", e)}
               onMouseMove={props.onMove}
               onMouseLeave={props.onLeave}
@@ -103,10 +101,9 @@ export const CashflowBars: Component<CashflowBarsProps> = (props) => (
               y={zero()}
               width={bw()}
               height={recurExpH()}
-              class="rc-cashflow__bar rc-cashflow__bar--exp-recurring"
-              classList={{
+              class={["rc-cashflow__bar rc-cashflow__bar--exp-recurring", {
                 "rc-cashflow__bar--projected": bar.isProjected,
-              }}
+              }]}
               onMouseEnter={(e) => props.onEnter(bar, "exp-recurring", e)}
               onMouseMove={props.onMove}
               onMouseLeave={props.onLeave}
@@ -119,10 +116,9 @@ export const CashflowBars: Component<CashflowBarsProps> = (props) => (
               y={recurExpBot()}
               width={bw()}
               height={onetimeExpH()}
-              class="rc-cashflow__bar rc-cashflow__bar--exp-onetime"
-              classList={{
+              class={["rc-cashflow__bar rc-cashflow__bar--exp-onetime", {
                 "rc-cashflow__bar--projected": bar.isProjected,
-              }}
+              }]}
               onMouseEnter={(e) => props.onEnter(bar, "exp-onetime", e)}
               onMouseMove={props.onMove}
               onMouseLeave={props.onLeave}

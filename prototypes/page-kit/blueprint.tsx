@@ -3,8 +3,17 @@
 // says how it sizes on each axis and whether it scrolls, so a glance tells
 // how the sections move and resize. Mirrors the SUI layout parts the page
 // will use (PageShell, FillColumn/HalfFillColumn, RegionGrid).
-import { type Component, type JSX, Show, createContext, createEffect, createSignal, mergeProps, onCleanup, onMount, useContext } from "solid-js";
-import { Dynamic, Portal } from "solid-js/web";
+import {
+  type Component,
+  Show,
+  createContext,
+  createEffect,
+  createSignal,
+  onCleanup,
+  useContext,
+} from "solid-js";
+import { type JSX, Dynamic, Portal } from "@solidjs/web";
+import { mergeProps, onMount } from "../../src/internal/solid-compat";
 import { type RegionArrangement, arrangementAt } from "../../src/index";
 import { type Search, movedPick, searchedOptions, useSearch } from "./searched";
 import "./blueprint.css";
@@ -723,9 +732,9 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
         {(k) => (
           <>
             <div class="bp-filled" inert={!canHover && marks()} style={{ padding: `${space(p.inset?.y)} ${space(p.inset?.x)}`, "box-sizing": "border-box" }}>
-              <OnPage.Provider value={true}>
+              <OnPage value={true}>
                 <Live render={k().render} sizing={k().sizing} place={placeOf(p)} />
-              </OnPage.Provider>
+              </OnPage>
             </div>
           </>
         )}

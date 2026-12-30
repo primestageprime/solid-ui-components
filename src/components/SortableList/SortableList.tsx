@@ -30,7 +30,8 @@
 // and SplitQueueList: a curried drop-in would add no value.
 // ============================================
 
-import { For, type JSX, Show } from "solid-js";
+import { For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { createDnDReorder } from "../../hooks/createDnDReorder";
 import { NarrowStack } from "../Layout/variants";
 import { Surface } from "../Surface/Surface";
@@ -97,11 +98,10 @@ export function SortableList<T>(props: SortableListProps<T>): JSX.Element {
     // children, but the rows are Surface components in a flex column —
     // swapping would break the drag layout.
     <NarrowStack
-      class="sui-sortable-list"
-      classList={{
+      class={["sui-sortable-list", {
         "sui-sortable-list--bare": bare(),
         "sui-sortable-list--framed": props.rowChrome === "framed",
-      }}
+      }]}
       role="list"
       aria-label={label()}
       style={{ "--sui-sortable-gap": `${props.gap ?? 8}px` }}

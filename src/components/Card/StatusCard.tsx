@@ -17,16 +17,9 @@
 // and estimate/actual element. Curried export `createStatusCard` follows the
 // curried-only convention.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  splitProps,
-  mergeProps,
-  createSignal,
-  createEffect,
-  onCleanup,
-} from "solid-js";
+import { type Component, Show, createSignal, createEffect, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Surface } from "../Surface/Surface";
 import {

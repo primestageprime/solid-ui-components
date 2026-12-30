@@ -27,7 +27,7 @@
 // height tween and the corner, which it states through `axisTop`.
 // ============================================
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Icon } from "../Icon";
 import { Tooltip } from "../Tooltip";
 import { CORNER_LEVEL_OFFSET } from "./helpers";

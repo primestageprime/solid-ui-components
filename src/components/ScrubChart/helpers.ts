@@ -36,7 +36,7 @@
 
 import { formatGroupedNumber } from "../../internal/format/number";
 import { clamp } from "../../internal/math/clamp";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { Cell } from "../DateAxis";
 import type { ResolvedXTickCadence } from "./types";
 

@@ -4,7 +4,8 @@
  * (withCellStyle, withValueColor) shared by every cell renderer module.
  * Tags: shows:text, does:view, data:scalar, role:cell
   */
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 // ============================================
 // Cell Renderer Types

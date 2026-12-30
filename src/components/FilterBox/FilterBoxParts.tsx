@@ -7,7 +7,8 @@
 // the filters it offers at its right end, and the list under it. Icons arrive as
 // slots. Private to FilterBox, so the package does not export them.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import "../../internal/style/optionList.css";
 import "./FilterBoxParts.css";
 

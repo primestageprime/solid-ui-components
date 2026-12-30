@@ -13,7 +13,7 @@
 // filter is a SEPARATE, disconnected concern that may live anywhere (e.g. a
 // dashboard-level control) and simply hands this component its already-filtered
 // rows + the unfiltered total. Filter mechanism and table display stay decoupled.
-import { splitProps } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import { BaseTable } from "./BaseTable";
 import { TableSectionHeader } from "./TableSectionHeader";
 import { createStack } from "../Layout/Stack";

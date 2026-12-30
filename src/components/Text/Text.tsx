@@ -6,8 +6,9 @@
 // Owns CSS (Text.css). Polymorphic text element
 // with variant/color. Factory: createText().
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import type { Component } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import type { Tone } from "../../types";
 import "./Text.css";
 

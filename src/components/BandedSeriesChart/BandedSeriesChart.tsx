@@ -25,15 +25,9 @@
 // at the plot edge (`ExactPlotClip`). `markerCaptions: "above"` seats marker
 // labels above the plot, clear of the data.
 // ============================================
-import {
-  For,
-  type JSX,
-  Show,
-  createMemo,
-  mergeProps,
-  splitProps,
-} from "solid-js";
-import type { Component } from "solid-js";
+import { For, Show, createMemo, type Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import type { Tone } from "../../types";
 import { Chart } from "../Chart/Chart";
 import { Grid } from "../Chart/Grid";

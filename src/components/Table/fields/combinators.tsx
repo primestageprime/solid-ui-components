@@ -13,7 +13,7 @@
 //   otherwise (ruled 2026-07-20: per-row colspan takeovers collapse to
 //   predicate-gated columns; a partial week blanks its stat cells and shows
 //   the row action instead). Header, geometry, and sort are untouched.
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Tooltip } from "../../Tooltip";
 import type { FieldCol } from "./shared";
 

@@ -14,15 +14,8 @@
 // `document.body` (so a parent's `overflow: hidden` or a Modal does not clip
 // it), placed below the span and kept inside the viewport.
 // ============================================
-import {
-	type Component,
-	createEffect,
-	createUniqueId,
-	type JSX,
-	onCleanup,
-	Show,
-} from "solid-js";
-import { Portal } from "solid-js/web";
+import { type Component, createEffect, createUniqueId, onCleanup, Show } from "solid-js";
+import { type JSX, Portal } from "@solidjs/web";
 
 /** The gap between the button and its reason, in px. */
 const GUTTER = 8;

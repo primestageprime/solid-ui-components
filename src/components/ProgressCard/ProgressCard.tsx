@@ -8,14 +8,9 @@
 // in variants (CacheProgressCard).
 // Step icons with title, subtitle, message.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  splitProps,
-  For,
-  Show,
-  mergeProps,
-} from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { Surface } from "../Surface/Surface";
 import { Text } from "../Text/Text";
 import { ClusterRow, TightClusterRow, ActionSlot } from "../Layout/variants";

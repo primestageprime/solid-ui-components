@@ -3,7 +3,7 @@
  * Bypasses main.tsx (which currently fails to boot because several pre-existing
  * showcases import symbols that the respective barrels do not re-export —
  * unrelated to this patch). */
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import "../src/styles/global.css";
 import "../src/themes/default.css";
 import "./main.css";

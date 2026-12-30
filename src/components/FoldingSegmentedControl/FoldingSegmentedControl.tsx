@@ -23,14 +23,9 @@
 // To re-measure the bar's width while the menu shows, the control puts the
 // bar back for one microtask (before paint), reads it, then decides.
 // ============================================
-import {
-  type Component,
-  Show,
-  createEffect,
-  mergeProps,
-  on,
-} from "solid-js";
-import { isServer } from "solid-js/web";
+import { effectOn, mergeProps } from "../../internal/solid-compat";
+import { type Component, Show, createEffect } from "solid-js";
+import { isServer } from "@solidjs/web";
 import { TightNoShrinkClusterRow } from "../Layout/variants";
 import { SegmentedControl } from "../SegmentedControl";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
@@ -90,9 +85,7 @@ const FoldingSegmentedControlBase: Component<FoldingSegmentedControlProps> = (
   };
 
   // New options or labels change the bar's width.
-  createEffect(
-    on(
-      () =>
+  effectOn(() =>
         join(
           "\u0001",
           map(
@@ -102,8 +95,7 @@ const FoldingSegmentedControlBase: Component<FoldingSegmentedControlProps> = (
         ),
       remeasure,
       { defer: true },
-    ),
-  );
+    );
 
   const selectedLabel = () =>
     find((o: FoldingSegmentedOption) => o.value === props.value, props.options)

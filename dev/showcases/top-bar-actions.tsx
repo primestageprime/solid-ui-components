@@ -1,6 +1,7 @@
 // TopBarActions — the actions at the end of an app's top bar. Each case is a
 // 56px bar. The dashed outline is the component itself.
-import { type Component, createSignal, type JSX, Show } from "solid-js";
+import { type Component, createSignal, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   TopBarActions,
   type ColorMode,
@@ -31,8 +32,7 @@ const Bar: Component<{ id: string; narrow?: boolean; children: JSX.Element }> = 
   props,
 ) => (
   <div
-    class="top-bar-actions-demo"
-    classList={{ "top-bar-actions-demo--narrow": props.narrow }}
+    class={["top-bar-actions-demo", { "top-bar-actions-demo--narrow": props.narrow }]}
     data-case={props.id}
   >
     <GrowBox>

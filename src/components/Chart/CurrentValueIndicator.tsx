@@ -3,7 +3,8 @@
 // CurrentValueIndicator — Structural (Depth 1). SVG chart slot; composes no library components.
 // Tags: shows:mark, does:view, data:scalar, role:slot
 // Pure slot — no internal state; consumer controls the point.
-import { type Component, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { useChart } from "./context";
 
 export interface CurrentValue {

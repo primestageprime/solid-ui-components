@@ -393,12 +393,11 @@ export const DagTraversalSandboxShowcase: Component = () => {
               return (
                 <g
                   transform={`translate(${stage.x - NODE_W / 2}, ${stage.y - NODE_H / 2})`}
-                  class="dts-stage-group"
-                  classList={{
+                  class={["dts-stage-group", {
                     "dts-stage-group--current": isCurrent(),
                     "dts-stage-group--from": isFrom() && !isCurrent(),
                     "dts-stage-group--visited": wasVisited() && !isCurrent(),
-                  }}
+                  }]}
                 >
                   <rect
                     width={NODE_W}

@@ -17,14 +17,9 @@
 //   <DatePicker value="2026-06-02" onChange={(iso) => ...} label="Start" />
 // Factory: createDatePicker() for curried variants.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createUniqueId,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { GrowColumn } from "../Layout/variants";
 import "../Inputs/ThemedInputs.css";
 import "./DatePicker.css";
@@ -68,8 +63,7 @@ export const DatePicker: Component<DatePickerProps> = (props) => {
   const picker = (
     <span class={rootClass()}>
       <span
-        class="sui-date-picker__display"
-        classList={{ "sui-date-picker__display--empty": !local.value }}
+        class={["sui-date-picker__display", { "sui-date-picker__display--empty": !local.value }]}
       >
         {local.value || "YYYY-MM-DD"}
       </span>

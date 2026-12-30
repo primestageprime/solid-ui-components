@@ -9,7 +9,8 @@
 // drawn (`fitEndLabels`). The face is monospace, so the fit is a character
 // count times `glyph`. Colour is data, so a label reads on any fill.
 // ============================================
-import { type Component, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { type SvgBox, fitEndLabels } from "./geometry";
 import "./SvgMarks.css";
 

@@ -33,16 +33,9 @@
 //   go to 0s; the declarative bar's rAF easing is unaffected by the media query
 //   (it is itself the "motion", and is cheap / compositor-friendly).
 // ============================================
-import {
-  type Component,
-  For,
-  type JSX,
-  Show,
-  createEffect,
-  createMemo,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, For, Show, createEffect, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import "./BatchBar.css";
 import {

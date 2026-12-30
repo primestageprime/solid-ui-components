@@ -37,7 +37,8 @@
 // Data-only: every prop is call-site data, so there is no factory and no
 // curried variant (the TooltipIconButton rule).
 // ============================================
-import { type Component, createMemo, For, Index, type JSX, Show } from "solid-js";
+import { For, type Component, createMemo, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { GhostButton, IconOnlyButton, PrimaryButton } from "../Button";
 import { WarningAlert } from "../Feedback";
 import { Icon } from "../Icon";
@@ -367,13 +368,13 @@ export const RemovedContractTypesCard: Component<
 > = (props) => (
 	<AccentPanel fill data-removed-contract-types="">
 		<TextTitle>Removed</TextTitle>
-		<Index each={props.types}>
+		<For keyed={false} each={props.types}>
 			{(type) => (
 				<GhostButton onClick={() => props.onPutBack(type().id)}>
 					{contractTypePutBackLabel(type().name)}
 				</GhostButton>
 			)}
-		</Index>
+		</For>
 	</AccentPanel>
 );
 

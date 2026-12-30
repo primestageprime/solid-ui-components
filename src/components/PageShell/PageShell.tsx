@@ -22,7 +22,9 @@
 // Notices about the app itself (a new version, a lost sign-in method) go in
 // `topBar`, after the AppTopBar. `alerts` are about the page.
 // ============================================
-import { type Component, createMemo, type JSX, mergeProps, Show } from "solid-js";
+import { type Component, createMemo, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { AppMain, AppShell } from "../Layout/AppShell";
 import { ViewportColumn } from "../Layout/variants";
 import { SubHeader } from "../SubHeader/variants";

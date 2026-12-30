@@ -27,15 +27,9 @@
 // charts mounted), ButtonGroup + TooltipIconButton, and the ChartTitleRow /
 // ClusterRow header rows.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createMemo,
-  createSignal,
-  mergeProps,
-} from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, Show, createMemo, createSignal } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { ButtonGroup } from "../ButtonGroup";
 import { createDivider } from "../Divider";
 import { FillFullscreenBox, FullscreenBox } from "../FullscreenBox";

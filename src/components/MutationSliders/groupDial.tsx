@@ -33,7 +33,8 @@
 // and it moves nothing; read as a target it would pull the members back
 // toward the mean on every tick.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { DisclosureButton } from "../Button";
 import { Icon } from "../Icon";
 import type { Domain, Entity } from "../MarkedSlider/geometry";

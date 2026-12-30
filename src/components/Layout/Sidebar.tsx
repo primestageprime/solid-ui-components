@@ -12,13 +12,9 @@
 //   reloads and stays local to the machine (different screens keep their own
 //   preference). Double-click the handle to reset to the default.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  createSignal,
-  onMount,
-  splitProps,
-} from "solid-js";
+import { type Component, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount, splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import { Stack } from "./Stack";
 import "./Sidebar.css";

@@ -17,15 +17,8 @@
 // under the button. A refused save keeps what was typed. A success shows no words
 // here: the caller says it in a notification.
 // ============================================
-import {
-  type Component,
-  Show,
-  batch,
-  createEffect,
-  createSignal,
-  createUniqueId,
-  on,
-} from "solid-js";
+import { effectOn, batch } from "../../internal/solid-compat";
+import { type Component, Show, createEffect, createSignal, createUniqueId } from "solid-js";
 import { map } from "../../fn";
 import { BusyWord } from "../../internal/BusyWord";
 import { claimEscape } from "../../internal/claimEscape";
@@ -145,9 +138,7 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
   const holdFocus = (): void =>
     restFocus(message?.closest<HTMLElement>("[data-settings-section]"));
 
-  createEffect(
-    on(
-      () => [props.account?.id, props.account?.name, props.account?.kind] as const,
+  effectOn(() => [props.account?.id, props.account?.name, props.account?.kind] as const,
       ([now], before) => {
         const was = before?.[0];
         batch(() => {
@@ -161,8 +152,7 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
         });
         if (was !== undefined && now === undefined) queueMicrotask(holdFocus);
       },
-    ),
-  );
+    );
 
   /** A person changed a field: the last answer is about another draft. */
   const edit = (change: () => void): void => {

@@ -37,15 +37,9 @@
 //     one `height` signal, one `domain`, and every column's header is a name
 //     line plus a 29px control.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Index,
-  Show,
-  createSignal,
-  mergeProps,
-} from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { For, type Component, Show, createSignal } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { DisclosureButton, FieldHeightGhostButton } from "../Button";
 import { type RangeDialogLabels, createRangeDialog } from "../ChartFrame";
 import { CountInput100 } from "../CurrencyInput";
@@ -252,7 +246,7 @@ export const WeightedGroupCard: Component<WeightedGroupCardProps> = (props) => {
       <TopClusterRow>
         {group()}
         <Show when={open()}>
-          <Index each={props.group.members}>{(m) => member(m)}</Index>
+          <For keyed={false} each={props.group.members}>{(m) => member(m)}</For>
           <DisclosureButton
             aria-label={`Collapse ${props.group.label}`}
             title="Collapse"

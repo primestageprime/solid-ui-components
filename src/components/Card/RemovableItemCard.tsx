@@ -7,7 +7,9 @@
 // Layout (curried: SpreadRow) + Text (curried:
 // FlexLabel) + Button (Atomic/Depth 1).
 // ============================================
-import { type Component, type JSX, Show, splitProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { InteractiveCard } from "../Surface";
 import { SpreadRow } from "../Layout/variants";
 import { FlexLabel } from "../Text/variants";

@@ -1,10 +1,5 @@
-import {
-  type Component,
-  createSignal,
-  onCleanup,
-  onMount,
-  For,
-} from "solid-js";
+import { type Component, createSignal, onCleanup, For } from "solid-js";
+import { onMount } from "../../src/internal/solid-compat";
 import { HeartbeatSparkline } from "../../src/components/HeartbeatSparkline";
 import { LiveHeartbeatTrace } from "../../src/components/LiveHeartbeatTrace";
 import { ConnectionStatus } from "../../src/components/ConnectionStatus";

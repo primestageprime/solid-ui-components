@@ -12,7 +12,9 @@
 // Data-only (label + every native <textarea> attribute): nothing presentational
 // to freeze, so it is exported directly, like ThemedTextarea.
 // ============================================
-import { type Component, type JSX, createUniqueId, splitProps } from "solid-js";
+import { type Component, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { type AutofillProps, noAutofillAttrs } from "./noAutofill";
 import { FillColumnFlush } from "../Layout/variants";
 import "./ThemedInputs.css";

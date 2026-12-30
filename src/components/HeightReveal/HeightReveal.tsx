@@ -23,16 +23,9 @@
 // at it: a parent that shrinks in the same update (a fill ChartFrame drops
 // to its header's height) leaves a filling child no height to measure.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createEffect,
-  createSignal,
-  on,
-  onCleanup,
-  onMount,
-} from "solid-js";
+import { effectOn, onMount } from "../../internal/solid-compat";
+import { type Component, Show, createEffect, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import "./HeightReveal.css";
 
@@ -63,9 +56,7 @@ export const HeightReveal: Component<HeightRevealProps> = (props) => {
     observer.observe(content);
     onCleanup(() => observer.disconnect());
   });
-  createEffect(
-    on(
-      () => props.when,
+  effectOn(() => props.when,
       (open) => {
         if (reducedMotion()) {
           setHeld(null);
@@ -91,8 +82,7 @@ export const HeightReveal: Component<HeightRevealProps> = (props) => {
         onCleanup(() => clearTimeout(timer));
       },
       { defer: true },
-    ),
-  );
+    );
   return (
     <div
       class={

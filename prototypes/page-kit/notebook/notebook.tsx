@@ -1,8 +1,9 @@
 // The run notebook: the prototype embedded live, then the run log and the
 // friction list. A page's notebook/main.tsx calls renderNotebook with its own
 // link, log and friction list.
-import { type Component, Show, onMount } from "solid-js";
-import { render } from "solid-js/web";
+import { type Component, Show } from "solid-js";
+import { onMount } from "../../../src/internal/solid-compat";
+import { render } from "@solidjs/web";
 import { BaseTable, ScrollFillColumn, SectionTitle, TextBody, TightStack, loadTheme } from "../../../src/index";
 import "./notebook.css";
 import { type Gap, SuiGaps } from "../gaps";

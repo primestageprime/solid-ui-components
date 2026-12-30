@@ -5,7 +5,8 @@
 // Nothing about the component changes: `buckets` is just a longer array, and
 // direction/distance still fall out of bucket order, so Inbox → Shipped is one
 // four-hop transfer with no special casing.
-import { type JSX, createSignal, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createSignal, Show } from "solid-js";
 import {
   BucketQueue,
   type Bucket,

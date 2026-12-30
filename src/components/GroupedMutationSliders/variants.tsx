@@ -5,7 +5,9 @@
 // The curry for GroupedMutationSliders: `createGroupedMutationSliders` locks
 // the presentational overrides (axes, labels, entityFrame, showNames, fill)
 // once, and the call site passes data and callbacks only.
-import { type Component, type JSX, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { ItemTintSurface } from "../Surface";
 import { GroupedMutationSliders } from "./GroupedMutationSliders";
 import type {

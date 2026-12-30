@@ -9,7 +9,8 @@
 // absent. `mode` limits it to a start or an end.
 // Factory: createWindowStrip({ mode }).
 // ============================================
-import { type Component, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { SmallButton } from "../Button/variants";
 import { DatePicker } from "../DatePicker";
 import { ChipCluster } from "../Layout/variants";

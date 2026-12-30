@@ -15,7 +15,9 @@
 // SectionLabel: an uppercased, dimmed label used as section-divider typography.
 // SectionLabel itself is NOT deprecated — only the sticky wrapper is.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./StickyGroupHeader.css";
 
 export interface StickyGroupHeaderProps

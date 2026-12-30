@@ -17,13 +17,8 @@
 // The card grows to fill its parent on both axes. The parent must have a
 // definite height.
 // ============================================
-import {
-  type Component,
-  Show,
-  createMemo,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, createMemo } from "solid-js";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { findLast } from "../../fn";
 import { createCentsYAxis } from "../../hooks/createCentsYAxis";
 import {

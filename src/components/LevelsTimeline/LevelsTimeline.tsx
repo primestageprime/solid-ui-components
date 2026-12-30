@@ -48,19 +48,16 @@
 // is a level or a count OF; naming that is the consumer's job, through
 // `Level.label`, `formatValue` and whatever it puts around the chart.
 // ============================================
+import { effectOn, mergeProps, onMount } from "../../internal/solid-compat";
 import {
   For,
-  Index,
   Show,
   type Component,
   createEffect,
-  on,
   createMemo,
   createSignal,
   createUniqueId,
-  mergeProps,
   onCleanup,
-  onMount,
 } from "solid-js";
 import { rectCorner } from "../../internal/style/corner";
 import {
@@ -805,7 +802,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     return nearestLineAt(map((r: Rail) => ({ id: r.id, y: r.y }), rails), y);
   });
   const pointedAt = (): string | null => labelHover() ?? railHover();
-  createEffect(on(pointedAt, (id) => props.onEmphasis?.(id), { defer: true }));
+  effectOn(pointedAt, (id) => props.onEmphasis?.(id), { defer: true });
   const emphasised = (): string | null => props.emphasis ?? pointedAt();
   /** Each level's colour under `railColors: "series"`; empty = the accent. */
   const colorOf = createMemo((): ReadonlyMap<string, string> =>
@@ -1017,7 +1014,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
               y1={frame().plotTop}
               y2={frame().plotBottom}
             />
-            <Index each={geometry().yTicks}>
+            <For keyed={false} each={geometry().yTicks}>
               {(tick) => (
                 <g class="sui-levels-timeline__y-tick">
                   <line
@@ -1037,7 +1034,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                   </text>
                 </g>
               )}
-            </Index>
+            </For>
           </g>
 
           <line
@@ -1053,7 +1050,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
               and at the span's cadence between. Labels are horizontal exact
               days, painted only where they clear their neighbours; a tick
               whose label would collide is drawn bare. */}
-          <Index each={geometry().ticks}>
+          <For keyed={false} each={geometry().ticks}>
             {(tick) => (
               <g
                 class={
@@ -1070,11 +1067,10 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 />
                 <Show when={tick().showLabel}>
                   <text
-                    class="sui-levels-timeline__tick-label"
-                    classList={{
+                    class={["sui-levels-timeline__tick-label", {
                       "sui-levels-timeline__tick-label--highlight":
                         props.highlightXAxis === true,
-                    }}
+                    }]}
                     data-highlight={props.highlightXAxis ? "" : undefined}
                     x={tick().labelX}
                     y={tick().labelY}
@@ -1085,12 +1081,12 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 </Show>
               </g>
             )}
-          </Index>
+          </For>
 
           {/* The un-numbered changes. Thinner and fainter than a flag's rule,
               because they carry no name — they only say "something happened
               here", which is precisely what a lone arrival needs. */}
-          <Index each={geometry().droplines}>
+          <For keyed={false} each={geometry().droplines}>
             {(dropline) => (
               <line
                 class="sui-levels-timeline__dropline"
@@ -1100,7 +1096,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 y2={frame().plotBottom}
               />
             )}
-          </Index>
+          </For>
 
           {/* TODAY: a dotted rule through the plot, its word at the foot. */}
           <Show when={geometry().todayX}>
@@ -1128,7 +1124,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
               does not compete with one. A flag whose box was nudged clear of
               a neighbour gets a LEADER from the box down to its rule, which
               stays at the event's true x. */}
-          <Index each={geometry().flags}>
+          <For keyed={false} each={geometry().flags}>
             {(flag) => (
               <>
                 <line
@@ -1149,11 +1145,11 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 </Show>
               </>
             )}
-          </Index>
+          </For>
 
           {/* Flows first, UNDER the rails they join, so a flow reads as
               growing out from beneath both ends rather than crossing them. */}
-          <Index each={geometry().flows}>
+          <For keyed={false} each={geometry().flows}>
             {(flow) => (
               <path
                 class={flowClass(flow())}
@@ -1164,21 +1160,21 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 }
               />
             )}
-          </Index>
+          </For>
 
-          <Index each={geometry().rails}>
+          <For keyed={false} each={geometry().rails}>
             {(rail) => (
               <g class={railClass(rail().id)} style={inkOf(rail().id)} data-level={rail().id}>
-                <Index each={rail().runs}>
+                <For keyed={false} each={rail().runs}>
                   {(run) => <path class={RAIL_CLASS} d={run().path} />}
-                </Index>
+                </For>
               </g>
             )}
-          </Index>
+          </For>
 
           {/* The rails' names, at their right ends in the shared gutter. */}
           <Show when={railLabelsShown()}>
-            <Index each={geometry().rails}>
+            <For keyed={false} each={geometry().rails}>
               {(rail) => (
                 <Show when={labelYs().get(rail().id)}>
                   {(y) => (
@@ -1195,7 +1191,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                   )}
                 </Show>
               )}
-            </Index>
+            </For>
           </Show>
         </g>
 
@@ -1292,7 +1288,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
         {/* The flags. Buttons when the consumer wants selection, plain marks
             otherwise — a chart nobody can drive should not advertise a
             control, and an unreachable one should not exist. */}
-        <Index each={geometry().flags}>
+        <For keyed={false} each={geometry().flags}>
           {(flag) => (
             // biome-ignore lint/a11y/noStaticElementInteractions: conditionally interactive — role="button", tabindex and keyboard parity (Enter/Space selects, arrows move a day) are wired exactly when onSelectMutation or onMoveMutation is provided (focusable()); the pointer hover only shows a tooltip whose content is also in the flag's aria-label. The analyzer cannot see through that runtime guard.
             <g
@@ -1339,7 +1335,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
               </text>
             </g>
           )}
-        </Index>
+        </For>
 
         {/* The flag tooltip: the exact day, then what changed there. Last,
             so it paints over the flags it describes the neighbours of. */}
@@ -1365,7 +1361,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
               >
                 {isoDayOf(flag().at)}
               </text>
-              <Index each={flag().details}>
+              <For keyed={false} each={flag().details}>
                 {(line, index) => (
                   <text
                     class="sui-levels-timeline__panel-cell"
@@ -1375,7 +1371,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                     {line()}
                   </text>
                 )}
-              </Index>
+              </For>
             </g>
           )}
         </Show>

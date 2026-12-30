@@ -25,15 +25,9 @@
 // In "summary" mode the children render a second time inside the modal, so
 // pass them as JSX (Solid re-creates it per mount), not a prebuilt node.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createSignal,
-  mergeProps,
-  onCleanup,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Surface } from "../Surface/Surface";
 import { ClipFillBox, EndWrapRow } from "../Layout/variants";

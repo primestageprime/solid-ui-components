@@ -13,7 +13,8 @@
 // of two charts on one plot lock: it draws no month labels, because the chart
 // below draws the same ones.
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import {
   type CashflowScrubChartDataProps,
   FramedCashflowScrubChart,

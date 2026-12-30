@@ -6,7 +6,8 @@
 // Owns CSS (SidebarSelector.css), no component imports.
 // Sidebar card list + selection content area.
 // ============================================
-import { type Component, type JSX, For, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   CenteredStack,
   ClipFillColumnFlush,

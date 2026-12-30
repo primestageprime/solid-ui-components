@@ -17,7 +17,9 @@
 // card's full height evenly. It fills its parent, which must have a definite
 // size, and never scrolls. GaugeTilesPanel is the card built on it.
 // ============================================
-import { type Component, type JSX, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "../../internal/style/cutCorner.css";
 import "./GaugeTilesLayout.css";
 

@@ -11,8 +11,8 @@ import {
   Show,
   Switch,
   type Component,
-  type JSX,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { rectCorner } from "../../internal/style/corner";
 import {
   buildLaneTrajectory,

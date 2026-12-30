@@ -10,14 +10,9 @@ import {
   Tooltip as KobalteTooltip,
   type TooltipRootProps,
 } from "@kobalte/core/tooltip";
-import {
-  type Accessor,
-  type Component,
-  type JSX,
-  type ValidComponent,
-  mergeProps,
-  splitProps,
-} from "solid-js";
+import type { Accessor, Component, ValidComponent } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Tooltip.css";
 import { pipe, filter, join } from "../../fn";
 import { TOOLTIP_ARROW_STYLE } from "./arrowStyle";

@@ -18,15 +18,8 @@
 // clicking an active chip toggles it off, possibly returning to the
 // empty-as-all state.
 // ============================================
-import {
-  type Component,
-  For,
-  Show,
-  createMemo,
-  createSignal,
-  onCleanup,
-  onMount,
-} from "solid-js";
+import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import {
   ActionSlot,
   GrowBox,

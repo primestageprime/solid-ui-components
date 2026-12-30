@@ -1,6 +1,7 @@
 // OutcomeCards showcase — a live row that works as the Compose page does, then
 // each state on its own. The fixed rows don't answer a press.
-import { type Component, type JSX, createSignal } from "solid-js";
+import { type Component, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { toggleSelected } from "../../src/components/CashflowCompareCard";
 import {
   type Outcome,

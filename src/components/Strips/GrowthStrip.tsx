@@ -10,7 +10,8 @@
 // Factory: createGrowthStrip({ churn, ceiling, kinds }).
 // ============================================
 import { filter, map } from "../../fn";
-import { type Component, Match, Show, Switch, mergeProps } from "solid-js";
+import { type Component, Match, Show, Switch } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { CountInput100, CountInput10K } from "../CurrencyInput";
 import { ChipCluster } from "../Layout/variants";
 import { SegmentedInput } from "../SegmentedInput";

@@ -29,13 +29,13 @@
 import {
   type Accessor,
   type Component,
-  type JSX,
   Show,
   createContext,
   createMemo,
-  splitProps,
   useContext,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./NestedList.css";
 
@@ -161,7 +161,7 @@ export const NestedListItem: Component<NestedListItemProps> = (props) => {
           to render it constructs the whole subtree twice — which, being
           recursive, is 2^depth constructions. A Provider wrapping a falsy
           Show renders nothing, so leaves are unaffected. */}
-      <NestedLevelContext.Provider value={childLevel}>
+      <NestedLevelContext value={childLevel}>
         <Show when={local.subtree}>
           {(subtree) => (
             // A collapse toggle needs something to point aria-controls at, and
@@ -172,7 +172,7 @@ export const NestedListItem: Component<NestedListItemProps> = (props) => {
             </NestedList>
           )}
         </Show>
-      </NestedLevelContext.Provider>
+      </NestedLevelContext>
     </div>
   );
 };

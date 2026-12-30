@@ -12,7 +12,8 @@
 //
 // Ids must be unique in the list. `liveById` is the same for data. Call it in a
 // component's body, not in its JSX: JSX would call it again for each new list.
-import { type Accessor, type JSX, createMemo, mapArray } from "solid-js";
+import { type Accessor, createMemo, mapArray } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { map } from "../fn";
 
 export function liveById<T, R>(

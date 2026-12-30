@@ -8,7 +8,9 @@
 // lines on either side via ::before/::after.
 // Factory: createLabeledDivider().
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { ClusterRow, GrowBox } from "../Layout/variants";
 import "./LabeledDivider.css";
 import { pipe, filter, join } from "../../fn";

@@ -6,7 +6,9 @@
 // chart draws as its blue running-balance line. Colour matches --sui-primary
 // so it reads as the same series the chart line uses.
 // ============================================
-import { type Component, type JSX, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./BaselineDot.css";
 
 export interface BaselineDotProps extends JSX.HTMLAttributes<HTMLSpanElement> {}

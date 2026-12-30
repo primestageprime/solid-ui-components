@@ -4,7 +4,14 @@
 // How far a two-line row's track starts before the scale. An indented row's card is narrower, so the
 // rows around it draw that much more track: the same pay then stands at the same x at every depth.
 // ============================================
-import { type Accessor, type Component, type ComponentProps, createContext, splitProps, useContext } from "solid-js";
+import {
+  type Accessor,
+  type Component,
+  type ComponentProps,
+  createContext,
+  useContext,
+} from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import { IndentStack, ListStack } from "./columns";
 
 const INDENT = 14;
@@ -21,9 +28,9 @@ export const useTrackLead = (): Accessor<number> => {
 export const PayRowList: Component<ComponentProps<typeof ListStack> & { levels?: number }> = (p) => {
   const [own, rest] = splitProps(p, ["levels"]);
   return (
-    <IndentsLeft.Provider value={() => own.levels ?? 0}>
+    <IndentsLeft value={() => own.levels ?? 0}>
       <ListStack {...rest} />
-    </IndentsLeft.Provider>
+    </IndentsLeft>
   );
 };
 
@@ -31,8 +38,8 @@ export const PayRowList: Component<ComponentProps<typeof ListStack> & { levels?:
 export const PayRowIndent: Component<ComponentProps<typeof IndentStack>> = (p) => {
   const left = useContext(IndentsLeft);
   return (
-    <IndentsLeft.Provider value={() => left() - 1}>
+    <IndentsLeft value={() => left() - 1}>
       <IndentStack {...p} />
-    </IndentsLeft.Provider>
+    </IndentsLeft>
   );
 };

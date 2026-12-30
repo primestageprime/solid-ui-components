@@ -2,7 +2,7 @@
 // MutationDial's props — split out of dial.tsx (2026-12-02) to keep that file
 // under the 500-line limit. Only the type lives here.
 // ============================================
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { Domain, Entity } from "../MarkedSlider/geometry";
 import type { ResolvedLabels } from "./labels";
 import type { ReadoutMode } from "./readouts";

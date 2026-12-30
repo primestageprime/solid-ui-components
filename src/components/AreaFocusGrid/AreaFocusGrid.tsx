@@ -15,13 +15,9 @@
 // Content is supplied via render callbacks so the layout is reusable: the
 // caller decides what an area header, focus label, or cell looks like.
 // ============================================
-import {
-  type Component,
-  createMemo,
-  For,
-  type JSX,
-  mergeProps,
-} from "solid-js";
+import { type Component, createMemo, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "./AreaFocusGrid.css";
 import { map, filter, join } from "../../fn";
 

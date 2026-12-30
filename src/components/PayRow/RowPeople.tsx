@@ -3,7 +3,8 @@
 // Tags: shows:text, data:list, role:inline
 // Who is in a role, under its name: as many names as fit, then "+2".
 // ============================================
-import { type Component, Show, createSignal, onCleanup, onMount } from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { join } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { RowPersonLabel } from "../Text";

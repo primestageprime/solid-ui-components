@@ -7,17 +7,9 @@
 // HTML inside <svg><g> has zero layout (needs <foreignObject>), so the tooltip
 // would be invisible. The overlay div is a position:absolute sibling of the SVG
 // inside .sui-chart, so absolute coords (left/top) resolve against the chart.
-import {
-  type JSX,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  on,
-  onCleanup,
-  onMount,
-} from "solid-js";
-import { Portal } from "solid-js/web";
+import { effectOn, onMount } from "../../internal/solid-compat";
+import { type JSX, Portal } from "@solidjs/web";
+import { Show, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
 import { useChart } from "./context";
 import { chartToOverlay, placeTooltipX } from "./tooltipPlacement";
@@ -109,8 +101,7 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
     if (armTimer !== undefined) clearTimeout(armTimer);
     armTimer = undefined;
   };
-  createEffect(
-    on(ctx.hoverX, (hx) => {
+  effectOn(ctx.hoverX, (hx) => {
       if (openDelay() <= 0) return;
       if (hx == null) {
         stopArming();
@@ -123,8 +114,7 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
           setArmed(true);
         }, openDelay());
       }
-    }),
-  );
+    });
   onCleanup(stopArming);
   const open = () => openDelay() <= 0 || armed();
 
@@ -232,10 +222,9 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
           <Portal mount={ctx.overlay.tooltipMount() ?? undefined}>
             <div
               ref={el}
-              class="sui-chart__tooltip"
-              classList={{
+              class={["sui-chart__tooltip", {
                 "sui-chart__tooltip--wrap": props.maxWidth != null,
-              }}
+              }]}
               style={{
                 left: `${px()}px`,
                 top: `${py()}px`,

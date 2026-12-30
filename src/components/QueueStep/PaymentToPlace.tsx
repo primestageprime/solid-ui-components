@@ -3,7 +3,8 @@
 // Tags: shows:card, shows:text, shows:money, does:view, data:scalar, role:container
 // Zero CSS. The open payment of a QueueStep, and all the payments of one entry.
 // ============================================
-import { type Component, For, type JSX, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { CardSurface } from "../Surface";
 import { TightClusterRow, TightStack } from "../Layout";
 import { MutedBody, TextSublabel, TextTitle, TextValue } from "../Text";

@@ -32,8 +32,7 @@ export const StatusChipDisplay: Component<StatusChipDisplayProps> = (props) => {
   });
   return (
     <span
-      class="sui-status-chip sui-status-chip--display"
-      classList={{ "sui-status-chip--highlight": props.highlight }}
+      class={["sui-status-chip sui-status-chip--display", { "sui-status-chip--highlight": props.highlight }]}
       style={geometry()}
     >
       <span class="sui-status-chip__text sui-status-chip__text--display">

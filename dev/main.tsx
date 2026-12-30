@@ -1,15 +1,8 @@
 /* @refresh reload */
 import "solid-devtools";
-import { render, Dynamic } from "solid-js/web";
-import {
-  createSignal,
-  createMemo,
-  For,
-  Show,
-  type Component,
-  onMount,
-  onCleanup,
-} from "solid-js";
+import { render, Dynamic } from "@solidjs/web";
+import { createSignal, createMemo, For, Show, type Component, onCleanup } from "solid-js";
+import { onMount } from "../src/internal/solid-compat";
 import "../src/styles/global.css";
 import "./main.css";
 import { THEMES } from "./load-theme";

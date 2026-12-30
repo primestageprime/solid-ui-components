@@ -20,7 +20,9 @@ import {
   type ToastRegionProps as KobalteToastRegionProps,
   type ToastListProps as KobalteToastListProps,
 } from "@kobalte/core/toast";
-import { type Component, type JSX, For, Show, splitProps } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { GrowBox, TopClusterRow, WrapRow } from "../Layout/variants";
 import "./Toast.css";
 import { pipe, filter, join } from "../../fn";

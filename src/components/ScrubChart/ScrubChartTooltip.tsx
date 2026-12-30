@@ -30,7 +30,9 @@
 // what makes it `position: absolute` (and everything else it looks like);
 // `CashflowScrubChart`'s hover card already carries that class.
 // ============================================
-import { type JSX, createSignal, onCleanup, onMount } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createSignal, onCleanup } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import type { Cell } from "../DateAxis";
 import { observeSize } from "../../internal/dom/observeSize";
 import { placeTooltipX } from "../Chart/tooltipPlacement";

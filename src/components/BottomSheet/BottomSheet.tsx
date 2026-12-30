@@ -17,7 +17,8 @@
 // body is a flex column that does not scroll, so one child fills it and
 // owns its scroll: two lists side by side, each scrolling on its own.
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { type InitialFocus, focusOnOpen } from "../../hooks/initialFocus";
 import "./BottomSheet.css";
 

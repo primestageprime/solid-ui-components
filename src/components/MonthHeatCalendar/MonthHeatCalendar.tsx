@@ -13,7 +13,8 @@
 // Built for the Thorcasting import progress Month calendar (diddit #4978):
 // days hold record density, `fill` rises as records resolve.
 // ============================================
-import { type Component, For, Show, mergeProps } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { NarrowStack, TightStack } from "../Layout";
 import { CaptionLabel, MutedBody } from "../Text";
 import { MonthHeatGrid, type MonthDayState } from "../MonthDayGrid";

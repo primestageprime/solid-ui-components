@@ -8,8 +8,7 @@
 // card border and the strip frame, ThemedNumberInput.css and Text.css for the
 // head-count frame), keyed on the data attributes dial.tsx sets.
 // ============================================
-import type { Component } from "solid-js";
-import { Show } from "solid-js";
+import { type Component, Show } from "solid-js";
 import {
   ChangeTabText,
   HeadsGainTabText,

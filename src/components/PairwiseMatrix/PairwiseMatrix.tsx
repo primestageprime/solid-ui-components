@@ -16,7 +16,8 @@
 // tiered ballots and `pairwiseOutcome` reads one pair, both pure and exported
 // so a server or a test can compute what the table shows.
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import type { Tone } from "../../types";
 import { findIndex } from "../../fn";
 import { ScrollXBox } from "../Layout";

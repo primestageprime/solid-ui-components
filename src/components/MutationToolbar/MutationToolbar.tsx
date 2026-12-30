@@ -29,7 +29,9 @@
 // being removed is the thing under the pointer, and the corner gets that much
 // quieter. Reset shrinks to an icon for the same reason — one destructive
 // word per row was already one too many.
-import { type Component, type JSX, Show, createEffect, mergeProps, on } from "solid-js";
+import { effectOn, mergeProps } from "../../internal/solid-compat";
+import { type Component, Show, createEffect } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
 import { createRowFold } from "../../internal/rowFold/createRowFold";
 import {
@@ -159,7 +161,7 @@ const ChangeChips: Component<ChangeChipsProps> = (props) => {
     barWidth: (form) =>
       (form === "bar" ? box : sizer)?.getBoundingClientRect().width ?? 0,
   });
-  createEffect(on(() => props.changes, fold.decide, { defer: true }));
+  effectOn(() => props.changes, fold.decide, { defer: true });
 
   const bar = () => (
     <SmallSegmentedControl

@@ -5,7 +5,7 @@
 // the keyboard and a screen reader. The row itself stays in its place.
 // ============================================
 import { type Component, Show } from "solid-js";
-import { Portal } from "solid-js/web";
+import { Portal } from "@solidjs/web";
 import type { Point } from "./liftState";
 import { LiftCopyBox, liftCopyStyleOf } from "./columns";
 

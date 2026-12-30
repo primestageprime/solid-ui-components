@@ -8,7 +8,8 @@
 // click, from a mouse or a key, bubbles to the header cell, which sorts once.
 // A button also keeps Enter from a page hotkey (hotkeyGuard).
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { SortDirection } from "./BaseTable";
 
 export const SortButton: Component<{

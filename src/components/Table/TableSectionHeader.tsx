@@ -8,7 +8,7 @@
 // Composes Layout + Text primitives only (BaselineSpreadRow / CaptionLabel /
 // MutedBody) — no own CSS.
 import { Show } from "solid-js";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { BaselineSpreadRow } from "../Layout/variants";
 import { CaptionLabel, MutedBody } from "../Text/variants";
 

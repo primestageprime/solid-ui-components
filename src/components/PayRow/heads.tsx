@@ -4,7 +4,8 @@
 // layout keeps both in one column, so a group's count stands where a role's
 // does (Adlai, 2026-12-18).
 // ============================================
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { TonalStepButton } from "../Button";
 import { Icon } from "../Icon";
 import { ChangedRowFigureText, CountText, RowFigureText } from "../Text";

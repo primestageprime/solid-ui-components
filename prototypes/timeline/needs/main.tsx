@@ -1,7 +1,7 @@
 // Constraints first, on Timeline (Adlai 2026-12-22): the needs from the
 // company down, a live SUI part per need, how they relate, and the layouts that
 // follow. Everything but this page's data is the kit's (page-kit/constraints).
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import "../../../src/styles/global.css";
 import { loadGreyTheme } from "../../page-kit/greyTheme";
 import type { Search } from "../../page-kit/searched";

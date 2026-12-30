@@ -20,8 +20,9 @@
 // LevelsTimeline's own axis is calendar-grained (weeks and months) and draws
 // no ticks inside a single day, which is why this does not wrap it.
 // ============================================
-import type { Component, JSX } from "solid-js";
-import { mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { createChartFrame } from "../ChartFrame/ChartFrame";
 import { createStackedTimelineChart } from "../StackedTimelineChart/StackedTimelineChart";
 import type { TimeValue } from "../LevelsTimeline/geometry";

@@ -6,7 +6,9 @@
 // Owns CSS (Layout.css). Flex child with
 // grow/shrink control. Factory: createBox().
 // ============================================
-import { type Component, type JSX, mergeProps, splitProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { mergeStyle } from "./mergeStyle";
 import "./Layout.css";
 

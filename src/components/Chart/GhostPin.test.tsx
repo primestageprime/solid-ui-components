@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
-import { createSignal, type JSX, type Component } from "solid-js";
+import { createSignal, type Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Chart } from "./Chart";
 import { GhostPin } from "./GhostPin";
 import { WarningGhostPin } from "./GhostPin.variants";

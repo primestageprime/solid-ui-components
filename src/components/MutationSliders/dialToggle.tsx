@@ -10,7 +10,7 @@
 // chevron points right when closed and left when open.
 // ============================================
 import { type Component, Show } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { Dynamic } from "@solidjs/web";
 import { ColumnToggleButton, OpenColumnToggleButton } from "../Button";
 import { Icon } from "../Icon";
 import { ClosedFolderTabBox, OpenFolderTabBox } from "../Layout";

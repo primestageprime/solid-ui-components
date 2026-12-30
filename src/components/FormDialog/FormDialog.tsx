@@ -24,7 +24,8 @@
 //
 // The frame and the wait are `SubmitDialog`'s. For one name, use `NameDialog`.
 // ============================================
-import { For, type JSX, Show, createMemo, createSignal, createUniqueId, untrack } from "solid-js";
+import { For, Show, createMemo, createSignal, createUniqueId, untrack } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { filter, find, map, some } from "../../fn";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { createAfterPress } from "../../internal/dom/afterPress";

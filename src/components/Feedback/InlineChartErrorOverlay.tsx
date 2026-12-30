@@ -6,7 +6,9 @@
 // Owns CSS (InlineChartErrorOverlay.css), no component imports.
 // Overlay for chart areas with title and subtitle.
 // ============================================
-import { type JSX, Show, splitProps } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Show } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import { CenteredStack } from "../Layout/variants";
 import "./InlineChartErrorOverlay.css";
 

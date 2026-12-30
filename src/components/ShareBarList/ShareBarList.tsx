@@ -14,7 +14,9 @@
 //
 // Not `BreakdownRow`: that is one total as a row that opens.
 // ============================================
-import { type Component, For, type JSX, mergeProps } from "solid-js";
+import { type Component, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { corner } from "../../internal/style/corner";
 import { NumberWithUnits } from "../DataDisplay";

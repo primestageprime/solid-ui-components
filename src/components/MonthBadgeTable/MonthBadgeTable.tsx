@@ -15,7 +15,8 @@
 // HintedTitle is the title over such a table, and HintedBadges a run of
 // result badges with one tooltip.
 // ============================================
-import { type Component, For, Index, type JSX, Show } from "solid-js";
+import { For, type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { map } from "../../fn";
 import { SmStatusBadge, type StatusBadgeVariant } from "../Badge";
 import { ControlCard, type SeriesMarkValue } from "../ControlCard";
@@ -117,7 +118,7 @@ export const MonthBadgeCards: Component<
   Omit<MonthBadgeTableProps, "nameHeader">
 > = (props) => (
   <NarrowStack>
-    <Index each={props.rows}>
+    <For keyed={false} each={props.rows}>
       {(row) => (
         <ControlCard
           id={row().name}
@@ -139,7 +140,7 @@ export const MonthBadgeCards: Component<
           </MonthGrid>
         </ControlCard>
       )}
-    </Index>
+    </For>
   </NarrowStack>
 );
 
@@ -160,11 +161,11 @@ export const HintedBadges: Component<{
 }> = (props) => (
   <Hinted hint={props.hint}>
     <WrappedClusterRow>
-      <Index each={props.badges}>
+      <For keyed={false} each={props.badges}>
         {(badge) => (
           <SmStatusBadge variant={badge().tone} label={badge().label} />
         )}
-      </Index>
+      </For>
     </WrappedClusterRow>
   </Hinted>
 );

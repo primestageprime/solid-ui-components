@@ -7,7 +7,9 @@
 // Multi-variant button with loading spinner.
 // Updated: absorbs HUDButton's active prop.
 // ============================================
-import { type Component, type JSX, splitProps, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps, mergeProps } from "../../internal/solid-compat";
 import {
   createSubmitAction,
   type SubmitAction,

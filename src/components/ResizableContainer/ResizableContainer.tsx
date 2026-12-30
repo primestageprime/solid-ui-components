@@ -10,13 +10,13 @@ import {
   type Accessor,
   type Component,
   For,
-  type JSX,
   Show,
   createEffect,
   createSignal,
   onCleanup,
-  onMount,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import "./ResizableContainer.css";
 import { pipe, filter, join } from "../../fn";

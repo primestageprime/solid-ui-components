@@ -17,14 +17,14 @@
 // ============================================
 import {
   type Component,
-  type JSX,
   Show,
   createEffect,
   createSignal,
   createUniqueId,
   onCleanup,
-  onMount,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { type NamedField, nameField } from "../../internal/dom/nameField";
 import "../../internal/style/settingTouch.css";
 import {

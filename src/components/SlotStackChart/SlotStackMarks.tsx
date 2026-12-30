@@ -23,7 +23,7 @@
 // ============================================
 import type { PeriodCalendar } from "../Chart/lockedTimeAxis";
 import { rectCorner } from "../../internal/style/corner";
-import { type Component, For, Index, Show, createMemo } from "solid-js";
+import { For, type Component, Show, createMemo } from "solid-js";
 import { useChart } from "../Chart/context";
 import { stackSeriesColor } from "../Chart/seriesColor";
 import { createHatchPattern } from "../SvgMarks";
@@ -214,11 +214,11 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
               id={patternId(texture.paint, SLOT_STACK_TOTAL_INDEX)}
               color={totalPaint()}
             />
-            <Index each={props.series}>
+            <For keyed={false} each={props.series}>
               {(_series, i) => (
                 <texture.Pattern id={patternId(texture.paint, i)} color={colorOf(i)} />
               )}
-            </Index>
+            </For>
           </>
         )}
       </For>

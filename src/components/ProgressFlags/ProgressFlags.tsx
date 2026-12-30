@@ -29,7 +29,7 @@
 // chart's slot ids. The model is model.ts; `observeProgressFlags` prints the
 // same picture as text.
 // ============================================
-import { type Component, Index, Show, createMemo } from "solid-js";
+import { For, type Component, Show, createMemo } from "solid-js";
 import { AreaSeries, Chart, ChartTooltip, Grid, LineSeries, PinMarkers, ReferenceLine, ShapeGlyph, XAxis, YAxis } from "../Chart";
 import { type Id, type Pin, slotId } from "../Chart";
 import { ContentAutoGrowChartFrame } from "../ChartFrame";
@@ -206,7 +206,7 @@ export const ProgressFlags: Component<ProgressFlagsProps> = (props) => {
             strokeDasharray="4 3"
           />
         </Show>
-        <Index each={flags()}>
+        <For keyed={false} each={flags()}>
           {(f) => (
             <LineSeries<LevelPoint>
               data={drop(f())}
@@ -216,7 +216,7 @@ export const ProgressFlags: Component<ProgressFlagsProps> = (props) => {
               strokeWidth={lit(f().index) ? 2 : 1}
             />
           )}
-        </Index>
+        </For>
         <PinMarkers<FlagPin>
           data={pins()}
           lane="annotation"

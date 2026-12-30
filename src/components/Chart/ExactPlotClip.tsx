@@ -9,7 +9,8 @@
 // `ExcursionMarks`, whose triangles sit in that band. Nested clips intersect,
 // so the series keeps the Chart's clip as well.
 // ============================================
-import { type JSX, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createUniqueId } from "solid-js";
 import { useChart } from "./context";
 
 export function ExactPlotClip(props: { children: JSX.Element }) {

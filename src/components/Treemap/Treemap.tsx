@@ -15,7 +15,8 @@
 // Primitive only paints the selection ring and forwards click events with
 // stopPropagation handled correctly.
 // ============================================
-import { type Component, For, type JSX, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import "./Treemap.css";
 
 /** One inner (leaf) cell of an outer column. */

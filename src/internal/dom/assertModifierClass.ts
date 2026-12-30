@@ -25,7 +25,7 @@
 // Dev only. `import.meta.env.DEV` is statically replaced at build time, so the
 // whole thing dead-codes out of a production bundle.
 // ============================================
-import { isServer } from "solid-js/web";
+import { isServer } from "@solidjs/web";
 
 /** Class names already reported, so a re-render can't spam the console. */
 const warned = new Set<string>();

@@ -14,7 +14,8 @@
 //
 // For a form in a dialog use FormDialog.
 // ============================================
-import { type Component, For, type JSX, Show, children } from "solid-js";
+import { type Component, For, Show, children } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Badge, type BadgeProps } from "../DataList";
 import { EditableTitle } from "../EditableTitle";
 import { Icon } from "../Icon";

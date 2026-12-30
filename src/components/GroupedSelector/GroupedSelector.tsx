@@ -9,7 +9,8 @@
 // title left, a boxed count right, one hairline between rows, no +/- glyph (the header row
 // itself toggles) — and the selected item carries an accent bar that the group header shares.
 // The default variant (CollapsibleSection headers, padded items) is unchanged.
-import { createEffect, For, type JSX, Show } from "solid-js";
+import { createEffect, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { map, some, sum } from "../../fn";
 import { CountChip } from "../Badge/CountChip";
 import { ScrollColumn } from "../Layout";

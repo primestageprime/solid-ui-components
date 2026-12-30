@@ -28,7 +28,7 @@
 // is the one they clicked to leave.
 // ============================================
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { Icon } from "../Icon";
 import { createRow } from "../Layout/Row";
 import { createText } from "../Text/Text";

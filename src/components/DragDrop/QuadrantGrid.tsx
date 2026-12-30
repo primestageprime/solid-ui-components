@@ -6,7 +6,9 @@
 // Owns CSS (QuadrantGrid.css).
 // Generic 2x2 grid with labeled, colored drop zones.
 // ============================================
-import { type Component, For, type JSX, splitProps } from "solid-js";
+import { type Component, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import "./QuadrantGrid.css";
 
 export interface QuadrantCellConfig {

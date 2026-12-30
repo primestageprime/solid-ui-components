@@ -12,7 +12,8 @@
 // `multiple=true` → multi-combobox with optional chip list, `onRemove`,
 // and `onCreate` on Enter.
 // ============================================
-import { type Accessor, type Component, splitProps } from "solid-js";
+import type { Accessor, Component } from "solid-js";
+import { splitProps } from "../../internal/solid-compat";
 import { type MultiLocal, renderMulti } from "./ComboboxMulti";
 import { renderSingle, type SingleLocal } from "./ComboboxSingle";
 import "./Combobox.css";

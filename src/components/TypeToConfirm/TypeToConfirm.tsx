@@ -12,15 +12,9 @@
 // The button changes its word while the action runs, in a width that is held
 // for both (`BusyWord`).
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createEffect,
-  createSignal,
-  createUniqueId,
-  on,
-} from "solid-js";
+import { effectOn } from "../../internal/solid-compat";
+import { type Component, Show, createEffect, createSignal, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { SmallDangerButton } from "../Button";
 import { LineInput } from "../Inputs/lineInputs";
 import { SettingControlRow, SettingWrapRow, SpacedStack, TightStack } from "../Layout";
@@ -78,7 +72,7 @@ export const TypeToConfirm: Component<TypeToConfirmProps> = (props) => {
     !running() && props.phrase.trim() !== "" && typed() === props.phrase;
 
   // Another phrase is another thing to delete: what was typed does not count.
-  createEffect(on(() => props.phrase, () => setTyped(""), { defer: true }));
+  effectOn(() => props.phrase, () => setTyped(""), { defer: true });
 
   const run = async (): Promise<void> => {
     if (!armed()) return;

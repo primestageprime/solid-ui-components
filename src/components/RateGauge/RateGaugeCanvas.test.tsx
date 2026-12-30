@@ -8,7 +8,7 @@
 //     that is a bare <b>, nowhere near a SUI Tooltip — so the canvas is
 //     provably not the thing that chose Tooltip.
 import { describe, it, expect, afterEach } from "vitest";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { render, cleanup } from "@solidjs/testing-library";
 import {
   RateGaugeCanvas,

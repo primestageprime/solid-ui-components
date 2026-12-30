@@ -14,7 +14,7 @@
 // Not `ConnectionStatus`: that is a service's heartbeat trace on a dashboard.
 // ============================================
 import { type Component, Show } from "solid-js";
-import { Portal } from "solid-js/web";
+import { Portal } from "@solidjs/web";
 import { SmallOutlinedButton } from "../Button";
 import { WindowFootBox, WindowFootRow } from "../Layout";
 import { Surface } from "../Surface/Surface";

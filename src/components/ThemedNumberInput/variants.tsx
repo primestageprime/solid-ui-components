@@ -13,7 +13,9 @@
 // None sets a `min`: kobalte clamps a figure to its minimum as it mounts, and
 // answers with the clamped figure.
 // ============================================
-import { type Component, type JSX, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import {
   ThemedNumberInput,
   type ThemedNumberInputProps,

@@ -21,7 +21,9 @@
 // The grid fills its parent and never scrolls; each region is a column that
 // may shrink to zero, so its content must fit or scroll inside itself.
 // ============================================
-import { type Component, type JSX, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "./BoardGrid.css";
 
 export interface BoardGridProps {

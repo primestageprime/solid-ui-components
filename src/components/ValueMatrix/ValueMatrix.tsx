@@ -11,7 +11,8 @@
 // level/source pair) and fits any scenario grid — e.g. viable price ×
 // salaries-to-pay in a financial forecast.
 // ============================================
-import { mergeProps, type JSX } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
+import type { JSX } from "@solidjs/web";
 import type { Tone } from "../../types";
 import type { TableColumn } from "../Table/types";
 import { BaseTable } from "../Table/BaseTable";
@@ -66,7 +67,7 @@ export function ValueMatrix<R, C>(props: ValueMatrixProps<R, C>): JSX.Element {
           const tone = props.tone?.(value, row, col) ?? "default";
           return (
             <span
-              classList={{
+              class={{
                 "sui-value-matrix__cell": true,
                 [`sui-value-matrix__cell--${tone}`]: tone !== "default",
                 "sui-value-matrix__cell--selected":

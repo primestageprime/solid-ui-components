@@ -1,7 +1,8 @@
 // AnsweredRow — a `SettingRow` whose field can be wrong. One line under it holds
 // the hint, or what is wrong. Both have their room from the start, so an error
 // moves nothing. `NumberSettingRow` and `SubmitFieldRow` draw it.
-import { type Component, type JSX, createEffect, createSignal, createUniqueId } from "solid-js";
+import { type Component, createEffect, createSignal, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { FieldMessageBox, TightStack } from "../components/Layout";
 import { SettingRow } from "../components/SettingsSection";
 import { DangerSublabel, TextSublabel } from "../components/Text";

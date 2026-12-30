@@ -11,7 +11,8 @@
 //
 // Formatting is decided once, in the factory; the call site passes numbers.
 // ============================================
-import { type Component, Show, mergeProps } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { ReservedMonoMeta, SteadyMonoMeta } from "../Text";
 import { type FormulaFormat, formulaText } from "./formula";
 

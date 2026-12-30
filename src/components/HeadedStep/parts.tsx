@@ -3,7 +3,7 @@
 // Tags: shows:text, shows:field, shows:button, does:select, does:click, data:list, role:section
 // Zero CSS. The parts of a HeadedStep that ask the person something.
 // ============================================
-import { type Component, For, Index, Show } from "solid-js";
+import { For, type Component, Show } from "solid-js";
 import { SmallPrimaryButton } from "../Button";
 import { CheckboxField } from "../Checkbox";
 import { SpacedStack, TightClusterRow, TightStack } from "../Layout";
@@ -38,16 +38,16 @@ export const CheckQuestions: Component<CheckQuestionsProps> = (props) => (
   <Show when={props.questions.length > 0}>
     <SpacedStack>
       <SectionTitle>{props.title}</SectionTitle>
-      <Index each={props.questions}>
+      <For keyed={false} each={props.questions}>
         {(q) => (
           <TightStack role="group" aria-label={q().label}>
-            <Index each={q().facts}>
+            <For keyed={false} each={q().facts}>
               {(fact) => <TextBody>{fact()}</TextBody>}
-            </Index>
+            </For>
             <Show when={q().note}>
               <TextSublabel>{q().note}</TextSublabel>
             </Show>
-            <Index each={q().options}>
+            <For keyed={false} each={q().options}>
               {(o) => (
                 <CheckboxField
                   label={o().label}
@@ -56,10 +56,10 @@ export const CheckQuestions: Component<CheckQuestionsProps> = (props) => (
                   onCheckedChange={() => o().onPress()}
                 />
               )}
-            </Index>
+            </For>
           </TightStack>
         )}
-      </Index>
+      </For>
     </SpacedStack>
   </Show>
 );

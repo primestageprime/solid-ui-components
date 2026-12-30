@@ -2,13 +2,7 @@
 // decides what each press means). A month's x comes from the chart's `monthX`
 // (`./timeScale`), never from here.
 import { map } from "../../fn";
-import {
-  type Accessor,
-  createMemo,
-  createSignal,
-  onCleanup,
-  type Setter,
-} from "solid-js";
+import { type Accessor, createMemo, createSignal, onCleanup, type Setter } from "solid-js";
 import type { MonthBand } from "./marks";
 import {
   type Boundary,

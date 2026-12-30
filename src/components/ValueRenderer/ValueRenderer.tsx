@@ -21,7 +21,9 @@
 // from the override to defer to the default dispatcher; any other return
 // value (including `null`) is respected as the caller's chosen output.
 // ============================================
-import { type Component, type JSX, For, Show, mergeProps } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { LabelValueGrid } from "../Layout/variants";
 import "./ValueRenderer.css";
 import { pipe, filter, join } from "../../fn";

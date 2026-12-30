@@ -21,7 +21,8 @@
 // genuinely has its own token to apply (still var(--...), never a literal
 // hex — see the example below); `tone` wins if both are given.
 // ============================================
-import { type JSX, splitProps } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import type { Tone } from "../../types";
 
 const TONE_COLOR: Record<Exclude<Tone, "default">, string> = {

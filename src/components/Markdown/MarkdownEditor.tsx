@@ -5,7 +5,8 @@
 // Tags: shows:markdown, shows:field, does:edit, does:type, data:markdown, role:panel
 // Composes Markdown for preview. 50/50 split: textarea | preview.
 // ============================================
-import { type Component, mergeProps } from "solid-js";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
 import { Grid } from "../Layout/Grid";
 import { Markdown } from "./Markdown";
 import { noAutofillAttrs } from "../Inputs/noAutofill";

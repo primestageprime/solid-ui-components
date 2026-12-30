@@ -6,8 +6,8 @@
 // Owns CSS (DataTableContainer.css), no component imports.
 // Scrollable container with max-height or flex-fill mode.
 // ============================================
-import { type JSX, splitProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { ScrollBox, ScrollFillBox } from "../Layout/variants";
 import "./DataTableContainer.css";
 

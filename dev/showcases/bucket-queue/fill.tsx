@@ -13,7 +13,8 @@
 // Row height is still not a prop — the fix is that the queue measures a row per
 // bucket instead of one for the bar. The toggle below can only change the
 // DATA (one-line vs two-line config rows); it cannot change what is measured.
-import { type JSX, createSignal, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createSignal, For } from "solid-js";
 import { BucketQueue, type Bucket } from "../../../src/components/BucketQueue";
 import { SmallPrimaryButton, SmallGhostButton } from "../../../src/components/Button/variants";
 import { MutedBody, EllipsizedTitle, FadedNowrapSublabel } from "../../../src/components/Text";

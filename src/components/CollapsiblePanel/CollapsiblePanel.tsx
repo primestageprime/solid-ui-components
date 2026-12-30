@@ -10,14 +10,9 @@
 // e.g. a hotkey. Controlled, the caller owns the state and persistKey is ignored.
 // Extracted from dside-ui DesignView (CollapsedStrip + CollapseTab).
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  createEffect,
-  createSignal,
-  mergeProps,
-} from "solid-js";
+import { type Component, Show, createEffect, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import "./CollapsiblePanel.css";
 
 export interface CollapsiblePanelProps {

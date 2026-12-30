@@ -8,8 +8,9 @@
 // text otherwise. Wrapped (`nameWrap`) it runs to two lines and shows whole
 // in a Tooltip; otherwise one line, shortened to its 88px (fitName.ts).
 // ============================================
-import { type Component, type JSX, Show, createSignal, onMount } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, Show, createSignal } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { onMount } from "../../internal/solid-compat";
 import { PressableLabelButton } from "../Button";
 import {
   AnonymousDialNameLabel,

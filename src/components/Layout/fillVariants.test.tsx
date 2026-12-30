@@ -4,7 +4,7 @@
 // FillMinHeightBox. Each test mounts the variant and reads the box it draws.
 // ============================================
 import { render } from "@solidjs/testing-library";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { describe, expect, it } from "vitest";
 import {
 	ChartTitleRow,

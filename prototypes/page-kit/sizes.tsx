@@ -2,7 +2,8 @@
 // layout per size class. A size counts as supported only when every section
 // of the page is defined for it; any other size shows a notice instead of a
 // half-built layout. Work on a paused size stays in the source, unlisted.
-import { type Component, type JSX, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { EmptyState, TextBody, TextTitle } from "../../src/index";
 import { pageWidth } from "./blueprint";
 

@@ -7,15 +7,9 @@
 // Transposed stream: keys flow top-to-bottom (rows),
 // items flow left-to-right (columns, earliest left, latest right).
 // ============================================
-import {
-  type Component,
-  createSignal,
-  For,
-  type JSX,
-  onCleanup,
-  Show,
-  splitProps,
-} from "solid-js";
+import { type Component, createSignal, For, onCleanup, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { hoverPanelHeight } from "../../internal/geometry/hoverPanelHeight";
 import { clickableCursor } from "../../internal/style/clickable";
 import "./HeatStream.css";

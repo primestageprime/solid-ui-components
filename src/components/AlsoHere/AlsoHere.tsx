@@ -13,7 +13,8 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import { type Component, For, type JSX, Show, createMemo } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { join, map } from "../../fn";
 import { TightClusterRow } from "../Layout";
 import { createParticipantAvatar, deriveInitials } from "../ParticipantAvatar";

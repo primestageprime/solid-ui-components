@@ -10,7 +10,8 @@
 // The answer starts with an `AnswerText`: one sentence, with each figure in a
 // `Figure`. A chart, a `ShareBarList` or `ScenarioOutcomeRow`s follow it.
 // ============================================
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { createRow, createStack } from "../Layout";
 import { TextBody, createText } from "../Text";
 

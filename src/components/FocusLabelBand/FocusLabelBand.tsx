@@ -13,13 +13,9 @@
 //
 // Factory: createFocusLabelBand().
 // ============================================
-import {
-  type Component,
-  type JSX,
-  mergeProps,
-  Show,
-  splitProps,
-} from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./FocusLabelBand.css";
 
 export interface FocusLabelBandProps

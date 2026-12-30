@@ -20,7 +20,9 @@
 // the panel sits (`.sui-scrub-chart__y-range-editor`) and whether it is open.
 // ============================================
 
-import { type JSX, Show, createMemo, createSignal, onMount } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Show, createMemo, createSignal } from "solid-js";
+import { onMount } from "../../internal/solid-compat";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { CurrencyInput } from "../CurrencyInput";
 import { ClusterRow, TightStack } from "../Layout";

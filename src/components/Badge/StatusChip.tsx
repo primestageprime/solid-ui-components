@@ -69,8 +69,7 @@ export const StatusChip: Component<StatusChipProps> = (props) => {
   };
   return (
     <span
-      class="sui-status-chip"
-      classList={{ "sui-status-chip--highlight": props.highlight }}
+      class={["sui-status-chip", { "sui-status-chip--highlight": props.highlight }]}
       style={{ width: `${widthCh()}ch` }}
     >
       <Show
@@ -123,10 +122,9 @@ export const StatusChip: Component<StatusChipProps> = (props) => {
                   type="button"
                   role="option"
                   aria-selected={opt === props.status}
-                  class="sui-status-chip__option"
-                  classList={{
+                  class={["sui-status-chip__option", {
                     "sui-status-chip__option--current": opt === props.status,
-                  }}
+                  }]}
                   onClick={() => commit(opt)}
                 >
                   {opt}

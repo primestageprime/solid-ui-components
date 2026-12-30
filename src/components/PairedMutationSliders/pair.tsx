@@ -41,8 +41,8 @@
 // would be the bug this whole component is a defence against: two dollars-per
 // -hour dials moving because somebody dragged an hours-per-week one.
 // ============================================
-import { type Component, type JSX, Index, Show, createSignal } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { For, type Component, Show, createSignal } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import {
   GlyphSlotGhostButton,
   PressableLabelButton,
@@ -223,7 +223,7 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
       {/* The pair. `FloorStretchRow` has the `sm` gap (8px) of the ROW, which
           is why `PAIR_SLOT` is exactly two dial slots and not a third constant that can drift out of step with it. */}
       <FloorStretchRow role="group" aria-label={props.entity.label}>
-        <Index each={MEASURE_INDICES}>
+        <For keyed={false} each={MEASURE_INDICES}>
           {(index) => (
             <TightCenteredColumn>
               {/* ONE height feeds everything: the viewBox, the track path AND
@@ -275,7 +275,7 @@ export const PairedDial: Component<PairedDialProps> = (props) => {
               </Dynamic>
             </TightCenteredColumn>
           )}
-        </Index>
+        </For>
       </FloorStretchRow>
       {/* The consumer's own reading of the PAIR — `$15k` for 20 hours a week
           at $75 an hour. This component runs no arithmetic across the two

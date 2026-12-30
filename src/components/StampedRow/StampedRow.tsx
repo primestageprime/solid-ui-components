@@ -12,8 +12,9 @@
 // The two pure cores, `stampGlyph` and `formatStampTime`, print as tables
 // without a DOM (StampedRow.test.tsx).
 // ============================================
-import { type Component, mergeProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import type { Component } from "solid-js";
+import { mergeProps } from "../../internal/solid-compat";
+import { Dynamic } from "@solidjs/web";
 import { Icon, type IconName, type IconVariant } from "../Icon";
 import { BarLineRow, CompactLineRow, NoShrinkClusterRow } from "../Layout";
 import { EllipsizedTitle, MonoMeta } from "../Text";

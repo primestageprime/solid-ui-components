@@ -24,7 +24,8 @@
 // here so call sites never hand-roll it. `onRemove` adds a ✕ at the end of the
 // top row, right of the status. It is faint until the card is hovered
 // (internal/style/rowDelete.css).
-import { type JSX, Show, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Show, createMemo } from "solid-js";
 import type { DragSource, DropTarget } from "../../hooks/createDragTransfer";
 import { WholeDates } from "../../internal/WholeDates";
 import "./EntityCard.css";
@@ -90,13 +91,12 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
     // biome-ignore lint/a11y/noStaticElementInteractions: see above — the click handler ships together with role="button", tabIndex and an Enter/Space keydown handler; the div is interactive exactly when the handlers exist.
     // biome-ignore lint/a11y/useAriaPropsSupportedByRole: see above — `aria-pressed` is only ever emitted on the same condition that emits role="button", where it is a supported attribute.
     <div
-      class={`sui-entity-card sui-delete-row${props.class ? ` ${props.class}` : ""}`}
-      classList={{
+      class={[`sui-entity-card sui-delete-row${props.class ? ` ${props.class}` : ""}`, {
         "sui-entity-card--selected": !!props.selected,
         "sui-entity-card--muted": !!props.muted,
         "sui-entity-card--lit": !!props.lit,
         "sui-entity-card--removable": !!props.onRemove,
-      }}
+      }]}
       role={props.onClick ? "button" : undefined}
       tabIndex={props.onClick ? 0 : undefined}
       aria-pressed={props.onClick ? !!props.selected : undefined}

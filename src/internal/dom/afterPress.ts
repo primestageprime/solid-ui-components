@@ -2,7 +2,8 @@
 //
 // A focus moves when the pointer goes DOWN. What appears at that moment moves
 // the page under the pointer, and the click then lands beside its target.
-import { onCleanup, onMount } from "solid-js";
+import { onCleanup } from "solid-js";
+import { onMount } from "../solid-compat";
 
 const DOWN = ["pointerdown", "mousedown"];
 const UP = ["pointerup", "pointercancel", "mouseup", "dragend"];

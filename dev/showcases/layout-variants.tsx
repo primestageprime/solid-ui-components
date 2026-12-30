@@ -5,8 +5,8 @@
 // names the arrangement it wants. That only works if the names are legible, and
 // a name is legible once you have seen what it does. This gallery is that
 // reference â one frame per variant, each holding the same neutral children.
-import { type Component, type JSX, For, createSignal } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, For, createSignal } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
 import {
   // rows
   StretchRow,

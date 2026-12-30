@@ -2,16 +2,8 @@
 // lastReviewedBy: adlai.arnold
 // DagChart — Structural (Depth 1). SVG chart; renders only internal/dag-svg helpers, no library components.
 // Tags: shows:graph, shows:flow, does:pan, does:zoom, does:click, data:graph, role:panel
-import {
-  createMemo,
-  createEffect,
-  createSignal,
-  on,
-  For,
-  Show,
-  onMount,
-  onCleanup,
-} from "solid-js";
+import { effectOn, onMount } from "../../internal/solid-compat";
+import { createMemo, createEffect, createSignal, For, Show, onCleanup } from "solid-js";
 import type {
   DAGProps,
   DAGNode,
@@ -231,9 +223,7 @@ export function DagChart<T>(props: DAGProps<T>) {
     return node ? { x: node.x, y: node.y } : null;
   });
 
-  createEffect(
-    on(
-      () =>
+  effectOn(() =>
         [
           viewBounds(),
           focusedPosition(),
@@ -254,8 +244,7 @@ export function DagChart<T>(props: DAGProps<T>) {
           );
         }
       },
-    ),
-  );
+    );
 
   const interactive = () => props.interactive !== false;
   const arrows = () => props.arrows !== false;
@@ -410,7 +399,10 @@ export function DagChart<T>(props: DAGProps<T>) {
                 <Show when={!!props.onEdgeClick}>
                   {/* biome-ignore lint/a11y/useSemanticElements: role="button" on an SVG <g> badge; a native <button> cannot live inside the SVG coordinate space */}
                   <g
-                    class="sui-dag__edge-delete"
+                    class={["sui-dag__edge-delete", {
+                      "sui-dag__edge-delete--visible":
+                        hoveredEdge() === edgeKey,
+                    }]}
                     transform={`translate(${edge.midX}, ${edge.midY})`}
                     pointer-events="all"
                     role="button"
@@ -430,10 +422,6 @@ export function DagChart<T>(props: DAGProps<T>) {
                         e.stopPropagation();
                         props.onEdgeClick?.(edge.source, edge.target);
                       }
-                    }}
-                    classList={{
-                      "sui-dag__edge-delete--visible":
-                        hoveredEdge() === edgeKey,
                     }}
                   >
                     {/* Invisible larger hit circle so the badge always has a

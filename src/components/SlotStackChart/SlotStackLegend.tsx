@@ -10,7 +10,8 @@
 // never drift from the picture. `slotStackLegendItems` hands the same items
 // to a screen that keeps its own `Legend` (a collapsible one, say).
 // ============================================
-import { type Component, type JSX, createUniqueId } from "solid-js";
+import { type Component, createUniqueId } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { map } from "../../fn";
 import { Chart } from "../Chart";
 import { stackSeriesColor } from "../Chart/seriesColor";

@@ -97,7 +97,7 @@ export function VarianceStrip<T>(props: VarianceStripProps<T>) {
   );
   const rootClass = () => (props.class ? `sui-variance-strip ${props.class}` : "sui-variance-strip");
   return (
-    <g class={rootClass()} classList={{ "sui-variance-strip--lit": hasLit() }}>
+    <g class={[rootClass(), { "sui-variance-strip--lit": hasLit() }]}>
       <VarianceHatch id={hatchId} />
       <Show when={props.format}>
         {(f) => (
@@ -121,8 +121,7 @@ export function VarianceStrip<T>(props: VarianceStripProps<T>) {
         <For each={g().bars}>
           {(b) => (
             <rect
-              class={`sui-variance-strip__bar sui-variance-strip__bar--${b.kind}`}
-              classList={{ "sui-variance-strip__bar--lit": b.at === props.litX }}
+              class={[`sui-variance-strip__bar sui-variance-strip__bar--${b.kind}`, { "sui-variance-strip__bar--lit": b.at === props.litX }]}
               x={b.x.toFixed(1)}
               y={b.y.toFixed(1)}
               width={b.width.toFixed(1)}

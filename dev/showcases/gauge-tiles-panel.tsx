@@ -1,6 +1,6 @@
 // GaugeTilesPanel: the slope card. The same panel in a tall box and a wide
 // box, so both layouts show at once.
-import { type Component } from "solid-js";
+import type { Component } from "solid-js";
 import { SlopeTilesPanel } from "../../src/components/GaugeTilesPanel";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 import { Placeholder } from "../../src/components/Placeholder";

@@ -10,14 +10,9 @@
 // too narrow, and its tooltip then has all of it. A title with other parts in it,
 // such as a field, is drawn as it is.
 // ============================================
-import {
-  type Component,
-  type JSX,
-  Show,
-  children,
-  createMemo,
-  splitProps,
-} from "solid-js";
+import { type Component, Show, children, createMemo } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { splitProps } from "../../internal/solid-compat";
 import { every, join, map } from "../../fn";
 import { EllipsisText } from "../DataDisplay/EllipsisText";
 import { TextTitle, createText } from "../Text";

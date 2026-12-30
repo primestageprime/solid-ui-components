@@ -3,7 +3,7 @@
 // wrapping an `sm` Icon; a cluster renders n action cells in one right-aligned
 // IconClusterRow (Peter's ruling: 1rem of gutter around each icon).
 // See docs/superpowers/plans/2026-07-16-semantic-props-metric.md §3a-geometry.
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { FieldCol, FieldGeo } from "./shared";
 import { humanize } from "./shared";
 import { IconOnlyButton } from "../../Button";

@@ -40,15 +40,9 @@
 //       item.color/shape → a swatch on the row and the selected value;
 //       item.disabled/reason → Dropdown's own refused row with its reason.
 // ============================================
-import {
-	type Component,
-	type JSX,
-	createSignal,
-	mergeProps,
-	onCleanup,
-	Show,
-} from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component, createSignal, onCleanup, Show } from "solid-js";
+import { type JSX, Dynamic } from "@solidjs/web";
+import { mergeProps } from "../../internal/solid-compat";
 import { find, map } from "../../fn";
 import { ScenarioGlyph, TagPill } from "../Badge";
 import { IconOnlyButton, SmallGhostButton } from "../Button";

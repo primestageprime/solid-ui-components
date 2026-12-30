@@ -27,6 +27,7 @@
 // rather than hidden. Per-series, so one chart can hold both.
 // ============================================
 
+import { effectOn, mergeProps } from "../../internal/solid-compat";
 import {
   createUniqueId,
   type Component,
@@ -35,8 +36,6 @@ import {
   createEffect,
   createMemo,
   createSignal,
-  mergeProps,
-  on,
 } from "solid-js";
 import {
   ScrubChart,
@@ -193,7 +192,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   /** What the reader points at on this chart: a label first, else a line. */
   const pointedAt = (): string | null =>
     emphasis.hoveredId() ?? (props.emphasizeByNameOnly ? null : lineHover());
-  createEffect(on(pointedAt, (id) => props.onEmphasis?.(id), { defer: true }));
+  effectOn(pointedAt, (id) => props.onEmphasis?.(id), { defer: true });
   const emphasisId = (): string | null => {
     const active = props.emphasis ?? pointedAt();
     if (active === null) return null;

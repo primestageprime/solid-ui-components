@@ -11,7 +11,8 @@
 // Layout/Text Curried Variants. Resulting Composites are Depth 2–3
 // depending on the deepest child each factory ends up composing.
 // ============================================
-import { type Component, For, type JSX } from "solid-js";
+import { type Component, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   FormulaProvider,
   MathFormula,

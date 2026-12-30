@@ -30,8 +30,8 @@
 // Navigation is controlled: `nav.activeId` marks the active item and
 // `nav.onSelect(id)` reports a click. The bar never routes.
 // ============================================
-import type { Component, JSX } from "solid-js";
-import { Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { AppHeader, GrowBox } from "../Layout/variants";
 import { createThreeSlotRow } from "../ThreeSlotRow/ThreeSlotRow";
 import { CenteredOverflowNav } from "../OverflowNav/variants";

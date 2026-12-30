@@ -3,8 +3,8 @@
 // put it back when rows appear above it. If that row holds focus, the browser
 // drops the focus and lays out the half-changed list, and the scroll position
 // jumps.
-import { type JSX, children, createRenderEffect } from "solid-js";
-import { isServer } from "solid-js/web";
+import { type JSX, isServer } from "@solidjs/web";
+import { children, createRenderEffect } from "solid-js";
 
 /** Make `nodes` the children of `parent`. A node that keeps its place among the
  *  others is never touched. */

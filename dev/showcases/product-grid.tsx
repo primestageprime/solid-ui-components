@@ -5,10 +5,10 @@ import {
   createSignal,
   For,
   onCleanup,
-  onMount,
   Show,
+  createStore,
 } from "solid-js";
-import { createStore } from "solid-js/store";
+import { onMount } from "../../src/internal/solid-compat";
 import {
   ProductGrid,
   isSolutionSatisfied,
@@ -567,8 +567,7 @@ export const ProductGridShowcase: Component = () => {
               <button
                 onClick={() => setActiveDatasetId(ds.id)}
                 title={ds.hint}
-                class="product-grid-demo__chip"
-                classList={{ "product-grid-demo__chip--active": active() }}
+                class={["product-grid-demo__chip", { "product-grid-demo__chip--active": active() }]}
               >
                 {ds.label}
               </button>
