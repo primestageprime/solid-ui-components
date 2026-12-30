@@ -216,6 +216,21 @@ The generator leaves these out. It never invents a value.
   - `--sui-pnl-chart-rest-line-opacity`: value has no place in the token format.
   - `--sui-pnl-chart-rest-label-opacity`: value has no place in the token format.
   - `--sui-category-6`: references --sui-text-muted, which is not a colour.
+  - `--sui-text`: references --sui-text-primary, which is not a colour.
+  - `--sui-text-quiet`: references --sui-text-muted, which is not a colour.
+  - `--sui-chart-title-color`: references --sui-text-primary, which is not a colour.
+  - `--sui-bg`: references --sui-bg-primary, which is not a colour.
+  - `--sui-bg-inset`: references --sui-bg-tertiary, which is not a colour.
+  - `--sui-border-subtle`: references --sui-border, which is not a colour.
+  - `--sui-border-strong`: references --sui-border-bright, which is not a colour.
+  - `--sui-color-accent`: references --sui-accent, which is not a colour.
+  - `--sui-color-on-accent`: references --sui-on-accent, which is not a colour.
+  - `--status-info`: references --sui-info, which is not a colour.
+  - `--sui-trend-down`: references --sui-danger, which is not a colour.
+  - `--sui-trend-flat`: references --sui-text-muted, which is not a colour.
+  - `--sui-scrub-chart-window-stroke`: references --sui-accent, which is not a colour.
+  - `--sui-chart-edge-share`: value has no place in the token format.
+  - `--sui-wpc-closed-opacity`: value has no place in the token format.
   - `--sui-cb-danger-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-warning-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.

@@ -10181,19 +10181,19 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 /* src/components/AnimatedSwimlaneChart/SwimlaneAnimatedLane.css */
 .sui-asc__lane-bg {
-  fill: rgba(255, 255, 255, 0.02);
-  stroke: rgba(255, 255, 255, 0.1);
+  fill: var(--sui-bg-inset, rgba(255, 255, 255, 0.02));
+  stroke: var(--sui-border-subtle, rgba(255, 255, 255, 0.1));
   stroke-width: 1;
 }
 
 .sui-asc__lozenge {
-  fill: rgba(255, 255, 255, 0.04);
-  stroke: rgba(255, 255, 255, 0.4);
+  fill: var(--sui-bg-inset, rgba(255, 255, 255, 0.04));
+  stroke: var(--sui-border-strong, rgba(255, 255, 255, 0.4));
   stroke-width: 1;
 }
 
 .sui-asc__lozenge-count {
-  fill: rgba(255, 255, 255, 0.55);
+  fill: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   font-size: 9px;
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
@@ -10207,7 +10207,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke: var(--sui-success, #4ade80);
 }
 .sui-asc__morph[data-status="TODO"] {
-  stroke: rgba(255, 255, 255, 0.45);
+  stroke: var(--sui-text-quiet, rgba(255, 255, 255, 0.45));
 }
 
 .sui-asc__card {
@@ -10227,10 +10227,10 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   border-color: var(--sui-success, #4ade80);
 }
 .sui-asc__card[data-status="TODO"] {
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: var(--sui-text-quiet, rgba(255, 255, 255, 0.45));
 }
 .sui-asc__card[data-parent] {
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--sui-bg-inset, rgba(0, 0, 0, 0.35));
 }
 /* Top line: claimedBy pinned left, status pinned right. */
 .sui-asc__card-header {
@@ -10243,7 +10243,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 .sui-asc__card-claimed {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -10272,7 +10272,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-asc__card-subtitle {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   margin-top: 2px;
 }
 /* Bottom line: estimate pinned left, actual pinned right. */
@@ -10286,7 +10286,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 .sui-asc__card-estimate {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
 }
 .sui-asc__card-actual {
   color: var(--sui-accent, #00d4ff);
@@ -10297,8 +10297,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   pointer-events: none;
 }
 .sui-asc__popover {
-  background: rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--sui-bg, rgba(0, 0, 0, 0.85));
+  border: 1px solid var(--sui-border-strong, rgba(255, 255, 255, 0.18));
   border-radius: calc(6px * var(--sui-corner-scale, 1));
   padding: 8px 10px;
   font-size: 12px;
@@ -10320,7 +10320,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-asc__popover-subtitle {
   margin-top: 4px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
 }
 /* ============================================
    AnimatedSwimlaneChart — root chrome. Lane internals live in
@@ -21111,7 +21111,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 20, 30, 0.85);
+  background: var(--sui-bg, rgba(0, 20, 30, 0.85));
   border-radius: calc(8px * var(--sui-corner-scale, 1));
 }
 
@@ -23016,7 +23016,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-notification-center__row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--sui-bg-hover, rgba(255, 255, 255, 0.035));
   border-color: var(--sui-border);
 }
 
@@ -26154,7 +26154,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   color: var(--sui-text, #e6ecf5);
 }
 .sui-wpc[data-status="CLOSED"] {
-  opacity: 0.55;
+  opacity: var(--sui-wpc-closed-opacity, 0.55);
 }
 
 /* Header row's flex/spread/baseline arrangement is composed from the
@@ -26168,7 +26168,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-wpc .sui-wpc__claimed {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -26194,7 +26194,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-wpc .sui-wpc__subtitle {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   margin-top: 2px;
 }
 
@@ -28542,6 +28542,28 @@ html:where([data-theme="m3-light"]) {
   --sui-category-4: var(--sui-series-3);
   --sui-category-5: var(--sui-series-4);
   --sui-category-6: var(--sui-text-muted);
+
+  
+  
+  --sui-text: var(--sui-text-primary);
+  --sui-text-quiet: var(--sui-text-muted);
+  --sui-chart-title-color: var(--sui-text-primary);
+  --sui-bg: var(--sui-bg-primary);
+  --sui-bg-inset: var(--sui-bg-tertiary);
+  --sui-bg-hover: rgba(127, 127, 127, 0.08);
+  --sui-border-subtle: var(--sui-border);
+  --sui-border-strong: var(--sui-border-bright);
+  --sui-color-accent: var(--sui-accent);
+  --sui-color-on-accent: var(--sui-on-accent);
+  --sui-info: var(--sui-series-1);
+  --status-info: var(--sui-info);
+  --sui-trend-up: var(--sui-success);
+  --sui-trend-down: var(--sui-danger);
+  --sui-trend-flat: var(--sui-text-muted);
+  --sui-cashflow-marker: var(--sui-warning);
+  --sui-scrub-chart-window-stroke: var(--sui-accent);
+  --sui-chart-edge-share: 90%;
+  --sui-wpc-closed-opacity: 0.8;
 
   
   

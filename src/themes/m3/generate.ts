@@ -268,6 +268,33 @@ const PNL: Readonly<Record<"dark" | "light", Readonly<Record<string, string>>>> 
   },
 };
 
+/** Names that components read with a fallback made for a dark page: near-white
+ *  text, white hairlines, pale marks. A light theme declares them all; a dark
+ *  one declares none, so its components keep those fallbacks. */
+const LIGHT_INK: readonly Decl[] = [
+  decl("--sui-text", "var(--sui-text-primary)"),
+  decl("--sui-text-quiet", "var(--sui-text-muted)"),
+  decl("--sui-chart-title-color", "var(--sui-text-primary)"),
+  decl("--sui-bg", "var(--sui-bg-primary)"),
+  decl("--sui-bg-inset", "var(--sui-bg-tertiary)"),
+  decl("--sui-bg-hover", "rgba(127, 127, 127, 0.08)"),
+  decl("--sui-border-subtle", "var(--sui-border)"),
+  decl("--sui-border-strong", "var(--sui-border-bright)"),
+  decl("--sui-color-accent", "var(--sui-accent)"),
+  decl("--sui-color-on-accent", "var(--sui-on-accent)"),
+  decl("--sui-info", "var(--sui-series-1)"),
+  decl("--status-info", "var(--sui-info)"),
+  decl("--sui-trend-up", "var(--sui-success)"),
+  decl("--sui-trend-down", "var(--sui-danger)"),
+  decl("--sui-trend-flat", "var(--sui-text-muted)"),
+  decl("--sui-cashflow-marker", "var(--sui-warning)"),
+  decl("--sui-scrub-chart-window-stroke", "var(--sui-accent)"),
+  // How far a line or a card that stands back still shows: at the dark pages'
+  // strengths, an edge line's label had a contrast of 1.9 and a closed card's 2.8.
+  decl("--sui-chart-edge-share", "90%"),
+  decl("--sui-wpc-closed-opacity", "0.8"),
+];
+
 const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
   const p = paletteOf(spec);
   const r = p.roles;
@@ -336,6 +363,15 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
       note: "ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger.",
       decls: map(([n, v]) => decl(n, v), Object.entries(PNL[spec.mode])),
     },
+    ...(spec.mode === "light"
+      ? [
+          {
+            title: "Text and lines that components draw pale on a dark page",
+            note: "Light only: a dark theme keeps each component's own fallback.",
+            decls: LIGHT_INK,
+          },
+        ]
+      : []),
     {
       title: "Colorblind modifier hooks",
       note: "Okabe-Ito sources, not harmonized; tone fitted like the custom colours.",

@@ -70,7 +70,7 @@ const looksIn = (tone: CashflowLineTone, primary: string): LineStroke => {
       };
     case "edge":
       return {
-        stroke: `color-mix(in srgb, ${primary} 45%, transparent)`,
+        stroke: `color-mix(in srgb, ${primary} var(--sui-chart-edge-share, 45%), transparent)`,
         "stroke-width": "1",
       };
     case "floor":

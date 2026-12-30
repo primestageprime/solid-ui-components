@@ -58,6 +58,19 @@ const PAIRS: Pair[] = [
   { fg: "--status-missing", bg: "--sui-bg-secondary", min: 4.5, role: "status missing text" },
   { fg: "--sui-chart-tick-color", bg: "--sui-bg-secondary", min: 4.5, role: "chart ticks" },
   { fg: "--sui-border", bg: "--sui-bg-primary", min: 1.3, role: "hairline visible" },
+  // Declared by the light themes only; a dark theme skips these pairs.
+  ...["--sui-bg-primary", "--sui-bg-secondary", "--sui-bg-elevated", "--sui-bg-inset"].flatMap((bg) => [
+    { fg: "--sui-text", bg, min: 4.5, role: "component text" },
+    { fg: "--sui-text-quiet", bg, min: 4.5, role: "quiet component text" },
+    { fg: "--sui-chart-title-color", bg, min: 4.5, role: "chart title" },
+    { fg: "--sui-border-strong", bg, min: 3.0, role: "component line" },
+    { fg: "--sui-info", bg, min: 3.0, role: "info mark" },
+    { fg: "--sui-cashflow-marker", bg, min: 3.0, role: "cash flow marker" },
+    { fg: "--sui-trend-up", bg, min: 3.0, role: "rising trend line" },
+    { fg: "--sui-trend-down", bg, min: 3.0, role: "falling trend line" },
+    { fg: "--sui-trend-flat", bg, min: 3.0, role: "flat trend line" },
+  ]),
+  { fg: "--sui-color-on-accent", bg: "--sui-color-accent", min: 4.5, role: "count badge" },
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({
     fg: `--sui-series-${i}`,
     bg: "--sui-bg-elevated",

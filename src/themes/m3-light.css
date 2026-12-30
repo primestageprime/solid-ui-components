@@ -260,6 +260,28 @@ html {
   --sui-category-5: var(--sui-series-4);
   --sui-category-6: var(--sui-text-muted);
 
+  /* ---- Text and lines that components draw pale on a dark page ---- */
+  /* Light only: a dark theme keeps each component's own fallback. */
+  --sui-text: var(--sui-text-primary);
+  --sui-text-quiet: var(--sui-text-muted);
+  --sui-chart-title-color: var(--sui-text-primary);
+  --sui-bg: var(--sui-bg-primary);
+  --sui-bg-inset: var(--sui-bg-tertiary);
+  --sui-bg-hover: rgba(127, 127, 127, 0.08);
+  --sui-border-subtle: var(--sui-border);
+  --sui-border-strong: var(--sui-border-bright);
+  --sui-color-accent: var(--sui-accent);
+  --sui-color-on-accent: var(--sui-on-accent);
+  --sui-info: var(--sui-series-1);
+  --status-info: var(--sui-info);
+  --sui-trend-up: var(--sui-success);
+  --sui-trend-down: var(--sui-danger);
+  --sui-trend-flat: var(--sui-text-muted);
+  --sui-cashflow-marker: var(--sui-warning);
+  --sui-scrub-chart-window-stroke: var(--sui-accent);
+  --sui-chart-edge-share: 90%;
+  --sui-wpc-closed-opacity: 0.8;
+
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */
   --sui-cb-danger: #9d4400;

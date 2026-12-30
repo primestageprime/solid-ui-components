@@ -27,7 +27,7 @@ describe("lineStrokeOf", () => {
       stroke: "teal",
     });
     expect(lineStrokeOf("edge", FALLBACK, "teal").stroke).toBe(
-      "color-mix(in srgb, teal 45%, transparent)",
+      "color-mix(in srgb, teal var(--sui-chart-edge-share, 45%), transparent)",
     );
     expect(lineStrokeOf(undefined, FALLBACK, "teal").stroke).toBe("teal");
   });

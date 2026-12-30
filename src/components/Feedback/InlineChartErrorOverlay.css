@@ -7,7 +7,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 20, 30, 0.85);
+  background: var(--sui-bg, rgba(0, 20, 30, 0.85));
   border-radius: calc(8px * var(--sui-corner-scale, 1));
 }
 
