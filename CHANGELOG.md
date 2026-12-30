@@ -5,6 +5,7 @@
 ### Fixed
 
 - `LabeledDivider` and `DateDivider`: a short label such as "or" stays on one line in a narrow, centered column. A long label still wraps, with 16px of line at each side
+- `ConnectionBar` no longer covers a `ModeLine`: under a full-window shell (`PageShell`, `AppShell fixed`) with a mode line it sits directly above the line. No prop, and nothing shifts.
 
 ### Added
 

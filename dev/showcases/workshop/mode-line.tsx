@@ -3,6 +3,9 @@
  * post a short message, one too long for a phone, and three in a row (the
  * newest wins). Nothing else on the page may move or be covered.
  *
+ * The second group drops the connection: the ConnectionBar sits above the line,
+ * which stays readable and still takes messages.
+ *
  * The page takes the whole window, as an app does. Browser Back returns to the
  * gallery. Sample data only.
  */
@@ -10,6 +13,8 @@ import { type Component, createEffect, createSignal, For } from "solid-js";
 import {
   AppTopBar,
   CompactCard,
+  ConnectionBar,
+  type ConnectionNotice,
   createModeLineMessages,
   EllipsisLabel,
   getPersistedTheme,
@@ -51,8 +56,26 @@ const SAMPLE = {
   ],
 } as const;
 
+type Connection = "up" | "warn" | "error";
+
+const noticeOf = (
+  connection: Connection,
+  retry: () => void,
+): ConnectionNotice | null =>
+  connection === "up"
+    ? null
+    : connection === "warn"
+      ? { tone: "warn", message: "Reconnecting to the server…" }
+      : {
+          tone: "error",
+          message: "Can't reach the server.",
+          detail: "Changes are not saved until it answers.",
+          onRetry: retry,
+        };
+
 const ModeLineBench: Component = () => {
   const line = createModeLineMessages();
+  const [connection, setConnection] = createSignal<Connection>("up");
   const [theme, setTheme] = createSignal(getPersistedTheme());
   createEffect(() => {
     void loadTheme(theme());
@@ -95,6 +118,19 @@ const ModeLineBench: Component = () => {
           </WrapRow>
         ),
       }}
+      alerts={
+        <WrapRow>
+          <SmallOutlinedButton onClick={() => setConnection("warn")}>
+            Reconnecting
+          </SmallOutlinedButton>
+          <SmallOutlinedButton onClick={() => setConnection("error")}>
+            Disconnected
+          </SmallOutlinedButton>
+          <SmallOutlinedButton onClick={() => setConnection("up")}>
+            Connected
+          </SmallOutlinedButton>
+        </WrapRow>
+      }
       foot={<ModeLine status={SAMPLE.status} message={line.message()} />}
     >
       <ScrollFillColumn>
@@ -113,6 +149,7 @@ const ModeLineBench: Component = () => {
           </For>
         </NarrowStack>
       </ScrollFillColumn>
+      <ConnectionBar notice={noticeOf(connection(), () => setConnection("up"))} />
     </PageShell>
   );
 };

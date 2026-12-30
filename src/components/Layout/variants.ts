@@ -1958,10 +1958,15 @@ export const PageStatusDetailBox: Component<BoxDataProps> = createBox({
   },
 });
 
-// ── ConnectionBar: pinned to the bottom of the window, over everything ─────
+// ── ConnectionBar: pinned to the foot of the window, over everything ───────
 // Above a toast's "Dismiss all" button (10000). It takes no room while empty.
+// `--sui-window-foot` is the room a `ModeLine` takes there; the layer sits on it.
 export const WindowFootBox: Component<BoxDataProps> = createBox({
-  style: { position: "fixed", inset: "auto 0 0 0", "z-index": "10001" },
+  style: {
+    position: "fixed",
+    inset: "auto 0 var(--sui-window-foot, 0px) 0",
+    "z-index": "10001",
+  },
 });
 /** The line inside a bar at the window's foot, clear of a phone's home
  *  indicator and of its rounded sides. */
@@ -1972,7 +1977,7 @@ export const WindowFootRow: Component<RowDataProps> = createRow({
   wrap: true,
   style: {
     padding:
-      "8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))",
+      "8px max(16px, env(safe-area-inset-right)) max(8px, calc(env(safe-area-inset-bottom, 0px) - var(--sui-window-foot, 0px))) max(16px, env(safe-area-inset-left))",
   },
 });
 

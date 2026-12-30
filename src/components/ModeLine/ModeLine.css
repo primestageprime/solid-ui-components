@@ -3,11 +3,21 @@
    One height, always. `min-height` keeps a full page from squeezing it.
    Only opacity and transform move, so a message never causes layout.
    ============================================ */
+:root {
+  --sui-mode-line-height: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+/* The room at the window's foot that is taken. A layer pinned there
+   (`ConnectionBar`, portaled to the body) sits above it, so a full-window
+   shell's mode line stays readable. */
+:root:has(.app-shell--fixed > .sui-mode-line) {
+  --sui-window-foot: var(--sui-mode-line-height);
+}
+
 .sui-mode-line {
-  --mode-line-height: calc(28px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
-  height: var(--mode-line-height);
-  min-height: var(--mode-line-height);
+  height: var(--sui-mode-line-height);
+  min-height: var(--sui-mode-line-height);
   padding: 0 max(12px, env(safe-area-inset-right, 0px))
     env(safe-area-inset-bottom, 0px) max(12px, env(safe-area-inset-left, 0px));
   border-top: 1px solid var(--sui-border);
