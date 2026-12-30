@@ -30,7 +30,18 @@ import {
   type LaneTimingConfig,
 } from "../../internal/animation/trajectories";
 import { ANIMATED_SWIMLANE_DEFAULTS, type RenderNodeContext } from "./defaults";
-import { groupIntoLanes, visibleChildRowCount } from "./lanes";
+import {
+  deepestColumn,
+  downCardWidth,
+  groupIntoLanes,
+  visibleChildRowCount,
+} from "./lanes";
+import {
+  PHONE_MEDIA_QUERY,
+  timeDirection,
+  type TimeDirection,
+} from "../../internal/layout/timeDirection";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { SwimlaneAnimatedLane } from "./SwimlaneAnimatedLane";
 import "./AnimatedSwimlaneChart.css";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -59,6 +70,10 @@ export type AnimatedSwimlaneChartProps = {
   renderNode?: (node: StatusFlowNode, ctx: RenderNodeContext) => JSX.Element;
   renderPopover?: ((node: StatusFlowNode) => JSX.Element | null) | null;
   onNodeClick?: (id: string) => void;
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise. Down is the same layout with the axes swapped: DONE on top,
+   *  lanes as columns. */
+  direction?: TimeDirection;
 };
 
 export type AnimatedSwimlaneChartOverrides =
@@ -78,7 +93,8 @@ export type AnimatedSwimlaneChartOverrides =
   | "timing"
   | "routingStyle"
   | "renderNode"
-  | "renderPopover";
+  | "renderPopover"
+  | "direction";
 
 export type AnimatedSwimlaneChartDataProps = Omit<
   AnimatedSwimlaneChartProps,
@@ -121,33 +137,56 @@ export const AnimatedSwimlaneChartBase: Component<
     ...props.timing,
   }));
 
+  const isPhone = useMediaQuery(PHONE_MEDIA_QUERY);
+  const down = () => timeDirection(isPhone(), props.direction) === "down";
+
+  // The layout is computed along (time) x across (lanes). Running down, a
+  // card's on-screen height is its extent along time and its width the extent
+  // across, so the two trade places here and the render swaps the axes back.
+  const alongCard = () => (down() ? props.nodeSize[1] : props.nodeSize[0]);
+  const acrossCard = () =>
+    down()
+      ? downCardWidth(
+          boxWidth(),
+          props.nodeSize[0],
+          props.lanePadding,
+          props.parentGap,
+        )
+      : props.nodeSize[1];
+
   const layoutConfig = createMemo<LaneLayoutConfig>(() => ({
     ...DEFAULT_LANE_LAYOUT_CONFIG,
-    cardWidth: props.nodeSize[0],
+    cardWidth: alongCard(),
     cardGap: props.columnGap,
     lozengeWidth: props.lozengeWidth,
     lozengeGap: props.lozengeGap,
   }));
 
   let containerRef: HTMLDivElement | undefined;
-  const [stageWidth, setStageWidth] = createSignal(800);
+  const [boxWidth, setBoxWidth] = createSignal(800);
   onMount(() => {
     if (!containerRef) return;
-    // Writing setStageWidth synchronously inside the observer dispatch mutates
-    // the observed subtree's layout DURING dispatch (stageWidth → maxDepth →
+    // Writing setBoxWidth synchronously inside the observer dispatch mutates
+    // the observed subtree's layout DURING dispatch (boxWidth → maxDepth →
     // lane rows) and re-fires the observer in the same frame. This component
     // grew that coalescing privately; it now uses the shared primitive (see
     // internal/dom/observeSize).
     onCleanup(
       observeSize(containerRef, (size) => {
-        if (size.width > 0) setStageWidth(Math.max(400, size.width));
+        if (size.width > 0) setBoxWidth(size.width);
       }),
     );
   });
 
+  // Running right, the time axis is the box's width.
+  const rightWidth = () => Math.max(400, boxWidth());
+
   const maxDepth = createMemo<number>(() => {
     if (typeof props.maxDepth === "number") return props.maxDepth;
-    return maxDepthForWidth(stageWidth(), layoutConfig());
+    // Downward there is no width to fit: show the columns the data has, up to
+    // one each side of DOING (deeper cards collapse into the lozenges).
+    if (down()) return Math.min(1, deepestColumn(props.nodes));
+    return maxDepthForWidth(rightWidth(), layoutConfig());
   });
 
   // pickVisibleCols isn't currently consumed (renderer reads maxDepth
@@ -156,14 +195,27 @@ export const AnimatedSwimlaneChartBase: Component<
   // window when maxDepth = "responsive". Override: if props.breakpoints
   // is set and props.maxDepth is "responsive", use pickVisibleCols.
   const responsiveDepthFromBreakpoints = createMemo<number | null>(() => {
-    if (props.maxDepth !== "responsive") return null;
+    if (props.maxDepth !== "responsive" || down()) return null;
     if (props.breakpoints === ANIMATED_SWIMLANE_DEFAULTS.breakpoints)
       return null;
-    const cols = pickVisibleCols(stageWidth(), props.breakpoints);
+    const cols = pickVisibleCols(rightWidth(), props.breakpoints);
     return Math.max(0, Math.floor((cols - 1) / 2));
   });
   const effectiveMaxDepth = () =>
     responsiveDepthFromBreakpoints() ?? maxDepth();
+
+  // Length of the time axis. Rightward it is the box's width; downward the
+  // page scrolls, so it is whatever the visible columns need.
+  const stageWidth = createMemo<number>(() => {
+    if (!down()) return rightWidth();
+    const c = layoutConfig();
+    const reach =
+      effectiveMaxDepth() * (c.cardWidth + c.cardGap) +
+      c.cardWidth / 2 +
+      c.lozengeGap +
+      c.lozengeWidth;
+    return 2 * (reach + c.padding);
+  });
 
   const lanes = createMemo(() => groupIntoLanes(props.nodes));
 
@@ -179,8 +231,8 @@ export const AnimatedSwimlaneChartBase: Component<
 
   const laneHeightForRows = (rows: number, hasParent: boolean) => {
     const childRowH =
-      rows > 0 ? rows * props.nodeSize[1] + (rows - 1) * props.rowGap : 0;
-    const parentRowH = hasParent ? props.nodeSize[1] + props.parentGap : 0;
+      rows > 0 ? rows * acrossCard() + (rows - 1) * props.rowGap : 0;
+    const parentRowH = hasParent ? acrossCard() + props.parentGap : 0;
     return props.lanePadding * 2 + parentRowH + childRowH;
   };
 
@@ -405,13 +457,18 @@ export const AnimatedSwimlaneChartBase: Component<
     <div
       ref={containerRef}
       class="sui-animated-swimlane-chart"
+      data-direction={down() ? "down" : "right"}
     >
       <svg
-        width={stageWidth()}
-        height={lanesWithY().totalH}
+        width={down() ? lanesWithY().totalH : stageWidth()}
+        height={down() ? stageWidth() : lanesWithY().totalH}
         role="img"
         aria-label="Swimlane chart"
-        viewBox={`0 0 ${stageWidth()} ${lanesWithY().totalH}`}
+        viewBox={
+          down()
+            ? `0 0 ${lanesWithY().totalH} ${stageWidth()}`
+            : `0 0 ${stageWidth()} ${lanesWithY().totalH}`
+        }
         class="sui-animated-swimlane-chart__svg"
       >
         {/* Index, not For: lanesWithY rebuilds its items array on every
@@ -430,7 +487,8 @@ export const AnimatedSwimlaneChartBase: Component<
               stageWidth={stageWidth()}
               maxDepth={effectiveMaxDepth()}
               layoutConfig={layoutConfig()}
-              cardHeight={props.nodeSize[1]}
+              cardHeight={acrossCard()}
+              down={down()}
               rowGap={props.rowGap}
               parentGap={props.parentGap}
               lanePadding={props.lanePadding}

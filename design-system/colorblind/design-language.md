@@ -13,6 +13,7 @@ A shorthand vocabulary for drafting page mockups in the Sandbox. Each entry maps
 - [quickfilter](#quickfilter)
 - [detail area](#detail-area)
 - [proportional stack](#proportional-stack)
+- [time direction](#time-direction)
 
 ---
 
@@ -257,3 +258,18 @@ The flex math: `flex: <weight> 1 0`. Basis 0 means weights determine share regar
 ```
 
 **Use for:** any container whose children need to share a fixed space (a detail area, a dashboard column, a multi-pane layout) without one section pushing the page or starving another.
+
+---
+
+## time direction
+
+**Layout law: on a phone, time flows top to bottom unless left to right is asked for.** It binds every view that draws time along an axis (timeline, swimlanes, schedule, time chart).
+
+| name | rule |
+| --- | --- |
+| direction | `direction(width, asked) = asked ?? (phone width ? down : right)`. Phone width is 640px and under. |
+| transpose | `layout(down)` is `layout(right)` with the axes swapped: lanes become columns. Nothing else changes. |
+| order | On a drawn axis, earlier is higher. A list of cards is not an axis; its view sets the order. |
+| override | Only an explicit ask turns it off: `createSwimlaneChart({ direction: "right" })`. |
+
+A component takes its direction from `timeDirection` in `src/internal/layout/timeDirection.ts`. `SwimlaneChart` follows it; other time views do not yet.

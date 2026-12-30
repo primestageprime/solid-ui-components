@@ -7,6 +7,12 @@
   width: 100%;
 }
 
+/* Running down, lanes are columns: extra lanes scroll inside the chart, never
+   the page. */
+.sui-animated-swimlane-chart[data-direction="down"] {
+  overflow-x: auto;
+}
+
 /* overflow: visible so leave-slurp animations can travel outside the stage. */
 .sui-animated-swimlane-chart__svg {
   display: block;
