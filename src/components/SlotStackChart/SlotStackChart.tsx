@@ -231,7 +231,9 @@ const MeasuredHost = createBox({
 });
 
 export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
-  const direction = useTimeDirection(() => props.direction ?? (props.lockedTime ? "right" : undefined));
+  // A locked stack shares one time axis, so it turns as one.
+  const direction = useTimeDirection(() => props.lockedTime?.plotLock.asked() ?? props.direction);
+  if (props.direction !== undefined) props.lockedTime?.plotLock.askDirection(props.direction);
   const [box, setBox] = createSignal<{ width: number; height: number }>(
     SLOT_STACK_FALLBACK_SIZE,
   );
@@ -267,6 +269,7 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
     () => ({ left: chrome().margin.left, right: chrome().margin.right }),
     box,
     () => frame,
+    () => direction() === "down",
   );
   const margin = createMemo(() => ({ ...chrome().margin, ...insets() }));
   const calendar = createMemo((): PeriodCalendar | undefined => {

@@ -321,10 +321,9 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		STACKED_TIMELINE_FALLBACK_SIZE,
 	);
 	let frame: HTMLDivElement | undefined;
-	// A locked stack shares one horizontal axis, so it keeps it unless asked.
-	const direction = useTimeDirection(
-		() => props.direction ?? (props.plotLock ? "right" : undefined),
-	);
+	// A locked stack shares one time axis, so it turns as one.
+	const direction = useTimeDirection(() => props.plotLock?.asked() ?? props.direction);
+	if (props.direction !== undefined) props.plotLock?.askDirection(props.direction);
 
 	const take = (width: number, height: number): void => {
 		if (width <= 0 || height <= 0) return;
@@ -359,6 +358,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		() => ({ left: layout().margin.left, right: layout().margin.right }),
 		box,
 		() => frame,
+		() => direction() === "down",
 	);
 	const margin = createMemo(() => ({ ...layout().margin, ...insets() }));
 	const domain = createMemo((): [Date, Date] =>

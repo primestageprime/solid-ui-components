@@ -31,6 +31,7 @@
 // A chart with no lock draws exactly as it did — every member prop is optional.
 // ============================================
 import { createSignal, type Accessor } from "solid-js";
+import { filter, map } from "../../fn";
 import { MAX_RIGHT_GUTTER_SHARE } from "./labelPlacement";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 
@@ -132,6 +133,15 @@ export const lockedInsets = (
   reports: readonly PlotLockReport[],
 ): readonly PlotInsets[] => {
   if (reports.length === 0) return [];
+  // Boxes that share no stretch along time (charts on a downward stack stand one
+  // under another) cannot line up on the page: they share the widest insets.
+  if (!overlapAlongTime(reports)) {
+    const widest = {
+      left: Math.max(...map((r: PlotLockReport) => r.natural.left, reports)),
+      right: Math.max(...map((r: PlotLockReport) => r.natural.right, reports)),
+    };
+    return map(() => widest, reports);
+  }
   let left = Number.NEGATIVE_INFINITY;
   let right = Number.POSITIVE_INFINITY;
   for (const report of reports) {
@@ -148,6 +158,17 @@ export const lockedInsets = (
       right: report.origin + report.width - right,
     });
   return out;
+};
+
+/** Whether every member's box has a stretch along time in common. A box that
+ *  is not measured (width 0) says nothing. */
+const overlapAlongTime = (reports: readonly PlotLockReport[]): boolean => {
+  const sized = filter((r: PlotLockReport) => r.width > 0, reports);
+  return (
+    sized.length === 0 ||
+    Math.max(...map((r: PlotLockReport) => r.origin, sized)) <
+      Math.min(...map((r: PlotLockReport) => r.origin + r.width, sized))
+  );
 };
 
 /** The whole days a domain of UTC-midnight ends spans, both ends included. */

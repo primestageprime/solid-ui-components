@@ -183,3 +183,16 @@ describe("a member that stands apart", () => {
     });
   });
 });
+
+describe("lockedInsets on boxes that share no stretch along time", () => {
+  it("gives every member the widest inset at each end", () => {
+    const out = lockedInsets([
+      { natural: { left: 56, right: 8 }, origin: 100, width: 480 },
+      { natural: { left: 40, right: 30 }, origin: 700, width: 480 },
+    ]);
+    expect(out).toEqual([
+      { left: 56, right: 30 },
+      { left: 56, right: 30 },
+    ]);
+  });
+});
