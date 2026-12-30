@@ -3718,6 +3718,159 @@ a.status-badge--link:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* biome-ignore-all lint/complexity/noImportantStyles: BaseTable states column widths and alignment inline, and a card has to undo them. */
+/* ============================================
+   Card form: a phone held upright
+   A table of three columns or more draws one card per row. The title is top
+   left on one line, actions are far right on that line, and the other fields
+   wrap below with their labels. Sideways, or wider, it stays a table.
+   `!important` answers the column widths BaseTable sets inline.
+   ============================================ */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hud-table--cards,
+  .hud-table--cards .hud-table__scroll {
+    min-width: 0;
+  }
+
+  .hud-table--cards .hud-table__table,
+  .hud-table--cards .hud-table__head,
+  .hud-table--cards .hud-table__body {
+    display: block;
+    width: 100%;
+  }
+
+  /* The header row keeps only what can be used: sort buttons, the select-all
+     box and the header action. */
+  .hud-table--cards .hud-table__head .hud-table__row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .hud-table--cards .hud-table__header-cell {
+    display: none;
+  }
+
+  .hud-table--cards .hud-table__header-cell--sortable,
+  .hud-table--cards .hud-table__header-cell--checkbox,
+  .hud-table--cards .hud-table__header-cell:has(.hud-table__header-action) {
+    display: block;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .hud-table--cards .hud-table__header-cell:has(.hud-table__header-action) {
+    margin-inline-start: auto;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 4px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--sui-table-rule, rgba(var(--sui-accent-rgb), 0.25));
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__row:last-child {
+    border-bottom: none;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell {
+    display: block;
+    order: 4;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0;
+    border: none;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .hud-table--cards .hud-table__cell[data-label]::before {
+    content: attr(data-label);
+    margin-inline-end: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sui-text-secondary);
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell--checkbox {
+    order: 0;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell[data-card="title"] {
+    order: 1;
+    flex: 1 1 0;
+    /* The title is the card's heading, not the row index a first column is. */
+    color: var(--sui-text-primary);
+    font-family: var(--sui-font-family);
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap !important;
+  }
+
+  /* A link or button title is a box of its own, so it truncates itself. */
+  .hud-table--cards .hud-table__cell[data-card="title"] :is(a, button),
+  .hud-table--cards .hud-table__cell[data-card="title"] :is(a, button) > span {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  /* A label with nothing beside it reads as a value ("Done"), so it goes. */
+  .hud-table--cards .hud-table__body .hud-table__cell[data-card="field"]:empty {
+    display: none;
+  }
+
+  .hud-table--cards .hud-table__cell[data-card="title"]::before,
+  .hud-table--cards .hud-table__cell[data-card="actions"]::before {
+    content: none;
+  }
+
+  /* The actions slot is held whether or not it has a button in it. */
+  .hud-table--cards .hud-table__body .hud-table__cell[data-card="actions"] {
+    order: 2;
+    flex: 0 0 auto;
+    min-width: 4rem !important;
+    margin-inline-start: auto;
+    text-align: right !important;
+  }
+
+  .hud-table--cards .hud-table__actions-content {
+    opacity: 1;
+  }
+
+  /* Ends the first line, so the fields start on the next one. */
+  .hud-table--cards .hud-table__body .hud-table__row::after {
+    content: "";
+    order: 3;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell--span {
+    order: 5;
+    flex-basis: 100%;
+  }
+
+  .hud-table--cards .hud-table__contained {
+    contain: none;
+    white-space: normal;
+  }
+
+  .hud-table--cards .hud-table__cell[data-card="title"] .hud-table__contained {
+    white-space: nowrap;
+  }
+}
 /* A place that takes a drop (hooks/createDragTransfer.ts). While something is
    in the air, a place that refuses it fades, and the place under the pointer
    gets a line around it. The line is an outline, so nothing changes size. */
@@ -3986,7 +4139,7 @@ a.status-badge--link:hover {
 }
 
 .sui-swimlane__boundary-badge-text {
-  fill: var(--sui-text, #e6ecf5);
+  fill: var(--sui-swimlane-text, var(--sui-text, #e6ecf5));
   font-size: 11px;
   font-weight: 600;
   font-family:
@@ -5144,6 +5297,49 @@ a.status-badge--link:hover {
     min-height: 0;
   }
 }
+/* ============================================
+   ButtonGroup Component — Structural
+   ============================================ */
+.sui-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.sui-btn-group--vertical {
+  flex-direction: column;
+}
+
+.sui-btn-group--gap-none {
+  gap: 0;
+}
+.sui-btn-group--gap-sm {
+  gap: 4px;
+}
+.sui-btn-group--gap-md {
+  gap: 8px;
+}
+.sui-btn-group--gap-lg {
+  gap: 12px;
+}
+
+.sui-btn-group--bordered {
+  padding: 8px;
+}
+
+/* Connected buttons (gap-none) */
+.sui-btn-group--gap-none > button:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+.sui-btn-group--gap-none > button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sui-btn-group--gap-none > button:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
 .digit-roller {
   display: inline-flex;
   align-items: baseline;
@@ -5194,49 +5390,6 @@ a.status-badge--link:hover {
   font-size: 10px;
   font-weight: 600;
   line-height: 1;
-}
-/* ============================================
-   ButtonGroup Component — Structural
-   ============================================ */
-.sui-btn-group {
-  display: flex;
-  gap: 8px;
-}
-
-.sui-btn-group--vertical {
-  flex-direction: column;
-}
-
-.sui-btn-group--gap-none {
-  gap: 0;
-}
-.sui-btn-group--gap-sm {
-  gap: 4px;
-}
-.sui-btn-group--gap-md {
-  gap: 8px;
-}
-.sui-btn-group--gap-lg {
-  gap: 12px;
-}
-
-.sui-btn-group--bordered {
-  padding: 8px;
-}
-
-/* Connected buttons (gap-none) */
-.sui-btn-group--gap-none > button:not(:first-child):not(:last-child) {
-  border-radius: 0;
-}
-
-.sui-btn-group--gap-none > button:first-child {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.sui-btn-group--gap-none > button:last-child {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
 }
 /* RegionGrid: three named regions, arranged by the grid's own width (see RegionGrid.tsx). */
 .sui-region-grid {
@@ -9075,6 +9228,35 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-status-card__meta-right {
   white-space: nowrap;
 }
+/* ============================================
+   ClampedText — Atomic Primitive (Depth 1). Body text that is `min` lines
+   tall when short, grows with its content up to `max` lines, then scrolls
+   inside. The counts arrive as --sui-clamped-min / --sui-clamped-max and are
+   multiplied by `1lh` (one line of the block's own line-height), so the box is
+   exactly N lines at any type size. The em-based declarations are the fallback for a
+   browser without the `lh` unit (the @supports block below upgrades them):
+   same 1.5 line height, so it still clamps, just against the em box.
+   Type matches Text's `body` variant (0.875rem, secondary colour).
+   ============================================ */
+
+.sui-clamped-text {
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sui-text-secondary);
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  min-height: calc(var(--sui-clamped-min, 1) * 1.5em);
+  max-height: calc(var(--sui-clamped-max, 6) * 1.5em);
+}
+
+@supports (min-height: 1lh) {
+  .sui-clamped-text {
+    min-height: calc(var(--sui-clamped-min, 1) * 1lh);
+    max-height: calc(var(--sui-clamped-max, 6) * 1lh);
+  }
+}
 /* Placeholder — appearance + sizing only (no flex/grid geometry; centering
    comes from the composed CenteredStack, per layout purity). */
 .sui-placeholder {
@@ -9110,35 +9292,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-placeholder--lg {
   min-height: 200px;
-}
-/* ============================================
-   ClampedText — Atomic Primitive (Depth 1). Body text that is `min` lines
-   tall when short, grows with its content up to `max` lines, then scrolls
-   inside. The counts arrive as --sui-clamped-min / --sui-clamped-max and are
-   multiplied by `1lh` (one line of the block's own line-height), so the box is
-   exactly N lines at any type size. The em-based declarations are the fallback for a
-   browser without the `lh` unit (the @supports block below upgrades them):
-   same 1.5 line height, so it still clamps, just against the em box.
-   Type matches Text's `body` variant (0.875rem, secondary colour).
-   ============================================ */
-
-.sui-clamped-text {
-  box-sizing: border-box;
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--sui-text-secondary);
-  overflow-wrap: anywhere;
-  overflow-y: auto;
-  min-height: calc(var(--sui-clamped-min, 1) * 1.5em);
-  max-height: calc(var(--sui-clamped-max, 6) * 1.5em);
-}
-
-@supports (min-height: 1lh) {
-  .sui-clamped-text {
-    min-height: calc(var(--sui-clamped-min, 1) * 1lh);
-    max-height: calc(var(--sui-clamped-max, 6) * 1lh);
-  }
 }
 /* A mark keeps its size beside a long name in a row. */
 .sui-category-mark {
@@ -10261,21 +10414,24 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   color: var(--sui-bg-deep, #030810);
   font-weight: 600;
 }
-/* src/components/AnimatedSwimlaneChart/SwimlaneAnimatedLane.css */
+/* src/components/AnimatedSwimlaneChart/SwimlaneAnimatedLane.css
+   The colours here are for a dark page. A light theme sets the
+   `--sui-swimlane-*` tokens (src/themes/m3/generate.ts); a dark theme sets
+   none and takes the fallback at each use. */
 .sui-asc__lane-bg {
-  fill: rgba(255, 255, 255, 0.02);
-  stroke: rgba(255, 255, 255, 0.1);
+  fill: var(--sui-swimlane-fill, rgba(255, 255, 255, 0.02));
+  stroke: var(--sui-swimlane-line, rgba(255, 255, 255, 0.1));
   stroke-width: 1;
 }
 
 .sui-asc__lozenge {
-  fill: rgba(255, 255, 255, 0.04);
-  stroke: rgba(255, 255, 255, 0.4);
+  fill: var(--sui-swimlane-fill, rgba(255, 255, 255, 0.04));
+  stroke: var(--sui-swimlane-line, rgba(255, 255, 255, 0.4));
   stroke-width: 1;
 }
 
 .sui-asc__lozenge-count {
-  fill: rgba(255, 255, 255, 0.55);
+  fill: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
   font-size: 9px;
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
@@ -10289,7 +10445,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke: var(--sui-success, #4ade80);
 }
 .sui-asc__morph[data-status="TODO"] {
-  stroke: rgba(255, 255, 255, 0.45);
+  stroke: var(--sui-swimlane-line, rgba(255, 255, 255, 0.45));
 }
 
 .sui-asc__card {
@@ -10309,10 +10465,10 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   border-color: var(--sui-success, #4ade80);
 }
 .sui-asc__card[data-status="TODO"] {
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: var(--sui-swimlane-line, rgba(255, 255, 255, 0.45));
 }
 .sui-asc__card[data-parent] {
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--sui-swimlane-raised, rgba(0, 0, 0, 0.35));
 }
 /* Top line: claimedBy pinned left, status pinned right. */
 .sui-asc__card-header {
@@ -10325,7 +10481,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 .sui-asc__card-claimed {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -10340,7 +10496,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
      flex-grow this, or the box gets tall enough to fit every line and the
      clamp never triggers. The footer's margin-top:auto fills the gap. */
   font-size: 12px;
-  color: var(--sui-text, #e6ecf5);
+  color: var(--sui-swimlane-text, var(--sui-text, #e6ecf5));
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -10354,7 +10510,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-asc__card-subtitle {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
   margin-top: 2px;
 }
 /* Bottom line: estimate pinned left, actual pinned right. */
@@ -10368,7 +10524,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 .sui-asc__card-estimate {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
 }
 .sui-asc__card-actual {
   color: var(--sui-accent, #00d4ff);
@@ -10379,12 +10535,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   pointer-events: none;
 }
 .sui-asc__popover {
-  background: rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--sui-swimlane-raised, rgba(0, 0, 0, 0.85));
+  border: 1px solid var(--sui-swimlane-line, rgba(255, 255, 255, 0.18));
   border-radius: calc(6px * var(--sui-corner-scale, 1));
   padding: 8px 10px;
   font-size: 12px;
-  color: var(--sui-text, #e6ecf5);
+  color: var(--sui-swimlane-text, var(--sui-text, #e6ecf5));
   /* Full text, readably: wrap long titles/descriptions instead of one wide line. */
   max-width: 320px;
   white-space: normal;
@@ -10402,7 +10558,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-asc__popover-subtitle {
   margin-top: 4px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
 }
 /* ============================================
    AnimatedSwimlaneChart — root chrome. Lane internals live in
@@ -10411,6 +10567,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-animated-swimlane-chart {
   width: 100%;
+}
+
+/* Running down, lanes are columns: extra lanes scroll inside the chart, never
+   the page. */
+.sui-animated-swimlane-chart[data-direction="down"] {
+  overflow-x: auto;
 }
 
 /* overflow: visible so leave-slurp animations can travel outside the stage. */
@@ -10758,6 +10920,56 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-markdown [data-align="right"] {
   text-align: right;
+}
+
+/* A phone held upright: each row of a wide table is a card, its first cell the
+   title and the rest labelled beneath (the rule of Table/cards.css; post text
+   has nowhere else to be read, so the title wraps instead of truncating). */
+@media (max-width: 640px) and (orientation: portrait) {
+  .sui-markdown table.sui-markdown__cards,
+  .sui-markdown__cards tbody {
+    display: block;
+  }
+
+  .sui-markdown__cards thead {
+    display: none;
+  }
+
+  .sui-markdown__cards tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    row-gap: 4px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--sui-border);
+    border-radius: 4px;
+  }
+
+  .sui-markdown__cards td {
+    display: block;
+    padding: 0;
+    border: none;
+    overflow-wrap: anywhere;
+  }
+
+  .sui-markdown__cards td[data-align] {
+    text-align: left;
+  }
+
+  .sui-markdown__cards td[data-card="title"] {
+    flex-basis: 100%;
+    font-weight: 600;
+  }
+
+  .sui-markdown__cards td[data-label]::before {
+    content: attr(data-label);
+    margin-inline-end: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sui-text-secondary, inherit);
+  }
 }
 
 .sui-markdown pre {
@@ -18172,6 +18384,126 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   content: attr(data-waiting) / "";
   height: 0;
   visibility: hidden;
+}
+/* ============================================
+   WeekCalendar — Structural
+   ============================================ */
+.sui-week-calendar {
+  display: grid;
+  border: 1px solid var(--sui-border);
+  border-radius: calc(6px * var(--sui-corner-scale, 1));
+  overflow: hidden;
+  color: var(--sui-text-primary);
+}
+
+.sui-week-calendar__corner,
+.sui-week-calendar__day-header {
+  height: var(--sui-wc-header-h);
+  border-bottom: 1px solid var(--sui-border);
+  border-right: 1px solid var(--sui-border);
+  background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
+}
+
+.sui-week-calendar__day-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sui-text-muted);
+}
+
+.sui-week-calendar__gutter {
+  height: var(--sui-wc-cal-h);
+  position: relative;
+  border-right: 1px solid var(--sui-border);
+  /* Give the first hour mark room so it isn't clipped by the header
+     border (gutter marks use translateY(-50%) and would otherwise sit
+     half-above the gutter). */
+  padding-top: 0;
+}
+
+.sui-week-calendar__gutter-mark {
+  position: absolute;
+  right: 6px;
+  font-size: 10px;
+  color: var(--sui-text-muted);
+  /* Center label vertically on its hour line — the canonical calendar
+     placement. The label lives in the gutter; the block lives in the
+     next column, so the two never physically overlap. */
+  transform: translateY(-50%);
+}
+
+.sui-week-calendar__column {
+  height: var(--sui-wc-cal-h);
+  position: relative;
+  border-right: 1px solid var(--sui-border);
+  /* Match the gutter so blocks line up with the hour marks. */
+  padding-top: 0;
+}
+
+.sui-week-calendar__hour-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--sui-border);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.sui-week-calendar__block {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.sui-week-calendar__block--highlight {
+  box-shadow:
+    0 0 0 2px var(--sui-accent),
+    0 0 18px 2px rgba(var(--sui-accent-rgb), 0.45);
+  border-radius: calc(4px * var(--sui-corner-scale, 1));
+}
+
+.sui-week-calendar__half-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--sui-border);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.sui-week-calendar__column--shade {
+  background: rgba(var(--sui-accent-rgb), 0.03);
+}
+
+.sui-week-calendar__column--shade-strong {
+  background: rgba(var(--sui-accent-rgb), 0.13);
+}
+
+/* `hidden` would make the calendar its own scroll container, and the sticky
+   header would never stick to an outer one; `clip` only clips. */
+.sui-week-calendar--pinned-header {
+  overflow: clip;
+  isolation: isolate;
+}
+
+.sui-week-calendar--pinned-header .sui-week-calendar__corner,
+.sui-week-calendar--pinned-header .sui-week-calendar__day-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  /* The secondary ground is translucent in some themes: lay it on an opaque
+     one so scrolled blocks don't show through. */
+  background:
+    linear-gradient(
+      var(--sui-bg-secondary, transparent),
+      var(--sui-bg-secondary, transparent)
+    ),
+    var(--sui-bg-primary);
 }
 /* ============================================
    PopoverField — Structural
@@ -25887,87 +26219,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     transform: translateX(calc(100% + var(--sui-toast-viewport-padding)));
   }
 }
-/* ============================================
-   WeekCalendar — Structural
-   ============================================ */
-.sui-week-calendar {
-  display: grid;
-  border: 1px solid var(--sui-border);
-  border-radius: calc(6px * var(--sui-corner-scale, 1));
-  overflow: hidden;
-  color: var(--sui-text-primary);
-}
-
-.sui-week-calendar__corner,
-.sui-week-calendar__day-header {
-  height: var(--sui-wc-header-h);
-  border-bottom: 1px solid var(--sui-border);
-  border-right: 1px solid var(--sui-border);
-  background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
-}
-
-.sui-week-calendar__day-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sui-text-muted);
-}
-
-.sui-week-calendar__gutter {
-  height: var(--sui-wc-cal-h);
-  position: relative;
-  border-right: 1px solid var(--sui-border);
-  /* Give the first hour mark room so it isn't clipped by the header
-     border (gutter marks use translateY(-50%) and would otherwise sit
-     half-above the gutter). */
-  padding-top: 0;
-}
-
-.sui-week-calendar__gutter-mark {
-  position: absolute;
-  right: 6px;
-  font-size: 10px;
-  color: var(--sui-text-muted);
-  /* Center label vertically on its hour line — the canonical calendar
-     placement. The label lives in the gutter; the block lives in the
-     next column, so the two never physically overlap. */
-  transform: translateY(-50%);
-}
-
-.sui-week-calendar__column {
-  height: var(--sui-wc-cal-h);
-  position: relative;
-  border-right: 1px solid var(--sui-border);
-  /* Match the gutter so blocks line up with the hour marks. */
-  padding-top: 0;
-}
-
-.sui-week-calendar__hour-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  border-top: 1px solid var(--sui-border);
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.sui-week-calendar__block {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.sui-week-calendar__block--highlight {
-  box-shadow:
-    0 0 0 2px var(--sui-accent),
-    0 0 18px 2px rgba(var(--sui-accent-rgb), 0.45);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
-}
 /* ── CashflowChart ── */
 
 .rc-cashflow-container {
@@ -27021,6 +27272,14 @@ html {
   --sui-category-4: var(--sui-series-3);
   --sui-category-5: var(--sui-series-4);
   --sui-category-6: var(--sui-text-muted);
+
+  /* ---- Swimlane charts ---- */
+  /* SwimlaneChart, SwimlaneChartStatic, LinearFlowSwimlaneChart. Dark keeps the charts' own colours. */
+  --sui-swimlane-text: var(--sui-on-surface);
+  --sui-swimlane-text-soft: var(--sui-on-surface-variant);
+  --sui-swimlane-line: var(--sui-outline);
+  --sui-swimlane-fill: var(--sui-surface-container-low);
+  --sui-swimlane-raised: var(--sui-surface-container-high);
 
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */

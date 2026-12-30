@@ -249,7 +249,7 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
     return { x: p.x - width / 2, y: p.y - height / 2, width, height };
   };
 
-  const greyStroke = "rgba(255,255,255,0.45)";
+  const greyStroke = "var(--sui-swimlane-line, rgba(255, 255, 255, 0.45))";
   const accentStroke = "var(--sui-accent, #00d4ff)";
 
   // Per-lane unique marker id so multiple lanes on the page don't collide.

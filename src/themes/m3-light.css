@@ -280,6 +280,14 @@ html {
   --sui-category-5: var(--sui-series-4);
   --sui-category-6: var(--sui-text-muted);
 
+  /* ---- Swimlane charts ---- */
+  /* SwimlaneChart, SwimlaneChartStatic, LinearFlowSwimlaneChart. Dark keeps the charts' own colours. */
+  --sui-swimlane-text: var(--sui-on-surface);
+  --sui-swimlane-text-soft: var(--sui-on-surface-variant);
+  --sui-swimlane-line: var(--sui-outline);
+  --sui-swimlane-fill: var(--sui-surface-container-low);
+  --sui-swimlane-raised: var(--sui-surface-container-high);
+
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */
   --sui-cb-danger: #9d4400;
