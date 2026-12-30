@@ -339,7 +339,7 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
       <svg
         class="sui-pnl-chart__svg"
         style={{
-          "--sui-pnl-breadth": `${size().height}px`,
+          "--pnl-chart-breadth": `${size().height}px`,
         }}
         width={size().width}
         height={size().height}
