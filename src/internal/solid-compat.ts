@@ -387,9 +387,25 @@ export function pathSetter(set: (write: any) => void): PathWrite {
   };
 }
 
+let held = 0;
+
+/**
+ * Writes in `fn` wait for the next flush. For a write made while a component is
+ * being set up: applying it at once would run that component's `onMount`
+ * before its elements exist.
+ */
+export function quietly<T>(fn: () => T): T {
+  held += 1;
+  try {
+    return fn();
+  } finally {
+    held -= 1;
+  }
+}
+
 /** Apply pending writes now, where Solid allows it (not inside an effect). */
 export function settle(): void {
-  if (frame) return; // inside an effect the running flush applies them
+  if (frame || held > 0) return; // inside an effect the running flush applies them
   try {
     flush();
   } catch {

@@ -30,7 +30,7 @@
 // test (`plotLock.test.ts`); `createPlotLock` is a few signals around them.
 // A chart with no lock draws exactly as it did — every member prop is optional.
 // ============================================
-import { createSignal } from "../../internal/solid-compat";
+import { createSignal, quietly } from "../../internal/solid-compat";
 import type { Accessor } from "solid-js";
 import { MAX_RIGHT_GUTTER_SHARE } from "./labelPlacement";
 
@@ -337,7 +337,8 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
   const join = (): PlotLockMember => {
     const id = next;
     next += 1;
-    setReports((prev) => new Map(prev).set(id, undefined));
+    // A chart joins while it is being set up.
+    quietly(() => setReports((prev) => new Map(prev).set(id, undefined)));
     return {
       report: (report) => {
         if (same(reports().get(id), report)) return;
