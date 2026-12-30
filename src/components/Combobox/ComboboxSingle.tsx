@@ -120,7 +120,10 @@ export const renderSingle = (
       {...(rest as Record<string, unknown>)}
       class="sui-combobox"
       options={optionsWithCreate() as ComboboxOption[]}
-      value={local.value?.() ?? undefined}
+      // A caller with a `value` owns the selection, also when it holds nothing.
+      // Left to Kobalte, the Create row stays selected and reports a clear as
+      // it goes.
+      value={local.value ? (local.value() ?? null) : undefined}
       onChange={handleChange}
       // `disabled` belongs on the ROOT, not the parts. Kobalte splits it into
       // FormControl context (it is in FORM_CONTROL_PROP_NAMES), and both Input
