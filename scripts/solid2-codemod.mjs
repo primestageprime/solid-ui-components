@@ -1,0 +1,154 @@
+// The mechanical part of the Solid 1.9 -> 2 move. Re-runnable: run it again
+// after rebasing onto a newer main. Usage: node scripts/solid2-codemod.mjs
+import { execSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, relative } from "node:path";
+import ts from "typescript";
+
+const COMPAT = "src/internal/solid-compat";
+const FROM_COMPAT = new Set(["splitProps", "mergeProps", "onMount", "batch"]);
+const MODULES = new Set(["solid-js", "solid-js/web", "solid-js/store"]);
+const RENAMED = { "solid-js/web": "@solidjs/web", "solid-js/store": "solid-js" };
+
+const files = execSync(
+  "git ls-files 'src/*.ts' 'src/*.tsx' 'dev/*.ts' 'dev/*.tsx' 'prototypes/*.tsx' 'prototypes/*.ts'",
+)
+  .toString()
+  .trim()
+  .split("\n")
+  .filter((f) => !f.startsWith(COMPAT));
+
+export function transform(file, text) {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const edits = [];
+  const replace = (node, value) => edits.push([node.getStart(source), node.end, value]);
+  const wanted = new Map(); // module -> Map(spec text -> typeOnly)
+  const add = (module, spec, typeOnly) => {
+    if (!wanted.has(module)) wanted.set(module, new Map());
+    const specs = wanted.get(module);
+    specs.set(spec, specs.has(spec) ? specs.get(spec) && typeOnly : typeOnly);
+  };
+  const imports = [];
+  let usesOnElsewhere = false;
+
+  const visit = (node) => {
+    if (ts.isImportDeclaration(node)) {
+      const module = node.moduleSpecifier.text;
+      const named = node.importClause?.namedBindings;
+      if (MODULES.has(module) && named && ts.isNamedImports(named)) imports.push(node);
+      else if (RENAMED[module]) replace(node.moduleSpecifier, `"${RENAMED[module]}"`);
+      return;
+    }
+    if (ts.isStringLiteral(node) && RENAMED[node.text]) replace(node, `"${RENAMED[node.text]}"`);
+    // createEffect(on(...)) -> effectOn(...)
+    if (
+      ts.isCallExpression(node) &&
+      node.expression.getText(source) === "createEffect" &&
+      node.arguments.length === 1 &&
+      ts.isCallExpression(node.arguments[0]) &&
+      node.arguments[0].expression.getText(source) === "on"
+    ) {
+      const inner = node.arguments[0];
+      edits.push([node.getStart(source), inner.arguments[0].getStart(source), "effectOn("]);
+      edits.push([inner.end - 1, node.end, ")"]);
+      add("compat", "effectOn", false);
+      inner.arguments.forEach(visit);
+      return;
+    }
+    if (ts.isCallExpression(node) && node.expression.getText(source) === "on") usesOnElsewhere = true;
+    // <Index> -> <For keyed={false}>
+    if (
+      (ts.isJsxOpeningElement(node) || ts.isJsxClosingElement(node) || ts.isJsxSelfClosingElement(node)) &&
+      node.tagName.getText(source) === "Index"
+    ) {
+      replace(node.tagName, ts.isJsxClosingElement(node) ? "For" : "For keyed={false}");
+      add("solid-js", "For", false);
+    }
+    // <Ctx.Provider> -> <Ctx>
+    if (
+      (ts.isJsxOpeningElement(node) || ts.isJsxClosingElement(node)) &&
+      ts.isPropertyAccessExpression(node.tagName) &&
+      node.tagName.name.text === "Provider"
+    ) {
+      replace(node.tagName, node.tagName.expression.getText(source));
+    }
+    // classList -> class array / object
+    if (ts.isJsxAttributes(node)) {
+      const find = (name) =>
+        node.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(source) === name);
+      const list = find("classList");
+      if (list) {
+        const value = list.initializer.expression.getText(source);
+        const cls = find("class");
+        if (!cls) replace(list, `class={${value}}`);
+        else {
+          const init = cls.initializer;
+          const base = ts.isStringLiteral(init) ? init.getText(source) : init.expression.getText(source);
+          replace(cls, `class={[${base}, ${value}]}`);
+          edits.push([list.getFullStart(), list.end, ""]);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+
+  // Rebuild the solid imports from their specifiers.
+  const specLocal = (s) => (s.propertyName ? `${s.propertyName.text} as ${s.name.text}` : s.name.text);
+  const present = new Set();
+  for (const node of imports) {
+    const module = node.moduleSpecifier.text;
+    const clauseType = !!node.importClause.isTypeOnly;
+    for (const spec of node.importClause.namedBindings.elements) {
+      const name = (spec.propertyName ?? spec.name).text;
+      const typeOnly = clauseType || spec.isTypeOnly;
+      present.add(spec.name.text);
+      if (name === "Index") continue;
+      if (name === "on" && !usesOnElsewhere) continue;
+      let target = RENAMED[module] ?? module;
+      if (FROM_COMPAT.has(name)) target = "compat";
+      else if (name === "JSX") target = "@solidjs/web";
+      add(target, specLocal(spec), typeOnly);
+    }
+  }
+  if (imports.length || wanted.size) {
+    let rel = relative(dirname(file), COMPAT);
+    if (!rel.startsWith(".")) rel = `./${rel}`;
+    const lines = [];
+    for (const [module, specs] of wanted) {
+      const allType = [...specs.values()].every(Boolean);
+      const list = [...specs].map(([s, t]) => (t && !allType ? `type ${s}` : s));
+      const from = module === "compat" ? rel : module;
+      const head = allType ? "import type" : "import";
+      const body = list.join(", ");
+      lines.push(
+        body.length > 70
+          ? `${head} {\n  ${list.join(",\n  ")},\n} from "${from}";`
+          : `${head} { ${body} } from "${from}";`,
+      );
+    }
+    if (imports.length) {
+      replace(imports[0], lines.join("\n"));
+      for (const node of imports.slice(1)) edits.push([node.getStart(source), node.end + 1, ""]);
+    } else if (lines.length) {
+      edits.push([0, 0, `${lines.join("\n")}\n`]);
+    }
+  }
+
+  let out = text;
+  for (const [start, end, value] of edits.sort((a, b) => b[0] - a[0] || b[1] - a[1])) {
+    out = out.slice(0, start) + value + out.slice(end);
+  }
+  return out;
+}
+
+let changed = 0;
+for (const file of files) {
+  const before = readFileSync(file, "utf8");
+  const after = transform(file, before);
+  if (after !== before) {
+    writeFileSync(file, after);
+    changed++;
+  }
+}
+console.log(`changed ${changed} of ${files.length} files`);
