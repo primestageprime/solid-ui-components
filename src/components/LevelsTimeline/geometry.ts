@@ -419,12 +419,15 @@ export const frameFor = (
    * it has always started, so nothing that does not ask for an axis moves.
    */
   gutter: number = 0,
+  /** The axis band, for a caller whose tick labels need more room, such as a
+   *  chart running down. The labels then stand in its middle. */
+  band?: number,
 ): Frame => {
   const height = Math.max(MIN_VIEW_HEIGHT, viewHeight);
   const width = Math.max(MIN_VIEW_WIDTH, viewWidth);
   const compact = height < COMPACT_BELOW;
   const plotTop = compact ? COMPACT_PLOT_TOP : PLOT_TOP;
-  const axisBand = compact ? COMPACT_AXIS_BAND : AXIS_BAND;
+  const axisBand = band ?? (compact ? COMPACT_AXIS_BAND : AXIS_BAND);
   const plotBottom = height - axisBand;
   const plotHeight = plotBottom - plotTop;
   return {
@@ -438,7 +441,7 @@ export const frameFor = (
     plotTop,
     plotBottom,
     plotHeight,
-    axisLabelY: plotBottom + (compact ? 10 : 20),
+    axisLabelY: plotBottom + (band === undefined ? (compact ? 10 : 20) : band / 2),
     bandInset: plotHeight * BAND_INSET_FRACTION,
     compact,
     labelEvery: compact ? COMPACT_LABEL_EVERY : 1,
@@ -481,12 +484,13 @@ export const frameForBox = (
     readonly height: number;
   },
   gutter: number = 0,
+  band?: number,
 ): Frame => {
   if (box.width <= 0 || box.height <= 0) return DEFAULT_FRAME;
   // Scaling BOTH dimensions is what keeps the aspect exact. Scaling one of
   // them was the letterbox.
   const scale = box.height < MIN_VIEW_HEIGHT ? MIN_VIEW_HEIGHT / box.height : 1;
-  return frameFor(box.height * scale, box.width * scale, gutter);
+  return frameFor(box.height * scale, box.width * scale, gutter, band);
 };
 
 /** The width-driven layout: what the chart uses when it is given no height. */
@@ -1824,6 +1828,8 @@ export const levelsRailGeometry = (input: {
   readonly today?: TimeValue;
   /** A plot lock's answer: its insets, day-cell x rule, and shared ticks. */
   readonly locked?: LockedPlot;
+  /** Room for the time labels, in place of the frame's own band. */
+  readonly axisBand?: number;
 }): LevelsRailGeometry => {
   // The gutter has to be known before the frame, because it IS the frame's
   // left edge — so the range and its labels are decided first, against a
@@ -1845,8 +1851,8 @@ export const levelsRailGeometry = (input: {
   );
   const ownFrame =
     input.box === undefined
-      ? frameFor(input.viewHeight ?? VIEW_HEIGHT, VIEW_WIDTH, gutter)
-      : frameForBox(input.box, gutter);
+      ? frameFor(input.viewHeight ?? VIEW_HEIGHT, VIEW_WIDTH, gutter, input.axisBand)
+      : frameForBox(input.box, gutter, input.axisBand);
   // One viewBox unit is one CSS px unless a short box scaled the whole drawing
   // up together; a lock speaks px, so its insets are scaled into units here.
   const unitsPerPx =

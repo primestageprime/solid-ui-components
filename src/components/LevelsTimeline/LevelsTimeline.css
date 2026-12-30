@@ -367,3 +367,40 @@
   stroke: none;
   font-size: 8px;
 }
+
+/* ── Time running down ────────────────────────────────────────────────
+   The drawing is made as it is rightward and turned a quarter turn, so time
+   runs down and the values run right. Words and flags are turned back about
+   their own centres, except those already placed in screen axes. */
+.sui-levels-timeline--down {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sui-levels-timeline--down .sui-levels-timeline__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--sui-levels-length);
+  height: var(--sui-levels-breadth);
+  transform-origin: 0 0;
+  transform: translateX(var(--sui-levels-breadth)) rotate(90deg);
+}
+
+.sui-levels-timeline--down text,
+.sui-levels-timeline--down .sui-levels-timeline__flag-box {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+.sui-levels-timeline--down .sui-levels-timeline__screen text,
+.sui-levels-timeline--down text.sui-levels-timeline__screen {
+  transform: none;
+}
+
+.sui-levels-timeline--down .sui-levels-timeline__surface {
+  touch-action: pan-y;
+}
