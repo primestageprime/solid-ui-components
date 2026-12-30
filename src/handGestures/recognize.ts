@@ -1,3 +1,4 @@
+import { every, filter, findLast } from "../fn";
 import { classifyPose } from "./pose";
 import type { GestureConfig, GestureEvent, HandFrame, Landmark, Pose, SwipeDirection } from "./types";
 
@@ -85,12 +86,9 @@ function swipeOf(trail: readonly Sample[], config: GestureConfig): SwipeDirectio
 function isStill(trail: readonly Sample[], config: GestureConfig): boolean {
   const last = trail[trail.length - 1];
   const covered = last.t - trail[0].t >= config.openHoldMs;
-  return (
-    covered &&
-    trail
-      .filter((s) => last.t - s.t <= config.openHoldMs)
-      .every((s) => Math.hypot(s.x - last.x, s.y - last.y) <= config.swipeStill)
-  );
+  if (!covered) return false;
+  const recent = filter((s: Sample) => last.t - s.t <= config.openHoldMs, trail);
+  return every((s) => Math.hypot(s.x - last.x, s.y - last.y) <= config.swipeStill, recent);
 }
 
 /** One frame in, the next state and any gestures out. Pure. */
@@ -146,11 +144,12 @@ export function recognize(
     const sample = { t, x: 1 - landmarks[PALM].x, y: landmarks[PALM].y };
     const keep = Math.max(config.swipeWindowMs, config.openHoldMs);
     // Keep one sample older than the window, so a still palm can be seen to cover it.
-    const old = next.trail.filter((s) => t - s.t > keep).slice(-1);
-    next.trail = [...old, ...next.trail.filter((s) => t - s.t <= keep), sample];
+    const old = findLast((s) => t - s.t > keep, next.trail);
+    const recent = filter((s) => t - s.t <= keep, next.trail);
+    next.trail = old ? [old, ...recent, sample] : [...recent, sample];
     if (next.armed) {
       const direction = swipeOf(
-        next.trail.filter((s) => t - s.t <= config.swipeWindowMs),
+        filter((s) => t - s.t <= config.swipeWindowMs, next.trail),
         config,
       );
       if (direction) {

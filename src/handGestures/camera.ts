@@ -98,7 +98,7 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
     const video = options.video ?? document.createElement("video");
     const cleanup = () => {
       cancelAnimationFrame(timer);
-      stream?.getTracks().forEach((track) => track.stop());
+      for (const track of stream?.getTracks() ?? []) track.stop();
       video.srcObject = null;
       detector?.close();
       detector = null;

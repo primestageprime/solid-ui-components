@@ -1,3 +1,4 @@
+import { every, map } from "../fn";
 import type { Landmark, Pose } from "./types";
 
 const WRIST = 0;
@@ -33,19 +34,21 @@ export function classifyPose(
   const wrist = hand[WRIST];
   const size = distance(wrist, hand[MIDDLE_BASE], aspect);
   if (size === 0) return "other";
-  const reach = FINGERS.map(
+  const reach = map(
     ([tip, joint]) => distance(wrist, hand[tip], aspect) / distance(wrist, hand[joint], aspect),
+    FINGERS,
   );
   // Fist before pinch: a fist also brings the thumb to the index tip.
-  if (reach.every((r) => r < 1)) return "fist";
+  if (every((r) => r < 1, reach)) return "fist";
   // Fingertips past the frame edge are guesses, and a guess must not click.
-  const seen = [hand[THUMB_TIP], hand[INDEX_TIP]].every(
-    ({ x, y }) => x >= 0 && x <= 1 && y >= 0 && y <= 1,
-  );
+  const seen = every(({ x, y }) => x >= 0 && x <= 1 && y >= 0 && y <= 1, [
+    hand[THUMB_TIP],
+    hand[INDEX_TIP],
+  ]);
   const gap = distance(hand[THUMB_TIP], hand[INDEX_TIP], aspect) / size;
   if (seen && gap < (pinching ? thresholds.pinchExit : thresholds.pinchEnter)) return "pinch";
-  const straight = reach.map((r) => r > STRAIGHT);
-  if (straight.every(Boolean)) return "open";
+  const straight = map((r) => r > STRAIGHT, reach);
+  if (every(Boolean, straight)) return "open";
   if (straight[0] && !straight[1] && !straight[2] && !straight[3]) return "point";
   return "other";
 }

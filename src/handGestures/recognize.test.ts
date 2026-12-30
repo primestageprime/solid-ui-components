@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hand, hold } from "./fixtures";
+import { hand, hold } from "./hands.test.fixtures";
 import { classifyPose } from "./pose";
 import { formatReplay, replay } from "./replay";
 import { DEFAULT_GESTURE_CONFIG as config, type HandFrame } from "./types";
