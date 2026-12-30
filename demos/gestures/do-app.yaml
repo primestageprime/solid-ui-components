@@ -1,0 +1,13 @@
+# DigitalOcean App Platform spec for the hand gesture demo (roundtuit #794).
+# Create once: doctl apps create --spec demos/gestures/do-app.yaml
+# Camera access needs https, which App Platform provides.
+name: hand-gestures-demo
+region: sfo
+static_sites:
+  - name: demo
+    git:
+      repo_clone_url: https://github.com/primestageprime/solid-ui-components.git
+      branch: staging
+    environment_slug: node-js
+    build_command: npm ci --ignore-scripts && npm run build:demo:gestures
+    output_dir: demos/gestures/dist
