@@ -218,12 +218,23 @@ export function ownedRef<E>(
   };
 }
 
-/** 1.x `createSignal`: writable anywhere, and a function is a value. */
-export const createSignal = ((value?: unknown, options?: object) =>
-  solidCreateSignal(
+/**
+ * 1.x `createSignal`: writable anywhere, applied at once, and a function given
+ * to it is a value. Solid 2 applies a write on the next flush, so a read on the
+ * following line would see the old value.
+ */
+export const createSignal = ((value?: unknown, options?: object) => {
+  const [get, set] = solidCreateSignal(
     (typeof value === "function" ? () => value : value) as never,
     { ownedWrite: true, ...options },
-  )) as unknown as typeof solidCreateSignal;
+  );
+  const write = (next?: unknown) => {
+    const result = (set as (n: unknown) => unknown)(next);
+    settle();
+    return result;
+  };
+  return [get, write];
+}) as unknown as typeof solidCreateSignal;
 
 type Source = () => unknown;
 type Read<S> = S extends readonly Source[]
