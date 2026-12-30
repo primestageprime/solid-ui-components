@@ -2183,7 +2183,7 @@
 }
 .swimlane-node-card-demo__intro {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.7));
   max-width: 640px;
 }
 .work-progress-card-demo__grid {
@@ -2283,7 +2283,7 @@
 }
 .animated-swimlane-demo__intro {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.7));
   max-width: 780px;
 }
 .animated-swimlane-demo__code {
