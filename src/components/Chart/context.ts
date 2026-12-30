@@ -1,7 +1,8 @@
 // ============================================
 // Chart context — shared scales/dims for slot children.
 // ============================================
-import { type Accessor, createContext, useContext } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createContext, useContext } from "../../internal/solid-compat";
 import type { Scale } from "./scales";
 import type { Id } from "./slot-types";
 

@@ -27,14 +27,8 @@
 // ProportionalStack rather than through a factory.
 // ============================================
 import { attrValue, splitProps } from "../../internal/solid-compat";
-import {
-  type Accessor,
-  type Component,
-  Show,
-  createContext,
-  createMemo,
-  useContext,
-} from "solid-js";
+import { type Accessor, type Component, Show, createMemo } from "solid-js";
+import { createContext, useContext } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./NestedList.css";

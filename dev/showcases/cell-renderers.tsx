@@ -78,7 +78,7 @@ export const CellRendererShowcase: Component = () => {
           <div class="cell-renderers-demo__cell">
             <LongTextCell
               value="Char-count truncation with tooltip reveal instead of inline button."
-              maxLength={40}
+              maxlength={40}
               reveal="tooltip"
             />
             <div class="text-meta">

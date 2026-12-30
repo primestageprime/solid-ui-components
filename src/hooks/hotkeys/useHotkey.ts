@@ -13,7 +13,8 @@
 // claim is blocked while any Modal is open. The default rank is "modal"
 // inside a Modal and "page" outside one.
 // ============================================
-import { type Accessor, createContext, createRenderEffect, useContext } from "solid-js";
+import { type Accessor, createRenderEffect } from "solid-js";
+import { createContext, useContext } from "../../internal/solid-compat";
 import type { HotkeyRank } from "../hotkeyDispatch";
 import { registerHotkey } from "./hotkeyRegistry";
 

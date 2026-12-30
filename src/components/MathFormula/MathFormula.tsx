@@ -7,13 +7,8 @@
 // KaTeX renderer with interactive variable highlighting.
 // ============================================
 import { effectOn, trackedEffect } from "../../internal/solid-compat";
-import {
-  createContext,
-  useContext,
-  type ParentComponent,
-  type Component,
-  type Accessor,
-} from "solid-js";
+import { createContext, useContext } from "../../internal/solid-compat";
+import type { ParentComponent, Component, Accessor } from "solid-js";
 import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import katex from "katex";

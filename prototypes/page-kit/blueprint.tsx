@@ -6,7 +6,8 @@
 import { attrValue, trackedEffect, mergeProps, onMount } from "../../src/internal/solid-compat";
 import { ownedRef, createSignal, onCleanup } from "../../src/internal/solid-compat";
 import { ownedRef } from "../../src/internal/solid-compat";
-import { type Component, Show, createContext, useContext } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createContext, useContext } from "../../src/internal/solid-compat";
 import { type JSX, Dynamic, Portal } from "@solidjs/web";
 import { type RegionArrangement, arrangementAt } from "../../src/index";
 import { type Search, movedPick, searchedOptions, useSearch } from "./searched";

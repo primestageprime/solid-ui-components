@@ -8,7 +8,8 @@
 // A narrow bar has no room for `beforeActions`. The account menu in the bar
 // reads it with `useBarFolded()` and shows it under the email.
 // ============================================
-import { type Accessor, createContext, useContext } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createContext, useContext } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 
 /** A bar less wide than this is narrow: a phone, not a tablet. */

@@ -7,7 +7,7 @@ import ts from "typescript";
 
 const COMPAT = "src/internal/solid-compat";
 const FROM_COMPAT = new Set([
-  "splitProps", "mergeProps", "onMount", "batch", "onCleanup", "createSignal",
+  "splitProps", "mergeProps", "onMount", "batch", "onCleanup", "createSignal", "createContext", "useContext",
 ]);
 const FROM_WEB = new Set(["JSX", "ValidComponent", "ComponentProps"]);
 const LOWERCASE = new Set([
@@ -166,7 +166,12 @@ export function transform(file, text) {
       }
     }
     // Solid 2 types only the HTML attribute spelling.
-    if (ts.isJsxAttribute(node) && LOWERCASE.has(node.name.getText(source))) {
+    if (
+      ts.isJsxAttribute(node) &&
+      LOWERCASE.has(node.name.getText(source)) &&
+      // A component's own prop keeps its name.
+      /^[a-z]/.test(node.parent.parent.tagName.getText(source))
+    ) {
       replace(node.name, node.name.getText(source).toLowerCase());
     }
     // <Index> -> <For keyed={false}>

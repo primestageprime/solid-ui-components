@@ -252,7 +252,7 @@ describe("MutationDial onToggle", () => {
   it("makes the whole column a roll-out button that passes presses through", () => {
     const onToggle = vi.fn();
     const { container } = render(() => (
-      <MutationDial {...base} readOnly onToggle={onToggle} expanded={false} />
+      <MutationDial {...base} readonly onToggle={onToggle} expanded={false} />
     ));
     const column = container.firstElementChild as HTMLElement | null;
     expect(column?.hasAttribute("data-pass-through")).toBe(true);
@@ -264,7 +264,7 @@ describe("MutationDial onToggle", () => {
 
   it("says Roll up and turns the chevron when expanded", () => {
     render(() => (
-      <MutationDial {...base} readOnly onToggle={() => {}} expanded />
+      <MutationDial {...base} readonly onToggle={() => {}} expanded />
     ));
     const toggle = screen.getByRole("button", { name: "Roll up Field tech" });
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
@@ -314,7 +314,7 @@ describe("MutationDial nameWrap", () => {
 describe("MutationDial read-only dial in a toggle column", () => {
   it("leaves the read-only track and thumb to the column's cover", () => {
     const { container } = render(() => (
-      <MutationDial {...base} readOnly onToggle={() => {}} />
+      <MutationDial {...base} readonly onToggle={() => {}} />
     ));
     const track = container.querySelector(".sui-marked-slider__track");
     expect(track?.hasAttribute("data-takes-pointer")).toBe(false);
@@ -336,7 +336,7 @@ describe("MutationDial amount line", () => {
       [...(root?.querySelectorAll<HTMLElement>("*") ?? [])].find(
         (el) => el.style.getPropertyValue("height") === "30px" && el.style.getPropertyValue("min-height") === "30px",
       );
-    const shown = render(() => <MutationDial {...base} readOnly />);
+    const shown = render(() => <MutationDial {...base} readonly />);
     expect(slot(shown.container)?.textContent).toBe("$74k");
     const typed = render(() => <MutationDial {...base} onType={() => {}} />);
     expect(slot(typed.container)?.querySelector("input")).toBeTruthy();

@@ -13,6 +13,7 @@
 //   on          gone; `createEffect` takes the dependencies and the effect.
 // ============================================
 import {
+  createContext as solidCreateContext,
   createEffect,
   createSignal as solidCreateSignal,
   createTrackedEffect,
@@ -24,6 +25,7 @@ import {
   onSettled,
   runWithOwner,
   untrack,
+  useContext as solidUseContext,
 } from "solid-js";
 import { storePath } from "@solidjs/signals";
 
@@ -361,4 +363,16 @@ export function settle(): void {
   } catch {
     // Inside an effect: the running flush applies them.
   }
+}
+
+/** 1.x `createContext`: with no default, reading outside a provider gives `undefined`. */
+export function createContext<T>(defaultValue?: T) {
+  return solidCreateContext<T>(
+    (defaultValue === undefined ? null : defaultValue) as T,
+  );
+}
+
+/** 1.x `useContext`: `undefined` where nothing provides the context. */
+export function useContext<T>(context: ReturnType<typeof solidCreateContext<T>>): T {
+  return (solidUseContext(context) ?? undefined) as T;
 }

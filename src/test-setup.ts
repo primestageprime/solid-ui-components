@@ -70,3 +70,16 @@ if (typeof window !== "undefined" && typeof window.matchMedia !== "function") {
   window.matchMedia = stubMediaQueryList;
 }
 
+
+// Solid 2 applies a change on the next flush. Testing Library runs every event
+// through this, so an assertion on the next line sees what the event did.
+import { configure } from "@testing-library/dom";
+import { flush } from "solid-js";
+
+configure({
+  eventWrapper: (callback) => {
+    const result = callback();
+    flush();
+    return result;
+  },
+});
