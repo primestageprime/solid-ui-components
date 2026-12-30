@@ -25,6 +25,8 @@
 // at the plot edge (`ExactPlotClip`). `markerCaptions: "above"` seats marker
 // labels above the plot, clear of the data.
 // ============================================
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import {
   For,
   type JSX,
@@ -84,6 +86,9 @@ export interface BandedMarker {
 }
 
 export interface BandedSeriesChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   series: readonly BandedSeries[];
   /** The x window drawn. Points outside it are clipped. */
   xDomain: [number, number];
@@ -143,6 +148,7 @@ export interface BandedSeriesChartOverrides {
   fill?: boolean;
   fixedHeight?: boolean;
   titleSize?: "md" | "sm";
+  direction?: TimeDirection;
 }
 
 export type BandedSeriesChartDataProps = Omit<
@@ -166,6 +172,7 @@ const xOf = (p: { x: number }) => p.x;
 const yOf = (p: BandedPoint) => p.y;
 
 export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
+  const direction = useTimeDirection(() => props.direction ?? (props.axes ? undefined : "right"));
   const props = mergeProps(
     { width: 320, height: 64, axes: false, strokeWidth: 1.25 },
     raw,
@@ -200,6 +207,7 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 
   return (
     <Chart
+      direction={direction()}
       responsive={!props.fill && !props.fixedHeight}
       fill={props.fill || props.fixedHeight}
       style={props.fixedHeight ? { height: `${props.height}px` } : undefined}

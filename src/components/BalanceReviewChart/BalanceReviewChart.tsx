@@ -34,6 +34,8 @@
 // `CashflowScrubChart.css` reads, so the two families match on every theme.
 // `size="fill"` takes a `ChartFrame`'s box, as `ActualForecastChart` does.
 // ============================================
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, type JSX, Show, createMemo } from "solid-js";
 import { filter, find, map } from "../../fn";
 import {
@@ -84,6 +86,9 @@ export interface BalanceReviewMark {
 
 /** @deprecated Use CashflowCompareCard and its CashflowCompareCardProps. */
 export interface BalanceReviewChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   readonly actual: readonly BalanceReviewPoint[];
   /** The frozen forecast. Omitted or empty, no dashed line, no strip. */
   readonly forecast?: readonly BalanceReviewPoint[];
@@ -148,6 +153,7 @@ const sameDay = (a: Date, b: Date): boolean => isoDay(a) === isoDay(b);
  *  pair of lines. Its `differences` replace the strip, `pointMarks` the captioned
  *  dots, and `dayMarks` the "forecast made" rule. */
 export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) => {
+  const direction = useTimeDirection(() => props.direction);
   const hasStrip = () => (props.variance?.length ?? 0) > 0;
   const stripHeight = () => props.strip?.height ?? 64;
   const stripGap = () => props.strip?.gap ?? 22;
@@ -213,6 +219,7 @@ export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) =>
   const dateWords = (d: Date) => props.dateFormat?.(d) ?? isoDay(d);
   return (
     <Chart
+      direction={direction()}
       width={width()}
       height={height()}
       xDomain={[props.xDomain[0], props.xDomain[1]]}

@@ -12,6 +12,8 @@
 // size, so they cannot share an axis with sibling charts, and their band has
 // no meaning against a zero baseline.
 // ============================================
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, Show, createMemo } from "solid-js";
 import {
   AreaSeries,
@@ -27,6 +29,9 @@ import { signedAreaParts, signedExtent, type Vertex } from "./signedArea";
 export type SignedAreaPoint = Vertex;
 
 export interface SignedAreaChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   /** The running total, ascending in x. */
   readonly data: readonly SignedAreaPoint[];
   /** The x where actual hands over to outlook; the NOW rule is drawn here. */
@@ -57,10 +62,12 @@ const px = (v: Vertex) => v.x;
 const py = (v: Vertex) => v.y;
 
 export const SignedAreaChart: Component<SignedAreaChartProps> = (props) => {
+  const direction = useTimeDirection(() => props.direction);
   const parts = createMemo(() => signedAreaParts(props.data, props.now));
   const yDomain = createMemo(() => props.yDomain ?? signedExtent(props.data));
   return (
     <Chart
+      direction={direction()}
       responsive={props.size === undefined}
       width={props.size?.width ?? WIDTH}
       height={props.size?.height ?? HEIGHT}

@@ -7,6 +7,8 @@
 // (cumulative) + ChartTooltip from src/components/Chart. Public API
 // preserved from the prior monolithic implementation.
 // ============================================
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { createMemo } from "solid-js";
 import { Chart, Grid, XAxis, YAxis, BarSeries, ChartTooltip } from "../Chart";
 import { ChartHeader } from "../ChartHeader";
@@ -19,6 +21,9 @@ export interface CompletionEvent {
 }
 
 export interface CompletionTimelineProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   completions: CompletionEvent[];
   /** Default 8. */
   windowHours?: number;
@@ -45,6 +50,7 @@ interface Bucket {
 }
 
 export function CompletionTimeline(props: CompletionTimelineProps) {
+  const direction = useTimeDirection(() => props.direction);
   const windowHours = () => props.windowHours ?? 8;
 
   const timeRange = createMemo(() => {
@@ -120,6 +126,7 @@ export function CompletionTimeline(props: CompletionTimelineProps) {
         meta={`${pipe(buckets(), pluck("count"), sum)} completions in window`}
       />
       <Chart
+        direction={direction()}
         width={800}
         height={260}
         xDomain={xDomain()}

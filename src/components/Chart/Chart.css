@@ -560,3 +560,7 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+/* A filled chart that runs down keeps room for time whatever its parent gives. */
+.sui-chart--down.sui-chart--fill {
+  min-height: 480px;
+}

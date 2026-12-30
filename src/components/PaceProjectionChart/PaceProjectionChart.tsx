@@ -22,6 +22,8 @@
 // days, a deadline); the pure `projectionEnd` turns it into the dashed
 // segment's end, clipped to the window.
 // ============================================
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, For, Show, createMemo, mergeProps } from "solid-js";
 import { filter, find, flatMap, map } from "../../fn";
 import {
@@ -63,6 +65,9 @@ export interface PaceTick {
 }
 
 export interface PaceProjectionChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   readonly series: readonly PaceSeries[];
   /** The shared finish line (the top of the y axis). */
   readonly total: number;
@@ -175,6 +180,7 @@ const PaceMarks: Component<{
 export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
   props,
 ) => {
+  const direction = useTimeDirection(() => props.direction);
   const xMax = createMemo(() =>
     Math.max(
       props.xMax ?? 0,
@@ -212,6 +218,7 @@ export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
     // print a visible heading, and the caller already has one.
     <NarrowStack role="img" aria-label={summary()}>
       <Chart
+        direction={direction()}
         width={WIDTH}
         height={HEIGHT}
         xDomain={[0, xMax()]}
