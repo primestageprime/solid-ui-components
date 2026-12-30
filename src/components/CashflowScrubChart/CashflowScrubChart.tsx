@@ -953,7 +953,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
                   markerJoinsLadder(m) ? `marker:${m.index}` : null,
                 )}`}
                 role="button"
-                tabIndex={0}
+                tabindex={0}
                 onClick={activate}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {

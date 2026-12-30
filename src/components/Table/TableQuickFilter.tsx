@@ -104,7 +104,7 @@ export function TableQuickFilter<T extends object>(props: TableQuickFilterProps<
           placeholder={props.placeholder || "Filter..."}
           value={filter()}
           onInput={handleInput}
-          maxLength={20}
+          maxlength={20}
         />
         <span class="hud-table-quickfilter__count">
           {filter() ? `${formatCount(filtered().length)} of ` : ""}

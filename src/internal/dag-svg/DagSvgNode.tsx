@@ -59,7 +59,7 @@ export function DagSvgNode<T>(props: DagSvgNodeProps<T>): JSX.Element {
       {/* biome-ignore lint/a11y/useSemanticElements: role="button" wrapper around consumer-rendered node content (which may itself contain interactive elements); a native <button> cannot nest interactive descendants */}
       <div
         role="button"
-        tabIndex={props.leaving ? -1 : 0}
+        tabindex={props.leaving ? -1 : 0}
         aria-label={props.node.id}
         onPointerDown={(e) => e.stopPropagation()}
         onClick={activate}

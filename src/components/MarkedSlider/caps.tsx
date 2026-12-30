@@ -52,7 +52,7 @@ export const RangeCaps: Component<{
 					// biome-ignore lint/a11y/useSemanticElements: an SVG cap cannot be a <button>; the role and the keys make it one.
 					<g
 						role="button"
-						tabIndex={0}
+						tabindex={0}
 						class="sui-marked-slider__cap"
 						data-edge={edge()}
 						aria-label={`Edit the ${edge()} of ${props.label}`}

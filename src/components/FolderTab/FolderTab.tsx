@@ -94,7 +94,7 @@ const FolderTabBase: Component<FolderTabProps> = (props) => {
 			type="button"
 			role="tab"
 			aria-selected={local.active ? "true" : "false"}
-			tabIndex={local.active ? 0 : -1}
+			tabindex={local.active ? 0 : -1}
 			class={classes()}
 			style={{ "--sui-folder-tab-color": local.color }}
 			{...others}

@@ -321,7 +321,7 @@ export function DagChart<T>(props: DAGProps<T>) {
                       stroke-width="14"
                       fill="none"
                       role="button"
-                      tabIndex={0}
+                      tabindex={0}
                       aria-label={`Delete edge from ${edge.source} to ${edge.target}`}
                       onPointerEnter={() => setHoveredEdge(edgeKey)}
                       onPointerLeave={() =>
@@ -406,7 +406,7 @@ export function DagChart<T>(props: DAGProps<T>) {
                     transform={`translate(${edge.midX}, ${edge.midY})`}
                     pointer-events="all"
                     role="button"
-                    tabIndex={0}
+                    tabindex={0}
                     aria-label={`Delete edge from ${edge.source} to ${edge.target}`}
                     onPointerEnter={() => setHoveredEdge(edgeKey)}
                     onPointerLeave={() =>

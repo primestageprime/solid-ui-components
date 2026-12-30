@@ -75,7 +75,7 @@ export const ProductGridCard: Component<ProductGridCardProps> = (props) => {
       title={local.title}
       onClick={local.onClick}
       role={local.onClick ? "button" : undefined}
-      tabIndex={local.onClick ? 0 : undefined}
+      tabindex={local.onClick ? 0 : undefined}
       onKeyDown={local.onClick ? onKeyDown : undefined}
       data-selected={local.selected ? "" : undefined}
       data-met={local.met ? "" : undefined}

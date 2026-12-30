@@ -270,7 +270,7 @@ export const TrayBar: Component<TrayBarProps> = (props) => {
 								color={tab.color}
 								active={tab.id === props.value}
 								opens={props.placement === "bottom" ? "up" : "down"}
-								tabIndex={-1}
+								tabindex={-1}
 							/>
 						</MeasureCell>
 					)}

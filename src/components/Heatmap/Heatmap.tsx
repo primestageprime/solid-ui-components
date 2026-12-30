@@ -104,7 +104,7 @@ export const Heatmap: Component<HeatmapProps> = (props) => {
                           : undefined
                       }
                       role={local.onCellClick ? "button" : undefined}
-                      tabIndex={local.onCellClick ? 0 : undefined}
+                      tabindex={local.onCellClick ? 0 : undefined}
                       onClick={() => local.onCellClick?.(row.id, cell.id)}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
@@ -221,7 +221,7 @@ export const HeatmapMulti: Component<HeatmapMultiProps> = (props) => {
                       <div
                         class="jtf-heatmap-multi__cell"
                         role={local.onCellClick ? "button" : undefined}
-                        tabIndex={local.onCellClick ? 0 : undefined}
+                        tabindex={local.onCellClick ? 0 : undefined}
                         onClick={() => local.onCellClick?.(row.id, cell.id)}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {

@@ -468,7 +468,7 @@ export function BarSeries<T>(props: BarSeriesProps<T>) {
                 <rect
                   class={["sui-chart__bar", { "sui-chart__bar--interactive": interactive() }]}
                   role={interactive() ? "button" : undefined}
-                  tabIndex={interactive() ? 0 : undefined}
+                  tabindex={interactive() ? 0 : undefined}
                   x={bar.x}
                   y={placed.y}
                   width={bar.width}

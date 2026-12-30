@@ -51,7 +51,7 @@ export const AlsoHere: Component<AlsoHereProps> = (props) => {
     <FocusableNames
       {...trigger}
       role="img"
-      tabIndex={0}
+      tabindex={0}
       aria-label={`Also here: ${allNames()}`}
     />
   );

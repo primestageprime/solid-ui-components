@@ -345,7 +345,7 @@ export const DateAxis = <C extends Cell = Cell>(
         style={{ "--sui-date-axis-cell-width": `${cellW()}px` }}
         role="row"
         // -1 keeps the scroll container programmatically focusable without adding a tab stop; the cells are the keyboard-activated targets.
-        tabIndex={-1}
+        tabindex={-1}
         aria-label="Date axis"
         ref={(el) => {
           scrollEl = el;

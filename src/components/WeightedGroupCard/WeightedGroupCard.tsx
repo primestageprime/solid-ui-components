@@ -199,7 +199,7 @@ export const WeightedGroupCard: Component<WeightedGroupCardProps> = (props) => {
       dragStep={step()}
       keyStep={keyStep()}
       selected={false}
-      readOnly={true}
+      readonly={true}
       nameAction={{
         label: `Edit range for ${props.group.label}`,
         act: () => setDialogOpen(true),

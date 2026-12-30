@@ -169,7 +169,7 @@ const RoleCard: Component<CardProps> = (props) => {
         dragStep={STEP}
         keyStep={STEP}
         selected={false}
-        readOnly={!same}
+        readonly={!same}
         ruled={props.open}
         edgeAction={
           <EdgeRoundButton

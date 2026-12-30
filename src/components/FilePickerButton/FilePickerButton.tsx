@@ -118,7 +118,7 @@ export const FilesPickerCard: Component<FilesPickerCardProps> = (props) => {
       {pick.input()}
       <InteractiveCard
         role="button"
-        tabIndex={0}
+        tabindex={0}
         aria-disabled={busy() || undefined}
         aria-busy={busy() || undefined}
         onClick={pick.open}

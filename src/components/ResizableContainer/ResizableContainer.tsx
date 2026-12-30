@@ -202,7 +202,7 @@ export const ResizableContainer: Component<ResizableContainerProps> = (
               aria-valuenow={isHorizontal(direction) ? width() : height()}
               aria-valuemin={isHorizontal(direction) ? minWidth() : minHeight()}
               aria-valuemax={isHorizontal(direction) ? maxWidth() : maxHeight()}
-              tabIndex={0}
+              tabindex={0}
               onMouseDown={(e) => startResize(e, direction)}
               onKeyDown={(e) => onHandleKeyDown(e, direction)}
             />

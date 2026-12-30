@@ -235,7 +235,7 @@ export const HeatStream: Component<HeatStreamProps> = (props) => {
                         class={`jtf-heatstream__cell jtf-heatstream__cell--${status}`}
                         title={`${item.name} — ${key}: ${status}`}
                         role={local.onItemClick ? "button" : undefined}
-                        tabIndex={local.onItemClick ? 0 : undefined}
+                        tabindex={local.onItemClick ? 0 : undefined}
                         onClick={() => local.onItemClick?.(item.name, key)}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {

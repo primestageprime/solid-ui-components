@@ -157,7 +157,7 @@ export const Sidebar: Component<SidebarProps> = (props) => {
         aria-valuemin={MIN_WIDTH}
         aria-valuemax={MAX_WIDTH}
         aria-label="Resize sidebar"
-        tabIndex={0}
+        tabindex={0}
         onPointerDown={onHandlePointerDown}
         onDblClick={onHandleDblClick}
         onKeyDown={onHandleKeyDown}

@@ -66,7 +66,7 @@ export const NotificationRow: Component<NotificationRowProps> = (props) => {
       // handler, so a row without one carries no misleading affordance. Same
       // dual-mode pattern as FocusLabelBand and HeatStream.
       role={props.onActivateRow ? "button" : undefined}
-      tabIndex={props.onActivateRow ? 0 : undefined}
+      tabindex={props.onActivateRow ? 0 : undefined}
       onClick={() => props.onActivateRow?.(item())}
       onKeyDown={(e) => {
         if (e.key !== "Enter" && e.key !== " ") return;

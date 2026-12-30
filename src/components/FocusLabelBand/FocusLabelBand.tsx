@@ -63,7 +63,7 @@ export const FocusLabelBand: Component<FocusLabelBandProps> = (props) => {
       class={rootClass()}
       onClick={local.onClick}
       role={interactive() ? "button" : undefined}
-      tabIndex={interactive() ? 0 : undefined}
+      tabindex={interactive() ? 0 : undefined}
       onKeyDown={
         interactive()
           ? (e) => {

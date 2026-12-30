@@ -87,7 +87,7 @@ export const CopyField: Component<CopyFieldProps> = (props) => {
               input = el;
             }}
             aria-label={props.label}
-            readOnly
+            readonly
             spellcheck={false}
             value={props.value}
             onFocus={(e) => e.currentTarget.select()}

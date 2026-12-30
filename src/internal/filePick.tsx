@@ -51,7 +51,7 @@ export const createFilePick = (options: () => FilePickOptions) => {
         multiple={options().multiple}
         hidden
         // The control that opens it names the pick; this one is never reached.
-        tabIndex={-1}
+        tabindex={-1}
         aria-hidden="true"
         onClick={(e) => e.stopPropagation()}
         onChange={(e) => {

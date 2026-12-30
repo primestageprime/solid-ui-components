@@ -69,7 +69,7 @@ export const PressableMetricCard: Component<PressableMetricCardProps> = (
           value={local.value}
           color={local.tone}
           role="button"
-          tabIndex={0}
+          tabindex={0}
           title={local.hint}
           aria-label={local.spokenHint ?? local.hint}
           onClick={() => local.onPress()}
@@ -83,7 +83,7 @@ export const PressableMetricCard: Component<PressableMetricCardProps> = (
           <TopRightOverlayBox>
             <GlyphSlotGhostButton
               data-metric-edit=""
-              tabIndex={-1}
+              tabindex={-1}
               aria-hidden="true"
               title={local.hint}
               onClick={() => local.onPress()}

@@ -8,6 +8,10 @@ import ts from "typescript";
 const COMPAT = "src/internal/solid-compat";
 const FROM_COMPAT = new Set(["splitProps", "mergeProps", "onMount", "batch"]);
 const FROM_WEB = new Set(["JSX", "ValidComponent", "ComponentProps"]);
+const LOWERCASE = new Set([
+  "tabIndex", "readOnly", "noValidate", "maxLength", "inputMode", "autoFocus", "autoComplete",
+  "spellCheck", "autoCapitalize", "contentEditable", "crossOrigin", "colSpan", "rowSpan",
+]);
 const MODULES = new Set(["solid-js", "solid-js/web", "solid-js/store"]);
 const RENAMED = { "solid-js/web": "@solidjs/web", "solid-js/store": "solid-js" };
 
@@ -72,6 +76,10 @@ export function transform(file, text) {
         edits.push([last.getStart(source), call.arguments[0].getStart(source), "return "]);
         edits.push([call.arguments[0].end, last.end, ";"]);
       }
+    }
+    // Solid 2 types only the HTML attribute spelling.
+    if (ts.isJsxAttribute(node) && LOWERCASE.has(node.name.getText(source))) {
+      replace(node.name, node.name.getText(source).toLowerCase());
     }
     // <Index> -> <For keyed={false}>
     if (

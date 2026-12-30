@@ -79,7 +79,7 @@ export const SprintSelector: Component<SprintSelectorProps> = (props) => {
             <div
               class={`sui-sprint-selector__bar-group${local.selectedIndex === i() ? " sui-sprint-selector__bar-group--selected" : ""}`}
               role="button"
-              tabIndex={0}
+              tabindex={0}
               onClick={select}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {

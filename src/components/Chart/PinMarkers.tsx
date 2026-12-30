@@ -179,7 +179,7 @@ export function PinMarkers<TPin extends Pin = Pin>(
             <g
               class="sui-chart__pin-marker"
               role={merged.onClick ? "button" : undefined}
-              tabIndex={merged.onClick ? 0 : undefined}
+              tabindex={merged.onClick ? 0 : undefined}
               data-id={pin.id}
               data-selected={selected() ? "true" : undefined}
               data-emphasized={isEmphasized() ? "true" : undefined}

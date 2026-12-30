@@ -35,7 +35,7 @@ export const DigitsInput: Component<DigitsInputProps> = (props) => (
     <ThemedInput
       ref={wire}
       label={props.label}
-      inputMode="numeric"
+      inputmode="numeric"
       value={props.text}
       onChange={(event) => {
         const field = event.currentTarget;

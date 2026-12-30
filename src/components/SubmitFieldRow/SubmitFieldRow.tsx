@@ -88,7 +88,7 @@ export const SubmitFieldRow: Component<SubmitFieldRowProps> = (props) => {
         <SettingFieldBox>
           <NameInput
             placeholder={props.placeholder}
-            readOnly={submission.running()}
+            readonly={submission.running()}
             value={typed()}
             onInput={(e) => {
               const next = e.currentTarget.value;

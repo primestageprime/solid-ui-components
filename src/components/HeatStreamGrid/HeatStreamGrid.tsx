@@ -170,7 +170,7 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
                       selectable() && isRowAllSelected(row),
                   }]}
                   role={selectable() ? "button" : undefined}
-                  tabIndex={selectable() ? 0 : undefined}
+                  tabindex={selectable() ? 0 : undefined}
                   onClick={() => selectable() && toggleRow(row)}
                   onKeyDown={(e) => {
                     if (selectable() && (e.key === "Enter" || e.key === " ")) {
@@ -204,7 +204,7 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
                             ? "button"
                             : undefined
                         }
-                        tabIndex={
+                        tabindex={
                           items().length > 0 &&
                           (selectable() || local.onCellClick)
                             ? 0

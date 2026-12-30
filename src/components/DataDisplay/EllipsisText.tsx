@@ -63,7 +63,7 @@ const FocusableSpan: Component<JSX.HTMLAttributes<HTMLSpanElement>> = (props) =>
   const [local, rest] = splitProps(props, ["children"]);
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger must be focusable so the full value is reachable by keyboard; a <button> here is an atomic box that hugs its content and re-creates the G23 flex loop
-    <span tabIndex={0} {...rest}>
+    <span tabindex={0} {...rest}>
       {local.children}
     </span>
   );

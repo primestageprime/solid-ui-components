@@ -403,7 +403,7 @@ export const PopoverMenu = <Id extends string = string>(
                   aria-disabled={item.disabled === true ? "true" : undefined}
                   // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: intentional ARIA menu composite — <ul> panel with role="menuitem" <li>s; full keyboard support (tabIndex + Enter/Space onKeyDown) provided below
                   role="menuitem"
-                  tabIndex={0}
+                  tabindex={0}
                   onClick={() => {
                     if (item.disabled !== true) select(item.id);
                   }}
@@ -425,7 +425,7 @@ export const PopoverMenu = <Id extends string = string>(
                         href={href()}
                         aria-current={item.active === true ? "page" : undefined}
                         role="menuitem"
-                        tabIndex={0}
+                        tabindex={0}
                         onClick={closeToTrigger}
                         onKeyDown={(e) => {
                           // Enter follows a link by itself; Space does not.

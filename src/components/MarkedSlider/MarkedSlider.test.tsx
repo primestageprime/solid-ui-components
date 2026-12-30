@@ -281,7 +281,7 @@ describe("MarkedSlider", () => {
         value={50}
         label="Carpenters"
         keyStep={5}
-        readOnly
+        readonly
         onChange={onChange}
         onChangeEnd={onChangeEnd}
       />

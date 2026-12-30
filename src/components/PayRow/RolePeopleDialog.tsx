@@ -50,7 +50,7 @@ const OpenRolePeopleDialog: Component<RolePeopleDialogProps> = (props) => {
               label={names().length === 1 ? "Name" : `Person ${at + 1}`}
               autoSelect={names().length === 1}
               placeholder="No name"
-              readOnly={busy()}
+              readonly={busy()}
               value={name()}
               onInput={(e) => edit(at, e.currentTarget.value)}
             />

@@ -101,7 +101,7 @@ export const TypeToConfirm: Component<TypeToConfirmProps> = (props) => {
                 aria-describedby={`${id}-warning`}
                 autocapitalize="off"
                 spellcheck={false}
-                readOnly={running()}
+                readonly={running()}
                 value={typed()}
                 onInput={(e) => setTyped(e.currentTarget.value)}
                 onKeyDown={(e) => {

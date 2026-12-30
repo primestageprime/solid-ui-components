@@ -150,7 +150,7 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
         <SettingRow label={props.label} hint={props.statement}>
           <CurrencyInputByScale
             name="balance"
-            readOnly={busy()}
+            readonly={busy()}
             value={() => {
               const amount = cents();
               return amount === undefined ? undefined : amount / 100;
@@ -163,7 +163,7 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
             <TextSublabel>as of</TextSublabel>
             <DatePicker
               aria-label={`${props.label}, the day it is true for`}
-              readOnly={busy()}
+              readonly={busy()}
               value={day()}
               onChange={(iso) => edit(() => setDay(iso))}
             />

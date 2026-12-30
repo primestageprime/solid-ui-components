@@ -98,7 +98,7 @@ export function EntityCard(props: EntityCardProps): JSX.Element {
         "sui-entity-card--removable": !!props.onRemove,
       }]}
       role={props.onClick ? "button" : undefined}
-      tabIndex={props.onClick ? 0 : undefined}
+      tabindex={props.onClick ? 0 : undefined}
       aria-pressed={props.onClick ? !!props.selected : undefined}
       draggable={props.drag ? true : undefined}
       onDragStart={(e) => props.drag?.onDragStart(e)}

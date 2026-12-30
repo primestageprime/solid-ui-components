@@ -131,7 +131,7 @@ export function Treemap<
               class="sui-treemap__outer-header"
               title={p.outerTitle?.(cell)}
               role={p.onOuterClick ? "button" : undefined}
-              tabIndex={p.onOuterClick ? 0 : undefined}
+              tabindex={p.onOuterClick ? 0 : undefined}
               onClick={(e) => {
                 e.stopPropagation();
                 p.onOuterClick?.(cell, e);
@@ -160,7 +160,7 @@ export function Treemap<
                     style={{ flex: innerFlex(inner.weight) }}
                     title={p.innerTitle?.(cell, inner)}
                     role={p.onInnerClick ? "button" : undefined}
-                    tabIndex={p.onInnerClick ? 0 : undefined}
+                    tabindex={p.onInnerClick ? 0 : undefined}
                     onClick={(e) => {
                       e.stopPropagation();
                       p.onInnerClick?.(cell, inner, e);
@@ -193,7 +193,7 @@ export function Treemap<
             style={{ flex: outerFlex(sb().weight) }}
             title={sb().title}
             role={sb().onClick ? "button" : undefined}
-            tabIndex={sb().onClick ? 0 : undefined}
+            tabindex={sb().onClick ? 0 : undefined}
             onClick={(e) => {
               e.stopPropagation();
               sb().onClick?.(e);

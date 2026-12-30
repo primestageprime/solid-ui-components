@@ -98,7 +98,7 @@ export function SpanLanes<T extends SpanDatum>(
               class="sui-chart__span"
               data-span-id={String(s().datum.id)}
               role="button"
-              tabIndex={0}
+              tabindex={0}
               aria-label={
                 props.describe
                   ? props.describe(s().datum)

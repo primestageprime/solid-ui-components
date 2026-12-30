@@ -114,7 +114,7 @@ export function GroupedSelector<T extends GroupedItem, G extends string>(
                       <div
                         class="sui-grouped-selector__item"
                         role="option"
-                        tabIndex={-1}
+                        tabindex={-1}
                         data-item-id={item.id}
                         aria-selected={selectedId() === item.id}
                         onClick={() => select(item.id)}

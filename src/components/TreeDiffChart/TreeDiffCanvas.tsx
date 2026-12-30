@@ -340,7 +340,7 @@ export function TreeDiffCanvas(props: TreeDiffCanvasProps): JSX.Element {
               data-node-id={n.id}
               data-kind={n.changeKind}
               role="button"
-              tabIndex={0}
+              tabindex={0}
               aria-label={`${n.label} ${n.hash}`}
               onClick={() => activate(n)}
               onKeyDown={(e) => {

@@ -157,7 +157,7 @@ export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
               <rect
                 class="sui-chart__value-handle-grip"
                 role="slider"
-                tabIndex={0}
+                tabindex={0}
                 aria-label={props.label(d(), i)}
                 aria-valuenow={props.value(d(), i)}
                 aria-orientation="vertical"

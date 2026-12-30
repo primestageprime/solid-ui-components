@@ -407,7 +407,7 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
       maxValue={props.domain[1]}
       step={drag()}
       disabled={removed()}
-      readOnly={props.readOnly}
+      readonly={props.readOnly}
       data-removed={removed() ? "" : undefined}
       data-readonly={props.readOnly ? "" : undefined}
       data-off-range={dial().offRange ? "" : undefined}

@@ -179,7 +179,7 @@ export const Modal: Component<ModalProps> = (props) => {
             <Show when={props.onSubmit} fallback={content()}>
               <form
                 class="sui-modal__form"
-                noValidate
+                novalidate
                 onKeyDown={submitOnEnter}
                 onSubmit={submitHandler(() => props.onSubmit?.())}
               >

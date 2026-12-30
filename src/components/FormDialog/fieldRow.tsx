@@ -136,7 +136,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 <NameInput
                   autoSelect={props.first}
                   placeholder={field().placeholder}
-                  readOnly={props.readOnly}
+                  readonly={props.readOnly}
                   value={text()}
                   onInput={(e) => props.onEdit(e.currentTarget.value)}
                 />
@@ -147,7 +147,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 <CurrencyInputByScale
                   name={labelId}
                   min={floor(field())}
-                  readOnly={props.readOnly}
+                  readonly={props.readOnly}
                   value={() => {
                     const cents = figure();
                     return cents === undefined ? undefined : cents / 100;
@@ -170,14 +170,14 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                     <CurrencyInputByScale
                       name={`${labelId}-min`}
                       label="Min"
-                      readOnly={props.readOnly}
+                      readonly={props.readOnly}
                       value={() => dollars(ends()[0])}
                       onChange={(typed) => props.onEdit([cents(typed), ends()[1]])}
                     />
                     <CurrencyInputByScale
                       name={`${labelId}-max`}
                       label="Max"
-                      readOnly={props.readOnly}
+                      readonly={props.readOnly}
                       value={() => dollars(ends()[1])}
                       onChange={(typed) => props.onEdit([ends()[0], cents(typed)])}
                     />
@@ -190,7 +190,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 <ThemedNumberInput
                   name={labelId}
                   min={floor(field())}
-                  readOnly={props.readOnly}
+                  readonly={props.readOnly}
                   formatOptions={field().kind === "percent" ? PERCENT : undefined}
                   value={figure}
                   onChange={props.onEdit}
@@ -198,7 +198,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
               )}
             </Match>
             <Match when={as<DateFormField>(props.field, "date")}>
-              <DatePicker readOnly={props.readOnly} value={text()} onChange={props.onEdit} />
+              <DatePicker readonly={props.readOnly} value={text()} onChange={props.onEdit} />
             </Match>
             <Match when={as<ChoiceFormField>(props.field, "choice")}>
               {(field) => (

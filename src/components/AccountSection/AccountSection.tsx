@@ -198,7 +198,7 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
         <SettingRow label="Name">
           <NameInput
             placeholder="Account name"
-            readOnly={busy()}
+            readonly={busy()}
             value={shownName()}
             onInput={(e) => edit(() => setTypedName(e.currentTarget.value))}
           />

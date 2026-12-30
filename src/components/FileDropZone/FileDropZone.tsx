@@ -107,7 +107,7 @@ export const FileDropZone: Component<FileDropZoneProps> = (rawProps) => {
       class={classes()}
       role="button"
       aria-disabled={local.disabled}
-      tabIndex={local.disabled ? -1 : 0}
+      tabindex={local.disabled ? -1 : 0}
       onClick={browse}
       onKeyDown={(e) => {
         // Space would otherwise scroll the page under the zone.

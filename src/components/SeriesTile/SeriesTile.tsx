@@ -63,7 +63,7 @@ export const SeriesTile: Component<SeriesTileProps> = (props) => {
 			gap="sm"
 			interactive={props.onOpen !== undefined}
 			role={props.onOpen ? "button" : undefined}
-			tabIndex={props.onOpen ? 0 : undefined}
+			tabindex={props.onOpen ? 0 : undefined}
 			aria-label={props.onOpen ? `Open ${props.title}` : undefined}
 			onClick={open}
 			onKeyDown={key}

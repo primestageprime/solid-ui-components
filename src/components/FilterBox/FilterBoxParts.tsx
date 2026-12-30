@@ -90,7 +90,7 @@ export const FilterOffers: Component<{
     id={props.id}
     role="listbox"
     aria-label="Filters"
-    tabIndex={-1}
+    tabindex={-1}
     onMouseDown={keepFocus}
   >
     {props.children}
@@ -110,7 +110,7 @@ export const FilterOffer: Component<{
     id={props.id}
     role="option"
     aria-selected={false}
-    tabIndex={-1}
+    tabindex={-1}
     data-highlighted={props.highlighted ? "" : undefined}
     onClick={() => props.onPick()}
   >
@@ -138,7 +138,7 @@ export const FilterList: Component<{
       role="listbox"
       aria-label="Filters"
       aria-multiselectable="true"
-      tabIndex={-1}
+      tabindex={-1}
     >
       {props.children}
     </div>
@@ -172,7 +172,7 @@ export const FilterListRow: Component<{
     class="sui-option-list__row"
     id={props.id}
     role="option"
-    tabIndex={-1}
+    tabindex={-1}
     aria-selected={props.picked}
     data-selected={props.picked ? "" : undefined}
     data-highlighted={props.highlighted ? "" : undefined}

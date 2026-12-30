@@ -74,7 +74,7 @@ const OpenNameDialog: Component<NameDialogProps> = (props) => {
           autoSelect
           aria-describedby={messageId}
           placeholder={props.placeholder}
-          readOnly={busy()}
+          readonly={busy()}
           value={typed()}
           onInput={(e) => {
             setTyped(e.currentTarget.value);

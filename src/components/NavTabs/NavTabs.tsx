@@ -165,7 +165,7 @@ const PageTabLink = (props: { page: PageTab; current: boolean }) => {
       aria-disabled="true"
       aria-current={props.current ? "page" : undefined}
       aria-label={`${props.page.label}. ${props.page.disabledReason}`}
-      tabIndex={0}
+      tabindex={0}
     />
   );
   return (
@@ -358,7 +358,7 @@ const PanelStrip = (props: PanelsProps & { class: string }) => {
               }]}
               role="tab"
               aria-selected={id === props.current}
-              tabIndex={id === tabStop() ? 0 : -1}
+              tabindex={id === tabStop() ? 0 : -1}
               ref={(el) => {
                 buttons.set(id, el);
                 fold.tab(id)(el);

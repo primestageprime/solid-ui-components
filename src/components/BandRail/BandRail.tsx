@@ -281,7 +281,7 @@ export const BandRail: Component<BandRailProps> = (rawProps) => {
       }}
       class={classes()}
       role="slider"
-      tabIndex={local.disabled ? -1 : 0}
+      tabindex={local.disabled ? -1 : 0}
       aria-label={local.label}
       aria-valuemin={local.domain[0]}
       aria-valuemax={local.domain[1]}

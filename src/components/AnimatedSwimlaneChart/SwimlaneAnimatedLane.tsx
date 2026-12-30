@@ -401,7 +401,7 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
                   width={cardW()}
                   height={props.cardHeight}
                   role="button"
-                  tabIndex={0}
+                  tabindex={0}
                   onMouseEnter={() => {
                     if (!props.renderPopover) return;
                     setHover({

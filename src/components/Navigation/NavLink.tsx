@@ -54,7 +54,7 @@ export const NavLink: Component<NavLinkProps> = (props) => {
       {...others}
       href={local.disabled ? undefined : local.href}
       aria-disabled={local.disabled ? "true" : undefined}
-      tabIndex={local.disabled ? 0 : local.tabIndex}
+      tabindex={local.disabled ? 0 : local.tabIndex}
       onClick={local.disabled ? (e: MouseEvent) => e.preventDefault() : local.onClick}
     >
       {local.children}

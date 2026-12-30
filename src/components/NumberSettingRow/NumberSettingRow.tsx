@@ -165,7 +165,7 @@ export const NumberSettingRow: Component<NumberSettingRowProps> = (props) => {
           fit={fit()}
           min={(props.min ?? -1) >= 0 ? 0 : undefined}
           stepFor={moneyStepFor}
-          readOnly={submission.running()}
+          readonly={submission.running()}
           value={shown}
           onChange={edit}
         />
