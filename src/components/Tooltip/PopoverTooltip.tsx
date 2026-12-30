@@ -151,7 +151,20 @@ export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
     if (e.pointerType === "touch") return;
     scheduleHide();
   };
+  // Kobalte gives focus back to the trigger on every close. That focus is not
+  // the reader's, and taken as theirs it opens the popover again. So it goes
+  // back only when focus was inside the popover, and opens nothing.
+  let restoring = false;
+  const onCloseAutoFocus = (e: Event) => {
+    if (!(e.target as HTMLElement).contains(document.activeElement)) {
+      e.preventDefault();
+      return;
+    }
+    restoring = true;
+    queueMicrotask(() => (restoring = false));
+  };
   const onTriggerFocus: JSX.EventHandlerUnion<HTMLElement, FocusEvent> = () => {
+    if (restoring) return;
     setFocused(true);
   };
   const onTriggerBlur: JSX.EventHandlerUnion<HTMLElement, FocusEvent> = () => {
@@ -186,6 +199,7 @@ export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
           )}
           onPointerEnter={onContentPointerEnter}
           onPointerLeave={onContentPointerLeave}
+          onCloseAutoFocus={onCloseAutoFocus}
         >
           <KobaltePopover.Arrow class="sui-popover-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
           {resolveContent(local.content)}

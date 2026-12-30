@@ -1,3 +1,4 @@
+import { flush } from "solid-js";
 import { attrValue } from "../../internal/solid-compat";
 import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup } from "@solidjs/testing-library";
@@ -487,17 +488,21 @@ describe("Dropdown — a reason on a row", () => {
     expect(tooltipText()).toEqual([]);
     // No timer advances: the tooltip opens in the same task as the hover.
     options[2].dispatchEvent(new MouseEvent("pointerenter"));
+    flush();
     expect(tooltipText()).toEqual(["Sold out"]);
     options[2].dispatchEvent(new MouseEvent("pointerleave"));
+    flush();
     await new Promise((r) => setTimeout(r, 150));
     // An available row carries its reason the same way.
     options[1].dispatchEvent(new MouseEvent("pointerenter"));
+    flush();
     expect(tooltipText()).toEqual(["Billed per seat"]);
   });
 
   it("shows the reason in a Tooltip when the keyboard focuses the row", async () => {
     const { options } = await mountExplained();
     key(options[0], "ArrowDown");
+    flush();
     expect(document.activeElement).toBe(options[1]);
     expect(tooltipText()).toEqual(["Billed per seat"]);
   });
@@ -505,6 +510,7 @@ describe("Dropdown — a reason on a row", () => {
   it("opens no Tooltip for a row without a reason", async () => {
     const { options } = await mountExplained();
     options[0].dispatchEvent(new MouseEvent("pointerenter"));
+    flush();
     options[0].focus();
     expect(tooltipText()).toEqual([]);
   });
@@ -512,8 +518,10 @@ describe("Dropdown — a reason on a row", () => {
   it("closes the menu on Escape while a row's Tooltip is open", async () => {
     const { container, trigger, options } = await mountExplained();
     key(options[0], "ArrowDown");
+    flush();
     expect(tooltipText()).toEqual(["Billed per seat"]);
     key(document.activeElement!, "Escape");
+    flush();
     await tick();
     expect(container.querySelector('[role="listbox"]')).toBeNull();
     expect(document.activeElement).toBe(trigger);
