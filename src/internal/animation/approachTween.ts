@@ -82,9 +82,8 @@ export const createApproachTween = <T>(
 ): Accessor<T | null> => {
   const clock = options.clock ?? realClock;
   const documentHidden = createDocumentHidden();
-  // Through a function: Solid 2 reads a bare function argument as a derivation.
   const [rendered, setRendered] = createSignal<T | null>(
-    (() => untrack(options.target)) as never,
+    untrack(options.target) as Exclude<T, Function> | null,
   );
 
   let handle: number | null = null;

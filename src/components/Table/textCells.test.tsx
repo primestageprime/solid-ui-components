@@ -110,14 +110,14 @@ describe("StringCell / IdCell — tooltip iff the value is clipped", () => {
 describe("LongTextCell — inline char-count reveal (unchanged behavior)", () => {
   it("shows a 'more...' affordance when the value exceeds maxLength", () => {
     const { container } = render(() => (
-      <LongTextCell value={"x".repeat(80)} maxlength={40} />
+      <LongTextCell value={"x".repeat(80)} maxLength={40} />
     ));
     expect(container.querySelector(".sui-value-longtext__more")).not.toBeNull();
   });
 
   it("renders the whole value with no affordance when it fits", () => {
     const { container } = render(() => (
-      <LongTextCell value="short" maxlength={40} />
+      <LongTextCell value="short" maxLength={40} />
     ));
     expect(container.querySelector(".sui-value-longtext__more")).toBeNull();
     expect(container.textContent).toContain("short");

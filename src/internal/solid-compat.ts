@@ -21,6 +21,7 @@ import {
   getOwner,
   isDisposed,
   omit,
+  onFlush,
   onCleanup as solidOnCleanup,
   onSettled,
   runWithOwner,
@@ -207,7 +208,8 @@ export function onMount(fn: () => void): void {
     dispose?.();
   });
   const owner = frame.component;
-  queueMicrotask(() => {
+  // As soon as the running flush ends, so before the browser paints.
+  onFlush(() => {
     if (!gone) dispose = framed(owner, () => untrack(fn));
   });
 }

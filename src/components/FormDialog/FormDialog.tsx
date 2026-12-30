@@ -209,7 +209,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
               problem={left().has(key) ? problem(key) : undefined}
               problemId={problemIdOf(key)}
               first={at() === 0}
-              readonly={busy()}
+              readOnly={busy()}
               onEdit={(next) => edit(key, next)}
               onLeave={() => afterPress(() => leave(key))}
             />
