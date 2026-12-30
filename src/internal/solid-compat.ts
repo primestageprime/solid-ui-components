@@ -70,7 +70,10 @@ export function mergeProps<S extends unknown[]>(
 ): MergeProps<S> {
   const resolve = (source: unknown): AnyProps | undefined =>
     (typeof source === "function" ? source() : source) as AnyProps | undefined;
+  // Symbols are Solid's own markers. Passing a source's through would make
+  // Solid take this view for that source, and drop the other sources' keys.
   const read = (key: PropertyKey): unknown => {
+    if (typeof key === "symbol") return undefined;
     for (let i = sources.length - 1; i >= 0; i--) {
       const value = resolve(sources[i])?.[key];
       if (value !== undefined) return value;
@@ -78,12 +81,13 @@ export function mergeProps<S extends unknown[]>(
     return undefined;
   };
   const has = (key: PropertyKey): boolean =>
+    typeof key !== "symbol" &&
     sources.some((s) => {
       const source = resolve(s);
       return source !== undefined && source !== null && key in source;
     });
   const keys = (): (string | symbol)[] => [
-    ...new Set(sources.flatMap((s) => Reflect.ownKeys(resolve(s) ?? {}))),
+    ...new Set(sources.flatMap((s) => Object.keys(resolve(s) ?? {}))),
   ];
   return new Proxy({} as AnyProps, {
     get: (_, key) => read(key),
@@ -98,6 +102,7 @@ export function mergeProps<S extends unknown[]>(
 
 /** A live view of the listed keys of `props`. */
 function pick<T extends object>(props: T, keys: readonly (keyof T)[]): T {
+  // Only string keys are ever listed, so Solid's symbol markers stay hidden.
   const wanted = new Set<PropertyKey>(keys as readonly PropertyKey[]);
   const source = props as AnyProps;
   return new Proxy({} as AnyProps, {
