@@ -1001,13 +1001,16 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
 
   return (
     <div
-      ref={host}
+      // The stylesheet turns the drawing by these two lengths.
+      ref={(el) => {
+        host = el;
+        createEffect(() => {
+          el.style.setProperty("--sui-levels-length", `${frame().viewWidth}px`);
+          el.style.setProperty("--sui-levels-breadth", `${frame().viewHeight}px`);
+        });
+      }}
       class="sui-levels-timeline"
       classList={{ "sui-levels-timeline--down": down() }}
-      style={{
-        "--sui-levels-length": `${frame().viewWidth}px`,
-        "--sui-levels-breadth": `${frame().viewHeight}px`,
-      }}
       data-flag-shape={props.formatFlag === undefined ? undefined : "pill"}
       data-selected-mutation={props.selectedMutationId}
       data-dragging-mutation={draggingId()}

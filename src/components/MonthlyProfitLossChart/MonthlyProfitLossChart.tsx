@@ -338,9 +338,10 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
       {/* biome-ignore lint/a11y/useSemanticElements: a chart whose pins are its controls; an SVG has no <fieldset> */}
       <svg
         class="sui-pnl-chart__svg"
-        style={{
-          "--pnl-chart-breadth": `${size().height}px`,
-        }}
+        // The stylesheet turns the drawing by this length.
+        ref={(el) =>
+          createEffect(() => el.style.setProperty("--pnl-chart-breadth", `${size().height}px`))
+        }
         width={size().width}
         height={size().height}
         role="group"
