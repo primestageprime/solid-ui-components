@@ -92,6 +92,13 @@
   -webkit-user-select: text;
   user-select: text;
 }
+/* Over a person's name (`RowPersonLabel`: 12px, weight 400, on a 16px line). */
+.themed-input.themed-input--row-name.themed-input--row-person {
+  height: 16px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
 .themed-input.themed-input--row-name:focus {
   outline: 2px solid var(--sui-border-focus, var(--sui-accent));
   outline-offset: 1px;

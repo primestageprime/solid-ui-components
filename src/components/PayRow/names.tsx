@@ -34,6 +34,8 @@ type NameProps = Pick<
   | "onMenu" | "lift"
   | "delta"
   | "people"
+  | "onRenamePerson"
+  | "personEditor"
   | "heads"
 >;
 
@@ -181,7 +183,11 @@ export const StackedName: Component<NameProps> = (p) => {
         <NameBadge badge={p.badge} layout="stacked" />
         <StackedDelta delta={p.delta} />
       </StackedNameLine>
-      <RowPeople people={p.people ?? []} heads={p.heads} />
+      <RowPeople
+        people={p.people ?? []}
+        heads={p.heads}
+        {...(p.struck ? {} : { onRename: p.onRenamePerson, editor: p.personEditor })}
+      />
     </StackedNames>
   </StackedNameColumn>
   );

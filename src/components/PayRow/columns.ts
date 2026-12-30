@@ -269,3 +269,7 @@ export const ListStack = createStack({
 export const IndentStack = createStack({ gap: "xs", style: { "padding-left": "14px" } });
 /** Who is in a role: the width that the names have. */
 export const PeopleSlot = createBox({ style: { width: "100%", "min-width": "0", overflow: "hidden" } });
+/** The names as buttons: they stand as the plain line's letters do. */
+export const PeopleLine = createRow({ align: "center", style: { gap: "0", "min-width": "0" } });
+/** One of them: its own width, cut short when even one name has no room. */
+export const PersonSlot = createBox({ style: { flex: "0 1 auto", "min-width": "0" } });

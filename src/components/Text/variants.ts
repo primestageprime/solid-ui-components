@@ -550,6 +550,14 @@ export const RowPersonLabel = createText({
   style: /* @__PURE__ */ withStyle(ROW_NAME, { "font-size": "12px", "font-weight": "400", "line-height": "16px" } as const),
 });
 
+/** What stands between and after `RowPersonLabel`s on one line (", " and " +2"): it keeps its spaces and its room. */
+export const RowPersonMark = createText({
+  variant: "label",
+  as: "span",
+  color: "var(--sui-text-secondary)",
+  style: /* @__PURE__ */ withStyle(ROW_NAME, { "font-size": "12px", "font-weight": "400", "line-height": "16px", "white-space": "pre", flex: "none" } as const),
+});
+
 /** `RowNameLabel` with a line through it: a removed row's name. */
 export const StruckRowNameLabel = createText({
   variant: "label",

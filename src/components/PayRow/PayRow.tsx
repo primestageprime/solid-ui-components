@@ -103,6 +103,11 @@ export interface PayRowProps {
   /** Stands in the name's place while renaming: a `RowNameField` on a
    *  two-line row. */
   nameEditor?: JSX.Element;
+  /** Two-line role row: each name in `people` is a button that calls this with
+   *  its place in `people`. Absent, or on a struck row, the names are plain text. */
+  onRenamePerson?: (at: number) => void;
+  /** Stands in the place of the names while one is renamed: a `RowPersonField`. */
+  personEditor?: JSX.Element;
   /** A status badge after the name, already worded ("New" for a role this
    *  change adds). Absent or empty draws none. */
   badge?: string;
