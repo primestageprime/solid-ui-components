@@ -2,6 +2,8 @@
 // lastReviewedBy: adlai.arnold
 // Series (LineSeries / etc.) — Structural (Depth 1). SVG chart slot; composes no library components.
 // Tags: shows:chart, shows:bar, shows:mark, does:view, data:series, data:time-series, role:slot
+import { downRefCaption } from "./downRefCaption";
+import { ScreenLayer } from "./ScreenLayer";
 import {
   type Component,
   createEffect,
@@ -609,6 +611,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
     orientation: props.orientation,
     value: toScaleValue(props.value),
   }));
+  const down = () => ctx.plot().direction === "down";
   const strokeColor = () => props.color ?? props.stroke ?? "currentColor";
   // Plot-local pixels: x1=0 sits at the plot's left edge. `ScrubChart`'s
   // adapter (ScrubChartReferenceLine.tsx) supplies frame-absolute pixels
@@ -635,7 +638,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
           stroke-dasharray={props.strokeDasharray ?? "4 4"}
           opacity={props.opacity ?? 0.6}
         />
-        <Show when={horizontalMark().caption}>
+        <Show when={!down() && horizontalMark().caption}>
           {(caption) => (
             <text
               class="sui-chart__ref-label"
@@ -672,7 +675,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
 				    against. Do not snap it for symmetry. */}
         <line
           y1={
-            props.label && props.labelSeat !== "above"
+            props.label && !down() && props.labelSeat !== "above"
               ? CAPTION_RULE_CLEARANCE
               : 0
           }
@@ -684,7 +687,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
           stroke-dasharray={props.strokeDasharray ?? "4 4"}
           opacity={props.opacity ?? 0.6}
         />
-        <Show when={props.label}>
+        <Show when={!down() && props.label}>
           <text
             class="sui-chart__ref-label"
             style={
@@ -714,6 +717,36 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
             {props.label}
           </text>
         </Show>
+      </Show>
+      <Show when={down() && props.label}>
+        {(label) => {
+          const at = () =>
+            downRefCaption(
+              resolved().orientation,
+              resolved().orientation === "horizontal"
+                ? ctx.innerHeight() - ctx.yScale()(resolved().value)
+                : ctx.xScale()(resolved().value),
+              label().length * CAPTION_CHAR_PX,
+              { width: ctx.innerHeight(), height: ctx.innerWidth() },
+            );
+          return (
+            <ScreenLayer>
+              <text
+                class="sui-chart__ref-label"
+                style={
+                  props.labelColor === undefined
+                    ? undefined
+                    : { fill: props.labelColor }
+                }
+                x={at().x}
+                y={at().y}
+                text-anchor={at().anchor}
+              >
+                {label()}
+              </text>
+            </ScreenLayer>
+          );
+        }}
       </Show>
     </g>
   );

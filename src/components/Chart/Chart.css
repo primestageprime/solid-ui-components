@@ -555,7 +555,7 @@
   width: 100%;
   min-width: 0;
 }
-.sui-chart--down .sui-chart__svg text:not([transform]) {
+.sui-chart--down .sui-chart__svg text:not([transform]):not(.sui-chart__screen text) {
   transform: rotate(-90deg);
   transform-box: fill-box;
   transform-origin: center;

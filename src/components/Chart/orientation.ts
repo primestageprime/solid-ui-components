@@ -77,6 +77,26 @@ export function plotFrame(
   };
 }
 
+/** A group under the plot's own transform that undoes the turn: inside it
+ *  `(x, y)` are screen pixels from the plot's screen top left. */
+export function screenLayerTransform(
+  direction: TimeDirection,
+  innerHeight: number,
+): string | undefined {
+  return direction === "down"
+    ? `translate(0, ${innerHeight}) rotate(-90)`
+    : undefined;
+}
+
+/** A plot-local point in the screen layer's pixels, running down. */
+export function toLayer(
+  x: number,
+  y: number,
+  innerHeight: number,
+): { x: number; y: number } {
+  return { x: innerHeight - y, y: x };
+}
+
 /** The box in the plot's own axes, for code that picks ticks and insets from a
  *  measured size: running down, width lies along the screen's height. */
 export function logicalBox(

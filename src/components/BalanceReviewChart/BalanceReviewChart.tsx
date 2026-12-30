@@ -34,6 +34,8 @@
 // `CashflowScrubChart.css` reads, so the two families match on every theme.
 // `size="fill"` takes a `ChartFrame`'s box, as `ActualForecastChart` does.
 // ============================================
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, type JSX, Show, createMemo } from "solid-js";
 import { filter, find, map } from "../../fn";
 import {
@@ -84,6 +86,9 @@ export interface BalanceReviewMark {
 
 /** @deprecated Use CashflowCompareCard and its CashflowCompareCardProps. */
 export interface BalanceReviewChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   readonly actual: readonly BalanceReviewPoint[];
   /** The frozen forecast. Omitted or empty, no dashed line, no strip. */
   readonly forecast?: readonly BalanceReviewPoint[];
@@ -131,6 +136,8 @@ const MUTED = "var(--sui-text-muted, #94a3b8)";
 const NEGATIVE = "var(--sui-cashflow-negative, rgba(230, 70, 70, 0.85))";
 const MARGIN = { top: 18, right: 170, bottom: 34, left: 56 };
 const DAY_MS = 86_400_000;
+/** Time running down, the end captions stack under the plot: three rows. */
+const DOWN_END_ROOM = 72;
 const HEADROOM = 1.12;
 /** The bracket stands this far past the plot edge: clear of the line ends,
  *  so it reads as a measure beside them and not as a last segment of either
@@ -148,6 +155,7 @@ const sameDay = (a: Date, b: Date): boolean => isoDay(a) === isoDay(b);
  *  pair of lines. Its `differences` replace the strip, `pointMarks` the captioned
  *  dots, and `dayMarks` the "forecast made" rule. */
 export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) => {
+  const direction = useTimeDirection(() => props.direction);
   const hasStrip = () => (props.variance?.length ?? 0) > 0;
   const stripHeight = () => props.strip?.height ?? 64;
   const stripGap = () => props.strip?.gap ?? 22;
@@ -156,7 +164,11 @@ export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) =>
   const filling = () => props.size === "fill";
   const width = () => fixed()?.width ?? WIDTH;
   const height = () => fixed()?.height ?? PLOT_HEIGHT + stripBand();
-  const margin = () => ({ ...MARGIN, bottom: MARGIN.bottom + stripBand() });
+  const margin = () => ({
+    ...MARGIN,
+    right: direction() === "down" ? DOWN_END_ROOM : MARGIN.right,
+    bottom: MARGIN.bottom + stripBand(),
+  });
   const forecast = () => props.forecast ?? [];
   const band = () => props.forecastBand ?? [];
   /** The floor is the bottom; the top leaves headroom over the highest line
@@ -213,6 +225,7 @@ export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) =>
   const dateWords = (d: Date) => props.dateFormat?.(d) ?? isoDay(d);
   return (
     <Chart
+      direction={direction()}
       width={width()}
       height={height()}
       xDomain={[props.xDomain[0], props.xDomain[1]]}

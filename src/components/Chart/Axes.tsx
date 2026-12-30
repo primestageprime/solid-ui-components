@@ -133,7 +133,7 @@ export const XAxis: Component<AxisProps> = (props) => {
               transform={
                 down()
                   ? // Time runs down: the label stands level, left of the axis.
-                    `translate(0, 8) rotate(-90)`
+                    `translate(0, ${Math.max(8, (props.labelOffset ?? 16) - 8)}) rotate(-90)`
                   : props.rotateLabels
                   ? // x-shift = capHeight * sin(45°) ≈ 6px for 0.7rem font.
                     // Puts the rotated text's top corner directly under the tick.
