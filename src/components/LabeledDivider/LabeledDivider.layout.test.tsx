@@ -26,7 +26,14 @@ describe("LabeledDivider layout purity", () => {
   // jsdom lays nothing out, so this reads the rules that let a label wrap.
   it("lets a long label wrap, and keeps a piece of the line at each side", () => {
     expect(css).not.toMatch(/nowrap/);
-    expect(css).toMatch(/__label \{[^}]*max-width: calc\(100% - 48px\);/);
+    expect(css).toMatch(/__label \{[^}]*overflow-wrap: anywhere;/);
+    expect(css).toMatch(/__rule \{[^}]*min-width: 16px;/);
+  });
+
+  // In a centered column the divider is as wide as its content, so a percentage
+  // cap on the label takes its share out of the label: "or" broke into "o", "r".
+  it("puts no width cap on the label, so a short one stays on one line", () => {
+    expect(css).not.toMatch(/__label \{[^}]*max-width:/);
   });
 
   it("keeps deriving aria-label from a string label, overridable by prop", () => {

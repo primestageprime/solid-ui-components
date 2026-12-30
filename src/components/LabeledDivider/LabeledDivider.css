@@ -10,9 +10,11 @@
 }
 
 /* Each flanking rule line is a real GrowBox element (Layout) that grows to fill
-   the space beside the label; this rule paints it as a 1px line. */
+   the space beside the label; this rule paints it as a 1px line. The minimum
+   width keeps a piece of the line at each side of a long label. */
 .sui-labeled-divider__rule {
   height: 1px;
+  min-width: 16px;
   background: var(--sui-border);
 }
 
@@ -21,9 +23,8 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--sui-text-muted);
-  /* A long label wraps, and leaves room at each side for the row's 8px gap and
-     16px of the line. */
-  max-width: calc(100% - 48px);
+  /* A long label wraps. Do not cap its width with a percentage: in a centered
+     column the row is as wide as its content, and the cap breaks a short word. */
   overflow-wrap: anywhere;
   text-align: center;
   text-wrap: balance;
