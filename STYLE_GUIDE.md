@@ -425,6 +425,28 @@ test can measure this. `src/themes/__tests__/selectionSize.test.ts` reads the
 stylesheets and refuses a new size property on a selected state. It does not
 replace the pass: it cannot see a mark that a component adds in its markup.
 
+### The theme choice lives in Settings
+
+Peter, 2026-12-30: "the light dark theme switcher should be in the settings
+menu, and the settings menu should open off of clicking your profile icon. That
+should incrementally apply to all of the websites."
+
+The settings menu is `UserMenu`, the menu that the profile icon opens. For every
+app, at every width, signed in or out:
+
+1. **Settings opens from the profile icon.** The only way to it is a row in, or
+   the body of, that menu.
+2. **The theme choice is in Settings.** It is `UserMenu`'s `theme`, one pick from
+   the profile icon.
+3. **Nothing else holds either.** No gear, sun or moon in the bar, the nav or a
+   page.
+4. **The choice is `STOCK_THEMES`:** HUD, Material 3 light and Material 3 dark.
+5. **The app owns the theme.** A pick reports a `ThemeId`; the app calls
+   `loadTheme` and `persistTheme`. Picking the current theme changes nothing.
+
+`TopBarActions` keeps this law: it has no button for either. Its `mode` (Light
+and Dark only) is for an app that has not moved to `theme` yet.
+
 ## Showcase Conventions
 
 Each component gets a showcase file in `dev/showcases/` following the depth layout:

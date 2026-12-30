@@ -1,0 +1,1 @@
+- **The theme choice lives in Settings, and Settings opens from the profile icon** (roundtuit #764, `STYLE_GUIDE.md`). `UserMenu`, `BarUserMenu` and `TopBarActions` take `theme` (`{ value, onChange }`) and list the stock themes in the account menu. New export `STOCK_THEMES`: HUD, Material 3 light and Material 3 dark.

@@ -470,6 +470,8 @@ export {
   persistTheme,
 } from "./themes/loader";
 export type { ThemeId, ThemeEntry } from "./themes/manifest";
+export { STOCK_THEMES } from "./themes/stock";
+export type { StockTheme } from "./themes/stock";
 // The treatment contract: how a theme draws its surfaces (treatment.ts). A tool
 // that writes a theme file (a consumer's theme tuner) states LEGACY_TREATMENT.
 export {

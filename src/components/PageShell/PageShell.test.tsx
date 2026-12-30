@@ -156,7 +156,7 @@ describe("AppTopBar", () => {
   const buttons = () =>
     screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
 
-  it("moves the mode switch and Settings into the account menu when narrow", async () => {
+  it("keeps the theme choice and Settings in the account menu", async () => {
     const { onModeChange, onOpenSettings } = setup(390);
     await waitFor(() =>
       expect(buttons()).toEqual(["Notifications", "Account menu"]),
@@ -202,7 +202,7 @@ describe("AppTopBar", () => {
     setup(820, "Acme");
     await new Promise((done) => requestAnimationFrame(done));
     expect(screen.getByText(/Brand/)).toBeTruthy();
-    expect(buttons()).toHaveLength(3);
+    expect(buttons()).toHaveLength(2);
   });
 });
 

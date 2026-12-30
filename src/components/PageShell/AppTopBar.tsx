@@ -17,7 +17,6 @@
 //   3. The switcher ends its name in an ellipsis.
 // A bar under 600px is narrow (./barRoom.ts). There:
 //   • the switcher stands in for the title, when there is a switcher;
-//   • TopBarActions moves the mode switch and Settings into the account menu;
 //   • `beforeActions` moves into the account menu, under the email;
 //   • the bar's own padding is one step smaller.
 // ============================================
@@ -34,7 +33,6 @@ import { BarNavBox, ClusterRow, GrowClusterRow } from "../Layout/variants";
 import {
   BAR_NARROW_BELOW_PX,
   BarFoldedContext,
-  BarNarrowContext,
 } from "./barRoom";
 
 export interface AppTopBarProps {
@@ -60,22 +58,20 @@ export const AppTopBar: Component<AppTopBarProps> = (props) => {
   const narrow = useContainerNarrow(bar, BAR_NARROW_BELOW_PX);
   const switcher = children(() => props.switcher);
   return (
-    <BarNarrowContext.Provider value={narrow}>
-      <BarFoldedContext.Provider
-        value={() => (narrow() ? props.beforeActions : undefined)}
-      >
-        <AppHeader ref={setBar} size={narrow() ? "sm" : "md"}>
-          <GrowClusterRow>
-            <Show when={!(narrow() && switcher())}>{props.title}</Show>
-            {switcher()}
-            <BarNavBox>{props.nav}</BarNavBox>
-          </GrowClusterRow>
-          <ClusterRow>
-            <Show when={!narrow()}>{props.beforeActions}</Show>
-            {props.actions}
-          </ClusterRow>
-        </AppHeader>
-      </BarFoldedContext.Provider>
-    </BarNarrowContext.Provider>
+    <BarFoldedContext.Provider
+      value={() => (narrow() ? props.beforeActions : undefined)}
+    >
+      <AppHeader ref={setBar} size={narrow() ? "sm" : "md"}>
+        <GrowClusterRow>
+          <Show when={!(narrow() && switcher())}>{props.title}</Show>
+          {switcher()}
+          <BarNavBox>{props.nav}</BarNavBox>
+        </GrowClusterRow>
+        <ClusterRow>
+          <Show when={!narrow()}>{props.beforeActions}</Show>
+          {props.actions}
+        </ClusterRow>
+      </AppHeader>
+    </BarFoldedContext.Provider>
   );
 };
