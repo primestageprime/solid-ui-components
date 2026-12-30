@@ -4942,7 +4942,7 @@ a.status-badge--link:hover {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding: var(--sui-space-md, 16px);
+  padding: 16px;
   background: var(--sui-bg-base, var(--sui-bg-elevated));
   overflow: auto;
 }
@@ -17719,7 +17719,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-dag__edge-label {
   fill: var(--sui-text-primary);
   font-size: 11px;
-  font-family: var(--sui-mono, ui-monospace, monospace);
+  font-family: ui-monospace, monospace;
   pointer-events: none;
   user-select: none;
 }

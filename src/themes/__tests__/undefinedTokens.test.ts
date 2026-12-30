@@ -62,6 +62,8 @@ const SITES: readonly Site[] = files
 const OPTIONAL: readonly string[] = [
   "--sui-accent-fill",
   "--sui-accent-fill-hover",
+  // An override that COMPONENTS.md offers to apps. Every read of it falls to a
+  // theme colour or to transparent.
   "--sui-bg-base",
   "--sui-btn-icon-pressed-color",
   "--sui-btn-icon-pressed-rgb",
@@ -86,7 +88,6 @@ const OPTIONAL: readonly string[] = [
   "--sui-chart-surface",
   "--sui-grouped-indent",
   "--sui-hatched-bar-h",
-  "--sui-mono",
   "--sui-on-success",
   "--sui-pivot-heat-rgb",
   "--sui-row-indent",
@@ -94,7 +95,6 @@ const OPTIONAL: readonly string[] = [
   "--sui-scrub-chart-highlight-opacity",
   "--sui-scrub-chart-window-fill",
   "--sui-small-control-height",
-  "--sui-space-md",
   "--sui-value-empty-font-style",
 ];
 
