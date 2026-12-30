@@ -84,3 +84,6 @@
 .sui-ghost-line-chart > .sui-chart--fill {
   display: block;
 }
+.sui-ghost-line-chart > .sui-chart--fill > .sui-chart__svg--fill {
+  height: 100%;
+}
