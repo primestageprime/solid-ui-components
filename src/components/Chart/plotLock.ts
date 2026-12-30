@@ -32,12 +32,16 @@
 // ============================================
 import { createSignal, type Accessor } from "solid-js";
 import { MAX_RIGHT_GUTTER_SHARE } from "./labelPlacement";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 
 const DAY_MS = 86_400_000;
 
-/** A plot's horizontal insets inside its own box, in CSS px. */
+/** A plot's insets along TIME inside its own box, in CSS px. "left" is the end
+ *  time starts at and "right" the end it runs to: on a chart running down, the
+ *  top and the bottom. */
 export interface PlotInsets {
-  /** From the box's left edge to the plot's left edge (the y-label gutter). */
+  /** From the box's left edge to the plot's left edge (the y-label gutter).
+   *  A member's `origin` and `width` are along time too. */
   readonly left: number;
   /** From the plot's right edge to the box's right edge (the legend gutter). */
   readonly right: number;
@@ -232,6 +236,11 @@ export interface PlotLock {
   sharesLabels: boolean;
   /** How every member names its lines (always "right" unless `sharesLabels`). */
   labelMode: Accessor<PlotLabelMode>;
+  /** The direction a member of the stack was asked to run time in; every
+   *  member follows it, so the stack turns together. Undefined: the law. */
+  asked: Accessor<TimeDirection | undefined>;
+  /** Ask the whole stack to run time one way. The first ask stands. */
+  askDirection: (direction: TimeDirection) => void;
   /** Every member's current insets, in join order — the headless observation. */
   observe: () => readonly { readonly id: number; readonly report: PlotLockReport | undefined; readonly insets: PlotInsets | undefined }[];
 }
@@ -276,6 +285,11 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     { readonly at: number; readonly by: number } | undefined
   >(undefined);
   let nextHover = 0;
+
+  const [asked, setAsked] = createSignal<TimeDirection | undefined>(undefined);
+  const askDirection = (direction: TimeDirection): void => {
+    setAsked((now) => now ?? direction);
+  };
 
   const joinHover = (): SharedHoverMember => {
     const id = nextHover;
@@ -379,5 +393,5 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     return out;
   };
 
-  return { join, joinHover, hovered, ticks, sharesLabels, labelMode, observe };
+  return { join, joinHover, hovered, ticks, sharesLabels, labelMode, observe, asked, askDirection };
 };

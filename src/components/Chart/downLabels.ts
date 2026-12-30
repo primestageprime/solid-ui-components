@@ -19,6 +19,15 @@ import {
 /** Gap from the plot's end to the first end-caption row's baseline. */
 const END_DROP = 16;
 
+/** The room past the plot's far end that the end captions can need: a row for
+ *  each label that names its place there. */
+export function endRowsRoom(
+  labels: readonly { readonly placement: string }[],
+): number {
+  const rows = filter((l) => l.placement === "right" || l.placement === "below", labels).length;
+  return rows === 0 ? 0 : END_DROP + rows * (LABEL_ROW_HEIGHT + LABEL_ROW_GAP);
+}
+
 export function placeDownLabels(
   labels: readonly ChartLabel[],
   plot: PlotRect,

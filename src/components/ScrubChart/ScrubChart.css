@@ -442,3 +442,61 @@
 .sui-scrub-chart--framed .sui-scrub-chart__frame {
   background: transparent;
 }
+
+/* ── Time running down ────────────────────────────────────────────────
+   Every layer is drawn as it is rightward, in its own units (x along time, y
+   along the values), and turned a quarter turn: time then runs down and the
+   values run right. ScrubChart states the two lengths. Text is turned back
+   about its own centre, except in a layer already drawn in screen axes. */
+.sui-scrub-chart--down {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.sui-scrub-chart--down .sui-scrub-chart__frame {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sui-scrub-chart--down .sui-scrub-chart__frame > svg:not(.sui-scrub-chart__defs),
+.sui-scrub-chart--down .sui-scrub-chart__hover-layer > svg {
+  position: absolute;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  left: 0;
+  width: var(--sui-scrub-length);
+  height: var(--sui-scrub-breadth);
+  transform-origin: 0 0;
+  transform: translateX(var(--sui-scrub-breadth)) rotate(90deg);
+}
+
+.sui-scrub-chart--down svg text {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+.sui-scrub-chart--down svg .sui-scrub-chart__screen text {
+  transform: none;
+}
+
+/* A touch drag scrolls the page; the ribbon beside the plot scrubs. */
+.sui-scrub-chart--down .sui-scrub-chart__overlay {
+  touch-action: pan-y;
+}
+
+.sui-scrub-chart--down .sui-scrub-chart__ribbon {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.sui-scrub-chart--down .sui-scrub-chart__ribbon > .sui-date-axis-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+/* The absolute ribbon gives its box no width of its own. */
+.sui-scrub-chart--down .sui-scrub-chart__ribbon {
+  width: var(--sui-scrub-ribbon-width, 56px);
+}

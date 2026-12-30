@@ -524,3 +524,9 @@ polyline.sui-cashflow-scrub-chart__line--opening {
 polyline.sui-cashflow-scrub-chart__line--floor {
   stroke-dasharray: 4 3;
 }
+
+/* Time running down: a day is a row of the ribbon's column. */
+.sui-scrub-chart--down .sui-cashflow-cell {
+  width: 100%;
+  height: 56px;
+}

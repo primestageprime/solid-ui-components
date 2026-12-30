@@ -58,6 +58,8 @@ import {
   lineNamesFor,
   rightGutterFits,
 } from "../Chart/labelPlacement";
+import { endRowsRoom } from "../Chart/downLabels";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import {
   PRIMARY_LABEL_ID,
   type PrimaryLineLabel,
@@ -350,11 +352,16 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   // lines are named in one right gutter or in a legend the page draws in each
   // chart's head, so the plots keep one width. This chart reports the gutter
   // its labels want (`labelGutter`) and, in legend mode, draws no right label.
+  const direction = useTimeDirection(() => props.plotLock?.asked() ?? props.direction);
+  const down = () => direction() === "down";
   const sharedLabels = (): boolean => props.plotLock?.sharesLabels === true;
   const legendMode = (): boolean =>
     sharedLabels() && props.plotLock?.labelMode() === "legend";
+  // Running down, the named ends stack in rows under the plot: always room.
   const gutterFits = createMemo(() =>
-    sharedLabels()
+    down()
+      ? !legendMode()
+      : sharedLabels()
       ? !legendMode()
       : rightGutterFits(reservations(), frameWidth()),
   );
@@ -365,7 +372,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     return lineNamesFor(reservations(), frameWidth());
   });
   const leaderRoom = (): number =>
-    props.namesByWidth && lineNames() === "leaders" ? LEADER_ROOM : 0;
+    !down() && props.namesByWidth && lineNames() === "leaders" ? LEADER_ROOM : 0;
   const hidesRightLabels = (): boolean =>
     legendMode() || (props.namesByWidth === true && lineNames() === "panel");
   /** The labels this chart draws: right ones dropped in legend mode and in the
@@ -379,6 +386,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         ? items
         : demoteRightLabels(items);
   const reservedSpace = createMemo(() => {
+    if (down())
+      return { rightGutter: endRowsRoom(placedOf(reservations())), belowRows: 0 };
     const space = reserveLabelSpace(placedOf(reservations()));
     return space.rightGutter === 0
       ? space
@@ -386,7 +395,10 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   });
   /** The gutter the labels want, before any lock decision. */
   const wantedGutter = createMemo(
-    () => reserveLabelSpace(reservations()).rightGutter,
+    () =>
+      down()
+        ? endRowsRoom(reservations())
+        : reserveLabelSpace(reservations()).rightGutter,
   );
 
   // Largest |cashflow| across the strip — the 100%-height reference bar.
@@ -1256,6 +1268,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
         ((ctx) => minimizedCashflowLine(ctx.cells, ctx.summary))
       }
       cellWidth={cellWidth()}
+      direction={direction()}
       rightGutter={sharedLabels() ? 0 : reservedSpace().rightGutter}
       {...(sharedLabels() ? { labelGutter: wantedGutter() } : {})}
       plotLock={props.plotLock}

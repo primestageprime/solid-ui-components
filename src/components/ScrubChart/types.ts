@@ -26,6 +26,7 @@ import type { JSX } from "solid-js";
 import type { Cell, DateAxisCellContext } from "../DateAxis";
 import type { IconName } from "../Icon";
 import type { PlotLock } from "../Chart/plotLock";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import type {
   ScrubChartYFitBound,
   ScrubChartYFitPin,
@@ -186,6 +187,11 @@ export interface ScrubChartContext<C extends Cell> {
    * The id is per-instance, so two charts on one page never share a rect.
    */
   clip: ScrubChartClip;
+  /** Which way time runs. "down": every number here is still in the drawing's
+   *  own units (x along time, y along the values) and the frame turns its svg
+   *  layers a quarter turn, so on screen x = `height - y` and y = `x`. HTML
+   *  placed by these numbers has to swap them itself. */
+  direction?: TimeDirection;
 }
 
 /** Clip references ScrubChart renders and hands to `renderChart`. */
@@ -575,6 +581,8 @@ export interface ScrubChartProps<C extends Cell> {
    *  `plotLock`, so the chart below on the same lock names the days for both.
    *  Default false. */
   hideXLabels?: boolean;
+  /** Which way time runs. Default: down on a phone, right on anything wider. */
+  direction?: TimeDirection;
   /** Fires with the frame's measured width in px whenever it changes (after
    *  the first real measurement). For a caller whose `rightGutter` depends on
    *  the room there is — `CashflowScrubChart` caps its right-zone labels at a
