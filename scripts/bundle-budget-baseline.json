@@ -1,8 +1,8 @@
 {
   "oneButtonKb": 17,
-  "typicalAppKb": 37,
+  "typicalAppKb": 38,
   "mathKb": 266,
-  "dagKb": 120,
+  "dagKb": 121,
   "ssrOneButtonKb": 2,
   "ssrTypicalKb": 7,
   "_raises": {
@@ -12,9 +12,9 @@
       "reason": "Button wraps prop (AssemblyTree's long names, a8ec6546): a few bytes of code crossed the 6 KB rounding step (6146 B); building the class list with the fn helpers instead measured larger (6257 B)"
     },
     "typicalAppKb": {
-      "from": 36,
-      "to": 37,
-      "reason": "Phone cards in BaseTable (roundtuit #612): a table draws as one card per row on a phone held upright, the default Peter asked for; a typical app ships BaseTable, so it carries cards.css and cards.ts"
+      "from": 37,
+      "to": 38,
+      "reason": "library refresh: solid-js 1.9.14 to 1.9.21 and seroval 1.5.4 to 1.6.12, about 0.6 KB in each bundle; Adlai's yes, 2026-12-29"
     },
     "ssrOneButtonKb": {
       "from": 1,
@@ -25,6 +25,11 @@
       "from": 16,
       "to": 17,
       "reason": "Button casing prop (sketch-fidelity fefef3e4, diddit #4160): +~20 B of code crossed the 16 KB rounding step (16405 B)"
+    },
+    "dagKb": {
+      "from": 120,
+      "to": 121,
+      "reason": "library refresh: solid-js 1.9.14 to 1.9.21 and seroval 1.5.4 to 1.6.12, about 0.6 KB in each bundle; Adlai's yes, 2026-12-29"
     }
   }
 }
