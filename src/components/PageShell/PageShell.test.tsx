@@ -165,7 +165,7 @@ describe("AppTopBar", () => {
       fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
       fireEvent.click(screen.getByText(name));
     };
-    choose("Switch to dark mode");
+    choose("Dark");
     expect(onModeChange).toHaveBeenCalledExactlyOnceWith("dark");
     expect(onOpenSettings).not.toHaveBeenCalled();
     choose("Settings");
@@ -202,7 +202,7 @@ describe("AppTopBar", () => {
     setup(820, "Acme");
     await new Promise((done) => requestAnimationFrame(done));
     expect(screen.getByText(/Brand/)).toBeTruthy();
-    expect(buttons()).toHaveLength(4);
+    expect(buttons()).toHaveLength(3);
   });
 });
 
