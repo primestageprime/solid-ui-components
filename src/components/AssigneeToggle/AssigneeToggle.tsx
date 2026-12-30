@@ -13,7 +13,7 @@
 //
 // NO curried variant — every prop is data or a callback.
 // ============================================
-import type { Component } from "solid-js";
+import { type Component, Show } from "solid-js";
 import "./AssigneeToggle.css";
 
 export type AssigneeState = "off" | "asked" | "accepted";
@@ -48,6 +48,8 @@ export const AssigneeToggle: Component<AssigneeToggleProps> = (props) => (
     onClick={() => props.onChange(nextAssigneeState(props.state))}
   >
     {props.name}
-    {props.state === "asked" ? "?" : ""}
+    <Show when={props.state === "asked"}>
+      <span class="sui-assignee-toggle__asked">?</span>
+    </Show>
   </button>
 );

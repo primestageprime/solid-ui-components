@@ -5,7 +5,7 @@
 .sui-assignee-toggle {
   box-sizing: border-box;
   height: 26px;
-  padding: 0 9px;
+  padding: 0 1em;
   border: var(--sui-space-px) solid var(--sui-border);
   border-radius: 999px;
   background: none;
@@ -24,6 +24,11 @@
   border-style: dashed;
   border-color: var(--sui-border-bright);
   color: var(--sui-text-primary);
+}
+/* The mark stands in the end padding, so no state changes the width. */
+.sui-assignee-toggle__asked {
+  display: inline-block;
+  width: 0;
 }
 .sui-assignee-toggle[data-state="accepted"] {
   border-color: var(--sui-accent);
