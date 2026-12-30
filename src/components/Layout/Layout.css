@@ -273,14 +273,16 @@
 .app-shell {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  /* Not 100vh: on a phone that runs on under the browser's own bar, which would
+     hide a line at the shell's foot (ModeLine). */
+  height: 100dvh;
   min-height: 0;
   background: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
   color: var(--sui-text-primary, inherit);
 }
 
 /* Full-bleed variant: pin to the viewport, escaping ancestor page padding.
-   `height: 100vh` from the base still applies; inset:0 anchors it. */
+   `height: 100dvh` from the base still applies; inset:0 anchors it. */
 .app-shell--fixed {
   position: fixed;
   inset: 0;
