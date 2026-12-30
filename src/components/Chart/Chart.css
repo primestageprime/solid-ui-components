@@ -546,3 +546,13 @@
     max-width: 100%;
   }
 }
+
+/* Time runs down (layout law): the plot is turned a quarter turn, so its text
+   is turned back to read upright. Text that sets its own transform (the axes)
+   does this itself. The pointer then runs along the page scroll, which keeps
+   it: a finger still scrolls, and a tap still reads. */
+.sui-chart--down .sui-chart__svg text:not([transform]) {
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}

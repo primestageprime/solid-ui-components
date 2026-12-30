@@ -1,0 +1,62 @@
+/**
+ * Layout law, running down: the chart is drawn exactly as it is rightward,
+ * then its plot is turned a quarter turn clockwise. Time (`x`) runs down the
+ * screen and values (`y`) run right. Slots keep computing in their own `x`/`y`
+ * and `margin`; only what touches the screen goes through this module.
+ *
+ *   screen(x, y) = (left + innerHeight - y, top + x)
+ *
+ * where `left` is the logical BOTTOM margin (the time labels) and `top` the
+ * logical LEFT margin (the value labels).
+ */
+import type { TimeDirection } from "../../internal/layout/timeDirection";
+import type { Margin } from "./context";
+
+export interface PlotFrame {
+  readonly direction: TimeDirection;
+  /** The plot group's origin and turn, as an SVG `transform`. */
+  readonly transform: string;
+  /** Plot-local point to svg (viewBox) coordinates. */
+  readonly toScreen: (x: number, y: number) => { x: number; y: number };
+  /** Svg (viewBox) coordinates back to the plot-local point. */
+  readonly toPlot: (sx: number, sy: number) => { x: number; y: number };
+}
+
+/** Room a time label needs beside the axis when it runs down, px. */
+export const DOWN_TIME_GUTTER_PX = 48;
+
+/** A downward chart with a stated size gets at least this much height. */
+export const DOWN_MIN_HEIGHT_PX = 480;
+
+/** The logical margin: running down, the time labels need a wider gutter. */
+export function orientedMargin(
+  margin: Margin,
+  direction: TimeDirection,
+): Margin {
+  return direction === "down"
+    ? { ...margin, bottom: Math.max(margin.bottom, DOWN_TIME_GUTTER_PX) }
+    : margin;
+}
+
+export function plotFrame(
+  direction: TimeDirection,
+  margin: Margin,
+  innerHeight: number,
+): PlotFrame {
+  if (direction === "right") {
+    return {
+      direction,
+      transform: `translate(${margin.left}, ${margin.top})`,
+      toScreen: (x, y) => ({ x: x + margin.left, y: y + margin.top }),
+      toPlot: (sx, sy) => ({ x: sx - margin.left, y: sy - margin.top }),
+    };
+  }
+  const originX = margin.bottom + innerHeight;
+  const originY = margin.left;
+  return {
+    direction,
+    transform: `translate(${originX}, ${originY}) rotate(90)`,
+    toScreen: (x, y) => ({ x: originX - y, y: originY + x }),
+    toPlot: (sx, sy) => ({ x: sy - originY, y: originX - sx }),
+  };
+}

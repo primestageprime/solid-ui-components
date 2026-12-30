@@ -98,7 +98,7 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 				readonly pointerId: number;
 				readonly startX: number;
 				readonly grab: number;
-				readonly svgLeft: number;
+				readonly svgBox: DOMRect | undefined;
 				/** Where the flag stood at the press: Escape puts it back there. */
 				readonly startAt: number;
 				/** The flag holding the pointer capture. */
@@ -130,16 +130,20 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 		props.onMoveMutation?.(id, at);
 	};
 
-	const plotX = (event: PointerEvent, svgLeft: number): number =>
-		event.clientX - svgLeft - ctx.margin().left;
+	/* Distance along the time axis, whichever way it runs. */
+	const plotX = (event: PointerEvent, svg: DOMRect | undefined): number =>
+		ctx.plot().toPlot(
+			event.clientX - (svg?.left ?? 0),
+			event.clientY - (svg?.top ?? 0),
+		).x;
 
 	const onPointerDown = (event: PointerEvent, flag: PlacedFlag): void => {
 		event.stopPropagation();
 		if (!draggable() || event.button !== 0) return;
 		const svg = (event.currentTarget as SVGElement).ownerSVGElement;
-		const svgLeft = svg?.getBoundingClientRect().left ?? 0;
+		const svgBox = svg?.getBoundingClientRect();
 		(event.currentTarget as Element).setPointerCapture?.(event.pointerId);
-		const x = plotX(event, svgLeft);
+		const x = plotX(event, svgBox);
 		press = {
 			id: flag.id,
 			lastAt: undefined,
@@ -147,7 +151,7 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 			pointerId: event.pointerId,
 			startX: x,
 			grab: x - flag.x,
-			svgLeft,
+			svgBox,
 			startAt: flag.at,
 			target: event.currentTarget as Element,
 			moved: false,
@@ -157,7 +161,7 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 
 	const onPointerMove = (event: PointerEvent): void => {
 		if (press === undefined || press.pointerId !== event.pointerId) return;
-		const x = plotX(event, press.svgLeft);
+		const x = plotX(event, press.svgBox);
 		if (!press.moved) {
 			if (Math.abs(x - press.startX) < DRAG_THRESHOLD_PX) return;
 			press.moved = true;

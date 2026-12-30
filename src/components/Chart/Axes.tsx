@@ -96,6 +96,7 @@ const isTimeScale = (
 export const XAxis: Component<AxisProps> = (props) => {
   const ctx = useChart();
   const tickCount = () => props.tickCount ?? 5;
+  const down = () => ctx.plot().direction === "down";
   const fmt = () => {
     if (props.tickFormat) return props.tickFormat;
     const scale = ctx.xScale();
@@ -127,15 +128,23 @@ export const XAxis: Component<AxisProps> = (props) => {
             />
             <text
               class="sui-chart__axis-label"
-              text-anchor={props.rotateLabels ? "end" : "middle"}
+              text-anchor={down() || props.rotateLabels ? "end" : "middle"}
+              dy={down() ? "0.32em" : undefined}
               transform={
-                props.rotateLabels
+                down()
+                  ? // Time runs down: the label stands level, left of the axis.
+                    `translate(0, 8) rotate(-90)`
+                  : props.rotateLabels
                   ? // x-shift = capHeight * sin(45°) ≈ 6px for 0.7rem font.
                     // Puts the rotated text's top corner directly under the tick.
                     `translate(6, ${props.labelOffset ?? 16}) rotate(-45)`
                   : undefined
               }
-              y={props.rotateLabels ? undefined : (props.labelOffset ?? 16)}
+              y={
+                down() || props.rotateLabels
+                  ? undefined
+                  : (props.labelOffset ?? 16)
+              }
             >
               {fmt()(t)}
             </text>
@@ -166,6 +175,7 @@ export const YAxis: Component<AxisProps> = (props) => {
   const ctx = useChart();
   const tickCount = () => props.tickCount ?? 5;
   const fmt = () => props.tickFormat ?? defaultFormat;
+  const down = () => ctx.plot().direction === "down";
   const ticks = () => props.tickValues ?? ctx.yScale().ticks(tickCount());
   const tickLabels = createMemo(() => map((t) => fmt()(t), ticks()));
 
@@ -208,9 +218,15 @@ export const YAxis: Component<AxisProps> = (props) => {
             <line class="sui-chart__axis-tick" x1={-4} x2={0} />
             <text
               class="sui-chart__axis-label"
-              x={-YAXIS_TICK_LABEL_X}
+              x={down() ? undefined : -YAXIS_TICK_LABEL_X}
               dy="0.32em"
-              text-anchor="end"
+              text-anchor={down() ? "middle" : "end"}
+              transform={
+                // Time runs down: values run across the top, labels level.
+                down()
+                  ? `translate(${-YAXIS_TICK_LABEL_X - 4}, 0) rotate(-90)`
+                  : undefined
+              }
             >
               {fmt()(t)}
             </text>
