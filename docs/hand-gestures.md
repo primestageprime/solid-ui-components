@@ -1,0 +1,45 @@
+# Hand gestures from a webcam
+
+```ts
+import { createHandGestures } from "@primestageprime/solid-ui-components/gestures";
+
+const hands = createHandGestures({
+  onEvent: (e) => console.log(e), // point, pinch, swipe, fist
+});
+button.onclick = () => hands.start(); // the camera toggle; off until then
+// later: hands.stop();
+```
+
+| Gesture | Hand | Event | Meant for |
+|---|---|---|---|
+| Point | index finger out, others curled | `point {x, y}` each frame | cursor |
+| Pinch | thumb tip to index tip | `pinch {x, y}` once | click |
+| Swipe | open palm: hold still, then move | `swipe {direction}` | next, previous |
+| Fist | all fingers curled, held | `fist` once | cancel |
+
+`x` and `y` are 0 to 1 and mirrored, so moving your hand left moves `x` down.
+A pinch clicks where the hand was last pointing.
+
+## What an app has to provide
+
+1. `npm install @mediapipe/tasks-vision@~0.10.35` (an optional peer dependency).
+   **Stay on 0.10.** Version 1.x sends usage logs to `odml.pa.googleapis.com`,
+   with no option to turn that off.
+2. Serve two things from its own origin, so nothing is fetched from anyone else:
+   - `node_modules/@mediapipe/tasks-vision/wasm/` at `/mediapipe/wasm/`
+   - [`hand_landmarker.task`](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task)
+     at `/mediapipe/hand_landmarker.task`
+
+   Or pass `wasmUrl` and `modelUrl`.
+3. Call `start()` only from the user's own toggle.
+
+Video frames are read in the browser and never sent anywhere. To have the
+browser enforce that, set a `connect-src 'self'` content security policy, as
+`demos/gestures/index.html` does.
+
+## Tuning and testing
+
+`GestureConfig` holds every threshold; `setConfig` changes them live. The demo
+(`npm run demo:gestures`) has a slider for each and copies the result.
+The rules are pure: `formatReplay(replay(frames))` prints recorded frames as a
+table, with no camera or browser.

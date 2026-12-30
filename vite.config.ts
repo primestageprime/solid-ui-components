@@ -121,6 +121,7 @@ const BASE_EXTERNALS: string[] = [
   "solid-js/store",
   "katex",
   "d3-dag",
+  "@mediapipe/tasks-vision",
 ];
 
 // Client build: kobalte is external — the host app depends on it directly, so
@@ -238,6 +239,7 @@ export default defineConfig(({ command, mode }) => {
               entry: {
                 index: resolve(__dirname, "src/index.ts"),
                 unstable: resolve(__dirname, "src/unstable.ts"),
+                gestures: resolve(__dirname, "src/gestures.ts"),
               },
               name: "SolidUIComponents",
               formats: ["es"],
@@ -256,7 +258,7 @@ export default defineConfig(({ command, mode }) => {
               // to a single-entry build, and the file listing gains exactly
               // two files (unstable.js, unstable.d.ts) — nothing renamed.
               fileName: (_format, entryName) =>
-                entryName === "unstable" ? "unstable.js" : "index.js",
+                entryName === "unstable" || entryName === "gestures" ? `${entryName}.js` : "index.js",
               // With a single `lib.entry` string, Vite named the one emitted
               // stylesheet after it (index.css) by inference. Two named
               // entries removed that inference and it fell back to `lib.name`

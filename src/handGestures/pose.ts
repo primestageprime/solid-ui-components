@@ -38,8 +38,12 @@ export function classifyPose(
   );
   // Fist before pinch: a fist also brings the thumb to the index tip.
   if (reach.every((r) => r < 1)) return "fist";
+  // Fingertips past the frame edge are guesses, and a guess must not click.
+  const seen = [hand[THUMB_TIP], hand[INDEX_TIP]].every(
+    ({ x, y }) => x >= 0 && x <= 1 && y >= 0 && y <= 1,
+  );
   const gap = distance(hand[THUMB_TIP], hand[INDEX_TIP], aspect) / size;
-  if (gap < (pinching ? thresholds.pinchExit : thresholds.pinchEnter)) return "pinch";
+  if (seen && gap < (pinching ? thresholds.pinchExit : thresholds.pinchEnter)) return "pinch";
   const straight = reach.map((r) => r > STRAIGHT);
   if (straight.every(Boolean)) return "open";
   if (straight[0] && !straight[1] && !straight[2] && !straight[3]) return "point";

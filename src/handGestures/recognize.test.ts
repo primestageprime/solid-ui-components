@@ -18,6 +18,11 @@ describe("classifyPose", () => {
     expect(classifyPose(hand(shape), 4 / 3, false, config)).toBe(shape);
   });
 
+  it("does not click with fingertips past the frame edge", () => {
+    const edge = hand("pinch", { x: 1.1, y: 0.5 });
+    expect(classifyPose(edge, 4 / 3, false, config)).not.toBe("pinch");
+  });
+
   it("keeps a pinch until the fingers are clearly apart", () => {
     const loose = hand("pinch");
     loose[4] = { x: loose[8].x - 0.065, y: loose[8].y };

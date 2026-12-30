@@ -1,0 +1,22 @@
+/* The camera stage is the demo's own: SUI has no camera or cursor overlay. */
+.gesture-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--sui-border);
+}
+.gesture-stage video,
+.gesture-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gesture-stage video { transform: scaleX(-1); opacity: 0.55; }
+.gesture-tile { fill: none; stroke: var(--sui-border); stroke-width: 2; }
+.gesture-tile.picked { fill: var(--sui-primary); fill-opacity: 0.45; }
+.gesture-joint { fill: var(--sui-text-primary); }
+.gesture-cursor { fill: none; stroke: var(--sui-primary); stroke-width: 4; }
+.gesture-held { fill: none; stroke: var(--sui-primary); stroke-width: 6; }
+.gesture-page { max-width: 640px; margin: 0 auto; padding: 12px; }

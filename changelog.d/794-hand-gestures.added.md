@@ -1,0 +1,1 @@
+- `./gestures`: hand gestures from a webcam (point, pinch, open-palm swipe, fist), off until started. Needs the optional peer `@mediapipe/tasks-vision`; see `docs/hand-gestures.md`.
