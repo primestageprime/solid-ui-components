@@ -7,6 +7,7 @@
 // + LineSeries (trend/projection) from src/components/Chart. Public API
 // preserved from the prior monolithic implementation.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { createMemo } from "solid-js";
@@ -78,7 +79,8 @@ export function BurndownChart(props: BurndownChartProps) {
   const size = () => props.size ?? "md";
   const xs = () => size() === "xs";
   const height = () =>
-    props.height ?? (xs() ? 60 : size() === "sm" ? 180 : 300);
+    props.height ??
+    directedHeight(xs() ? 60 : size() === "sm" ? 180 : 300, direction());
 
   const yDomain = createMemo<[number, number]>(() => {
     const above = Math.max(

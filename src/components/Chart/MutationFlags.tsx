@@ -10,6 +10,7 @@
 // a flag's id mid-drag keeps the drag). Styles live in Chart.css.
 //
 // Internal: composed by StackedTimelineChart, not exported from the barrel.
+import { claimTouch } from "./claimTouch";
 import { type Component, Index, createMemo, createSignal, onCleanup, onMount } from "solid-js";
 import { rectCorner } from "../../internal/style/corner";
 import { filter, findIndex, join, map } from "../../fn";
@@ -281,6 +282,9 @@ export const MutationFlags: Component<MutationFlagsProps> = (props) => {
 					// biome-ignore lint/a11y/noStaticElementInteractions: role="button" + tabindex are set whenever a handler is wired (selectable or draggable); without handlers the flag is an inert mark and the listeners no-op.
 					<g
 						class={flagClass(flag().id)}
+						ref={(el) =>
+							claimTouch(el, () => draggable() && ctx.plot().direction === "down")
+						}
 						data-mutation-id={flag().id}
 						role={interactive() ? "button" : undefined}
 						tabindex={interactive() ? 0 : undefined}

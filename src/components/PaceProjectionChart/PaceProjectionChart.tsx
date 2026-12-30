@@ -22,6 +22,7 @@
 // days, a deadline); the pure `projectionEnd` turns it into the dashed
 // segment's end, clipped to the window.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, For, Show, createMemo, mergeProps } from "solid-js";
@@ -220,7 +221,7 @@ export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
       <Chart
         direction={direction()}
         width={WIDTH}
-        height={HEIGHT}
+        height={directedHeight(HEIGHT, direction())}
         xDomain={[0, xMax()]}
         yDomain={[0, props.total]}
         // Running down, the meeting's name stands right of the plot.

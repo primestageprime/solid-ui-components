@@ -23,10 +23,22 @@ export interface PlotFrame {
 }
 
 /** Room a time label needs beside the axis when it runs down, px. */
-export const DOWN_TIME_GUTTER_PX = 48;
+export const DOWN_TIME_GUTTER_PX = 60;
 
-/** A downward chart with a stated size gets at least this much height. */
+/** Half a value label: the last one runs across the top and must not be cut. */
+const DOWN_VALUE_OVERHANG_PX = 24;
+
+/** The height a view's own default takes when it runs down, so time has room.
+ *  A box the caller measured or stated is never put through this. */
 export const DOWN_MIN_HEIGHT_PX = 480;
+
+export function directedHeight(
+  height: number,
+  direction: TimeDirection,
+  floor: number = DOWN_MIN_HEIGHT_PX,
+): number {
+  return direction === "down" ? Math.max(height, floor) : height;
+}
 
 /** The logical margin: running down, the time labels need a wider gutter. */
 export function orientedMargin(
@@ -34,7 +46,11 @@ export function orientedMargin(
   direction: TimeDirection,
 ): Margin {
   return direction === "down"
-    ? { ...margin, bottom: Math.max(margin.bottom, DOWN_TIME_GUTTER_PX) }
+    ? {
+        ...margin,
+        top: Math.max(margin.top, DOWN_VALUE_OVERHANG_PX),
+        bottom: Math.max(margin.bottom, DOWN_TIME_GUTTER_PX),
+      }
     : margin;
 }
 

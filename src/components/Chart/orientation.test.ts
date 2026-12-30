@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orientedMargin, plotFrame } from "./orientation";
+import { directedHeight, orientedMargin, plotFrame } from "./orientation";
 
 const margin = { top: 8, right: 10, bottom: 28, left: 36 };
 
@@ -32,7 +32,16 @@ describe("plotFrame", () => {
 describe("orientedMargin", () => {
   it("widens only the downward time gutter", () => {
     expect(orientedMargin(margin, "right")).toEqual(margin);
-    expect(orientedMargin(margin, "down").bottom).toBe(48);
-    expect(orientedMargin({ ...margin, bottom: 60 }, "down").bottom).toBe(60);
+    expect(orientedMargin(margin, "down").bottom).toBe(60);
+    expect(orientedMargin(margin, "down").top).toBe(24);
+    expect(orientedMargin({ ...margin, bottom: 70 }, "down").bottom).toBe(70);
+  });
+});
+
+describe("directedHeight", () => {
+  it("raises a default height only when time runs down", () => {
+    expect(directedHeight(220, "right")).toBe(220);
+    expect(directedHeight(220, "down")).toBe(480);
+    expect(directedHeight(600, "down")).toBe(600);
   });
 });

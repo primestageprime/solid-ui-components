@@ -560,3 +560,9 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+
+/* Running down, a drag along time is the page's own scroll gesture, so a
+   brushable plot claims it (flags and handles do in `claimTouch`). */
+.sui-chart--down.sui-chart--brush .sui-chart__svg {
+  touch-action: none;
+}

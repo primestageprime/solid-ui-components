@@ -29,6 +29,7 @@
 // chart's slot ids. The model is model.ts; `observeProgressFlags` prints the
 // same picture as text.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, Index, Show, createMemo } from "solid-js";
@@ -160,7 +161,7 @@ export const ProgressFlags: Component<ProgressFlagsProps> = (props) => {
       <Chart
         direction={direction()}
         width={CHART_WIDTH}
-        height={CHART_HEIGHT}
+        height={directedHeight(CHART_HEIGHT, direction())}
         xDomain={[new Date(t0()), new Date(xEnd())]}
         yDomain={yDomain()}
         margin={{ top: LANE + 12, right: 16, bottom: 34, left: 52 }}

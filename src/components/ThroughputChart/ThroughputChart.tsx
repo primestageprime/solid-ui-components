@@ -22,6 +22,7 @@
 // Composes the Chart family (Grid / axes / AreaSeries / LineSeries / BarSeries /
 // ReferenceLine / Crosshair / ChartTooltip) + Legend.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { createMemo, createSignal, onCleanup, onMount, Show } from "solid-js";
@@ -182,7 +183,7 @@ function RateChart(props: ThroughputChartProps) {
       <Chart
         direction={direction()}
         width={800}
-        height={props.height ?? 260}
+        height={props.height ?? directedHeight(260, direction())}
         xDomain={[timeRange().start, timeRange().end]}
         yDomain={[0, yMax()]}
         margin={{ top: 8, right: 20, bottom: 28, left: 50 }}
@@ -248,7 +249,7 @@ interface HourBucket {
 
 function CompletionView(props: ThroughputChartProps) {
   const direction = useTimeDirection(() => props.direction);
-  const height = () => props.height ?? 200;
+  const height = () => props.height ?? directedHeight(200, direction());
   const windowHours = () => props.windowHours ?? 48;
   const now = () => props.now ?? Date.now();
 

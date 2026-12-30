@@ -30,6 +30,7 @@
 //
 // Keyboard: the grip is a `slider`; ArrowUp/ArrowDown report `value ± step`
 // through `onDragEnd`, the same exit a drag takes.
+import { claimTouch } from "./claimTouch";
 import { Index, type JSX, createSignal } from "solid-js";
 import { useChart } from "./context";
 
@@ -145,6 +146,9 @@ export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
           };
           return (
             <g
+              ref={(el) =>
+                claimTouch(el, () => ctx.plot().direction === "down")
+              }
               class="sui-chart__value-handle"
               onPointerEnter={() => setHovered(true)}
               onPointerLeave={() => setHovered(false)}

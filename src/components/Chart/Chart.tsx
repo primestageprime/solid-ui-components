@@ -26,7 +26,6 @@ import {
   type Margin,
 } from "./context";
 import {
-  DOWN_MIN_HEIGHT_PX,
   orientedMargin,
   plotFrame,
 } from "./orientation";
@@ -219,11 +218,7 @@ export const Chart: Component<ChartProps> = (props) => {
   const screenWidth = createMemo(
     () => (local.fill || down() ? box()?.width : 0) || local.width,
   );
-  const screenHeight = createMemo(
-    () =>
-      fillBox()?.height ||
-      (down() ? Math.max(local.height, DOWN_MIN_HEIGHT_PX) : local.height),
-  );
+  const screenHeight = createMemo(() => fillBox()?.height || local.height);
   // The plot's own axes: running down, its width lies along the screen's height.
   const width = () => (down() ? screenHeight() : screenWidth());
   const height = () => (down() ? screenWidth() : screenHeight());

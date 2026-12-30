@@ -12,6 +12,7 @@
 // size, so they cannot share an axis with sibling charts, and their band has
 // no meaning against a zero baseline.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, Show, createMemo } from "solid-js";
@@ -70,7 +71,7 @@ export const SignedAreaChart: Component<SignedAreaChartProps> = (props) => {
       direction={direction()}
       responsive={props.size === undefined}
       width={props.size?.width ?? WIDTH}
-      height={props.size?.height ?? HEIGHT}
+      height={props.size?.height ?? directedHeight(HEIGHT, direction())}
       xDomain={[props.xDomain[0], props.xDomain[1]]}
       yDomain={[yDomain()[0], yDomain()[1]]}
       margin={MARGIN}

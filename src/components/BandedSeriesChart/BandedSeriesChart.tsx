@@ -25,6 +25,7 @@
 // at the plot edge (`ExactPlotClip`). `markerCaptions: "above"` seats marker
 // labels above the plot, clear of the data.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
 import { find } from "../../fn";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
@@ -205,6 +206,9 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
   const colorOf = (s: BandedSeries, i: number) =>
     s.color ?? (i === 0 ? SERIES_FALLBACK : `var(--sui-series-${(i % 8) + 1})`);
   const first = () => local.series[0];
+  // Running down, a preset's short height is all the room time has: double it.
+  const tall = () =>
+    directedHeight(props.height, direction(), Math.max(props.height * 2, 320));
   /** With `offScaleMarks`, children end exactly at the plot edge, where the triangles' bases sit. */
   const Clipped = (p: { children: JSX.Element }) => (
     <Show when={props.offScaleMarks} fallback={p.children}>
@@ -217,16 +221,17 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
       direction={direction()}
       responsive={!props.fill && !props.fixedHeight}
       fill={props.fill || props.fixedHeight}
-      style={props.fixedHeight ? { height: `${props.height}px` } : undefined}
+      style={props.fixedHeight ? { height: `${tall()}px` } : undefined}
       width={props.width}
-      height={props.height}
+      height={props.fill ? props.height : tall()}
       xDomain={local.xDomain}
       yDomain={yDomain()}
       margin={margin()}
       title={props.title}
       titleAlign="start"
       titleSize={props.titleSize}
-      class={props.class}
+      // A brush drags along time, which is then the page's scroll.
+      class={`${props.onSelectRange ? "sui-chart--brush " : ""}${props.class ?? ""}`}
       onPick={props.onPick ? (x) => props.onPick?.(Number(x)) : undefined}
     >
       <For each={props.spans ?? []}>
