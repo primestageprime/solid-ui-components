@@ -90,10 +90,10 @@ export default defineConfig({
     ssr: SSR,
     // Consumers minify; measuring unminified would overstate every number and
     // make the ratchet track whitespace.
-    minify: "esbuild",
-    rollupOptions: {
+    minify: true,
+    rolldownOptions: {
       input: resolve(${JSON.stringify(FIXTURES)}, ENTRY + ".jsx"),
-      output: { entryFileNames: "bundle.js", inlineDynamicImports: true },
+      output: { entryFileNames: "bundle.js", codeSplitting: false },
     },
   },
 });

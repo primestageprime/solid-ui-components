@@ -23,14 +23,19 @@ describe("assertModifierClass", () => {
   });
   afterEach(() => warn.mockRestore());
 
+  // The guard's own warnings. `resetModules` loads a second solid-js too, and
+  // Solid warns about that.
+  const accusations = () =>
+    warn.mock.calls.filter((call: unknown[]) => String(call[0]).startsWith("[SUI]"));
+
   it("warns when the emitted class has no CSS rule — the goose `gap=md` case", async () => {
     addSheet(".row--gap-xs { gap: 4px } .row--gap-sm { gap: 8px }");
     const { assertModifierClass: fresh } = await import(
       "./assertModifierClass"
     );
     fresh("Row", "gap", "md", "row--gap-md");
-    expect(warn).toHaveBeenCalledTimes(1);
-    const msg = String(warn.mock.calls[0][0]);
+    expect(accusations()).toHaveLength(1);
+    const msg = String(accusations()[0][0]);
     // The message has to be actionable without a hunt: component, prop, value,
     // and the dead class all present.
     expect(msg).toContain("Row");
@@ -45,7 +50,7 @@ describe("assertModifierClass", () => {
       "./assertModifierClass"
     );
     fresh("Row", "gap", "sm", "row--gap-sm");
-    expect(warn).not.toHaveBeenCalled();
+    expect(accusations()).toEqual([]);
   });
 
   it("warns once per class, not once per render", async () => {
@@ -56,7 +61,7 @@ describe("assertModifierClass", () => {
     fresh("Stack", "gap", "lg", "stack--gap-lg");
     fresh("Stack", "gap", "lg", "stack--gap-lg");
     fresh("Stack", "gap", "lg", "stack--gap-lg");
-    expect(warn).toHaveBeenCalledTimes(1);
+    expect(accusations()).toHaveLength(1);
   });
 
   it("stays silent when NO stylesheet has loaded yet", async () => {
@@ -67,7 +72,7 @@ describe("assertModifierClass", () => {
       "./assertModifierClass"
     );
     fresh("Row", "gap", "sm", "row--gap-sm");
-    expect(warn).not.toHaveBeenCalled();
+    expect(accusations()).toEqual([]);
   });
 
   it("does not accuse a real class when the sheet loaded after the first check", async () => {
@@ -79,10 +84,10 @@ describe("assertModifierClass", () => {
       "./assertModifierClass"
     );
     fresh("Row", "gap", "sm", "row--gap-sm"); // caches a set without Layout.css
-    expect(warn).toHaveBeenCalledTimes(1); // genuinely absent at this point
+    expect(accusations()).toHaveLength(1); // genuinely absent at this point
     addSheet(".row--gap-xs { gap: 4px }"); // stylesheet lands late
     fresh("Row", "gap", "xs", "row--gap-xs");
-    expect(warn).toHaveBeenCalledTimes(1); // …and is NOT accused
+    expect(accusations()).toHaveLength(1); // …and is NOT accused
   });
 
   it("finds classes in compound and descendant selectors", async () => {
@@ -91,6 +96,6 @@ describe("assertModifierClass", () => {
       "./assertModifierClass"
     );
     fresh("Row", "gap", "sm", "row--gap-sm");
-    expect(warn).not.toHaveBeenCalled();
+    expect(accusations()).toEqual([]);
   });
 });

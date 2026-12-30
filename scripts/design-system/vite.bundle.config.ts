@@ -25,7 +25,7 @@ export default defineConfig({
       formats: ["iife"],
       fileName: () => "bundle.js",
     },
-    rollupOptions: { output: { exports: "default" } },
+    rolldownOptions: { output: { exports: "default" } },
   },
   logLevel: "warn",
 });

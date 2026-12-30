@@ -61,12 +61,13 @@ jobs:
           path: jtf-ui
           token: ${{ secrets.JTF_UI_READ_PAT }}
 
-      # Node 20 and pnpm 9.15.9: the versions jtf-ui's CI and Dockerfile use.
+      # pnpm 9.15.9: the version jtf-ui's CI and Dockerfile use. Node 20 ended in
+      # April 2026, so the check runs on Node 24, the current long-term release.
       - name: Set up Node
         if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
         uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Activate pnpm
         if: env.RUN_CANARY == 'true' && env.HAS_TOKEN == 'true'
