@@ -214,6 +214,8 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
       component={direction() === "down" ? DownHost : MeasuredHost} ref={frame}>
       <Chart
         direction={direction()}
+        // A measured host already is the box: take it, with no height floor.
+        fill={direction() === "down"}
         width={box().width}
         height={box().height}
         xDomain={[first() - 0.5, last() + 0.5]}

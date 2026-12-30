@@ -272,4 +272,4 @@ The flex math: `flex: <weight> 1 0`. Basis 0 means weights determine share regar
 | order | On a drawn axis, earlier is higher. A list of cards is not an axis; its view sets the order. |
 | override | Only an explicit ask turns it off: `createSwimlaneChart({ direction: "right" })`. |
 
-A component takes its direction from `timeDirection` in `src/internal/layout/timeDirection.ts`. `SwimlaneChart` follows it; other time views do not yet.
+A component takes its direction from `timeDirection` in `src/internal/layout/timeDirection.ts`. `SwimlaneChart` follows it. So do the charts on the `Chart` root (stacked and step timelines, progress flags, completion, burndown, signed area, target bar, throughput, banded series with axes, pace projection), which pass `useTimeDirection` to `Chart`'s `direction`: the plot turns a quarter turn, so a slot keeps drawing x as time. A raw `Chart` never turns by itself. Not yet: charts that draw their own axes or share one axis (the cashflow scrub family, levels timeline, lane chart, channel chart, slot stack, balance review, variance strip, monthly profit and loss, date axis, heat streams).

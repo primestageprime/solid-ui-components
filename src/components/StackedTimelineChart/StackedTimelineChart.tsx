@@ -427,6 +427,8 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 			component={direction() === "down" ? DownHost : MeasuredHost} ref={frame}>
 			<Chart
 				direction={direction()}
+				// A measured host already is the box: take it, with no height floor.
+				fill={direction() === "down"}
 				hoverLock={props.plotLock}
 				width={box().width}
 				height={box().height}

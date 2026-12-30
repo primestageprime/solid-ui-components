@@ -72,11 +72,13 @@ export function logicalBox(
     : box;
 }
 
-/** The host of a measured chart that runs down: its parent's height when that
- *  is taller than the floor, else the floor. */
+/** The host of a measured chart that runs down: a parent of definite height
+ *  is respected (never overflowed); else the box is taller than it is wide. */
 export const DOWN_HOST_STYLE = {
+  "flex-basis": "0%",
+  "min-height": "0",
   "min-width": "0",
-  "min-height": `${DOWN_MIN_HEIGHT_PX}px`,
   width: "100%",
   height: "100%",
+  "aspect-ratio": "2 / 3",
 } as const;

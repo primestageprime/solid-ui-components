@@ -12,8 +12,6 @@
 // `BalanceReviewChart`; this is the chart for a page that wants the strip
 // alone.
 // ============================================
-import { useTimeDirection } from "../../internal/layout/useTimeDirection";
-import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, type JSX, createMemo } from "solid-js";
 import { Chart, Crosshair, ChartTooltip, XAxis } from "../Chart";
 import { VarianceStrip, type VarianceKind } from "../VarianceStrip";
@@ -26,9 +24,6 @@ export interface VarianceStripDay {
 }
 
 export interface VarianceStripChartProps {
-  /** Which way time runs. Unset: down on a phone (640px and under), right
-   *  otherwise (the layout law). */
-  direction?: TimeDirection;
   readonly data: readonly VarianceStripDay[];
   /** The x extent. Omitted, the data's first and last day with half a day
    *  either side, so the end bars are whole. */
@@ -52,7 +47,6 @@ const MARGIN = { top: 18, right: 12, bottom: 26, left: 56 };
 const HALF_DAY_MS = 43_200_000;
 
 export const VarianceStripChart: Component<VarianceStripChartProps> = (props) => {
-  const direction = useTimeDirection(() => props.direction);
   const width = () => props.size?.width ?? WIDTH;
   const height = () => props.size?.height ?? HEIGHT;
   const xDomain = createMemo<[Date, Date]>(() => {
@@ -64,7 +58,6 @@ export const VarianceStripChart: Component<VarianceStripChartProps> = (props) =>
   const x = (d: VarianceStripDay) => d.date.getTime();
   return (
     <Chart
-      direction={direction()}
       width={width()}
       height={height()}
       xDomain={xDomain()}

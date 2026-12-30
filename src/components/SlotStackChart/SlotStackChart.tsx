@@ -46,10 +46,6 @@
 //
 // The geometry is `slotStackGeometry.ts`; `slotStackRows` prints it.
 // ============================================
-import { Dynamic } from "solid-js/web";
-import { DOWN_HOST_STYLE, logicalBox } from "../Chart/orientation";
-import { useTimeDirection } from "../../internal/layout/useTimeDirection";
-import type { TimeDirection } from "../../internal/layout/timeDirection";
 import {
   type Component,
   Show,
@@ -94,9 +90,6 @@ import {
 } from "./slotStackLabels";
 
 export interface SlotStackChartProps {
-  /** Which way time runs. Unset: down on a phone (640px and under), right
-   *  otherwise (the layout law). */
-  direction?: TimeDirection;
   /**
    * One entry per series (a job type, say), BOTTOM FIRST. A series' place is
    * its colour (`--sui-series-<n>`), the same rule the other stacks follow.
@@ -215,8 +208,6 @@ export interface SlotStackChartProps {
 /** What an unmeasured chart draws at: a plausible panel, never zero. */
 export const SLOT_STACK_FALLBACK_SIZE = { width: 640, height: 220 } as const;
 
-const DownHost = createBox({ grow: true, style: { ...DOWN_HOST_STYLE } });
-
 /** Never sized by its content: fills a definite parent, else takes an aspect. */
 const MeasuredHost = createBox({
   grow: true,
@@ -231,7 +222,6 @@ const MeasuredHost = createBox({
 });
 
 export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
-  const direction = useTimeDirection(() => props.direction ?? (props.lockedTime ? "right" : undefined));
   const [box, setBox] = createSignal<{ width: number; height: number }>(
     SLOT_STACK_FALLBACK_SIZE,
   );
@@ -259,7 +249,7 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
         ),
   );
   const chrome = createMemo(() =>
-    slotStackChrome(logicalBox(box(), direction()), axis(), props.periods.length, props.margin),
+    slotStackChrome(box(), axis(), props.periods.length, props.margin),
   );
   /* THE LOCK, when there is one (`lockedTimeAxis`). */
   const insets = joinLockedAxis(
@@ -293,10 +283,8 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
     props.now <= last() + 0.5;
 
   return (
-    <Dynamic
-      component={direction() === "down" ? DownHost : MeasuredHost} ref={frame}>
+    <MeasuredHost ref={frame}>
       <Chart
-        direction={direction()}
         hoverLock={props.lockedTime?.plotLock}
         width={box().width}
         height={box().height}
@@ -370,7 +358,7 @@ export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
           />
         </Show>
       </Chart>
-    </Dynamic>
+    </MeasuredHost>
   );
 };
 
@@ -383,7 +371,6 @@ export type SlotStackChartOverrides = Pick<
   | "slotGap"
   | "margin"
   | "totalPaint"
-  | "direction"
   | "labelFormat"
 >;
 

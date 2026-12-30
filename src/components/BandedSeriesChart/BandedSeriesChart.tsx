@@ -25,6 +25,7 @@
 // at the plot edge (`ExactPlotClip`). `markerCaptions: "above"` seats marker
 // labels above the plot, clear of the data.
 // ============================================
+import { find } from "../../fn";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 import {
@@ -160,6 +161,8 @@ const SPARK_MARGIN: Margin = { top: 3, right: 1, bottom: 3, left: 1 };
 const AXES_MARGIN: Margin = { top: 14, right: 16, bottom: 26, left: 58 };
 /** Extra top margin for marker captions seated above the plot. */
 const CAPTION_ABOVE_ROOM = 10;
+/** Running down, marker labels stand right of the plot and need this much. */
+const DOWN_MARKER_ROOM = 72;
 const BAND_FILL = "var(--sui-success)";
 const SERIES_FALLBACK = "var(--sui-accent)";
 const MARKER_STROKE = "var(--sui-text-muted)";
@@ -193,7 +196,11 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
       props.axes && props.markerCaptions === "above"
         ? { top: base.top + CAPTION_ABOVE_ROOM }
         : {};
-    return { ...base, ...above, ...props.margin };
+    const beside =
+      direction() === "down" && find((m: BandedMarker) => m.label !== undefined, props.markers ?? [])
+        ? { top: DOWN_MARKER_ROOM }
+        : {};
+    return { ...base, ...above, ...beside, ...props.margin };
   };
   const colorOf = (s: BandedSeries, i: number) =>
     s.color ?? (i === 0 ? SERIES_FALLBACK : `var(--sui-series-${(i % 8) + 1})`);
