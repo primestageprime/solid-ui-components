@@ -111,10 +111,12 @@ The app imports one SUI theme CSS file at its root. That import is the only
 SUI CSS the app touches. To change a colour, a font or a spacing value,
 change the theme in SUI.
 
-The theme choice lives in the settings menu, which opens from the profile icon
-(Peter, 2026-12-30). Pass `theme` to `UserMenu`, `BarUserMenu` or
-`TopBarActions`; it offers SUI's stock themes, `STOCK_THEMES`. Put no theme
-control or Settings button anywhere else: not in the bar, the nav or a page.
+The theme choice lives in Settings, and Settings opens from the profile icon
+(Peter, 2026-12-30). Put no other visible theme control or Settings button in the
+bar, the nav or a page; keyboard shortcuts are allowed. An app with its own
+Settings sheet may open it from the profile icon and hold the choice there, with
+one button per entry of `STOCK_THEMES`. Otherwise pass `theme` to `UserMenu`,
+`BarUserMenu` or `TopBarActions`, which list `STOCK_THEMES`.
 
 ```tsx
 const [theme, setTheme] = createSignal(getPersistedTheme());

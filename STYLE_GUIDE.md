@@ -431,21 +431,26 @@ Peter, 2026-12-30: "the light dark theme switcher should be in the settings
 menu, and the settings menu should open off of clicking your profile icon. That
 should incrementally apply to all of the websites."
 
-The settings menu is `UserMenu`, the menu that the profile icon opens. For every
-app, at every width, signed in or out:
+The law, for every app, at every width, signed in or out:
 
-1. **Settings opens from the profile icon.** The only way to it is a row in, or
-   the body of, that menu.
-2. **The theme choice is in Settings.** It is `UserMenu`'s `theme`, one pick from
-   the profile icon.
-3. **Nothing else holds either.** No gear, sun or moon in the bar, the nav or a
-   page.
+1. **Settings opens from the profile icon.** The icon opens Settings, or a menu
+   with Settings in it.
+2. **The theme choice is in Settings.**
+3. **Nothing else holds either.** No other visible control: no gear, sun or moon
+   in the bar, the nav or a page. Keyboard shortcuts are allowed.
 4. **The choice is `STOCK_THEMES`:** HUD, Material 3 light and Material 3 dark.
 5. **The app owns the theme.** A pick reports a `ThemeId`; the app calls
    `loadTheme` and `persistTheme`. Picking the current theme changes nothing.
 
-`TopBarActions` keeps this law: it has no button for either. Its `mode` (Light
-and Dark only) is for an app that has not moved to `theme` yet.
+Two shapes keep the law:
+
+| App | Shape |
+|-----|-------|
+| No Settings sheet | The profile icon opens `UserMenu`, which takes `theme` and is the settings menu. |
+| Has a Settings sheet | The profile icon opens the sheet, or a `UserMenu` whose Settings row opens it. The theme choice is in one of the two, not both. round to it opens the sheet and holds the choice there. |
+
+`TopBarActions` uses the first shape: it has no button for Settings or the theme.
+Its `mode` (Light and Dark only) is for an app that has not moved to `theme` yet.
 
 ## Showcase Conventions
 

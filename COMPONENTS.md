@@ -3642,7 +3642,7 @@ A printed document of fixed US Letter pages, the same in every theme. Use for: a
 
 ## ThemePicker
 
-- **ThemePicker** — Composed (Depth 2), zero CSS. One `SmallButton` per entry of `THEMES` (by `displayName`), the current one pressed (`active` + `aria-pressed`), in a `WrappedClusterRow` so it wraps on a phone. Controlled and data only: `value` (`ThemeId`), `onChange(id)`. It never loads or stores a theme; the app calls `loadTheme` / `persistTheme`. It lists every theme, for a tool that works on themes. An app's own theme choice is `UserMenu`'s `theme`.
+- **ThemePicker** — Composed (Depth 2), zero CSS. One `SmallButton` per entry of `THEMES` (by `displayName`), the current one pressed (`active` + `aria-pressed`), in a `WrappedClusterRow` so it wraps on a phone. Controlled and data only: `value` (`ThemeId`), `onChange(id)`. It never loads or stores a theme; the app calls `loadTheme` / `persistTheme`. It lists every theme, for a tool that works on themes. An app's own theme choice is in Settings, opened from the profile icon (`STYLE_GUIDE.md`, "The theme choice lives in Settings").
 
 ## TimeDirectionDefault
 

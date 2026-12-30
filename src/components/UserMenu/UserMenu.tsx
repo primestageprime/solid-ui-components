@@ -12,10 +12,10 @@
 // caller never assembles that pair itself and can never show both.
 //
 // `theme` is the app's theme choice: the stock themes as rows under a Theme
-// heading, between the caller's items and Sign in / Sign out. This menu is the
-// app's settings menu, and it is where the theme choice lives (Peter,
-// 2026-12-30; STYLE_GUIDE.md, "The theme choice lives in Settings"). The app
-// owns the theme: a pick only reports it.
+// heading, between the caller's items and Sign in / Sign out. An app with no
+// Settings sheet uses this menu as its settings menu (Peter, 2026-12-30;
+// STYLE_GUIDE.md, "The theme choice lives in Settings"). The app owns the theme:
+// a pick only reports it.
 //
 // `status` is an optional second header line. An app bar folds its status
 // chip into this menu at phone width (AppBar does) rather than letting it
