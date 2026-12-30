@@ -15,7 +15,7 @@ export default defineConfig({
     ssr: true,
     emptyOutDir: true,
     minify: false,
-    rollupOptions: { output: { format: "es" } },
+    rolldownOptions: { output: { format: "es" } },
   },
   logLevel: "warn",
 });

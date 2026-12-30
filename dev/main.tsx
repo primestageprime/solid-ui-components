@@ -1,5 +1,4 @@
 /* @refresh reload */
-import "solid-devtools";
 import { render, Dynamic } from "solid-js/web";
 import {
   createSignal,

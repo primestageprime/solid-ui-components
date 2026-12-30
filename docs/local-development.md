@@ -26,6 +26,10 @@ normal dev loop this is paid once per server restart.
 
 ## Setup (consumer side)
 
+`solid-devtools` 0.34 supports Vite 7 at most, and SUI's own gallery no longer
+loads it. On Vite 8, leave the `devtools(…)` plugin out of the examples below;
+the rest works.
+
 ### 1. Add the `source` condition to your Vite config
 
 ```ts

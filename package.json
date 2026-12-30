@@ -164,12 +164,11 @@
     "d3-scale": "^4.0.2",
     "jsdom": "^30.0.1",
     "playwright-core": "^1.66.1",
-    "solid-devtools": "^0.34.5",
     "solid-js": "^1.9.14",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^6.4.6",
+    "vite": "^8.0.0",
     "vite-plugin-dts": "^5.0.3",
-    "vite-plugin-solid": "^2.11.12",
+    "vite-plugin-solid": "^2.11.17",
     "vitest": "^5.1.2"
   },
   "dependencies": {

@@ -3,7 +3,6 @@ import solidPlugin from "vite-plugin-solid";
 import dts from "vite-plugin-dts";
 import { resolve } from "path";
 import { mkdirSync, readdirSync, copyFileSync, readFileSync, writeFileSync } from "fs";
-import devtools from "solid-devtools/vite";
 
 function copyThemes(): Plugin {
   return {
@@ -147,10 +146,6 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [
-      // Solid DevTools — dev gallery only, never included in library builds.
-      // Gated on `command === "serve"` so it is completely absent from
-      // `build:client` (SUI_BUILD_TARGET=client) and `build:server` runs.
-      isServe && devtools({ autoname: true }),
       // For the server bundle, turn on SSR codegen in vite-plugin-solid so
       // JSX compiles to ssr()/ssrElement() instead of template()/insert()/etc.
       // The resulting bundle has no top-level imports of DOM-only symbols
@@ -181,7 +176,7 @@ export default defineConfig(({ command, mode }) => {
             emptyOutDir: false,
             ssr: true,
             outDir: "dist",
-            rollupOptions: {
+            rolldownOptions: {
               input: resolve(__dirname, "src/index.ts"),
               external: SERVER_ROLLUP_EXTERNALS,
               output: {
@@ -268,7 +263,7 @@ export default defineConfig(({ command, mode }) => {
               // every OTHER emitted asset unless carefully scoped).
               cssFileName: "index",
             },
-            rollupOptions: {
+            rolldownOptions: {
               external: CLIENT_ROLLUP_EXTERNALS,
               output: {
                 // PAIRED with `"sideEffects"` in package.json — see
