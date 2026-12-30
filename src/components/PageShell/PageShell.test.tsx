@@ -44,6 +44,17 @@ describe("PageShell", () => {
     expect(alert.nextElementSibling?.tagName).toBe("MAIN");
   });
 
+  it("draws the foot after the body", () => {
+    render(() => (
+      <PageShell topBar={<AppTopBar title="T" />} foot={<p>Foot</p>}>
+        {"Body"}
+      </PageShell>
+    ));
+    const foot = screen.getByText("Foot");
+    expect(foot.previousElementSibling?.tagName).toBe("MAIN");
+    expect(foot.nextElementSibling).toBeNull();
+  });
+
   it("builds each control once", () => {
     const made = vi.fn();
     const Start = () => {

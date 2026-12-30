@@ -3701,3 +3701,9 @@ th:has(.tf-th-center) .hud-table__header-content {
 .monthly-profit-loss-chart-demo {
   height: 360px;
 }
+
+/* ModeLine showcase: the line at a phone's width. */
+.mode-line-demo {
+  width: 320px;
+  max-width: 100%;
+}
