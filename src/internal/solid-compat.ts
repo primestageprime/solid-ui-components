@@ -140,7 +140,9 @@ export function splitProps<
 // So callbacks run with NO owner (writes work, ours and a consumer's) and
 // `onCleanup` below collects into the frame they run in.
 
-type Frame = { owner: unknown; cleanups: (() => void)[] };
+// `owner` is where the callback runs; `component` is who it belongs to.
+type Owner = ReturnType<typeof getOwner>;
+type Frame = { owner: Owner; component: Owner; cleanups: (() => void)[] };
 let frame: Frame | undefined;
 
 /** 1.x `onCleanup`, also inside `onMount`, the effects here and `ownedRef`. */
@@ -152,10 +154,10 @@ export function onCleanup<T extends () => unknown>(fn: T): T {
 }
 
 /** Run `fn`, then hand back one disposer for the cleanups it registered. */
-function framed(fn: () => unknown): () => void {
+function framed(component: Owner, fn: () => unknown): () => void {
   const outer = frame;
   const cleanups: (() => void)[] = [];
-  frame = { owner: getOwner(), cleanups };
+  frame = { owner: getOwner(), component, cleanups };
   try {
     const returned = fn();
     if (typeof returned === "function") cleanups.push(returned as () => void);
@@ -167,19 +169,32 @@ function framed(fn: () => unknown): () => void {
   };
 }
 
-/** Solid 2 cannot create anything inside a ref or effect callback. */
+/**
+ * Make an effect for the component a callback belongs to. Solid 2 refuses that
+ * inside a `ref`, so there it waits a microtask.
+ */
 function later(create: () => void): void {
-  const owner = getOwner();
-  queueMicrotask(() => {
+  const owner = frame?.component ?? null;
+  const under = () => {
     if (!owner) create();
     else if (!isDisposed(owner)) runWithOwner(owner, create);
-  });
+  };
+  const outer = frame;
+  frame = undefined;
+  try {
+    under();
+  } catch {
+    queueMicrotask(under);
+  } finally {
+    frame = outer;
+  }
 }
 
 /** Runs once after the first render, also when called from a `ref`. */
 export function onMount(fn: () => void): void {
+  const component = getOwner();
   if (!frame) {
-    onSettled(() => framed(() => untrack(fn)));
+    onSettled(() => framed(component, () => untrack(fn)));
     return;
   }
   // Solid 2 cannot create anything inside a ref or effect callback.
@@ -189,8 +204,9 @@ export function onMount(fn: () => void): void {
     gone = true;
     dispose?.();
   });
+  const owner = frame.component;
   queueMicrotask(() => {
-    if (!gone) dispose = framed(() => untrack(fn));
+    if (!gone) dispose = framed(owner, () => untrack(fn));
   });
 }
 
@@ -219,7 +235,7 @@ export function ownedRef<E>(
   }
   if (typeof fn !== "function") return fn;
   return (element) => {
-    disposers.push(framed(() => fn(element)));
+    disposers.push(framed(owner, () => fn(element)));
   };
 }
 
@@ -258,6 +274,7 @@ export function effectOn<S extends Source | readonly Source[]>(
   options?: { defer?: boolean },
 ): void {
   if (frame) return later(() => effectOn(deps, fn, options));
+  const component = getOwner();
   let previous: Read<S> | undefined;
   createEffect(
     () =>
@@ -267,7 +284,7 @@ export function effectOn<S extends Source | readonly Source[]>(
     (input) => {
       const before = previous;
       previous = input as Read<S>;
-      return framed(() => fn(input as Read<S>, before));
+      return framed(component, () => fn(input as Read<S>, before));
     },
     options,
   );
@@ -287,9 +304,10 @@ export function batch<T>(fn: () => T): T {
  */
 export function trackedEffect<T>(fn: (previous: T) => T, initial?: T): void {
   if (frame) return later(() => trackedEffect(fn, initial));
+  const component = getOwner();
   let previous = initial as T;
   createTrackedEffect(() =>
-    framed(() => {
+    framed(component, () => {
       previous = fn(previous);
       return previous;
     }),
