@@ -7,4 +7,4 @@ export {
   userInitials,
   userMenuItems,
 } from "./UserMenu";
-export type { UserMenuProps, UserMenuUser } from "./UserMenu";
+export type { UserMenuProps, UserMenuTheme, UserMenuUser } from "./UserMenu";

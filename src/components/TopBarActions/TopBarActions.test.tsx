@@ -30,18 +30,17 @@ const names = () =>
   screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
 
 describe("TopBarActions", () => {
-  it("draws the bell, Settings and the account menu in order", () => {
+  it("draws the bell and the account menu, and no Settings or theme button", () => {
     setup({ notifications: { items: [] } });
     expect(names()).toEqual([
       "Notifications",
-      "Settings",
       "Account menu for Sam Rivera",
     ]);
   });
 
   it("draws no bell without the notifications group", () => {
     setup();
-    expect(names()).toEqual(["Settings", "Account menu for Sam Rivera"]);
+    expect(names()).toEqual(["Account menu for Sam Rivera"]);
   });
 
   it("hands the bell its busy, open and empty states", () => {
@@ -81,21 +80,23 @@ describe("TopBarActions", () => {
     fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
     const rows = screen.getAllByRole("menuitem");
     expect(rows.map((r) => r.textContent?.trim())).toEqual([
-      "Light",
-      "Dark",
+      "Settings",
       "Workshop",
       "Cases",
+      "Light",
+      "Dark",
       "Sign out",
     ]);
-    expect(rows.map((r) => r.getAttribute("href"))).toEqual([null, null, "/workshop", "/cases", null]);
-    expect(rows.map((r) => r.getAttribute("aria-current"))).toEqual(["true", null, null, "page", null]);
+    expect(rows.map((r) => r.getAttribute("href"))).toEqual([null, "/workshop", "/cases", null, null, null]);
+    expect(rows.map((r) => r.getAttribute("aria-current"))).toEqual([null, null, "page", "true", null, null]);
     expect(screen.getByText("Dev")).toBeTruthy();
   });
 
-  it("puts only the theme rows and Sign out in a production build's menu", () => {
+  it("puts only Settings, the theme rows and Sign out in a production build's menu", () => {
     setup({ menuPages: undefined });
     fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
     expect(screen.getAllByRole("menuitem").map((r) => r.textContent?.trim())).toEqual([
+      "Settings",
       "Light",
       "Dark",
       "Sign out",
@@ -122,7 +123,7 @@ describe("TopBarActions", () => {
     const shared = screen
       .getAllByRole("button")
       .filter((b) => b.classList.contains("sui-bar-button"));
-    expect(shared).toHaveLength(3);
+    expect(shared).toHaveLength(2);
   });
 
   const openMenu = () =>
@@ -183,9 +184,26 @@ describe("TopBarActions", () => {
     expect(themeRow("Dark").getAttribute("aria-current")).toBe("true");
   });
 
+  it("offers the stock themes in place of Light and Dark when given a theme", () => {
+    const onChange = vi.fn();
+    const { onModeChange } = setup({ theme: { value: "hud", onChange } });
+    openMenu();
+    expect(screen.getAllByRole("menuitem").map((r) => r.textContent?.trim())).toEqual([
+      "Settings",
+      "HUD",
+      "Material 3",
+      "Material 3 (dark)",
+      "Sign out",
+    ]);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Material 3" }));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("m3-light");
+    expect(onModeChange).not.toHaveBeenCalled();
+  });
+
   it("reports a click on Settings", () => {
     const { onOpenSettings } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    openMenu();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Settings" }));
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
   });
 

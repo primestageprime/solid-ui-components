@@ -7,6 +7,7 @@ import {
 } from "../../src/components/TopBarActions";
 import type { NotificationItem } from "../../src/components/NotificationCenter";
 import type { UserMenuUser } from "../../src/components/UserMenu";
+import type { ThemeId } from "../../src/themes/manifest";
 import { GrowBox } from "../../src/components/Layout";
 import { OverflowNav, type OverflowNavItem } from "../../src/components/OverflowNav";
 import { ThreeSlotRow } from "../../src/components/ThreeSlotRow";
@@ -52,14 +53,17 @@ const Bar: Component<{ id: string; narrow?: boolean; children: JSX.Element }> = 
 );
 
 export const TopBarActionsShowcase: Component = () => {
-  const [mode, setMode] = createSignal<ColorMode>("light");
+  const [theme, setTheme] = createSignal<ThemeId>("hud");
   const [user, setUser] = createSignal<UserMenuUser | undefined>(USER);
   const [items, setItems] = createSignal(ITEMS);
   const [last, setLast] = createSignal("nothing yet");
 
   const changeMode = (next: ColorMode) => {
-    setMode(next);
     setLast(`change mode to ${next}`);
+  };
+  const changeTheme = (next: ThemeId) => {
+    setTheme(next);
+    setLast(`change theme to ${next}`);
   };
   const markAllRead = () => {
     setItems((all) => all.map((item) => ({ ...item, read: true })));
@@ -87,16 +91,15 @@ export const TopBarActionsShowcase: Component = () => {
       <div class="example-group">
         <SectionTitle>TopBarActions</SectionTitle>
         <MutedBody>
-          The bell, the light/dark switch, Settings and the account menu. The
-          component (dashed) is exactly as big as its buttons. The bar places it
-          at the end.
+          The bell and the account menu, which holds Settings and the theme
+          choice. The component (dashed) is exactly as big as its buttons. The
+          bar places it at the end.
         </MutedBody>
         <Bar id="live">
           <TopBarActions
             notifications={notifications()}
             user={user()}
-            mode={mode()}
-            onModeChange={changeMode}
+            theme={{ value: theme(), onChange: changeTheme }}
             {...events}
           />
         </Bar>
@@ -140,11 +143,8 @@ export const TopBarActionsShowcase: Component = () => {
       </div>
 
       <div class="example-group">
-        <SectionTitle>Light mode, then dark mode</SectionTitle>
-        <MutedBody>
-          The switch draws the mode that a click gives: a moon in light mode, a
-          sun in dark mode.
-        </MutedBody>
+        <SectionTitle>Light and Dark only</SectionTitle>
+        <MutedBody>For an app that has not moved to the stock themes.</MutedBody>
         <Bar id="light">
           <TopBarActions user={USER} mode="light" onModeChange={changeMode} {...events} />
         </Bar>
