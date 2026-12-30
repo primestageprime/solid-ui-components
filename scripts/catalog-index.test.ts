@@ -23,6 +23,11 @@ describe("catalog indexes", () => {
     expect(text.split("\n").filter((l) => l.includes("→ createText"))).toHaveLength(8);
   });
 
+  it("leaves out a doc that only says a factory is one", () => {
+    const factory = { name: "createCard", kind: "component", tags: [], depth: 1, summary: "Factory behind `Card`'s curried variants." };
+    expect(buildIndex([factory])).not.toContain("Factory behind");
+  });
+
   it("leaves out a doc that only repeats the depth", () => {
     const at = (name: string, summary: string) => ({ name, kind: "composite", depth: 2, tags: ["shows:card"], summary });
     const index = buildIndex([at("Plain", "Composite (Depth 2). Composes Row."), at("Told", "A card.")]);
