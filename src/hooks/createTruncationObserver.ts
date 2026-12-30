@@ -2,7 +2,7 @@
 // only; no library imports).
 import { trackedEffect } from "../internal/solid-compat";
 import { createSignal } from "../internal/solid-compat";
-import type { Accessor } from "solid-js";
+import { type Accessor, createEffect } from "solid-js";
 import { isServer } from "@solidjs/web";
 import { observeSize } from "../internal/dom/observeSize";
 
@@ -68,10 +68,9 @@ export function createTruncationObserver(
   // Content can change the clip state without resizing the box (same width,
   // longer string). Re-measure on the next microtask so layout reflects it.
   if (deps) {
-    trackedEffect(() => {
-      deps();
-      queueMicrotask(measure);
-    });
+    // `deps` may read JSX, which builds its components. Solid 2 allows that in
+    // the compute half of an effect only.
+    createEffect(deps, () => queueMicrotask(measure));
   }
 
   return isTruncated;

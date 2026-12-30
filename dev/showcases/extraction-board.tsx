@@ -76,12 +76,10 @@ function seedTables(): BoardTable[] {
 const TICK_MS = 1500;
 
 const ExtractionBoardShowcase: Component = () => {
-  const [tables, setTables] = createStore<BoardTable[]>(seedTables());
   // An empty (0-row) table starts already resolved as SKIPPED (Done column).
-  setTables(
-    ((ts) => {
-      for (const t of ts) if (t.totalRows === 0) t.status = "skipped";
-    }),
+  // Set before the store is made: Solid 2 refuses a write during setup.
+  const [tables, setTables] = createStore<BoardTable[]>(
+    seedTables().map((t) => (t.totalRows === 0 ? { ...t, status: "skipped" as const } : t)),
   );
   const [running, setRunning] = createSignal(true);
   let timer: number | undefined;
