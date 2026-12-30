@@ -536,3 +536,4 @@ export * from "./components/LetterReport";
 // Colour opt-in: monochrome by default, `data-sui-color="on"` for a subtree (diddit #4675).
 export { SUI_COLOR_ATTR, colorOptIn, documentColor, setDocumentColor } from "./themes/colorOptIn";
 export type { ColorOptInAttrs } from "./themes/colorOptIn";
+export * from "./components/ModeLine";

@@ -3751,3 +3751,9 @@ th:has(.tf-th-center) .hud-table__header-content {
   gap: 12px;
   padding: 16px;
 }
+
+/* ModeLine showcase: the line at a phone's width. */
+.mode-line-demo {
+  width: 320px;
+  max-width: 100%;
+}

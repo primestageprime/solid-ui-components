@@ -233,6 +233,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { ModeLineShowcase } from "./showcases/mode-line";
 import { LetterReportShowcase } from "./showcases/letter-report";
 import { MonthlyProfitLossChartShowcase } from "./showcases/monthly-profit-loss-chart";
 import { KeepClearPopoverShowcase } from "./showcases/keep-clear-popover";
@@ -2332,6 +2333,12 @@ const items: Item[] = [
     label: "ActivityChip",
     component: ActivityChipShowcase,
     tags: ["depth:1", "indicator", "chart"],
+  },
+  {
+    id: "mode-line",
+    label: "ModeLine",
+    component: ModeLineShowcase,
+    tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {
