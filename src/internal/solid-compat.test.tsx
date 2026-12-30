@@ -1,4 +1,4 @@
-import { flush, merge } from "solid-js";
+import { createStore, flush, merge } from "solid-js";
 import { describe, expect, it } from "vitest";
 import {
   attrValue,
@@ -6,6 +6,7 @@ import {
   createSignal,
   mergeProps,
   splitProps,
+  pathSetter,
 } from "./solid-compat";
 
 describe("mergeProps", () => {
@@ -48,5 +49,16 @@ describe("attribute values", () => {
 
   it("reads any class shape as one string", () => {
     expect(classText(["a", { b: true, c: false }, undefined])).toBe("a b");
+  });
+});
+
+describe("pathSetter", () => {
+  it("takes 1.x's path writes, and a lone object as a merge", () => {
+      const [store, setStore] = createStore<Record<string, { n: number }>>({ a: { n: 1 }, b: { n: 2 } });
+      const write = pathSetter(setStore);
+      write("a", "n", (n: number) => n + 1);
+      expect(store.a.n).toBe(2);
+      write({ a: { n: 7 }, c: { n: 3 } });
+      expect([store.a.n, store.b.n, store.c.n]).toEqual([7, 2, 3]);
   });
 });

@@ -395,7 +395,8 @@ export type PathWrite = (...path: any[]) => void;
  */
 export function pathSetter(set: (write: any) => void): PathWrite {
   return (...path) => {
-    set(path.length === 1 ? path[0] : (storePath as (...p: any[]) => unknown)(...path));
+    const lone = path.length === 1 && typeof path[0] === "function";
+    set(lone ? path[0] : (storePath as (...p: any[]) => unknown)(...path));
     settle();
   };
 }
