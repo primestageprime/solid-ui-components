@@ -9900,6 +9900,33 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     max-width: 100%;
   }
 }
+
+/* Time runs down (layout law): the plot is turned a quarter turn, so its text
+   is turned back to read upright. Text that sets its own transform (the axes)
+   does this itself. The pointer then runs along the page scroll, which keeps
+   it: a finger still scrolls, and a tap still reads. */
+.sui-chart--down {
+  width: 100%;
+  min-width: 0;
+}
+.sui-chart--down .sui-chart__svg text:not([transform]):not(.sui-chart__screen text) {
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Running down, a drag along time is the page's own scroll gesture, so a
+   brushable plot claims it (flags and handles do in `claimTouch`). */
+.sui-chart--down.sui-chart--brush .sui-chart__svg {
+  touch-action: none;
+}
+
+/* A frame's upright value-axis title names the left edge. With time running
+   down, values run across the top and dates hold that edge: the title steps
+   out, and the value labels carry the unit. */
+[data-sui-y-title]:has(~ * .sui-chart--down) {
+  display: none;
+}
 /* ============================================
    Glyphs — Structural
    The 1em svg box shared by DirectionGlyph, CadenceGlyph and AmountShapeGlyph.
@@ -20625,6 +20652,77 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: 14px;
   border-radius: calc(2px * var(--sui-corner-scale, 1));
 }
+
+/* Asked for left to right: the same parts with the axes swapped. Keys run down
+   the left, each item is a column. */
+.jtf-heatstack--right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.jtf-heatstack--right > .jtf-heatstack__legend {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header {
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  margin: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header > .jtf-heatstack__row-label {
+  height: 14px;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header .jtf-heatstack__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstack--right .jtf-heatstack__key-label {
+  flex: none;
+  height: 14px;
+  line-height: 14px;
+}
+
+.jtf-heatstack--right .jtf-heatstack__rows {
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row {
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row > .jtf-heatstack__row-label {
+  width: auto;
+  height: 14px;
+  line-height: 14px;
+  padding: 0;
+  text-align: center;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row > .jtf-heatstack__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstack--right .jtf-heatstack__rows .jtf-heatstack__cell {
+  flex: none;
+}
+
+.jtf-heatstack--right.jtf-heatstack--compact .jtf-heatstack__header {
+  display: none;
+}
+
+.jtf-heatstack--right.jtf-heatstack--compact .jtf-heatstack__rows .jtf-heatstack__cell {
+  height: 3px;
+}
 /* HeatStream base styles */
 .jtf-heatstream {
   font-family: var(--jtf-font-family);
@@ -20923,6 +21021,104 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: auto;
   border-radius: calc(1px * var(--sui-corner-scale, 1));
 }
+
+/* Time runs down (layout law): the same parts with the axes swapped. Item
+   names run down the left, each key is a column. */
+.jtf-heatstream--down:not(.jtf-heatstream--compact) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.jtf-heatstream--down:not(.jtf-heatstream--compact) > .jtf-heatstream__legend {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header {
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  width: 48px;
+  margin: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header > .jtf-heatstream__row-label {
+  height: 14px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header .jtf-heatstream__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__col-label {
+  flex: none;
+  height: 14px;
+  line-height: 14px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__rows {
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row {
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row > .jtf-heatstream__row-label {
+  width: auto;
+  height: 14px;
+  line-height: 14px;
+  padding: 0;
+  text-align: center;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row > .jtf-heatstream__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__cell {
+  flex: none;
+}
+
+.jtf-heatstream--down.jtf-heatstream--compact .jtf-heatstream__header {
+  display: none;
+}
+
+.jtf-heatstream--down.jtf-heatstream--compact .jtf-heatstream__cell {
+  width: auto;
+  height: 3px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-rows {
+  flex-direction: row;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-row {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-label {
+  width: auto;
+  padding: 0 0 4px;
+  justify-content: center;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-cells {
+  flex-direction: column;
+  flex: 1;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-cells .jtf-heatstream__cell {
+  flex: 1;
+  width: auto;
+  min-height: 0;
+}
 /* HeatStreamGrid — Depth 2 */
 .jtf-heatstream-grid {
   font-family: var(--jtf-font-family);
@@ -21016,6 +21212,27 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .jtf-heatstream-grid--has-selection .jtf-heatstream-grid__cell--selected {
   filter: brightness(1.2);
+}
+
+/* Time runs down: assets head the columns, time windows label the rows. */
+.jtf-heatstream-grid--down .jtf-heatstream-grid__header {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 4px 2px;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__header--label {
+  width: 56px;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__row-label {
+  white-space: normal;
+  vertical-align: top;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__cell {
+  vertical-align: top;
+  padding: 2px;
 }
 /* Heatmap base styles */
 .jtf-heatmap {
@@ -21499,7 +21716,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 20, 30, 0.85);
+  background: var(--sui-bg, rgba(0, 20, 30, 0.85));
   border-radius: calc(8px * var(--sui-corner-scale, 1));
 }
 
@@ -23409,7 +23626,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-notification-center__row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--sui-bg-hover, rgba(255, 255, 255, 0.035));
   border-color: var(--sui-border);
 }
 
@@ -26445,6 +26662,20 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* Time runs down (layout law): a box taller than it is wide, unless the parent
+   states a height. */
+.rc-cashflow-container--down {
+  flex-basis: 0%;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.rc-cashflow-container--down > .rc-cashflow {
+  position: absolute;
+  inset: 0;
+}
 /* WorkProgressCard — status-aware work card with a derived progress bar.
    The outer card chrome (background + 1px border) is delegated to the Surface
    primitive; padding (8px 12px) and radius (6px) are supplied inline at the
@@ -26466,7 +26697,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   color: var(--sui-text, #e6ecf5);
 }
 .sui-wpc[data-status="CLOSED"] {
-  opacity: 0.55;
+  opacity: var(--sui-wpc-closed-opacity, 0.55);
 }
 
 /* Header row's flex/spread/baseline arrangement is composed from the
@@ -26480,7 +26711,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-wpc .sui-wpc__claimed {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -26506,7 +26737,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-wpc .sui-wpc__subtitle {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   margin-top: 2px;
 }
 
@@ -26988,6 +27219,11 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-lane-chart__ghost--bar {
   fill: var(--sui-accent);
   opacity: 0.7;
+}
+
+/* Time runs down: the columns stretch the lanes, never the strokes. */
+.sui-lane-chart--down * {
+  vector-effect: non-scaling-stroke;
 }
 
 /* 3. src/themes/colorblind.css (every --sui-* variable and the theme's rule overrides) */

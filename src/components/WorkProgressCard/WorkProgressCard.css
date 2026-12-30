@@ -19,7 +19,7 @@
   color: var(--sui-text, #e6ecf5);
 }
 .sui-wpc[data-status="CLOSED"] {
-  opacity: 0.55;
+  opacity: var(--sui-wpc-closed-opacity, 0.55);
 }
 
 /* Header row's flex/spread/baseline arrangement is composed from the
@@ -33,7 +33,7 @@
 }
 .sui-wpc .sui-wpc__claimed {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -59,7 +59,7 @@
 }
 .sui-wpc .sui-wpc__subtitle {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   margin-top: 2px;
 }
 

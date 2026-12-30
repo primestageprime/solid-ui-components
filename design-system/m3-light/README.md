@@ -231,10 +231,25 @@ The generator leaves these out. It never invents a value.
   - `--sui-pnl-chart-rest-line-opacity`: value has no place in the token format.
   - `--sui-pnl-chart-rest-label-opacity`: value has no place in the token format.
   - `--sui-category-6`: references --sui-text-muted, which is not a colour.
+  - `--sui-text`: references --sui-text-primary, which is not a colour.
+  - `--sui-text-quiet`: references --sui-text-muted, which is not a colour.
+  - `--sui-chart-title-color`: references --sui-text-primary, which is not a colour.
+  - `--sui-bg`: references --sui-bg-primary, which is not a colour.
+  - `--sui-bg-inset`: references --sui-bg-tertiary, which is not a colour.
+  - `--sui-border-subtle`: references --sui-border, which is not a colour.
+  - `--sui-border-strong`: references --sui-border-bright, which is not a colour.
+  - `--sui-color-accent`: references --sui-accent, which is not a colour.
+  - `--sui-color-on-accent`: references --sui-on-accent, which is not a colour.
+  - `--status-info`: references --sui-info, which is not a colour.
+  - `--sui-trend-down`: references --sui-danger, which is not a colour.
+  - `--sui-trend-flat`: references --sui-text-muted, which is not a colour.
+  - `--sui-scrub-chart-window-stroke`: references --sui-accent, which is not a colour.
+  - `--sui-chart-edge-share`: value has no place in the token format.
+  - `--sui-wpc-closed-opacity`: value has no place in the token format.
   - `--sui-cb-danger-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-warning-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
-- **Component families.** 7 of 311 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
+- **Component families.** 7 of 312 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
 - **Live previews.** The previews are static server-rendered markup. They show appearance, not behaviour. The components in `bundle.js` are live; a design built from them is clickable.
 - **Compound parts across plain markup.** A SUI part (`XAxis`, a tab) shares its SUI parent's context only when it sits straight inside that parent. A plain HTML element between them breaks the link.
 - **Rule overrides.** `tokens.json` holds tokens only. The Material 3 rule overrides live in `components/bundle.css` and show in the previews.
