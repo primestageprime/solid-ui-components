@@ -31,7 +31,7 @@
 // A chart with no lock draws exactly as it did — every member prop is optional.
 // ============================================
 import { createSignal, type Accessor } from "solid-js";
-import { map } from "../../fn";
+import { findIndex, map } from "../../fn";
 import { MAX_RIGHT_GUTTER_SHARE } from "./labelPlacement";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 
@@ -137,7 +137,7 @@ export const lockedInsets = (
   if (reports.length === 0) return [];
   // Downward charts stand in a column or a row, and a top on the page moves
   // with the scroll between reports: they share the widest insets too.
-  if (reports.some((r) => r.stacked === true)) {
+  if (findIndex((r: PlotLockReport) => r.stacked === true, reports) >= 0) {
     const widest = {
       left: Math.max(...map((r: PlotLockReport) => r.natural.left, reports)),
       right: Math.max(...map((r: PlotLockReport) => r.natural.right, reports)),
