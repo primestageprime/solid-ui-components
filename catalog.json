@@ -15925,7 +15925,7 @@
     "showcase": "#/hud-section",
     "since": "0.52.0",
     "file": "src/index.ts",
-    "line": 330
+    "line": 331
   },
   {
     "name": "HUDTabs",
@@ -18407,6 +18407,34 @@
     "since": "0.25.0",
     "file": "src/components/Modal/variants.ts",
     "line": 14
+  },
+  {
+    "name": "ModeLine",
+    "depth": 1,
+    "kind": "primitive",
+    "family": "ModeLine",
+    "tags": [
+      "shows:status",
+      "shows:text",
+      "does:view",
+      "does:animate",
+      "data:text",
+      "role:shell"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": null,
+    "summarySource": null,
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": null,
+    "notes": null,
+    "showcase": null,
+    "since": null,
+    "file": "src/components/ModeLine/ModeLine.tsx",
+    "line": 31
   },
   {
     "name": "ModeSplitButton",
@@ -26635,6 +26663,32 @@
     "since": "v0.7.0",
     "file": "src/components/Inputs/ThemedTextarea.tsx",
     "line": 20
+  },
+  {
+    "name": "ThemePicker",
+    "depth": 2,
+    "kind": "composite",
+    "family": "ThemePicker",
+    "tags": [
+      "shows:button",
+      "does:select",
+      "data:enum",
+      "role:control"
+    ],
+    "tagsSource": "own",
+    "variantOf": null,
+    "overrides": null,
+    "dataProps": null,
+    "summary": "Composed (Depth 2), zero CSS.",
+    "summarySource": "components-md",
+    "preferFirst": null,
+    "notToBeConfusedWith": null,
+    "useFor": "the theme row on a settings screen.",
+    "notes": null,
+    "showcase": "#/theme-picker",
+    "since": null,
+    "file": "src/components/ThemePicker/ThemePicker.tsx",
+    "line": 26
   },
   {
     "name": "ThreePanelLayout",
