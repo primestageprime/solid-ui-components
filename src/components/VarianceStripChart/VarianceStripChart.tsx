@@ -12,6 +12,7 @@
 // `BalanceReviewChart`; this is the chart for a page that wants the strip
 // alone.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, type JSX, createMemo } from "solid-js";
@@ -54,7 +55,7 @@ const HALF_DAY_MS = 43_200_000;
 export const VarianceStripChart: Component<VarianceStripChartProps> = (props) => {
   const direction = useTimeDirection(() => props.direction);
   const width = () => props.size?.width ?? WIDTH;
-  const height = () => props.size?.height ?? HEIGHT;
+  const height = () => props.size?.height ?? directedHeight(HEIGHT, direction());
   const xDomain = createMemo<[Date, Date]>(() => {
     if (props.xDomain) return [props.xDomain[0], props.xDomain[1]];
     const first = props.data[0]?.date.getTime() ?? 0;

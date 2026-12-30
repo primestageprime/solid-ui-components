@@ -34,6 +34,7 @@
 // `CashflowScrubChart.css` reads, so the two families match on every theme.
 // `size="fill"` takes a `ChartFrame`'s box, as `ActualForecastChart` does.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
 import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, type JSX, Show, createMemo } from "solid-js";
@@ -163,7 +164,8 @@ export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) =>
   const fixed = () => (typeof props.size === "object" ? props.size : null);
   const filling = () => props.size === "fill";
   const width = () => fixed()?.width ?? WIDTH;
-  const height = () => fixed()?.height ?? PLOT_HEIGHT + stripBand();
+  const height = () =>
+    fixed()?.height ?? directedHeight(PLOT_HEIGHT + stripBand(), direction());
   const margin = () => ({
     ...MARGIN,
     right: direction() === "down" ? DOWN_END_ROOM : MARGIN.right,
