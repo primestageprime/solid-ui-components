@@ -21,11 +21,10 @@ import {
   PageShell,
   persistTheme,
   ScrollFillColumn,
-  SegmentedControl,
   SmallOutlinedButton,
   SpreadRow,
   TextTitle,
-  type ThemeId,
+  TopBarActions,
   WrapRow,
 } from "../../../src";
 
@@ -52,12 +51,6 @@ const SAMPLE = {
   ],
 } as const;
 
-const THEMES: { value: ThemeId; label: string }[] = [
-  { value: "hud", label: "Cyan" },
-  { value: "m3-dark", label: "Dark" },
-  { value: "m3-light", label: "Light" },
-];
-
 const ModeLineBench: Component = () => {
   const line = createModeLineMessages();
   const [theme, setTheme] = createSignal(getPersistedTheme());
@@ -71,11 +64,12 @@ const ModeLineBench: Component = () => {
         <AppTopBar
           title={<TextTitle>Topics</TextTitle>}
           actions={
-            <SegmentedControl
-              aria-label="Theme"
-              options={THEMES}
-              value={theme()}
-              onValueChange={(value) => setTheme(value as ThemeId)}
+            <TopBarActions
+              user={{ name: "Dana Reyes", email: "dana@example.com" }}
+              theme={{ value: theme(), onChange: setTheme }}
+              onOpenSettings={() => {}}
+              onSignIn={() => {}}
+              onSignOut={() => {}}
             />
           }
         />
