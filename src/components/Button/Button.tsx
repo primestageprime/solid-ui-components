@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // lastReviewedAt: 2026-05-28
 // lastReviewedBy: adlai.arnold
 // ============================================
@@ -127,11 +128,13 @@ export const Button: Component<ButtonProps> = (props) => {
   ]);
 
   // The action is fixed at creation, as a Solid component's setup runs once.
-  const action: SubmitAction | undefined =
-    local.action ??
-    (local.onAction
-      ? createSubmitAction(() => local.onAction?.(), { once: local.once })
-      : undefined);
+  const action: SubmitAction | undefined = untrack(
+    () =>
+      local.action ??
+      (local.onAction
+        ? createSubmitAction(() => local.onAction?.(), { once: local.once })
+        : undefined),
+  );
   const loading = () => (local.loading ?? false) || (action?.pending() ?? false);
   const disabled = () =>
     (local.disabled ?? false) || loading() || (action?.spent() ?? false);

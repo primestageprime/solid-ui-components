@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // THE COLLAPSE OF A CHART CARD, for ChartFrame and StackedChartFrame: the chevron, and the
 // size of a card that fills its parent while it opens and closes.
 import { effectOn, attrValue } from "../../internal/solid-compat";
@@ -42,7 +43,7 @@ export const createContentSized = (
   fills: Accessor<boolean>,
 ): Accessor<boolean> => {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const [contentSized, setContentSized] = createSignal(collapsed());
+  const [contentSized, setContentSized] = createSignal(untrack(collapsed));
   effectOn(collapsed,
       (shut) => {
         if (shut || !fills() || reducedMotion()) {

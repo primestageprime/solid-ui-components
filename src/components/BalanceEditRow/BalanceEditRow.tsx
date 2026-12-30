@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // ============================================
 // BalanceEditRow — Composite (Depth 3)
 // Tags: shows:field, shows:money, shows:date, does:type, does:pick, does:submit, data:scalar, role:row
@@ -87,8 +88,8 @@ const same = (a: DatedBalance, b: DatedBalance | null | undefined): boolean =>
  *   />
  */
 export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
-  const [cents, setCents] = createSignal<number | undefined>(props.onFile?.cents ?? 0);
-  const [day, setDay] = createSignal(props.onFile?.day || props.today);
+  const [cents, setCents] = createSignal<number | undefined>(untrack(() => props.onFile?.cents ?? 0));
+  const [day, setDay] = createSignal(untrack(() => props.onFile?.day || props.today));
   /** What the last save sent, until the data on file moves. */
   const [sent, setSent] = createSignal<DatedBalance>();
   const [from, setFrom] = createSignal<"fields" | "offer">("fields");

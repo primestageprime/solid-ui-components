@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // ============================================
 // SlideReveal — Atomic (Depth 1)
 // Tags: shows:panel, shows:button, does:reveal, does:animate, data:boolean, role:inline
@@ -119,7 +120,7 @@ export const openStaggerMs = (root: ParentNode): number => {
 export const SlideReveal: Component<SlideRevealProps> = (props) => {
   let root: HTMLSpanElement | undefined;
   /** Open, and the slide is over: nothing is clipped. Open at mount is settled. */
-  const [settled, setSettled] = createSignal(props.when);
+  const [settled, setSettled] = createSignal(untrack(() => props.when));
   /** The wait before this reveal opens, in ms: read as it opens. */
   const [delay, setDelay] = createSignal(0);
   const delayNow = (): number =>

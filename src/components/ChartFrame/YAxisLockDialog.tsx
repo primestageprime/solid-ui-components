@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // ============================================
 // YAxisLockDialog — Composite (Depth 2, zero CSS)
 // Tags: shows:dialog, shows:field, does:edit, does:submit, data:range, role:overlay
@@ -79,7 +80,7 @@ export interface YAxisLockDialogProps {
 type Edit = { readonly value: number | undefined } | null;
 
 const YAxisLockDialogBase: Component<YAxisLockDialogProps> = (props) => {
-  const Field = FIELDS[props.field ?? "currency"];
+  const Field = untrack(() => FIELDS[props.field ?? "currency"]);
   const [minEdit, setMinEdit] = createSignal<Edit>(null);
   const [maxEdit, setMaxEdit] = createSignal<Edit>(null);
   const [tried, setTried] = createSignal(false);

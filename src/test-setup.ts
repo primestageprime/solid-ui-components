@@ -83,3 +83,17 @@ configure({
     return result;
   },
 });
+
+// jsdom has no `inert`. Browsers reflect it to the attribute, which is what
+// Solid 2 sets, so give the tests the same property.
+if (typeof HTMLElement !== "undefined" && !("inert" in HTMLElement.prototype)) {
+  Object.defineProperty(HTMLElement.prototype, "inert", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return this.hasAttribute("inert");
+    },
+    set(this: HTMLElement, value: boolean) {
+      this.toggleAttribute("inert", value);
+    },
+  });
+}

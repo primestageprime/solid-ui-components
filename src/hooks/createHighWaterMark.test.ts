@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { createRoot } from "solid-js";
 import { createSignal } from "../internal/solid-compat";
 import { describe, expect, it } from "vitest";

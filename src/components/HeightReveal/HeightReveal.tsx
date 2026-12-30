@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // ============================================
 // HeightReveal — Atomic (Depth 1)
 // Tags: shows:panel, does:collapse, does:animate, data:boolean, role:container
@@ -41,7 +42,7 @@ export interface HeightRevealProps {
 
 export const HeightReveal: Component<HeightRevealProps> = (props) => {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const [mounted, setMounted] = createSignal(props.when);
+  const [mounted, setMounted] = createSignal(untrack(() => props.when));
   const [held, setHeld] = createSignal<number | null>(null);
   let content: HTMLDivElement | undefined;
   let openHeight = 0;

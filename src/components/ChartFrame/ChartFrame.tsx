@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // ============================================
 // ChartFrame — Composite (Depth 2)
 // Tags: shows:chart, shows:header, shows:button, does:collapse, does:toggle, does:zoom, data:time-series, role:panel
@@ -185,11 +186,11 @@ const YTitleRail = createStack({
 });
 
 const ChartFrameBase: Component<ChartFrameProps> = (props) => {
-  const FrameColumn = frameColumn(props.height);
-  const Body = props.height === "content" ? ContentBodyRow : BodyRow;
+  const FrameColumn = untrack(() => frameColumn(props.height));
+  const Body = untrack(() => (props.height === "content" ? ContentBodyRow : BodyRow));
   // A filling frame's box must fill too, or the column's 100% resolves
   // against a content-sized box and the body gets 0px (G11).
-  const Box = props.height === "fill" ? FillFullscreenBox : FullscreenBox;
+  const Box = untrack(() => (props.height === "fill" ? FillFullscreenBox : FullscreenBox));
   const [owned, setOwned] = createSignal(false);
   const fullscreen = () => props.fullscreen ?? owned();
   const [ownedCollapsed, setOwnedCollapsed] = createSignal(false);

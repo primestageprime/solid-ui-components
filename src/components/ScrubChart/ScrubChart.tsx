@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // lastReviewedAt: 2026-05-28
 // lastReviewedBy: adlai.arnold
 // ============================================
@@ -516,11 +517,11 @@ export const ScrubChart = <C extends Cell>(
     left: yAxisWidth(),
     right: props.rightGutter ?? 0,
   });
-  const lockMember = props.plotLock?.join();
+  const lockMember = untrack(() => props.plotLock?.join());
   if (lockMember) onCleanup(() => lockMember.leave());
   // SHARED HOVER (owner, 2026-12-16): this chart publishes its hovered cell's
   // day, and reads out at the day another chart on the lock hovers.
-  const hoverMember = props.hover ? props.plotLock?.joinHover() : undefined;
+  const hoverMember = untrack(() => (props.hover ? props.plotLock?.joinHover() : undefined));
   if (hoverMember) {
     onCleanup(() => hoverMember.leave());
     trackedEffect(() => {

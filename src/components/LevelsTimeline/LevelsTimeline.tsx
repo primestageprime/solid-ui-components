@@ -1,3 +1,4 @@
+import { untrack } from "solid-js";
 // ============================================
 // LevelsTimeline — Atomic (Depth 1).
 // Tags: shows:timeline, shows:bar, shows:chart, does:hover, does:view, data:time-series, data:grouped, role:panel
@@ -389,7 +390,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     onCleanup(stop);
   });
 
-  const lockMember = props.plotLock?.join();
+  const lockMember = untrack(() => props.plotLock?.join());
   if (lockMember) onCleanup(() => lockMember.leave());
   // RAIL LABELS (owner, 2026-12-18). On a lock made with `{ labels: "shared" }`
   // each rail is named at its right end, in the gutter the lock shares with
@@ -729,7 +730,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   // SHARED HOVER (owner, 2026-12-16): publish the DAY under the pointer (not
   // the picked month, so the other charts follow the pointer), and read out
   // at the day another chart on the lock hovers when this one has no pointer.
-  const hoverMember = props.plotLock?.joinHover();
+  const hoverMember = untrack(() => props.plotLock?.joinHover());
   if (hoverMember) {
     onCleanup(() => hoverMember.leave());
     trackedEffect(() => {

@@ -21,7 +21,6 @@ import {
   getOwner,
   isDisposed,
   omit,
-  onFlush,
   onCleanup as solidOnCleanup,
   onSettled,
   runWithOwner,
@@ -145,7 +144,13 @@ export function splitProps<
 
 // `owner` is where the callback runs; `component` is who it belongs to.
 type Owner = ReturnType<typeof getOwner>;
-type Frame = { owner: Owner; component: Owner; cleanups: (() => void)[] };
+type Frame = {
+  owner: Owner;
+  component: Owner;
+  cleanups: (() => void)[];
+  /** In a `ref` only: run `work` once the element is in the document. */
+  mount?: (work: () => void) => void;
+};
 let frame: Frame | undefined;
 
 /** 1.x `onCleanup`, also inside `onMount`, the effects here and `ownedRef`. */
@@ -157,10 +162,14 @@ export function onCleanup<T extends () => unknown>(fn: T): T {
 }
 
 /** Run `fn`, then hand back one disposer for the cleanups it registered. */
-function framed(component: Owner, fn: () => unknown): () => void {
+function framed(
+  component: Owner,
+  fn: () => unknown,
+  mount?: Frame["mount"],
+): () => void {
   const outer = frame;
   const cleanups: (() => void)[] = [];
-  frame = { owner: getOwner(), component, cleanups };
+  frame = { owner: getOwner(), component, cleanups, mount };
   try {
     const returned = fn();
     if (typeof returned === "function") cleanups.push(returned as () => void);
@@ -208,10 +217,28 @@ export function onMount(fn: () => void): void {
     dispose?.();
   });
   const owner = frame.component;
-  // As soon as the running flush ends, so before the browser paints.
-  onFlush(() => {
+  const work = () => {
     if (!gone) dispose = framed(owner, () => untrack(fn));
+  };
+  if (frame.mount) frame.mount(work);
+  else queueMicrotask(work);
+}
+
+/**
+ * Where the mount work of one `ref` waits. Its effect has to be made with the
+ * component, and runs after the DOM is in place, on the first render and again
+ * whenever a later element asks.
+ */
+function mountQueue(): NonNullable<Frame["mount"]> {
+  const pending: (() => void)[] = [];
+  const [asked, setAsked] = solidCreateSignal(0, { ownedWrite: true });
+  createEffect(asked, () => {
+    for (const work of pending.splice(0)) work();
   });
+  return (work) => {
+    pending.push(work);
+    setAsked((count) => count + 1);
+  };
 }
 
 /**
@@ -238,8 +265,9 @@ export function ownedRef<E>(
     });
   }
   if (typeof fn !== "function") return fn;
+  const mount = owner ? mountQueue() : undefined;
   return (element) => {
-    disposers.push(framed(owner, () => fn(element)));
+    disposers.push(framed(owner, () => fn(element), mount));
   };
 }
 
