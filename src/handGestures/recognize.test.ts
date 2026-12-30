@@ -14,8 +14,14 @@ const stroke = (to: { x: number; y: number }, from = { x: 0.5, y: 0.5 }) => [
 ];
 
 describe("classifyPose", () => {
-  it.each(["open", "point", "pinch", "fist"] as const)("reads %s", (shape) => {
+  it.each(["open", "point", "pinch", "fist", "two", "three"] as const)("reads %s", (shape) => {
     expect(classifyPose(hand(shape), 4 / 3, false, config)).toBe(shape);
+  });
+
+  it("reads a pinch with the other fingers curled as a pinch, not a fist", () => {
+    expect(classifyPose(hand("curledPinch"), 4 / 3, false, config)).toBe("pinch");
+    const frames = [...hold("point", 0, 500), ...hold("curledPinch", 528, 900)];
+    expect(gestures(frames)).toEqual(["pinch"]);
   });
 
   it("does not click with fingertips past the frame edge", () => {
@@ -50,6 +56,12 @@ describe("hold to confirm", () => {
   it("rides over a dropped frame", () => {
     const frames = [...hold("fist", 0, 400), ...hold(null, 429, 66), ...hold("fist", 495, 400)];
     expect(gestures(frames)).toEqual(["fist"]);
+  });
+});
+
+describe("finger counts", () => {
+  it.each(["two", "three"] as const)("fires %s once per hold", (shape) => {
+    expect(gestures(hold(shape, 0, 1200))).toEqual([shape]);
   });
 });
 

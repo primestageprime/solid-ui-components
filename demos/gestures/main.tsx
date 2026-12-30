@@ -26,6 +26,7 @@ const SLIDERS: [keyof GestureConfig, string, number, number, number][] = [
   ["pinchHoldMs", "Pinch: hold (ms)", 0, 600, 20],
   ["openHoldMs", "Swipe: hold still to arm (ms)", 50, 1000, 50],
   ["fistHoldMs", "Fist: hold (ms)", 100, 2000, 100],
+  ["fingersHoldMs", "Two or three fingers: hold (ms)", 100, 1500, 50],
   ["graceMs", "Flicker ignored (ms)", 0, 500, 10],
   ["pinchEnter", "Pinch: closes at", 0.1, 0.8, 0.05],
   ["pinchExit", "Pinch: opens at", 0.2, 1.2, 0.05],

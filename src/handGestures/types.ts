@@ -14,7 +14,7 @@ export interface HandFrame {
   aspect: number;
 }
 
-export type Pose = "none" | "other" | "point" | "pinch" | "open" | "fist";
+export type Pose = "none" | "other" | "point" | "pinch" | "open" | "fist" | "two" | "three";
 
 export type SwipeDirection = "left" | "right" | "up" | "down";
 
@@ -23,7 +23,7 @@ export type GestureEvent =
   | { type: "point"; t: number; x: number; y: number }
   | { type: "pinch"; t: number; x: number; y: number }
   | { type: "swipe"; t: number; direction: SwipeDirection }
-  | { type: "fist"; t: number };
+  | { type: "fist" | "two" | "three"; t: number };
 
 export interface GestureConfig {
   /** How long a pose must hold before it counts, per pose (ms). */
@@ -31,6 +31,8 @@ export interface GestureConfig {
   pinchHoldMs: number;
   openHoldMs: number;
   fistHoldMs: number;
+  /** For two and three fingers. */
+  fingersHoldMs: number;
   /** A flicker to another pose, or a lost hand, shorter than this is ignored (ms). */
   graceMs: number;
   /** Thumb tip to index tip, in hand sizes: a pinch starts below enter and ends above exit. */
@@ -55,6 +57,7 @@ export const DEFAULT_GESTURE_CONFIG: GestureConfig = {
   pinchHoldMs: 120,
   openHoldMs: 250,
   fistHoldMs: 600,
+  fingersHoldMs: 400,
   graceMs: 150,
   pinchEnter: 0.35,
   pinchExit: 0.55,

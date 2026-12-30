@@ -5,6 +5,9 @@ const WRIST = 0;
 const THUMB_TIP = 4;
 const MIDDLE_BASE = 9;
 const INDEX_TIP = 8;
+const INDEX_BASE = 5;
+/** In a fist the index tip is this close to its own base, in hand sizes. */
+const TUCKED = 0.35;
 /** [tip, middle joint] of index, middle, ring, little. */
 const FINGERS = [
   [INDEX_TIP, 6],
@@ -38,8 +41,10 @@ export function classifyPose(
     ([tip, joint]) => distance(wrist, hand[tip], aspect) / distance(wrist, hand[joint], aspect),
     FINGERS,
   );
-  // Fist before pinch: a fist also brings the thumb to the index tip.
-  if (every((r) => r < 1, reach)) return "fist";
+  // Fist before pinch: a fist also brings the thumb to the index tip. A pinch made
+  // with the other fingers curled keeps the index reaching out from its base.
+  const tucked = distance(hand[INDEX_BASE], hand[INDEX_TIP], aspect) / size < TUCKED;
+  if (tucked && every((r) => r < 1, reach)) return "fist";
   // Fingertips past the frame edge are guesses, and a guess must not click.
   const seen = every(({ x, y }) => x >= 0 && x <= 1 && y >= 0 && y <= 1, [
     hand[THUMB_TIP],
@@ -49,6 +54,7 @@ export function classifyPose(
   if (seen && gap < (pinching ? thresholds.pinchExit : thresholds.pinchEnter)) return "pinch";
   const straight = map((r) => r > STRAIGHT, reach);
   if (every(Boolean, straight)) return "open";
-  if (straight[0] && !straight[1] && !straight[2] && !straight[3]) return "point";
-  return "other";
+  if (!straight[0] || straight[3]) return "other";
+  if (!straight[1]) return straight[2] ? "other" : "point";
+  return straight[2] ? "three" : "two";
 }

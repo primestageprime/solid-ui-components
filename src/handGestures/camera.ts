@@ -99,7 +99,8 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
     const cleanup = () => {
       cancelAnimationFrame(timer);
       for (const track of stream?.getTracks() ?? []) track.stop();
-      video.srcObject = null;
+      // A later run may already be showing its own stream on the same element.
+      if (video.srcObject === stream) video.srcObject = null;
       detector?.close();
       detector = null;
     };

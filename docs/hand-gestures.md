@@ -16,6 +16,7 @@ button.onclick = () => hands.start(); // the camera toggle; off until then
 | Pinch | thumb tip to index tip | `pinch {x, y}` once | click |
 | Swipe | open palm: hold still, then move | `swipe {direction}` | next, previous |
 | Fist | all fingers curled, held | `fist` once | cancel |
+| Two, three | that many fingers up, held | `two`, `three` once | yours to bind |
 
 `x` and `y` are 0 to 1 and mirrored, so moving your hand left moves `x` down.
 A pinch clicks where the hand was last pointing.

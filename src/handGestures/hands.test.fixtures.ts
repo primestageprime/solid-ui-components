@@ -1,7 +1,7 @@
 // Synthetic hands for tests: an upright right hand, palm to the camera.
 import type { HandFrame, Landmark } from "./types";
 
-export type Shape = "open" | "point" | "pinch" | "fist";
+export type Shape = "open" | "point" | "pinch" | "curledPinch" | "fist" | "two" | "three";
 
 const FINGER_X = [-0.05, 0, 0.05, 0.09];
 
@@ -17,6 +17,9 @@ export function hand(shape: Shape, at: { x: number; y: number } = { x: 0.5, y: 0
     point: [true, false, false, false],
     pinch: [true, true, true, true],
     fist: [false, false, false, false],
+    curledPinch: [false, false, false, false],
+    two: [true, true, false, false],
+    three: [true, true, true, false],
   }[shape];
   FINGER_X.forEach((dx, f) => {
     const base = 5 + f * 4;
@@ -32,6 +35,12 @@ export function hand(shape: Shape, at: { x: number; y: number } = { x: 0.5, y: 0
     put(4, -0.075, -0.07);
   }
   if (shape === "fist") put(4, -0.05, 0.04);
+  // Index bent out to the thumb, the other three curled.
+  if (shape === "curledPinch") {
+    put(7, -0.1, -0.06);
+    put(8, -0.135, -0.02);
+    put(4, -0.14, -0.015);
+  }
   return points;
 }
 

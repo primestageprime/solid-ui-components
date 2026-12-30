@@ -52,6 +52,7 @@ function holdFor(pose: Pose, config: GestureConfig): number {
   if (pose === "pinch") return config.pinchHoldMs;
   if (pose === "open") return config.openHoldMs;
   if (pose === "fist") return config.fistHoldMs;
+  if (pose === "two" || pose === "three") return config.fingersHoldMs;
   return 0;
 }
 
@@ -138,7 +139,7 @@ export function recognize(
     next.cursorT = t;
     events.push({ type: "pinch", t, ...at });
   }
-  if (raw === "fist" && newly) events.push({ type: "fist", t });
+  if (newly && (raw === "fist" || raw === "two" || raw === "three")) events.push({ type: raw, t });
 
   if (raw === "open" && t >= state.cooldownUntil) {
     const sample = { t, x: 1 - landmarks[PALM].x, y: landmarks[PALM].y };

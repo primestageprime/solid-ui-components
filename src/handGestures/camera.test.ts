@@ -51,6 +51,27 @@ describe("createHandGestures", () => {
     expect(hands.status).toBe("off");
   });
 
+  it("keeps the new session when an old start finishes late", async () => {
+    fakeCamera(async () => ({ getTracks: () => [track()] }));
+    const video = document.createElement("video");
+    const loads: ((d: HandDetector) => void)[] = [];
+    const loadDetector = () => new Promise<HandDetector>((resolve) => loads.push(resolve));
+    const hands = createHandGestures({ onEvent: () => {}, video, loadDetector });
+    const first = hands.start();
+    await vi.waitFor(() => expect(loads).toHaveLength(1));
+    hands.stop();
+    const second = hands.start();
+    await vi.waitFor(() => expect(loads).toHaveLength(2));
+    loads[1](detector());
+    await second;
+    const stream = video.srcObject;
+    loads[0](detector());
+    await first;
+    expect(video.srcObject).toBe(stream);
+    expect(stream).not.toBeNull();
+    hands.stop();
+  });
+
   it("says why when permission is refused", async () => {
     fakeCamera(async () => {
       throw Object.assign(new Error("no"), { name: "NotAllowedError" });
