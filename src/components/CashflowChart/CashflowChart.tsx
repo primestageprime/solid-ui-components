@@ -98,7 +98,9 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
   // Plot-region spans — every left/right/top/bottom edge coordinate below is
   // derived from these two, so the PAD inset arithmetic lives in one place.
   const plotX = () => insetSpan(VB_W(), PAD.left, PAD.right);
-  const plotY = () => insetSpan(h(), PAD.top, PAD.bottom);
+  // Running down, the month labels stand level in this gutter: it is wider.
+  const monthGutter = () => (down() ? PAD.bottom + 12 : PAD.bottom);
+  const plotY = () => insetSpan(h(), PAD.top, monthGutter());
 
   onMount(() => {
     if (!containerRef) return;
@@ -383,6 +385,7 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
           yScale={() => scales().yScale}
           h={h}
           turnedWidth={down() ? screenW() : undefined}
+          monthGutter={monthGutter()}
           onEnter={handleEnter}
           onMove={handleMove}
           onLeave={handleLeave}

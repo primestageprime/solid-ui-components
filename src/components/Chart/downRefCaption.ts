@@ -11,12 +11,14 @@ export function downRefCaption(
   at: number,
   textWidth: number,
   plot: { readonly width: number; readonly height: number },
+  /** Which end of a time rule takes the caption. Default "end", the right. */
+  end: "start" | "end" = "end",
 ): { readonly x: number; readonly y: number; readonly anchor: "start" | "end" } {
   if (orientation === "vertical")
     return {
-      x: plot.width - INSET,
+      x: end === "start" ? INSET : plot.width - INSET,
       y: at - INSET < TOP_DROP ? at + TOP_DROP : at - INSET,
-      anchor: "end",
+      anchor: end,
     };
   const fits = at + INSET + textWidth <= plot.width;
   return {

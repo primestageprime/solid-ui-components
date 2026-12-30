@@ -33,6 +33,8 @@ export interface CashflowBarsProps {
   h: () => number;
   /** Set when time runs down: the screen width the drawing was turned across. */
   turnedWidth?: number;
+  /** The inset below the plot that the month labels stand in, px. */
+  monthGutter?: number;
   /** Begin a hover popover for a bar segment. */
   onEnter: (
     bar: WeeklyChartBar,
@@ -68,7 +70,7 @@ export const CashflowBars: Component<CashflowBarsProps> = (props) => (
        *  stands level, left of the plot. */
       const label = () => {
         const cx = x() + bw() / 2;
-        const cy = props.h() - PAD.bottom + 10;
+        const cy = props.h() - (props.monthGutter ?? PAD.bottom) + 10;
         const w = props.turnedWidth;
         return w === undefined
           ? { x: cx, y: cy, transform: `rotate(-45, ${cx}, ${cy})` }

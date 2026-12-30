@@ -169,7 +169,8 @@ export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) =>
   const margin = () => ({
     ...MARGIN,
     right: direction() === "down" ? DOWN_END_ROOM : MARGIN.right,
-    bottom: MARGIN.bottom + stripBand(),
+    // Running down with a strip, the dates stand past it: room for a word.
+    bottom: MARGIN.bottom + stripBand() + (direction() === "down" && hasStrip() ? 20 : 0),
   });
   const forecast = () => props.forecast ?? [];
   const band = () => props.forecastBand ?? [];
@@ -258,7 +259,13 @@ export const BalanceReviewChart: Component<BalanceReviewChartProps> = (props) =>
       </Show>
       <Show when={props.forecastMadeOn}>
         {(d) => (
-          <ReferenceLine orientation="vertical" value={d()} strokeDasharray="3 3" label={props.labels?.forecastMade} />
+          <ReferenceLine
+            orientation="vertical"
+            value={d()}
+            strokeDasharray="3 3"
+            label={props.labels?.forecastMade}
+            downEnd={(forecast()[0]?.value ?? 0) > (yDomain()[0] + yDomain()[1]) / 2 ? "start" : "end"}
+          />
         )}
       </Show>
       <Show when={band().length > 0}>

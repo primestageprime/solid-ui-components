@@ -557,6 +557,9 @@ export interface ReferenceLineStyleProps {
  * Accepts `number | Date` (Date when the chart has a time domain).
  */
 export type ReferenceLineProps = ReferenceLineStyleProps & {
+  /** A vertical rule with time running down lies flat: which end takes its
+   *  caption, so it can stand clear of the lines. Default "end". */
+  downEnd?: "start" | "end";
   orientation: "horizontal" | "vertical";
   value: number | Date;
   class?: string;
@@ -728,6 +731,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
                 : ctx.xScale()(resolved().value),
               label().length * CAPTION_CHAR_PX,
               { width: ctx.innerHeight(), height: ctx.innerWidth() },
+              props.downEnd,
             );
           return (
             <ScreenLayer>

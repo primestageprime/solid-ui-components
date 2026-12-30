@@ -566,3 +566,10 @@
 .sui-chart--down.sui-chart--brush .sui-chart__svg {
   touch-action: none;
 }
+
+/* A frame's upright value-axis title names the left edge. With time running
+   down, values run across the top and dates hold that edge: the title steps
+   out, and the value labels carry the unit. */
+[data-sui-y-title]:has(~ * .sui-chart--down) {
+  display: none;
+}
