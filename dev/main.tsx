@@ -80,6 +80,7 @@ import { StatusBadgeShowcase } from "./showcases/status-badge";
 import { TextShowcase } from "./showcases/text";
 import { ThemedNumberInputShowcase } from "./showcases/themed-number-input";
 import { ThemePickerShowcase } from "./showcases/theme-picker";
+import { TimeDirectionDefaultShowcase } from "./showcases/time-direction-default";
 import { CurrencyInputShowcase } from "./showcases/currency-input";
 import { StripsShowcase } from "./showcases/strips";
 import { PayrollStripsShowcase } from "./showcases/payroll-strips";
@@ -748,6 +749,12 @@ const items: Item[] = [
     label: "ThemePicker",
     component: ThemePickerShowcase,
     tags: ["depth:2", "form"],
+  },
+  {
+    id: "time-direction-default",
+    label: "TimeDirectionDefault",
+    component: TimeDirectionDefaultShowcase,
+    tags: ["depth:1", "layout"],
   },
   {
     id: "themed-number-input",

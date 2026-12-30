@@ -36,12 +36,8 @@ import {
   groupIntoLanes,
   visibleChildRowCount,
 } from "./lanes";
-import {
-  PHONE_MEDIA_QUERY,
-  timeDirection,
-  type TimeDirection,
-} from "../../internal/layout/timeDirection";
-import { useMediaQuery } from "../../hooks/useMediaQuery";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import { SwimlaneAnimatedLane } from "./SwimlaneAnimatedLane";
 import "./AnimatedSwimlaneChart.css";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -137,8 +133,8 @@ export const AnimatedSwimlaneChartBase: Component<
     ...props.timing,
   }));
 
-  const isPhone = useMediaQuery(PHONE_MEDIA_QUERY);
-  const down = () => timeDirection(isPhone(), props.direction) === "down";
+  const direction = useTimeDirection(() => props.direction);
+  const down = () => direction() === "down";
 
   // The layout is computed along (time) x across (lanes). Running down, a
   // card's on-screen height is its extent along time and its width the extent

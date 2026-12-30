@@ -3643,3 +3643,7 @@ A printed document of fixed US Letter pages, the same in every theme. Use for: a
 ## ThemePicker
 
 - **ThemePicker** — Composed (Depth 2), zero CSS. One `SmallButton` per entry of `THEMES` (by `displayName`), the current one pressed (`active` + `aria-pressed`), in a `WrappedClusterRow` so it wraps on a phone. Controlled and data only: `value` (`ThemeId`), `onChange(id)`. It never loads or stores a theme; the app calls `loadTheme` / `persistTheme`. Use for: the theme row on a settings screen.
+
+## TimeDirectionDefault
+
+- **TimeDirectionDefault** — Atomic (Depth 1), zero CSS, draws no element. Asks one time direction (`direction`: `"right"` or `"down"`) for every chart and timeline inside it, at every width. A view's own `direction`, or its plot lock's, still wins; the nearest one wins over one further out. Without it, time runs top to bottom on a phone and left to right elsewhere. Use for: an app's root, when the whole app keeps left to right on phones.
