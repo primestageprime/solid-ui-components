@@ -81,7 +81,7 @@ const isJsxElement = (type) => {
   return (
     symbol?.getName() === "Element" &&
     Boolean(decl) &&
-    /solid-js/.test(decl.getSourceFile().fileName)
+    /solid-js|@solidjs/.test(decl.getSourceFile().fileName)
   );
 };
 

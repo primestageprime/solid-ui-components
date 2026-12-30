@@ -332,6 +332,7 @@ export function pathSetter(set: (write: any) => void): PathWrite {
 
 /** Apply pending writes now, where Solid allows it (not inside an effect). */
 export function settle(): void {
+  if (frame) return; // inside an effect the running flush applies them
   try {
     flush();
   } catch {

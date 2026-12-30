@@ -87,7 +87,7 @@ export function createStripFold(
   // Call it outside a reactive scope, where the first write reaches the DOM
   // before the widths are read.
   const measure = () => {
-    if (!strip || !list) return;
+    if (!strip?.isConnected || !list) return;
     setInline(null);
     const box = getComputedStyle(strip);
     const next = decide(
