@@ -223,7 +223,8 @@ export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
         height={HEIGHT}
         xDomain={[0, xMax()]}
         yDomain={[0, props.total]}
-        margin={MARGIN}
+        // Running down, the meeting's name stands right of the plot.
+        margin={direction() === "down" ? { ...MARGIN, top: 72 } : MARGIN}
         responsive
       >
         <Grid horizontal tickCount={3} />
