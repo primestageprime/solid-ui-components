@@ -37,6 +37,7 @@ import {
   tightNumberWidth,
 } from "../../internal/fieldWidth/fieldWidth";
 import "./ThemedNumberInput.css";
+import { keepTypedText } from "./keepTypedText";
 import { noAutofillAttrs } from "../Inputs/noAutofill";
 import { type NumberText, keepKeys, refuseOtherText } from "./typingRules";
 
@@ -386,6 +387,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
    *  and in the capture phase: Solid delegates `keydown` to the document, so
    *  they run before kobalte's own handler. */
   const wireInput = (input: HTMLInputElement): void => {
+    onCleanup(keepTypedText(input));
     input.addEventListener("keydown", stepOnArrowKey, true);
     input.addEventListener("keydown", keepKeys, true);
     input.addEventListener("beforeinput", refuseText);

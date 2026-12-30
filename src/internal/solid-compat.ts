@@ -191,6 +191,8 @@ function later(create: () => void): void {
     if (!owner) create();
     else if (!isDisposed(owner)) runWithOwner(owner, create);
   };
+  // In a `ref` it goes where that ref's mount work goes.
+  if (frame?.mount) return frame.mount(under);
   const outer = frame;
   frame = undefined;
   try {
