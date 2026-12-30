@@ -14,3 +14,20 @@ export type {
   Pose,
   SwipeDirection,
 } from "./types";
+export {
+  applyCommand,
+  bind,
+  COMMANDS,
+  commandFor,
+  GESTURES,
+  gestureName,
+  HANDLERS,
+  INITIAL_VIEW,
+  loadVocabulary,
+  parseVocabulary,
+  saveVocabulary,
+  STARTER_VOCABULARY,
+} from "./commands";
+export type { Command, CommandId, ElementView, GestureName, Vocabulary } from "./commands";
+export { createTargets, pickTarget } from "./targets";
+export type { Dispatched, Rect, Target, Targets } from "./targets";
