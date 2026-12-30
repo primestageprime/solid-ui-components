@@ -386,7 +386,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   // THE LAYOUT LAW: on a phone time runs top to bottom. The drawing is made as
   // it is rightward, in its own units, and the stylesheet turns it a quarter
   // turn: the box it lays out in has its width along time (the host's height).
-  const direction = useTimeDirection(() => props.plotLock?.asked() ?? props.direction);
+  const direction = useTimeDirection(() => props.direction ?? props.plotLock?.asked());
   const down = () => direction() === "down";
   if (props.direction !== undefined) props.plotLock?.askDirection(props.direction);
   const measureHost = (): void => {
@@ -441,7 +441,8 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
       domain: props.domain,
       box: box(),
       // Running down, the time labels stand beside the axis and take a column.
-      axisBand: down() ? DOWN_TIME_GUTTER_PX : undefined,
+      // Wider than a chart's own gutter: a full date is longer than a tick.
+      axisBand: down() ? DOWN_TIME_GUTTER_PX + 12 : undefined,
       valueDomain: props.valueDomain,
       // The axis labels and the hover readout share one formatter, so the
       // gutter is sized in the same units the reader is shown.
@@ -469,6 +470,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
         natural,
         origin: (down() ? host?.getBoundingClientRect().top : host?.getBoundingClientRect().left) ?? 0,
         width: measured.width,
+        stacked: down(),
         ...(sharedLabels() ? { gutter: wantedGutter() } : {}),
         // Opening full screen resizes the chart, so this re-reports then.
         apart: standsApart(host),

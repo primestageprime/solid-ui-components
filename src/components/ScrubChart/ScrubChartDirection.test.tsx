@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createPlotLock } from "../Chart/plotLock";
 import { ScrubChart } from "./ScrubChart";
+import { FramedCashflowScrubChart } from "../CashflowScrubChart";
 
 afterEach(cleanup);
 
@@ -35,11 +36,33 @@ describe("ScrubChart running down", () => {
     expect(onScrub.mock.calls[0]?.[0]).toBe(7);
   });
 
+  it("follows the phone width after mount on a lock nobody asked", () => {
+    let phone = false;
+    const listeners = new Set<(e: { matches: boolean }) => void>();
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      get matches() {
+        return query.includes("max-width") && phone;
+      },
+      addEventListener: (_: string, f: (e: { matches: boolean }) => void) => {
+        if (query.includes("max-width")) listeners.add(f);
+      },
+      removeEventListener: () => {},
+    }));
+    const lock = createPlotLock();
+    const { container } = render(() => <FramedCashflowScrubChart plotLock={lock} cells={[]} />);
+    expect(container.querySelector(".sui-scrub-chart--down")).toBeNull();
+    phone = true;
+    for (const f of listeners) f({ matches: true });
+    expect(container.querySelector(".sui-scrub-chart--down")).not.toBeNull();
+    expect(lock.asked()).toBeUndefined();
+    vi.unstubAllGlobals();
+  });
+
   it("turns every chart of a lock when one is asked", () => {
     const lock = createPlotLock();
     const { container } = render(() => (
       <>
-        <ScrubChart cells={cells} plotLock={lock} direction="down" renderCell={() => <span />} renderChart={() => <svg />} />
+        <FramedCashflowScrubChart plotLock={lock} direction="down" cells={[]} />
         <ScrubChart cells={cells} plotLock={lock} renderCell={() => <span />} renderChart={() => <svg />} />
       </>
     ));

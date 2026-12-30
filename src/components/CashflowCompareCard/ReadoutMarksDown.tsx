@@ -24,6 +24,8 @@ import "./ReadoutMarks.css";
 /** A label's row, as `line-height` in ReadoutMarks.css has it, and a gap. */
 const ROW = 18;
 const CHIP_GAP = 2;
+/** Past the date chip at the left: "2026-03-06" in it is about 82px. */
+const AFTER_DAY_CHIP = 88;
 
 export interface ReadoutMarksDownProps extends ReadoutMarksProps {
   /** The frame's width on screen: the drawing's height. */
@@ -162,7 +164,8 @@ export function ReadoutMarksDown(props: ReadoutMarksDownProps) {
           <Placed
             class="sui-readout__label"
             data-readout-label={row.label.at}
-            x={plot().left + 4}
+            // On a hovered day the date chip holds the left side.
+            x={props.readout.day ? Math.max(plot().left + 4, AFTER_DAY_CHIP) : plot().left + 4}
             y={row.y}
           >
             {text(row.label)}

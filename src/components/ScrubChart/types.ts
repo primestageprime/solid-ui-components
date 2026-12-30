@@ -581,7 +581,8 @@ export interface ScrubChartProps<C extends Cell> {
    *  `plotLock`, so the chart below on the same lock names the days for both.
    *  Default false. */
   hideXLabels?: boolean;
-  /** Which way time runs. Default: down on a phone, right on anything wider. */
+  /** Which way time runs. Unset: as the plot lock's stack was asked, else
+   *  right. A raw ScrubChart never turns by itself. */
   direction?: TimeDirection;
   /** Fires with the frame's measured width in px whenever it changes (after
    *  the first real measurement). For a caller whose `rightGutter` depends on

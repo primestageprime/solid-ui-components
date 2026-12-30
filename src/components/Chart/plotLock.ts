@@ -31,7 +31,7 @@
 // A chart with no lock draws exactly as it did — every member prop is optional.
 // ============================================
 import { createSignal, type Accessor } from "solid-js";
-import { filter, map } from "../../fn";
+import { map } from "../../fn";
 import { MAX_RIGHT_GUTTER_SHARE } from "./labelPlacement";
 import type { TimeDirection } from "../../internal/layout/timeDirection";
 
@@ -74,6 +74,8 @@ export interface PlotLockReport {
    * insets only when it is "right".
    */
   readonly gutter?: number;
+  /** True while this member runs down: its `origin` is then not used. */
+  readonly stacked?: boolean;
   /**
    * True while this member stands apart, such as a chart opened full screen
    * (owner, 2026-12-18: a full-screen chart drew at its locked column width).
@@ -133,9 +135,9 @@ export const lockedInsets = (
   reports: readonly PlotLockReport[],
 ): readonly PlotInsets[] => {
   if (reports.length === 0) return [];
-  // Boxes that share no stretch along time (charts on a downward stack stand one
-  // under another) cannot line up on the page: they share the widest insets.
-  if (!overlapAlongTime(reports)) {
+  // Downward charts stand in a column or a row, and a top on the page moves
+  // with the scroll between reports: they share the widest insets too.
+  if (reports.some((r) => r.stacked === true)) {
     const widest = {
       left: Math.max(...map((r: PlotLockReport) => r.natural.left, reports)),
       right: Math.max(...map((r: PlotLockReport) => r.natural.right, reports)),
@@ -158,17 +160,6 @@ export const lockedInsets = (
       right: report.origin + report.width - right,
     });
   return out;
-};
-
-/** Whether every member's box has a stretch along time in common. A box that
- *  is not measured (width 0) says nothing. */
-const overlapAlongTime = (reports: readonly PlotLockReport[]): boolean => {
-  const sized = filter((r: PlotLockReport) => r.width > 0, reports);
-  return (
-    sized.length === 0 ||
-    Math.max(...map((r: PlotLockReport) => r.origin, sized)) <
-      Math.min(...map((r: PlotLockReport) => r.origin + r.width, sized))
-  );
 };
 
 /** The whole days a domain of UTC-midnight ends spans, both ends included. */
@@ -366,7 +357,8 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     a.natural.left === b.natural.left &&
     a.natural.right === b.natural.right &&
     (a.gutter ?? 0) === (b.gutter ?? 0) &&
-    (a.apart ?? false) === (b.apart ?? false);
+    (a.apart ?? false) === (b.apart ?? false) &&
+    (a.stacked ?? false) === (b.stacked ?? false);
 
   const join = (): PlotLockMember => {
     const id = next;

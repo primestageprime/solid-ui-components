@@ -45,7 +45,6 @@ import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapt
 import { DateAxis, type Cell } from "../DateAxis";
 import { standsApart } from "../Chart/plotLock";
 import { DOWN_TIME_GUTTER_PX, directedHeight } from "../Chart/orientation";
-import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { ScrubChartExpandControl } from "./ScrubChartExpandControl";
 import { ScrubChartMinimizedBar } from "./ScrubChartMinimizedBar";
@@ -147,13 +146,14 @@ export const ScrubChart = <C extends Cell>(
   // says can change the height it was measured from. (Contrast the WIDTH of a
   // `max-content` box, where exactly that cycle closes.)
   const filling = () => props.chartHeight === "fill";
-  // THE LAYOUT LAW: on a phone time runs top to bottom. The drawing is made
+  // Time runs right unless this chart or its stack is asked for down: the chart
+  // hands its geometry to the app's own drawing, so it never turns by itself
+  // (the views built on it apply the layout law). Downward the drawing is made
   // exactly as it is rightward, in its own units, and the stylesheet turns its
   // layers a quarter turn: `chartWidth` stays the length ALONG TIME (on screen
   // the frame's height) and `chartHeight` the length across it (its width).
-  const direction = useTimeDirection(() => props.plotLock?.asked() ?? props.direction);
+  const direction = () => props.direction ?? props.plotLock?.asked() ?? "right";
   const down = () => direction() === "down";
-  if (props.direction !== undefined) props.plotLock?.askDirection(props.direction);
   /** The frame's measured width, which a chart running down draws across. */
   const [breadth, setBreadth] = createSignal(0);
   const [measuredHeight, setMeasuredHeight] = createSignal(0);
@@ -556,7 +556,8 @@ export const ScrubChart = <C extends Cell>(
     tickCount: yTickCount,
     formatLabel: fmtY,
     axisWidth: () => props.yAxisWidth,
-    minWidth: originColumn,
+    // Running down, the corner switch does not stand in the value labels' row.
+    minWidth: () => (down() ? 0 : originColumn()),
     transitionMs: () => props.yFitTransition ?? DEFAULT_Y_FIT_TRANSITION_MS,
   });
   const yScale = yAxis.scale;
@@ -611,6 +612,7 @@ export const ScrubChart = <C extends Cell>(
         // Where the box starts ALONG TIME on the page.
         origin: (down() ? frameEl?.getBoundingClientRect().top : frameEl?.getBoundingClientRect().left) ?? 0,
         width: chartWidth(),
+        stacked: down(),
         ...(props.labelGutter === undefined ? {} : { gutter: props.labelGutter }),
         // Opening full screen resizes the chart, so this re-reports then.
         apart: standsApart(frameEl),

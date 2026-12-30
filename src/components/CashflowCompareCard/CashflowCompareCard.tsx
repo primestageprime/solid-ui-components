@@ -26,6 +26,7 @@ import { findLast, flatMap, map } from "../../fn";
 import { createCashflowChartCard } from "../CashflowChartCard";
 import type { CashflowCell } from "../CashflowScrubChart";
 import { type PlotLock, createPlotLock } from "../Chart/plotLock";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import type { ChartCollapse } from "../ChartFrame";
 import type { Cell } from "../DateAxis";
 import type {
@@ -132,6 +133,8 @@ interface ChartedForecasts extends CashLevels {
   /** The scenario whose name the reader points at, and null on leaving it. Pass
    *  it to `OutcomeCards`' `litId`, to light that scenario's card. */
   onLit?: (id: string | null) => void;
+  /** Which way time runs. Default: down on a phone, right on anything wider. */
+  direction?: TimeDirection;
 }
 
 const NO_MARKS: readonly DayMark[] = [];
@@ -208,6 +211,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
   );
   // Both panels are in one card, so they open full screen together.
   const lock = props.plotLock ?? createPlotLock({ fullScreen: "together" });
+  if (props.direction !== undefined) lock.askDirection(props.direction);
   const hasDifferences = createMemo(() => props.differences !== undefined);
   const differences = () => props.differences?.days ?? [];
   const lower = createMemo((): StackedLower | undefined => {
@@ -238,6 +242,7 @@ export const CashflowCompareCard: Component<CashflowCompareCardProps> = (
       collapse={props.collapse}
       foldedCents={foldedCents()}
       plotLock={lock}
+      direction={props.direction}
       subject={drawn().subject}
       datasetId={drawn().key}
       cells={cells()}

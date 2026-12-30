@@ -149,7 +149,7 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
   // THE LAYOUT LAW: on a phone time runs top to bottom. The drawing is made as
   // it is rightward, in its own units (`size` is that box: its width along
   // time), and the stylesheet turns it a quarter turn.
-  const direction = useTimeDirection(() => props.plotLock.asked() ?? props.direction);
+  const direction = useTimeDirection(() => props.direction ?? props.plotLock.asked());
   const down = () => direction() === "down";
   if (props.direction !== undefined) props.plotLock.askDirection(props.direction);
   const measure = (next: { width: number; height: number }) => {
@@ -173,6 +173,7 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
       natural: { left: NATURAL.left, right: naturalRight() },
       origin: (down() ? host?.getBoundingClientRect().top : host?.getBoundingClientRect().left) ?? 0,
       width: size().width,
+      stacked: down(),
     }),
   );
 

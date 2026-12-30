@@ -376,6 +376,9 @@ export interface Frame {
   readonly bandInset: number;
   /** True when the chrome has given way to keep the plot worth looking at. */
   readonly compact: boolean;
+  /** True for a frame drawn turned (a caller stated its axis band): values
+   *  then stand side by side, so it takes fewer value ticks. */
+  readonly turned?: boolean;
   /** Label every Nth axis tick. 1 in full chrome. */
   readonly labelEvery: number;
   /**
@@ -444,6 +447,7 @@ export const frameFor = (
     axisLabelY: plotBottom + (band === undefined ? (compact ? 10 : 20) : band / 2),
     bandInset: plotHeight * BAND_INSET_FRACTION,
     compact,
+    ...(band === undefined ? {} : { turned: true }),
     labelEvery: compact ? COMPACT_LABEL_EVERY : 1,
   };
 };
@@ -1675,7 +1679,7 @@ export const valueTickMarks = (
   // THE FORMATTER HAS A RESOLUTION this file cannot know (G19): a whole-dollar
   // format prints 11.5 and 12 as "$12" both. Ask for fewer ticks — a coarser
   // nice step — until every label differs; one tick is always distinct.
-  const target = frame.compact ? COMPACT_Y_TICK_TARGET : Y_TICK_TARGET;
+  const target = frame.compact || frame.turned ? COMPACT_Y_TICK_TARGET : Y_TICK_TARGET;
   for (let count = target; count > 1; count--) {
     const marks = map(mark, valueTicks(yDomain, count));
     if (distinct(marks)) return marks;
@@ -1845,7 +1849,10 @@ export const levelsRailGeometry = (input: {
       (value: number) => format(value),
       valueTicks(
         yDomain,
-        provisional.compact ? COMPACT_Y_TICK_TARGET : Y_TICK_TARGET,
+        // A caller that states the band draws turned: values stand side by side.
+        provisional.compact || input.axisBand !== undefined
+          ? COMPACT_Y_TICK_TARGET
+          : Y_TICK_TARGET,
       ),
     ),
   );

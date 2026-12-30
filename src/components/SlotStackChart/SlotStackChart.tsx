@@ -232,7 +232,7 @@ const MeasuredHost = createBox({
 
 export const SlotStackChart: Component<SlotStackChartProps> = (props) => {
   // A locked stack shares one time axis, so it turns as one.
-  const direction = useTimeDirection(() => props.lockedTime?.plotLock.asked() ?? props.direction);
+  const direction = useTimeDirection(() => props.direction ?? props.lockedTime?.plotLock.asked());
   if (props.direction !== undefined) props.lockedTime?.plotLock.askDirection(props.direction);
   const [box, setBox] = createSignal<{ width: number; height: number }>(
     SLOT_STACK_FALLBACK_SIZE,

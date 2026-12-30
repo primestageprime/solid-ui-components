@@ -116,6 +116,7 @@ export const joinLockedAxis = (
 		member.report({
 			natural: natural(),
 			origin: (down?.() ? host()?.getBoundingClientRect().top : host()?.getBoundingClientRect().left) ?? 0,
+			stacked: down?.(),
 			width: down?.() ? (host()?.getBoundingClientRect().height ?? box().width) : box().width,
 		}),
 	);

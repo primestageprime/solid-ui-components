@@ -322,7 +322,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 	);
 	let frame: HTMLDivElement | undefined;
 	// A locked stack shares one time axis, so it turns as one.
-	const direction = useTimeDirection(() => props.plotLock?.asked() ?? props.direction);
+	const direction = useTimeDirection(() => props.direction ?? props.plotLock?.asked());
 	if (props.direction !== undefined) props.plotLock?.askDirection(props.direction);
 
 	const take = (width: number, height: number): void => {

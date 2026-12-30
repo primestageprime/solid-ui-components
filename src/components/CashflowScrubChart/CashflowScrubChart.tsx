@@ -352,7 +352,8 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   // lines are named in one right gutter or in a legend the page draws in each
   // chart's head, so the plots keep one width. This chart reports the gutter
   // its labels want (`labelGutter`) and, in legend mode, draws no right label.
-  const direction = useTimeDirection(() => props.plotLock?.asked() ?? props.direction);
+  const direction = useTimeDirection(() => props.direction ?? props.plotLock?.asked());
+  if (props.direction !== undefined) props.plotLock?.askDirection(props.direction);
   const down = () => direction() === "down";
   const sharedLabels = (): boolean => props.plotLock?.sharesLabels === true;
   const legendMode = (): boolean =>
