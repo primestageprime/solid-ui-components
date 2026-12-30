@@ -1,0 +1,57 @@
+{
+ "bans": [
+  {
+   "name": "Take down a production site",
+   "pattern": "\\b(delete|destroy|uninstall|unpublish|drain|cordon|scale|stop|down|rm)\\b",
+   "production_site": true
+  },
+  {
+   "name": "Clear data on a production site",
+   "pattern": "--delete-data|--clear-database|\\bpublish\\b[^;&|]*\\s-c\\b|\\b(drop|truncate|wipe|reset|clear|delete)\\b",
+   "production_site": true
+  },
+  {
+   "name": "rm -rf",
+   "pattern": "\\brm\\s+(-[a-zA-Z]*[rR][a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*[rR]|-[rR]\\s+-f|-f\\s+-[rR]|--recursive\\s+--force|--force\\s+--recursive)",
+   "production_site": false
+  },
+  {
+   "name": "Read Auth0 secrets from the token store",
+   "pattern": "(?:^|[;&|(\\n`]\\s*)(?:(?:env|command|exec|nohup|time|sudo|bash|sh)\\s+)*(?:[A-Za-z_]\\w*=\\S*\\s+)*[\"']?(?:[^\\s\"';&|]*/)?ps-key[\"']?\\s+get\\s+(?:--app[ =]\\S+\\s+)?[\"']?AUTH0_",
+   "production_site": false
+  },
+  {
+   "name": "Read wave 2 secrets from the token store",
+   "pattern": "ps-key\\s+get\\s[^|;&]*(PUSHOVER_|ROUNDTUIT_IDENTITY_|CLAUDE_CODE_OAUTH_TOKEN|GITHUB_APP_PRIVATE_KEY|GOOGLE_REFRESH_TOKEN)",
+   "production_site": false
+  },
+  {
+   "name": "Read wave 3 secrets from the token store",
+   "pattern": "ps-key[\"']?\\s+get\\s+[\"']?(SENDGRID_ADMIN_KEY|NPM_TOKEN|NPM_READ_TOKEN|GITHUB_ADMIN_APP_PRIVATE_KEY|DO_TOKEN|DIGITALOCEAN_(AGENTS|DOCLEAN)_TOKEN|QBO_CLIENT_(ID|SECRET))",
+   "production_site": false
+  }
+ ],
+ "commands": [
+  "spacetime",
+  "spacetimedb-cli",
+  "doctl",
+  "kubectl",
+  "helm",
+  "az",
+  "gh",
+  "curl",
+  "wget",
+  "http",
+  "bash",
+  "sh",
+  "zsh",
+  "eval"
+ ],
+ "sites": [
+  "(?<![\\w-])(?<!staging\\.)wellappoint(?!-(staging|local|dev|preview))",
+  "(?<![\\w-])(jtf-stax|jtf-rth|jtf-api\\.stax|jtf\\.stax)(?!-(staging|local|dev|preview))|(-n|--namespace)[ =]jtf(?![\\w-])",
+  "(?<![\\w-])(amygdala-stax|amygdala\\.stax)(?!-(staging|local|dev|preview))",
+  "(?<![\\w-])(?<!staging\\.)(thorcasting|forecasting)(?!-(staging|local|dev|preview))"
+ ],
+ "branch": "claude/roundtuit-730-mya9v9ot"
+}
