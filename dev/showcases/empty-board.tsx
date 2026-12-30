@@ -1,6 +1,7 @@
 // EmptyState with a title and actions, in the words of the boards that use it
 // (Thorcasting's CapEx and License builders).
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { EmptyState } from "../../src/components/Feedback";
 import { Icon } from "../../src/components/Icon";
 import { FixedHeightBox, SettingsPageStack } from "../../src/components/Layout";

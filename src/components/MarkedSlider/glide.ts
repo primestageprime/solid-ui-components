@@ -14,7 +14,8 @@
 // test without one) or with reduced motion asked for, the domain jumps.
 // ============================================
 import { effectOn, trackedEffect } from "../../internal/solid-compat";
-import { type Accessor, createSignal, onCleanup } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { Domain } from "./geometry";
 
 /** How long a glide takes, in ms — the prototype's `ROLL_MS`. */

@@ -1,4 +1,5 @@
-import { type Component, createSignal, onCleanup, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 import { onMount } from "../../src/internal/solid-compat";
 import { ServiceHealthDot } from "../../src/components/ServiceHealthDot";
 import { WrappedClusterRow } from "../../src/components/Layout";

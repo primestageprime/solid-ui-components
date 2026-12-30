@@ -1,13 +1,6 @@
 import { trackedEffect, onMount, pathSetter } from "../../src/internal/solid-compat";
-import {
-  type Component,
-  createMemo,
-  createSignal,
-  For,
-  onCleanup,
-  Show,
-  createStore,
-} from "solid-js";
+import { type Component, createMemo, For, Show, createStore } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 import {
   ProductGrid,
   isSolutionSatisfied,

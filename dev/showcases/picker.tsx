@@ -3,7 +3,8 @@
 // Dropdown family and Select show the same options in the same place. All of
 // them share one state, so a pick in one shows in all.
 import { attrValue } from "../../src/internal/solid-compat";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { GhostButton, IconOnlyButton, SecondaryButton, SmallButton } from "../../src/components/Button";
 import {

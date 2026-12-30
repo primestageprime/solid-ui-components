@@ -3,7 +3,8 @@ import { pathSetter } from "../../src/internal/solid-compat";
 // every payroll example and see the Pay Levels chart follow). Section 2's
 // chart and the three row columns of section 4 all read and write it, so a
 // drag in any row moves that role's line after the change date, live.
-import { createMemo, createSignal, createStore } from "solid-js";
+import { createMemo, createStore } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import type {
   Level,
   Mutation,

@@ -1,6 +1,7 @@
 // ChoiceCards showcase — press a card to put it in, or drag it to the tree on
 // the AssemblyTree page.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { type Choice, ChoiceCards } from "../../src/components/ChoiceCards";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 import { createDragTransfer } from "../../src/hooks/createDragTransfer";

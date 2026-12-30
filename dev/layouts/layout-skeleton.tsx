@@ -10,7 +10,8 @@
 // The descriptive label + the "rule badge" annotation for each region live
 // inside its Panel as Text. There are no raw inline-styled colored divs — the
 // color of a region is a Panel `variant`, never a hand-rolled background.
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ProportionalStack,
   ProportionalItem,

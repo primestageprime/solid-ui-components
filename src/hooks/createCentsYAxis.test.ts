@@ -1,6 +1,7 @@
 // The money axis over the REAL marks and strategy: dollars inside, whole cents
 // out, and a reset when the dataset changes.
-import { createRoot, createSignal } from "solid-js";
+import { createRoot } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import type { FitDomain } from "./createAxisWaterMarks";
 import { createCentsYAxis } from "./createCentsYAxis";

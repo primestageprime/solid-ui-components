@@ -1,3 +1,4 @@
+import { ownedRef } from "../../src/internal/solid-compat";
 import { type Component, For } from "solid-js";
 import { ScrollRegion } from "../../src/components/ScrollRegion";
 import { WrappedClusterRow } from "../../src/components/Layout/variants";
@@ -56,13 +57,13 @@ export const ScrollRegionShowcase: Component = () => {
           <Box>
             <ScrollRegion
               class="scroll-region-demo__fill"
-              ref={(el) =>
+              ref={ownedRef((el) =>
                 queueMicrotask(() => {
                   const vp = el.querySelector(
                     ".sui-scroll-region__viewport",
                   ) as HTMLElement | null;
                   if (vp) vp.scrollTop = vp.scrollHeight;
-                })
+                }))
               }
             >
               <For each={rows(30, "Bottom")}>{(r) => <Row>{r}</Row>}</For>

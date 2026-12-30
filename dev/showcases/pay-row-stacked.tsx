@@ -1,6 +1,7 @@
 // Stacked pay rows — the payroll list on a phone: groups that open, and roles
 // with a pay slider on a line of its own. Sample data; every control works.
-import { type Component, createMemo, createSignal, For, Show } from "solid-js";
+import { type Component, createMemo, For, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   createRoleLift,
   LaterRolesRow,

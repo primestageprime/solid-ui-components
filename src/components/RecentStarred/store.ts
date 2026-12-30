@@ -1,4 +1,5 @@
-import { createSignal, type Accessor } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
+import type { Accessor } from "solid-js";
 import { filter, some } from "../../fn";
 
 /**

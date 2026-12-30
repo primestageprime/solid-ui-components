@@ -38,7 +38,8 @@
 // column that may shrink to zero, so its content must fit or scroll inside itself.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import "./RegionGrid.css";
@@ -104,7 +105,7 @@ export const RegionGrid: Component<RegionGridProps> = (raw) => {
   };
   return (
     <div
-      ref={ref}
+      ref={ownedRef(ref)}
       class="sui-region-grid"
       data-region-grid=""
       data-arrangement={attrValue(arrangement())}

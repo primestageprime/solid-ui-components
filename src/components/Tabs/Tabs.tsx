@@ -26,7 +26,8 @@
 // tablist) and never fold.
 // ============================================
 import { attrValue, effectOn, trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
-import { type Component, For, Show, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, For, Show } from "solid-js";
 import { type JSX, isServer } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
 import { findIndex, map } from "../../fn";
@@ -118,7 +119,7 @@ const TabButton = (props: {
   ref?: (el: HTMLButtonElement) => void;
 }) => (
   <button
-    ref={props.ref}
+    ref={ownedRef(props.ref)}
     type="button"
     class={`sui-tab ${props.active ? "sui-tab--active" : ""} ${props.tab.muted && !props.active ? "sui-tab--muted" : ""} ${props.tab.status ? `sui-tab--${props.tab.status}` : ""}`}
     role="tab"
@@ -241,7 +242,7 @@ const FoldingStrip = (props: TabsProps & { class: string }) => {
         <For each={idsOf(shown())}>
           {(id) => (
             <TabButton
-              ref={(el) => tabEls.set(id, el)}
+              ref={ownedRef((el) => tabEls.set(id, el))}
               tab={tabById(props.tabs, id)}
               active={props.activeTab === id}
               onSelect={props.onTabChange}

@@ -1,4 +1,5 @@
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   CashflowScrubChart,
   type CashflowCell,

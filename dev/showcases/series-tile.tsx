@@ -1,7 +1,8 @@
 // SeriesTile — one series in a grid of them: a heading, a flag, the chart the
 // caller passes in (a BandedSparkline here), a foot of stats, and an optional
 // open action on the whole tile.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { BandedSparkline, type BandedPoint } from "../../src/components/BandedSeriesChart";
 import { LooseFillCardGrid } from "../../src/components/Layout/variants";
 import { SeriesTile, type SeriesTileFlag } from "../../src/components/SeriesTile";

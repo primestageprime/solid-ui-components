@@ -1,4 +1,5 @@
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SortableList } from "../../src/components/SortableList";
 import {
   NarrowStack,

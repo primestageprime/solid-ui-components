@@ -3,7 +3,8 @@
 // in the past, translucent Confirmed and lighter Planned ahead, hatched excess
 // above a projection, and empty outline still to sell. Drag a grip (whole
 // $500 steps, floor 0) or double-click a bar to type a projection in.
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   type TargetBar,
   type TargetBarSeries,

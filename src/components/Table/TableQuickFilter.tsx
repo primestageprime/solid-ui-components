@@ -13,7 +13,8 @@
 // ThemedInput, no count toolbar; this one carries the table chrome, `fill`
 // plumbing, and the table matching semantics.)
 // ============================================
-import { type Accessor, createSignal, createMemo } from "solid-js";
+import { type Accessor, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { FillColumn, NarrowStack, SpreadRow } from "../Layout/variants";
 import { pipe, map, join } from "../../fn";

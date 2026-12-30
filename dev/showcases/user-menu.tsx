@@ -1,5 +1,6 @@
 // UserMenu — the account slot at the end of an app header.
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { UserMenu } from "../../src/components/UserMenu";
 import { EndClusterRow } from "../../src/components/Layout";
 import { CountChip } from "../../src/components/Badge";

@@ -18,6 +18,7 @@
 // owns its scroll: two lists side by side, each scrolling on its own.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { type InitialFocus, focusOnOpen } from "../../hooks/initialFocus";
@@ -89,7 +90,7 @@ export const BottomSheet: Component<BottomSheetProps> = (props) => {
           {/* On open, focus goes to the body's first field (or the body,
               with initialFocus="container"), and back to the opener on
               close (hooks/initialFocus). */}
-          <div class="sui-bottom-sheet__body" ref={(el) => focusOnOpen(el, props.initialFocus)}>
+          <div class="sui-bottom-sheet__body" ref={ownedRef((el) => focusOnOpen(el, props.initialFocus))}>
             {props.children}
           </div>
         </Show>

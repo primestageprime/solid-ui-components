@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { Slider, createSlider } from "./Slider";
 import { installFakeSizer, type FakeSizer } from "../../test-utils";
 

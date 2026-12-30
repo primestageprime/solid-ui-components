@@ -10,15 +10,8 @@
 // Trigger button with popover listbox for single selection.
 // ============================================
 import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
-import {
-  type Component,
-  For,
-  Show,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-  untrack,
-} from "solid-js";
+import { type Component, For, Show, createUniqueId, untrack } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { clamp } from "../../internal/math/clamp";
 import { find, findIndex } from "../../fn";

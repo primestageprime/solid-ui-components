@@ -1,7 +1,8 @@
 // THE COLLAPSE OF A CHART CARD, for ChartFrame and StackedChartFrame: the chevron, and the
 // size of a card that fills its parent while it opens and closes.
 import { effectOn, attrValue } from "../../internal/solid-compat";
-import { type Accessor, type Component, createSignal, onCleanup } from "solid-js";
+import type { Accessor, Component } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { IconOnlyButton } from "../Button";

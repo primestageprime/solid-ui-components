@@ -10,7 +10,8 @@
 // hours move and its fields keep focus. A number field answers when it
 // mounts, so `onHours` may repeat the figure the row shows: the page checks.
 // ============================================
-import { type Component, createMemo, createSignal, For, Show } from "solid-js";
+import { type Component, createMemo, For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { find, pluck } from "../../fn";
 import { GhostButton, IconOnlyButton } from "../Button";
 import { Icon } from "../Icon";

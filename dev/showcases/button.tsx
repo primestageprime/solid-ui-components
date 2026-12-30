@@ -1,5 +1,6 @@
 import { attrValue } from "../../src/internal/solid-compat";
-import { createSignal, For, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import { For, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../../src/components/Button/Button";
 import {

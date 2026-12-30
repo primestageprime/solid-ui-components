@@ -20,7 +20,8 @@ import { trackedEffect } from "../solid-compat";
 // the document hides the chart.
 // ============================================
 
-import { type Accessor, createSignal, onCleanup, untrack } from "solid-js";
+import { type Accessor, untrack } from "solid-js";
+import { createSignal, onCleanup } from "../solid-compat";
 import { type ProgressClock, realClock } from "../progress/useProgressEngine";
 
 /**

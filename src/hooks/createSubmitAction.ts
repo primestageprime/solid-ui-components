@@ -1,4 +1,5 @@
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 
 /**
  * A SUBMIT ACTION: a click that sends work and must not send it twice.

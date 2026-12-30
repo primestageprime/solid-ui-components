@@ -24,7 +24,8 @@
 //    to the row's right edge via negative margins.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { type Component, For, Show, createSignal, onCleanup } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import {
   ClusterRow,
   NoShrinkClusterRow,

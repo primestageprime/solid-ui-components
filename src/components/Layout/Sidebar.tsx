@@ -13,7 +13,8 @@
 //   preference). Double-click the handle to reset to the default.
 // ============================================
 import { attrValue, onMount, splitProps } from "../../internal/solid-compat";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { clamp } from "../../internal/math/clamp";
 import { Stack } from "./Stack";

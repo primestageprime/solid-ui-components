@@ -9,7 +9,8 @@
 // Factory: createParticipantAvatar().
 // ============================================
 import { effectOn, mergeProps, splitProps, classText } from "../../internal/solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import "./ParticipantAvatar.css";
 import { pipe, filter, join } from "../../fn";

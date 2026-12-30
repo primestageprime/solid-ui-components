@@ -1,6 +1,7 @@
 // dev/theme-switcher.tsx
 import { trackedEffect } from "../src/internal/solid-compat";
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../src/internal/solid-compat";
 import {
   getPersistedTheme,
   loadTheme,

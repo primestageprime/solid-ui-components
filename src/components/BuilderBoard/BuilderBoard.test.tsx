@@ -7,7 +7,7 @@
 // page could have written. The numbers themselves are geometry.test.ts's.
 // ============================================
 import { fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FillAutoGrowChartFrame } from "../ChartFrame";
 import { HEIGHT_REVEAL_MS } from "../HeightReveal";

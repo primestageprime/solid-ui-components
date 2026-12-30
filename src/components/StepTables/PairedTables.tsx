@@ -10,7 +10,8 @@
 // PairedTables needs 1100px for two. WidePairedTables, for a table with a tree
 // or many columns, needs 1600px.
 // ============================================
-import { type Accessor, For, Show, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Accessor, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -42,7 +43,7 @@ const createPairedTables =
     const measure = (el: HTMLElement) =>
       onCleanup(observeSize(el, (size) => setWidth(size.width)));
     return (
-      <FillColumn ref={measure}>
+      <FillColumn ref={ownedRef(measure)}>
         <Show
           when={width() >= twoFrom}
           fallback={props.table(() => props.rows, true)}

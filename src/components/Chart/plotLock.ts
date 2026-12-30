@@ -30,7 +30,8 @@
 // test (`plotLock.test.ts`); `createPlotLock` is a few signals around them.
 // A chart with no lock draws exactly as it did — every member prop is optional.
 // ============================================
-import { createSignal, type Accessor } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
+import type { Accessor } from "solid-js";
 import { MAX_RIGHT_GUTTER_SHARE } from "./labelPlacement";
 
 const DAY_MS = 86_400_000;

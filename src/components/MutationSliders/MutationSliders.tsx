@@ -121,6 +121,7 @@
 // CURRIED. `format`, `labels` and `snap` are the presentational overrides a
 // variant locks; everything else is data and callbacks. See
 // `createMutationSliders` below and `variants.ts`.
+import { ownedRef } from "../../internal/solid-compat";
 import { For, type Component, Show } from "solid-js";
 import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
@@ -231,7 +232,7 @@ export const MutationSliders: Component<MutationSlidersProps> = (props) => {
       component={
         guttered() || grouped() ? GutteredFillStretchRow : FillStretchRow
       }
-      ref={win.measure}
+      ref={ownedRef(win.measure)}
       // A group rather than a bare div, so the window is ANNOUNCED. Without
       // it a screen-reader user paging the row hears five dials change names
       // and nothing telling them where in the seven they now are.

@@ -1,6 +1,7 @@
 // A Settings page in the words of the app that uses it (Thorcasting): every
 // kind of row its tabs hold. The page passes data and callbacks only.
-import { type Component, For, Show, createSignal } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   SmallDangerButton,
   SmallOutlinedButton,

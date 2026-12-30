@@ -11,7 +11,8 @@
 // child, OR caller listens to onQueryChange and filters externally.
 // ============================================
 import type { JSX } from "@solidjs/web";
-import { createSignal, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
+import { createMemo } from "solid-js";
 import { splitProps } from "../../internal/solid-compat";
 import { NarrowStack, ActionSlot } from "../Layout/variants";
 import { ThemedInput } from "../Inputs";

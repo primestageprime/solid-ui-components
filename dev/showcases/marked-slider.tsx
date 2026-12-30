@@ -10,7 +10,8 @@
  * Every card is wired to a working signal, so dragging and the arrow keys both
  * do something.
  */
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ContinuousMarkedSlider,
   createMarkedSlider,

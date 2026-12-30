@@ -4,7 +4,8 @@
 // the line above the buttons gives up its room then (`FormDialog`).
 // (Not exported from the package.)
 import { trackedEffect } from "../../internal/solid-compat";
-import { type Component, Match, Show, Switch, createSignal, createUniqueId, For } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, Match, Show, Switch, createUniqueId, For } from "solid-js";
 import { filter, some } from "../../fn";
 import { DangerUnits, FaultLine, FieldLabelText } from "../../internal/dialogText";
 import { Swap } from "../../internal/Swap";
@@ -125,10 +126,10 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
       </FieldLabelText>
       <TightStack>
         <Column
-          ref={(el: HTMLElement) => {
+          ref={ownedRef((el: HTMLElement) => {
             setSlot(el);
             props.ref(el);
-          }}
+          })}
         >
           <Switch>
             <Match when={as<TextFormField>(props.field, "text")}>

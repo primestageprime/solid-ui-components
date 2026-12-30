@@ -3,7 +3,7 @@
 // file limit; substance unchanged from the original tests, see git history
 // for prior home.
 import { describe, it, expect, afterEach } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { BucketQueue, type Bucket } from "./BucketQueue";
 import {

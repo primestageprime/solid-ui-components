@@ -12,7 +12,8 @@
 // This says there is no answer yet.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, createUniqueId } from "solid-js";
+import { type Component, Show, createUniqueId } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { Icon } from "../Icon";
 import {

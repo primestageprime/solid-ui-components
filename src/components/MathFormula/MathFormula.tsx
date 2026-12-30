@@ -10,11 +10,11 @@ import { effectOn, trackedEffect } from "../../internal/solid-compat";
 import {
   createContext,
   useContext,
-  createSignal,
   type ParentComponent,
   type Component,
   type Accessor,
 } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import katex from "katex";
 // Kept so dev/serve and source-linked consumers (SUI_SOURCE_LINKED) style

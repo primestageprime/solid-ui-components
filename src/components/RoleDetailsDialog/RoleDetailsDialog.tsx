@@ -21,7 +21,8 @@
 // already has it. Closing drops the edits.
 // ============================================
 import { effectOn, attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, createMemo, createSignal, Show } from "solid-js";
+import { type Component, createMemo, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { find, map } from "../../fn";
 import { checkLock } from "../../hooks/createYAxisStrategy";
 import { SmallButton, SmallDangerButton, SmallPrimaryButton } from "../Button";

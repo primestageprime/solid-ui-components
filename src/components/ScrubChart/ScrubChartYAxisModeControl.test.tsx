@@ -3,7 +3,7 @@
 // room is pinned as the CONTRACT (plotLeft / plotBottom off ctx) plus the
 // stylesheet width the constant mirrors.
 import { describe, expect, it, vi } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { render } from "@solidjs/testing-library";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

@@ -1,4 +1,5 @@
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { Combobox, type ComboboxOption } from "../../src/components/Combobox";
 import { Stack } from "../../src/components/Layout/Stack";
 import { NarrowStack } from "../../src/components/Layout";

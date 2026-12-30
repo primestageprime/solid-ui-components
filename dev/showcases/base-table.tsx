@@ -1,4 +1,5 @@
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { BaseTable } from "../../src/components/Table";
 import {
   CompactTable,

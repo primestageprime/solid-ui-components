@@ -1,7 +1,8 @@
 // CashflowChartCard — the cash flow chart in its card, in a box of definite
 // height. The buttons sit OUTSIDE the card: they change the data, as a page
 // does. Every control inside the card is the card's own.
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SmallButton } from "../../src/components/Button";
 import { CashflowChartCard } from "../../src/components/CashflowChartCard";
 import type {

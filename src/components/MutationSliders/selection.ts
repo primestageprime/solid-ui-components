@@ -1,6 +1,6 @@
 // The row's selection: which names are pinned or linked. Controlled when the
 // caller supplies `selected`; otherwise the row holds it.
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { filter } from "../../fn";
 import type { Emitters } from "./emit";
 import { pinTo } from "./rows";

@@ -2,7 +2,8 @@
 // showcase plays a ballot: it owns order + ties in signals and applies the
 // exported pure ops for the "tie all" / "split all" helpers, as a store would.
 import { attrValue } from "../../src/internal/solid-compat";
-import { createSignal, For, Show, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import { For, Show, type Component } from "solid-js";
 import {
   TieableRankList,
   splitAll,

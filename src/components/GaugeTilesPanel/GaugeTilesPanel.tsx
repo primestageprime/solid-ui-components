@@ -17,7 +17,8 @@
 // card's full height evenly, from its top edge to its bottom edge. The panel
 // fills its parent (which must have a definite size) and never scrolls.
 // ============================================
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { mergeProps } from "../../internal/solid-compat";
 import { ButtonGroup } from "../ButtonGroup";

@@ -1,7 +1,8 @@
 // DivisionCard — one division on the Divisions builder: its chart mark and
 // name, the Enabled switch (or "Signed work only"), the profit bar and the cost
 // split.
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import type { Descriptor } from "../../src/components/Chart";
 import { DivisionCard } from "../../src/components/DivisionCard";
 import { MutedBody, SectionTitle } from "../../src/components/Text";

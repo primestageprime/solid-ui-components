@@ -1,4 +1,5 @@
-import { type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { TagPill, type PillStats } from "../tag-pill";
 import {
   TextBody,

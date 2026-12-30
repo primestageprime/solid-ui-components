@@ -1,7 +1,8 @@
 // Import kit showcases (UNSTABLE, /unstable only) — the Manual group step,
 // the Proposals tree, and the Changed and Halted tables.
 // Promoted 2026-10-26 on the owner's word, pending Peter's review.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { ImportChangedTable } from "../../../src/components/ImportChangedTable";
 import { ImportHaltedTables } from "../../../src/components/ImportHaltedTables";
 import {

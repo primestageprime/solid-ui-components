@@ -7,7 +7,8 @@
 // The plot lock gives the plot's two ends and the hovered day, so a day has one x
 // on both and a pointer on either one reads both.
 // ============================================
-import { type Component, createMemo, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, createMemo } from "solid-js";
 import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Chart } from "../Chart";
@@ -76,7 +77,7 @@ export const DifferenceStrip: Component<DifferenceStripProps> = (props) => {
   });
   const bars = createMemo(() => barsOf(props.differences));
   return (
-    <StripBox ref={watch}>
+    <StripBox ref={ownedRef(watch)}>
       <Chart
         width={box().width}
         height={HEIGHT}

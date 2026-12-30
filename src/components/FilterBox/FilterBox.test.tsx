@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { FilterListRow } from "./FilterBoxParts";
 import { FilterBox, type FilterKind } from "./index";

@@ -7,7 +7,8 @@
  * inactive). The narrow examples wrap the control in a width-constrained box so
  * the collapse-to-menu mode is visible in the gallery.
  */
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   MultiSelectFilter,
   type MultiSelectOption,

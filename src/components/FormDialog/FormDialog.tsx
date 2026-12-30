@@ -24,7 +24,8 @@
 //
 // The frame and the wait are `SubmitDialog`'s. For one name, use `NameDialog`.
 // ============================================
-import { For, Show, createMemo, createSignal, createUniqueId, untrack } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { For, Show, createMemo, createUniqueId, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, find, map, some } from "../../fn";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
@@ -202,7 +203,7 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
         <For each={asked()}>
           {(key, at) => (
             <FormFieldRow
-              ref={(slot) => slots.set(key, slot)}
+              ref={ownedRef((slot) => slots.set(key, slot))}
               field={props.fields[key]}
               raw={raw()[key]}
               problem={left().has(key) ? problem(key) : undefined}

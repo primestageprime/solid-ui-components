@@ -4,7 +4,8 @@
 // owner 2026-12-03).
 // ============================================
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
-import { For, createSignal } from "solid-js";
+import { For } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SLIDE_REVEAL_MS, SlideReveal } from "../SlideReveal";
 import { DialCardStrip, STRIP_STEP_MS } from "./DialCardStrip";

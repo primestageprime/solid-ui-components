@@ -1,7 +1,7 @@
 // CashflowChartCard — the card draws its controls and owns the y-axis: every
 // test drives it as a page and a reader do, through data and clicks.
 import { fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import type { CashflowCell } from "../CashflowScrubChart";
 import { dailyCells } from "../DateAxis";

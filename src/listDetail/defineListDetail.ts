@@ -5,7 +5,8 @@ import { pathSetter, type PathWrite } from "../internal/solid-compat";
 // and handlers, and a dump(). Everything entity-specific arrives as configuration; there are no
 // app nouns here. Named `define*` (not `create*`) on purpose: singularity canon C11 rejects any
 // `create*` factory imported from SUI.
-import { createSignal, createStore, snapshot } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
+import { createStore, snapshot } from "solid-js";
 import { filter, find, map } from "../fn";
 import { focusById, watchFocus } from "./focus";
 import {

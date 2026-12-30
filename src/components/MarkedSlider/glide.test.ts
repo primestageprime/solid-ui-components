@@ -2,7 +2,8 @@
 // MarkedSlider glide — the drawn domain eases over GLIDE_MS, jumps during a
 // drag, and lands on a timer when no frame comes.
 // ============================================
-import { createRoot, createSignal } from "solid-js";
+import { createRoot } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Domain } from "./geometry";
 import {

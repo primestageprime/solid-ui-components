@@ -1,4 +1,5 @@
-import { type Component, createSignal, onCleanup } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { mergeProps, onMount, splitProps } from "../../internal/solid-compat";
 import "./ScrollRegion.css";

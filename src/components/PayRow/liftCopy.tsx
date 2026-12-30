@@ -4,6 +4,7 @@
 // a clone of the row's elements, with no handlers, out of reach of the pointer,
 // the keyboard and a screen reader. The row itself stays in its place.
 // ============================================
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { Portal } from "@solidjs/web";
 import type { Point } from "./liftState";
@@ -29,7 +30,7 @@ export const LiftCopy: Component<{ row: () => HTMLElement | undefined; offset: (
             data-lift-copy=""
             aria-hidden="true"
             inert
-            ref={(el: HTMLElement) => el.append(picture)}
+            ref={ownedRef((el: HTMLElement) => el.append(picture))}
             style={liftCopyStyleOf(box, p.offset() ?? { x: 0, y: 0 })}
           />
         </Portal>

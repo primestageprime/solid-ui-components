@@ -7,7 +7,8 @@
 // The text typed so far, unseen, gives the field its width, so a badge after
 // the name stays where it is when a rename starts or ends.
 // ============================================
-import { type Component, createSignal, untrack } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, untrack } from "solid-js";
 import { onMount } from "../../internal/solid-compat";
 import { NameInput } from "../Inputs";
 import { RowNameLabel } from "../Text";
@@ -63,7 +64,7 @@ export const RowNameField: Component<RowNameFieldProps> = (p) => {
           look="row-name"
           aria-label={`New name for ${before}`}
           value={before}
-          ref={(el: HTMLInputElement) => (field = el)}
+          ref={ownedRef((el: HTMLInputElement) => (field = el))}
           onInput={(e) => setText(e.currentTarget.value)}
           onBlur={() => finish(text())}
         />

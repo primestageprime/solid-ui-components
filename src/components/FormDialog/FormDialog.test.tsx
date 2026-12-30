@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 import type { SubmitOutcome } from "../../internal/submission";
 import { FormDialog, type FormFix } from "./FormDialog";

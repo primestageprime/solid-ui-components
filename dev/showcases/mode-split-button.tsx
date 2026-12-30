@@ -9,7 +9,8 @@
 //
 // It renders a fragment, so the caller groups it: inside a `ButtonGroup` it
 // reads as one control.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { ButtonGroup } from "../../src/components/ButtonGroup";
 import {
   type ModeInfo,

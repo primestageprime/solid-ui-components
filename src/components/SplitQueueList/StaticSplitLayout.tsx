@@ -10,7 +10,8 @@
  * its own component; SplitQueueList delegates here when `static` is set, before
  * the flight engine ever spins up. */
 import { attrValue, onMount } from "../../internal/solid-compat";
-import { For, Show, createSignal, onCleanup } from "solid-js";
+import { For, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Surface } from "../Surface/Surface";
 import type { StaticSplitLayoutProps } from "./types";

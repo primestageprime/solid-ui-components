@@ -3,7 +3,8 @@
 // DagChart — Structural (Depth 1). SVG chart; renders only internal/dag-svg helpers, no library components.
 // Tags: shows:graph, shows:flow, does:pan, does:zoom, does:click, data:graph, role:panel
 import { effectOn, onMount } from "../../internal/solid-compat";
-import { createMemo, createSignal, For, Show, onCleanup } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type {
   DAGProps,
   DAGNode,

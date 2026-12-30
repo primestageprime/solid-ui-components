@@ -28,6 +28,7 @@
 //   menu.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { PopoverMenuItem } from "../PopoverMenu";
@@ -147,7 +148,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     const Box = stacked ? StackedFrame : RowFrame;
     return (
       <Box
-        ref={(el: HTMLElement) => (row = el)}
+        ref={ownedRef((el: HTMLElement) => (row = el))}
         data-pay-row=""
         data-layout={attrValue(stacked ? "stacked" : undefined)}
         data-changed={attrValue(state() === "changed" ? "" : undefined)}

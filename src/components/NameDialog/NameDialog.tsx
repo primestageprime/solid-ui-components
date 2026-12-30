@@ -12,7 +12,8 @@
 // `FormDialog`.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, createUniqueId } from "solid-js";
+import { type Component, Show, createUniqueId } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { NameInput } from "../Inputs";
 import { FieldMessageBox, NarrowStack } from "../Layout";
 import { TextBody } from "../Text";

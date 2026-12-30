@@ -1,4 +1,5 @@
-import { createRoot, createSignal } from "solid-js";
+import { createRoot } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTruncationObserver } from "./createTruncationObserver";
 import { installFakeSizer, type FakeSizer } from "../test-utils";

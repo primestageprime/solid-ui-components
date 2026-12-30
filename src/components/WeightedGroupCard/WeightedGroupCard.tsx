@@ -38,7 +38,8 @@
 //     line plus a 29px control.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { For, type Component, Show, createSignal } from "solid-js";
+import { For, type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { DisclosureButton, FieldHeightGhostButton } from "../Button";
 import { type RangeDialogLabels, createRangeDialog } from "../ChartFrame";

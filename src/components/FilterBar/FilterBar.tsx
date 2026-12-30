@@ -23,7 +23,8 @@
 // menu is open at a time, so a single overlay node is enough.
 // ============================================
 import { trackedEffect, onMount } from "../../internal/solid-compat";
-import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
 import { filter as fnFilter, find as fnFind, map as fnMap } from "../../fn";
 import "./FilterBar.css";
@@ -502,7 +503,7 @@ export const FilterBar: Component<FilterBarProps> = (props) => {
                   class="sui-filter-bar__input"
                   placeholder={`Add ${group().label.toLowerCase()}…`}
                   value={query()}
-                  ref={(el) => queueMicrotask(() => el.focus())}
+                  ref={ownedRef((el) => queueMicrotask(() => el.focus()))}
                   onInput={(e) => setQuery(e.currentTarget.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") commitFirstSuggestion();

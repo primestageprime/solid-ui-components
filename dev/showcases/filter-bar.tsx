@@ -3,7 +3,8 @@
 // exercises it against generated data and a real filter engine; this gallery
 // entry is about the COMPONENT: what it looks like, and what it does when the
 // line runs out.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { FilterBar, type FilterGroup } from "../../src/components/FilterBar";
 import { PaddedStack, TightStack } from "../../src/components/Layout";
 import { TextBody } from "../../src/components/Text";

@@ -33,7 +33,8 @@
 // ============================================
 
 import { attrValue } from "../../internal/solid-compat";
-import { createSignal, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
+import { Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { SortableList } from "../SortableList";
 import { IconOnlyButton } from "../Button";

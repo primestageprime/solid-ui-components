@@ -4,14 +4,9 @@
 // how the sections move and resize. Mirrors the SUI layout parts the page
 // will use (PageShell, FillColumn/HalfFillColumn, RegionGrid).
 import { attrValue, trackedEffect, mergeProps, onMount } from "../../src/internal/solid-compat";
-import {
-  type Component,
-  Show,
-  createContext,
-  createSignal,
-  onCleanup,
-  useContext,
-} from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../src/internal/solid-compat";
+import { ownedRef } from "../../src/internal/solid-compat";
+import { type Component, Show, createContext, useContext } from "solid-js";
 import { type JSX, Dynamic, Portal } from "@solidjs/web";
 import { type RegionArrangement, arrangementAt } from "../../src/index";
 import { type Search, movedPick, searchedOptions, useSearch } from "./searched";
@@ -356,7 +351,7 @@ export const BpViewport: Component<{ children: JSX.Element; states?: BpStates }>
         <Show
           when={framed()}
           fallback={
-            <div ref={ref} class="bp-frame" data-phone={attrValue(frameW() < PHONE_MAX ? "" : undefined)} style={{ width: "100%" }}>
+            <div ref={ownedRef(ref)} class="bp-frame" data-phone={attrValue(frameW() < PHONE_MAX ? "" : undefined)} style={{ width: "100%" }}>
               {p.children}
             </div>
           }
@@ -797,7 +792,7 @@ const BoxFace: Component<{ name: string; w: Size; h: Size; overflow?: Overflow; 
   <div class={p.class} data-overflow={attrValue(p.overflow ?? "fits")}>
     <Dim axis="x" size={p.w} />
     <Dim axis="y" size={p.h} />
-    <div class="bp-zoom-body" ref={p.bodyRef}>
+    <div class="bp-zoom-body" ref={ownedRef(p.bodyRef)}>
       <div class="bp-name">{p.name}</div>
       <ul class="bp-list">
         {(p.features ?? []).map((f) => (
@@ -1039,7 +1034,7 @@ export const BpRegionGrid: Component<{ size: Size; tracks?: Record<RegionArrange
   );
   return (
     <div
-      ref={ref}
+      ref={ownedRef(ref)}
       class="bp-grid"
       style={{ ...flexOf(p.size), "grid-template-columns": t().cols, "grid-template-rows": t().rows, "grid-template-areas": t().areas }}
     >

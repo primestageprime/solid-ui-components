@@ -1,6 +1,7 @@
 // The parts that a Settings page still needed, on made-up data. The words and
 // the numbers are a demo; every size and look is SUI's.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   AccountSection,
   type AccountDraft,

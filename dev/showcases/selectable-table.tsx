@@ -1,4 +1,5 @@
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   SelectableTable,
   type TableColumn,

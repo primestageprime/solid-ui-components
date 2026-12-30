@@ -2,7 +2,8 @@
 // dials (Avg amount, Avg duration, Cost share), reset, remove and Details.
 // NewContractTypeCard — the "+ New type" card beside them. Remove a type and
 // RemovedContractTypesCard offers it back.
-import { type Component, For, Show, createSignal } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ContractTypeCard,
   ContractTypeCardRow,

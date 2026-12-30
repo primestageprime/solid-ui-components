@@ -2,7 +2,8 @@
 // it owns the five sections and their icon paths, and tracks the current tab
 // in a signal (an app would read its router's location instead). Hrefs are
 // "#…" fragments so clicking here never leaves the catalog.
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { BottomTabBar } from "../../src/components/BottomTabBar";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 

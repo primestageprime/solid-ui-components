@@ -46,7 +46,7 @@ function rawCssPlugin(): Plugin {
 // Vitest config kept separate from vite.config.ts to avoid the build's SSR /
 // dts plumbing. Tests run jsdom + the Solid testing-mode JSX transform.
 export default defineConfig({
-  plugins: [rawCssPlugin(), solidPlugin({ refresh: false })],
+  plugins: [rawCssPlugin(), solidPlugin({ refresh: false, solid: { wrapConditionals: false } })],
   resolve: {
     conditions: ["development", "browser"],
   },

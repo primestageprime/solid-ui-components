@@ -27,7 +27,8 @@
 // ============================================
 import { Combobox as KobalteCombobox } from "@kobalte/core/combobox";
 import { trackedEffect, attrValue } from "../../internal/solid-compat";
-import { type Accessor, createMemo, createSignal, For, Show } from "solid-js";
+import { type Accessor, createMemo, For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import {
   NarrowStack,
   SpreadRow,

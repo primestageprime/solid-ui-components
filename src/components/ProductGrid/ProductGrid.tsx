@@ -18,7 +18,8 @@
 // the only `style=` is the consumer pass-through on the root AreaFocusGrid.
 // All visual treatment lives in the Primitives' own CSS files.
 // ============================================
-import { type Component, createMemo, createSignal, For, Show } from "solid-js";
+import { type Component, createMemo, For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { StackedProgressBar } from "../Progress";
 import {

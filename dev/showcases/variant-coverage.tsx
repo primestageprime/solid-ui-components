@@ -6,7 +6,8 @@
 // page is the backstop: every remaining exported variant, rendered as itself.
 // Variants graduate out of here into their family's own showcase when that
 // showcase grows a section for them.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ContentStack,
   ClusterRow,

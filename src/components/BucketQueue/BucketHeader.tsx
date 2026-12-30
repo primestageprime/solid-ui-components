@@ -16,6 +16,7 @@
 // (`bucket-queue__count--<tone>`, BucketQueue.css). The disclosure chevron of a
 // collapsible bucket FOLLOWS the label for the same reason.
 import { attrValue } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { CountChip } from "../Badge/CountChip";
@@ -87,7 +88,7 @@ export function BucketHeader(props: BucketHeaderProps): JSX.Element {
     <Show
       when={props.toggleable}
       fallback={
-        <div class="bucket-queue__header" ref={headRef}>
+        <div class="bucket-queue__header" ref={ownedRef(headRef)}>
           <Contents />
         </div>
       }
@@ -104,7 +105,7 @@ export function BucketHeader(props: BucketHeaderProps): JSX.Element {
         aria-expanded={attrValue(!props.collapsed)}
         aria-controls={attrValue(props.bodyId)}
         onClick={() => props.onToggle()}
-        ref={headRef}
+        ref={ownedRef(headRef)}
       >
         <Contents />
       </button>
@@ -120,7 +121,7 @@ export function BucketHeader(props: BucketHeaderProps): JSX.Element {
           is documented (types.ts) to stay within the header's own line box, so
           this never changes what this bucket's header measures for its
           water-fill allocation (see BucketQueue.tsx / measurement.ts). */}
-      <div class="bucket-queue__header-row" ref={props.ref}>
+      <div class="bucket-queue__header-row" ref={ownedRef(props.ref)}>
         {Header()}
         <span class="bucket-queue__header-action">{props.bucket.headerAction}</span>
       </div>

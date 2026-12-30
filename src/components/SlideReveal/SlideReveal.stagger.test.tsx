@@ -5,7 +5,8 @@
 // ============================================
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, cleanup } from "@solidjs/testing-library";
-import { For, createSignal } from "solid-js";
+import { For } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";

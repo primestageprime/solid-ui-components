@@ -1,6 +1,7 @@
 // TooltipIconButton showcase — an icon-only button that names itself in a
 // SUI Tooltip. `label` is the tooltip text and the accessible name.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { RowDeleteButton, TooltipIconButton } from "../../src/components/TooltipIconButton";
 import { ClusterRow } from "../../src/components/Layout";
 import { RemovableItemCard } from "../../src/components/Card";

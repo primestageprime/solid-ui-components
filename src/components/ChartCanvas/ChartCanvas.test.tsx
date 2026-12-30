@@ -1,3 +1,4 @@
+import { ownedRef } from "../../internal/solid-compat";
 import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
 import { ChartCanvasMd, ChartCanvasLg, createChartCanvas } from "./index";
@@ -26,7 +27,7 @@ describe("ChartCanvas", () => {
 
   it("forwards the ref to the canvas element", () => {
     let el: HTMLCanvasElement | undefined;
-    render(() => <ChartCanvasMd ref={(c) => (el = c)} />);
+    render(() => <ChartCanvasMd ref={ownedRef((c) => (el = c))} />);
     expect(el).toBeInstanceOf(HTMLCanvasElement);
   });
 

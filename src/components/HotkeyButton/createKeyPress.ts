@@ -12,7 +12,8 @@
 //   paints `:active` before its click. A press while one is pending does
 //   nothing.
 // ============================================
-import { type Accessor, createSignal, onCleanup } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 
 /** How long a hotkey press shows the pressed state. */
 export const HOTKEY_FLASH_MS = 150;

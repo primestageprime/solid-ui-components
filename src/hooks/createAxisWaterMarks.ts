@@ -1,4 +1,5 @@
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 import { map } from "../fn";
 import {
   type HighWaterMarkOptions,

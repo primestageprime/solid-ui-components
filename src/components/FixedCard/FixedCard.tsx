@@ -25,7 +25,8 @@
 // In "summary" mode the children render a second time inside the modal, so
 // pass them as JSX (Solid re-creates it per mount), not a prebuilt node.
 // ============================================
-import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -103,14 +104,14 @@ export const FixedCardBase: Component<FixedCardProps> = (rawProps) => {
         {...others}
       >
         <ClipFillBox
-          ref={attachBody}
+          ref={ownedRef(attachBody)}
           class={
             clipped()
               ? "sui-fixed-card__body sui-fixed-card__body--clipped"
               : "sui-fixed-card__body"
           }
         >
-          <div ref={attachContent}>{local.children}</div>
+          <div ref={ownedRef(attachContent)}>{local.children}</div>
         </ClipFillBox>
         <Show when={more() !== "none"}>
           <EndWrapRow>

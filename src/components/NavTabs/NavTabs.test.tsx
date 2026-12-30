@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { NavTabs } from "./NavTabs";
 import { CenteredNavTabs, CompactNavTabs } from "./index";
 import type { NavTabsProps, PageGroup, PageTab, PanelTab } from "./types";

@@ -1,5 +1,6 @@
 // ScatterChart — the two variants over the same invented jobs.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   AmountScatterChart,
   PercentScatterChart,

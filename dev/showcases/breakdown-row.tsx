@@ -1,6 +1,7 @@
 // BreakdownRow — an expandable row: a total, a bar of its parts, and the
 // parts under it on a click.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { BreakdownRow } from "../../src/components/BreakdownRow";
 import { NarrowStack } from "../../src/components/Layout";
 import { SectionTitle, MutedBody } from "../../src/components/Text";

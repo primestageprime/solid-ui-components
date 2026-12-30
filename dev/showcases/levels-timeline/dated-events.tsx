@@ -21,7 +21,8 @@
  * starts are a BASELINE, not an event, so deleting the first change never
  * empties the chart.
  */
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { GhostButton, IconOnlyButton } from "../../../src/components/Button";
 import { Icon } from "../../../src/components/Icon";
 import {

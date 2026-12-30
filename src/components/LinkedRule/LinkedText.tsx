@@ -6,7 +6,8 @@
 // light are plain text, so the cue never promises a link that isn't there.
 // ============================================
 import type { JSX } from "@solidjs/web";
-import { Show, onCleanup } from "solid-js";
+import { Show } from "solid-js";
+import { onCleanup } from "../../internal/solid-compat";
 import type { Link } from "./link";
 import "./LinkedText.css";
 

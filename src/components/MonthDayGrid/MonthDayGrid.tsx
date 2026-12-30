@@ -31,7 +31,8 @@
 // week, Home/End the ends of the week row, Enter/Space toggle.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, For, Show, createSignal } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import {
   type MonthWeek,
   dayMove,

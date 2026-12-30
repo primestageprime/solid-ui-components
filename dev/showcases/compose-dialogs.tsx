@@ -1,6 +1,7 @@
 // The questions that Thorcasting's Compose page asks, as SUI dialogs. The
 // scenarios, people and options are made up.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SmallOutlinedButton } from "../../src/components/Button";
 import { ConfirmListDialog } from "../../src/components/ConfirmListDialog";
 import { type ChoiceFormField, FormDialog } from "../../src/components/FormDialog";

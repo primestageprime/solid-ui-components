@@ -10,6 +10,7 @@
 // emptied it. It takes digits only. After each answer the field shows `text`
 // again, so an answer the page refuses goes back to the figure that holds.
 // ============================================
+import { ownedRef } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import { Box } from "../Layout/Box";
 import { keepKeys, refuseOtherText } from "../ThemedNumberInput/typingRules";
@@ -33,7 +34,7 @@ const wire = (input: HTMLInputElement): void => {
 export const DigitsInput: Component<DigitsInputProps> = (props) => (
   <Box>
     <ThemedInput
-      ref={wire}
+      ref={ownedRef(wire)}
       label={props.label}
       inputmode="numeric"
       value={props.text}

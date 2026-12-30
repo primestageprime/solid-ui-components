@@ -1,6 +1,6 @@
 // The scale every dial in a row shares: the track domain, the drag and key
 // steps, and the height to draw at.
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import {
   type Domain,
   dialHeightFor,

@@ -1,5 +1,6 @@
 // ActionPill — a press goes to the thing, and the cross takes it back.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { ActionPill } from "../../src/components/ActionPill";
 import { LooseWrapRow } from "../../src/components/Layout";
 import { MutedBody, SectionTitle } from "../../src/components/Text";

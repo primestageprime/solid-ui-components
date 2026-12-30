@@ -1,4 +1,5 @@
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { ReservedWidth } from "../../src/components/ReservedWidth";
 import { SmallOutlinedButton } from "../../src/components/Button";
 import { ClusterRow } from "../../src/components/Layout";

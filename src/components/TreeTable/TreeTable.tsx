@@ -27,7 +27,8 @@
 // same reasoning as NestedList's list-not-tree note in COMPONENTS.md).
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { type Accessor, Show, createMemo, createSignal } from "solid-js";
+import { type Accessor, Show, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { liveById } from "../../internal/liveById";
 import { DisclosureButton, ReservedDisclosureButton } from "../Button";

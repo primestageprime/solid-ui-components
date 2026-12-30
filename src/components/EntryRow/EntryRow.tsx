@@ -12,6 +12,7 @@
 //
 // For a name with a progress bar use RowCard. For a card use EntityCard.
 // ============================================
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { splitProps } from "../../internal/solid-compat";
@@ -94,7 +95,7 @@ export const EntryLine: Component<EntryLineProps> = (props) => {
   };
   return (
     <Show when={local.onOpen} fallback={<LineText>{local.label}</LineText>}>
-      <LineBox ref={own}>
+      <LineBox ref={ownedRef(own)}>
         <TextButton {...others}>{local.label}</TextButton>
       </LineBox>
     </Show>

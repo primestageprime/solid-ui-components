@@ -4,6 +4,7 @@
 // and, on a one-line row, the ⋯ menu.
 // ============================================
 import { attrValue, onMount } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { SmStatusBadge } from "../Badge";
@@ -156,7 +157,7 @@ export const StackedName: Component<NameProps> = (p) => {
   });
   return (
   <StackedNameColumn
-    ref={(el: HTMLElement) => (column = el)}
+    ref={ownedRef((el: HTMLElement) => (column = el))}
     data-group-name={attrValue(p.group ? "" : undefined)}
     style={nameStyleOf(p.struck, grip())}
   >

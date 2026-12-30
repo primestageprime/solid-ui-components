@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
 

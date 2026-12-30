@@ -22,7 +22,8 @@
 // hatch for minting unlisted layouts.
 import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
-import { For, Show, onCleanup } from "solid-js";
+import { For, Show } from "solid-js";
+import { onCleanup } from "../../internal/solid-compat";
 import { InteractiveCard, CompactSurface } from "../Surface/variants";
 import { StarToggle, type StarToggleProps } from "../RecentStarred";
 import {

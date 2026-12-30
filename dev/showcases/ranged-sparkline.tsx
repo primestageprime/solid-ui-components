@@ -1,5 +1,6 @@
 // RangedSparkline — an 80px area strip with a range switch and a caption.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { RangedSparkline } from "../../src/components/RangedSparkline";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 

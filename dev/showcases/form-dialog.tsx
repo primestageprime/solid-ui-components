@@ -1,6 +1,7 @@
 // FormDialog in the words of the app that uses it (Thorcasting): the dialogs
 // that its builders open. The clients, contract types and figures are made up.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SmallOutlinedButton } from "../../src/components/Button";
 import { FormDialog, type FormFields } from "../../src/components/FormDialog";
 import { SettingsPageStack } from "../../src/components/Layout";

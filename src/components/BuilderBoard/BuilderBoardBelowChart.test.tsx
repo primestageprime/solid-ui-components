@@ -2,7 +2,7 @@
 // returned: split (B fills, C|D at lowerHeight) and stacked (one column, each
 // card at its stated height).
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, describe, expect, it } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils/fakeSizer";
 import {

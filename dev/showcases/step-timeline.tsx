@@ -1,5 +1,6 @@
 // StepTimeline — a cumulative count over a day, with numbered event flags.
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { StepTimeline } from "../../src/components/StepTimeline";
 
 const T = (hhmm: string): number => Date.parse(`2026-10-01T${hhmm}:00Z`);

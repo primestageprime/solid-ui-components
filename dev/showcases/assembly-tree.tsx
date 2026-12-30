@@ -1,6 +1,7 @@
 // AssemblyTree showcase — every row button, a row that refuses, and a drag of
 // one row onto another.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { type AssemblyRow, AssemblyTree } from "../../src/components/AssemblyTree";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 import { createDragTransfer } from "../../src/hooks/createDragTransfer";

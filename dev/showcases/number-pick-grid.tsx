@@ -1,7 +1,8 @@
 // NumberPickGrid — pick one number from a run and see the run to the next
 // stop. The showcase plays a reading tracker: 32 chapters, the next stop at
 // chapter 14, the last saved chapter dashed. Tap (or arrow + Enter) to log.
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { NumberPickGrid } from "../../src/components/NumberPickGrid";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 

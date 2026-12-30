@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
-import { Show, createSignal } from "solid-js";
+import { Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Modal } from "../Modal";
 import { DialogNotice } from "./DialogNotice";

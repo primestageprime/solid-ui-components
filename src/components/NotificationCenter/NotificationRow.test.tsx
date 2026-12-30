@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { render, fireEvent, cleanup, screen } from "@solidjs/testing-library";
 import { NotificationCenter } from "./index";
 import { resolveActions, closesPanel, dismissAction } from "./actions";

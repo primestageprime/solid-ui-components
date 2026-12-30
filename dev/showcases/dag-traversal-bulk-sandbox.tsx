@@ -6,7 +6,8 @@
 // "implement" takes 4–10s while every other step is ~1s.
 // ============================================
 import { trackedEffect } from "../../src/internal/solid-compat";
-import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 import { DigitRoller } from "../../src/components/DataDisplay/DigitRoller";
 
 type Stage = { id: string; label: string; owner?: string };

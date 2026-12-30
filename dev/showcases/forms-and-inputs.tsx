@@ -10,7 +10,8 @@
 //
 // The cadence choice drives which schedule picker the form shows, which is
 // exactly the variation FormComposite's `schedule` slot exists for.
-import { type Component, Show, createMemo, createSignal } from "solid-js";
+import { type Component, Show, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { NameInput } from "../../src/components/Inputs";
 import { BigNumberInput } from "../../src/components/BigNumberInput";
 import { SegmentedInput } from "../../src/components/SegmentedInput";

@@ -22,7 +22,8 @@
 // Composes the Chart family (Grid / axes / AreaSeries / LineSeries / BarSeries /
 // ReferenceLine / Crosshair / ChartTooltip) + Legend.
 // ============================================
-import { createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { onMount } from "../../internal/solid-compat";
 import {
   Chart,

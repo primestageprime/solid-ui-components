@@ -1,6 +1,7 @@
 // UndoRedoControl — undo and redo over a counter kept in `undoHistory`.
 // Click +1 a few times, then undo and redo with the buttons or Ctrl/⌘+Z.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   UndoRedoControl,
   canRedo,

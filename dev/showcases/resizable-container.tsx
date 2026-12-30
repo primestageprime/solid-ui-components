@@ -1,4 +1,5 @@
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { ResizableContainer } from "../../src/components/ResizableContainer";
 import { Surface } from "../../src/components/Surface/Surface";
 import { Text } from "../../src/components/Text/Text";

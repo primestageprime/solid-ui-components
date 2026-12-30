@@ -25,7 +25,8 @@
 // ends in an ellipsis, so the strip never leaves its box.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, createSignal, For, Show } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, flatMap, map, some } from "../../fn";
 import { createTruncationObserver } from "../../hooks/createTruncationObserver";
@@ -66,7 +67,7 @@ const Label = (props: { text: string }) => {
   return (
     <span
       class="sui-nav-tab__label"
-      ref={setEl}
+      ref={ownedRef(setEl)}
       title={cut() ? props.text : undefined}
     >
       {props.text}
@@ -244,8 +245,8 @@ const PageStrip = (props: PagesProps & { class: string }) => {
     );
 
   return (
-    <nav class={props.class} aria-label={attrValue(props.label)} ref={fold.strip}>
-      <div class="sui-nav-tabs__list" ref={fold.list}>
+    <nav class={props.class} aria-label={attrValue(props.label)} ref={ownedRef(fold.strip)}>
+      <div class="sui-nav-tabs__list" ref={ownedRef(fold.list)}>
         <For each={fold.inline()}>
           {(key) => (
             <span class="sui-nav-tabs__item" ref={fold.tab(key)}>
@@ -341,12 +342,12 @@ const PanelStrip = (props: PanelsProps & { class: string }) => {
     );
 
   return (
-    <div class={props.class} ref={fold.strip}>
+    <div class={props.class} ref={ownedRef(fold.strip)}>
       <div
         class="sui-nav-tabs__list"
         role="tablist"
         aria-label={attrValue(props.label)}
-        ref={fold.list}
+        ref={ownedRef(fold.list)}
       >
         <For each={fold.inline()}>
           {(id) => (
@@ -359,10 +360,10 @@ const PanelStrip = (props: PanelsProps & { class: string }) => {
               role="tab"
               aria-selected={attrValue(id === props.current)}
               tabindex={id === tabStop() ? 0 : -1}
-              ref={(el) => {
+              ref={ownedRef((el) => {
                 buttons.set(id, el);
                 fold.tab(id)(el);
-              }}
+              })}
               onClick={() => props.onOpen(id)}
               onKeyDown={(e) => onKeyDown(id, e)}
             >

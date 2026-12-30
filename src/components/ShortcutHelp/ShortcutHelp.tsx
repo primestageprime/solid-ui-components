@@ -10,7 +10,8 @@
 //   <ShortcutHelp shortcuts={[{ keys: "d", label: "Delete" }, { keys: "Mod+s", label: "Save" }]} />
 // ============================================
 import { trackedEffect, attrValue } from "../../internal/solid-compat";
-import { type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { Portal } from "@solidjs/web";
 import {
   allocateHotkeyLayer,

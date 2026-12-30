@@ -2,7 +2,7 @@
 // so this file supplies one: a 200px scroller and 20px rows, with each box
 // placed by the real order and heights of the elements above it.
 import { fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { installRects, rectOf } from "../../test-utils/fakeRects";
 import { installFakeSizer, type FakeSizer } from "../../test-utils/fakeSizer";

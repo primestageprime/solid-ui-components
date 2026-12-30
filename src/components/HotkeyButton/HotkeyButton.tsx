@@ -27,7 +27,8 @@
 // nothing shows. Inside a Modal the claim lives in the Modal's layer.
 // ============================================
 import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
-import { type Component, Show, createMemo, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button, type ButtonProps } from "../Button/Button";
 import { Icon, type IconName } from "../Icon";
@@ -241,7 +242,7 @@ export const HotkeyButton: Component<HotkeyButtonProps> = (props) => {
       aria-keyshortcuts={attrValue(shortcuts())}
       data-hotkey-flash={attrValue(keys.flashing() ? "" : undefined)}
       onClick={onClick}
-      ref={setRef}
+      ref={ownedRef(setRef)}
     >
       {local.icon && (
         <Icon

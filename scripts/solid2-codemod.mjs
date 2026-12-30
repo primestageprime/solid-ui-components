@@ -6,7 +6,9 @@ import { dirname, relative } from "node:path";
 import ts from "typescript";
 
 const COMPAT = "src/internal/solid-compat";
-const FROM_COMPAT = new Set(["splitProps", "mergeProps", "onMount", "batch"]);
+const FROM_COMPAT = new Set([
+  "splitProps", "mergeProps", "onMount", "batch", "onCleanup", "createSignal",
+]);
 const FROM_WEB = new Set(["JSX", "ValidComponent", "ComponentProps"]);
 const LOWERCASE = new Set([
   "tabIndex", "readOnly", "noValidate", "maxLength", "inputMode", "autoFocus", "autoComplete",
@@ -29,12 +31,34 @@ export function transform(file, text) {
   const replace = (node, value) => edits.push([node.getStart(source), node.end, value]);
   const wanted = new Map(); // module -> Map(spec text -> typeOnly)
   const add = (module, spec, typeOnly) => {
+    if (module === "compat" && already.has(spec)) return;
     if (!wanted.has(module)) wanted.set(module, new Map());
     const specs = wanted.get(module);
     specs.set(spec, specs.has(spec) ? specs.get(spec) && typeOnly : typeOnly);
   };
   const imports = [];
+  // Names this file already takes from the compat module, from an earlier run.
+  const already = new Set(
+    [...text.matchAll(/import(?: type)? \{([^}]*)\} from "[^"]*solid-compat";/g)]
+      .flatMap((m) => m[1].split(","))
+      .map((s) => s.trim().replace("type ", "")),
+  );
   let usesOnElsewhere = false;
+
+  // A `let` in `ref={el}` is assigned by the compiler; anything else is a callback.
+  const variables = new Set();
+  const collect = (node) => {
+    if (ts.isVariableDeclarationList(node) && node.flags & ts.NodeFlags.Let) {
+      for (const d of node.declarations) variables.add(d.name.getText(source));
+    }
+    ts.forEachChild(node, collect);
+  };
+  collect(source);
+  const isRefCallback = (value) =>
+    ts.isArrowFunction(value) ||
+    ts.isFunctionExpression(value) ||
+    ts.isPropertyAccessExpression(value) ||
+    (ts.isIdentifier(value) && !variables.has(value.text));
 
   const visit = (node) => {
     if (ts.isImportDeclaration(node)) {
@@ -83,13 +107,21 @@ export function transform(file, text) {
     ) {
       replace(node.expression, "trackedEffect");
       add("compat", "trackedEffect", false);
-      const body = node.arguments[0].body;
-      const last = body && ts.isBlock(body) ? body.statements.at(-1) : undefined;
-      const call = last && ts.isExpressionStatement(last) ? last.expression : undefined;
-      if (call && ts.isCallExpression(call) && call.expression.getText(source) === "onCleanup") {
-        edits.push([last.getStart(source), call.arguments[0].getStart(source), "return "]);
-        edits.push([call.arguments[0].end, last.end, ";"]);
-      }
+    }
+    // A ref callback runs without an owner; keep its cleanups with the component.
+    if (
+      ts.isJsxAttribute(node) &&
+      node.name.getText(source) === "ref" &&
+      node.initializer &&
+      ts.isJsxExpression(node.initializer) &&
+      node.initializer.expression &&
+      isRefCallback(node.initializer.expression) &&
+      !node.initializer.expression.getText(source).startsWith("ownedRef(")
+    ) {
+      const value = node.initializer.expression;
+      edits.push([value.getStart(source), value.getStart(source), "ownedRef("]);
+      edits.push([value.end, value.end, ")"]);
+      add("compat", "ownedRef", false);
     }
     // Solid 2 writes boolean attributes differently; keep the 1.x strings.
     if (
@@ -215,7 +247,7 @@ export function transform(file, text) {
       const name = (spec.propertyName ?? spec.name).text;
       const typeOnly = clauseType || spec.isTypeOnly;
       if (name === "Index") continue;
-      if ((name === "createEffect" || name === "onCleanup") && !stillUses(name)) continue;
+      if (name === "createEffect" && !stillUses(name)) continue;
       if (name === "on" && !usesOnElsewhere) continue;
       let target = RENAMED[module] ?? module;
       if (FROM_COMPAT.has(name)) target = "compat";

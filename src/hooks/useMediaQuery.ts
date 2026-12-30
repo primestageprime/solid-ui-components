@@ -1,4 +1,5 @@
-import { createSignal, onCleanup, type Accessor } from "solid-js";
+import { createSignal, onCleanup } from "../internal/solid-compat";
+import type { Accessor } from "solid-js";
 import { isServer } from "@solidjs/web";
 
 /**

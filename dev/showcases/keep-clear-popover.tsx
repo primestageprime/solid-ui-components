@@ -1,7 +1,8 @@
 // KeepClearPopover — a hover card that never covers the marks it explains.
 // Move over the box: the card takes the nearest spot clear of the three bands,
 // and stands above or below the box when there is none.
-import { type Component, createSignal, For, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   KeepClearPopover,
   type KeepClearRect,

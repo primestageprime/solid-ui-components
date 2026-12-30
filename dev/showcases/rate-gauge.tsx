@@ -23,7 +23,8 @@
 // clamps, and down to a delta too narrow for a brace at all. The 3×2 grid
 // under it pins the cross-product — reference above and below the value ×
 // positive, caution and negative — which is every reading the dial has.
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import {
   createRateGauge,
   RateDial,

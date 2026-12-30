@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useHotkey } from "../../hooks/hotkeys/useHotkey";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { Modal } from "./Modal";
 
 afterEach(cleanup);

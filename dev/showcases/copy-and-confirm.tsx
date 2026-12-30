@@ -1,6 +1,7 @@
 // CopyField and TypeToConfirm in the words of the app that uses them
 // (Thorcasting). Every link, token and name here is made up.
-import { type Component, createSignal, onCleanup } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 import { CheckboxField } from "../../src/components/Checkbox";
 import { SettingsPageStack } from "../../src/components/Layout";
 import { CopyField } from "../../src/components/CopyField";

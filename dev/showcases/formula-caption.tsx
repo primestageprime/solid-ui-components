@@ -9,7 +9,8 @@
 //
 // Formatting is curried ONCE (`createFormulaCaption`), so every call site
 // passes numbers only — the drop-in form.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   FormulaCaption,
   createFormulaCaption,

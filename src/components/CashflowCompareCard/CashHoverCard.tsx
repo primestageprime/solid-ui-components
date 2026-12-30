@@ -18,7 +18,8 @@
 // fit (`fitRows.ts`). It has one width on a chart: an unseen copy of the widest
 // row holds it (`widestRow.ts`).
 // ============================================
-import { type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { onMount } from "../../internal/solid-compat";
 import { Column, TightStack, WidthKeeperBox } from "../Layout";
 import { NoWrapFigureSublabel } from "../Text";

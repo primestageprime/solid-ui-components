@@ -25,7 +25,8 @@
  * Every number comes from `simple-contract-builder.model.ts` on top of
  * `contract-builder-model.ts`; the data is `simple-contract-builder.fixtures.ts`.
  */
-import { type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../../src/internal/solid-compat";
+import { type Component, Show, createMemo } from "solid-js";
 import { onMount } from "../../../src/internal/solid-compat";
 import { observeSize } from "../../../src/internal/dom/observeSize";
 import {
@@ -305,7 +306,7 @@ const SimpleContractBuilder: Component = () => {
       yTitle="Booked − projection, cumulative ($)"
       onYAxisPress={divergenceAxis.reset}
     >
-      <AnchorFillBox ref={measureB}>
+      <AnchorFillBox ref={ownedRef(measureB)}>
         <Show when={bSize()}>
           {(size) => (
             <SignedAreaChart

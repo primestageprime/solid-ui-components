@@ -7,7 +7,8 @@
 // Vertical stack of items with status cells per key.
 // Earliest items at bottom, latest on top.
 // ============================================
-import { type Component, For, Show, createSignal } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { splitProps, classText } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";

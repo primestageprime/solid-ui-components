@@ -18,7 +18,8 @@
 // here: the caller says it in a notification.
 // ============================================
 import { effectOn, attrValue, batch } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, createUniqueId } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, Show, createUniqueId } from "solid-js";
 import { map } from "../../fn";
 import { BusyWord } from "../../internal/BusyWord";
 import { claimEscape } from "../../internal/claimEscape";
@@ -247,9 +248,9 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
             </SmallGhostButton>
           </SpacedClusterRow>
           <FieldMessageBox
-            ref={(el: HTMLDivElement) => {
+            ref={ownedRef((el: HTMLDivElement) => {
               message = el;
-            }}
+            })}
           >
             <Show when={saving.reason()}>
               {(words) => <DangerSublabel role="alert">{words()}</DangerSublabel>}
@@ -264,9 +265,9 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
                   showing={asking() ? "second" : "first"}
                   first={
                     <SmallDangerButton
-                      ref={(el: HTMLButtonElement) => {
+                      ref={ownedRef((el: HTMLButtonElement) => {
                         remove = el;
-                      }}
+                      })}
                       aria-label={`Delete ${account().name}`}
                       disabled={busy()}
                       onClick={() => {
@@ -283,9 +284,9 @@ export const AccountSection: Component<AccountSectionProps> = (props) => {
                       onFocusOut={() => setInQuestion(false)}
                     >
                       <SmallOutlinedButton
-                        ref={(el: HTMLButtonElement) => {
+                        ref={ownedRef((el: HTMLButtonElement) => {
                           keep = el;
-                        }}
+                        })}
                         aria-label={`Keep ${account().name}`}
                         aria-describedby={`${id}-question`}
                         disabled={busy()}

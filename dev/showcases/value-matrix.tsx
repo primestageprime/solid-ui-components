@@ -3,7 +3,8 @@
 // Treatment is configure-time functions — tone(value, row, col) and
 // selected(row, col) — never call-site CSS. createValueMatrix curries the
 // mapping surface (labels, format, tone) into a domain matrix.
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ValueMatrix,
   createValueMatrix,

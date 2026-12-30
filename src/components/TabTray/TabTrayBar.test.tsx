@@ -2,7 +2,7 @@
 // only the bar must stand where the tabs of a `placement="bottom"` TabTray stand,
 // so both must draw the same markup.
 import { fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it, vi } from "vitest";
 import { TabTray, TabTrayBar } from "./index";
 

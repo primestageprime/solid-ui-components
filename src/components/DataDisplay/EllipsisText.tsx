@@ -35,7 +35,9 @@
 // unclipped one adds no tab stop. The bounded parent is still the host's
 // business — the `<td>`, a `min-width: 0` slot, a `<dd>`; this primitive only
 // requires that SOME ancestor caps the width.
-import { type Component, Show, createSignal } from "solid-js";
+import { ownedRef } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { splitProps } from "../../internal/solid-compat";
 import { Tooltip, type TooltipContent } from "../Tooltip";
@@ -80,7 +82,7 @@ export const EllipsisText: Component<EllipsisTextProps> = (props) => {
   const content = () => props.children ?? props.tooltip;
 
   return (
-    <span ref={setEl} class={spanClass()}>
+    <span ref={ownedRef(setEl)} class={spanClass()}>
       <Show when={show()} fallback={content()}>
         <Tooltip
           content={() => props.tooltip}

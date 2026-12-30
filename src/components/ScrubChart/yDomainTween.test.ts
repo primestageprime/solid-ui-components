@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { createRoot, createSignal } from "solid-js";
+import { createRoot } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import {
   DEFAULT_Y_FIT_TRANSITION_MS,
   type YDomain,

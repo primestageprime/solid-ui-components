@@ -11,7 +11,8 @@
 // the locked one. Hover is two-way with the list under the chart, and a click
 // selects. The chart's height comes from `spanRowCount`, so the frame
 // (`ContentChartFrame`) is exactly as tall as the packing needs.
-import { type Component, For, createMemo, createSignal } from "solid-js";
+import { type Component, For, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   Chart,
   ChartTooltip,

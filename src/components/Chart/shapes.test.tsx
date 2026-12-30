@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { ShapeGlyph, type Descriptor, type Shape } from "./shapes";
 
 const renderSvg = (descriptor: Descriptor, x = 10, y = 10) =>

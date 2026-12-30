@@ -2,7 +2,7 @@
 // and Sharing settings tabs: small persisted signals the app can read in its dump(). They live in
 // SUI so no app has to invent a locale or a share model; replace them with a real backend model by
 // ignoring the setters and passing your own values to the tab components.
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 
 export type LocalizationState = { locale: string; hour12: boolean };
 export type SharingState = { visibility: "private" | "team" | "link"; allowEdit: boolean };

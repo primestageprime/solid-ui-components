@@ -28,7 +28,8 @@
 // ClusterRow header rows.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, Show, createMemo, createSignal } from "solid-js";
+import { type Component, Show, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { ButtonGroup } from "../ButtonGroup";
 import { createDivider } from "../Divider";

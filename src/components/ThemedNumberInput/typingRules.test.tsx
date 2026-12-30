@@ -1,7 +1,8 @@
 // What a number field takes from the keyboard, a paste and the wheel
 // (`typingRules.ts`), on the field and on every curried variant.
 import { fireEvent, render } from "@solidjs/testing-library";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";
 import { AmountInputByScale, CurrencyInputByScale } from "../CurrencyInput";

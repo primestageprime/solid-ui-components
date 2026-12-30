@@ -9,6 +9,7 @@
 // expand.ts. Private to ChoiceStacks, so the package does not export them.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "../../internal/style/rowDelete.css";
@@ -29,7 +30,7 @@ export const StacksTop: Component<{
   ref: (el: HTMLElement) => void;
   children: JSX.Element;
 }> = (props) => (
-  <div class="sui-choice-stacks__top" ref={props.ref}>
+  <div class="sui-choice-stacks__top" ref={ownedRef(props.ref)}>
     {props.children}
   </div>
 );
@@ -60,10 +61,10 @@ export const StacksRoom: Component<{
   layerRef?: (el: HTMLElement) => void;
   children: JSX.Element;
 }> = (props) => (
-  <div class="sui-choice-stacks__room" ref={props.ref}>
+  <div class="sui-choice-stacks__room" ref={ownedRef(props.ref)}>
     <Show when={props.layerRef}>
       {(layerRef) => (
-        <div class="sui-choice-stacks__layer" ref={(el) => layerRef()(el)} />
+        <div class="sui-choice-stacks__layer" ref={ownedRef((el) => layerRef()(el))} />
       )}
     </Show>
     {props.children}

@@ -1,4 +1,5 @@
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { LeftTruthToggle, Toggle } from "../../src/components/Toggle";
 import { Stack } from "../../src/components/Layout/Stack";
 import { ClusterRow, WrappedClusterRow } from "../../src/components/Layout";

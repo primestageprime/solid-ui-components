@@ -1,6 +1,6 @@
 // How the lines are named, by the chart's width.
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils/fakeSizer";
 import { pointer } from "../../test-utils/pointer";

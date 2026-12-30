@@ -6,7 +6,8 @@
  * value/onChange. The grid container composes the Layout `Grid` primitive; the
  * cells stay intrinsic (each centers its own label).
  */
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   CompactDayOfWeekPicker,
   DayOfWeekPicker,

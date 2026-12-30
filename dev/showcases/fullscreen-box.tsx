@@ -1,7 +1,8 @@
 // FullscreenBox — the same element toggles in flow ↔ fixed to the viewport,
 // so the chart inside never remounts: its fit mode, held axis marks and
 // scroll survive the round trip.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { FullscreenBox } from "../../src/components/FullscreenBox";
 import { StillCashflowScrubChart } from "../../src/components/CashflowScrubChart";
 import type { ScrubChartYAxisMode } from "../../src/components/ScrubChart";

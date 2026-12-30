@@ -16,7 +16,8 @@
 // something is deleted, use `TypeToConfirm`.
 // ============================================
 import { attrValue, batch } from "../../internal/solid-compat";
-import { type Component, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import type { Component } from "solid-js";
 import { AnsweredRow } from "../../internal/AnsweredRow";
 import { BusyWord } from "../../internal/BusyWord";
 import { restFocus } from "../../internal/dom/restFocus";
@@ -81,9 +82,9 @@ export const SubmitFieldRow: Component<SubmitFieldRowProps> = (props) => {
         label={props.label}
         hint={props.hint}
         problem={submission.reason() ?? wrong()}
-        ref={(el) => {
+        ref={ownedRef((el) => {
           row = el;
-        }}
+        })}
       >
         <SettingFieldBox>
           <NameInput

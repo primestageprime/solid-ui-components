@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { trackedEffect } from "../../internal/solid-compat";
-import { For, createSignal, untrack } from "solid-js";
+import { For, untrack } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { RangeAmountGroup, createRangeAmountGroup } from "./RangeAmountGroup";
 
 const slots = (labels: readonly string[]) =>

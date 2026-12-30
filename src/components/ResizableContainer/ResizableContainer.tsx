@@ -7,7 +7,8 @@
 // Container with draggable edge handles for manual resize.
 // ============================================
 import { trackedEffect, attrValue, onMount } from "../../internal/solid-compat";
-import { type Accessor, type Component, For, Show, createSignal, onCleanup } from "solid-js";
+import { type Accessor, type Component, For, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { clamp } from "../../internal/math/clamp";
 import "./ResizableContainer.css";

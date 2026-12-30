@@ -31,6 +31,7 @@
 //
 // Panel D may be a render function given its box — see panelBox.ts.
 // ============================================
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { mergeProps, splitProps } from "../../internal/solid-compat";
@@ -110,7 +111,7 @@ const BuilderBoardBelowChartBase: Component<BuilderBoardBelowChartProps> = (
     () => local.rects.d,
   );
   const cardD = (): JSX.Element => (
-    <FillCardSurface data-builder-board-panel="d" ref={d.ref}>
+    <FillCardSurface data-builder-board-panel="d" ref={ownedRef(d.ref)}>
       {d.content()}
     </FillCardSurface>
   );

@@ -1,5 +1,5 @@
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { GroupedBucketQueue } from "./GroupedBucketQueue";
 import { GROUPS, type Item } from "./testHelpers";

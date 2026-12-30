@@ -1,7 +1,8 @@
 // Import kit showcases (UNSTABLE, /unstable only) — the badge, the payments
 // hover, the step shell, the tier table, the Auto step and the summary grid.
 // Promoted 2026-10-26 on the owner's word, pending Peter's review.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { GhostButton } from "../../../src/components/Button";
 import { ImportAutoStep } from "../../../src/components/ImportAutoStep";
 import { ImportStepShell } from "../../../src/components/ImportStepShell";

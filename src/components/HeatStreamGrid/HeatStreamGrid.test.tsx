@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { HeatStreamGrid } from "./HeatStreamGrid";
 import type { HeatStreamItem } from "../HeatStream";
 import type { SelectionStore } from "../Table/types";

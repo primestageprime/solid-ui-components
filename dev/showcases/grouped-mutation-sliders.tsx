@@ -15,7 +15,8 @@
  * Title lines only. Every card is wired to a working callback, so dragging,
  * removing, restoring, adding, paging and pinning all do something.
  */
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { map } from "../../src/fn";
 import { GhostButton } from "../../src/components/Button";
 import {

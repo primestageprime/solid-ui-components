@@ -1,4 +1,5 @@
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { Fab } from "../../src/components/Fab";
 import { AddFab } from "../../src/components/Fab";
 import { ClusterRow } from "../../src/components/Layout";

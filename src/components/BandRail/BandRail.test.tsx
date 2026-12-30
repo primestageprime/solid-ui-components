@@ -7,7 +7,7 @@
 // x=22 to x=678, so clientX 350 is the midpoint and reads back as 50.
 // ============================================
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   installPointerCapture,

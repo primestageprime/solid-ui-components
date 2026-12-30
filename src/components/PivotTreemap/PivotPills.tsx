@@ -8,7 +8,8 @@
 // pill onto another to swap their slot positions.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import "./PivotPills.css";
 
 export interface PivotPillsProps<Dim extends string> {

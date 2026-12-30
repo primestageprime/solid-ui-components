@@ -25,14 +25,8 @@
 // ============================================
 
 import { trackedEffect, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
-import {
-  type Component,
-  Show,
-  createMemo,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-} from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show, createMemo, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { corner } from "../../internal/style/corner";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -946,7 +940,7 @@ export const ScrubChart = <C extends Cell>(
           // `auto`, sizing from content, and feeding the fallback straight back
           // into the measurement.
           style={frameStyle()}
-          ref={attachFrame}
+          ref={ownedRef(attachFrame)}
           onPointerMove={handleHoverMove}
           onPointerLeave={handleHoverLeave}
         >

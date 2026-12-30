@@ -12,7 +12,8 @@
 // ============================================
 
 import { trackedEffect, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
-import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./DateAxis.css";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -347,7 +348,7 @@ export const DateAxis = <C extends Cell = Cell>(
         // -1 keeps the scroll container programmatically focusable without adding a tab stop; the cells are the keyboard-activated targets.
         tabindex={-1}
         aria-label="Date axis"
-        ref={(el) => {
+        ref={ownedRef((el) => {
           scrollEl = el;
           setScrollLeft(el.scrollLeft);
           setViewportWidth(el.clientWidth);
@@ -370,7 +371,7 @@ export const DateAxis = <C extends Cell = Cell>(
             el.removeEventListener("pointercancel", handleAxisPointerUp);
             endProgrammaticScroll();
           });
-        }}
+        })}
       >
         <div class="sui-date-axis__track">
           <For each={props.cells}>

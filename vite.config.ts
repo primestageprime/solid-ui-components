@@ -150,7 +150,7 @@ export default defineConfig(({ command, mode }) => {
       // JSX compiles to ssr()/ssrElement() instead of template()/insert()/etc.
       // The resulting bundle has no top-level imports of DOM-only symbols
       // (setStyleProperty, use, template, spread, insert, ...) from solid-js/web.
-      solidPlugin(isServerBuild ? { ssr: true } : undefined),
+      solidPlugin({ ssr: isServerBuild, solid: { wrapConditionals: false } }),
       // .d.ts emission is handled by the client build only — server bundle
       // reuses the same type surface (shared dist/index.d.ts entrypoint).
       !isDev && !isServerBuild && dts({

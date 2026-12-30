@@ -14,7 +14,8 @@
 // The card keeps its content height, also in a column that shares out height.
 // ============================================
 import { attrValue, splitProps } from "../../internal/solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { GlyphSlotGhostButton } from "../Button";
 import { Icon } from "../Icon";
 import { AnchorBox, TopRightOverlayBox, createBox } from "../Layout";

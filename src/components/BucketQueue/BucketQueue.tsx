@@ -17,15 +17,8 @@
 // `height`). Chrome is neutral — the only role color is a dot beside each
 // bucket label (a chevron, on a collapsible one).
 import { trackedEffect, attrValue } from "../../internal/solid-compat";
-import {
-  For,
-  Show,
-  createMemo,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-  untrack,
-} from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { For, Show, createMemo, createUniqueId, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { allocateHeights, naturalHeights } from "./layout";
 import { BucketHeader } from "./BucketHeader";
@@ -346,7 +339,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
   return (
     <div
       class={`bucket-queue${props.density === "compact" ? " bucket-queue--compact" : ""}${props.class ? ` ${props.class}` : ""}`}
-      ref={(el) => { rootRef = el; trackRoot(el); }}
+      ref={ownedRef((el) => { rootRef = el; trackRoot(el); })}
       style={props.height != null ? { height: `${props.height}px` } : undefined}
     >
       <For each={props.buckets}>
@@ -375,7 +368,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                     toggleCollapse(prev, bucket.key, isCollapsed()),
                   )
                 }
-                ref={(el) => trackHead(bucket.key, el)}
+                ref={ownedRef((el) => trackHead(bucket.key, el))}
               />
               <Show
                 when={count() > 0 && !isCollapsed()}
@@ -385,7 +378,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                   <Show when={count() === 0 && bucket.emptyLabel != null}>
                     <div
                       class="bucket-queue__empty"
-                      ref={(el) => { if (i() === firstEmptyLabelled()) trackEmpty(el); }}
+                      ref={ownedRef((el) => { if (i() === firstEmptyLabelled()) trackEmpty(el); })}
                     >
                       {bucket.emptyLabel}
                     </div>
@@ -419,7 +412,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
                       return (
                         // biome-ignore lint/a11y/useFocusableInteractive: option rows carry a roving tabindex (0/-1) driven by createRowKeyboard; they are focusable.
                         <div
-                          ref={(el) => { if (ri() === 0) { myRow = el; trackRow(bucket.key, el); } }}
+                          ref={ownedRef((el) => { if (ri() === 0) { myRow = el; trackRow(bucket.key, el); } })}
                           data-bq-key={attrValue(key)}
                           data-bq-interactive={attrValue(focusable() ? "" : undefined)}
                           class={["bucket-queue__row" +

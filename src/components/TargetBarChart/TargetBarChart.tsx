@@ -33,15 +33,8 @@
 //
 // The geometry is `targetBarGeometry.ts`; `targetBarRows` prints it.
 // ============================================
-import {
-  For,
-  type Component,
-  Show,
-  createMemo,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-} from "solid-js";
+import { For, type Component, Show, createMemo, createUniqueId } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import {

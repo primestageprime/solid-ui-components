@@ -1,7 +1,8 @@
 // Import kit showcases (UNSTABLE, /unstable only) — the LaneChart and the
 // Manual (projection) step pieces.
 // Promoted 2026-10-26 on the owner's word, pending Peter's review.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { LaneChart } from "../../../src/components/LaneChart";
 import { LANE_CHART_DATA } from "../../../src/components/LaneChart/fixtures";
 import { ContentStack } from "../../../src/components/Layout";

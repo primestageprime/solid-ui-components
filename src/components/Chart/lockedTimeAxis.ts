@@ -16,7 +16,8 @@
 // with `pitch = width / days`. A linear scale over `[first - ½day, last + ½day]`
 // puts it at exactly that place, so no member needs a scale of its own.
 import { trackedEffect } from "../../internal/solid-compat";
-import { type Accessor, createMemo, onCleanup } from "solid-js";
+import { type Accessor, createMemo } from "solid-js";
+import { onCleanup } from "../../internal/solid-compat";
 import { filter, find, length, map } from "../../fn";
 import type { PlotInsets, PlotLock, PlotTick } from "./plotLock";
 

@@ -3,7 +3,8 @@
 // DialCardStrip showcase. Pick a starting state and a panel height; each
 // state mounts a fresh screen. The strip FILLS the height it is given: the
 // dials take the spare height, and nothing scrolls down.
-import { For, type Component, createSignal } from "solid-js";
+import { For, type Component } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { attrValue } from "../../../src/internal/solid-compat";
 import { SmallButton } from "../../../src/components/Button";
 import {

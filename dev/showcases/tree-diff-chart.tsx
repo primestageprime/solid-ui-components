@@ -5,7 +5,8 @@
  * every other root entry stays identical. The third example adds a second
  * scenario that removes a line and adds one.
  */
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ScenarioTreeDiff,
   TreeDiffChart,

@@ -75,7 +75,8 @@
 // ============================================
 import { Slider as KobalteSlider } from "@kobalte/core/slider";
 import { attrValue, mergeProps, onMount } from "../../internal/solid-compat";
-import { type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
@@ -394,7 +395,7 @@ export const MarkedSlider: Component<MarkedSliderProps> = (props) => {
 
   return (
     <KobalteSlider
-      ref={bind}
+      ref={ownedRef(bind)}
       class={[`sui-marked-slider${props.class ? ` ${props.class}` : ""}`, {
         "sui-marked-slider--active": props.active,
         "sui-marked-slider--fill": props.fill === true,

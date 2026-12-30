@@ -1,7 +1,8 @@
 // PayRow — one row of the payroll list: a group row (toggles open, a read-only
 // bar at the mean) and its role rows (drag the pay, type the amount, step the
 // heads, rename, ⋯).
-import { type Component, createSignal, For, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { GroupPayRow, PayRowIndent, PayRowList, RolePayRow } from "../../src/components/PayRow";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 

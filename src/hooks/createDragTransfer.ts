@@ -17,7 +17,8 @@
 // Native drag and drop needs a mouse. Give the same action a button, so that
 // the keyboard and a touch screen can do it too.
 // ============================================
-import { type Accessor, createSignal, onCleanup } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal, onCleanup } from "../internal/solid-compat";
 
 /** What a drop target says while something is in the air.
  *  - `idle`: nothing is in the air.

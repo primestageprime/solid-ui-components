@@ -2,7 +2,8 @@
 // a press changes the days the chart draws, and hover highlights its x-axis.
 // HorizonRangePicker adds the dates, in a SubHeader and on its own.
 // DropdownHorizonPicker shares the same days, in a phone-wide row and in a block.
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { type CashflowCell, StillCashflowScrubChart } from "../../src/components/CashflowScrubChart";
 import { dailyCells } from "../../src/components/DateAxis";
 import {

@@ -1,5 +1,5 @@
 import { afterEach, describe, it, expect, vi } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { type HorizonDays, HorizonRangePicker, createHorizonRangePicker } from "./index";
 

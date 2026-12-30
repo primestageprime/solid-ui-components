@@ -7,7 +7,8 @@
 // NavTabs itself never handles the click. A middle-click or "open in new tab"
 // goes to the real address, which opens this page on that tab.
 import { attrValue, onMount } from "../../src/internal/solid-compat";
-import { type Component, For, createSignal, onCleanup } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import {
   CenteredNavTabs,

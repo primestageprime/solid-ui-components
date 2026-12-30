@@ -3,7 +3,8 @@
 // Series (LineSeries / etc.) — Structural (Depth 1). SVG chart slot; composes no library components.
 // Tags: shows:chart, shows:bar, shows:mark, does:view, data:series, data:time-series, role:slot
 import { trackedEffect, attrValue } from "../../internal/solid-compat";
-import { type Component, createMemo, createUniqueId, For, onCleanup, Show } from "solid-js";
+import { type Component, createMemo, createUniqueId, For, Show } from "solid-js";
+import { onCleanup } from "../../internal/solid-compat";
 import { filter, map, sum } from "../../fn";
 import { useChart } from "./context";
 import { buildBandPath } from "./areaBand";

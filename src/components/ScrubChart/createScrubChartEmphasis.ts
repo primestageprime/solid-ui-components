@@ -18,7 +18,8 @@
 // its own re-render triggers (which props changed the drawn lines) — this
 // adapter owns none of that vocabulary.
 // ============================================
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { emphasisClassName } from "./emphasis";
 import {
   type EmphasisColorSource,

@@ -4,7 +4,8 @@
 // The row's own width decides, and a pick does not change it: every segment holds
 // the room of the picked one's mark. So the layout never changes on a pick.
 import { effectOn, trackedEffect } from "../../internal/solid-compat";
-import { type Component, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import type { Component } from "solid-js";
 import { join, map } from "../../fn";
 import { Column } from "../Layout";
 import { SegmentedControl } from "../SegmentedControl";
@@ -49,7 +50,7 @@ export const FittingChoice: Component<FittingChoiceProps> = (props) => {
   });
 
   return (
-    <Column ref={(el: HTMLElement) => (room = el)}>
+    <Column ref={ownedRef((el: HTMLElement) => (room = el))}>
       <SegmentedControl
         ref={row}
         stacked={stacked()}

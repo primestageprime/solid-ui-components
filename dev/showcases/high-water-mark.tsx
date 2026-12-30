@@ -6,7 +6,8 @@
 // Drag the scale down: the line falls, the y-axis holds at the highest peak
 // seen. Drag it up past that peak: the axis makes room at once. Press the
 // shrink button: the axis eases down to fit the line as it stands.
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { CashflowScrubChart } from "../../src/components/CashflowScrubChart";
 import type { CashflowCell } from "../../src/components/CashflowScrubChart";
 import { monthlyCells } from "../../src/components/DateAxis";

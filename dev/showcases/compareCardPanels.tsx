@@ -1,7 +1,8 @@
 // The Cash Flow card with another chart of the page on its days: in a card of
 // its own, and as a second panel that shares the card's height.
 import { attrValue } from "../../src/internal/solid-compat";
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { createPlotLock } from "../../src/components/Chart/plotLock";
 import { CashflowCompareCard } from "../../src/components/CashflowCompareCard";
 import { type Level, LevelsTimeline } from "../../src/components/LevelsTimeline";

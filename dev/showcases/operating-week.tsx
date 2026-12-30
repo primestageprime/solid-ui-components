@@ -11,7 +11,8 @@
 // both views move, which is the point: a calendar demo with invented blocks
 // and a chart demo with invented bars would never show that they are the same
 // data.
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { WeekCalendar, type WeekCalendarBlock } from "../../src/components/WeekCalendar";
 import {
   WeeklyCashflowChart,

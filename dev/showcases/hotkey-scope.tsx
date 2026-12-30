@@ -5,7 +5,8 @@
 //
 // Press n, j, k, g then t, or ? with the dialog closed. Open the dialog and the
 // list keys go quiet: only Escape (closing it) answers.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SmallOutlinedButton } from "../../src/components/Button";
 import { Kbd } from "../../src/components/Kbd";
 import { ClusterRow, NarrowStack, SpreadRow } from "../../src/components/Layout";

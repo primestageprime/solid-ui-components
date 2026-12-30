@@ -3,7 +3,8 @@
 // `TypeToConfirm` and `NameDialog` both send an action that can be refused. The
 // action ANSWERS (`SubmitOutcome`), so a refusal cannot be dropped, and a
 // second send does nothing while the first one runs.
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "./solid-compat";
 
 /** What became of an action: it is done, or it was refused and here is why. */
 export type SubmitOutcome =

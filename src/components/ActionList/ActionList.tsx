@@ -43,7 +43,8 @@
 // bar) and SegmentedControl (a single-select toggle) are unrelated.
 // ============================================
 import { trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
-import { type Component, For, Show, createSignal, onCleanup, untrack } from "solid-js";
+import { type Component, For, Show, untrack } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { NarrowStack, ClusterRow } from "../Layout/variants";
 import { SortableList } from "../SortableList/SortableList";
 import { ActionListItem, type ActionListItemTone } from "../ActionListItem/ActionListItem";

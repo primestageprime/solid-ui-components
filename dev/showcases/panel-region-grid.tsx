@@ -1,6 +1,7 @@
 // PanelRegionGrid: a list, its detail and short facts, at shares of the width.
 // Two frames show its two arrangements. Pick an item: nothing moves.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   DD,
   DRow,

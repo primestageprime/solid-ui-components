@@ -42,7 +42,7 @@
 // ON CLOSE, focus goes back to the element that had it when the container
 // opened (the opener), if that element is still in the document.
 // ============================================
-import { onCleanup } from "solid-js";
+import { onCleanup } from "../internal/solid-compat";
 import { find, map } from "../fn";
 
 /** The form fields an opened container focuses, in DOM order. */

@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { HeadCountInput } from "../CurrencyInput";
 import { STRIP_COUNT_ROW } from "../MutationSliders/stripRows";

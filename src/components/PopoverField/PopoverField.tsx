@@ -11,7 +11,8 @@
 //   </PopoverField>
 // ============================================
 import { Popover as KobaltePopover } from "@kobalte/core/popover";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import "./PopoverField.css";
 

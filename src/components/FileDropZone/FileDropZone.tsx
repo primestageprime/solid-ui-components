@@ -17,7 +17,8 @@
 // surface: keep it minimal").
 // ============================================
 import { attrValue, mergeProps, splitProps, classText } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../Icon/Icon";
 import { MutedBody, DangerSublabel } from "../Text/variants";

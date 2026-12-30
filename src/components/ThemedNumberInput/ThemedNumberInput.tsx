@@ -27,7 +27,8 @@ import {
   useNumberFieldContext,
 } from "@kobalte/core/number-field";
 import { trackedEffect, attrValue, batch, splitProps } from "../../internal/solid-compat";
-import { type Accessor, type Component, Show, createSignal, onCleanup, untrack } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Accessor, type Component, Show, untrack } from "solid-js";
 import { ICON_PATHS } from "../Icon/Icon";
 import {
   INPUT_DEFAULT_WIDTH_MAX,
@@ -497,11 +498,11 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
       <Show
         when={sides()}
         fallback={
-          <div class="sui-number-input__group" ref={setGroupEl}>
+          <div class="sui-number-input__group" ref={ownedRef(setGroupEl)}>
             <KobalteNumberField.Input
               {...noAutofillAttrs()}
               class="sui-number-input__input"
-              ref={wireInput}
+              ref={ownedRef(wireInput)}
               onInput={(event: InputEvent & { currentTarget: HTMLInputElement }) =>
                 setTyped(event.currentTarget.value)
               }
@@ -549,7 +550,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
           <KobalteNumberField.Input
             {...noAutofillAttrs()}
             class="sui-number-input__input"
-            ref={wireInput}
+            ref={ownedRef(wireInput)}
           />
           <KobalteNumberField.IncrementTrigger
             aria-label="One more"

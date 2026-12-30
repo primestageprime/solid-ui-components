@@ -3,7 +3,8 @@
 // over there. A held one lives in the outer page and both documents follow it
 // (Adlai 2026-12-22: a section's content holds between screen sizes). It does
 // not outlive a reload, so Reset still restarts the sample data.
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 
 interface Cell { value: unknown; readonly listeners: Set<(v: unknown) => void> }
 type Cells = Map<string, Cell>;

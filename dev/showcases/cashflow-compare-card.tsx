@@ -1,7 +1,8 @@
 // CashflowCompareCard showcase — any number of scenarios selected among 10 and
 // among 20, then a range, every level, and a panel. The figures are made up.
 import { attrValue } from "../../src/internal/solid-compat";
-import { type Component, For, createMemo, createSignal } from "solid-js";
+import { type Component, For, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   CashflowCompareCard,
   type CashflowCompareCardProps,

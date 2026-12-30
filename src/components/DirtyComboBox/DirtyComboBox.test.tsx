@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, cleanup, fireEvent } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { ScenarioComboBox } from "./variants";
 import { map } from "../../fn";
 import { createDirtyComboBox } from "./DirtyComboBox";

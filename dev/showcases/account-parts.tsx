@@ -1,6 +1,7 @@
 // AccountSection and BalanceEditRow in the words of the app that uses them
 // (Thorcasting). The accounts and the figures are made up.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   type AccountDraft,
   AccountSection,

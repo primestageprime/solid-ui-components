@@ -5,7 +5,8 @@
 // `renderPin` is an escape hatch when the descriptor cannot express what
 // the consumer needs (otherwise the slot renders one ShapeGlyph per pin).
 import { trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, For, Show, createMemo, createUniqueId, onCleanup } from "solid-js";
+import { type Component, For, Show, createMemo, createUniqueId } from "solid-js";
+import { onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { clickableCursor } from "../../internal/style/clickable";
 import { useChart } from "./context";

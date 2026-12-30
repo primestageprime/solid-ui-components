@@ -1,7 +1,8 @@
 // Fixed-Option Variants — six curried variants that bake one option which a
 // consumer passed at every call. Each section shows the variant beside the
 // component it curries, so the one difference is visible.
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SmallButton } from "../../src/components/Button";
 import { Icon, SmallIcon } from "../../src/components/Icon";
 import {

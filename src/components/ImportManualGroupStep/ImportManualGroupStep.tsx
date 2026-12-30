@@ -15,7 +15,8 @@
 // ScoreBadge, SmallButton, SmallGhostButton, MutedEmptyState, ContentSurface,
 // Layout variants and Text variants.
 // ============================================
-import { type Component, createMemo, createSignal, For, Show } from "solid-js";
+import { type Component, createMemo, For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { find, map, some } from "../../fn";
 import { type Bucket, CompactBucketQueue } from "../BucketQueue";
 import { SmallButton, SmallGhostButton } from "../Button";

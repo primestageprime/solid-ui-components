@@ -1,4 +1,5 @@
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { BottomSheet } from "../../src/components/BottomSheet";
 import { TextBody, MutedBody } from "../../src/components/Text";
 import { FillColumnFlush, NarrowStack } from "../../src/components/Layout";

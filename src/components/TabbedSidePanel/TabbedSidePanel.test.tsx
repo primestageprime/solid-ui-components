@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { render, fireEvent } from "@solidjs/testing-library";
 import {
   TabbedSidePanel,

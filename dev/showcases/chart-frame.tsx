@@ -2,7 +2,8 @@
 // title bottom-to-top on the left, fullscreen + the Y-axis strategy split
 // button top right, and an opt-in collapse chevron at the end. The frame owns no axis state; this page owns the mode
 // and prints what each press asked for.
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   type CashflowCell,
   FixedAxisFramedCashflowScrubChart,

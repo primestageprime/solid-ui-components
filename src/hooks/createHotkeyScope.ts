@@ -16,7 +16,7 @@
 //     scopes: () => (anyModalOpen() ? ["modal"] : ["global", "list", "detail"]),
 //   });
 // ============================================
-import { onCleanup } from "solid-js";
+import { onCleanup } from "../internal/solid-compat";
 import {
   DEFAULT_CHORD_WINDOW_MS,
   IDLE_CHORD,

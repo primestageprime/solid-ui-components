@@ -6,7 +6,8 @@
  * form-field composition: the Checkbox on the left, a clickable label + optional
  * hint text stacked on the right.
  */
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { Checkbox, CheckboxField } from "../../src/components/Checkbox";
 import { NarrowStack } from "../../src/components/Layout";
 

@@ -42,7 +42,8 @@
 // -hour dials moving because somebody dragged an hours-per-week one.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { For, type Component, Show, createSignal } from "solid-js";
+import { For, type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import {
   GlyphSlotGhostButton,

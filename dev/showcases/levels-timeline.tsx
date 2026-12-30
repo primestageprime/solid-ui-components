@@ -26,7 +26,8 @@
  * line up vertically down the stack, which is what makes "what happened in
  * year three" readable across all three tracks at once.
  */
-import { For, createSignal, type Component } from "solid-js";
+import { For, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   LevelsRailChart,
   createLevelsTimeline,

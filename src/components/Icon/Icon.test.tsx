@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { render } from "@solidjs/testing-library";
 import { describe, it, expect } from "vitest";
 import { Icon, ICON_GROUPS, ICON_PATHS } from "./Icon";

@@ -2,7 +2,8 @@
 // it. Below 600px the gauge goes under the charts, the page scrolls, and the tab
 // bar stays at the bottom of the screen. `npm run visual-qa` opens this page at
 // a phone's width and measures it (scripts/visual-qa-phone.mjs).
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   AppMain,
   FillPaneRailGrid,

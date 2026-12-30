@@ -14,7 +14,7 @@
 // observer, which drops it from that union. The assertions below are unchanged
 // in intent — only the way the observed set is collected.
 import { describe, it, expect, afterEach, beforeEach } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { cleanup, render } from "@solidjs/testing-library";
 import { BucketQueue, type Bucket } from "./BucketQueue";
 import type { Item } from "./testHelpers";

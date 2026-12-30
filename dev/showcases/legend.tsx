@@ -1,4 +1,5 @@
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { Legend, type LegendItem } from "../../src/components/Legend";
 import { ClusterRow, NarrowStack, TightStack } from "../../src/components/Layout";
 import { TextSublabel, MutedBody } from "../../src/components/Text";

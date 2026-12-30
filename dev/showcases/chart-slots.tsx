@@ -5,7 +5,8 @@
 // scales, and an alarm band is a range projected onto someone else's x-axis.
 // So the demo is a chart, and the slots are switched on over it — which is
 // exactly the call-site shape a client should copy.
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   Chart,
   Grid,

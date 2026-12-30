@@ -1,7 +1,7 @@
 // StackedChartFrame `split`: two cards, the layout's gap between them, no rule; each
 // card in its own border colour. Without `lower`, `split` changes nothing.
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { StackedChartFrame } from "./index";
 

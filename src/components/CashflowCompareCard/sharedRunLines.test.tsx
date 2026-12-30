@@ -1,5 +1,5 @@
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { expect, it } from "vitest";
 import { dailyCells } from "../DateAxis";
 import { CashflowCompareCard, type ComparedLines } from "./index";

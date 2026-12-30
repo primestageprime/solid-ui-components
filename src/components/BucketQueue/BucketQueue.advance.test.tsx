@@ -4,7 +4,7 @@
 // this file covers the wiring — that the component notices, and reports it
 // through the same `onSelect` a click uses.
 import { describe, it, expect, afterEach } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { BucketQueue } from "./BucketQueue";
 import { BUCKETS, type Item, rowFor } from "./testHelpers";

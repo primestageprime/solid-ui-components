@@ -27,7 +27,8 @@
 // onAction. See docs/superpowers/plans/2026-07-24-sui-notification-center.md
 // ============================================
 import { trackedEffect, attrValue } from "../../internal/solid-compat";
-import { For, type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { For, type Component, Show, createMemo } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { type JSX, Portal } from "@solidjs/web";
 import { Icon } from "../Icon/Icon";
 import { BarCountBadge } from "../Badge/CountBadge";

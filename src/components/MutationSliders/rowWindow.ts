@@ -1,7 +1,8 @@
 // The row's window: its measured width, the item runs, which dials fit, and
 // paging by one dial (or one item run) at a time. Reads only `shown` — what
 // the row draws — never the raw entities.
-import { createMemo, createSignal, onCleanup } from "solid-js";
+import { createMemo } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { filter, map, some } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { clamp } from "../../internal/math/clamp";

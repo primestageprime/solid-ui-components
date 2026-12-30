@@ -6,7 +6,8 @@
 // every pick to the Monday of its week before adding an event there — the chart
 // reports the RAW date and never snaps, because it does not know whose
 // calendar it is on. Hover to read the week; click to add a numbered rule.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   createStackedTimelineChart,
   MonthlyMoneyChart,

@@ -51,7 +51,8 @@
 // Layout components. Same disposition as Slider itself.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import "./Slider.css";
 import { noAutofillAttrs } from "../Inputs/noAutofill";
 

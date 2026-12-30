@@ -8,6 +8,7 @@
 // states, per-state color, and radio-group keyboard semantics.
 // ============================================
 import { effectOn, attrValue, splitProps, mergeProps, classText } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, For, Show, createRenderEffect } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
@@ -232,10 +233,10 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
 
   return (
     <div
-      ref={(el) => {
+      ref={ownedRef((el) => {
         group = el;
         if (typeof local.ref === "function") local.ref(el);
-      }}
+      })}
       class={containerClasses()}
       role="radiogroup"
       aria-disabled={attrValue(local.disabled ? "true" : undefined)}

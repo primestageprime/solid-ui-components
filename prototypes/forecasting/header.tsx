@@ -3,7 +3,8 @@
 // passes its own address and the letters it gives the holes; it never fills
 // them itself. One file per app, so the header is the same on every page.
 import { trackedEffect } from "../../src/internal/solid-compat";
-import { type Component, onCleanup } from "solid-js";
+import type { Component } from "solid-js";
+import { onCleanup } from "../../src/internal/solid-compat";
 import { AlsoHere, AppTopBar, NavTabs, Picker, TextLabel, TopBarActions } from "../../src/index";
 import { BpHole } from "../page-kit/blueprint";
 import { createHeld } from "../page-kit/held";

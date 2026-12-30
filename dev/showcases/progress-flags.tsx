@@ -17,7 +17,8 @@
 // over and under (all three verdicts), and procrastinate (idle after the
 // claim).
 import { attrValue } from "../../src/internal/solid-compat";
-import { For, type Component, Show, createSignal } from "solid-js";
+import { For, type Component, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { Icon, type IconName } from "../../src/components/Icon";
 import { NarrowStack, SpacedStack, TightStack, ViewportColumn } from "../../src/components/Layout";
 import {

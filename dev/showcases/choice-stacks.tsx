@@ -3,7 +3,8 @@
 // puts its options first, and that order holds until another plan or another
 // sort is picked.
 import { attrValue } from "../../src/internal/solid-compat";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { type AssemblyRow, AssemblyTree } from "../../src/components/AssemblyTree";
 import { type ChoiceStackGroup, type StackCardSize, ChoiceStacks, type StackedChoice } from "../../src/components/ChoiceStacks";
 import { MutedBody, SectionTitle } from "../../src/components/Text";

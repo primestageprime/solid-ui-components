@@ -61,7 +61,8 @@
 // without this component knowing the row.
 // ============================================
 import { trackedEffect, attrValue } from "../../internal/solid-compat";
-import { type Component, Show, children, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, Show, children } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
 import {
   GlyphSlotGhostButton,
@@ -262,7 +263,7 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
             ? RuledDialStack
             : DialStack
       }
-      ref={(el: HTMLElement) => (column = el)}
+      ref={ownedRef((el: HTMLElement) => (column = el))}
       data-pass-through={attrValue(props.onToggle ? "" : undefined)}
       data-reveal-host=""
       data-change-mark={attrValue(changeMarkOf(props.mark))}

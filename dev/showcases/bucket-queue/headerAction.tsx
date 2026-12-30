@@ -6,7 +6,7 @@
 // to the count, and because it is a DOM sibling of the collapse-toggle
 // button (not nested inside it), clicking it dismisses the pile without
 // toggling the disclosure — even though Discard is collapsible here too.
-import { createSignal } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { BucketQueue, type Bucket } from "../../../src/components/BucketQueue";
 import { GlyphSlotGhostButton } from "../../../src/components/Button/variants";
 import { EllipsizedTitle, FadedNowrapSublabel } from "../../../src/components/Text";

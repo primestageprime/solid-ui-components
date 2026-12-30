@@ -6,7 +6,8 @@
 // direction/distance still fall out of bucket order, so Inbox → Shipped is one
 // four-hop transfer with no special casing.
 import type { JSX } from "@solidjs/web";
-import { createSignal, Show } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
+import { Show } from "solid-js";
 import {
   BucketQueue,
   type Bucket,

@@ -22,7 +22,8 @@
 // A success shows nothing here: the caller says it in a notification.
 // ============================================
 import { effectOn, attrValue } from "../../internal/solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import { BusyWord } from "../../internal/BusyWord";
 import { restFocus } from "../../internal/dom/restFocus";
 import { SubmitForm } from "../../internal/SubmitForm";
@@ -143,9 +144,9 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
   return (
     <SubmitForm onSubmit={save}>
       <TightStack
-        ref={(el: HTMLElement) => {
+        ref={ownedRef((el: HTMLElement) => {
           row = el;
-        }}
+        })}
       >
         <SettingRow label={props.label} hint={props.statement}>
           <CurrencyInputByScale

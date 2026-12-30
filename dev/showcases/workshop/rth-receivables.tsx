@@ -5,7 +5,8 @@
 // minus expected, the schedule track of expected slots on the zero line, and a
 // dot per actual payment. The model is rth-receivables.model.ts; the data is
 // rth-receivables.fixtures.ts.
-import { type Component, createMemo, createSignal } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import {
   Chart,
   ClusterRow,

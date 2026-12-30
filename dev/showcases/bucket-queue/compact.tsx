@@ -1,7 +1,7 @@
 // CompactBucketQueue (2026-10-15): the dense density for a narrow side pane.
 // The same buckets at 340px in the comfortable density and at 200px compact,
 // so the two sizes compare side by side. Invented names only.
-import { createSignal } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { BucketQueue, CompactBucketQueue, type Bucket } from "../../../src/components/BucketQueue";
 import { CompactLabel, EllipsizedTitle, TextSublabel } from "../../../src/components/Text";
 import { EllipsisText } from "../../../src/components/DataDisplay";

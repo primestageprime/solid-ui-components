@@ -29,16 +29,9 @@
 // uses scrollWhenSmall={false} so a sliding card isn't clipped.
 // ============================================
 import { trackedEffect, attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
-import {
-  For,
-  Show,
-  createMemo,
-  createSignal,
-  onCleanup,
-  type Component,
-  createStore,
-  reconcile,
-} from "solid-js";
+import { ownedRef } from "../../internal/solid-compat";
+import { For, Show, createMemo, type Component, createStore, reconcile } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { CenteredStack, NarrowStack, StretchRow } from "../Layout/variants";
 import "./ExtractionBoard.css";
@@ -325,7 +318,7 @@ export const ExtractionBoard: Component<ExtractionBoardProps> = (rawProps) => {
   const rootClass = () => (local.class ? `sui-xb ${local.class}` : "sui-xb");
 
   return (
-    <NarrowStack class={rootClass()} ref={flip.setRoot} {...others}>
+    <NarrowStack class={rootClass()} ref={ownedRef(flip.setRoot)} {...others}>
       {/* Column headers — equal-width columns that fill the row. */}
       <StretchRow class="sui-xb__row">
         <CellBox>

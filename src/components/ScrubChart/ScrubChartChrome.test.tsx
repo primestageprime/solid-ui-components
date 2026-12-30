@@ -2,7 +2,7 @@
 // exactly as before; "frame" draws none of them, and the chart still follows
 // the controlled props a ChartFrame + createYAxisStrategy set.
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { type Cell, dailyCells } from "../DateAxis";
 import { ScrubChart, createScrubChart } from "./ScrubChart";

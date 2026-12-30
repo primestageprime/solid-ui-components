@@ -11,7 +11,8 @@
  * (which forbids cross-Primitive *component* imports, not data/types).
  */
 import { trackedEffect, effectOn, mergeProps, onMount } from "../../internal/solid-compat";
-import { createMemo, createSignal, For, onCleanup, createStore, reconcile } from "solid-js";
+import { createMemo, For, createStore, reconcile } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import type { DAGEdge, DAGNode } from "../DagChart/types";
 import { createPanZoom } from "../DagChart/pan-zoom";

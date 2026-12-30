@@ -1,4 +1,5 @@
-import { type Component, createSignal, onCleanup, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 import { onMount } from "../../src/internal/solid-compat";
 import { SlotFillBar } from "../../src/components/SlotFillBar";
 import {

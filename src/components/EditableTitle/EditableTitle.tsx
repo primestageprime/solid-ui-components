@@ -20,7 +20,8 @@
 // data-only exemption as SortableList.
 // ============================================
 import { effectOn, attrValue, onMount } from "../../internal/solid-compat";
-import { type Component, Show, children, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show, children } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./EditableTitle.css";
 import { noAutofillTextAttrs } from "../Inputs/noAutofill";
@@ -160,11 +161,11 @@ export const EditableTitle: Component<EditableTitleProps> = (props) => {
               class="sui-editable-title__input"
               value={props.title}
               size={1}
-              ref={(el) =>
+              ref={ownedRef((el) =>
                 queueMicrotask(() => {
                   el.focus();
                   el.select();
-                })
+                }))
               }
               onInput={(e) => {
                 setDraft(e.currentTarget.value);

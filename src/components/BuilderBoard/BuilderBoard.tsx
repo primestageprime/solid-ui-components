@@ -76,7 +76,8 @@
 // `geometry.ts` and the track is `FillPaneRailGrid`'s.
 // ============================================
 import { attrValue, mergeProps, onMount, splitProps } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
@@ -223,7 +224,7 @@ export const BuilderBoard: Component<BuilderBoardProps> = (rawProps) => {
     </FillCardSurface>
   );
   const cardD = (): JSX.Element => (
-    <FillCardSurface data-builder-board-panel="d" ref={d.ref}>
+    <FillCardSurface data-builder-board-panel="d" ref={ownedRef(d.ref)}>
       {d.content()}
     </FillCardSurface>
   );
@@ -231,7 +232,7 @@ export const BuilderBoard: Component<BuilderBoardProps> = (rawProps) => {
     <ViewportColumn
       data-builder-board=""
       data-layout={attrValue(stacked() ? "stacked" : undefined)}
-      ref={measureBoard}
+      ref={ownedRef(measureBoard)}
     >
       <Show
         when={!stacked()}

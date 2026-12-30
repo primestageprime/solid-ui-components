@@ -7,7 +7,8 @@
 // Animated digit-by-digit value transition.
 // ============================================
 import { trackedEffect, splitProps } from "../../internal/solid-compat";
-import { type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { map, filter } from "../../fn";
 import "./DigitRoller.css";
 

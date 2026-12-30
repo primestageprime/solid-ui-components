@@ -12,7 +12,7 @@
 // A clock + scheduler are INJECTABLE for deterministic tests, but this is an
 // internal seam only — never exposed in any public component API.
 // ============================================
-import { createSignal, onCleanup } from "solid-js";
+import { createSignal, onCleanup } from "../solid-compat";
 import {
   createProgressEngine,
   type BatchInput,

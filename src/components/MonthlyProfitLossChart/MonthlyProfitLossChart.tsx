@@ -26,7 +26,8 @@
 // ============================================
 import { find, map, pluck } from "../../fn";
 import { trackedEffect, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
-import { type Component, createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { type Component, createMemo, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import type { PlotLock } from "../Chart/plotLock";
 import { type KeepClearRect, KeepClearPopover } from "../KeepClearPopover";

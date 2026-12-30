@@ -3,7 +3,7 @@
 // count-weighted mean; the count expands the card; resets act on the whole
 // set or on one member; every dial shares one height and one scale.
 import { cleanup, fireEvent, render, screen, within } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { type FakeSizer, installFakeSizer } from "../../test-utils";
 import { WeightedGroupCard, type WeightedGroupCardProps } from "./WeightedGroupCard";

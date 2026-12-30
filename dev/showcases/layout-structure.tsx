@@ -3,7 +3,8 @@
 // content. Drag the frame's bottom-right corner (or pick a width) to watch
 // RegionGrid switch arrangement by its own width.
 import { attrValue } from "../../src/internal/solid-compat";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { GaugePanel } from "../../src/components/GaugeTilesPanel";
 import { AppTopBar, PageShell, ScrollingPageShell } from "../../src/components/PageShell";

@@ -17,7 +17,8 @@
 // AFTER "DONE" the button stays busy until the caller closes the dialog or the
 // page loads again, so one thing is never sent twice.
 import { attrValue } from "./solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "./solid-compat";
 import type { JSX } from "@solidjs/web";
 import { SmallGhostButton } from "../components/Button";
 import { Button } from "../components/Button/Button";

@@ -12,7 +12,8 @@
 // submit button), and back to the opener on close (see hooks/initialFocus).
 // ============================================
 import { trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, createUniqueId, onCleanup, untrack } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show, createUniqueId, untrack } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
 import type { ColorVariant, CornerStyle } from "../../types";
 import { focusOnOpen } from "../../hooks/initialFocus";
@@ -131,9 +132,9 @@ export const Modal: Component<ModalProps> = (props) => {
         {/* biome-ignore lint/a11y/useKeyWithClickEvents: overlay backdrop click-to-dismiss; Escape key handles keyboard dismissal (see createEffect above) */}
         <div
           class="sui-modal-overlay"
-          ref={(el) => {
+          ref={ownedRef((el) => {
             overlay = el;
-          }}
+          })}
           onClick={handleOverlayClick}
         >
           <div
@@ -142,7 +143,7 @@ export const Modal: Component<ModalProps> = (props) => {
             aria-modal="true"
             aria-owns={attrValue(notice()?.id)}
             aria-labelledby={attrValue(props.title && !props.header ? titleId : undefined)}
-            ref={focusOnOpen}
+            ref={ownedRef(focusOnOpen)}
           >
             <Show
               when={props.header || props.title || props.showClose !== false}

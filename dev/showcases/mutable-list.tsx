@@ -1,4 +1,5 @@
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { MutableList } from "../../src/components/MutableList";
 import { NarrowStack, WrappedClusterRow } from "../../src/components/Layout";
 import { TextSublabel } from "../../src/components/Text";

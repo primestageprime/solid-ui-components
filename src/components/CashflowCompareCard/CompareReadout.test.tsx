@@ -1,5 +1,5 @@
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { CashflowScrubChart } from "../CashflowScrubChart";
 import { dailyCells } from "../DateAxis";

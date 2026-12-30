@@ -12,7 +12,8 @@
 // It is fixed to the screen, so a scroll calls `onClose`. It takes no pointer.
 // ============================================
 import { trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, createSignal, onCleanup } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { type KeepClearRect, type Placed, placePopover } from "./placement";
 import "./KeepClearPopover.css";

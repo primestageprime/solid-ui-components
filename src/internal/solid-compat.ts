@@ -14,11 +14,13 @@
 // ============================================
 import {
   createEffect,
-  createRoot,
+  createSignal as solidCreateSignal,
   createTrackedEffect,
   flush,
   getOwner,
+  isDisposed,
   omit,
+  onCleanup as solidOnCleanup,
   onSettled,
   runWithOwner,
   untrack,
@@ -127,13 +129,101 @@ export function splitProps<
   return [...keys.map((group) => pick(props, group)), rest] as unknown as SplitProps<T, K>;
 }
 
-/** Runs once after the first render; `onCleanup` inside it still works. */
-export function onMount(fn: () => void): void {
+// ── Cleanup and writes ──────────────────────────────────────────────────────
+// 1.x let any code call `onCleanup` and write signals. Solid 2 forbids cleanup
+// in effect and ref callbacks, and forbids writes wherever there is an owner.
+// So callbacks run with NO owner (writes work, ours and a consumer's) and
+// `onCleanup` below collects into the frame they run in.
+
+type Frame = { owner: unknown; cleanups: (() => void)[] };
+let frame: Frame | undefined;
+
+/** 1.x `onCleanup`, also inside `onMount`, the effects here and `ownedRef`. */
+export function onCleanup<T extends () => unknown>(fn: T): T {
+  // Code under a new owner (a component rendered from a callback) is Solid's.
+  if (frame && getOwner() === frame.owner) frame.cleanups.push(fn);
+  else solidOnCleanup(fn);
+  return fn;
+}
+
+/** Run `fn`, then hand back one disposer for the cleanups it registered. */
+function framed(fn: () => unknown): () => void {
+  const outer = frame;
+  const cleanups: (() => void)[] = [];
+  frame = { owner: getOwner(), cleanups };
+  try {
+    const returned = fn();
+    if (typeof returned === "function") cleanups.push(returned as () => void);
+  } finally {
+    frame = outer;
+  }
+  return () => {
+    for (const cleanup of cleanups.splice(0)) cleanup();
+  };
+}
+
+/** Solid 2 cannot create anything inside a ref or effect callback. */
+function later(create: () => void): void {
   const owner = getOwner();
-  onSettled(() => {
-    runWithOwner(owner, () => untrack(fn));
+  queueMicrotask(() => {
+    if (!owner) create();
+    else if (!isDisposed(owner)) runWithOwner(owner, create);
   });
 }
+
+/** Runs once after the first render, also when called from a `ref`. */
+export function onMount(fn: () => void): void {
+  if (!frame) {
+    onSettled(() => framed(() => untrack(fn)));
+    return;
+  }
+  // Solid 2 cannot create anything inside a ref or effect callback.
+  let dispose: (() => void) | undefined;
+  let gone = false;
+  frame.cleanups.push(() => {
+    gone = true;
+    dispose?.();
+  });
+  queueMicrotask(() => {
+    if (!gone) dispose = framed(() => untrack(fn));
+  });
+}
+
+/**
+ * A `ref` callback whose `onCleanup` still ends with the component. Solid 2
+ * evaluates a `ref` expression where nothing can be registered, so the
+ * component's cleanup is hung a microtask later.
+ */
+export function ownedRef<E>(fn: (element: E) => void): (element: E) => void;
+export function ownedRef<E>(
+  fn: ((element: E) => void) | undefined,
+): ((element: E) => void) | undefined;
+export function ownedRef<E>(
+  fn: ((element: E) => void) | undefined,
+): ((element: E) => void) | undefined {
+  const owner = getOwner();
+  const disposers: (() => void)[] = [];
+  const disposeAll = () => {
+    for (const dispose of disposers.splice(0)) dispose();
+  };
+  if (owner) {
+    queueMicrotask(() => {
+      if (isDisposed(owner)) disposeAll();
+      else runWithOwner(owner, () => solidOnCleanup(disposeAll));
+    });
+  }
+  if (typeof fn !== "function") return fn;
+  return (element) => {
+    disposers.push(framed(() => fn(element)));
+  };
+}
+
+/** 1.x `createSignal`: writable anywhere, and a function is a value. */
+export const createSignal = ((value?: unknown, options?: object) =>
+  solidCreateSignal(
+    (typeof value === "function" ? () => value : value) as never,
+    { ownedWrite: true, ...options },
+  )) as unknown as typeof solidCreateSignal;
 
 type Source = () => unknown;
 type Read<S> = S extends readonly Source[]
@@ -151,6 +241,7 @@ export function effectOn<S extends Source | readonly Source[]>(
   fn: (input: Read<S>, prevInput: Read<S> | undefined) => void,
   options?: { defer?: boolean },
 ): void {
+  if (frame) return later(() => effectOn(deps, fn, options));
   let previous: Read<S> | undefined;
   createEffect(
     () =>
@@ -160,10 +251,7 @@ export function effectOn<S extends Source | readonly Source[]>(
     (input) => {
       const before = previous;
       previous = input as Read<S>;
-      return createRoot((dispose) => {
-        fn(input as Read<S>, before);
-        return dispose;
-      });
+      return framed(() => fn(input as Read<S>, before));
     },
     options,
   );
@@ -176,18 +264,20 @@ export function batch<T>(fn: () => T): T {
 
 /**
  * 1.x `createEffect(fn)`: one function that both reads and acts, given its own
- * previous result. To clean up, return the cleanup (`onCleanup` throws inside).
+ * previous result.
  *
  * Stands on Solid 2's migration primitive. New code uses
  * `createEffect(compute, effect)`.
  */
 export function trackedEffect<T>(fn: (previous: T) => T, initial?: T): void {
+  if (frame) return later(() => trackedEffect(fn, initial));
   let previous = initial as T;
-  createTrackedEffect(() => {
-    const result = fn(previous);
-    previous = result;
-    return typeof result === "function" ? (result as () => void) : undefined;
-  });
+  createTrackedEffect(() =>
+    framed(() => {
+      previous = fn(previous);
+      return previous;
+    }),
+  );
 }
 
 type AttrValue<T> = T extends boolean ? "true" | "false" : T;

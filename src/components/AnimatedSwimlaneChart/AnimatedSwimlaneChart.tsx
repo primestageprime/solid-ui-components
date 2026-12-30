@@ -4,7 +4,8 @@
 // Tags: shows:flow, shows:graph, shows:card, does:animate, does:click, does:pan, does:zoom, data:steps, data:graph, role:panel
 // src/components/AnimatedSwimlaneChart/AnimatedSwimlaneChart.tsx
 import { trackedEffect, onMount, mergeProps } from "../../internal/solid-compat";
-import { For, createMemo, createSignal, onCleanup, type Component } from "solid-js";
+import { For, createMemo, type Component } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import type {
   StatusFlowNode,

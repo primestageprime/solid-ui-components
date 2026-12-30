@@ -6,7 +6,8 @@
 // Two cards: one closed, as a role first appears, and one open, so the
 // alignment the sketch asks for (every track on the same pixel rows, on the
 // same scale) is on screen without a click.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   CompactCurrencyWeightedGroupCard,
   type WeightedGroup,

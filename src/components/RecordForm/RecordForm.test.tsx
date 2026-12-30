@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, expect, it, vi } from "vitest";
 import { CodeNote, FormSection, RecordForm, ResultLine } from "./index";
 

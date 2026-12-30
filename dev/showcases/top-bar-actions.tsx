@@ -1,7 +1,8 @@
 // TopBarActions — the actions at the end of an app's top bar. Each case is a
 // 56px bar. The dashed outline is the component itself.
 import { attrValue } from "../../src/internal/solid-compat";
-import { type Component, createSignal, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import {
   TopBarActions,

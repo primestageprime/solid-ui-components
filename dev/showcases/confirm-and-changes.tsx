@@ -1,7 +1,8 @@
 // The confirm dialogs and the Changes header, in the words of the app that
 // uses them (Thorcasting). Every answer writes the line at the top, so a reader
 // can see which button ran, and that a second press ran nothing.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   SmallConfirmationModal,
   SmallDangerConfirmationModal,

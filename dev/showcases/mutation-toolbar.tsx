@@ -16,7 +16,8 @@
 //     Scenario Board bench was the original of this case; the variant is kept
 //     because the no-Save path is a published capability, not a bench's quirk.
 //   • The empty state: no changes yet, so a sentence stands in the chips' slot.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   MutationToolbar,
   createMutationToolbar,

@@ -2,7 +2,8 @@
 // as a live, scaled-down thumbnail; clicking one opens it in the main stage.
 // Reached via hash route #/layouts (and #/layouts/{id}).
 import { attrValue, onMount } from "../src/internal/solid-compat";
-import { type Component, For, createSignal, onCleanup } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal, onCleanup } from "../src/internal/solid-compat";
 import { Dynamic } from "@solidjs/web";
 import { layouts } from "./layouts/registry";
 import "./layouts-gallery.css";

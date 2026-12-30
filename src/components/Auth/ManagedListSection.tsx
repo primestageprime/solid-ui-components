@@ -14,7 +14,8 @@
 // caller, threaded into linkAnotherMethod so the secondary's data is merged
 // BEFORE the Auth0 link (the ordering is load-bearing; see the core package).
 // ============================================
-import { For, Show, createSignal } from "solid-js";
+import { For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { onMount } from "../../internal/solid-compat";
 import { SettingsSection } from "../SettingsSection";
 import { NarrowStack, ClusterRow } from "../Layout/variants";

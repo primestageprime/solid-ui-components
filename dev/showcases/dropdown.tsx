@@ -1,5 +1,6 @@
 import { attrValue } from "../../src/internal/solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   Dropdown,
   EllipsizedSubtleDropdown,

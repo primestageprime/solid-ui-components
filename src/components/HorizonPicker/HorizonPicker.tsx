@@ -5,7 +5,8 @@
 // Moved here from thorcasting-ui's page sub-header (Adlai, 2026-12-21).
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { type Component, createMemo, onCleanup } from "solid-js";
+import { type Component, createMemo } from "solid-js";
+import { onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { map } from "../../fn";
 import { ClusterRow } from "../Layout";

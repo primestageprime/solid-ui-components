@@ -13,7 +13,8 @@
 // may have to tell an l from a 1.
 // ============================================
 import { effectOn, attrValue } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import { SmallOutlinedButton } from "../Button";
 import { CodeLineInput } from "../Inputs/lineInputs";
 import { ClusterRow, GrowColumn, TightStack } from "../Layout";
@@ -83,9 +84,9 @@ export const CopyField: Component<CopyFieldProps> = (props) => {
       <TightStack>
         <ClusterRow data-touch-room="">
           <CodeLineInput
-            ref={(el: HTMLInputElement) => {
+            ref={ownedRef((el: HTMLInputElement) => {
               input = el;
-            }}
+            })}
             aria-label={attrValue(props.label)}
             readonly
             spellcheck={attrValue(false)}

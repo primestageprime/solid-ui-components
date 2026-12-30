@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { typeText } from "../../test-utils";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { CurrencyInput, currencyWidthRem } from "./CurrencyInput";
 // Import the stylesheet as raw text so we can assert the tabular-nums rule
 // (jsdom does not apply CSS files to layout).

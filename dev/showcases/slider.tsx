@@ -1,4 +1,5 @@
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { Slider, SliderField, createSlider } from "../../src/components/Slider";
 import { ThemedNumberInput } from "../../src/components/ThemedNumberInput";
 import { Row } from "../../src/components/Layout/Row";

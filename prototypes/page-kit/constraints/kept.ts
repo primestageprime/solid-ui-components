@@ -4,7 +4,8 @@
 // moments the store isn't there. From the Compose run (2026-12-23). The
 // artifact must declare the db capability with the rule
 // { path: "answers", read: "view", write: "admin" } first.
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 
 interface Snapshot { readonly exists: boolean; readonly metadata: { readonly fromCache: boolean }; data(): { readonly value: string } | undefined }
 interface Doc { set(data: { readonly value: string }): Promise<unknown>; onSnapshot(next: (s: Snapshot) => void, failed?: (e: unknown) => void): () => void }

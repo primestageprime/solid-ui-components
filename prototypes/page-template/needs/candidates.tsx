@@ -1,6 +1,7 @@
 // STARTER: the SUI parts that might meet each need, live on sample data. Each
 // says which needs it meets, what it does that no need asks for, what it lacks.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { ListItem, Picker, ScrollList, SearchInput } from "../../../src/index";
 import type { Candidate } from "../../page-kit/constraints/needs";
 import type { view } from "./constraints";

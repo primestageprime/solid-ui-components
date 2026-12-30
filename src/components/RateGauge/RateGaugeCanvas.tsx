@@ -33,7 +33,8 @@
 // reach the seam.
 // ============================================
 import { attrValue, onMount } from "../../internal/solid-compat";
-import { For, createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { For, createMemo, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import {
   type Band,

@@ -19,7 +19,8 @@
 // Enter/Space pick — moving focus never picks, because a pick usually saves.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { gridMove, numberGridCells } from "./numberGrid";
 import "./NumberPickGrid.css";
 

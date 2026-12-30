@@ -18,7 +18,7 @@
 // symmetric cell padding. The header checkbox centers via the standard
 // .sui-field-th-center wrapper.
 import type { JSX } from "@solidjs/web";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../../internal/solid-compat";
 import type { FieldGeo, FieldCol } from "./shared";
 import { Checkbox } from "../../Checkbox";
 import { CenteredColumn } from "../../Layout";

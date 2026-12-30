@@ -18,7 +18,8 @@
 // here: the caller says it in a notification.
 // ============================================
 import { effectOn, batch } from "../../internal/solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import { AnsweredRow } from "../../internal/AnsweredRow";
 import { claimEscape } from "../../internal/claimEscape";
 import { fieldsIn } from "../../internal/dom/nameField";
@@ -150,9 +151,9 @@ export const NumberSettingRow: Component<NumberSettingRowProps> = (props) => {
         label={props.label}
         hint={props.hint}
         problem={submission.reason() ?? (tried() ? problem() : undefined)}
-        ref={(el) => {
+        ref={ownedRef((el) => {
           row = el;
-        }}
+        })}
         onEnter={() => setInside(true)}
         onLeave={() => {
           setInside(false);

@@ -36,7 +36,8 @@
 //   <YAxisLockDialog open={axis.dialogOpen()} lock={axis.lock()}
 //                    onLock={axis.setLock} onClose={axis.closeDialog} />
 // ============================================
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 import {
   type ChartYAxisMode,
   type ChartYAxisModeInfo,

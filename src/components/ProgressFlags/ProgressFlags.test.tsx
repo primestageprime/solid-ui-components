@@ -5,7 +5,7 @@
 // checks that the paint follows the model and the callbacks carry step numbers.
 // ============================================
 import { render, fireEvent } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { length } from "../../fn";
 import { SCENARIOS, TOPIC_18 } from "./fixtures";

@@ -1,4 +1,5 @@
-import { createSignal, type Accessor, type Setter } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
+import type { Accessor, Setter } from "solid-js";
 import type { SelectionStore } from "./types";
 
 /**

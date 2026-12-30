@@ -2,7 +2,8 @@
 // midpoint is measured from a hidden twin of the path (getPointAtLength), so any routing style works;
 // a vertical edge takes its label to the right, any other above. Re-measured whenever `d` changes.
 import { trackedEffect } from "../../internal/solid-compat";
-import { createSignal, For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
+import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { EdgeView } from "./geometry";
 

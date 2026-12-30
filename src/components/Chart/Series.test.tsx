@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@solidjs/testing-library";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { Chart } from "./Chart";
 import { AreaSeries, BarSeries, PointSeries } from "./Series";
 import { useChart } from "./context";

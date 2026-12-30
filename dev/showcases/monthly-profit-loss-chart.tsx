@@ -2,7 +2,8 @@
 // and month. The showcase plays the page: it holds the pins, the drag, the
 // spotlight and the held y-domain. Click to add a pin, drag it, or focus it and
 // press the arrow keys.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { CategoryMark } from "../../src/components/CategoryMark";
 import { createPlotLock } from "../../src/components/Chart";
 import { FillChartFrame } from "../../src/components/ChartFrame";

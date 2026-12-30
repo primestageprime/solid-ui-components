@@ -49,15 +49,8 @@
 // MarkedSlider glides its drawing to the new domain.
 // ============================================
 import { trackedEffect, attrValue, onMount } from "../../internal/solid-compat";
-import {
-  For,
-  type Accessor,
-  createMemo,
-  createSignal,
-  type Component,
-  onCleanup,
-  untrack,
-} from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { For, type Accessor, createMemo, type Component, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { DialCardSlotBox, DialCardStripRow, FillScrollXBox } from "../Layout";
 import { type ButtonDataProps, SideCountButton } from "../Button";
@@ -339,7 +332,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	});
 
 	return (
-		<FillScrollXBox ref={(el: HTMLElement) => (box = el)}>
+		<FillScrollXBox ref={ownedRef((el: HTMLElement) => (box = el))}>
 			<DialCardStripRow>
 				<DialScale
 					fill

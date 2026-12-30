@@ -1,3 +1,4 @@
+import { ownedRef } from "../../internal/solid-compat";
 // ============================================
 // MutationDial `nameEditor` and the dial-name inputs (Peter, 2026-12-02): a
 // rename takes the name's place in the name row, at the name's size, and the
@@ -94,9 +95,9 @@ describe("DialNameInput", () => {
 			<DialNameInput
 				aria-label="Rename"
 				value="x"
-				ref={(el: HTMLInputElement) => {
+				ref={ownedRef((el: HTMLInputElement) => {
 					got = el;
-				}}
+				})}
 			/>
 		));
 		expect(got?.tagName).toBe("INPUT");

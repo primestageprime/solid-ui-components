@@ -5,7 +5,8 @@
 // This file is the one place that says which dialog that is and where in it the
 // notification stands. `Modal` offers itself as the host; `NotificationCenter`
 // draws the notification there.
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "./solid-compat";
 import { filter, find } from "../fn";
 
 /** What the dialog must know about the notification in it. */

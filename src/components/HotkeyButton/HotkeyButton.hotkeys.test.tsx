@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Modal } from "../Modal/Modal";
 import { HotkeyButton, DISABLED_REASON_MS, HOTKEY_FLASH_MS } from "./HotkeyButton";
@@ -182,7 +182,7 @@ describe("HotkeyButton hotkeys (#53325)", () => {
 
 	it("forwards a caller's ref", () => {
 		let got: HTMLButtonElement | undefined;
-		render(() => <HotkeyButton ref={(el: HTMLButtonElement) => (got = el)}>X</HotkeyButton>);
+		render(() => <HotkeyButton ref={ownedRef((el: HTMLButtonElement) => (got = el))}>X</HotkeyButton>);
 		expect(got).toBe(button());
 	});
 });

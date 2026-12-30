@@ -41,7 +41,8 @@
 //       item.disabled/reason → Dropdown's own refused row with its reason.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, createSignal, onCleanup, Show } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { find, map } from "../../fn";
 import { ScenarioGlyph, TagPill } from "../Badge";

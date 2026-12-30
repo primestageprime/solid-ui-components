@@ -7,7 +7,8 @@
 // from historical max durations stored in localStorage.
 // ============================================
 import { trackedEffect, splitProps, classText } from "../../internal/solid-compat";
-import { type Component, createSignal, onCleanup } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { TightStack, BaselineSpreadRow } from "../Layout/variants";
 import "./AsyncProgress.css";

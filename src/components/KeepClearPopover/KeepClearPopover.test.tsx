@@ -1,5 +1,5 @@
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createKeepClearPopover, KeepClearPopover } from "./KeepClearPopover";
 import type { KeepClearRect } from "./placement";

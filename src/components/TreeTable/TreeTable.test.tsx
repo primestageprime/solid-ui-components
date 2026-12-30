@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { render, fireEvent } from "@solidjs/testing-library";
 import type { TableColumn } from "../Table/types";
 import { createDragTransfer } from "../../hooks/createDragTransfer";

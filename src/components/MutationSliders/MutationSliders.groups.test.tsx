@@ -2,7 +2,7 @@
 // 2026-10-21): "Roofer × 3" collapsed to one dial, a SHIFT on it, a chevron
 // that shows each member (groups.ts, groupDial.tsx).
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import {
   afterAll,
   afterEach,

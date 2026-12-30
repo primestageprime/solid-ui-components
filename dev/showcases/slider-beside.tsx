@@ -1,5 +1,6 @@
 // SliderBeside — a percent cutoff beside the content that it changes.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { CardSurface } from "../../src/components/Surface";
 import { PercentSliderBeside } from "../../src/components/SliderBeside";
 import { MutedBody, SectionTitle } from "../../src/components/Text";

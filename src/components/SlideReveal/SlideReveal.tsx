@@ -37,7 +37,8 @@
 // settled only after its wait AND its slide.
 // ============================================
 import { effectOn, attrValue } from "../../internal/solid-compat";
-import { type Component, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, length, map } from "../../fn";
 import "./SlideReveal.css";
@@ -145,7 +146,7 @@ export const SlideReveal: Component<SlideRevealProps> = (props) => {
     ].join(" ");
   return (
     <span
-      ref={(el) => (root = el)}
+      ref={ownedRef((el) => (root = el))}
       class={classes()}
       data-slide-order={attrValue(props.order)}
       style={

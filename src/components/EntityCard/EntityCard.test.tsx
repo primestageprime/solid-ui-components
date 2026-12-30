@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect, vi } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { render, fireEvent, waitFor } from "@solidjs/testing-library";
 import { createDragTransfer } from "../../hooks/createDragTransfer";
 import { EntityCard } from "./index";

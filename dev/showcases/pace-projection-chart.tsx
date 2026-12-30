@@ -1,7 +1,8 @@
 // PaceProjectionChart — several people racing to one total, each with a
 // dashed projection to their finish and an initials disc where it lands. The
 // showcase owns the domain arithmetic (pace → finish day) and the dates.
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import {
   PaceProjectionChart,
   type PaceSeries,

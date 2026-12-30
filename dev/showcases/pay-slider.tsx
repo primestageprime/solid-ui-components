@@ -1,6 +1,7 @@
 // PaySlider — the gapped track of one pay: at rest, raised, cut, and a group's
 // read-only bar.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { createPaySlider } from "../../src/components/PaySlider";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 

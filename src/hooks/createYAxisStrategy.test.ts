@@ -2,7 +2,8 @@
 // The y-axis strategy, read headless: every scripted run prints as a table
 // (the observation), and the reactive wrapper is driven over the REAL
 // `createAxisWaterMarks`.
-import { createRoot, createSignal } from "solid-js";
+import { createRoot } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { map } from "../fn";
 import { type FitDomain, createAxisWaterMarks } from "./createAxisWaterMarks";

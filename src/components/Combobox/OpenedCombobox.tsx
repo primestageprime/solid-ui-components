@@ -7,6 +7,7 @@
 // soon as it is there, so the person can type at once. Draw it only while it is
 // open. For a field that is always on the page use Combobox.
 // ============================================
+import { ownedRef } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import { onMount } from "../../internal/solid-compat";
 import { createBox } from "../Layout";
@@ -23,7 +24,7 @@ export const OpenedCombobox: Component<OpenedComboboxProps> = (props) => {
   let box: HTMLDivElement | undefined;
   onMount(() => queueMicrotask(() => box?.querySelector("input")?.focus()));
   return (
-    <Room ref={(el: HTMLDivElement) => (box = el)}>
+    <Room ref={ownedRef((el: HTMLDivElement) => (box = el))}>
       <Combobox
         options={props.options}
         value={props.value}

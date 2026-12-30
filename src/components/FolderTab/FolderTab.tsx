@@ -22,7 +22,8 @@
 // transition, no hover preview. Hover brightens the text only.
 // ============================================
 import { trackedEffect, attrValue, mergeProps, onMount, splitProps } from "../../internal/solid-compat";
-import { type Component, onCleanup } from "solid-js";
+import { ownedRef, onCleanup } from "../../internal/solid-compat";
+import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { join } from "../../fn";
 import "./FolderTab.css";
@@ -87,10 +88,10 @@ const FolderTabBase: Component<FolderTabProps> = (props) => {
 		]);
 	return (
 		<button
-			ref={(el) => {
+			ref={ownedRef((el) => {
 				tab = el;
 				if (typeof local.ref === "function") local.ref(el);
-			}}
+			})}
 			type="button"
 			role="tab"
 			aria-selected={attrValue(local.active ? "true" : "false")}

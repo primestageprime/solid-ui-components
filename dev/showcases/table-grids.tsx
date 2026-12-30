@@ -4,7 +4,8 @@
 // narrowing anything, or a heat scale, until the data is big and uneven enough
 // to need them. So everything here reads the same 400-berth booking set, and
 // each component shows the shape of it that component exists for.
-import { type Component, createSignal, For } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { BaseTable } from "../../src/components/Table/BaseTable";
 import { TableQuickFilter } from "../../src/components/Table/TableQuickFilter";
 import { PivotGrid } from "../../src/components/PivotGrid/PivotGrid";

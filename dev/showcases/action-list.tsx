@@ -1,4 +1,5 @@
-import { Component, createMemo, createSignal, Show } from "solid-js";
+import { Component, createMemo, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SectionTitle, MutedBody, TextSublabel } from "../../src/components/Text";
 import {
   WrappedClusterRow,

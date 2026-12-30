@@ -8,7 +8,8 @@
 //
 // The one interactive example is the EndLabels width scrubber: shrink the box
 // and watch the trail label drop out before it would collide with the lead.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   BoxRing,
   EndLabels,

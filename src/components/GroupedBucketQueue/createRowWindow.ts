@@ -4,7 +4,8 @@
 // The visible part is the window cut down by every box that clips the queue,
 // and one captured `scroll` listener hears all of them.
 import { trackedEffect } from "../../internal/solid-compat";
-import { type Accessor, createMemo, createSignal, onCleanup, untrack } from "solid-js";
+import { type Accessor, createMemo, untrack } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { isServer } from "@solidjs/web";
 import { filter, find, flatMap, map, sum } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";

@@ -9,7 +9,8 @@
 // change, and once web fonts are ready. The caller calls `decide` when its
 // own options change.
 // ============================================
-import { type Accessor, createSignal, onCleanup } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal, onCleanup } from "../solid-compat";
 import { onMount } from "../solid-compat";
 import { isServer } from "@solidjs/web";
 import { map } from "../../fn";

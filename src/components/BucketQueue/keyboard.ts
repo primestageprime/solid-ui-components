@@ -11,7 +11,8 @@
  * emission, the injected `onActivate`, and the tab-stop precedence — the port
  * checks `focusedKey` before `selectedKey`, where the original checked
  * `selectedKey` first. */
-import { createMemo, createSignal } from "solid-js";
+import { createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { find } from "../../fn";
 import { clamp } from "../../internal/math/clamp";
 

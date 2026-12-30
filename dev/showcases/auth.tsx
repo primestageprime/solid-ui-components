@@ -3,7 +3,8 @@
 // src/components/Auth/types.ts). This showcase drives them with an in-file
 // fake; no network, no real Auth0 calls. Feedback mirrors the on-page
 // "Last action" idiom used elsewhere (census-view.tsx) rather than alert().
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ManagedListSection,
   DismissibleNoticeBanner,

@@ -8,7 +8,8 @@
 // Pure Solid signals + requestAnimationFrame + CSS — no D3.
 // ============================================
 import { trackedEffect } from "../../src/internal/solid-compat";
-import { type Component, createMemo, createSignal, For, Show, onCleanup } from "solid-js";
+import { type Component, createMemo, For, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 
 type Stage = {
   id: string;

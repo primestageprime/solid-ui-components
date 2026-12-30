@@ -16,7 +16,8 @@
  * now)` = Σ(endᵢ−startᵢ) + (now−start) — so an STDB-backed card stays current
  * just by re-reading the clock; it freezes when the task ends.
  */
-import { createSignal, onCleanup, For, type Component } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
+import { For, type Component } from "solid-js";
 import {
   WorkProgressCard,
   actualFromSegments,

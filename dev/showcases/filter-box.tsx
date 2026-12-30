@@ -1,6 +1,7 @@
 // FilterBox showcase — beside the two controls it has to line up with, in a
 // narrow place, and with more tags than it has room for.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { FilterBox } from "../../src/components/FilterBox";
 import { Picker } from "../../src/components/Picker";
 import { SearchInput } from "../../src/components/SearchInput";

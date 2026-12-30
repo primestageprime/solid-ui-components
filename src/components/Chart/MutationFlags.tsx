@@ -10,7 +10,8 @@
 // a flag's id mid-drag keeps the drag). Styles live in Chart.css.
 //
 // Internal: composed by StackedTimelineChart, not exported from the barrel.
-import { For, type Component, createMemo, createSignal, onCleanup } from "solid-js";
+import { For, type Component, createMemo } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { attrValue, onMount } from "../../internal/solid-compat";
 import { rectCorner } from "../../internal/style/corner";
 import { filter, findIndex, join, map } from "../../fn";

@@ -4,7 +4,8 @@
 // out, never kept; only what was last sent is. The artifact must declare the
 // `comments` capability beside `db`; the first send asks the person to let the
 // page comment for them.
-import { type Component, Show, createResource, createSignal } from "solid-js";
+import { type Component, Show, createResource } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { PrimaryButton } from "../../../src/index";
 import { createKept } from "./kept";
 

@@ -30,7 +30,8 @@
 //
 // Keyboard: the grip is a `slider`; ArrowUp/ArrowDown report `value ± step`
 // through `onDragEnd`, the same exit a drag takes.
-import { For, createSignal } from "solid-js";
+import { For } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { useChart } from "./context";

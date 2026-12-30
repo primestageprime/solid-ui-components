@@ -1,7 +1,8 @@
 // AssetCard — one asset on the CapEx builder: title, in-use switch, the
 // quantity dial (left arrow: the month before; thumb: from the month on) and
 // the total. More opens AssetDetails, the full editor.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { AssetCard, AssetDetails, type AssetTerm } from "../../src/components/AssetCard";
 import { ShrinkCardRow } from "../../src/components/Layout";
 import { SectionTitle, MutedBody } from "../../src/components/Text";

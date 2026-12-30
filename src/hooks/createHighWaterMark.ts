@@ -1,4 +1,5 @@
-import { type Accessor, createMemo, createSignal } from "solid-js";
+import { type Accessor, createMemo } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 import { createApproachTween } from "../internal/animation/approachTween";
 import {
   DEFAULT_Y_FIT_TRANSITION_MS,

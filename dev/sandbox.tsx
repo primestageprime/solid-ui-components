@@ -4,7 +4,8 @@
 // `dev/sandbox-steps/index.ts`. This file deliberately holds zero
 // step-specific data so steps can be added/removed in isolation.
 // ============================================
-import { type Component, createSignal, For, onCleanup, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal, onCleanup } from "../src/internal/solid-compat";
 import { onMount } from "../src/internal/solid-compat";
 import { getPersistedTheme, loadTheme } from "./load-theme";
 import { MockBaseline, SEED_STEPS, type SandboxStep } from "./sandbox-steps";

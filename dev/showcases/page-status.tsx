@@ -1,6 +1,7 @@
 // PageStatus, ConnectionBar and NameDialog in the words of the app that uses
 // them (Thorcasting). The errors and the names are made up.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SmallOutlinedButton } from "../../src/components/Button";
 import { ConnectionBar, type ConnectionNotice } from "../../src/components/ConnectionBar";
 import { ClusterRow, FixedHeightBox, SettingsPageStack } from "../../src/components/Layout";

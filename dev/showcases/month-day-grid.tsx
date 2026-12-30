@@ -2,7 +2,8 @@
 // plays a club scheduling its next meetings: as HOST you open days (accent
 // wash); as MEMBER you tick the open days you can make, and each open day
 // shows how many members picked it. Three months stack, as the app does.
-import { createSignal, For, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import { For, type Component } from "solid-js";
 import {
   MondayMonthDayGrid,
   MonthDayGrid,

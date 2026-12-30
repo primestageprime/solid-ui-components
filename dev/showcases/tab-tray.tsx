@@ -1,7 +1,8 @@
 // TabTray — a tab bar over a tinted tray. The active tab is a folder tab in
 // its own colour that opens into the tray. Shown with the six builders and a
 // Compare lead tab, as the Thorcasting builder sub-header uses it.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
 	TabTray,
 	TabTrayBar,

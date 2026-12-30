@@ -62,7 +62,8 @@
 // ships the FACTORY and no curried variant of its own.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { For, type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { For, type Component, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -444,7 +445,7 @@ export const PairedMutationSliders: Component<PairedMutationSlidersProps> = (
 
   return (
     <FillStretchRow
-      ref={measure}
+      ref={ownedRef(measure)}
       // A group rather than a bare div, so the window is ANNOUNCED. Without it
       // a screen-reader user paging the row hears the names change and nothing
       // telling them where in the set they now are.

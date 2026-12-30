@@ -1,7 +1,8 @@
 // SectionTable — a table bound to its own section header as one unit, plus the
 // header on its own and the sortable field-table variant.
 // (Promoted out of the retired jtf-tables workshop bench, 2026-07-27.)
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SectionTable } from "../../src/components/Table/SectionTable";
 import { TableSectionHeader } from "../../src/components/Table/TableSectionHeader";
 import { SortableFieldTable } from "../../src/components/Table/fields/FieldTable";

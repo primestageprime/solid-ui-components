@@ -1,4 +1,5 @@
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { GhostRow, IndentedGhostRow } from "../../src/components/GhostRow";
 import { NoWrapSublabel, TextLabel, TextSublabel } from "../../src/components/Text";
 import { InlineMetaIcon } from "../../src/components/Icon";

@@ -22,7 +22,8 @@
  * `RoleDetailsDialog`, `Badge`. Nothing saves.
  */
 import { attrValue } from "../../src/internal/solid-compat";
-import { For, type Accessor, type Component, createMemo, createSignal, Show } from "solid-js";
+import { For, type Accessor, type Component, createMemo, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import {
 	CardSelectButton,

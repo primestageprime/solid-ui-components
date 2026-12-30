@@ -18,7 +18,8 @@
 // ./layout or ./measurement equivalent. `naturalHeights`/`allocateHeights`
 // stay BucketQueue-only.
 import { trackedEffect, attrValue } from "../../internal/solid-compat";
-import { For, Show, createMemo, createSignal, createUniqueId, untrack } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { For, Show, createMemo, createUniqueId, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { every, filter, find, flatMap, map, pipe } from "../../fn";
 import { CountChip } from "../Badge/CountChip";
@@ -258,9 +259,9 @@ export function GroupedBucketQueue<T>(
   return (
     <div
       class={`grouped-bucket-queue${props.class ? ` ${props.class}` : ""}`}
-      ref={(el) => {
+      ref={ownedRef((el) => {
         rootRef = el;
-      }}
+      })}
       onFocusIn={(e) =>
         setFocusWithin(
           e.target.closest<HTMLElement>("[data-gbq-key]")?.dataset.gbqKey,

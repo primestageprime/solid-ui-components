@@ -15,7 +15,8 @@
  * removing, restoring, adding and pinning all do something.
  */
 import { ScrollFillColumn } from "../../src/components/Layout";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { map } from "../../src/fn";
 import { GhostButton } from "../../src/components/Button";
 import {

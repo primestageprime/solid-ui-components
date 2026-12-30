@@ -14,7 +14,7 @@
 // a `selected` change included. That is how the slot has always worked, and
 // the first test states it so nobody mistakes a redraw for a remount.
 import { describe, expect, it } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { render } from "@solidjs/testing-library";
 import { StillCashflowScrubChart, type CashflowCell } from "./CashflowScrubChart";
 import { dailyCells } from "../DateAxis";

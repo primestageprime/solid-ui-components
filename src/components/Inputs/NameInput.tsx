@@ -27,7 +27,8 @@
 // nameInputs.tsx.
 // ============================================
 import { attrValue, splitProps, onMount } from "../../internal/solid-compat";
-import { type Component, createSignal, createUniqueId } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { GrowColumn } from "../Layout/variants";
 import "./ThemedInputs.css";
@@ -111,7 +112,7 @@ export const NameInput: Component<NameInputProps> = (props) => {
       )}
       <input
         {...others}
-        ref={bind}
+        ref={ownedRef(bind)}
         id={inputId()}
         class={classes()}
         name={fieldName}

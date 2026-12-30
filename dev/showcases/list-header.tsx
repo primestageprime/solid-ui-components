@@ -1,5 +1,6 @@
 // ListHeader showcase — the label line of a list, above cards and in a table.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { EntityCard } from "../../src/components/EntityCard";
 import { NarrowStack } from "../../src/components/Layout";
 import { ListHeader } from "../../src/components/ListHeader";

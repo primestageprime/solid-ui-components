@@ -13,7 +13,8 @@
 // to the ends, Enter/Space select.
 // ============================================
 import { attrValue, mergeProps, onMount } from "../../internal/solid-compat";
-import { type Component, createMemo, createSignal, For, onCleanup, Show } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, createMemo, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, find, findIndex, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -239,7 +240,7 @@ export const TrayBar: Component<TrayBarProps> = (props) => {
 	};
 	const mainTabs = (): JSX.Element => (
 		<Show when={props.overflow} fallback={<For each={props.tabs}>{renderTab}</For>}>
-			<TabsRegion ref={measureRegion} data-tab-tray-region="">
+			<TabsRegion ref={ownedRef(measureRegion)} data-tab-tray-region="">
 				<For each={visible()}>{renderTab}</For>
 				<Show when={moreItems()}>
 					{(items) => (
@@ -264,7 +265,7 @@ export const TrayBar: Component<TrayBarProps> = (props) => {
 			<MeasureRow aria-hidden="true" inert data-tab-tray-measure="">
 				<For each={props.tabs}>
 					{(tab, i) => (
-						<MeasureCell ref={(el: HTMLElement) => (cells[i()] = el)}>
+						<MeasureCell ref={ownedRef((el: HTMLElement) => (cells[i()] = el))}>
 							<FolderTab
 								label={tab.label}
 								color={tab.color}

@@ -30,6 +30,7 @@
 // quieter. Reset shrinks to an icon for the same reason — one destructive
 // word per row was already one too many.
 import { effectOn, attrValue, mergeProps } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
@@ -203,18 +204,18 @@ const ChangeChips: Component<ChangeChipsProps> = (props) => {
       when={fold.form() === "menu"}
       fallback={
         <TightNoShrinkClusterRow
-          ref={(el: HTMLDivElement) => {
+          ref={ownedRef((el: HTMLDivElement) => {
             box = el;
-          }}
+          })}
         >
           {bar()}
         </TightNoShrinkClusterRow>
       }
     >
       <ClusterRow
-        ref={(el: HTMLDivElement) => {
+        ref={ownedRef((el: HTMLDivElement) => {
           box = el;
-        }}
+        })}
       >
         <Picker
           label={props.label}
@@ -227,9 +228,9 @@ const ChangeChips: Component<ChangeChipsProps> = (props) => {
           rowAction={props.onRemove ? RemoveChange : undefined}
         />
         <UnseenSizerBox
-          ref={(el: HTMLDivElement) => {
+          ref={ownedRef((el: HTMLDivElement) => {
             sizer = el;
-          }}
+          })}
           aria-hidden="true"
         >
           {bar()}

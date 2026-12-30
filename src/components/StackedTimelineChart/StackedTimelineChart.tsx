@@ -27,7 +27,8 @@
 // THE PICK IS NOT SNAPPED. The chart does not know whose calendar it is on, so
 // `onPick` reports the raw date and the caller snaps (to an ISO week, a month,
 // whatever its grid is) — the same contract `Chart.onPick` states.
-import { For, type Component, createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { For, type Component, createMemo, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { mergeProps, onMount } from "../../internal/solid-compat";
 import { find, map } from "../../fn";

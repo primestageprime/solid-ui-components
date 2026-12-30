@@ -10,7 +10,8 @@
 //
 // The card is a list member, never a standalone tile, so it is shown in the
 // scrolling sidebar list it was cut for, over one run of scenario executions.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { EntityCard } from "../../src/components/EntityCard";
 import {
   CompliantBadge,

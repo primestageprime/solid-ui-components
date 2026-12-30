@@ -8,7 +8,8 @@
 // Supports optional column groups (colspan headers).
 // ============================================
 import { attrValue, splitProps, mergeProps, classText } from "../../internal/solid-compat";
-import { children, For, Show, createSignal, createMemo } from "solid-js";
+import { children, For, Show, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { clickableCursor } from "../../internal/style/clickable";
 import {

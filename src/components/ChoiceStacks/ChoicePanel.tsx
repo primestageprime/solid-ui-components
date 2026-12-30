@@ -9,6 +9,7 @@
 // export it.
 // ============================================
 import { effectOn } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
@@ -73,9 +74,9 @@ export const ChoicePanel = <SortId extends string>(
   return (
     <StacksFrame onKeyDown={(e) => props.onKeyDown?.(e)}>
       <StacksTop
-        ref={(el) => {
+        ref={ownedRef((el) => {
           top = el;
-        }}
+        })}
       >
         <StacksBar>
           <SpreadRow>
@@ -87,7 +88,7 @@ export const ChoicePanel = <SortId extends string>(
             </StacksWords>
           </SpreadRow>
         </StacksBar>
-        <ClusterRow ref={(el: HTMLElement) => props.toolsRef?.(el)}>
+        <ClusterRow ref={ownedRef((el: HTMLElement) => props.toolsRef?.(el))}>
           <GrowBox>
             <FilterBox {...props.filter} />
           </GrowBox>

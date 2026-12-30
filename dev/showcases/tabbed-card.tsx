@@ -1,6 +1,7 @@
 // TabbedCard — a tab strip, a rule from border to border, and the open tab.
 // The step note under the rule is StepNote.
-import { type Component, createSignal, Match, Switch } from "solid-js";
+import { type Component, Match, Switch } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SecondaryButton } from "../../src/components/Button";
 import { FillColumn, SpreadRow } from "../../src/components/Layout";
 import { TabbedCard } from "../../src/components/TabbedCard";

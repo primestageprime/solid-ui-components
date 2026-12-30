@@ -7,7 +7,8 @@
 // with its own English words, so the default is visible rather than
 // described. The example data is shared with the
 // `workshop:cash-hindcast-chart` bench in `./actual-forecast-data`.
-import { createMemo, createSignal, type Component } from "solid-js";
+import { createMemo, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ActualForecastChart,
   createActualForecastChart,

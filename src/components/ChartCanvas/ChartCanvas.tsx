@@ -1,3 +1,4 @@
+import { ownedRef } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { splitProps, mergeProps } from "../../internal/solid-compat";
@@ -47,7 +48,7 @@ export const ChartCanvas: Component<ChartCanvasProps> = (props) => {
 
   return (
     <div class={classes()} style={{ height: height() }} {...others}>
-      <canvas class="sui-chart-canvas__canvas" ref={local.ref} />
+      <canvas class="sui-chart-canvas__canvas" ref={ownedRef(local.ref)} />
       {local.children}
     </div>
   );

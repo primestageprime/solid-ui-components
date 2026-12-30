@@ -5,7 +5,8 @@
 // `cumulativePeriods` adapter channelGeometry.test.ts prints, so the printed
 // table IS the picture here), the money formatter, the legend text and the
 // selection. Click a period to select it.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
 	ChannelChart,
 	ChannelDivergenceChart,

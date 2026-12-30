@@ -9,7 +9,8 @@
 // HTML drag. The row stays where it is and a copy follows the pointer, so the
 // row's slider is never re-parented (see RowFrame).
 // ============================================
-import { createSignal, createUniqueId, onCleanup } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
+import { createUniqueId } from "solid-js";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
 import {
   type DropState,

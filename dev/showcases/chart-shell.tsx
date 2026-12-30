@@ -2,7 +2,8 @@
 // alive across every page: props toggled on a live instance, the three-mode
 // y-axis switch, fixed-mode out-of-range markers, the inline range editor,
 // the fullscreen box, and the builder board that sits below a shell chart.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   StillCashflowScrubChart,
   type CashflowCell,

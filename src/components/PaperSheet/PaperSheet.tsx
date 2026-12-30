@@ -8,7 +8,8 @@ import type { BoxDataProps } from "../Layout/Box";
 // nothing else: ink on white, all its pages. PaperBar holds what belongs to the
 // screen only, such as buttons. PaperWhole holds what no page break may cut.
 // ============================================
-import { type Component, onCleanup } from "solid-js";
+import { ownedRef, onCleanup } from "../../internal/solid-compat";
+import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { onMount } from "../../internal/solid-compat";
 import { createBox } from "../Layout";
@@ -40,9 +41,9 @@ export const PaperSheet: Component<PaperProps> = (props) => {
   });
   return (
     <Sheet
-      ref={(el: HTMLElement) => {
+      ref={ownedRef((el: HTMLElement) => {
         sheet = el;
-      }}
+      })}
     >
       {props.children}
     </Sheet>

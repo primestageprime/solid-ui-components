@@ -46,14 +46,8 @@
 //
 // The geometry is `slotStackGeometry.ts`; `slotStackRows` prints it.
 // ============================================
-import {
-  type Component,
-  Show,
-  createMemo,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-} from "solid-js";
+import { type Component, Show, createMemo, createUniqueId } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { mergeProps, onMount } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";

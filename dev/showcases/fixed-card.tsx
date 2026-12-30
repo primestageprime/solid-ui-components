@@ -3,7 +3,8 @@
 // Three cards side by side show the three outcomes of `moreOf`: a short
 // summary (no button), a long summary (button opens it in full) and a card
 // with a `detail` slot (button always shows and opens the detail).
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { FixedCard, ShrinkFixedCard } from "../../src/components/FixedCard";
 import {
   FixedHeightBox,

@@ -3,7 +3,8 @@
 // Axes (XAxis / YAxis) — Structural (Depth 1). SVG chart slot; composes no library components.
 // Tags: shows:axis, does:view, data:series, role:slot
 import { trackedEffect } from "../../internal/solid-compat";
-import { type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { useChart } from "./context";
 import type { Scale } from "./scales";
 import { map } from "../../fn";

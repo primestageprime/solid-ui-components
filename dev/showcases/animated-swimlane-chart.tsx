@@ -6,7 +6,8 @@
  * LaneLayoutConfig, LaneTimingConfig, SwimlaneAnimatedLaneSpec, or any
  * internal type. The library's defaults cover everything.
  */
-import { createSignal, onCleanup, type Component } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { createAnimatedSwimlaneChart } from "../../src/components/AnimatedSwimlaneChart";
 import { advanceChildren, isAllDone } from "./workshop-layout";
 import type { StatusFlowNode } from "../../src/components/StatusFlowChart";

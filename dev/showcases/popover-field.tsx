@@ -1,5 +1,6 @@
 // PopoverField / DayOfMonthField: a compact field that opens a picker under it.
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { DayOfMonthField, PopoverField } from "../../src/components/PopoverField";
 import type { DayOfMonth } from "../../src/components/PopoverField";
 import { SmallGhostButton } from "../../src/components/Button";

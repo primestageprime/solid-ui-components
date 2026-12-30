@@ -1,5 +1,6 @@
 import { createDragTransfer } from "../../src/hooks";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   IntCell,
   MoneyCell,

@@ -10,7 +10,8 @@
 // the underlying value, only its display.
 // ============================================
 import { trackedEffect, onMount, splitProps } from "../../internal/solid-compat";
-import { type Component, createMemo, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import { formatMoneyLadder } from "../../internal/format/money";
@@ -85,9 +86,9 @@ export const ResponsiveMoney: Component<ResponsiveMoneyProps> = (props) => {
         {display()}
       </Text>
       <Text
-        ref={(el) => {
+        ref={ownedRef((el) => {
           measureRef = el;
-        }}
+        })}
         as="span"
         variant={local.variant ?? "value"}
         class="sui-responsive-money__measure"

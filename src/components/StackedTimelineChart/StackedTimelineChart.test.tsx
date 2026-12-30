@@ -4,7 +4,7 @@
 // asserted against the DOM here. The stack's own geometry is
 // `StackedAreaSeries`'s, and its tests own it.
 import { fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
 	type FakeSizer,

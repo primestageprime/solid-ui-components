@@ -21,7 +21,8 @@
 // role="slider" or aria-valuenow.
 // ============================================
 import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
-import { For, type Component, createMemo, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { For, type Component, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { linearScale } from "../Chart/scales";
 import { clamp } from "../../internal/math/clamp";
@@ -276,9 +277,9 @@ export const BandRail: Component<BandRailProps> = (rawProps) => {
     // tick labels are real text nodes that would otherwise compete with
     // aria-valuetext for the same announcement.
     <div
-      ref={(el) => {
+      ref={ownedRef((el) => {
         hostEl = el;
-      }}
+      })}
       class={classes()}
       role="slider"
       tabindex={local.disabled ? -1 : 0}
@@ -296,9 +297,9 @@ export const BandRail: Component<BandRailProps> = (rawProps) => {
     >
       <svg
         {...rest}
-        ref={(el) => {
+        ref={ownedRef((el) => {
           svgEl = el;
-        }}
+        })}
         class="sui-band-rail__canvas"
         viewBox={`0 0 ${VIEW_WIDTH} ${extents().height}`}
         aria-hidden="true"

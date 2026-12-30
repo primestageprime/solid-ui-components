@@ -6,7 +6,7 @@
 // in the dev showcase (see docs/adr/0004-one-queue-component-and-the-motion-seam.md).
 import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import { render, cleanup } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { BucketQueue } from "./BucketQueue";
 import { BUCKETS, type Item } from "./testHelpers";
 

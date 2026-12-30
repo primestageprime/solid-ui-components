@@ -3,7 +3,8 @@
 // Tags: shows:text, data:list, role:inline
 // Who is in a role, under its name: as many names as fit, then "+2".
 // ============================================
-import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import { onMount } from "../../internal/solid-compat";
 import { join } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -37,7 +38,7 @@ const Line: Component<{ people: readonly string[]; heads: number }> = (p) => {
     void document.fonts?.ready.then(read);
   });
   return (
-    <PeopleSlot ref={(el: HTMLElement) => (slot = el)}>
+    <PeopleSlot ref={ownedRef((el: HTMLElement) => (slot = el))}>
       <RowPersonLabel title={join(", ", p.people)}>{peopleLine(p.people, p.heads, room().width, room().measure)}</RowPersonLabel>
     </PeopleSlot>
   );

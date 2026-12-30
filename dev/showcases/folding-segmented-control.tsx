@@ -1,7 +1,8 @@
 // FoldingSegmentedControl — the builder picker of a page sub-header. Narrow
 // the window: the bar folds to a drop-down when the row runs out of room, and
 // the "for" text and the scenario button stay right beside it.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { FoldingSegmentedControl } from "../../src/components/FoldingSegmentedControl";
 import { SubHeader } from "../../src/components/SubHeader";
 import { SmallButton } from "../../src/components/Button";

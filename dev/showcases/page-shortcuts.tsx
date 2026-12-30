@@ -1,6 +1,7 @@
 // PageShortcuts — single-key shortcuts for a page, listed in ShortcutHelp.
 // Press [ or ] to move the count, n to add one; ? opens the list.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { PageShortcuts } from "../../src/components/PageShortcuts";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 

@@ -1,4 +1,5 @@
-import { type Component, createSignal, onCleanup } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 import {
   TrendSparkline,
   trendOf,

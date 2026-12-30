@@ -28,7 +28,8 @@
 // ============================================
 
 import { effectOn, trackedEffect, attrValue, mergeProps } from "../../internal/solid-compat";
-import { createUniqueId, type Component, For, Show, createMemo, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { createUniqueId, type Component, For, Show, createMemo } from "solid-js";
 import {
   ScrubChart,
   ScrubChartBand,
@@ -667,9 +668,9 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     return (
       <svg
         // The colour effect queries the drawn series lines from this root.
-        ref={(el) => {
+        ref={ownedRef((el) => {
           chartSvgEl = el;
-        }}
+        })}
         class="sui-cashflow-scrub-chart__chart"
         role="img"
         aria-label="Cashflow chart"
@@ -881,9 +882,9 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
     return (
       <svg
         // The colour effect queries the drawn marker lines from this root.
-        ref={(el) => {
+        ref={ownedRef((el) => {
           markersSvgEl = el;
-        }}
+        })}
         class="sui-cashflow-scrub-chart__chart sui-cashflow-scrub-chart__markers"
         role="img"
         aria-label="Cashflow chart markers"

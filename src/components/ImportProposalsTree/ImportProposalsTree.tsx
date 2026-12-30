@@ -14,7 +14,8 @@
 // TagPill, SmallCheckbox, SmallGhostButton, PaymentsPopover, ClusterRow,
 // ContentStack and Text variants.
 // ============================================
-import { type Component, createMemo, createSignal, Show } from "solid-js";
+import { type Component, createMemo, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { every, filter, flatMap, map } from "../../fn";
 import { SmStatusBadge, TagPill } from "../Badge";
 import { SmallGhostButton } from "../Button";

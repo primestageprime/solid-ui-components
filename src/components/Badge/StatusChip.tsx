@@ -26,7 +26,8 @@
 // presentational to freeze. Same data-only exemption as SortableList.
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
-import { type Component, For, Show, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, For, Show } from "solid-js";
 import { pluck } from "../../fn";
 import "./StatusChip.css";
 import { noAutofillTextAttrs } from "../Inputs/noAutofill";
@@ -80,7 +81,7 @@ export const StatusChip: Component<StatusChipProps> = (props) => {
             {...noAutofillTextAttrs()}
             class="sui-status-chip__input"
             value={props.status}
-            ref={(el) => queueMicrotask(() => { el.focus(); el.select(); })}
+            ref={ownedRef((el) => queueMicrotask(() => { el.focus(); el.select(); }))}
             onBlur={(e) => {
               if (!cancelled) commit(e.currentTarget.value);
               cancelled = false;

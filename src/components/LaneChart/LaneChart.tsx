@@ -24,7 +24,8 @@
 // (Depth 1), HatchPattern (Depth 1) and LaneMarks (Depth 1).
 // ============================================
 import { effectOn, onMount } from "../../internal/solid-compat";
-import { type Component, createMemo, createSignal, createUniqueId, onCleanup } from "solid-js";
+import { type Component, createMemo, createUniqueId } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Chart } from "../Chart";

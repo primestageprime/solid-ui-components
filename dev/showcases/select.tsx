@@ -1,4 +1,5 @@
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { Select, type SelectOption } from "../../src/components/Select";
 import { Stack } from "../../src/components/Layout/Stack";
 import { NarrowStack } from "../../src/components/Layout";

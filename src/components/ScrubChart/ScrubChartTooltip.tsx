@@ -31,7 +31,7 @@
 // `CashflowScrubChart`'s hover card already carries that class.
 // ============================================
 import type { JSX } from "@solidjs/web";
-import { createSignal, onCleanup } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { onMount } from "../../internal/solid-compat";
 import type { Cell } from "../DateAxis";
 import { observeSize } from "../../internal/dom/observeSize";

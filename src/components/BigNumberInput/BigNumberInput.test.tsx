@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { BigNumberInput, createBigNumberInput } from "./BigNumberInput";
 // Import the component stylesheet as raw text so we can assert the fixed
 // width / tabular-nums rules (jsdom does not apply CSS files to layout).

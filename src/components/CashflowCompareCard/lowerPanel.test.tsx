@@ -1,6 +1,6 @@
 // The panel under the chart: as tall as its content, or sharing the card's height.
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it } from "vitest";
 import { dailyCells } from "../DateAxis";
 import {

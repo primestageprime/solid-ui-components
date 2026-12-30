@@ -13,7 +13,7 @@
 //     toggle, its emptyLabel showing — because there is nothing to expand into;
 //   * once you open the pile it STAYS open, including after "Empty N discards"
 //     drains it and new discards refill it. If you opened it, you wanted it open.
-import { createSignal } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import { BucketQueue, type Bucket } from "../../../src/components/BucketQueue";
 import { SmallPrimaryButton, SmallGhostButton } from "../../../src/components/Button/variants";
 import { EllipsizedTitle, FadedNowrapSublabel } from "../../../src/components/Text";

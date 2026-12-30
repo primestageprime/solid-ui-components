@@ -16,7 +16,9 @@
 // A yes/no setting is a `CheckboxField`, which has its own label and hint.
 // ============================================
 import { trackedEffect, attrValue, onMount } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, createUniqueId, onCleanup } from "solid-js";
+import { ownedRef } from "../../internal/solid-compat";
+import { type Component, Show, createUniqueId } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { type NamedField, nameField } from "../../internal/dom/nameField";
 import "../../internal/style/settingTouch.css";
@@ -82,7 +84,7 @@ export const SettingRow: Component<SettingRowProps> = (props) => {
             {props.label}
           </SettingLabelText>
         </SettingLabelBox>
-        <SettingControlRow ref={setSlot}>{props.children}</SettingControlRow>
+        <SettingControlRow ref={ownedRef(setSlot)}>{props.children}</SettingControlRow>
       </SettingWrapRow>
       <Show when={props.hint}>
         <TextSublabel id={hintId}>{props.hint}</TextSublabel>

@@ -49,15 +49,8 @@
 // `Level.label`, `formatValue` and whatever it puts around the chart.
 // ============================================
 import { trackedEffect, effectOn, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
-import {
-  For,
-  Show,
-  type Component,
-  createMemo,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-} from "solid-js";
+import { For, Show, type Component, createMemo, createUniqueId } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { rectCorner } from "../../internal/style/corner";
 import {
   DAY_MS,

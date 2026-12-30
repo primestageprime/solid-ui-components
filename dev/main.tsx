@@ -1,6 +1,7 @@
 /* @refresh reload */
 import { render, Dynamic } from "@solidjs/web";
-import { createSignal, createMemo, For, Show, type Component, onCleanup } from "solid-js";
+import { createSignal, onCleanup } from "../src/internal/solid-compat";
+import { createMemo, For, Show, type Component } from "solid-js";
 import { onMount } from "../src/internal/solid-compat";
 import "../src/styles/global.css";
 import "./main.css";

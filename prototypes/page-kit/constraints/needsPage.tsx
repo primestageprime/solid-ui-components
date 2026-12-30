@@ -3,16 +3,8 @@
 // and the layouts that follow, drawn with the picked parts. A page gives only
 // data (needs.ts); every status here is derived from the picks.
 import { attrValue } from "../../../src/internal/solid-compat";
-import {
-  type Accessor,
-  type Component,
-  For,
-  Match,
-  Show,
-  Switch,
-  createMemo,
-  createSignal,
-} from "solid-js";
+import { type Accessor, type Component, For, Match, Show, Switch, createMemo } from "solid-js";
+import { createSignal } from "../../../src/internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { NavTabs, OutlinedButton, PrimaryButton, SmStatusBadge, SubHeader } from "../../../src/index";
 import { type Level, inShort } from "./model";

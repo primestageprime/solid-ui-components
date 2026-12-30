@@ -37,7 +37,8 @@
 //   is non-empty. Kebab rows keep `active`.
 // ============================================
 import { trackedEffect, attrValue, onMount, mergeProps } from "../../internal/solid-compat";
-import { type Component, For, Show, createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, For, Show } from "solid-js";
 import { type JSX, isServer } from "@solidjs/web";
 import { Row } from "../Layout/Row";
 import { NavLink, type NavLinkColor } from "../Navigation/NavLink";
@@ -340,7 +341,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
           };
           const anchor = (ref?: (el: HTMLAnchorElement) => void) => (
             <NavLink
-              ref={ref}
+              ref={ownedRef(ref)}
               href={item.href}
               active={item.active}
               color={item.color}
@@ -365,7 +366,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
             );
           const group = () =>
             isGroup(item) ? (
-              <GroupMenu item={item} ref={setRef} onChoose={follow} />
+              <GroupMenu item={item} ref={ownedRef(setRef)} onChoose={follow} />
             ) : (
               link(setRef)
             );
@@ -375,7 +376,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
               fallback={group()}
             >
               <TightNoShrinkClusterRow
-                ref={setRef}
+                ref={ownedRef(setRef)}
                 data-closable-item={attrValue(item.id)}
               >
                 {link()}
@@ -426,7 +427,7 @@ const GroupMenu: Component<{
     props.item.active === true ||
     some((c: OverflowNavItem) => c.active === true, props.item.children);
   return (
-    <TightNoShrinkClusterRow ref={props.ref} data-nav-group={attrValue(props.item.id)}>
+    <TightNoShrinkClusterRow ref={ownedRef(props.ref)} data-nav-group={attrValue(props.item.id)}>
       <PopoverMenu
         trigger={props.item.label}
         triggerStyle="nav"

@@ -1,4 +1,5 @@
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { DigitRoller } from "../../src/components/DataDisplay";
 import { ClusterRow, NarrowStack } from "../../src/components/Layout";
 import { TextSublabel, TextUnits } from "../../src/components/Text";

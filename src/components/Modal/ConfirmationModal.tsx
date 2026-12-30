@@ -11,7 +11,8 @@
 // It draws no ×: Cancel says the same in a word.
 // ============================================
 import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
-import { type Component, For, createSignal, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Modal } from "./Modal";
 import { Button } from "../Button/Button";

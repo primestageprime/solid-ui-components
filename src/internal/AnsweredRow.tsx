@@ -2,7 +2,8 @@
 // the hint, or what is wrong. Both have their room from the start, so an error
 // moves nothing. `NumberSettingRow` and `SubmitFieldRow` draw it.
 import { trackedEffect } from "./solid-compat";
-import { type Component, createSignal, createUniqueId } from "solid-js";
+import { ownedRef, createSignal } from "./solid-compat";
+import { type Component, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { FieldMessageBox, TightStack } from "../components/Layout";
 import { SettingRow } from "../components/SettingsSection";
@@ -42,10 +43,10 @@ export const AnsweredRow: Component<AnsweredRowProps> = (props) => {
 
   return (
     <TightStack
-      ref={(el: HTMLElement) => {
+      ref={ownedRef((el: HTMLElement) => {
         setRow(el);
         props.ref?.(el);
-      }}
+      })}
       data-form-field=""
       onFocusIn={() => props.onEnter?.()}
       onFocusOut={(e: FocusEvent & { currentTarget: HTMLElement }) => {

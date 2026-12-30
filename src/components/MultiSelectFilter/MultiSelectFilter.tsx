@@ -19,7 +19,8 @@
 // empty-as-all state.
 // ============================================
 import { attrValue, onMount } from "../../internal/solid-compat";
-import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import {
   ActionSlot,
   GrowBox,

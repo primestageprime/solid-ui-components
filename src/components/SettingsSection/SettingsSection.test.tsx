@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@solidjs/testing-library";
 import type { JSX } from "@solidjs/web";
-import { Show, createSignal } from "solid-js";
+import { Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { describe, expect, it, vi } from "vitest";
 import { SmallGhostButton } from "../Button";
 import { CheckboxField } from "../Checkbox";

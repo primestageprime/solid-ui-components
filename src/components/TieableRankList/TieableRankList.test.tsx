@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { TieableRankList, createTieableRankList } from ".";
 

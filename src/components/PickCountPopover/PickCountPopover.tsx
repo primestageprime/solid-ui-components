@@ -18,7 +18,8 @@
 // ============================================
 import { Popover as KobaltePopover } from "@kobalte/core/popover";
 import { attrValue } from "../../internal/solid-compat";
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { CountInput100 } from "../CurrencyInput";
 import { Icon, type IconName } from "../Icon";

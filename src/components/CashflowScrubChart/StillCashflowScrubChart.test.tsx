@@ -7,7 +7,7 @@
 // read back off the marks (zero line, selected dot, selected rule) so no
 // assertion reads page text. The rAF loop itself is yDomainTween.test.ts's.
 import { describe, expect, it } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { render } from "@solidjs/testing-library";
 import {
   CashflowScrubChart,

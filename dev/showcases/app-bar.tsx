@@ -1,5 +1,6 @@
 // AppBar — the page-top bar in the Taskmaster canon's header layout A.
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import { AppBar } from "../../src/components/AppBar";
 import { PageTitle } from "../../src/components/Text";
 import { CountChip } from "../../src/components/Badge";

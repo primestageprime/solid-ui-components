@@ -9,7 +9,8 @@
 // in a Tooltip; otherwise one line, shortened to its 88px (fitName.ts).
 // ============================================
 import { attrValue, onMount } from "../../internal/solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { PressableLabelButton } from "../Button";
 import {

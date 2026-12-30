@@ -6,14 +6,8 @@
 // listener on its <svg> (so per-slot listeners would clobber dispatch);
 // slots read scales + pointer state via context.
 import { trackedEffect, attrValue, onMount, splitProps } from "../../internal/solid-compat";
-import {
-  type Component,
-  Show,
-  createMemo,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-} from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show, createMemo, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import { insetSpan } from "../../internal/geometry/insetSpan";
@@ -549,7 +543,7 @@ export const Chart: Component<ChartProps> = (props) => {
             </Show>
           </g>
         </svg>
-        <div ref={(el) => setTooltipMount(el)} class="sui-chart__overlay" />
+        <div ref={ownedRef((el) => setTooltipMount(el))} class="sui-chart__overlay" />
       </div>
     </ChartContext>
   );

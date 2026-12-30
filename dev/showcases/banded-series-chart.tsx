@@ -7,7 +7,8 @@
 //
 // The showcase plays the CONSUMER: x is minutes from a session's start, the
 // session runs 0..300, and 4h either side is drawn muted.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
 	BandedDetailChart,
 	BandedCompactChart,

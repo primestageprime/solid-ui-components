@@ -1,5 +1,6 @@
 // FilePickerButton — one file, several files, and the choice card.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   FilePickerButton,
   FilesPickerButton,

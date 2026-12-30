@@ -7,7 +7,8 @@
 // - Tab reaches it after the dialog's last control.
 // ============================================
 import { attrValue, onMount } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, createUniqueId, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show, createUniqueId } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
 import { join, some } from "../../fn";
 import { type NoticeHost, placeNotice } from "../../internal/dialogNotice";
@@ -88,9 +89,9 @@ export const DialogNotice: Component<DialogNoticeProps> = (props) => {
   return (
     <Portal mount={layer}>
       <section
-        ref={(el) => {
+        ref={ownedRef((el) => {
           box = el;
-        }}
+        })}
         id={id}
         aria-label={attrValue(props.label)}
         class="sui-notification-center__over-dialog"

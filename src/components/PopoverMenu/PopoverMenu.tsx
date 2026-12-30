@@ -8,7 +8,8 @@
 // Trigger button with positioned action menu.
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { For, Show, createSignal, onCleanup } from "solid-js";
+import { For, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { type JSX, Portal } from "@solidjs/web";
 import { join, map } from "../../fn";
 import { ICON_PATHS } from "../Icon/Icon";

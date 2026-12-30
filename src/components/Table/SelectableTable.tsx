@@ -17,6 +17,7 @@
 // See `SelectableTableOmitted` in ./types.
 // ============================================
 import { trackedEffect, splitProps, classText } from "../../internal/solid-compat";
+import { ownedRef } from "../../internal/solid-compat";
 import { For, createMemo, Show } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import "../../internal/style/checkBox.css";
@@ -244,10 +245,10 @@ export function SelectableTable<T extends TableRow>(
                     <input
                       type="checkbox"
                       checked={allSelected()}
-                      ref={(el) =>
+                      ref={ownedRef((el) =>
                         trackedEffect(() => {
                           el.indeterminate = someSelected();
-                        })
+                        }))
                       }
                       onChange={toggleAll}
                     />

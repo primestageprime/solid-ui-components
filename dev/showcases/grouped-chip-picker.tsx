@@ -1,7 +1,8 @@
 // GroupedChipPicker — groups filter which member chips show, all in one row;
 // the picked members are their own state (drop FID and FID_THC stays picked).
 // THC and NO repeat across instruments, so those chips name theirs.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { GroupedChipPicker, type GroupedChipGroup } from "../../src/components/GroupedChipPicker";
 import { MutedBody, SectionTitle } from "../../src/components/Text";
 

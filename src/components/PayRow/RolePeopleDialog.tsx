@@ -3,7 +3,8 @@
 // Tags: shows:dialog, shows:field, does:type, does:submit, does:dismiss, data:text, role:overlay
 // Who is in a role: one name field for each head. A field may stay empty.
 // ============================================
-import { For, type Component, Show, createSignal, createUniqueId, untrack } from "solid-js";
+import { For, type Component, Show, createUniqueId, untrack } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";

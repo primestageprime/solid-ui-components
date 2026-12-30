@@ -8,7 +8,7 @@
 // scrolls. `underChart.ts` holds the place.
 // ============================================
 import { type JSX, Portal } from "@solidjs/web";
-import { createSignal, onCleanup } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { onMount } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Placed } from "./Placed";

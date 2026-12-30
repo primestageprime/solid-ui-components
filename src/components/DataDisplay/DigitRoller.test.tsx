@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { DigitRoller } from "./DigitRoller";
 
 describe("DigitRoller", () => {

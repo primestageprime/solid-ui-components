@@ -12,7 +12,8 @@
 // ============================================
 import { trackedEffect, attrValue } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
-import { For, Show, children, createMemo, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { For, Show, children, createMemo } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { MARK_GAP, type PlacedMark, boxesMeet } from "./dayMarks";
@@ -296,11 +297,11 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       <Show when={props.readout.amount}>
         {(amount) => (
           <Placed
-            ref={(el) =>
+            ref={ownedRef((el) =>
               trackedEffect(() => {
                 amount();
                 setAmountWidth(el.offsetWidth);
-              })
+              }))
             }
             class="sui-readout__chip sui-readout__chip--amount"
             x={amountX()}
@@ -313,7 +314,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       <Show when={props.readout.day}>
         {(day) => (
           <Placed
-            ref={(el) => trackedEffect(() => setChipWidth(el.offsetWidth))}
+            ref={ownedRef((el) => trackedEffect(() => setChipWidth(el.offsetWidth)))}
             class="sui-readout__chip sui-readout__chip--day"
             x={chipX(day().at)}
             y={props.plot.bottom + CHIP_GAP}
@@ -324,7 +325,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       </Show>
       <Show when={cardContent()}>
         <Placed
-          ref={watchCard}
+          ref={ownedRef(watchCard)}
           class="sui-cashflow-scrub-chart__hover-tooltip"
           x={card().left}
           y={props.plot.top}

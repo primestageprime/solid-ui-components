@@ -21,7 +21,8 @@
 //   - props are never mutated; reorder is reported via `onReorder(orderedIds)`.
 // ============================================
 
-import { type Accessor, createMemo, createSignal } from "solid-js";
+import { type Accessor, createMemo } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 import { map, find, filter, findIndex } from "../fn";
 
 // ── Types ─────────────────────────────────────────────────────────────────

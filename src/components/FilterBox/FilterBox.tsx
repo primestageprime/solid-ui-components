@@ -25,7 +25,8 @@
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
 import { effectOn, attrValue } from "../../internal/solid-compat";
-import { type Component, Show, createMemo, createSignal, createUniqueId } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
+import { type Component, Show, createMemo, createUniqueId } from "solid-js";
 import { every, filter, find, findIndex, flatMap, map, some } from "../../fn";
 import { EachById } from "../../internal/liveById";
 import { Icon } from "../Icon";
@@ -223,9 +224,9 @@ export const FilterBox: Component<FilterBoxProps> = (props) => {
         }}
       >
         <SearchField
-          ref={(el: HTMLInputElement) => {
+          ref={ownedRef((el: HTMLInputElement) => {
             input = el;
-          }}
+          })}
           role="combobox"
           aria-label={attrValue(props.label)}
           aria-autocomplete="list"

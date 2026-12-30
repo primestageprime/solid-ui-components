@@ -21,7 +21,9 @@
 //   • `beforeActions` moves into the account menu, under the email;
 //   • the bar's own padding is one step smaller.
 // ============================================
-import { children, type Component, createSignal, Show } from "solid-js";
+import { ownedRef } from "../../internal/solid-compat";
+import { children, type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { useContainerNarrow } from "../../hooks/useContainerNarrow";
 import { AppHeader } from "../Layout/AppShell";
@@ -59,7 +61,7 @@ export const AppTopBar: Component<AppTopBarProps> = (props) => {
       <BarFoldedContext
         value={() => (narrow() ? props.beforeActions : undefined)}
       >
-        <AppHeader ref={setBar} size={narrow() ? "sm" : "md"}>
+        <AppHeader ref={ownedRef(setBar)} size={narrow() ? "sm" : "md"}>
           <GrowClusterRow>
             <Show when={!(narrow() && switcher())}>{props.title}</Show>
             {switcher()}

@@ -7,7 +7,8 @@
 // and derives connection state from the most recent heartbeat timestamp.
 // ============================================
 import { trackedEffect, onMount } from "../../internal/solid-compat";
-import { type Component, createSignal, onCleanup } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import {
   HeartbeatSparkline,
   type ConnectionState,

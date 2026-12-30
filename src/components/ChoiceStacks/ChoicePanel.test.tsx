@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { ownedRef, createSignal } from "../../internal/solid-compat";
 import { expect, it, vi } from "vitest";
 import { ChoicePanel, NoChoices } from "./ChoicePanel";
 
@@ -8,7 +8,7 @@ it("scrolls to the top when the filter or the sort changes, and only then", () =
   const [hint, setHint] = createSignal("Press one");
   const scrollTo = vi.fn();
   render(() => (
-    <div ref={(el) => Object.assign(el, { scrollTo })} style={{ "overflow-y": "auto" }}>
+    <div ref={ownedRef((el) => Object.assign(el, { scrollTo }))} style={{ "overflow-y": "auto" }}>
       <ChoicePanel
         label="Options"
         hint={hint()}

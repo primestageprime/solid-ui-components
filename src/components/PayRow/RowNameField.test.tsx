@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
-import { createSignal, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
+import { Show } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { StackedRolePayRow } from "./PayRow";
 import { RowNameField } from "./RowNameField";

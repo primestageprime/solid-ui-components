@@ -1,4 +1,5 @@
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import type { Component } from "solid-js";
 import {
   ConfiguredCard,
   ConfiguredLog,

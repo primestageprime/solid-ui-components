@@ -1,7 +1,8 @@
 // Role groups in the row: which are open, what the row draws for them, and
 // what a move on a group dial means (mean, range union and the shift fan-out
 // are in groups.ts; this wires them to the row's callbacks).
-import { createMemo, createSignal } from "solid-js";
+import { createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { map } from "../../fn";
 import type { Entity } from "../MarkedSlider/geometry";
 import type { Emission, Emitters } from "./emit";

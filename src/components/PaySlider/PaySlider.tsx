@@ -37,7 +37,8 @@
 // ============================================
 import { Slider as KobalteSlider } from "@kobalte/core/slider";
 import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal, onCleanup } from "../../internal/solid-compat";
 import "./PaySlider.css";
 
 export type PayRange = readonly [number, number];

@@ -1,5 +1,6 @@
 // SearchInput — a 32px search box: search glyph, text, and a clear cross while there is text.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SearchField, SearchInput } from "../../src/components/SearchInput";
 import { Icon } from "../../src/components/Icon";
 import { SectionTitle, MutedBody, TextSublabel } from "../../src/components/Text";

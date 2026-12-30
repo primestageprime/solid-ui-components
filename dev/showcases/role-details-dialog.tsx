@@ -3,7 +3,8 @@
  * prototype draws them (owner, 2026-12-02). Three openers show the three
  * fields it can open on; Save prints what it would store.
  */
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SmallButton } from "../../src/components/Button";
 import { ClusterRow } from "../../src/components/Layout";
 import {

@@ -1,6 +1,7 @@
 // The keyboard in a segmented control: the focus ring goes with the selection.
 // Press Tab to enter a control, then the arrow keys, Home or End.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { SettingsPageStack } from "../../src/components/Layout";
 import { SegmentedControl, type SegmentOption } from "../../src/components/SegmentedControl";
 import { SettingRow, SettingsSection } from "../../src/components/SettingsSection";

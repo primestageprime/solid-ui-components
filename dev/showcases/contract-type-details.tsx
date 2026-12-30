@@ -1,6 +1,7 @@
 // ContractTypeDetails — a field for every figure of one contract type, with
 // its SplitInput and RoleHoursFields.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import {
   ContractTypeDetails,
   type RoleHours,

@@ -17,7 +17,8 @@
  * split, reset, remove, roll out and back, add a group. Nothing saves.
  */
 import { attrValue } from "../../src/internal/solid-compat";
-import { type Component, createSignal, For, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../../src/components/DataList";
 import { DialAddButton, EdgeRoundButton, LinkIconButton } from "../../src/components/Button";

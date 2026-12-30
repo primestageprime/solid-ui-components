@@ -18,7 +18,8 @@
 // curried-only convention.
 // ============================================
 import { trackedEffect, splitProps, mergeProps, classText } from "../../internal/solid-compat";
-import { type Component, Show, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Surface } from "../Surface/Surface";
@@ -178,7 +179,7 @@ export const StatusCard: Component<StatusCardProps> = (props) => {
         <ClipFillColumn class="sui-status-card__row2">
           <Show when={local.description && local.description.trim().length > 0}>
             <ClipFillBox class="sui-status-card__desc-wrap">
-              <span class="sui-status-card__desc" ref={attachRef}>
+              <span class="sui-status-card__desc" ref={ownedRef(attachRef)}>
                 {local.description}
               </span>
               <Show when={overflowing()}>

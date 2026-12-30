@@ -1,5 +1,6 @@
 // NamedPair showcase — nothing chosen, one name, and two, in SubHeader.
-import { type Component, For, createSignal } from "solid-js";
+import { type Component, For } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { NamedPair, type NamedPairProps } from "../../src/components/NamedPair";
 import { SubHeader } from "../../src/components/SubHeader";
 import { MutedBody, SectionTitle } from "../../src/components/Text";

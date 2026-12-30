@@ -21,7 +21,8 @@
 // ============================================
 
 import type { JSX } from "@solidjs/web";
-import { Show, createMemo, createSignal } from "solid-js";
+import { Show, createMemo } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { onMount } from "../../internal/solid-compat";
 import { SmallGhostButton, SmallPrimaryButton } from "../Button";
 import { CurrencyInput } from "../CurrencyInput";

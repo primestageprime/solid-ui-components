@@ -7,7 +7,7 @@
 // declaration the way a browser drops it, and the component mounts.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { Slider } from "./Slider";
 import {
   installFakeSizer,

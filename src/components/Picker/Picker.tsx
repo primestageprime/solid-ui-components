@@ -25,7 +25,8 @@
 // ============================================
 import { Select, useSelectContext } from "@kobalte/core/select";
 import { attrValue, trackedEffect, effectOn, onMount, splitProps } from "../../internal/solid-compat";
-import { type Component, For, Show, children, createSignal, onCleanup } from "solid-js";
+import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import { type Component, For, Show, children } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, findIndex, findLast } from "../../fn";
 import { type Shape, ShapeGlyph } from "../Chart/shapes";
@@ -334,9 +335,9 @@ const List = (props: {
   return (
     <Select.Portal>
       <Select.Content
-        ref={(el: HTMLElement) => {
+        ref={ownedRef((el: HTMLElement) => {
           content = el;
-        }}
+        })}
         class="sui-picker__list sui-option-list"
         onCloseAutoFocus={(e: Event) => {
           // A click elsewhere, or a dialog the footer opened, keeps the focus.
@@ -348,9 +349,9 @@ const List = (props: {
         <Show when={props.options.length > 0}>
           <Select.Listbox
             as="div"
-            ref={(el: HTMLElement) => {
+            ref={ownedRef((el: HTMLElement) => {
               listbox = el;
-            }}
+            })}
             class="sui-picker__options sui-option-list__rows"
             data-keys={attrValue(props.byPointer ? undefined : "")}
             onPointerMove={() => props.onPointer(true)}
@@ -365,9 +366,9 @@ const List = (props: {
           {/* biome-ignore lint/a11y/noStaticElementInteractions: the caller's own button takes the click and the keys */}
           {/* biome-ignore lint/a11y/useKeyWithClickEvents: a button's Enter and Space arrive here as a click */}
           <div
-            ref={(el) => {
+            ref={ownedRef((el) => {
               foot = el;
-            }}
+            })}
             class="sui-picker__footer"
             onClick={(e) => {
               if (e.target.closest(FOCUSABLE)) list.close();
@@ -438,9 +439,9 @@ export const Picker = <Id extends string>(
 
   return (
     <Select<PickerOption<Id>>
-      ref={(el: HTMLElement) => {
+      ref={ownedRef((el: HTMLElement) => {
         root = el;
-      }}
+      })}
       class="sui-picker"
       open={open()}
       onOpenChange={setOpen}

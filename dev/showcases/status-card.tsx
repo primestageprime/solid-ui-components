@@ -10,7 +10,8 @@
  * selected states below re-tint through the cascade. The active + clickable
  * cards exercise that re-tint mechanism directly.
  */
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { StatusCard } from "../../src/components/Card";
 import { SecondaryButton } from "../../src/components/Button";
 import { SuccessTag } from "../../src/components/Text";

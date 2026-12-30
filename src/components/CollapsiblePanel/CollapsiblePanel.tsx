@@ -11,7 +11,8 @@
 // Extracted from dside-ui DesignView (CollapsedStrip + CollapseTab).
 // ============================================
 import { trackedEffect, mergeProps } from "../../internal/solid-compat";
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import "./CollapsiblePanel.css";
 

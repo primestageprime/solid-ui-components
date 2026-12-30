@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { createRoot, createSignal } from "solid-js";
+import { createRoot } from "solid-js";
+import { createSignal } from "../internal/solid-compat";
 import { render, cleanup } from "@solidjs/testing-library";
 import { createHotkeyScope, useHotkeys } from "./createHotkeyScope";
 import type { HotkeyEntry } from "./hotkeyDispatch";

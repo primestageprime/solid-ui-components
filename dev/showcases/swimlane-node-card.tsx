@@ -10,7 +10,8 @@
  * Card markup/popover come straight from the library defaults so this stays
  * in lockstep with what the chart actually renders.
  */
-import { createSignal, Show, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import { Show, type Component } from "solid-js";
 import {
   defaultRenderNode,
   defaultRenderPopover,

@@ -16,7 +16,8 @@
 // The plot is drawn 1:1 at the measured width, so a pointer's px are the
 // chart's px. A zero measure (a hidden tab, jsdom) is not stored.
 // ============================================
-import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { type Component, For, Show, createMemo } from "solid-js";
+import { createSignal, onCleanup } from "../solid-compat";
 import type { JSX } from "@solidjs/web";
 import { onMount } from "../solid-compat";
 import {

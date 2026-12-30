@@ -8,7 +8,8 @@
 // Collapsible section with title, subtitle, corner decorations.
 // Panel and Divider have been moved to their own directories.
 // ============================================
-import { type Component, Show, createSignal } from "solid-js";
+import { type Component, Show } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import type { ColorVariant, CornerStyle } from "../../types";

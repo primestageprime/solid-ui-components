@@ -1,5 +1,6 @@
 // ReportPage — a report a person presents from top to bottom.
-import { type Component, createSignal } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
 import { CashflowCompareCard } from "../../src/components/CashflowCompareCard";
 import { PageStatus } from "../../src/components/PageStatus";
 import {

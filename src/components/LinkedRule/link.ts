@@ -1,7 +1,8 @@
 // The link between a rule's clauses and the facts of one day: which facts are
 // lit now, and who lit them. One link serves one rule and its facts, so two
 // rules on a page can't light each other.
-import { type Accessor, createSignal } from "solid-js";
+import type { Accessor } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { some } from "../../fn";
 
 /** One clause of a rule. `K` names the facts, so a clause can only read a fact that exists. */

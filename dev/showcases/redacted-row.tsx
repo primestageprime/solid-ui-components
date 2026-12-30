@@ -1,7 +1,8 @@
 // RedactedRow — a row of content the viewer may not see yet. The showcase
 // plays the consumer: a discussion-question list where two questions stay
 // hidden until the meeting starts, and the toggle reveals them.
-import { createSignal, For, Show, type Component } from "solid-js";
+import { createSignal } from "../../src/internal/solid-compat";
+import { For, Show, type Component } from "solid-js";
 import { LockedRow } from "../../src/components/RedactedRow";
 import { Checkbox } from "../../src/components/Checkbox";
 import { TightStack } from "../../src/components/Layout";

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, fireEvent } from "@solidjs/testing-library";
-import { createSignal, type Component } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
+import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Chart } from "./Chart";
 import { PinMarkers, type Pin } from "./PinMarkers";

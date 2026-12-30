@@ -2,7 +2,7 @@
 // on its own (keys, validation, units), and ScrubChart opening it from the
 // y-axis in fixed mode only.
 import { describe, expect, it, vi } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { draftYRange, fromFieldValue, toFieldValue, yRangeDraftTable } from "./yRange";
 import { ScrubChartYRangeEditor } from "./ScrubChartYRangeEditor";

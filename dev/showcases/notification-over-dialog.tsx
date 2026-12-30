@@ -1,7 +1,8 @@
 // A notification that arrives while a dialog is open, on made-up data. The bell
 // here follows an app's rule: a success closes on its own after 5 seconds, a
 // warning stays, and both stay in the bell's list.
-import { type Component, createSignal, onCleanup } from "solid-js";
+import type { Component } from "solid-js";
+import { createSignal, onCleanup } from "../../src/internal/solid-compat";
 import { AccountSection, type HeldAccount } from "../../src/components/AccountSection";
 import { SmallGhostButton, SmallOutlinedButton, SmallPrimaryButton } from "../../src/components/Button";
 import { SettingsPageStack, SpreadRow, WrapRow } from "../../src/components/Layout";

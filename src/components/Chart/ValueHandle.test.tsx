@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal } from "../../internal/solid-compat";
 import { Chart } from "./Chart";
 import { DragRangeSelect } from "./DragRangeSelect";
 import { ValueHandle } from "./ValueHandle";
