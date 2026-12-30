@@ -613,3 +613,8 @@ body {
 .async-progress__bar-fill--overrun {
   background: var(--sui-text-primary);
 }
+
+/* Titles keep the planning size; the library default is 1.125rem. */
+.text--title {
+  font-size: 0.875rem;
+}

@@ -78,3 +78,9 @@
   border-top-style: dashed;
   opacity: 0.7;
 }
+
+/* The chart lays out as a block here, so its plot keeps the height its width gives it
+   (a filled chart is otherwise a flex column that collapses to the minimum). */
+.sui-ghost-line-chart > .sui-chart--fill {
+  display: block;
+}
