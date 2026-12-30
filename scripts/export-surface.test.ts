@@ -151,7 +151,8 @@ describe("export surface — props", () => {
       "type",
       "wraps",
     ]);
-    expect(button.inherited).toBeGreaterThan(400);
+    // Solid 2's DOM typings dropped the doubled event spellings.
+    expect(button.inherited).toBeGreaterThan(200);
     for (const prop of button.props ?? [])
       expect(prop.file.startsWith("src/")).toBe(true);
   });

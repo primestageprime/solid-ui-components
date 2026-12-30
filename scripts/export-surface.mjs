@@ -209,7 +209,9 @@ function describe(root, checker, exportedSymbol) {
 
   const type = checker.getTypeOfSymbolAtLocation(symbol, site.decl);
   const signatures = type.getCallSignatures();
-  if (!signatures.length)
+  // Solid 2's context is its own provider, so it has a component's shape.
+  const isContext = type.getProperty("defaultValue") && type.getProperty("id");
+  if (!signatures.length || isContext)
     return {
       ...base,
       kind: "const",

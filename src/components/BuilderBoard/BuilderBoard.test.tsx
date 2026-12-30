@@ -232,23 +232,22 @@ describe("BuilderBoard — panelACollapsed", () => {
     const { container, press, queryByText } = collapsibleBoard();
     const a = panel(container, "a");
     const b = panel(container, "b");
-    expect(a.style.flex).toBe("");
+    expect(a.style.flex).toBe("1 1 0px");
     press("Collapse chart");
     vi.advanceTimersByTime(HEIGHT_REVEAL_MS);
     vi.useRealTimers();
     expect(queryByText("chart")).toBeNull();
     expect(a.style.flex).toBe("0 0 auto");
     expect(b.style.minHeight).toBe("0px");
-    expect(b.style.flex).toBe("");
+    expect(b.style.flex).toBe("1 1 0px");
     // The bottom half is unchanged: C and D keep their stated height.
     const bottom = container.querySelector<HTMLElement>(
       '[data-builder-board-half="bottom"]',
     );
     expect(bottom?.style.flex).toBe("0 0 auto");
-    // On expand, Solid sets the variant's `flex: 1 1 0` back. jsdom rejects
-    // the unitless basis and keeps the old value, so a DOM test cannot read
-    // the reset; it can read that the chart came back.
+    // On expand, Solid sets the variant's `flex: 1 1 0` back.
     press("Expand chart");
+    expect(a.style.flex).toBe("1 1 0px");
     expect(queryByText("chart")).toBeTruthy();
   });
 
