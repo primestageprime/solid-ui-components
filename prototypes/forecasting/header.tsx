@@ -2,7 +2,8 @@
 // for every page of the app (Timeline, Scenarios, ...). A page imports it and
 // passes its own address and the letters it gives the holes; it never fills
 // them itself. One file per app, so the header is the same on every page.
-import { type Component, createEffect, onCleanup } from "solid-js";
+import { trackedEffect } from "../../src/internal/solid-compat";
+import { type Component, onCleanup } from "solid-js";
 import { AlsoHere, AppTopBar, NavTabs, Picker, TextLabel, TopBarActions } from "../../src/index";
 import { BpHole } from "../page-kit/blueprint";
 import { createHeld } from "../page-kit/held";
@@ -34,7 +35,7 @@ export const ForecastingHeader: Component<{ page: string; ids?: HeaderIds }> = (
   const ids = () => props.ids ?? DEFAULT_IDS;
   const [company, setCompany] = createHeld("company", "c1");
   const [mode, setMode] = createHeld<Mode>("mode", "dark");
-  createEffect(() => loadGreyTheme(mode()));
+  trackedEffect(() => loadGreyTheme(mode()));
   // The tabs are real links; the hash stands in for the app's router.
   const [hash, setHash] = createHeld("nav", location.hash);
   const onHash = () => setHash(() => location.hash);

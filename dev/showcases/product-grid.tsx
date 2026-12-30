@@ -1,6 +1,6 @@
+import { trackedEffect, onMount } from "../../src/internal/solid-compat";
 import {
   type Component,
-  createEffect,
   createMemo,
   createSignal,
   For,
@@ -8,7 +8,6 @@ import {
   Show,
   createStore,
 } from "solid-js";
-import { onMount } from "../../src/internal/solid-compat";
 import {
   ProductGrid,
   isSolutionSatisfied,
@@ -444,7 +443,7 @@ export const ProductGridShowcase: Component = () => {
   );
   const [selection, setSelection] = createSignal<ProductGridSelection>(null);
 
-  createEffect(() => {
+  trackedEffect(() => {
     const ds = dataset();
     setSelection(null);
     setWork(seedWorkFor(ds));

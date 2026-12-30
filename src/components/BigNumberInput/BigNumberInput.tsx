@@ -30,9 +30,9 @@
 // 2026-07-15 — unused by every production consumer; currency masking
 // supersedes them.
 // ============================================
-import { type Component, createSignal, createEffect } from "solid-js";
+import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
+import { type Component, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./BigNumberInput.css";
 import { type AutofillProps, noAutofillAttrs } from "../Inputs/noAutofill";
 
@@ -139,7 +139,7 @@ export const BigNumberInput: Component<BigNumberInputProps> = (props) => {
   // diverges from what the buffer currently represents. This keeps the
   // component controlled without clobbering in-progress edits (e.g. a
   // trailing "." or "-0") and avoids a typing<->prop feedback loop.
-  createEffect(() => {
+  trackedEffect(() => {
     const incoming = local.value;
     if (parse(text()) !== incoming) {
       setText(bare(incoming));

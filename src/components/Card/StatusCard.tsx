@@ -17,9 +17,9 @@
 // and estimate/actual element. Curried export `createStatusCard` follows the
 // curried-only convention.
 // ============================================
-import { type Component, Show, createSignal, createEffect, onCleanup } from "solid-js";
+import { trackedEffect, splitProps, mergeProps } from "../../internal/solid-compat";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Surface } from "../Surface/Surface";
 import {
@@ -95,7 +95,7 @@ export const StatusCard: Component<StatusCardProps> = (props) => {
     if (!el) return;
     setOverflowing(el.scrollHeight - el.clientHeight > 1);
   };
-  createEffect(() => {
+  trackedEffect(() => {
     // re-measure when the text changes
     local.description;
     queueMicrotask(measure);

@@ -45,7 +45,7 @@
 // go to the ends, Enter/Space select. No motion anywhere.
 // ============================================
 import { effectOn, mergeProps, onMount, splitProps } from "../../internal/solid-compat";
-import { type Component, createEffect, createSignal, onCleanup, Show } from "solid-js";
+import { type Component, createSignal, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
 import { FillColumnFlush } from "../Layout";

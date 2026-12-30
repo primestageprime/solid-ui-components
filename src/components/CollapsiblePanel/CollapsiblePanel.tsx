@@ -10,9 +10,9 @@
 // e.g. a hotkey. Controlled, the caller owns the state and persistKey is ignored.
 // Extracted from dside-ui DesignView (CollapsedStrip + CollapseTab).
 // ============================================
-import { type Component, Show, createEffect, createSignal } from "solid-js";
+import { trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { type Component, Show, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import "./CollapsiblePanel.css";
 
 export interface CollapsiblePanelProps {
@@ -74,7 +74,7 @@ export const CollapsiblePanel: Component<CollapsiblePanelProps> = (props) => {
     merged.onToggle?.(!next);
   };
 
-  createEffect(() => {
+  trackedEffect(() => {
     const key = merged.persistKey;
     if (controlled() || !key || typeof window === "undefined") return;
     try {

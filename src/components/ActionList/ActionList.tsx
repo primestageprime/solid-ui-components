@@ -42,16 +42,8 @@
 // actions in the flat accent-cyan language of the list. BatchBar (a progress
 // bar) and SegmentedControl (a single-select toggle) are unrelated.
 // ============================================
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createSignal,
-  onCleanup,
-  untrack,
-} from "solid-js";
-import { mergeProps, onMount } from "../../internal/solid-compat";
+import { trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
+import { type Component, For, Show, createSignal, onCleanup, untrack } from "solid-js";
 import { NarrowStack, ClusterRow } from "../Layout/variants";
 import { SortableList } from "../SortableList/SortableList";
 import { ActionListItem, type ActionListItemTone } from "../ActionListItem/ActionListItem";
@@ -236,7 +228,7 @@ const ActionListBase: Component<ActionListProps & ActionListOverrides> = (props)
   // only — a controlled consumer owns its selection and prunes it itself, so the
   // list stays true to "never mutates on its own" when controlled. Reacts to
   // `items` only — untrack the selection read so this doesn't loop on toggle.
-  createEffect(() => {
+  trackedEffect(() => {
     if (controlled()) return;
     const live = new Set(pluck("id", props.items));
     untrack(() => {

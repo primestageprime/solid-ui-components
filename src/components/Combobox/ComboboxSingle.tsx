@@ -21,7 +21,8 @@
 // Combobox.tsx) covers all `sui-combobox__*` classes used here.
 // ============================================
 import { Combobox as KobalteCombobox } from "@kobalte/core/combobox";
-import { type Accessor, createEffect, createMemo, createSignal, Show } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Accessor, createMemo, createSignal, Show } from "solid-js";
 import { ICON_PATHS } from "../Icon/Icon";
 import type { ComboboxOption, SingleComboboxProps } from "./Combobox";
 import {
@@ -53,7 +54,7 @@ export const renderSingle = (
   const [inputValue, setInputValue] = createSignal("");
 
   // Keep input in sync with externally-selected option — including external clears.
-  createEffect(() => {
+  trackedEffect(() => {
     const selected = local.value?.();
     setInputValue(selected ? selected.label : "");
   });

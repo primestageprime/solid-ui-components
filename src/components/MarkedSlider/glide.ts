@@ -13,8 +13,8 @@
 // timer lands the glide at its end regardless; without rAF at all (SSR, a
 // test without one) or with reduced motion asked for, the domain jumps.
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
-import { type Accessor, createEffect, createSignal, onCleanup } from "solid-js";
+import { effectOn, trackedEffect } from "../../internal/solid-compat";
+import { type Accessor, createSignal, onCleanup } from "solid-js";
 import type { Domain } from "./geometry";
 
 /** How long a glide takes, in ms — the prototype's `ROLL_MS`. */
@@ -103,7 +103,7 @@ export function createGlide(
     );
 
   // A drag that starts mid-glide snaps the drawing to the real domain.
-  createEffect(() => {
+  trackedEffect(() => {
     if (holding() && !sameDomain(shown(), target())) land(target());
   });
 

@@ -5,17 +5,16 @@
 // components (slots arrive as caller children). Owns the single pointer
 // listener on its <svg> (so per-slot listeners would clobber dispatch);
 // slots read scales + pointer state via context.
+import { trackedEffect, onMount, splitProps } from "../../internal/solid-compat";
 import {
   type Component,
   Show,
   createMemo,
   createSignal,
   createUniqueId,
-  createEffect,
   onCleanup,
 } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { onMount, splitProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { insetSpan } from "../../internal/geometry/insetSpan";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
@@ -244,7 +243,7 @@ export const Chart: Component<ChartProps> = (props) => {
     return x >= 0 && x <= innerWidth() ? x : undefined;
   });
   if (hoverMember)
-    createEffect(() => {
+    trackedEffect(() => {
       const x = hoverX();
       hoverMember.publish(x === null ? undefined : hoverDayOf(x));
     });

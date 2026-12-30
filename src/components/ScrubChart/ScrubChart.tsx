@@ -24,17 +24,16 @@
 // overlay so the chart serves as a minimap.
 // ============================================
 
+import { trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
 import {
   type Component,
   Show,
-  createEffect,
   createMemo,
   createSignal,
   createUniqueId,
   onCleanup,
 } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, onMount } from "../../internal/solid-compat";
 import { corner } from "../../internal/style/corner";
 import { observeSize } from "../../internal/dom/observeSize";
 import { insetSpan } from "../../internal/geometry/insetSpan";
@@ -530,7 +529,7 @@ export const ScrubChart = <C extends Cell>(
   const hoverMember = props.hover ? props.plotLock?.joinHover() : undefined;
   if (hoverMember) {
     onCleanup(() => hoverMember.leave());
-    createEffect(() => {
+    trackedEffect(() => {
       const i = hoverIndex();
       const cell = i === null ? undefined : props.cells[i];
       hoverMember.publish(cell === undefined ? undefined : utcDay(cell.start));
@@ -555,7 +554,7 @@ export const ScrubChart = <C extends Cell>(
       : insetSpan(chartWidth(), yAxisWidth(), props.rightGutter ?? 0);
   };
   if (lockMember)
-    createEffect(() => {
+    trackedEffect(() => {
       lockMember.report({
         natural: naturalInsets(),
         origin: frameEl?.getBoundingClientRect().left ?? 0,
@@ -638,7 +637,7 @@ export const ScrubChart = <C extends Cell>(
   });
   // The lock's first publisher owns the ticks the other members draw.
   if (lockMember)
-    createEffect(() => {
+    trackedEffect(() => {
       const ticks = xTicks();
       if (ticks.length > 0)
         lockMember.publishTicks(map((t) => ({ at: t.at, label: t.label }), ticks));
@@ -646,7 +645,7 @@ export const ScrubChart = <C extends Cell>(
 
   // Recenter request — scroll the axis so the requested cell is centered.
   // Runs whenever the centerOn OBJECT changes (fresh object per request).
-  createEffect(() => {
+  trackedEffect(() => {
     const req = props.centerOn;
     if (!req || !scrubOn()) return;
     const el = axisScrollEl;
@@ -731,7 +730,7 @@ export const ScrubChart = <C extends Cell>(
   const [rangeEditorOpen, setRangeEditorOpen] = createSignal(false);
   // Leaving fixed mode (or losing the callback) closes the editor, so coming
   // back to fixed does not find it open over the plot.
-  createEffect(() => {
+  trackedEffect(() => {
     if (!rangeEditable()) setRangeEditorOpen(false);
   });
   const shownRange = (): ScrubChartYRange => {

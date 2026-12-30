@@ -39,9 +39,9 @@
 // portaled popovers (`Tooltip`, `Combobox`: 1100), so a tooltip or a dialog
 // opened from inside a fullscreen chart still paints on top.
 // ============================================
-import { type Component, Show, createEffect, createSignal, onCleanup } from "solid-js";
+import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
+import { type Component, Show, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { IconOnlyButton } from "../Button";
 import { Icon } from "../Icon";
 import "./FullscreenBox.css";
@@ -111,13 +111,13 @@ const FullscreenBoxBase: Component<FullscreenBoxProps> = (rawProps) => {
 
   // Escape — listened for only while fullscreen. An Escape that something
   // inside already handled (`defaultPrevented`) belongs to that thing.
-  createEffect(() => {
+  trackedEffect(() => {
     if (!on() || !local.escapeCloses) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !e.defaultPrevented) set(false);
     };
     document.addEventListener("keydown", onKey);
-    onCleanup(() => document.removeEventListener("keydown", onKey));
+    return () => document.removeEventListener("keydown", onKey);
   });
 
   const corner = () =>

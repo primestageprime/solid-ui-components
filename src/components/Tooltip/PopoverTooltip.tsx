@@ -32,15 +32,8 @@ import {
   Popover as KobaltePopover,
   type PopoverRootProps,
 } from "@kobalte/core/popover";
-import {
-  type Accessor,
-  type Component,
-  type ValidComponent,
-  createSignal,
-  createMemo,
-  onCleanup,
-} from "solid-js";
-import type { JSX } from "@solidjs/web";
+import { type Accessor, type Component, createSignal, createMemo, onCleanup } from "solid-js";
+import type { JSX, ValidComponent } from "@solidjs/web";
 import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./PopoverTooltip.css";
 import { pipe, filter, join } from "../../fn";

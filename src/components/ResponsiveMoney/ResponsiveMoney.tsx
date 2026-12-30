@@ -9,9 +9,9 @@
 // view-only — callers keep passing exact integer cents; this never rounds
 // the underlying value, only its display.
 // ============================================
-import { type Component, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
+import { trackedEffect, onMount, splitProps } from "../../internal/solid-compat";
+import { type Component, createMemo, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { onMount, splitProps } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { formatMoneyLadder } from "../../internal/format/money";
 import { Text, type TextVariant } from "../Text/Text";
@@ -43,7 +43,7 @@ export const ResponsiveMoney: Component<ResponsiveMoneyProps> = (props) => {
 
   // Measure every candidate against the SAME hidden Text node (matching its
   // font exactly) rather than duplicating Text's class-building logic here.
-  createEffect(() => {
+  trackedEffect(() => {
     const candidates = ladder();
     const el = measureRef;
     if (!el) return;

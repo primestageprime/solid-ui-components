@@ -6,8 +6,8 @@
 // Composes HeartbeatSparkline (Atomic). Owns the sample buffer + tick timer
 // and derives connection state from the most recent heartbeat timestamp.
 // ============================================
-import { type Component, createSignal, onCleanup, createEffect } from "solid-js";
-import { onMount } from "../../internal/solid-compat";
+import { trackedEffect, onMount } from "../../internal/solid-compat";
+import { type Component, createSignal, onCleanup } from "solid-js";
 import {
   HeartbeatSparkline,
   type ConnectionState,
@@ -67,7 +67,7 @@ export const LiveHeartbeatTrace: Component<LiveHeartbeatTraceProps> = (
   };
 
   // Snap to 0 immediately when a fresh heartbeat lands.
-  createEffect(() => {
+  trackedEffect(() => {
     const last = toMs(props.lastHeartbeatAt);
     if (last == null) return;
     setSamples((prev) => {

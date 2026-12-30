@@ -1,7 +1,7 @@
 // The Timeline page's state and its pure reducers (sample data only). The
 // day, the scenario and the chosen item ride in the address, as in the app,
 // so a reload or a shared link keeps them.
-import { createEffect } from "solid-js";
+import { trackedEffect } from "../../src/internal/solid-compat";
 import { type ScenarioId, ITEMS, SCENARIOS, dayIndexOf, dayIso, firstFiringIndex } from "./model";
 import { createPrototypeStore } from "../page-kit/store";
 
@@ -32,7 +32,7 @@ export const [timeline, act] = createPrototypeStore(seed, {
 });
 
 /** Keeps the address in step with the page; call once from the page's root. */
-export const syncAddress = (): void => createEffect(() => {
+export const syncAddress = (): void => trackedEffect(() => {
   const t = timeline();
   const q = new URLSearchParams(location.search);
   q.set("day", dayIso(t.day));

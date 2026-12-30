@@ -10,16 +10,8 @@
  * `../DagChart` are data/type imports, permitted by the Primitive rule
  * (which forbids cross-Primitive *component* imports, not data/types).
  */
-import { effectOn, mergeProps, onMount } from "../../internal/solid-compat";
-import {
-  createMemo,
-  createEffect,
-  createSignal,
-  For,
-  onCleanup,
-  createStore,
-  reconcile,
-} from "solid-js";
+import { trackedEffect, effectOn, mergeProps, onMount } from "../../internal/solid-compat";
+import { createMemo, createSignal, For, onCleanup, createStore, reconcile } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { DAGEdge, DAGNode } from "../DagChart/types";
 import { createPanZoom } from "../DagChart/pan-zoom";
@@ -179,7 +171,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   // mutates the properties that actually changed, and the SVG element
   // can interpolate between its old and new attribute values.
   const [itemsStore, setItemsStore] = createStore<Item[]>([]);
-  createEffect(() => {
+  trackedEffect(() => {
     setItemsStore(reconcile(items(), { key: "id" }));
   });
 
@@ -272,7 +264,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   // Mirror edgeViews into a keyed store so each <path> keeps its DOM
   // identity across re-renders and CSS transitions on `d` can fire.
   const [edgesStore, setEdgesStore] = createStore<EdgeView[]>([]);
-  createEffect(() => {
+  trackedEffect(() => {
     setEdgesStore(reconcile(edgeViews(), { key: "key" }));
   });
 
@@ -301,7 +293,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   // their identity and can CSS-transition their attribute values when
   // the simulation advances.
   const [badgesStore, setBadgesStore] = createStore<BoundaryBadge[]>([]);
-  createEffect(() => {
+  trackedEffect(() => {
     setBadgesStore(reconcile(boundaryBadges(), { key: "key" }));
   });
 
@@ -324,7 +316,7 @@ export function SwimlaneChart<T>(props: SwimlaneChartProps<T>) {
   const [bottomBadgesStore, setBottomBadgesStore] = createStore<BottomBadge[]>(
     [],
   );
-  createEffect(() => {
+  trackedEffect(() => {
     setBottomBadgesStore(reconcile(bottomBadges(), { key: "key" }));
   });
 

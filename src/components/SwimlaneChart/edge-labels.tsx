@@ -1,7 +1,8 @@
 // SwimlaneChart — edge labels. One <text> per labelled edge at the midpoint of its routed path. The
 // midpoint is measured from a hidden twin of the path (getPointAtLength), so any routing style works;
 // a vertical edge takes its label to the right, any other above. Re-measured whenever `d` changes.
-import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { EdgeView } from "./geometry";
 
@@ -29,7 +30,7 @@ function EdgeLabel(props: { d: string; label: string }): JSX.Element {
   let twin: SVGPathElement | undefined;
   // Measure after the twin's `d` has reached the DOM (next frame), and once more after the drawn
   // edge's 0.55 s transition, so a label never sits at a midpoint the path has left behind.
-  createEffect(() => {
+  trackedEffect(() => {
     void props.d;
     const measure = () => {
       if (twin) setAnchor(anchorOf(twin));
@@ -37,10 +38,10 @@ function EdgeLabel(props: { d: string; label: string }): JSX.Element {
     measure();
     const frame = typeof requestAnimationFrame === "function" ? requestAnimationFrame(measure) : undefined;
     const later = setTimeout(measure, 600);
-    onCleanup(() => {
+    return () => {
       if (frame !== undefined) cancelAnimationFrame(frame);
       clearTimeout(later);
-    });
+    };
   });
   return (
     <>

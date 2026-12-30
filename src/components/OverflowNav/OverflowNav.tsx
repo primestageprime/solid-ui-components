@@ -36,8 +36,8 @@
 //   any width-spilled items; the kebab is shown whenever either list
 //   is non-empty. Kebab rows keep `active`.
 // ============================================
-import { type Component, For, Show, createSignal, createEffect, onCleanup } from "solid-js";
-import { onMount, mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, onMount, mergeProps } from "../../internal/solid-compat";
+import { type Component, For, Show, createSignal } from "solid-js";
 import { type JSX, isServer } from "@solidjs/web";
 import { Row } from "../Layout/Row";
 import { NavLink, type NavLinkColor } from "../Navigation/NavLink";
@@ -253,7 +253,7 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
 
   // Re-measure when items change. We bump visibleCount to items.length so all
   // items render inline for the next measurement frame, then trim again.
-  createEffect(() => {
+  trackedEffect(() => {
     // Labels, badges and closability change an item's width; the kebab's
     // presence changes the budget. Reading them subscribes to them.
     map(
@@ -265,13 +265,13 @@ export const OverflowNav: Component<OverflowNavProps> = (rawProps) => {
   });
 
   // ResizeObserver on the container → re-measure + recompute.
-  createEffect(() => {
+  trackedEffect(() => {
     if (isServer) return;
     const el = containerRef;
     if (!el) return;
     // observeSize subsumes the hand-rolled rAF coalescing, and adds the
     // change-guard this observer lacked.
-    onCleanup(observeSize(el, onResize));
+    return observeSize(el, onResize);
   });
 
   // Items that fit inline.

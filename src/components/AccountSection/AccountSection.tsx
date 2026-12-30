@@ -18,7 +18,7 @@
 // here: the caller says it in a notification.
 // ============================================
 import { effectOn, batch } from "../../internal/solid-compat";
-import { type Component, Show, createEffect, createSignal, createUniqueId } from "solid-js";
+import { type Component, Show, createSignal, createUniqueId } from "solid-js";
 import { map } from "../../fn";
 import { BusyWord } from "../../internal/BusyWord";
 import { claimEscape } from "../../internal/claimEscape";

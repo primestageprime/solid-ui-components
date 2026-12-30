@@ -2,15 +2,8 @@
 // lastReviewedBy: adlai.arnold
 // Series (LineSeries / etc.) — Structural (Depth 1). SVG chart slot; composes no library components.
 // Tags: shows:chart, shows:bar, shows:mark, does:view, data:series, data:time-series, role:slot
-import {
-  type Component,
-  createEffect,
-  createMemo,
-  createUniqueId,
-  For,
-  onCleanup,
-  Show,
-} from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Component, createMemo, createUniqueId, For, onCleanup, Show } from "solid-js";
 import { filter, map, sum } from "../../fn";
 import { useChart } from "./context";
 import { buildBandPath } from "./areaBand";
@@ -248,7 +241,7 @@ export function PointSeries<T>(props: PointSeriesProps<T>) {
 
   // Report this slot's candidate distance to the chart-level coordinator.
   // The coordinator picks ONE winner across all participating slots.
-  createEffect(() => {
+  trackedEffect(() => {
     const n = nearest();
     if (n == null) {
       ctx.emphasis.clear(slotId);

@@ -17,15 +17,8 @@
 // nested headers have no fixed-height sizing problem to solve, so there is no
 // ./layout or ./measurement equivalent. `naturalHeights`/`allocateHeights`
 // stay BucketQueue-only.
-import {
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  createUniqueId,
-  untrack,
-} from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { For, Show, createMemo, createSignal, createUniqueId, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { every, filter, find, flatMap, map, pipe } from "../../fn";
 import { CountChip } from "../Badge/CountChip";
@@ -215,7 +208,7 @@ export function GroupedBucketQueue<T>(
     });
   };
 
-  createEffect(() => {
+  trackedEffect(() => {
     const key = props.scrollToKey;
     if (!key) return;
     revealRow(key);
@@ -230,7 +223,7 @@ export function GroupedBucketQueue<T>(
   // the one `onSelect` below emits right here.
   let prevBucketByKey: ReadonlyMap<string, string> = new Map();
   let prevItemKeysByBucket: ReadonlyMap<string, readonly string[]> = new Map();
-  createEffect(() => {
+  trackedEffect(() => {
     const nextBucketByKey = buckets().bucketByKey;
     const nextItemKeysByBucket = new Map(
       map(

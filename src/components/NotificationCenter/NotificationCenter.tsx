@@ -26,15 +26,8 @@
 // pre-formatted `when` string — no date library in SUI) and navigates via
 // onAction. See docs/superpowers/plans/2026-07-24-sui-notification-center.md
 // ============================================
-import {
-  For,
-  type Component,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { For, type Component, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
 import { Icon } from "../Icon/Icon";
 import { BarCountBadge } from "../Badge/CountBadge";
@@ -172,7 +165,7 @@ export const NotificationCenter: Component<NotificationCenterProps> = (
   // Keep listeners + position in sync with the resolved open state (covers
   // controlled opens the consumer drives, e.g. auto-open). Side effects live in
   // an effect, not a memo — the render reads `isOpen()` for the panel directly.
-  createEffect(() => {
+  trackedEffect(() => {
     // Over a dialog, a click in the dialog is no wish to close the notification,
     // and the dialog hands Escape on.
     if (isOpen() && overDialog() === undefined) {

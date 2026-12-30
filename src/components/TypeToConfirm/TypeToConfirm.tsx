@@ -13,7 +13,7 @@
 // for both (`BusyWord`).
 // ============================================
 import { effectOn } from "../../internal/solid-compat";
-import { type Component, Show, createEffect, createSignal, createUniqueId } from "solid-js";
+import { type Component, Show, createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { SmallDangerButton } from "../Button";
 import { LineInput } from "../Inputs/lineInputs";

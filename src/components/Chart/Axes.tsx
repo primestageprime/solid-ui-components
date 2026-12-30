@@ -2,7 +2,8 @@
 // lastReviewedBy: adlai.arnold
 // Axes (XAxis / YAxis) — Structural (Depth 1). SVG chart slot; composes no library components.
 // Tags: shows:axis, does:view, data:series, role:slot
-import { type Component, For, Show, createEffect, createMemo, createSignal } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo, createSignal } from "solid-js";
 import { useChart } from "./context";
 import type { Scale } from "./scales";
 import { map } from "../../fn";
@@ -167,7 +168,7 @@ export const YAxis: Component<AxisProps> = (props) => {
   // the tick `<text>` nodes have mounted.
   const [maxLabelWidth, setMaxLabelWidth] = createSignal(0);
   let axisGroup: SVGGElement | undefined;
-  createEffect(() => {
+  trackedEffect(() => {
     const labels = tickLabels(); // track re-measures on tick/format changes
     const measured = axisGroup ? measureMaxLabelWidth(axisGroup) : 0;
     setMaxLabelWidth(measured > 0 ? measured : estimateMaxLabelWidth(labels));

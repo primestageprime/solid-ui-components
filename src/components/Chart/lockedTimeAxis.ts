@@ -15,7 +15,8 @@
 // Why half a day: `dayCellX` puts day `d` at `plotLeft + (d - first + ½) · pitch`
 // with `pitch = width / days`. A linear scale over `[first - ½day, last + ½day]`
 // puts it at exactly that place, so no member needs a scale of its own.
-import { type Accessor, createEffect, createMemo, onCleanup } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Accessor, createMemo, onCleanup } from "solid-js";
 import { filter, find, length, map } from "../../fn";
 import type { PlotInsets, PlotLock, PlotTick } from "./plotLock";
 
@@ -109,7 +110,7 @@ export const joinLockedAxis = (
 	const member = lock?.join();
 	if (member === undefined) return natural;
 	onCleanup(() => member.leave());
-	createEffect(() =>
+	trackedEffect(() =>
 		member.report({
 			natural: natural(),
 			origin: host()?.getBoundingClientRect().left ?? 0,

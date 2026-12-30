@@ -15,6 +15,7 @@
 import {
   createEffect,
   createRoot,
+  createTrackedEffect,
   getOwner,
   omit,
   onSettled,
@@ -155,4 +156,20 @@ export function effectOn<S extends Source | readonly Source[]>(
 /** 1.x `batch`: Solid 2 batches every write, so this only runs `fn`. */
 export function batch<T>(fn: () => T): T {
   return fn();
+}
+
+/**
+ * 1.x `createEffect(fn)`: one function that both reads and acts, given its own
+ * previous result. To clean up, return the cleanup (`onCleanup` throws inside).
+ *
+ * Stands on Solid 2's migration primitive. New code uses
+ * `createEffect(compute, effect)`.
+ */
+export function trackedEffect<T>(fn: (previous: T) => T, initial?: T): void {
+  let previous = initial as T;
+  createTrackedEffect(() => {
+    const result = fn(previous);
+    previous = result;
+    return typeof result === "function" ? (result as () => void) : undefined;
+  });
 }

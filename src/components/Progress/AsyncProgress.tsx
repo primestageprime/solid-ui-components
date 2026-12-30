@@ -6,9 +6,9 @@
 // Time-based progress bar that estimates completion
 // from historical max durations stored in localStorage.
 // ============================================
-import { type Component, createSignal, createEffect, onCleanup } from "solid-js";
+import { trackedEffect, splitProps } from "../../internal/solid-compat";
+import { type Component, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
 import { TightStack, BaselineSpreadRow } from "../Layout/variants";
 import "./AsyncProgress.css";
 
@@ -64,7 +64,7 @@ export const AsyncProgress: Component<AsyncProgressProps> = (props) => {
   let startTime = 0;
   let intervalId: ReturnType<typeof setInterval> | undefined;
 
-  createEffect(() => {
+  trackedEffect(() => {
     if (local.active) {
       // Starting
       startTime = Date.now();

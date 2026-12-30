@@ -7,15 +7,8 @@
 // edge. Active stage glows; previous stage briefly tags as "from".
 // Pure Solid signals + requestAnimationFrame + CSS — no D3.
 // ============================================
-import {
-  type Component,
-  createEffect,
-  createMemo,
-  createSignal,
-  For,
-  Show,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect } from "../../src/internal/solid-compat";
+import { type Component, createMemo, createSignal, For, Show, onCleanup } from "solid-js";
 
 type Stage = {
   id: string;
@@ -187,7 +180,7 @@ export const DagTraversalSandboxShowcase: Component = () => {
 
   // Auto-play loop
   let autoTimer: number | undefined;
-  createEffect(() => {
+  trackedEffect(() => {
     if (!autoPlay()) return;
 
     const tick = () => {
@@ -219,9 +212,9 @@ export const DagTraversalSandboxShowcase: Component = () => {
     };
     autoTimer = window.setTimeout(tick, 400);
 
-    onCleanup(() => {
+    return () => {
       if (autoTimer) clearTimeout(autoTimer);
-    });
+    };
   });
 
   const reset = () => {

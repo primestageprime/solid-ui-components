@@ -27,16 +27,8 @@
 // rather than hidden. Per-series, so one chart can hold both.
 // ============================================
 
-import { effectOn, mergeProps } from "../../internal/solid-compat";
-import {
-  createUniqueId,
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-} from "solid-js";
+import { effectOn, trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { createUniqueId, type Component, For, Show, createMemo, createSignal } from "solid-js";
 import {
   ScrubChart,
   ScrubChartBand,
@@ -258,7 +250,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   let chartSvgEl: SVGSVGElement | undefined;
   let markersSvgEl: SVGSVGElement | undefined;
 
-  createEffect(() => {
+  trackedEffect(() => {
     // Track every prop that changes which lines the chart draws, so the
     // colours are read again after the new lines land.
     void props.balanceSeries;
@@ -1117,7 +1109,7 @@ export const CashflowScrubChart: Component<CashflowScrubChartProps> = (
   const renderOverlay = (
     ctx: import("../ScrubChart").ScrubChartContext<CashflowCell>,
   ) => {
-    createEffect(() => {
+    trackedEffect(() => {
       const i = ctx.liveHoverIndex();
       const y = ctx.liveHoverY();
       setLineHover(

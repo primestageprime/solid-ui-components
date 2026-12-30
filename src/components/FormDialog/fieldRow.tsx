@@ -3,16 +3,8 @@
 // takes the place of the hint. A field with no hint holds no empty line for it:
 // the line above the buttons gives up its room then (`FormDialog`).
 // (Not exported from the package.)
-import {
-  type Component,
-  Match,
-  Show,
-  Switch,
-  createEffect,
-  createSignal,
-  createUniqueId,
-  For,
-} from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Component, Match, Show, Switch, createSignal, createUniqueId, For } from "solid-js";
 import { filter, some } from "../../fn";
 import { DangerUnits, FaultLine, FieldLabelText } from "../../internal/dialogText";
 import { Swap } from "../../internal/Swap";
@@ -94,7 +86,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
     "aria-describedby": props.problem === undefined ? hintId : props.problemId,
   });
 
-  createEffect(() => {
+  trackedEffect(() => {
     const el = slot();
     if (el === undefined) return;
     const wrong = props.problem !== undefined;

@@ -21,9 +21,9 @@
 // `--sui-folder-tab-color` (the data-driven paint bridge). No motion: no
 // transition, no hover preview. Hover brightens the text only.
 // ============================================
-import { type Component, createEffect, onCleanup } from "solid-js";
+import { trackedEffect, mergeProps, onMount, splitProps } from "../../internal/solid-compat";
+import { type Component, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, onMount, splitProps } from "../../internal/solid-compat";
 import { join } from "../../fn";
 import "./FolderTab.css";
 
@@ -63,7 +63,7 @@ const FolderTabBase: Component<FolderTabProps> = (props) => {
 	const show = (): void => {
 		if (tab !== undefined && props.active) centerInBar(tab);
 	};
-	createEffect(show);
+	trackedEffect(show);
 	onMount(() => {
 		requestAnimationFrame(show);
 		document.fonts?.ready.then(show);

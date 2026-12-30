@@ -7,6 +7,7 @@ import ts from "typescript";
 
 const COMPAT = "src/internal/solid-compat";
 const FROM_COMPAT = new Set(["splitProps", "mergeProps", "onMount", "batch"]);
+const FROM_WEB = new Set(["JSX", "ValidComponent", "ComponentProps"]);
 const MODULES = new Set(["solid-js", "solid-js/web", "solid-js/store"]);
 const RENAMED = { "solid-js/web": "@solidjs/web", "solid-js/store": "solid-js" };
 
@@ -56,6 +57,22 @@ export function transform(file, text) {
       return;
     }
     if (ts.isCallExpression(node) && node.expression.getText(source) === "on") usesOnElsewhere = true;
+    // createEffect(fn) -> trackedEffect(fn); a trailing onCleanup becomes the return.
+    if (
+      ts.isCallExpression(node) &&
+      node.expression.getText(source) === "createEffect" &&
+      node.arguments.length === 1
+    ) {
+      replace(node.expression, "trackedEffect");
+      add("compat", "trackedEffect", false);
+      const body = node.arguments[0].body;
+      const last = body && ts.isBlock(body) ? body.statements.at(-1) : undefined;
+      const call = last && ts.isExpressionStatement(last) ? last.expression : undefined;
+      if (call && ts.isCallExpression(call) && call.expression.getText(source) === "onCleanup") {
+        edits.push([last.getStart(source), call.arguments[0].getStart(source), "return "]);
+        edits.push([call.arguments[0].end, last.end, ";"]);
+      }
+    }
     // <Index> -> <For keyed={false}>
     if (
       (ts.isJsxOpeningElement(node) || ts.isJsxClosingElement(node) || ts.isJsxSelfClosingElement(node)) &&
@@ -94,20 +111,51 @@ export function transform(file, text) {
   visit(source);
 
   // Rebuild the solid imports from their specifiers.
+  const stillUses = (name) => {
+    let used = false;
+    const look = (node) => {
+      if (ts.isImportDeclaration(node) || used) return;
+      if (ts.isIdentifier(node) && node.text === name) {
+        const call = node.parent;
+        const rewritten =
+          ts.isCallExpression(call) &&
+          call.expression === node &&
+          (name === "createEffect"
+            ? call.arguments.length === 1
+            : ts.isExpressionStatement(call.parent) && isTrailingInEffect(call.parent));
+        if (!rewritten) used = true;
+      }
+      ts.forEachChild(node, look);
+    };
+    const isTrailingInEffect = (statement) => {
+      const block = statement.parent;
+      const fn = block?.parent;
+      const effect = fn?.parent;
+      return (
+        ts.isBlock(block) &&
+        block.statements.at(-1) === statement &&
+        !!effect &&
+        ts.isCallExpression(effect) &&
+        effect.expression.getText(source) === "createEffect" &&
+        effect.arguments.length === 1
+      );
+    };
+    look(source);
+    return used;
+  };
   const specLocal = (s) => (s.propertyName ? `${s.propertyName.text} as ${s.name.text}` : s.name.text);
-  const present = new Set();
   for (const node of imports) {
     const module = node.moduleSpecifier.text;
     const clauseType = !!node.importClause.isTypeOnly;
     for (const spec of node.importClause.namedBindings.elements) {
       const name = (spec.propertyName ?? spec.name).text;
       const typeOnly = clauseType || spec.isTypeOnly;
-      present.add(spec.name.text);
       if (name === "Index") continue;
+      if ((name === "createEffect" || name === "onCleanup") && !stillUses(name)) continue;
       if (name === "on" && !usesOnElsewhere) continue;
       let target = RENAMED[module] ?? module;
       if (FROM_COMPAT.has(name)) target = "compat";
-      else if (name === "JSX") target = "@solidjs/web";
+      else if (FROM_WEB.has(name)) target = "@solidjs/web";
       add(target, specLocal(spec), typeOnly);
     }
   }

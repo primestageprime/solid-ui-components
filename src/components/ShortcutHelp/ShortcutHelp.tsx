@@ -9,15 +9,8 @@
 // it is the top hotkey layer, so page keys do not fire behind it.
 //   <ShortcutHelp shortcuts={[{ keys: "d", label: "Delete" }, { keys: "Mod+s", label: "Save" }]} />
 // ============================================
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo, createSignal } from "solid-js";
 import { Portal } from "@solidjs/web";
 import {
   allocateHotkeyLayer,
@@ -74,7 +67,7 @@ export const ShortcutHelp: Component<ShortcutHelpProps> = (props) => {
 
   // While open: the top hotkey layer, so Escape and `?` close it and page keys
   // are blocked behind it.
-  createEffect(() => {
+  trackedEffect(() => {
     if (!open()) return;
     const closeLayer = openHotkeyLayer(layer);
     const off = registerHotkey({
@@ -84,10 +77,10 @@ export const ShortcutHelp: Component<ShortcutHelpProps> = (props) => {
       inFields: true,
       run: () => setOpen(false),
     });
-    onCleanup(() => {
+    return () => {
       off();
       closeLayer();
-    });
+    };
   });
 
   return (

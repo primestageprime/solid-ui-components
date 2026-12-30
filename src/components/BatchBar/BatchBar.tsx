@@ -33,9 +33,9 @@
 //   go to 0s; the declarative bar's rAF easing is unaffected by the media query
 //   (it is itself the "motion", and is cheap / compositor-friendly).
 // ============================================
-import { type Component, For, Show, createEffect, createMemo } from "solid-js";
+import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import "./BatchBar.css";
 import {
@@ -163,7 +163,7 @@ export const BatchBar: Component<BatchBarProps> = (rawProps) => {
   );
 
   // Feed the engine the declarative batch states whenever they change.
-  createEffect(() => {
+  trackedEffect(() => {
     if (!declarative()) return;
     const inputs = map(
       (b, i) => ({

@@ -16,8 +16,8 @@
 // implementation is the bug fixed on 2026-08-04.
 // See `SelectableTableOmitted` in ./types.
 // ============================================
-import { splitProps } from "../../internal/solid-compat";
-import { For, createMemo, Show, createEffect } from "solid-js";
+import { trackedEffect, splitProps } from "../../internal/solid-compat";
+import { For, createMemo, Show } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import "../../internal/style/checkBox.css";
 import { clickableCursor } from "../../internal/style/clickable";
@@ -245,7 +245,7 @@ export function SelectableTable<T extends TableRow>(
                       type="checkbox"
                       checked={allSelected()}
                       ref={(el) =>
-                        createEffect(() => {
+                        trackedEffect(() => {
                           el.indeterminate = someSelected();
                         })
                       }

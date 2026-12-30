@@ -9,9 +9,9 @@
 // label/labelPosition, onCheckedChange, create* factory) so the two
 // boolean controls stay interchangeable at the call site.
 // ============================================
-import { type Component, createEffect, createUniqueId } from "solid-js";
+import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
+import { type Component, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import type { ColorVariant } from "../../types";
 import "../../internal/style/checkBox.css";
 import "./Checkbox.css";
@@ -55,7 +55,7 @@ export const Checkbox: Component<CheckboxProps> = (props) => {
 
   // `indeterminate` is a DOM property, not an attribute — sync it via ref.
   let inputEl: HTMLInputElement | undefined;
-  createEffect(() => {
+  trackedEffect(() => {
     if (inputEl) inputEl.indeterminate = local.indeterminate ?? false;
   });
 

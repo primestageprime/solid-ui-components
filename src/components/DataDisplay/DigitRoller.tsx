@@ -6,8 +6,8 @@
 // Owns CSS (DigitRoller.css), no component imports.
 // Animated digit-by-digit value transition.
 // ============================================
-import { type Component, For, Show, createEffect, createMemo, createSignal } from "solid-js";
-import { splitProps } from "../../internal/solid-compat";
+import { trackedEffect, splitProps } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo, createSignal } from "solid-js";
 import { map, filter } from "../../fn";
 import "./DigitRoller.css";
 
@@ -142,7 +142,7 @@ export const DigitRoller: Component<DigitRollerProps> = (props) => {
   // on every change (numeric counts roll by default — Peter, 2026-07-14).
   // An explicit `previousValue` prop takes precedence.
   const [autoPrev, setAutoPrev] = createSignal<string | null>(null);
-  createEffect<string | undefined>((last) => {
+  trackedEffect<string | undefined>((last) => {
     const v = value();
     if (last !== undefined && last !== v) setAutoPrev(last);
     return v;
@@ -185,7 +185,7 @@ export const DigitRoller: Component<DigitRollerProps> = (props) => {
   const [started, setStarted] = createSignal(false);
 
   // When animate becomes true, trigger the transition after one frame
-  createEffect(() => {
+  trackedEffect(() => {
     if (shouldAnimate()) {
       setStarted(false);
       requestAnimationFrame(() => {
@@ -199,7 +199,7 @@ export const DigitRoller: Component<DigitRollerProps> = (props) => {
   });
 
   // Fire onAnimationEnd after the last digit finishes
-  createEffect(() => {
+  trackedEffect(() => {
     if (started()) {
       const cols = columns();
       const digitCount = filter((c) => c.type === "digit", cols).length;
@@ -212,7 +212,7 @@ export const DigitRoller: Component<DigitRollerProps> = (props) => {
   });
 
   // If same value or no previous, fire immediately
-  createEffect(() => {
+  trackedEffect(() => {
     if (
       (local.animate ?? true) &&
       (effectivePrev() == null || effectivePrev() === value())

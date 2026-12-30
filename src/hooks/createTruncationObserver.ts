@@ -1,6 +1,7 @@
 // Hook — createTruncationObserver (Depth 0: composes the DOM ResizeObserver
 // only; no library imports).
-import { createSignal, createEffect, onCleanup, type Accessor } from "solid-js";
+import { trackedEffect } from "../internal/solid-compat";
+import { createSignal, type Accessor } from "solid-js";
 import { isServer } from "@solidjs/web";
 import { observeSize } from "../internal/dom/observeSize";
 
@@ -53,20 +54,20 @@ export function createTruncationObserver(
   };
 
   // Observe the element's own box; re-measure whenever it resizes.
-  createEffect(() => {
+  trackedEffect(() => {
     const el = ref();
     if (!el) return;
     measure();
     // `measure` re-reads scrollWidth/clientWidth off the element itself, so the
     // reported size is ignored — observeSize only governs WHEN it runs (change-
     // guarded + rAF-deferred out of the observer's dispatch phase).
-    onCleanup(observeSize(el, () => measure()));
+    return observeSize(el, () => measure());
   });
 
   // Content can change the clip state without resizing the box (same width,
   // longer string). Re-measure on the next microtask so layout reflects it.
   if (deps) {
-    createEffect(() => {
+    trackedEffect(() => {
       deps();
       queueMicrotask(measure);
     });

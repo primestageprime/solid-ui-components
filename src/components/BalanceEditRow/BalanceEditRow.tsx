@@ -22,7 +22,7 @@
 // A success shows nothing here: the caller says it in a notification.
 // ============================================
 import { effectOn } from "../../internal/solid-compat";
-import { type Component, Show, createEffect, createSignal } from "solid-js";
+import { type Component, Show, createSignal } from "solid-js";
 import { BusyWord } from "../../internal/BusyWord";
 import { restFocus } from "../../internal/dom/restFocus";
 import { SubmitForm } from "../../internal/SubmitForm";

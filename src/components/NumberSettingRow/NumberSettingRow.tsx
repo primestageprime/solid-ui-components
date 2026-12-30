@@ -18,7 +18,7 @@
 // here: the caller says it in a notification.
 // ============================================
 import { effectOn, batch } from "../../internal/solid-compat";
-import { type Component, Show, createEffect, createSignal } from "solid-js";
+import { type Component, Show, createSignal } from "solid-js";
 import { AnsweredRow } from "../../internal/AnsweredRow";
 import { claimEscape } from "../../internal/claimEscape";
 import { fieldsIn } from "../../internal/dom/nameField";

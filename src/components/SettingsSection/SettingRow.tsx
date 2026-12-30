@@ -15,16 +15,9 @@
 //
 // A yes/no setting is a `CheckboxField`, which has its own label and hint.
 // ============================================
-import {
-  type Component,
-  Show,
-  createEffect,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect, onMount } from "../../internal/solid-compat";
+import { type Component, Show, createSignal, createUniqueId, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { onMount } from "../../internal/solid-compat";
 import { type NamedField, nameField } from "../../internal/dom/nameField";
 import "../../internal/style/settingTouch.css";
 import {
@@ -67,7 +60,7 @@ export const SettingRow: Component<SettingRowProps> = (props) => {
   onMount(() => {
     // After the children are in the page, and again when the row's control is
     // swapped (a value that turns into a field).
-    createEffect(name);
+    trackedEffect(name);
     const swaps = new MutationObserver(name);
     const el = slot();
     if (el !== undefined) swaps.observe(el, { childList: true, subtree: true });

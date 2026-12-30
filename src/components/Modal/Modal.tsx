@@ -11,17 +11,9 @@
 // On open, focus goes to the first field (or a `data-autofocus` one, or the
 // submit button), and back to the opener on close (see hooks/initialFocus).
 // ============================================
-import {
-  type Component,
-  Show,
-  createEffect,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-  untrack,
-} from "solid-js";
+import { trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { type Component, Show, createSignal, createUniqueId, onCleanup, untrack } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import type { ColorVariant, CornerStyle } from "../../types";
 import { focusOnOpen } from "../../hooks/initialFocus";
 import { type HeldNotice, offerNoticeHost } from "../../internal/dialogNotice";
@@ -85,7 +77,7 @@ export const Modal: Component<ModalProps> = (props) => {
   // The dialog says it, owns it, and hands it the first Escape.
   const [notice, setNotice] = createSignal<HeldNotice>();
   let overlay: HTMLDivElement | undefined;
-  createEffect(() => {
+  trackedEffect(() => {
     if (props.open) {
       const leaveHosts = overlay && offerNoticeHost({ layer: overlay, hold: setNotice });
       const closeLayer = openHotkeyLayer(layer);

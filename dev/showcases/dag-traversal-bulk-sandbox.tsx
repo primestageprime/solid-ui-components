@@ -5,15 +5,8 @@
 // layout modes: horizontal, vertical, snake. Auto-play is biased so
 // "implement" takes 4–10s while every other step is ~1s.
 // ============================================
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect } from "../../src/internal/solid-compat";
+import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import { DigitRoller } from "../../src/components/DataDisplay/DigitRoller";
 
 type Stage = { id: string; label: string; owner?: string };
@@ -349,7 +342,7 @@ export const DagTraversalBulkSandboxShowcase: Component = () => {
       scheduleAuto();
     }, delay);
   };
-  createEffect(() => {
+  trackedEffect(() => {
     if (autoPlay()) {
       scheduleAuto();
     } else if (autoTimer !== undefined) {

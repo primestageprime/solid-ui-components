@@ -25,15 +25,8 @@
 // a pin stands on a month, shows a ghost first, and drags.
 // ============================================
 import { find, map, pluck } from "../../fn";
-import {
-  type Component,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  Show,
-} from "solid-js";
-import { mergeProps, onMount } from "../../internal/solid-compat";
+import { trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
+import { type Component, createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
 import type { PlotLock } from "../Chart/plotLock";
 import { type KeepClearRect, KeepClearPopover } from "../KeepClearPopover";
@@ -144,7 +137,7 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
   });
   const member = props.plotLock.join();
   onCleanup(() => member.leave());
-  createEffect(() =>
+  trackedEffect(() =>
     member.report({
       natural: NATURAL,
       origin: host?.getBoundingClientRect().left ?? 0,

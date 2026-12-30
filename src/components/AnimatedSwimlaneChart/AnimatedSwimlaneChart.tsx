@@ -3,8 +3,8 @@
 // AnimatedSwimlaneChart — Composite (Depth 2). Composes SwimlaneAnimatedLane (Depth 1).
 // Tags: shows:flow, shows:graph, shows:card, does:animate, does:click, does:pan, does:zoom, data:steps, data:graph, role:panel
 // src/components/AnimatedSwimlaneChart/AnimatedSwimlaneChart.tsx
-import { For, createEffect, createMemo, createSignal, onCleanup, type Component } from "solid-js";
-import { onMount, mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, onMount, mergeProps } from "../../internal/solid-compat";
+import { For, createMemo, createSignal, onCleanup, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type {
   StatusFlowNode,
@@ -254,7 +254,7 @@ export const AnimatedSwimlaneChartBase: Component<
   };
   const clearHold = (id: string) => clearTimer(holdTimers, id);
 
-  createEffect(() => {
+  trackedEffect(() => {
     const groups = lanes();
     const holdMs = timing().reorderHoldMs ?? 10000;
     const settleMs = timing().laneResizeSettleMs ?? 3000;

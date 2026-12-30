@@ -9,7 +9,8 @@
 // beside its dot. It measures the captions, and the caller places them. While
 // the pointer reads a day only the dots stay, so the reading is clear.
 // ============================================
-import { type Component, For, Show, createEffect } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Component, For, Show } from "solid-js";
 import { map } from "../../fn";
 import { Placed } from "./Placed";
 import {
@@ -32,7 +33,7 @@ export interface PointCaptionsProps {
 export const PointCaptions: Component<PointCaptionsProps> = (props) => {
   let captionsEl: HTMLDivElement | undefined;
   // After the text is in the page, and before the browser paints it.
-  createEffect(() => {
+  trackedEffect(() => {
     void props.points;
     props.onMeasure(
       map(

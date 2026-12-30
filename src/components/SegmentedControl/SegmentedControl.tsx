@@ -8,7 +8,7 @@
 // states, per-state color, and radio-group keyboard semantics.
 // ============================================
 import { effectOn, splitProps, mergeProps } from "../../internal/solid-compat";
-import { type Component, For, Show, createComputed, createEffect, on } from "solid-js";
+import { type Component, For, Show, createComputed, on } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
 import { pipe, filter, pluck } from "../../fn";

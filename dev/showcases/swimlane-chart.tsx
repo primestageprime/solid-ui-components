@@ -1,4 +1,5 @@
-import { type Component, For, createEffect, createSignal, onCleanup } from "solid-js";
+import { trackedEffect } from "../../src/internal/solid-compat";
+import { type Component, For, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import {
   SwimlaneChart,
@@ -376,10 +377,10 @@ const AnimatedChain: Component = () => {
   };
   const goBack = () => idx() > 0 && setIdx(idx() - 1);
 
-  createEffect(() => {
+  trackedEffect(() => {
     if (!playing()) return;
     const t = setInterval(advance, ANIM_TICK_MS);
-    onCleanup(() => clearInterval(t));
+    return () => clearInterval(t);
   });
 
   const nodes = (): DAGNode<AnimNodeData>[] => {

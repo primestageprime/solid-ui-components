@@ -37,7 +37,7 @@
 // settled only after its wait AND its slide.
 // ============================================
 import { effectOn } from "../../internal/solid-compat";
-import { type Component, createEffect, createSignal, onCleanup } from "solid-js";
+import { type Component, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, length, map } from "../../fn";
 import "./SlideReveal.css";

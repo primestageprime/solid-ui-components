@@ -25,8 +25,8 @@
 // Vertical strips keep their old single-element shape (the root IS the
 // tablist) and never fold.
 // ============================================
-import { effectOn, mergeProps, onMount } from "../../internal/solid-compat";
-import { type Component, For, Show, createEffect, createSignal, onCleanup } from "solid-js";
+import { effectOn, trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
+import { type Component, For, Show, createSignal, onCleanup } from "solid-js";
 import { type JSX, isServer } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
 import { findIndex, map } from "../../fn";
@@ -212,7 +212,7 @@ const FoldingStrip = (props: TabsProps & { class: string }) => {
   // The strip, and the few boxes around it: in a parent that sizes itself
   // from its content (a plain Row in a dialog header), a folded strip never
   // grows when the room does — only an ancestor further out changes size.
-  createEffect(() => {
+  trackedEffect(() => {
     if (isServer || !strip) return;
     let el: Element | null = strip;
     for (let depth = 0; el && depth <= ANCESTORS_WATCHED; depth++) {

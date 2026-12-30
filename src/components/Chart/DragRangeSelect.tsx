@@ -5,8 +5,8 @@
 // Config-only consumer of context.drag.range — the root <Chart> owns the
 // pointer listener, so this slot deliberately attaches none of its own
 // (would clobber dispatch).
-import { type Component, Show, createEffect } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { type Component, Show } from "solid-js";
 import { useChart } from "./context";
 import type { DragRange } from "./context";
 
@@ -46,7 +46,7 @@ export const DragRangeSelect: Component<DragRangeSelectProps> = (props) => {
 
   // Live preview: fires on every drag.range change while the pointer is held.
   // The visual band (below) renders from the same live signal.
-  createEffect(() => {
+  trackedEffect(() => {
     const range = ctx.drag.range();
     if (range == null) return;
     merged.onRangePreview?.(range.start, range.end);
@@ -55,7 +55,7 @@ export const DragRangeSelect: Component<DragRangeSelectProps> = (props) => {
   // Commit: fires ONLY when a drag completes (pointerup). The Chart root
   // pulses `drag.committed` once per drag; the `lastCommitted` guard
   // dedupes if downstream reactivity re-runs the effect with the same value.
-  createEffect(() => {
+  trackedEffect(() => {
     const committed = ctx.drag.committed();
     if (committed == null) return;
     const xs = ctx.xScale();

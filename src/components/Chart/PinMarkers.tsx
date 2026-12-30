@@ -4,17 +4,9 @@
 // Tags: shows:mark, shows:icon, does:click, does:hover, data:events, role:slot
 // `renderPin` is an escape hatch when the descriptor cannot express what
 // the consumer needs (otherwise the slot renders one ShapeGlyph per pin).
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createUniqueId,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo, createUniqueId, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import { useChart } from "./context";
 import { DEFAULT_GLYPH_SIZE, ShapeGlyph, type Descriptor } from "./shapes";
@@ -131,7 +123,7 @@ export function PinMarkers<TPin extends Pin = Pin>(
   const nearestIdx = createMemo(() => nearest()?.idx ?? -1);
 
   // Participate in the chart-level "nearest emphasis" coordinator.
-  createEffect(() => {
+  trackedEffect(() => {
     const n = nearest();
     if (n == null) {
       ctx.emphasis.clear(slotId);

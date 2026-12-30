@@ -3,14 +3,8 @@
 // It works in any scroller: the queue itself, a box around it, or the page.
 // The visible part is the window cut down by every box that clips the queue,
 // and one captured `scroll` listener hears all of them.
-import {
-  type Accessor,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  untrack,
-} from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Accessor, createMemo, createSignal, onCleanup, untrack } from "solid-js";
 import { isServer } from "@solidjs/web";
 import { filter, find, flatMap, map, sum } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -140,7 +134,7 @@ export function createRowWindow(deps: {
     setGeometry(next);
   };
 
-  createEffect(() => {
+  trackedEffect(() => {
     const root = deps.root();
     if (!windowed() || !root) return;
     const remeasure = () => {
@@ -163,7 +157,7 @@ export function createRowWindow(deps: {
     });
     // Also each leaf's body: a row that changes height changes its body, and
     // changes the queue's own box only when the queue is not the scroller.
-    createEffect(() => {
+    trackedEffect(() => {
       deps.leaves();
       const watched = [
         root,
@@ -171,15 +165,15 @@ export function createRowWindow(deps: {
         ...root.querySelectorAll("[data-gbq-body]"),
       ];
       const stops = map((el: Element) => observeSize(el, remeasure), watched);
-      onCleanup(() => {
+      return () => {
         for (const stop of stops) stop();
-      });
+      };
     });
   });
 
   // After each draw, before the paint: measure the rows that are new. It ends
   // because `addReading` returns the same object once nothing is new.
-  createEffect(() => {
+  trackedEffect(() => {
     slots();
     if (windowed()) measure();
   });

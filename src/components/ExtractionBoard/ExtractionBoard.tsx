@@ -28,18 +28,17 @@
 // columns are equal-width via ProportionalItem (flex 1 1 0) and each CellBox
 // uses scrollWhenSmall={false} so a sliding card isn't clipped.
 // ============================================
+import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
 import {
   For,
   Show,
   createMemo,
-  createEffect,
   createSignal,
   onCleanup,
   type Component,
   createStore,
   reconcile,
 } from "solid-js";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { CenteredStack, NarrowStack, StretchRow } from "../Layout/variants";
 import "./ExtractionBoard.css";
@@ -242,7 +241,7 @@ export const ExtractionBoard: Component<ExtractionBoardProps> = (rawProps) => {
   // keyed by name → persisting tables keep their element (fields update
   // fine-grained); only add/remove on a real status change.
   const [doing, setDoing] = createStore<DoingItem[]>([]);
-  createEffect(() =>
+  trackedEffect(() =>
     setDoing(reconcile(doingFlat(), { key: "name", merge: true })),
   );
   const doingByCategory = createMemo(() => {
@@ -271,7 +270,7 @@ export const ExtractionBoard: Component<ExtractionBoardProps> = (rawProps) => {
   const [rowOrder, setRowOrder] = createSignal<string[]>(sortedByStatus());
   let resortTimer: ReturnType<typeof setTimeout> | undefined;
   let lastStatusSig = "";
-  createEffect(() => {
+  trackedEffect(() => {
     const sum = summaryByCategory();
     const sig = pipe(
       catOrder(),
@@ -298,7 +297,7 @@ export const ExtractionBoard: Component<ExtractionBoardProps> = (rawProps) => {
     slurpMs: timing().slurpMs ?? 600,
     enterMs: timing().enterMs ?? timing().slurpMs ?? 600,
   });
-  createEffect(() => {
+  trackedEffect(() => {
     const done = doneByCategory();
     const todo = todoByCategory();
     const doingNow = doingFlat();

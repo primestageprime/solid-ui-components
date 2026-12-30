@@ -9,7 +9,7 @@
 // inside .sui-chart, so absolute coords (left/top) resolve against the chart.
 import { effectOn, onMount } from "../../internal/solid-compat";
 import { type JSX, Portal } from "@solidjs/web";
-import { Show, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
+import { Show, createMemo, createSignal, onCleanup } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
 import { useChart } from "./context";
 import { chartToOverlay, placeTooltipX } from "./tooltipPlacement";

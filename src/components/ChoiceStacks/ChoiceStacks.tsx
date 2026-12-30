@@ -30,14 +30,13 @@
 //
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
+import { trackedEffect, effectOn } from "../../internal/solid-compat";
 import {
   type Component,
   Match,
   Show,
   Switch,
   createComputed,
-  createEffect,
   createMemo,
   createSignal,
   on,
@@ -202,7 +201,7 @@ export const ChoiceStacks = <SortId extends string = string>(
   };
 
   // The page took the open group away.
-  createEffect(() => {
+  trackedEffect(() => {
     if (openId() !== null && !open()) setOpenId(null);
   });
 

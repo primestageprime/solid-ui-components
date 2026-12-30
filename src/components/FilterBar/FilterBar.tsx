@@ -22,16 +22,8 @@
 // the overlay is a sibling of the row, anchored by a measured x offset. One
 // menu is open at a time, so a single overlay node is enough.
 // ============================================
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-} from "solid-js";
-import { onMount } from "../../internal/solid-compat";
+import { trackedEffect, onMount } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
 import { filter as fnFilter, find as fnFind, map as fnMap } from "../../fn";
 import "./FilterBar.css";
@@ -143,7 +135,7 @@ export const FilterBar: Component<FilterBarProps> = (props) => {
   });
 
   // A pending dimension that has since gained terms is no longer pending.
-  createEffect(() => {
+  trackedEffect(() => {
     const activeIds = new Set(fnMap((g: FilterGroup) => g.id, props.filters));
     const stillPending = fnFilter((id: string) => !activeIds.has(id), pending());
     if (stillPending.length !== pending().length) setPending(stillPending);
@@ -276,7 +268,7 @@ export const FilterBar: Component<FilterBarProps> = (props) => {
   // measurement would cache zeros forever. Bounded so a permanently hidden bar
   // can't spin.
   const MAX_MEASURE_FRAMES = 20;
-  createEffect(() => {
+  trackedEffect(() => {
     const n = renderGroups().length;
     setVisibleGroups(Number.POSITIVE_INFINITY);
     setNaturalWidths([]);

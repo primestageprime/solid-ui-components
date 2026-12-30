@@ -48,10 +48,10 @@
 // `null`), and the consumer hands the dials and `scale` the domain for it —
 // MarkedSlider glides its drawing to the new domain.
 // ============================================
+import { trackedEffect, onMount } from "../../internal/solid-compat";
 import {
   For,
   type Accessor,
-  createEffect,
   createMemo,
   createSignal,
   type Component,
@@ -59,7 +59,6 @@ import {
   untrack,
 } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { onMount } from "../../internal/solid-compat";
 import { DialCardSlotBox, DialCardStripRow, FillScrollXBox } from "../Layout";
 import { type ButtonDataProps, SideCountButton } from "../Button";
 import { Tooltip } from "../Tooltip";
@@ -255,7 +254,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	/** One side count strip. It keeps its last count while it shrinks. */
 	const sideStrip = (side: DialStripSide): JSX.Element => {
 		const [last, setLast] = createSignal(0);
-		createEffect(() => {
+		trackedEffect(() => {
 			const n = countOf(side);
 			if (n > 0) setLast(n);
 		});
@@ -284,7 +283,7 @@ export function DialCardStrip<T extends { readonly id: string }>(
 	};
 
 	/** A card that leaves the strip while open or rolled closes at once. */
-	createEffect(() => {
+	trackedEffect(() => {
 		const ids = new Set(map((c) => c.id, props.cards));
 		const f = untrack(focus);
 		const r = untrack(rolled);

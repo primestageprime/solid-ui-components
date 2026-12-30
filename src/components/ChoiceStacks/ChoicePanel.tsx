@@ -9,7 +9,7 @@
 // export it.
 // ============================================
 import { effectOn } from "../../internal/solid-compat";
-import { type Component, Show, createEffect } from "solid-js";
+import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
 import { MutedEmptyState } from "../Feedback";

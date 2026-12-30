@@ -1,7 +1,8 @@
 // AnsweredRow — a `SettingRow` whose field can be wrong. One line under it holds
 // the hint, or what is wrong. Both have their room from the start, so an error
 // moves nothing. `NumberSettingRow` and `SubmitFieldRow` draw it.
-import { type Component, createEffect, createSignal, createUniqueId } from "solid-js";
+import { trackedEffect } from "./solid-compat";
+import { type Component, createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { FieldMessageBox, TightStack } from "../components/Layout";
 import { SettingRow } from "../components/SettingsSection";
@@ -29,7 +30,7 @@ export const AnsweredRow: Component<AnsweredRowProps> = (props) => {
   const problemId = `${hintId}-problem`;
   const [row, setRow] = createSignal<HTMLElement>();
 
-  createEffect(() => {
+  trackedEffect(() => {
     const el = row();
     const field = el === undefined ? undefined : fieldsIn(el)[0];
     if (field === undefined) return;

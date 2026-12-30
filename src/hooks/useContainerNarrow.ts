@@ -1,4 +1,5 @@
-import { createSignal, createEffect, onCleanup, type Accessor } from "solid-js";
+import { trackedEffect } from "../internal/solid-compat";
+import { createSignal, type Accessor } from "solid-js";
 import { isServer } from "@solidjs/web";
 import { observeSize } from "../internal/dom/observeSize";
 
@@ -32,12 +33,12 @@ export function useContainerNarrow(
   const [isNarrow, setIsNarrow] = createSignal(false);
   if (isServer || typeof ResizeObserver === "undefined") return isNarrow;
 
-  createEffect(() => {
+  trackedEffect(() => {
     const el = ref();
     if (!el) return;
     // observeSize subsumes the hand-rolled rAF coalescing this hook used to do,
     // and adds the change-guard it lacked.
-    onCleanup(observeSize(el, (size) => setIsNarrow(size.width < thresholdPx)));
+    return observeSize(el, (size) => setIsNarrow(size.width < thresholdPx));
   });
 
   return isNarrow;

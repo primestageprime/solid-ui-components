@@ -11,9 +11,9 @@
 //
 // It is fixed to the screen, so a scroll calls `onClose`. It takes no pointer.
 // ============================================
-import { type Component, createEffect, createSignal, onCleanup } from "solid-js";
+import { trackedEffect, mergeProps } from "../../internal/solid-compat";
+import { type Component, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps } from "../../internal/solid-compat";
 import { type KeepClearRect, type Placed, placePopover } from "./placement";
 import "./KeepClearPopover.css";
 
@@ -33,7 +33,7 @@ export const KeepClearPopover: Component<KeepClearPopoverProps> = (props) => {
   let card: HTMLDivElement | undefined;
   /** Where it stands on screen, or null while it is being measured (hidden). */
   const [spot, setSpot] = createSignal<Placed | null>(null);
-  createEffect(() => {
+  trackedEffect(() => {
     const { anchor, host, keepClear } = props;
     if (host === undefined || card === undefined) return;
     const box = host.getBoundingClientRect();

@@ -10,8 +10,8 @@ import {
   Tooltip as KobalteTooltip,
   type TooltipRootProps,
 } from "@kobalte/core/tooltip";
-import type { Accessor, Component, ValidComponent } from "solid-js";
-import type { JSX } from "@solidjs/web";
+import type { Accessor, Component } from "solid-js";
+import type { JSX, ValidComponent } from "@solidjs/web";
 import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Tooltip.css";
 import { pipe, filter, join } from "../../fn";

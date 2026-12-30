@@ -16,10 +16,10 @@
 // once made (see ./collapse). The bar fills its parent's height (or an explicit
 // `height`). Chrome is neutral — the only role color is a dot beside each
 // bucket label (a chevron, on a collapsible one).
+import { trackedEffect } from "../../internal/solid-compat";
 import {
   For,
   Show,
-  createEffect,
   createMemo,
   createSignal,
   createUniqueId,
@@ -251,7 +251,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
 
   // Reacts on CHANGE of `scrollToKey`, so a consumer can re-request the same
   // key by clearing then re-setting it. No-op when undefined or unmatched.
-  createEffect(() => {
+  trackedEffect(() => {
     const key = props.scrollToKey;
     if (!key) return;
     revealRow(key);
@@ -268,7 +268,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
 
   // Re-snapshot after every paint so a transfer detected on the next change has
   // the previous frame's geometry to animate from.
-  createEffect(() => {
+  trackedEffect(() => {
     buckets();
     requestAnimationFrame(() => {
       if (rootRef) motion.capture(rootRef);
@@ -279,7 +279,7 @@ export function BucketQueue<T>(props: BucketQueueProps<T>): JSX.Element {
   // there is no intermediate frame in which it belongs nowhere.
   let prevBucketByKey: ReadonlyMap<string, string> = new Map();
   let prevKeysByBucket: ReadonlyMap<string, readonly string[]> = new Map();
-  createEffect(() => {
+  trackedEffect(() => {
     const next = buckets().bucketByKey;
     const nextKeys = keysByBucket();
     const moves = diffTransfers(prevBucketByKey, next, bucketKeys());

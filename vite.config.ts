@@ -1,9 +1,8 @@
 import { defineConfig, type Plugin } from "vite";
-import solidPlugin from "vite-plugin-solid";
+import solidPlugin from "@solidjs/vite-plugin";
 import dts from "vite-plugin-dts";
 import { resolve } from "path";
 import { mkdirSync, readdirSync, copyFileSync, readFileSync, writeFileSync } from "fs";
-import devtools from "solid-devtools/vite";
 
 function copyThemes(): Plugin {
   return {
@@ -117,8 +116,7 @@ const KOBALTE_EXTERNAL_PATTERN = /^@kobalte\/core(\/.+)?$/;
 
 const BASE_EXTERNALS: string[] = [
   "solid-js",
-  "solid-js/web",
-  "solid-js/store",
+  "@solidjs/web",
   "katex",
   "d3-dag",
 ];
@@ -147,10 +145,6 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [
-      // Solid DevTools — dev gallery only, never included in library builds.
-      // Gated on `command === "serve"` so it is completely absent from
-      // `build:client` (SUI_BUILD_TARGET=client) and `build:server` runs.
-      isServe && devtools({ autoname: true }),
       // For the server bundle, turn on SSR codegen in vite-plugin-solid so
       // JSX compiles to ssr()/ssrElement() instead of template()/insert()/etc.
       // The resulting bundle has no top-level imports of DOM-only symbols
@@ -290,8 +284,7 @@ export default defineConfig(({ command, mode }) => {
                 preserveModulesRoot: "src",
                 globals: {
                   "solid-js": "solidJs",
-                  "solid-js/web": "solidJsWeb",
-                  "solid-js/store": "solidJsStore",
+                  "@solidjs/web": "solidJsWeb",
                 },
               },
             },

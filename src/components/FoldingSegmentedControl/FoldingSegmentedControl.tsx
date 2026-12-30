@@ -24,7 +24,7 @@
 // bar back for one microtask (before paint), reads it, then decides.
 // ============================================
 import { effectOn, mergeProps } from "../../internal/solid-compat";
-import { type Component, Show, createEffect } from "solid-js";
+import { type Component, Show } from "solid-js";
 import { isServer } from "@solidjs/web";
 import { TightNoShrinkClusterRow } from "../Layout/variants";
 import { SegmentedControl } from "../SegmentedControl";

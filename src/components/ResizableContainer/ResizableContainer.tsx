@@ -6,17 +6,9 @@
 // Owns CSS (ResizableContainer.css), no component imports.
 // Container with draggable edge handles for manual resize.
 // ============================================
-import {
-  type Accessor,
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect, onMount } from "../../internal/solid-compat";
+import { type Accessor, type Component, For, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { onMount } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import "./ResizableContainer.css";
 import { pipe, filter, join } from "../../fn";
@@ -77,7 +69,7 @@ export const ResizableContainer: Component<ResizableContainerProps> = (
     createSignal<ResizeDirection | null>(null);
   const [isClient, setIsClient] = createSignal(false);
 
-  createEffect(() => {
+  trackedEffect(() => {
     const ext = props.externalWidth?.();
     if (ext !== undefined) setWidth(ext);
   });

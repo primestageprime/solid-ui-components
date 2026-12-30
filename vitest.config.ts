@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from "vitest/config";
-import solidPlugin from "vite-plugin-solid";
+import solidPlugin from "@solidjs/vite-plugin";
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 
@@ -46,7 +46,7 @@ function rawCssPlugin(): Plugin {
 // Vitest config kept separate from vite.config.ts to avoid the build's SSR /
 // dts plumbing. Tests run jsdom + the Solid testing-mode JSX transform.
 export default defineConfig({
-  plugins: [rawCssPlugin(), solidPlugin({ hot: false })],
+  plugins: [rawCssPlugin(), solidPlugin({ refresh: false })],
   resolve: {
     conditions: ["development", "browser"],
   },

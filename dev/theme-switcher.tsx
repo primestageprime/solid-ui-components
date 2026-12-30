@@ -1,5 +1,6 @@
 // dev/theme-switcher.tsx
-import { type Component, createSignal, createEffect, For } from "solid-js";
+import { trackedEffect } from "../src/internal/solid-compat";
+import { type Component, createSignal, For } from "solid-js";
 import {
   getPersistedTheme,
   loadTheme,
@@ -11,7 +12,7 @@ import {
 export const ThemeSwitcher: Component = () => {
   const [theme, setTheme] = createSignal<ThemeId>(getPersistedTheme());
 
-  createEffect(() => {
+  trackedEffect(() => {
     const current = theme();
     loadTheme(current);
     persistTheme(current);

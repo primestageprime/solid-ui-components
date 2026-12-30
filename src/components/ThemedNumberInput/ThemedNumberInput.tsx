@@ -26,16 +26,8 @@ import {
   type NumberFieldRootProps as KobalteNumberFieldRootProps,
   useNumberFieldContext,
 } from "@kobalte/core/number-field";
-import {
-  type Accessor,
-  type Component,
-  Show,
-  createEffect,
-  createSignal,
-  onCleanup,
-  untrack,
-} from "solid-js";
-import { batch, splitProps } from "../../internal/solid-compat";
+import { trackedEffect, batch, splitProps } from "../../internal/solid-compat";
+import { type Accessor, type Component, Show, createSignal, onCleanup, untrack } from "solid-js";
 import { ICON_PATHS } from "../Icon/Icon";
 import {
   INPUT_DEFAULT_WIDTH_MAX,
@@ -275,7 +267,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
   // often as it likes and never reach the caller. The effect, not kobalte,
   // decides when the field is clear.
   const [isCleared, setIsCleared] = createSignal(false);
-  createEffect(() => {
+  trackedEffect(() => {
     setIsCleared(local.value !== undefined && local.value() === undefined);
   });
 
@@ -443,7 +435,7 @@ export const ThemedNumberInput: Component<ThemedNumberInputProps> = (props) => {
   // drawn inside a `Show` fallback, and a style read there rebuilt the field
   // (and lost focus) as each digit was typed.
   const [groupEl, setGroupEl] = createSignal<HTMLDivElement>();
-  createEffect(() => {
+  trackedEffect(() => {
     const el = groupEl();
     if (el === undefined || local.look !== "headcount") return;
     el.style.width = `${headcountWidth(headcountDigits())}px`;

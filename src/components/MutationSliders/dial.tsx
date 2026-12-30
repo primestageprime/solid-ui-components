@@ -60,7 +60,8 @@
 // move its peers instead of itself, and that decision cannot be made here
 // without this component knowing the row.
 // ============================================
-import { type Component, Show, createEffect, children, createSignal, onCleanup } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Component, Show, children, createSignal } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
 import {
   GlyphSlotGhostButton,
@@ -185,19 +186,19 @@ export const MutationDial: Component<MutationDialProps> = (props) => {
    * in the document re-checks it. A press runs the check after the browser
    * has moved the focus.
    */
-  createEffect(() => {
+  trackedEffect(() => {
     if (!hovered() && !focused()) return;
     const later = () => queueMicrotask(sync);
     document.addEventListener("pointermove", later, true);
     document.addEventListener("pointerdown", later, true);
     document.addEventListener("focusin", later, true);
     document.addEventListener("keydown", later, true);
-    onCleanup(() => {
+    return () => {
       document.removeEventListener("pointermove", later, true);
       document.removeEventListener("pointerdown", later, true);
       document.removeEventListener("focusin", later, true);
       document.removeEventListener("keydown", later, true);
-    });
+    };
   });
   /** A linked dial always shows its link — it is the group's visible mark. */
   const showLink = (): boolean =>

@@ -19,7 +19,7 @@
 // the document hides the chart.
 // ============================================
 
-import { type Accessor, createEffect, createSignal, onCleanup, untrack } from "solid-js";
+import { type Accessor, createSignal, onCleanup, untrack } from "solid-js";
 import { type ProgressClock, realClock } from "../progress/useProgressEngine";
 
 /**

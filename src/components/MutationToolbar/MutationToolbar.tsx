@@ -30,7 +30,7 @@
 // quieter. Reset shrinks to an icon for the same reason — one destructive
 // word per row was already one too many.
 import { effectOn, mergeProps } from "../../internal/solid-compat";
-import { type Component, Show, createEffect } from "solid-js";
+import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, map } from "../../fn";
 import { createRowFold } from "../../internal/rowFold/createRowFold";

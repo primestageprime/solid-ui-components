@@ -31,7 +31,7 @@
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
 import { effectOn } from "../../internal/solid-compat";
-import { type Component, Show, createEffect, createMemo, createSignal } from "solid-js";
+import { type Component, Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, flatMap, map } from "../../fn";
 import { EachById } from "../../internal/liveById";

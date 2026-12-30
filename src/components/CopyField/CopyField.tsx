@@ -13,7 +13,7 @@
 // may have to tell an l from a 1.
 // ============================================
 import { effectOn } from "../../internal/solid-compat";
-import { type Component, Show, createEffect, createSignal, onCleanup } from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import { SmallOutlinedButton } from "../Button";
 import { CodeLineInput } from "../Inputs/lineInputs";
 import { ClusterRow, GrowColumn, TightStack } from "../Layout";

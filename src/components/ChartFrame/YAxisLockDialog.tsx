@@ -17,7 +17,7 @@
 // every time the dialog closes, so the next open starts from the lock again.
 // ============================================
 import { effectOn, mergeProps } from "../../internal/solid-compat";
-import { type Accessor, type Component, createEffect, createSignal } from "solid-js";
+import { type Accessor, type Component, createSignal } from "solid-js";
 import {
   type YAxisDomain,
   type YAxisLockError,

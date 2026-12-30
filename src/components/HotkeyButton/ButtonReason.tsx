@@ -14,7 +14,8 @@
 // `document.body` (so a parent's `overflow: hidden` or a Modal does not clip
 // it), placed below the span and kept inside the viewport.
 // ============================================
-import { type Component, createEffect, createUniqueId, onCleanup, Show } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { type Component, createUniqueId, Show } from "solid-js";
 import { type JSX, Portal } from "@solidjs/web";
 
 /** The gap between the button and its reason, in px. */
@@ -48,17 +49,17 @@ export const ButtonReason: Component<ButtonReasonProps> = (props) => {
 		box.dataset.placed = "";
 	};
 
-	createEffect(() => {
+	trackedEffect(() => {
 		if (!props.open) return;
 		// Measure once the box has its width, then on every scroll and resize
 		// while it is open, as the span can move under a fixed box.
 		queueMicrotask(measure);
 		window.addEventListener("scroll", measure, true);
 		window.addEventListener("resize", measure);
-		onCleanup(() => {
+		return () => {
 			window.removeEventListener("scroll", measure, true);
 			window.removeEventListener("resize", measure);
-		});
+		};
 	});
 
 	return (

@@ -9,7 +9,8 @@
 // title left, a boxed count right, one hairline between rows, no +/- glyph (the header row
 // itself toggles) — and the selected item carries an accent bar that the group header shares.
 // The default variant (CollapsibleSection headers, padded items) is unchanged.
-import { createEffect, For, Show } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { map, some, sum } from "../../fn";
 import { CountChip } from "../Badge/CountChip";
@@ -79,7 +80,7 @@ export function GroupedSelector<T extends GroupedItem, G extends string>(
   let root: HTMLDivElement | undefined;
 
   // j and k move the kit's selection; keep the selected item in view.
-  createEffect(() => {
+  trackedEffect(() => {
     const id = selectedId();
     if (id === null || !root) return;
     const el = root.querySelector<HTMLElement>(`[data-item-id="${CSS.escape(id)}"]`);

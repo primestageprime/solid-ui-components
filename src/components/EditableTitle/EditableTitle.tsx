@@ -20,7 +20,7 @@
 // data-only exemption as SortableList.
 // ============================================
 import { effectOn, onMount } from "../../internal/solid-compat";
-import { type Component, Show, children, createEffect, createSignal, onCleanup } from "solid-js";
+import { type Component, Show, children, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./EditableTitle.css";
 import { noAutofillTextAttrs } from "../Inputs/noAutofill";

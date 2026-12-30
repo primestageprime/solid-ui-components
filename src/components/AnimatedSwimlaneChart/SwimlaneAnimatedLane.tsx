@@ -2,16 +2,8 @@
 // lastReviewedBy: adlai.arnold
 // SwimlaneAnimatedLane — Structural (Depth 1). SVG lane renderer; composes no library components.
 // src/components/AnimatedSwimlaneChart/SwimlaneAnimatedLane.tsx
-import {
-  createEffect,
-  createSignal,
-  onCleanup,
-  For,
-  Match,
-  Show,
-  Switch,
-  type Component,
-} from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { createSignal, onCleanup, For, Match, Show, Switch, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { rectCorner } from "../../internal/style/corner";
 import {
@@ -163,7 +155,7 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
   let prevRowsRef = props.rowCount;
   let rafHandle: number | undefined;
 
-  createEffect(() => {
+  trackedEffect(() => {
     const incoming = props.nodes;
     const sw = props.stageWidth;
     const md = props.maxDepth;

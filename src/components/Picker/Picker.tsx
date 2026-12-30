@@ -24,16 +24,8 @@
 // the picker should maintain the size of the largest option".
 // ============================================
 import { Select, useSelectContext } from "@kobalte/core/select";
-import { effectOn, onMount, splitProps } from "../../internal/solid-compat";
-import {
-  type Component,
-  For,
-  Show,
-  children,
-  createEffect,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect, effectOn, onMount, splitProps } from "../../internal/solid-compat";
+import { type Component, For, Show, children, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { find, findIndex, findLast } from "../../fn";
 import { type Shape, ShapeGlyph } from "../Chart/shapes";
@@ -279,7 +271,7 @@ const List = (props: {
 
   // An open reason is a layer above the list. A click elsewhere would close
   // the reason alone, so the list listens for itself.
-  createEffect(() => {
+  trackedEffect(() => {
     if (!list.isOpen()) return;
     const onClick = (e: MouseEvent) => {
       const at = e.target as Element;
@@ -292,12 +284,12 @@ const List = (props: {
       list.close();
     };
     document.addEventListener("click", onClick, true);
-    onCleanup(() => document.removeEventListener("click", onClick, true));
+    return () => document.removeEventListener("click", onClick, true);
   });
 
   // The list follows its trigger while the page or a modal scrolls. It closes
   // when the trigger scrolls out of view, so no unseen list keeps the keys.
-  createEffect(() => {
+  trackedEffect(() => {
     const trigger = list.triggerRef();
     if (!list.isOpen() || !trigger) return;
     if (typeof IntersectionObserver === "undefined") return;
@@ -305,12 +297,12 @@ const List = (props: {
       if (!entries[entries.length - 1].isIntersecting) list.close();
     });
     seen.observe(trigger);
-    onCleanup(() => seen.disconnect());
+    return () => seen.disconnect();
   });
 
   // A pick closes the list through `open`, which leaves Kobalte's own focus
   // state behind. With that state, the next opening would focus no option.
-  createEffect(() => {
+  trackedEffect(() => {
     if (list.isOpen()) return;
     const manager = list.listState().selectionManager();
     manager.setFocused(false);
@@ -319,7 +311,7 @@ const List = (props: {
 
   // With no options there is no row to focus. The footer's action takes the
   // focus, and a list with no footer has nothing left to show.
-  createEffect(() => {
+  trackedEffect(() => {
     if (!list.isOpen() || props.options.length > 0) return;
     if (!props.footer) return list.close();
     queueMicrotask(() =>

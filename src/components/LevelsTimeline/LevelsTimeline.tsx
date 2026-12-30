@@ -48,12 +48,11 @@
 // is a level or a count OF; naming that is the consumer's job, through
 // `Level.label`, `formatValue` and whatever it puts around the chart.
 // ============================================
-import { effectOn, mergeProps, onMount } from "../../internal/solid-compat";
+import { trackedEffect, effectOn, mergeProps, onMount } from "../../internal/solid-compat";
 import {
   For,
   Show,
   type Component,
-  createEffect,
   createMemo,
   createSignal,
   createUniqueId,
@@ -436,7 +435,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   // Report the NATURAL insets (computed before the lock widened them), so the
   // answer can never feed back into the report; `report` ignores a repeat.
   if (lockMember)
-    createEffect(() => {
+    trackedEffect(() => {
       const natural = geometry().naturalInsets;
       const measured = box();
       // Unmeasured: no box to place, so say nothing rather than a width of 0.
@@ -740,7 +739,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   const hoverMember = props.plotLock?.joinHover();
   if (hoverMember) {
     onCleanup(() => hoverMember.leave());
-    createEffect(() => {
+    trackedEffect(() => {
       const x = hoverX();
       hoverMember.publish(
         x === undefined
@@ -883,7 +882,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     const content = Math.max(header, value + PANEL_COLUMN_GAP + count);
     setPanelWidth(Math.max(PANEL_MIN_WIDTH, content + PANEL_PADDING * 2));
   };
-  createEffect(() => {
+  trackedEffect(() => {
     // Re-measure when the ROWS change — not when the placement does.
     hover()?.rows;
     queueMicrotask(measurePanel);
@@ -898,7 +897,7 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     );
     setTipWidth(Math.max(PANEL_MIN_WIDTH, content + PANEL_PADDING * 2));
   };
-  createEffect(() => {
+  trackedEffect(() => {
     // Re-measure when the tooltip's CONTENT changes: another flag, or the
     // dragged one's new date.
     tipFlag()?.details;

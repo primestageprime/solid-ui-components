@@ -1,5 +1,4 @@
 /* @refresh reload */
-import "solid-devtools";
 import { render, Dynamic } from "@solidjs/web";
 import { createSignal, createMemo, For, Show, type Component, onCleanup } from "solid-js";
 import { onMount } from "../src/internal/solid-compat";

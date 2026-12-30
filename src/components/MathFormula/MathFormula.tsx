@@ -6,12 +6,11 @@
 // Owns CSS (MathFormula.css), no component imports.
 // KaTeX renderer with interactive variable highlighting.
 // ============================================
-import { effectOn } from "../../internal/solid-compat";
+import { effectOn, trackedEffect } from "../../internal/solid-compat";
 import {
   createContext,
   useContext,
   createSignal,
-  createEffect,
   type ParentComponent,
   type Component,
   type Accessor,
@@ -185,7 +184,7 @@ export const MathFormula: Component<MathFormulaProps> = (props) => {
     );
 
   // Update highlighting when hoveredVar changes
-  createEffect(() => {
+  trackedEffect(() => {
     if (!containerRef || !ctx) return;
 
     const hoveredId = ctx.hoveredVar();

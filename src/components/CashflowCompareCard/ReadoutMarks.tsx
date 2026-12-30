@@ -10,8 +10,9 @@
 // (`pointMarks.ts`). It measures its labels and
 // the hover card, and `placeReadout.ts` places them, so none covers another.
 // ============================================
+import { trackedEffect } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
-import { For, Show, children, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
+import { For, Show, children, createMemo, createSignal, onCleanup } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { MARK_GAP, type PlacedMark, boxesMeet } from "./dayMarks";
@@ -85,7 +86,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
     flatMap((span: Span) => span.labels, props.readout.spans),
   );
   // After the labels' text is in the page, and before the browser paints it.
-  createEffect(() => {
+  trackedEffect(() => {
     labels();
     setLabelWidths(
       map(
@@ -97,7 +98,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
   const watchCard = (el: HTMLDivElement) => {
     const measure = () =>
       setCardSize({ width: el.offsetWidth, height: el.offsetHeight });
-    createEffect(measure);
+    trackedEffect(measure);
     onCleanup(observeSize(el, measure, { box: "border-box" }));
     onCleanup(() => setCardSize({ width: 0, height: 0 }));
   };
@@ -296,7 +297,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
         {(amount) => (
           <Placed
             ref={(el) =>
-              createEffect(() => {
+              trackedEffect(() => {
                 amount();
                 setAmountWidth(el.offsetWidth);
               })
@@ -312,7 +313,7 @@ export function ReadoutMarks(props: ReadoutMarksProps) {
       <Show when={props.readout.day}>
         {(day) => (
           <Placed
-            ref={(el) => createEffect(() => setChipWidth(el.offsetWidth))}
+            ref={(el) => trackedEffect(() => setChipWidth(el.offsetWidth))}
             class="sui-readout__chip sui-readout__chip--day"
             x={chipX(day().at)}
             y={props.plot.bottom + CHIP_GAP}

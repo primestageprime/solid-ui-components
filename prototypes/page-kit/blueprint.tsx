@@ -3,17 +3,16 @@
 // says how it sizes on each axis and whether it scrolls, so a glance tells
 // how the sections move and resize. Mirrors the SUI layout parts the page
 // will use (PageShell, FillColumn/HalfFillColumn, RegionGrid).
+import { trackedEffect, mergeProps, onMount } from "../../src/internal/solid-compat";
 import {
   type Component,
   Show,
   createContext,
-  createEffect,
   createSignal,
   onCleanup,
   useContext,
 } from "solid-js";
 import { type JSX, Dynamic, Portal } from "@solidjs/web";
-import { mergeProps, onMount } from "../../src/internal/solid-compat";
 import { type RegionArrangement, arrangementAt } from "../../src/index";
 import { type Search, movedPick, searchedOptions, useSearch } from "./searched";
 import "./blueprint.css";
@@ -639,7 +638,7 @@ export const BpBox: Component<BoxSpec & { axis: "row" | "column" }> = (raw) => {
     setPx({ w: r.width, h: r.height });
   };
   // A modal opened from the keyboard (Tab or Enter) takes this box's shape.
-  createEffect(() => {
+  trackedEffect(() => {
     if (open()) {
       measure();
       setPop(null);

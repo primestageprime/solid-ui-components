@@ -4,13 +4,8 @@
 // How far a two-line row's track starts before the scale. An indented row's card is narrower, so the
 // rows around it draw that much more track: the same pay then stands at the same x at every depth.
 // ============================================
-import {
-  type Accessor,
-  type Component,
-  type ComponentProps,
-  createContext,
-  useContext,
-} from "solid-js";
+import { type Accessor, type Component, createContext, useContext } from "solid-js";
+import type { ComponentProps } from "@solidjs/web";
 import { splitProps } from "../../internal/solid-compat";
 import { IndentStack, ListStack } from "./columns";
 

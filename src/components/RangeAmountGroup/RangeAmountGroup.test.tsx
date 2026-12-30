@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { fireEvent, render } from "@solidjs/testing-library";
-import { For, createEffect, createSignal, untrack } from "solid-js";
+import { trackedEffect } from "../../internal/solid-compat";
+import { For, createSignal, untrack } from "solid-js";
 import { RangeAmountGroup, createRangeAmountGroup } from "./RangeAmountGroup";
 
 const slots = (labels: readonly string[]) =>
@@ -109,7 +110,7 @@ describe("RangeAmountGroup", () => {
     let mounts = 0;
     const Field = (p: { name: string }) => {
       mounts += 1;
-      createEffect(() =>
+      trackedEffect(() =>
         setValues({ ...untrack(values), [p.name]: String(mounts) }),
       );
       return (

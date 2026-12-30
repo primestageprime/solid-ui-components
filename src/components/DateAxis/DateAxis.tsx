@@ -11,17 +11,9 @@
 // ergonomics, prefer the curried `DailyDateAxis` from ./DailyDateAxis.
 // ============================================
 
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { trackedEffect, mergeProps, onMount } from "../../internal/solid-compat";
+import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, onMount } from "../../internal/solid-compat";
 import "./DateAxis.css";
 import { observeSize } from "../../internal/dom/observeSize";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
@@ -225,7 +217,7 @@ export const DateAxis = <C extends Cell = Cell>(
   // `selected` change, so clicking a new cell while a previous recentre is
   // still gliding issues a fresh `scrollTo` — the browser smoothly redirects
   // the in-flight smooth scroll from the old target to the new one.
-  createEffect(() => {
+  trackedEffect(() => {
     const idx = props.selected;
     if (idx === undefined || idx < 0 || idx >= props.cells.length) return;
     const el = scrollEl;

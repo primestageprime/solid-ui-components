@@ -14,7 +14,7 @@
 //   <YAxisLockDialog open={y.axis.dialogOpen()} lock={y.axis.lock()} … />
 // ============================================
 import { effectOn } from "../internal/solid-compat";
-import { type Accessor, createEffect, createMemo } from "solid-js";
+import { type Accessor, createMemo } from "solid-js";
 import {
   type AxisWaterMarks,
   type FitDomain,

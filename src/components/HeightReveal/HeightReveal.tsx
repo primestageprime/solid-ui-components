@@ -24,7 +24,7 @@
 // to its header's height) leaves a filling child no height to measure.
 // ============================================
 import { effectOn, onMount } from "../../internal/solid-compat";
-import { type Component, Show, createEffect, createSignal, onCleanup } from "solid-js";
+import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import "./HeightReveal.css";

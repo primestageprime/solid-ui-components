@@ -14,15 +14,7 @@
 // pay steps into these.
 // ============================================
 import { effectOn, onMount } from "../../internal/solid-compat";
-import {
-  type Component,
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { type Component, For, Show, createMemo, createSignal, onCleanup } from "solid-js";
 import { flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { PopoverTooltip } from "../Tooltip";
