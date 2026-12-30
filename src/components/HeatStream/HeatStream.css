@@ -296,3 +296,101 @@
   height: auto;
   border-radius: calc(1px * var(--sui-corner-scale, 1));
 }
+
+/* Time runs down (layout law): the same parts with the axes swapped. Item
+   names run down the left, each key is a column. */
+.jtf-heatstream--down:not(.jtf-heatstream--compact) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.jtf-heatstream--down:not(.jtf-heatstream--compact) > .jtf-heatstream__legend {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header {
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  width: 48px;
+  margin: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header > .jtf-heatstream__row-label {
+  height: 14px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header .jtf-heatstream__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__col-label {
+  flex: none;
+  height: 14px;
+  line-height: 14px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__rows {
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row {
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row > .jtf-heatstream__row-label {
+  width: auto;
+  height: 14px;
+  line-height: 14px;
+  padding: 0;
+  text-align: center;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row > .jtf-heatstream__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__cell {
+  flex: none;
+}
+
+.jtf-heatstream--down.jtf-heatstream--compact .jtf-heatstream__header {
+  display: none;
+}
+
+.jtf-heatstream--down.jtf-heatstream--compact .jtf-heatstream__cell {
+  width: auto;
+  height: 3px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-rows {
+  flex-direction: row;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-row {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-label {
+  width: auto;
+  padding: 0 0 4px;
+  justify-content: center;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-cells {
+  flex-direction: column;
+  flex: 1;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-cells .jtf-heatstream__cell {
+  flex: 1;
+  width: auto;
+  min-height: 0;
+}
