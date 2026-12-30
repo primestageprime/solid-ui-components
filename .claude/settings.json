@@ -7,7 +7,7 @@
             "type": "command",
             "command": "node scripts/adherence.mjs --banner 2>/dev/null || true",
             "timeout": 30,
-            "statusMessage": "SUI adherence \u2014 open items"
+            "statusMessage": "SUI adherence — open items"
           }
         ]
       },
@@ -28,6 +28,17 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/veronica-context.sh\"",
             "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.roundtuit-cloud/ban-hook.py\" || exit 2"
           }
         ]
       }
