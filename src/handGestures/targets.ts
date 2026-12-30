@@ -1,6 +1,6 @@
 // Apps register which elements accept which commands; a gesture goes to the one
 // under the cursor.
-import { filter, find } from "../fn";
+import { filter, find, sortBy } from "../fn";
 import { type Command, type CommandId, commandFor, type Vocabulary } from "./commands";
 import type { GestureEvent } from "./types";
 
@@ -42,7 +42,7 @@ export function pickTarget(
   const able = filter((t) => Boolean(find((c) => c === command, t.accepts)), targets);
   const under = point ? filter((t) => holds(t.rect(), point), able) : [];
   const pool = under.length > 0 ? under : able;
-  const bySize = [...pool].sort((a, b) => size(a) - size(b));
+  const bySize = sortBy(size, pool);
   return (under.length > 0 ? bySize[0] : bySize[bySize.length - 1]) ?? null;
 }
 

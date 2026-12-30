@@ -233,6 +233,7 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { GestureVocabularyShowcase } from "./showcases/gesture-vocabulary";
 import { ModeLineShowcase } from "./showcases/mode-line";
 import { LetterReportShowcase } from "./showcases/letter-report";
 import { MonthlyProfitLossChartShowcase } from "./showcases/monthly-profit-loss-chart";
@@ -2339,6 +2340,12 @@ const items: Item[] = [
     label: "ModeLine",
     component: ModeLineShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "gesture-vocabulary",
+    label: "GestureVocabulary",
+    component: GestureVocabularyShowcase,
+    tags: ["depth:2"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

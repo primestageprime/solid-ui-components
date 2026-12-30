@@ -16,6 +16,7 @@
 .gesture-stage video { transform: scaleX(-1); opacity: 0.55; }
 .gesture-tile { fill: none; stroke: var(--sui-border); stroke-width: 2; }
 .gesture-tile.picked { fill: var(--sui-primary); fill-opacity: 0.45; }
+.gesture-label { fill: var(--sui-text-primary); font-size: 18px; text-anchor: middle; }
 .gesture-joint { fill: var(--sui-text-primary); }
 .gesture-cursor { fill: none; stroke: var(--sui-primary); stroke-width: 4; }
 .gesture-held { fill: none; stroke: var(--sui-primary); stroke-width: 6; }

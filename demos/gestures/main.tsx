@@ -1,17 +1,30 @@
 import { createSignal, For, onCleanup, Show } from "solid-js";
+import { createStore } from "solid-js/store";
 import { render } from "solid-js/web";
 import { DefaultButton, PrimaryButton } from "../../src/components/Button";
+import { GestureBindings } from "../../src/components/GestureVocabulary";
 import { ClusterRow, SpacedStack, TightStack } from "../../src/components/Layout";
 import { Slider } from "../../src/components/Slider";
 import { NoteText, SectionTitle } from "../../src/components/Text";
 import {
   type CameraStatus,
+  applyCommand,
+  COMMANDS,
   createHandGestures,
+  createTargets,
   DEFAULT_GESTURE_CONFIG,
+  type ElementView,
   type GestureConfig,
   type GestureEvent,
+  GESTURES,
+  gestureName,
+  type GestureName,
   INITIAL_STATE,
+  INITIAL_VIEW,
   type Landmark,
+  loadVocabulary,
+  saveVocabulary,
+  type Vocabulary,
 } from "../../src/gestures";
 import { loadBaseline, loadTheme } from "../../src/themes/loader";
 import "./demo.css";
@@ -45,32 +58,40 @@ function Demo() {
   const [joints, setJoints] = createSignal<readonly Landmark[]>([]);
   const [config, setConfig] = createSignal(DEFAULT_GESTURE_CONFIG);
   const [log, setLog] = createSignal<string[]>([]);
-  const [picked, setPicked] = createSignal<number[]>([]);
-  const [page, setPage] = createSignal({ x: 0, y: 0 });
+  const [views, setViews] = createStore<ElementView[]>(TILES.map(() => ({ ...INITIAL_VIEW, count: 5 })));
+  const [vocabulary, setVocabulary] = createSignal(loadVocabulary());
+  const [heard, setHeard] = createSignal<{ gesture: GestureName }>();
+  let recording = false;
+  // Each box is an element that accepts every command.
+  const targets = createTargets();
+  for (const i of TILES) {
+    const t = tileAt(i);
+    targets.register({
+      id: `box ${i + 1}`,
+      accepts: COMMANDS.map((c) => c.id),
+      rect: () => ({ left: t.x, top: t.y, width: t.w, height: t.h }),
+      run: (command) => setViews(i, (view) => applyCommand(view, command)),
+    });
+  }
+  const bindTo = (next: Vocabulary) => {
+    setVocabulary(next);
+    saveVocabulary(next);
+  };
+  const reset = () => setViews({ from: 0, to: TILES.length - 1 }, { ...INITIAL_VIEW, count: 5 });
   const [copied, setCopied] = createSignal(false);
   let video!: HTMLVideoElement;
   let hands: ReturnType<typeof createHandGestures> | undefined;
 
   const onEvent = (e: GestureEvent) => {
-    if (e.type === "point") return;
-    setLog((l) => [e.type === "swipe" ? `swipe ${e.direction}` : e.type, ...l].slice(0, 8));
-    if (e.type === "pinch") {
-      const hit = TILES.find((i) => {
-        const t = tileAt(i);
-        const x = e.x * W;
-        const y = e.y * H;
-        return x >= t.x && x <= t.x + t.w && y >= t.y && y <= t.y + t.h;
-      });
-      if (hit !== undefined) setPicked((p) => (p.includes(hit) ? p.filter((i) => i !== hit) : [...p, hit]));
-    }
-    if (e.type === "fist") {
-      setPicked([]);
-      setPage({ x: 0, y: 0 });
-    }
-    if (e.type === "swipe") {
-      const step = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[e.direction];
-      setPage((p) => ({ x: p.x + step[0], y: p.y + step[1] }));
-    }
+    const name = gestureName(e);
+    if (name) setHeard({ gesture: name });
+    const label = GESTURES.find((g) => g.id === name)?.label;
+    // While recording, gestures only move the cursor.
+    if (recording && name) return;
+    const done = targets.dispatch(e, vocabulary(), { width: W, height: H });
+    if (!label) return;
+    const what = done ? `${done.command.id} on ${done.target?.id ?? "nothing"}` : "no command";
+    setLog((l) => [`${label}: ${what}`, ...l].slice(0, 5));
   };
 
   const toggle = () => {
@@ -109,7 +130,7 @@ function Demo() {
     if (problem()) return problem();
     if (status() === "starting") return "Starting the camera…";
     if (status() === "off") return "Camera off. Video stays in this browser.";
-    return `${state().pose}${state().armed ? " · swipe armed" : ""} · page ${page().x}, ${page().y}`;
+    return `${state().pose}${state().armed ? " · swipe armed" : ""}`;
   };
 
   return (
@@ -126,16 +147,26 @@ function Demo() {
           <video ref={video} muted playsinline />
           <svg viewBox={`0 0 ${W} ${H}`} aria-label="Camera view with hand, cursor and six targets">
             <For each={TILES}>
-              {(i) => (
-                <rect
-                  class="gesture-tile"
-                  classList={{ picked: picked().includes(i) }}
-                  x={tileAt(i).x}
-                  y={tileAt(i).y}
-                  width={tileAt(i).w}
-                  height={tileAt(i).h}
-                />
-              )}
+              {(i) => {
+                const t = tileAt(i);
+                const v = () => views[i];
+                const side = () => t.w * Math.min(1, v().zoom * 0.8);
+                return (
+                  <g opacity={v().dismissed ? 0.2 : 1}>
+                    <rect
+                      class="gesture-tile"
+                      classList={{ picked: v().selected }}
+                      x={t.x + (t.w - side()) / 2 + v().panX * 12}
+                      y={t.y + (t.h - side()) / 2 + v().panY * 12}
+                      width={side()}
+                      height={side()}
+                    />
+                    <text class="gesture-label" x={t.x + t.w / 2} y={t.y + t.h / 2}>
+                      {`${i + 1}${v().open ? " open" : ""} · ${v().index + 1}/${v().count} · ${v().presses}×`}
+                    </text>
+                  </g>
+                );
+              }}
             </For>
             <For each={joints()}>
               {(j) => <circle class="gesture-joint" cx={(1 - j.x) * W} cy={j.y * H} r={4} />}
@@ -147,10 +178,21 @@ function Demo() {
           </svg>
         </div>
         <NoteText>
-          Point with your index finger to move. Pinch to pick a box. Hold an open palm still, then swipe.
-          Hold a fist to clear.
+          Point with your index finger to move. Pinch, fist, two or three fingers act on the box under
+          the cursor. For a swipe, hold an open palm still, then move.
         </NoteText>
         <NoteText>Heard: {log().join(", ") || "nothing yet"}</NoteText>
+        <DefaultButton onClick={reset}>Reset the boxes</DefaultButton>
+        <SectionTitle>Your vocabulary</SectionTitle>
+        <GestureBindings
+          vocabulary={vocabulary()}
+          onChange={bindTo}
+          heard={heard()}
+          onRecording={(on) => {
+            recording = on;
+          }}
+        />
+        <SectionTitle>Tuning</SectionTitle>
         <TightStack>
           <For each={SLIDERS}>
             {([key, label, min, max, step]) => (

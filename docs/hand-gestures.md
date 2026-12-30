@@ -21,6 +21,28 @@ button.onclick = () => hands.start(); // the camera toggle; off until then
 `x` and `y` are 0 to 1 and mirrored, so moving your hand left moves `x` down.
 A pinch clicks where the hand was last pointing.
 
+## Commands, your vocabulary and elements
+
+```ts
+import { createTargets, loadVocabulary } from "@primestageprime/solid-ui-components/gestures";
+import { GestureBindings } from "@primestageprime/solid-ui-components"; // the screen
+
+const targets = createTargets();
+const off = targets.register({
+  id: "card-7",
+  accepts: ["open", "dismiss"],
+  rect: () => el.getBoundingClientRect(),
+  run: (command) => act(command), // or applyCommand(view, command)
+});
+// in onEvent:
+targets.dispatch(event, loadVocabulary(), { width: innerWidth, height: innerHeight });
+```
+
+A command goes to the smallest element under the cursor that accepts it; with
+none there, to the largest one that does. `GestureBindings` edits the
+vocabulary; keep it with `saveVocabulary`. `applyCommand` is a pure default
+handler for each command.
+
 ## What an app has to provide
 
 1. `npm install @mediapipe/tasks-vision@~0.10.35` (an optional peer dependency).

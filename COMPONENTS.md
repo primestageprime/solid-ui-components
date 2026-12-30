@@ -3663,3 +3663,6 @@ A printed document of fixed US Letter pages, the same in every theme. Use for: a
 ## TimeDirectionDefault
 
 - **TimeDirectionDefault** — Atomic (Depth 1), zero CSS, draws no element. Asks one time direction (`direction`: `"right"` or `"down"`) for every chart and timeline inside it, at every width. A view's own `direction`, or its plot lock's, still wins; the nearest one wins over one further out. Without it, time runs top to bottom on a phone and left to right elsewhere. Use for: an app's root, when the whole app keeps left to right on phones.
+
+## GestureVocabulary
+- **GestureBindings** — Composite (Depth 2), a curried variant of `createGestureVocabulary`. Binds hand gestures to commands: a list per gesture, and Record to find the one you make. Props: `vocabulary`, `onChange`, `heard?` (`{ gesture }`, a new object each time), `onRecording?`. Save with `saveVocabulary` from `./gestures`. Use for: the settings screen of any app that takes hand gestures.

@@ -92,18 +92,35 @@ function isStill(trail: readonly Sample[], config: GestureConfig): boolean {
   return every((s) => Math.hypot(s.x - last.x, s.y - last.y) <= config.swipeStill, recent);
 }
 
+/**
+ * The pose the rules act on. A fast hand blurs, and the tracker misreads it: an
+ * armed palm that is on the move is still the open palm.
+ */
+function poseOf(state: RecognizerState, frame: HandFrame, config: GestureConfig): Pose {
+  const { landmarks, aspect } = frame;
+  if (!landmarks) return "none";
+  const read = classifyPose(landmarks, aspect, state.pose === "pinch", config);
+  const last = state.trail[state.trail.length - 1];
+  if (!state.armed || !last || read === "fist") return read;
+  const moved = Math.hypot(1 - landmarks[PALM].x - last.x, landmarks[PALM].y - last.y);
+  return moved > config.swipeStill ? "open" : read;
+}
+
 /** One frame in, the next state and any gestures out. Pure. */
 export function recognize(
   state: RecognizerState,
   frame: HandFrame,
   config: GestureConfig,
 ): [RecognizerState, GestureEvent[]] {
-  const { t, landmarks, aspect } = frame;
-  const raw: Pose = landmarks
-    ? classifyPose(landmarks, aspect, state.pose === "pinch", config)
-    : "none";
+  const { t, landmarks } = frame;
+  const raw = poseOf(state, frame, config);
+  // Mid-swipe the tracker can lose the hand altogether, for longer than a flicker.
+  const grace =
+    raw === "none" && state.armed
+      ? Math.max(config.graceMs, config.swipeWindowMs)
+      : config.graceMs;
 
-  if (raw !== state.pose && state.pose !== "none" && t - state.lastSeen <= config.graceMs) {
+  if (raw !== state.pose && state.pose !== "none" && t - state.lastSeen <= grace) {
     return [state, []];
   }
 
