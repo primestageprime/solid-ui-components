@@ -1,0 +1,1 @@
+- `TagPill` takes an optional `icon` (an `IconName`) on both tag shapes, drawn before the label (before the namespace of a split lozenge) and hidden from speech. `ActionList` and `ActionListItem` tags carry it unchanged, so a row can show a project's mark (diddit #4925).

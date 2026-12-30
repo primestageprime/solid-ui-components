@@ -1,4 +1,4 @@
-import { untrack } from "solid-js";
+import { untrack, type Component, Show } from "solid-js";
 // ============================================
 // ChartFrame — Composite (Depth 2)
 // Tags: shows:chart, shows:header, shows:button, does:collapse, does:toggle, does:zoom, data:time-series, role:panel
@@ -66,7 +66,6 @@ import { untrack } from "solid-js";
 // `onYAxisPress`. The caller still owns the marks (`createAxisWaterMarks`).
 // ============================================
 import { attrValue, mergeProps } from "../../internal/solid-compat";
-import { type Component, Show } from "solid-js";
 import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { IconOnlyButton } from "../Button";

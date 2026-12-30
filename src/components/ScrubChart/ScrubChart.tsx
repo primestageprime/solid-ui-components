@@ -1,4 +1,4 @@
-import { untrack } from "solid-js";
+import { untrack, type Component, Show, createMemo, createUniqueId } from "solid-js";
 // lastReviewedAt: 2026-05-28
 // lastReviewedBy: adlai.arnold
 // ============================================
@@ -27,7 +27,6 @@ import { untrack } from "solid-js";
 
 import { trackedEffect, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
-import { type Component, Show, createMemo, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { corner } from "../../internal/style/corner";
 import { observeSize } from "../../internal/dom/observeSize";

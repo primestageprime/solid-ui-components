@@ -1,4 +1,4 @@
-import { untrack } from "solid-js";
+import { untrack, type Component } from "solid-js";
 // lastReviewedAt: 2026-05-28
 // lastReviewedBy: adlai.arnold
 // ============================================
@@ -9,7 +9,6 @@ import { untrack } from "solid-js";
 // Updated: absorbs HUDButton's active prop.
 // ============================================
 import { attrValue, splitProps, mergeProps, classText } from "../../internal/solid-compat";
-import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import {
   createSubmitAction,

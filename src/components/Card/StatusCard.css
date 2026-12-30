@@ -35,7 +35,7 @@
   min-width: 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--sui-text-primary);
+  color: var(--sui-text-heading, var(--sui-text-primary)); /* the card's heading (diddit #4687) */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

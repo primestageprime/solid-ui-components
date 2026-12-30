@@ -1,0 +1,1 @@
+- **`ThemePicker`** (roundtuit #620): one button per entry of `THEMES`, the current one pressed, wrapping on a narrow screen. Controlled: `value`, `onChange`; it never loads or stores a theme.

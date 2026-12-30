@@ -11,6 +11,7 @@ import type { Component } from "solid-js";
 import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { TightStack, BaselineSpreadRow } from "../Layout/variants";
+import { colorOptIn } from "../../themes/colorOptIn";
 import "./AsyncProgress.css";
 
 export interface AsyncProgressProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -20,6 +21,8 @@ export interface AsyncProgressProps extends JSX.HTMLAttributes<HTMLDivElement> {
   label: string;
   /** Set to true when the process is running, false when done/idle. */
   active: boolean;
+  /** Accent label and fill, warning overrun, instead of the neutral tones. Default: monochrome (diddit #4675). */
+  colored?: boolean;
 }
 
 const STORAGE_PREFIX = "async-progress-max-";
@@ -54,6 +57,7 @@ export const AsyncProgress: Component<AsyncProgressProps> = (props) => {
     "processId",
     "label",
     "active",
+    "colored",
     "class",
     "children",
   ]);
@@ -109,7 +113,7 @@ export const AsyncProgress: Component<AsyncProgressProps> = (props) => {
   };
 
   return (
-    <TightStack class={classes()} {...others}>
+    <TightStack class={classes()} {...colorOptIn(local.colored)} {...others}>
       <BaselineSpreadRow class="async-progress__header">
         <span class="async-progress__label">{local.label}</span>
         <span class="async-progress__timing">

@@ -2,7 +2,8 @@
 // setters refuse a write under an owner, so a callback the library calls from
 // setup or mount work must have none.
 import { fireEvent, render } from "@solidjs/testing-library";
-import { createSignal, flush } from "solid-js";
+import { createSignal } from "./solid-compat";
+import { flush } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Combobox, type ComboboxOption } from "../components/Combobox";
 import { LevelsTimeline } from "../components/LevelsTimeline";

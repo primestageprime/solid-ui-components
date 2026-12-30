@@ -1,4 +1,4 @@
-import { untrack } from "solid-js";
+import { untrack, type Component } from "solid-js";
 // ============================================
 // SlideReveal — Atomic (Depth 1)
 // Tags: shows:panel, shows:button, does:reveal, does:animate, data:boolean, role:inline
@@ -39,7 +39,6 @@ import { untrack } from "solid-js";
 // ============================================
 import { effectOn, attrValue } from "../../internal/solid-compat";
 import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
-import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { filter, length, map } from "../../fn";
 import "./SlideReveal.css";

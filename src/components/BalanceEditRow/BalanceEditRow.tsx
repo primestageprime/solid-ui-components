@@ -1,4 +1,4 @@
-import { untrack } from "solid-js";
+import { untrack, type Component, Show } from "solid-js";
 // ============================================
 // BalanceEditRow — Composite (Depth 3)
 // Tags: shows:field, shows:money, shows:date, does:type, does:pick, does:submit, data:scalar, role:row
@@ -24,7 +24,6 @@ import { untrack } from "solid-js";
 // ============================================
 import { effectOn, attrValue } from "../../internal/solid-compat";
 import { ownedRef, createSignal } from "../../internal/solid-compat";
-import { type Component, Show } from "solid-js";
 import { BusyWord } from "../../internal/BusyWord";
 import { restFocus } from "../../internal/dom/restFocus";
 import { SubmitForm } from "../../internal/SubmitForm";

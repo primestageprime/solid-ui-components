@@ -31,7 +31,8 @@ const VARIANTS_OUT = join(root, "catalog-variants.md");
 // COMPONENTS.md (~140k tokens), and far above keyword search (12/44). The
 // budget keeps the index a small fraction of the full docs. It was 60k
 // (15k tokens) at 2026-10 sizes; 497 components needed 61.6k on 2026-12-03.
-const MAX_CHARS = 80_000;
+// 82k: this line carries the Roundtuit components on top of main's.
+const MAX_CHARS = 82_000;
 
 const firstSentence = (s) =>
   (s ?? "")

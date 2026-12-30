@@ -71,12 +71,14 @@ import { StatsTableShowcase } from "./showcases/stats-table";
 import { StatusBadgeShowcase } from "./showcases/status-badge";
 import { TextShowcase } from "./showcases/text";
 import { ThemedNumberInputShowcase } from "./showcases/themed-number-input";
+import { ThemePickerShowcase } from "./showcases/theme-picker";
 import { CurrencyInputShowcase } from "./showcases/currency-input";
 import { StripsShowcase } from "./showcases/strips";
 import { PayrollStripsShowcase } from "./showcases/payroll-strips";
 import { IntervalInputShowcase } from "./showcases/interval-input";
 import { DirtyComboBoxShowcase } from "./showcases/dirty-combo-box";
 import { SlideRevealShowcase } from "./showcases/slide-reveal";
+import { CollapsibleShowcase } from "./showcases/collapsible";
 import { ReservedWidthShowcase } from "./showcases/reserved-width";
 import { TruthIndicatorShowcase } from "./showcases/truth-indicator";
 import { QuickFilterAtomShowcase } from "./showcases/quickfilter-atom";
@@ -102,6 +104,10 @@ import { SplitQueueListShowcase } from "./showcases/split-queue-list";
 import { BucketQueueShowcase } from "./showcases/bucket-queue";
 import { GroupedBucketQueueShowcase } from "./showcases/grouped-bucket-queue";
 import { SortableListShowcase } from "./showcases/sortable-list";
+import { CountFilterShowcase } from "./showcases/count-filter";
+import { WeekBoardShowcase } from "./showcases/week-board";
+import { RankedTableShowcase } from "./showcases/ranked-table";
+import { AssigneeToggleShowcase } from "./showcases/assignee-toggle";
 import { ActionListShowcase } from "./showcases/action-list";
 import { MutableListShowcase } from "./showcases/mutable-list";
 import { RecentStarredShowcase } from "./showcases/recent-starred";
@@ -302,6 +308,7 @@ import { BalanceTileShowcase } from "./showcases/balance-tile";
 import { StatHeadlineShowcase } from "./showcases/stat-headline";
 import { ProportionBarShowcase } from "./showcases/proportion-bar";
 import { SignedTextShowcase } from "./showcases/signed-text";
+import { ActivityChipShowcase } from "./showcases/activity-chip";
 import { WeightedGroupCardShowcase } from "./showcases/weighted-group-card";
 import { FixedCardShowcase } from "./showcases/fixed-card";
 import { SlotStackChartShowcase } from "./showcases/slot-stack-chart";
@@ -729,6 +736,12 @@ const items: Item[] = [
     tags: ["depth:0", "text"],
   },
   {
+    id: "theme-picker",
+    label: "ThemePicker",
+    component: ThemePickerShowcase,
+    tags: ["depth:2", "form"],
+  },
+  {
     id: "themed-number-input",
     label: "ThemedNumberInput",
     component: ThemedNumberInputShowcase,
@@ -768,6 +781,12 @@ const items: Item[] = [
     id: "slide-reveal",
     label: "SlideReveal",
     component: SlideRevealShowcase,
+    tags: ["depth:1", "layout"],
+  },
+  {
+    id: "collapsible",
+    label: "Collapsible",
+    component: CollapsibleShowcase,
     tags: ["depth:1", "layout"],
   },
   {
@@ -1099,6 +1118,30 @@ const items: Item[] = [
     label: "SortableList",
     component: SortableListShowcase,
     tags: ["depth:1", "list", "form", "container"],
+  },
+  {
+    id: "week-board",
+    label: "WeekBoard",
+    component: WeekBoardShowcase,
+    tags: ["depth:2", "time", "data", "container"],
+  },
+  {
+    id: "count-filter",
+    label: "CountFilter",
+    component: CountFilterShowcase,
+    tags: ["depth:2", "list", "navigation", "form"],
+  },
+  {
+    id: "ranked-table",
+    label: "RankedTable",
+    component: RankedTableShowcase,
+    tags: ["depth:2", "list", "data", "container"],
+  },
+  {
+    id: "assignee-toggle",
+    label: "AssigneeToggle",
+    component: AssigneeToggleShowcase,
+    tags: ["depth:1", "form"],
   },
   {
     id: "action-list",
@@ -2269,6 +2312,12 @@ const items: Item[] = [
     label: "LetterReport",
     component: LetterReportShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "activity-chip",
+    label: "ActivityChip",
+    component: ActivityChipShowcase,
+    tags: ["depth:1", "indicator", "chart"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

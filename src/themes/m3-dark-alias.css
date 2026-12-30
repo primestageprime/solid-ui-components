@@ -1,0 +1,50 @@
+/* ---- Alias block (roundtuit #620) ---- */
+/* Motion and dense-row tokens, values as default.css. Both categorical ramps
+   rest grey here; the hues show under data-sui-color="on" (series: the
+   M3 values above). */
+:root {
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
+  --sui-dense-row-min-h: 28px;
+  --sui-client-1: #f8fafc;
+  --sui-client-2: #eaecf0;
+  --sui-client-3: #dddfe3;
+  --sui-client-4: #cfd1d7;
+  --sui-client-5: #c2c4cb;
+  --sui-client-6: #b4b6be;
+  --sui-client-7: #a6a9b2;
+  --sui-client-8: #999ba6;
+  --sui-series-1: #f8fafc;
+  --sui-series-2: #eaecf0;
+  --sui-series-3: #dddfe3;
+  --sui-series-4: #cfd1d7;
+  --sui-series-5: #c2c4cb;
+  --sui-series-6: #b4b6be;
+  --sui-series-7: #a6a9b2;
+  --sui-series-8: #999ba6;
+}
+
+[data-sui-color="on"] {
+  --sui-series-1: #6aaeff;
+  --sui-series-2: #ff8d48;
+  --sui-series-3: #52bcac;
+  --sui-series-4: #ff86a0;
+  --sui-series-5: #be99ff;
+  --sui-series-6: #62bf62;
+  --sui-series-7: #a9b318;
+  --sui-series-8: #c7a497;
+  --sui-client-1: #67a2e4;
+  --sui-client-2: #da882b;
+  --sui-client-3: #22c3ae;
+  --sui-client-4: #e774c4;
+  --sui-client-5: #b08eeb;
+  --sui-client-6: #63c322;
+  --sui-client-7: #e87d8b;
+  --sui-client-8: #c3b822;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
+}

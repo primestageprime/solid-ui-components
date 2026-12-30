@@ -13,6 +13,8 @@
   font-size: 0.75rem;
   line-height: 1.5;
   white-space: nowrap;
+  /* A composing parent (ClientTag) may hand down a wash; alone, transparent. */
+  background: var(--sui-tag-pill-bg, transparent);
 }
 .sui-tag-pill--active {
   background: rgba(var(--sui-accent-rgb), 0.12);
@@ -32,4 +34,12 @@
      the value side — strong type is the only differentiator. */
   border-right: 1px solid currentColor;
   font-weight: 700;
+}
+/* An icon before the label (diddit #4925): the pill lines up its mark and its
+   words on one baseline; the gap is the only spacing the icon adds. */
+.sui-tag-pill--with-icon:not(.sui-tag-pill--split),
+.sui-tag-pill--with-icon .sui-tag-pill__ns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }

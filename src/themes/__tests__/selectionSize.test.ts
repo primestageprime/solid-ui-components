@@ -78,6 +78,7 @@ const DELIBERATE: readonly string[] = [
   "components/MonthDayGrid/MonthDayGrid.css: .sui-month-day-grid__day--selected { font-weight: 700 }",
   "components/MonthOfYearPicker/MonthOfYearPicker.css: .sui-moy-picker__cell--selected { font-weight: 600 }",
   "components/MonthOfYearPicker/MonthOfYearPicker.css: .sui-moy-picker__cell--selected:hover { font-weight: 600 }",
+    "components/SegmentedTabs/SegmentedTabs.css: .sui-segmented-tabs__tab[aria-pressed=\"true\"] { font-weight: 600 }",
 ];
 
 const RETIRING: readonly string[] = [

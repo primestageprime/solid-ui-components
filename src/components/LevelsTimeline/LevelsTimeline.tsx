@@ -1,4 +1,4 @@
-import { untrack } from "solid-js";
+import { untrack, For, Show, type Component, createMemo, createUniqueId } from "solid-js";
 // ============================================
 // LevelsTimeline — Atomic (Depth 1).
 // Tags: shows:timeline, shows:bar, shows:chart, does:hover, does:view, data:time-series, data:grouped, role:panel
@@ -50,7 +50,6 @@ import { untrack } from "solid-js";
 // `Level.label`, `formatValue` and whatever it puts around the chart.
 // ============================================
 import { trackedEffect, effectOn, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
-import { For, Show, type Component, createMemo, createUniqueId } from "solid-js";
 import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { rectCorner } from "../../internal/style/corner";
 import {

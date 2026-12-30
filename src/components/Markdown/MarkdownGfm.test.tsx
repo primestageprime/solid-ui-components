@@ -69,12 +69,12 @@ describe("tables", () => {
     const html = md(
       "| Task | State | N |\n|:---|:---:|---:|\n| T9 | DONE | 3 |\n| T15 | `wip` | 4 |",
     );
-    expect(html).toContain("<table>");
+    expect(html).toContain('<table class="sui-markdown__cards">');
     expect(html).toContain(
       '<th data-align="left">Task</th><th data-align="center">State</th><th data-align="right">N</th>',
     );
     expect(html).toContain(
-      '<td data-align="left">T15</td><td data-align="center"><code>wip</code></td><td data-align="right">4</td>',
+      '<td data-align="left" data-card="title">T15</td><td data-align="center" data-label="State"><code>wip</code></td><td data-align="right" data-label="N">4</td>',
     );
     expect(html.match(/<tr>/g)!.length).toBe(3);
   });

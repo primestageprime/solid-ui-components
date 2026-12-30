@@ -17,9 +17,12 @@
   flex: 1 1 auto;
   min-height: 0;
   opacity: 0;
+  /* The time and curve are the theme's motion tokens; under
+     prefers-reduced-motion the theme sets the duration to 0ms, so there is
+     no reduced-motion rule here. */
   transition:
-    grid-template-rows 180ms ease-out,
-    opacity 180ms ease-out;
+    grid-template-rows var(--sui-duration-reveal) var(--sui-ease),
+    opacity var(--sui-duration-reveal) var(--sui-ease);
 }
 
 .sui-height-reveal--open {
@@ -45,8 +48,19 @@
   min-height: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sui-height-reveal {
-    transition: none;
-  }
+/* Kept-mounted reveal (the Collapsible variant). Shut children are also
+   `visibility: hidden`, so the tab order and assistive tech skip them even in
+   a browser without `inert`. Visibility interpolates discretely: it stays
+   visible through a close and flips hidden at its end, and flips visible at
+   the start of an open, so the content never pops. */
+.sui-height-reveal--kept {
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--sui-duration-reveal) var(--sui-ease),
+    opacity var(--sui-duration-reveal) var(--sui-ease),
+    visibility var(--sui-duration-reveal);
+}
+
+.sui-height-reveal--kept.sui-height-reveal--open {
+  visibility: visible;
 }

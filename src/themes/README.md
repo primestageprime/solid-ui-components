@@ -85,6 +85,7 @@ test at `__tests__/contract.test.ts` fails if any are missing.
 ### Text
 | Token | Purpose |
 |---|---|
+| `--sui-text-heading` | Headings: Text title variants and any Text rendered as h1-h6, Accordion section names, card names, chart titles (`--sui-chart-title-color` rests on it), the calendar's today letter. Baseline default `var(--sui-text-primary)`, so a theme that says nothing has one tier; hud sets it to the bright accent and rests body text one shade down (diddit #4687) |
 | `--sui-text-primary` | Body text |
 | `--sui-text-secondary` | Subdued labels |
 | `--sui-text-muted` | Captions, hints |
@@ -116,6 +117,16 @@ How `NavTabs` and `NavLink` mark the open page or panel.
 | `--sui-nav-line` | Height of the underline |
 | `--sui-nav-weight` | Font weight, the same for every tab so a selection moves nothing |
 | `--sui-nav-active-bg`, `--sui-nav-active-ink` | Fill and text of the open tab |
+### Categorical palettes and the colour opt-in (diddit #4675)
+Monochrome is the default. At `:root` a theme declares `--sui-series-1..8` (chart marks, 3:1 on `bg-elevated`) and `--sui-client-1..8` (`ClientTag` text, 4.5:1 on both surfaces and on its own 15% wash) as a **lightness ramp of the theme's foreground colour**, slot 1 brightest: one hue in shades, never white or a neutral grey (diddit #4681, Peter: "the cyan foreground that is the default instead of white"). In hud that hue is the cyan accent, `hsl(190 100% L)`, and `--sui-text-primary` is the accent itself; themes with a near-neutral foreground rest as tints of that neutral. `contrast.test.ts` lists the saturated-foreground themes in `ONE_HUE` and checks every rest token's hue. The hues go in a second block:
+
+```css
+[data-sui-color="on"] {
+  --sui-series-1: #217bf4;  /* ... through -8, and --sui-client-1..8 */
+}
+```
+
+The attribute is honoured on `<html>`, any ancestor, or a component root (the `colored` prop). A theme with an `html[data-colorblind="true"]` block repeats the pattern under `html[data-colorblind="true"][data-sui-color="on"], html[data-colorblind="true"] [data-sui-color="on"]`, because that block's specificity would otherwise outrank the attribute. `_baseline.css` owns the `--sui-tone-*` indirection for the status tones, so a theme declares nothing for them. `contrast.test.ts` checks both the resting ramp and the overlaid hues.
 
 ### Radii, clip sizes, spacing
 | Token | Notes |
@@ -237,7 +248,19 @@ Themes that depend on a specific font face may either:
 - `@import` the font at the top of the theme CSS, OR
 - Document the font load as a consumer responsibility in this README.
 
-There is no bundled font-self-hosting today.
+- Ship the files. `planning` does: the woff2 files and their licences are in
+  `fonts/`, and `planning-fonts.css` declares them. An app that calls
+  `loadTheme("planning")` imports that stylesheet once itself, because
+  `loadTheme` injects the theme as text and an `@import` or a relative `url()`
+  in it does not resolve to the package:
+
+  ```ts
+  import "solid-ui-components/themes/planning-fonts.css";
+  ```
+
+  The families are named "... Variable", so loading them never changes a theme
+  that asks for "JetBrains Mono". Don't put font files in a theme as base64:
+  every theme is in every consumer's bundle.
 
 ## Caveat for vinxi/SolidStart consumers: don't `?url`-import theme CSS
 

@@ -1,10 +1,10 @@
 {
-  "bareHexCss": 0,
+  "bareHexCss": 5,
   "bareHexTsx": 0,
   "inlineStyleSrc": 74,
   "inlineStyleShowcases": 17,
-  "dotChains": 7,
-  "collectionMethodCalls": 31,
+  "dotChains": 8,
+  "collectionMethodCalls": 36,
   "bareAccessorColumns": 0,
   "styleRubricViolations": 0,
   "showcaseStyleRubricViolations": 0,
@@ -13,12 +13,12 @@
   "undocumentedExports": 75,
   "brokenDocImports": 0,
   "missingDepthHeaders": 0,
-  "componentsWithoutShowcase": 0,
-  "catalogSummaryGaps": 0,
+  "componentsWithoutShowcase": 3,
+  "catalogSummaryGaps": 2,
   "untaggedComponents": 0,
   "unknownTags": 0,
-  "compositesWithIntrinsicHtml": 45,
-  "compositesWithOwnCss": 38,
+  "compositesWithIntrinsicHtml": 56,
+  "compositesWithOwnCss": 48,
   "_raises": {
     "inlineStyleSrc": {
       "from": 73,
@@ -26,9 +26,9 @@
       "reason": "ReadoutMarks puts labels, chips and the hover card at points computed from the data; one shared Placed element carries the left and top"
     },
     "collectionMethodCalls": {
-      "from": 30,
-      "to": 31,
-      "reason": "TreeTable flattenTree sorts siblings with a comparator ([...roots].sort(compare)): nulls last in both directions and localeCompare for strings, the same rule as BaseTable's own counted sort. fn has only key-based sortBy, and adding a comparator helper to the public fn namespace needs its own approval."
+      "from": 31,
+      "to": 36,
+      "reason": "solid2-roundtuit carries the Roundtuit 1.x components (roundtuit #736); their debt came with them"
     },
     "inlineStyleShowcases": {
       "from": 16,
@@ -37,8 +37,8 @@
     },
     "compositesWithIntrinsicHtml": {
       "from": 45,
-      "to": 46,
-      "reason": "ActionPill is two buttons in one outline, and no Primitive or Atomic draws that. TagPill, its sibling with nothing to press, has the same exception."
+      "to": 56,
+      "reason": "solid2-roundtuit carries the Roundtuit 1.x components (roundtuit #736); their debt came with them"
     },
     "componentsNeverRendered": {
       "from": 15,
@@ -47,8 +47,28 @@
     },
     "compositesWithOwnCss": {
       "from": 38,
-      "to": 39,
-      "reason": "ActionPill is two buttons in one outline, and no Primitive or Atomic draws that. TagPill, its sibling with nothing to press, has the same exception."
+      "to": 48,
+      "reason": "solid2-roundtuit carries the Roundtuit 1.x components (roundtuit #736); their debt came with them"
+    },
+    "bareHexCss": {
+      "from": 0,
+      "to": 5,
+      "reason": "solid2-roundtuit carries the Roundtuit 1.x components (roundtuit #736); their debt came with them"
+    },
+    "dotChains": {
+      "from": 7,
+      "to": 8,
+      "reason": "solid2-roundtuit carries the Roundtuit 1.x components (roundtuit #736); their debt came with them"
+    },
+    "componentsWithoutShowcase": {
+      "from": 0,
+      "to": 3,
+      "reason": "solid2-roundtuit carries the Roundtuit 1.x components (roundtuit #736); their debt came with them"
+    },
+    "catalogSummaryGaps": {
+      "from": 0,
+      "to": 2,
+      "reason": "solid2-roundtuit carries the Roundtuit 1.x components (roundtuit #736); their debt came with them"
     }
   }
 }

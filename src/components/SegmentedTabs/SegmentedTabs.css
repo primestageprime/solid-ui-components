@@ -1,0 +1,83 @@
+/* SegmentedTabs — Atomic (Depth 1). Owns this file, imports no component.
+   Every value is a token. Motion runs on --sui-duration-reveal / --sui-ease
+   (diddit topic 4626); under prefers-reduced-motion the theme sets the duration
+   to 0ms, so there is no reduced-motion rule here. */
+
+.sui-segmented-tabs {
+  display: inline-flex;
+  gap: var(--sui-space-0-5);
+}
+
+.sui-segmented-tabs__tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: var(--sui-space-1) var(--sui-space-2) var(--sui-space-1-5);
+  cursor: pointer;
+  font-family: var(--sui-font-utility, var(--sui-font-family));
+  font-size: var(--sui-control-font-size);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sui-text-secondary);
+  /* The underline is an inset shadow so the strip never shifts when the
+     selection moves: transparent at rest, accent when pressed. Not a pill. */
+  box-shadow: inset 0 calc(-1 * var(--sui-space-0-5)) 0 transparent;
+  transition:
+    color var(--sui-duration-reveal) var(--sui-ease),
+    box-shadow var(--sui-duration-reveal) var(--sui-ease);
+}
+
+.sui-segmented-tabs--compact .sui-segmented-tabs__tab {
+  padding: var(--sui-space-0-5) var(--sui-space-1-5) var(--sui-space-1);
+}
+
+.sui-segmented-tabs__tab:hover:not(:disabled) {
+  color: var(--sui-text-primary);
+}
+
+/* Selected: three cues, none of them colour alone — the underline shape, the
+   heavier weight and aria-pressed. */
+.sui-segmented-tabs__tab[aria-pressed="true"] {
+  color: var(--sui-text-primary);
+  font-weight: 600;
+  box-shadow: inset 0 calc(-1 * var(--sui-space-0-5)) 0 var(--sui-accent);
+}
+
+.sui-segmented-tabs__tab:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: var(--sui-space-0-5);
+}
+
+.sui-segmented-tabs__tab:disabled {
+  cursor: not-allowed;
+  color: var(--sui-text-muted);
+}
+
+.sui-segmented-tabs__hint {
+  margin-left: var(--sui-space-1);
+  color: var(--sui-text-muted);
+  font-weight: 500;
+}
+
+/* The host is a <fieldset> so the legend names the group without ARIA; strip
+   the browser's box so it lays out like an inline strip. */
+.sui-segmented-tabs {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+/* Visually hidden legend: read by assistive tech, takes no space. */
+.sui-segmented-tabs__legend {
+  position: absolute;
+  width: var(--sui-space-px);
+  height: var(--sui-space-px);
+  margin: calc(-1 * var(--sui-space-px));
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

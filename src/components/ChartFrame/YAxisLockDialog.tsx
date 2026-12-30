@@ -1,4 +1,4 @@
-import { untrack } from "solid-js";
+import { untrack, type Accessor, type Component } from "solid-js";
 // ============================================
 // YAxisLockDialog — Composite (Depth 2, zero CSS)
 // Tags: shows:dialog, shows:field, does:edit, does:submit, data:range, role:overlay
@@ -18,7 +18,6 @@ import { untrack } from "solid-js";
 // every time the dialog closes, so the next open starts from the lock again.
 // ============================================
 import { effectOn, mergeProps } from "../../internal/solid-compat";
-import type { Accessor, Component } from "solid-js";
 import { createSignal } from "../../internal/solid-compat";
 import {
   type YAxisDomain,

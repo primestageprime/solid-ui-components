@@ -64,6 +64,15 @@ body {
      bare bg-primary. */
   --sui-accent-dim: #0a9dbe;
 
+  /* The one "now" colour, for the desktop and the phone calendar alike (Peter,
+     2026-12-02: "The phone and desktop themes should be identical"). It is the
+     theme's accent; it was a teal of its own until diddit #4725. Read by
+     Accordion's `now` tone, CalendarDayGrid's tone="now" and CalendarDayStack;
+     nothing else should reach for it. */
+  --sui-now: var(--sui-accent);
+  --sui-now-rgb: var(--sui-accent-rgb);
+  --sui-now-dim: var(--sui-accent-dim);
+
   /* Label colour for accent/warning fills — see default.css. */
   --sui-on-accent: var(--sui-bg-deep);
   --sui-on-warning: var(--sui-bg-deep);
@@ -118,10 +127,20 @@ body {
   --sui-bg-tertiary: #142535;
   --sui-bg-elevated: #142535;
 
-  /* ---- Text ---- */
-  --sui-text-primary: #e0f4ff;
-  --sui-text-secondary: #7aa8c0;
-  --sui-text-muted: #5d86a2;
+  /* ---- Text ----
+     One hue (diddit #4681; Peter: "the cyan foreground that is the default
+     instead of white"). The theme's foreground IS its accent, hsl(190 100% 50%),
+     and the quieter text is the same hue at lower lightness, never white or a
+     neutral grey. Literal, not var(--sui-accent): .sui-panel--danger and
+     friends re-point --sui-accent inside the panel and body text must not
+     follow. Two tiers (diddit #4687; Peter: "headings in the bright cyan, all
+     other text in the muted cyan"): headings are the accent at L50, body
+     text rests one shade down. Ratios on bg-primary: heading 10.5:1,
+     primary 7.4:1, secondary 6.2:1, muted 5.5:1. */
+  --sui-text-heading: #00d4ff;
+  --sui-text-primary: #00b3d6;
+  --sui-text-secondary: #00a3c3;
+  --sui-text-muted: #0099b8;
 
   /* ---- Borders ---- */
   --sui-border: rgba(var(--sui-accent-rgb), 0.3);
@@ -199,9 +218,17 @@ body {
 
   /* ---- Chart chrome ----
      Axis tick + label colour, scoped to chart in-plot chrome (axes, ticks,
-     reference labels). Cool blue-gray reads as quiet HUD chrome against the
-     deep-navy backgrounds. */
-  --sui-chart-tick-color: #5d86a2;
+     reference labels). The muted shade of the foreground hue (diddit #4681),
+     quiet chrome against the deep-navy backgrounds. */
+  --sui-chart-tick-color: #0099b8;
+
+  /* ---- Motion ----
+     The one reveal duration and easing every SUI open/close shares
+     (HeightReveal, Collapsible). Under prefers-reduced-motion the duration
+     drops to 0ms in the block at the end of this file, so no component needs
+     its own reduced-motion rule. */
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
 
   /* ---- Chart semantics (violation / threshold / transition windows) ----
      See default.css for the rationale. HUD's brighter red (#ff0040) matches
@@ -209,10 +236,12 @@ body {
   --chart-violation-band: rgba(255, 0, 64, 0.12);
   --chart-violation-band-border: rgba(255, 0, 64, 0.35);
   --chart-threshold: #ff0040;
-  --chart-warmup: rgba(74, 106, 128, 0.15);
-  --chart-warmup-border: rgba(74, 106, 128, 0.4);
-  --chart-shutdown: rgba(74, 106, 128, 0.15);
-  --chart-shutdown-border: rgba(74, 106, 128, 0.4);
+  /* Warm-up / shutdown windows: the foreground hue at low alpha (diddit #4681),
+     not a blue-grey of their own. */
+  --chart-warmup: rgba(var(--sui-accent-rgb), 0.1);
+  --chart-warmup-border: rgba(var(--sui-accent-rgb), 0.3);
+  --chart-shutdown: rgba(var(--sui-accent-rgb), 0.1);
+  --chart-shutdown-border: rgba(var(--sui-accent-rgb), 0.3);
   --chart-series-1: #00d4ff;
   --chart-series-2: #ff8800;
   --chart-series-3: #ffcc00;
@@ -226,6 +255,42 @@ body {
      chroma floor, and ≥3:1 on the HUD chart surface (--sui-bg-elevated
      #142535). Colour series by index (var(--sui-series-N)); status tokens
      stay reserved and are never a series slot. See default.css for the full note. */
+  /* Monochrome by default (diddit 4675, one hue per 4681): the slots below are
+     a lightness ramp of the foreground hue, hsl(190 100% L) with L 88, 80, 72,
+     64, 56, 50, 44, 38, slot 1 brightest and slot 6 the accent itself. Every
+     step clears 4.5:1 as text on bg-primary, so the client ramp below shares
+     these values. The hues live in the `[data-sui-color="on"]` block after
+     this one and apply only where that attribute is set (html, an ancestor,
+     or a component's `colored` prop). */
+  --sui-series-1: #c2f5ff;
+  --sui-series-2: #99eeff;
+  --sui-series-3: #70e7ff;
+  --sui-series-4: #47e0ff;
+  --sui-series-5: #1fdaff;
+  --sui-series-6: #00d4ff;
+  --sui-series-7: #00bbe0;
+  --sui-series-8: #00a2c2;
+
+  /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
+     --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
+     series palette these are TEXT-SAFE: each clears 4.5:1 (AA) on bg-primary,
+     on bg-secondary and on its own 15% wash, so the tag's label may be set in
+     the slot colour. Slots are domain-neutral: the consumer maps its client
+     slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
+     Contract: src/themes/__tests__/contrast.test.ts. */
+  --sui-client-1: #c2f5ff;
+  --sui-client-2: #99eeff;
+  --sui-client-3: #70e7ff;
+  --sui-client-4: #47e0ff;
+  --sui-client-5: #1fdaff;
+  --sui-client-6: #00d4ff;
+  --sui-client-7: #00bbe0;
+  --sui-client-8: #00a2c2;
+}
+
+/* Colour opt-in (diddit 4675): the categorical hues, applied only under
+   `data-sui-color="on"`. Same contrast contract as the ramp above. */
+[data-sui-color="on"] {
   --sui-series-1: #0d9298;
   --sui-series-2: #bb6802;
   --sui-series-3: #0b8bc0;
@@ -234,6 +299,14 @@ body {
   --sui-series-6: #019a46;
   --sui-series-7: #b744cf;
   --sui-series-8: #918112;
+  --sui-client-1: #5697e1;
+  --sui-client-2: #d08025;
+  --sui-client-3: #22c3ae;
+  --sui-client-4: #e35fbb;
+  --sui-client-5: #a781e9;
+  --sui-client-6: #63c322;
+  --sui-client-7: #e56c7c;
+  --sui-client-8: #c3b822;
 }
 
 /* ============================================
@@ -1279,4 +1352,170 @@ body {
   --sui-table-bar-danger-fill: initial;
   --sui-table-bar-danger-fill-hover: linear-gradient(color-mix(in srgb, var(--sui-danger) 20%, var(--sui-bg-elevated)) 0 0);
   --sui-table-glow: initial;
+}
+
+/* Reduced motion: every token-driven reveal is instant. This lives in the
+   theme, not _baseline.css, because the theme cascades after the baseline and
+   would otherwise re-declare the 180ms over a baseline override. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
+}
+
+/* ============================================
+   The HUD mock's shapes (diddit #4685). Shape, size and placement only: every
+   ink stays the one hue of diddit #4681, so these rules add no colour.
+   ============================================ */
+
+/* ClientTag: one square chip, the dot inside the wash, an uppercase mono
+   label (the mock's .tag), instead of a dot beside a rounded outline pill. */
+.sui-client-tag {
+  gap: var(--sui-space-1);
+  padding: var(--sui-space-1) var(--sui-space-1-5);
+  background: var(--sui-tag-pill-bg);
+  font-family: var(--sui-font-mono);
+}
+.sui-client-tag .sui-tag-pill {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.66rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* In a calendar cell the project is a bare dot and label (the mock's .proj),
+   not a chip: the cell is already the box. */
+.sui-cal-day-grid__cell .sui-client-tag {
+  padding: 0;
+  background: none;
+}
+
+/* Accordion counts: the pill shows on every row, closed too. The secondary
+   surface is near the panel's own ground in this theme, so the closed pill
+   takes a faint wash of the foreground instead. */
+.sui-accordion__count {
+  background: rgba(var(--sui-accent-rgb), 0.1);
+}
+
+/* Calendar day header: the "N done" figure and the Now pill sit together in
+   the middle of the row (the mock's .day-sum), the date alone at the right. */
+.sui-accordion__summary--count {
+  flex: 0 1 auto;
+  margin-inline: auto;
+}
+.sui-accordion__summary--count:has(+ .sui-accordion__pill) {
+  margin-right: var(--sui-space-2);
+}
+.sui-accordion__summary--count + .sui-accordion__pill {
+  margin-right: auto;
+}
+
+/* A day off: a muted centred sentence (the mock's "Peter out"); the hatch
+   and the dashed box stay for a single lane's cell. */
+.sui-accordion__summary--note {
+  background: none;
+  border: 0;
+}
+
+/* The desktop calendar in the phone calendar's colours (diddit #4725): the
+   grounds, inks and dimming of CalendarDayStack and the compact accordion and
+   legend. Colour only; each form keeps its own shapes. Only the calendar's
+   `now` form, so a plain CalendarDayGrid or Accordion is as it was. */
+.sui-accordion--big-names .sui-accordion__section--now .sui-accordion__pill {
+  color: var(--sui-on-accent);
+  background: var(--sui-accordion-tone);
+}
+.sui-accordion--big-names .sui-accordion__section--muted .sui-accordion__content {
+  opacity: 1;
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__block[data-state="past"] b {
+  color: var(--sui-text-secondary);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell {
+  background-color: var(--sui-bg-elevated);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="past"] {
+  opacity: 0.7;
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="current"] {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--sui-now) 18%, transparent) var(--sui-cal-now),
+    transparent var(--sui-cal-now)
+  );
+}
+.sui-cal-day-grid[data-tone="now"]
+  .sui-cal-day-grid__cell[data-state="current"][aria-pressed="true"] {
+  box-shadow: 0 0 0 var(--sui-space-0-5)
+    color-mix(in srgb, var(--sui-now) 40%, transparent);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="n/a"] {
+  border-color: transparent;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-1-5),
+    var(--sui-bg-elevated) var(--sui-space-1-5) var(--sui-space-2)
+  );
+}
+/* The colour opt-in still brings the project hues back. */
+.sui-cal-day-grid[data-tone="now"]:not([data-sui-color="on"], [data-sui-color="on"] *)
+  .sui-client-tag {
+  color: var(--sui-text-muted);
+}
+.sui-cal-day-grid__legend[data-tone="now"] .sui-cal-day-grid__swatch {
+  border-color: transparent;
+  background: var(--sui-bg-elevated);
+  opacity: 1;
+}
+.sui-cal-day-grid__legend[data-tone="now"]
+  .sui-cal-day-grid__swatch[data-state="current"] {
+  border-color: var(--sui-now);
+  background: none;
+}
+.sui-cal-day-grid__legend[data-tone="now"]
+  .sui-cal-day-grid__swatch[data-state="n/a"] {
+  border-color: var(--sui-border);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-0-5),
+    var(--sui-text-muted) var(--sui-space-0-5)
+      calc(var(--sui-space-0-5) + var(--sui-space-px))
+  );
+}
+
+/* Task progress: the bar runs on a filled track (the mock's .bar), not an
+   outline. */
+.sui-task-row .sui-hatched-bar {
+  border: 0;
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+/* ============================================
+   The mock's corners and buttons (diddit #4685). Peter, A#8072 on "Global SUI
+   type, buttons and panel shape": "Change it in the hud theme only". Rounded
+   corners in place of the sharp edges, sentence-case buttons, panels lifted
+   by a soft shadow (the mock's 12px panel, 8px button, 5px chip). Fonts are
+   not part of this: the mock's web fonts would make every hud-theme app load
+   them, so the theme keeps its own families.
+   ============================================ */
+:root {
+  --sui-radius-sm: 5px;
+  --sui-radius-md: 8px;
+  --sui-radius-lg: 12px;
+}
+.surface--radius-md {
+  border-radius: var(--sui-radius-lg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.sui-btn {
+  border-radius: var(--sui-radius-md);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 14px;
+}
+.sui-client-tag {
+  border-radius: var(--sui-radius-sm);
 }

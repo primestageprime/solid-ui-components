@@ -2,7 +2,9 @@ import defaultCss from "./default.css?raw";
 import hudCss from "./hud.css?raw";
 import colorblindCss from "./colorblind.css?raw";
 import m3LightCss from "./m3-light.css?raw";
+import m3LightAliasCss from "./m3-light-alias.css?raw";
 import m3DarkCss from "./m3-dark.css?raw";
+import m3DarkAliasCss from "./m3-dark-alias.css?raw";
 
 export interface ThemeEntry {
   readonly id: string;
@@ -18,6 +20,10 @@ export interface ThemeEntry {
  * theme added here appears in each app at its next SUI bump, and a theme
  * removed here leaves each app.
  */
+/** The m3 series hues rest grey here; the alias sheet states them under the colour opt-in. */
+const withoutSeries = (css: string): string =>
+  css.replace(/^\s*--sui-series-\d:[^;]*;\n/gm, "");
+
 export const THEMES = {
   default: {
     id: "default",
@@ -37,13 +43,14 @@ export const THEMES = {
     id: "m3-light",
     displayName: "Material 3",
     mode: "light",
-    css: m3LightCss,
+    // plus the tokens the components on this line read (m3-light-alias.css)
+    css: `${withoutSeries(m3LightCss)}\n${m3LightAliasCss}`,
   },
   "m3-dark": {
     id: "m3-dark",
     displayName: "Material 3 (dark)",
     mode: "dark",
-    css: m3DarkCss,
+    css: `${withoutSeries(m3DarkCss)}\n${m3DarkAliasCss}`,
   },
 } as const satisfies Record<string, ThemeEntry>;
 

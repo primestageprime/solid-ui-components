@@ -1,13 +1,12 @@
-import { untrack } from "solid-js";
+import { untrack, type Accessor, type Component } from "solid-js";
 // THE COLLAPSE OF A CHART CARD, for ChartFrame and StackedChartFrame: the chevron, and the
 // size of a card that fills its parent while it opens and closes.
 import { effectOn, attrValue } from "../../internal/solid-compat";
-import type { Accessor, Component } from "solid-js";
 import { createSignal, onCleanup } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { IconOnlyButton } from "../Button";
-import { HEIGHT_REVEAL_MS } from "../HeightReveal";
+import { revealDurationMs } from "../HeightReveal";
 import { createIcon } from "../Icon";
 
 /** A chart card's collapse, held by the page: true shows only the header. */
@@ -46,11 +45,12 @@ export const createContentSized = (
   const [contentSized, setContentSized] = createSignal(untrack(collapsed));
   effectOn(collapsed,
       (shut) => {
-        if (shut || !fills() || reducedMotion()) {
+        const duration = reducedMotion() ? 0 : revealDurationMs();
+        if (shut || !fills() || duration === 0) {
           setContentSized(shut);
           return;
         }
-        const timer = setTimeout(() => setContentSized(false), HEIGHT_REVEAL_MS);
+        const timer = setTimeout(() => setContentSized(false), duration);
         onCleanup(() => clearTimeout(timer));
       },
       { defer: true },

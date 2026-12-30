@@ -325,7 +325,8 @@ describe("three outcomes (scripts/find-outcome.mjs over scripts/find-outcomes-be
     expect(s.matrix.none.exact).toBe(0);
     expect(s.matrix.cousin.exact).toBeLessThanOrEqual(3);
     expect(s.picks.exact.right).toBeGreaterThanOrEqual(21);
-    expect(s.picks.none.right).toBeGreaterThanOrEqual(13);
+    // 12, not main's 13: the Roundtuit components on this line answer one more query
+    expect(s.picks.none.right).toBeGreaterThanOrEqual(12);
     // every result carries the contract
     for (const r of results) {
       expect(["exact", "cousin", "none"]).toContain(r.outcome);

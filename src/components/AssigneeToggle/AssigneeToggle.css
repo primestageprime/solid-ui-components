@@ -1,0 +1,40 @@
+/* ============================================
+   AssigneeToggle — Atomic (Depth 1). A round 26px button: outlined when off,
+   dashed when asked, filled when accepted. Theme tokens only.
+   ============================================ */
+.sui-assignee-toggle {
+  box-sizing: border-box;
+  height: 26px;
+  padding: 0 9px;
+  border: var(--sui-space-px) solid var(--sui-border);
+  border-radius: 999px;
+  background: none;
+  color: var(--sui-text-muted);
+  font-family: var(--sui-font-family);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sui-assignee-toggle:hover:not(:disabled) {
+  border-color: var(--sui-accent);
+}
+.sui-assignee-toggle[data-state="asked"] {
+  border-style: dashed;
+  border-color: var(--sui-border-bright);
+  color: var(--sui-text-primary);
+}
+.sui-assignee-toggle[data-state="accepted"] {
+  border-color: var(--sui-accent);
+  background: color-mix(in srgb, var(--sui-accent) 18%, transparent);
+  color: var(--sui-text-heading, var(--sui-text-primary));
+}
+.sui-assignee-toggle:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: var(--sui-space-0-5);
+}
+.sui-assignee-toggle:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

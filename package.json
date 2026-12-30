@@ -62,6 +62,14 @@
       "source": "./src/themes/colorblind-modifier.css",
       "default": "./dist/themes/colorblind-modifier.css"
     },
+    "./themes/m3-light.css": {
+      "source": "./src/themes/m3-light.css",
+      "default": "./dist/themes/m3-light.css"
+    },
+    "./themes/m3-dark.css": {
+      "source": "./src/themes/m3-dark.css",
+      "default": "./dist/themes/m3-dark.css"
+    },
     "./themes/*": {
       "source": "./src/themes/*",
       "default": "./dist/themes/*"
