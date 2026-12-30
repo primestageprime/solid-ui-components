@@ -1,0 +1,1 @@
+- **`ProportionalItem`** and **`UnclippedProportionalItem`** take `minWidthPx`, the least width of an item whose content can fold but not to nothing.
