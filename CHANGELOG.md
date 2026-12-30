@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- `LabeledDivider` and `DateDivider`: a short label such as "or" stays on one line in a narrow, centered column. A long label still wraps, with 16px of line at each side
+
 ### Added
 
 - `WeekCalendar`: `clock="24h"` reads `7:30` as morning and labels hours `07:00`, `13:00`; `halfHourRows`, `shadeAlternateDays` and `pinnedHeader` props; `parseWeekCalendarClockTime`; variants `DayClockWeekCalendar`, `HalfHourWeekCalendar`, `ShadedDaysWeekCalendar`, `PinnedHeaderWeekCalendar`. Without `clock`, 1–8 are still PM
