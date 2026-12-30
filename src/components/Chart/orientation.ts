@@ -60,3 +60,23 @@ export function plotFrame(
     toPlot: (sx, sy) => ({ x: sy - originY, y: originX - sx }),
   };
 }
+
+/** The box in the plot's own axes, for code that picks ticks and insets from a
+ *  measured size: running down, width lies along the screen's height. */
+export function logicalBox(
+  box: { width: number; height: number },
+  direction: TimeDirection,
+): { width: number; height: number } {
+  return direction === "down"
+    ? { width: box.height, height: box.width }
+    : box;
+}
+
+/** The host of a measured chart that runs down: its parent's height when that
+ *  is taller than the floor, else the floor. */
+export const DOWN_HOST_STYLE = {
+  "min-width": "0",
+  "min-height": `${DOWN_MIN_HEIGHT_PX}px`,
+  width: "100%",
+  height: "100%",
+} as const;

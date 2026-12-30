@@ -27,6 +27,10 @@
 // THE PICK IS NOT SNAPPED. The chart does not know whose calendar it is on, so
 // `onPick` reports the raw date and the caller snaps (to an ISO week, a month,
 // whatever its grid is) — the same contract `Chart.onPick` states.
+import { Dynamic } from "solid-js/web";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
+import { DOWN_HOST_STYLE, logicalBox } from "../Chart/orientation";
 import {
 	type Component,
 	createMemo,
@@ -263,6 +267,9 @@ export interface StackedTimelineChartProps {
 	 * mount. Omitted, nothing changes.
 	 */
 	plotLock?: PlotLock;
+	/** Which way time runs. Unset: down on a phone (640px and under), right
+	 *  otherwise (the layout law). */
+	direction?: TimeDirection;
 	/** X tick text. Presentational — curried. */
 	xTickFormat?: (value: number) => string;
 	/** Y tick text. Presentational — curried. */
@@ -298,6 +305,8 @@ const MeasuredHost = createBox({
 
 /** What an unmeasured chart draws at: a plausible card, never zero. */
 /** One day in ms: a locked column starts on its first day's cell boundary. */
+const DownHost = createBox({ grow: true, style: { ...DOWN_HOST_STYLE } });
+
 const DAY_MS = 86_400_000;
 
 export const STACKED_TIMELINE_FALLBACK_SIZE = {
@@ -312,6 +321,10 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		STACKED_TIMELINE_FALLBACK_SIZE,
 	);
 	let frame: HTMLDivElement | undefined;
+	// A locked stack shares one horizontal axis, so it keeps it unless asked.
+	const direction = useTimeDirection(
+		() => props.direction ?? (props.plotLock ? "right" : undefined),
+	);
 
 	const take = (width: number, height: number): void => {
 		if (width <= 0 || height <= 0) return;
@@ -329,7 +342,11 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 
 	/* What this box can afford: tick counts, x-label thinning and the inset. */
 	const layout = createMemo(() => {
-		const base = stackedTimelineLayout(box(), props.yDomain, props.margin);
+		const base = stackedTimelineLayout(
+			logicalBox(box(), direction()),
+			props.yDomain,
+			props.margin,
+		);
 		const flagged = (props.mutations?.length ?? 0) > 0;
 		return flagged && base.margin.top < MUTATION_FLAG_LANE
 			? { ...base, margin: { ...base.margin, top: MUTATION_FLAG_LANE } }
@@ -406,8 +423,10 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		bucket.to - bucket.from;
 
 	return (
-		<MeasuredHost ref={frame}>
+		<Dynamic
+			component={direction() === "down" ? DownHost : MeasuredHost} ref={frame}>
 			<Chart
+				direction={direction()}
 				hoverLock={props.plotLock}
 				width={box().width}
 				height={box().height}
@@ -520,7 +539,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 					)}
 				</Show>
 			</Chart>
-		</MeasuredHost>
+		</Dynamic>
 	);
 };
 
@@ -532,6 +551,7 @@ export type StackedTimelineChartOverrides = Pick<
 	| "segmentGap"
 	| "columnWidth"
 	| "margin"
+	| "direction"
 	| "xTickFormat"
 	| "yTickFormat"
 >;

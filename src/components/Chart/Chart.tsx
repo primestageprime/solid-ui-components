@@ -14,7 +14,6 @@ import {
   createUniqueId,
   createEffect,
   onCleanup,
-  onMount,
   splitProps,
 } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -206,8 +205,10 @@ export const Chart: Component<ChartProps> = (props) => {
   const [box, setBox] = createSignal<{ width: number; height: number } | null>(
     null,
   );
-  onMount(() => {
-    if (!local.fill || !rootEl) return;
+  // Running down also measures, for the width alone: a scaled-down viewBox
+  // would shrink the text on the very screen the turn is for.
+  createEffect(() => {
+    if (!(local.fill || down()) || !rootEl) return;
     onCleanup(
       observeSize(rootEl, (s) =>
         setBox({ width: s.width, height: s.height - (titleEl?.offsetHeight ?? 0) }),
@@ -215,7 +216,9 @@ export const Chart: Component<ChartProps> = (props) => {
     );
   });
   const fillBox = () => (local.fill ? box() : null);
-  const screenWidth = createMemo(() => fillBox()?.width || local.width);
+  const screenWidth = createMemo(
+    () => (local.fill || down() ? box()?.width : 0) || local.width,
+  );
   const screenHeight = createMemo(
     () =>
       fillBox()?.height ||
