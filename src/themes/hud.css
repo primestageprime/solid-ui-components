@@ -1304,6 +1304,8 @@ body {
 /* "Now" in the week calendar (CalendarDayGrid, CalendarDayStack). */
 :root {
   --sui-now: var(--sui-accent);
+  --sui-now-dim: var(--sui-accent-dim);
+  --sui-now-rgb: var(--sui-accent-rgb);
 }
 
 /* Client slot palette for ClientTag: a cyan ramp at rest, hues under data-sui-color="on". */

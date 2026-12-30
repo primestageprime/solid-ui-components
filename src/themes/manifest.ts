@@ -1,6 +1,5 @@
 import defaultCss from "./default.css?raw";
 import hudCss from "./hud.css?raw";
-import planningCss from "./planning.css?raw";
 import colorblindCss from "./colorblind.css?raw";
 import m3LightCss from "./m3-light.css?raw";
 import m3DarkCss from "./m3-dark.css?raw";
@@ -27,12 +26,6 @@ export const THEMES = {
     css: defaultCss,
   },
   hud: { id: "hud", displayName: "HUD", mode: "dark", css: hudCss },
-  planning: {
-    id: "planning",
-    displayName: "Planning",
-    mode: "dark",
-    css: planningCss,
-  },
   colorblind: {
     id: "colorblind",
     displayName: "Colorblind-safe",
