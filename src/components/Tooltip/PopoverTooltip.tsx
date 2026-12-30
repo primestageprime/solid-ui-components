@@ -25,6 +25,12 @@
 // popover's content (e.g. to scroll a long list) does not immediately close
 // it.
 //
+// FOCUS MOVES ONLY FOR A TAP OR A KEY PRESS. Popover moves focus into its
+// content as it opens, and back to the trigger as it closes. For a popover that
+// hover or focus opened, that is a loop: the focus that comes back opens it
+// again, for ever. So those two leave focus where it is, and the focus that
+// comes back after a tap opens nothing.
+//
 // This is a separate component from Tooltip, not a prop on it: existing
 // Tooltip usages and behaviour are completely unaffected.
 // ============================================
@@ -155,8 +161,25 @@ export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
     if (e.pointerType === "touch") return;
     scheduleHide();
   };
+  /** The content took focus as it opened, so it gives it back as it closes. */
+  let tookFocus = false;
+  let givingBack = false;
+  const onOpenAutoFocus = (e: Event) => {
+    tookFocus = sticky();
+    if (!tookFocus) e.preventDefault();
+  };
+  // Popover gives focus back right after this handler, in the same task.
+  const onCloseAutoFocus = (e: Event) => {
+    if (!tookFocus) return e.preventDefault();
+    tookFocus = false;
+    givingBack = true;
+    queueMicrotask(() => {
+      givingBack = false;
+    });
+  };
+
   const onTriggerFocus: JSX.EventHandlerUnion<HTMLElement, FocusEvent> = () => {
-    setFocused(true);
+    if (!givingBack) setFocused(true);
   };
   const onTriggerBlur: JSX.EventHandlerUnion<HTMLElement, FocusEvent> = () => {
     setFocused(false);
@@ -192,6 +215,8 @@ export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
               )}
               onPointerEnter={onContentPointerEnter}
               onPointerLeave={onContentPointerLeave}
+              onOpenAutoFocus={onOpenAutoFocus}
+              onCloseAutoFocus={onCloseAutoFocus}
             >
               <KobaltePopover.Arrow class="sui-popover-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
               {content()}
