@@ -13,12 +13,20 @@ import "./Layout.css";
 export interface BoxProps extends JSX.HTMLAttributes<HTMLDivElement> {
   grow?: boolean;
   shrink?: boolean;
+  /**
+   * Pin the box to an edge of its scrolling container (`position: sticky`).
+   * `"bottom"` is the HUD reply composer: it stays in view while the item's
+   * body scrolls above it, on the secondary background so content slides
+   * under it, not through it.
+   */
+  pin?: "bottom";
 }
 
 export const Box: Component<BoxProps> = (props) => {
   const [local, others] = splitProps(props, [
     "grow",
     "shrink",
+    "pin",
     "class",
     "children",
   ]);
@@ -27,6 +35,7 @@ export const Box: Component<BoxProps> = (props) => {
     const classList = ["box"];
     if (local.grow) classList.push("box--grow");
     if (local.shrink === false) classList.push("box--no-shrink");
+    if (local.pin) classList.push(`box--pin-${local.pin}`);
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };
@@ -39,7 +48,7 @@ export const Box: Component<BoxProps> = (props) => {
 };
 
 /** Props that are layout overrides — locked at variant-definition time. */
-export type BoxOverrides = Pick<BoxProps, "grow" | "shrink">;
+export type BoxOverrides = Pick<BoxProps, "grow" | "shrink" | "pin">;
 
 /** Props that remain available to consumers of a curried Box variant. */
 export type BoxDataProps = Omit<BoxProps, keyof BoxOverrides>;

@@ -174,6 +174,16 @@
     transition: none;
   }
 }
+/* Pinned to the bottom of the nearest scroll container (the HUD reply
+   composer under a scrolling item body). Opaque so the body slides under it;
+   the top padding is the gap the sticky edge keeps from the content above. */
+.box--pin-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--sui-bg-secondary);
+  padding-top: var(--sui-space-2);
+}
 
 /* ProportionalStack — children share the container by weight when over-budget,
    shrink-wrap when under-budget. Always fills its parent on both axes. */
@@ -299,6 +309,14 @@
   inset: 0;
   overflow: hidden;
 }
+/* A phone browser's address bar covers the end of a 100vh box, and a pinned
+   shell cannot scroll to it, so a bottom tab bar would be out of reach. dvh
+   follows the visible height; browsers without it keep 100vh. */
+@supports (height: 1dvh) {
+  .app-shell--fixed {
+    height: 100dvh;
+  }
+}
 
 .app-header {
   display: flex;
@@ -402,4 +420,25 @@
    second time (MarkedSlider.css). */
 .stack[data-dial-removed] {
   opacity: 0.4;
+}
+/* StatedHeightBox — the caller states the height inline; the clip and scroll
+   live here. min-height:0 lets a tall child shrink into the stated box (a flex
+   item's automatic minimum is its content); overflow:auto scrolls the rest. */
+.box--stated-height {
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ViewportHeightBox — a share of the viewport, stated once as --sui-vh (a
+   number, 0-100). Where the browser knows dvh the @supports block wins and the
+   height tracks a phone's collapsing browser chrome; elsewhere the vh stands. */
+.box--viewport-height {
+  min-height: 0;
+  overflow: auto;
+  height: calc(var(--sui-vh, 100) * 1vh);
+}
+@supports (height: 1dvh) {
+  .box--viewport-height {
+    height: calc(var(--sui-vh, 100) * 1dvh);
+  }
 }

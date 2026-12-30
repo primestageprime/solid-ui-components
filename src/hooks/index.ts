@@ -162,3 +162,7 @@ export {
 // An opened form puts focus in its first field, and gives it back to the
 // opener on close: what `Modal` and `BottomSheet` do on open.
 export { type InitialFocus, focusOnOpen, initialFocusTarget } from "./initialFocus";
+// One pointer drag (mouse, pen, touch) shared by any number of drop zones: the
+// scope a RankedTable and a board share so rows and cards move between them.
+export { createDragScope, containsPoint, edgeScroll, DRAG_THRESHOLD_PX } from "./createDragScope";
+export type { DragItem, DragPoint, DragScope, DragZone } from "./createDragScope";

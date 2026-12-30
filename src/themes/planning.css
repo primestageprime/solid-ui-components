@@ -1,0 +1,615 @@
+/* ============================================
+   Planning Theme: the diddit Planning mockup's look
+   ============================================
+   Grey panels, pale grey-cyan text, and one cyan for headings and for what is
+   active or current (diddit topic 4729). The values are the mockup's own dark
+   ones, read from its CSS. A theme of its own beside hud.css, so the apps on
+   the hud theme are untouched. Dark only.
+
+   Fonts: Instrument Sans, JetBrains Mono and Bricolage Grotesque, all SIL Open
+   Font License 1.1 (src/themes/fonts). They load from planning-fonts.css,
+   which an app that uses loadTheme() imports once itself: loadTheme injects
+   this file as text, where the @import lines below do nothing. Without it the
+   text falls back to the system fonts.
+   ============================================ */
+@import "./_baseline.css";
+@import "./planning-fonts.css";
+
+/* Box-sizing reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Body defaults */
+body {
+  font-family: var(--sui-font-family);
+  background-color: var(--sui-bg-primary);
+  color: var(--sui-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Thin, quiet scrollbars, as in the other whole themes. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sui-border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--sui-border);
+  border-radius: var(--sui-radius-sm, 4px);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--sui-border-bright);
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+:root {
+  /* ---- Accent: what is active or current ---- */
+  --sui-accent: #5fd6e2;
+  --sui-accent-rgb: 95, 214, 226;
+  --sui-accent-dim: #5fd6e2;
+  --sui-now: var(--sui-accent);
+  --sui-now-rgb: var(--sui-accent-rgb);
+  --sui-now-dim: var(--sui-accent-dim);
+  --sui-on-accent: #04262a;
+  --sui-on-warning: #04262a;
+
+  /* ---- Semantic colours ----
+     The mockup keeps two colours apart from the cyan, late and blocked. The
+     status tones rest in the foreground (ADR 0013), so these show only where a
+     component asks for them or colour is switched on. */
+  --sui-danger: #eb6263;
+  --sui-danger-rgb: 235, 98, 99;
+  --sui-warning: #e0a52a;
+  --sui-warning-rgb: 224, 165, 42;
+  --sui-success: #4cc062;
+  --sui-success-rgb: 76, 192, 98;
+  --sui-highlight: #9887ef;
+  --sui-highlight-rgb: 152, 135, 239;
+
+  /* ---- Backgrounds: page, panel, raised ---- */
+  --sui-bg-deep: #0d1013;
+  --sui-bg-primary: #0d1013;
+  --sui-bg-secondary: #151a1f;
+  --sui-bg-tertiary: #262d35;
+  --sui-bg-elevated: #1c2228;
+
+  /* ---- Text: headings, titles and body, labels, captions ----
+     Captions are the mockup's #5f8489 lifted until they clear 4.5:1 on the
+     raised surface; as drawn they are 4.3:1 on a panel. */
+  --sui-text-heading: #5ef0ff;
+  --sui-text-primary: #a3cdd2;
+  --sui-text-secondary: #81abb0;
+  --sui-text-muted: #678f94;
+
+  /* ---- Borders ---- */
+  --sui-border: #252c33;
+  --sui-border-bright: #37414b;
+  --sui-border-focus: #5fd6e2;
+  /* Surface's own hook; unset, its border is a cyan wash. */
+  --surface-border: var(--sui-border);
+
+  /* ---- Radii: the mockup's chip, button and panel ---- */
+  --sui-radius-sm: 5px;
+  --sui-radius-md: 8px;
+  --sui-radius-lg: 12px;
+
+  /* ---- Density: the hud theme's values ---- */
+  --sui-dense-section-gap: 0px;
+  --sui-dense-item-gap: 0px;
+  --sui-dense-item-radius: 0;
+  --sui-dense-bucket-border: 1px 0;
+  --sui-dense-bucket-overlap: -1px;
+  --sui-dense-header-h: 28px;
+  --sui-dense-row-pad-y: 4px;
+  --sui-dense-row-pad-x: 12px;
+  --sui-dense-row-min-h: 28px;
+  --sui-dense-item-border: 0 0 1px;
+  --sui-dense-item-divider: var(--sui-border);
+  --sui-dense-select-bar: 4px;
+  --sui-dense-panel-pad: 12px;
+  --sui-dense-aside-pad: 0px;
+  --sui-dense-topbar-h: 32px;
+  --sui-dense-cell-pad: 6px 12px;
+  --sui-dense-head-cell-pad: 8px 12px;
+  --sui-dense-modal-pad: 10px 16px;
+  --sui-dense-modal-body-pad: 16px;
+  --sui-dense-modal-footer-gap: 8px;
+
+  /* ---- Clip Sizes ---- */
+  --sui-clip-sm: 8px;
+  --sui-clip-md: 12px;
+  --sui-clip-lg: 16px;
+  --sui-clip-xl: 24px;
+
+  /* ---- Spacing Scale ----
+     4px base grid with explicit half-steps (2-5, 1-5) for off-grid values
+     that recurred heavily in consumer code (6px, 10px). Use for padding,
+     margin, gap, inset, and positional offsets. Border widths should use
+     their own literal values (1px / 2px hairlines).
+     Values are identical to the default theme — spacing does not vary
+     by theme; only typographic/visual treatment does. */
+  --sui-space-0: 0;
+  --sui-space-px: 1px;
+  --sui-space-0-5: 2px;
+  --sui-space-1: 4px;
+  --sui-space-1-5: 6px;
+  --sui-space-2: 8px;
+  --sui-space-2-5: 10px;
+  --sui-space-3: 12px;
+  --sui-space-4: 16px;
+  --sui-space-5: 20px;
+  --sui-space-6: 24px;
+
+  /* ---- Typography ---- */
+  --sui-font-family:
+    "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sui-font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* For an app's own name in its header; no SUI component reads it. */
+  --sui-font-display:
+    "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
+
+  /* ---- Status colours ---- */
+  --status-full: #5fd6e2;
+  --status-partial: #e0a52a;
+  --status-sparse: #f18a59;
+  --status-missing: #eb6263;
+
+  /* ---- Charts ---- */
+  --sui-chart-tick-color: var(--sui-text-muted);
+  --chart-violation-band: rgba(235, 98, 99, 0.12);
+  --chart-violation-band-border: rgba(235, 98, 99, 0.35);
+  --chart-threshold: #eb6263;
+  --chart-warmup: rgba(var(--sui-accent-rgb), 0.1);
+  --chart-warmup-border: rgba(var(--sui-accent-rgb), 0.3);
+  --chart-shutdown: rgba(var(--sui-accent-rgb), 0.1);
+  --chart-shutdown-border: rgba(var(--sui-accent-rgb), 0.3);
+  --chart-series-1: #5fd6e2;
+  --chart-series-2: #f18a59;
+  --chart-series-3: #e0a52a;
+  --chart-series-4: #4cc062;
+  --chart-series-5: #9887ef;
+  --chart-series-6: #e24d8b;
+
+  /* ---- Motion ---- */
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
+
+  /* ---- Categorical slots: shades of the text's own grey-cyan ----
+     hsl(187 35% L), 1 brightest. Text-safe, so both groups share them. */
+  --sui-series-1: #d6e9eb;
+  --sui-series-2: #c4dfe3;
+  --sui-series-3: #b3d6db;
+  --sui-series-4: #a2cdd2;
+  --sui-series-5: #94c5cc;
+  --sui-series-6: #87bec5;
+  --sui-series-7: #79b6be;
+  --sui-series-8: #6bafb8;
+  --sui-client-1: #d6e9eb;
+  --sui-client-2: #c4dfe3;
+  --sui-client-3: #b3d6db;
+  --sui-client-4: #a2cdd2;
+  --sui-client-5: #94c5cc;
+  --sui-client-6: #87bec5;
+  --sui-client-7: #79b6be;
+  --sui-client-8: #6bafb8;
+}
+
+/* Colour opt-in: the hud theme's hues. */
+[data-sui-color="on"] {
+  --sui-series-1: #0d9298;
+  --sui-series-2: #bb6802;
+  --sui-series-3: #0b8bc0;
+  --sui-series-4: #e62b34;
+  --sui-series-5: #516efe;
+  --sui-series-6: #019a46;
+  --sui-series-7: #b744cf;
+  --sui-series-8: #918112;
+  --sui-client-1: #5697e1;
+  --sui-client-2: #d08025;
+  --sui-client-3: #22c3ae;
+  --sui-client-4: #e35fbb;
+  --sui-client-5: #a781e9;
+  --sui-client-6: #63c322;
+  --sui-client-7: #e56c7c;
+  --sui-client-8: #c3b822;
+}
+
+/* Reduced motion: every token-driven reveal is instant. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
+}
+
+/* ============================================
+   Shapes shared with the hud theme, from the same family of mockups: the
+   square project chip, the calendar's header and `now` form, panels and
+   buttons. Copied, so that neither theme can change the other.
+   ============================================ */
+
+/* ClientTag: one square chip, the dot inside the wash, an uppercase mono
+   label (the mock's .tag), instead of a dot beside a rounded outline pill. */
+.sui-client-tag {
+  gap: var(--sui-space-1);
+  padding: var(--sui-space-1) var(--sui-space-1-5);
+  background: var(--sui-tag-pill-bg);
+  font-family: var(--sui-font-mono);
+}
+.sui-client-tag .sui-tag-pill {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.66rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* In a calendar cell the project is a bare dot and label (the mock's .proj),
+   not a chip: the cell is already the box. */
+.sui-cal-day-grid__cell .sui-client-tag {
+  padding: 0;
+  background: none;
+}
+
+/* Accordion counts: the pill shows on every row, closed too. The secondary
+   surface is near the panel's own ground in this theme, so the closed pill
+   takes a faint wash of the foreground instead. */
+.sui-accordion__count {
+  background: rgba(var(--sui-accent-rgb), 0.1);
+}
+
+/* Calendar day header: the "N done" figure and the Now pill sit together in
+   the middle of the row (the mock's .day-sum), the date alone at the right. */
+.sui-accordion__summary--count {
+  flex: 0 1 auto;
+  margin-inline: auto;
+}
+.sui-accordion__summary--count:has(+ .sui-accordion__pill) {
+  margin-right: var(--sui-space-2);
+}
+.sui-accordion__summary--count + .sui-accordion__pill {
+  margin-right: auto;
+}
+
+/* A day off: a muted centred sentence (the mock's "Peter out"); the hatch
+   and the dashed box stay for a single lane's cell. */
+.sui-accordion__summary--note {
+  background: none;
+  border: 0;
+}
+
+/* The desktop calendar in the phone calendar's colours (diddit #4725): the
+   grounds, inks and dimming of CalendarDayStack and the compact accordion and
+   legend. Colour only; each form keeps its own shapes. Only the calendar's
+   `now` form, so a plain CalendarDayGrid or Accordion is as it was. */
+.sui-accordion--big-names .sui-accordion__section--now .sui-accordion__pill {
+  color: var(--sui-on-accent);
+  background: var(--sui-accordion-tone);
+}
+.sui-accordion--big-names .sui-accordion__section--muted .sui-accordion__content {
+  opacity: 1;
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__block[data-state="past"] b {
+  color: var(--sui-text-secondary);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell {
+  background-color: var(--sui-bg-elevated);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="past"] {
+  opacity: 0.7;
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="current"] {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--sui-now) 18%, transparent) var(--sui-cal-now),
+    transparent var(--sui-cal-now)
+  );
+}
+.sui-cal-day-grid[data-tone="now"]
+  .sui-cal-day-grid__cell[data-state="current"][aria-pressed="true"] {
+  box-shadow: 0 0 0 var(--sui-space-0-5)
+    color-mix(in srgb, var(--sui-now) 40%, transparent);
+}
+.sui-cal-day-grid[data-tone="now"] .sui-cal-day-grid__cell[data-state="n/a"] {
+  border-color: transparent;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-1-5),
+    var(--sui-bg-elevated) var(--sui-space-1-5) var(--sui-space-2)
+  );
+}
+/* The colour opt-in still brings the project hues back. */
+.sui-cal-day-grid[data-tone="now"]:not([data-sui-color="on"], [data-sui-color="on"] *)
+  .sui-client-tag {
+  color: var(--sui-text-muted);
+}
+.sui-cal-day-grid__legend[data-tone="now"] .sui-cal-day-grid__swatch {
+  border-color: transparent;
+  background: var(--sui-bg-elevated);
+  opacity: 1;
+}
+.sui-cal-day-grid__legend[data-tone="now"]
+  .sui-cal-day-grid__swatch[data-state="current"] {
+  border-color: var(--sui-now);
+  background: none;
+}
+.sui-cal-day-grid__legend[data-tone="now"]
+  .sui-cal-day-grid__swatch[data-state="n/a"] {
+  border-color: var(--sui-border);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-0-5),
+    var(--sui-text-muted) var(--sui-space-0-5)
+      calc(var(--sui-space-0-5) + var(--sui-space-px))
+  );
+}
+
+/* Task progress: the bar runs on a filled track (the mock's .bar), not an
+   outline. */
+.sui-task-row .sui-hatched-bar {
+  border: 0;
+  background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+/* Panels lifted by a soft shadow; sentence-case buttons. */
+.surface--radius-md {
+  border-radius: var(--sui-radius-lg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.sui-btn {
+  border-radius: var(--sui-radius-md);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 14px;
+}
+.sui-client-tag {
+  border-radius: var(--sui-radius-sm);
+}
+
+/* ============================================
+   Where the mockup draws a piece on another of its own surfaces. Each rule
+   re-points a token inside the piece, so the component's own states and its
+   phone form still decide what is drawn.
+   ============================================ */
+
+/* The week board: names on the panel's own ground, a planned card one step
+   above the day heads, and a block's empty places visible on the "now" wash. */
+.sui-week-board__lane {
+  --sui-bg-primary: var(--sui-bg-secondary);
+}
+.sui-week-board__card {
+  --sui-bg-elevated: var(--sui-bg-tertiary);
+}
+/* A caption on that lighter card takes the label colour to stay readable. */
+.sui-week-board__card:not([data-state="met"], [data-state="slipped"]) {
+  --sui-text-muted: var(--sui-text-secondary);
+}
+.sui-week-board__cell[data-time="now"] {
+  --sui-border: color-mix(in srgb, var(--sui-accent) 35%, transparent);
+}
+
+/* Project tags are all one quiet label; colour switched on tells them apart. */
+.sui-client-tag:not([data-sui-color="on"], [data-sui-color="on"] *) {
+  color: var(--sui-text-secondary);
+}
+
+/* The mockup's plain button: the panel's ground, a visible line, a label. */
+.sui-btn {
+  --sui-border: var(--sui-border-bright);
+}
+.sui-btn--secondary {
+  background: var(--sui-bg-secondary);
+  border-color: var(--sui-border-bright);
+  color: var(--sui-text-secondary);
+}
+.sui-btn--secondary:hover:not(:disabled) {
+  background: var(--sui-bg-elevated);
+  border-color: var(--sui-border-bright);
+  color: var(--sui-text-primary);
+}
+
+/* An outlined button is the same plain button; cyan is for the primary one. */
+.sui-btn--outlined {
+  border-color: var(--sui-border-bright);
+  color: var(--sui-text-secondary);
+}
+.sui-btn--outlined:hover:not(:disabled) {
+  background: var(--sui-bg-elevated);
+  border-color: var(--sui-border-bright);
+  color: var(--sui-text-primary);
+}
+
+/* Dark label on the cyan fill; the baseline's white is 1.7:1 here. */
+.sui-tabs--pill .sui-tab--active {
+  color: var(--sui-on-accent);
+}
+
+/* The chosen tab is named in the body colour and only its line is cyan, on
+   the desktop's tabs and links and the phone's bottom bar alike. The warning
+   and danger forms keep their colours. */
+.sui-tabs--default:not(.sui-tabs--danger) .sui-tab--active,
+.sui-tabs--underline:not(.sui-tabs--danger) .sui-tab--active,
+.nav-link--active:not(.nav-link--warning):not(.nav-link--danger):not(.nav-link--success),
+.sui-bottom-tab-bar .sui-bottom-tab-bar__tab[aria-current="page"] {
+  color: var(--sui-text-primary);
+}
+
+/* Captions that fall under 4.5:1: a field label faded by its component, and
+   the chosen project's count on its cyan wash. */
+.sui-section-label.sui-section-label {
+  opacity: 1;
+}
+.sui-count-filter [aria-pressed="true"] {
+  --sui-text-muted: var(--sui-text-secondary);
+}
+
+/* Tokens the contract gained after this theme was drawn, at their legacy values (treatment.ts). */
+:root {
+  --sui-page-control-bg: var(--sui-bg-elevated);
+  --sui-page-control-border: var(--sui-border);
+  --sui-page-control-arrow: 1;
+  --sui-bar-control-bg: transparent;
+  --sui-bar-control-border: transparent;
+  --sui-bar-control-arrow: 0;
+  --sui-pnl-bar: #3a4456;
+  --sui-pnl-profit: #2f8f55;
+  --sui-pnl-on-profit: #ffffff;
+  --sui-pnl-loss: #ff8b7b;
+  --sui-pnl-on-loss: #0b111b;
+  --sui-pnl-loss-hatch: rgba(11, 17, 27, 0.45);
+  --sui-pnl-chart-label: var(--sui-text-muted);
+  --sui-pnl-chart-rule-opacity: 0.6;
+  --sui-pnl-chart-season-opacity: 0.28;
+  --sui-pnl-chart-rest-line-opacity: 0.4;
+  --sui-pnl-chart-rest-label-opacity: 0.8;
+  --sui-category-1: #4ea3e8;
+  --sui-category-2: #d27ef2;
+  --sui-category-3: #f2d35a;
+  --sui-category-4: #5fd0c5;
+  --sui-category-5: #f29a4e;
+  --sui-category-6: #b8c2d6;
+  --sui-corner-scale: 1;
+  --sui-cut-shape: initial;
+  --sui-panel-cut: initial;
+  --sui-tile-cut: initial;
+  --sui-page-bg: var(--sui-bg-deep, var(--sui-bg-primary, transparent));
+  --sui-header-bg: var(--sui-bg-primary);
+  --sui-header-rule: 1px;
+  --sui-subheader-rule: 1px;
+  --sui-header-icon-size: initial;
+  --sui-header-icon-bg: initial;
+  --sui-header-icon-radius: initial;
+  --sui-header-icon-ink: initial;
+  --sui-avatar-size: 24px;
+  --sui-avatar-bg: var(--sui-bg-elevated);
+  --sui-avatar-ink: var(--sui-text-primary);
+  --sui-avatar-radius: 50%;
+  --sui-avatar-border: 1px solid var(--sui-border);
+  --sui-brand-size: 13px;
+  --sui-brand-weight: 600;
+  --sui-brand-stretch: 100%;
+  --sui-btn-bg: initial;
+  --sui-btn-border: initial;
+  --sui-btn-ink: initial;
+  --sui-btn-radius: initial;
+  --sui-btn-weight: initial;
+  --sui-nav-radius: 0px;
+  --sui-nav-line: 2px;
+  --sui-nav-weight: 400;
+  --sui-nav-active-bg: transparent;
+  --sui-nav-active-ink: var(--sui-accent);
+  --sui-segment-radius: var(--sui-radius-md);
+  --sui-segment-outline: var(--sui-border-bright);
+  --sui-segment-seam: var(--sui-bg-deep, #001018);
+  --sui-segment-ridge: var(--sui-border-bright);
+  --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
+  --sui-segment-selected-ink: var(--sui-on-accent, var(--sui-bg-deep));
+  --sui-segment-mark: none;
+  --sui-segment-end-corner: calc(var(--sui-radius-md) - 1px);
+  --sui-segment-corner: calc(var(--sui-radius-md) / 4);
+  --sui-segment-inset: 2px;
+  --sui-segment-chip-bg: var(--sui-bg-elevated);
+  --sui-segment-chip-outline: var(--sui-border);
+  --sui-segment-chip-seam: none;
+  --sui-segment-chip-frame-radius: var(--sui-radius-md, 8px);
+  --sui-segment-chip-end-radius: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-segment-chip-radius: calc(var(--sui-radius-md, 8px) - 2px);
+  --sui-panel-bg: var(--sui-bg-secondary);
+  --sui-panel-radius: 8px;
+  --sui-panel-border-width: 1px;
+  --sui-panel-glow: initial;
+  --sui-stack-bg: initial;
+  --sui-card-radius: initial;
+  --sui-card-line: initial;
+  --sui-card-bg: initial;
+  --sui-card-pad: initial;
+  --sui-item-radius: initial;
+  --sui-item-line: initial;
+  --sui-item-bg: initial;
+  --sui-item-glow: initial;
+  --sui-item-edge: initial;
+  --sui-selected-bg: initial;
+  --sui-selected-line: initial;
+  --sui-overlay-bg: initial;
+  --sui-overlay-line: initial;
+  --sui-field-radius: initial;
+  --sui-badge-radius: initial;
+  --sui-small-frame-radius: initial;
+  --sui-small-chip-radius: initial;
+  --sui-panel-scope-share: 0%;
+  --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
+  --sui-tile-radius: 6px;
+  --sui-tile-border-width: 1px;
+  --sui-label-transform: uppercase;
+  --sui-label-tracking: 0.5px;
+  --sui-display-weight: 600;
+  --sui-display-stretch: 100%;
+  --sui-tab-radius: 8px;
+  --sui-tab-foot-radius: 0px;
+  --sui-tab-height: 40px;
+  --sui-tab-border-width: 1px;
+  --sui-tab-line: 2px;
+  --sui-tab-dot-radius: 2px;
+  --sui-tab-scope-share: 13%;
+  --sui-tab-scope-ground: var(--sui-bg-primary);
+  --sui-tray-radius: 0px;
+  --sui-tray-scope-share: 13%;
+  --sui-tray-scope-ground: var(--sui-bg-primary);
+  --sui-gauge-lit-alpha: 0.85;
+  --sui-gauge-dim-alpha: 0.14;
+  --sui-gauge-caution-dim-alpha: 0.4;
+  --sui-gauge-band-gap: 0px;
+  --sui-gauge-band-gap-color: transparent;
+  --sui-chart-focus-line: initial;
+  --sui-chart-focus-dash: initial;
+  --sui-chart-context-dash: initial;
+  --sui-table-radius: initial;
+  --sui-table-line: initial;
+  --sui-table-clip: initial;
+  --sui-table-clip-top: initial;
+  --sui-table-clip-bottom: initial;
+  --sui-table-ring: initial;
+  --sui-table-toolbar-foot: initial;
+  --sui-table-control-radius: initial;
+  --sui-table-check-radius: initial;
+  --sui-table-check-clip: initial;
+  --sui-table-head-bg: initial;
+  --sui-table-head-ink: initial;
+  --sui-table-rule: initial;
+  --sui-table-bar-ink: initial;
+  --sui-table-bar-danger-fill: initial;
+  --sui-table-bar-danger-fill-hover: linear-gradient(color-mix(in srgb, var(--sui-danger) 20%, var(--sui-bg-elevated)) 0 0);
+  --sui-table-glow: initial;
+}
+
+/* Progress rests in the text tone here (the planning look); other themes keep the accent. */
+.sui-hatched-bar__done {
+  background: var(--sui-text-primary);
+}
+.sui-hatched-bar__active {
+  background: repeating-linear-gradient(-45deg, var(--sui-text-primary) 0 2px, transparent 2px 5px);
+}
+.async-progress__label {
+  color: var(--sui-text-primary);
+}
+.async-progress__bar-track {
+  background: color-mix(in srgb, var(--sui-text-primary) 12%, transparent);
+}
+.async-progress__bar-fill,
+.async-progress__bar-fill--overrun {
+  background: var(--sui-text-primary);
+}

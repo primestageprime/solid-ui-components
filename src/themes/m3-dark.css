@@ -304,6 +304,17 @@ html {
   --sui-series-7: #a9b318;
   --sui-series-8: #c7a497;
 
+  /* ---- Client tag slots ---- */
+  /* ClientTag: monochrome, the tag's name tells them apart. */
+  --sui-client-1: var(--sui-text-secondary);
+  --sui-client-2: var(--sui-text-secondary);
+  --sui-client-3: var(--sui-text-secondary);
+  --sui-client-4: var(--sui-text-secondary);
+  --sui-client-5: var(--sui-text-secondary);
+  --sui-client-6: var(--sui-text-secondary);
+  --sui-client-7: var(--sui-text-secondary);
+  --sui-client-8: var(--sui-text-secondary);
+
   /* ---- Chart semantics ---- */
   --chart-violation-band: rgba(255, 180, 171, 0.12);
   --chart-violation-band-border: rgba(255, 180, 171, 0.4);

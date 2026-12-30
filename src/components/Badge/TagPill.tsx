@@ -23,12 +23,17 @@
 // label). Where those encode a fixed enum / a number, TagPill carries an
 // arbitrary label or namespace:value pair and its `active` marks a filter hit.
 //
+// `icon` (diddit #4925) draws an `Icon` before the label (before the namespace
+// of a split lozenge), aria-hidden: the label stays the accessible name. It is
+// data like the label (a project's mark, say), so ActionList rows can carry it.
+//
 // NO curried variant — intentional, and by rule: every prop is data
-// (`tag` / `key` / `value` / `active`), nothing presentational to freeze. Same
+// (`tag` / `key` / `value` / `active` / `icon`), nothing presentational to freeze. Same
 // data-only exemption as SortableList.
 // ============================================
 import { type Component, Show } from "solid-js";
 import { DigitRoller } from "../DataDisplay/DigitRoller";
+import { Icon, type IconName } from "../Icon";
 import "./TagPill.css";
 
 const isNumericLabel = (s: string) => /^\d+$/.test(s);
@@ -38,6 +43,8 @@ export interface TagPillLabel {
   label: string;
   /** Highlighted (e.g. matched the active filter). Data-driven, not a style knob. */
   active?: boolean;
+  /** A mark drawn before the label, hidden from speech (the label names the tag). */
+  icon?: IconName;
 }
 
 /** Explicit namespace:value — always renders as the split lozenge. */
@@ -45,6 +52,8 @@ export interface TagPillKeyValue {
   key: string;
   value: string;
   active?: boolean;
+  /** A mark drawn before the namespace, hidden from speech. */
+  icon?: IconName;
 }
 
 export type TagPillData = TagPillLabel | TagPillKeyValue;
@@ -77,14 +86,21 @@ export const TagPill: Component<TagPillProps> = (props) => {
     return { ns: "", val: tag.label, active: tag.active, split: false, label: tag.label };
   };
 
+  const mark = () => (
+    <Show when={props.tag.icon}>
+      {(name) => <Icon name={name()} size="xs" class="sui-tag-pill__icon" aria-hidden="true" />}
+    </Show>
+  );
+
   return (
     <Show
       when={parts().split}
       fallback={
         <span
           class="sui-tag-pill"
-          classList={{ "sui-tag-pill--active": parts().active }}
+          classList={{ "sui-tag-pill--active": parts().active, "sui-tag-pill--with-icon": !!props.tag.icon }}
         >
+          {mark()}
           <Show when={isNumericLabel(parts().label)} fallback={parts().label}>
             <DigitRoller value={parts().label} />
           </Show>
@@ -93,9 +109,12 @@ export const TagPill: Component<TagPillProps> = (props) => {
     >
       <span
         class="sui-tag-pill sui-tag-pill--split"
-        classList={{ "sui-tag-pill--active": parts().active }}
+        classList={{ "sui-tag-pill--active": parts().active, "sui-tag-pill--with-icon": !!props.tag.icon }}
       >
-        <span class="sui-tag-pill__ns">{parts().ns}</span>
+        <span class="sui-tag-pill__ns">
+          {mark()}
+          {parts().ns}
+        </span>
         <span class="sui-tag-pill__val">{parts().val}</span>
       </span>
     </Show>

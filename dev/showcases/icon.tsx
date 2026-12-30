@@ -11,6 +11,7 @@ export const IconShowcase: Component = () => {
     actions: "Actions",
     ui: "UI",
     auth: "Auth",
+    marks: "Marks",
     cache: "Cache",
   };
 

@@ -111,3 +111,40 @@ describe.each(Object.values(THEMES))("WCAG contrast: $id", (theme) => {
     ).toBeGreaterThanOrEqual(min);
   });
 });
+
+const CLIENT_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8];
+const CLIENT_WASH_ALPHA = 0.15;
+
+// ClientTag draws its label in the slot colour over a 15% wash of that same
+// colour. The wash lifts the surface towards the text, so AA on the bare
+// surface is not enough: every slot must also clear 4.5:1 on its own wash,
+// over both surfaces the tag sits on. Every theme must declare all 8 slots.
+describe.each(Object.values(THEMES))("ClientTag wash contrast: $id", (theme) => {
+  const tokens = parseTokens(theme.css);
+  const pageBg = parseColor(tokens["--sui-bg-primary"], tokens)?.slice(0, 3) as
+    | [number, number, number]
+    | undefined;
+
+  it.each(CLIENT_SLOTS)("declares --sui-client-%i", (i) => {
+    expect(parseColor(tokens[`--sui-client-${i}`], tokens)).not.toBeNull();
+  });
+
+  const cases = CLIENT_SLOTS.flatMap((i) =>
+    ["--sui-bg-primary", "--sui-bg-secondary"].map((bg) => ({ i, bg })),
+  );
+  it.each(cases)("slot $i on its wash over $bg >= 4.5:1", ({ i, bg }) => {
+    if (!pageBg) throw new Error(`${theme.id}: --sui-bg-primary did not resolve`);
+    const fgRaw = parseColor(tokens[`--sui-client-${i}`], tokens);
+    const bgRaw = parseColor(tokens[bg], tokens);
+    if (!fgRaw || !bgRaw) throw new Error(`${theme.id}: slot ${i} or ${bg} did not resolve`);
+    const surface = over(bgRaw, pageBg);
+    const fgRgb = over(fgRaw, surface);
+    const wash = over([fgRgb[0], fgRgb[1], fgRgb[2], CLIENT_WASH_ALPHA], surface);
+    const ratio = contrastRatio(fgRgb, wash);
+    expect(
+      ratio,
+      `${theme.id}: --sui-client-${i} on its wash over ${bg} = ${ratio.toFixed(2)}:1`,
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+});
+

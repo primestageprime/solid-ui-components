@@ -423,6 +423,11 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
       decls: map((c, i) => decl(`--sui-series-${i + 1}`, hex(c)), p.series),
     },
     {
+      title: "Client tag slots",
+      note: "ClientTag: monochrome, the tag's name tells them apart.",
+      decls: map((i) => decl(`--sui-client-${i}`, "var(--sui-text-secondary)"), [1, 2, 3, 4, 5, 6, 7, 8]),
+    },
+    {
       title: "Chart semantics",
       decls: [
         decl("--chart-violation-band", rgba(r.error, 0.12)),

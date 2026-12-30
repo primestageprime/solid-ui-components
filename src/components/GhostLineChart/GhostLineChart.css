@@ -1,0 +1,80 @@
+/* GhostLineChart — every value a token or a token-derived calc. */
+
+.sui-ghost-line-chart {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* About 70px: three large spacing steps. A consumer may restate it. */
+  min-height: var(--sui-ghost-line-chart-min-height, calc(var(--sui-space-6) * 3));
+  outline: none;
+  border-radius: var(--sui-radius-md);
+}
+.sui-ghost-line-chart:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus, var(--sui-accent));
+  outline-offset: var(--sui-space-1);
+}
+
+/* Series: solid actual, dashed ghost, one hue. The dash is the state, so
+   the pair reads in monochrome too. */
+.sui-ghost-line-chart__chart .sui-ghost-line-chart__actual {
+  stroke: var(--sui-ghost-line-chart-series, var(--sui-series-1));
+}
+.sui-ghost-line-chart__chart .sui-ghost-line-chart__ghost {
+  stroke: var(--sui-ghost-line-chart-series, var(--sui-series-1));
+  opacity: 0.55;
+}
+
+/* Focus bands under the lines; the future as a lighter wash. */
+.sui-ghost-line-chart__chart .sui-ghost-line-chart__band rect {
+  fill: var(--sui-text-secondary);
+  fill-opacity: 0.12;
+}
+.sui-ghost-line-chart__chart .sui-ghost-line-chart__future rect {
+  fill: var(--sui-bg-elevated);
+  fill-opacity: 0.6;
+}
+
+/* Now: an accent rule, a dot in the series hue ringed in the surface. */
+.sui-ghost-line-chart__chart .sui-ghost-line-chart__now-rule line {
+  stroke: var(--sui-accent);
+  stroke-width: 1.5;
+}
+.sui-ghost-line-chart__now-dot {
+  fill: var(--sui-ghost-line-chart-series, var(--sui-series-1));
+  stroke: var(--sui-chart-surface, var(--sui-bg-primary));
+  stroke-width: 2;
+}
+.sui-ghost-line-chart__now-label {
+  font-weight: 600;
+  fill: var(--sui-text-primary);
+}
+
+/* Crosshair dot in the series hue. */
+.sui-ghost-line-chart__chart .sui-chart__crosshair-dot {
+  stroke: var(--sui-ghost-line-chart-series, var(--sui-series-1));
+}
+
+/* Tooltip rows: a key swatch (solid or dashed, like the line), the value,
+   the name. */
+.sui-ghost-line-chart__tip {
+  display: grid;
+  gap: var(--sui-space-0-5);
+}
+.sui-ghost-line-chart__tip-time {
+  color: var(--sui-text-secondary);
+}
+.sui-ghost-line-chart__tip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-1-5);
+}
+.sui-ghost-line-chart__key {
+  display: inline-block;
+  width: var(--sui-space-3);
+  border-top: var(--sui-space-0-5) solid var(--sui-ghost-line-chart-series, var(--sui-series-1));
+}
+.sui-ghost-line-chart__key--ghost {
+  border-top-style: dashed;
+  opacity: 0.7;
+}

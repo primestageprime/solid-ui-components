@@ -1,0 +1,68 @@
+/* CountGroup — Composite (Depth 2). Owns this file as a deliberate Depth-2
+   exception: the header strip and the count pill are this row's own chrome.
+   Every value is a token. Motion runs on --sui-duration-reveal / --sui-ease;
+   the themes zero the duration under prefers-reduced-motion, so there is no
+   reduced-motion rule here. The body's motion belongs to Collapsible. */
+
+.sui-count-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sui-count-group__head {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-1-5);
+  width: 100%;
+  margin: 0;
+  padding: var(--sui-space-1) var(--sui-space-2);
+  border: 0;
+  background: var(--sui-bg-secondary);
+  color: var(--sui-text-secondary);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--sui-font-utility, var(--sui-font-family));
+  font-size: var(--sui-control-font-size);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color var(--sui-duration-reveal) var(--sui-ease);
+}
+
+.sui-count-group__head:hover {
+  color: var(--sui-text-primary);
+}
+
+.sui-count-group__head:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: calc(-1 * var(--sui-space-0-5));
+}
+
+.sui-count-group__label {
+  min-width: 0;
+}
+
+/* The count: a mono pill on the page surface, tabular so "9" and "10" line up. */
+.sui-count-group__count {
+  font-family: var(--sui-font-mono);
+  font-size: var(--sui-control-font-size);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  padding: var(--sui-space-0-5) var(--sui-space-1-5);
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-primary);
+  color: var(--sui-text-muted);
+}
+
+/* The chevron is the shape cue for open/closed (it turns via Icon's `flipped`);
+   it sits at the far end so the label and count stay left-aligned. */
+.sui-count-group__chevron {
+  margin-left: auto;
+  color: var(--sui-text-muted);
+}
+
+.sui-count-group__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}

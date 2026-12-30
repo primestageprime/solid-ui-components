@@ -138,6 +138,9 @@ export * from "./components/Modal";
 export * from "./components/BottomSheet";
 export * from "./components/Tabs";
 export * from "./components/TabbedCard";
+export * from "./components/SegmentedTabs";
+export * from "./components/Accordion";
+export * from "./components/ReplyComposer";
 export * from "./components/TabbedSidePanel";
 export * from "./components/ButtonGroup";
 export * from "./components/List";
@@ -307,11 +310,17 @@ export * from "./components/DnDHierarchySortBar";
 export * from "./components/ScrubChart";
 export * from "./components/CashflowScrubChart";
 export * from "./components/ActualForecastChart";
+export * from "./components/GhostLineChart";
 export * from "./components/WorkProgressCard";
+export * from "./components/TaskStatusRow";
 export * from "./components/SplitQueueList";
 export * from "./components/BucketQueue";
 export * from "./components/GroupedBucketQueue";
 export * from "./components/SortableList";
+export * from "./components/RankedTable";
+export * from "./components/CountFilter";
+export * from "./components/WeekBoard";
+export * from "./components/AssigneeToggle";
 export * from "./components/ServiceHealthDot";
 export * from "./components/MutableList";
 // ActionList family — the ActionList Depth-3 list and its Depth-2 row. The
@@ -420,6 +429,9 @@ export * from "./components/MonthBadgeTable";
 export * from "./components/AssetCard";
 export * from "./components/DivisionCard";
 export * from "./components/ProfitLossBar";
+export * from "./components/CalendarDayGrid";
+export * from "./components/CountGroup";
+export * from "./components/ActivityChip";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
@@ -518,3 +530,6 @@ export * from "./components/ProjectionBench";
 export * from "./components/KeepClearPopover";
 export * from "./components/MonthlyProfitLossChart";
 export * from "./components/LetterReport";
+// Colour opt-in: monochrome by default, `data-sui-color="on"` for a subtree (diddit #4675).
+export { SUI_COLOR_ATTR, colorOptIn, documentColor, setDocumentColor } from "./themes/colorOptIn";
+export type { ColorOptInAttrs } from "./themes/colorOptIn";
