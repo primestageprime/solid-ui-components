@@ -51,6 +51,10 @@ export interface WeeklyCashflowChartData {
 /** @deprecated Use CashflowCompareCard and its CashflowCompareCardProps. */
 export interface WeeklyCashflowChartProps {
   data: WeeklyCashflowChartData;
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). Down, `height` is not used: the chart takes
+   *  its box. */
+  direction?: import("../../internal/layout/timeDirection").TimeDirection;
   /**
    * Explicit viewBox height in px. When omitted (the common case), the chart
    * measures its container via a ResizeObserver and renders to that height, so
