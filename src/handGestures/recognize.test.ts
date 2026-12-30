@@ -113,7 +113,7 @@ describe("swipes", () => {
 
   it("survives a blurred hand misread as a pinch", () => {
     const frames = [...hold("open", 0, 500), ...hold("pinch", 528, 300, { x: 0.85, y: 0.5 })];
-    expect(gestures(frames)[0]).toBe("swipe-left");
+    expect(gestures(frames)).toEqual(["swipe-left"]);
   });
 
   it("ignores a slow drift", () => {

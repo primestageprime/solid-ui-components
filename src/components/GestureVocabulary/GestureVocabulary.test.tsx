@@ -34,6 +34,33 @@ describe("GestureVocabulary", () => {
     expect(onRecording.mock.calls).toEqual([[true], [false]]);
   });
 
+  // Hearing a gesture ends the recording inside the same call, so an app has to
+  // read its recording flag first (docs/hand-gestures.md).
+  it("ends the recording as soon as the gesture is heard", () => {
+    const [heard, setHeard] = createSignal<GestureVocabularyProps["heard"]>();
+    let recording = false;
+    const dispatch = vi.fn();
+    const onGesture = () => {
+      const wasRecording = recording;
+      setHeard({ gesture: "fist" });
+      expect(recording).toBe(false);
+      if (!wasRecording) dispatch();
+    };
+    const view = render(() => (
+      <GestureBindings
+        vocabulary={STARTER_VOCABULARY}
+        onChange={() => {}}
+        heard={heard()}
+        onRecording={(on) => {
+          recording = on;
+        }}
+      />
+    ));
+    fireEvent.click(view.getByText("Record a gesture"));
+    onGesture();
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
   it("goes back to the starter set", () => {
     const onChange = vi.fn();
     const view = render(() => <GestureBindings vocabulary={{}} onChange={onChange} />);

@@ -125,8 +125,11 @@ export function recognize(
   }
 
   const changed = raw !== state.pose;
-  const since = changed ? t : state.since;
-  const confirmed = raw !== "none" && raw !== "other" && t - since >= holdFor(raw, config);
+  // Nothing confirms in the pause after a swipe: its hold starts when the pause ends.
+  const since = Math.max(changed ? t : state.since, Math.min(t, state.cooldownUntil));
+  const paused = t < state.cooldownUntil && raw !== "point" && raw !== "open";
+  const confirmed =
+    !paused && raw !== "none" && raw !== "other" && t - since >= holdFor(raw, config);
   const newly = confirmed && (changed || !state.confirmed);
   const hold = holdFor(raw, config);
   const next: RecognizerState = {

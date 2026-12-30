@@ -38,6 +38,16 @@ const off = targets.register({
 targets.dispatch(event, loadVocabulary(), { width: innerWidth, height: innerHeight });
 ```
 
+Hearing a gesture ends a recording inside the same call, so read your flag
+before you pass the gesture on, or the recorded gesture also runs:
+
+```ts
+const wasRecording = recording; // set by onRecording
+if (name) setHeard({ gesture: name });
+if (wasRecording && name) return;
+targets.dispatch(event, vocabulary, area);
+```
+
 A command goes to the smallest element under the cursor that accepts it; with
 none there, to the largest one that does. `GestureBindings` edits the
 vocabulary; keep it with `saveVocabulary`. `applyCommand` is a pure default

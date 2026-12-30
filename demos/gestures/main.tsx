@@ -84,10 +84,12 @@ function Demo() {
 
   const onEvent = (e: GestureEvent) => {
     const name = gestureName(e);
+    // Read before telling the screen: hearing it ends the recording at once.
+    const wasRecording = recording;
     if (name) setHeard({ gesture: name });
     const label = GESTURES.find((g) => g.id === name)?.label;
     // While recording, gestures only move the cursor.
-    if (recording && name) return;
+    if (wasRecording && name) return;
     const done = targets.dispatch(e, vocabulary(), { width: W, height: H });
     if (!label) return;
     const what = done ? `${done.command.id} on ${done.target?.id ?? "nothing"}` : "no command";
