@@ -13,7 +13,7 @@
 // ============================================
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { formatCompactSpan } from "../Duration/formatCompactRange";
 import { ActionSlot, SpreadRow } from "../Layout/variants";
 import "./TitledTimeRangeHeader.css";
@@ -71,7 +71,7 @@ export const TitledTimeRangeHeader: Component<TitledTimeRangeHeaderProps> = (
 
   const rootClass = () => {
     const classList = ["sui-titled-time-range-header"];
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

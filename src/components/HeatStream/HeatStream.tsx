@@ -9,7 +9,7 @@
 // ============================================
 import { type Component, createSignal, For, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { hoverPanelHeight } from "../../internal/geometry/hoverPanelHeight";
 import { clickableCursor } from "../../internal/style/clickable";
 import "./HeatStream.css";
@@ -69,7 +69,7 @@ export const HeatStream: Component<HeatStreamProps> = (props) => {
     if (local.showLabels !== false) list.push("jtf-heatstream--labeled");
     if (local.maxItems != null) list.push("jtf-heatstream--fill");
     if (showPreview()) list.push("jtf-heatstream--preview-open");
-    if (local.class) list.push(local.class);
+    if (local.class) list.push(classText(local.class));
     return list.join(" ");
   };
 

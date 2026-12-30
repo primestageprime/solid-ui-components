@@ -9,7 +9,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { pipe, map, join } from "../../fn";
 import "./HeartbeatSparkline.css";
 
@@ -80,7 +80,7 @@ export const HeartbeatSparkline: Component<HeartbeatSparklineProps> = (
   const wrapperClass = () => {
     const cls = ["sui-heartbeat", `sui-heartbeat--${local.state}`];
     if (local.pulse) cls.push("sui-heartbeat--pulse");
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
 

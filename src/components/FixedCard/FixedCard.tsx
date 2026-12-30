@@ -27,7 +27,7 @@
 // ============================================
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Surface } from "../Surface/Surface";
 import { ClipFillBox, EndWrapRow } from "../Layout/variants";
@@ -86,7 +86,7 @@ export const FixedCardBase: Component<FixedCardProps> = (rawProps) => {
   const classes = (): string => {
     const cl = ["sui-fixed-card", `sui-fixed-card--${local.size}`];
     if (local.onClick) cl.push("sui-fixed-card--clickable");
-    if (local.class) cl.push(local.class);
+    if (local.class) cl.push(classText(local.class));
     return cl.join(" ");
   };
 

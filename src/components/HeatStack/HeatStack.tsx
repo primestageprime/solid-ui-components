@@ -9,7 +9,7 @@
 // ============================================
 import { type Component, For, Show, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import "./HeatStack.css";
 
@@ -48,7 +48,7 @@ export const HeatStack: Component<HeatStackProps> = (props) => {
     const list = ["jtf-heatstack"];
     list.push(`jtf-heatstack--${local.variant || "default"}`);
     if (local.showLabels !== false) list.push("jtf-heatstack--labeled");
-    if (local.class) list.push(local.class);
+    if (local.class) list.push(classText(local.class));
     return list.join(" ");
   };
 

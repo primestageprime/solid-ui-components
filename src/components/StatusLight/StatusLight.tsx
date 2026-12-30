@@ -9,7 +9,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./StatusLight.css";
 
 export type StatusLightVariant =
@@ -45,7 +45,7 @@ export const StatusLight: Component<StatusLightProps> = (props) => {
 
   const wrapperClass = () => {
     const cls = ["sui-status-light"];
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
 

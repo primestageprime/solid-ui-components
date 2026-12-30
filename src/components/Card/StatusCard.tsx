@@ -17,7 +17,7 @@
 // and estimate/actual element. Curried export `createStatusCard` follows the
 // curried-only convention.
 // ============================================
-import { trackedEffect, splitProps, mergeProps } from "../../internal/solid-compat";
+import { trackedEffect, splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -118,7 +118,7 @@ export const StatusCard: Component<StatusCardProps> = (props) => {
     const cl = ["sui-status-card"];
     if (local.active) cl.push("sui-status-card--active");
     if (local.onSelect) cl.push("sui-status-card--clickable");
-    if (local.class) cl.push(local.class);
+    if (local.class) cl.push(classText(local.class));
     return cl.join(" ");
   };
 

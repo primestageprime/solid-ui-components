@@ -10,7 +10,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./Layout.css";
 
 export interface SidebarPanelProps extends JSX.HTMLAttributes<HTMLElement> {
@@ -34,7 +34,7 @@ export const SidebarPanel: Component<SidebarPanelProps> = (rawProps) => {
   ]);
   const cls = () => {
     const c = ["app-sidebar", `app-sidebar--${local.side}`];
-    if (local.class) c.push(local.class);
+    if (local.class) c.push(classText(local.class));
     return c.join(" ");
   };
   const baseStyle = () => ({

@@ -16,7 +16,7 @@
 // variants only when a real caller needs them (STYLE_GUIDE.md "Variant
 // surface: keep it minimal").
 // ============================================
-import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
+import { attrValue, mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../Icon/Icon";
@@ -91,7 +91,7 @@ export const FileDropZone: Component<FileDropZoneProps> = (rawProps) => {
     const list = ["sui-file-drop", `sui-file-drop--${local.density}`];
     if (dragOver()) list.push("sui-file-drop--over");
     if (local.disabled) list.push("sui-file-drop--disabled");
-    if (local.class) list.push(local.class);
+    if (local.class) list.push(classText(local.class));
     return join(" ", list);
   };
 

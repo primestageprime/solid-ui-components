@@ -8,7 +8,7 @@
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import { pipe, filter, map } from "../../fn";
 import "./StackedProgressBar.css";
 
@@ -42,7 +42,7 @@ export const StackedProgressBar: Component<StackedProgressBarProps> = (
   const classes = () => {
     const list = ["stacked-progress-bar"];
     if (isVertical()) list.push("stacked-progress-bar--vertical");
-    if (local.class) list.push(local.class);
+    if (local.class) list.push(classText(local.class));
     return list.join(" ");
   };
 

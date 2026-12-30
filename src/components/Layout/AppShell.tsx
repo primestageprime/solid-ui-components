@@ -10,7 +10,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./Layout.css";
 
 export interface AppShellProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -27,7 +27,7 @@ export const AppShell: Component<AppShellProps> = (props) => {
   const cls = () => {
     const c = ["app-shell"];
     if (local.fixed) c.push("app-shell--fixed");
-    if (local.class) c.push(local.class);
+    if (local.class) c.push(classText(local.class));
     return c.join(" ");
   };
   return (
@@ -55,7 +55,7 @@ export const AppHeader: Component<AppHeaderProps> = (rawProps) => {
   const cls = () => {
     const c = ["app-header", `app-header--${local.size}`];
     if (local.inline) c.push("app-header--inline");
-    if (local.class) c.push(local.class);
+    if (local.class) c.push(classText(local.class));
     return c.join(" ");
   };
   return (
@@ -96,7 +96,7 @@ export const AppMain: Component<AppMainProps> = (props) => {
     if (local.padded) c.push("app-main--padded");
     if (local.belowSubHeader) c.push("app-main--below-sub-header");
     if (local.scrolls) c.push("app-main--scrolls");
-    if (local.class) c.push(local.class);
+    if (local.class) c.push(classText(local.class));
     return c.join(" ");
   };
   return (

@@ -33,7 +33,7 @@
 //   go to 0s; the declarative bar's rAF easing is unaffected by the media query
 //   (it is itself the "motion", and is cheap / compositor-friendly).
 // ============================================
-import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
+import { trackedEffect, mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { clamp } from "../../internal/math/clamp";
@@ -135,7 +135,7 @@ export const BatchBar: Component<BatchBarProps> = (rawProps) => {
 
   const wrapperClass = () => {
     const c = ["sui-batch-bar"];
-    if (local.class) c.push(local.class);
+    if (local.class) c.push(classText(local.class));
     return c.join(" ");
   };
   const wrapperStyle = (): JSX.CSSProperties | string => {

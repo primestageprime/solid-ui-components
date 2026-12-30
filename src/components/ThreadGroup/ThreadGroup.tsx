@@ -28,7 +28,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import {
   ContentStack,
   TightStack,
@@ -80,7 +80,7 @@ export const ThreadGroup: Component<ThreadGroupProps> = (props) => {
   const threaded = (): boolean => local.threaded ?? true;
 
   const rootClass = (): string =>
-    clsx("sui-thread-group", `sui-thread-group--${local.variant}`, local.class);
+    clsx("sui-thread-group", `sui-thread-group--${local.variant}`, classText(local.class));
 
   const rootStyle = (): JSX.CSSProperties => {
     const base =

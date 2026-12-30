@@ -10,7 +10,7 @@
 // ============================================
 import { type Component, Show, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, onMount, splitProps } from "../../internal/solid-compat";
+import { mergeProps, onMount, splitProps, classText } from "../../internal/solid-compat";
 import "./MessageBubble.css";
 import { pipe, filter, join } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -82,7 +82,7 @@ export const MessageBubble: Component<MessageBubbleProps> = (props) => {
     local.variant === "self" ? "sui-message-bubble--self" : undefined;
 
   const rootClass = () =>
-    clsx("sui-message-bubble", variantClass(), local.class);
+    clsx("sui-message-bubble", variantClass(), classText(local.class));
 
   const mergedStyle = (): JSX.CSSProperties => {
     const base =

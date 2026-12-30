@@ -15,7 +15,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./ParticipantNameLabel.css";
 import { pipe, filter, join } from "../../fn";
 
@@ -44,7 +44,7 @@ export const ParticipantNameLabel: Component<ParticipantNameLabelProps> = (
   ]);
 
   const rootClass = (): string =>
-    clsx("sui-participant-name-label", local.class);
+    clsx("sui-participant-name-label", classText(local.class));
 
   const mergedStyle = (): JSX.CSSProperties | undefined => {
     const base =

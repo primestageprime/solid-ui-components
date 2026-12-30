@@ -8,7 +8,7 @@
 // same contiguous run of a group. Stack N members → one unbroken
 // `]`-shape. Optional badge on run leaders.
 // ============================================
-import { attrValue, splitProps } from "../../internal/solid-compat";
+import { attrValue, splitProps, classText } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./GroupBracket.css";
@@ -79,7 +79,7 @@ export const GroupBracket: Component<GroupBracketProps> = (props) => {
 
   const cls = (): string => {
     const classes = ["sui-group-bracket"];
-    if (local.class) classes.push(local.class);
+    if (local.class) classes.push(classText(local.class));
     return classes.join(" ");
   };
 

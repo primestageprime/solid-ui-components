@@ -9,7 +9,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./CodeBlock.css";
 
 export interface CodeBlockProps extends JSX.HTMLAttributes<HTMLPreElement> {
@@ -23,7 +23,7 @@ export const CodeBlock: Component<CodeBlockProps> = (props) => {
   const classes = () => {
     const classList = ["sui-code-block"];
     classList.push(`sui-code-block--${local.size ?? "md"}`);
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

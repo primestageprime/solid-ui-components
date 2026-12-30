@@ -9,7 +9,7 @@
 // ============================================
 import type { Component, ParentComponent } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./Cell.css";
 
 // ── Cell (td / th) ──────────────────────────────────────────────────
@@ -36,7 +36,7 @@ export const Cell: Component<CellProps> = (props) => {
     const classList = ["cell"];
     if (local.align) classList.push(`cell--align-${local.align}`);
     if (local.weight) classList.push(`cell--weight-${local.weight}`);
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 
@@ -108,7 +108,7 @@ export const CellRow: ParentComponent<CellRowProps> = (props) => {
     const classList = ["cell-row"];
     if (local.border) classList.push("cell-row--border");
     if (local.highlight) classList.push("cell-row--highlight");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

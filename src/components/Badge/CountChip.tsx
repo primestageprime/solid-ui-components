@@ -16,7 +16,7 @@
 // ============================================
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { DigitRoller } from "../DataDisplay/DigitRoller";
 import { Icon, type IconName } from "../Icon/Icon";
 import "./CountChip.css";
@@ -51,7 +51,7 @@ export const CountChip: Component<CountChipProps> = (props) => {
     const c = ["sui-count-chip"];
     if (isActive()) c.push("sui-count-chip--active");
     if (bare()) c.push("sui-count-chip--bare");
-    if (local.class) c.push(local.class);
+    if (local.class) c.push(classText(local.class));
     return c.join(" ");
   };
   return (

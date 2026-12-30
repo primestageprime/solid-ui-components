@@ -10,7 +10,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import "./Layout.css";
 
 export interface AppNavLinkProps
@@ -23,7 +23,7 @@ export const AppNavLink: Component<AppNavLinkProps> = (props) => {
   const cls = () => {
     const c = ["app-nav-link"];
     if (local.active) c.push("app-nav-link--active");
-    if (local.class) c.push(local.class);
+    if (local.class) c.push(classText(local.class));
     return c.join(" ");
   };
   return (

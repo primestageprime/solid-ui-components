@@ -8,7 +8,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./Layout.css";
 import "./phoneRail.css";
@@ -41,7 +41,7 @@ export const Grid: Component<GridProps> = (rawProps) => {
       assertModifierClass("Grid", "align", String(local.align), c);
       cls.push(c);
     }
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
   const style = (): JSX.CSSProperties | string => {

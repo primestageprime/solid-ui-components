@@ -20,7 +20,7 @@
 // ============================================
 import { type Component, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import { NESTED_LIST_MAX_INDENT_STEPS } from "./NestedList";
 import "./NestedList.css";
@@ -55,7 +55,7 @@ export const IndentRail: Component<IndentRailProps> = (props) => {
     const cls = ["sui-nested-list__row", indentClass];
     if (depth() > NESTED_LIST_MAX_INDENT_STEPS)
       cls.push("sui-nested-list__row--capped");
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   });
 

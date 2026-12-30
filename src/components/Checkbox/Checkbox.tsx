@@ -9,7 +9,7 @@
 // label/labelPosition, onCheckedChange, create* factory) so the two
 // boolean controls stay interchangeable at the call site.
 // ============================================
-import { trackedEffect, mergeProps, splitProps } from "../../internal/solid-compat";
+import { trackedEffect, mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { type Component, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
@@ -69,7 +69,7 @@ export const Checkbox: Component<CheckboxProps> = (props) => {
       classList.push("sui-checkbox--label-left");
     if (local.color && local.color !== "default")
       classList.push(`sui-checkbox--${local.color}`);
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

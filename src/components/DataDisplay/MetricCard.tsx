@@ -12,7 +12,7 @@
 // ============================================
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import "../../internal/style/cutCorner.css";
 import "./MetricCard.css";
 
@@ -51,7 +51,7 @@ export const MetricCard: Component<MetricCardProps> = (props) => {
     if (local.size === "lg" || local.size === "xl") {
       classList.push(`sui-metric-card--${local.size}`);
     }
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

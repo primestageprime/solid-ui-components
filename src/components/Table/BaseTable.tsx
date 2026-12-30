@@ -7,7 +7,7 @@
 // Sortable table with sticky header, striped rows.
 // Supports optional column groups (colspan headers).
 // ============================================
-import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
+import { attrValue, splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import { children, For, Show, createSignal, createMemo } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
 import { clickableCursor } from "../../internal/style/clickable";
@@ -188,7 +188,7 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
     if (local.fixedLayout) classList.push("hud-table--fixed");
     if (local.fit) classList.push("hud-table--fit");
     if (local.flush) classList.push("hud-table--flush");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

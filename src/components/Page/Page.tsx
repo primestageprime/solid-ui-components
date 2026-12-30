@@ -8,7 +8,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import "./Page.css";
 
 export interface PageProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -39,7 +39,7 @@ export const Page: Component<PageProps> = (props) => {
     if (local.scanLines) classList.push("sui-page--scanlines");
     if (local.gridPattern) classList.push("sui-page--grid");
     if (local.fillHeight) classList.push("sui-page--fill");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

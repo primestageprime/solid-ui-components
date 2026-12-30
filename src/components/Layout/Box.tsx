@@ -8,7 +8,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { mergeStyle } from "./mergeStyle";
 import "./Layout.css";
 
@@ -29,7 +29,7 @@ export const Box: Component<BoxProps> = (props) => {
     const classList = ["box"];
     if (local.grow) classList.push("box--grow");
     if (local.shrink === false) classList.push("box--no-shrink");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

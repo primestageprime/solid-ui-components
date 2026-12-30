@@ -9,7 +9,7 @@
 // ============================================
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import type { ColorVariant, CornerStyle } from "../../types";
 import { ClipColumn, ClusterRow, ScrollFillColumn } from "../Layout/variants";
 import "../../internal/style/cutCorner.css";
@@ -68,7 +68,7 @@ export const Panel: Component<PanelProps> = (props) => {
     if (local.edgeAccents) classList.push("sui-panel--edge-accents");
     if (local.fill) classList.push("sui-panel--fill");
     if (local.frame === false) classList.push("sui-panel--frameless");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

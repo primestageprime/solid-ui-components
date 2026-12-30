@@ -11,7 +11,7 @@
 // ============================================
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { Surface } from "../Surface/Surface";
 import { Text } from "../Text/Text";
 import { SpreadRow, ClusterRow, ClipBox } from "../Layout/variants";
@@ -169,7 +169,7 @@ export const WorkerCard: Component<WorkerCardProps> = (props) => {
   const cardClass = () => {
     const cl = ["worker-card", `worker-card--${local.status}`];
     if (local.overdue) cl.push("worker-card--overdue");
-    if (local.class) cl.push(local.class);
+    if (local.class) cl.push(classText(local.class));
     return cl.join(" ");
   };
 

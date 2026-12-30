@@ -7,7 +7,7 @@
 // Multi-variant button with loading spinner.
 // Updated: absorbs HUDButton's active prop.
 // ============================================
-import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
+import { attrValue, splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import {
@@ -153,7 +153,7 @@ export const Button: Component<ButtonProps> = (props) => {
     if (local.wraps) classList.push("sui-btn--wraps");
     if (local.fill) classList.push("sui-btn--fill");
     if (local.hit) classList.push("sui-btn--hit");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

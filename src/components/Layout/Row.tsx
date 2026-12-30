@@ -8,7 +8,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { mergeStyle } from "./mergeStyle";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./Layout.css";
@@ -60,7 +60,7 @@ export const Row: Component<RowProps> = (props) => {
     if (local.wrap) classList.push("row--wrap");
     if (local.fill) classList.push("row--fill");
     if (local.equal) classList.push("row--equal");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

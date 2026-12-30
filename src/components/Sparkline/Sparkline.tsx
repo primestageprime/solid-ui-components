@@ -14,7 +14,7 @@
 // ============================================
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { filter, join } from "../../fn";
 import "./Sparkline.css";
 
@@ -218,7 +218,7 @@ export const Sparkline: Component<SparklineProps> = (props) => {
   const rootClass = () => {
     const parts = ["sui-sparkline", `sui-sparkline--${mode()}`];
     if (fill()) parts.push("sui-sparkline--fill");
-    if (local.class) parts.push(local.class);
+    if (local.class) parts.push(classText(local.class));
     return parts.join(" ");
   };
 

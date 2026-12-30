@@ -10,7 +10,7 @@
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import { Surface } from "../Surface/Surface";
 import { Text } from "../Text/Text";
 import { ClusterRow, TightClusterRow, ActionSlot } from "../Layout/variants";
@@ -61,7 +61,7 @@ export const ProgressCard: Component<ProgressCardProps> = (props) => {
 
   const classes = () => {
     const classList = ["jtf-progress-card"];
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

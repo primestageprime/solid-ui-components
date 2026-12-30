@@ -10,7 +10,7 @@
 // ============================================
 import { type Component, Show, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import type { ColorVariant, CornerStyle } from "../../types";
 import "./Section.css";
 
@@ -82,7 +82,7 @@ export const Section: Component<SectionProps> = (props) => {
       classList.push(`sui-section--indent-${step}`);
     }
     if (isCollapsed()) classList.push("sui-section--collapsed");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

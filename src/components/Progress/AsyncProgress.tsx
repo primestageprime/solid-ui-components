@@ -6,7 +6,7 @@
 // Time-based progress bar that estimates completion
 // from historical max durations stored in localStorage.
 // ============================================
-import { trackedEffect, splitProps } from "../../internal/solid-compat";
+import { trackedEffect, splitProps, classText } from "../../internal/solid-compat";
 import { type Component, createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { TightStack, BaselineSpreadRow } from "../Layout/variants";
@@ -103,7 +103,7 @@ export const AsyncProgress: Component<AsyncProgressProps> = (props) => {
 
   const classes = () => {
     const cl = ["async-progress"];
-    if (local.class) cl.push(local.class);
+    if (local.class) cl.push(classText(local.class));
     return cl.join(" ");
   };
 

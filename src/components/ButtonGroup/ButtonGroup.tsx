@@ -15,7 +15,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import "./ButtonGroup.css";
 
 export interface ButtonGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -51,7 +51,7 @@ export const ButtonGroup: Component<ButtonGroupProps> = (props) => {
     classList.push(`sui-btn-group--gap-${local.gap || "md"}`);
     if (local.bordered) classList.push("sui-btn-group--bordered");
     if (local.tone) classList.push(`sui-btn-group--tone-${local.tone}`);
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

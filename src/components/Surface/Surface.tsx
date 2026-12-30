@@ -8,7 +8,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { Stack } from "../Layout/Stack";
 import { Row } from "../Layout/Row";
 import "../../internal/style/cutCorner.css";
@@ -88,7 +88,7 @@ export const Surface: Component<SurfaceProps> = (rawProps) => {
     if (local.interactive) classList.push("surface--interactive");
     if (local.active) classList.push("surface--active");
     if (local.shadow) classList.push("surface--shadow");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

@@ -16,7 +16,7 @@
 // implementation is the bug fixed on 2026-08-04.
 // See `SelectableTableOmitted` in ./types.
 // ============================================
-import { trackedEffect, splitProps } from "../../internal/solid-compat";
+import { trackedEffect, splitProps, classText } from "../../internal/solid-compat";
 import { For, createMemo, Show } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import "../../internal/style/checkBox.css";
@@ -82,7 +82,7 @@ export function SelectableTable<T extends TableRow>(
     if (local.striped) classList.push("hud-table--striped");
     if (local.hoverable) classList.push("hud-table--hoverable");
     if (local.compact) classList.push("hud-table--compact");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

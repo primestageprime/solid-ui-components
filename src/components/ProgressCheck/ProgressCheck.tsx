@@ -8,7 +8,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import type { IconSize } from "../Icon/Icon";
 import "./ProgressCheck.css";
 
@@ -25,7 +25,7 @@ export const ProgressCheck: Component<ProgressCheckProps> = (props) => {
   const classes = () => {
     const cl = ["sui-progress-check"];
     cl.push(`sui-progress-check--${local.size || "sm"}`);
-    if (local.class) cl.push(local.class);
+    if (local.class) cl.push(classText(local.class));
     return cl.join(" ");
   };
 

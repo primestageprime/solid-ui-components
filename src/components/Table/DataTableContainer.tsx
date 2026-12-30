@@ -7,7 +7,7 @@
 // Scrollable container with max-height or flex-fill mode.
 // ============================================
 import { type JSX, Dynamic } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { ScrollBox, ScrollFillBox } from "../Layout/variants";
 import "./DataTableContainer.css";
 
@@ -28,7 +28,7 @@ export function DataTableContainer(props: DataTableContainerProps) {
   const classes = () => {
     const cls = ["data-table-container"];
     if (local.fill) cls.push("data-table-container--fill");
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
 

@@ -8,7 +8,7 @@
 // ============================================
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { CenteredStack } from "../Layout/variants";
 import "./InlineChartErrorOverlay.css";
 
@@ -23,7 +23,7 @@ export function InlineChartErrorOverlay(props: InlineChartErrorOverlayProps) {
 
   const classes = () => {
     const cls = ["inline-chart-error-overlay"];
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
 

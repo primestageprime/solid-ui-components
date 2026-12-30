@@ -7,7 +7,7 @@
 // Generic single-select segmented control with grouped (divider-separated)
 // states, per-state color, and radio-group keyboard semantics.
 // ============================================
-import { effectOn, attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
+import { effectOn, attrValue, splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import { type Component, For, Show, createComputed, on } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
@@ -109,7 +109,7 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
     if (local.size === "xs") cl.push("sui-segmented--xs");
     if (local.size === "sm") cl.push("sui-segmented--sm");
     if (local.stacked) cl.push("sui-segmented--stacked");
-    if (local.class) cl.push(local.class);
+    if (local.class) cl.push(classText(local.class));
     return cl.join(" ");
   };
 

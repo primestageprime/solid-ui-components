@@ -10,7 +10,7 @@
 // ============================================
 import { type Component, For, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import { HeatStream, type HeatStreamItem } from "../HeatStream";
 import type { SelectionStore } from "../Table/types";
@@ -132,7 +132,7 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
     const list = ["jtf-heatstream-grid"];
     if (selectable()) list.push("jtf-heatstream-grid--selectable");
     if (hasSelection()) list.push("jtf-heatstream-grid--has-selection");
-    if (local.class) list.push(local.class);
+    if (local.class) list.push(classText(local.class));
     return list.join(" ");
   };
 

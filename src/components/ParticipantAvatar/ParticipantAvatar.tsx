@@ -8,7 +8,7 @@
 // initials on a tinted disc.
 // Factory: createParticipantAvatar().
 // ============================================
-import { effectOn, mergeProps, splitProps } from "../../internal/solid-compat";
+import { effectOn, mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { type Component, Show, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./ParticipantAvatar.css";
@@ -73,14 +73,14 @@ export const ParticipantAvatar: Component<ParticipantAvatarProps> = (props) => {
   const sizeClass = () => `sui-participant-avatar--${local.size ?? "md"}`;
 
   const initialsClass = () =>
-    clsx("sui-participant-avatar", sizeClass(), local.class);
+    clsx("sui-participant-avatar", sizeClass(), classText(local.class));
 
   const imgClass = () =>
     clsx(
       "sui-participant-avatar",
       "sui-participant-avatar--img",
       sizeClass(),
-      local.class,
+      classText(local.class),
     );
 
   const mergedStyle = (): JSX.CSSProperties => {

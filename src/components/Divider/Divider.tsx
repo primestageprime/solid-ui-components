@@ -9,7 +9,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import "./Divider.css";
 
 export interface DividerProps extends JSX.HTMLAttributes<HTMLHRElement> {
@@ -31,7 +31,7 @@ export const Divider: Component<DividerProps> = (props) => {
     classList.push(`sui-divider--${local.orientation || "horizontal"}`);
     classList.push(`sui-divider--${local.variant || "solid"}`);
     classList.push(`sui-divider--spacing-${local.spacing || "md"}`);
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

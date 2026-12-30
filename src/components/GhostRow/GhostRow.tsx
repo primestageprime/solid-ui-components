@@ -12,7 +12,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./GhostRow.css";
 
 export interface GhostRowProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -34,7 +34,7 @@ export const GhostRow: Component<GhostRowProps> = (props) => {
     if (local.selected) list.push("sui-ghost-row--selected");
     if (local.indent) list.push("sui-ghost-row--indent");
     if (props.onClick) list.push("sui-ghost-row--clickable");
-    if (local.class) list.push(local.class);
+    if (local.class) list.push(classText(local.class));
     return list.join(" ");
   };
   return (

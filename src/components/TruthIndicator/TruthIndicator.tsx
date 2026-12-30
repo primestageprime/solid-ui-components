@@ -7,7 +7,7 @@
 // Boolean indicator: green check for true, red prohibition (circle-with-slash)
 // for false. Read-only by default; click handler optional.
 // ============================================
-import { attrValue, splitProps, mergeProps } from "../../internal/solid-compat";
+import { attrValue, splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./TruthIndicator.css";
@@ -45,7 +45,7 @@ export const TruthIndicator: Component<TruthIndicatorProps> = (rawProps) => {
   const wrapperClass = () => {
     const cls = ["sui-truth", variantClass(), `sui-truth--${local.size}`];
     if (local.onClick) cls.push("sui-truth--interactive");
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
 

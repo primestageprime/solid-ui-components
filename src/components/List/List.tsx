@@ -7,7 +7,7 @@
 // Status/menu list with dividers, icons, status dots.
 // ============================================
 import { type Component, Show } from "solid-js";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import "./List.css";
 
@@ -55,7 +55,7 @@ export const List: Component<ListProps> = (props) => {
     if (local.dividers) classList.push("sui-list--dividers");
     if (local.compact) classList.push("sui-list--compact");
     if (local.scroll) classList.push("sui-list--scroll");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 
@@ -107,7 +107,7 @@ export const ListItem: Component<ListItemProps> = (props) => {
     if (local.status) classList.push(`sui-list-item--status-${local.status}`);
     if (local.interactive) classList.push("sui-list-item--interactive");
     if (local.selected) classList.push("sui-list-item--selected");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

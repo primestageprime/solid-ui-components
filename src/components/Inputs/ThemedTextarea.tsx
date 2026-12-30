@@ -8,7 +8,7 @@
 // ============================================
 import { type Component, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { GrowColumn } from "../Layout/variants";
 import "./ThemedInputs.css";
 import { type AutofillProps, noAutofillAttrs } from "./noAutofill";
@@ -32,7 +32,7 @@ export const ThemedTextarea: Component<ThemedTextareaProps> = (props) => {
 
   const classes = () => {
     const classList = ["themed-textarea"];
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

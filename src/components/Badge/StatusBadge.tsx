@@ -9,7 +9,7 @@
 // ============================================
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps, mergeProps } from "../../internal/solid-compat";
+import { splitProps, mergeProps, classText } from "../../internal/solid-compat";
 import "./StatusBadge.css";
 
 export type StatusBadgeVariant =
@@ -48,7 +48,7 @@ export const StatusBadge: Component<StatusBadgeProps> = (props) => {
     if (local.variant) classList.push(`status-badge--${local.variant}`);
     if (local.size) classList.push(`status-badge--${local.size}`);
     if (local.href) classList.push("status-badge--link");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

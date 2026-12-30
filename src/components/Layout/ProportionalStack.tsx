@@ -18,7 +18,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./Layout.css";
 
 export interface ProportionalStackProps
@@ -48,7 +48,7 @@ export const ProportionalStack: Component<ProportionalStackProps> = (
       `proportional-stack--${local.direction}`,
       `proportional-stack--gap-${local.gap}`,
     ];
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
   return (
@@ -81,7 +81,7 @@ export const ProportionalItem: Component<ProportionalItemProps> = (
   const classes = () => {
     const cls = ["proportional-item"];
     if (local.scrollWhenSmall) cls.push("proportional-item--scroll");
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
   // `flex: <grow> 1 0` — grow proportional to weight, basis 0 so the weights

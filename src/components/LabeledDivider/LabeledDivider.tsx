@@ -8,7 +8,7 @@
 // lines on either side via ::before/::after.
 // Factory: createLabeledDivider().
 // ============================================
-import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
+import { attrValue, mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { ClusterRow, GrowBox } from "../Layout/variants";
@@ -46,7 +46,7 @@ export const LabeledDivider: Component<LabeledDividerProps> = (props) => {
     // separator as an adjustable window-splitter (forcing focus +
     // aria-valuenow), which this non-interactive divider is not.
     <ClusterRow
-      class={clsx("sui-labeled-divider", local.class)}
+      class={clsx("sui-labeled-divider", classText(local.class))}
       aria-label={attrValue(local["aria-label"] ?? labelAsString(local.label))}
       {...others}
     >

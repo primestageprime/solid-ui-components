@@ -13,7 +13,7 @@
 // ============================================
 import { type Component, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { SpreadRow, WrappedClusterRow } from "../Layout/variants";
 import "./ResultDisplay.css";
 
@@ -55,7 +55,7 @@ export const ResultDisplay: Component<ResultDisplayProps> = (props) => {
     if (local.highlightable)
       classList.push("sui-result-display--highlightable");
     if (local.highlighted) classList.push("sui-result-display--highlighted");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

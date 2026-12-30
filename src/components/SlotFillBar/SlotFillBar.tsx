@@ -29,7 +29,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { clamp } from "../../internal/math/clamp";
 import "./SlotFillBar.css";
 
@@ -123,7 +123,7 @@ export const SlotFillBar: Component<SlotFillBarProps> = (rawProps) => {
 
   const wrapperClass = () => {
     const c = ["sui-slot-fill-bar"];
-    if (local.class) c.push(local.class);
+    if (local.class) c.push(classText(local.class));
     return c.join(" ");
   };
 

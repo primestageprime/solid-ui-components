@@ -6,7 +6,7 @@
 // Owns CSS (Icon.css), no component imports.
 // SVG icon set with outline/solid variants, 5 sizes.
 // ============================================
-import { attrValue, mergeProps, splitProps } from "../../internal/solid-compat";
+import { attrValue, mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Icon.css";
@@ -617,7 +617,7 @@ export const Icon: Component<IconProps> = (props) => {
     if (local.name === "spinner") classList.push("jtf-icon--spinning");
     if (local.flipped !== undefined) classList.push("jtf-icon--turnable");
     if (local.flipped) classList.push("jtf-icon--flipped");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

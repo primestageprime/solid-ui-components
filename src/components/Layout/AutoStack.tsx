@@ -17,7 +17,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./Layout.css";
 
 export interface AutoStackRowProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -42,7 +42,7 @@ export const AutoStackRow: Component<AutoStackRowProps> = (rawProps) => {
   const classes = () => {
     const cls = ["auto-stack-row", `auto-stack-row--gap-${local.gap}`];
     if (local.stacked) cls.push("auto-stack-row--stacked");
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
   const style = (): JSX.CSSProperties | string => {
@@ -70,7 +70,7 @@ export const AutoStackItem: Component<AutoStackItemProps> = (rawProps) => {
   const [local, others] = splitProps(props, ["gap", "class", "children"]);
   const classes = () => {
     const cls = ["auto-stack-item", `auto-stack-item--gap-${local.gap}`];
-    if (local.class) cls.push(local.class);
+    if (local.class) cls.push(classText(local.class));
     return cls.join(" ");
   };
   return (

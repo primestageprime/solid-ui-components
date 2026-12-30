@@ -8,7 +8,7 @@
 // ============================================
 import { type Component, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../internal/solid-compat";
+import { splitProps, classText } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
 import { some } from "../../fn";
 import "./Heatmap.css";
@@ -51,7 +51,7 @@ export const Heatmap: Component<HeatmapProps> = (props) => {
   const classes = () => {
     const classList = ["jtf-heatmap"];
     classList.push(`jtf-heatmap--${local.variant || "default"}`);
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 
@@ -160,7 +160,7 @@ export const HeatmapMulti: Component<HeatmapMultiProps> = (props) => {
   const classes = () => {
     const classList = ["jtf-heatmap-multi"];
     classList.push(`jtf-heatmap-multi--${local.variant || "default"}`);
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

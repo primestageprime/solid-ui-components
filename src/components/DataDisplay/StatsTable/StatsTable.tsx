@@ -7,7 +7,7 @@
 // Simple stats table with typed columns and row classes.
 // ============================================
 import type { JSX } from "@solidjs/web";
-import { splitProps } from "../../../internal/solid-compat";
+import { splitProps, classText } from "../../../internal/solid-compat";
 import { For, Show } from "solid-js";
 import { Column, ScrollXBox } from "../../Layout/variants";
 import "./StatsTable.css";
@@ -40,7 +40,7 @@ export function StatsTable<T extends object>(props: StatsTableProps<T>) {
 
   const classes = () => {
     const classList = ["stats-table"];
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

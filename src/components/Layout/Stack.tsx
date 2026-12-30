@@ -8,7 +8,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import { mergeStyle } from "./mergeStyle";
 import { assertModifierClass } from "../../internal/dom/assertModifierClass";
 import "./Layout.css";
@@ -57,7 +57,7 @@ export const Stack: Component<StackProps> = (props) => {
     }
     if (local.fill) classList.push("stack--fill");
     if (local.sizeMotion) classList.push("stack--size-motion");
-    if (local.class) classList.push(local.class);
+    if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
 

@@ -11,7 +11,7 @@
 // ============================================
 import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { mergeProps, splitProps } from "../../internal/solid-compat";
+import { mergeProps, splitProps, classText } from "../../internal/solid-compat";
 import "./ParticipantTimeLabel.css";
 import { pipe, filter, join } from "../../fn";
 
@@ -36,7 +36,7 @@ export const ParticipantTimeLabel: Component<ParticipantTimeLabelProps> = (
 
   return (
     <span
-      class={clsx("sui-participant-time-label", local.class)}
+      class={clsx("sui-participant-time-label", classText(local.class))}
       title={local.title}
       {...others}
     >
