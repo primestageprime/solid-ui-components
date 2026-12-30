@@ -2,6 +2,9 @@
 // exported from ./index.ts, so it never enters the published bundle (see
 // src/index.ts, which only re-exports the component and its types).
 import { render } from "@solidjs/testing-library";
+
+// The library does not export its result type by name.
+type Rendered = ReturnType<typeof render>;
 import { map } from "../../fn";
 import { BucketQueue, type Bucket } from "./BucketQueue";
 
@@ -16,7 +19,7 @@ export const BUCKETS: Bucket[] = [
   { key: "c", label: "Gamma", tone: "accent", weight: 2 },
 ];
 
-export const renderQueue = (items: Item[], extra: Record<string, unknown> = {}) =>
+export const renderQueue = (items: Item[], extra: Record<string, unknown> = {}): Rendered =>
   render(() => (
     <BucketQueue<Item>
       buckets={BUCKETS}
@@ -54,7 +57,7 @@ export const SELECTABLE: Bucket[] = [
   { key: "b", label: "Beta", tone: "accent", selectable: true },
 ];
 
-export const renderSelectable = (extra: Record<string, unknown>) =>
+export const renderSelectable = (extra: Record<string, unknown>): Rendered =>
   render(() => (
     <BucketQueue<Item>
       buckets={SELECTABLE}
@@ -73,7 +76,7 @@ export const renderSelectable = (extra: Record<string, unknown>) =>
 // Two rows in the SELECTABLE bucket, so a per-item veto can refuse one while
 // its neighbour stays checkable — the exact shape `isCheckable` exists for.
 // `plain` lives in the NON-selectable bucket and must be untouched by the veto.
-export const renderVeto = (extra: Record<string, unknown>) =>
+export const renderVeto = (extra: Record<string, unknown>): Rendered =>
   render(() => (
     <BucketQueue<Item>
       buckets={SELECTABLE}
@@ -109,7 +112,7 @@ export const renderBuckets = (
   buckets: Bucket[],
   items: Item[],
   extra: Record<string, unknown> = {},
-) =>
+): Rendered =>
   render(() => (
     <BucketQueue<Item>
       buckets={buckets}
@@ -138,7 +141,7 @@ export const MIXED: Bucket[] = [
   { key: "b", label: "Beta", tone: "accent", selectable: true },
 ];
 
-export const renderMixed = (extra: Record<string, unknown>) =>
+export const renderMixed = (extra: Record<string, unknown>): Rendered =>
   render(() => (
     <BucketQueue<Item>
       buckets={MIXED}

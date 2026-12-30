@@ -1,6 +1,9 @@
 // GroupedBucketQueue — fixtures shared across the split test files. Not
 // exported from ./index.ts.
 import { render } from "@solidjs/testing-library";
+
+// The library does not export its result type by name.
+type Rendered = ReturnType<typeof render>;
 import { GroupedBucketQueue } from "./GroupedBucketQueue";
 import type { GroupNode } from "./groupTree";
 
@@ -55,7 +58,7 @@ export const GROUPS: GroupNode[] = [
 export const renderQueue = (
   items: Item[],
   extra: Record<string, unknown> = {},
-) =>
+): Rendered =>
   render(() => (
     <GroupedBucketQueue<Item>
       groups={GROUPS}
