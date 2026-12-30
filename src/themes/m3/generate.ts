@@ -268,6 +268,18 @@ const PNL: Readonly<Record<"dark" | "light", Readonly<Record<string, string>>>> 
   },
 };
 
+/** The swimlane charts' own colours are for a dark page, so only light sets these. */
+const SWIMLANE: Readonly<Record<"dark" | "light", readonly Decl[]>> = {
+  dark: [],
+  light: [
+    alias("--sui-swimlane-text", "onSurface"),
+    alias("--sui-swimlane-text-soft", "onSurfaceVariant"),
+    alias("--sui-swimlane-line", "outline"),
+    alias("--sui-swimlane-fill", "surfaceContainerLow"),
+    alias("--sui-swimlane-raised", "surfaceContainerHigh"),
+  ],
+};
+
 const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
   const p = paletteOf(spec);
   const r = p.roles;
@@ -336,6 +348,15 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
       note: "ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger.",
       decls: map(([n, v]) => decl(n, v), Object.entries(PNL[spec.mode])),
     },
+    ...(SWIMLANE[spec.mode].length > 0
+      ? [
+          {
+            title: "Swimlane charts",
+            note: "SwimlaneChart, SwimlaneChartStatic, LinearFlowSwimlaneChart. Dark keeps the charts' own colours.",
+            decls: SWIMLANE[spec.mode],
+          },
+        ]
+      : []),
     {
       title: "Colorblind modifier hooks",
       note: "Okabe-Ito sources, not harmonized; tone fitted like the custom colours.",

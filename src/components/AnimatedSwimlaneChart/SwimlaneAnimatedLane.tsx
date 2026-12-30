@@ -234,7 +234,7 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
     return { left, right };
   };
 
-  const greyStroke = "rgba(255,255,255,0.45)";
+  const greyStroke = "var(--sui-swimlane-line, rgba(255, 255, 255, 0.45))";
   const accentStroke = "var(--sui-accent, #00d4ff)";
 
   // Per-lane unique marker id so multiple lanes on the page don't collide.
