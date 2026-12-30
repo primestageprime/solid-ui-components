@@ -341,6 +341,7 @@ export const DateAxis = <C extends Cell = Cell>(
         </div>
       </Show>
       {/* biome-ignore lint/a11y/useSemanticElements: intentional ARIA row of columnheaders; native <tr> would break the flex scroll-container layout */}
+      {/* biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read. */}
       <div
         class="sui-date-axis"
         style={{ "--sui-date-axis-cell-width": `${cellW()}px` }}

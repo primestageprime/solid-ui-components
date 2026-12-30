@@ -76,6 +76,7 @@ export const SprintSelector: Component<SprintSelectorProps> = (props) => {
 
           return (
             // biome-ignore lint/a11y/useSemanticElements: native <button> carries default UA styling (border/background/box-model) that would alter this styled flex bar-group's visual output; role="button" + tabIndex + Enter/Space onKeyDown gives equivalent semantics without changing rendering
+            // biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read.
             <div
               class={`sui-sprint-selector__bar-group${local.selectedIndex === i() ? " sui-sprint-selector__bar-group--selected" : ""}`}
               role="button"

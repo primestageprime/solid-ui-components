@@ -111,6 +111,7 @@ export function GroupedSelector<T extends GroupedItem, G extends string>(
                 >
                   <For each={group.items}>
                     {(item) => (
+                      // biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read.
                       <div
                         class="sui-grouped-selector__item"
                         role="option"

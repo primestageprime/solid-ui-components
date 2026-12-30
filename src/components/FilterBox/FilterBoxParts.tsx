@@ -169,6 +169,7 @@ export const FilterListRow: Component<{
   onPick: () => void;
 }> = (props) => (
   // biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard stays in the box, which takes the arrows and Enter
+  // biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read.
   <div
     class="sui-option-list__row"
     id={props.id}

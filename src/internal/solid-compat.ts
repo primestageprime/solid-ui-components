@@ -1,3 +1,4 @@
+// biome-ignore-all lint/suspicious/noExplicitAny: these mirror Solid 1's own types.
 // ============================================
 // solid-compat — the Solid 1 behaviours the library relies on, on Solid 2.
 //
@@ -28,6 +29,7 @@ import {
   useContext as solidUseContext,
 } from "solid-js";
 import { storePath } from "@solidjs/signals";
+import { filter, flatMap, join, map, some } from "../fn";
 
 type AnyProps = Record<PropertyKey, any>;
 
@@ -52,6 +54,7 @@ type OverrideSpread<T, U> = T extends any
     }
   : T & U;
 type Simplify<T> = T extends any ? { [K in keyof T]: T[K] } : T;
+// biome-ignore lint/complexity/noBannedTypes: the empty start of the merge, as Solid 1 wrote it.
 type MergeAll<T extends unknown[], Curr = {}> = T extends [
   infer Next | (() => infer Next),
   ...infer Rest,
@@ -84,12 +87,12 @@ export function mergeProps<S extends unknown[]>(
   };
   const has = (key: PropertyKey): boolean =>
     typeof key !== "symbol" &&
-    sources.some((s) => {
+    some((s: unknown) => {
       const source = resolve(s);
       return source !== undefined && source !== null && key in source;
-    });
+    }, sources);
   const keys = (): (string | symbol)[] => [
-    ...new Set(sources.flatMap((s) => Object.keys(resolve(s) ?? {}))),
+    ...new Set(flatMap((s: unknown) => Object.keys(resolve(s) ?? {}), sources)),
   ];
   return new Proxy({} as AnyProps, {
     get: (_, key) => read(key),
@@ -110,7 +113,7 @@ function pick<T extends object>(props: T, keys: readonly (keyof T)[]): T {
   return new Proxy({} as AnyProps, {
     get: (_, key) => (wanted.has(key) ? source[key] : undefined),
     has: (_, key) => wanted.has(key) && key in source,
-    ownKeys: () => Reflect.ownKeys(source).filter((k) => wanted.has(k)),
+    ownKeys: () => filter((k: string | symbol) => wanted.has(k), Reflect.ownKeys(source)),
     getOwnPropertyDescriptor: (_, key) =>
       wanted.has(key) && key in source
         ? { enumerable: true, configurable: true, get: () => source[key] }
@@ -132,8 +135,11 @@ export function splitProps<
   T extends Record<any, any>,
   K extends [readonly (keyof T)[], ...(readonly (keyof T)[])[]],
 >(props: T, ...keys: K): SplitProps<T, K> {
-  const rest = omit(props as AnyProps, ...(keys.flat() as PropertyKey[]));
-  return [...keys.map((group) => pick(props, group)), rest] as unknown as SplitProps<T, K>;
+  const rest = omit(
+    props as AnyProps,
+    ...flatMap((group) => group as readonly PropertyKey[], keys),
+  );
+  return [...map((group: readonly (keyof T)[]) => pick(props, group), keys), rest] as unknown as SplitProps<T, K>;
 }
 
 // ── Cleanup and writes ──────────────────────────────────────────────────────
@@ -192,7 +198,10 @@ function later(create: () => void): void {
     else if (!isDisposed(owner)) runWithOwner(owner, create);
   };
   // In a `ref` it goes where that ref's mount work goes.
-  if (frame?.mount) return frame.mount(under);
+  if (frame?.mount) {
+    frame.mount(under);
+    return;
+  }
   const outer = frame;
   frame = undefined;
   try {
@@ -307,13 +316,16 @@ export function effectOn<S extends Source | readonly Source[]>(
   fn: (input: Read<S>, prevInput: Read<S> | undefined) => void,
   options?: { defer?: boolean },
 ): void {
-  if (frame) return later(() => effectOn(deps, fn, options));
+  if (frame) {
+    later(() => effectOn(deps, fn, options));
+    return;
+  }
   const component = getOwner();
   let previous: Read<S> | undefined;
   createEffect(
     () =>
       (Array.isArray(deps)
-        ? (deps as readonly Source[]).map((d) => d())
+        ? map((d: Source) => d(), deps as readonly Source[])
         : (deps as Source)()) as Read<S>,
     (input) => {
       const before = previous;
@@ -337,7 +349,10 @@ export function batch<T>(fn: () => T): T {
  * `createEffect(compute, effect)`.
  */
 export function trackedEffect<T>(fn: (previous: T) => T, initial?: T): void {
-  if (frame) return later(() => trackedEffect(fn, initial));
+  if (frame) {
+    later(() => trackedEffect(fn, initial));
+    return;
+  }
   const component = getOwner();
   let previous = initial as T;
   createTrackedEffect(() =>
@@ -363,12 +378,10 @@ export function attrValue<T>(value: T): AttrValue<T> {
 export function classText(value: unknown): string {
   if (typeof value === "string") return value;
   if (typeof value === "number") return String(value);
-  if (Array.isArray(value)) return value.map(classText).filter(Boolean).join(" ");
+  if (Array.isArray(value)) return join(" ", filter(Boolean, map(classText, value)));
   if (value && typeof value === "object") {
-    return Object.entries(value)
-      .filter(([, on]) => on)
-      .map(([name]) => name)
-      .join(" ");
+    const on = filter(([, set]: [string, unknown]) => Boolean(set), Object.entries(value));
+    return join(" ", map(([name]: [string, unknown]) => name, on));
   }
   return "";
 }

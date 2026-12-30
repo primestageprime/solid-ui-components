@@ -276,6 +276,7 @@ export const BandRail: Component<BandRailProps> = (rawProps) => {
     // a non-interactive element and may not take an interactive role, and the
     // tick labels are real text nodes that would otherwise compete with
     // aria-valuetext for the same announcement.
+    // biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read.
     <div
       ref={ownedRef((el) => {
         hostEl = el;

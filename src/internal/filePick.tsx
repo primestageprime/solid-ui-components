@@ -44,6 +44,7 @@ export const createFilePick = (options: () => FilePickOptions) => {
       if (!options().inert()) input?.click();
     },
     input: (): JSX.Element => (
+      // biome-ignore lint/a11y/noAriaHiddenOnFocusable: Solid 2 spells it `tabindex`, so the rule misses that it is out of the tab order.
       <input
         ref={input}
         type="file"

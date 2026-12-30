@@ -189,6 +189,7 @@ export const ResizableContainer: Component<ResizableContainerProps> = (
         <For each={directions()}>
           {(direction) => (
             // biome-ignore lint/a11y/useSemanticElements: interactive resize splitter (focusable, keyboard-adjustable) — <hr> is a non-interactive presentational separator and cannot carry the drag/resize affordance.
+            // biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read.
             <div
               class={`sui-resizable__handle sui-resizable__handle--${direction} ${
                 activeDirection() === direction

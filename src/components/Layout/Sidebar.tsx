@@ -150,6 +150,7 @@ export const Sidebar: Component<SidebarProps> = (props) => {
         {local.children}
       </Stack>
       {/* biome-ignore lint/a11y/useSemanticElements: this is an interactive window-splitter (focusable, keyboard-resizable) — <hr> is a non-interactive presentational separator and cannot carry the drag/resize affordance. */}
+      {/* biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read. */}
       <div
         class={`sidebar__handle sidebar__handle--${side()}`}
         role="separator"

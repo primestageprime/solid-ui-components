@@ -200,7 +200,6 @@ export const ReadoutPlot: Component<ReadoutPlotProps> = (p) => {
       role="group"
       aria-roledescription="chart"
       aria-label={`${p.label}. The arrow keys read each mark.`}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: the plot is one tab stop, and its keys read the marks.
       tabindex={0}
       onPointerDown={(e) => {
         pressed = true;

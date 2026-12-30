@@ -58,6 +58,7 @@ export function DagSvgNode<T>(props: DagSvgNodeProps<T>): JSX.Element {
       overflow="visible"
     >
       {/* biome-ignore lint/a11y/useSemanticElements: role="button" wrapper around consumer-rendered node content (which may itself contain interactive elements); a native <button> cannot nest interactive descendants */}
+      {/* biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read. */}
       <div
         role="button"
         tabindex={props.leaving ? -1 : 0}

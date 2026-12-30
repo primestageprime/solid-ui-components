@@ -104,6 +104,7 @@ export const FileDropZone: Component<FileDropZoneProps> = (rawProps) => {
     // across browsers. Focusability and Enter/Space activation are wired
     // explicitly below, so the keyboard route is equivalent to a button's.
     // biome-ignore lint/a11y/useSemanticElements: see above — the drop-target + wrapped file input rules out a native <button>.
+    // biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read.
     <div
       class={classes()}
       role="button"

@@ -398,6 +398,7 @@ export const PopoverMenu = <Id extends string = string>(
                 <Show
                   when={item.disabled !== true && item.href}
                   fallback={
+                // biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read.
                 <li
                   class={itemClass(item.active, item.disabled)}
                   aria-current={attrValue(item.active === true ? "true" : undefined)}

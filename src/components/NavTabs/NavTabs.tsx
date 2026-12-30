@@ -159,6 +159,7 @@ const PageTabLink = (props: { page: PageTab; current: boolean }) => {
   // too. It has no address, so it is not an <a>, and it keeps its tab stop.
   const disabledTab = (trigger: JSX.HTMLAttributes<HTMLSpanElement>) => (
     // biome-ignore lint/a11y/useSemanticElements: an <a> with no href has no link role
+    // biome-ignore lint/a11y/useFocusableInteractive: Solid 2 spells it `tabindex`, which the rule does not read.
     <span
       {...trigger}
       class="sui-nav-tab sui-nav-tab--disabled"

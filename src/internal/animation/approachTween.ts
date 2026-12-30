@@ -83,6 +83,8 @@ export const createApproachTween = <T>(
   const clock = options.clock ?? realClock;
   const documentHidden = createDocumentHidden();
   const [rendered, setRendered] = createSignal<T | null>(
+    // The casts keep Solid's `createSignal` from reading a generic `T` as a function.
+    // biome-ignore lint/complexity/noBannedTypes: its own signature uses `Function`.
     untrack(options.target) as Exclude<T, Function> | null,
   );
 
