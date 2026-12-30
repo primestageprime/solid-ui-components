@@ -1,0 +1,1 @@
+- **`PhraseText`**, with `phrase`, `named`, `phraseList` and `plainWords`: a sentence in which the names of things stand out. The subtitle of a `Modal`, the description of a `ConfirmationModal` and of an alert, the words of a `FormDialog`, and the note, titles and lines of a `ConfirmListDialog` take a `Phrase` now. A plain string still works.

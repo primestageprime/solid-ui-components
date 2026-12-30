@@ -3668,3 +3668,6 @@ A printed document of fixed US Letter pages, the same in every theme. Use for: a
 
 ## GestureVocabulary
 - **GestureBindings** — Composite (Depth 2), a curried variant of `createGestureVocabulary`. Binds hand gestures to commands: a list per gesture, and Record to find the one you make. Props: `vocabulary`, `onChange`, `heard?` (`{ gesture }`, a new object each time), `onRecording?`. Save with `saveVocabulary` from `./gestures`. Use for: the settings screen of any app that takes hand gestures.
+
+## PhraseText
+- **PhraseText** — Atomic (Depth 1). A sentence in which the names of things (an option, a scenario) stand out from the words around them. `of` is a `Phrase`: a string, a `named("…")`, or both in order, written as ``phrase`${named("Lean year")} has no ${named("Bob")}.` ``. `phraseList` joins names as "A, B, and C", and `plainWords` gives the text alone. It takes the size of the text it stands in. `Modal`'s subtitle, `FormDialog` and `ConfirmListDialog` take a `Phrase` directly. Use for: a sentence that holds a name a person typed.

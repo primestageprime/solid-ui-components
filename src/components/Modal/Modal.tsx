@@ -33,6 +33,7 @@ import {
   registerHotkey,
 } from "../../hooks/hotkeys/hotkeyRegistry";
 import { HotkeyLayerContext } from "../../hooks/hotkeys/useHotkey";
+import { type Phrase, PhraseText } from "../PhraseText";
 import "../../internal/style/cutCorner.css";
 import "./Modal.css";
 
@@ -40,7 +41,8 @@ export interface ModalProps {
   open: boolean;
   onClose: () => void;
   title?: string;
-  subtitle?: string;
+  /** Names in it can stand out: see `phrase`. */
+  subtitle?: Phrase;
   /** Corner decoration style */
   corners?: CornerStyle;
   /** Accent color variant */
@@ -172,7 +174,7 @@ export const Modal: Component<ModalProps> = (props) => {
                         <h2 id={titleId} class="sui-modal__title">{props.title}</h2>
                       </Show>
                       <Show when={props.subtitle}>
-                        <p class="sui-modal__subtitle">{props.subtitle}</p>
+                        <p class="sui-modal__subtitle"><PhraseText of={props.subtitle ?? ""} /></p>
                       </Show>
                     </div>
                   }

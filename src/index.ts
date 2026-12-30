@@ -538,3 +538,4 @@ export { SUI_COLOR_ATTR, colorOptIn, documentColor, setDocumentColor } from "./t
 export type { ColorOptInAttrs } from "./themes/colorOptIn";
 export * from "./components/ModeLine";
 export * from "./components/GestureVocabulary";
+export * from "./components/PhraseText";

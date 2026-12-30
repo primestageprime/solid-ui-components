@@ -24,13 +24,14 @@ import {
   DangerTitle,
 } from "../Text";
 import { ClampedText } from "../ClampedText";
+import { type Phrase, PhraseText } from "../PhraseText";
 
 export type AlertBoxVariant = "info" | "warning" | "success" | "danger";
 
 export interface AlertBoxProps extends JSX.HTMLAttributes<HTMLDivElement> {
   variant?: AlertBoxVariant;
   title?: string;
-  description?: string;
+  description?: Phrase;
   action?: JSX.Element;
 }
 
@@ -65,7 +66,7 @@ export const AlertBox: Component<AlertBoxProps> = (props) => {
           {local.title && (
             <Dynamic component={titles[v()]}>{local.title}</Dynamic>
           )}
-          {local.description && <ClampedText>{local.description}</ClampedText>}
+          {local.description && <ClampedText><PhraseText of={local.description} /></ClampedText>}
           {local.children}
         </ContentStack>
         {local.action && <ActionSlot>{local.action}</ActionSlot>}

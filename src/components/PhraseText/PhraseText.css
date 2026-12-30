@@ -1,0 +1,13 @@
+/* A name inside a sentence. The wash marks where it begins and ends, because a
+   name can hold colons, amounts and ordinary words. A name that wraps keeps its
+   edges on each line. It adds no height to the line. */
+.sui-phrase-name {
+  padding: 0 0.3em;
+  border-radius: var(--sui-radius-sm, 4px);
+  background: var(--sui-tone-accent-wash);
+  color: var(--sui-text-primary);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
