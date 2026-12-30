@@ -9,7 +9,7 @@ import { join } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import { RowNameButton } from "../Button";
 import { RowPersonLabel, RowPersonMark } from "../Text";
-import { PeopleLine, PeopleSlot, PersonSlot } from "./columns";
+import { PeopleEditorSlot, PeopleLine, PeopleSlot, PersonSlot } from "./columns";
 import { BETWEEN, moreText, peopleShown, textOf } from "./peopleLine";
 
 /** The width of a text in the label's own type. It is measured on a hidden copy of the label: a canvas
@@ -82,7 +82,7 @@ const Line: Component<Omit<RowPeopleProps, "editor">> = (p) => {
 export const RowPeople: Component<RowPeopleProps> = (p) => (
   <Show when={p.people.length > 0}>
     <Show when={p.editor} fallback={<Line {...p} />}>
-      {(editor) => <PeopleSlot>{editor()}</PeopleSlot>}
+      {(editor) => <PeopleEditorSlot>{editor()}</PeopleEditorSlot>}
     </Show>
   </Show>
 );
