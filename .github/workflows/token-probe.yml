@@ -1,0 +1,26 @@
+name: token-probe
+on:
+  push:
+    branches: [dispatch/709-probe]
+permissions: {}
+jobs:
+  who:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: REPO_ACCESS_TOKEN
+        env:
+          T: ${{ secrets.REPO_ACCESS_TOKEN }}
+        run: |
+          [ -n "$T" ] || { echo "PROBE REPO_ACCESS_TOKEN unset"; exit 0; }
+          h=$(mktemp); b=$(mktemp)
+          curl -s -D "$h" -o "$b" -H "Authorization: Bearer $T" https://api.github.com/user
+          echo "PROBE REPO_ACCESS_TOKEN status=$(head -1 "$h" | cut -d" " -f2) login=$(jq -r ".login // \"-\"" "$b") ends=$(grep -i "^github-authentication-token-expiration:" "$h" | cut -d" " -f2- | tr -d "\r") scopes=$(grep -i "^x-oauth-scopes:" "$h" | cut -d" " -f2- | tr -d "\r")"
+      - name: JTF_UI_READ_PAT
+        env:
+          T: ${{ secrets.JTF_UI_READ_PAT }}
+        run: |
+          [ -n "$T" ] || { echo "PROBE JTF_UI_READ_PAT unset"; exit 0; }
+          h=$(mktemp); b=$(mktemp)
+          curl -s -D "$h" -o "$b" -H "Authorization: Bearer $T" https://api.github.com/user
+          echo "PROBE JTF_UI_READ_PAT status=$(head -1 "$h" | cut -d" " -f2) login=$(jq -r ".login // \"-\"" "$b") ends=$(grep -i "^github-authentication-token-expiration:" "$h" | cut -d" " -f2- | tr -d "\r") scopes=$(grep -i "^x-oauth-scopes:" "$h" | cut -d" " -f2- | tr -d "\r")"
