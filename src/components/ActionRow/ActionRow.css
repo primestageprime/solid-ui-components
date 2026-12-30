@@ -7,9 +7,9 @@
    ============================================ */
 .sui-action-row {
   padding: 6px 10px;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
-  border: 1px solid var(--sui-border);
-  background: transparent;
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
+  border: 1px solid var(--sui-item-line, var(--sui-border));
+  background: var(--sui-item-bg, transparent);
   color: var(--sui-text-primary);
   font-size: 12px;
 }
@@ -38,7 +38,7 @@
 .sui-action-row__btn {
   font-size: 10px;
   padding: 2px 8px;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(4px * var(--sui-corner-scale, 1)));
   border: 1px solid var(--sui-border);
   background: transparent;
   color: var(--sui-text-primary);

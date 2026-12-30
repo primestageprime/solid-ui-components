@@ -12,6 +12,8 @@
 // what its record generates, so a hand edit of a generated file cannot land.
 // ============================================
 
+import type { Shape } from "./shape";
+
 /** A `#rrggbb` source colour. */
 export type Hex = `#${string}`;
 
@@ -46,10 +48,13 @@ export interface M3ThemeSpec {
   readonly mode: "light" | "dark";
   readonly seed: Hex;
   /** The M3 scheme variant. `tonalSpot` (default) tints every role toward
-   *  the seed's hue; `monochrome` makes every role a pure grey whatever the
+   *  the seed's hue; `neutral` does it faintly, for a near-grey; `fidelity` keeps the seed's own strength, for
+   *  a deep or vivid brand colour; `monochrome` makes every role a pure grey whatever the
    *  seed, except the error roles, which stay red. `sources` keep their hues
    *  in both. */
-  readonly scheme?: "tonalSpot" | "monochrome";
+  readonly scheme?: "tonalSpot" | "neutral" | "fidelity" | "monochrome";
+  /** Every corner, gap and outline of the theme. */
+  readonly shape: Shape;
   /** M3 contrast level: -1 (reduced) to 1 (high); 0 is standard. */
   readonly contrast: number;
   readonly sources: M3Sources;
@@ -76,8 +81,18 @@ const SOURCES: M3Sources = {
   ],
 };
 
-/** The prototype's seed (Material's baseline purple). */
-const SEED: Hex = "#6750a4";
+/** Steel blue (Adlai, 2026-12-28), in place of Material's baseline purple. */
+const SEED: Hex = "#2f6690";
+
+/** Soft corners and no hard borders (Adlai, 2026-12-28). A squarer, tighter
+ *  look is `{ corner: 4, space: 8, control: 4 }` with the same edges. */
+const SOFT: Shape = {
+  corner: 20,
+  space: 12,
+  control: "pill",
+  edge: "none",
+  tableEdge: "none",
+};
 
 export const M3_THEMES: readonly M3ThemeSpec[] = [
   {
@@ -85,6 +100,7 @@ export const M3_THEMES: readonly M3ThemeSpec[] = [
     displayName: "Material 3",
     mode: "light",
     seed: SEED,
+    shape: SOFT,
     contrast: 0,
     sources: SOURCES,
   },
@@ -93,6 +109,7 @@ export const M3_THEMES: readonly M3ThemeSpec[] = [
     displayName: "Material 3 (dark)",
     mode: "dark",
     seed: SEED,
+    shape: SOFT,
     contrast: 0,
     sources: SOURCES,
   },

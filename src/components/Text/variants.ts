@@ -604,7 +604,7 @@ export const DashedCountText = createText({
     height: "28px",
     padding: "0 10px",
     border: "1px dashed var(--sui-border)",
-    "border-radius": corner(6),
+    "border-radius": `var(--sui-field-radius, ${corner(6)})`,
     "box-sizing": "border-box",
     "font-family": "var(--sui-font-mono)",
     "font-size": "14px",

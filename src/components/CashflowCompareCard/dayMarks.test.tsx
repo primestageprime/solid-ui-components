@@ -75,6 +75,7 @@ it("keeps a reading's label off a marked day's name", () => {
     before: "",
     amount: "$5",
     after: " apart",
+    terse: " apart",
   } as const;
   const [placed] = placeLabels(
     [{ x: 170, top: 60, bottom: 140, side: "left", labels: [label] }],

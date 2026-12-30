@@ -14,7 +14,7 @@
   padding: 6px 12px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, system-ui, sans-serif);
   font-size: 13px;
@@ -41,9 +41,9 @@
   z-index: 50;
   min-width: 280px;
   padding: 12px;
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);
@@ -67,7 +67,7 @@
   padding: 4px 10px;
   background: transparent;
   border: 1px solid var(--sui-accent);
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 4px));
   color: var(--sui-accent);
   font-family: inherit;
   font-size: 11px;
@@ -251,7 +251,7 @@
 .sui-drp__time-input {
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: var(--sui-text-primary);
   padding: 4px 8px;
   font-size: 12px;

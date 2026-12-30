@@ -27,6 +27,7 @@
 import { For, Show, createMemo, createUniqueId } from "solid-js";
 import { map, some } from "../../fn";
 import { useChart } from "../Chart/context";
+import { ScreenLayer } from "../Chart/ScreenLayer";
 import { VarianceHatch, barFill } from "./VarianceHatch";
 import {
   type VarianceBand,
@@ -90,6 +91,9 @@ export function VarianceStrip<T>(props: VarianceStripProps<T>) {
       minExtent: props.minExtent ?? 1,
     }),
   );
+  const down = () => ctx.plot().direction === "down";
+  /** Running down, the strip's left edge in screen pixels. */
+  const left = () => ctx.innerHeight() - band().top - band().height;
   const clip = () =>
     props.placement === "plot" ? ctx.clip.plotPathUrl() : ctx.clip.axisStripPathUrl();
   const hasLit = createMemo(() =>
@@ -99,7 +103,30 @@ export function VarianceStrip<T>(props: VarianceStripProps<T>) {
   return (
     <g class={rootClass()} classList={{ "sui-variance-strip--lit": hasLit() }}>
       <VarianceHatch id={hatchId} />
-      <Show when={props.format}>
+      <Show when={down()}>
+        <ScreenLayer>
+          {/* The strip stands upright, left of the dates: its ± extent over
+              its two edges, its caption over the value ticks. */}
+          <Show when={props.format}>
+            {(f) => (
+              <>
+                <text class="sui-variance-strip__label" x={left()} y={-8}>
+                  {f()(-g().extent)}
+                </text>
+                <text class="sui-variance-strip__label" x={left() + band().height} y={-8} text-anchor="end">
+                  {f()(g().extent)}
+                </text>
+              </>
+            )}
+          </Show>
+          <Show when={props.title}>
+            <text class="sui-variance-strip__title" x={left()} y={-26}>
+              {props.title}
+            </text>
+          </Show>
+        </ScreenLayer>
+      </Show>
+      <Show when={!down() && props.format}>
         {(f) => (
           <>
             <text class="sui-variance-strip__label" x={-8} y={band().top + 4} text-anchor="end">
@@ -111,7 +138,7 @@ export function VarianceStrip<T>(props: VarianceStripProps<T>) {
           </>
         )}
       </Show>
-      <Show when={props.title}>
+      <Show when={!down() && props.title}>
         <text class="sui-variance-strip__title" x={6} y={band().top - 6}>
           {props.title}
         </text>

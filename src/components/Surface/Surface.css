@@ -1,6 +1,6 @@
 .surface {
-  border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
-  background: var(--surface-bg, var(--sui-bg-secondary, #0d1a2a));
+  border: 1px solid var(--surface-border, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3)));
+  background: var(--surface-bg, var(--sui-card-bg, var(--sui-bg-secondary, #0d1a2a)));
 }
 
 .surface--padding-none {
@@ -9,32 +9,59 @@
 .surface--padding-sm {
   padding: 8px;
 }
+/* Every card keeps the same space inside, where the theme sets one. */
+.surface--padding-sm:is(.surface--panel, .surface--radius-md) {
+  padding: var(--sui-card-pad, 8px);
+}
 .surface--padding-md {
-  padding: var(--sui-dense-panel-pad, 16px);
+  padding: var(--sui-card-pad, var(--sui-dense-panel-pad, 16px));
 }
 
 .surface--radius-none {
   border-radius: 0;
 }
 .surface--radius-sm {
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-card-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 .surface--radius-md {
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-card-radius, calc(8px * var(--sui-corner-scale, 1)));
+}
+/* A box inside a card is an item of it: the item's corner and line, not a
+   second card's. */
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-sm, .surface--radius-md) {
+  border-color: var(--surface-border, var(--sui-item-line, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3))));
+}
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-sm) {
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
+}
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-md) {
+  border-radius: var(--sui-item-radius, calc(8px * var(--sui-corner-scale, 1)));
 }
 
 /* A board panel: the theme's treatment (treatment.ts) in place of the radius
    scale. After the radius rules, so it wins on source order. */
 .surface--panel {
   border-width: var(--sui-panel-border-width);
+  border-color: var(--surface-border, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3)));
   border-radius: var(--sui-panel-radius);
   background: var(--surface-bg, var(--sui-panel-bg));
 }
 
+/* A card of a scope: as a panel of it (below), over the card's own fill. */
+.surface--scoped {
+  border-color: var(--sui-card-line, var(--surface-scope));
+  background: color-mix(
+    in srgb,
+    var(--surface-scope) var(--sui-panel-scope-share),
+    var(--sui-card-bg, var(--sui-bg-secondary, #0d1a2a))
+  );
+}
+
 /* A panel of a scope (an open tab): the scope's colour is its outline, and a
-   share of its fill. A theme with a 0% share keeps the plain panel fill. */
+   share of its fill. A theme with a 0% share keeps the plain panel fill, and one
+   whose cards have no line shows the scope by the fill alone. */
 .surface--panel.surface--scoped {
-  border-color: var(--surface-scope);
+  border-color: var(--sui-card-line, var(--surface-scope));
   background: color-mix(
     in srgb,
     var(--surface-scope) var(--sui-panel-scope-share),
@@ -62,9 +89,9 @@
 }
 
 .surface--active {
-  background: rgba(var(--sui-accent-rgb), 0.15);
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 15px rgba(var(--sui-accent-rgb), 0.3);
+  background: var(--sui-selected-bg, rgba(var(--sui-accent-rgb), 0.15));
+  border-color: var(--sui-selected-line, var(--sui-accent));
+  box-shadow: var(--sui-item-glow, 0 0 15px rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* Drop shadow for elevated/floating surfaces (popover/menu panels).
@@ -89,16 +116,17 @@
    right and 5px up, with the same corner radius. The edge behind is a role
    card's own border colour (`--surface-border`'s default), so it reads as
    clearly as a role card does; the front border is brighter. An open group
-   shows no edge behind it. A change mark's border (below) replaces the bright front
+   shows no edge behind it. A theme whose cards have no line draws neither: the
+   card behind is a deeper fill (`--sui-stack-bg`). A change mark's border (below) replaces the bright front
    border; the edge behind stays. */
 .surface:has(> .row > [data-group-column]) {
-  border-color: rgba(var(--sui-accent-rgb), 0.7);
+  border-color: var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.7));
 }
 
 .surface:has(> .row > [data-group-column="closed"]) {
   box-shadow:
-    5px -5px 0 -1px var(--surface-bg, var(--sui-bg-secondary)),
-    5px -5px 0 0 rgba(var(--sui-accent-rgb), 0.3);
+    5px -5px 0 -1px var(--sui-stack-bg, var(--surface-bg, var(--sui-bg-secondary))),
+    5px -5px 0 0 var(--sui-stack-bg, rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* ── Change marks (the payroll change marks, owner 2026-12-03) ──────────────

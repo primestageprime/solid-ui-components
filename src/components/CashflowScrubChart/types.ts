@@ -28,6 +28,7 @@ import type { JSX } from "solid-js";
 import type { Cell } from "../DateAxis";
 import type { LabelZone, LineNames } from "../Chart/labelPlacement";
 import type { PlotLock } from "../Chart/plotLock";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import type {
   ScrubChartContext,
   ScrubChartHighlight,
@@ -317,6 +318,8 @@ export interface CashflowScrubChartProps {
    * publishes its x ticks for the others. Optional (thorcasting #4395).
    */
   plotLock?: PlotLock;
+  /** Which way time runs. Default: down on a phone, right on anything wider. */
+  direction?: TimeDirection;
   /** Draw the x-axis tick labels in the accent at weight 700 — a page shows
    *  that a control (its horizon buttons) drives this axis. The y axis never
    *  changes. No motion. Default false. */

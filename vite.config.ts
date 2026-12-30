@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import solidPlugin from "vite-plugin-solid";
 import dts from "vite-plugin-dts";
 import { resolve } from "path";
-import { mkdirSync, readdirSync, copyFileSync, readFileSync, writeFileSync } from "fs";
+import { mkdirSync, readdirSync, copyFileSync, cpSync, readFileSync, writeFileSync } from "fs";
 import devtools from "solid-devtools/vite";
 
 function copyThemes(): Plugin {
@@ -17,6 +17,8 @@ function copyThemes(): Plugin {
           copyFileSync(resolve(srcDir, file), resolve(distDir, file));
         }
       }
+      // planning-fonts.css links its font files, and their licences go along.
+      cpSync(resolve(srcDir, "fonts"), resolve(distDir, "fonts"), { recursive: true });
     },
   };
 }

@@ -72,28 +72,28 @@ A design shows what SUI can build today and names what it cannot. Each gap a des
 
 ## This theme: Material 3
 
-Material 3 Theme — M3 colour roles from seed #6750a4. GENERATED, do not edit. Written by src/themes/m3/generate.ts from the "m3-light" record in src/themes/m3/specs.ts (light, contrast 0). Change the record, then run M3_WRITE=1 npx vitest run src/themes/__tests__/m3.test.ts The M3 colour roles are the token contract; the legacy names below them are aliases of the roles, or custom colours fitted to the same surfaces.
+Material 3 Theme — M3 colour roles from seed #2f6690. GENERATED, do not edit. Written by src/themes/m3/generate.ts from the "m3-light" record in src/themes/m3/specs.ts (light, contrast 0). Change the record, then run M3_WRITE=1 npx vitest run src/themes/__tests__/m3.test.ts The M3 colour roles are the token contract; the legacy names below them are aliases of the roles, or custom colours fitted to the same surfaces.
 
 - **Mode:** light. **Theme file:** `src/themes/m3-light.css`. **`data-theme`:** `m3-light`.
 - **Fonts:** body: "Roboto Flex", Roboto, system-ui, sans-serif; utility: "Roboto Flex", Roboto, system-ui, sans-serif; mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace.
-- **Radii:** `sui-radius-xs` 4px, `sui-radius-sm` 8px, `sui-radius-md` 12px, `sui-radius-lg` 16px, `sui-radius-xl` 28px, `sui-radius-full` 9999px.
+- **Radii:** `sui-radius-xs` 4px, `sui-radius-sm` 8px, `sui-radius-md` 20px, `sui-radius-lg` 20px, `sui-radius-xl` 20px, `sui-radius-full` 9999px.
 - **Clip sizes:** `sui-clip-sm` 8px, `sui-clip-md` 12px, `sui-clip-lg` 16px, `sui-clip-xl` 24px.
 - **Density group:** not declared (the legacy spacing applies).
 
 | Token | Role | Value |
 | --- | --- | --- |
-| `sui-bg-deep` | outermost frame | `#ded8e0` |
-| `sui-bg-primary` | page | `#fdf7ff` |
-| `sui-bg-secondary` | panel | `#f8f2fa` |
-| `sui-bg-elevated` | highest lift | `#ece6ee` |
-| `sui-text-primary` | body text | `#1d1b20` |
-| `sui-text-secondary` | subdued labels | `#49454e` |
-| `sui-text-muted` | captions, hints | `#49454e` |
-| `sui-border` | hairline | `#cac4cf` |
-| `sui-accent` | accent fill | `#65558f` |
-| `sui-accent-dim` | accent text | `#594982` |
+| `sui-bg-deep` | outermost frame | `#d7dadf` |
+| `sui-bg-primary` | page | `#f7f9ff` |
+| `sui-bg-secondary` | panel | `#f1f4f9` |
+| `sui-bg-elevated` | highest lift | `#e6e8ee` |
+| `sui-text-primary` | body text | `#181c20` |
+| `sui-text-secondary` | subdued labels | `#42474e` |
+| `sui-text-muted` | captions, hints | `#42474e` |
+| `sui-border` | hairline | `#c2c7ce` |
+| `sui-accent` | accent fill | `#2d628b` |
+| `sui-accent-dim` | accent text | `#1d567e` |
 | `sui-success` | state: success | `#006d43` |
-| `sui-warning` | state: warning | `#914c00` |
+| `sui-warning` | state: warning | `#775a00` |
 | `sui-danger` | state: danger | `#ba1a1a` |
 | `sui-highlight` | notable value | `#00696c` |
 
@@ -120,6 +120,34 @@ Other themes: [Default](../default/README.md), [HUD](../hud/README.md), [Colorbl
 The generator leaves these out. It never invents a value.
 
 - **Theme variables the token format cannot hold.** `components/bundle.css` still declares each one:
+  - `--sui-card-line`: value has no place in the token format.
+  - `--sui-item-line`: value has no place in the token format.
+  - `--sui-table-line`: value has no place in the token format.
+  - `--sui-overlay-line`: value has no place in the token format.
+  - `--sui-card-radius`: value has no place in the token format.
+  - `--sui-card-pad`: value has no place in the token format.
+  - `--sui-panel-radius`: value has no place in the token format.
+  - `--sui-tray-radius`: value has no place in the token format.
+  - `--sui-table-radius`: value has no place in the token format.
+  - `--sui-table-clip`: value has no place in the token format.
+  - `--sui-table-clip-top`: value has no place in the token format.
+  - `--sui-table-clip-bottom`: value has no place in the token format.
+  - `--sui-item-radius`: value has no place in the token format.
+  - `--sui-tile-radius`: value has no place in the token format.
+  - `--sui-btn-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-nav-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-tab-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-tab-foot-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-field-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-badge-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-small-frame-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-small-chip-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-segment-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-segment-end-corner`: references --sui-radius-full, which is not a colour.
+  - `--sui-segment-corner`: references --sui-radius-full, which is not a colour.
+  - `--sui-segment-chip-frame-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-segment-chip-end-radius`: references --sui-radius-full, which is not a colour.
+  - `--sui-segment-chip-radius`: references --sui-radius-full, which is not a colour.
   - `--sui-corner-scale`: value has no place in the token format.
   - `--sui-cut-shape`: value has no place in the token format.
   - `--sui-panel-cut`: value has no place in the token format.
@@ -141,44 +169,35 @@ The generator leaves these out. It never invents a value.
   - `--sui-brand-weight`: value has no place in the token format.
   - `--sui-brand-stretch`: value has no place in the token format.
   - `--sui-btn-bg`: value has no place in the token format.
-  - `--sui-btn-radius`: references --sui-radius-full, which is not a colour.
   - `--sui-btn-weight`: value has no place in the token format.
-  - `--sui-nav-radius`: references --sui-radius-full, which is not a colour.
   - `--sui-nav-line`: value has no place in the token format.
   - `--sui-nav-weight`: value has no place in the token format.
-  - `--sui-segment-radius`: references --sui-radius-md, which is not a colour.
   - `--sui-segment-outline`: references --sui-border, which is not a colour.
   - `--sui-segment-seam`: value has no place in the token format.
   - `--sui-segment-ridge`: value has no place in the token format.
   - `--sui-segment-selected-bg`: value has no place in the token format.
   - `--sui-segment-selected-ink`: references --sui-on-accent, which is not a colour.
   - `--sui-segment-mark`: value has no place in the token format.
-  - `--sui-segment-end-corner`: references --sui-radius-sm, which is not a colour.
-  - `--sui-segment-corner`: references --sui-radius-sm, which is not a colour.
   - `--sui-segment-inset`: value has no place in the token format.
   - `--sui-segment-chip-bg`: references --sui-bg-deep, which is not a colour.
   - `--sui-segment-chip-outline`: references --sui-border, which is not a colour.
   - `--sui-segment-chip-seam`: value has no place in the token format.
-  - `--sui-segment-chip-frame-radius`: references --sui-radius-md, which is not a colour.
-  - `--sui-segment-chip-end-radius`: references --sui-radius-sm, which is not a colour.
-  - `--sui-segment-chip-radius`: references --sui-radius-sm, which is not a colour.
-  - `--sui-panel-radius`: references --sui-radius-xl, which is not a colour.
   - `--sui-panel-border-width`: value has no place in the token format.
+  - `--sui-panel-glow`: value has no place in the token format.
+  - `--sui-item-glow`: value has no place in the token format.
+  - `--sui-item-edge`: value has no place in the token format.
+  - `--sui-selected-line`: value has no place in the token format.
   - `--sui-panel-scope-share`: value has no place in the token format.
-  - `--sui-tile-radius`: value has no place in the token format.
   - `--sui-tile-border-width`: value has no place in the token format.
   - `--sui-label-transform`: value has no place in the token format.
   - `--sui-label-tracking`: value has no place in the token format.
   - `--sui-display-weight`: value has no place in the token format.
   - `--sui-display-stretch`: value has no place in the token format.
-  - `--sui-tab-radius`: references --sui-radius-full, which is not a colour.
-  - `--sui-tab-foot-radius`: references --sui-radius-full, which is not a colour.
   - `--sui-tab-height`: value has no place in the token format.
   - `--sui-tab-border-width`: value has no place in the token format.
   - `--sui-tab-line`: value has no place in the token format.
   - `--sui-tab-dot-radius`: value has no place in the token format.
   - `--sui-tab-scope-share`: value has no place in the token format.
-  - `--sui-tray-radius`: references --sui-radius-xl, which is not a colour.
   - `--sui-tray-scope-share`: value has no place in the token format.
   - `--sui-gauge-lit-alpha`: value has no place in the token format.
   - `--sui-gauge-dim-alpha`: value has no place in the token format.
@@ -188,10 +207,6 @@ The generator leaves these out. It never invents a value.
   - `--sui-chart-focus-line`: value has no place in the token format.
   - `--sui-chart-focus-dash`: value has no place in the token format.
   - `--sui-chart-context-dash`: value has no place in the token format.
-  - `--sui-table-radius`: references --sui-radius-lg, which is not a colour.
-  - `--sui-table-clip`: value has no place in the token format.
-  - `--sui-table-clip-top`: value has no place in the token format.
-  - `--sui-table-clip-bottom`: value has no place in the token format.
   - `--sui-table-ring`: value has no place in the token format.
   - `--sui-table-toolbar-foot`: value has no place in the token format.
   - `--sui-table-control-radius`: references --sui-radius-sm, which is not a colour.
@@ -216,10 +231,25 @@ The generator leaves these out. It never invents a value.
   - `--sui-pnl-chart-rest-line-opacity`: value has no place in the token format.
   - `--sui-pnl-chart-rest-label-opacity`: value has no place in the token format.
   - `--sui-category-6`: references --sui-text-muted, which is not a colour.
+  - `--sui-text`: references --sui-text-primary, which is not a colour.
+  - `--sui-text-quiet`: references --sui-text-muted, which is not a colour.
+  - `--sui-chart-title-color`: references --sui-text-primary, which is not a colour.
+  - `--sui-bg`: references --sui-bg-primary, which is not a colour.
+  - `--sui-bg-inset`: references --sui-bg-tertiary, which is not a colour.
+  - `--sui-border-subtle`: references --sui-border, which is not a colour.
+  - `--sui-border-strong`: references --sui-border-bright, which is not a colour.
+  - `--sui-color-accent`: references --sui-accent, which is not a colour.
+  - `--sui-color-on-accent`: references --sui-on-accent, which is not a colour.
+  - `--status-info`: references --sui-info, which is not a colour.
+  - `--sui-trend-down`: references --sui-danger, which is not a colour.
+  - `--sui-trend-flat`: references --sui-text-muted, which is not a colour.
+  - `--sui-scrub-chart-window-stroke`: references --sui-accent, which is not a colour.
+  - `--sui-chart-edge-share`: value has no place in the token format.
+  - `--sui-wpc-closed-opacity`: value has no place in the token format.
   - `--sui-cb-danger-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-success-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
   - `--sui-cb-warning-rgb`: RGB channel triple; used as rgba(var(--x), a) in component CSS.
-- **Component families.** 7 of 311 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
+- **Component families.** 7 of 312 families have a preview: `Button`, `SegmentedControl`, `Checkbox`, `AlertBox`, `StatusLight`, `Divider`, `Text`. Add more in `scripts/design-system/previews.tsx`.
 - **Live previews.** The previews are static server-rendered markup. They show appearance, not behaviour. The components in `bundle.js` are live; a design built from them is clickable.
 - **Compound parts across plain markup.** A SUI part (`XAxis`, a tab) shares its SUI parent's context only when it sits straight inside that parent. A plain HTML element between them breaks the link.
 - **Rule overrides.** `tokens.json` holds tokens only. The Material 3 rule overrides live in `components/bundle.css` and show in the previews.

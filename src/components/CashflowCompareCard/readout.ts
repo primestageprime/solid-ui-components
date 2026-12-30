@@ -22,6 +22,8 @@ export interface ReadoutLabel {
   readonly before: string;
   readonly amount: string;
   readonly after: string;
+  /** `after` where the names of the scenarios have no room. */
+  readonly terse: string;
 }
 
 /** A vertical line between two balances, with its labels. */
@@ -75,11 +77,17 @@ const labelOf = (
   at: ReadoutLabel["at"],
   amount: string,
   after: string,
+  terse: string,
   before = "",
-): ReadoutLabel => ({ at, before, amount, after });
+): ReadoutLabel => ({ at, before, amount, after, terse });
 
 const apart = ({ high, low }: Ends): ReadoutLabel =>
-  labelOf("middle", fmtBalanceDollars(high.cents - low.cents), " apart");
+  labelOf(
+    "middle",
+    fmtBalanceDollars(high.cents - low.cents),
+    " apart",
+    " apart",
+  );
 
 /** A label at each end, or one when a single scenario is at both. */
 const endLabels = <P extends Point>(
@@ -90,16 +98,30 @@ const endLabels = <P extends Point>(
     ? [label("high", high)]
     : [label("high", high), label("low", low)];
 
+/** Where the selected line is from another, in words: "$1,200 below Baseline". A
+ *  sign can't say it: "+$1,200 Baseline" reads as the selected line's own gain when
+ *  it is the other that has more. */
+const placeWords = (own: Point, { cents }: Point, other: string): string => {
+  if (cents === own.cents) return ` from ${other}`;
+  return ` ${own.cents < cents ? "below" : "above"} ${other}`;
+};
+
 const placeLabels = (
   own: Point,
   { high, low }: Ends,
 ): readonly ReadoutLabel[] => {
-  const label = (at: "high" | "low", point: Point) =>
-    labelOf(at, fmtSignedDollars(point.cents - own.cents), ` ${point.name}`);
-  // One other scenario is at one end only: its own.
+  const label = (at: "high" | "low", point: Point, terseName: string) =>
+    labelOf(
+      at,
+      fmtBalanceDollars(Math.abs(point.cents - own.cents)),
+      placeWords(own, point, point.name),
+      placeWords(own, point, terseName),
+    );
+  // One other scenario is at one end only: its own. It is nearly always the
+  // baseline, whose name is short, so it keeps its name at every width.
   return high === low
-    ? [label(high.cents < own.cents ? "low" : "high", high)]
-    : [label("high", high), label("low", low)];
+    ? [label(high.cents < own.cents ? "low" : "high", high, high.name)]
+    : [label("high", high, "highest"), label("low", low, "lowest")];
 };
 
 const dayLabels = (reading: DayReading): readonly ReadoutLabel[] => {
@@ -108,7 +130,7 @@ const dayLabels = (reading: DayReading): readonly ReadoutLabel[] => {
       return [apart(reading)];
     case "range": {
       const ends = endLabels(reading, (at, { name, cents }) =>
-        labelOf(at, fmtBalanceDollars(cents), ` ${name}`),
+        labelOf(at, fmtBalanceDollars(cents), ` ${name}`, ""),
       );
       return ends.length === 1 ? ends : [...ends, apart(reading)];
     }
@@ -191,16 +213,15 @@ export const hoverReadout = (
   };
 };
 
-/** The same reading without the names and the dates, for where they have no
- *  room. The amounts and "apart" stay. */
+/** The same reading in its `terse` words, for where the names and the dates have
+ *  no room. */
 export const terseReadout = (readout: Readout): Readout => ({
   ...readout,
   spans: map(
     (span: Span) => ({
       ...span,
       labels: map(
-        (label: ReadoutLabel) =>
-          label.at === "middle" ? label : { ...label, after: "" },
+        (label: ReadoutLabel) => ({ ...label, after: label.terse }),
         span.labels,
       ),
     }),
@@ -211,7 +232,7 @@ export const terseReadout = (readout: Readout): Readout => ({
 /** Under this plot width the two lines at rest have no room for names, in px. */
 const TERSE_REST_WIDTH = 640;
 
-/** Whether a reading leaves the names out: always when the panel under the chart
+/** Whether a reading is in its `terse` words: always when the panel under the chart
  *  has them, and at rest on a narrow plot. */
 export const isTerse = (
   names: LineNames,
@@ -229,6 +250,7 @@ const wholeSpan = (
       at,
       fmtBalanceDollars(cents),
       ` ${name}, ${dayText(day)}`,
+      "",
       at === "high" ? "Highest " : "Lowest ",
     ),
   );

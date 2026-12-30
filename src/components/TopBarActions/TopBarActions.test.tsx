@@ -3,6 +3,8 @@ import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import {
   TopBarActions,
+  modeOfRow,
+  modeRows,
   type ColorMode,
   type TopBarActionsProps,
 } from "./TopBarActions";
@@ -28,11 +30,10 @@ const names = () =>
   screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
 
 describe("TopBarActions", () => {
-  it("draws the bell, the mode switch, Settings and the account menu in order", () => {
+  it("draws the bell, Settings and the account menu in order", () => {
     setup({ notifications: { items: [] } });
     expect(names()).toEqual([
       "Notifications",
-      "Switch to dark mode",
       "Settings",
       "Account menu for Sam Rivera",
     ]);
@@ -40,11 +41,7 @@ describe("TopBarActions", () => {
 
   it("draws no bell without the notifications group", () => {
     setup();
-    expect(names()).toEqual([
-      "Switch to dark mode",
-      "Settings",
-      "Account menu for Sam Rivera",
-    ]);
+    expect(names()).toEqual(["Settings", "Account menu for Sam Rivera"]);
   });
 
   it("hands the bell its busy, open and empty states", () => {
@@ -83,17 +80,27 @@ describe("TopBarActions", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
     const rows = screen.getAllByRole("menuitem");
-    expect(rows.map((r) => r.textContent?.trim())).toEqual(["Workshop", "Cases", "Sign out"]);
-    expect(rows.map((r) => r.getAttribute("href"))).toEqual(["/workshop", "/cases", null]);
-    expect(rows.map((r) => r.getAttribute("aria-current"))).toEqual([null, "page", null]);
+    expect(rows.map((r) => r.textContent?.trim())).toEqual([
+      "Light",
+      "Dark",
+      "Workshop",
+      "Cases",
+      "Sign out",
+    ]);
+    expect(rows.map((r) => r.getAttribute("href"))).toEqual([null, null, "/workshop", "/cases", null]);
+    expect(rows.map((r) => r.getAttribute("aria-current"))).toEqual(["true", null, null, "page", null]);
     expect(screen.getByText("Dev")).toBeTruthy();
   });
 
-  it("puts no heading over a lone Sign out, as in a production build", () => {
+  it("puts only the theme rows and Sign out in a production build's menu", () => {
     setup({ menuPages: undefined });
     fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
-    expect(screen.getAllByRole("menuitem")).toHaveLength(1);
-    expect(screen.queryByText("Account")).toBeNull();
+    expect(screen.getAllByRole("menuitem").map((r) => r.textContent?.trim())).toEqual([
+      "Light",
+      "Dark",
+      "Sign out",
+    ]);
+    expect(screen.getByText("Theme")).toBeTruthy();
   });
 
   it("shrink-wraps its buttons: no parent stretches or shrinks it", () => {
@@ -115,21 +122,49 @@ describe("TopBarActions", () => {
     const shared = screen
       .getAllByRole("button")
       .filter((b) => b.classList.contains("sui-bar-button"));
-    expect(shared).toHaveLength(4);
+    expect(shared).toHaveLength(3);
+  });
+
+  const openMenu = () =>
+    fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
+  const themeRow = (name: "Light" | "Dark") =>
+    screen.getByRole("menuitem", { name });
+
+  it("draws Light with a sun and Dark with a moon", () => {
+    expect(modeRows("light").map((r) => [r.label, r.icon])).toEqual([
+      ["Light", "light-mode"],
+      ["Dark", "dark-mode"],
+    ]);
+  });
+
+  it("reads a theme row back to its mode, and no other row", () => {
+    const [light, dark] = modeRows("dark");
+    expect(modeOfRow(light.id)).toBe("light");
+    expect(modeOfRow(dark.id)).toBe("dark");
+    expect(modeOfRow("settings")).toBeNull();
+  });
+
+  it.each(["light", "dark"] as const)("in %s mode, marks that row of the account menu as chosen", (mode) => {
+    setup({ mode });
+    openMenu();
+    const chosen = themeRow(mode === "light" ? "Light" : "Dark");
+    const other = themeRow(mode === "light" ? "Dark" : "Light");
+    expect(chosen.getAttribute("aria-current")).toBe("true");
+    expect(other.getAttribute("aria-current")).toBeNull();
   });
 
   it.each([
-    ["light", "Switch to dark mode", "dark-mode", "dark"],
-    ["dark", "Switch to light mode", "light-mode", "light"],
-  ] as const)("in %s mode, names, draws and reports the other mode", (mode, name, icon, next) => {
-    const { onModeChange } = setup({ mode });
-    const button = screen.getByRole("button", { name });
-    expect(button.querySelector(`[aria-label="${icon}"]`)).not.toBeNull();
-    fireEvent.click(button);
+    ["light", "Dark", "dark"],
+    ["dark", "Light", "light"],
+  ] as const)("in %s mode, reports %s when its row is picked", (mode, row, next) => {
+    const { onModeChange, onOpenSettings } = setup({ mode });
+    openMenu();
+    fireEvent.click(themeRow(row));
     expect(onModeChange).toHaveBeenCalledExactlyOnceWith(next);
+    expect(onOpenSettings).not.toHaveBeenCalled();
   });
 
-  it("does not own the mode: the switch follows the prop, on the same button", () => {
+  it("does not own the mode: the chosen row follows the prop", () => {
     const [mode, setMode] = createSignal<ColorMode>("light");
     render(() => (
       <TopBarActions
@@ -140,11 +175,12 @@ describe("TopBarActions", () => {
         onSignOut={() => {}}
       />
     ));
-    const before = screen.getByRole("button", { name: "Switch to dark mode" });
-    fireEvent.click(before);
-    expect(before.getAttribute("aria-label")).toBe("Switch to dark mode");
+    openMenu();
+    fireEvent.click(themeRow("Dark"));
+    openMenu();
+    expect(themeRow("Light").getAttribute("aria-current")).toBe("true");
     setMode("dark");
-    expect(screen.getByRole("button", { name: "Switch to light mode" })).toBe(before);
+    expect(themeRow("Dark").getAttribute("aria-current")).toBe("true");
   });
 
   it("reports a click on Settings", () => {

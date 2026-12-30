@@ -221,3 +221,34 @@
   outline: 2px solid var(--sui-accent, #00a8cc);
   outline-offset: -2px;
 }
+
+/* ── Time running down ────────────────────────────────────────────────
+   The same ribbon as a column: it fills its box's height and scrolls in it.
+   The box must have a definite height (ScrubChart's ribbon gives it one). */
+.sui-date-axis-wrapper--down {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sui-date-axis-wrapper--down .sui-date-axis {
+  overflow-x: hidden;
+  overflow-y: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  padding-bottom: 0;
+  scrollbar-width: none;
+}
+
+.sui-date-axis-wrapper--down .sui-date-axis__track {
+  flex-direction: column;
+  min-width: 0;
+  min-height: max-content;
+}
+
+/* The second month label pins to the far end of time: the bottom. */
+.sui-date-axis-wrapper--down .sui-date-axis__sticky-month--right {
+  top: auto;
+  bottom: 0;
+  right: 0;
+}

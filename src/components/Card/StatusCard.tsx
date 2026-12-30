@@ -141,7 +141,7 @@ export const StatusCard: Component<StatusCardProps> = (props) => {
     ) as JSX.CSSProperties;
     return {
       padding: "8px 10px",
-      "border-radius": "var(--sui-radius-md, 6px)",
+      "border-radius": "var(--sui-item-radius, var(--sui-radius-md, 6px))",
       ...base,
     };
   };

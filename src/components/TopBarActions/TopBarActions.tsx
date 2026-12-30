@@ -2,10 +2,11 @@
 // TopBarActions — Composite (Depth 4)
 // Tags: shows:button, shows:menu, shows:badge, shows:avatar, shows:icon, does:click, does:toggle, data:events, data:enum, role:header, role:toolbar
 // Owns zero CSS files and zero inline style={}. Composes HugClusterRow
-// (Layout), NotificationCenter, BarTooltipIconButton twice, and BarUserMenu.
+// (Layout), NotificationCenter, BarTooltipIconButton, and BarUserMenu.
 //
-// The actions at the end of an app's top bar: the bell, the light/dark switch,
-// Settings, and the account menu. The call site passes data and callbacks only.
+// The actions at the end of an app's top bar: the bell, Settings, and the
+// account menu, which holds the light/dark choice. The call site passes data
+// and callbacks only.
 //
 // SIZE: the component's box is exactly its buttons and the gaps between them.
 // It adds no padding or margin, and no parent stretches or shrinks it. The bar
@@ -16,14 +17,16 @@
 //
 // `notifications` is one optional group. Leave it out and there is no bell.
 //
-// The mode switch draws the mode that a click gives (a moon in light mode), and
-// its name says the same. It reports the wanted mode. The app owns the theme.
+// THE THEME CHOICE lives in the account menu (Peter, 2026-12-29: the profile
+// icon's dropdown holds the toggle). Two rows under a Theme heading, Light with
+// a sun and Dark with a moon; the mode the app shows now is the chosen row. A
+// pick reports the wanted mode. The app owns the theme.
 //
 // `menuPages` is one group of extra pages in the account menu, under its own
 // heading. Each row is a real link, so a new-tab click works.
 //
-// In a narrow AppTopBar the mode switch and Settings are rows in the account
-// menu, above those pages. The bell stays, because its badge must show.
+// In a narrow AppTopBar Settings is a row in the account menu too, under the
+// theme rows and above those pages. The bell stays, because its badge must show.
 // ============================================
 import { type Component, Show } from "solid-js";
 import { HugClusterRow } from "../Layout/variants";
@@ -74,23 +77,39 @@ export interface TopBarActionsProps
   onOpenSettings: () => void;
 }
 
-/** What the switch shows and does, by the mode the app is in now. */
-const MODE_SWITCH: Record<
-  ColorMode,
-  { next: ColorMode; icon: IconName; label: string }
-> = {
-  light: { next: "dark", icon: "dark-mode", label: "Switch to dark mode" },
-  dark: { next: "light", icon: "light-mode", label: "Switch to light mode" },
-};
+/** The theme rows of the account menu, in order. */
+const MODES: readonly { mode: ColorMode; label: string; icon: IconName }[] = [
+  { mode: "light", label: "Light", icon: "light-mode" },
+  { mode: "dark", label: "Dark", icon: "dark-mode" },
+];
+
+const MODE_ROW_ID: Record<ColorMode, string> = { light: "mode-light", dark: "mode-dark" };
+
+/** The mode a menu row picks, or null for any other row. */
+export const modeOfRow = (id: string): ColorMode | null =>
+  id === MODE_ROW_ID.light ? "light" : id === MODE_ROW_ID.dark ? "dark" : null;
+
+/** The theme rows, the current mode's marked as chosen. */
+export const modeRows = (current: ColorMode): PopoverMenuItem[] =>
+  map(
+    (row: (typeof MODES)[number]): PopoverMenuItem => ({
+      id: MODE_ROW_ID[row.mode],
+      label: row.label,
+      icon: row.icon,
+      active: row.mode === current,
+      group: "Theme",
+    }),
+    [...MODES],
+  );
 
 export const TopBarActions: Component<TopBarActionsProps> = (props) => {
   const narrow = useBarNarrow();
-  const modeSwitch = () => MODE_SWITCH[props.mode];
-  const changeMode = () => props.onModeChange(modeSwitch().next);
-  const menuRows = (): PopoverMenuItem[] => [
-    { id: "mode", label: modeSwitch().label, icon: modeSwitch().icon },
-    { id: "settings", label: "Settings", icon: "settings" },
-  ];
+  const settingsRow: PopoverMenuItem = { id: "settings", label: "Settings", icon: "settings" };
+  const select = (id: string) => {
+    const mode = modeOfRow(id);
+    if (mode) props.onModeChange(mode);
+    else props.onOpenSettings();
+  };
   const pageRows = (): PopoverMenuItem[] =>
     map(
       (page: PageLink) => ({
@@ -109,11 +128,6 @@ export const TopBarActions: Component<TopBarActionsProps> = (props) => {
       </Show>
       <Show when={!narrow()}>
         <BarTooltipIconButton
-          icon={modeSwitch().icon}
-          label={modeSwitch().label}
-          onClick={changeMode}
-        />
-        <BarTooltipIconButton
           icon="settings"
           label="Settings"
           onClick={() => props.onOpenSettings()}
@@ -121,8 +135,8 @@ export const TopBarActions: Component<TopBarActionsProps> = (props) => {
       </Show>
       <BarUserMenu
         user={props.user}
-        items={[...(narrow() ? menuRows() : []), ...pageRows()]}
-        onSelect={(id) => (id === "mode" ? changeMode() : props.onOpenSettings())}
+        items={[...modeRows(props.mode), ...(narrow() ? [settingsRow] : []), ...pageRows()]}
+        onSelect={select}
         onSignIn={() => props.onSignIn()}
         onSignOut={() => props.onSignOut()}
       />

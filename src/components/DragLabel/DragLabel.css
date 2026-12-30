@@ -1,0 +1,23 @@
+/* ============================================
+   DragLabel — Atomic (Depth 1). Follows the pointer, never takes a hit.
+   ============================================ */
+.sui-drag-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1100;
+  box-sizing: border-box;
+  max-width: 240px;
+  padding: var(--sui-space-1) var(--sui-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: var(--sui-space-px) solid var(--sui-accent);
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-primary);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font-family);
+  font-size: 0.8rem;
+  font-weight: 600;
+  pointer-events: none;
+}

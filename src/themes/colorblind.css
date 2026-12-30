@@ -190,6 +190,14 @@ body {
   /* ---- Chart chrome ---- */
   --sui-chart-tick-color: #748798;
 
+  /* ---- Motion ----
+     The one reveal duration and easing every SUI open/close shares
+     (HeightReveal, Collapsible). Under prefers-reduced-motion the duration
+     drops to 0ms in the block at the end of this file, so no component needs
+     its own reduced-motion rule. */
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
+
   /* ---- Chart semantics — CB-safe ----
      Violation/threshold move to vermilion (matches --sui-danger). Transition
      windows stay neutral grey. Series rotation uses an Okabe-Ito-derived set
@@ -216,6 +224,39 @@ body {
      dark-mode lightness band, chroma floor, and ≥3:1 on the chart surface
      (--sui-bg-elevated #1c2533). Colour series by index; status tokens stay
      reserved. See default.css for the full note. */
+  /* Monochrome by default (diddit 4675): the slots below are a lightness ramp
+     in this theme's grey, 1 brightest. The hues live in the
+     `[data-sui-color="on"]` block after this one and apply only where that
+     attribute is set (html, an ancestor, or a component's `colored` prop). */
+  --sui-series-1: #f5f8fc;
+  --sui-series-2: #e1e5e9;
+  --sui-series-3: #cdd1d6;
+  --sui-series-4: #b9bec3;
+  --sui-series-5: #a5aab0;
+  --sui-series-6: #92979e;
+  --sui-series-7: #7e838b;
+  --sui-series-8: #6a7078;
+
+  /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
+     --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
+     series palette these are TEXT-SAFE: each clears 4.5:1 (AA) on bg-primary,
+     on bg-secondary and on its own 15% wash, so the tag's label may be set in
+     the slot colour. Slots are domain-neutral: the consumer maps its client
+     slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
+     Contract: src/themes/__tests__/contrast.test.ts. */
+  --sui-client-1: #f5f8fc;
+  --sui-client-2: #e6eaee;
+  --sui-client-3: #d8dce1;
+  --sui-client-4: #cacfd4;
+  --sui-client-5: #bcc1c7;
+  --sui-client-6: #adb3b9;
+  --sui-client-7: #9fa5ac;
+  --sui-client-8: #91979f;
+}
+
+/* Colour opt-in (diddit 4675): the categorical hues, applied only under
+   `data-sui-color="on"`. Same contrast contract as the ramp above. */
+[data-sui-color="on"] {
   --sui-series-1: #297cef;
   --sui-series-2: #b76b07;
   --sui-series-3: #108faa;
@@ -224,6 +265,14 @@ body {
   --sui-series-6: #0d9b2c;
   --sui-series-7: #cd4290;
   --sui-series-8: #8c8309;
+  --sui-client-1: #5f9ce3;
+  --sui-client-2: #d48325;
+  --sui-client-3: #22c3ae;
+  --sui-client-4: #e56cc1;
+  --sui-client-5: #aa86ea;
+  --sui-client-6: #63c322;
+  --sui-client-7: #e67080;
+  --sui-client-8: #c3b822;
 }
 
 /* ============================================
@@ -279,6 +328,40 @@ html[data-colorblind="true"] {
 
   /* CVD-safe series palette layered over the base theme (matches the
      colorblind :root set above; overrides whatever series the base theme set). */
+  /* Monochrome by default (diddit 4675): the slots below are a lightness ramp
+     in this theme's grey, 1 brightest. The hues live in the
+     `[data-sui-color="on"]` block after this one and apply only where that
+     attribute is set (html, an ancestor, or a component's `colored` prop). */
+  --sui-series-1: #f5f8fc;
+  --sui-series-2: #e1e5e9;
+  --sui-series-3: #cdd1d6;
+  --sui-series-4: #b9bec3;
+  --sui-series-5: #a5aab0;
+  --sui-series-6: #92979e;
+  --sui-series-7: #7e838b;
+  --sui-series-8: #6a7078;
+
+  /* ---- Client slot palette (8 slots, fixed order; HUD task 4, diddit #4628) ----
+     --sui-client-1..8 colour a client or project tag (ClientTag). Unlike the
+     series palette these are TEXT-SAFE: each clears 4.5:1 (AA) on bg-primary,
+     on bg-secondary and on its own 15% wash, so the tag's label may be set in
+     the slot colour. Slots are domain-neutral: the consumer maps its client
+     slugs to slots (clientSlot in Badge/clientSlot.ts picks a stable default).
+     Contract: src/themes/__tests__/contrast.test.ts. */
+  --sui-client-1: #f5f8fc;
+  --sui-client-2: #e6eaee;
+  --sui-client-3: #d8dce1;
+  --sui-client-4: #cacfd4;
+  --sui-client-5: #bcc1c7;
+  --sui-client-6: #adb3b9;
+  --sui-client-7: #9fa5ac;
+  --sui-client-8: #91979f;
+}
+
+/* Colour opt-in (diddit 4675): the categorical hues, applied only under
+   `data-sui-color="on"`. Same contrast contract as the ramp above. */
+html[data-colorblind="true"][data-sui-color="on"],
+html[data-colorblind="true"] [data-sui-color="on"] {
   --sui-series-1: #297cef;
   --sui-series-2: #b76b07;
   --sui-series-3: #108faa;
@@ -287,6 +370,23 @@ html[data-colorblind="true"] {
   --sui-series-6: #0d9b2c;
   --sui-series-7: #cd4290;
   --sui-series-8: #8c8309;
+  --sui-client-1: #5f9ce3;
+  --sui-client-2: #d48325;
+  --sui-client-3: #22c3ae;
+  --sui-client-4: #e56cc1;
+  --sui-client-5: #aa86ea;
+  --sui-client-6: #63c322;
+  --sui-client-7: #e67080;
+  --sui-client-8: #c3b822;
+}
+
+/* Reduced motion: every token-driven reveal is instant. This lives in the
+   theme, not _baseline.css, because the theme cascades after the baseline and
+   would otherwise re-declare the 180ms over a baseline override. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
 }
 
 /* ---- Treatment: how surfaces are drawn (src/themes/treatment.ts, LEGACY_TREATMENT) ---- */
@@ -341,6 +441,25 @@ html[data-colorblind="true"] {
   --sui-segment-chip-radius: calc(var(--sui-radius-md, 8px) - 2px);
   --sui-panel-bg: var(--sui-bg-secondary);
   --sui-panel-border-width: 1px;
+  --sui-panel-glow: initial;
+  --sui-stack-bg: initial;
+  --sui-card-radius: initial;
+  --sui-card-line: initial;
+  --sui-card-bg: initial;
+  --sui-card-pad: initial;
+  --sui-item-radius: initial;
+  --sui-item-line: initial;
+  --sui-item-bg: initial;
+  --sui-item-glow: initial;
+  --sui-item-edge: initial;
+  --sui-selected-bg: initial;
+  --sui-selected-line: initial;
+  --sui-overlay-bg: initial;
+  --sui-overlay-line: initial;
+  --sui-field-radius: initial;
+  --sui-badge-radius: initial;
+  --sui-small-frame-radius: initial;
+  --sui-small-chip-radius: initial;
   --sui-panel-scope-share: 0%;
   --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
   --sui-tile-border-width: 1px;
@@ -366,6 +485,7 @@ html[data-colorblind="true"] {
   --sui-chart-focus-dash: initial;
   --sui-chart-context-dash: initial;
   --sui-table-radius: initial;
+  --sui-table-line: initial;
   --sui-table-clip: initial;
   --sui-table-clip-top: initial;
   --sui-table-clip-bottom: initial;

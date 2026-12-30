@@ -1,0 +1,1 @@
+- `SwimlaneChart`, `SwimlaneChartStatic` and `LinearFlowSwimlaneChart` read on a light page. The light Material 3 theme sets five new tokens (`--sui-swimlane-text`, `-text-soft`, `-line`, `-fill` and `-raised`). Before, card titles, subtitles, lane outlines and collapsed counts were near-white on white. The dark themes set none of the tokens and do not change.

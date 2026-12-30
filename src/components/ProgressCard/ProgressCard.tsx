@@ -102,7 +102,7 @@ export const ProgressCard: Component<ProgressCardProps> = (props) => {
   return (
     <Surface
       bg="rgba(var(--sui-accent-rgb), 0.05)"
-      borderColor="var(--sui-border)"
+      borderColor="var(--sui-card-line, var(--sui-border))"
       padding="none"
       radius="none"
       class={classes()}

@@ -32,7 +32,7 @@
   padding: 0 10px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: inherit;
   font: inherit;
   font-size: var(--sui-control-font-size, 0.875rem);
@@ -100,7 +100,7 @@
   margin: 0;
   color: var(--sui-text-muted);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-select__clear:hover {
@@ -125,9 +125,9 @@
   z-index: 1100;
   min-width: var(--kb-select-trigger-width, 160px);
   max-width: min(calc(100vw - 32px), 480px);
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);

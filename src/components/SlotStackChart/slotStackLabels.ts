@@ -446,3 +446,94 @@ export const placeSlotLabels = (
     return placed;
   }, periods);
 };
+
+/**
+ * The labels when time runs down, in SCREEN pixels of the plot (x along the
+ * values from zero, y along time), where a column is a horizontal bar. A part
+ * wide enough carries its amount inside; the column's own line stands past
+ * the bar's end, or inside it where the plot ends. A part too small carries
+ * none (its hover title does). With several periods labelled, a row too thin
+ * for a line carries nothing, so no two lines meet; one period alone (the
+ * hovered one) always says its line, on a chip.
+ */
+export const placeDownSlotLabels = (
+  labelled: readonly SlotBox[],
+  options: SlotLabelOptions,
+): readonly SlotLabel[] => {
+  const charWidth = options.charWidth ?? 6.5;
+  const widthOf = (text: string): number => Math.ceil(text.length * charWidth);
+  const { plot } = options;
+  /** Screen x of a plot y: values grow rightward from the plot's left. */
+  const across = (y: number): number => plot.height - y;
+  const periods = sortBy(
+    (period: number) => period,
+    [...new Set(map((b: SlotBox) => b.placed.slot.period, labelled))],
+  );
+  const label = (
+    base: Pick<SlotLabel, "key" | "period" | "part" | "text" | "kind" | "tone">,
+    left: number,
+    centre: number,
+    chip: boolean,
+  ): SlotLabel => {
+    const width = widthOf(base.text);
+    const box = { x: left, y: centre - SLOT_LABEL_LINE / 2, width, height: SLOT_LABEL_LINE };
+    return {
+      ...base,
+      side: null,
+      over: false,
+      x: left + width / 2,
+      y: centre + BASELINE,
+      anchor: "middle",
+      box,
+      chip: chip
+        ? { x: left - SLOT_LABEL_PAD, y: box.y, width: width + 2 * SLOT_LABEL_PAD, height: SLOT_LABEL_LINE }
+        : null,
+      leader: null,
+    };
+  };
+
+  return flatMap((period: number): SlotLabel[] => {
+    const column = filter((b: SlotBox) => b.placed.slot.period === period, labelled);
+    /* Series stand side by side in a period, so each is a row of its own. */
+    const nested = flatMap((b: SlotBox) => {
+      if (b.width < SLOT_LABEL_LINE - 2) return [];
+      const parts = filter(
+        (p: Part) => p.height >= widthOf(p.text) + 2 * SLOT_LABEL_PAD,
+        partsOf(b, options.format, options.parts ?? "all"),
+      );
+      return map(
+        (p: Part) =>
+          label(
+            { key: p.key, period, part: p.part, text: p.text, kind: "nested", tone: p.tone },
+            across(p.y + p.height / 2) - widthOf(p.text) / 2,
+            b.x + b.width / 2,
+            p.tone === "on-stripes",
+          ),
+        parts,
+      );
+    }, column);
+
+    const text = options.cap?.(period) ?? null;
+    const first = Math.min(...map((b: SlotBox) => b.x, column));
+    const last = Math.max(...map((b: SlotBox) => b.x + b.width, column));
+    const thin = last - first < SLOT_LABEL_LINE - 2;
+    if (text === null || (thin && periods.length > 1)) return nested;
+    const width = widthOf(text);
+    const end = across(Math.min(...map((b: SlotBox) => b.top, column)));
+    const fits = end + CAP_GAP + width <= plot.width;
+    const cap = label(
+      { key: `${period}-cap`, period, part: "column", text, kind: "cap", tone: "cap" },
+      fits ? end + CAP_GAP : plot.width - width - SLOT_LABEL_PAD,
+      (first + last) / 2,
+      !fits || thin,
+    );
+    /* The line gives nothing up: a figure under it goes. */
+    const clear = filter(
+      (l: SlotLabel) =>
+        l.box.x + l.box.width <= cap.box.x - SLOT_LABEL_PAD ||
+        Math.abs(l.y - cap.y) >= SLOT_LABEL_LINE,
+      nested,
+    );
+    return [...clear, cap];
+  }, periods);
+};

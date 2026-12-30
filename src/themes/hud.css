@@ -1236,6 +1236,25 @@ body {
   --sui-panel-bg: var(--sui-bg-secondary);
   --sui-panel-radius: 0px;
   --sui-panel-border-width: 1px;
+  --sui-panel-glow: initial;
+  --sui-stack-bg: initial;
+  --sui-card-radius: initial;
+  --sui-card-line: initial;
+  --sui-card-bg: initial;
+  --sui-card-pad: initial;
+  --sui-item-radius: initial;
+  --sui-item-line: initial;
+  --sui-item-bg: initial;
+  --sui-item-glow: initial;
+  --sui-item-edge: initial;
+  --sui-selected-bg: initial;
+  --sui-selected-line: initial;
+  --sui-overlay-bg: initial;
+  --sui-overlay-line: initial;
+  --sui-field-radius: initial;
+  --sui-badge-radius: initial;
+  --sui-small-frame-radius: initial;
+  --sui-small-chip-radius: initial;
   --sui-panel-scope-share: 0%;
   --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
   --sui-tile-radius: 0px;
@@ -1264,6 +1283,7 @@ body {
   --sui-chart-focus-dash: initial;
   --sui-chart-context-dash: initial;
   --sui-table-radius: initial;
+  --sui-table-line: initial;
   --sui-table-clip: initial;
   --sui-table-clip-top: initial;
   --sui-table-clip-bottom: initial;
@@ -1279,4 +1299,31 @@ body {
   --sui-table-bar-danger-fill: initial;
   --sui-table-bar-danger-fill-hover: linear-gradient(color-mix(in srgb, var(--sui-danger) 20%, var(--sui-bg-elevated)) 0 0);
   --sui-table-glow: initial;
+}
+
+/* "Now" in the week calendar (CalendarDayGrid, CalendarDayStack). */
+:root {
+  --sui-now: var(--sui-accent);
+}
+
+/* Client slot palette for ClientTag: a cyan ramp at rest, hues under data-sui-color="on". */
+:root {
+  --sui-client-1: #c2f5ff;
+  --sui-client-2: #99eeff;
+  --sui-client-3: #70e7ff;
+  --sui-client-4: #47e0ff;
+  --sui-client-5: #1fdaff;
+  --sui-client-6: #00d4ff;
+  --sui-client-7: #00bbe0;
+  --sui-client-8: #00a2c2;
+}
+[data-sui-color="on"] {
+  --sui-client-1: #5697e1;
+  --sui-client-2: #d08025;
+  --sui-client-3: #22c3ae;
+  --sui-client-4: #e35fbb;
+  --sui-client-5: #a781e9;
+  --sui-client-6: #63c322;
+  --sui-client-7: #e56c7c;
+  --sui-client-8: #c3b822;
 }

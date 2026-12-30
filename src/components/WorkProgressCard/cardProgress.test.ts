@@ -195,7 +195,11 @@ describe("statusAccent", () => {
     expect(statusAccent("DOING")).toBe(CARD_SIGN_COLOR);
     expect(statusAccent("BLOCKED")).toBe(CARD_SIGN_COLOR);
     expect(statusAccent("QUESTION")).toBe(CARD_SIGN_COLOR);
-    expect(statusAccent("NEW")).toBe("rgba(255, 255, 255, 0.5)");
-    expect(statusAccent("CLOSED")).toBe("rgba(255, 255, 255, 0.4)");
+    expect(statusAccent("NEW")).toBe(
+      "var(--sui-text-quiet, rgba(255, 255, 255, 0.5))",
+    );
+    expect(statusAccent("CLOSED")).toBe(
+      "var(--sui-text-quiet, rgba(255, 255, 255, 0.4))",
+    );
   });
 });

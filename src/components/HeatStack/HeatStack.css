@@ -211,3 +211,74 @@
   height: 14px;
   border-radius: calc(2px * var(--sui-corner-scale, 1));
 }
+
+/* Asked for left to right: the same parts with the axes swapped. Keys run down
+   the left, each item is a column. */
+.jtf-heatstack--right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.jtf-heatstack--right > .jtf-heatstack__legend {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header {
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  margin: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header > .jtf-heatstack__row-label {
+  height: 14px;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header .jtf-heatstack__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstack--right .jtf-heatstack__key-label {
+  flex: none;
+  height: 14px;
+  line-height: 14px;
+}
+
+.jtf-heatstack--right .jtf-heatstack__rows {
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row {
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row > .jtf-heatstack__row-label {
+  width: auto;
+  height: 14px;
+  line-height: 14px;
+  padding: 0;
+  text-align: center;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row > .jtf-heatstack__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstack--right .jtf-heatstack__rows .jtf-heatstack__cell {
+  flex: none;
+}
+
+.jtf-heatstack--right.jtf-heatstack--compact .jtf-heatstack__header {
+  display: none;
+}
+
+.jtf-heatstack--right.jtf-heatstack--compact .jtf-heatstack__rows .jtf-heatstack__cell {
+  height: 3px;
+}

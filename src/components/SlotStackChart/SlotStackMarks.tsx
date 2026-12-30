@@ -25,6 +25,7 @@ import type { PeriodCalendar } from "../Chart/lockedTimeAxis";
 import { rectCorner } from "../../internal/style/corner";
 import { type Component, For, Index, Show, createMemo } from "solid-js";
 import { useChart } from "../Chart/context";
+import { ScreenLayer } from "../Chart/ScreenLayer";
 import { stackSeriesColor } from "../Chart/seriesColor";
 import { createHatchPattern } from "../SvgMarks";
 import {
@@ -43,7 +44,9 @@ import {
 import {
   type SlotStackLabelParts,
   type SlotStackLabels,
+  type SlotLabelOptions,
   labelledPeriods,
+  placeDownSlotLabels,
   placeSlotLabels,
 } from "./slotStackLabels";
 import { filter, find } from "../../fn";
@@ -179,17 +182,18 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
   /* The amounts, for the columns that carry them: by default the one under
      the pointer, the same one that expands. Placed by the pure
      `placeSlotLabels` from the boxes just laid out. */
+  const down = () => ctx.plot().direction === "down";
   const labels = createMemo(() => {
     const labelled = labelledPeriods(props.labels ?? "hover", hovered());
     const all = boxes();
     const mine = filter((box) => labelled(box.placed.slot.period), all);
     if (mine.length === 0) return [];
-    return placeSlotLabels(mine, all, {
+    const options: SlotLabelOptions = {
       plot: {
         x: ctx.xScale().range[0],
         y: 0,
-        width: ctx.innerWidth(),
-        height: ctx.innerHeight(),
+        width: down() ? ctx.innerHeight() : ctx.innerWidth(),
+        height: down() ? ctx.innerWidth() : ctx.innerHeight(),
       },
       format: props.labelFormat,
       parts: props.labelParts,
@@ -202,7 +206,15 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
           ? null
           : props.capText(total);
       },
-    });
+    };
+    // Running down, the screen's plot is the logical one turned: the row
+    // placement reads plot heights, so it takes the logical height back.
+    return down()
+      ? placeDownSlotLabels(mine, {
+          ...options,
+          plot: { ...options.plot, height: ctx.innerHeight() },
+        })
+      : placeSlotLabels(mine, all, options);
   });
 
   return (
@@ -289,6 +301,7 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
       </For>
       {/* The amounts go last, over every slot. The group takes no pointer
           events (CSS), so a label never steals the hover it is shown by. */}
+      <ScreenLayer>
       <g class="sui-slot-stack__labels">
         <For each={labels()}>
           {(label) => (
@@ -324,6 +337,7 @@ export const SlotStackMarks: Component<SlotStackMarksProps> = (props) => {
           )}
         </For>
       </g>
+      </ScreenLayer>
     </g>
   );
 };

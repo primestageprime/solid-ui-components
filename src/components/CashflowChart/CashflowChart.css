@@ -225,3 +225,17 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* Time runs down (layout law): a box taller than it is wide, unless the parent
+   states a height. */
+.rc-cashflow-container--down {
+  flex-basis: 0%;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.rc-cashflow-container--down > .rc-cashflow {
+  position: absolute;
+  inset: 0;
+}

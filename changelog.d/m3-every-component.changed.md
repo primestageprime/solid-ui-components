@@ -1,0 +1,1 @@
+- Material 3: every component reads the theme's shape. Fields, menus, dialogs, tables in a card, status cards, list rows and grouped dial cards had corners or outlines of their own.

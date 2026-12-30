@@ -79,3 +79,42 @@
     0 0 18px 2px rgba(var(--sui-accent-rgb), 0.45);
   border-radius: calc(4px * var(--sui-corner-scale, 1));
 }
+
+.sui-week-calendar__half-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--sui-border);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.sui-week-calendar__column--shade {
+  background: rgba(var(--sui-accent-rgb), 0.03);
+}
+
+.sui-week-calendar__column--shade-strong {
+  background: rgba(var(--sui-accent-rgb), 0.13);
+}
+
+/* `hidden` would make the calendar its own scroll container, and the sticky
+   header would never stick to an outer one; `clip` only clips. */
+.sui-week-calendar--pinned-header {
+  overflow: clip;
+  isolation: isolate;
+}
+
+.sui-week-calendar--pinned-header .sui-week-calendar__corner,
+.sui-week-calendar--pinned-header .sui-week-calendar__day-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  /* The secondary ground is translucent in some themes: lay it on an opaque
+     one so scrolled blocks don't show through. */
+  background:
+    linear-gradient(
+      var(--sui-bg-secondary, transparent),
+      var(--sui-bg-secondary, transparent)
+    ),
+    var(--sui-bg-primary);
+}

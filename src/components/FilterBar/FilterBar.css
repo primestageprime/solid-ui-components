@@ -13,7 +13,7 @@
   z-index: 40;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 
 .sui-filter-bar__row {

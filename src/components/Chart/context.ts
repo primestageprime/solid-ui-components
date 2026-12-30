@@ -2,6 +2,7 @@
 // Chart context — shared scales/dims for slot children.
 // ============================================
 import { type Accessor, createContext, useContext } from "solid-js";
+import type { PlotFrame } from "./orientation";
 import type { Scale } from "./scales";
 import type { Id } from "./slot-types";
 
@@ -86,6 +87,12 @@ export interface ChartOverlayContext {
 
 export interface ChartContextValue {
   // ---- Geometry / scales ----
+  /** Where the plot sits on the screen, and which way time runs. `width`,
+   *  `height`, `margin` and the scales are in the plot's own axes (x = time);
+   *  `screenWidth` / `screenHeight` are the svg's. */
+  plot: Accessor<PlotFrame>;
+  screenWidth: Accessor<number>;
+  screenHeight: Accessor<number>;
   width: Accessor<number>;
   height: Accessor<number>;
   margin: Accessor<Margin>;

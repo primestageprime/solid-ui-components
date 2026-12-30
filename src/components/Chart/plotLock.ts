@@ -31,13 +31,18 @@
 // A chart with no lock draws exactly as it did — every member prop is optional.
 // ============================================
 import { createSignal, type Accessor } from "solid-js";
+import { findIndex, map } from "../../fn";
 import { MAX_RIGHT_GUTTER_SHARE } from "./labelPlacement";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 
 const DAY_MS = 86_400_000;
 
-/** A plot's horizontal insets inside its own box, in CSS px. */
+/** A plot's insets along TIME inside its own box, in CSS px. "left" is the end
+ *  time starts at and "right" the end it runs to: on a chart running down, the
+ *  top and the bottom. */
 export interface PlotInsets {
-  /** From the box's left edge to the plot's left edge (the y-label gutter). */
+  /** From the box's left edge to the plot's left edge (the y-label gutter).
+   *  A member's `origin` and `width` are along time too. */
   readonly left: number;
   /** From the plot's right edge to the box's right edge (the legend gutter). */
   readonly right: number;
@@ -69,6 +74,8 @@ export interface PlotLockReport {
    * insets only when it is "right".
    */
   readonly gutter?: number;
+  /** True while this member runs down: its `origin` is then not used. */
+  readonly stacked?: boolean;
   /**
    * True while this member stands apart, such as a chart opened full screen
    * (owner, 2026-12-18: a full-screen chart drew at its locked column width).
@@ -128,6 +135,15 @@ export const lockedInsets = (
   reports: readonly PlotLockReport[],
 ): readonly PlotInsets[] => {
   if (reports.length === 0) return [];
+  // Downward charts stand in a column or a row, and a top on the page moves
+  // with the scroll between reports: they share the widest insets too.
+  if (findIndex((r: PlotLockReport) => r.stacked === true, reports) >= 0) {
+    const widest = {
+      left: Math.max(...map((r: PlotLockReport) => r.natural.left, reports)),
+      right: Math.max(...map((r: PlotLockReport) => r.natural.right, reports)),
+    };
+    return map(() => widest, reports);
+  }
   let left = Number.NEGATIVE_INFINITY;
   let right = Number.POSITIVE_INFINITY;
   for (const report of reports) {
@@ -232,6 +248,11 @@ export interface PlotLock {
   sharesLabels: boolean;
   /** How every member names its lines (always "right" unless `sharesLabels`). */
   labelMode: Accessor<PlotLabelMode>;
+  /** The direction a member of the stack was asked to run time in; every
+   *  member follows it, so the stack turns together. Undefined: the law. */
+  asked: Accessor<TimeDirection | undefined>;
+  /** Ask the whole stack to run time one way. The first ask stands. */
+  askDirection: (direction: TimeDirection) => void;
   /** Every member's current insets, in join order — the headless observation. */
   observe: () => readonly { readonly id: number; readonly report: PlotLockReport | undefined; readonly insets: PlotInsets | undefined }[];
 }
@@ -276,6 +297,11 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     { readonly at: number; readonly by: number } | undefined
   >(undefined);
   let nextHover = 0;
+
+  const [asked, setAsked] = createSignal<TimeDirection | undefined>(undefined);
+  const askDirection = (direction: TimeDirection): void => {
+    setAsked((now) => now ?? direction);
+  };
 
   const joinHover = (): SharedHoverMember => {
     const id = nextHover;
@@ -331,7 +357,8 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     a.natural.left === b.natural.left &&
     a.natural.right === b.natural.right &&
     (a.gutter ?? 0) === (b.gutter ?? 0) &&
-    (a.apart ?? false) === (b.apart ?? false);
+    (a.apart ?? false) === (b.apart ?? false) &&
+    (a.stacked ?? false) === (b.stacked ?? false);
 
   const join = (): PlotLockMember => {
     const id = next;
@@ -379,5 +406,5 @@ export const createPlotLock = (options: PlotLockOptions = {}): PlotLock => {
     return out;
   };
 
-  return { join, joinHover, hovered, ticks, sharesLabels, labelMode, observe };
+  return { join, joinHover, hovered, ticks, sharesLabels, labelMode, observe, asked, askDirection };
 };

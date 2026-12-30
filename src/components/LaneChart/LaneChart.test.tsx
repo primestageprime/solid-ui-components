@@ -141,7 +141,11 @@ describe("LaneChart", () => {
 
 		it("moves nothing under prefers-reduced-motion", () => {
 			const seen = animated();
-			vi.stubGlobal("matchMedia", () => ({ matches: true }));
+			vi.stubGlobal("matchMedia", (query: string) => ({
+				matches: query.includes("reduced-motion"),
+				addEventListener: () => {},
+				removeEventListener: () => {},
+			}));
 			render(() => <LaneChart data={grouped} replay={{ focus: "rent" }} />);
 			expect(seen).toHaveLength(0);
 		});

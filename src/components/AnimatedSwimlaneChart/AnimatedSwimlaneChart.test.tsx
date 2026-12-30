@@ -86,3 +86,59 @@ describe("AnimatedSwimlaneChart (status-driven)", () => {
     expect(container.querySelector("svg")).not.toBeNull();
   });
 });
+
+describe("AnimatedSwimlaneChart time direction", () => {
+  const realMatchMedia = window.matchMedia;
+  const screen = (phone: boolean) => {
+    window.matchMedia = ((query: string) => ({
+      matches: phone,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+  };
+  afterAll(() => {
+    window.matchMedia = realMatchMedia;
+  });
+
+  const cardsBy = (container: HTMLElement) =>
+    Object.fromEntries(
+      Array.from(container.querySelectorAll("foreignObject")).map((f) => [
+        f.querySelector(".sui-asc__card-title")?.textContent,
+        { x: Number(f.getAttribute("x")), y: Number(f.getAttribute("y")) },
+      ]),
+    );
+
+  it("runs down on a phone: DONE above DOING above TODO", () => {
+    screen(true);
+    const { container } = render(() => (
+      <AnimatedSwimlaneChart nodes={FIXTURE} />
+    ));
+    const at = cardsBy(container);
+    expect(at.Charlie.y).toBeLessThan(at.Alpha.y);
+    expect(at.Alpha.y).toBeLessThan(at.Bravo.y);
+    expect(at.Charlie.x).toBe(at.Alpha.x);
+  });
+
+  it("stays left to right on a wide screen", () => {
+    screen(false);
+    const { container } = render(() => (
+      <AnimatedSwimlaneChart nodes={FIXTURE} maxDepth={1} />
+    ));
+    const at = cardsBy(container);
+    expect(at.Charlie.x).toBeLessThan(at.Alpha.x);
+    expect(at.Alpha.x).toBeLessThan(at.Bravo.x);
+  });
+
+  it("stays left to right on a phone when asked", () => {
+    screen(true);
+    const Right = createAnimatedSwimlaneChart({
+      direction: "right",
+      maxDepth: 1,
+    });
+    const { container } = render(() => <Right nodes={FIXTURE} />);
+    const at = cardsBy(container);
+    expect(at.Charlie.x).toBeLessThan(at.Alpha.x);
+    expect(at.Charlie.y).toBe(at.Alpha.y);
+  });
+});

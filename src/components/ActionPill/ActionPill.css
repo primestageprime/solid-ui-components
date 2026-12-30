@@ -1,6 +1,6 @@
 /* ============================================
-   ActionPill — two buttons in one pill outline. Colours only on hover, focus
-   and active, so its size never changes.
+   ActionPill — two buttons in one pill outline. Colours only on hover, focus,
+   active and mark, so its size never changes.
    ============================================ */
 
 .sui-action-pill {
@@ -20,6 +20,14 @@
 .sui-action-pill--active {
   border-color: var(--sui-accent);
   background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+.sui-action-pill--leaves {
+  outline: 2px solid var(--sui-danger);
+}
+
+.sui-action-pill--stays {
+  opacity: 0.4;
 }
 
 .sui-action-pill__press,
