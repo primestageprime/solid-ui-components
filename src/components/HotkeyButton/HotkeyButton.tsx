@@ -159,7 +159,7 @@ export const HotkeyButton: Component<HotkeyButtonProps> = (props) => {
   let el: HTMLButtonElement | undefined;
   const keys = createKeyPress({
     busy,
-    disabled: () => local.disabled ?? false,
+    disabled: () => !!local.disabled,
     hasReason: () => !!local.disabledReason,
     click: () => {
       if (el?.isConnected) el.click();
@@ -283,7 +283,7 @@ export const HotkeyButton: Component<HotkeyButtonProps> = (props) => {
   const [hovered, setHovered] = createSignal(false);
   const reasonOpen = () =>
     !!local.disabledReason &&
-    (local.disabled ?? false) &&
+    !!local.disabled &&
     (hovered() || keys.reasonByKey());
   return (
     <ButtonReason

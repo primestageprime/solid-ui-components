@@ -150,7 +150,7 @@ export const BalanceEditRow: Component<BalanceEditRowProps> = (props) => {
         <SettingRow label={props.label} hint={props.statement}>
           <CurrencyInputByScale
             name="balance"
-            readonly={busy()}
+            readOnly={busy()}
             value={() => {
               const amount = cents();
               return amount === undefined ? undefined : amount / 100;

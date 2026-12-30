@@ -115,11 +115,11 @@ export const NameInput: Component<NameInputProps> = (props) => {
         id={inputId()}
         class={classes()}
         name={fieldName}
-        {...noAutofillTextAttrs({ type: others.type })}
+        {...noAutofillTextAttrs({ type: others.type || undefined })}
         autocorrect="off"
         autocapitalize="off"
         spellcheck={attrValue(false)}
-        readonly={readOnly() || local.readOnly === true}
+        readonly={readOnly() || local.readonly === true}
         onFocus={() => setReadOnly(false)}
       />
     </GrowColumn>

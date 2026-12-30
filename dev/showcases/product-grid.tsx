@@ -1,4 +1,4 @@
-import { trackedEffect, onMount } from "../../src/internal/solid-compat";
+import { trackedEffect, onMount, pathSetter } from "../../src/internal/solid-compat";
 import {
   type Component,
   createMemo,
@@ -438,9 +438,10 @@ export const ProductGridShowcase: Component = () => {
 
   // Animated work store: one unit moves per tick (doing→done first, then
   // todo→doing); reseeds when the dataset switches or all work completes.
-  const [work, setWork] = createStore<Record<string, ProductGridWorkCounts>>(
+  const [work, setWorkStore] = createStore<Record<string, ProductGridWorkCounts>>(
     seedWorkFor(DATASETS[0]),
   );
+  const setWork = pathSetter(setWorkStore);
   const [selection, setSelection] = createSignal<ProductGridSelection>(null);
 
   trackedEffect(() => {
@@ -460,14 +461,14 @@ export const ProductGridShowcase: Component = () => {
     const ids = aboveIds();
     const inFlight = ids.find((id) => (work[id]?.doing ?? 0) > 0);
     if (inFlight) {
-      setWork(inFlight, "doing", (n) => n - 1);
-      setWork(inFlight, "done", (n) => n + 1);
+      setWork(inFlight, "doing", (n: number) => n - 1);
+      setWork(inFlight, "done", (n: number) => n + 1);
       return;
     }
     const pending = ids.find((id) => (work[id]?.todo ?? 0) > 0);
     if (pending) {
-      setWork(pending, "todo", (n) => n - 1);
-      setWork(pending, "doing", (n) => n + 1);
+      setWork(pending, "todo", (n: number) => n - 1);
+      setWork(pending, "doing", (n: number) => n + 1);
       return;
     }
     setWork(seedWorkFor(dataset()));

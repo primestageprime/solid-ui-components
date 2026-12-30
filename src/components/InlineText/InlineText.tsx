@@ -59,7 +59,7 @@ export function InlineText(props: InlineTextProps) {
 
   const mergedStyle = (): JSX.CSSProperties | string | undefined => {
     const color = resolvedColor();
-    if (!color) return local.style;
+    if (!color) return local.style || undefined;
     const base = (
       typeof local.style === "object" ? local.style : {}
     ) as JSX.CSSProperties;

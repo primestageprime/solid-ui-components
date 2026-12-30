@@ -1,10 +1,11 @@
+import { pathSetter, type PathWrite } from "../internal/solid-compat";
 // listDetail — defineListDetail (Depth 1, headless Solid store). Configuration in, behaviour out:
 // the persisted store, view state (selection, search, sort, collapsed groups, edit flag), derived
 // grouped/visible lists, an undo stack with extendable ops, layered Escape, the standard verb rows
 // and handlers, and a dump(). Everything entity-specific arrives as configuration; there are no
 // app nouns here. Named `define*` (not `create*`) on purpose: singularity canon C11 rejects any
 // `create*` factory imported from SUI.
-import { createSignal, createStore, unwrap, type SetStoreFunction } from "solid-js";
+import { createSignal, createStore, snapshot } from "solid-js";
 import { filter, find, map } from "../fn";
 import { focusById, watchFocus } from "./focus";
 import {
@@ -34,7 +35,7 @@ export type UndoEntry = { op: string; id: string; prev?: unknown };
 
 /** A deep copy that detaches from a Solid store proxy (structuredClone, else a JSON round trip for values it cannot clone). */
 const detach = <V>(value: V): V => {
-  const raw = unwrap(value);
+  const raw = snapshot(value);
   try {
     return structuredClone(raw);
   } catch {
@@ -198,9 +199,10 @@ export function defineListDetail<
 
   // The store is typed loosely inside (the collection key and the app's extra fields are
   // generic) and handed out typed as State; the casts below are that one seam.
-  const [inner, setInner] = createStore<Inner>(load() as unknown as Inner);
+  const [inner, setStore] = createStore<Inner>(load() as unknown as Inner);
+  const setInner = pathSetter(setStore);
   const state = inner as unknown as State;
-  const setState = setInner as unknown as SetStoreFunction<State>;
+  const setState = setInner as unknown as PathWrite;
   const list = (): T[] => inner.data[config.collection] as T[];
   const setList = (fn: (l: T[]) => T[]) =>
     setInner("data", config.collection, fn as never);
@@ -226,7 +228,7 @@ export function defineListDetail<
     const after = peopled();
     const emptied = filter((g) => !after.has(g), [...before]);
     if (emptied.length === 0) return;
-    setInner("view", "collapsed", (c) => [
+    setInner("view", "collapsed", (c: G[]) => [
       ...c,
       ...filter((g) => !c.includes(g), emptied),
     ]);
@@ -234,7 +236,7 @@ export function defineListDetail<
 
   const persist = (): void => {
     if (typeof localStorage === "undefined") return;
-    localStorage.setItem(config.storageKey, JSON.stringify(unwrap(inner)));
+    localStorage.setItem(config.storageKey, JSON.stringify(snapshot(inner)));
   };
 
   const actions = {
@@ -258,9 +260,9 @@ export function defineListDetail<
     create(): void {
       const e = config.entity.blank();
       setList((l) => [...l, e]);
-      setInner("view", "pinnedLast", (p) => [...p, e.id]);
+      setInner("view", "pinnedLast", (p: string[]) => [...p, e.id]);
       setInner("view", "search", "");
-      setInner("view", "collapsed", (c) =>
+      setInner("view", "collapsed", (c: G[]) =>
         filter((g) => g !== config.groups.of(e), c),
       );
       actions.record({ op: "create", id: e.id });
@@ -273,7 +275,7 @@ export function defineListDetail<
       if (id === null) return;
       const to = neighbourAfterRemove(ids(), id);
       foldingEmptied(() => patchEntity(id, { deleted: true } as Partial<T>));
-      setInner("view", "pinnedLast", (p) => filter((x) => x !== id, p));
+      setInner("view", "pinnedLast", (p: string[]) => filter((x) => x !== id, p));
       actions.record({ op: "remove", id });
       actions.select(to);
     },
@@ -285,14 +287,14 @@ export function defineListDetail<
     /** Push an undo step; domain actions call it with their own `op`. The entry is deep-copied, so it never aliases the live store. */
     record(entry: UndoEntry): void {
       const copy = detach(entry);
-      setInner("data", "history", (h) => [...h, copy]);
+      setInner("data", "history", (h: UndoEntry[]) => [...h, copy]);
     },
     /** Reverse the last step: create, remove, or an op registered in `config.undoers`. */
     undo(): void {
       const history = inner.data.history;
       const last = history[history.length - 1];
       if (!last) return;
-      setInner("data", "history", (h) => h.slice(0, -1));
+      setInner("data", "history", (h: UndoEntry[]) => h.slice(0, -1));
       if (last.op === "create") {
         setList((l) => filter((e) => e.id !== last.id, l));
         if (inner.view.selectedId === last.id)
@@ -380,7 +382,7 @@ export function defineListDetail<
       actions.setSort(nextInCycle(spec.sortOrder, inner.view.sort));
     },
     toggleGroup(id: G): void {
-      setInner("view", "collapsed", (c) => toggled(c as G[], id));
+      setInner("view", "collapsed", (c: unknown) => toggled(c as G[], id));
       actions.commit();
     },
     /** The `collapse` verb: fold or unfold the group of the selected entity (the first group when nothing is selected). */
@@ -439,7 +441,7 @@ export function defineListDetail<
     /** The kit's observable state: data, view and chrome. An app's dump() spreads this and adds its own chrome. */
     dumpObject(): Record<string, unknown> {
       return {
-        ...unwrap(inner),
+        ...snapshot(inner),
         chrome: {
           editing: editing(),
           searchFocused: searchFocused(),

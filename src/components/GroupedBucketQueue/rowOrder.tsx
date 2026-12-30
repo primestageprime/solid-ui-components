@@ -28,8 +28,9 @@ export const RowsInOrder = (props: {
 }): JSX.Element => {
   const rows = children(() => props.children);
   if (isServer) return rows();
-  createRenderEffect(() =>
-    placeInOrder(props.parent(), rows.toArray() as Element[]),
+  createRenderEffect(
+    () => [props.parent(), rows.toArray() as Element[]] as const,
+    ([parent, elements]) => placeInOrder(parent, elements),
   );
   return undefined;
 };

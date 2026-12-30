@@ -147,7 +147,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 <CurrencyInputByScale
                   name={labelId}
                   min={floor(field())}
-                  readonly={props.readOnly}
+                  readOnly={props.readOnly}
                   value={() => {
                     const cents = figure();
                     return cents === undefined ? undefined : cents / 100;
@@ -170,14 +170,14 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                     <CurrencyInputByScale
                       name={`${labelId}-min`}
                       label="Min"
-                      readonly={props.readOnly}
+                      readOnly={props.readOnly}
                       value={() => dollars(ends()[0])}
                       onChange={(typed) => props.onEdit([cents(typed), ends()[1]])}
                     />
                     <CurrencyInputByScale
                       name={`${labelId}-max`}
                       label="Max"
-                      readonly={props.readOnly}
+                      readOnly={props.readOnly}
                       value={() => dollars(ends()[1])}
                       onChange={(typed) => props.onEdit([ends()[0], cents(typed)])}
                     />
@@ -190,7 +190,7 @@ export const FormFieldRow: Component<FormFieldRowProps> = (props) => {
                 <ThemedNumberInput
                   name={labelId}
                   min={floor(field())}
-                  readonly={props.readOnly}
+                  readOnly={props.readOnly}
                   formatOptions={field().kind === "percent" ? PERCENT : undefined}
                   value={figure}
                   onChange={props.onEdit}

@@ -1,3 +1,4 @@
+import type { BoxDataProps } from "../Layout/Box";
 // ============================================
 // PaperSheet — Primitive (Depth 1)
 // Tags: shows:panel, does:layout, data:scalar, role:container
@@ -47,9 +48,9 @@ export const PaperSheet: Component<PaperProps> = (props) => {
     </Sheet>
   );
 };
-export const PaperBar: Component<PaperProps> = createBox({
+export const PaperBar: Component<BoxDataProps> = createBox({
   class: "sui-paper-sheet__bar",
 });
-export const PaperWhole: Component<PaperProps> = createBox({
+export const PaperWhole: Component<BoxDataProps> = createBox({
   class: "sui-paper-sheet__whole",
 });

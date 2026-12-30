@@ -1,4 +1,4 @@
-import { type Component, createSignal, onCleanup, createStore, produce } from "solid-js";
+import { type Component, createSignal, onCleanup, createStore } from "solid-js";
 import { onMount } from "../../src/internal/solid-compat";
 import {
   ExtractionBoard,
@@ -78,7 +78,7 @@ const ExtractionBoardShowcase: Component = () => {
   const [tables, setTables] = createStore<BoardTable[]>(seedTables());
   // An empty (0-row) table starts already resolved as SKIPPED (Done column).
   setTables(
-    produce((ts) => {
+    ((ts) => {
       for (const t of ts) if (t.totalRows === 0) t.status = "skipped";
     }),
   );
@@ -89,7 +89,7 @@ const ExtractionBoardShowcase: Component = () => {
   // the next Todo to Doing. A Doing table fills over ~2 ticks, then flips Done.
   const tick = () => {
     setTables(
-      produce((ts) => {
+      ((ts) => {
         const doing = ts.find((t) => t.status === "doing");
         if (doing) {
           // The board itself measures + eases the in-flight fill. The sim only

@@ -16,39 +16,54 @@ import {
   createEffect,
   createRoot,
   createTrackedEffect,
+  flush,
   getOwner,
   omit,
   onSettled,
   runWithOwner,
   untrack,
 } from "solid-js";
+import { storePath } from "@solidjs/signals";
 
 type AnyProps = Record<PropertyKey, any>;
 
-type OverrideDefined<T, U> = {
-  [K in keyof T | keyof U]: K extends keyof U
-    ? K extends keyof T
-      ? undefined extends U[K]
-        ? Exclude<U[K], undefined> | T[K]
-        : U[K]
-      : U[K]
-    : K extends keyof T
-      ? T[K]
-      : never;
-};
-
-export type MergeProps<S extends readonly unknown[], R = {}> = S extends readonly [
-  infer H,
-  ...infer Tail,
+// Solid 1's own types for these two, so call sites type as they did.
+type DistributeOverride<T, F> = T extends undefined ? F : T;
+type Override<T, U> = T extends any
+  ? U extends any
+    ? { [K in keyof T]: K extends keyof U ? DistributeOverride<U[K], T[K]> : T[K] } & {
+        [K in keyof U]: K extends keyof T ? DistributeOverride<U[K], T[K]> : U[K];
+      }
+    : T & U
+  : T & U;
+type OverrideSpread<T, U> = T extends any
+  ? {
+      [K in keyof ({ [K in keyof T]: any } & { [K in keyof U]?: any } & {
+          [K in U extends any ? keyof U : keyof U]?: any;
+        })]: K extends keyof T
+        ? Exclude<U extends any ? U[K & keyof U] : never, undefined> | T[K]
+        : U extends any
+          ? U[K & keyof U]
+          : never;
+    }
+  : T & U;
+type Simplify<T> = T extends any ? { [K in keyof T]: T[K] } : T;
+type MergeAll<T extends unknown[], Curr = {}> = T extends [
+  infer Next | (() => infer Next),
+  ...infer Rest,
 ]
-  ? MergeProps<
-      Tail,
-      OverrideDefined<R, H extends (...args: never[]) => infer V ? V : H>
-    >
-  : R;
+  ? MergeAll<Rest, Override<Curr, Next>>
+  : T extends [...infer Rest, infer Next | (() => infer Next)]
+    ? Override<MergeAll<Rest, Curr>, Next>
+    : T extends []
+      ? Curr
+      : T extends (infer I | (() => infer I))[]
+        ? OverrideSpread<Curr, I>
+        : Curr;
+export type MergeProps<T extends unknown[]> = Simplify<MergeAll<T>>;
 
 /** Later sources win, except where their value is `undefined`. Reactive. */
-export function mergeProps<S extends readonly unknown[]>(
+export function mergeProps<S extends unknown[]>(
   ...sources: S
 ): MergeProps<S> {
   const resolve = (source: unknown): AnyProps | undefined =>
@@ -94,17 +109,18 @@ function pick<T extends object>(props: T, keys: readonly (keyof T)[]): T {
   }) as T;
 }
 
-export type SplitProps<
-  T,
-  K extends (readonly (keyof T)[])[],
-> = [
-  ...{ [P in keyof K]: K[P] extends readonly (keyof T)[] ? Pick<T, K[P][number]> : never },
-  Omit<T, K[number][number]>,
+export type SplitProps<T, K extends (readonly (keyof T)[])[]> = [
+  ...{
+    [P in keyof K]: P extends `${number}`
+      ? Pick<T, Extract<K[P], readonly (keyof T)[]>[number]>
+      : never;
+  },
+  { [P in keyof T as Exclude<P, K[number][number]>]: T[P] },
 ];
 
 /** `[picked, ...more, rest]`, every part live. */
 export function splitProps<
-  T extends object,
+  T extends Record<any, any>,
   K extends [readonly (keyof T)[], ...(readonly (keyof T)[])[]],
 >(props: T, ...keys: K): SplitProps<T, K> {
   const rest = omit(props as AnyProps, ...(keys.flat() as PropertyKey[]));
@@ -174,16 +190,15 @@ export function trackedEffect<T>(fn: (previous: T) => T, initial?: T): void {
   });
 }
 
+type AttrValue<T> = T extends boolean ? "true" | "false" : T;
+
 /**
  * The 1.x value of an `aria-*` or `data-*` attribute. Solid 2 writes `true` as
  * an empty attribute and drops `false`, so `aria-pressed={false}` would vanish
  * and `[data-on="true"]` would stop matching.
  */
-export function attrValue<T>(value: T): Exclude<T, boolean> | "true" | "false" {
-  return (typeof value === "boolean" ? String(value) : value) as
-    | Exclude<T, boolean>
-    | "true"
-    | "false";
+export function attrValue<T>(value: T): AttrValue<T> {
+  return (typeof value === "boolean" ? String(value) : value) as AttrValue<T>;
 }
 
 /** A `class` prop (string, array or toggle object) as one class string. */
@@ -198,4 +213,27 @@ export function classText(value: unknown): string {
       .join(" ");
   }
   return "";
+}
+
+/** A 1.x store write: `set("data", "rows", predicate, patch)`. */
+export type PathWrite = (...path: any[]) => void;
+
+/**
+ * The 1.x path form of a store setter, applied at once: a read on the next line
+ * sees the write, as it did on 1.x.
+ */
+export function pathSetter(set: (write: any) => void): PathWrite {
+  return (...path) => {
+    set(path.length === 1 ? path[0] : (storePath as (...p: any[]) => unknown)(...path));
+    settle();
+  };
+}
+
+/** Apply pending writes now, where Solid allows it (not inside an effect). */
+export function settle(): void {
+  try {
+    flush();
+  } catch {
+    // Inside an effect: the running flush applies them.
+  }
 }

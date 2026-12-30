@@ -75,7 +75,7 @@ export const DatePicker: Component<DatePickerProps> = (props) => {
       <input
         {...noAutofillAttrs({
           autofill: local.autofill,
-          autocomplete: others.autocomplete,
+          autocomplete: others.autocomplete || undefined,
         })}
         type="date"
         class="sui-date-picker__native"

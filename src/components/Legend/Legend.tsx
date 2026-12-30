@@ -119,7 +119,7 @@ export const Legend: Component<LegendProps> = (rawProps) => {
     );
 
   const wrapperStyle = (): JSX.CSSProperties | string | undefined => {
-    if (local.swatchSize === undefined) return local.style;
+    if (local.swatchSize === undefined) return local.style || undefined;
     const sizeVar: JSX.CSSProperties = {
       "--sui-legend-swatch-size": toSizeValue(local.swatchSize),
     };

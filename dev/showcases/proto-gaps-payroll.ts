@@ -1,3 +1,4 @@
+import { pathSetter } from "../../src/internal/solid-compat";
 // The review page's sample payroll, as ONE store (Adlai, 2026-12-19: drag
 // every payroll example and see the Pay Levels chart follow). Section 2's
 // chart and the three row columns of section 4 all read and write it, so a
@@ -235,9 +236,10 @@ export const transfersOf = (
 
 /** The page's one payroll: the roles, the change's date, and what moves them. */
 export const createSamplePayroll = () => {
-  const [roles, setRoles] = createStore<{ -readonly [K in keyof SampleRole]: SampleRole[K] }[]>(
+  const [roles, setRolesStore] = createStore<{ -readonly [K in keyof SampleRole]: SampleRole[K] }[]>(
     ROLES.map((r) => ({ ...r })),
   );
+  const setRoles = pathSetter(setRolesStore);
   const [change, setChange] = createSignal(Date.UTC(2027, 0, 27));
   const index = (id: string): number => roles.findIndex((r) => r.id === id);
   const levels = createMemo(() => levelsOf(roles, change()));

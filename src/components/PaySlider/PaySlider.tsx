@@ -126,7 +126,7 @@ export const PaySlider: Component<PaySliderProps> = (raw) => {
     "label",
     "format",
     "step",
-    "readonly",
+    "readOnly",
     "bar",
     "disabled",
     "edgeLabels",

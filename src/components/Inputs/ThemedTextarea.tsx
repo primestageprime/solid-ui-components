@@ -48,7 +48,7 @@ export const ThemedTextarea: Component<ThemedTextareaProps> = (props) => {
       <textarea
         {...noAutofillAttrs({
           autofill: local.autofill,
-          autocomplete: others.autocomplete,
+          autocomplete: others.autocomplete || undefined,
         })}
         id={textareaId()}
         class={classes()}

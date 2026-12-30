@@ -8,7 +8,7 @@
 // states, per-state color, and radio-group keyboard semantics.
 // ============================================
 import { effectOn, attrValue, splitProps, mergeProps, classText } from "../../internal/solid-compat";
-import { type Component, For, Show, createComputed, on } from "solid-js";
+import { type Component, For, Show, createRenderEffect } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { ColorVariant } from "../../types";
 import { pipe, filter, pluck } from "../../fn";
@@ -188,7 +188,13 @@ export const SegmentedControl: Component<SegmentedControlProps> = (props) => {
   // read first (a computed runs before the page changes, an effect after).
   let focused = false;
   const value = () => local.value;
-  createComputed(on(value, () => (focused = hasFocus()), { defer: true }));
+  createRenderEffect(
+    value,
+    () => {
+      focused = hasFocus();
+    },
+    { defer: true },
+  );
   effectOn(value, () => focused && focusTabStop(), { defer: true });
 
   const move = (dir: 1 | -1 | "home" | "end") => {

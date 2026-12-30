@@ -48,8 +48,8 @@ export const ThemedInput: Component<ThemedInputProps> = (props) => {
       <input
         {...noAutofillTextAttrs({
           autofill: local.autofill,
-          autocomplete: others.autocomplete,
-          type: others.type,
+          autocomplete: others.autocomplete || undefined,
+          type: others.type || undefined,
         })}
         id={inputId()}
         class={classes()}

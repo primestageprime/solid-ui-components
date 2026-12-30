@@ -1,3 +1,4 @@
+import { trackedEffect } from "../solid-compat";
 // lastReviewedAt: 2026-09-03
 // lastReviewedBy: adlai.arnold
 // ============================================
@@ -80,8 +81,9 @@ export const createApproachTween = <T>(
 ): Accessor<T | null> => {
   const clock = options.clock ?? realClock;
   const documentHidden = createDocumentHidden();
+  // Through a function: Solid 2 reads a bare function argument as a derivation.
   const [rendered, setRendered] = createSignal<T | null>(
-    untrack(options.target),
+    (() => untrack(options.target)) as never,
   );
 
   let handle: number | null = null;
@@ -118,7 +120,7 @@ export const createApproachTween = <T>(
     handle = clock.raf(frame);
   };
 
-  createEffect(() => {
+  trackedEffect(() => {
     const target = options.target();
     const transition = options.transitionMs();
     const reduced = options.reducedMotion();

@@ -334,7 +334,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				fill
 				nameWrap
 				nameLines={view.nameLines}
-				readonly={!editable()}
+				readOnly={!editable()}
 				nameAction={{
 					label: `Rename ${r().name}`,
 					act: () => setRenaming(r().id),
@@ -428,7 +428,7 @@ export const PayrollStripScreen: Component<{ start: readonly StartCard[] }> = (
 				fill
 				nameWrap
 				nameLines={view.nameLines}
-				readonly
+				readOnly
 				nameAction={{
 					label: `Rename ${c().name}`,
 					act: () => setRenaming(c().id),

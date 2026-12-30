@@ -132,7 +132,7 @@ describe("CellRenderers — value + empty rendering", () => {
 
   it("LongTextCell truncates with an inline more… affordance", () => {
     const { container } = render(() => (
-      <LongTextCell value={"x".repeat(80)} maxlength={50} />
+      <LongTextCell value={"x".repeat(80)} maxLength={50} />
     ));
     expect(container.querySelector(".sui-value-longtext")).toBeTruthy();
     expect(

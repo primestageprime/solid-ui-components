@@ -50,7 +50,7 @@ export const SearchField: Component<SearchFieldProps> = (props) => {
       <input
         {...noAutofillAttrs({
           autofill: local.autofill,
-          autocomplete: others.autocomplete,
+          autocomplete: others.autocomplete || undefined,
         })}
         ref={input}
         type="search"

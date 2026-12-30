@@ -31,16 +31,7 @@
 // Data-only: every prop is call-site data, so there is no factory.
 // ============================================
 import { trackedEffect, effectOn } from "../../internal/solid-compat";
-import {
-  type Component,
-  Match,
-  Show,
-  Switch,
-  createComputed,
-  createMemo,
-  createSignal,
-  on,
-} from "solid-js";
+import { type Component, Match, Show, Switch, createMemo, createSignal, createRenderEffect } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { every, filter, find, flatMap, map } from "../../fn";
 import { EachById } from "../../internal/liveById";
@@ -223,14 +214,14 @@ export const ChoiceStacks = <SortId extends string = string>(
     readonly spots: ReturnType<typeof spotsOf>;
     readonly focused: Element | null;
   } | null = null;
-  createComputed(
-    on(order, (now, last) => {
-      before =
-        last !== undefined && isReordered(last, now)
-          ? { spots: spotsOf(cards()), focused: document.activeElement }
-          : null;
-    }),
-  );
+  let last: readonly string[] | undefined;
+  createRenderEffect(order, (now) => {
+    before =
+      last !== undefined && isReordered(last, now)
+        ? { spots: spotsOf(cards()), focused: document.activeElement }
+        : null;
+    last = now;
+  });
   effectOn(order,
       () => {
         if (before === null) return;

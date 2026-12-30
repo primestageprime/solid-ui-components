@@ -24,7 +24,7 @@
 // Data-only: every prop is call-site data, so there is no factory and no
 // curried variant (the TooltipIconButton rule).
 // ============================================
-import { type Component, createRenderEffect, onCleanup } from "solid-js";
+import { type Component, createRenderEffect } from "solid-js";
 import { map } from "../../fn";
 import { registerHotkey } from "../../hooks/hotkeys/hotkeyRegistry";
 import { type Shortcut, ShortcutHelp } from "../ShortcutHelp";
@@ -64,7 +64,7 @@ const foreignDialogOpen = (): boolean =>
  * Claims are made again when `shortcuts()` changes. For a Solid page.
  */
 export function usePageShortcuts(shortcuts: () => readonly PageShortcut[]): void {
-  createRenderEffect(() => {
+  createRenderEffect(shortcuts, (claimed) => {
     const offs = map(
       (s: PageShortcut) =>
         registerHotkey({
@@ -74,11 +74,11 @@ export function usePageShortcuts(shortcuts: () => readonly PageShortcut[]): void
           enabled: () => !foreignDialogOpen(),
           run: () => s.run(),
         }),
-      shortcuts(),
+      claimed,
     );
-    onCleanup(() => {
+    return () => {
       for (const off of offs) off();
-    });
+    };
   });
 }
 

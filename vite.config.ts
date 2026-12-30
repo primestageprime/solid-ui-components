@@ -117,6 +117,7 @@ const KOBALTE_EXTERNAL_PATTERN = /^@kobalte\/core(\/.+)?$/;
 const BASE_EXTERNALS: string[] = [
   "solid-js",
   "@solidjs/web",
+  "@solidjs/signals",
   "katex",
   "d3-dag",
 ];

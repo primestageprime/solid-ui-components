@@ -49,20 +49,24 @@ export interface UseHotkeyOptions {
 /** Claim keys for as long as the calling component lives. */
 export function useHotkey(opts: UseHotkeyOptions): void {
 	const layer = opts.layer ?? useHotkeyLayer();
-	createRenderEffect(() => {
-		const keys = read(opts.keys) ?? [];
-		if (keys.length === 0) return;
-		const rank = read(opts.rank) ?? (layer > 0 ? "modal" : "page");
-		const off = registerHotkey({
-			keys: [...keys],
-			rank,
-			layer,
-			run: (event) => opts.run(event),
-			enabled: opts.enabled,
-			element: opts.element,
-			inFields: opts.inFields,
-			repeats: opts.repeats,
-		});
-		onCleanup(off);
-	});
+	createRenderEffect(
+		() => {
+			const keys = read(opts.keys) ?? [];
+			const rank = read(opts.rank) ?? (layer > 0 ? "modal" : "page");
+			return { keys, rank };
+		},
+		({ keys, rank }) => {
+			if (keys.length === 0) return;
+			return registerHotkey({
+				keys: [...keys],
+				rank,
+				layer,
+				run: (event) => opts.run(event),
+				enabled: opts.enabled,
+				element: opts.element,
+				inFields: opts.inFields,
+				repeats: opts.repeats,
+			});
+		},
+	);
 }

@@ -200,7 +200,7 @@ export const BigNumberInput: Component<BigNumberInputProps> = (props) => {
       <input
         {...noAutofillAttrs({
           autofill: local.autofill,
-          autocomplete: others.autocomplete,
+          autocomplete: others.autocomplete || undefined,
         })}
         ref={inputEl}
         type="text"
