@@ -36,6 +36,13 @@
       "import": "./dist/gestures.js",
       "default": "./dist/gestures.js"
     },
+    "./phrase": {
+      "source": "./src/phrase.ts",
+      "types": "./dist/phrase.d.ts",
+      "browser": "./dist/phrase.js",
+      "import": "./dist/phrase.js",
+      "default": "./dist/phrase.js"
+    },
     "./testing/jsdom-nan-shim": {
       "source": "./src/testing/jsdomNaNDeclarationShim.ts",
       "types": "./src/testing/jsdomNaNDeclarationShim.ts",
