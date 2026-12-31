@@ -1,6 +1,6 @@
 // A face in, the head's turn, tilt and nod out, and from them named head moves. Pure,
 // so recorded frames replay with no camera. Left, right, up and down are the user's own.
-import { every, filter, find, map } from "../fn";
+import { every, filter, find, map, sortBy } from "../fn";
 import type { Landmark } from "./types";
 
 export const HEAD_MOVES = [
@@ -120,10 +120,8 @@ const moveOn = (axis: Axis, degreesAway: number): HeadMove => MOVES[axis][degree
 /** The move furthest past its start, or null when none is. */
 function strongest(from: HeadPose, config: HeadConfig): HeadMove | null {
   const past = filter((axis) => Math.abs(from[axis]) >= config[axis], AXES);
-  if (!past.length) return null;
-  const ratio = (axis: Axis) => Math.abs(from[axis]) / config[axis];
-  const top = past.reduce((a, b) => (ratio(b) > ratio(a) ? b : a));
-  return moveOn(top, from[top]);
+  const [top] = sortBy((axis) => -Math.abs(from[axis]) / config[axis], past);
+  return top ? moveOn(top, from[top]) : null;
 }
 
 /** Whether a move under way has not yet come back to half of its start. */

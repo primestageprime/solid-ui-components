@@ -229,7 +229,11 @@ describe("createGestureMode with the head", () => {
     let reads = 0;
     const counted = async () => {
       const model = await loadFaceDetector();
-      return { ...model, detect: () => ((reads += 1), model.detect()) };
+      const detect = () => {
+        reads += 1;
+        return model.detect();
+      };
+      return { ...model, detect };
     };
     const mode = createGestureMode({ ...camera, head: true, loadFaceDetector: counted });
     const down = vi.fn(detect);
