@@ -1,0 +1,1 @@
+- **`YieldingBox`**: an item of a row that keeps its width while there is room and gives way, down to 96px, when there is none. For the name in a page bar.

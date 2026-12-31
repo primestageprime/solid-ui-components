@@ -345,6 +345,14 @@ export const TallStripScaleTrackStack: Component<StackDataProps> = createStack({
  *  also lets a button keep its own width. */
 export const PlainBox: Component<BoxDataProps> = createBox({});
 
+/** YieldingBox — an item of a row that is as wide as its content while the row
+ *  has room, and gives way when it has none, down to 96px. The content must cut
+ *  itself short, as a title with an ellipsis does. For the name in a page's bar,
+ *  beside controls that keep their width. */
+export const YieldingBox: Component<BoxDataProps> = createBox({
+  style: { flex: "0 1 auto", "min-width": "96px" },
+});
+
 // ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover
 // reveals (MutationDial `countAction`): the same box, visible or
 // `visibility: hidden`, so revealing it moves nothing, and a hidden one is
