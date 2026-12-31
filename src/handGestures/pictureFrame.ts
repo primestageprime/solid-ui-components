@@ -1,3 +1,4 @@
+import { map } from "../fn";
 import type { Landmark, SeenHand } from "./types";
 
 const WRIST = 0;
@@ -30,7 +31,7 @@ type Vector = [number, number];
  */
 export function pictureFrame(hands: readonly SeenHand[], aspect: number, going = false): boolean {
   if (hands.length !== 2) return false;
-  const [a, b] = hands.map((h) => h.landmarks);
+  const [a, b] = map((h) => h.landmarks, hands);
   const between = (p: Landmark, q: Landmark): Vector => [(q.x - p.x) * aspect, q.y - p.y];
   const distance = (p: Landmark, q: Landmark) => Math.hypot(...between(p, q));
   const angle = (u: Vector, v: Vector) => {
@@ -59,7 +60,7 @@ export function pictureFrame(hands: readonly SeenHand[], aspect: number, going =
 
 /** How far apart the two corners are, in hand sizes, so leaning toward the camera changes nothing. */
 export function frameSpan(hands: readonly SeenHand[], aspect: number): number {
-  const [a, b] = hands.map((h) => h.landmarks);
+  const [a, b] = map((h) => h.landmarks, hands);
   const distance = (p: Landmark, q: Landmark) => Math.hypot((p.x - q.x) * aspect, p.y - q.y);
   const size = (distance(a[WRIST], a[MIDDLE_BASE]) + distance(b[WRIST], b[MIDDLE_BASE])) / 2;
   return distance(a[INDEX_BASE], b[INDEX_BASE]) / size;

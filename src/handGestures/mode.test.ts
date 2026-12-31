@@ -1,0 +1,151 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { HandDetector } from "./camera";
+import { hand, type Shape } from "./hands.test.fixtures";
+import { createGestureMode } from "./mode";
+import type { SeenHand } from "./types";
+
+/** A camera whose frames a test draws by hand: one call of `show` is one frame. */
+function fake() {
+  const track = { stop: vi.fn() };
+  Object.defineProperty(navigator, "mediaDevices", {
+    value: { getUserMedia: async () => ({ getTracks: () => [track] }) },
+    configurable: true,
+  });
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+  const video = document.createElement("video");
+  let time = 0;
+  Object.defineProperties(video, {
+    videoWidth: { get: () => 640 },
+    videoHeight: { get: () => 480 },
+    currentTime: { get: () => time },
+  });
+  let now = 1000;
+  vi.spyOn(performance, "now").mockImplementation(() => now);
+  let next: FrameRequestCallback | null = null;
+  vi.stubGlobal("requestAnimationFrame", (f: FrameRequestCallback) => {
+    next = f;
+    return 1;
+  });
+  vi.stubGlobal("cancelAnimationFrame", () => {});
+  let hands: SeenHand[] = [];
+  const detector: HandDetector = {
+    detect: () => hands[0]?.landmarks ?? null,
+    hands: () => hands,
+    close: vi.fn(),
+  };
+  /** Holds up `seen` for `ms`, a frame every 33 ms. */
+  const show = (seen: SeenHand[], ms: number) => {
+    hands = seen;
+    for (let spent = 0; spent < ms; spent += 33) {
+      now += 33;
+      time += 1;
+      const tick = next;
+      next = null;
+      tick?.(now);
+    }
+  };
+  return { video, track, show, loadDetector: async () => detector };
+}
+
+/** An upright right hand on the user's right. */
+const right = (shape: Shape): SeenHand => ({
+  side: "right",
+  landmarks: hand(shape, { x: 0.75, y: 0.5 }).map(({ x, y }) => ({ x: 1 - x, y })),
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("createGestureMode", () => {
+  it("is closed until opened, and releases the camera on close", async () => {
+    const camera = fake();
+    const mode = createGestureMode(camera);
+    expect(mode.status).toBe("off");
+    await mode.open();
+    expect(mode.isOpen).toBe(true);
+    mode.close();
+    expect(mode.isOpen).toBe(false);
+    expect(camera.track.stop).toHaveBeenCalled();
+  });
+
+  it("runs the bound action once while the gesture is held, until unbound", async () => {
+    const camera = fake();
+    const mode = createGestureMode(camera);
+    const stop = vi.fn();
+    const off = mode.bind({ "right fist": stop });
+    await mode.open();
+    camera.show([right("fist")], 800);
+    expect(stop).toHaveBeenCalledTimes(1);
+    off();
+    camera.show([], 2000);
+    camera.show([right("fist")], 800);
+    expect(stop).toHaveBeenCalledTimes(1);
+    mode.close();
+  });
+
+  it("lets the newest binding of a gesture win", async () => {
+    const camera = fake();
+    const mode = createGestureMode(camera);
+    const [older, newer] = [vi.fn(), vi.fn()];
+    mode.bind({ "right fist": older });
+    mode.bind({ "right fist": newer });
+    await mode.open();
+    camera.show([right("fist")], 800);
+    expect([older.mock.calls.length, newer.mock.calls.length]).toEqual([0, 1]);
+    mode.close();
+  });
+
+  it("tells watchers each frame, and clears them on close", async () => {
+    const camera = fake();
+    const mode = createGestureMode(camera);
+    const seen = vi.fn();
+    mode.watch(seen);
+    await mode.open();
+    camera.show([right("fist")], 800);
+    expect(seen.mock.lastCall?.[0].lit).toEqual(["right fist"]);
+    expect(seen.mock.lastCall?.[0].joints).toHaveLength(21);
+    mode.close();
+    expect(seen.mock.lastCall?.[0]).toEqual({ lit: [], span: null, joints: [], events: [] });
+  });
+
+  it("forgets a waiting gesture on close", async () => {
+    const camera = fake();
+    const mode = createGestureMode(camera);
+    const palm = vi.fn();
+    mode.bind({ "right palm": palm, "picture frame": () => {} });
+    await mode.open();
+    camera.show([right("open")], 500);
+    mode.close();
+    await mode.open();
+    camera.show([], 3000);
+    expect(palm).not.toHaveBeenCalled();
+    mode.close();
+  });
+
+  it("ignores hands outside the zone", async () => {
+    const camera = fake();
+    const mode = createGestureMode({ ...camera, zone: { x: 0, y: 0, width: 0.5, height: 1 } });
+    const stop = vi.fn();
+    mode.bind({ "right fist": stop });
+    await mode.open();
+    camera.show([right("fist")], 800);
+    expect(stop).not.toHaveBeenCalled();
+    mode.close();
+  });
+
+  it("runs no action once a watcher has closed the mode on that frame", async () => {
+    const camera = fake();
+    const mode = createGestureMode(camera);
+    const stop = vi.fn();
+    mode.bind({ "right fist": stop });
+    mode.watch(({ events }) => {
+      if (events.length) mode.close();
+    });
+    await mode.open();
+    camera.show([right("fist")], 800);
+    expect(mode.isOpen).toBe(false);
+    expect(stop).not.toHaveBeenCalled();
+  });
+});

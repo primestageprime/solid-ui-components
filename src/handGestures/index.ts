@@ -4,7 +4,19 @@ export { INITIAL_STATE, recognize } from "./recognize";
 export type { RecognizerState } from "./recognize";
 export { fistHeldUp, palmHeldUp } from "./palm";
 export { pictureFrame } from "./pictureFrame";
-export { INITIAL_TWO_HANDS, recognizeTwoHands, replayTwoHands } from "./twoHands";
+export { INITIAL_TWO_HANDS, MERGE_MS, recognizeTwoHands, replayTwoHands } from "./twoHands";
+export { dispatchGestures, GESTURE_NAMES, inZone, mayBecome, NOTHING_PENDING } from "./bindings";
+export type { GestureBindingMap, Pending, Zone } from "./bindings";
+export { createGestureMode } from "./mode";
+export type { GestureFrame, GestureMode, GestureModeOptions } from "./mode";
+export {
+  GestureModeButton,
+  GestureModePanel,
+  GestureStage,
+  useGestureBindings,
+  useGestureMode,
+} from "./GestureMode";
+export type { SolidGestureMode, UseGestureModeOptions } from "./GestureMode";
 export type { HandShape, TwoHandEvent, TwoHandGesture, TwoHandState } from "./twoHands";
 export { classifyPose } from "./pose";
 export { formatReplay, replay } from "./replay";

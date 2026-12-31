@@ -1,5 +1,51 @@
 # Hand gestures from a webcam
 
+## Gesture mode: open, bind, close
+
+```tsx
+import {
+  GestureModeButton,
+  GestureModePanel,
+  useGestureMode,
+} from "@primestageprime/solid-ui-components/gestures";
+
+function App() {
+  const gestures = useGestureMode({
+    hotkey: "h", // Escape closes
+    bindings: {
+      "right hand swipe left": next,
+      "right hand swipe right": back,
+      "right fist": stop,
+    },
+  });
+  return (
+    <>
+      <GestureModeButton gestures={gestures} /> {/* the icon */}
+      <GestureModePanel gestures={gestures} /> {/* the camera, while open */}
+    </>
+  );
+}
+```
+
+`useGestureBindings(gestures, table)` binds more for as long as a component lives;
+the newest binding of a gesture wins. `gestures.watch(frame => ...)` hears every
+camera frame (`lit`, `span` for zooming, `joints`, `events`). Without Solid,
+`createGestureMode()` gives the same `open`, `close`, `toggle`, `bind`, `watch`.
+
+The names: `left palm`, `right fist`, `left palm + right fist` (any pair),
+`left hand swipe up` (either hand, four ways) and `picture frame`.
+`GESTURE_NAMES` lists them.
+
+**When an action runs.** A swipe, a chord or a picture frame often starts as a
+single hand. An action cannot be taken back, so a gesture waits `MERGE_MS`
+(1.5 s) if you also bound something it could turn into; if it does, only the
+later action runs. Otherwise it runs at once.
+
+`zone: { x, y, width, height }` limits recognition to part of the mirrored
+picture, as fractions of it. By default the whole picture counts.
+
+## One hand: events and your own vocabulary
+
 ```ts
 import { createHandGestures } from "@primestageprime/solid-ui-components/gestures";
 

@@ -1,17 +1,3 @@
-/* The camera stage is the demo's own: SUI has no camera frame. */
-.gesture-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--sui-border);
-}
-.gesture-stage video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: scaleX(-1);
-}
 .gesture-page { max-width: 1800px; margin: 0 auto; padding: 12px; }
 /* Cards, camera, log. */
 .gesture-columns {
@@ -36,9 +22,7 @@
 .hand-pose { height: 72px; max-width: 100%; flex: none; }
 .swipe-arrow { fill: none; stroke: var(--sui-text-primary); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .hand-outline { fill: var(--sui-text-primary); opacity: 0.8; }
-.gesture-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .gesture-quadrant { fill: none; stroke: var(--sui-border); stroke-width: 2; }
-.gesture-joint { fill: var(--sui-text-primary); }
 .flashcard.wide { grid-column: 1 / -1; }
 .flashcard-row > :first-child { color: var(--sui-text-primary); }
 /* The camera, with the die filling what is left down to the bottom of the screen. */
@@ -70,3 +54,4 @@
 }
 .die-pip { width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--sui-text-primary); }
 .die-note { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; }
+.gesture-joint { fill: var(--sui-text-primary); }

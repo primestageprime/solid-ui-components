@@ -1,5 +1,6 @@
 // Two hands in, one named gesture out: palms and fists, chords of the two, the picture
 // frame, and swipes per hand. Pure, so recorded frames replay with no camera.
+import { every, filter, map, some, sum } from "../fn";
 import { fistHeldUp, palmHeldUp } from "./palm";
 import { frameSpan, pictureFrame } from "./pictureFrame";
 import { INITIAL_STATE, type RecognizerState, recognize } from "./recognize";
@@ -31,7 +32,7 @@ export interface TwoHandEvent {
 const HOLD_MS = 200;
 const LOST_MS = 300;
 /** A chord or swipe this soon after its own hand's gesture takes that gesture's place (ms). */
-const MERGE_MS = 1500;
+export const MERGE_MS = 1500;
 /** How long a swipe stays lit, and how long after it the same palm stays quiet (ms). */
 const SWIPE_LIT_MS = 1000;
 const SWIPE_QUIET_MS = 600;
@@ -107,8 +108,8 @@ const isHeld = (hold: Hold, t: number): boolean =>
 function middle({ landmarks }: SeenHand): { x: number; y: number } {
   const n = landmarks.length;
   return {
-    x: landmarks.reduce((sum, p) => sum + p.x, 0) / n,
-    y: landmarks.reduce((sum, p) => sum + p.y, 0) / n,
+    x: sum(map((p) => p.x, landmarks)) / n,
+    y: sum(map((p) => p.y, landmarks)) / n,
   };
 }
 
@@ -194,7 +195,7 @@ export function recognizeTwoHands(
   };
   const shapes = { left: held("left"), right: held("right") };
 
-  let swipes = state.swipes.filter((s) => s.until > t);
+  let swipes = filter((s) => s.until > t, state.swipes);
   for (const { side, direction } of swiped) {
     swipes = [...swipes, { gesture: `${side} hand swipe ${direction}`, until: t + SWIPE_LIT_MS }];
     tracks[side] = { ...tracks[side], spent: "palm", quietUntil: t + SWIPE_QUIET_MS };
@@ -217,7 +218,7 @@ export function recognizeTwoHands(
     spend();
   } else if (left && right) {
     const gesture: TwoHandGesture = `left ${left} + right ${right}`;
-    const fresh = SIDES.every((side) => t > tracks[side].quietUntil);
+    const fresh = every((side) => t > tracks[side].quietUntil, SIDES);
     // Both hands may be spent by this very chord; a swipe's palm must come down first.
     const going = state.lit.includes(gesture);
     if (fresh && (going || tracks.left.spent !== left || tracks.right.spent !== right)) {
@@ -231,16 +232,17 @@ export function recognizeTwoHands(
     }
   }
 
-  let recent = state.recent.filter((r) => t - r.t <= MERGE_MS);
+  let recent = filter((r) => t - r.t <= MERGE_MS, state.recent);
   let nextId = state.nextId;
   const events: TwoHandEvent[] = [];
   const emit = (gesture: TwoHandGesture, sides: readonly HandSide[], single: boolean, swipe: boolean) => {
-    const start = recent.filter(
-      (r) => (single && !swipe ? false : swipe || r.single) && r.sides.some((side) => sides.includes(side)),
+    const start = filter(
+      (r) => (single && !swipe ? false : swipe || r.single) && some((side) => sides.includes(side), r.sides),
+      recent,
     );
-    recent = recent.filter((r) => !start.includes(r));
+    recent = filter((r) => !start.includes(r), recent);
     const id = nextId++;
-    events.push({ id, t, gesture, replaces: start.map((r) => r.id) });
+    events.push({ id, t, gesture, replaces: map((r) => r.id, start) });
     // A swipe is complete in itself, so nothing later may take its place.
     if (!swipe) recent = [...recent, { id, t, sides, single }];
   };
@@ -249,7 +251,7 @@ export function recognizeTwoHands(
     if (!state.lit.includes(gesture)) emit(gesture, sides, sides.length === 1, false);
   }
 
-  const lit = [...poses.map((p) => p.gesture), ...swipes.map((s) => s.gesture)];
+  const lit = [...map((p) => p.gesture, poses), ...map((s) => s.gesture, swipes)];
   // A frame the tracker missed keeps the last span.
   const span = lit.includes("picture frame") ? (isFrame ? frameSpan(hands, aspect) : state.span) : null;
   return [{ tracks, frame: framed, span, lit, swipes, recent, nextId }, events];
@@ -262,7 +264,7 @@ export function replayTwoHands(frames: readonly HandFrame[]): string[] {
   for (const frame of frames) {
     const [next, events] = recognizeTwoHands(state, frame);
     state = next;
-    for (const event of events) log = [...log.filter((e) => !event.replaces.includes(e.id)), event];
+    for (const event of events) log = [...filter((e) => !event.replaces.includes(e.id), log), event];
   }
-  return log.map((e) => `${Math.round(e.t)} ${e.gesture}`);
+  return map((e) => `${Math.round(e.t)} ${e.gesture}`, log);
 }

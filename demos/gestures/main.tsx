@@ -5,17 +5,15 @@ import { SpacedStack } from "../../src/components/Layout";
 import { CardSurface } from "../../src/components/Surface";
 import { NoteText, SectionTitle, TextSublabel } from "../../src/components/Text";
 import {
-  type CameraStatus,
-  createHandGestures,
-  DEFAULT_GESTURE_CONFIG,
-  type HandFrame,
+  GESTURE_NAMES,
+  type GestureBindingMap,
+  GestureModeButton,
+  GestureStage,
   type HandShape,
   type HandSide,
-  INITIAL_TWO_HANDS,
-  type Landmark,
-  recognizeTwoHands,
   type SwipeDirection,
   type TwoHandGesture,
+  useGestureMode,
 } from "../../src/gestures";
 import { loadBaseline, loadTheme } from "../../src/themes/loader";
 import { Die } from "./Die";
@@ -79,79 +77,56 @@ const H = 480;
 /** The four quadrant boxes, as the mirrored picture shows them. */
 const QUADRANTS = [0, 1, 2, 3].map((i) => ({ x: ((i % 2) * W) / 2, y: (Math.floor(i / 2) * H) / 2 }));
 
+/** What the die acts on: a swipe by either hand spins it, a right fist stops it. */
+const DIE_GESTURES = GESTURE_NAMES.filter((name) => name.includes("swipe") || name === "right fist");
+
 function Demo() {
-  const [status, setStatus] = createSignal<CameraStatus>("off");
-  const [problem, setProblem] = createSignal("");
-  const running = () => status() === "on" || status() === "starting";
   const [lit, setLit] = createSignal<readonly TwoHandGesture[]>([]);
   const [events, setEvents] = createSignal<LoggedGesture[]>([]);
   const [die, setDie] = createSignal(STILL_DIE);
-  const [joints, setJoints] = createSignal<readonly Landmark[]>([]);
-  let state = INITIAL_TWO_HANDS;
-  const look = (frame: HandFrame) => {
-    setJoints((frame.hands ?? []).flatMap((hand) => hand.landmarks));
-    const [next, heard] = recognizeTwoHands(state, frame);
-    state = next;
-    setLit(next.lit);
-    setDie((now) => moveDie(now, heard.map((h) => h.gesture), next.span));
-    for (const { id, gesture, replaces } of heard) {
-      setEvents((rows) => [
-        { id, at: Date.now(), gesture: nameOf(gesture) },
-        ...rows.filter((row) => !replaces.includes(row.id)),
-      ]);
-    }
-  };
-  let video!: HTMLVideoElement;
-  let hands: ReturnType<typeof createHandGestures> | undefined;
-
-  const start = () => {
-    hands ??= createHandGestures({
-      video,
-      config: DEFAULT_GESTURE_CONFIG,
-      maxHands: 2,
-      // The two hands of a picture frame touch, and the usual 0.5 often misses one.
-      minDetection: 0.2,
-      wasmUrl: `${import.meta.env.BASE_URL}mediapipe/wasm`,
-      modelUrl: `${import.meta.env.BASE_URL}mediapipe/hand_landmarker.task`,
-      onEvent: () => {},
-      onFrame: (_, frame) => look(frame),
-      onStatus: (next, message) => {
-        setStatus(next);
-        setProblem(message ?? "");
-        if (next !== "on") {
-          state = { ...INITIAL_TWO_HANDS, nextId: state.nextId };
-          setLit([]);
-          setDie((now) => moveDie(now, [], null));
-          setJoints([]);
-        }
-      },
-    });
-    void hands.start();
-  };
-  // Only the button changes what is saved: a reload also stops the camera, but must not forget it.
-  const toggle = () => {
-    if (running()) {
-      localStorage.removeItem(CAMERA_ON_KEY);
-      hands?.stop();
-    } else {
-      localStorage.setItem(CAMERA_ON_KEY, "1");
-      start();
-    }
-  };
-  onMount(() => {
-    if (localStorage.getItem(CAMERA_ON_KEY)) start();
+  const spin = (gesture: TwoHandGesture) => () =>
+    setDie((now) => ({ ...now, spin: moveDie(now, [gesture], null).spin }));
+  const gestures = useGestureMode({
+    hotkey: "h",
+    bindings: Object.fromEntries(DIE_GESTURES.map((name) => [name, spin(name)])) as GestureBindingMap,
+    wasmUrl: `${import.meta.env.BASE_URL}mediapipe/wasm`,
+    modelUrl: `${import.meta.env.BASE_URL}mediapipe/hand_landmarker.task`,
+    // Only closing it forgets: a reload or a camera error must not.
+    onStatus: () =>
+      queueMicrotask(() => {
+        if (gestures.status === "on") localStorage.setItem(CAMERA_ON_KEY, "1");
+        if (gestures.status === "off") localStorage.removeItem(CAMERA_ON_KEY);
+      }),
   });
-  onCleanup(() => hands?.stop());
+  onCleanup(
+    gestures.watch((frame) => {
+      setLit(frame.lit);
+      // The picture frame zooms the die by how far apart its corners are.
+      setDie((now) => moveDie(now, [], frame.span));
+      for (const { id, gesture, replaces } of frame.events) {
+        setEvents((rows) => [
+          { id, at: Date.now(), gesture: nameOf(gesture) },
+          ...rows.filter((row) => !replaces.includes(row.id)),
+        ]);
+      }
+    }),
+  );
+  onMount(() => {
+    if (localStorage.getItem(CAMERA_ON_KEY)) void gestures.open();
+  });
 
   return (
     <div class="gesture-page">
       <SpacedStack>
         <SectionTitle>Hand gestures</SectionTitle>
         <div>
-          <PrimaryButton onClick={toggle}>{running() ? "Turn camera off" : "Turn camera on"}</PrimaryButton>
+          <PrimaryButton onClick={gestures.toggle}>
+            {gestures.isOpen ? "Turn camera off" : "Turn camera on"}
+          </PrimaryButton>
+          <GestureModeButton gestures={gestures} />
         </div>
-        <Show when={problem()}>
-          <NoteText>{problem()}</NoteText>
+        <Show when={gestures.problem}>
+          <NoteText>{gestures.problem}</NoteText>
         </Show>
         <div class="gesture-columns">
           <div class="flashcard-grid">
@@ -172,17 +147,11 @@ function Demo() {
             </For>
           </div>
           <div class="gesture-center">
-            <div class="gesture-stage">
-              <video ref={video} muted playsinline aria-label="Camera view" />
-              <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-                <For each={QUADRANTS}>
-                  {(q) => <rect class="gesture-quadrant" x={q.x} y={q.y} width={W / 2} height={H / 2} />}
-                </For>
-                <For each={joints()}>
-                  {(j) => <circle class="gesture-joint" cx={(1 - j.x) * W} cy={j.y * H} r={4} />}
-                </For>
-              </svg>
-            </div>
+            <GestureStage gestures={gestures}>
+              <For each={QUADRANTS}>
+                {(q) => <rect class="gesture-quadrant" x={q.x} y={q.y} width={W / 2} height={H / 2} />}
+              </For>
+            </GestureStage>
             <Die die={die()} />
           </div>
           <EventLog events={events()} />

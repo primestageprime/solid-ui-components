@@ -66,6 +66,7 @@ export const ICON_GROUPS = {
     "lock",
     "lock-open",
     "link",
+    "hand",
   ] as const,
   auth: ["log-out", "log-in", "user", "agent"] as const,
   // One mark per project or client; the app maps its own to these shapes.
@@ -139,6 +140,7 @@ export type IconName =
   | "lock"
   | "lock-open"
   | "link"
+  | "hand"
   // Auth
   | "log-out"
   | "log-in"
@@ -190,6 +192,11 @@ const GEAR_GLYPH = {
 
 export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
   {
+    // An open palm: the hand gesture mode.
+    hand: {
+      outline: `<path d="M5 8.5V4a1 1 0 0 1 2 0v3.5V2.8a1 1 0 0 1 2 0v4.7V3.5a1 1 0 0 1 2 0V8V5.5a1 1 0 0 1 2 0V10c0 2.800-1.800 4.500-4.300 4.500-1.800 0-3-.8-4-2.400L3 9.700c-.5-.9.6-1.700 1.400-.9Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>`,
+      solid: `<path d="M5 8.5V4a1 1 0 0 1 2 0v3.5V2.8a1 1 0 0 1 2 0v4.7V3.5a1 1 0 0 1 2 0V8V5.5a1 1 0 0 1 2 0V10c0 2.800-1.800 4.500-4.300 4.500-1.800 0-3-.8-4-2.400L3 9.700c-.5-.9.6-1.700 1.400-.9Z" fill="currentColor"/>`,
+    },
     // === STATUS ICONS ===
     check: {
       outline: `<path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,

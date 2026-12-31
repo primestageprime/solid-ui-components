@@ -1,3 +1,4 @@
+import { map } from "../fn";
 import { INITIAL_STATE, type RecognizerState, recognize } from "./recognize";
 import {
   DEFAULT_GESTURE_CONFIG,
@@ -71,11 +72,11 @@ async function mediapipeDetector(
   return {
     detect: (video, t) => {
       const found = landmarker.detectForVideo(video, t);
-      hands = found.landmarks.map((landmarks, i) => {
+      hands = map((landmarks, i): SeenHand => {
         // On an unmirrored frame the label is the person's own hand.
         const label = found.handedness[i]?.[0]?.categoryName;
         return { landmarks, side: label === "Right" ? "right" : label === "Left" ? "left" : null };
-      });
+      }, found.landmarks);
       return hands[0]?.landmarks ?? null;
     },
     hands: () => hands,

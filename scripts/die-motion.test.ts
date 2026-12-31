@@ -1,6 +1,6 @@
-// The demo die lives in demos/gestures; its test sits here because vitest only collects src, dev and scripts.
+// The demo die lives in demos/gestures. Its test sits here, not under src, so the published types stay flat.
 import { describe, expect, it } from "vitest";
-import { MAX_ZOOM, MIN_ZOOM, moveDie, SPEED, STILL_DIE } from "../../demos/gestures/dieMotion";
+import { MAX_ZOOM, MIN_ZOOM, moveDie, SPEED, STILL_DIE } from "../demos/gestures/dieMotion";
 
 const spinning = moveDie(STILL_DIE, ["left hand swipe left"], null);
 
