@@ -177,13 +177,18 @@ export default defineConfig(({ command, mode }) => {
       ? {}
       : isServerBuild
         ? {
-            // SSR build — invoked via `vite build --ssr src/index.ts`.
+            // SSR build — invoked via `vite build --ssr` (the inputs are below).
             // Produce dist/server/ alongside (not replacing) the client dist/index.js.
             emptyOutDir: false,
             ssr: true,
             outDir: "dist",
             rollupOptions: {
-              input: resolve(__dirname, "src/index.ts"),
+              // Every entry a server-rendered app can import. One build for all, so
+              // the modules they share keep every export any of them needs.
+              input: {
+                index: resolve(__dirname, "src/index.ts"),
+                gestures: resolve(__dirname, "src/gestures.ts"),
+              },
               external: SERVER_ROLLUP_EXTERNALS,
               output: {
                 format: "es",

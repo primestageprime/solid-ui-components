@@ -86,6 +86,11 @@ function Demo() {
   const [die, setDie] = createSignal(STILL_DIE);
   const spin = (gesture: TwoHandGesture) => () =>
     setDie((now) => ({ ...now, spin: moveDie(now, [gesture], null).spin }));
+  // A hot reload closes the camera on its way out, which is not the user closing it.
+  let leaving = false;
+  onCleanup(() => {
+    leaving = true;
+  });
   const gestures = useGestureMode({
     hotkey: "h",
     bindings: Object.fromEntries(DIE_GESTURES.map((name) => [name, spin(name)])) as GestureBindingMap,
@@ -94,6 +99,7 @@ function Demo() {
     // Only closing it forgets: a reload or a camera error must not.
     onStatus: () =>
       queueMicrotask(() => {
+        if (leaving) return;
         if (gestures.status === "on") localStorage.setItem(CAMERA_ON_KEY, "1");
         if (gestures.status === "off") localStorage.removeItem(CAMERA_ON_KEY);
       }),
