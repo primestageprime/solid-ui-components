@@ -439,6 +439,9 @@ The law, for every app, at every width, signed in or out:
 3. **Nothing else holds either.** No other visible control: no gear, sun or moon
    in the bar, the nav or a page. Keyboard shortcuts are allowed.
 4. **The choice is `STOCK_THEMES`:** HUD, Material 3 light and Material 3 dark.
+   In a menu they are one line of icon buttons (HUD, sun, moon), joined as a
+   split button, each named by its tooltip. Peter, 2026-12-31: "make them a one
+   line split button where they're just icons."
 5. **The app owns the theme.** A pick reports a `ThemeId`; the app calls
    `loadTheme` and `persistTheme`. Picking the current theme changes nothing.
 

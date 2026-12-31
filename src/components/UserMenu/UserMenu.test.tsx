@@ -8,13 +8,13 @@ afterEach(cleanup);
 const open = (root: HTMLElement): void => {
   fireEvent.click(root.querySelector(".sui-popover-menu__trigger")!);
 };
+/** A row's text, or an icon button's accessible name. */
+const itemName = (el: Element): string => el.getAttribute("aria-label") ?? el.textContent?.trim() ?? "";
 const itemLabels = (): string[] =>
-  [...document.body.querySelectorAll(".sui-popover-menu__item")].map(
-    (el) => el.textContent?.trim() ?? "",
-  );
+  [...document.body.querySelectorAll('[role^="menuitem"]')].map(itemName);
 const clickItem = (label: string): void => {
-  const el = [...document.body.querySelectorAll<HTMLElement>(".sui-popover-menu__item")].find(
-    (one) => one.textContent?.trim() === label,
+  const el = [...document.body.querySelectorAll<HTMLElement>('[role^="menuitem"]')].find(
+    (one) => itemName(one) === label,
   );
   fireEvent.click(el!);
 };
@@ -164,7 +164,27 @@ describe("UserMenu theme", () => {
   it("lists the caller's items, the stock themes, then Sign out", () => {
     setup();
     expect(itemLabels()).toEqual(["Settings", "HUD", "Material 3", "Material 3 (dark)", "Sign out"]);
-    expect(document.body.querySelector('[aria-current="true"]')?.textContent?.trim()).toBe("Material 3");
+    expect(document.body.querySelector('[aria-checked="true"]')?.getAttribute("aria-label")).toBe("Material 3");
+  });
+
+  it("puts the three themes side by side in one group named Theme", () => {
+    setup();
+    const group = document.body.querySelector('[role="group"][aria-label="Theme"]')!;
+    expect([...group.children].map((el) => el.getAttribute("title"))).toEqual(["HUD", "Material 3", "Material 3 (dark)"]);
+    expect(group.textContent?.trim()).toBe("");
+  });
+
+  it("steps along the theme line with Left and Right, wrapping at its ends", () => {
+    setup();
+    const [hud, light, dark] = [...document.body.querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
+    hud.focus();
+    fireEvent.keyDown(hud, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(light);
+    fireEvent.keyDown(light, { key: "ArrowLeft" });
+    fireEvent.keyDown(hud, { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(dark);
+    fireEvent.keyDown(dark, { key: "ArrowDown" });
+    expect(document.activeElement?.textContent?.trim()).toBe("Sign out");
   });
 
   it("reports a picked theme to theme.onChange, and never to onSelect", () => {

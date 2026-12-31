@@ -3,11 +3,11 @@ import { STOCK_THEMES } from "../../themes/stock";
 import { themeOfRow, themeRows } from "./themeRows";
 
 describe("themeRows", () => {
-  it("draws one row per stock theme under Theme, with its mode's icon", () => {
-    expect(themeRows("hud").map((r) => [r.label, r.icon, r.group])).toEqual([
-      ["HUD", "dark-mode", "Theme"],
-      ["Material 3", "light-mode", "Theme"],
-      ["Material 3 (dark)", "dark-mode", "Theme"],
+  it("draws one icon button per stock theme under Theme, each with its own icon", () => {
+    expect(themeRows("hud").map((r) => [r.label, r.icon, r.group, r.iconOnly])).toEqual([
+      ["HUD", "hud", "Theme", true],
+      ["Material 3", "light-mode", "Theme", true],
+      ["Material 3 (dark)", "dark-mode", "Theme", true],
     ]);
   });
 

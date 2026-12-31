@@ -1,0 +1,1 @@
+- `PopoverMenu` items take `iconOnly`: a run of them in one group is one line of icon buttons. `UserMenu`'s theme choice draws this way, with a new `hud` icon (roundtuit #764).

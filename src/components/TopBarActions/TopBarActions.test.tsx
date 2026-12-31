@@ -189,14 +189,13 @@ describe("TopBarActions", () => {
     const onChange = vi.fn();
     const { onModeChange } = setup({ theme: { value: "hud", onChange } });
     openMenu();
-    expect(screen.getAllByRole("menuitem").map((r) => r.textContent?.trim())).toEqual([
-      "Settings",
+    expect(screen.getAllByRole("menuitem").map((r) => r.textContent?.trim())).toEqual(["Settings", "Sign out"]);
+    expect(screen.getAllByRole("menuitemradio").map((r) => r.getAttribute("aria-label"))).toEqual([
       "HUD",
       "Material 3",
       "Material 3 (dark)",
-      "Sign out",
     ]);
-    fireEvent.click(screen.getByRole("menuitem", { name: "Material 3" }));
+    fireEvent.click(screen.getByRole("menuitemradio", { name: "Material 3" }));
     expect(onChange).toHaveBeenCalledExactlyOnceWith("m3-light");
     expect(onModeChange).not.toHaveBeenCalled();
   });
