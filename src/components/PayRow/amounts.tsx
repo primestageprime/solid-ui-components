@@ -1,22 +1,21 @@
 // ============================================
 // PayRow/amounts — Composite (Depth 2)
 // A payroll row's amount: typed in place, or plain, with the change badge
-// before it.
+// before it. On a two-line row the change is after it, in parentheses.
 // ============================================
 import { type Component, Show } from "solid-js";
 import { SmStatusBadge } from "../Badge";
 import { SliderField } from "../Slider";
-import { CountText, RowFigureText } from "../Text";
+import { CountText, RowFigureText, RowPersonLabel } from "../Text";
 import { type About, WithAbout } from "./about";
 import {
   AmountColumn,
   BadgeSlot,
-  StackedDeltaSlot,
+  FigureAndChange,
   FigureColumn,
   FigureSlot,
-  PlainFigureSlot,
-  StackedAmountColumn,
-  StackedFigureSlot,
+  StackedFigures,
+  TypedFigureSlot,
   fadeOf,
 } from "./columns";
 
@@ -66,32 +65,55 @@ export const LineAmount: Component<AmountProps> = (p) => (
   </Show>
 );
 
-/** The two-line row's amount. The badge's slot is there only with a badge. */
-/** A two-line row's change, at the end of the name's line. Its room is always there, so nothing moves when
- *  a drag starts, and the people's line under it keeps the whole width (Adlai, 2026-12-25). */
-export const StackedDelta: Component<Pick<AmountProps, "delta">> = (p) => (
-  <StackedDeltaSlot data-row-delta="">
-    <DeltaBadge delta={p.delta} />
-  </StackedDeltaSlot>
+/** What one of a two-line row's heads is paid, under what they cost together. */
+export interface PayRowEach {
+  /** "$94k". */
+  readonly amount: string;
+  /** What the figure is: "each", or "avg" where the heads have several pays. */
+  readonly word: string;
+  /** Its change ("+3k"). Absent or empty draws none. */
+  readonly delta?: string;
+}
+
+const Change: Component<{ readonly delta: string | undefined }> = (p) => (
+  <Show when={p.delta}>{(d) => <RowPersonLabel data-row-delta="">{`(${d()})`}</RowPersonLabel>}</Show>
 );
 
-export const StackedAmount: Component<AmountProps> = (p) => (
-  <StackedAmountColumn data-row-amount="" style={fadeOf(p.struck)}>
-    <Show
-      when={p.onType !== undefined && !p.struck}
-      fallback={
-        <PlainFigureSlot>
-          <WithAbout about={p.about}>
-            <RowFigureText>{p.amount}</RowFigureText>
-          </WithAbout>
-        </PlainFigureSlot>
-      }
-    >
-      <StackedFigureSlot>
+/** The two-line row's figures: the amount, and the pay of each under it, each with its change after it.
+ *  Typing sets the pay of ONE: the figure under the amount, or the amount of a row that has none. */
+export const StackedAmount: Component<AmountProps & { readonly each?: PayRowEach }> = (p) => {
+  const types = (): boolean => p.onType !== undefined && !p.struck;
+  return (
+    <StackedFigures style={fadeOf(p.struck)}>
+      <FigureAndChange data-row-amount="">
         <WithAbout about={p.about}>
-          <TypedAmount {...p} />
+          <Show when={types() && p.each === undefined} fallback={<RowFigureText>{p.amount}</RowFigureText>}>
+            <TypedFigureSlot>
+              <TypedAmount {...p} />
+            </TypedFigureSlot>
+          </Show>
         </WithAbout>
-      </StackedFigureSlot>
-    </Show>
-  </StackedAmountColumn>
-);
+        <Change delta={p.delta} />
+      </FigureAndChange>
+      <Show when={p.each}>
+        {(each) => (
+          <FigureAndChange data-row-each="">
+            <Show when={types()} fallback={<RowPersonLabel>{`${each().amount} ${each().word}`}</RowPersonLabel>}>
+              <TypedFigureSlot>
+                <SliderField
+                  label={`Pay of ${p.name}`}
+                  value={each().amount}
+                  suffix={` ${each().word}`}
+                  size="sm"
+                  {...(p.offRange ? { tone: "warning" as const } : {})}
+                  onCommit={(text: string) => p.onType?.(text)}
+                />
+              </TypedFigureSlot>
+            </Show>
+            <Change delta={each().delta} />
+          </FigureAndChange>
+        )}
+      </Show>
+    </StackedFigures>
+  );
+};

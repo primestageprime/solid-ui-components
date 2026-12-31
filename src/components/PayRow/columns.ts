@@ -196,16 +196,16 @@ export const AmountColumn = createRow({
   },
 });
 export const BadgeSlot = createRow({ align: "center", justify: "end", style: { width: "40px", flex: "none" } });
-/** A two-line row's change badge: at the end of the name's line. */
-export const StackedDeltaSlot = createRow({ align: "center", justify: "end", style: { width: "40px", flex: "none", "margin-left": "auto", "white-space": "nowrap" } });
-/** A two-line row's amount: at the right of its column. */
-export const StackedAmountColumn = createRow({
-  align: "center",
-  justify: "end",
-  style: { flex: "none", "white-space": "nowrap", "padding-left": "var(--sui-space-1)", "font-variant-numeric": "tabular-nums" },
-});
-/** The amount's own slot there: as wide as "$542k", so a digit moves nothing. */
-export const StackedFigureSlot = createRow({ align: "center", justify: "end", style: { "min-width": "48px" } });
+/** A two-line row's figures. */
+const FIGURES_WIDTH = "106px";
+/** A two-line row's heads and figures, side by side. */
+export const HeadsAndFigures = createRow({ align: "center", gap: "sm", style: { flex: "none" } });
+/** The amount, and under it the pay of each. Both start at one x, and the column always has room for
+ *  "$133k each (+39k)", so a change moves nothing (Adlai, 2026-12-31). */
+export const StackedFigures = createStack({ style: { flex: "none", gap: "0", width: FIGURES_WIDTH, "white-space": "nowrap", "font-variant-numeric": "tabular-nums" } });
+export const FigureAndChange = createRow({ align: "center", gap: "xs", style: { "min-width": "0" } });
+/** A typed figure starts where a plain one does: `SliderField` keeps 6px before its text. */
+export const TypedFigureSlot = createRow({ align: "center", style: { flex: "none", "margin-left": "-6px", "margin-right": "-4px" } });
 export const FigureSlot = createRow({ align: "center", justify: "end", style: { flex: "1 1 auto", "min-width": "0" } });
 export const HeadsColumn = createRow({
   align: "center",
@@ -229,13 +229,11 @@ export const StackedHeadsColumn = createRow({
 export const MinusSlot = createRow({ align: "center", style: { "--sui-touch-right": "10px" } });
 export const PlusSlot = createRow({ align: "center", style: { "--sui-touch-left": "10px" } });
 export const CountSlot = createRow({ align: "center", justify: "center", style: { width: "20px", flex: "none" } });
-/** A stacked row's plain amount ends where a typed one does: `SliderField`
- *  keeps 6px after its text. */
-export const PlainFigureSlot = createRow({
-  align: "center",
-  justify: "end",
-  style: { "min-width": "48px", "box-sizing": "border-box", "padding-right": "6px" },
-});
+/** − the count + on one capsule, so the count belongs to its buttons. */
+export const STEPPER_CAPSULE: JSX.CSSProperties = {
+  "border-radius": "999px",
+  background: "color-mix(in srgb, var(--sui-on-secondary-container, var(--sui-text-primary)) 9%, transparent)",
+};
 /** A row with no stepper (a group) shows its heads as a bare count, and a
  *  row with no typed amount shows a bare figure: each column is only as wide
  *  as its text, so the bar takes the rest (owner, 2026-12-18: "still space to
@@ -256,9 +254,19 @@ export const FigureColumn = createRow({
  *  stepper's column, centred where a role's count stands. */
 export const StepperGhost = createBox({ style: { visibility: "hidden" } });
 
-/** The stacked layout's trailing ⋯ column: the sm trigger's 38px, so the menu stands
- *  at the same x on every row, and a row with no menu keeps the space. */
-export const MenuColumn = createRow({ align: "center", justify: "center", style: { width: "38px", flex: "none" } });
+/** The stacked layout's trailing ⋯ column. The menu stands at the same x on every row, and a row with no
+ *  menu keeps the space. The column is as wide as the dots need, so the figures stand up against them
+ *  (Adlai, 2026-12-31). The sm trigger's 38px run over both sides and end at the row's edge: past it, a
+ *  list that scrolls would also scroll sideways. */
+export const MenuColumn = createRow({ align: "center", justify: "center", style: { width: "18px", flex: "none", "margin-right": "4px" } });
+
+/** The line over a two-line list: its columns are the rows' own. */
+export const HeadingsLine = createRow({ align: "center", gap: "xs", style: { width: "100%", "min-width": "0", "min-height": "24px", "padding-right": "6px", "box-sizing": "border-box" } });
+export const HeadingsLead = createRow({ align: "center", style: { flex: "1 1 0", "min-width": "0", "white-space": "nowrap" } });
+export const HeadsHeading = createRow({ align: "center", justify: "center", style: { width: "76px", flex: "none" } });
+/** The actions stand at its end. With no heading they may run over the empty heading before it. */
+export const FiguresHeading = createRow({ align: "center", justify: "end", gap: "xs", style: { width: FIGURES_WIDTH, flex: "none", "white-space": "nowrap" } });
+export const HeadingText = createBox({ style: { flex: "none", "margin-right": "auto" } });
 
 /** The list of rows: 4px apart, scrolling inside its own frame when it must. */
 export const ListStack = createStack({

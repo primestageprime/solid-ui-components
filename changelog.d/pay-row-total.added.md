@@ -1,1 +1,0 @@
-- A two-line pay row takes `total`: what all its heads cost together ("$1.2M a year"), in small text under its name. Absent, no line.

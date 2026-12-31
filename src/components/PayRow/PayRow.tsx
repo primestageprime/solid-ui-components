@@ -24,14 +24,16 @@
 //   plain count.
 // * A CHANGED ROW takes the secondary container; a delta badge ("+4k") shares
 //   the amount's column. An off-range pay draws its amount in the warning
-//   colour. A struck (removed) row is dimmed and still restorable through its
+//   colour. On a two-line row the change stands after its figure in parentheses, and
+//   the heads come before the money (Adlai, 2026-12-31). A struck (removed) row is dimmed and still restorable through its
 //   menu.
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
 import type { PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
-import { type AmountProps, LineAmount, StackedAmount } from "./amounts";
+import { type AmountProps, LineAmount, type PayRowEach, StackedAmount } from "./amounts";
 import {
+  HeadsAndFigures,
   MenuColumn,
   RowFrame,
   StackedFrame,
@@ -62,9 +64,9 @@ export interface PayRowProps {
   /** Two-line role row: the names of the heads that have one, under the role's name. As many as fit
    *  are shown, then "+2" for the heads that are not. With no name the row keeps its height. */
   people?: readonly string[];
-  /** Two-line row: what all its heads cost together, already worded ("$1.2M a year"), under the
-   *  name and over the people. Absent or empty draws no line. */
-  total?: string;
+  /** Two-line row: `amount` is then what all the heads cost together, and this, under it, what one of them
+   *  is paid ("$94k each"). `onType` types this figure. Absent, `amount` is the pay itself. */
+  each?: PayRowEach;
   /** The pay a head now (a group: the mean). */
   value: number;
   /** The pay before this change. */
@@ -243,8 +245,10 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     <Frame>
       <TopLine>
         <StackedName {...props} />
-        <StackedAmount {...amountProps} />
-        <StackedHeads {...headsProps} />
+        <HeadsAndFigures>
+          <StackedHeads {...headsProps} />
+          <StackedAmount {...amountProps} {...(props.each === undefined ? {} : { each: props.each })} />
+        </HeadsAndFigures>
         <MenuColumn data-menu-column="" style={faded()}>
           <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
         </MenuColumn>

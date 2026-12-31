@@ -1,0 +1,2 @@
+- `PayRowHeadings`: the line over a two-line pay list. It holds the list's own summary, the names of the two columns ("People", "Cost"), and the list's buttons and menu, on the rows' own columns.
+- `SliderField` takes `size="sm"`: a quiet 12px figure under a bigger one.

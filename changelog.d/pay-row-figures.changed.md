@@ -1,0 +1,2 @@
+- A two-line pay row (`StackedRolePayRow`, `StackedGroupPayRow`) puts its heads before its money, joins − the count + into one capsule, and shows a change after its figure in parentheses instead of as a badge on the name's line. The figures start at one x and their room is fixed, so a change moves nothing. The ⋮ stands closer to them.
+- A two-line pay row takes `each`: `amount` is then what all the heads cost together, and `each` stands under it ("$94k each"). `onType` types that figure.

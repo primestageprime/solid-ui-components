@@ -4,6 +4,7 @@ import { type Component, createMemo, createSignal, For, Show } from "solid-js";
 import {
   createRoleLift,
   LaterRolesRow,
+  PayRowHeadings,
   PayRowIndent,
   PayRowList,
   RolePeopleDialog,
@@ -12,13 +13,15 @@ import {
   StackedGroupPayRow,
   StackedRolePayRow,
 } from "../../src/components/PayRow";
+import { RoundIconButton } from "../../src/components/Button";
+import { Icon } from "../../src/components/Icon";
 import { Stack } from "../../src/components/Layout/Stack";
-import { MutedBody, SectionTitle } from "../../src/components/Text";
+import { MutedBody, SectionTitle, TextSublabel } from "../../src/components/Text";
 import {
   AXIS,
   type DemoGroup,
   type DemoRole,
-  deltaOf,
+  figuresOf,
   groupStats,
   k,
   LATER_ROLES,
@@ -70,9 +73,9 @@ const PeopleDemo: Component = () => {
       <StackedGroupPayRow
         {...shared}
         name="Engineer"
-        total={`${k(mean * pays.length)} a year`}
         value={mean}
-        amount={k(mean)}
+        amount={k(mean * pays.length)}
+        each={{ amount: k(mean), word: "avg" }}
         heads={pays.length}
         people={open() ? [] : named().map(({ name }) => name)}
         onRenamePerson={(at) => setEditing(named()[at]?.i ?? null)}
@@ -167,8 +170,7 @@ export const PayRowStackedShowcase: Component = () => {
         axis={AXIS}
         format={k}
         step={1000}
-        amount={k(role().pay)}
-        delta={deltaOf(role())}
+        {...figuresOf(role())}
         heads={role().heads}
         savedHeads={role().savedHeads}
         changed={
@@ -205,7 +207,8 @@ export const PayRowStackedShowcase: Component = () => {
           range={stats().range}
           axis={AXIS}
           format={k}
-          amount={k(stats().mean)}
+          amount={k(stats().mean * stats().heads)}
+          each={{ amount: k(stats().mean), word: "avg" }}
           heads={stats().heads}
           savedHeads={stats().savedHeads}
           expanded={isOpen()}
@@ -234,6 +237,17 @@ export const PayRowStackedShowcase: Component = () => {
             <For each={TRY}>{(line) => <MutedBody>{line}</MutedBody>}</For>
           </Stack>
           <PayRowList class="pay-row-phone">
+            <PayRowHeadings
+              heads="People"
+              amount="Cost"
+              actions={
+                <RoundIconButton aria-label="Add a role" title="Add a role">
+                  <Icon name="plus" size="sm" />
+                </RoundIconButton>
+              }
+            >
+              <TextSublabel>{`${k(roles().reduce((sum, r) => sum + r.pay * r.heads, 0))} a year · ${roles().reduce((sum, r) => sum + r.heads, 0)} people`}</TextSublabel>
+            </PayRowHeadings>
             <For each={SAMPLE_GROUPS}>{(g) => <Group group={g} />}</For>
             <LaterRolesRow roles={later()} onPick={startNow} />
           </PayRowList>

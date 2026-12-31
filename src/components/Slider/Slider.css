@@ -133,6 +133,27 @@
   user-select: none;
 }
 
+/* A quiet figure under a bigger one (`size="sm"`): `RowPersonLabel`'s twin, in a 16px box. */
+.sui-slider__field[data-size="sm"],
+.sui-slider__field[data-size="sm"] .sui-slider__value {
+  font-family: var(--sui-font-family);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+.sui-slider__field[data-size="sm"] {
+  box-sizing: border-box;
+  height: 16px;
+  padding: 0 5px;
+  align-items: center;
+  color: var(--sui-text-secondary);
+}
+
+.sui-slider__field[data-size="sm"] .sui-slider__field-affix {
+  white-space: pre;
+}
+
 /* The width mechanism. The sizer is one grid CELL. The mirror and the input
    both sit in it, so the cell takes the width of the wider one — and the
    mirror is the same text in the same font, so that width is the width of the

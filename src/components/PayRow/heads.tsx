@@ -16,6 +16,7 @@ import {
   HeadsColumn,
   MinusSlot,
   PlusSlot,
+  STEPPER_CAPSULE,
   StackedHeadsColumn,
   StepperGhost,
 } from "./columns";
@@ -106,7 +107,7 @@ export const StackedHeads: Component<HeadsProps> = (p) => {
   const steps = (): boolean => p.onHeads !== undefined;
   const heads = (): number => (steps() && p.struck ? 0 : p.heads);
   return (
-    <StackedHeadsColumn data-heads="" data-aligned={steps() ? undefined : ""}>
+    <StackedHeadsColumn data-heads="" data-aligned={steps() ? undefined : ""} style={steps() ? STEPPER_CAPSULE : {}}>
       <Show when={steps()} fallback={<Ghost />}>
         <MinusSlot>
           <TonalStepButton

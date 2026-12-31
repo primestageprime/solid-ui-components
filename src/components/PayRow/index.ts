@@ -8,6 +8,8 @@ export {
 } from "./PayRow";
 export { PayRowList, PayRowIndent } from "./indent";
 export type { PayRowDataProps } from "./PayRow";
+export type { PayRowEach } from "./amounts";
+export { PayRowHeadings, type PayRowHeadingsProps } from "./PayRowHeadings";
 export { LaterRolesRow } from "./LaterRolesRow";
 export type { LaterRole, LaterRolesRowProps } from "./LaterRolesRow";
 export { RowNameField, RowPersonField } from "./RowNameField";
