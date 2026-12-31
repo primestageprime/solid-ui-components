@@ -143,6 +143,38 @@ describe("UserMenu", () => {
   });
 });
 
+describe("UserMenu theme", () => {
+  const setup = () => {
+    const onChange = vi.fn();
+    const onSelect = vi.fn();
+    const { container } = render(() => (
+      <UserMenu
+        user={ADA}
+        items={[{ id: "settings", label: "Settings" }]}
+        theme={{ value: "m3-light", onChange }}
+        onSelect={onSelect}
+        onSignIn={() => {}}
+        onSignOut={() => {}}
+      />
+    ));
+    open(container);
+    return { onChange, onSelect };
+  };
+
+  it("lists the caller's items, the stock themes, then Sign out", () => {
+    setup();
+    expect(itemLabels()).toEqual(["Settings", "HUD", "Material 3", "Material 3 (dark)", "Sign out"]);
+    expect(document.body.querySelector('[aria-current="true"]')?.textContent?.trim()).toBe("Material 3");
+  });
+
+  it("reports a picked theme to theme.onChange, and never to onSelect", () => {
+    const { onChange, onSelect } = setup();
+    clickItem("Material 3 (dark)");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("m3-dark");
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+});
+
 describe("UserMenu trigger name", () => {
   it("names the trigger for the signed-in user", () => {
     const { container } = render(() => <UserMenu user={ADA} onSignIn={() => {}} onSignOut={() => {}} />);

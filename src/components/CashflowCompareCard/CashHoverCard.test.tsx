@@ -145,8 +145,8 @@ describe("the reading on CashflowCompareCard", () => {
 
   it("reads the last day at rest, and all the days where lines are compared", () => {
     expect(labelsOf(chart(ONE))).toEqual([
-      "−$53,450 Plan c",
-      "−$323,450 Plan b",
+      "$53,450 above Plan c",
+      "$323,450 above Plan b",
     ]);
     expect(labelsOf(chart(PAIR))).toEqual(["$323,450 apart"]);
     expect(labelsOf(chart(NONE))).toEqual([

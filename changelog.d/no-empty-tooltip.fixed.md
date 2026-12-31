@@ -1,0 +1,1 @@
+- `Tooltip`, `SpanTooltip` and `PopoverTooltip`: with nothing in `content` (`undefined`, `null`, `false`, `""` or only blanks) no tooltip shows. They drew an empty box. A caller no longer needs `disabled` or `?? ""` for a hint that is sometimes absent.

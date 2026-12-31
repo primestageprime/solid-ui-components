@@ -19,6 +19,8 @@ import {
 import { clickableCursor } from "../../internal/style/clickable";
 import { HeatStream, type HeatStreamItem } from "../HeatStream";
 import type { SelectionStore } from "../Table/types";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import "./HeatStreamGrid.css";
 import { pipe, filter, map, every } from "../../fn";
 
@@ -26,6 +28,9 @@ export interface HeatStreamGridProps
   extends JSX.HTMLAttributes<HTMLDivElement> {
   rows: string[];
   columns: string[];
+  /** Which way time (the columns) runs. Unset: down on a phone (640px and
+   *  under), right otherwise (the layout law). Down, the grid is transposed. */
+  direction?: TimeDirection;
   keys: string[];
   data: (row: string, col: string) => HeatStreamItem[];
   onCellClick?: (row: string, col: string) => void;
@@ -44,16 +49,24 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
     "onCellClick",
     "selectionStore",
     "rowLabels",
+    "direction",
     "class",
     "style",
   ]);
+
+  const direction = useTimeDirection(() => local.direction);
+  const down = () => direction() === "down";
+  /** What heads the table's columns, and what labels its rows: time is
+   *  `columns`, so running down the two swap. */
+  const across = () => (down() ? local.rows : local.columns);
+  const along = () => (down() ? local.columns : local.rows);
 
   // Fluid-fill: if parent gives this component a height, distribute it evenly
   // across the data rows. Exposed via a CSS variable so the stylesheet can
   // compute `calc(100% / N)` per row without JS-time measurement.
   const rootStyle = (): JSX.CSSProperties => ({
     ...((typeof local.style === "object" && local.style) || {}),
-    "--jtf-hs-grid-row-count": String(Math.max(1, local.rows.length)),
+    "--jtf-hs-grid-row-count": String(Math.max(1, along().length)),
   });
 
   // Largest item count across every visible cell. Drives the shared compact
@@ -137,9 +150,19 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
     const list = ["jtf-heatstream-grid"];
     if (selectable()) list.push("jtf-heatstream-grid--selectable");
     if (hasSelection()) list.push("jtf-heatstream-grid--has-selection");
+    if (down()) list.push("jtf-heatstream-grid--down");
     if (local.class) list.push(local.class);
     return list.join(" ");
   };
+
+  const toggleHeader = (name: string) =>
+    down() ? toggleRow(name) : toggleCol(name);
+  const toggleLabel = (name: string) =>
+    down() ? toggleCol(name) : toggleRow(name);
+  const headerAllSelected = (name: string) =>
+    down() ? isRowAllSelected(name) : isColAllSelected(name);
+  const labelAllSelected = (name: string) =>
+    down() ? isColAllSelected(name) : isRowAllSelected(name);
 
   return (
     <div class={classes()} style={rootStyle()} {...others}>
@@ -150,15 +173,15 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
               class="jtf-heatstream-grid__header jtf-heatstream-grid__header--label"
               onClick={() => selectable() && toggleAll()}
             />
-            <For each={local.columns}>
+            <For each={across()}>
               {(col) => (
                 <th
                   class="jtf-heatstream-grid__header"
                   classList={{
                     "jtf-heatstream-grid__header--all-selected":
-                      selectable() && isColAllSelected(col),
+                      selectable() && headerAllSelected(col),
                   }}
-                  onClick={() => selectable() && toggleCol(col)}
+                  onClick={() => selectable() && toggleHeader(col)}
                 >
                   {col}
                 </th>
@@ -167,29 +190,31 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
           </tr>
         </thead>
         <tbody>
-          <For each={local.rows}>
-            {(row) => (
+          <For each={along()}>
+            {(label) => (
               <tr>
                 <td
                   class="jtf-heatstream-grid__row-label"
                   classList={{
                     "jtf-heatstream-grid__row-label--all-selected":
-                      selectable() && isRowAllSelected(row),
+                      selectable() && labelAllSelected(label),
                   }}
                   role={selectable() ? "button" : undefined}
                   tabIndex={selectable() ? 0 : undefined}
-                  onClick={() => selectable() && toggleRow(row)}
+                  onClick={() => selectable() && toggleLabel(label)}
                   onKeyDown={(e) => {
                     if (selectable() && (e.key === "Enter" || e.key === " ")) {
                       e.preventDefault();
-                      toggleRow(row);
+                      toggleLabel(label);
                     }
                   }}
                 >
-                  {row}
+                  {label}
                 </td>
-                <For each={local.columns}>
-                  {(col) => {
+                <For each={across()}>
+                  {(head) => {
+                    const row = down() ? head : label;
+                    const col = down() ? label : head;
                     const items = () => local.data(row, col);
                     const handleClick = () => {
                       if (items().length === 0) return;
@@ -237,6 +262,7 @@ export const HeatStreamGrid: Component<HeatStreamGridProps> = (props) => {
                             variant="compact"
                             showLabels={false}
                             maxItems={maxItems()}
+                            direction={direction()}
                             previewLabel={local.rowLabels?.[row] ?? row}
                           />
                         </Show>

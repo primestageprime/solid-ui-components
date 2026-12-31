@@ -35,9 +35,9 @@
   width: 188px;
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
-  background: var(--sui-bg-primary, hsl(214, 55%, 14%));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border, hsl(240 5% 84%)));
+  border-radius: var(--sui-card-radius, calc(8px * var(--sui-corner-scale, 1)));
+  background: var(--sui-overlay-bg, var(--sui-bg-primary, hsl(214, 55%, 14%)));
   color: var(--sui-text-primary, white);
   font-size: 13px;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);

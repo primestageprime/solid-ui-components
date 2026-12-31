@@ -107,14 +107,15 @@ const seedTasks: ActionListItemData[] = [
     id: "t5",
     name: "wire showcase filter to tag facets",
     assignee: { initials: "DA", kind: "ai" },
-    tags: [{ label: "globex:cirrus" }],
+    tags: [{ label: "globex:cirrus", icon: "chart-line" }],
     status: "TODO",
   },
   {
     id: "t6",
     name: "backfill June hours into the billing sheet",
     assignee: { initials: "P", kind: "person" },
-    tags: [{ label: "acme" }],
+    // A tag can carry a project's mark before its label (diddit #4925).
+    tags: [{ label: "acme", icon: "table" }],
     status: "TODO",
   },
   {

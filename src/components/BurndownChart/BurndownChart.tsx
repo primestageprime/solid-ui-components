@@ -7,6 +7,9 @@
 // + LineSeries (trend/projection) from src/components/Chart. Public API
 // preserved from the prior monolithic implementation.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { createMemo } from "solid-js";
 import {
   Chart,
@@ -34,6 +37,9 @@ export type BurndownSegmentKind =
   | "unplanned_incomplete";
 
 export interface BurndownChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   bars: BurndownBar[];
   onSegmentClick?: (barIndex: number, segment: BurndownSegmentKind) => void;
   /** Default 300. */
@@ -69,10 +75,12 @@ const COLOR = {
 };
 
 export function BurndownChart(props: BurndownChartProps) {
+  const direction = useTimeDirection(() => props.direction);
   const size = () => props.size ?? "md";
   const xs = () => size() === "xs";
   const height = () =>
-    props.height ?? (xs() ? 60 : size() === "sm" ? 180 : 300);
+    props.height ??
+    directedHeight(xs() ? 60 : size() === "sm" ? 180 : 300, direction());
 
   const yDomain = createMemo<[number, number]>(() => {
     const above = Math.max(
@@ -129,6 +137,7 @@ export function BurndownChart(props: BurndownChartProps) {
 
   return (
     <Chart
+      direction={direction()}
       width={width()}
       height={height()}
       xDomain={xDomain()}

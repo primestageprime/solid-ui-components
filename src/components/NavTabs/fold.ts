@@ -13,7 +13,7 @@
 //
 // `tabForKey` is the tablist keyboard rule: which tab a key moves to.
 // ============================================
-import { filter, map } from "../../fn";
+import { filter, map, sum } from "../../fn";
 import { type TabsFold, type TabsFoldInput, tabsFold } from "../Tabs/fold";
 
 export interface NavFoldInput extends TabsFoldInput {
@@ -46,6 +46,10 @@ export function navFold(input: NavFoldInput): TabsFold {
     overflow: filter((i: number) => !inline.has(i), all),
   };
 }
+
+/** The width of all these tabs side by side. */
+export const unfoldedPx = (widths: readonly number[], gapPx: number): number =>
+  sum(widths) + Math.max(0, widths.length - 1) * gapPx;
 
 /** The tab that `key` moves to from `from`, or `undefined` for any other key. */
 export function tabForKey(

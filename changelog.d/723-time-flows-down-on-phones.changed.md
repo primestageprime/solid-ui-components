@@ -1,0 +1,1 @@
+- `SwimlaneChart` runs time top to bottom on a phone (640px and under): DONE on top, lanes as columns. Wide screens are unchanged. `createSwimlaneChart({ direction: "right" })` keeps left to right. `DESIGN_LANGUAGE.md` states the law.

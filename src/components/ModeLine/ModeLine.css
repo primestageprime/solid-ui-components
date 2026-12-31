@@ -1,0 +1,99 @@
+/* ============================================
+   ModeLine — Atomic (Depth 1)
+   One height, always. `min-height` keeps a full page from squeezing it.
+   Only opacity and transform move, so a message never causes layout.
+   ============================================ */
+:root {
+  --sui-mode-line-height: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+/* The room at the window's foot that is taken. A layer pinned there
+   (`ConnectionBar`, portaled to the body) sits above it, so a full-window
+   shell's mode line stays readable. */
+:root:has(.app-shell--fixed > .sui-mode-line) {
+  --sui-window-foot: var(--sui-mode-line-height);
+}
+
+.sui-mode-line {
+  box-sizing: border-box;
+  height: var(--sui-mode-line-height);
+  min-height: var(--sui-mode-line-height);
+  padding: 0 max(12px, env(safe-area-inset-right, 0px))
+    env(safe-area-inset-bottom, 0px) max(12px, env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--sui-border);
+  background: var(--sui-header-bg, transparent);
+  font-family: var(--sui-font-family);
+  font-size: 12px;
+  line-height: 27px;
+  container-type: inline-size;
+}
+
+.sui-mode-line__row {
+  height: 27px;
+}
+
+/* At most half the line, so there is always blank room for a message. */
+.sui-mode-line__status {
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sui-text-secondary);
+}
+
+.sui-mode-line__room {
+  height: 27px;
+  text-align: right;
+}
+
+.sui-mode-line__message {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sui-text-primary);
+  animation: sui-mode-line-enter 240ms ease-out;
+}
+
+/* 240ms is LEAVE_MS in message.ts. */
+.sui-mode-line__message--leaving {
+  animation: sui-mode-line-leave 240ms ease-in forwards;
+}
+
+@keyframes sui-mode-line-enter {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sui-mode-line-leave {
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+/* A phone: the whole line is the status's, or the message's. */
+@container (max-width: 480px) {
+  .sui-mode-line__status {
+    max-width: 100%;
+    animation: sui-mode-line-enter 240ms ease-out;
+  }
+
+  .sui-mode-line--speaking .sui-mode-line__status {
+    display: none;
+  }
+
+  .sui-mode-line__room {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sui-mode-line__status,
+  .sui-mode-line__message,
+  .sui-mode-line__message--leaving {
+    animation: none;
+  }
+}

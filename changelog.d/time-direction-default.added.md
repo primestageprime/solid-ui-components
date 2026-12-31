@@ -1,0 +1,1 @@
+- **`TimeDirectionDefault`**: asks one time direction for every chart and timeline inside it, so an app that keeps left to right on phones says it once, at its root. A chart's own `direction` still wins.

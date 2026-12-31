@@ -16,12 +16,17 @@
   padding: 12px;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, system-ui, sans-serif);
   font-size: 0.875rem;
   transition: border-color 0.15s ease;
   box-sizing: border-box;
+}
+
+/* More than one line of text is a box, not a control. */
+.themed-textarea {
+  border-radius: var(--sui-item-radius, var(--sui-radius-sm, 6px));
 }
 
 .themed-input {
@@ -86,6 +91,13 @@
   /* A row that can be held lets no text be selected; its field does. */
   -webkit-user-select: text;
   user-select: text;
+}
+/* Over a person's name (`RowPersonLabel`: 12px, weight 400, on a 16px line). */
+.themed-input.themed-input--row-name.themed-input--row-person {
+  height: 16px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
 }
 .themed-input.themed-input--row-name:focus {
   outline: 2px solid var(--sui-border-focus, var(--sui-accent));

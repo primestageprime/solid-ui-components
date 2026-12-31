@@ -33,6 +33,7 @@ import {
   registerHotkey,
 } from "../../hooks/hotkeys/hotkeyRegistry";
 import { HotkeyLayerContext } from "../../hooks/hotkeys/useHotkey";
+import { type Phrase, PhraseText } from "../PhraseText";
 import "../../internal/style/cutCorner.css";
 import "./Modal.css";
 
@@ -40,7 +41,8 @@ export interface ModalProps {
   open: boolean;
   onClose: () => void;
   title?: string;
-  subtitle?: string;
+  /** Names in it can stand out: see `phrase`. */
+  subtitle?: Phrase;
   /** Corner decoration style */
   corners?: CornerStyle;
   /** Accent color variant */
@@ -55,6 +57,12 @@ export interface ModalProps {
    * the modal to resize as the active tab changes.
    */
   height?: "auto" | "fixed-60";
+  /**
+   * On a screen 760px wide or less, "sheet" sets the modal at the bottom edge:
+   * full width, top corners rounded, clear of the phone's safe area. Omit it
+   * and the modal stays centred at every width.
+   */
+  narrow?: "sheet";
   /** Show close button */
   showClose?: boolean;
   children?: JSX.Element;
@@ -114,6 +122,7 @@ export const Modal: Component<ModalProps> = (props) => {
     if (props.corners) classList.push(`sui-modal--corners-${props.corners}`);
     if (props.variant) classList.push(`sui-modal--${props.variant}`);
     if (props.height) classList.push(`sui-modal--height-${props.height}`);
+    if (props.narrow) classList.push(`sui-modal--narrow-${props.narrow}`);
     return classList.join(" ");
   };
 
@@ -165,7 +174,7 @@ export const Modal: Component<ModalProps> = (props) => {
                         <h2 id={titleId} class="sui-modal__title">{props.title}</h2>
                       </Show>
                       <Show when={props.subtitle}>
-                        <p class="sui-modal__subtitle">{props.subtitle}</p>
+                        <p class="sui-modal__subtitle"><PhraseText of={props.subtitle ?? ""} /></p>
                       </Show>
                     </div>
                   }
@@ -207,7 +216,10 @@ export const Modal: Component<ModalProps> = (props) => {
 };
 
 /** Visual overrides — locked at variant-definition time. */
-export type ModalOverrides = Pick<ModalProps, "corners" | "variant" | "size">;
+export type ModalOverrides = Pick<
+  ModalProps,
+  "corners" | "variant" | "size" | "narrow"
+>;
 
 /** Props available to consumers of a curried Modal variant. */
 export type ModalDataProps = Omit<ModalProps, keyof ModalOverrides>;

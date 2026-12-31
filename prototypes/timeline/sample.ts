@@ -88,7 +88,8 @@ const whereSetOf = (i: Item, scenarioId: string): WhereSet | null =>
 const kindOf = (i: Item): ItemRow["kind"] => i.kind ?? { kind: "line", from: { kind: "plain line" } };
 
 const readsOf = (t: TimelineState, state: StateName): TimelineReads => {
-  const scenarios = SCENARIOS.map((s) => ({ id: s.id, name: s.label, color: s.color, shape: "circle" }));
+  const forecast = state === "loading" ? "pending" : state === "failed" ? "refused" : "known";
+  const scenarios = SCENARIOS.map((s) => ({ id: s.id, name: s.label, color: s.color, shape: "circle", pinned: false, forecast } as const));
   const base = { scenarios, scenarioId: t.scenario, horizonStart: iso("2027-01-01"), horizonDays: horizon(), buckets: BUCKETS, showAll: t.showAll, query: t.query };
   if (state === "loading") return { ...base, cells: pending, day: pending, items: pending, selected: null };
   if (state === "failed") {

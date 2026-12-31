@@ -1,4 +1,5 @@
-// ActionPill — a press goes to the thing, and the cross takes it back.
+// ActionPill — a press goes to the thing, and the cross takes it back. The second leaves with the first, and the row says so
+// before the press.
 import { type Component, For, createSignal } from "solid-js";
 import { ActionPill } from "../../src/components/ActionPill";
 import { LooseWrapRow } from "../../src/components/Layout";
@@ -11,9 +12,17 @@ const CHANGES = [
   { text: "A senior coordinator for the northern region with a name that has no room", detail: "2027-03-01", color: "var(--sui-cat-3)", active: true },
 ] as const;
 
+/** What leaves with it. */
+const leavingWith = (text: string): readonly string[] => (text === CHANGES[0].text ? [text, CHANGES[1].text] : [text]);
+
 export const ActionPillShowcase: Component = () => {
   const [gone, setGone] = createSignal<readonly string[]>([]);
-  const [said, setSaid] = createSignal("Press a pill, or its cross.");
+  const [aimed, setAimed] = createSignal<string | null>(null);
+  const markOf = (text: string): { readonly mark?: "leaves" | "stays" } => {
+    const at = aimed();
+    return at === null || leavingWith(at).length === 1 ? {} : { mark: leavingWith(at).includes(text) ? "leaves" : "stays" };
+  };
+  const [said, setSaid] = createSignal("Press a pill, or its cross. The cross of Ada takes the crew along.");
   return (
     <div class="component-section">
       <SectionTitle>ActionPill</SectionTitle>
@@ -25,11 +34,16 @@ export const ActionPillShowcase: Component = () => {
                 text={text}
                 {...(detail === undefined ? {} : { detail })}
                 {...(color === undefined ? {} : { color })}
+                {...markOf(text)}
                 active={active}
                 pressLabel={`Go to ${text}`}
                 removeLabel={`Take back ${text}`}
                 onPress={() => setSaid(`Went to ${text}.`)}
-                onRemove={() => setGone((now) => [...now, text])}
+                onRemove={() => {
+                  setAimed(null);
+                  setGone((now) => [...now, ...leavingWith(text)]);
+                }}
+                onRemoveAim={(isOn) => setAimed(isOn ? text : null)}
               />
             )}
           </For>

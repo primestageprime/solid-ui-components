@@ -5,6 +5,7 @@ import { SmallOutlinedButton } from "../../src/components/Button";
 import { ConfirmListDialog } from "../../src/components/ConfirmListDialog";
 import { type ChoiceFormField, FormDialog } from "../../src/components/FormDialog";
 import { SettingsPageStack } from "../../src/components/Layout";
+import { named, phrase } from "../../src/components/PhraseText";
 import { SettingRow, SettingsSection } from "../../src/components/SettingsSection";
 import { CardSurface } from "../../src/components/Surface";
 import { SectionTitle, TextBody } from "../../src/components/Text";
@@ -118,7 +119,7 @@ export const ComposeDialogsDemo: Component = () => {
       <FormDialog
         open={open() === "add"}
         title="What should go in with it?"
-        subtitle="Second crew from May 2027 needs a van."
+        subtitle={phrase`${named("Second crew from May 2027")} needs a van.`}
         fields={{
           van: {
             kind: "choice",
@@ -142,7 +143,7 @@ export const ComposeDialogsDemo: Component = () => {
       <FormDialog
         open={open() === "others"}
         title="Change it in the other scenarios too?"
-        subtitle="Bob now starts on Jan 15, 2027 in Baseline."
+        subtitle={phrase`${named("Bob")} now starts on Jan 15, 2027 in ${named("Baseline")}.`}
         fields={{ others: { kind: "several", label: "Scenarios", options: SCENARIOS, start: ["growth", "hiring"] } }}
         note={({ others }) =>
           others === undefined
@@ -157,7 +158,7 @@ export const ComposeDialogsDemo: Component = () => {
       <ConfirmListDialog
         open={open() === "more"}
         title="3 more options go with it"
-        note="Nothing else in these scenarios needs Second shop in Dayton, so they go too."
+        note={phrase`These need ${named("Second shop in Dayton")}, so they go too.`}
         groups={MORE}
         action="Remove all 4"
         onClose={close}

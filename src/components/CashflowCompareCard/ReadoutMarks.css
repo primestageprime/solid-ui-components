@@ -64,7 +64,7 @@
 .sui-readout__chip {
   position: absolute;
   white-space: nowrap;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-badge-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 .sui-readout__label {
   padding: 0 5px;
@@ -116,4 +116,16 @@
     transform-origin: 0 0;
     transform: scaleX(tan(atan2(100cqw, var(--sui-chart-drawn-width))));
   }
+}
+
+/* Time running down: the card stands against the plot's far side. */
+.sui-readout__card--down {
+  transform: translateX(-100%);
+}
+/* The frame's ribbon stands beside it, and the reading's chips swap axes. */
+.sui-scrub-chart--down .sui-readout__chip--day {
+  transform: translateX(-50%);
+}
+.sui-scrub-chart--down .sui-readout__label {
+  transform: translateY(-50%);
 }

@@ -25,8 +25,9 @@ const groupByFamily = (names, catalog) => {
   }, new Map());
 };
 
-const firstSentence = (text = "") => {
-  const s = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s/)[0];
+const firstSentence = (text) => {
+  // The catalog gives null for an entry with no summary.
+  const s = (text ?? "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s/)[0];
   return s.length > 110 ? `${s.slice(0, 107)}...` : s;
 };
 

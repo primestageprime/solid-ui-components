@@ -98,6 +98,9 @@ import { placeTooltipX } from "../Chart/tooltipPlacement";
 import { hoverDayOf, type PlotLock, standsApart } from "../Chart/plotLock";
 import { LABEL_GUTTER_GAP } from "../Chart/labelPlacement";
 import { measureLabelWidth } from "../ScrubChart/helpers";
+import { DOWN_TIME_GUTTER_PX, logicalBox } from "../Chart/orientation";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { nearestLineAt } from "../CashflowScrubChart/lineAt";
 import { railLabelYs } from "./railLabels";
 import { legendMarkerAt, type LegendMarker } from "../Legend/markers";
@@ -138,6 +141,8 @@ export interface LevelsTimelineProps {
    * Read once at mount. Omitted, the axis is the dated one and nothing moves.
    */
   plotLock?: PlotLock;
+  /** Which way time runs. Default: down on a phone, right on anything wider. */
+  direction?: TimeDirection;
   /** Draw the x-axis tick labels in the accent at weight 700 — a page shows
    *  that a control (its horizon buttons) drives this axis. The y axis never
    *  changes. No motion. Default false. */
@@ -340,6 +345,9 @@ const describeTransfer = (
   return `${transfer.count} ${what()}${when}.`;
 };
 
+/** A rail name's row, when time runs down. */
+const DOWN_NAME_ROW = 13;
+
 export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   const transfers = () => props.transfers ?? EMPTY_TRANSFERS;
 
@@ -375,13 +383,20 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   const [box, setBox] = createSignal<{ width: number; height: number }>();
   let host: HTMLDivElement | undefined;
 
+  // THE LAYOUT LAW: on a phone time runs top to bottom. The drawing is made as
+  // it is rightward, in its own units, and the stylesheet turns it a quarter
+  // turn: the box it lays out in has its width along time (the host's height).
+  const direction = useTimeDirection(() => props.direction ?? props.plotLock?.asked());
+  const down = () => direction() === "down";
+  if (props.direction !== undefined) props.plotLock?.askDirection(props.direction);
   const measureHost = (): void => {
     if (host === undefined) return;
     const rect = host.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
-      setBox({ width: rect.width, height: rect.height });
+      setBox(logicalBox({ width: rect.width, height: rect.height }, direction()));
     }
   };
+  createEffect(on(direction, () => queueMicrotask(measureHost), { defer: true }));
 
   onMount(() => {
     if (host === undefined) return;
@@ -412,7 +427,11 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
     sharedLabels() && props.plotLock?.labelMode() === "right";
   const wantedGutter = createMemo((): number => {
     const widest = Math.max(0, ...map((l: Level) => (l.label === "" ? 0 : measureLabelWidth(l.label)), props.levels));
-    return widest === 0 ? 0 : widest + LABEL_GUTTER_GAP;
+    if (widest === 0) return 0;
+    // Running down the names stand in rows under the plot.
+    return down()
+      ? props.levels.length * DOWN_NAME_ROW + LABEL_GUTTER_GAP
+      : widest + LABEL_GUTTER_GAP;
   });
   const geometry = createMemo(() =>
     levelsRailGeometry({
@@ -421,6 +440,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
       mutations: props.mutations,
       domain: props.domain,
       box: box(),
+      // Running down, the time labels stand beside the axis and take a column.
+      // Wider than a chart's own gutter: a full date is longer than a tick.
+      axisBand: down() ? DOWN_TIME_GUTTER_PX + 12 : undefined,
       valueDomain: props.valueDomain,
       // The axis labels and the hover readout share one formatter, so the
       // gutter is sized in the same units the reader is shown.
@@ -446,8 +468,9 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
       if (measured === undefined) return;
       lockMember.report({
         natural,
-        origin: host?.getBoundingClientRect().left ?? 0,
+        origin: (down() ? host?.getBoundingClientRect().top : host?.getBoundingClientRect().left) ?? 0,
         width: measured.width,
+        stacked: down(),
         ...(sharedLabels() ? { gutter: wantedGutter() } : {}),
         // Opening full screen resizes the chart, so this re-reports then.
         apart: standsApart(host),
@@ -775,8 +798,11 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   const pointerX = (event: PointerEvent | MouseEvent): number | undefined => {
     const svg = (event.currentTarget as SVGGraphicsElement).ownerSVGElement;
     const rect = svg?.getBoundingClientRect();
-    if (rect === undefined || rect.width === 0) return undefined;
-    return ((event.clientX - rect.left) / rect.width) * frame().viewWidth;
+    if (rect === undefined || rect.width === 0 || rect.height === 0) return undefined;
+    const share = down()
+      ? (event.clientY - rect.top) / rect.height
+      : (event.clientX - rect.left) / rect.width;
+    return share * frame().viewWidth;
   };
 
   const onPlotMove = (event: PointerEvent): void => {
@@ -792,8 +818,11 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
   const pointerY = (event: PointerEvent): number | undefined => {
     const svg = (event.currentTarget as SVGGraphicsElement).ownerSVGElement;
     const rect = svg?.getBoundingClientRect();
-    if (rect === undefined || rect.height === 0) return undefined;
-    return ((event.clientY - rect.top) / rect.height) * frame().viewHeight;
+    if (rect === undefined || rect.width === 0 || rect.height === 0) return undefined;
+    const share = down()
+      ? (rect.right - event.clientX) / rect.width
+      : (event.clientY - rect.top) / rect.height;
+    return share * frame().viewHeight;
   };
   /** The rail the pointer is on: the nearest drawn at the hovered x. */
   const railHover = createMemo((): string | null => {
@@ -918,6 +947,15 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
       boundsRight: frame().plotRight,
     });
 
+  /** Running down: a group whose own (0,0) is at screen `(sx, sy)`, upright. */
+  const screenAt = (sx: number, sy: number): string =>
+    `translate(${sy} ${frame().viewHeight - Math.max(0, sx)}) rotate(-90)`;
+  /** Below the day at `at`, or above it where it would run past the end. */
+  const clearOf = (at: number, height: number): number =>
+    at + PANEL_OFFSET + height > frame().viewWidth
+      ? Math.max(0, at - PANEL_OFFSET - height)
+      : at + PANEL_OFFSET;
+
   const panelX = (at: Hover): number =>
     placeTooltipX({
       anchorX: at.x,
@@ -965,8 +1003,16 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
 
   return (
     <div
-      ref={host}
+      // The stylesheet turns the drawing by these two lengths.
+      ref={(el) => {
+        host = el;
+        createEffect(() => {
+          el.style.setProperty("--sui-levels-length", `${frame().viewWidth}px`);
+          el.style.setProperty("--sui-levels-breadth", `${frame().viewHeight}px`);
+        });
+      }}
       class="sui-levels-timeline"
+      classList={{ "sui-levels-timeline--down": down() }}
       data-flag-shape={props.formatFlag === undefined ? undefined : "pill"}
       data-selected-mutation={props.selectedMutationId}
       data-dragging-mutation={draggingId()}
@@ -1176,16 +1222,20 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
             )}
           </Index>
 
-          {/* The rails' names, at their right ends in the shared gutter. */}
+  
           <Show when={railLabelsShown()}>
             <Index each={geometry().rails}>
-              {(rail) => (
+              {(rail, index) => (
                 <Show when={labelYs().get(rail().id)}>
                   {(y) => (
                     <text
                       class={`sui-levels-timeline__rail-label ${railClass(rail().id).replace(/rail-group/g, "rail-label")}`}
-                      x={frame().plotRight + LABEL_GUTTER_GAP * (frame().viewWidth / Math.max(1, box()?.width ?? frame().viewWidth))}
-                      y={y()}
+                      classList={{ "sui-levels-timeline__screen": down() }}
+                      // Running down: one row for each name, under its rail.
+                      transform={down() ? screenAt(frame().viewHeight - y(), frame().plotRight + LABEL_GUTTER_GAP + DOWN_NAME_ROW * (index + 0.5)) : undefined}
+                      x={down() ? 0 : frame().plotRight + LABEL_GUTTER_GAP * (frame().viewWidth / Math.max(1, box()?.width ?? frame().viewWidth))}
+                      y={down() ? 0 : y()}
+                      text-anchor={down() ? "middle" : undefined}
                       dominant-baseline="central"
                       onPointerEnter={() => setLabelHover(rail().id)}
                       onPointerLeave={() => setLabelHover(null)}
@@ -1240,7 +1290,15 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
                 <g
                   ref={panel}
                   class="sui-levels-timeline__panel"
-                  transform={`translate(${panelX(at())} ${frame().plotTop})`}
+                  classList={{ "sui-levels-timeline__screen": down() }}
+                  transform={
+                    down()
+                      ? screenAt(
+                          frame().viewHeight - panelWidth() - 4,
+                          clearOf(at().x, panelHeight(at().rows.length)),
+                        )
+                      : `translate(${panelX(at())} ${frame().plotTop})`
+                  }
                 >
                   <rect
                     class="sui-levels-timeline__panel-box"
@@ -1348,7 +1406,15 @@ export const LevelsTimeline: Component<LevelsTimelineProps> = (props) => {
             <g
               ref={tipPanel}
               class="sui-levels-timeline__flag-tip"
-              transform={`translate(${tipX(flag())} ${FLAG_TIP_TOP})`}
+              classList={{ "sui-levels-timeline__screen": down() }}
+              transform={
+                down()
+                  ? screenAt(
+                      frame().viewHeight - tipWidth() - FLAG_RULE_TOP - 4,
+                      clearOf(flag().x, panelHeight(flag().details.length)),
+                    )
+                  : `translate(${tipX(flag())} ${FLAG_TIP_TOP})`
+              }
             >
               <rect
                 class="sui-levels-timeline__panel-box"

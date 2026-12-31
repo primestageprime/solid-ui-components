@@ -12,7 +12,14 @@
 // and a chart demo with invented bars would never show that they are the same
 // data.
 import { type Component, createMemo, createSignal } from "solid-js";
-import { WeekCalendar, type WeekCalendarBlock } from "../../src/components/WeekCalendar";
+import {
+  DayClockWeekCalendar,
+  HalfHourWeekCalendar,
+  PinnedHeaderWeekCalendar,
+  ShadedDaysWeekCalendar,
+  WeekCalendar,
+  type WeekCalendarBlock,
+} from "../../src/components/WeekCalendar";
 import {
   WeeklyCashflowChart,
   type WeeklyChartBar,
@@ -112,6 +119,28 @@ const JOBS: Job[] = (() => {
 })();
 
 const jobsInWeek = (week: number): Job[] => JOBS.filter((j) => j.week === week);
+
+// Real clock times: visits from half past midnight to late evening.
+const clockWeek = (startHour: number, endHour: number) => ({
+  days: DAYS,
+  startHour,
+  endHour,
+  blocks: [
+    { day: "Mon", startAt: "7:30", durationInHrs: 4.5 },
+    { day: "Tue", startAt: "0:30", durationInHrs: 1 },
+    { day: "Wed", startAt: "13:00", durationInHrs: 3 },
+    { day: "Fri", startAt: "8:00", durationInHrs: 1.5 },
+    { day: "Sat", startAt: "22:00", durationInHrs: 2 },
+  ].filter((b) => parseInt(b.startAt, 10) >= startHour && parseInt(b.startAt, 10) < endHour),
+  renderBlock: (block: WeekCalendarBlock) => (
+    <CompactSurface class="week-demo-block">
+      <FadedNowrapSublabel>{block.startAt}</FadedNowrapSublabel>
+    </CompactSurface>
+  ),
+});
+const CLOCK_WEEK = clockWeek(0, 24);
+// The variants without clock="24h" still read 1..8 as PM, so start at 9.
+const CLOCK_MORNING = clockWeek(9, 15);
 
 // ── Projection 1: the week as a schedule ─────────────────────────────────────
 const blocksFor = (week: number): WeekCalendarBlock[] =>
@@ -315,6 +344,24 @@ export const OperatingWeekShowcase: Component = () => {
               );
             }}
           />
+        </div>
+      </ContentStack>
+
+      <ContentStack>
+        <SubsectionTitle>DayClockWeekCalendar</SubsectionTitle>
+        <div class="week-demo-day">
+          <DayClockWeekCalendar {...CLOCK_WEEK} />
+        </div>
+      </ContentStack>
+
+      <ContentStack>
+        <SubsectionTitle>HalfHourWeekCalendar</SubsectionTitle>
+        <HalfHourWeekCalendar {...CLOCK_MORNING} />
+        <SubsectionTitle>ShadedDaysWeekCalendar</SubsectionTitle>
+        <ShadedDaysWeekCalendar {...CLOCK_MORNING} />
+        <SubsectionTitle>PinnedHeaderWeekCalendar</SubsectionTitle>
+        <div class="week-demo-day">
+          <PinnedHeaderWeekCalendar {...CLOCK_WEEK} />
         </div>
       </ContentStack>
 

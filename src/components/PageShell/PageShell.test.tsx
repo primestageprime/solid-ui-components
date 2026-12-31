@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppTopBar, PageShell, ScrollingPageShell } from "./index";
 import { PageBodyBox, PageFillChartBox } from "../Layout";
 import { TimeChartStack } from "../TimeChartStack";
-import { TopBarActions } from "../TopBarActions";
+import { SpreadTopBarActions, TopBarActions } from "../TopBarActions";
 
 describe("PageShell", () => {
   it("draws the top bar, the controls bar only when given, and the body", () => {
@@ -42,6 +42,17 @@ describe("PageShell", () => {
     const alert = screen.getByText("Watch out");
     expect(alert.previousElementSibling).toBe(screen.getByLabelText("Page controls"));
     expect(alert.nextElementSibling?.tagName).toBe("MAIN");
+  });
+
+  it("draws the foot after the body", () => {
+    render(() => (
+      <PageShell topBar={<AppTopBar title="T" />} foot={<p>Foot</p>}>
+        {"Body"}
+      </PageShell>
+    ));
+    const foot = screen.getByText("Foot");
+    expect(foot.previousElementSibling?.tagName).toBe("MAIN");
+    expect(foot.nextElementSibling).toBeNull();
   });
 
   it("builds each control once", () => {
@@ -156,7 +167,7 @@ describe("AppTopBar", () => {
   const buttons = () =>
     screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
 
-  it("moves the mode switch and Settings into the account menu when narrow", async () => {
+  it("keeps the theme choice and Settings in the account menu", async () => {
     const { onModeChange, onOpenSettings } = setup(390);
     await waitFor(() =>
       expect(buttons()).toEqual(["Notifications", "Account menu"]),
@@ -165,11 +176,28 @@ describe("AppTopBar", () => {
       fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
       fireEvent.click(screen.getByText(name));
     };
-    choose("Switch to dark mode");
+    choose("Dark");
     expect(onModeChange).toHaveBeenCalledExactlyOnceWith("dark");
     expect(onOpenSettings).not.toHaveBeenCalled();
     choose("Settings");
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it("folds the spread actions into the account menu when narrow", async () => {
+    setBarWidth(390);
+    render(() => (
+      <AppTopBar
+        title="Brand"
+        actions={
+          <SpreadTopBarActions mode="light" onModeChange={() => {}} onOpenSettings={() => {}}
+            onSignIn={() => {}} onSignOut={() => {}} />
+        }
+      />
+    ));
+    await waitFor(() => expect(buttons()).toEqual(["Account menu"]));
+    fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
+    expect(screen.getByText("Settings")).toBeTruthy();
+    expect(screen.getByText("Dark")).toBeTruthy();
   });
 
   it("lets the switcher stand in for the title when narrow", async () => {
@@ -202,7 +230,7 @@ describe("AppTopBar", () => {
     setup(820, "Acme");
     await new Promise((done) => requestAnimationFrame(done));
     expect(screen.getByText(/Brand/)).toBeTruthy();
-    expect(buttons()).toHaveLength(4);
+    expect(buttons()).toHaveLength(2);
   });
 });
 

@@ -92,3 +92,24 @@
 .jtf-heatstream-grid--has-selection .jtf-heatstream-grid__cell--selected {
   filter: brightness(1.2);
 }
+
+/* Time runs down: assets head the columns, time windows label the rows. */
+.jtf-heatstream-grid--down .jtf-heatstream-grid__header {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 4px 2px;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__header--label {
+  width: 56px;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__row-label {
+  white-space: normal;
+  vertical-align: top;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__cell {
+  vertical-align: top;
+  padding: 2px;
+}

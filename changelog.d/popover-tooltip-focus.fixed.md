@@ -1,0 +1,1 @@
+- **`PopoverTooltip`** no longer opens and closes without end after the pointer leaves it. Hover and keyboard focus open it without a move of focus; a tap or a key press still moves focus in, and back out.

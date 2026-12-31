@@ -200,10 +200,12 @@ export interface ActionPillProps {
   detail?: string;
   color?: string;
   active?: boolean;
+  mark?: "leaves" | "stays";
   pressLabel: string;
   removeLabel: string;
   onPress: () => void;
   onRemove: () => void;
+  onRemoveAim?: (aimed: boolean) => void;
 }
 export declare const ActionPill: (props: ActionPillProps) => ReactElement;
 

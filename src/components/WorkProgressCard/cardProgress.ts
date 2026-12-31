@@ -46,20 +46,20 @@ export const CARD_BAR_COLOR = {
   remainder: "rgba(var(--sui-accent-rgb, 28, 126, 214), 0.30)", // in-progress remainder (faded)
   overrun: "color-mix(in srgb, var(--sui-danger, #8b0a2e) 55%, black)", // over-budget overrun (dark)
   unused: "var(--sui-text-muted, #4b5563)", // unused budget (grey)
-  empty: "rgba(140, 170, 210, 0.18)", //       no progress / stalled remainder (dim)
+  empty: "var(--sui-border-subtle, rgba(140, 170, 210, 0.18))", //       no progress / stalled remainder (dim)
 } as const;
 
 /** ⚠ / ? sign badge color. */
 export const CARD_SIGN_COLOR = "var(--sui-accent, #00d4ff)";
 
 const STATUS_ACCENT: Record<WorkStatus, string> = {
-  NEW: "rgba(255, 255, 255, 0.5)",
-  TODO: "rgba(255, 255, 255, 0.5)",
+  NEW: "var(--sui-text-quiet, rgba(255, 255, 255, 0.5))",
+  TODO: "var(--sui-text-quiet, rgba(255, 255, 255, 0.5))",
   DOING: CARD_SIGN_COLOR,
   DONE: CARD_BAR_COLOR.fillDone,
   BLOCKED: CARD_SIGN_COLOR,
   QUESTION: CARD_SIGN_COLOR,
-  CLOSED: "rgba(255, 255, 255, 0.4)",
+  CLOSED: "var(--sui-text-quiet, rgba(255, 255, 255, 0.4))",
 };
 
 /** Border/label accent color for a status. */

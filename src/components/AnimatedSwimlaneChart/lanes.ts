@@ -34,6 +34,37 @@ export function visibleChildRowCount(
   return max;
 }
 
+/** How many columns from DOING the farthest card sits, either side. */
+export function deepestColumn(nodes: StatusFlowNode[]): number {
+  const effective = resolveParentStatuses(nodes, "DOING");
+  const parentIds = new Set<string>();
+  for (const n of nodes) if (n.parentId) parentIds.add(n.parentId);
+  let deepest = 0;
+  for (const n of nodes) {
+    if (parentIds.has(n.id)) continue;
+    const col = computeColFor(n, nodes, (id) => effective.get(id));
+    deepest = Math.max(deepest, Math.abs(col));
+  }
+  return deepest;
+}
+
+const DOWN_CARD_MIN_PX = 132;
+
+/**
+ * Card width in a downward chart: narrow enough that a lane holding a parent
+ * and one column of children fits the box, never wider than the configured
+ * card, never too narrow to read.
+ */
+export function downCardWidth(
+  boxWidth: number,
+  configured: number,
+  lanePadding: number,
+  parentGap: number,
+): number {
+  const fit = Math.floor((boxWidth - 2 * lanePadding - parentGap) / 2);
+  return Math.min(configured, Math.max(DOWN_CARD_MIN_PX, fit));
+}
+
 export interface LaneGroup {
   /** Lane id — the parent's id when grouped, "default" for ungrouped. */
   id: string;

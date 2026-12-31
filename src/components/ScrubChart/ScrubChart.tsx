@@ -33,6 +33,7 @@ import {
   createSignal,
   createUniqueId,
   mergeProps,
+  on,
   onCleanup,
   onMount,
 } from "solid-js";
@@ -43,6 +44,7 @@ import { clamp } from "../../internal/math/clamp";
 import { safeSetPointerCapture } from "../../internal/pointer/safeSetPointerCapture";
 import { DateAxis, type Cell } from "../DateAxis";
 import { standsApart } from "../Chart/plotLock";
+import { DOWN_TIME_GUTTER_PX, directedHeight } from "../Chart/orientation";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { ScrubChartExpandControl } from "./ScrubChartExpandControl";
 import { ScrubChartMinimizedBar } from "./ScrubChartMinimizedBar";
@@ -70,6 +72,7 @@ import {
   X_TICK_LENGTH,
   DEFAULT_X_MAX_TICKS,
   defaultYTickCount,
+  DOWN_Y_TICK_PITCH,
   CORNER_FOOTPRINT,
   CORNER_LEVEL_OFFSET,
   Y_AXIS_MODE_COLUMN,
@@ -143,6 +146,16 @@ export const ScrubChart = <C extends Cell>(
   // says can change the height it was measured from. (Contrast the WIDTH of a
   // `max-content` box, where exactly that cycle closes.)
   const filling = () => props.chartHeight === "fill";
+  // Time runs right unless this chart or its stack is asked for down: the chart
+  // hands its geometry to the app's own drawing, so it never turns by itself
+  // (the views built on it apply the layout law). Downward the drawing is made
+  // exactly as it is rightward, in its own units, and the stylesheet turns its
+  // layers a quarter turn: `chartWidth` stays the length ALONG TIME (on screen
+  // the frame's height) and `chartHeight` the length across it (its width).
+  const direction = () => props.direction ?? props.plotLock?.asked() ?? "right";
+  const down = () => direction() === "down";
+  /** The frame's measured width, which a chart running down draws across. */
+  const [breadth, setBreadth] = createSignal(0);
   const [measuredHeight, setMeasuredHeight] = createSignal(0);
   const collapsedHeight = () => {
     if (!filling())
@@ -177,7 +190,7 @@ export const ScrubChart = <C extends Cell>(
   );
   // ONE height accessor drives the plot span, the axis rows, the window band
   // and the `viewBox`, so the whole chart follows the frame frame by frame.
-  const chartHeight = createChartHeightTween({
+  const tweenedHeight = createChartHeightTween({
     target: targetHeight,
     // A caller who moves `chartHeight` itself keeps the jump it has always
     // had: the tween is off until the master switch turns it on.
@@ -185,6 +198,8 @@ export const ScrubChart = <C extends Cell>(
       expandable() && (props.expandTransition ?? DEFAULT_EXPAND_TRANSITION_MS),
     reducedMotion: prefersReducedMotion,
   });
+  const chartHeight = () =>
+    down() ? breadth() || DEFAULT_CHART_HEIGHT : tweenedHeight();
   // ── The top-right control + the minimized bar ────────────────────────
   // `topAction` is the master switch. `true` and an object both ask for the
   // button; only an object changes it. The chart minimizes itself unless the
@@ -249,6 +264,8 @@ export const ScrubChart = <C extends Cell>(
   // clear of it.
   const xAxisHeight = () =>
     Math.max(
+      // Running down, the time labels stand beside the axis and take a column.
+      down() ? DOWN_TIME_GUTTER_PX : 0,
       ((props.xTickCadence ?? "none") !== "none"
         ? props.hideXLabels === true
           ? X_TICK_LENGTH
@@ -310,9 +327,11 @@ export const ScrubChart = <C extends Cell>(
       // width means the frame has no layout box yet (display: none, a detached
       // host, jsdom); the seed stays until the observer reports a real size.
       const box = el.getBoundingClientRect();
-      const width = Math.round(box.width);
+      const along = down() ? box.height : box.width;
+      const width = Math.round(along);
+      setBreadth(box.width);
       if (width > 0) {
-        setChartWidth(box.width);
+        setChartWidth(along);
         // Reported from the two measurements only — the seed is a guess.
         props.onChartWidthChange?.(width);
       }
@@ -337,8 +356,11 @@ export const ScrubChart = <C extends Cell>(
         observeSize(el, (size) => {
           // The frame's own width, not the rounded one: on a plot lock each
           // chart must take its day pitch from the same width.
-          setChartWidth(el.getBoundingClientRect().width || size.width);
-          props.onChartWidthChange?.(size.width);
+          const rect = el.getBoundingClientRect();
+          const length = down() ? size.height : size.width;
+          setBreadth(rect.width || size.width);
+          setChartWidth((down() ? rect.height : rect.width) || length);
+          props.onChartWidthChange?.(length);
           // Only in fill mode: in the numeric path the height is the caller's
           // and measuring it would be a second, contradicting source of truth.
           //
@@ -353,8 +375,24 @@ export const ScrubChart = <C extends Cell>(
     });
   };
 
+  // A resize across the phone width turns the chart: measure it again.
+  createEffect(
+    on(
+      direction,
+      () => {
+        const rect = frameEl?.getBoundingClientRect();
+        if (!rect || rect.width <= 0) return;
+        setBreadth(rect.width);
+        setChartWidth(down() ? rect.height : rect.width);
+      },
+      { defer: true },
+    ),
+  );
+
   // Vertical plot region — independent of y-axis width.
-  const vSpan = () => insetSpan(chartHeight(), 0, xAxisHeight());
+  // Running down, the values run across the screen: the last label is centred
+  // on the far edge and needs half its width there.
+  const vSpan = () => insetSpan(chartHeight(), down() ? 24 : 0, xAxisHeight());
   const plotTop = () => vSpan().start;
   const plotBottom = () => vSpan().end;
   const plotHeight = () => vSpan().size;
@@ -363,9 +401,12 @@ export const ScrubChart = <C extends Cell>(
   // y-domain tween carries the resnapped fit beside the height tween. A
   // count read from the tweened height would retarget the fit on every
   // frame the count crossed a step. See `defaultYTickCount`.
+  // Running down, the value labels stand side by side, so each needs its width.
   const yTickCount = () =>
     props.yTickCount ??
-    defaultYTickCount(insetSpan(targetHeight(), 0, xAxisHeight()).size);
+    (down()
+      ? Math.max(2, Math.floor((chartHeight() - xAxisHeight()) / DOWN_Y_TICK_PITCH))
+      : defaultYTickCount(insetSpan(targetHeight(), 0, xAxisHeight()).size));
 
   // ── Track the inner DateAxis's scroll position + viewport width so we
   //    can render the window-band overlay over the slice of overview data
@@ -373,6 +414,14 @@ export const ScrubChart = <C extends Cell>(
   const [axisScrollLeft, setAxisScrollLeft] = createSignal(0);
   const [axisViewportWidth, setAxisViewportWidth] = createSignal(0);
   let axisScrollEl: HTMLDivElement | undefined;
+  /** The ribbon's scroll position, content length and viewport along time. */
+  const axisOffset = (el: HTMLElement) => (down() ? el.scrollTop : el.scrollLeft);
+  const axisLength = (el: HTMLElement) => (down() ? el.scrollHeight : el.scrollWidth);
+  const axisViewport = (el: HTMLElement) => (down() ? el.clientHeight : el.clientWidth);
+  const setAxisOffset = (el: HTMLElement, at: number) => {
+    if (down()) el.scrollTop = at;
+    else el.scrollLeft = at;
+  };
   /**
    * Put a freshly mounted ribbon back at `left`.
    *
@@ -393,12 +442,12 @@ export const ScrubChart = <C extends Cell>(
     attempt: number,
   ) => {
     if (left <= 0) return;
-    if (el.scrollWidth <= el.clientWidth && attempt < AXIS_LAYOUT_FRAMES) {
+    if (axisLength(el) <= axisViewport(el) && attempt < AXIS_LAYOUT_FRAMES) {
       if (typeof requestAnimationFrame === "function")
         requestAnimationFrame(() => restoreAxisScroll(el, left, attempt + 1));
       return;
     }
-    el.scrollLeft = left;
+    setAxisOffset(el, left);
   };
   const handleAxisRef = (el: HTMLDivElement) => {
     axisScrollEl = el;
@@ -406,14 +455,14 @@ export const ScrubChart = <C extends Cell>(
     // the fresh element's 0. The programmatic write fires a `scroll` event, so
     // the signal catches up once the ribbon has laid out.
     restoreAxisScroll(el, axisScrollLeft(), 0);
-    setAxisViewportWidth(el.clientWidth);
-    setAxisScrollLeft(el.scrollLeft);
-    el.addEventListener("scroll", () => setAxisScrollLeft(el.scrollLeft), {
+    setAxisViewportWidth(axisViewport(el));
+    setAxisScrollLeft(axisOffset(el));
+    el.addEventListener("scroll", () => setAxisScrollLeft(axisOffset(el)), {
       passive: true,
     });
     // Re-measure clientWidth (NOT the observed content box) so the scrollbar
     // accounting is unchanged; observeSize only governs when this runs.
-    onCleanup(observeSize(el, () => setAxisViewportWidth(el.clientWidth)));
+    onCleanup(observeSize(el, () => setAxisViewportWidth(axisViewport(el))));
   };
 
   // Map the axis's scroll window onto cell indices using the axis's ACTUAL
@@ -432,7 +481,7 @@ export const ScrubChart = <C extends Cell>(
     // resize; measure the live scroll content width off the same element.
     const scrollLeft = axisScrollLeft();
     const viewport = axisViewportWidth();
-    const scrollWidth = axisScrollEl ? axisScrollEl.scrollWidth : 0;
+    const scrollWidth = axisScrollEl ? axisLength(axisScrollEl) : 0;
     // Real per-cell width from measured geometry; fall back to the prop hint
     // before first layout (scrollWidth === 0).
     const w = scrollWidth > 0 ? scrollWidth / n : cellWidth();
@@ -507,7 +556,8 @@ export const ScrubChart = <C extends Cell>(
     tickCount: yTickCount,
     formatLabel: fmtY,
     axisWidth: () => props.yAxisWidth,
-    minWidth: originColumn,
+    // Running down, the corner switch does not stand in the value labels' row.
+    minWidth: () => (down() ? 0 : originColumn()),
     transitionMs: () => props.yFitTransition ?? DEFAULT_Y_FIT_TRANSITION_MS,
   });
   const yScale = yAxis.scale;
@@ -559,8 +609,10 @@ export const ScrubChart = <C extends Cell>(
     createEffect(() => {
       lockMember.report({
         natural: naturalInsets(),
-        origin: frameEl?.getBoundingClientRect().left ?? 0,
+        // Where the box starts ALONG TIME on the page.
+        origin: (down() ? frameEl?.getBoundingClientRect().top : frameEl?.getBoundingClientRect().left) ?? 0,
         width: chartWidth(),
+        stacked: down(),
         ...(props.labelGutter === undefined ? {} : { gutter: props.labelGutter }),
         // Opening full screen resizes the chart, so this re-reports then.
         apart: standsApart(frameEl),
@@ -664,21 +716,21 @@ export const ScrubChart = <C extends Cell>(
     const canDefer = typeof requestAnimationFrame === "function";
     const applyScroll = (attempt: number) => {
       // Content not yet wider than the viewport → layout not ready; retry.
-      if (el.scrollWidth <= el.clientWidth && attempt < AXIS_LAYOUT_FRAMES) {
+      if (axisLength(el) <= axisViewport(el) && attempt < AXIS_LAYOUT_FRAMES) {
         if (canDefer) requestAnimationFrame(() => applyScroll(attempt + 1));
         return;
       }
       // Use the measured per-cell width (see windowCells) and clamp the target
       // to the scrollable range, so centering on the last cell pins it to the
       // right edge instead of overshooting.
-      const w = el.scrollWidth > 0 ? el.scrollWidth / n : cellWidth();
-      const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+      const w = axisLength(el) > 0 ? axisLength(el) / n : cellWidth();
+      const maxScroll = Math.max(0, axisLength(el) - axisViewport(el));
       const target = Math.min(
         maxScroll,
-        Math.max(0, (req.index + 0.5) * w - el.clientWidth / 2),
+        Math.max(0, (req.index + 0.5) * w - axisViewport(el) / 2),
       );
       el.scrollTo({
-        left: target,
+        [down() ? "top" : "left"]: target,
         behavior: attempt === 0 ? "smooth" : "auto",
       });
     };
@@ -742,18 +794,34 @@ export const ScrubChart = <C extends Cell>(
   /** The frame's measured size. A print makes no new layout, so what is over the
    *  lines reads the width that they are drawn at, to stay on them. */
   const frameStyle = () => ({
-    height: filling() ? undefined : `${chartHeight()}px`,
+    height: filling()
+      ? undefined
+      : `${down() ? directedHeight(targetHeight(), "down") : chartHeight()}px`,
+    "--sui-scrub-length": `${chartWidth()}px`,
+    "--sui-scrub-breadth": `${chartHeight()}px`,
     "--sui-chart-drawn-width": `${chartWidth()}px`,
   });
-  const axisHitStyle = (): JSX.CSSProperties => ({
-    top: `${plotTop()}px`,
-    width: `${plotLeft()}px`,
-    height: `${Math.max(0, plotBottom() + CORNER_LEVEL_OFFSET - plotTop())}px`,
-  });
+  // Running down, the value labels run across the top of the frame.
+  const axisHitStyle = (): JSX.CSSProperties =>
+    down()
+      ? {
+          top: "0px",
+          left: "0px",
+          width: `${Math.max(0, chartHeight() - plotTop())}px`,
+          height: `${plotLeft()}px`,
+        }
+      : {
+          top: `${plotTop()}px`,
+          width: `${plotLeft()}px`,
+          height: `${Math.max(0, plotBottom() + CORNER_LEVEL_OFFSET - plotTop())}px`,
+        };
   const rangeEditorStyle = (): JSX.CSSProperties => ({
-    top: `${plotTop() + 4}px`,
-    left: `${plotLeft() + 4}px`,
+    top: `${(down() ? plotLeft() : plotTop()) + 4}px`,
+    left: `${(down() ? 0 : plotLeft()) + 4}px`,
   });
+  /** The corner controls hang from the x-axis row; running down there is none
+   *  to hang from, so they keep the frame's bottom corners. */
+  const cornerTop = () => (down() ? undefined : plotBottom);
 
   const yToPlot = (v: number): number => {
     const s = yScale();
@@ -791,6 +859,7 @@ export const ScrubChart = <C extends Cell>(
     liveHoverY: hoverY,
     liveReadoutIndex: readoutIndex,
     clip,
+    direction: direction(),
   });
 
   // ── Pointer-driven pan / click on the chart frame ────────────────────
@@ -812,10 +881,18 @@ export const ScrubChart = <C extends Cell>(
    * observed, so the frame can differ from `chartWidth` by a part of a pixel,
    * and the drawing stretches over it.
    */
-  const xInFrameOf = (frame: HTMLElement, clientX: number): number => {
+  const xInFrameOf = (frame: HTMLElement, at: number): number => {
     const rect = frame.getBoundingClientRect();
-    const x = clientX - rect.left;
-    return rect.width > 0 ? (x * chartWidth()) / rect.width : x;
+    const x = at - (down() ? rect.top : rect.left);
+    const drawn = down() ? rect.height : rect.width;
+    return drawn > 0 ? (x * chartWidth()) / drawn : x;
+  };
+  /** A pointer's client position along time. */
+  const along = (e: PointerEvent): number => (down() ? e.clientY : e.clientX);
+  /** A pointer's y in the drawing's own units. */
+  const yInFrameOf = (frame: HTMLElement, e: PointerEvent): number => {
+    const rect = frame.getBoundingClientRect();
+    return down() ? rect.right - e.clientX : e.clientY - rect.top;
   };
   // `cellAtClientX` CLAMPS a coordinate outside the plot to the nearest cell.
   // The pan gesture and the click-to-scrub gesture both want that: a drag or a
@@ -857,15 +934,15 @@ export const ScrubChart = <C extends Cell>(
   const handlePointerDown = (e: PointerEvent) => {
     if (!axisScrollEl || props.cells.length === 0 || e.button !== 0) return;
     chartGesture = {
-      startClientX: e.clientX,
-      startScrollLeft: axisScrollEl.scrollLeft,
+      startClientX: along(e),
+      startScrollLeft: axisOffset(axisScrollEl),
       pointerId: e.pointerId,
       panActive: false,
     };
   };
   const handlePointerMove = (e: PointerEvent) => {
     if (!chartGesture || !axisScrollEl) return;
-    const dx = e.clientX - chartGesture.startClientX;
+    const dx = along(e) - chartGesture.startClientX;
     if (!chartGesture.panActive) {
       if (Math.abs(dx) < CHART_PAN_THRESHOLD_PX) return;
       chartGesture.panActive = true;
@@ -878,10 +955,10 @@ export const ScrubChart = <C extends Cell>(
     // narrower than the `cellWidth` prop. scrollLeft is clamped by the browser.
     const n = props.cells.length;
     const w =
-      n > 0 && axisScrollEl.scrollWidth > 0
-        ? axisScrollEl.scrollWidth / n
+      n > 0 && axisLength(axisScrollEl) > 0
+        ? axisLength(axisScrollEl) / n
         : cellWidth();
-    axisScrollEl.scrollLeft = chartGesture.startScrollLeft + dx * (w / pitch);
+    setAxisOffset(axisScrollEl, chartGesture.startScrollLeft + dx * (w / pitch));
   };
   const handlePointerUp = (e: PointerEvent) => {
     if (!chartGesture) return;
@@ -899,7 +976,7 @@ export const ScrubChart = <C extends Cell>(
     // Below-threshold pointerup that isn't a cancel resolves as a click —
     // scrub to the cell at the pointer x.
     if (!wasPan && e.type !== "pointercancel") {
-      const idx = cellAtClientX(e.clientX);
+      const idx = cellAtClientX(along(e));
       if (idx !== null) emitScrub(idx, props.cells[idx]);
     }
   };
@@ -912,8 +989,8 @@ export const ScrubChart = <C extends Cell>(
       return;
     }
     // Outside the plot there is no cell to read out — see cellUnderClientX.
-    setHoverIndex(cellUnderClientX(e.clientX));
-    setHoverY(frameEl ? e.clientY - frameEl.getBoundingClientRect().top : null);
+    setHoverIndex(cellUnderClientX(along(e)));
+    setHoverY(frameEl ? yInFrameOf(frameEl, e) : null);
   };
   const handleHoverLeave = () => {
     if (!props.hover) return;
@@ -932,6 +1009,7 @@ export const ScrubChart = <C extends Cell>(
       classList={{
         "sui-scrub-chart--fill": filling() && !minimized(),
         "sui-scrub-chart--framed": !ownChrome(),
+        "sui-scrub-chart--down": down(),
       }}
     >
       <Show
@@ -1114,7 +1192,7 @@ export const ScrubChart = <C extends Cell>(
             <ScrubChartYAxisModeControl
               mode={() => props.yAxisMode ?? "auto"}
               onSelect={(mode) => props.onYAxisModeChange?.(mode)}
-              axisTop={plotBottom}
+              axisTop={cornerTop()}
             />
           </Show>
           {/* The y-axis as a button, fixed mode only — after the gesture
@@ -1146,7 +1224,7 @@ export const ScrubChart = <C extends Cell>(
             <ScrubChartYFitControl
               mode={yScaleMode}
               onSelect={selectYScaleMode}
-              axisTop={plotBottom}
+              axisTop={cornerTop()}
             />
           </Show>
           {/* Expand chevron — rendered only when `chartHeightExpanded` is set.
@@ -1157,7 +1235,7 @@ export const ScrubChart = <C extends Cell>(
             <ScrubChartExpandControl
               expanded={expanded}
               onToggle={toggleExpanded}
-              axisTop={plotBottom}
+              axisTop={cornerTop()}
             />
           </Show>
           {/* Top-right control — rendered only when `topAction` is set. It
@@ -1199,6 +1277,12 @@ export const ScrubChart = <C extends Cell>(
         <Show when={scrubOn()}>
           <div
             class="sui-scrub-chart__ribbon"
+            // The column is as wide as a day cell; rightward it says nothing.
+            ref={(el) =>
+              createEffect(() => {
+                if (down()) el.style.setProperty("--sui-scrub-ribbon-width", `${cellWidth()}px`);
+              })
+            }
             style={
               props.ribbonAccent
                 ? {
@@ -1219,6 +1303,7 @@ export const ScrubChart = <C extends Cell>(
               onCellClick={(idx, cell) => emitScrub(idx, cell)}
               renderCell={props.renderCell}
               scrollableRef={handleAxisRef}
+              direction={direction()}
             />
           </div>
         </Show>

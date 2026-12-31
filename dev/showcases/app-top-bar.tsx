@@ -1,6 +1,6 @@
 // AppTopBar — ONE app header for every app. Two apps fill the same frame: jtf
 // (brand, grouped nav, job queue, account menu with Settings and a version) and
-// Forecasting (brand, company switcher, eight pages, TopBarActions). Each pair
+// Forecasting (brand, company switcher, eight pages, SpreadTopBarActions). Each pair
 // sits in the same container width, so the two compare directly.
 //
 // The showcase plays the app, as nav-tabs.tsx does: it listens on the document
@@ -24,7 +24,7 @@ import {
   SectionTitle,
 } from "../../src/components/Text";
 import { BarCountButton } from "../../src/components/TooltipIconButton";
-import { type ColorMode, TopBarActions } from "../../src/components/TopBarActions";
+import { type ColorMode, SpreadTopBarActions } from "../../src/components/TopBarActions";
 import { BarUserMenu, type UserMenuUser } from "../../src/components/UserMenu";
 
 const ROOMS = [
@@ -176,7 +176,7 @@ const ForecastingHeader: Component<{
       />
     }
     actions={
-      <TopBarActions
+      <SpreadTopBarActions
         notifications={{
           items: ITEMS,
           onAction: (item) => props.onEvent(`open "${item.title}"`),

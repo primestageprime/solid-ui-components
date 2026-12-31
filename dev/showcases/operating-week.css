@@ -36,3 +36,10 @@
 .week-demo-block--maintenance {
   border-left-color: var(--sui-success);
 }
+
+/* A day of clock times is taller than the screen; the header pins to this box. */
+.week-demo-day {
+  max-width: 900px;
+  max-height: 420px;
+  overflow: auto;
+}

@@ -425,6 +425,39 @@ test can measure this. `src/themes/__tests__/selectionSize.test.ts` reads the
 stylesheets and refuses a new size property on a selected state. It does not
 replace the pass: it cannot see a mark that a component adds in its markup.
 
+### The theme choice lives in Settings
+
+Peter, 2026-12-30: "the light dark theme switcher should be in the settings
+menu, and the settings menu should open off of clicking your profile icon. That
+should incrementally apply to all of the websites."
+
+The law, for every app, at every width, signed in or out:
+
+1. **Settings opens from the profile icon.** The icon opens Settings, or a menu
+   with Settings in it.
+2. **The theme choice is in Settings.**
+3. **Nothing else holds either.** No other visible control: no gear, sun or moon
+   in the bar, the nav or a page. Keyboard shortcuts are allowed.
+4. **The choice is `STOCK_THEMES`:** HUD, Material 3 light and Material 3 dark.
+5. **The app owns the theme.** A pick reports a `ThemeId`; the app calls
+   `loadTheme` and `persistTheme`. Picking the current theme changes nothing.
+
+Two shapes keep the law:
+
+| App | Shape |
+|-----|-------|
+| No Settings sheet | The profile icon opens `UserMenu`, which takes `theme` and is the settings menu. |
+| Has a Settings sheet | The profile icon opens the sheet, or a `UserMenu` whose Settings row opens it. The theme choice is in one of the two, not both. round to it opens the sheet and holds the choice there. |
+
+`TopBarActions` uses the first shape: it has no button for Settings or the theme.
+Its `mode` (Light and Dark only) is for an app that has not moved to `theme` yet.
+
+**One exception: Thorcasting's header.** Adlai, 2026-12-30: "Let's use the header
+bar space while we have it available. It's okay for it to shrink down into that
+thing if we're getting low on space". `SpreadTopBarActions` puts Settings and the
+light/dark switch in the bar while every page tab has its room too, and in the
+profile icon's menu when not. No other app uses it.
+
 ## Showcase Conventions
 
 Each component gets a showcase file in `dev/showcases/` following the depth layout:

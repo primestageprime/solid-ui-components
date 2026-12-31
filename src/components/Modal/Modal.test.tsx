@@ -2,6 +2,7 @@ import { render, fireEvent } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { Modal, createModal } from "./Modal";
+import { LargeModal, LargeSheetModal } from "./variants";
 
 // Modal renders through a Portal, so its markup lands on document.body rather
 // than the render() container. Queries here go through `document` deliberately.
@@ -172,5 +173,18 @@ describe("createModal", () => {
     expect(document.querySelector(".sui-modal__title")?.textContent).toBe(
       "Delete?",
     );
+  });
+});
+
+describe("Modal narrow sheet (diddit #4725)", () => {
+  it("is opt-in: LargeModal has no sheet class, LargeSheetModal is the same modal with one", () => {
+    const classes = (M: typeof LargeModal) => {
+      const { unmount } = render(() => <M open={true} onClose={() => {}} title="T" />);
+      const found = dialog()?.className;
+      unmount();
+      return found;
+    };
+    expect(classes(LargeModal)).toBe("sui-modal sui-modal--lg");
+    expect(classes(LargeSheetModal)).toBe("sui-modal sui-modal--lg sui-modal--narrow-sheet");
   });
 });

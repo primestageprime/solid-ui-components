@@ -5,6 +5,7 @@
 // choice; a number, or nothing, for a figure. Money is integer cents throughout.
 import { filter, map, some } from "../../fn";
 import { formatCents } from "../../internal/format/cents";
+import type { Phrase } from "../PhraseText";
 
 /** The answers so far, as a rule of one field reads them. */
 export type FormAnswers = Readonly<Record<string, unknown>>;
@@ -83,7 +84,7 @@ export interface PickFormField<Id extends string = string> extends FieldWords {
 
 export interface TickOption<Id extends string = string> extends FormOption<Id> {
   /** One line under the option. */
-  readonly hint?: string;
+  readonly hint?: Phrase;
 }
 
 /** Any number of a few answers, each with its own tick. */

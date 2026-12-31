@@ -1,7 +1,7 @@
 // TooltipIconButton showcase — an icon-only button that names itself in a
 // SUI Tooltip. `label` is the tooltip text and the accessible name.
 import { type Component, createSignal } from "solid-js";
-import { RowDeleteButton, TooltipIconButton } from "../../src/components/TooltipIconButton";
+import { BarTooltipIconButton, RowDeleteButton, TooltipIconButton } from "../../src/components/TooltipIconButton";
 import { ClusterRow } from "../../src/components/Layout";
 import { RemovableItemCard } from "../../src/components/Card";
 import { TreeTable } from "../../src/components/TreeTable";
@@ -37,6 +37,13 @@ export const TooltipIconButtonShowcase: Component = () => {
             />
           </ClusterRow>
         </div>
+      </div>
+      <div class="example-group">
+        <SectionTitle>BarTooltipIconButton</SectionTitle>
+        <MutedBody>An app's own action in its top bar.</MutedBody>
+        <ClusterRow>
+          <BarTooltipIconButton icon="fullscreen" label="Full screen" onClick={bump} />
+        </ClusterRow>
       </div>
       <div class="example-group">
         <SectionTitle>RowDeleteButton</SectionTitle>

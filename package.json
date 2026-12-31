@@ -29,6 +29,20 @@
       "import": "./dist/unstable.js",
       "default": "./dist/unstable.js"
     },
+    "./gestures": {
+      "source": "./src/gestures.ts",
+      "types": "./dist/gestures.d.ts",
+      "browser": "./dist/gestures.js",
+      "import": "./dist/gestures.js",
+      "default": "./dist/gestures.js"
+    },
+    "./phrase": {
+      "source": "./src/phrase.ts",
+      "types": "./dist/phrase.d.ts",
+      "browser": "./dist/phrase.js",
+      "import": "./dist/phrase.js",
+      "default": "./dist/phrase.js"
+    },
     "./testing/jsdom-nan-shim": {
       "source": "./src/testing/jsdomNaNDeclarationShim.ts",
       "types": "./src/testing/jsdomNaNDeclarationShim.ts",
@@ -135,7 +149,9 @@
     "visual-qa": "node scripts/visual-qa.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --pool=forks",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "demo:gestures": "node demos/gestures/assets.mjs && vite --config demos/gestures/vite.config.ts",
+    "build:demo:gestures": "node demos/gestures/assets.mjs && vite build --config demos/gestures/vite.config.ts"
   },
   "keywords": [
     "solidjs",
@@ -149,6 +165,7 @@
     "node": ">=18"
   },
   "peerDependencies": {
+    "@mediapipe/tasks-vision": "~0.10.35",
     "d3-scale": "^4.0.0",
     "solid-js": "^1.9.0"
   },
@@ -156,24 +173,31 @@
     "@biomejs/biome": "2.5.2",
     "@huggingface/transformers": "^4.3.1",
     "@material/material-color-utilities": "^0.3.0",
+    "@mediapipe/tasks-vision": "0.10.35",
     "@solidjs/testing-library": "^0.8.10",
     "@types/d3-scale": "^4.0.8",
     "@types/node": "^26.1.0",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "d3-scale": "^4.0.2",
     "jsdom": "^30.0.1",
     "playwright-core": "^1.66.1",
     "solid-devtools": "^0.34.5",
     "solid-js": "^1.9.14",
-    "typescript": "^6.0.3",
-    "vite": "^6.4.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^6.4.6",
     "vite-plugin-dts": "^5.0.3",
     "vite-plugin-solid": "^2.11.12",
-    "vitest": "^4.1.9"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@kobalte/core": "^0.13.12",
     "d3-dag": "^1.2.1",
     "katex": "^0.17.0"
+  },
+  "peerDependenciesMeta": {
+    "@mediapipe/tasks-vision": {
+      "optional": true
+    }
   }
 }

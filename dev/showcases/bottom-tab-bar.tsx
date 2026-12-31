@@ -17,7 +17,7 @@ const TABS = [
     label: "Books",
     icon: "M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z",
   },
-  { href: "#vote", label: "Vote", icon: "M4 12l5 5L20 6" },
+  { href: "#vote", label: "Vote", icon: "M4 12l5 5L20 6", badge: 14 },
   {
     href: "#reading",
     label: "Reading",
@@ -39,7 +39,8 @@ export const BottomTabBarShowcase: Component = () => {
         <MutedBody>
           Icon-over-label tabs pinned under a phone page. Plain links: pass{" "}
           <code>items</code> and the current
-          <code> active</code> href. Current: {active()}
+          <code> active</code> href; a <code>badge</code> counts what waits in a
+          section. Current: {active()}
         </MutedBody>
         <div
           class="bottom-tab-bar-demo"

@@ -4,14 +4,18 @@
 import { type Component, createSignal, For } from "solid-js";
 import { SmallButton } from "../../src/components/Button";
 import { Icon, SmallIcon } from "../../src/components/Icon";
+import { EllipsisText } from "../../src/components/DataDisplay/EllipsisText";
 import {
   ClusterRow,
   NarrowStack,
+  FlexRow,
+  HugClusterRow,
   ProportionalItem,
   ProportionalStack,
   SpacedStack,
   TightStack,
   UnclippedProportionalItem,
+  YieldingBox,
 } from "../../src/components/Layout";
 import { Modal, SmallModal } from "../../src/components/Modal";
 import { FillSimplePanel, SimplePanel } from "../../src/components/Panel";
@@ -138,6 +142,22 @@ export const FixedOptionVariantsShowcase: Component = () => {
               </ProportionalStack>
             </div>
           </div>
+        </NarrowStack>
+
+        <NarrowStack>
+          <SectionTitle>YieldingBox</SectionTitle>
+          <MutedBody>
+            Narrow the window: the name gives way, and the label after it keeps
+            its width.
+          </MutedBody>
+          <FlexRow>
+            <YieldingBox>
+              <EllipsisText tooltip="Heavy winter with a large customer stopping early, and two more crews from the spring on" />
+            </YieldingBox>
+            <HugClusterRow>
+              <TextLabel>Unsaved</TextLabel>
+            </HugClusterRow>
+          </FlexRow>
         </NarrowStack>
       </SpacedStack>
     </div>

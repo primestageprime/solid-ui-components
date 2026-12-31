@@ -33,6 +33,10 @@
 //
 // The geometry is `targetBarGeometry.ts`; `targetBarRows` prints it.
 // ============================================
+import { Dynamic } from "solid-js/web";
+import { DOWN_HOST_STYLE } from "../Chart/orientation";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import {
   type Component,
   Index,
@@ -78,6 +82,9 @@ import {
 } from "./targetBarGeometry";
 
 export interface TargetBarChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   /** One entry per series (a job type, say), drawn side by side per period. */
   readonly series: readonly TargetBarSeries[];
   /** The periods on the x axis, ascending (month indices, say). */
@@ -128,6 +135,8 @@ const TOOLTIP_DELAY_MS = 250;
 /** The armed grip's overhang plus a gap, beyond half a bar, in px. */
 const TOOLTIP_CLEARANCE = 13;
 
+const DownHost = createBox({ grow: true, style: { ...DOWN_HOST_STYLE } });
+
 /** Never sized by its content: fills a definite parent, else takes an aspect. */
 const MeasuredHost = createBox({
   grow: true,
@@ -166,6 +175,7 @@ const STANDING_LABEL: Record<TargetBarStanding, string> = {
 };
 
 export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
+  const direction = useTimeDirection(() => props.direction);
   const [box, setBox] = createSignal<{ width: number; height: number }>(
     TARGET_BAR_FALLBACK_SIZE,
   );
@@ -200,8 +210,12 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
   const offsetOf = (i: number): number => slotOffset(i, props.series.length);
 
   return (
-    <MeasuredHost ref={frame}>
+    <Dynamic
+      component={direction() === "down" ? DownHost : MeasuredHost} ref={frame}>
       <Chart
+        direction={direction()}
+        // A measured host already is the box: take it, with no height floor.
+        fill={direction() === "down"}
         width={box().width}
         height={box().height}
         xDomain={[first() - 0.5, last() + 0.5]}
@@ -293,7 +307,7 @@ export const TargetBarChart: Component<TargetBarChartProps> = (props) => {
           valueFormat={props.valueFormat}
         />
       </Chart>
-    </MeasuredHost>
+    </Dynamic>
   );
 };
 

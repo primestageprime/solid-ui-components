@@ -1,0 +1,1 @@
+On a phone, time now runs top to bottom in `BalanceReviewChart`, `VarianceStripChart` and `SlotStackChart` too (not on a locked time axis yet), with labels placed for the turned chart. `direction="right"` keeps the old drawing.

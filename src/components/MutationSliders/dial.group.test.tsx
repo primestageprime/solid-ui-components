@@ -75,19 +75,19 @@ describe("group card look 9", () => {
 		render(() => groupCard(false));
 		expect(groupState(screen.getByTestId("card"))).toBe("closed");
 		expect(surfaceCss).toMatch(
-			/\.surface:has\(> \.row > \[data-group-column="closed"\]\) \{\s*box-shadow:\s*5px -5px 0 -1px var\(--surface-bg, var\(--sui-bg-secondary\)\),\s*5px -5px 0 0 rgba\(var\(--sui-accent-rgb\), 0\.3\);/,
+			/\.surface:has\(> \.row > \[data-group-column="closed"\]\) \{\s*box-shadow:\s*5px -5px 0 -1px var\(--sui-stack-bg, var\(--surface-bg, var\(--sui-bg-secondary\)\)\),\s*5px -5px 0 0 var\(--sui-stack-bg, rgba\(var\(--sui-accent-rgb\), 0\.3\)\);/,
 		);
 		expect(surfaceCss).toMatch(
-			/\.surface:has\(> \.row > \[data-group-column\]\) \{\s*border-color: rgba\(var\(--sui-accent-rgb\), 0\.7\);/,
+			/\.surface:has\(> \.row > \[data-group-column\]\) \{\s*border-color: var\(--sui-card-line, rgba\(var\(--sui-accent-rgb\), 0\.7\)\);/,
 		);
 	});
 
 	it("draws the edge behind in a role card's border colour", () => {
 		const roleBorder = surfaceCss.match(
-			/border: 1px solid var\(--surface-border, (rgba\(var\(--sui-accent-rgb\), [0-9.]+\))\)/,
+			/border: 1px solid var\(--surface-border, var\(--sui-card-line, (rgba\(var\(--sui-accent-rgb\), [0-9.]+\))\)\)/,
 		)?.[1];
 		expect(roleBorder).toBe("rgba(var(--sui-accent-rgb), 0.3)");
-		expect(surfaceCss).toContain(`5px -5px 0 0 ${roleBorder};`);
+		expect(surfaceCss).toContain(`5px -5px 0 0 var(--sui-stack-bg, ${roleBorder});`);
 	});
 
 	it("an open group card shows no stacked edge", () => {

@@ -86,9 +86,9 @@
   min-width: 180px;
   max-height: 60vh;
   overflow-y: auto;
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   padding: 4px 0;
   display: flex;

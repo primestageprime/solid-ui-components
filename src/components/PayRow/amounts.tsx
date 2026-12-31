@@ -7,6 +7,7 @@ import { type Component, Show } from "solid-js";
 import { SmStatusBadge } from "../Badge";
 import { SliderField } from "../Slider";
 import { CountText, RowFigureText } from "../Text";
+import { type About, WithAbout } from "./about";
 import {
   AmountColumn,
   BadgeSlot,
@@ -26,6 +27,7 @@ export interface AmountProps {
   readonly struck?: boolean;
   readonly offRange?: boolean;
   readonly onType?: (text: string) => void;
+  readonly about?: About;
 }
 
 const DeltaBadge: Component<Pick<AmountProps, "delta">> = (p) => <Show when={p.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>;
@@ -79,12 +81,16 @@ export const StackedAmount: Component<AmountProps> = (p) => (
       when={p.onType !== undefined && !p.struck}
       fallback={
         <PlainFigureSlot>
-          <RowFigureText>{p.amount}</RowFigureText>
+          <WithAbout about={p.about}>
+            <RowFigureText>{p.amount}</RowFigureText>
+          </WithAbout>
         </PlainFigureSlot>
       }
     >
       <StackedFigureSlot>
-        <TypedAmount {...p} />
+        <WithAbout about={p.about}>
+          <TypedAmount {...p} />
+        </WithAbout>
       </StackedFigureSlot>
     </Show>
   </StackedAmountColumn>

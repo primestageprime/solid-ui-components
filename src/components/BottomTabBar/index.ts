@@ -1,5 +1,5 @@
 // Base (BottomTabBar) is intentionally NOT exported — use the curried variant ONLY.
-export { createBottomTabBar } from "./BottomTabBar";
+export { badgeText, createBottomTabBar } from "./BottomTabBar";
 export type {
   BottomTab,
   BottomTabBarDataProps,

@@ -4,7 +4,8 @@
 // Owns BottomTabBar.css; no component imports.
 //
 // THE PHONE'S PRIMARY NAV: three to five sections pinned under the page, an
-// icon over a short label in each, the current one in the accent. Every tab
+// icon over a short label in each, the current one in the accent with a bar on
+// its top edge, an optional count badge on the icon's corner. Every tab
 // is a plain `<a href>` (no router import), so a SolidStart / solid-router
 // app gets SPA navigation from the router's own link delegation and anything
 // else gets a normal page load. The caller says which tab is current with
@@ -18,7 +19,7 @@
 // module-scope items array carries no JSX (JSX built outside a reactive root
 // stops tracking).
 // ============================================
-import { type Component, For, mergeProps } from "solid-js";
+import { type Component, For, mergeProps, Show } from "solid-js";
 import "./BottomTabBar.css";
 
 export interface BottomTab {
@@ -26,7 +27,21 @@ export interface BottomTab {
   readonly label: string;
   /** SVG path data in a 24×24 viewBox, drawn as a stroke. Omit for a text-only tab. */
   readonly icon?: string;
+  /** A count on the icon's corner (what waits in that section), also said in the tab's name. Absent or 0 shows none; past 99 reads "99+". */
+  readonly badge?: number;
 }
+
+/** What a tab's badge prints: the count, "99+" past 99, nothing at 0 or absent. */
+export const badgeText = (count: number | undefined): string | null => {
+  if (count === undefined || count <= 0) return null;
+  return count > 99 ? "99+" : String(count);
+};
+
+/** The tab's accessible name when a badge adds to its label. */
+const tabName = (tab: BottomTab): string | undefined => {
+  const badge = badgeText(tab.badge);
+  return badge === null ? undefined : `${tab.label}, ${badge}`;
+};
 
 export interface BottomTabBarProps {
   readonly items: readonly BottomTab[];
@@ -43,6 +58,7 @@ export const BottomTabBar: Component<BottomTabBarProps> = (props) => (
         <a
           class="sui-bottom-tab-bar__tab"
           href={tab.href}
+          aria-label={tabName(tab)}
           aria-current={tab.href === props.active ? "page" : undefined}
         >
           {tab.icon ? (
@@ -55,6 +71,9 @@ export const BottomTabBar: Component<BottomTabBarProps> = (props) => (
             </svg>
           ) : null}
           <span class="sui-bottom-tab-bar__label">{tab.label}</span>
+          <Show when={badgeText(tab.badge)}>
+            {(text) => <span class="sui-bottom-tab-bar__badge">{text()}</span>}
+          </Show>
         </a>
       )}
     </For>

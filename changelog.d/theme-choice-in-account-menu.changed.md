@@ -1,0 +1,1 @@
+- `TopBarActions`: the light/dark choice moved from its own button in the bar to the account menu, as the rows Light and Dark under a Theme heading, with the current mode marked. The bar has one button fewer. A test that pressed "Switch to dark mode" now opens the account menu and picks "Dark". The props are the same.

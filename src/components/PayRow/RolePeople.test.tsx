@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { RolePeopleDialog } from "./RolePeopleDialog";
+import { RowPersonField } from "./RowNameField";
 import { RowPeople } from "./RowPeople";
 
 describe("RowPeople", () => {
@@ -12,6 +13,25 @@ describe("RowPeople", () => {
   it("draws nothing for a role with no names", () => {
     const { container } = render(() => <RowPeople people={[]} heads={3} />);
     expect(container.childElementCount).toBe(0);
+  });
+});
+
+describe("RowPeople with onRename", () => {
+  it("makes each name a button that says whose it is, on the same text", () => {
+    const onRename = vi.fn();
+    const { container } = render(() => <RowPeople people={["Bob Ruiz", "Bob Ruiz", "Cal Meyer"]} heads={4} onRename={onRename} />);
+    expect(container.textContent).toBe("Bob R., Bob R., Cal +1");
+    fireEvent.click(screen.getAllByRole("button", { name: "Rename Bob Ruiz" })[1]);
+    expect(onRename.mock.calls).toEqual([[1]]);
+  });
+  it("shows the editor in the names' place", () => {
+    const onSave = vi.fn();
+    render(() => <RowPeople people={["Bob Ruiz"]} heads={1} onRename={() => {}} editor={<RowPersonField name="Bob Ruiz" onSave={onSave} onCancel={() => {}} />} />);
+    expect(screen.queryByRole("button")).toBeNull();
+    const field = screen.getByLabelText("New name for Bob Ruiz");
+    fireEvent.input(field, { target: { value: "Rob Ruiz" } });
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(onSave.mock.calls).toEqual([["Rob Ruiz"]]);
   });
 });
 
