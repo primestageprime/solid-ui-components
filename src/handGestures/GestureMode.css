@@ -21,6 +21,25 @@
 .sui-gesture-joint {
   fill: var(--sui-text-primary);
 }
+/* Sized in the picture's own 640 by 480, so they scale with it. The outline keeps them
+   readable over any camera picture. */
+.sui-gesture-mark,
+.sui-gesture-prompt {
+  fill: var(--sui-text-primary);
+  stroke: var(--sui-bg-primary);
+  paint-order: stroke;
+  text-anchor: middle;
+  font-weight: 700;
+}
+.sui-gesture-mark {
+  font-size: 64px;
+  stroke-width: 8px;
+  dominant-baseline: central;
+}
+.sui-gesture-prompt {
+  font-size: 28px;
+  stroke-width: 6px;
+}
 /* A corner panel, not a dialog: the app behind it stays in use. */
 .sui-gesture-panel {
   position: fixed;

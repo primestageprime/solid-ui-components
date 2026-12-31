@@ -1,6 +1,6 @@
 // Two hands in, one named gesture out: palms and fists, chords of the two, the picture
 // frame, and swipes per hand. Pure, so recorded frames replay with no camera.
-import { every, filter, map, some, sum } from "../fn";
+import { every, filter, find, map, some, sum } from "../fn";
 import { fistHeldUp, palmHeldUp } from "./palm";
 import { frameSpan, pictureFrame } from "./pictureFrame";
 import { INITIAL_STATE, type RecognizerState, recognize } from "./recognize";
@@ -60,6 +60,8 @@ interface Track {
   /** The shape already used by a chord or swipe: quiet until the hand changes. */
   spent: HandShape | null;
   quietUntil: number;
+  /** While still open from the calibration pose: when it was last seen so. It does nothing. */
+  posed: number | null;
 }
 
 export interface TwoHandState {
@@ -72,6 +74,8 @@ export interface TwoHandState {
   swipes: readonly { gesture: TwoHandGesture; until: number }[];
   recent: readonly { id: number; t: number; sides: readonly HandSide[]; single: boolean }[];
   nextId: number;
+  /** Whether the calibration pose had set the hands at the last frame. */
+  calibrated: boolean;
 }
 
 const NEVER: Hold = { since: 0, last: Number.NEGATIVE_INFINITY };
@@ -85,6 +89,7 @@ const NEW_TRACK: Track = {
   downAt: null,
   spent: null,
   quietUntil: 0,
+  posed: null,
 };
 export const INITIAL_TWO_HANDS: TwoHandState = {
   tracks: { left: NEW_TRACK, right: NEW_TRACK },
@@ -94,6 +99,7 @@ export const INITIAL_TWO_HANDS: TwoHandState = {
   swipes: [],
   recent: [],
   nextId: 1,
+  calibrated: false,
 };
 
 const SIDES: readonly HandSide[] = ["left", "right"];
@@ -141,6 +147,29 @@ function assign(
   return ab <= ba ? { left: a, right: b } : { left: b, right: a };
 }
 
+/**
+ * Which hand is which, this frame. Once the calibration pose has set them the names are
+ * the camera's, and `assign`'s guess by place is not used. No hand counts while the pose
+ * is held, or while it is unclear whose hand is whose.
+ */
+function named(
+  { identity, hands = [], t }: HandFrame,
+  tracks: Record<HandSide, Track>,
+): Partial<Record<HandSide, SeenHand>> {
+  if (identity?.posing) return {};
+  if (!identity?.calibrated) return assign(hands, tracks, t);
+  if (!identity.sure) return {};
+  const of = (side: HandSide) => find((hand) => hand.side === side, hands);
+  return { left: of("left"), right: of("right") };
+}
+
+/** The tracks to go on from: fresh ones when the hands have just been set or put right. */
+function carried({ tracks, calibrated }: TwoHandState, { identity, t }: HandFrame): Record<HandSide, Track> {
+  const justSet = Boolean(identity?.calibrated) && !calibrated;
+  if (justSet) return { left: { ...NEW_TRACK, posed: t }, right: { ...NEW_TRACK, posed: t } };
+  return identity?.swapped ? INITIAL_TWO_HANDS.tracks : tracks;
+}
+
 /** One frame in, the next state and any newly recognized gestures out. */
 export function recognizeTwoHands(
   state: TwoHandState,
@@ -149,13 +178,21 @@ export function recognizeTwoHands(
 ): [TwoHandState, TwoHandEvent[]] {
   const { t, aspect } = frame;
   const hands = frame.hands ?? [];
-  const seen = assign(hands, state.tracks, t);
+  const before = carried(state, frame);
+  const seen = named(frame, before);
   const swiped: { side: HandSide; direction: SwipeDirection }[] = [];
 
   const follow = (side: HandSide): Track => {
-    const was = state.tracks[side];
+    const was = before[side];
     const hand = seen[side];
     const one: HandFrame = { t, aspect, landmarks: hand?.landmarks ?? null, side };
+    const at = hand ? middle(hand) : was.at;
+    if (was.posed !== null) {
+      const open = palmHeldUp(one) === side;
+      if (open || t - was.posed <= LOST_MS) {
+        return { ...NEW_TRACK, posed: open ? t : was.posed, at, seen: hand ? t : was.seen };
+      }
+    }
     const palm = touch(was.palm, palmHeldUp(one) === side, t);
     const fist = touch(was.fist, fistHeldUp(one) === side, t);
     const [swipe, events] = recognize(was.swipe, one, config);
@@ -176,14 +213,15 @@ export function recognizeTwoHands(
       fist,
       swipe,
       downAt,
-      at: hand ? middle(hand) : was.at,
+      posed: null,
+      at,
       seen: hand ? t : was.seen,
       doubts: hand?.side && hand.side !== side ? was.doubts + 1 : 0,
     };
   };
   const tracks = { left: follow("left"), right: follow("right") };
   const wasFramed = state.lit.includes("picture frame");
-  const isFrame = pictureFrame(hands, aspect, wasFramed);
+  const isFrame = !frame.identity?.posing && pictureFrame(hands, aspect, wasFramed);
   const framed = touch(state.frame, isFrame, t);
 
   const held = (side: HandSide): HandShape | null => {
@@ -254,7 +292,8 @@ export function recognizeTwoHands(
   const lit = [...map((p) => p.gesture, poses), ...map((s) => s.gesture, swipes)];
   // A frame the tracker missed keeps the last span.
   const span = lit.includes("picture frame") ? (isFrame ? frameSpan(hands, aspect) : state.span) : null;
-  return [{ tracks, frame: framed, span, lit, swipes, recent, nextId }, events];
+  const calibrated = Boolean(frame.identity?.calibrated);
+  return [{ tracks, frame: framed, span, lit, swipes, recent, nextId, calibrated }, events];
 }
 
 /** The gestures left in the log after a recording, oldest first, as "ms gesture" lines. */

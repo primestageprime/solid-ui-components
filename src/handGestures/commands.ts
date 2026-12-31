@@ -1,7 +1,7 @@
 // Commands are plain data. A vocabulary says which gesture means which command;
 // the handlers are pure. Nothing here knows about cameras or the DOM.
-import { filter, find, map } from "../fn";
-import type { GestureEvent, SwipeDirection } from "./types";
+import { filter, find, flatMap, map } from "../fn";
+import type { GestureEvent, Hand, SwipeDirection } from "./types";
 
 export const GESTURES = [
   { id: "pinch", label: "Pinch" },
@@ -15,6 +15,17 @@ export const GESTURES = [
 ] as const;
 
 export type GestureName = (typeof GESTURES)[number]["id"];
+
+/** What a command can be bound to: a gesture of either hand, or of one hand only. */
+export type BindingName = GestureName | `${Hand}-${GestureName}`;
+
+/** The name of a gesture made by one hand only, such as `right-pinch`. */
+export const byHand = (hand: Hand, gesture: GestureName): BindingName => `${hand}-${gesture}`;
+
+const BINDINGS: BindingName[] = flatMap(
+  ({ id }) => [id, byHand("right", id), byHand("left", id)],
+  GESTURES,
+);
 
 export const COMMANDS = [
   { id: "open", label: "Open" },
@@ -36,7 +47,7 @@ export interface Command {
   direction?: SwipeDirection;
 }
 
-export type Vocabulary = Partial<Record<GestureName, CommandId>>;
+export type Vocabulary = Partial<Record<BindingName, CommandId>>;
 
 export const STARTER_VOCABULARY: Vocabulary = {
   pinch: "press",
@@ -55,18 +66,25 @@ export function gestureName(event: GestureEvent): GestureName | null {
   return event.type === "swipe" ? `swipe-${event.direction}` : event.type;
 }
 
-/** The command a gesture means in this vocabulary, or null. */
+/**
+ * The command a gesture means in this vocabulary, or null. What is bound to the
+ * hand that made it wins over what is bound to either hand.
+ */
 export function commandFor(vocabulary: Vocabulary, event: GestureEvent): Command | null {
   const name = gestureName(event);
-  const id = name && vocabulary[name];
+  const own = name && event.hand && vocabulary[byHand(event.hand, name)];
+  const id = own || (name && vocabulary[name]);
   if (!id) return null;
   return event.type === "swipe" ? { id, direction: event.direction } : { id };
 }
 
-/** A new vocabulary with the gesture bound, or unbound when `command` is null. */
+/**
+ * A new vocabulary with the gesture bound, or unbound when `command` is null. One
+ * hand's gesture, unbound, falls back to what is bound to either hand.
+ */
 export function bind(
   vocabulary: Vocabulary,
-  gesture: GestureName,
+  gesture: BindingName,
   command: CommandId | null,
 ): Vocabulary {
   const { [gesture]: _, ...rest } = vocabulary;
@@ -80,8 +98,8 @@ export function parseVocabulary(saved: string | null): Vocabulary {
   if (saved === null) return STARTER_VOCABULARY;
   try {
     const raw = JSON.parse(saved) as Record<string, unknown>;
-    const known = filter((g) => Boolean(find((c) => c.id === raw[g.id], COMMANDS)), GESTURES);
-    return Object.fromEntries(map((g) => [g.id, raw[g.id]], known)) as Vocabulary;
+    const known = filter((name) => Boolean(find((c) => c.id === raw[name], COMMANDS)), BINDINGS);
+    return Object.fromEntries(map((name) => [name, raw[name]], known)) as Vocabulary;
   } catch {
     return STARTER_VOCABULARY;
   }

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { HandDetector } from "./camera";
 import { hand, type Shape } from "./hands.test.fixtures";
 import { createGestureMode } from "./mode";
-import type { SeenHand } from "./types";
+import type { HandSide, SeenHand } from "./types";
 
 /** A camera whose frames a test draws by hand: one call of `show` is one frame. */
 function fake() {
@@ -147,5 +147,40 @@ describe("createGestureMode", () => {
     camera.show([right("fist")], 800);
     expect(mode.isOpen).toBe(false);
     expect(stop).not.toHaveBeenCalled();
+  });
+});
+
+describe("right and left in the gesture mode", () => {
+  const up = (x: number, side: HandSide): SeenHand => ({
+    side,
+    landmarks:
+      side === "left"
+        ? hand("open", { x: 1 - x, y: 0.5 })
+        : hand("open", { x, y: 0.5 }).map((p) => ({ x: 1 - p.x, y: p.y })),
+  });
+
+  it("are set by the pose, which runs nothing, and are marked from then on", async () => {
+    const camera = fake();
+    const mode = createGestureMode({ video: camera.video, loadDetector: camera.loadDetector });
+    const ran = vi.fn();
+    mode.bind({ "left palm + right palm": ran, "right palm": ran });
+    let marked: string[] = [];
+    let calibrated: boolean | undefined;
+    mode.watch((frame) => {
+      marked = (frame.marks ?? []).map((m) => m.side).sort();
+      calibrated = frame.identity?.calibrated;
+    });
+    await mode.open();
+    camera.show([up(0.25, "left"), up(0.75, "right")], 3000);
+    expect(calibrated).toBe(true);
+    expect(marked).toEqual(["left", "right"]);
+    expect(ran).not.toHaveBeenCalled();
+
+    mode.recalibrate();
+    camera.show([], 100);
+    expect(calibrated).toBe(false);
+    expect(marked).toEqual([]);
+    mode.close();
+    expect(calibrated).toBeUndefined();
   });
 });

@@ -8,8 +8,8 @@ import { TooltipIconButton } from "../components/TooltipIconButton";
 import { useHotkey } from "../hooks/hotkeys/useHotkey";
 import type { GestureBindingMap } from "./bindings";
 import type { CameraStatus } from "./camera";
-import { createGestureMode, type GestureFrame, type GestureMode, type GestureModeOptions } from "./mode";
-import type { Landmark } from "./types";
+import { createGestureMode, type GestureFrame, type GestureMode, type GestureModeOptions, type HandMark } from "./mode";
+import type { HandIdentity, Landmark } from "./types";
 import "./GestureMode.css";
 
 export interface UseGestureModeOptions extends GestureModeOptions {
@@ -65,6 +65,7 @@ export function useGestureMode(options: UseGestureModeOptions = {}): SolidGestur
     toggle: mode.toggle,
     bind: mode.bind,
     watch: mode.watch,
+    recalibrate: mode.recalibrate,
   };
 }
 
@@ -88,10 +89,31 @@ export function GestureModeButton(props: { gestures: SolidGestureMode }) {
 const W = 640;
 const H = 480;
 
-/** The mirrored camera picture with a dot on each landmark. `children` draw on top, 640 by 480. */
+/** What to ask of the user until right and left are set. */
+function askOf({ progress }: HandIdentity): string {
+  if (progress === 0) return "Both hands up, fingers spread, sets left and right";
+  return `Hold still ${Math.round(progress * 100)}%`;
+}
+
+/**
+ * The mirrored camera picture with a dot on each landmark, the calibration pose's prompt
+ * until it is made and an L or R on each hand after. `children` draw on top, 640 by 480.
+ */
 export function GestureStage(props: { gestures: GestureMode; children?: JSX.Element }) {
   const [joints, setJoints] = createSignal<readonly Landmark[]>([]);
-  onCleanup(props.gestures.watch((frame: GestureFrame) => setJoints(frame.joints)));
+  const [marks, setMarks] = createSignal<readonly HandMark[]>([]);
+  const [identity, setIdentity] = createSignal<HandIdentity | null>(null);
+  onCleanup(
+    props.gestures.watch((frame: GestureFrame) => {
+      setJoints(frame.joints);
+      setMarks(frame.marks ?? []);
+      setIdentity(frame.identity ?? null);
+    }),
+  );
+  const ask = () => {
+    const now = identity();
+    return now && !now.calibrated ? askOf(now) : "";
+  };
   const video = props.gestures.video;
   video.setAttribute("aria-label", "Camera view");
   return (
@@ -102,6 +124,18 @@ export function GestureStage(props: { gestures: GestureMode; children?: JSX.Elem
         <For each={joints()}>
           {(j) => <circle class="sui-gesture-joint" cx={(1 - j.x) * W} cy={j.y * H} r={4} />}
         </For>
+        <For each={marks()}>
+          {(mark) => (
+            <text class="sui-gesture-mark" x={(1 - mark.at.x) * W} y={mark.at.y * H}>
+              {mark.side === "left" ? "L" : "R"}
+            </text>
+          )}
+        </For>
+        <Show when={ask()}>
+          <text class="sui-gesture-prompt" x={W / 2} y={H - 16}>
+            {ask()}
+          </text>
+        </Show>
       </svg>
     </div>
   );

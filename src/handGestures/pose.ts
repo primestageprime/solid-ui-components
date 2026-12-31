@@ -3,7 +3,8 @@ import type { Landmark, Pose } from "./types";
 
 const WRIST = 0;
 const THUMB_TIP = 4;
-const MIDDLE_BASE = 9;
+/** Also stands for the middle of the palm. */
+export const MIDDLE_BASE = 9;
 const INDEX_TIP = 8;
 const INDEX_BASE = 5;
 /** In a fist the index tip is this close to its own base, in hand sizes. */
@@ -20,8 +21,33 @@ const FINGERS = [
 const STRAIGHT = 1.15;
 
 /** x and y are fractions of different lengths, so x is scaled before measuring. */
-function distance(a: Landmark, b: Landmark, aspect: number): number {
+export function distance(a: Landmark, b: Landmark, aspect: number): number {
   return Math.hypot((a.x - b.x) * aspect, a.y - b.y);
+}
+
+/** Wrist to the base of the middle finger: the unit that other lengths are measured in. */
+export function handSize(hand: readonly Landmark[], aspect: number): number {
+  return distance(hand[WRIST], hand[MIDDLE_BASE], aspect);
+}
+
+/**
+ * Index to little fingertip, against the same two fingers at their base. Photos of
+ * spread palms measured 1.6 to 1.7, and of a palm with the fingers together 1.05.
+ */
+const SPREAD = 1.3;
+
+/** Up, open and fully spread: the hand of the calibration pose. */
+export function isSpread(
+  hand: readonly Landmark[],
+  aspect: number,
+  thresholds: { pinchEnter: number; pinchExit: number },
+): boolean {
+  const size = handSize(hand, aspect);
+  const upright = hand[WRIST].y - hand[MIDDLE_BASE].y > size * 0.7;
+  const wide =
+    distance(hand[INDEX_TIP], hand[20], aspect) >
+    distance(hand[INDEX_BASE], hand[17], aspect) * SPREAD;
+  return upright && wide && classifyPose(hand, aspect, false, thresholds) === "open";
 }
 
 /**
@@ -35,7 +61,7 @@ export function classifyPose(
   thresholds: { pinchEnter: number; pinchExit: number },
 ): Pose {
   const wrist = hand[WRIST];
-  const size = distance(wrist, hand[MIDDLE_BASE], aspect);
+  const size = handSize(hand, aspect);
   if (size === 0) return "other";
   const reach = map(
     ([tip, joint]) => distance(wrist, hand[tip], aspect) / distance(wrist, hand[joint], aspect),

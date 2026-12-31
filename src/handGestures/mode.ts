@@ -11,7 +11,8 @@ import {
   type Zone,
 } from "./bindings";
 import { INITIAL_TWO_HANDS, recognizeTwoHands, type TwoHandEvent, type TwoHandGesture } from "./twoHands";
-import type { HandFrame, Landmark } from "./types";
+import { MIDDLE_BASE } from "./pose";
+import type { HandFrame, HandIdentity, HandSide, Landmark, SeenHand } from "./types";
 
 /** What one camera frame showed: enough to draw, log or follow. */
 export interface GestureFrame {
@@ -23,6 +24,21 @@ export interface GestureFrame {
   joints: readonly Landmark[];
   /** What was newly heard. */
   events: readonly TwoHandEvent[];
+  /** How far the calibration pose has got. Absent while the camera is off. */
+  identity?: HandIdentity;
+  /** Where each hand known to be right or left is, unmirrored. */
+  marks?: readonly HandMark[];
+}
+
+export interface HandMark {
+  side: HandSide;
+  at: Landmark;
+}
+
+/** Names to show: only once the pose has set them and while it is clear whose hand is whose. */
+function marksOf(hands: readonly SeenHand[], identity: HandIdentity | undefined): HandMark[] {
+  if (!identity?.calibrated || !identity.sure) return [];
+  return flatMap(({ side, landmarks }) => (side ? [{ side, at: landmarks[MIDDLE_BASE] }] : []), hands);
 }
 
 const EMPTY_FRAME: GestureFrame = { lit: [], span: null, joints: [], events: [] };
@@ -50,6 +66,8 @@ export interface GestureMode {
   bind(bindings: GestureBindingMap): () => void;
   /** Hear every frame until the returned function is called. */
   watch(listener: (frame: GestureFrame) => void): () => void;
+  /** Forget which hand is which, and wait for the calibration pose again. */
+  recalibrate(): void;
 }
 
 /** An action that throws is the app's fault to see, not a reason to lose the camera. */
@@ -82,7 +100,14 @@ export function createGestureMode(options: GestureModeOptions = {}): GestureMode
     const hands = frame.hands ?? [];
     const [next, events] = recognizeTwoHands(state, { ...frame, hands: inZone(hands, options.zone) });
     state = next;
-    tell({ lit: next.lit, span: next.span, joints: flatMap((hand) => hand.landmarks, hands), events });
+    tell({
+      lit: next.lit,
+      span: next.span,
+      joints: flatMap((hand) => hand.landmarks, hands),
+      events,
+      identity: frame.identity,
+      marks: marksOf(hands, frame.identity),
+    });
     if (status !== "on") return;
     const bound = filter((gesture) => Boolean(actionFor(gesture)), GESTURE_NAMES);
     const [waiting, fire] = dispatchGestures(pending, bound, events, frame.t);
@@ -135,6 +160,7 @@ export function createGestureMode(options: GestureModeOptions = {}): GestureMode
     },
     open,
     close,
+    recalibrate: () => camera?.recalibrate(),
     toggle: () => {
       if (isOpen()) close();
       else void open();

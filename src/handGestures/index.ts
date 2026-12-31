@@ -8,7 +8,7 @@ export { INITIAL_TWO_HANDS, MERGE_MS, recognizeTwoHands, replayTwoHands } from "
 export { dispatchGestures, GESTURE_NAMES, inZone, mayBecome, NOTHING_PENDING } from "./bindings";
 export type { GestureBindingMap, Pending, Zone } from "./bindings";
 export { createGestureMode } from "./mode";
-export type { GestureFrame, GestureMode, GestureModeOptions } from "./mode";
+export type { GestureFrame, GestureMode, GestureModeOptions, HandMark } from "./mode";
 export {
   GestureModeButton,
   GestureModePanel,
@@ -18,6 +18,9 @@ export {
 } from "./GestureMode";
 export type { SolidGestureMode, UseGestureModeOptions } from "./GestureMode";
 export type { HandShape, TwoHandEvent, TwoHandGesture, TwoHandState } from "./twoHands";
+export { INITIAL_HANDS, stepHands } from "./hands";
+export type { HandsState, HandState } from "./hands";
+export type { SidesState, Track } from "./sides";
 export { classifyPose } from "./pose";
 export { formatReplay, replay } from "./replay";
 export type { ReplayRow } from "./replay";
@@ -25,8 +28,11 @@ export { DEFAULT_GESTURE_CONFIG } from "./types";
 export type {
   GestureConfig,
   GestureEvent,
+  Hand,
   HandFrame,
+  HandIdentity,
   HandSide,
+  HandsFrame,
   Landmark,
   Pose,
   SeenHand,
@@ -35,6 +41,7 @@ export type {
 export {
   applyCommand,
   bind,
+  byHand,
   COMMANDS,
   commandFor,
   GESTURES,
@@ -46,6 +53,6 @@ export {
   saveVocabulary,
   STARTER_VOCABULARY,
 } from "./commands";
-export type { Command, CommandId, ElementView, GestureName, Vocabulary } from "./commands";
+export type { BindingName, Command, CommandId, ElementView, GestureName, Vocabulary } from "./commands";
 export { createTargets, pickTarget } from "./targets";
 export type { Dispatched, Rect, Target, Targets } from "./targets";

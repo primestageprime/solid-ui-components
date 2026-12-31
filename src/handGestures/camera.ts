@@ -1,5 +1,7 @@
-import { map } from "../fn";
+import { find, map } from "../fn";
+import { type HandsState, INITIAL_HANDS, stepHands } from "./hands";
 import { INITIAL_STATE, type RecognizerState, recognize } from "./recognize";
+import { identityOf, nameHands } from "./sides";
 import {
   DEFAULT_GESTURE_CONFIG,
   type GestureConfig,
@@ -21,13 +23,19 @@ export interface HandDetector {
 export interface HandGestureOptions {
   /** Every gesture, as it happens. */
   onEvent: (event: GestureEvent) => void;
-  /** Every camera frame, for a preview or a cursor. */
-  onFrame?: (state: RecognizerState, frame: HandFrame) => void;
+  /**
+   * Every camera frame, for a preview or a cursor. With two hands, `state` and `frame`
+   * are of the hand that last pointed, and `both` has each hand and the calibration pose.
+   */
+  onFrame?: (state: RecognizerState, frame: HandFrame, both?: HandsState) => void;
   onStatus?: (status: CameraStatus, message?: string) => void;
   /** A visible preview element. Omitted, the camera plays into a detached one. */
   video?: HTMLVideoElement;
   config?: Partial<GestureConfig>;
-  /** How many hands to look for. Default 1; the gesture events always follow the first. */
+  /**
+   * How many hands to look for. Default 1. With 2, holding both hands up, spread, sets
+   * right and left; after that each hand makes its own events, which carry `hand`.
+   */
   maxHands?: 1 | 2;
   /** How sure the detector must be to pick up a new hand, 0..1. Default 0.5; lower finds hands that touch. */
   minDetection?: number;
@@ -46,11 +54,20 @@ export interface HandGestures {
   stop(): void;
   readonly status: CameraStatus;
   setConfig(config: Partial<GestureConfig>): void;
+  /** Forget which hand is which, and wait for the calibration pose again. */
+  recalibrate(): void;
 }
 
 // Same-origin by default, so nothing is fetched from anyone else.
 const WASM_URL = "/mediapipe/wasm";
 const MODEL_URL = "/mediapipe/hand_landmarker.task";
+
+/** MediaPipe's label and its score, which runs from a coin toss (0.5) to sure (1). */
+function leanOf(label?: { categoryName: string; score: number }): number {
+  if (!label) return 0;
+  const sureness = Math.max(0, label.score * 2 - 1);
+  return label.categoryName === "Right" ? sureness : -sureness;
+}
 
 async function mediapipeDetector(
   wasmUrl: string,
@@ -74,8 +91,10 @@ async function mediapipeDetector(
       const found = landmarker.detectForVideo(video, t);
       hands = map((landmarks, i): SeenHand => {
         // On an unmirrored frame the label is the person's own hand.
-        const label = found.handedness[i]?.[0]?.categoryName;
-        return { landmarks, side: label === "Right" ? "right" : label === "Left" ? "left" : null };
+        const label = found.handedness[i]?.[0];
+        const name = label?.categoryName;
+        const side = name === "Right" ? "right" : name === "Left" ? "left" : null;
+        return { landmarks, side, lean: leanOf(label) };
       }, found.landmarks);
       return hands[0]?.landmarks ?? null;
     },
@@ -99,6 +118,8 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
   // Each stop() makes a new run, so a start that is still loading knows to give up.
   let run = 0;
   let release = () => {};
+  // Both hands, when two are read: which is which, and each one's gestures.
+  let both = INITIAL_HANDS;
 
   const setStatus = (next: CameraStatus, message?: string) => {
     status = next;
@@ -149,6 +170,26 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
       if (mine !== run) return cleanup();
 
       let state = INITIAL_STATE;
+      both = INITIAL_HANDS;
+      const readOne = (t: number, aspect: number, landmarks: readonly Landmark[] | null) => {
+        const hands = detector?.hands?.() ?? [];
+        const frame: HandFrame = { t, landmarks, aspect, side: hands[0]?.side ?? null, hands };
+        const [next, events] = recognize(state, frame, config);
+        state = next;
+        options.onFrame?.(state, frame);
+        for (const event of events) options.onEvent(event);
+      };
+      const readTwo = (t: number, aspect: number, landmarks: readonly Landmark[] | null) => {
+        const found = detector?.hands?.() ?? (landmarks ? [{ landmarks }] : []);
+        const [next, events] = stepHands(both, { t, hands: found, aspect }, config);
+        both = next;
+        const hands = nameHands(found, both.sides);
+        const lead = both.lead.landmarks;
+        const side = find((hand) => hand.landmarks === lead, hands)?.side ?? null;
+        const identity = identityOf(both.sides);
+        options.onFrame?.(both.lead.gestures, { t, landmarks: lead, aspect, side, hands, identity }, both);
+        for (const event of events) options.onEvent(event);
+      };
       let lastVideoTime = -1;
       const tick = () => {
         if (mine !== run || !detector) return;
@@ -156,19 +197,9 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
           if (video.currentTime !== lastVideoTime && video.videoWidth) {
             lastVideoTime = video.currentTime;
             const t = performance.now();
-            const landmarks = detector.detect(video, t);
-            const hands = detector.hands?.() ?? [];
-            const frame: HandFrame = {
-              t,
-              landmarks,
-              aspect: video.videoWidth / video.videoHeight,
-              side: hands[0]?.side ?? null,
-              hands,
-            };
-            const [next, events] = recognize(state, frame, config);
-            state = next;
-            options.onFrame?.(state, frame);
-            for (const event of events) options.onEvent(event);
+            const aspect = video.videoWidth / video.videoHeight;
+            const read = options.maxHands === 2 ? readTwo : readOne;
+            read(t, aspect, detector.detect(video, t));
           }
         } catch (error) {
           stop();
@@ -193,6 +224,9 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
     },
     setConfig: (next) => {
       config = { ...config, ...next };
+    },
+    recalibrate: () => {
+      both = INITIAL_HANDS;
     },
   };
 }

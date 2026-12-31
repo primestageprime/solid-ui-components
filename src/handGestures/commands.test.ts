@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   applyCommand,
   bind,
+  byHand,
   commandFor,
   INITIAL_VIEW,
   loadVocabulary,
@@ -41,6 +42,21 @@ describe("vocabulary", () => {
     const mine = bind(bind(STARTER_VOCABULARY, "fist", null), "two", "pan");
     saveVocabulary(mine, store);
     expect(loadVocabulary(store)).toEqual(mine);
+  });
+
+  it("binds a gesture to one hand, over what either hand does", () => {
+    const right = { ...pinch, hand: "right" } as const;
+    const left = { ...pinch, hand: "left" } as const;
+    const mine = bind({ pinch: "press" }, byHand("right", "pinch"), "open");
+    expect(commandFor(mine, right)).toEqual({ id: "open" });
+    expect(commandFor(mine, left)).toEqual({ id: "press" });
+    expect(commandFor(mine, pinch)).toEqual({ id: "press" });
+    expect(commandFor(bind(mine, "right-pinch", null), right)).toEqual({ id: "press" });
+    // For a gesture that does nothing with one hand, bind only the other.
+    expect(commandFor({ "right-pinch": "open" }, left)).toBeNull();
+    const swipe = { type: "swipe", t: 0, direction: "left", hand: "left" } as const;
+    expect(commandFor({ "left-swipe-left": "pan" }, swipe)).toEqual({ id: "pan", direction: "left" });
+    expect(parseVocabulary(JSON.stringify(mine))).toEqual(mine);
   });
 
   it("drops names it does not know", () => {
@@ -83,6 +99,20 @@ describe("targets", () => {
     expect(registry.dispatch({ type: "fist", t: 1 }, STARTER_VOCABULARY, area)?.target).toBeNull();
     remove();
     expect(registry.dispatch(pinch, STARTER_VOCABULARY, area)?.target?.id).toBe("page");
+  });
+
+  it("sends a gesture to where its own hand pointed", () => {
+    const registry = createTargets();
+    registry.register({ ...card("a", 0, 100), accepts: ["dismiss"] });
+    registry.register({ ...card("b", 500, 100), accepts: ["dismiss"] });
+    const send = (e: Parameters<typeof registry.dispatch>[0]) =>
+      registry.dispatch(e, STARTER_VOCABULARY, area)?.target?.id;
+    send({ type: "point", t: 0, x: 0.55, y: 0.5, hand: "right" });
+    // The left hand has not pointed yet, so it acts where the right one did.
+    expect(send({ type: "fist", t: 1, hand: "left" })).toBe("b");
+    send({ type: "point", t: 2, x: 0.05, y: 0.5, hand: "left" });
+    expect(send({ type: "fist", t: 3, hand: "right" })).toBe("b");
+    expect(send({ type: "fist", t: 3, hand: "left" })).toBe("a");
   });
 
   it("sends a swipe with nothing under the cursor to the largest element", () => {

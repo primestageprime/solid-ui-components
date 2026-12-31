@@ -7,12 +7,44 @@ export interface Landmark {
 /** The person's own left or right hand. */
 export type HandSide = "left" | "right";
 
+/** The user's own right or left hand. */
+export type Hand = HandSide;
+
 /** One hand in a frame. */
 export interface SeenHand {
   /** The 21 landmarks. */
   landmarks: readonly Landmark[];
-  /** Which hand it is, when the detector can tell. */
-  side: HandSide | null;
+  /** Which hand it is, when known. */
+  side?: HandSide | null;
+  /**
+   * How much the detector takes it for a right hand rather than a left one, from
+   * 1 to -1. 0 is no idea. Which way round the camera makes that does not matter:
+   * the calibration pose learns it.
+   */
+  lean?: number;
+}
+
+/** One camera frame with every hand in it, in no particular order. */
+export interface HandsFrame {
+  /** Milliseconds, monotonic. */
+  t: number;
+  hands: readonly SeenHand[];
+  /** Frame width divided by height. */
+  aspect: number;
+}
+
+/** What the calibration pose has settled about a frame's hands. */
+export interface HandIdentity {
+  /** The pose has set right and left: each hand's `side` is its own. */
+  calibrated: boolean;
+  /** 0..1 of the way through the pose. */
+  progress: number;
+  /** The pose is being held, so the hands make no gesture. */
+  posing: boolean;
+  /** False while it is not clear whose hand is whose. */
+  sure: boolean;
+  /** Right and left were just found to be mixed up, and were put right. */
+  swapped: boolean;
 }
 
 /** One camera frame as the rules see it. */
@@ -27,6 +59,8 @@ export interface HandFrame {
   side?: HandSide | null;
   /** Every hand in view, the one above first. */
   hands?: readonly SeenHand[];
+  /** Set by a camera that reads two hands. */
+  identity?: HandIdentity;
 }
 
 export type Pose = "none" | "other" | "point" | "pinch" | "open" | "fist" | "two" | "three";
@@ -34,11 +68,15 @@ export type Pose = "none" | "other" | "point" | "pinch" | "open" | "fist" | "two
 export type SwipeDirection = "left" | "right" | "up" | "down";
 
 /** Positions are 0..1 across the reachable area, mirrored: left is the user's left. */
-export type GestureEvent =
+export type GestureEvent = (
   | { type: "point"; t: number; x: number; y: number }
   | { type: "pinch"; t: number; x: number; y: number }
   | { type: "swipe"; t: number; direction: SwipeDirection }
-  | { type: "fist" | "two" | "three"; t: number };
+  | { type: "fist" | "two" | "three"; t: number }
+) & {
+  /** Whose gesture it is, once the calibration pose has set the hands. */
+  hand?: Hand;
+};
 
 export interface GestureConfig {
   /** How long a pose must hold before it counts, per pose (ms). */
@@ -65,6 +103,8 @@ export interface GestureConfig {
   smoothingMs: number;
   /** Border of the frame, as a fraction, that the cursor does not need to reach. */
   margin: number;
+  /** How long both hands stay up and spread to set right and left (ms). */
+  calibrateHoldMs: number;
 }
 
 export const DEFAULT_GESTURE_CONFIG: GestureConfig = {
@@ -82,4 +122,5 @@ export const DEFAULT_GESTURE_CONFIG: GestureConfig = {
   swipeCooldownMs: 600,
   smoothingMs: 80,
   margin: 0.18,
+  calibrateHoldMs: 800,
 };

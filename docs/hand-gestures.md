@@ -122,3 +122,29 @@ browser enforce that, set a `connect-src 'self'` content security policy, as
 (`npm run demo:gestures`) has a slider for each and copies the result.
 The rules are pure: `formatReplay(replay(frames))` prints recorded frames as a
 table, with no camera or browser.
+
+## Right and left
+
+Hold both hands up, palms to the camera and fingers fully spread, for about a
+second. That sets right and left, once each time the camera starts; the hands
+then keep their names when they cross. The gesture mode does it for you:
+`GestureStage` asks for the pose and marks each hand L or R.
+
+- Before the pose, gestures work as before, named by the detector's guess.
+- The pose itself does nothing, and a hand still open from it does nothing until
+  it closes or leaves.
+- While it is not clear whose hand is whose, as when two hands overlap, no
+  one-hand or two-hand pose counts.
+- `frame.identity` has `calibrated` and `progress`, `frame.marks` where each hand is,
+  and `recalibrate()` waits for the pose again.
+- A still, open palm that then crosses over is still a swipe. Cross with the
+  hands in another shape if a swipe is bound.
+
+Two-hand gesture names carry the side ("left palm", "right fist"). A pinch is a
+one-hand command: read with `createHandGestures({ maxHands: 2 })`, whose events
+then carry `hand`, and bind it with the hand in front. It wins over the plain
+name, which means either hand:
+
+```ts
+const mine = bind(bind(loadVocabulary(), "right-pinch", "open"), "left-pinch", "back");
+```
