@@ -1,4 +1,6 @@
 import { find, map } from "../fn";
+import { type FaceDetector, type HeadReader, headReader, mediapipeFaceDetector } from "./headCamera";
+import type { HeadReading } from "./head";
 import { type HandsState, INITIAL_HANDS, stepHands } from "./hands";
 import { INITIAL_STATE, type RecognizerState, recognize } from "./recognize";
 import { identityOf, nameHands } from "./sides";
@@ -45,6 +47,14 @@ export interface HandGestureOptions {
   modelUrl?: string;
   /** Replaces MediaPipe, for tests. */
   loadDetector?: () => Promise<HandDetector>;
+  /** Also track the head: its turn, tilt and nod, and moves as events. Default off. */
+  head?: boolean;
+  /** MediaPipe's `face_landmarker.task` model file, read only with `head`. */
+  faceModelUrl?: string;
+  /** Replaces MediaPipe's face model, for tests. */
+  loadFaceDetector?: () => Promise<FaceDetector>;
+  /** Head tracking could not start or stopped. Hands carry on. */
+  onHeadError?: (message: string) => void;
 }
 
 export interface HandGestures {
@@ -61,6 +71,7 @@ export interface HandGestures {
 // Same-origin by default, so nothing is fetched from anyone else.
 const WASM_URL = "/mediapipe/wasm";
 const MODEL_URL = "/mediapipe/hand_landmarker.task";
+const FACE_MODEL_URL = "/mediapipe/face_landmarker.task";
 
 /** MediaPipe's label and its score, which runs from a coin toss (0.5) to sure (1). */
 function leanOf(label?: { categoryName: string; score: number }): number {
@@ -139,6 +150,7 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
     setStatus("starting");
     let stream: MediaStream | null = null;
     let detector: HandDetector | null = null;
+    let face: HeadReader | null = null;
     let timer = 0;
     const video = options.video ?? document.createElement("video");
     const cleanup = () => {
@@ -148,6 +160,8 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
       if (video.srcObject === stream) video.srcObject = null;
       detector?.close();
       detector = null;
+      face?.close();
+      face = null;
     };
     release = cleanup;
     try {
@@ -168,12 +182,32 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
           options.minDetection ?? 0.5,
         ));
       if (mine !== run) return cleanup();
+      if (options.head) {
+        const failed = (error: unknown) => options.onHeadError?.(`Head tracking failed: ${String(error)}`);
+        try {
+          const loaded = await (options.loadFaceDetector?.() ??
+            mediapipeFaceDetector(options.wasmUrl ?? WASM_URL, options.faceModelUrl ?? FACE_MODEL_URL));
+          if (mine !== run) {
+            loaded.close();
+            return cleanup();
+          }
+          face = headReader(loaded, failed);
+        } catch (error) {
+          if (mine !== run) return cleanup();
+          failed(error);
+        }
+      }
+      // This frame's head, carried on the hand frame and, for its moves, as events.
+      let head: HeadReading | undefined;
+      const tellHead = (t: number) => {
+        for (const move of head?.moves ?? []) options.onEvent({ type: "head", t, move });
+      };
 
       let state = INITIAL_STATE;
       both = INITIAL_HANDS;
       const readOne = (t: number, aspect: number, landmarks: readonly Landmark[] | null) => {
         const hands = detector?.hands?.() ?? [];
-        const frame: HandFrame = { t, landmarks, aspect, side: hands[0]?.side ?? null, hands };
+        const frame: HandFrame = { t, landmarks, aspect, side: hands[0]?.side ?? null, hands, head };
         const [next, events] = recognize(state, frame, config);
         state = next;
         options.onFrame?.(state, frame);
@@ -187,7 +221,7 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
         const lead = both.lead.landmarks;
         const side = find((hand) => hand.landmarks === lead, hands)?.side ?? null;
         const identity = identityOf(both.sides);
-        options.onFrame?.(both.lead.gestures, { t, landmarks: lead, aspect, side, hands, identity }, both);
+        options.onFrame?.(both.lead.gestures, { t, landmarks: lead, aspect, side, hands, identity, head }, both);
         for (const event of events) options.onEvent(event);
       };
       let lastVideoTime = -1;
@@ -199,7 +233,10 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
             const t = performance.now();
             const aspect = video.videoWidth / video.videoHeight;
             const read = options.maxHands === 2 ? readTwo : readOne;
-            read(t, aspect, detector.detect(video, t));
+            const landmarks = detector.detect(video, t);
+            head = face?.read(video, t);
+            read(t, aspect, landmarks);
+            tellHead(t);
           }
         } catch (error) {
           stop();

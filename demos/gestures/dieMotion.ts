@@ -1,5 +1,5 @@
 // How the die answers to gestures. Pure, so it can be run and read without a browser.
-import type { TwoHandGesture } from "../../src/gestures";
+import type { ModeGesture } from "../../src/gestures";
 
 export interface DieState {
   /** Degrees a second, about the screen's level axis (x: front face rolls up) and upright axis (y: front face turns right). */
@@ -17,7 +17,7 @@ export const MAX_ZOOM = 2.2;
 const EASE = 0.35;
 
 /** The front face goes the way the hand did. */
-function spinFor(gesture: TwoHandGesture): DieState["spin"] | null {
+function spinFor(gesture: ModeGesture): DieState["spin"] | null {
   if (gesture === "right fist") return { x: 0, y: 0 };
   if (gesture.endsWith("swipe left")) return { x: 0, y: -SPEED };
   if (gesture.endsWith("swipe right")) return { x: 0, y: SPEED };
@@ -27,7 +27,7 @@ function spinFor(gesture: TwoHandGesture): DieState["spin"] | null {
 }
 
 /** One camera frame: the gestures it recognized, and the picture frame's span while one is up. */
-export function moveDie(state: DieState, heard: readonly TwoHandGesture[], span: number | null): DieState {
+export function moveDie(state: DieState, heard: readonly ModeGesture[], span: number | null): DieState {
   const spin = heard.reduce((now, gesture) => spinFor(gesture) ?? now, state.spin);
   if (span === null) return { ...state, spin, zooming: null };
   const zooming = state.zooming ?? { zoom: state.zoom, span };

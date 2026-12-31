@@ -9,7 +9,7 @@ import {
   type GestureBindingMap,
   GestureModeButton,
   GestureStage,
-  type TwoHandGesture,
+  type ModeGesture,
 } from "../../src/gestures";
 import { useHotkey } from "../../src/hooks/hotkeys/useHotkey";
 import { loadBaseline, loadTheme } from "../../src/themes/loader";
@@ -17,6 +17,7 @@ import { CARDS, nameOf } from "./cards";
 import { Die } from "./Die";
 import { moveDie, STILL_DIE } from "./dieMotion";
 import { EventLog, type LoggedGesture } from "./EventLog";
+import { HeadReadout } from "./HeadReadout";
 import { useRememberedGestureMode } from "./rememberedCamera";
 import "./demo.css";
 
@@ -29,10 +30,10 @@ const QUADRANTS = [0, 1, 2, 3].map((i) => ({ x: ((i % 2) * W) / 2, y: (Math.floo
 const DIE_GESTURES = GESTURE_NAMES.filter((name) => name.includes("swipe") || name === "right fist");
 
 function Demo() {
-  const [lit, setLit] = createSignal<readonly TwoHandGesture[]>([]);
+  const [lit, setLit] = createSignal<readonly ModeGesture[]>([]);
   const [events, setEvents] = createSignal<LoggedGesture[]>([]);
   const [die, setDie] = createSignal(STILL_DIE);
-  const spin = (gesture: TwoHandGesture) => () =>
+  const spin = (gesture: ModeGesture) => () =>
     setDie((now) => ({ ...now, spin: moveDie(now, [gesture], null).spin }));
   const gestures = useRememberedGestureMode({
     bindings: Object.fromEntries(DIE_GESTURES.map((name) => [name, spin(name)])) as GestureBindingMap,
@@ -55,7 +56,7 @@ function Demo() {
   return (
     <div class="gesture-page">
       <SpacedStack>
-        <SectionTitle>Hand gestures</SectionTitle>
+        <SectionTitle>Hand and head gestures</SectionTitle>
         <div>
           <PrimaryButton onClick={gestures.toggle}>
             {gestures.isOpen ? "Turn camera off" : "Turn camera on"}
@@ -90,6 +91,7 @@ function Demo() {
                 {(q) => <rect class="gesture-quadrant" x={q.x} y={q.y} width={W / 2} height={H / 2} />}
               </For>
             </GestureStage>
+            <HeadReadout gestures={gestures} />
             <Die die={die()} />
           </div>
           <EventLog events={events()} />

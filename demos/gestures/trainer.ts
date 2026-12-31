@@ -1,11 +1,10 @@
 // The flashcard trainer's rules: one card at a time, green on recognition, then the next.
 // Pure, so it runs with no camera.
-import { GESTURE_NAMES } from "../../src/handGestures/bindings";
-import type { TwoHandGesture } from "../../src/handGestures/twoHands";
+import { GESTURE_NAMES, type ModeGesture } from "../../src/handGestures/bindings";
 
 export interface Trainer {
   /** The gestures being practised, in card order. Never empty. */
-  vocabulary: readonly TwoHandGesture[];
+  vocabulary: readonly ModeGesture[];
   /** The card on show. */
   at: number;
   /** When the card turned green, else null. */
@@ -16,29 +15,29 @@ export interface Trainer {
 
 /** How long a card stays green before the next one (ms). */
 export const HIT_MS = 1000;
-const STARTER: readonly TwoHandGesture[] = ["right palm"];
+const STARTER: readonly ModeGesture[] = ["right palm"];
 
-export const startTrainer = (vocabulary: readonly TwoHandGesture[]): Trainer => ({
+export const startTrainer = (vocabulary: readonly ModeGesture[]): Trainer => ({
   vocabulary: vocabulary.length ? vocabulary : STARTER,
   at: 0,
   hitAt: null,
   armed: true,
 });
 
-export const current = (trainer: Trainer): TwoHandGesture => trainer.vocabulary[trainer.at];
+export const current = (trainer: Trainer): ModeGesture => trainer.vocabulary[trainer.at];
 
-const show = (trainer: Trainer, at: number, lit: readonly TwoHandGesture[]): Trainer => ({
+const show = (trainer: Trainer, at: number, lit: readonly ModeGesture[]): Trainer => ({
   ...trainer,
   at,
   hitAt: null,
   armed: !lit.includes(trainer.vocabulary[at]),
 });
 
-export const skip = (trainer: Trainer, lit: readonly TwoHandGesture[] = []): Trainer =>
+export const skip = (trainer: Trainer, lit: readonly ModeGesture[] = []): Trainer =>
   show(trainer, (trainer.at + 1) % trainer.vocabulary.length, lit);
 
 /** What the camera recognizes right now, at time `t` (ms). */
-export function see(trainer: Trainer, lit: readonly TwoHandGesture[], t: number): Trainer {
+export function see(trainer: Trainer, lit: readonly ModeGesture[], t: number): Trainer {
   if (trainer.hitAt !== null) return t - trainer.hitAt >= HIT_MS ? skip(trainer, lit) : trainer;
   const seen = lit.includes(current(trainer));
   if (!trainer.armed) return seen ? trainer : { ...trainer, armed: true };
@@ -46,14 +45,14 @@ export function see(trainer: Trainer, lit: readonly TwoHandGesture[], t: number)
 }
 
 /** Add a gesture and show its card. */
-export function addCard(trainer: Trainer, gesture: TwoHandGesture): Trainer {
+export function addCard(trainer: Trainer, gesture: ModeGesture): Trainer {
   if (trainer.vocabulary.includes(gesture)) return trainer;
   const vocabulary = [...trainer.vocabulary, gesture];
   return show({ ...trainer, vocabulary }, vocabulary.length - 1, []);
 }
 
 /** Take a gesture out. The last one stays. */
-export function removeCard(trainer: Trainer, gesture: TwoHandGesture): Trainer {
+export function removeCard(trainer: Trainer, gesture: ModeGesture): Trainer {
   const gone = trainer.vocabulary.indexOf(gesture);
   if (gone < 0 || trainer.vocabulary.length === 1) return trainer;
   const vocabulary = trainer.vocabulary.filter((name) => name !== gesture);
@@ -62,7 +61,7 @@ export function removeCard(trainer: Trainer, gesture: TwoHandGesture): Trainer {
 }
 
 /** The saved vocabulary, keeping only known gestures; the starter one when there is none. */
-export function parseVocabulary(saved: string | null): readonly TwoHandGesture[] {
+export function parseVocabulary(saved: string | null): readonly ModeGesture[] {
   try {
     const names: unknown = JSON.parse(saved ?? "[]");
     if (!Array.isArray(names)) return STARTER;

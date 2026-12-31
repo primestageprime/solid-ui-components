@@ -1,4 +1,6 @@
 /** One MediaPipe hand landmark: x and y are fractions of the frame, unmirrored. */
+import type { HeadMove, HeadReading } from "./head";
+
 export interface Landmark {
   x: number;
   y: number;
@@ -61,6 +63,8 @@ export interface HandFrame {
   hands?: readonly SeenHand[];
   /** Set by a camera that reads two hands. */
   identity?: HandIdentity;
+  /** Set by a camera that tracks the head. */
+  head?: HeadReading;
 }
 
 export type Pose = "none" | "other" | "point" | "pinch" | "open" | "fist" | "two" | "three";
@@ -73,6 +77,7 @@ export type GestureEvent = (
   | { type: "pinch"; t: number; x: number; y: number }
   | { type: "swipe"; t: number; direction: SwipeDirection }
   | { type: "fist" | "two" | "three"; t: number }
+  | { type: "head"; t: number; move: HeadMove }
 ) & {
   /** Whose gesture it is, once the calibration pose has set the hands. */
   hand?: Hand;

@@ -22,6 +22,8 @@
 .flashcard-row { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; height: 100%; }
 .hand-pose { height: 72px; max-width: 100%; flex: none; }
 .swipe-arrow { fill: none; stroke: var(--sui-text-primary); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.head-face { fill: none; stroke: var(--sui-text-primary); stroke-width: 9; }
+.head-face circle { fill: var(--sui-text-primary); stroke: none; }
 .hand-outline { fill: var(--sui-text-primary); opacity: 0.8; }
 .gesture-quadrant { fill: none; stroke: var(--sui-border); stroke-width: 2; }
 .flashcard.wide { grid-column: 1 / -1; }

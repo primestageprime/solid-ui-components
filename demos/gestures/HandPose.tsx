@@ -1,5 +1,5 @@
 import { createUniqueId, For } from "solid-js";
-import type { HandShape, HandSide, Landmark, SwipeDirection } from "../../src/gestures";
+import type { HandShape, HandSide, HeadMove, Landmark, SwipeDirection } from "../../src/gestures";
 
 export const POSE_W = 200;
 export const POSE_H = 240;
@@ -179,5 +179,25 @@ export const FramePose = () => (
     </mask>
     <rect class="hand-outline" width={FRAME_W} height={FRAME_H} mask="url(#hand-frame)" />
     <For each={framePoints()}>{(hand) => <Dots hand={hand} />}</For>
+  </svg>
+);
+
+/** Each head move as the mirrored camera shows it: how the face leans, where its nose goes, and an arrow. */
+const HEADS: Record<HeadMove, { lean: number; nose: [number, number]; arrow: string }> = {
+  "head turn left": { lean: 0, nose: [-36, 0], arrow: "M70 218 H18 M38 200 L18 218 L38 236" },
+  "head turn right": { lean: 0, nose: [36, 0], arrow: "M130 218 H182 M162 200 L182 218 L162 236" },
+  "head tilt left": { lean: -24, nose: [0, 0], arrow: "M96 22 Q52 20 30 62 M26 36 L30 62 L56 56" },
+  "head tilt right": { lean: 24, nose: [0, 0], arrow: "M104 22 Q148 20 170 62 M174 36 L170 62 L144 56" },
+  "head up": { lean: 0, nose: [0, -30], arrow: "M180 120 V44 M162 64 L180 44 L198 64" },
+  "head down": { lean: 0, nose: [0, 30], arrow: "M180 120 V196 M162 176 L180 196 L198 176" },
+};
+
+export const HeadMovePose = (props: { move: HeadMove }) => (
+  <svg class="hand-pose" viewBox={`0 0 ${POSE_W} ${POSE_H}`} aria-hidden="true">
+    <g class="head-face" transform={`rotate(${HEADS[props.move].lean} 100 124)`}>
+      <ellipse cx={100} cy={124} rx={60} ry={76} />
+      <circle cx={100 + HEADS[props.move].nose[0]} cy={124 + HEADS[props.move].nose[1]} r={11} />
+    </g>
+    <path class="swipe-arrow" d={HEADS[props.move].arrow} />
   </svg>
 );

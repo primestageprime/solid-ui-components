@@ -6,28 +6,33 @@ import {
   dispatchGestures,
   GESTURE_NAMES,
   type GestureBindingMap,
+  type ModeEvent,
+  type ModeGesture,
   inZone,
   NOTHING_PENDING,
   type Zone,
 } from "./bindings";
-import { INITIAL_TWO_HANDS, recognizeTwoHands, type TwoHandEvent, type TwoHandGesture } from "./twoHands";
+import type { Head } from "./head";
+import { INITIAL_TWO_HANDS, recognizeTwoHands } from "./twoHands";
 import { MIDDLE_BASE } from "./pose";
 import type { HandFrame, HandIdentity, HandSide, Landmark, SeenHand } from "./types";
 
 /** What one camera frame showed: enough to draw, log or follow. */
 export interface GestureFrame {
   /** What is recognized right now. */
-  lit: readonly TwoHandGesture[];
+  lit: readonly ModeGesture[];
   /** While the picture frame is up, how far apart its corners are, in hand sizes. */
   span: number | null;
   /** The landmarks of every hand in view, unmirrored. */
   joints: readonly Landmark[];
   /** What was newly heard. */
-  events: readonly TwoHandEvent[];
+  events: readonly ModeEvent[];
   /** How far the calibration pose has got. Absent while the camera is off. */
   identity?: HandIdentity;
   /** Where each hand known to be right or left is, unmirrored. */
   marks?: readonly HandMark[];
+  /** The head, its angles measured from rest. Absent unless the mode tracks it, null with no face. */
+  head?: Head | null;
 }
 
 export interface HandMark {
@@ -44,7 +49,10 @@ function marksOf(hands: readonly SeenHand[], identity: HandIdentity | undefined)
 const EMPTY_FRAME: GestureFrame = { lit: [], span: null, joints: [], events: [] };
 
 export interface GestureModeOptions
-  extends Pick<HandGestureOptions, "video" | "wasmUrl" | "modelUrl" | "loadDetector" | "config"> {
+  extends Pick<
+    HandGestureOptions,
+    "video" | "wasmUrl" | "modelUrl" | "loadDetector" | "config" | "head" | "faceModelUrl" | "loadFaceDetector" | "onHeadError"
+  > {
   /** The part of the picture that counts. Default: all of it. */
   zone?: Zone;
   /** The camera going on, off or wrong, with why. */
@@ -94,19 +102,26 @@ export function createGestureMode(options: GestureModeOptions = {}): GestureMode
   const tell = (frame: GestureFrame) => {
     for (const listener of listeners) listener(frame);
   };
-  const actionFor = (gesture: TwoHandGesture) => find((table) => Boolean(table[gesture]), tables)?.[gesture];
+  const actionFor = (gesture: ModeGesture) => find((table) => Boolean(table[gesture]), tables)?.[gesture];
 
   const look = (_: unknown, frame: HandFrame) => {
     const hands = frame.hands ?? [];
-    const [next, events] = recognizeTwoHands(state, { ...frame, hands: inZone(hands, options.zone) });
-    state = next;
+    const [next, heard] = recognizeTwoHands(state, { ...frame, hands: inZone(hands, options.zone) });
+    // Head moves are numbered from the same count, so one log holds both.
+    const moved = map(
+      (gesture, i): ModeEvent => ({ id: next.nextId + i, t: frame.t, gesture, replaces: [] }),
+      frame.head?.moves ?? [],
+    );
+    state = { ...next, nextId: next.nextId + moved.length };
+    const events: ModeEvent[] = [...heard, ...moved];
     tell({
-      lit: next.lit,
+      lit: [...next.lit, ...(frame.head?.lit ?? [])],
       span: next.span,
       joints: flatMap((hand) => hand.landmarks, hands),
       events,
       identity: frame.identity,
       marks: marksOf(hands, frame.identity),
+      head: frame.head?.head,
     });
     if (status !== "on") return;
     const bound = filter((gesture) => Boolean(actionFor(gesture)), GESTURE_NAMES);
@@ -125,6 +140,10 @@ export function createGestureMode(options: GestureModeOptions = {}): GestureMode
     wasmUrl: options.wasmUrl,
     modelUrl: options.modelUrl,
     loadDetector: options.loadDetector,
+    head: options.head,
+    faceModelUrl: options.faceModelUrl,
+    loadFaceDetector: options.loadFaceDetector,
+    onHeadError: options.onHeadError,
     config: options.config,
     maxHands: 2,
     // The two hands of a picture frame touch, and the usual 0.5 often misses one.

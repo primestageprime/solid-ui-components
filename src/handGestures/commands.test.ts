@@ -124,3 +124,17 @@ describe("targets", () => {
     expect(registry.dispatch(swipe, STARTER_VOCABULARY, area)?.target?.id).toBe("list");
   });
 });
+
+describe("head moves in a vocabulary", () => {
+  const nod = { type: "head", t: 0, move: "head down" } as const;
+
+  it("binds and saves like a hand gesture", () => {
+    const mine = bind(STARTER_VOCABULARY, "head-down", "next");
+    expect(commandFor(mine, nod)).toEqual({ id: "next" });
+    expect(parseVocabulary(JSON.stringify(mine))).toEqual(mine);
+  });
+
+  it("has no right or left hand", () => {
+    expect(parseVocabulary(JSON.stringify({ "right-head-down": "next" }))).toEqual({});
+  });
+});

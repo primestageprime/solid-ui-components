@@ -1,22 +1,30 @@
 // Named gestures bound to an app's own actions. Pure: heard gestures in, the
 // gestures to act on out.
 import { filter, flatMap, map, some, sum } from "../fn";
+import { HEAD_MOVES, type HeadMove } from "./head";
 import { type HandShape, MERGE_MS, type TwoHandEvent, type TwoHandGesture } from "./twoHands";
 import type { HandSide, SeenHand, SwipeDirection } from "./types";
 
+/** Everything the gesture mode can recognize: the hands' gestures and the head's moves. */
+export type ModeGesture = TwoHandGesture | HeadMove;
+
+/** One recognized gesture or head move. */
+export type ModeEvent = Omit<TwoHandEvent, "gesture"> & { gesture: ModeGesture };
+
 /** What an app binds, the way it binds keys: a gesture's name to an action. */
-export type GestureBindingMap = Partial<Record<TwoHandGesture, () => void>>;
+export type GestureBindingMap = Partial<Record<ModeGesture, () => void>>;
 
 const SIDES: readonly HandSide[] = ["left", "right"];
 const SHAPES: readonly HandShape[] = ["palm", "fist"];
 const WAYS: readonly SwipeDirection[] = ["left", "right", "up", "down"];
 
-/** Every two-hand gesture name. */
-export const GESTURE_NAMES: readonly TwoHandGesture[] = [
+/** Every gesture name the mode knows. */
+export const GESTURE_NAMES: readonly ModeGesture[] = [
   ...flatMap((side) => map((shape): TwoHandGesture => `${side} ${shape}`, SHAPES), SIDES),
   ...flatMap((l) => map((r): TwoHandGesture => `left ${l} + right ${r}`, SHAPES), SHAPES),
   ...flatMap((side) => map((way): TwoHandGesture => `${side} hand swipe ${way}`, WAYS), SIDES),
   "picture frame",
+  ...HEAD_MOVES,
 ];
 
 const CHORD = /^left (palm|fist) \+ right (palm|fist)$/;
@@ -25,7 +33,7 @@ const SINGLE = /^(left|right) (palm|fist)$/;
 const swipesOf = (side: HandSide): TwoHandGesture[] => map((way): TwoHandGesture => `${side} hand swipe ${way}`, WAYS);
 
 /** The later gestures that can turn out to have started as this one. */
-export function mayBecome(gesture: TwoHandGesture): readonly TwoHandGesture[] {
+export function mayBecome(gesture: ModeGesture): readonly ModeGesture[] {
   const chord = CHORD.exec(gesture);
   // Only an open palm swipes.
   if (chord) return flatMap((side, i) => (chord[i + 1] === "palm" ? swipesOf(side) : []), SIDES);
@@ -42,7 +50,7 @@ export function mayBecome(gesture: TwoHandGesture): readonly TwoHandGesture[] {
 }
 
 /** Gestures heard and not acted on yet, oldest first. */
-export type Pending = readonly TwoHandEvent[];
+export type Pending = readonly ModeEvent[];
 export const NOTHING_PENDING: Pending = [];
 
 /**
@@ -52,11 +60,11 @@ export const NOTHING_PENDING: Pending = [];
  */
 export function dispatchGestures(
   pending: Pending,
-  bound: readonly TwoHandGesture[],
-  events: readonly TwoHandEvent[],
+  bound: readonly ModeGesture[],
+  events: readonly ModeEvent[],
   t: number,
-): [Pending, TwoHandGesture[]] {
-  const fire: TwoHandGesture[] = [];
+): [Pending, ModeGesture[]] {
+  const fire: ModeGesture[] = [];
   let waiting = pending;
   for (const event of events) {
     waiting = filter((w) => !event.replaces.includes(w.id), waiting);

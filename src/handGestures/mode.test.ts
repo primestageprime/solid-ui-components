@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { HandDetector } from "./camera";
 import { hand, type Shape } from "./hands.test.fixtures";
-import { createGestureMode } from "./mode";
+import { createGestureMode, type GestureFrame } from "./mode";
 import type { HandSide, SeenHand } from "./types";
 
 /** A camera whose frames a test draws by hand: one call of `show` is one frame. */
@@ -52,6 +52,19 @@ const right = (shape: Shape): SeenHand => ({
   side: "right",
   landmarks: hand(shape, { x: 0.75, y: 0.5 }).map(({ x, y }) => ({ x: 1 - x, y })),
 });
+
+/** A face the test turns: `turn` is degrees to the user's right. */
+function faceModel() {
+  const face = { turn: 0, fail: false, close: vi.fn() };
+  const loadFaceDetector = async () => ({
+    detect: () => {
+      if (face.fail) throw new Error("face model broke");
+      return { turn: face.turn, tilt: 0, nod: 0, x: 0.5, y: 0.5, size: 0.2 };
+    },
+    close: face.close,
+  });
+  return { face, loadFaceDetector };
+}
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -182,5 +195,57 @@ describe("right and left in the gesture mode", () => {
     expect(marked).toEqual([]);
     mode.close();
     expect(calibrated).toBeUndefined();
+  });
+});
+
+describe("createGestureMode with the head", () => {
+  it("runs a head move's action and lights it, beside the hands", async () => {
+    const camera = fake();
+    const { face, loadFaceDetector } = faceModel();
+    const mode = createGestureMode({ ...camera, head: true, loadFaceDetector });
+    const left = vi.fn();
+    const fist = vi.fn();
+    const frames: GestureFrame[] = [];
+    mode.bind({ "head turn left": left, "right fist": fist });
+    mode.watch((frame) => frames.push(frame));
+    await mode.open();
+    camera.show([right("fist")], 1000);
+    face.turn = -30;
+    camera.show([right("fist")], 600);
+    expect(left).toHaveBeenCalledTimes(1);
+    expect(fist).toHaveBeenCalledTimes(1);
+    expect(frames.at(-1)?.lit).toEqual(["right fist", "head turn left"]);
+    expect(frames.at(-1)?.head?.turn).toBeCloseTo(-30);
+    const ids = frames.flatMap((f) => f.events.map((e) => e.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    mode.close();
+    expect(face.close).toHaveBeenCalled();
+  });
+
+  it("keeps the hands going when the face model fails", async () => {
+    const camera = fake();
+    const { face, loadFaceDetector } = faceModel();
+    const onHeadError = vi.fn();
+    const mode = createGestureMode({ ...camera, head: true, loadFaceDetector, onHeadError });
+    const fist = vi.fn();
+    mode.bind({ "right fist": fist });
+    await mode.open();
+    face.fail = true;
+    camera.show([right("fist")], 800);
+    expect(onHeadError).toHaveBeenCalledTimes(1);
+    expect(mode.status).toBe("on");
+    expect(fist).toHaveBeenCalledTimes(1);
+    mode.close();
+  });
+
+  it("keeps the hands going when the face model cannot load", async () => {
+    const camera = fake();
+    const onHeadError = vi.fn();
+    const loadFaceDetector = async () => Promise.reject(new Error("404"));
+    const mode = createGestureMode({ ...camera, head: true, loadFaceDetector, onHeadError });
+    await mode.open();
+    expect(mode.status).toBe("on");
+    expect(onHeadError).toHaveBeenCalledWith(expect.stringContaining("404"));
+    mode.close();
   });
 });

@@ -40,6 +40,12 @@
   font-size: 28px;
   stroke-width: 6px;
 }
+.sui-gesture-head {
+  fill: none;
+  stroke: var(--sui-text-primary);
+  stroke-width: 4px;
+  stroke-linecap: round;
+}
 /* A corner panel, not a dialog: the app behind it stays in use. */
 .sui-gesture-panel {
   position: fixed;

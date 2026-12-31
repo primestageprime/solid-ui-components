@@ -1,10 +1,10 @@
 // Every gesture as a card: its name, what to do and its picture. Both pages draw from here.
 import type { JSX } from "solid-js";
-import type { HandShape, HandSide, SwipeDirection, TwoHandGesture } from "../../src/gestures";
-import { ChordPose, FramePose, HandPose, SwipePose } from "./HandPose";
+import { HEAD_MOVES, type HandShape, type HandSide, type HeadMove, type ModeGesture, type SwipeDirection } from "../../src/gestures";
+import { ChordPose, FramePose, HandPose, HeadMovePose, SwipePose } from "./HandPose";
 
 export interface Card {
-  gesture: TwoHandGesture;
+  gesture: ModeGesture;
   says: string;
   /** The picture on the card. */
   picture: () => JSX.Element;
@@ -15,6 +15,15 @@ export interface Card {
 const SIDES: HandSide[] = ["left", "right"];
 const SHAPES: HandShape[] = ["palm", "fist"];
 const WAYS: SwipeDirection[] = ["left", "right", "up", "down"];
+
+const SAYS: Record<HeadMove, string> = {
+  "head turn left": "Turn your head to your left.",
+  "head turn right": "Turn your head to your right.",
+  "head tilt left": "Tilt your head to your left shoulder.",
+  "head tilt right": "Tilt your head to your right shoulder.",
+  "head up": "Look up.",
+  "head down": "Look down.",
+};
 
 /** The cards, left hands before right ones, as the mirrored picture shows them. */
 export const CARDS: Card[] = [
@@ -45,7 +54,12 @@ export const CARDS: Card[] = [
     picture: () => <FramePose />,
     wide: true,
   },
+  ...HEAD_MOVES.map((move): Card => ({
+    gesture: move,
+    says: SAYS[move],
+    picture: () => <HeadMovePose move={move} />,
+  })),
 ];
 
 /** A gesture's name as the log and cards show it. */
-export const nameOf = (gesture: TwoHandGesture) => gesture[0].toUpperCase() + gesture.slice(1);
+export const nameOf = (gesture: ModeGesture) => gesture[0].toUpperCase() + gesture.slice(1);

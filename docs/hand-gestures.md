@@ -148,3 +148,21 @@ name, which means either hand:
 ```ts
 const mine = bind(bind(loadVocabulary(), "right-pinch", "open"), "left-pinch", "back");
 ```
+
+## Head
+
+`head: true` on `useGestureMode` or `createGestureMode` also tracks one face with
+MediaPipe's `face_landmarker.task` (`faceModelUrl`; default
+`/mediapipe/face_landmarker.task`, served by your app like the hand model).
+
+- **Moves:** `head turn left`, `head turn right`, `head tilt left`, `head tilt right`,
+  `head up`, `head down`. Left and right are the user's own. Bind them like any
+  gesture, or in a saved vocabulary as `head-turn-left` and so on.
+- **Rest:** moves are measured from how the user sits when the camera first sees the
+  face. A move counts after 0.2 s and again only after a return to rest. A pose held
+  for 4 s becomes the new rest.
+- **Each frame:** `frame.head` has `turn`, `tilt`, `nod` (degrees from rest), `x`, `y`
+  (mirrored, as fractions of the picture) and `size` (eye corner to eye corner).
+  `zone` does not apply to the head.
+- **If the face model fails**, hands carry on and `onHeadError` (or `gestures.problem`) says why.
+- `replayHead(frames)` prints recorded heads as a table of moves, with no camera.

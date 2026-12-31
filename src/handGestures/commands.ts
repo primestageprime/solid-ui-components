@@ -12,18 +12,28 @@ export const GESTURES = [
   { id: "swipe-right", label: "Swipe right" },
   { id: "swipe-up", label: "Swipe up" },
   { id: "swipe-down", label: "Swipe down" },
+  { id: "head-turn-left", label: "Head turn left" },
+  { id: "head-turn-right", label: "Head turn right" },
+  { id: "head-tilt-left", label: "Head tilt left" },
+  { id: "head-tilt-right", label: "Head tilt right" },
+  { id: "head-up", label: "Head up" },
+  { id: "head-down", label: "Head down" },
 ] as const;
 
 export type GestureName = (typeof GESTURES)[number]["id"];
 
-/** What a command can be bound to: a gesture of either hand, or of one hand only. */
-export type BindingName = GestureName | `${Hand}-${GestureName}`;
+type HandGestureName = Exclude<GestureName, `head-${string}`>;
+
+/** What a command can be bound to: a gesture of either hand or of one hand only, or a head move. */
+export type BindingName = GestureName | `${Hand}-${HandGestureName}`;
 
 /** The name of a gesture made by one hand only, such as `right-pinch`. */
-export const byHand = (hand: Hand, gesture: GestureName): BindingName => `${hand}-${gesture}`;
+export const byHand = (hand: Hand, gesture: HandGestureName): BindingName => `${hand}-${gesture}`;
+
+const isHead = (id: GestureName): id is Extract<GestureName, `head-${string}`> => id.startsWith("head-");
 
 const BINDINGS: BindingName[] = flatMap(
-  ({ id }) => [id, byHand("right", id), byHand("left", id)],
+  ({ id }): BindingName[] => (isHead(id) ? [id] : [id, byHand("right", id), byHand("left", id)]),
   GESTURES,
 );
 
@@ -63,6 +73,7 @@ export const STARTER_VOCABULARY: Vocabulary = {
 /** The bindable name of a gesture. Pointing only moves the cursor, so it has none. */
 export function gestureName(event: GestureEvent): GestureName | null {
   if (event.type === "point") return null;
+  if (event.type === "head") return event.move.replaceAll(" ", "-") as GestureName;
   return event.type === "swipe" ? `swipe-${event.direction}` : event.type;
 }
 
@@ -72,7 +83,7 @@ export function gestureName(event: GestureEvent): GestureName | null {
  */
 export function commandFor(vocabulary: Vocabulary, event: GestureEvent): Command | null {
   const name = gestureName(event);
-  const own = name && event.hand && vocabulary[byHand(event.hand, name)];
+  const own = name && event.hand && !isHead(name) && vocabulary[byHand(event.hand, name)];
   const id = own || (name && vocabulary[name]);
   if (!id) return null;
   return event.type === "swipe" ? { id, direction: event.direction } : { id };

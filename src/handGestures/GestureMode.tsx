@@ -9,6 +9,7 @@ import { useHotkey } from "../hooks/hotkeys/useHotkey";
 import type { GestureBindingMap } from "./bindings";
 import type { CameraStatus } from "./camera";
 import { createGestureMode, type GestureFrame, type GestureMode, type GestureModeOptions, type HandMark } from "./mode";
+import type { Head } from "./head";
 import type { HandIdentity, Landmark } from "./types";
 import "./GestureMode.css";
 
@@ -34,11 +35,18 @@ export interface SolidGestureMode extends GestureMode {
 export function useGestureMode(options: UseGestureModeOptions = {}): SolidGestureMode {
   const [status, setStatus] = createSignal<CameraStatus>("off");
   const [problem, setProblem] = createSignal("");
+  // Kept apart: the camera comes on after head tracking has already failed.
+  const [headProblem, setHeadProblem] = createSignal("");
   const mode = createGestureMode({
     ...options,
+    onHeadError: (message) => {
+      setHeadProblem(message);
+      options.onHeadError?.(message);
+    },
     onStatus: (next, message) => {
       setStatus(next);
       setProblem(message ?? "");
+      if (next === "starting" || next === "off") setHeadProblem("");
       options.onStatus?.(next, message);
     },
   });
@@ -57,7 +65,7 @@ export function useGestureMode(options: UseGestureModeOptions = {}): SolidGestur
       return status() !== "off";
     },
     get problem() {
-      return problem();
+      return problem() || headProblem();
     },
     hotkey: options.hotkey,
     open: mode.open,
@@ -96,18 +104,20 @@ function askOf({ progress }: HandIdentity): string {
 }
 
 /**
- * The mirrored camera picture with a dot on each landmark, the calibration pose's prompt
+ * The mirrored camera picture with a dot on each landmark, a ring on a tracked head, the calibration pose's prompt
  * until it is made and an L or R on each hand after. `children` draw on top, 640 by 480.
  */
 export function GestureStage(props: { gestures: GestureMode; children?: JSX.Element }) {
   const [joints, setJoints] = createSignal<readonly Landmark[]>([]);
   const [marks, setMarks] = createSignal<readonly HandMark[]>([]);
   const [identity, setIdentity] = createSignal<HandIdentity | null>(null);
+  const [head, setHead] = createSignal<Head | null>(null);
   onCleanup(
     props.gestures.watch((frame: GestureFrame) => {
       setJoints(frame.joints);
       setMarks(frame.marks ?? []);
       setIdentity(frame.identity ?? null);
+      setHead(frame.head ?? null);
     }),
   );
   const ask = () => {
@@ -124,6 +134,15 @@ export function GestureStage(props: { gestures: GestureMode; children?: JSX.Elem
         <For each={joints()}>
           {(j) => <circle class="sui-gesture-joint" cx={(1 - j.x) * W} cy={j.y * H} r={4} />}
         </For>
+        <Show when={head()}>
+          {(seen) => (
+            // A ring on the nose that leans with the head, with a line toward where it faces.
+            <g class="sui-gesture-head" transform={`translate(${seen().x * W} ${seen().y * H}) rotate(${seen().tilt})`}>
+              <circle r={(seen().size * W) / 2} />
+              <line x1={0} y1={0} x2={seen().turn * 3} y2={-seen().nod * 3} />
+            </g>
+          )}
+        </Show>
         <For each={marks()}>
           {(mark) => (
             <text class="sui-gesture-mark" x={(1 - mark.at.x) * W} y={mark.at.y * H}>

@@ -15,6 +15,8 @@ export function useRememberedGestureMode(options: UseGestureModeOptions = {}): S
     hotkey: "h",
     wasmUrl: `${import.meta.env.BASE_URL}mediapipe/wasm`,
     modelUrl: `${import.meta.env.BASE_URL}mediapipe/hand_landmarker.task`,
+    head: true,
+    faceModelUrl: `${import.meta.env.BASE_URL}mediapipe/face_landmarker.task`,
     ...options,
     // Only closing it forgets: a reload or a camera error must not.
     onStatus: () =>

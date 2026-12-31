@@ -7,7 +7,7 @@ import { SearchField } from "../../src/components/SearchInput";
 import { CardSurface } from "../../src/components/Surface";
 import { NoteText, SectionTitle, TextSublabel } from "../../src/components/Text";
 import { TooltipIconButton } from "../../src/components/TooltipIconButton";
-import { GESTURE_NAMES, GestureStage, type TwoHandGesture } from "../../src/gestures";
+import { GESTURE_NAMES, GestureStage, type ModeGesture } from "../../src/gestures";
 import { useHotkey } from "../../src/hooks/hotkeys/useHotkey";
 import { loadBaseline, loadTheme } from "../../src/themes/loader";
 import { CARDS, nameOf } from "./cards";
@@ -16,7 +16,7 @@ import { addCard, current, parseVocabulary, removeCard, see, skip, startTrainer 
 import "./demo.css";
 
 const VOCABULARY_KEY = "gestures-demo:trainer-vocabulary";
-const cardOf = (gesture: TwoHandGesture) => CARDS.find((card) => card.gesture === gesture)!;
+const cardOf = (gesture: ModeGesture) => CARDS.find((card) => card.gesture === gesture)!;
 
 function Trainer() {
   const [trainer, setTrainer] = createSignal(startTrainer(parseVocabulary(localStorage.getItem(VOCABULARY_KEY))));
@@ -26,7 +26,7 @@ function Trainer() {
     localStorage.setItem(VOCABULARY_KEY, JSON.stringify(next.vocabulary));
   };
   const gestures = useRememberedGestureMode();
-  let lit: readonly TwoHandGesture[] = [];
+  let lit: readonly ModeGesture[] = [];
   onCleanup(
     gestures.watch((frame) => {
       lit = frame.lit;
@@ -34,7 +34,7 @@ function Trainer() {
     }),
   );
   const next = () => setTrainer((now) => skip(now, lit));
-  const remove = (gesture: TwoHandGesture) => change(removeCard(trainer(), gesture));
+  const remove = (gesture: ModeGesture) => change(removeCard(trainer(), gesture));
   const back = () => location.assign("./");
   useHotkey({ keys: () => ["s"], run: next });
   useHotkey({ keys: () => ["x"], run: () => remove(current(trainer())) });

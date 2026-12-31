@@ -6,7 +6,10 @@ export { fistHeldUp, palmHeldUp } from "./palm";
 export { pictureFrame } from "./pictureFrame";
 export { INITIAL_TWO_HANDS, MERGE_MS, recognizeTwoHands, replayTwoHands } from "./twoHands";
 export { dispatchGestures, GESTURE_NAMES, inZone, mayBecome, NOTHING_PENDING } from "./bindings";
-export type { GestureBindingMap, Pending, Zone } from "./bindings";
+export type { GestureBindingMap, ModeEvent, ModeGesture, Pending, Zone } from "./bindings";
+export { DEFAULT_HEAD_CONFIG, describeHead, HEAD_MOVES, headFrom, INITIAL_HEAD, recognizeHead, replayHead } from "./head";
+export type { Head, HeadConfig, HeadMove, HeadPose, HeadReading, HeadState } from "./head";
+export type { FaceDetector } from "./headCamera";
 export { createGestureMode } from "./mode";
 export type { GestureFrame, GestureMode, GestureModeOptions, HandMark } from "./mode";
 export {
