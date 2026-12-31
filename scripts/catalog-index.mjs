@@ -42,7 +42,8 @@ const firstSentence = (s) =>
     .slice(0, 80);
 
 // "Composite (Depth 2)." says only what the line's own `(2)` says.
-const REPEATS_DEPTH = /^[A-Z][A-Za-z ]*\(Depth \d\)\.?$/;
+// "zero CSS" is a rule for who edits the component, not for who picks one.
+const REPEATS_DEPTH = /^[A-Z][A-Za-z ]*\(Depth \d(?:, zero CSS)?\)(?:, zero CSS)?\.?$/;
 // "Factory behind Grid's curried variants" says only what `createGrid … variants: N` says.
 const REPEATS_FACTORY = /^Factory behind \w+'s curried variants[.;]$/;
 const docOf = (r) => {
