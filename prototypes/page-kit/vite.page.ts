@@ -57,10 +57,11 @@ export const pageConfig = (pageDir: string): UserConfig => {
  *  mock-up draws that folder with sample data (skill, step 0). `name` is the
  *  import prefix the harness uses (`<name>/Page`), `appPage` the app checkout's
  *  page folder (an env var such as UI_PAGE lets each machine point at its own).
- *  Three aliases, all needed: the page folder; SUI's package name to this
- *  repo's src, so the page draws with SUI staging; and solid-js to this repo's
+ *  Aliases, all needed: the page folder; SUI's package name, and its code
+ *  entries such as `/phrase`, to this repo's src, so the page draws with SUI
+ *  staging; and solid-js to this repo's
  *  copy, since an app checkout may have no node_modules and a second Solid
- *  breaks the page. The harness's tsconfig needs the same three in `paths`.
+ *  breaks the page. The harness's tsconfig needs the same in `paths`.
  *  Every build also refuses an app page folder that imports anything but SUI,
  *  solid-js and its own files. */
 export const appPageConfig = (pageDir: string, o: { readonly name: string; readonly appPage: string }): UserConfig => {
@@ -69,7 +70,8 @@ export const appPageConfig = (pageDir: string, o: { readonly name: string; reado
     plugins: [portableAt(o.appPage)],
     resolve: { alias: [
       { find: new RegExp(`^${o.name}/`), replacement: `${o.appPage}/` },
-      { find: "@primestageprime/solid-ui-components", replacement: `${sui}/src/index.ts` },
+      { find: /^@primestageprime\/solid-ui-components$/, replacement: `${sui}/src/index.ts` },
+      { find: /^@primestageprime\/solid-ui-components\/([\w-]+)$/, replacement: `${sui}/src/$1.ts` },
       { find: /^solid-js(\/.*)?$/, replacement: `${sui}/node_modules/solid-js$1` },
     ] },
   });
