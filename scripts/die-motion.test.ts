@@ -36,3 +36,10 @@ describe("moveDie", () => {
     expect(released.zoom).toBeCloseTo(1.5);
   });
 });
+
+describe("moveDie with the head", () => {
+  it("spins the way the head turned or looked", () => {
+    expect(moveDie(STILL_DIE, ["head turn left"], null).spin).toEqual(moveDie(STILL_DIE, ["left hand swipe left"], null).spin);
+    expect(moveDie(STILL_DIE, ["head up"], null).spin).toEqual(moveDie(STILL_DIE, ["left hand swipe up"], null).spin);
+  });
+});

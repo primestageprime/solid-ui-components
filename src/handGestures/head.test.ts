@@ -84,6 +84,34 @@ describe("recognizeHead", () => {
     expect(moves([1000, still], [6000, moved], [500, head({ turn: 50 })])).toEqual(["head turn right", "head turn right"]);
   });
 
+  it.each([
+    ["head turn right", { turn: 25 }],
+    ["head turn right", { turn: 45 }],
+    ["head tilt left", { tilt: -30 }],
+    ["head down", { nod: -30 }],
+  ] as const)("hears nothing on the way back from a long-held %s %o", (move, pose) => {
+    expect(moves([1000, still], [6000, head(pose)], [1500, still])).toEqual([move]);
+  });
+
+  it("stays quiet through a slow way back, then hears moves again", () => {
+    const moved = head({ turn: 45 });
+    const half = head({ turn: 22 });
+    const left = head({ turn: -30 });
+    expect(moves([1000, still], [6000, moved], [600, half], [1000, still], [500, left])).toEqual([
+      "head turn right",
+      "head turn left",
+    ]);
+  });
+
+  it("mutes a way back only once when the user has really moved", () => {
+    const moved = head({ turn: 25 });
+    // Back toward the old rest but short of it, then to the new one: the next such move counts.
+    expect(moves([1000, still], [6000, head({ turn: 45 })], [500, moved], [500, head({ turn: 45 })], [500, moved])).toEqual([
+      "head turn right",
+      "head turn left",
+    ]);
+  });
+
   it("forgets a lost face without firing, but rides out a missed frame", () => {
     const left = head({ turn: -30 });
     expect(moves([1000, still], [500, left], [100, null], [500, left])).toEqual(["head turn left"]);

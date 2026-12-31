@@ -26,8 +26,10 @@ const H = 480;
 /** The four quadrant boxes, as the mirrored picture shows them. */
 const QUADRANTS = [0, 1, 2, 3].map((i) => ({ x: ((i % 2) * W) / 2, y: (Math.floor(i / 2) * H) / 2 }));
 
-/** What the die acts on: a swipe by either hand spins it, a right fist stops it. */
-const DIE_GESTURES = GESTURE_NAMES.filter((name) => name.includes("swipe") || name === "right fist");
+/** What the die acts on: a swipe by either hand or a head turn, up or down spins it; a right fist stops it. */
+const DIE_GESTURES = GESTURE_NAMES.filter(
+  (name) => name.includes("swipe") || /^head (turn|up|down)/.test(name) || name === "right fist",
+);
 
 function Demo() {
   const [lit, setLit] = createSignal<readonly ModeGesture[]>([]);

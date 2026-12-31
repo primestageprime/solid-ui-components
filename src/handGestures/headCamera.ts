@@ -34,7 +34,7 @@ export interface HeadReader {
   close(): void;
 }
 
-/** The face is read on every second camera frame: with the hands, both do not fit in one. */
+/** The face is read on every second pass of the camera loop: with the hands, both do not fit in one. */
 const EVERY = 2;
 
 /** A head reader over a detector. `onError` hears the one failure that ends head tracking. */

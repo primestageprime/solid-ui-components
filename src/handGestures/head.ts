@@ -91,10 +91,12 @@ export interface HeadState {
   since: number;
   last: number;
   /** A move under way, or null at rest. */
-  away: { move: HeadMove; since: number; fired: boolean } | null;
+  away: { move: HeadMove; since: number; fired: boolean; back: boolean } | null;
+  /** The rest a long-held pose replaced: the way back to it is no command. */
+  old: HeadPose | null;
 }
 
-export const INITIAL_HEAD: HeadState = { rest: null, since: 0, last: 0, away: null };
+export const INITIAL_HEAD: HeadState = { rest: null, since: 0, last: 0, away: null, old: null };
 
 export interface HeadReading {
   /** The head in this frame, its angles measured from rest. Null with no face. */
@@ -126,8 +128,22 @@ function strongest(from: HeadPose, config: HeadConfig): HeadMove | null {
 
 /** Whether a move under way has not yet come back to half of its start. */
 function still(move: HeadMove, from: HeadPose, config: HeadConfig): boolean {
-  const axis = find((a) => MOVES[a].includes(move), AXES) as Axis;
+  const axis = axisOf(move);
   return moveOn(axis, from[axis]) === move && Math.abs(from[axis]) >= config[axis] / 2;
+}
+
+const axisOf = (move: HeadMove): Axis => find((a) => MOVES[a].includes(move), AXES) as Axis;
+
+/** Whether `pose` is within half of each move's start of `rest`: as good as there. */
+const near = (pose: HeadPose, rest: HeadPose, config: HeadConfig): boolean =>
+  every((axis) => Math.abs(pose[axis] - rest[axis]) < config[axis] / 2, AXES);
+
+/** Whether this move heads from the rest toward the one it replaced. */
+function goesBack(move: HeadMove, rest: HeadPose, old: HeadPose | null, config: HeadConfig): boolean {
+  if (!old) return false;
+  const axis = axisOf(move);
+  const gap = old[axis] - rest[axis];
+  return Math.abs(gap) >= config[axis] / 2 && moveOn(axis, gap) === move;
 }
 
 /** One frame: the face (or null) and its time in; the next state and what it showed out. */
@@ -151,27 +167,37 @@ export function recognizeHead(
   if (settling) {
     // Rest is the running mean of the first moments.
     const next = toward(rest, head, lost ? 1 : (t - state.last) / (t - since));
-    return [{ ...seen, rest: next, away: null }, { head: { ...head, ...from }, lit: [], moves: [] }];
+    return [{ ...seen, rest: next, away: null, old: null }, { head: { ...head, ...from }, lit: [], moves: [] }];
+  }
+
+  // Back where the user sat before a long look elsewhere: that rest holds again.
+  if (state.old && near(head, state.old, config)) {
+    const old = state.old;
+    const home = { turn: head.turn - old.turn, tilt: head.tilt - old.tilt, nod: head.nod - old.nod };
+    return [{ ...seen, rest: old, away: null, old: null }, { head: { ...head, ...home }, lit: [], moves: [] }];
   }
 
   const going = state.away && still(state.away.move, from, config) ? state.away : null;
   const began = going ? null : strongest(from, config);
-  let away = going ?? (began ? { move: began, since: t, fired: false } : null);
+  let away = going ?? (began ? { move: began, since: t, fired: false, back: goesBack(began, rest, state.old, config) } : null);
   const moves: HeadMove[] = [];
-  if (away && !away.fired && t - away.since >= HOLD_MS) {
+  if (away && !away.fired && !away.back && t - away.since >= HOLD_MS) {
     moves.push(away.move);
     away = { ...away, fired: true };
   }
 
   let nextRest = rest;
+  let old = state.old;
+  const atRest = !away && near(head, rest, config);
   if (away && t - away.since >= NEW_REST_MS) {
-    nextRest = poseOf(head);
-    away = null;
-  } else if (!away && every((axis) => Math.abs(from[axis]) < config[axis] / 2, AXES)) {
+    [nextRest, old, away] = [poseOf(head), rest, null];
+  } else if (atRest) {
     nextRest = toward(rest, head, Math.min(1, (t - state.last) / DRIFT_MS));
+    // A way back that stopped short was the user's own new seat: mute no more.
+    if (state.away?.back) old = null;
   }
   const lit = away?.fired ? [away.move] : [];
-  return [{ ...seen, rest: nextRest, away }, { head: { ...head, ...from }, lit, moves }];
+  return [{ ...seen, rest: nextRest, away, old }, { head: { ...head, ...from }, lit, moves }];
 }
 
 /** The moves in a recording, as "ms move" lines: the head with no camera. */

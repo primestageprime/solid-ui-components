@@ -225,23 +225,22 @@ describe("createGestureMode with the head", () => {
   it("reads the face on every second frame, telling each move once", async () => {
     const camera = fake();
     const { face, loadFaceDetector } = faceModel();
-    const detect = vi.fn(async () => {});
-    let reads = 0;
+    const read = vi.fn();
     const counted = async () => {
       const model = await loadFaceDetector();
       const detect = () => {
-        reads += 1;
+        read();
         return model.detect();
       };
       return { ...model, detect };
     };
     const mode = createGestureMode({ ...camera, head: true, loadFaceDetector: counted });
-    const down = vi.fn(detect);
+    const down = vi.fn();
     mode.bind({ "head turn right": down });
     await mode.open();
     camera.show([], 990);
-    expect(reads).toBeGreaterThanOrEqual(15);
-    expect(reads).toBeLessThanOrEqual(16);
+    expect(read.mock.calls.length).toBeGreaterThanOrEqual(15);
+    expect(read.mock.calls.length).toBeLessThanOrEqual(16);
     face.turn = 30;
     camera.show([], 990);
     expect(down).toHaveBeenCalledTimes(1);

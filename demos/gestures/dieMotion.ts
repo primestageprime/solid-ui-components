@@ -19,10 +19,10 @@ const EASE = 0.35;
 /** The front face goes the way the hand did. */
 function spinFor(gesture: ModeGesture): DieState["spin"] | null {
   if (gesture === "right fist") return { x: 0, y: 0 };
-  if (gesture.endsWith("swipe left")) return { x: 0, y: -SPEED };
-  if (gesture.endsWith("swipe right")) return { x: 0, y: SPEED };
-  if (gesture.endsWith("swipe up")) return { x: SPEED, y: 0 };
-  if (gesture.endsWith("swipe down")) return { x: -SPEED, y: 0 };
+  if (gesture.endsWith("swipe left") || gesture === "head turn left") return { x: 0, y: -SPEED };
+  if (gesture.endsWith("swipe right") || gesture === "head turn right") return { x: 0, y: SPEED };
+  if (gesture.endsWith("swipe up") || gesture === "head up") return { x: SPEED, y: 0 };
+  if (gesture.endsWith("swipe down") || gesture === "head down") return { x: -SPEED, y: 0 };
   return null;
 }
 
