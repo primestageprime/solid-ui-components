@@ -246,7 +246,7 @@
 .sui-popover-menu__split {
   display: flex;
   border: 1px solid var(--sui-border);
-  border-radius: var(--sui-field-radius, var(--sui-radius-md, 4px));
+  border-radius: var(--sui-radius-md, 4px);
   overflow: hidden;
 }
 
