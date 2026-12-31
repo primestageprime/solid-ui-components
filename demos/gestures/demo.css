@@ -13,6 +13,7 @@
 }
 .flashcard.flashcard { padding: 8px 6px; }
 .flashcard { text-align: center; transition: background-color 150ms, border-color 150ms; }
+/* Green is asked for: "it will turn green when it recognizes that I've made that gesture" (Peter, 2026-12-30). */
 .flashcard.recognized {
   background: rgba(var(--sui-success-rgb), 0.35);
   border-color: var(--sui-success);
@@ -55,3 +56,11 @@
 .die-pip { width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--sui-text-primary); }
 .die-note { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; }
 .gesture-joint { fill: var(--sui-text-primary); }
+/* The flashcard trainer: the card beside the camera, stacked on a phone. */
+.trainer-page { max-width: 1100px; }
+.trainer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.trainer-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+@media (max-width: 800px) { .trainer-columns { grid-template-columns: minmax(0, 1fr); } }
+.trainer-card .flashcard-row { justify-content: center; }
+.trainer-card .hand-pose { height: 220px; }
+.trainer-word { display: flex; justify-content: space-between; align-items: center; gap: 8px; }

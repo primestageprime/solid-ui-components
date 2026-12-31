@@ -25,5 +25,9 @@ export default defineConfig({
   root: __dirname,
   plugins: [solidPlugin(), csp],
   resolve: { alias: { "~": resolve(__dirname, "../../src") } },
-  build: { outDir: "dist", emptyOutDir: true },
+  build: {
+    outDir: "dist",
+    emptyOutDir: true,
+    rollupOptions: { input: [resolve(__dirname, "index.html"), resolve(__dirname, "trainer.html")] },
+  },
 });
