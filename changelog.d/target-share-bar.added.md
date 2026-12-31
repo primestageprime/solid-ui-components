@@ -1,0 +1,1 @@
+- **`AccentTargetShareBar`** (`createTargetShareBar`) — a share of a whole on a fixed 0 to 100% scale, with a mark at the target share. Its first use is Thorcasting's Profit First page.

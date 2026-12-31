@@ -3387,6 +3387,7 @@ Six composites for a page of balances (the Thorcasting SimpleFIN accounts page, 
   Use for: one item of a builder whose quantity changes from a picked month. Key a row of them by id, not by a rebuilt object (List Identity).
 
 - **FieldWrapRow** — curried `Row` variant (`gap: "sm"`, `align: "end"`, `wrap: true`): form fields of different heights on one bottom line, wrapping (AssetDetails).
+- **BottomWrapRow** — curried `Row` variant (`gap: "sm"`, `align: "end"`, `justify: "center"`, `wrap: true`): drawings of different heights standing on one floor with their names under them (`FillVessel` buckets).
 
 ## DivisionCard
 - **DivisionCard** — Composite (Depth 3). One division on a Divisions builder (Thorcasting's "Chart bar" card): a `FixedCard` (`focused` is `active`, a click calls `onFocus`) with the division's mark (`ScenarioGlyph`: `mark`, a Chart `Descriptor` of shape and colour, always filled) and name (muted when off, the same size), an Enabled `TruthToggle` (`onEnabled`; it does not focus the card) or "Signed work only" (`signedOnly`), a `ProfitLossBar`, and "Fixed $X · Per unit $Y" (`fixedCents`, `perUnitCents`; `splitHint` replaces its hover words). The page states every figure in integer cents (`revenueCents`, `expenseCents`, `netCents` too) and `format`; the card works out none. Data-only, no factory.
@@ -3689,3 +3690,9 @@ A printed document of fixed US Letter pages, the same in every theme. Use for: a
 
 ## PhraseText
 - **PhraseText** — Atomic (Depth 1). A sentence in which the names of things (an option, a scenario) stand out from the words around them. `of` is a `Phrase`: a string, a `named("…")`, or both in order, written as ``phrase`${named("Lean year")} has no ${named("Bob")}.` ``. `phraseList` joins names as "A, B, and C", and `plainWords` gives the text alone. It takes the size of the text it stands in. The dialogs and the alerts take a `Phrase` directly. Code with no DOM takes `phrase` from the entry `./phrase`. Use for: a sentence that holds a name a person typed.
+
+## FillVessel
+- **FillVessel** — Atomic (Depth 1). A bucket (handle, leaning walls, water line) that fills to a level. Key props: `label` (its accessible name), `level`, `capacity`, `fullScale?` (the amount that stands at full height: give vessels that compare one value, so a bigger capacity is a taller bucket) and `valueText?` (the level in words, "$4.2k of $10k"). A level over capacity stops at the rim, and the words keep the true figure. Variants: **`AccentFillVessel`** (64px wide, 150px at `fullScale`) and **`AccentFillTank`** (110px wide, 96px), both from `createFillVessel`, which bakes `ink`, `width` and `tall`. It draws no caption: put the name and amount under it. Use for: a bucket, tank, jar or vessel filled to a balance; a fund against what it can hold. For a ring use `RingChart`, for a line under a row `HatchedProgressBar`.
+
+## TargetShareBar
+- **TargetShareBar** — Atomic (Depth 1). A share of a whole as a bar as wide as its container, with a mark at the share it should be. Key props: `label` (its accessible name), `actual` and `target?`, both in percent of the whole (no `target`: no mark). The scale is fixed at 0 to 100%, so bars under each other compare. The mark shows on the fill, on the empty track and at both ends. Use **`AccentTargetShareBar`** (from `createTargetShareBar`, which bakes `ink`). Use for: actual share against a target share, a bullet bar, an allocation against its goal. For the parts of a total use `ShareBarList`, for targets over time `TargetBarChart`.

@@ -543,3 +543,5 @@ export type { ColorOptInAttrs } from "./themes/colorOptIn";
 export * from "./components/ModeLine";
 export * from "./components/GestureVocabulary";
 export * from "./components/PhraseText";
+export * from "./components/FillVessel";
+export * from "./components/TargetShareBar";

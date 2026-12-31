@@ -1,0 +1,26 @@
+/* `overflow: visible` keeps the whole mark at 0% and at 100%. */
+.sui-target-share-bar {
+  display: block;
+  width: 100%;
+  height: 20px;
+  overflow: visible;
+}
+
+.sui-target-share-bar__track,
+.sui-target-share-bar__fill {
+  rx: calc(4px * var(--sui-corner-scale, 1));
+}
+
+.sui-target-share-bar__track {
+  fill: rgba(var(--sui-accent-rgb), 0.15);
+}
+
+.sui-target-share-bar__edge {
+  stroke: var(--sui-bg-primary);
+  stroke-width: 7;
+}
+
+.sui-target-share-bar__mark {
+  stroke: var(--sui-text-primary);
+  stroke-width: 3;
+}

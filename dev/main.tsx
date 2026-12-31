@@ -237,6 +237,8 @@ import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 import { PhraseTextShowcase } from "./showcases/phrase-text";
 import { GestureVocabularyShowcase } from "./showcases/gesture-vocabulary";
 import { ModeLineShowcase } from "./showcases/mode-line";
+import { TargetShareBarShowcase } from "./showcases/target-share-bar";
+import { FillVesselShowcase } from "./showcases/fill-vessel";
 import { LetterReportShowcase } from "./showcases/letter-report";
 import { MonthlyProfitLossChartShowcase } from "./showcases/monthly-profit-loss-chart";
 import { KeepClearPopoverShowcase } from "./showcases/keep-clear-popover";
@@ -2366,6 +2368,18 @@ const items: Item[] = [
     id: "phrase-text",
     label: "PhraseText",
     component: PhraseTextShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "fill-vessel",
+    label: "FillVessel",
+    component: FillVesselShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "target-share-bar",
+    label: "TargetShareBar",
+    component: TargetShareBarShowcase,
     tags: ["depth:1"],
   },
   // Generated component entries (npm run new:component) — appended above this line.

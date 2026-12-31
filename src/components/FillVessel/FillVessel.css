@@ -1,0 +1,25 @@
+/* `overflow: visible` keeps the handle's and the walls' strokes whole. */
+.sui-fill-vessel {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.sui-fill-vessel__handle {
+  fill: none;
+  stroke: var(--sui-border-bright);
+  stroke-width: 1.5;
+}
+
+.sui-fill-vessel__shell {
+  fill: var(--sui-bg-elevated);
+  stroke-width: 1.5;
+}
+
+.sui-fill-vessel__water {
+  fill-opacity: 0.42;
+}
+
+.sui-fill-vessel__surface {
+  stroke-width: 2;
+}
