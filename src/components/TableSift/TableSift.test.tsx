@@ -9,7 +9,7 @@ import { type Sifting, hitOf, keeps, kindsOf, nothingAsked, ordered } from "./si
 
 interface Plan { readonly id: string; readonly name: string; readonly team: string; readonly cost: number; readonly parts?: readonly Plan[] }
 const plan = (name: string, team: string, cost: number, parts: readonly Plan[] = []): Plan => ({ id: name, name, team, cost, parts });
-const PLANS: readonly Plan[] = [plan("Busy summer", "North", 30, [plan("Hire two people", "North", 20)]), plan("Quiet winter", "South", 10), plan("$1M job", "North", 20)];
+const PLANS: readonly Plan[] = [plan("Busy summer", "North", 30, [plan("Hire two people", "North", 20)]), plan("Quiet winter", "South", 10), plan("$40 plan", "North", 20)];
 const BY: Sifting<Plan, "cost" | "name"> = {
   name: (p) => p.name,
   inside: (p) => (p.parts ?? []).map((x) => x.name),
@@ -20,14 +20,14 @@ const names = (rows: readonly Plan[]) => rows.map((p) => p.name);
 
 describe("sift", () => {
   it("finds a row by its name, with or without a sign, and by what is inside", () => {
-    expect(hitOf(BY, "1m")(PLANS[2])).toEqual({ by: "name" });
-    expect(hitOf(BY, "$1m jo")(PLANS[2])).toEqual({ by: "name" });
+    expect(hitOf(BY, "40")(PLANS[2])).toEqual({ by: "name" });
+    expect(hitOf(BY, "$40 pl")(PLANS[2])).toEqual({ by: "name" });
     expect(hitOf(BY, "hire")(PLANS[0])).toEqual({ by: "inside", text: "Hire two people" });
     expect(hitOf(BY, "ummer")(PLANS[0])).toBeNull();
   });
   it("needs every facet, and any pick within one", () => {
     const north = { ...nothingAsked<"cost">(null), picked: { team: ["North"] } };
-    expect(names(PLANS.filter(keeps(BY, north)))).toEqual(["Busy summer", "$1M job"]);
+    expect(names(PLANS.filter(keeps(BY, north)))).toEqual(["Busy summer", "$40 plan"]);
     expect(PLANS.filter(keeps(BY, { ...north, picked: { team: ["North", "South"] } }))).toHaveLength(3);
     expect(PLANS.filter(keeps(BY, { ...north, words: "quiet" }))).toHaveLength(0);
   });
@@ -37,7 +37,7 @@ describe("sift", () => {
     expect(offered(["West"])).toEqual(["North", "South", "West"]);
   });
   it("sorts without touching the data, and leaves its order with no sort", () => {
-    expect(names(ordered(BY, "cost")(PLANS))).toEqual(["Quiet winter", "$1M job", "Busy summer"]);
+    expect(names(ordered(BY, "cost")(PLANS))).toEqual(["Quiet winter", "$40 plan", "Busy summer"]);
     expect(ordered(BY, null)(PLANS)).toBe(PLANS);
   });
 });
@@ -49,14 +49,14 @@ describe("createSift", () => {
       const [turn, setTurn] = createSignal(0);
       const sift = createSift({ rows, by: () => BY, keep: (p) => p.id === "Quiet winter", held: { until: turn, idOf: (p) => p.id } });
       setRows((all) => all.map((p) => (p.id === "Quiet winter" ? { ...p, cost: 99 } : p)));
-      expect(names(sift.all())).toEqual(["Quiet winter", "$1M job", "Busy summer"]);
+      expect(names(sift.all())).toEqual(["Quiet winter", "$40 plan", "Busy summer"]);
       expect(sift.all()[0].cost).toBe(99);
       setTurn(1);
-      expect(names(sift.all())).toEqual(["$1M job", "Busy summer", "Quiet winter"]);
+      expect(names(sift.all())).toEqual(["$40 plan", "Busy summer", "Quiet winter"]);
       sift.tools.filter.onWords("summer");
       expect(names(sift.rows())).toEqual(["Busy summer", "Quiet winter"]);
       sift.tools.sort?.onPick("name");
-      expect(names(sift.all())).toEqual(["$1M job", "Busy summer", "Quiet winter"]);
+      expect(names(sift.all())).toEqual(["$40 plan", "Busy summer", "Quiet winter"]);
       dispose();
     });
   });

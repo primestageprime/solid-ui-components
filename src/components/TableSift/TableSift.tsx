@@ -6,7 +6,7 @@
 // The filter and the sort of a table, in one short line over it (Adlai, 2026-12-31:
 // "all tables should have that ability"). It goes around ANY table:
 //
-//   (▽ (Pinned ×)  loader          ×)  4 of 25 (Newest ▾)
+//   (▽ (Pinned ×)  garden          ×)  4 of 25 (Newest ▾)
 //   ┌──────────────────────────────────────────────────┐
 //   │ the table, with the rows that are left           │
 //
