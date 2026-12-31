@@ -499,6 +499,7 @@ export * from "./components/OutcomeCards";
 export * from "./components/ChoiceCards";
 export * from "./components/CashflowCompareCard";
 export * from "./components/FilterBox";
+export * from "./components/TableSift";
 export * from "./components/ChoiceStacks";
 export * from "./components/DatedChoiceCards";
 export * from "./components/CategoryMark";

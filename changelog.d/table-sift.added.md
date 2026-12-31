@@ -1,0 +1,1 @@
+- **`SiftedTable`**, **`SiftedTreeTable`** and **`SiftedAssemblyTree`**: a filter and a sort for any table, in one short line over it. `createSift` holds their state.

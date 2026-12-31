@@ -106,6 +106,9 @@
 /* ---- The lines that stay ---- */
 /* On the ground of a StickyPaneHeader, so the cards don't show through them. */
 .sui-choice-stacks__top {
+  /* The filter and the menus are small, as over a table (TableSift). */
+  --sui-control-height: var(--sui-small-control-height, 28px);
+  --sui-control-font-size: 13px;
   position: sticky;
   top: 0;
   z-index: 3;
@@ -123,7 +126,7 @@
 /* What takes the keyboard stops under the lines that stay, not behind them:
    the bar, the filter and the space below it. */
 .sui-choice-stacks__room :is([data-choice-card], button, [role="button"]) {
-  scroll-margin-top: calc(36px + 43px + 8px);
+  scroll-margin-top: calc(36px + var(--sui-small-control-height, 28px) + 8px);
 }
 
 .sui-choice-stacks__bar {

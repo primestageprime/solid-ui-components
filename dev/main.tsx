@@ -271,6 +271,7 @@ import { DatedChoiceCardsShowcase } from "./showcases/dated-choice-cards";
 import { ChoiceStacksShowcase } from "./showcases/choice-stacks";
 import { ActionPillShowcase } from "./showcases/action-pill";
 import { FilterBoxShowcase } from "./showcases/filter-box";
+import { TableSiftShowcase } from "./showcases/table-sift";
 import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
 import { ChoiceCardsShowcase } from "./showcases/choice-cards";
 import { OutcomeCardsShowcase } from "./showcases/outcome-cards";
@@ -2131,6 +2132,12 @@ const items: Item[] = [
     label: "FilterBox",
     component: FilterBoxShowcase,
     tags: ["depth:2"],
+  },
+  {
+    id: "table-sift",
+    label: "SiftedTable",
+    component: TableSiftShowcase,
+    tags: ["depth:3"],
   },
   {
     id: "choice-stacks",
