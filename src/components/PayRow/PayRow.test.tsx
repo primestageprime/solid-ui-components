@@ -133,6 +133,24 @@ describe("StackedRolePayRow", () => {
   });
 });
 
+describe("what all the heads of a two-line row cost", () => {
+  const row = (total?: string) => render(() => (
+    <StackedRolePayRow name="Crew" value={50_000} range={null} format={k} amount="$50k" heads={24} people={["Ana"]} total={total} />
+  )).container;
+
+  it("stands under the name and over the people", () => {
+    const line = row("$1.2M a year").querySelector("[data-row-total]");
+    expect(line?.textContent).toBe("$1.2M a year");
+    expect(line?.previousElementSibling?.textContent).toContain("Crew");
+    expect(line?.nextElementSibling?.textContent).toContain("Ana");
+  });
+
+  it("draws no line for none", () => {
+    expect(row().querySelector("[data-row-total]")).toBeNull();
+    expect(row("").querySelector("[data-row-total]")).toBeNull();
+  });
+});
+
 describe("more about a figure of a two-line row", () => {
   const row = () => render(() => (
     <StackedRolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={2} onHeads={() => {}} onType={() => {}}

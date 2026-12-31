@@ -70,6 +70,7 @@ const PeopleDemo: Component = () => {
       <StackedGroupPayRow
         {...shared}
         name="Engineer"
+        total={`${k(mean * pays.length)} a year`}
         value={mean}
         amount={k(mean)}
         heads={pays.length}

@@ -62,6 +62,9 @@ export interface PayRowProps {
   /** Two-line role row: the names of the heads that have one, under the role's name. As many as fit
    *  are shown, then "+2" for the heads that are not. With no name the row keeps its height. */
   people?: readonly string[];
+  /** Two-line row: what all its heads cost together, already worded ("$1.2M a year"), under the
+   *  name and over the people. Absent or empty draws no line. */
+  total?: string;
   /** The pay a head now (a group: the mean). */
   value: number;
   /** The pay before this change. */

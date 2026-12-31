@@ -13,7 +13,7 @@ import {
 } from "../Button";
 import { Icon } from "../Icon";
 import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
-import { RowNameLabel, StruckRowNameLabel } from "../Text";
+import { RowNameLabel, RowPersonLabel, StruckRowNameLabel } from "../Text";
 import type { PayRowProps } from "./PayRow";
 import { BadgeText, FITTED_BADGE, NameBadgeSlot, nameBadgeStyleOf, nameStyleOf, GroupNameColumn, NameColumn, BadgedNameEditorSlot, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameLine, StackedNameSlot, StackedNames } from "./columns";
 import { StackedDelta } from "./amounts";
@@ -34,6 +34,7 @@ type NameProps = Pick<
   | "onMenu" | "lift"
   | "delta"
   | "people"
+  | "total"
   | "onRenamePerson"
   | "personEditor"
   | "heads"
@@ -183,6 +184,9 @@ export const StackedName: Component<NameProps> = (p) => {
         <NameBadge badge={p.badge} layout="stacked" />
         <StackedDelta delta={p.delta} />
       </StackedNameLine>
+      <Show when={p.total}>
+        {(total) => <RowPersonLabel data-row-total="">{total()}</RowPersonLabel>}
+      </Show>
       <RowPeople
         people={p.people ?? []}
         heads={p.heads}
