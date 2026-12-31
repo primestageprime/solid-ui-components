@@ -30,7 +30,7 @@ import {
   createSignal,
   mergeProps,
 } from "solid-js";
-import { map } from "../../fn";
+import { filter, map, some } from "../../fn";
 import { corner } from "../../internal/style/corner";
 import { DisclosureButton, ReservedDisclosureButton } from "../Button";
 import { NumberWithUnits } from "../DataDisplay";
@@ -100,7 +100,7 @@ const toggled = (
   path: string,
 ): ReadonlySet<string> =>
   new Set(
-    open.has(path) ? [...open].filter((p) => p !== path) : [...open, path],
+    open.has(path) ? filter((p) => p !== path, [...open]) : [...open, path],
   );
 
 /** What every level of one list shares. */
@@ -205,7 +205,7 @@ export const ShareBarList: Component<ShareBarListProps> = (props) => {
       Math.max(1, ...map((p: SharePart) => p.size, [...parts()])),
     ),
     ink: () => props.ink ?? "var(--sui-text-primary)",
-    tree: createMemo(() => parts().some(opens)),
+    tree: createMemo(() => some(opens, parts())),
     isOpen: (path) => open().has(path),
     toggle: (path) => setOpen((was) => toggled(was, path)),
   };
