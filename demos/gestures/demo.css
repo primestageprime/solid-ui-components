@@ -1,23 +1,72 @@
-/* The camera stage is the demo's own: SUI has no camera or cursor overlay. */
+/* The camera stage is the demo's own: SUI has no camera frame. */
 .gesture-stage {
   position: relative;
   width: 100%;
-  max-width: 640px;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--sui-border);
 }
-.gesture-stage video,
-.gesture-stage svg {
+.gesture-stage video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  transform: scaleX(-1);
 }
-.gesture-stage video { transform: scaleX(-1); opacity: 0.55; }
-.gesture-tile { fill: none; stroke: var(--sui-border); stroke-width: 2; }
-.gesture-tile.picked { fill: var(--sui-primary); fill-opacity: 0.45; }
-.gesture-label { fill: var(--sui-text-primary); font-size: 18px; text-anchor: middle; }
+.gesture-page { max-width: 1800px; margin: 0 auto; padding: 12px; }
+/* Cards, camera, log. */
+.gesture-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.35fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 12px;
+}
+/* Too narrow for three: the camera on top, then the cards, then the log. */
+@media (max-width: 1000px) {
+  .gesture-columns { grid-template-columns: minmax(0, 1fr); }
+  .gesture-center { order: -1; min-height: 0; }
+}
+.flashcard.flashcard { padding: 8px 6px; }
+.flashcard { text-align: center; transition: background-color 150ms, border-color 150ms; }
+.flashcard.recognized {
+  background: rgba(var(--sui-success-rgb), 0.35);
+  border-color: var(--sui-success);
+}
+.flashcard-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.flashcard-row { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; height: 100%; }
+.hand-pose { height: 72px; max-width: 100%; flex: none; }
+.swipe-arrow { fill: none; stroke: var(--sui-text-primary); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.hand-outline { fill: var(--sui-text-primary); opacity: 0.8; }
+.gesture-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gesture-quadrant { fill: none; stroke: var(--sui-border); stroke-width: 2; }
 .gesture-joint { fill: var(--sui-text-primary); }
-.gesture-cursor { fill: none; stroke: var(--sui-primary); stroke-width: 4; }
-.gesture-held { fill: none; stroke: var(--sui-primary); stroke-width: 6; }
-.gesture-page { max-width: 640px; margin: 0 auto; padding: 12px; }
+.flashcard.wide { grid-column: 1 / -1; }
+.flashcard-row > :first-child { color: var(--sui-text-primary); }
+/* The camera, with the die filling what is left down to the bottom of the screen. */
+.gesture-center { display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 1001px) { .gesture-center { min-height: calc(100vh - 103px); } }
+.die-stage {
+  --die-size: 100px;
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 900px;
+}
+.die { position: relative; width: var(--die-size); height: var(--die-size); transform-style: preserve-3d; }
+.die-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  padding: 12%;
+  box-sizing: border-box;
+  border: 2px solid var(--sui-text-primary);
+  border-radius: 12%;
+  background: #10304a;
+  backface-visibility: hidden;
+}
+.die-pip { width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--sui-text-primary); }
+.die-note { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; }

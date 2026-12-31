@@ -4,6 +4,17 @@ export interface Landmark {
   y: number;
 }
 
+/** The person's own left or right hand. */
+export type HandSide = "left" | "right";
+
+/** One hand in a frame. */
+export interface SeenHand {
+  /** The 21 landmarks. */
+  landmarks: readonly Landmark[];
+  /** Which hand it is, when the detector can tell. */
+  side: HandSide | null;
+}
+
 /** One camera frame as the rules see it. */
 export interface HandFrame {
   /** Milliseconds, monotonic. */
@@ -12,6 +23,10 @@ export interface HandFrame {
   landmarks: readonly Landmark[] | null;
   /** Frame width divided by height. */
   aspect: number;
+  /** Which hand it is, when the detector can tell. */
+  side?: HandSide | null;
+  /** Every hand in view, the one above first. */
+  hands?: readonly SeenHand[];
 }
 
 export type Pose = "none" | "other" | "point" | "pinch" | "open" | "fist" | "two" | "three";

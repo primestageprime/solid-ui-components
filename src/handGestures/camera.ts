@@ -5,12 +5,15 @@ import {
   type GestureEvent,
   type HandFrame,
   type Landmark,
+  type SeenHand,
 } from "./types";
 
 export type CameraStatus = "off" | "starting" | "on" | "error";
 
 export interface HandDetector {
   detect(video: HTMLVideoElement, t: number): readonly Landmark[] | null;
+  /** Every hand the last `detect` found, the returned one first. */
+  hands?(): readonly SeenHand[];
   close(): void;
 }
 
@@ -23,6 +26,10 @@ export interface HandGestureOptions {
   /** A visible preview element. Omitted, the camera plays into a detached one. */
   video?: HTMLVideoElement;
   config?: Partial<GestureConfig>;
+  /** How many hands to look for. Default 1; the gesture events always follow the first. */
+  maxHands?: 1 | 2;
+  /** How sure the detector must be to pick up a new hand, 0..1. Default 0.5; lower finds hands that touch. */
+  minDetection?: number;
   /** Folder holding MediaPipe's wasm files (`@mediapipe/tasks-vision/wasm`). */
   wasmUrl?: string;
   /** MediaPipe's `hand_landmarker.task` model file. */
@@ -44,18 +51,34 @@ export interface HandGestures {
 const WASM_URL = "/mediapipe/wasm";
 const MODEL_URL = "/mediapipe/hand_landmarker.task";
 
-async function mediapipeDetector(wasmUrl: string, modelUrl: string): Promise<HandDetector> {
+async function mediapipeDetector(
+  wasmUrl: string,
+  modelUrl: string,
+  maxHands: number,
+  minDetection: number,
+): Promise<HandDetector> {
   const { FilesetResolver, HandLandmarker } = await import("@mediapipe/tasks-vision");
   const files = await FilesetResolver.forVisionTasks(wasmUrl);
   const create = (delegate: "GPU" | "CPU") =>
     HandLandmarker.createFromOptions(files, {
       baseOptions: { modelAssetPath: modelUrl, delegate },
       runningMode: "VIDEO",
-      numHands: 1,
+      numHands: maxHands,
+      minHandDetectionConfidence: minDetection,
     });
   const landmarker = await create("GPU").catch(() => create("CPU"));
+  let hands: SeenHand[] = [];
   return {
-    detect: (video, t) => landmarker.detectForVideo(video, t).landmarks[0] ?? null,
+    detect: (video, t) => {
+      const found = landmarker.detectForVideo(video, t);
+      hands = found.landmarks.map((landmarks, i) => {
+        // On an unmirrored frame the label is the person's own hand.
+        const label = found.handedness[i]?.[0]?.categoryName;
+        return { landmarks, side: label === "Right" ? "right" : label === "Left" ? "left" : null };
+      });
+      return hands[0]?.landmarks ?? null;
+    },
+    hands: () => hands,
     close: () => landmarker.close(),
   };
 }
@@ -116,7 +139,12 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
       video.srcObject = stream;
       await video.play();
       detector = await (options.loadDetector?.() ??
-        mediapipeDetector(options.wasmUrl ?? WASM_URL, options.modelUrl ?? MODEL_URL));
+        mediapipeDetector(
+          options.wasmUrl ?? WASM_URL,
+          options.modelUrl ?? MODEL_URL,
+          options.maxHands ?? 1,
+          options.minDetection ?? 0.5,
+        ));
       if (mine !== run) return cleanup();
 
       let state = INITIAL_STATE;
@@ -127,10 +155,14 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
           if (video.currentTime !== lastVideoTime && video.videoWidth) {
             lastVideoTime = video.currentTime;
             const t = performance.now();
+            const landmarks = detector.detect(video, t);
+            const hands = detector.hands?.() ?? [];
             const frame: HandFrame = {
               t,
-              landmarks: detector.detect(video, t),
+              landmarks,
               aspect: video.videoWidth / video.videoHeight,
+              side: hands[0]?.side ?? null,
+              hands,
             };
             const [next, events] = recognize(state, frame, config);
             state = next;
