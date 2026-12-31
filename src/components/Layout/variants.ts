@@ -2001,3 +2001,12 @@ export const DialogFootStack: Component<StackDataProps> = createStack({
 export const FieldMessageBox: Component<BoxDataProps> = createBox({
   style: { "min-height": "1.25rem" },
 });
+
+/** A wrapping row, centred, whose items stand on one floor: drawings of
+ *  different heights with their names under them (`FillVessel` buckets). */
+export const BottomWrapRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  align: "end",
+  justify: "center",
+  wrap: true,
+});
