@@ -55,6 +55,7 @@ import {
   ClipFillColumnFlush,
   InsetScrollFillColumn,
   PlainBox,
+  YieldingBox,
   ScrollFillColumn,
   // boxes
   AnchorBox,
@@ -101,6 +102,7 @@ import {
 import {
   ContentStack,
   ClusterRow,
+  FlexRow,
   MatchedWidthItem,
   ProportionalStack,
 } from "../../src/components/Layout";
@@ -109,6 +111,8 @@ import {
   TextSublabel,
   TextBody,
 } from "../../src/components/Text";
+import { SecondaryButton } from "../../src/components/Button";
+import { EllipsisText } from "../../src/components/DataDisplay";
 import "./layout-variants.css";
 
 type Slot = Component<{ children?: JSX.Element; class?: string }>;
@@ -683,6 +687,22 @@ export const LayoutVariantsShowcase: Component = () => (
             <Placeholder label="width={undefined}" />
           </MatchedWidthItem>
         </ProportionalStack>
+      </div>
+    </ContentStack>
+
+    <ContentStack>
+      <SubsectionTitle>YieldingBox</SubsectionTitle>
+      <TextSublabel>
+        An item of a row, as wide as its content while there is room. When the
+        row is short it gives way, down to 96px, and its title cuts itself short.
+      </TextSublabel>
+      <div class="layout-demo-frame">
+        <FlexRow>
+          <YieldingBox>
+            <EllipsisText tooltip="A scenario with a name that is much longer than the bar it stands in, beside a control that keeps its width" />
+          </YieldingBox>
+          <SecondaryButton>Keeps its width</SecondaryButton>
+        </FlexRow>
       </div>
     </ContentStack>
 
