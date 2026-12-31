@@ -3701,3 +3701,19 @@ th:has(.tf-th-center) .hud-table__header-content {
 .monthly-profit-loss-chart-demo {
   height: 360px;
 }
+
+/* FillVessel showcase demo frame — scaffolded by npm run new:component. */
+.fill-vessel-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  padding: 16px;
+}
+
+/* TargetShareBar showcase demo frame — scaffolded by npm run new:component. */
+.target-share-bar-demo {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  padding: 16px;
+}

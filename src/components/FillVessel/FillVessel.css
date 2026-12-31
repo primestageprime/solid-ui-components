@@ -1,0 +1,18 @@
+.sui-fill-vessel {
+  display: block;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+}
+
+.sui-fill-vessel__room {
+  fill: rgba(var(--sui-accent-rgb), 0.15);
+}
+
+.sui-fill-vessel__wall {
+  fill: none;
+  stroke: var(--sui-border-bright);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
