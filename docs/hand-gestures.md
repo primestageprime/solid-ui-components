@@ -161,6 +161,7 @@ MediaPipe's `face_landmarker.task` (`faceModelUrl`; default
 - **Rest:** moves are measured from how the user sits when the camera first sees the
   face. A move counts after 0.2 s and again only after a return to rest. A pose held
   for 4 s becomes the new rest.
+- **Speed:** the face is read on every second camera frame, so hands keep their rate.
 - **Each frame:** `frame.head` has `turn`, `tilt`, `nod` (degrees from rest), `x`, `y`
   (mirrored, as fractions of the picture) and `size` (eye corner to eye corner).
   `zone` does not apply to the head.

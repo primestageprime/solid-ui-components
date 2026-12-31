@@ -34,10 +34,15 @@ export interface HeadReader {
   close(): void;
 }
 
+/** The face is read on every second camera frame: with the hands, both do not fit in one. */
+const EVERY = 2;
+
 /** A head reader over a detector. `onError` hears the one failure that ends head tracking. */
 export function headReader(detector: FaceDetector, onError: (error: unknown) => void): HeadReader {
   let state = INITIAL_HEAD;
   let open: FaceDetector | null = detector;
+  let frame = 0;
+  let last: HeadReading = NO_HEAD;
   const close = () => {
     open?.close();
     open = null;
@@ -45,9 +50,12 @@ export function headReader(detector: FaceDetector, onError: (error: unknown) => 
   return {
     read: (video, t) => {
       if (!open) return NO_HEAD;
+      // Between reads the last one stands, but a move is told once.
+      if (frame++ % EVERY) return { ...last, moves: [] };
       try {
         const [next, reading] = recognizeHead(state, t, open.detect(video, t));
         state = next;
+        last = reading;
         return reading;
       } catch (error) {
         close();
