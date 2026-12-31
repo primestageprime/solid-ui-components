@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createHandGestures, type HandDetector } from "./camera";
+import { type Scene, play } from "./hands.test.fixtures";
+import type { GestureEvent } from "./types";
 
 const track = () => ({ stop: vi.fn() });
 
@@ -8,7 +10,7 @@ function fakeCamera(getUserMedia: () => Promise<unknown>) {
   vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
 }
 
-const detector = (): HandDetector => ({ detect: () => null, close: vi.fn() });
+const detector = (): HandDetector => ({ detect: () => [], close: vi.fn() });
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -70,6 +72,53 @@ describe("createHandGestures", () => {
     expect(video.srcObject).toBe(stream);
     expect(stream).not.toBeNull();
     hands.stop();
+  });
+
+  it("sets the hands from the pose, then says whose gesture it is", async () => {
+    fakeCamera(async () => ({ getTracks: () => [track()] }));
+    const pose: Scene = () => ({ right: { shape: "open", x: 0.25 }, left: { shape: "open", x: 0.75 } });
+    const pinch: Scene = () => ({ right: { shape: "pinch", x: 0.25 }, left: { shape: "point", x: 0.75 } });
+    const frames = [...play(pose, 0, 1000), ...play(pinch, 1023, 600)];
+    let now = 0;
+    vi.spyOn(performance, "now").mockImplementation(() => now);
+    let tick = () => {};
+    vi.stubGlobal("requestAnimationFrame", (next: () => void) => {
+      tick = next;
+      return 1;
+    });
+    const video = document.createElement("video");
+    Object.defineProperties(video, {
+      currentTime: { get: () => now },
+      videoWidth: { value: 640 },
+      videoHeight: { value: 480 },
+    });
+    const events: GestureEvent[] = [];
+    const calibrated: boolean[] = [];
+    const hands = createHandGestures({
+      video,
+      onEvent: (e) => events.push(e),
+      onFrame: (_, __, both) => calibrated.push(both.sides.calibrated),
+      loadDetector: async () => ({
+        detect: () => frames.shift()?.hands ?? [],
+        close: () => {},
+      }),
+    });
+    await hands.start();
+    while (frames.length > 0) {
+      now += 33;
+      tick();
+    }
+    expect(calibrated[0]).toBe(false);
+    expect(calibrated.at(-1)).toBe(true);
+    const made = events.filter((e) => e.type !== "point");
+    expect(made).toMatchObject([{ type: "pinch", hand: "right" }]);
+
+    hands.recalibrate();
+    now += 33;
+    tick();
+    expect(calibrated.at(-1)).toBe(false);
+    hands.stop();
+    vi.unstubAllGlobals();
   });
 
   it("says why when permission is refused", async () => {

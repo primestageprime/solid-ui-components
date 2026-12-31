@@ -1,24 +1,30 @@
-import { INITIAL_STATE, type RecognizerState, recognize } from "./recognize";
+import { map } from "../fn";
+import { type HandsState, INITIAL_HANDS, stepHands } from "./hands";
+import type { RecognizerState } from "./recognize";
 import {
   DEFAULT_GESTURE_CONFIG,
   type GestureConfig,
   type GestureEvent,
   type HandFrame,
-  type Landmark,
+  type SeenHand,
 } from "./types";
 
 export type CameraStatus = "off" | "starting" | "on" | "error";
 
 export interface HandDetector {
-  detect(video: HTMLVideoElement, t: number): readonly Landmark[] | null;
+  /** Every hand in view. */
+  detect(video: HTMLVideoElement, t: number): readonly SeenHand[];
   close(): void;
 }
 
 export interface HandGestureOptions {
   /** Every gesture, as it happens. */
   onEvent: (event: GestureEvent) => void;
-  /** Every camera frame, for a preview or a cursor. */
-  onFrame?: (state: RecognizerState, frame: HandFrame) => void;
+  /**
+   * Every camera frame, for a preview or a cursor. `state` and `frame` are of the
+   * hand that last pointed; `hands` has both, and how far the calibration pose is.
+   */
+  onFrame?: (state: RecognizerState, frame: HandFrame, hands: HandsState) => void;
   onStatus?: (status: CameraStatus, message?: string) => void;
   /** A visible preview element. Omitted, the camera plays into a detached one. */
   video?: HTMLVideoElement;
@@ -38,11 +44,20 @@ export interface HandGestures {
   stop(): void;
   readonly status: CameraStatus;
   setConfig(config: Partial<GestureConfig>): void;
+  /** Forget which hand is which, and wait for the calibration pose again. */
+  recalibrate(): void;
 }
 
 // Same-origin by default, so nothing is fetched from anyone else.
 const WASM_URL = "/mediapipe/wasm";
 const MODEL_URL = "/mediapipe/hand_landmarker.task";
+
+/** MediaPipe's label and its score, which runs from a coin toss (0.5) to sure (1). */
+function leanOf(label?: { categoryName: string; score: number }): number {
+  if (!label) return 0;
+  const sureness = Math.max(0, label.score * 2 - 1);
+  return label.categoryName === "Right" ? sureness : -sureness;
+}
 
 async function mediapipeDetector(wasmUrl: string, modelUrl: string): Promise<HandDetector> {
   const { FilesetResolver, HandLandmarker } = await import("@mediapipe/tasks-vision");
@@ -51,11 +66,14 @@ async function mediapipeDetector(wasmUrl: string, modelUrl: string): Promise<Han
     HandLandmarker.createFromOptions(files, {
       baseOptions: { modelAssetPath: modelUrl, delegate },
       runningMode: "VIDEO",
-      numHands: 1,
+      numHands: 2,
     });
   const landmarker = await create("GPU").catch(() => create("CPU"));
   return {
-    detect: (video, t) => landmarker.detectForVideo(video, t).landmarks[0] ?? null,
+    detect: (video, t) => {
+      const { landmarks, handedness } = landmarker.detectForVideo(video, t);
+      return map((hand, i) => ({ landmarks: hand, lean: leanOf(handedness[i]?.[0]) }), landmarks);
+    },
     close: () => landmarker.close(),
   };
 }
@@ -75,6 +93,7 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
   // Each stop() makes a new run, so a start that is still loading knows to give up.
   let run = 0;
   let release = () => {};
+  let state = INITIAL_HANDS;
 
   const setStatus = (next: CameraStatus, message?: string) => {
     status = next;
@@ -119,7 +138,7 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
         mediapipeDetector(options.wasmUrl ?? WASM_URL, options.modelUrl ?? MODEL_URL));
       if (mine !== run) return cleanup();
 
-      let state = INITIAL_STATE;
+      state = INITIAL_HANDS;
       let lastVideoTime = -1;
       const tick = () => {
         if (mine !== run || !detector) return;
@@ -127,14 +146,15 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
           if (video.currentTime !== lastVideoTime && video.videoWidth) {
             lastVideoTime = video.currentTime;
             const t = performance.now();
-            const frame: HandFrame = {
-              t,
-              landmarks: detector.detect(video, t),
-              aspect: video.videoWidth / video.videoHeight,
-            };
-            const [next, events] = recognize(state, frame, config);
+            const aspect = video.videoWidth / video.videoHeight;
+            const [next, events] = stepHands(
+              state,
+              { t, hands: detector.detect(video, t), aspect },
+              config,
+            );
             state = next;
-            options.onFrame?.(state, frame);
+            const { gestures, landmarks } = state.lead;
+            options.onFrame?.(gestures, { t, landmarks, aspect }, state);
             for (const event of events) options.onEvent(event);
           }
         } catch (error) {
@@ -160,6 +180,9 @@ export function createHandGestures(options: HandGestureOptions): HandGestures {
     },
     setConfig: (next) => {
       config = { ...config, ...next };
+    },
+    recalibrate: () => {
+      state = INITIAL_HANDS;
     },
   };
 }

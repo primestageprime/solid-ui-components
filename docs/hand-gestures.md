@@ -21,6 +21,33 @@ button.onclick = () => hands.start(); // the camera toggle; off until then
 `x` and `y` are 0 to 1 and mirrored, so moving your hand left moves `x` down.
 A pinch clicks where the hand was last pointing.
 
+## Right and left
+
+Hold both hands up, palms to the camera and fingers fully spread, for about a
+second. That sets right and left, once per `start()`. From then on each event
+has `hand: "right"` or `"left"`, also when the hands cross.
+
+- Before the pose, gestures work as they always did, from one hand and with no
+  `hand`. The pose itself, and lowering the hands after it, do nothing: a
+  hand that is still open from the pose cannot swipe until it closes or leaves.
+- `onFrame`'s third argument has `sides.calibrated`, `sides.progress` (0 to 1
+  through the pose) and `sides.right` and `sides.left` with their landmarks.
+- `hands.recalibrate()` waits for the pose again.
+- While it is not sure whose hand is whose, as when two hands overlap, no
+  gesture runs. `sides.sure` says so.
+- A still, open palm that then crosses over is still a swipe. Cross with the
+  hands in another shape if a swipe is bound.
+
+Bind a gesture to one hand with its name in front. It wins over the plain name,
+which means either hand:
+
+```ts
+const mine = bind(bind(loadVocabulary(), "right-pinch", "open"), "left-pinch", "back");
+```
+
+For a gesture that does nothing with the left hand, unbind the plain name and
+bind only the right one.
+
 ## Commands, your vocabulary and elements
 
 ```ts

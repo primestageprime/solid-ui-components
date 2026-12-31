@@ -2,7 +2,7 @@
 // under the cursor.
 import { filter, find, sortBy } from "../fn";
 import { type Command, type CommandId, commandFor, type Vocabulary } from "./commands";
-import type { GestureEvent } from "./types";
+import type { GestureEvent, Hand } from "./types";
 
 export interface Rect {
   left: number;
@@ -67,7 +67,9 @@ export interface Targets {
 
 export function createTargets(): Targets {
   const targets = new Set<Target>();
-  let cursor: Point | null = null;
+  // Where each hand last pointed, and where any hand did.
+  const cursors: Partial<Record<Hand, Point>> = {};
+  let latest: Point | null = null;
   return {
     register(target) {
       targets.add(target);
@@ -77,10 +79,12 @@ export function createTargets(): Targets {
     },
     dispatch(event, vocabulary, area) {
       if (event.type === "point" || event.type === "pinch") {
-        cursor = { x: event.x * area.width, y: event.y * area.height };
+        latest = { x: event.x * area.width, y: event.y * area.height };
+        if (event.hand) cursors[event.hand] = latest;
       }
       const command = commandFor(vocabulary, event);
       if (!command) return null;
+      const cursor = (event.hand && cursors[event.hand]) ?? latest;
       const target = pickTarget([...targets], command.id, cursor);
       target?.run(command);
       return { command, target };

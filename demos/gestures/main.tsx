@@ -19,6 +19,8 @@ import {
   GESTURES,
   gestureName,
   type GestureName,
+  type HandsState,
+  INITIAL_HANDS,
   INITIAL_STATE,
   INITIAL_VIEW,
   type Landmark,
@@ -35,6 +37,7 @@ const TILES = [0, 1, 2, 3, 4, 5];
 const tileAt = (i: number) => ({ x: 20 + (i % 3) * 205, y: 40 + Math.floor(i / 3) * 210, w: 190, h: 190 });
 
 const SLIDERS: [keyof GestureConfig, string, number, number, number][] = [
+  ["calibrateHoldMs", "Both hands up: hold (ms)", 200, 3000, 100],
   ["pointHoldMs", "Point: hold (ms)", 0, 600, 20],
   ["pinchHoldMs", "Pinch: hold (ms)", 0, 600, 20],
   ["openHoldMs", "Swipe: hold still to arm (ms)", 50, 1000, 50],
@@ -55,7 +58,17 @@ function Demo() {
   const [status, setStatus] = createSignal<CameraStatus>("off");
   const [problem, setProblem] = createSignal("");
   const [state, setState] = createSignal(INITIAL_STATE);
-  const [joints, setJoints] = createSignal<readonly Landmark[]>([]);
+  const [both, setBoth] = createSignal(INITIAL_HANDS);
+  const [lead, setLead] = createSignal<readonly Landmark[]>([]);
+  const sides = () => both().sides;
+  /** Each hand in view, with its letter once the pose has set it. */
+  const drawn = (): { letter: string; joints: readonly Landmark[] }[] =>
+    sides().calibrated
+      ? [
+          { letter: "R", joints: sides().right?.landmarks ?? [] },
+          { letter: "L", joints: sides().left?.landmarks ?? [] },
+        ].filter((h) => h.joints.length > 0)
+      : [{ letter: "", joints: lead() }];
   const [config, setConfig] = createSignal(DEFAULT_GESTURE_CONFIG);
   const [log, setLog] = createSignal<string[]>([]);
   const [views, setViews] = createStore<ElementView[]>(TILES.map(() => ({ ...INITIAL_VIEW, count: 5 })));
@@ -87,7 +100,8 @@ function Demo() {
     // Read before telling the screen: hearing it ends the recording at once.
     const wasRecording = recording;
     if (name) setHeard({ gesture: name });
-    const label = GESTURES.find((g) => g.id === name)?.label;
+    const gesture = GESTURES.find((g) => g.id === name)?.label;
+    const label = gesture && [e.hand, gesture].filter(Boolean).join(" ");
     // While recording, gestures only move the cursor.
     if (wasRecording && name) return;
     const done = targets.dispatch(e, vocabulary(), { width: W, height: H });
@@ -104,16 +118,18 @@ function Demo() {
       wasmUrl: `${import.meta.env.BASE_URL}mediapipe/wasm`,
       modelUrl: `${import.meta.env.BASE_URL}mediapipe/hand_landmarker.task`,
       onEvent,
-      onFrame: (next, frame) => {
+      onFrame: (next, frame, hands) => {
         setState(next);
-        setJoints(frame.landmarks ?? []);
+        setBoth(hands);
+        setLead(frame.landmarks ?? []);
       },
       onStatus: (next, message) => {
         setStatus(next);
         setProblem(message ?? "");
         if (next !== "on") {
           setState(INITIAL_STATE);
-          setJoints([]);
+          setBoth(INITIAL_HANDS);
+          setLead([]);
         }
       },
     });
@@ -132,7 +148,9 @@ function Demo() {
     if (problem()) return problem();
     if (status() === "starting") return "Starting the camera…";
     if (status() === "off") return "Camera off. Video stays in this browser.";
-    return `${state().pose}${state().armed ? " · swipe armed" : ""}`;
+    if (!sides().calibrated) return "Hold both hands up, fingers spread, to set right and left.";
+    if (!sides().sure) return "Working out which hand is which…";
+    return `${both().lead.hand}: ${state().pose}${state().armed ? " · swipe armed" : ""}`;
   };
 
   return (
@@ -143,6 +161,9 @@ function Demo() {
           <PrimaryButton onClick={toggle}>
             {status() === "on" || status() === "starting" ? "Turn camera off" : "Turn camera on"}
           </PrimaryButton>
+          <Show when={sides().calibrated}>
+            <DefaultButton onClick={() => hands?.recalibrate()}>Set the hands again</DefaultButton>
+          </Show>
           <NoteText>{line()}</NoteText>
         </ClusterRow>
         <div class="gesture-stage">
@@ -170,13 +191,24 @@ function Demo() {
                 );
               }}
             </For>
-            <For each={joints()}>
-              {(j) => <circle class="gesture-joint" cx={(1 - j.x) * W} cy={j.y * H} r={4} />}
+            <For each={drawn()}>
+              {({ letter, joints }) => (
+                <>
+                  <For each={joints}>
+                    {(j) => <circle class="gesture-joint" cx={(1 - j.x) * W} cy={j.y * H} r={4} />}
+                  </For>
+                  <Show when={letter}>
+                    <text class="gesture-hand" x={(1 - joints[9].x) * W} y={joints[9].y * H}>
+                      {letter}
+                    </text>
+                  </Show>
+                </>
+              )}
             </For>
             <Show when={state().cursor}>
               {(c) => <circle class="gesture-cursor" cx={c().x * W} cy={c().y * H} r={14} />}
             </Show>
-            <rect class="gesture-held" x={0} y={H - 4} width={W * state().progress} height={4} />
+            <rect class="gesture-held" x={0} y={H - 4} width={W * (sides().calibrated ? state().progress : sides().progress)} height={4} />
           </svg>
         </div>
         <NoteText>

@@ -14,16 +14,43 @@ export interface HandFrame {
   aspect: number;
 }
 
+/** The user's own right or left hand. */
+export type Hand = "right" | "left";
+
+/** One hand as the detector saw it. */
+export interface SeenHand {
+  landmarks: readonly Landmark[];
+  /**
+   * How much the detector takes it for a right hand rather than a left one, from
+   * 1 to -1. 0 is no idea. Which way round the camera makes that does not matter:
+   * the calibration pose learns it.
+   */
+  lean: number;
+}
+
+/** One camera frame with every hand in it, in no particular order. */
+export interface HandsFrame {
+  /** Milliseconds, monotonic. */
+  t: number;
+  hands: readonly SeenHand[];
+  /** Frame width divided by height. */
+  aspect: number;
+}
+
 export type Pose = "none" | "other" | "point" | "pinch" | "open" | "fist" | "two" | "three";
 
 export type SwipeDirection = "left" | "right" | "up" | "down";
 
 /** Positions are 0..1 across the reachable area, mirrored: left is the user's left. */
-export type GestureEvent =
+export type GestureEvent = (
   | { type: "point"; t: number; x: number; y: number }
   | { type: "pinch"; t: number; x: number; y: number }
   | { type: "swipe"; t: number; direction: SwipeDirection }
-  | { type: "fist" | "two" | "three"; t: number };
+  | { type: "fist" | "two" | "three"; t: number }
+) & {
+  /** Whose gesture it is, once the calibration pose has set the hands. */
+  hand?: Hand;
+};
 
 export interface GestureConfig {
   /** How long a pose must hold before it counts, per pose (ms). */
@@ -50,6 +77,8 @@ export interface GestureConfig {
   smoothingMs: number;
   /** Border of the frame, as a fraction, that the cursor does not need to reach. */
   margin: number;
+  /** How long both hands stay up and spread to set right and left (ms). */
+  calibrateHoldMs: number;
 }
 
 export const DEFAULT_GESTURE_CONFIG: GestureConfig = {
@@ -67,4 +96,5 @@ export const DEFAULT_GESTURE_CONFIG: GestureConfig = {
   swipeCooldownMs: 600,
   smoothingMs: 80,
   margin: 0.18,
+  calibrateHoldMs: 800,
 };

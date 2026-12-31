@@ -21,3 +21,4 @@
 .gesture-cursor { fill: none; stroke: var(--sui-primary); stroke-width: 4; }
 .gesture-held { fill: none; stroke: var(--sui-primary); stroke-width: 6; }
 .gesture-page { max-width: 640px; margin: 0 auto; padding: 12px; }
+.gesture-hand { fill: var(--sui-text-primary); font-size: 40px; font-weight: 700; text-anchor: middle; }
