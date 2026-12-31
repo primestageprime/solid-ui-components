@@ -34,7 +34,7 @@ import {
   YAxis,
   useChart,
 } from "../Chart";
-import { NarrowStack } from "../Layout";
+import { ViewportColumn, NarrowStack } from "../Layout";
 import { GlyphBadge } from "../SvgMarks";
 import { measureLabelWidth } from "../ScrubChart/helpers";
 import {
@@ -172,9 +172,10 @@ const PaceMarks: Component<{
   );
 };
 
-export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
-  props,
-) => {
+export const PaceProjectionChart: Component<
+  PaceProjectionChartProps & PaceProjectionChartOverrides
+> = (props) => {
+  const Shell = props.fill ? ViewportColumn : NarrowStack;
   const xMax = createMemo(() =>
     Math.max(
       props.xMax ?? 0,
@@ -210,7 +211,7 @@ export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
   return (
     // The wrapper carries the accessible name: Chart's own `title` would also
     // print a visible heading, and the caller already has one.
-    <NarrowStack role="img" aria-label={summary()}>
+    <Shell role="img" aria-label={summary()}>
       <Chart
         width={WIDTH}
         height={HEIGHT}
@@ -218,6 +219,7 @@ export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
         yDomain={[0, props.total]}
         margin={MARGIN}
         responsive
+        fill={props.fill}
       >
         <Grid horizontal tickCount={3} />
         <YAxis hideLine tickValues={yTicks()} />
@@ -296,12 +298,16 @@ export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
           )}
         />
       </Chart>
-    </NarrowStack>
+    </Shell>
   );
 };
 
-/** Props that are visual/static overrides — none today; one look. */
-export type PaceProjectionChartOverrides = Record<string, never>;
+/** Props that are visual/static overrides — locked at variant-definition time. */
+export interface PaceProjectionChartOverrides {
+  /** Draw at the measured size of a parent of definite height, text at its
+   *  natural size, instead of scaling one aspect ratio to the width. */
+  readonly fill?: boolean;
+}
 
 /** Props that remain available to consumers of a curried PaceProjectionChart variant. */
 export type PaceProjectionChartDataProps = PaceProjectionChartProps;

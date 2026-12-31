@@ -1,5 +1,10 @@
-export { ThroughputChart } from "./ThroughputChart";
+export {
+  FillThroughputChart,
+  ThroughputChart,
+  createThroughputChart,
+} from "./ThroughputChart";
 export type {
+  ThroughputChartOverrides,
   ThroughputChartProps,
   ThroughputPoint,
   CompletionPoint,

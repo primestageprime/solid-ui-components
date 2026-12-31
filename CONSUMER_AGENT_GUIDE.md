@@ -62,6 +62,12 @@ Do not add any of these in the app:
    file under `dist/components/`.
 4. List the components you chose before you write the screen.
 
+**Chart height follows the chart's role on the page.** A chart alone on its
+page fills it: `FillChartFrame` in a `PageFillChartBox` in a
+`ScrollingPageShell`. A chart among other panels is as short as it stays
+clear: `CompactChartFrame`. Put a chart that fills its frame (`<Chart fill>` or
+a `Fill…` variant) in either one. Card lists stay tight at every size.
+
 ## 3. When SUI has no component for the job
 
 Do not build it in the app. Do not copy a SUI component into the app and

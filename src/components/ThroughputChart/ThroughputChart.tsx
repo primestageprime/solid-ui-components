@@ -22,7 +22,15 @@
 // Composes the Chart family (Grid / axes / AreaSeries / LineSeries / BarSeries /
 // ReferenceLine / Crosshair / ChartTooltip) + Legend.
 // ============================================
-import { createMemo, createSignal, onCleanup, onMount, Show } from "solid-js";
+import {
+  type Component,
+  createMemo,
+  createSignal,
+  mergeProps,
+  onCleanup,
+  onMount,
+  Show,
+} from "solid-js";
 import {
   Chart,
   Grid,
@@ -36,7 +44,7 @@ import {
   ChartTooltip,
 } from "../Chart";
 import { Legend } from "../Legend";
-import { SpreadRow } from "../Layout/variants";
+import { ViewportColumn, GrowFillBox, SpreadRow } from "../Layout/variants";
 import { filter, map, mean, pluck, sortBy } from "../../fn";
 import "./ThroughputChart.css";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -81,6 +89,14 @@ export interface ThroughputChartProps {
   initialWidth?: number;
 }
 
+/** Props that are visual/static overrides — locked at variant-definition time. */
+export interface ThroughputChartOverrides {
+  /** Draw at the measured size of a parent of definite height, in both modes. */
+  fill?: boolean;
+}
+
+type SizedProps = ThroughputChartProps & ThroughputChartOverrides;
+
 const HOUR_MS = 3_600_000;
 
 const fmtTime = (ms: number): string => {
@@ -101,7 +117,7 @@ const niceMax = (val: number): number => {
   return 10 * mag;
 };
 
-export function ThroughputChart(props: ThroughputChartProps) {
+function ThroughputChartBase(props: SizedProps) {
   // COMPLETION mode is selected by supplying `completions`.
   const isCompletion = () => props.completions !== undefined;
   return (
@@ -115,7 +131,7 @@ export function ThroughputChart(props: ThroughputChartProps) {
 // RATE mode — the original rows/min area + line. Unchanged behaviour.
 // ---------------------------------------------------------------------------
 
-function RateChart(props: ThroughputChartProps) {
+function RateChart(props: SizedProps) {
   const windowHours = () => props.windowHours ?? 8;
   const data = () => props.dataPoints ?? [];
 
@@ -163,64 +179,77 @@ function RateChart(props: ThroughputChartProps) {
     return out;
   });
 
-  return (
-    <div class="sui-throughput-chart">
-      <SpreadRow class="sui-throughput-chart__header">
-        <span class="sui-throughput-chart__header-title">
-          Extraction Throughput
-        </span>
-        <span class="sui-throughput-chart__header-meta">
-          avg {fmtNum(avg())} / peak {fmtNum(peak())} rows/min
-        </span>
-      </SpreadRow>
-      <Chart
-        width={800}
-        height={props.height ?? 260}
-        xDomain={[timeRange().start, timeRange().end]}
-        yDomain={[0, yMax()]}
-        margin={{ top: 8, right: 20, bottom: 28, left: 50 }}
-      >
-        <Grid />
-        <YAxis tickCount={4} tickFormat={fmtNum} />
-        <XAxis tickValues={hourTicks()} tickFormat={fmtTime} />
-        <AreaSeries
-          data={points()}
-          x={(p) => p.timestamp}
-          y={(p) => p.rowsPerMinute}
-          fillOpacity={0.08}
+  const header = () => (
+    <SpreadRow class="sui-throughput-chart__header">
+      <span class="sui-throughput-chart__header-title">
+        Extraction Throughput
+      </span>
+      <span class="sui-throughput-chart__header-meta">
+        avg {fmtNum(avg())} / peak {fmtNum(peak())} rows/min
+      </span>
+    </SpreadRow>
+  );
+  const chart = () => (
+    <Chart
+      width={800}
+      height={props.height ?? 260}
+      fill={props.fill}
+      xDomain={[timeRange().start, timeRange().end]}
+      yDomain={[0, yMax()]}
+      margin={{ top: 8, right: 20, bottom: 28, left: 50 }}
+    >
+      <Grid />
+      <YAxis tickCount={4} tickFormat={fmtNum} />
+      <XAxis tickValues={hourTicks()} tickFormat={fmtTime} />
+      <AreaSeries
+        data={points()}
+        x={(p) => p.timestamp}
+        y={(p) => p.rowsPerMinute}
+        fillOpacity={0.08}
+      />
+      {avg() > 0 && (
+        <ReferenceLine
+          orientation="horizontal"
+          value={avg()}
+          label="avg"
+          strokeDasharray="4 4"
         />
-        {avg() > 0 && (
-          <ReferenceLine
-            orientation="horizontal"
-            value={avg()}
-            label="avg"
-            strokeDasharray="4 4"
-          />
+      )}
+      <LineSeries
+        data={points()}
+        x={(p) => p.timestamp}
+        y={(p) => p.rowsPerMinute}
+        strokeWidth={2}
+      />
+      <Crosshair
+        series={[
+          {
+            data: points(),
+            x: (p) => p.timestamp,
+            y: (p) => p.rowsPerMinute,
+          },
+        ]}
+      />
+      <ChartTooltip data={points()} x={(p) => p.timestamp}>
+        {(p) => (
+          <span>
+            {fmtTime(p.timestamp)} —{" "}
+            <strong>{fmtNum(p.rowsPerMinute)}</strong> rows/min
+          </span>
         )}
-        <LineSeries
-          data={points()}
-          x={(p) => p.timestamp}
-          y={(p) => p.rowsPerMinute}
-          strokeWidth={2}
-        />
-        <Crosshair
-          series={[
-            {
-              data: points(),
-              x: (p) => p.timestamp,
-              y: (p) => p.rowsPerMinute,
-            },
-          ]}
-        />
-        <ChartTooltip data={points()} x={(p) => p.timestamp}>
-          {(p) => (
-            <span>
-              {fmtTime(p.timestamp)} —{" "}
-              <strong>{fmtNum(p.rowsPerMinute)}</strong> rows/min
-            </span>
-          )}
-        </ChartTooltip>
-      </Chart>
+      </ChartTooltip>
+    </Chart>
+  );
+
+  return props.fill ? (
+    <ViewportColumn class="sui-throughput-chart">
+      {header()}
+      <GrowFillBox>{chart()}</GrowFillBox>
+    </ViewportColumn>
+  ) : (
+    <div class="sui-throughput-chart">
+      {header()}
+      {chart()}
     </div>
   );
 }
@@ -239,7 +268,7 @@ interface HourBucket {
   barScaled: number; // completedCount scaled onto 0..100
 }
 
-function CompletionView(props: ThroughputChartProps) {
+function CompletionView(props: SizedProps) {
   const height = () => props.height ?? 200;
   const windowHours = () => props.windowHours ?? 48;
   const now = () => props.now ?? Date.now();
@@ -316,50 +345,78 @@ function CompletionView(props: ThroughputChartProps) {
     return hoursAgo === 0 ? "now" : `-${hoursAgo}h`;
   };
 
-  return (
+  const header = () => (
+    <Legend
+      items={[
+        { color: BAR_FILL, label: props.barsLabel ?? "Completed / hr" },
+        {
+          color: LINE_STROKE,
+          label: props.cumulativeLabel ?? "Cumulative %",
+        },
+      ]}
+      orientation="horizontal"
+    />
+  );
+  const chart = () => (
+    <Chart
+      width={width()}
+      height={height()}
+      fill={props.fill}
+      xDomain={xDomain()}
+      yDomain={yDomain}
+      margin={{ top: 8, right: 12, bottom: 32, left: 40 }}
+    >
+      <Grid horizontal vertical={false} tickCount={5} />
+      <BarSeries
+        data={buckets()}
+        x={(_d, i) => i}
+        value={(d) => d.barScaled}
+        fill={BAR_FILL}
+        bandWidth={0.7}
+      />
+      <LineSeries
+        data={buckets()}
+        x={(d) => d.hourIndex}
+        y={(d) => d.cumulativePct}
+        stroke={LINE_STROKE}
+        strokeWidth={2}
+      />
+      <XAxis
+        tickValues={tickValues()}
+        tickFormat={tickFormat}
+        rotateLabels={false}
+      />
+      <YAxis tickCount={5} tickFormat={(v) => `${v}%`} label="% complete" />
+    </Chart>
+  );
+
+  // Filling, the Chart measures its own box; `containerRef` stays unset.
+  return props.fill ? (
+    <ViewportColumn class="sui-throughput-chart sui-throughput-chart--completion">
+      {header()}
+      <GrowFillBox>{chart()}</GrowFillBox>
+    </ViewportColumn>
+  ) : (
     <div
       class="sui-throughput-chart sui-throughput-chart--completion"
       ref={containerRef}
     >
-      <Legend
-        items={[
-          { color: BAR_FILL, label: props.barsLabel ?? "Completed / hr" },
-          {
-            color: LINE_STROKE,
-            label: props.cumulativeLabel ?? "Cumulative %",
-          },
-        ]}
-        orientation="horizontal"
-      />
-      <Chart
-        width={width()}
-        height={height()}
-        xDomain={xDomain()}
-        yDomain={yDomain}
-        margin={{ top: 8, right: 12, bottom: 32, left: 40 }}
-      >
-        <Grid horizontal vertical={false} tickCount={5} />
-        <BarSeries
-          data={buckets()}
-          x={(_d, i) => i}
-          value={(d) => d.barScaled}
-          fill={BAR_FILL}
-          bandWidth={0.7}
-        />
-        <LineSeries
-          data={buckets()}
-          x={(d) => d.hourIndex}
-          y={(d) => d.cumulativePct}
-          stroke={LINE_STROKE}
-          strokeWidth={2}
-        />
-        <XAxis
-          tickValues={tickValues()}
-          tickFormat={tickFormat}
-          rotateLabels={false}
-        />
-        <YAxis tickCount={5} tickFormat={(v) => `${v}%`} label="% complete" />
-      </Chart>
+      {header()}
+      {chart()}
     </div>
   );
 }
+
+export function createThroughputChart(
+  defaults: ThroughputChartOverrides,
+): Component<ThroughputChartProps> {
+  return (props) => <ThroughputChartBase {...mergeProps(defaults, props)} />;
+}
+
+/** The chart at its own `height`. */
+export const ThroughputChart = createThroughputChart({});
+
+/** The chart at its parent's full size, header or legend included: for the only chart on a page or in a sized panel. */
+export const FillThroughputChart: Component<
+  Omit<ThroughputChartProps, "height" | "initialWidth">
+> = createThroughputChart({ fill: true });

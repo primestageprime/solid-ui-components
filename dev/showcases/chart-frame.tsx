@@ -14,6 +14,7 @@ import { GhostButton } from "../../src/components/Button";
 import { Chart, LineSeries, XAxis, YAxis } from "../../src/components/Chart";
 import {
   ChartFrame,
+  CompactChartFrame,
   ContentChartFrame,
   FillChartFrame,
   createRangeDialog,
@@ -28,7 +29,7 @@ import {
   createAxisWaterMarks,
   createYAxisStrategy,
 } from "../../src/hooks";
-import { FixedHeightBox, TightClusterRow } from "../../src/components/Layout";
+import { CardGrid, FixedHeightBox, TightClusterRow } from "../../src/components/Layout";
 import { ThemedNumberInput } from "../../src/components/ThemedNumberInput";
 import { MutedBody } from "../../src/components/Text";
 import { shellCells } from "./chart-shell";
@@ -342,7 +343,18 @@ export const ChartFrameShowcase: Component = () => {
         <CountLockExample />
       </div>
       <div class="example-group">
-        <h3>FillChartFrame — takes a parent of definite height (here FixedHeightBox, 200px)</h3>
+        <h3>CompactChartFrame — a chart among other panels (180px)</h3>
+        <CardGrid>
+          <CompactChartFrame title="Cash balance" yTitle="Balance ($)">
+            <StillCashflowScrubChart cells={shellCells} chartHeight="fill" scrub={false} showGridlines />
+          </CompactChartFrame>
+          <CompactChartFrame title="Payroll" yTitle="Salary ($)">
+            <StillCashflowScrubChart cells={shellCells} chartHeight="fill" scrub={false} showGridlines />
+          </CompactChartFrame>
+        </CardGrid>
+      </div>
+      <div class="example-group">
+        <h3>FillChartFrame — a chart alone on its page; takes a parent of definite height (here FixedHeightBox, 200px)</h3>
         <FixedHeightBox>
           <FillChartFrame title="Payroll" yTitle="Salary ($)">
             <StillCashflowScrubChart cells={shellCells} chartHeight="fill" scrub={false} />

@@ -1,5 +1,9 @@
 import type { Component } from "solid-js";
-import { BurndownChart } from "../../src/components/BurndownChart";
+import {
+  BurndownChart,
+  FillBurndownChart,
+} from "../../src/components/BurndownChart";
+import { FixedHeightBox } from "../../src/components/Layout";
 
 export const BurndownChartShowcase: Component = () => {
   const bars = [
@@ -66,6 +70,12 @@ export const BurndownChartShowcase: Component = () => {
           bars={bars}
           onSegmentClick={(i, seg) => console.log("clicked", i, seg)}
         />
+      </div>
+      <div class="example-group">
+        <h3>FillBurndownChart — takes its parent's box (here FixedHeightBox)</h3>
+        <FixedHeightBox>
+          <FillBurndownChart bars={bars} />
+        </FixedHeightBox>
       </div>
     </div>
   );

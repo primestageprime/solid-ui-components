@@ -7,9 +7,10 @@
 // (cumulative) + ChartTooltip from src/components/Chart. Public API
 // preserved from the prior monolithic implementation.
 // ============================================
-import { createMemo } from "solid-js";
+import { type Component, createMemo, mergeProps } from "solid-js";
 import { Chart, Grid, XAxis, YAxis, BarSeries, ChartTooltip } from "../Chart";
 import { ChartHeader } from "../ChartHeader";
+import { ViewportColumn, GrowFillBox } from "../Layout";
 import { map, pipe, pluck, sum } from "../../fn";
 
 export interface CompletionEvent {
@@ -22,6 +23,12 @@ export interface CompletionTimelineProps {
   completions: CompletionEvent[];
   /** Default 8. */
   windowHours?: number;
+}
+
+/** Props that are visual/static overrides — locked at variant-definition time. */
+export interface CompletionTimelineOverrides {
+  /** Draw at the measured size of a parent of definite height. */
+  fill?: boolean;
 }
 
 const BUCKET_MS = 30 * 60 * 1000;
@@ -44,7 +51,9 @@ interface Bucket {
   tables: { name: string; rowCount: number; completedAt: number }[];
 }
 
-export function CompletionTimeline(props: CompletionTimelineProps) {
+function CompletionTimelineBase(
+  props: CompletionTimelineProps & CompletionTimelineOverrides,
+) {
   const windowHours = () => props.windowHours ?? 8;
 
   const timeRange = createMemo(() => {
@@ -113,47 +122,72 @@ export function CompletionTimeline(props: CompletionTimelineProps) {
     return out;
   });
 
-  return (
-    <div class="sui-completion-timeline">
-      <ChartHeader
-        title="Completion Timeline"
-        meta={`${pipe(buckets(), pluck("count"), sum)} completions in window`}
+  const header = () => (
+    <ChartHeader
+      title="Completion Timeline"
+      meta={`${pipe(buckets(), pluck("count"), sum)} completions in window`}
+    />
+  );
+  const chart = () => (
+    <Chart
+      width={800}
+      height={260}
+      fill={props.fill}
+      xDomain={xDomain()}
+      yDomain={[0, Math.max(yMaxCount(), 1)]}
+      margin={{ top: 8, right: 50, bottom: 28, left: 50 }}
+    >
+      <Grid />
+      <YAxis tickCount={4} tickFormat={fmtNum} />
+      <XAxis
+        tickValues={tickValues()}
+        tickFormat={(idx) => {
+          const b = buckets()[Math.round(idx)];
+          return b ? fmtTime(b.startMs) : "";
+        }}
       />
-      <Chart
-        width={800}
-        height={260}
-        xDomain={xDomain()}
-        yDomain={[0, Math.max(yMaxCount(), 1)]}
-        margin={{ top: 8, right: 50, bottom: 28, left: 50 }}
+      <BarSeries
+        data={buckets()}
+        x={(_b, i) => i}
+        value={(b) => b.count}
+        fill="var(--sui-accent)"
+        bandWidth={0.7}
+      />
+      <ChartTooltip
+        data={pipe(buckets(), map((b, i) => ({ ...b, _i: i })))}
+        x={(b) => b._i}
       >
-        <Grid />
-        <YAxis tickCount={4} tickFormat={fmtNum} />
-        <XAxis
-          tickValues={tickValues()}
-          tickFormat={(idx) => {
-            const b = buckets()[Math.round(idx)];
-            return b ? fmtTime(b.startMs) : "";
-          }}
-        />
-        <BarSeries
-          data={buckets()}
-          x={(_b, i) => i}
-          value={(b) => b.count}
-          fill="var(--sui-accent)"
-          bandWidth={0.7}
-        />
-        <ChartTooltip
-          data={pipe(buckets(), map((b, i) => ({ ...b, _i: i })))}
-          x={(b) => b._i}
-        >
-          {(b) => (
-            <span>
-              {fmtTime(b.startMs)} — <strong>{b.count}</strong> done ·
-              cumulative {b.cumulative}
-            </span>
-          )}
-        </ChartTooltip>
-      </Chart>
+        {(b) => (
+          <span>
+            {fmtTime(b.startMs)} — <strong>{b.count}</strong> done ·
+            cumulative {b.cumulative}
+          </span>
+        )}
+      </ChartTooltip>
+    </Chart>
+  );
+
+  return props.fill ? (
+    <ViewportColumn class="sui-completion-timeline">
+      {header()}
+      <GrowFillBox>{chart()}</GrowFillBox>
+    </ViewportColumn>
+  ) : (
+    <div class="sui-completion-timeline">
+      {header()}
+      {chart()}
     </div>
   );
 }
+
+export function createCompletionTimeline(
+  defaults: CompletionTimelineOverrides,
+): Component<CompletionTimelineProps> {
+  return (props) => <CompletionTimelineBase {...mergeProps(defaults, props)} />;
+}
+
+/** The timeline at its own size, 800 × 260. */
+export const CompletionTimeline = createCompletionTimeline({});
+
+/** The timeline at its parent's full size: for the only chart on a page or in a sized panel. */
+export const FillCompletionTimeline = createCompletionTimeline({ fill: true });

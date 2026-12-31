@@ -1,0 +1,2 @@
+- **`CompactChartFrame`**: a 180px chart frame for a chart among other panels on a dashboard. A chart alone on its page takes `FillChartFrame`. `docs/agents/design-decision-tree.md` § *Chart size* and the consumer guide state the rule.
+- **`FillPaceProjectionChart`**, **`FillBurndownChart`**, **`FillCompletionTimeline`** and **`FillThroughputChart`**: the same charts at their parent's full size, for a frame that fills. The charts at their own size do not change. New factories: `createBurndownChart`, `createCompletionTimeline`, `createThroughputChart`.

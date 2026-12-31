@@ -402,6 +402,31 @@ the trigger is the only thing saying "this is open"):
   branchier). Purely indicative progress → `ProgressCheck` /
   `StackedProgressBar`.
 
+## Chart size (how tall is this chart?)
+
+The law (Peter, 2026-12-31): **`size = alone on the page ? all the room there
+is : the least that is still clear`.** One discriminator, the chart's role on
+its page, never the chart's type or the app:
+
+| Role | Frame | Height |
+|---|---|---|
+| **Solo**: the only thing on the page under its bars | `FillChartFrame` in a `PageFillChartBox` in a `ScrollingPageShell` | all that is left, never under 320px |
+| **Dashboard**: one panel among others | `CompactChartFrame` in a `CardGrid` / `WideCardGrid` | 180px |
+| **In an article or a form**: the main figure of scrolling content | `ChartFrame` | 320px |
+
+- **The chart is the same in every role**: one that fills its frame
+  (`<Chart fill>`, `chartHeight="fill"`, or a `Fill…` variant such as
+  `FillPaceProjectionChart`). Only the frame changes. A chart with a px height
+  or an aspect ratio leaves the page empty or scales its text.
+- **A fill needs a definite height all the way up.** One content-sized
+  ancestor collapses the chart to 0px. `FillColumn` (`flex: 1`) passes height
+  on only inside a flex column; inside a block use `ViewportColumn`.
+- `CompletionTimeline` and `ThroughputChart` (rate) draw their own title: put
+  their `Fill…` variants in the box with no `ChartFrame`.
+- **Card lists do not follow this law.** They stay tight at every size
+  (`CompactCard`, `CardGrid`), so that many show at once: extra room shows
+  more cards, not taller ones.
+
 ## Report / dashboard page sections (a report route: header + filters + data)
 
 Build order (COMMANDMENTS #16/#17): **sections first, responsive-gated, then
@@ -541,3 +566,10 @@ Each entry: date · surface · decision · the discriminator answers · choice �
   `Select` × 2, `SegmentedControl`, `CaptionLabel`, `SpreadRow`/`ClusterRow`.
   Band rules and captions are drawn in the SVG, not `LabeledDivider`, so they
   scale with the diagram.
+- **2026-12-31 · SUI charts · chart height by page role** — a time series
+  chart alone on its page left most of the height empty. Discriminator: is the
+  chart the only thing on the page? Yes → `FillChartFrame`; no →
+  **`CompactChartFrame`** (new, 180px: title row, about four y ticks, x labels,
+  readable at 320px wide). Chosen over a runtime `role` prop (ADR 0001) and
+  over counting panels automatically: a frame cannot see its siblings, and the
+  page's author knows. The charts that could not fill gained `Fill…` variants.

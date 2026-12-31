@@ -16,10 +16,22 @@ export const ChartFrame: Component<ChartFrameDataProps> = createChartFrame({
   height: CHART_FRAME_HEIGHT,
 });
 
+/** The least height a framed time series still reads at: the 30px title row,
+ *  about four y ticks and the x labels. */
+export const COMPACT_CHART_FRAME_HEIGHT = 180;
+
 /**
- * The frame that takes its parent's height: for a chart in a panel of
- * definite height (BuilderBoard's chart row), where a stated px would fight
- * the panel.
+ * The frame for a chart AMONG OTHER PANELS on a dashboard: as short as the
+ * chart stays clear. A chart alone on its page takes `FillChartFrame`.
+ */
+export const CompactChartFrame: Component<ChartFrameDataProps> =
+  createChartFrame({ height: COMPACT_CHART_FRAME_HEIGHT });
+
+/**
+ * The frame that takes its parent's height: for a chart ALONE ON ITS PAGE,
+ * which takes all the room there is, or in a panel of definite height
+ * (BuilderBoard's chart row), where a stated px would fight the panel. Every
+ * ancestor up to the page must have a definite height.
  */
 export const FillChartFrame: Component<ChartFrameDataProps> = createChartFrame({
   height: "fill",

@@ -1,5 +1,9 @@
 import type { Component } from "solid-js";
-import { CompletionTimeline } from "../../src/components/CompletionTimeline";
+import {
+  CompletionTimeline,
+  FillCompletionTimeline,
+} from "../../src/components/CompletionTimeline";
+import { FixedHeightBox } from "../../src/components/Layout";
 
 export const CompletionTimelineShowcase: Component = () => {
   const now = Date.now();
@@ -19,6 +23,12 @@ export const CompletionTimelineShowcase: Component = () => {
       </p>
       <div class="example-group">
         <CompletionTimeline completions={completions} windowHours={8} />
+      </div>
+      <div class="example-group">
+        <h3>FillCompletionTimeline — takes its parent's box (here FixedHeightBox)</h3>
+        <FixedHeightBox>
+          <FillCompletionTimeline completions={completions} windowHours={8} />
+        </FixedHeightBox>
       </div>
     </div>
   );

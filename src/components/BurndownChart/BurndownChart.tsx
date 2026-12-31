@@ -7,7 +7,7 @@
 // + LineSeries (trend/projection) from src/components/Chart. Public API
 // preserved from the prior monolithic implementation.
 // ============================================
-import { createMemo } from "solid-js";
+import { type Component, createMemo, mergeProps } from "solid-js";
 import {
   Chart,
   Grid,
@@ -52,6 +52,12 @@ export interface BurndownChartProps {
   size?: "xs" | "sm" | "md";
 }
 
+/** Props that are visual/static overrides — locked at variant-definition time. */
+export interface BurndownChartOverrides {
+  /** Draw at the measured size of a parent of definite height. */
+  fill?: boolean;
+}
+
 // Series colours map to semantic theme tokens so each burndown bar follows
 // the active theme without per-theme overrides. Domain semantics preserved:
 //   pc (planned, complete)     → success  (goal-met green)
@@ -68,7 +74,7 @@ const COLOR = {
   ui: "var(--sui-burndown-ui, var(--sui-danger))",
 };
 
-export function BurndownChart(props: BurndownChartProps) {
+function BurndownChartBase(props: BurndownChartProps & BurndownChartOverrides) {
   const size = () => props.size ?? "md";
   const xs = () => size() === "xs";
   const height = () =>
@@ -134,6 +140,7 @@ export function BurndownChart(props: BurndownChartProps) {
       xDomain={xDomain()}
       yDomain={yDomain()}
       margin={margin()}
+      fill={props.fill}
     >
       {!xs() && <Grid />}
       {!xs() && <YAxis tickCount={6} />}
@@ -211,3 +218,17 @@ export function BurndownChart(props: BurndownChartProps) {
     </Chart>
   );
 }
+
+export function createBurndownChart(
+  defaults: BurndownChartOverrides,
+): Component<BurndownChartProps> {
+  return (props) => <BurndownChartBase {...mergeProps(defaults, props)} />;
+}
+
+/** The burndown at its own size: `height`, and a width from the bar count. */
+export const BurndownChart = createBurndownChart({});
+
+/** The burndown at its parent's full size: for the only chart on a page (in a `FillChartFrame`) or in a sized panel. */
+export const FillBurndownChart: Component<
+  Omit<BurndownChartProps, "width" | "height">
+> = createBurndownChart({ fill: true });

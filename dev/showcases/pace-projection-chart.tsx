@@ -3,9 +3,11 @@
 // showcase owns the domain arithmetic (pace → finish day) and the dates.
 import { createSignal, type Component } from "solid-js";
 import {
+  FillPaceProjectionChart,
   PaceProjectionChart,
   type PaceSeries,
 } from "../../src/components/PaceProjectionChart";
+import { FixedHeightBox } from "../../src/components/Layout";
 import { Slider } from "../../src/components/Slider";
 import { SectionTitle, MutedBody } from "../../src/components/Text";
 
@@ -100,6 +102,17 @@ export const PaceProjectionChartShowcase: Component = () => {
             onChange={setToday}
           />
         </div>
+      </div>
+      <div class="example-group">
+        <h3>FillPaceProjectionChart — takes its parent's box (here FixedHeightBox)</h3>
+        <FixedHeightBox>
+          <FillPaceProjectionChart
+            series={series()}
+            total={TOTAL}
+            today={today()}
+            xMax={56}
+          />
+        </FixedHeightBox>
       </div>
     </div>
   );

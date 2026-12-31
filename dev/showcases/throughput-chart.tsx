@@ -1,5 +1,9 @@
 import type { Component } from "solid-js";
-import { ThroughputChart } from "../../src/components/ThroughputChart";
+import {
+  FillThroughputChart,
+  ThroughputChart,
+} from "../../src/components/ThroughputChart";
+import { FixedHeightBox } from "../../src/components/Layout";
 
 export const ThroughputChartShowcase: Component = () => {
   const now = Date.now();
@@ -51,6 +55,12 @@ export const ThroughputChartShowcase: Component = () => {
           baselineCompleted={10}
           barsLabel="Tables / hr"
         />
+      </div>
+      <div class="example-group">
+        <h3>FillThroughputChart — takes its parent's box (here FixedHeightBox)</h3>
+        <FixedHeightBox>
+          <FillThroughputChart dataPoints={points} windowHours={8} />
+        </FixedHeightBox>
       </div>
     </div>
   );
