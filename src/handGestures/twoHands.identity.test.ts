@@ -112,3 +112,23 @@ describe("tracking in a picture frame", () => {
     expect(Math.abs((state.right?.at.x ?? 0) - right)).toBeLessThan(0.2);
   });
 });
+
+describe("the picture frame with hands set", () => {
+  // An L of thumb and forefinger each, facing each other.
+  const corner = (x: number, y: number, way: 1 | -1, side: HandSide): SeenHand => {
+    const at = (dx: number, dy: number) => ({ x: x + way * dx * 0.75, y: y + way * dy });
+    const landmarks = Array.from({ length: 21 }, () => at(0, 0));
+    landmarks[0] = at(-0.1, 0.1);
+    landmarks[2] = at(0, 0.02);
+    landmarks[4] = at(0.2, 0.02);
+    landmarks[6] = at(0, -0.08);
+    landmarks[8] = at(0, -0.2);
+    landmarks[9] = at(0.05, 0);
+    return { landmarks, side };
+  };
+  const framed = [corner(0.4, 0.6, 1, "right"), corner(0.55, 0.42, -1, "left")];
+
+  it.each([true, false])("still lights, sure %s", (sure) => {
+    expect(run(film([600, { ...SET, sure }, framed])).lit).toEqual(["picture frame"]);
+  });
+});
